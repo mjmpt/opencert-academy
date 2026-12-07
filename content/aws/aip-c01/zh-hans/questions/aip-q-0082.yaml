@@ -1,0 +1,15 @@
+id: aip-q-0082
+exam: aip-c01
+lang: zh-hans
+scenario: "一个 OpenSearch Service 域的数据节点配备 32 GiB 内存，在 k-NN 搜索期间出现延迟峰值；在多分片索引上，向量查询返回的命中数远超 `k`。"
+question: "选择两项能同时解决这两个症状的发现与修复措施。"
+options:
+  - { id: a, text: "在 `_cluster/settings` 中将 `knn.memory.circuit_breaker.enabled` 设为 `false`，使 k-NN 图可以使用节点的全部 32 GiB 内存" }
+  - { id: b, text: "在 `_search` 中省略 `size`，仅依赖 `knn` 子句中的 `k`，使 OpenSearch 全局返回 `k` 个命中结果" }
+  - { id: c, text: "监控 `KNNGraphMemoryUsage` 与 `knn.memory.circuit_breaker.limit` 的对比，因为在 16 GiB 非堆内存中，只有 50%（即 8 GiB）被分配给 k-NN 图" }
+  - { id: d, text: "在 `_search` 请求中添加显式的顶层 `size` 字段，使 OpenSearch 限制所有分片和段的总命中数" }
+explanation:
+  correct: "在 32 GiB 节点上，16 GiB 分配给 Java 堆。默认的 k-NN 设置会将剩余 16 GiB 的 50%（即 8 GiB）分配给图结构，并可通过 `KNNGraphMemoryUsage` 和 `knn.memory.circuit_breaker.limit` 进行监控。设置顶层 `size` 可防止 `knn` 查询在每个分片和每个段中各返回 `k` 个结果。"
+  wrong:
+    a: "托管的 OpenSearch Service 不允许修改 `knn.memory.circuit_breaker.enabled`，且 16 GiB 被保留给 Java 堆。"
+    b: "省略 `size` 会导致 OpenSearch 在每个分片和每个段中各返回 `k` 个命中结果，而不是全局 `k` 个。"

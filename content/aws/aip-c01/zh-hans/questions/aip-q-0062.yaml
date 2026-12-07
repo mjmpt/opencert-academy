@@ -1,0 +1,16 @@
+id: aip-q-0062
+exam: aip-c01
+lang: zh-hans
+scenario: "一个医院工作负载运行在私有 VPC 子网中，没有互联网网关或 NAT 网关。安全要求 Bedrock 运行时流量不经过公共互联网，无需修改 SDK 代码，并将端点调用方限制为 `bedrock:InvokeModel`。"
+question: "哪种 AWS PrivateLink 配置能同时满足这三项要求？"
+options:
+  - { id: a, text: "创建 `com.amazonaws.<region>.bedrock` 端点，禁用专用 DNS，并在 `boto3` 中传入 `endpoint_url`" }
+  - { id: b, text: "部署互联网网关，并使用安全组将出站流量限制为 Bedrock 公共 IP 范围" }
+  - { id: c, text: "创建 `com.amazonaws.<region>.bedrock-runtime` 接口 VPC 端点，启用 Enable Private DNS Name，并附加一个限定范围的 VPC 端点策略" }
+  - { id: d, text: "通过 NAT 网关将流量路由到 `bedrock-agent-runtime` 端点，并使用默认端点权限" }
+explanation:
+  correct: "为 `com.amazonaws.<region>.bedrock-runtime` 创建并启用 Enable Private DNS Name 的 AWS PrivateLink 接口 VPC 端点，可以在无需修改代码的情况下，以私有方式解析标准的区域 SDK 主机名。附加自定义 VPC 端点策略，可将通过该端点允许的操作限制为 `bedrock:InvokeModel`。"
+  wrong:
+    a: "`bedrock` 端点提供的是控制平面 API 而非运行时推理，而且禁用专用 DNS 需要修改代码。"
+    b: "通过互联网网关路由会使数据包经过公共互联网，而不是通过 PrivateLink。"
+    d: "NAT 网关需要通过互联网路由，`bedrock-agent-runtime` 面向的是 Agents，而且默认端点策略允许完全访问。"

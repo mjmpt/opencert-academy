@@ -1,0 +1,16 @@
+id: aip-q-0060
+exam: aip-c01
+lang: zh-hans
+scenario: "一个金融合规团队希望对英文（美国）纯文本贷款回复中的资格规则进行形式化的数学验证，要求提供可审计的规则引用，并将未明示的假设呈现给其应用程序代码。"
+question: "为该工作负载采用 Amazon Bedrock Automated Reasoning 检查时，应考虑哪项设计因素？"
+options:
+  - { id: a, text: "Automated Reasoning 检查会在数据块到达调用方之前，自动阻止 `ConverseStream` 上相互矛盾的回复" }
+  - { id: b, text: "Automated Reasoning 检查仅以检测模式运行，返回结构化结果，由应用程序检查这些结果，以决定是提供、改写还是澄清回复" }
+  - { id: c, text: "Automated Reasoning 检查通过阻止提示词注入和 Base64 混淆，取代内容过滤器和禁止主题" }
+  - { id: d, text: "在策略构建工作流运行之前，Automated Reasoning 检查需要手动配置 `crossRegionConfig`" }
+explanation:
+  correct: "Automated Reasoning 检查会针对提取出的策略规则运用形式逻辑，且仅以检测模式运行，返回结构化结果、规则引用和未明示的假设。它支持英文（美国）纯文本，但不支持流式传输，并且必须与内容过滤器和主题策略配合使用。"
+  wrong:
+    a: "Automated Reasoning 检查不支持流式 API，也不会自动阻止内容。"
+    c: "Automated Reasoning 不提供提示词注入或偏离主题的防护，并且可能会跳过 Base64 或十六进制编码的负载。"
+    d: "Automated Reasoning 的构建、测试和验证操作会在地理边界内自动处理跨区域推理。"

@@ -1,0 +1,16 @@
+id: aip-q-0067
+exam: aip-c01
+lang: zh-hans
+scenario: "一名安全分析师查询存储在 S3 中的 AWS CloudTrail 日志，以统计 `ConverseStream` 调用次数，并检查 SCP 是否阻止了任何请求，但统计结果恰好是预期 API 调用量的两倍。"
+question: "是什么原因导致计数翻倍？分析师应如何过滤 CloudTrail 查询？"
+options:
+  - { id: a, text: "`ConverseStream` 每次调用会生成一个管理事件和一个数据事件；请按 `eventCategory = \"Management\"` 过滤" }
+  - { id: b, text: "流式调用会生成第二个 `AwsServiceEvent` 流完成事件，其中包含令牌计数；请将查询过滤为 `eventType = \"AwsApiCall\"`" }
+  - { id: c, text: "跨区域推理会在源区域和目标区域中记录每次 `ConverseStream` 调用；请按 `awsRegion` 过滤" }
+  - { id: d, text: "启用 S3 投递后，模型调用日志会向 CloudTrail 写入重复条目；应禁用 S3 调用日志记录" }
+explanation:
+  correct: "每次 `ConverseStream` 或 `InvokeModelWithResponseStream` 调用都会生成一个后续的流完成事件，其 `eventType` 为 `AwsServiceEvent`，并包含令牌指标。由于它不是 API 授权事件，因此在统计 CloudTrail 计数以及进行 IAM 和 SCP 审计时，应按 `eventType = \"AwsApiCall\"` 过滤。"
+  wrong:
+    a: "`ConverseStream` 默认作为管理事件记录，不会生成重复的数据事件。"
+    c: "跨区域推理会在源区域中记录事件，并将 `inferenceRegion` 记录在 `additionalEventData` 中。"
+    d: "模型调用日志记录会将 `ModelInvocationLog` 记录独立地投递到 CloudWatch 或 S3，与 CloudTrail API 事件无关。"

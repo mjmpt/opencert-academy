@@ -1,0 +1,16 @@
+id: aip-q-0085
+exam: aip-c01
+lang: zh-hans
+scenario: "多份合规 PDF 未出现在 Amazon Bedrock 知识库的回答中。运维团队需要在 CloudWatch Logs 中查看文档级状态，例如 `RESOURCE_IGNORED` 和 `EMBEDDING_FAILED`。"
+question: "哪个 API 调用序列可以启用知识库摄取日志？"
+options:
+  - { id: a, text: "调用 `PutModelInvocationLoggingConfiguration`，并指定知识库 ARN 和 CloudWatch 日志组" }
+  - { id: b, text: "调用 CloudWatch 的 `PutDeliverySource`（`APPLICATION_LOGS`）、`PutDeliveryDestination` 和 `CreateDelivery`" }
+  - { id: c, text: "在知识库数据源上启用 `PutEnforcedGuardrailConfiguration`，并将 `outputScope` 设为 `FULL`" }
+  - { id: d, text: "为 `StartIngestionJob` 负载配置 Amazon EventBridge 规则，因为 CloudWatch Logs 不会接收知识库日志" }
+explanation:
+  correct: "知识库摄取日志（`APPLICATION_LOGS`）使用 CloudWatch 的 vended 日志 API（`PutDeliverySource`、`PutDeliveryDestination` 和 `CreateDelivery`），并需要 `bedrock:AllowVendedLogDeliveryForResource` 权限。该日志会输出作业级和文档级的状态原因，例如 `RESOURCE_IGNORED` 和 `EMBEDDING_FAILED`。"
+  wrong:
+    a: "`PutModelInvocationLoggingConfiguration` 记录的是 `bedrock-runtime` 的模型请求和响应，而不是知识库摄取事件。"
+    c: "护栏强制执行和 `outputScope` 检查的是模型文本，而不是知识库摄取作业事件。"
+    d: "知识库通过 vended 日志 API 将 `APPLICATION_LOGS` 投递到 CloudWatch Logs、S3 或 Firehose。"

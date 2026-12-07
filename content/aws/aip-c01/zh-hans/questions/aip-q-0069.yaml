@@ -1,0 +1,15 @@
+id: aip-q-0069
+exam: aip-c01
+lang: zh-hans
+scenario: "一家企业使用 AWS Organizations 的 `BEDROCK_POLICY` 和服务控制策略（SCP），在成员账户中强制执行企业级基线护栏，以锁定 Bedrock 治理设置。"
+question: "选出两项准确描述分层护栏与 SCP 行为的陈述。"
+options:
+  - { id: a, text: "当组织强制执行的护栏、账户强制执行的护栏和请求提供的护栏同时作用于一次调用时，三者以并集方式运行，并以最严格的控制为准" }
+  - { id: b, text: "附加在组织根节点上的 SCP 会阻止管理账户中的用户和角色调用 `DeleteModelInvocationLoggingConfiguration`" }
+  - { id: c, text: "附加一个带有显式 `Allow` 列表的 SCP，即可在没有身份策略的情况下授予成员账户 IAM 主体调用 `bedrock:ApplyGuardrail` 的权限" }
+  - { id: d, text: "成员账户中的有效 IAM 权限等于 SCP、资源控制策略、权限边界以及身份或资源策略的逻辑交集" }
+explanation:
+  correct: "在各个强制执行层级（组织、账户和请求）中，所有存在的护栏都以并集方式执行，最严格的规则生效。在成员账户中，SCP 充当权限护栏，它从不授予权限，并通过逻辑交集计算有效权限。"
+  wrong:
+    b: "SCP 从不限制管理账户中的用户和角色，也不限制服务关联角色。"
+    c: "SCP 是一种从不授予权限的权限护栏；有效权限是 SCP 与 IAM 策略的逻辑交集。"

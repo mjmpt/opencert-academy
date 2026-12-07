@@ -1,0 +1,16 @@
+id: aip-q-0072
+exam: aip-c01
+lang: zh-hans
+scenario: "一个金融合规团队在 Amazon Bedrock 上使用受自动滥用审核约束的 Anthropic 模型。政策规定，任何被标记的提示词和输出只能由公司自己位于其 KMS 加密 S3 存储桶中的安全团队审核，绝不能由 AWS 人工审核员审核。"
+question: "哪种配置能满足此要求，同时保持这些 Anthropic 模型可以访问？"
+options:
+  - { id: a, text: "通过 `UpdateProject` 将 `data_retention_mode` 设置为 `none`，并附加一条拒绝 `aws_review` 的 SCP" }
+  - { id: b, text: "保持默认的 AWS 人工审核处于启用状态，因为 AWS 审核员只会收到案例元数据，而不包括文本记录" }
+  - { id: c, text: "将账户注册到 OpenAI Private Safety Processing（PSP），使文本记录保存在 S3 存储桶中且不经过审核" }
+  - { id: d, text: "将账户注册到 Anthropic Enterprise Frontier Safeguards（EFS），使被标记的案例直接写入你的 KMS 加密 S3 存储桶，供内部自行审核" }
+explanation:
+  correct: "注册 Anthropic Enterprise Frontier Safeguards（EFS）后，Bedrock 会将被标记的案例和文本记录直接写入你自己的 KMS 加密 Amazon S3 存储桶，由你的内部团队完成审核，并在审核窗口关闭之前作出响应。"
+  wrong:
+    a: "拒绝 `aws_review` 会禁用那些要求接受使用审核作为访问条件的提供商的模型。"
+    b: "在默认的 AWS 人工审核下，经过授权的 AWS 审核员会检查被标记的文本记录；提供商只接收案例元数据。"
+    c: "Private Safety Processing 适用于 OpenAI 模型（仅自动审核），而非 Anthropic 模型。"

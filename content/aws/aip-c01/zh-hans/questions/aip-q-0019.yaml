@@ -1,0 +1,15 @@
+id: aip-q-0019
+exam: aip-c01
+lang: zh-hans
+scenario: "一个房地产门户对房源列表的 CSV 元数据文件使用 RECORD_BASED_STRUCTURE_METADATA，并为 PDF 社区指南附加了 POST_CHUNKING 自定义转换 AWS Lambda 函数。测试期间，CSV 列上的数值过滤器失败，而 Lambda 元数据变更与文件级元数据发生冲突。"
+question: "选择两项能解释这些问题的、有文档记载的 Knowledge Base 行为。"
+options:
+  - { id: a, text: "使用 RECORD_BASED_STRUCTURE_METADATA 提取的 CSV 列元数据存储为 STRING 值；若同一列同时出现在 fieldsToInclude 和 fieldsToExclude 中，会导致验证异常" }
+  - { id: b, text: "RECORD_BASED_STRUCTURE_METADATA 会自动将整数列存储为 NUMBER，并允许在每个 CSV 中嵌入多个 contentFields 列" }
+  - { id: c, text: "侧车文件中的文件级 fileMetadata 优先于 POST_CHUNKING Lambda 函数产生的冲突键，并会覆盖这些键" }
+  - { id: d, text: "在 POST_CHUNKING 自定义转换 Lambda 函数中，块级 contentMetadata 优先于文件级 fileMetadata 中的冲突键，并会覆盖这些键" }
+explanation:
+  correct: "在 RECORD_BASED_STRUCTURE_METADATA 下，CSV 列元数据始终存储为 STRING（且 fieldsToInclude 与 fieldsToExclude 不能重叠）；而 POST_CHUNKING Lambda 产生的块级 contentMetadata 会覆盖 fileMetadata。"
+  wrong:
+    b: "Bedrock 每个 CSV 仅支持一个内容列，并将所有提取的 CSV 列元数据存储为 STRING 值。"
+    c: "在自定义转换期间发生键冲突时，块级元数据会覆盖文件级元数据，而不是相反。"

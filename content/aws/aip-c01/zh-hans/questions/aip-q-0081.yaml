@@ -1,0 +1,16 @@
+id: aip-q-0081
+exam: aip-c01
+lang: zh-hans
+scenario: "一个全球 SaaS 团队没有区域数据驻留限制，希望在各商业区域获得最大的跨区域吞吐量，并享受约 10% 的推理价格折扣。"
+question: "哪种跨区域推理设置和 SCP 配置能够带来这些好处？"
+options:
+  - { id: a, text: "配置地理跨区域推理（Geographic Cross-Region Inference）配置文件，并将 SCP 中的 `aws:RequestedRegion` 限制为仅 `us-east-1`" }
+  - { id: b, text: "购买预置吞吐量（Provisioned Throughput），并将其附加到全局跨区域推理（Global Cross-Region Inference）配置文件 ARN" }
+  - { id: c, text: "配置地理跨区域推理配置文件，并在 SCP 中允许 `\"aws:RequestedRegion\": \"unspecified\"`" }
+  - { id: d, text: "配置全局跨区域推理配置文件，并在组织的 SCP 中允许 `\"aws:RequestedRegion\": \"unspecified\"`" }
+explanation:
+  correct: "全局跨区域推理会将请求路由到支持的全球商业区域，以获得更高的容量和约 10% 的成本节省，并且需要 SCP 允许 `\"aws:RequestedRegion\": \"unspecified\"`。"
+  wrong:
+    a: "地理跨区域推理（CRIS）按标准区域价格计费，并且需要允许配置文件中的所有目标区域。"
+    b: "推理配置文件不支持预置吞吐量。"
+    c: "地理 CRIS 将流量保持在单一地理区域内，并按标准价格计费；全局 CRIS 可带来约 10% 的成本节省。"

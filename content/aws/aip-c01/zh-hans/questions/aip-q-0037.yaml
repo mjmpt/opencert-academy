@@ -1,0 +1,16 @@
+id: aip-q-0037
+exam: aip-c01
+lang: zh-hans
+scenario: "一个客服聊天机器人需要在不可预测的白天流量高峰期获得尽可能快的响应，且不承诺 1 个月或 3 个月的容量预留；同时，一个夜间评估作业需要折扣价格，并能容忍较长的处理时间。"
+question: "聊天机器人和评估作业应分别指定哪个 service_tier 值？"
+options:
+  - { id: a, text: "聊天机器人使用 reserved，评估作业使用 default" }
+  - { id: b, text: "聊天机器人使用 priority，评估作业使用 flex" }
+  - { id: c, text: "聊天机器人使用 default，评估作业使用 reserved" }
+  - { id: d, text: "聊天机器人使用 priority，评估作业使用 default" }
+explanation:
+  correct: "Priority 层级的请求无需预留即可优先于 Standard 和 Flex 请求处理，而 Flex 层级则为能够容忍较长处理时间的工作负载提供折扣价格。"
+  wrong:
+    a: "Reserved 层级需要 1 个月或 3 个月的承诺，而 Standard（default）不提供 Flex 的折扣。"
+    c: "Standard（default）不会将请求优先于其他层级处理，而 Reserved 专为稳定的关键任务 TPM 承诺而设计。"
+    d: "Standard（default）按正常费率计费，而不为对延迟不敏感的批量评估提供折扣价格。"

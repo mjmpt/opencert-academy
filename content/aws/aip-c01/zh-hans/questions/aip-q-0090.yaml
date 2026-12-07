@@ -1,0 +1,16 @@
+id: aip-q-0090
+exam: aip-c01
+lang: zh-hans
+scenario: "工程师在 Amazon Bedrock 控制台中打开一个已完成的 500 条提示词 LLM-as-a-judge 评估作业的指标摘要卡片，只看到了前五条提示词的评分解释。"
+question: "工程师可以在哪里查看全部 500 条提示词的完整解释和指标？"
+options:
+  - { id: a, text: "使用 `outputScope` 设为 `FULL` 重新运行评估作业，以便控制台显示全部 500 条解释" }
+  - { id: b, text: "在评估模型 ID 上调用 `InvokeAgent` 并设置 `enableTrace=True`" }
+  - { id: c, text: "从创建作业时指定的 Amazon S3 存储桶下载完整的评估报告文件" }
+  - { id: d, text: "将作业从内置指标切换为自定义指标，这样摘要卡片就会显示全部 500 条解释" }
+explanation:
+  correct: "在模型评估主页上，控制台指标摘要卡片仅显示得分直方图以及前五条提示词的解释。作业状态变为 `Ready` 后，完整的评估报告即可在配置的 Amazon S3 存储桶中获取。"
+  wrong:
+    a: "`outputScope=\"FULL\"` 是 `ApplyGuardrail` 的参数，不会扩展控制台评估摘要卡片的内容。"
+    b: "`InvokeAgent` 跟踪的是智能体的编排步骤，而不是读取已完成的模型评估作业产物。"
+    d: "无论指标类型如何，控制台指标摘要卡片都只显示直方图和前五条提示词的解释。"

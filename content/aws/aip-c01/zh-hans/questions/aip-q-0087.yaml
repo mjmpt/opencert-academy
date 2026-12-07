@@ -1,0 +1,16 @@
+id: aip-q-0087
+exam: aip-c01
+lang: zh-hans
+scenario: "一个编排 Lambda 每五秒轮询一次 `GetModelInvocationJob` 和 `GetModelCustomizationJob`，以检测夜间作业是否完成，结果触发了 API 限流错误。"
+question: "什么方式能在零事件费用的前提下，消除轮询开销和限流错误？"
+options:
+  - { id: a, text: "创建 Amazon EventBridge 规则，匹配 Amazon Bedrock 批量推理和模型定制作业的状态变更事件" }
+  - { id: b, text: "改为以 1 秒间隔轮询 `DescribeEffectivePolicy`，因为声明式策略调用的配额不受限制" }
+  - { id: c, text: "每分钟查询 `AWS/Bedrock/Guardrails` 的 `Invocations`，以推断批量作业何时完成" }
+  - { id: d, text: "在 `Invocations` 上启用 `ANOMALY_DETECTION_BAND`，以便在夜间批量推理结束时触发告警" }
+explanation:
+  correct: "Amazon Bedrock 会以接近实时的方式，将模型定制作业和批量推理作业的状态变更事件发送到 Amazon EventBridge，且不收取事件费用。这可以取代 `Get*` 轮询循环，并避免 API 限流。"
+  wrong:
+    b: "`DescribeEffectivePolicy` 检查的是 `BEDROCK_POLICY` 护栏的继承关系，而不是批量或定制作业的状态。"
+    c: "护栏指标跟踪的是 `ApplyGuardrail` 流量，而不是异步批量推理或定制作业的状态。"
+    d: "异常检测用于在指标出现意外变化时发出告警，而不是输出确定性的作业完成状态事件。"

@@ -1,0 +1,16 @@
+id: aip-q-0070
+exam: aip-c01
+lang: zh-hans
+scenario: "在对 18 个账户启用集中式护栏强制执行之前，安全工程团队希望确保控制台中的后续编辑不会悄悄改变已强制执行的基线策略。"
+question: "哪一步可以在强制执行之前锁定护栏配置？"
+options:
+  - { id: a, text: "在 `BEDROCK_POLICY` 中使用版本 `DRAFT` 引用护栏 ID，因为强制执行会自动冻结 `DRAFT`" }
+  - { id: b, text: "在护栏 ARN 上通过 `TagResource` 附加标签 `immutable=true`" }
+  - { id: c, text: "调用 `CreateGuardrailVersion` 发布一个不可变的数字版本，并在强制执行中引用该版本的 ARN" }
+  - { id: d, text: "将护栏配置导出到启用了 Object Lock 的 Amazon S3，并将 S3 URI 作为 `guardrailIdentifier` 传入" }
+explanation:
+  correct: "调用 `CreateGuardrailVersion` 会从可变的工作草稿（`DRAFT`）中捕获一个不可变的数字快照（例如 `1` 或 `2`）。引用该数字版本可以防止后续对草稿的编辑改变已强制执行的生产行为。"
+  wrong:
+    a: "`DRAFT` 仍是可变的工作草稿；只有当应用引用已发布的数字版本时，对 `DRAFT` 的编辑才不会影响实时流量。"
+    b: "资源标签是用于成本分配和 ABAC 策略的元数据，不会创建不可变的护栏快照。"
+    d: "强制执行需要已发布的 Bedrock 护栏 ARN 和版本，而不是 S3 JSON URI。"

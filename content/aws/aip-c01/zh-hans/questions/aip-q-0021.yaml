@@ -1,0 +1,16 @@
+id: aip-q-0021
+exam: aip-c01
+lang: zh-hans
+scenario: "一个 Knowledge Base 的 Amazon S3 数据源包含 35,000 份纯文本 PDF 和 5,000 份包含金融图表与示意图的 PDF。在启用高级解析器提取图表之前，团队先审查了成本影响。"
+question: "将 Bedrock Data Automation 或基础模型配置为 Knowledge Base 解析器时，适用哪种成本行为？"
+options:
+  - { id: a, text: "所选高级解析器会处理数据源中的全部 40,000 份 PDF，即使是 35,000 份纯文本 PDF，也会产生按页或按令牌计费的费用" }
+  - { id: b, text: "只有检测到图像的 PDF 才会路由到 Bedrock Data Automation，而纯文本 PDF 会自动回退到免费的默认解析器" }
+  - { id: c, text: "默认解析器无需额外用量费用即可提取 PDF 中的图形和图表，因此只有 JPEG 文件才需要高级解析器" }
+  - { id: d, text: "选择基础模型解析器会取消数据源的总文件大小限制，并改为按令牌计费" }
+explanation:
+  correct: "选择 Bedrock Data Automation 或基础模型解析器后，该解析器会应用于数据源中的每一份 PDF，即使是纯文本 PDF，也会按页/图像或按令牌计费。"
+  wrong:
+    b: "选择 Bedrock Data Automation 或基础模型解析器时，Bedrock 会对数据源中的每一个 PDF 文件运行该解析器。"
+    c: "默认解析器只提取文本，会遗漏图表、图形和示意图。"
+    d: "基础模型解析器对数据源中所有文件强制执行 100 GB 的总文件大小限制。"

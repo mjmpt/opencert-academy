@@ -1,0 +1,16 @@
+id: aip-q-0066
+exam: aip-c01
+lang: zh-hans
+scenario: "在批准一个受监管的医疗保健门户之前，外部审计人员要求工程团队提供涵盖 Amazon Bedrock 的第三方 SOC 和 ISO 合规审计报告。"
+question: "团队可以在哪里获取 Amazon Bedrock 的第三方合规审计报告？"
+options:
+  - { id: a, text: "运行 `GetModelInvocationLoggingConfiguration`，并从 CloudWatch Logs Insights 导出合规摘要" }
+  - { id: b, text: "在 Bedrock 控制台中从 Amazon SageMaker Model Cards 生成 PDF 导出" }
+  - { id: c, text: "为 `AWS::Bedrock::Guardrail` 数据事件启用 AWS CloudTrail 高级事件选择器" }
+  - { id: d, text: "从 AWS Artifact 下载第三方审计报告，并在“AWS Services in Scope by Compliance Program”中核实覆盖范围" }
+explanation:
+  correct: "AWS Artifact 提供按需访问 AWS 服务第三方合规报告（如 SOC 和 ISO）的途径，并可配合“AWS Services in Scope by Compliance Program”确认 Amazon Bedrock 的覆盖范围。"
+  wrong:
+    a: "调用日志记录捕获的是提示词和响应负载，而不是 AWS 的第三方合规认证。"
+    b: "SageMaker Model Cards 记录自定义模型的预期用途和风险评级，而不是 AWS 服务的审计报告。"
+    c: "CloudTrail 记录的是客户的 API 活动，而不是 Bedrock 的第三方 SOC 或 ISO 审计报告。"

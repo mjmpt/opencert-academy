@@ -1,0 +1,15 @@
+id: aip-q-0024
+exam: aip-c01
+lang: zh-hans
+scenario: "在托管 Knowledge Base 的试点测试中，支持工程师发现，多部分的故障排查问题会遗漏关键段落；而庞大的候选集中包含主题相似但无用的文本段落，这些段落会增加提示词令牌数和延迟。"
+question: "选择两项能同时解决这两个问题的功能。"
+options:
+  - { id: a, text: "使用 AgenticRetrieveStream 将复杂查询拆分为子查询，并流式返回去重后的来源块" }
+  - { id: b, text: "应用 Amazon Bedrock 重排序模型，按相关性对文本候选块重新排序，使更少的块发送给生成模型" }
+  - { id: c, text: "通过 Rerank API 发送原始设备示意图图像，以在生成前提高视觉定位分数" }
+  - { id: d, text: "用 GenerateQuery 替换 Retrieve，使非结构化产品手册通过生成的 SQL 进行查询" }
+explanation:
+  correct: "AgenticRetrieveStream 会将托管 Knowledge Base 上的多部分问题拆分为子查询；重排序模型则按相关性为文本候选块打分，使更精简、更干净的提示词发送给基础模型。"
+  wrong:
+    c: "Amazon Bedrock 中的重排序模型仅适用于文本数据，不适用于原始图像。"
+    d: "GenerateQuery 将自然语言转换为针对结构化数据存储的查询，而不适用于非结构化手册。"

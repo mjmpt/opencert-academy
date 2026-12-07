@@ -1,0 +1,16 @@
+id: aip-q-0054
+exam: aip-c01
+lang: zh-hans
+scenario: "一位开发人员在 Amazon Bedrock 中微调了一个图像生成模型，并为其购买了 Provisioned Throughput，但在 Bedrock 控制台 Playground 中找不到该自定义模型。"
+question: "为什么自定义模型没有出现在控制台 Playground 中？开发人员必须如何调用它？"
+options:
+  - { id: a, text: "控制台 Playground 仅支持 bedrock-mantle 端点；应先调用 CreateCustomModelDeployment" }
+  - { id: b, text: "控制台 Playground 不支持自定义模型；应使用 AWS SDK 或 CLI 通过 Bedrock API 以编程方式调用该模型" }
+  - { id: c, text: "控制台 Playground 需要先使用 AWS Builder ID 登录，才会显示 Provisioned Throughput 模型" }
+  - { id: d, text: "只有附加 aws-marketplace:Subscribe IAM 权限后，自定义模型才会出现在 Playground 中" }
+explanation:
+  correct: "控制台 Playground 不支持自定义模型。在对模型进行定制并购买 Provisioned Throughput 之后，必须通过 Bedrock API 以编程方式测试和调用该模型。"
+  wrong:
+    a: "无论使用哪种端点，自定义模型都会被排除在控制台 Playground 之外，而且 CreateCustomModelDeployment 仅支持特定的 Nova 和 Llama 3.3 70B 模型。"
+    c: "AWS Builder ID 提供的是免费登录 Amazon Q Developer 的方式，并不能访问 Bedrock Playground 中的自定义模型。"
+    d: "Marketplace 权限用于管理第三方模型的订阅，与在控制台 Playground 中显示自定义模型无关。"

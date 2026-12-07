@@ -1,0 +1,16 @@
+id: aip-q-0076
+exam: aip-c01
+lang: zh-hans
+scenario: "开发人员在 `Converse` 中启用显式提示词缓存（Explicit Prompt Caching），使用受支持的 Claude 模型，系统提示词为 4,000 个令牌，并附带工具目录。该调用设置了 1 小时缓存检查点（`\"ttl\": \"1h\"`），并在对话历史上设置了 5 分钟缓存检查点。"
+question: "哪个实现细节可以避免缓存未命中或 `ValidationException` 错误？"
+options:
+  - { id: a, text: "将 5 分钟检查点放在 `messages` 中，并且位于 `system` 中 1 小时检查点之前" }
+  - { id: b, text: "每轮都动态更新 `tools`，因为 `system` 和 `messages` 的缓存彼此独立、保持有效" }
+  - { id: c, text: "单独将 `usage[\"inputTokens\"]` 视为总输入消耗量，因为它已汇总缓存和未缓存的令牌" }
+  - { id: d, text: "保持静态的 `tools` 在前，其后是带有 `\"1h\"` 检查点的 `system`，并将 TTL 较短的检查点放在 `messages` 末尾" }
+explanation:
+  correct: "显式提示词缓存（Explicit Prompt Caching）按 `tools`、`system`、`messages` 的顺序评估前缀，并要求 TTL 较长的条目排在 TTL 较短的条目之前。将稳定的 `tools` 和 `system` 置于动态 `messages` 之前，可保持缓存命中。"
+  wrong:
+    a: "TTL 较长的检查点必须始终排在 TTL 较短的检查点之前，并且 `system` 先于 `messages` 进行评估。"
+    b: "检查点的评估顺序为 `tools`、`system`、`messages`；更改 `tools` 会使其后的缓存失效。"
+    c: "在 `Converse` 中，`inputTokens` 仅报告未缓存的令牌；总输入量等于 `inputTokens + cacheReadInputTokens + cacheWriteInputTokens`。"

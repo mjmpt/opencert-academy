@@ -1,0 +1,16 @@
+id: aip-q-0039
+exam: aip-c01
+lang: zh-hans
+scenario: "一个医疗保健流水线在自定义的 GPU 加速容器上处理 450 MB 的多模态 PDF 包，每个作业最长耗时 25 分钟。架构师希望在请求队列为空时，实例能够缩减到零。"
+question: "哪种托管选项能同时满足负载大小、GPU、运行时长和空闲缩容的要求？"
+options:
+  - { id: a, text: "带有 6144 MB 内存和预配并发的 Amazon SageMaker Serverless Inference" }
+  - { id: b, text: "启用了增强指标的 Amazon SageMaker AI 实时终端节点" }
+  - { id: c, text: "使用 AsyncInferenceConfig 和 InvokeEndpointAsync 的 Amazon SageMaker 异步推理" }
+  - { id: d, text: "使用 Converse 调用格式配置的 Amazon Bedrock 批量推理" }
+explanation:
+  correct: "SageMaker 异步推理在 GPU 或 CPU 实例上支持最大 1 GB 的负载和最长 1 小时的处理时间，并允许在队列为空时自动扩缩至零个实例。"
+  wrong:
+    a: "Serverless Inference 仅支持 CPU 容器，无法处理 450 MB 的负载或 25 分钟的运行时间。"
+    b: "实时终端节点用于交互式的低延迟流量，在 25 分钟的请求或 450 MB 的同步负载上会超时。"
+    d: "Bedrock 批量推理运行的是 Bedrock 托管的基础模型，而不是自定义 GPU 容器。"

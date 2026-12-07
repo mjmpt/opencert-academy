@@ -1,0 +1,15 @@
+id: aip-q-0028
+exam: aip-c01
+lang: zh-hans
+scenario: "安全审计人员需要 AWS CloudTrail 记录，以显示每一次托管提示词渲染、每一次护栏评估，以及 ConverseStream 调用准确的流式调用次数，并包含输入和输出令牌总数。"
+question: "选择两项所需的 CloudTrail 配置和查询做法。"
+options:
+  - { id: a, text: "依赖默认的 CloudTrail 管理事件，因为 RenderPrompt 和 ApplyGuardrail 无需选择器即可自动记录" }
+  - { id: b, text: "为 AWS::Bedrock::Prompt 和 AWS::Bedrock::Guardrail 启用高级事件选择器，并将 eventCategory 设置为 Data" }
+  - { id: c, text: "筛选查询条件 eventType = \"AwsApiCall\" 以统计调用次数，并通过 serviceEventDetails.parentRequestId 关联 AwsServiceEvent 流式完成记录以获取令牌总数" }
+  - { id: d, text: "在统计 ConverseStream 的总流量时，将 AwsApiCall 和 AwsServiceEvent 条目分别计为已授权的 API 调用" }
+explanation:
+  correct: "启用数据事件选择器可以捕获 RenderPrompt 和 ApplyGuardrail；筛选 eventType = \"AwsApiCall\" 可避免重复统计流式调用；通过 parentRequestId 关联 AwsServiceEvent，则可获取令牌指标。"
+  wrong:
+    a: "RenderPrompt 和 ApplyGuardrail 属于数据事件，除非启用高级数据事件选择器，否则 CloudTrail 不会记录它们。"
+    d: "同时统计 AwsApiCall 和 AwsServiceEvent 会重复计算流式调用，因为 AwsServiceEvent 是流结束后的完成记录。"

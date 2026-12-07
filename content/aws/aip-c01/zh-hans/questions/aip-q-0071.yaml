@@ -1,0 +1,16 @@
+id: aip-q-0071
+exam: aip-c01
+lang: zh-hans
+scenario: "一位 ML 工程师为一个信用风险模型配置 Amazon SageMaker Clarify 处理作业，以计算训练后的偏差指标和 Shapley 值，并传入已注册的模型名称，而不是已部署的端点名称。"
+question: "在处理作业期间，SageMaker Clarify 容器如何获取模型预测结果？"
+options:
+  - { id: a, text: "它直接从 S3 数据集中读取预先计算好的预测结果，因为模型名称不会触发推理" }
+  - { id: b, text: "它创建一个临时的 shadow 端点，查询该端点以获取数据集的预测结果，并在写入 S3 输出之前将其删除" }
+  - { id: c, text: "它部署一个永久的多变体 SageMaker 端点，该端点会一直保持活动，直到工程师将其删除" }
+  - { id: d, text: "它将 S3 数据集转发给 Amazon A2I，由人工员工在计算偏差指标之前对预测结果进行标注" }
+explanation:
+  correct: "当 Clarify 训练后作业收到的是模型名称而不是现有端点时，容器会创建一个临时的 shadow 端点，查询该端点以生成数据集的预测结果，计算偏差和归因指标，然后在将输出写入 S3 之前删除该 shadow 端点。"
+  wrong:
+    a: "训练前作业只使用 S3 数据集，而训练后的偏差和 Shapley 作业则使用模型名称或端点名称运行模型预测。"
+    c: "shadow 端点是临时的，预测完成后会由 Clarify 容器自动删除。"
+    d: "Amazon A2I 处理针对低置信度预测的人工审核工作流，而不是生成 Clarify 的模型预测。"

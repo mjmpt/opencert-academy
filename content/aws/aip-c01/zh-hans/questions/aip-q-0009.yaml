@@ -1,0 +1,16 @@
+id: aip-q-0009
+exam: aip-c01
+lang: zh-hans
+scenario: "一次事件后复盘发现，硬编码的模型 ID 阻止了紧急更换模型（必须完整重新部署 CI/CD）；同步的 Lambda 重试使受限流的 Bedrock 端点不堪重负，最终导致 AWS Step Functions 工作流崩溃。"
+question: "哪种设计能同时解决这两个问题？"
+options:
+  - { id: a, text: "将模型 ID 存放在 Lambda 环境变量中，并添加 Step Functions Catch 规则，以 States.ALL 处理 States.Runtime 错误" }
+  - { id: b, text: "将模型 ID 存放在 AWS AppConfig AI 模型调用配置中，并配合 CloudWatch 告警回滚；为 Step Functions Retry 配置 JitterStrategy FULL，然后再进入 Catch 回退状态" }
+  - { id: c, text: "在每个构建步骤中调用 AWS AppConfig GetLatestConfiguration，并为 Step Functions Retry 配置 JitterStrategy NONE" }
+  - { id: d, text: "将失败直接路由到针对 States.TaskFailed 的 Step Functions Catch 块，不配置 Retry，使超时立即触发回退" }
+explanation:
+  correct: "AWS AppConfig AI 模型调用配置允许应用通过基于告警的回滚动态切换模型；将 Step Functions Retry 的 JitterStrategy 设为 FULL，可分散重试时间，然后由 Catch 干净地执行回退。"
+  wrong:
+    a: "环境变量仍需要更新 Lambda 配置，而且 States.ALL 无法捕获 States.Runtime。"
+    c: "AppConfig 应通过本地 Agent 或 StartConfigurationSession 在运行时获取，而 NONE 会使重试保持同步。"
+    d: "States.TaskFailed 不包括 States.Timeout；而且省略有界重试，会导致无法从短暂限流中恢复。"

@@ -1,0 +1,16 @@
+id: aip-q-0096
+exam: aip-c01
+lang: zh-hans
+scenario: "一个知识库配置了分层分块（hierarchical chunking）和 Amazon S3 向量存储桶，它在检索查询时返回的分块数少于 `numberOfResults`，并且在处理较大分块时摄取失败。"
+question: "什么原因可以同时解释分层分块中的这两种症状？"
+options:
+  - { id: a, text: "分层分块会丢弃小于 `Breakpoint percentile threshold` 的分块，并省略 `x-amz-bedrock-kb-document-page-number`" }
+  - { id: b, text: "分层分块需要 `AgenticRetrieveStream`，并会在 5 秒边界处切分音频" }
+  - { id: c, text: "分层分块会在 `size` 之后设置 `post_filter`，因此超过 10,000 个字符的表格文档会被丢弃" }
+  - { id: d, text: "共享同一父块的子块会合并为一个结果，而合并后超过 8,000 个令牌会触发 S3 向量限制" }
+explanation:
+  correct: "分层分块会检索精确的子块，并将其替换为范围更广的父块，合并共享同一父块的子块，因此返回的结果数会少于 `numberOfResults`。在 S3 向量存储桶上，应避免分层分块的合并令牌数超过 8,000，并将 `AMAZON_BEDROCK_TEXT` 和 `AMAZON_BEDROCK_METADATA` 标记为不可过滤。"
+  wrong:
+    a: "`Breakpoint percentile threshold` 属于语义分块，而缺失页码的情况出现在 `no chunking` 中。"
+    b: "`AgenticRetrieveStream` 是智能体检索操作，而 5 秒边界适用于 Nova 多模态嵌入。"
+    c: "`post_filter` 是 OpenSearch 查询子句，而超过 10,000 个字符的表格只会返回匹配的分块，不包含更宽泛的上下文。"

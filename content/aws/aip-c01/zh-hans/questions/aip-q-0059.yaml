@@ -1,0 +1,15 @@
+id: aip-q-0059
+exam: aip-c01
+lang: zh-hans
+scenario: "一个使用 `ApplyGuardrail` 的银行 RAG 助手在客户询问国际电汇费用时，给出了一个准确的国内转账费用，并且检索到的费用表中的法律条款触发了词语过滤器。"
+question: "选出两项更改，它们既能捕获偏离主题但有依据的回答，又能阻止检索到的文本块触发词语过滤器。"
+options:
+  - { id: a, text: "在 `contextualGroundingPolicyConfig` 中将 grounding 阈值和 relevance 阈值都设置为 `1.0`" }
+  - { id: b, text: "在 `contextualGroundingPolicyConfig` 中将 `relevance` 阈值设置在 `0` 到 `0.99` 之间，以拒绝未回应用户查询的回答" }
+  - { id: c, text: "在 `ApplyGuardrail` 中为每个检索段落块传入 `[\"grounding_source\", \"guard_content\"]` 限定符" }
+  - { id: d, text: "只为检索到的段落标记 `qualifiers: [\"grounding_source\"]`，并在这些参考块上省略 `guard_content`" }
+explanation:
+  correct: "上下文基础检查将事实依据（`grounding`）与回答是否切合查询（`relevance`）区分开来，两者的阈值都使用 `0` 到 `0.99` 之间的值。只带有 `grounding_source` 或 `query` 限定符的文本块仅由上下文基础检查评估，并会被词语过滤器跳过。"
+  wrong:
+    a: "将阈值设为 `1` 是无效的，因为这会阻止所有内容；有效阈值范围为 `0` 到 `0.99`。"
+    c: "添加 `guard_content` 会使内容过滤器、主题过滤器和词语过滤器同时评估检索到的段落。"

@@ -1,0 +1,16 @@
+id: aip-q-0049
+exam: aip-c01
+lang: zh-hans
+scenario: "一个多租户 ECS 工作节点位于 NAT 网关之后，偶尔对某个租户出现 HTTP 429 ThrottlingException 错误，并且空闲的连接池连接会出现 70 秒的停滞和连接重置。一名工程师提议仅在 Boto3 中切换为自适应重试模式，并设置 tcp_keepalive=True。"
+question: "哪种配置可以避免跨租户的性能下降，并防止 350 秒的 NAT 网关空闲断开？"
+options:
+  - { id: a, text: "在 Boto3 Config 中切换为传统重试模式，将 max_attempts 设为 5，并将 connect_timeout 提高到 400 秒" }
+  - { id: b, text: "保持标准重试模式，设置 tcp_keepalive=True，并将 net.ipv4.tcp_keepalive_time 降低到 350 秒以下" }
+  - { id: c, text: "切换为自适应重试模式，设置 tcp_keepalive=True，并将流量路由到 bedrock-mantle 端点" }
+  - { id: d, text: "保持标准重试模式，将 max_attempts 设为 1，并仅依赖 tcp_keepalive=True，不修改操作系统 sysctl 参数" }
+explanation:
+  correct: "自适应模式会在某个租户被限流时，延迟共享同一 SDK 客户端的所有租户的初始请求，因此多租户服务应保持标准模式。要防止 350 秒的 NAT 网关空闲断开，需要同时设置 tcp_keepalive=True，并将 Linux 的 net.ipv4.tcp_keepalive_time 降低到 350 秒以下。"
+  wrong:
+    a: "传统模式缺少标准化的重试配额，而 connect_timeout 无法防止 350 秒的 NAT 网关空闲断开。"
+    c: "自适应模式会减慢共享该客户端的所有租户的初始请求，而 Linux 默认的 7200 秒 keepalive 赶不上 350 秒的 NAT 断开。"
+    d: "max_attempts=1 会禁用 ThrottlingException 的重试，而仅设置 tcp_keepalive=True 则依赖 Linux 默认的 7200 秒。"

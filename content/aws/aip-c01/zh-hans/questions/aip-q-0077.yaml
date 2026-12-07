@@ -1,0 +1,16 @@
+id: aip-q-0077
+exam: aip-c01
+lang: zh-hans
+scenario: "一个夜间流水线提交了一个批量推理作业，包含 200,000 条支持工单。这些记录采用 `Converse` JSONL 格式，并包含 `toolConfig` 函数定义，作业因 HTTP 400 失败。"
+question: "导致失败的原因是什么？团队应如何修复该批量作业？"
+options:
+  - { id: a, text: "`Converse` 批量推理不接受 `toolConfig`；应改用 `InvokeModel` 格式重新格式化 JSONL 记录" }
+  - { id: b, text: "存在 `toolConfig` 时，批量推理需要预置吞吐量（Provisioned Throughput）模型 ARN；应购买模型单元并重新提交" }
+  - { id: c, text: "除非在 `tools` 之前添加显式提示词缓存检查点，否则 `Converse` 批量作业会拒绝 `toolConfig`" }
+  - { id: d, text: "只有将 JSONL 输入文件拆分为小于 100 KB 的分块时，`Converse` 批量作业才支持 `toolConfig`" }
+explanation:
+  correct: "Amazon Bedrock 批量推理在两种格式中都支持结构化输出，但 `Converse` 批量记录会以 HTTP 400 拒绝 `toolConfig`。若要在批量作业中使用工具调用，应使用 `InvokeModel` 调用类型，并采用模型原生的负载格式。"
+  wrong:
+    b: "批量推理完全不支持预置模型。"
+    c: "提示词缓存仅适用于按需端点，且不支持批量推理。"
+    d: "失败源于 `Converse` 批量格式拒绝 `toolConfig`，而不是文件大小。"

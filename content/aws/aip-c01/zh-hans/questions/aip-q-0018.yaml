@@ -1,0 +1,16 @@
+id: aip-q-0018
+exam: aip-c01
+lang: zh-hans
+scenario: "一个可靠性团队将数千份事件复盘报告存储在 Amazon S3 中。当答案需要沿着分散在多份报告中的、相互引用的服务依赖关系进行追溯时，扁平向量搜索会遗漏根本原因。"
+question: "哪种 Amazon Bedrock Knowledge Bases 后端最能解决这一多跳推理问题？"
+options:
+  - { id: a, text: "将 Amazon Kendra GenAI 索引连接到 Amazon S3，使 Bedrock 复用现有企业搜索连接器" }
+  - { id: b, text: "配置结构化数据存储知识库，并调用 GenerateQuery 将事件相关问题转换为 SQL" }
+  - { id: c, text: "构建一个以 Amazon S3 数据源为基础、由 Amazon Neptune Analytics GraphRAG 支持的知识库" }
+  - { id: d, text: "使用客户管理的 OpenSearch Serverless 索引，配合 SharePoint 连接器和文档级 ACL" }
+explanation:
+  correct: "Amazon Bedrock GraphRAG 将初始向量搜索与 Amazon Neptune Analytics 图遍历相结合，可提取 S3 文档中相连的实体，实现多跳推理。"
+  wrong:
+    a: "Kendra GenAI 索引复用现有的 Kendra 企业索引，但不会在文档实体之间执行图遍历。"
+    b: "事件复盘报告是 S3 中的非结构化文档，而不是可通过 SQL 查询的关系表。"
+    d: "客户管理的知识库不支持第三方连接器和文档级 ACL，而普通向量缺乏图遍历能力。"

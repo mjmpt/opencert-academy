@@ -1,0 +1,15 @@
+id: aip-q-0055
+exam: aip-c01
+lang: zh-hans
+scenario: "一位工程负责人正在编写入职指南，内容涵盖面向新 Amazon Bedrock 开发人员的 IDE 工具、AWS SDK 功能以及 IAM 凭证安全规范。"
+question: "选出两条符合 AWS 文档的准确陈述。"
+options:
+  - { id: a, text: "拥有 AmazonBedrockFullAccess 的开发人员无需 aws-marketplace IAM 权限即可订阅第三方 Marketplace 模型" }
+  - { id: b, text: "在调用 Converse 之前，AWS SDK 要求开发人员自行实现定制的 SigV4 加密签名逻辑" }
+  - { id: c, text: "开发人员应使用 IAM Identity Center 或 IAM 角色进行身份验证，而不是嵌入 IAM 用户访问密钥或使用根凭证" }
+  - { id: d, text: "个人开发人员可以使用 AWS Builder ID 免费登录受支持的 IDE 中的 Amazon Q Developer，以获得行内代码补全和安全扫描功能" }
+explanation:
+  correct: "AWS 建议使用 IAM 角色或 IAM Identity Center 获取临时凭证，而不是使用静态访问密钥或根凭证；个人开发人员可以使用 AWS Builder ID 免费登录受支持的 IDE 中的 Amazon Q Developer。"
+  wrong:
+    a: "即使拥有 AmazonBedrockFullAccess，订阅第三方模型仍需要 aws-marketplace:ViewSubscriptions、Subscribe 和 Unsubscribe 权限。"
+    b: "AWS SDK 会自动处理加密签名（SigV4）、重试以及特定语言的错误处理。"

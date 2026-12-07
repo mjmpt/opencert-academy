@@ -1,0 +1,15 @@
+id: aip-q-0014
+exam: aip-c01
+lang: zh-hans
+scenario: "一个团队更新了应用，该应用调用 Amazon Bedrock Converse API，使用 PDF 文档块以及 outputConfig.textFormat JSON Schema 结构化输出。在使用新 Schema 的首次调用时，非 Nova 模型出现 400 ValidationException 错误，并出现读取超时。"
+question: "选择两项能同时解决这两类错误的必要操作。"
+options:
+  - { id: a, text: "在文档块中传递 s3Location，以便所有 Bedrock 基础模型系列都避免 base64 编码" }
+  - { id: b, text: "从嵌套 JSON Schema 对象中删除 additionalProperties，使模型能够包含额外的解释性字段" }
+  - { id: c, text: "在文档格式旁附带一个文本块，并在调用非 Nova 模型时传递原始文档字节" }
+  - { id: d, text: "将每个 Schema 对象的 \"additionalProperties\" 设为 false，并将客户端读取超时设为至少 120 秒，以便完成首次语法编译" }
+explanation:
+  correct: "非 Nova 模型要求在文档 ContentBlocks 中同时提供原始字节以及显式的格式和文本块；结构化输出要求所有对象都设置 \"additionalProperties\": false，并且首次语法编译最多可能需要 90 秒。"
+  wrong:
+    a: "只有 Amazon Nova 模型接受文档块中的 s3Location；其他模型会以验证错误拒绝 s3Location。"
+    b: "Bedrock 结构化输出 Schema 中的每个对象都必须设置 \"additionalProperties\": false，否则 Bedrock 会抛出 400 ValidationException。"

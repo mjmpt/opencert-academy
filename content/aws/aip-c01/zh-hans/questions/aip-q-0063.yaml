@@ -1,0 +1,16 @@
+id: aip-q-0063
+exam: aip-c01
+lang: zh-hans
+scenario: "审计人员在 Amazon CloudWatch 模型调用日志中发现了原始的社会安全号码，尽管该应用的 Bedrock 护栏已将 `US_SOCIAL_SECURITY_NUMBER` 设置为 `ANONYMIZE`。"
+question: "为什么原始 PII 会出现在日志中？团队应如何修复？"
+options:
+  - { id: a, text: "`ANONYMIZE` 会跳过数字标识符，除非添加自定义正则 lookaround 规则；应使用 lookaheads 重写该正则表达式" }
+  - { id: b, text: "只有当 `outputAction` 设置为 `NONE` 时，CloudWatch Logs 才会记录未脱敏的输入；应将 `outputAction` 改为 `BLOCK`" }
+  - { id: c, text: "护栏脱敏只适用于 `InvokeModel`，不适用于 `Converse`；应将所有调用方迁移到 `InvokeModel`" }
+  - { id: d, text: "模型调用日志记录会保存原始未修改的请求；应在日志组上启用 Amazon CloudWatch 日志数据保护，以屏蔽敏感日志数据" }
+explanation:
+  correct: "启用模型调用日志记录后，无论护栏是否进行脱敏，Bedrock 都会将原始未修改的请求写入 CloudWatch Logs 或 S3。启用 Amazon CloudWatch 日志数据保护可屏蔽日志组中的敏感值。"
+  wrong:
+    a: "护栏的自定义正则过滤器不支持 lookaround 语法，而且调用日志仍会记录未修改的输入。"
+    b: "无论 `ANONYMIZE` 还是 `BLOCK` 的输出设置如何，调用日志始终保存原始未修改的输入。"
+    c: "敏感信息过滤器同样适用于 `Converse`，但调用日志仍会写入未修改的请求。"

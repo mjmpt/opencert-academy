@@ -1,0 +1,15 @@
+id: aip-q-0092
+exam: aip-c01
+lang: zh-hans
+scenario: "一个金融咨询团队在 Amazon SageMaker AI 多变体端点上，将新的微调模型（`Variant2`）与 `Variant1` 并列部署，两者的 `initial_weight` 值相同。在向用户开放之前，QA 必须直接测试 `Variant2`；随后需要在不中断端点服务的情况下，将实时流量从 50/50 切换为 25/75。"
+question: "选择两项能同时完成这两个步骤的 SageMaker 操作。"
+options:
+  - { id: a, text: "在 QA 的 `InvokeEndpoint` 请求中传入 `TargetVariant=\"Variant2\"`，以覆盖随机加权路由" }
+  - { id: b, text: "在调用 `TargetVariant` 之前，将 `initial_weight` 分别设为 `25` 和 `75`，并重新创建端点配置" }
+  - { id: c, text: "调用 `UpdateEndpointWeightsAndCapacities`，将 `Variant1` 的 `DesiredWeight` 设为 `25`、`Variant2` 的设为 `75`，在不中断的情况下实时切换流量" }
+  - { id: d, text: "通过 `DeleteEndpointConfig` 禁用 `Variant1`，使所有请求自动故障转移到 `Variant2`" }
+explanation:
+  correct: "在 `InvokeEndpoint` 中传入 `TargetVariant` 可覆盖端点的加权分配，使 QA 请求直接命中 `Variant2`。验证通过后，`UpdateEndpointWeightsAndCapacities` 可实时调整流量比例（例如从 50/50 调整为 25/75），无需重新创建或中断端点。"
+  wrong:
+    b: "重新创建或替换端点配置会中断服务或替换配置，而不是干净地实时调整权重。"
+    d: "删除端点配置并不能在两个活动的生产变体之间进行受控的实时 25/75 流量切换。"

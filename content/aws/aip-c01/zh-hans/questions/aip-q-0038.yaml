@@ -1,0 +1,16 @@
+id: aip-q-0038
+exam: aip-c01
+lang: zh-hans
+scenario: "一个团队在 2025 年 7 月 16 日之后，于 us-east-1 微调了一个 Amazon Nova Pro 模型，用于内部工单分类器。该分类器在白天流量突增，夜间流量为零。管理层希望成本最低，且没有固定的小时计算费用。"
+question: "团队应如何部署并调用此微调模型？"
+options:
+  - { id: a, text: "调用 CreateCustomModelDeployment，并将返回的 customModelDeploymentArn 作为 modelId 传入" }
+  - { id: b, text: "购买 Provisioned Throughput，配置 1 个 Model Unit，并签订 6 个月的承诺期" }
+  - { id: c, text: "提交以模型的 Provisioned Throughput ARN 为目标的 Bedrock 批量推理作业" }
+  - { id: d, text: "将微调后的 Nova 权重导出到 SageMaker Serverless Inference 的 GPU 终端节点" }
+explanation:
+  correct: "在 us-east-1 中符合条件的自定义 Amazon Nova 模型可以使用 CreateCustomModelDeployment 按需部署，因此您按令牌付费，无需支付按小时计算的 Provisioned Throughput 费用。"
+  wrong:
+    b: "即使在夜间闲置，Provisioned Throughput 也会按小时的 Model Unit 费率计费，并且无法提前删除。"
+    c: "Provisioned Throughput 模型不支持批量推理，而且批量推理从 Amazon S3 离线运行，不适用于白天的交互式突增流量。"
+    d: "SageMaker Serverless Inference 不支持 GPU，并且 Nova 自定义模型托管在 Bedrock 上。"

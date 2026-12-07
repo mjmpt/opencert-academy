@@ -1,0 +1,16 @@
+id: aip-q-0048
+exam: aip-c01
+lang: zh-hans
+scenario: "一个预检成本估算器在 bedrock-runtime 上对一个仅通过跨区域推理（CRIS）提供的 Anthropic Claude 模型调用 count_tokens，SDK 抛出了验证错误。"
+question: "对于这个仅支持 CRIS 的 Claude 模型，团队应如何在推理之前统计输入令牌？"
+options:
+  - { id: a, text: "添加 bedrock:InvokeModelWithResponseStream 权限，并将 ConverseStream 负载发送给 count_tokens" }
+  - { id: b, text: "调用 Converse，并设置 additionalModelResponseFieldPaths 以在不计费的情况下检查令牌用量" }
+  - { id: c, text: "在 bedrock-runtime 上调用 InvokeModel，并将 maxTokens 设为 0 来测量输入令牌" }
+  - { id: d, text: "向 bedrock-mantle count_tokens 端点发送 SigV4 或 API 密钥的 POST 请求，并具有 bedrock-mantle:CountTokens 权限" }
+explanation:
+  correct: "仅通过跨区域推理在 bedrock-runtime 上提供的 Anthropic Claude 模型，其 count_tokens 验证在该端点会失败；调用方必须指向由 bedrock-mantle:CountTokens 授权的 bedrock-mantle count_tokens 端点。"
+  wrong:
+    a: "CountTokens 需要 bedrock:CountTokens 和 bedrock:InvokeModel 权限，而仅支持 CRIS 的 Claude 模型没有区域性的 bedrock-runtime CountTokens 端点。"
+    b: "调用 Converse 会运行模型推理并产生令牌费用，而不是执行免费的预检计数。"
+    c: "InvokeModel 是推理操作，而非令牌计数 API，它也无法绕过 CRIS 端点的限制。"

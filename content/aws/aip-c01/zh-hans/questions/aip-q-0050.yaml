@@ -1,0 +1,15 @@
+id: aip-q-0050
+exam: aip-c01
+lang: zh-hans
+scenario: "一名架构师正在为嵌入流水线规划 Bedrock 服务配额，并为生产微服务统一承载令牌（bearer token）的身份验证方式。"
+question: "选择两项准确描述 Bedrock 配额和 API 密钥的陈述。"
+options:
+  - { id: a, text: "嵌入模型严格受每分钟令牌数（TPM）限制，且 bedrock-runtime 与 bedrock-mantle 共享同一配额" }
+  - { id: b, text: "嵌入模型受每分钟请求数限制，且 bedrock-runtime 与 bedrock-mantle 对每个模型分别执行配额" }
+  - { id: c, text: "短期 Bedrock API 密钥最长有效期为 12 小时，仅限单个区域，并可通过 aws-bedrock-token-generator 自动刷新" }
+  - { id: d, text: "通过 iam:CreateServiceSpecificCredential 创建的长期 Bedrock API 密钥被推荐用于生产微服务" }
+explanation:
+  correct: "Bedrock 嵌入模型受每分钟请求数（RPM）限制，bedrock-runtime 与 bedrock-mantle 分别独立统计配额。短期 API 密钥每个区域最长有效 12 小时，并可通过 aws-bedrock-token-generator 自动刷新。"
+  wrong:
+    a: "嵌入模型按 RPM 而非 TPM 限制，且 bedrock-runtime 与 bedrock-mantle 分别执行配额。"
+    d: "长期 API 密钥仅建议用于探索，而非生产工作负载。"

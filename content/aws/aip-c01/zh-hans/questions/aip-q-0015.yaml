@@ -1,0 +1,16 @@
+id: aip-q-0015
+exam: aip-c01
+lang: zh-hans
+scenario: "一位使用 Amazon Bedrock Converse API 的开发人员希望获得确定性的分类输出，并要求模型在输出结束分隔符字符串后立即停止生成。"
+question: "哪种 inferenceConfig 设置能实现这一目标？"
+options:
+  - { id: a, text: "将 temperature 设置为接近 1.0，并在 additionalModelRequestFields 中指定结束分隔符" }
+  - { id: b, text: "在 inferenceConfig 中将 topK 设为 1，并保持 stopSequences 为空" }
+  - { id: c, text: "将 topP 设为 1.0，并省略 maxTokens，使模型在分类后自然停止" }
+  - { id: d, text: "将 temperature 设为接近 0 的较低值，并在 inferenceConfig 的 stopSequences 中包含结束分隔符" }
+explanation:
+  correct: "较低的 temperature 会使下一个令牌的概率分布更加陡峭，从而得到确定性答案；stopSequences 会在匹配的字符出现后立即停止生成。"
+  wrong:
+    a: "较高的 temperature 会增加随机性，而非确定性；stopSequences 是标准的 inferenceConfig 字段。"
+    b: "Top K 是特定于提供商的参数，应放在 additionalModelRequestFields 或原生请求体中，而不是 inferenceConfig 中。"
+    c: "topP 为 1.0 并不会限制令牌候选范围以实现确定性，也不会在特定分隔符处停止。"

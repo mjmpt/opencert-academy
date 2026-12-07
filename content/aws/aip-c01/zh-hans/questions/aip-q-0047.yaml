@@ -1,0 +1,16 @@
+id: aip-q-0047
+exam: aip-c01
+lang: zh-hans
+scenario: "一名工程师在 Converse 调用中为 outputConfig.textFormat 添加了一个包含 15 个可选属性的 JSON Schema。最初的请求立即返回 HTTP 400 ValidationException；缩减架构后，第一个请求在 30 秒时超时。"
+question: "是什么导致了这两次失败？工程师应如何解决？"
+options:
+  - { id: a, text: "结构化输出不允许枚举值，并将语法缓存 10 分钟；应改用 InvokeModel 并采用正则解析" }
+  - { id: b, text: "结构化输出要求 additionalProperties 设为 true，且 maxTokens 低于 512；应降低 maxTokens" }
+  - { id: c, text: "架构最多允许 12 个可选属性，并要求 additionalProperties 设为 false；首次语法编译最长需要 90 秒，因此应将 SDK 读取超时设置为至少 120 秒" }
+  - { id: d, text: "Converse 不支持结构化输出；应通过 additionalModelRequestFields 传递架构，并启用自适应重试" }
+explanation:
+  correct: "结构化输出强制要求 additionalProperties 设为 false，并且跨嵌套对象最多允许 12 个可选属性。首次语法编译可能需要长达 90 秒，之后会缓存 24 小时，因此 SDK 读取超时需要至少为 120 秒。"
+  wrong:
+    a: "结构化输出支持枚举，并将语法缓存 24 小时，而正则解析会重新引入架构错误。"
+    b: "每个对象都必须将 additionalProperties 设为 false，而 maxTokens 设置过低会截断 JSON 响应。"
+    d: "Converse 通过 outputConfig.textFormat 支持结构化输出；在 90 秒的编译期间，重试无法解决 30 秒的读取超时问题。"

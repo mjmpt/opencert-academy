@@ -1,0 +1,15 @@
+id: aip-q-0074
+exam: aip-c01
+lang: zh-hans
+scenario: "产品合规部门正在起草一份内部政策，说明在错误信息审计期间，Amazon Bedrock 的文本和语音水印能够证明什么、不能证明什么。"
+question: "选出两项关于 Amazon Bedrock 水印的准确陈述。"
+options:
+  - { id: a, text: "Amazon Nova 2 Sonic 会在生成的语音音频和返回的文本转录中同时嵌入不可察觉的水印" }
+  - { id: b, text: "水印检测是概率性的，编辑、改写、翻译或输出较短都可能削弱甚至去除水印" }
+  - { id: c, text: "缺少水印并不能证明人类作者身份，而检测到水印也不能证明事实准确性或文本的生成者" }
+  - { id: d, text: "在 Anthropic Claude 4.5 和 4.6 模型上，自定义 `temperature`、`top_p` 和 `top_k` 会增强嵌入的水印信号" }
+explanation:
+  correct: "Amazon Bedrock 水印是不可察觉的统计或音频信号，而不是可见标签。检测是概率性的，且容易受到编辑或短文本的影响，因此水印的有无都无法证明作者身份或事实正确性。"
+  wrong:
+    a: "Nova 2 Sonic 和 2.5 Sonic 默认会在生成的语音中嵌入水印，但返回的文本转录不带水印。"
+    d: "在 Claude 4.5 和 4.6 模型上，将 `temperature`、`top_p` 或 `top_k` 设置为非默认值，会妨碍可靠的水印嵌入。"

@@ -1,0 +1,16 @@
+id: aip-q-0034
+exam: aip-c01
+lang: zh-hans
+scenario: "一个平台团队正在将内部助手迁移到 Amazon Bedrock AgentCore。当前原型把数十份 OpenAPI 规范塞进系统提示词，并将下游 OAuth 令牌嵌入应用提示词中，增加了令牌延迟和安全风险。"
+question: "哪些 AgentCore Gateway 功能可以将 API 转换为 MCP 工具、减少提示词膨胀，并使下游令牌不进入提示词？"
+options:
+  - { id: a, text: "MCP 目标转换，配合 Semantic Tool Selection 和 Secure Credential Exchange" }
+  - { id: b, text: "AgentCore Harness 隔离的 microVM，配合 ConverseStream，并将 toolChoice 设置为 tool" }
+  - { id: c, text: "包含监督代理的分层多代理协作，配合 idleSessionTimeout" }
+  - { id: d, text: "Bedrock Agents Classic 的内置 User input ActionGroup，并针对 TSTALIASID 进行测试" }
+explanation:
+  correct: "AgentCore Gateway 可将 OpenAPI、Smithy 和 Lambda 目标转换为 MCP 工具，使用 Semantic Tool Selection 仅注入与任务相关的工具，并应用 Secure Credential Exchange，使下游凭证不会出现在提示词中。"
+  wrong:
+    b: "Harness 在 microVM 中运行隔离的代理循环，而不是为大型工具目录建立索引或管理下游 OAuth 令牌交换。"
+    c: "多代理协作是把领域指令拆分给不同代理，而不是语义化地筛选工具或注入 OAuth 凭证。"
+    d: "Agents Classic 已停止接受新用户注册，而 User input 用于询问缺失的参数，并不处理 OAuth 凭证。"

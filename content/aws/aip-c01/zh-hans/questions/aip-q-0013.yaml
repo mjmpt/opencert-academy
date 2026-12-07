@@ -1,0 +1,16 @@
+id: aip-q-0013
+exam: aip-c01
+lang: zh-hans
+scenario: "一个保险平台接收扫描的 PDF 理赔表单、车辆损坏照片以及录制的电话通话。团队希望使用一个托管的 API 工作流，提取特定的结构化字段，并附带视觉定位和置信度评分，而不是串联自定义 OCR 脚本。"
+question: "哪项 AWS 服务和配置能满足此需求？"
+options:
+  - { id: a, text: "创建一个 Amazon Bedrock Data Automation 项目，并配置自定义输出蓝图，涵盖文档、图像、音频和视频" }
+  - { id: b, text: "创建一个 Amazon Bedrock Data Automation 项目，为表单、照片和音频配置自定义输出蓝图，并调用 InvokeDataAutomationAsync" }
+  - { id: c, text: "将扫描的 PDF 原始字节直接发送至 Amazon Comprehend DetectEntities，以获取视觉定位和结构化 JSON 字段" }
+  - { id: d, text: "在 Amazon Bedrock Converse API 上调用 StartAsyncInvoke，从扫描的 PDF 和照片中提取自定义蓝图字段" }
+explanation:
+  correct: "Amazon Bedrock Data Automation 通过 InvokeDataAutomationAsync，将非结构化的文档、图像和音频转换为具有视觉定位和置信度评分的结构化自定义蓝图输出。"
+  wrong:
+    a: "Bedrock Data Automation 的自定义输出仅支持文档、音频和图像，不支持视频。"
+    c: "Comprehend DetectEntities 分析文本实体，不执行多模态 PDF 视觉定位。"
+    d: "StartAsyncInvoke 属于 Invoke API，用于异步视频生成，而非 BDA 蓝图提取。"

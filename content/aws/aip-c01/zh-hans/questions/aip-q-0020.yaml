@@ -1,0 +1,16 @@
+id: aip-q-0020
+exam: aip-c01
+lang: zh-hans
+scenario: "一个媒体团队希望将 500 KB 的 UTF-8 AI 分类摘要附加到现有的 Amazon S3 对象上，无需复制或重新上传这些对象；同时，在 Amazon Bedrock Knowledge Base 中只更新少量已变更的文档，而不触发完整的数据源同步。"
+question: "哪种 S3 与 Knowledge Base 功能组合能满足这些要求？"
+options:
+  - { id: a, text: "将 500 KB 摘要存储在 x-amz-meta- 用户自定义元数据标头中，并在每次上传后运行完整的数据源同步" }
+  - { id: b, text: "将 500 KB 摘要存储在 S3 对象标签中，并在 S3 对象变更时自动更新向量索引" }
+  - { id: c, text: "将摘要保存在 S3 Metadata Iceberg 表中，并使用 Athena 查询覆盖 OpenSearch 中的向量" }
+  - { id: d, text: "使用 Amazon S3 annotations 附加 500 KB 负载，并通过直接摄取或删除来更新 Knowledge Base 中的单个文档" }
+explanation:
+  correct: "Amazon S3 annotations 可为每个对象存储最多 1 MB 的可变 UTF-8 文本，且无需复制对象；Bedrock Knowledge Bases 的直接摄取可更新或删除单个文件，无需完整同步。"
+  wrong:
+    a: "用户自定义元数据限制为 2 KB，并且上传后若不复制对象则无法修改。"
+    b: "S3 最多支持 10 个简短的对象标签；修改 S3 对象不会更新 Bedrock 向量存储，除非进行同步或直接摄取。"
+    c: "S3 Metadata 表是用于分析查询的只读清单表，不接受任意 500 KB 的可变负载，也不会更新 Bedrock 向量。"

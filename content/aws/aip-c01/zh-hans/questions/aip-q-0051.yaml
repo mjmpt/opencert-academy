@@ -1,0 +1,16 @@
+id: aip-q-0051
+exam: aip-c01
+lang: zh-hans
+scenario: "一个 Step Functions 状态机调用 Bedrock 基础模型，提示词为存储在 Amazon S3 中的 2 MB 数据，并且必须将较大的响应排除在状态执行历史之外。"
+question: "应如何配置 arn:aws:states:::bedrock:invokeModel Task 状态？"
+options:
+  - { id: a, text: "在 Body 中提供 2 MB 负载，同时设置 Input.S3Uri 以进行架构验证" }
+  - { id: b, text: "将 InvokeModel 封装在 AWS Lambda 函数中，因为优化集成只涵盖 CreateModelCustomizationJob" }
+  - { id: c, text: "只设置 Input.S3Uri 而省略 Output.S3Uri，让 Step Functions 压缩内联状态输出" }
+  - { id: d, text: "省略 Body，并同时指定指向 Amazon S3 的 Input.S3Uri 和 Output.S3Uri" }
+explanation:
+  correct: "当负载超过 256 KiB 时，Step Functions 的 bedrock:invokeModel 要求省略 Body 并传入 Input.S3Uri；设置 Output.S3Uri 会将响应写入 S3，状态历史中只保存一个引用。"
+  wrong:
+    a: "同时提供 Body 和 Input 是无效的，Body 的上限为 256 KiB，且 Step Functions 不会校验 Body 的内容。"
+    b: "Step Functions 同时为 InvokeModel 和 CreateModelCustomizationJob 提供了优化集成。"
+    c: "省略 Output.S3Uri 会将完整的模型响应内联到状态输出中，可能超出 Step Functions 的负载限制。"

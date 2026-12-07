@@ -1,0 +1,16 @@
+id: aip-q-0084
+exam: aip-c01
+lang: zh-hans
+scenario: "运维团队仅依赖 `bedrock-runtime` 上的 `EstimatedTPMQuotaUsage` CloudWatch 指标设置容量告警，但流量高峰时仍出现意外的 `InvocationThrottles` 错误。"
+question: "为什么 `EstimatedTPMQuotaUsage` 没有预测到这次限流？"
+options:
+  - { id: a, text: "`EstimatedTPMQuotaUsage` 仅跟踪 `InvokeModel` 调用，不包括 `Converse` 和 `ConverseStream` 流量" }
+  - { id: b, text: "`EstimatedTPMQuotaUsage` 忽略 `CacheWriteInputTokenCount`，而限流只统计缓存读取" }
+  - { id: c, text: "`EstimatedTPMQuotaUsage` 只是近似值，而限流会为输入令牌预先预留 `max_tokens`" }
+  - { id: d, text: "`EstimatedTPMQuotaUsage` 报告的是 `InvocationClientErrors`，而不是系统级限流" }
+explanation:
+  correct: "`EstimatedTPMQuotaUsage` 是近似值，不应作为唯一的容量规划信号。实际的限流决策依赖于预先对输入令牌加 `max_tokens` 进行的预留。"
+  wrong:
+    a: "`AWS/Bedrock` 下的运行时指标同时涵盖 `bedrock-runtime` 上的 `InvokeModel` 和 `Converse` API。"
+    b: "`CacheWriteInputTokenCount` 计入 TPM 配额，而 `CacheReadInputTokenCount` 不计入 TPM 配额。"
+    d: "配额拒绝会出现在 `InvocationClientErrors` 或 `InvocationThrottles` 中，而 `EstimatedTPMQuotaUsage` 只是近似估算令牌配额的使用情况。"

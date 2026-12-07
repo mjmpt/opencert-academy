@@ -1,0 +1,16 @@
+id: aip-q-0080
+exam: aip-c01
+lang: zh-hans
+scenario: "一个应用在 `bedrock-mantle` 端点上调用模型，在并发突发期间收到 HTTP 429 限流错误，尽管平均每分钟输入和输出令牌数远低于公布的 TPM 限制。"
+question: "是什么导致 `bedrock-mantle` 过早限流？团队应如何修复？"
+options:
+  - { id: a, text: "`bedrock-mantle` 在强制执行合并 TPM 配额的同时，还强制执行严格的 RPM 配额；仅添加客户端 RPM 限制器" }
+  - { id: b, text: "它在准入时会预留输入令牌加完整的 `max_tokens`；收紧 `max_tokens` 并添加基于令牌的限流" }
+  - { id: c, text: "`bedrock-mantle` 将缓存读取令牌重复计入输出 TPM；在 `bedrock-mantle` 上禁用提示词缓存" }
+  - { id: d, text: "`bedrock-mantle` 需要 `performanceConfig: {\"latency\": \"optimized\"}` 才能启用完整的 TPM 并发" }
+explanation:
+  correct: "`bedrock-mantle` 在准入时将实际输入令牌加上请求的整个 `max_tokens` 计入输入容量，仅在完成后才回补未使用的令牌。合理设置 `max_tokens` 并使用基于令牌的限流器，可避免不必要的限流。"
+  wrong:
+    a: "`bedrock-mantle` 不强制执行 RPM 配额，而是使用独立的输入 TPM 和输出 TPM 配额；仅有 RPM 的限制器会忽略令牌数量。"
+    c: "在 Anthropic 和 OpenAI 的缓存模型上，缓存读取令牌不计入速率限制；问题在于 `max_tokens` 的准入预留。"
+    d: "延迟优化推理针对部分 `bedrock-runtime` CRIS 模型的响应速度，并且拥有单独的、较小的配额。"

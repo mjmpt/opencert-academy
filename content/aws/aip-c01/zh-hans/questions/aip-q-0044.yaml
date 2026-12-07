@@ -1,0 +1,16 @@
+id: aip-q-0044
+exam: aip-c01
+lang: zh-hans
+scenario: "财务分析师希望有一个助手，能将关于 Amazon Redshift 中季度收入表的自然语言问题翻译为 SQL，但治理政策要求在下游执行之前检查并记录生成的 SQL。"
+question: "团队应如何连接数据？哪个 Knowledge Base 运行时 API 可以在不执行检索的情况下返回 SQL？"
+options:
+  - { id: a, text: "将 Redshift 表分块并嵌入到 Amazon S3 Vectors 中，然后调用 Retrieve" }
+  - { id: b, text: "将 Redshift 作为结构化数据存储，通过 Amazon Redshift 查询引擎连接，并调用 GenerateQuery" }
+  - { id: c, text: "将 Redshift 作为结构化数据存储连接，并调用 RetrieveAndGenerate" }
+  - { id: d, text: "将表导出到 Amazon Kendra GenAI 索引中，然后调用 Retrieve" }
+explanation:
+  correct: "结构化数据存储通过 Amazon Redshift 查询引擎连接，无需向量嵌入；GenerateQuery API 操作可将提示词独立翻译为 SQL，而不执行检索。"
+  wrong:
+    a: "将结构化表格向量化会丢失关系型数据的精确性，而 Retrieve 执行的是检索，而不是返回独立的 SQL。"
+    c: "RetrieveAndGenerate 会执行查询并返回生成的答案，而不是返回独立的 SQL 语句。"
+    d: "Kendra GenAI 索引服务于非结构化文档，而不是通过 Redshift 将自然语言翻译为可检查的 SQL。"

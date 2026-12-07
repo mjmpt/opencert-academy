@@ -1,0 +1,16 @@
+id: aip-q-0017
+exam: aip-c01
+lang: zh-hans
+scenario: "一个工程团队已经运营着一个 Amazon Aurora PostgreSQL 16 集群用于应用数据，希望将其用作 Amazon Bedrock Knowledge Bases 的客户管理向量存储，且不增加另一种数据库引擎。"
+question: "在 Aurora PostgreSQL 上需要哪些前提条件和索引设置？"
+options:
+  - { id: a, text: "启用 RDS Data API，将凭证存储在 AWS Secrets Manager 中，安装 vector 扩展，并创建 bedrock_integration 表以及 HNSW vector_cosine_ops 索引" }
+  - { id: b, text: "改用 IAM 数据库身份验证并禁用 RDS Data API，并且仅在向量列上创建 B 树索引" }
+  - { id: c, text: "将 Bedrock 作为结构化数据存储通过 GenerateQuery 连接到 Aurora，从而无需使用 vector 扩展" }
+  - { id: d, text: "创建仅包含 id 和 embedding 列的表，省略 chunks 和 metadata，使 Bedrock 动态生成 Schema" }
+explanation:
+  correct: "Aurora PostgreSQL 知识库集成需要 pgvector 0.5.0 及以上版本、RDS Data API、AWS Secrets Manager 凭证，以及位于 bedrock_integration 中、带有使用 vector_cosine_ops 的 HNSW 索引的表。"
+  wrong:
+    b: "Bedrock 需要 RDS Data API 和 Secrets Manager 凭证，以及用于向量搜索的 HNSW vector_cosine_ops 索引。"
+    c: "结构化数据存储会将自然语言转换为 SQL，而不是将向量嵌入存储在 pgvector 中。"
+    d: "Bedrock 要求在已注册的表中包含 id、embedding、chunks 和 metadata 列（以及可选的 custom_metadata jsonb）。"

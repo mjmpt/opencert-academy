@@ -1,0 +1,15 @@
+id: aip-q-0093
+exam: aip-c01
+lang: zh-hans
+scenario: "部署在 Amazon EKS 上的 Pod 通过 NAT Gateway 调用 Amazon Bedrock，在繁忙时段运行顺畅。但在空闲一段时间后，首次调用会挂起超过 70 秒，然后被重置，原因是 NAT Gateway 强制执行 350 秒的固定空闲连接超时。"
+question: "选择两项必须同时应用才能消除这些空闲停顿的配置更改。"
+options:
+  - { id: a, text: "仅在 `botocore` 中启用 `Config(tcp_keepalive=True)`，同时保留 Linux 默认的内核计时器" }
+  - { id: b, text: "在 `bedrock-runtime` 的 `botocore` 客户端配置中启用 `Config(tcp_keepalive=True)`" }
+  - { id: c, text: "将 `botocore` 中的 `read_timeout` 增加到 `600` 秒，使 SDK 在半开套接字上等待更长时间" }
+  - { id: d, text: "通过 Pod 或节点中的 `sysctl`，将 Linux 内核参数 `net.ipv4.tcp_keepalive_time` 降低到 350 秒以下（例如 `45`）" }
+explanation:
+  correct: "NAT Gateway、接口 VPC 端点和 Network Load Balancer 会在 350 秒后静默丢弃空闲 TCP 连接。在 `botocore` 中启用 `Config(tcp_keepalive=True)`，并将 Linux 的 `net.ipv4.tcp_keepalive_time` 降低到 350 秒以下（例如 `45`），可使连接池中的套接字保持活跃。"
+  wrong:
+    a: "Linux 默认的 `net.ipv4.tcp_keepalive_time` 为 7,200 秒，因此仅设置 `tcp_keepalive=True` 永远不会在 NAT 于 350 秒丢弃连接之前发出探测。"
+    c: "提高 `read_timeout` 只会让调用方在 NAT 静默丢弃的套接字上等待更长时间，而不会使连接保持活跃。"

@@ -1,0 +1,16 @@
+id: aip-q-0065
+exam: aip-c01
+lang: zh-hans
+scenario: "合规团队在 OpenAI Responses API 调用中强制使用 `store=false`，并附加了一条 SCP 将 `PutAccountDataRetention` 限制为 `none`，但开发人员创建的一个项目仍在 `aws_review` 模式下保留了流量。"
+question: "为什么会发生数据保留？什么措施可以弥补这一治理缺口？"
+options:
+  - { id: a, text: "账户设置会覆盖项目设置，因此还必须在控制台中按 AWS 区域分别应用 `PutAccountDataRetention`" }
+  - { id: b, text: "`store=false` 并不能强制执行零数据保留，且项目模式会覆盖账户模式；应将 `data_retention_mode` 设置为 `none`，并将 SCP 扩展到 `CreateProject` 和 `UpdateProject`" }
+  - { id: c, text: "将 `data_retention_mode` 设置为 `none` 后，只要未明确拒绝 `provider_data_share`，任何模型都会悄悄默认为 `aws_review`" }
+  - { id: d, text: "`UpdateProject` 接受 `inherit` 作为零数据保留，因此 SCP 只需阻止 `bedrock-mantle:DataRetentionMode` 等于 `default`" }
+explanation:
+  correct: "有效的保留模式按照 `project -> account -> model default` 的顺序解析，仅在 Responses API 上传递 `store=false` 并不能保证零数据保留。组织必须将 `data_retention_mode` 设置为 `none`，并在 SCP 中同时包含 `CreateProject`、`UpdateProject` 和 `PutAccountDataRetention`。"
+  wrong:
+    a: "控制台中没有数据保留的界面，而且项目设置会覆盖账户设置，而不是相反。"
+    c: "`none` 是最严格的模式（`none < default < aws_review`），遇到不兼容的模型时会返回 `ValidationException`，而不会自动升级。"
+    d: "`inherit` 会回退到账户或模型的默认值，而不是强制执行 `none`；SCP 必须在两个条件键上都强制执行 `none`。"

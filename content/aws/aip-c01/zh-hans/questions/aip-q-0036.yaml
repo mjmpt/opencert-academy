@@ -1,0 +1,16 @@
+id: aip-q-0036
+exam: aip-c01
+lang: zh-hans
+scenario: "开发人员需要运行异步的长时间 OpenAI 兼容 Responses API 请求，使用 background=true 和服务端工具，并通过 Projects 和 Workspaces 按应用进行成本归因。"
+question: "哪个 Amazon Bedrock 推理端点支持以上全部功能？"
+options:
+  - { id: a, text: "配置了应用推理配置文件 ARN 的 bedrock-runtime" }
+  - { id: b, text: "配置了跨区域推理和护栏的 bedrock-runtime" }
+  - { id: c, text: "带有适配器推理组件的 Amazon SageMaker AI 实时终端节点" }
+  - { id: d, text: "通过 bedrock-mantle:CreateInference 操作授权的 bedrock-mantle" }
+explanation:
+  correct: "两个端点共享底层的 Mantle 推理引擎和按令牌计费的定价，但 bedrock-mantle 支持 background=true 的异步 Responses 调用、服务端工具，以及 Projects 和 Workspaces。"
+  wrong:
+    a: "bedrock-runtime 在 Responses API 调用中拒绝 background=true 和应用推理配置文件 ARN，并返回 400 错误。"
+    b: "bedrock-runtime 同步运行 Responses API 调用，不支持 Projects、Workspaces 或服务端工具。"
+    c: "SageMaker 实时终端节点托管自定义容器，而不是 Bedrock 托管的带有 Projects 和 Workspaces 的 Responses API。"

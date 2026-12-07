@@ -1,0 +1,16 @@
+id: aip-q-0053
+exam: aip-c01
+lang: zh-hans
+scenario: "一个 LangGraph 工作流需要在人工介入暂停期间使用托管的检查点持久化，且无需运行自定义数据库。工作流结束后，审计人员仍必须能够读取已存储的步骤，同时阻止任何新的写入。"
+question: "哪种实现方式和生命周期操作能满足这些要求？"
+options:
+  - { id: a, text: "使用 Bedrock Agents InvokeAgent 的 sessionId，并在 AWS 管理控制台的 Sessions 选项卡中查看已保存的步骤" }
+  - { id: b, text: "使用 BedrockSessionSaver 持久化步骤，并在工作流完成时调用 DeleteSession" }
+  - { id: c, text: "使用 BedrockSessionSaver 持久化调用步骤，并在工作流完成时调用 EndSession" }
+  - { id: d, text: "使用 Step Functions CreateModelCustomizationJob.sync 冻结写入，同时保留最多 5,000 个步骤" }
+explanation:
+  correct: "BedrockSessionSaver 基于 Amazon Bedrock 会话管理 API 实现了 LangGraph CheckpointSaver，而 EndSession 会冻结新的写入，同时保持已存储的会话历史可读。"
+  wrong:
+    a: "Agents 的 sessionId 并未实现 LangGraph CheckpointSaver，且会话管理 API 没有控制台界面。"
+    b: "DeleteSession 会删除会话及其所有已存储的数据，审计人员之后将无法读取这些数据。"
+    d: "CreateModelCustomizationJob.sync 用于运行微调作业，而且 Bedrock 会话最多只允许 1,000 个调用步骤。"

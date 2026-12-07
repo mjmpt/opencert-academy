@@ -1,0 +1,16 @@
+id: aip-q-0088
+exam: aip-c01
+lang: zh-hans
+scenario: "一个合规团队希望使用 Amazon Bedrock LLM-as-a-judge 评估作业，对由 AWS 外部托管的现有模型生成的回答进行评分，同时不希望在 Bedrock 内重新运行推理而产生费用。"
+question: "团队应如何配置该评估作业？"
+options:
+  - { id: a, text: "将外部模型注册为 Amazon Bedrock Marketplace 生成器模型，并运行程序化自动评估" }
+  - { id: b, text: "在评估运行期间，从 Bedrock Flow 的 `PromptNode` 内调用外部模型" }
+  - { id: c, text: "在 Bedrock 控制台的 OpenAI Responses API 生成器下选择外部端点" }
+  - { id: d, text: "在提示词数据集中包含预先采集的回答数据，使 Bedrock 跳过生成并直接进行评估" }
+explanation:
+  correct: "使用 LLM-as-a-judge 评估非 Amazon Bedrock 模型时，应将模型的推理响应数据包含在提示词数据集中。Amazon Bedrock 会跳过生成步骤，并将你的回答直接发送给所选的评估模型。"
+  wrong:
+    a: "Marketplace 模型托管在 AWS 内部，且自动评估不会直接接受外部生成器的输出。"
+    b: "评估作业不会将 Bedrock Flow 作为生成器目标执行，以避免重新运行外部推理。"
+    c: "Bedrock 控制台不支持选择 OpenAI Responses API 生成器，外部模型应使用预先采集的回答数据。"
