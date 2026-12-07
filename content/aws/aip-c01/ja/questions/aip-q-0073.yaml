@@ -1,0 +1,16 @@
+id: aip-q-0073
+exam: aip-c01
+lang: ja
+scenario: "コンプライアンス責任者は、Amazon Bedrock でサポートされている OpenAI GPT-6 モデルが生成するテキストに、知覚できない透かしの信号を付与したいと考えています。呼び出しは、標準の商用リージョンを通じて引き続き行われます。"
+question: "アプリケーションは Responses API のリクエストをどのように構成すべきですか。"
+options:
+  - { id: a, text: "`bedrock-runtime` エンドポイントに、正確な HTTP ヘッダー `x-openai-watermark: true` を付けてリクエストを送信する" }
+  - { id: b, text: "`bedrock-mantle` エンドポイントに、`x-openai-watermark` を `1` に設定してリクエストを送信する" }
+  - { id: c, text: "AWS GovCloud (US) のどのリージョンでも、`service_tier` の Ultrafast で `x-openai-watermark: True` を有効にする" }
+  - { id: d, text: "すべての OpenAI GPT モデルは、ヘッダーなしで自動的にテキストの透かしを埋め込むため、デフォルトの動作に頼る" }
+explanation:
+  correct: "サポートされている OpenAI GPT-5.6 および GPT-6 モデルでは、透かしがデフォルトで無効になっています。アプリケーションは、商用リージョンの `bedrock-runtime` で Responses API を呼び出し、小文字の HTTP ヘッダー `x-openai-watermark: true` を指定することで、透かしを有効にします。"
+  wrong:
+    b: "OpenAI の透かしは `bedrock-mantle` では利用できず、`1` や `True` のような無効なヘッダー値は HTTP 400 を返します。"
+    c: "大文字の `True` は HTTP 400 で失敗し、GovCloud (US) はサポートされておらず、対象外の Ultrafast モデルは透かしを拒否します。"
+    d: "Nova Sonic の音声や対応する Claude モデルとは異なり、OpenAI GPT-5.6 および GPT-6 モデルでは、透かしがデフォルトでオフになっています。"

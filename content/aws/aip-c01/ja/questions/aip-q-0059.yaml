@@ -1,0 +1,15 @@
+id: aip-q-0059
+exam: aip-c01
+lang: ja
+scenario: "`ApplyGuardrail` を使用する銀行の RAG アシスタントは、顧客が海外送金手数料について尋ねた際に、正確な国内送金手数料を返しました。また、取得した手数料表内の法律用語が単語フィルターに引っかかりました。"
+question: "根拠のある回答のうち質問の範囲外のものを検出し、取得したチャンクが単語フィルターに引っかかるのを防ぐ、2 つの変更を選択してください。"
+options:
+  - { id: a, text: "`contextualGroundingPolicyConfig` で、grounding のしきい値と relevance のしきい値の両方を `1.0` に設定する" }
+  - { id: b, text: "`contextualGroundingPolicyConfig` の `relevance` のしきい値を `0` から `0.99` の間で調整し、ユーザーの質問に答えていない回答を拒否する" }
+  - { id: c, text: "`ApplyGuardrail` で、取得したすべてのパッセージのブロックに `[\"grounding_source\", \"guard_content\"]` の修飾子を渡す" }
+  - { id: d, text: "取得したパッセージを `qualifiers: [\"grounding_source\"]` のみでタグ付けし、それらの参照ブロックには `guard_content` を含めない" }
+explanation:
+  correct: "コンテキストグラウンディングのチェックは、事実の裏付け（`grounding`）と、回答がクエリに答えているか（`relevance`）を区別し、それぞれ `0` から `0.99` の間のしきい値を使います。`grounding_source` または `query` の修飾子のみを持つブロックは、コンテキストグラウンディングのチェックだけで評価され、単語フィルターはスキップされます。"
+  wrong:
+    a: "しきい値を `1` にするとすべてのコンテンツがブロックされるため無効です。有効なしきい値は `0` から `0.99` の範囲です。"
+    c: "`guard_content` を追加すると、コンテンツ、トピック、単語の各フィルターも取得したパッセージを評価するようになります。"

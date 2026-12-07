@@ -1,0 +1,16 @@
+id: aip-q-0034
+exam: aip-c01
+lang: ja
+scenario: "プラットフォームチームは、内部アシスタントを Amazon Bedrock AgentCore に移行しています。現在のプロトタイプは、数十の OpenAPI 仕様をシステムプロンプトに詰め込み、下流の OAuth トークンをアプリケーションのプロンプトに埋め込んでいるため、トークンのレイテンシとセキュリティリスクが増大しています。"
+question: "API を MCP ツールに変換し、プロンプトの肥大化を抑え、下流のトークンをプロンプトに含めないようにする AgentCore Gateway の機能はどれですか。"
+options:
+  - { id: a, text: "Semantic Tool Selection と Secure Credential Exchange を備えた MCP ターゲットの変換" }
+  - { id: b, text: "ConverseStream を使い toolChoice を tool に設定する、AgentCore Harness の分離された microVM" }
+  - { id: c, text: "スーパーバイザーエージェントと idleSessionTimeout を備えた階層型のマルチエージェント協調" }
+  - { id: d, text: "TSTALIASID に対してテストされた、Bedrock Agents Classic の組み込み User input ActionGroup" }
+explanation:
+  correct: "AgentCore Gateway は OpenAPI、Smithy、Lambda のターゲットを MCP ツールに変換し、Semantic Tool Selection を使ってタスクに関連するツールのみを挿入し、Secure Credential Exchange を適用して下流の認証情報がプロンプトに含まれないようにします。"
+  wrong:
+    b: "Harness は分離されたエージェントのループを microVM で実行するもので、大規模なツールのカタログのインデックス化や、下流の OAuth トークン交換の管理は行いません。"
+    c: "マルチエージェント協調はドメインの指示を複数のエージェントに分割するもので、ツールをセマンティックにフィルタリングしたり、OAuth の認証情報を挿入したりはしません。"
+    d: "Agents Classic は新規の登録を受け付けておらず、User input は不足しているパラメーターを引き出すもので、OAuth の認証情報を扱うものではありません。"

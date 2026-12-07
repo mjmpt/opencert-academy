@@ -1,0 +1,16 @@
+id: aip-q-0030
+exam: aip-c01
+lang: ja
+scenario: "既存の AWS Step Functions のバッチパイプラインで、256 KiB を超える JSON ペイロードを使って Amazon Bedrock の InvokeModel を呼び出し、Step Functions の状態ペイロードの上限を超えずに大きなモデル出力を適切に保存する必要があります。"
+question: "どの Step Functions の構成が、これらの要件を満たしますか。"
+options:
+  - { id: a, text: "Step Functions の InvokeModel の Body パラメーターに 400 KiB の JSON ペイロードを渡し、検証なしで Step Functions に転送させる" }
+  - { id: b, text: "InvokeFlow を呼び出す前に、Amazon Bedrock Session Management API の PutInvocationStep で 400 KiB のプロンプトをチェックポイントする" }
+  - { id: c, text: "AWS マネジメントコンソールで Amazon Bedrock Session Management を構成し、Step Functions の状態出力を自動的にオフロードする" }
+  - { id: d, text: "インラインの Body の代わりに、Input と Output の S3Uri フィールドを持つ、Step Functions の Amazon Bedrock 最適化統合の Task 状態を使う" }
+explanation:
+  correct: "Step Functions の Amazon Bedrock 最適化統合は、256 KiB の Body の上限を超える InvokeModel のペイロードに対して Input と Output の S3Uri フィールドをサポートし、大きなレスポンスを Amazon S3 に直接書き込みます。"
+  wrong:
+    a: "最適化された InvokeModel の Body パラメーターは、ペイロードを 256 KiB に制限します。"
+    b: "Session Management API は、1 時間のアイドルタイムアウトを持つ、マルチターンの LangGraph や LlamaIndex のチェックポイントを永続化するもので、Step Functions の InvokeModel のペイロードを解決するものではありません。"
+    c: "Session Management API は API と SDK のみで提供され、AWS マネジメントコンソールでは管理されません。"

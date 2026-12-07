@@ -1,0 +1,16 @@
+id: aip-q-0061
+exam: aip-c01
+lang: ja
+scenario: "医療提供者の法務担当者は、サードパーティの基盤モデルプロバイダーが、患者のプロンプト、生成結果、および Amazon Bedrock の診断ログを読めないことについて、文書による保証を求めています。"
+question: "モデルプロバイダーが顧客の推論ペイロードやログにアクセスできないようにする、Amazon Bedrock のアーキテクチャ上の制御はどれですか。"
+options:
+  - { id: a, text: "Amazon Bedrock は、Bedrock サービスチームが所有・運用する分離された Model Deployment Account の中で、プロバイダーの推論およびトレーニングのソフトウェアを実行する" }
+  - { id: b, text: "Amazon Bedrock は、`Converse` のすべてのテキストペイロードを除去し、トークン化したリクエストのみをモデルプロバイダー自身の AWS アカウントに転送する" }
+  - { id: c, text: "Amazon Bedrock は、プロンプトを、推論中にプロバイダーのみが復号できるプロバイダー管理の KMS キーで暗号化する" }
+  - { id: d, text: "Amazon Bedrock では、プロンプトが呼び出し元の VPC を出る前に、すべてのアカウントで `ApplyGuardrail` の匿名化を有効にする必要がある" }
+explanation:
+  correct: "各リージョンで、Amazon Bedrock チームは、プロバイダーごとに分離された Model Deployment Account を所有・運用し、プロバイダーのソフトウェアをそのアカウントにコピーします。モデルプロバイダーは Model Deployment Account にアクセスできず、プロンプト、生成結果、ログを閲覧できません。"
+  wrong:
+    b: "モデルプロバイダーは、自身のアカウントで顧客の推論をホストしていません。Bedrock がソフトウェアを Bedrock 所有のアカウントにディープコピーします。"
+    c: "モデルプロバイダーは、推論が実行される Model Deployment Account にアクセスできません。"
+    d: "Guardrails の匿名化はテキスト内の PII をマスクするものであり、プロバイダーの分離は Model Deployment Account によって実現されます。"

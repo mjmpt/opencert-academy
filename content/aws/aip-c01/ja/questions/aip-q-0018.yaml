@@ -1,0 +1,17 @@
+id: aip-q-0018
+exam: aip-c01
+lang: ja
+scenario: "信頼性チームは、数千件のインシデントのポストモーテムを Amazon S3 に保存しています。回答が複数のレポートに分散した、相互参照されたサービスの依存関係をたどる必要がある場合、フラットなベクトル検索では根本原因を見逃してしまいます。"
+question: "どの Amazon Bedrock Knowledge Bases のバックエンドが、この多段推論の問題を最もよく解決しますか。"
+options:
+  - { id: a, text: "既存のエンタープライズ検索コネクタを Bedrock が再利用できるように、Amazon Kendra GenAI インデックスを Amazon S3 に接続する" }
+  - { id: b, text: "構造化データストアの Knowledge Base を構成し、GenerateQuery を呼び出してインシデントに関する質問を SQL に変換する" }
+  - { id: c, text: "Amazon S3 データソースを対象とする Amazon Neptune Analytics GraphRAG を基盤とする Knowledge Base を構築する" }
+  - { id: d, text: "SharePoint コネクタとドキュメントレベルの ACL を備えた、カスタマー管理の OpenSearch Serverless インデックスを使用する" }
+explanation:
+  correct: "Amazon Bedrock GraphRAG は、最初のベクトル検索と Amazon Neptune Analytics のグラフ探索を組み合わせ、S3 文書全体で接続されたエンティティを取り出して多段推論を行います。"
+  wrong:
+    a: "Kendra GenAI インデックスは既存の Kendra のエンタープライズインデックスを再利用しますが、文書のエンティティ間のグラフ探索は行いません。"
+    b: "インシデントのポストモーテムは、SQL でクエリされるリレーショナルテーブルではなく、非構造化の S3 文書です。"
+    d: "サードパーティのコネクタとドキュメントレベルの ACL は、カスタマー管理の Knowledge Base では利用できません。また、通常のベクトルにはグラフ探索の機能がありません。"
+

@@ -1,0 +1,17 @@
+id: aip-q-0013
+exam: aip-c01
+lang: ja
+scenario: "保険プラットフォームは、スキャンされた PDF の保険金請求書類、車両の損傷写真、録音された電話の通話を受け取ります。チームは、カスタム OCR スクリプトを連結する代わりに、ビジュアルグラウンディングと信頼度スコア付きで特定のスキーマフィールドを抽出する、ひとつのマネージド API ワークフローを求めています。"
+question: "どの AWS サービスと構成がこの要件を満たしますか。"
+options:
+  - { id: a, text: "文書、画像、音声、動画に対応するカスタム出力ブループリントを持つ Amazon Bedrock Data Automation プロジェクトを作成する" }
+  - { id: b, text: "フォーム、写真、音声向けのカスタム出力ブループリントを持つ Amazon Bedrock Data Automation プロジェクトを作成し、InvokeDataAutomationAsync を呼び出す" }
+  - { id: c, text: "Amazon Comprehend DetectEntities に生のスキャン PDF のバイトを送信し、ビジュアルグラウンディングと構造化された JSON フィールドを取得する" }
+  - { id: d, text: "スキャンされた PDF と写真からカスタムブループリントのフィールドを抽出するために、Amazon Bedrock Converse API で StartAsyncInvoke を呼び出す" }
+explanation:
+  correct: "Amazon Bedrock Data Automation は、InvokeDataAutomationAsync を通じて、非構造化の文書、画像、音声を、ビジュアルグラウンディングと信頼度スコア付きの、構造化されたカスタムブループリントの出力に変換します。"
+  wrong:
+    a: "Bedrock Data Automation のカスタム出力は、動画ではなく、文書、音声、画像のみをサポートします。"
+    c: "Comprehend DetectEntities はテキストのエンティティを分析するものであり、マルチモーダルな PDF のビジュアルグラウンディングは行いません。"
+    d: "StartAsyncInvoke は、BDA のブループリント抽出ではなく、非同期の動画生成のための Invoke API の一部です。"
+

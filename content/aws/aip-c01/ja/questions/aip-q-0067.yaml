@@ -1,0 +1,16 @@
+id: aip-q-0067
+exam: aip-c01
+lang: ja
+scenario: "セキュリティアナリストが、S3 内の AWS CloudTrail のログを照会して `ConverseStream` の呼び出し回数を数え、SCP によってリクエストがブロックされていないかを確認しています。しかし、その件数は想定される API の量のちょうど 2 倍になっています。"
+question: "件数が 2 倍になっている理由は何ですか。また、アナリストは CloudTrail のクエリをどのようにフィルターすべきですか。"
+options:
+  - { id: a, text: "`ConverseStream` は呼び出しごとに 1 つの管理イベントと 1 つのデータイベントを出力する。`eventCategory = \"Management\"` でフィルターする" }
+  - { id: b, text: "ストリーミングの呼び出しは、トークン数を含む 2 つ目の `AwsServiceEvent` のストリーム完了イベントを出力する。クエリを `eventType = \"AwsApiCall\"` でフィルターする" }
+  - { id: c, text: "クロスリージョン推論は、送信元と送信先の両方のリージョンで、すべての `ConverseStream` の呼び出しをログに記録する。`awsRegion` でフィルターする" }
+  - { id: d, text: "S3 への配信が有効な場合、モデル呼び出しのログは CloudTrail に重複したエントリを書き込む。S3 の呼び出しログを無効にする" }
+explanation:
+  correct: "`ConverseStream` または `InvokeModelWithResponseStream` の呼び出しごとに、トークンの指標を保持する、`eventType` が `AwsServiceEvent` のストリーム完了イベントが後続で生成されます。これは API の認可イベントではないため、CloudTrail の件数や IAM と SCP の監査は `eventType = \"AwsApiCall\"` でフィルターしてください。"
+  wrong:
+    a: "`ConverseStream` はデフォルトで管理イベントとして記録され、重複するデータイベントは出力しません。"
+    c: "クロスリージョン推論は、送信元のリージョンでイベントをログに記録し、`inferenceRegion` は `additionalEventData` の中に記録されます。"
+    d: "モデル呼び出しのログは、CloudTrail の API イベントとは独立して、`ModelInvocationLog` のレコードを CloudWatch または S3 に配信します。"

@@ -1,0 +1,17 @@
+id: aip-q-0016
+exam: aip-c01
+lang: ja
+scenario: "Amazon OpenSearch Service の k-NN を 32 GiB RAM のデータノードで使用しているワークロードでは、グラフのメモリが増えるにつれて、クエリの遅延が急増します。さらに、k を 10 に設定した k-NN クエリが、合計 10 件のヒットではなく、40 件や 50 件のヒットを返します。"
+question: "両方の問題の原因は何で、チームはどのように解決すべきですか。"
+options:
+  - { id: a, text: "ノードごとの Java ヒープを 32 GiB より大きくし、k-NN クエリから post_filter を削除する" }
+  - { id: b, text: "32 GiB のノードで KNNGraphMemoryUsage を既定のグラフ予算 8 GiB と比較して監視し、各 knn クエリで k と併せて、トップレベルの size パラメーターを指定する" }
+  - { id: c, text: "インデックスの index.knn を無効にし、UltraWarm ストレージのインデックスに対してウォームアップ API を実行して、グラフを S3 に保持する" }
+  - { id: d, text: "size を省略し、k を 2 に設定して、結果を統合する前に各シャードが返す候補を減らす" }
+explanation:
+  correct: "32 GiB のノードでは、Java ヒープが 16 GiB を占め、k-NN は残りの RAM の最大 50% (8 GiB) を使用します。これは KNNGraphMemoryUsage で監視されます。また、トップレベルの size により、k-NN クエリがシャードごとに k 件のヒットを返すことを防ぎます。"
+  wrong:
+    a: "OpenSearch Service は Java ヒープを 32 GiB (ノード RAM の半分) に制限しており、post_filter はヒットを増やすのではなく減らします。"
+    c: "index.knn を無効にするとベクトル検索が削除されます。また、ウォームの k-NN インデックスでは、ウォームアップ API はブロックされます。"
+    d: "size を省略すると、結果は合計で k 件ではなく、シャードとセグメントごとに k 件のヒットを返します。"
+

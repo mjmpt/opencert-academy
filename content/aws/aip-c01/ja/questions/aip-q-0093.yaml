@@ -1,0 +1,15 @@
+id: aip-q-0093
+exam: aip-c01
+lang: ja
+scenario: "Amazon EKS 上で NAT Gateway の背後にある Pod は、混雑する時間帯には Amazon Bedrock を問題なく呼び出せますが、しばらく遊休した後の最初の呼び出しは、NAT Gateway が 350 秒の固定のアイドル接続タイムアウトを強制するため、70 秒以上ハングしてからリセットされます。"
+question: "これらのアイドル時の停止を解消するために、同時に適用しなければならない 2 つの設定変更を選択してください。"
+options:
+  - { id: a, text: "`botocore` で `Config(tcp_keepalive=True)` だけを有効にし、Linux のデフォルトのカーネルタイマーのままにする" }
+  - { id: b, text: "`bedrock-runtime` 用の `botocore` クライアント構成で `Config(tcp_keepalive=True)` を有効にする" }
+  - { id: c, text: "SDK が半開きのソケットでより長く待つように、`botocore` の `read_timeout` を `600` 秒に増やす" }
+  - { id: d, text: "Pod またはノードで `sysctl` を介して、Linux カーネルの `net.ipv4.tcp_keepalive_time` パラメータを 350 秒未満 (`45` など) に下げる" }
+explanation:
+  correct: "NAT Gateway、インターフェース VPC エンドポイント、Network Load Balancer は、350 秒後にアイドルの TCP 接続をサイレントに破棄します。`botocore` で `Config(tcp_keepalive=True)` を有効にし、Linux の `net.ipv4.tcp_keepalive_time` を 350 秒未満 (例: `45`) に下げると、プールされたソケットが維持されます。"
+  wrong:
+    a: "Linux のデフォルトの `net.ipv4.tcp_keepalive_time` は 7,200 秒であるため、`tcp_keepalive=True` だけでは、350 秒の NAT による破棄の前にプローブが送られることは決してありません。"
+    c: "`read_timeout` を増やすと、NAT で切断されたソケットを維持するのではなく、サイレントに破棄されたソケットで呼び出し側がさらに長く待つことになります。"

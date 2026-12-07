@@ -1,0 +1,17 @@
+id: aip-q-0017
+exam: aip-c01
+lang: ja
+scenario: "エンジニアリングチームは既にアプリケーションデータ用に Amazon Aurora PostgreSQL 16 クラスターを運用しており、別のデータベースエンジンを追加せずに、Amazon Bedrock Knowledge Bases のカスタマー管理のベクトルストアとして使用したいと考えています。"
+question: "Aurora PostgreSQL で必要な前提条件とインデックスの設定はどれですか。"
+options:
+  - { id: a, text: "RDS Data API を有効にし、AWS Secrets Manager に認証情報を保存し、ベクトル拡張機能をインストールして、bedrock_integration のテーブルを作成し、vector_cosine_ops を用いた HNSW ベクトルインデックスを作成する" }
+  - { id: b, text: "RDS Data API を無効にして IAM データベース認証を使用し、ベクトル列には B ツリーインデックスのみを作成する" }
+  - { id: c, text: "ベクトル拡張機能を必要としないように、GenerateQuery を使用して Aurora を構造化データストアとして Bedrock に接続する" }
+  - { id: d, text: "id 列と embedding 列のみを持つテーブルを作成し、chunks と metadata を省略して、Bedrock が動的にスキーマを生成するようにする" }
+explanation:
+  correct: "Aurora PostgreSQL の Knowledge Base 統合には、pgvector 0.5.0 以降、RDS Data API、AWS Secrets Manager の認証情報、そして bedrock_integration 内のテーブルに vector_cosine_ops を用いた HNSW インデックスが必要です。"
+  wrong:
+    b: "Bedrock には RDS Data API と Secrets Manager の認証情報が必要であり、ベクトル検索には vector_cosine_ops を用いた HNSW インデックスが必要です。"
+    c: "構造化データストアは、自然言語を SQL に変換するものであり、pgvector にベクトルの埋め込みを保存するものではありません。"
+    d: "Bedrock では、登録されたテーブルに id、embedding、chunks、metadata の列が必要です (任意で custom_metadata の jsonb も可)。"
+

@@ -1,0 +1,15 @@
+id: aip-q-0064
+exam: aip-c01
+lang: ja
+scenario: "医療保険会社は、Knowledge Base に取り込む前に、Amazon S3 に保存された 5 万件の過去の英語の請求ファイルから PII を墨消しする必要があります。また、同社の S3 環境全体で、暗号化されていないバケットと、新たにアップロードされた PII を継続的に検出する必要もあります。"
+question: "両方の要件に対応する AWS のサービスとモードを 2 つ選択してください。"
+options:
+  - { id: a, text: "5 万件の S3 ドキュメントに対して Amazon Comprehend の非同期バッチジョブ（`Redact` の PII エンティティ）を実行し、PII の文字をアスタリスクに置き換える" }
+  - { id: b, text: "5 万ファイルのアーカイブ全体に対して、Amazon Comprehend のリアルタイムの `Locate` PII API を 1 回の同期リクエストで呼び出す" }
+  - { id: c, text: "Amazon Macie の Automated sensitive data discovery を有効にして、S3 バケットをアクセスと暗号化のリスクについて棚卸しし、オブジェクトを継続的にサンプリングして機密データを検出する" }
+  - { id: d, text: "Amazon Bedrock Guardrails の機密情報フィルターを S3 バケットに直接接続し、保存時のファイルを墨消しする" }
+explanation:
+  correct: "Amazon Comprehend の非同期バッチ PII 墨消しジョブは、S3 内の英語またはスペイン語のドキュメントのコレクションを処理し、アスタリスク（`*`）でマスクした墨消し済みのコピーを出力します。Amazon Macie は S3 バケットのセキュリティ態勢を監視し、Automated sensitive data discovery を使って機密性の高いオブジェクトを継続的にサンプリングし、アラートを出します。"
+  wrong:
+    b: "リアルタイムの `Locate` は、1 回の同期呼び出しで 1 つの UTF-8 ドキュメント（最大 100 KB）を処理するもので、一度に 5 万件の S3 ファイルを処理するものではありません。"
+    d: "Bedrock の機密情報フィルターは、基盤モデルのプロンプトとレスポンスを評価するものであり、保存時の S3 オブジェクトをスキャンしたり墨消ししたりするものではありません。"

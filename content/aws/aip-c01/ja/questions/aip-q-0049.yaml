@@ -1,0 +1,16 @@
+id: aip-q-0049
+exam: aip-c01
+lang: ja
+scenario: "マルチテナントの ECS ワーカーが NAT Gateway の背後にあり、ある 1 つのテナントで時折 HTTP 429 ThrottlingException のエラーが発生し、また、アイドル状態のプールされた接続で 70 秒の停止と接続リセットが発生しています。エンジニアは、適応型リトライモードに切り替え、Boto3 で tcp_keepalive=True だけを設定することを提案しています。"
+question: "テナント間の速度低下を避け、350 秒の NAT Gateway のアイドル切断を防ぐ構成はどれですか。"
+options:
+  - { id: a, text: "Boto3 の Config で、レガシーのリトライモードに切り替え、max_attempts を 5 に設定し、connect_timeout を 400 秒に引き上げる" }
+  - { id: b, text: "標準のリトライモードを維持し、tcp_keepalive=True を設定し、net.ipv4.tcp_keepalive_time を 350 秒未満に下げる" }
+  - { id: c, text: "適応型リトライモードに切り替え、tcp_keepalive=True を設定し、トラフィックを bedrock-mantle のエンドポイントに振り分ける" }
+  - { id: d, text: "標準のリトライモードを維持し、max_attempts を 1 に設定し、OS の sysctl を変更せずに tcp_keepalive=True に頼る" }
+explanation:
+  correct: "適応型モードは、そのクライアントを共有するすべてのテナントについて、1 つのテナントがスロットリングされると最初のリクエストを遅らせるため、マルチテナントのサービスは標準モードのままにすべきです。350 秒の NAT Gateway のアイドル切断を防ぐには、tcp_keepalive=True と Linux の net.ipv4.tcp_keepalive_time を 350 秒未満に下げることの両方が必要です。"
+  wrong:
+    a: "レガシーモードには標準化されたリトライのクォータがなく、connect_timeout は 350 秒の NAT Gateway のアイドル切断を防ぎません。"
+    c: "適応型モードは、クライアントを共有するすべてのテナントの最初のリクエストを遅くし、Linux の 7200 秒のキープアライブは 350 秒の NAT の切断を見逃します。"
+    d: "max_attempts=1 は ThrottlingException のリトライを無効にし、tcp_keepalive=True だけでは Linux の既定の 7200 秒に頼ることになります。"

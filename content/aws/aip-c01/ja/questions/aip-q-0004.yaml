@@ -1,0 +1,16 @@
+id: aip-q-0004
+exam: aip-c01
+lang: ja
+scenario: "小売業のエンジニアリングチームは、2 週間の Amazon Bedrock 概念実証を、コンソールのプレイグラウンドから、開発者のノートパソコン上の Python スクリプトおよび Amazon SageMaker AI ノートブックへ移行しており、サードパーティモデルのテストも行います。セキュリティレビュー担当者は、強力な認証情報のガバナンスと、手作業による署名コードの最小化を求めています。"
+question: "AWS のセキュリティおよび SDK のガイダンスに合致する 2 つのプラクティスを選択してください。"
+options:
+  - { id: a, text: "IAM ロールまたは AWS IAM Identity Center を使用して一時的な認証情報を取得し、AWS SDK 経由で Bedrock を呼び出す" }
+  - { id: b, text: "自動化されたノートブックの実行のために、IAM ユーザーのアクセスキーを Git リポジトリ内の共有 AWS 認証情報ファイルに保存する" }
+  - { id: c, text: "サードパーティモデルをサブスクライブする際に aws-marketplace:ViewSubscriptions、aws-marketplace:Subscribe、aws-marketplace:Unsubscribe を付与するインラインポリシーを割り当てる" }
+  - { id: d, text: "将来の Bedrock モデルの追加を自動的に機能させるため、本番環境で AmazonBedrockFullAccess と無期限の IAM ユーザーキーを保持する" }
+explanation:
+  correct: "IAM ロールと IAM Identity Center は一時的な認証情報を発行し、AWS SDK はリクエストの署名、再試行、エラー処理を自動的に行います。また、サードパーティモデルのサブスクリプションには、aws-marketplace のサブスクリプション権限を明示的に付与する必要があります。"
+  wrong:
+    b: "共有の認証情報ファイルではキーが平文で保存されるため、リテラルのキーをプロジェクトファイル内に置いてはなりません。"
+    d: "AWS は、AmazonBedrockFullAccess を最小権限の権限に置き換え、検証後に一時的な PoC 用 IAM ユーザーを削除することを推奨しています。"
+

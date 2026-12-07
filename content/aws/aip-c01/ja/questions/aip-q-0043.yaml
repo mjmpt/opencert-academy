@@ -1,0 +1,16 @@
+id: aip-q-0043
+exam: aip-c01
+lang: ja
+scenario: "データパイプラインは、AWS Lambda のループから 5 秒ごとに GetModelInvocationJob と GetModelCustomizationJob を呼び出しており、コンピューティングを浪費し、API のレート制限エラーを引き起こしています。"
+question: "AWS のサービスイベントについては無料で、Bedrock のジョブの状態変化をほぼリアルタイムで配信することで、ポーリングを不要にする AWS サービスはどれですか。"
+options:
+  - { id: a, text: "Bedrock のインターフェイス VPC エンドポイントに接続された VPC フローログ" }
+  - { id: b, text: "Amazon API Gateway で有効にされた AWS X-Ray のアクティブトレーシング" }
+  - { id: c, text: "Bedrock ナレッジベースのベクトルストアとして接続された Amazon OpenSearch Serverless" }
+  - { id: d, text: "Bedrock のジョブの状態変化イベントに一致する Amazon EventBridge のルール" }
+explanation:
+  correct: "Amazon Bedrock は、モデルのカスタマイズジョブとバッチ推論ジョブの状態変化を、AWS サービスイベントについては無料で、ほぼリアルタイムに Amazon EventBridge へ送信し、ポーリングのループを不要にします。"
+  wrong:
+    a: "VPC フローログは IP ネットワークトラフィックのメタデータを記録するもので、Bedrock のバッチジョブやカスタマイズジョブの状態遷移は記録しません。"
+    b: "AWS X-Ray は複数のホップをまたぐ同期的なリクエストの遅延を追跡するもので、Bedrock のジョブの完了イベントを発行するものではありません。"
+    c: "OpenSearch Serverless はベクトルの埋め込みを保存して検索するもので、非同期のジョブの状態イベントをルーティングするものではありません。"

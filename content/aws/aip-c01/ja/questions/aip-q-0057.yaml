@@ -1,0 +1,16 @@
+id: aip-q-0057
+exam: aip-c01
+lang: ja
+scenario: "開発者が、`PROMPT_ATTACK` を有効にしたガードレールとともに `InvokeModel` を呼び出しています。しかし、ユーザープロンプト内の敵対的な指示はフィルタリングされずに通過し、一方でシステム指示は誤検知を引き起こします。"
+question: "信頼できないユーザーのテキストを `InvokeModel` で評価してプロンプト攻撃を検出しつつ、システムプロンプトにはフラグを立てないようにするには、開発者は何を変更すべきですか。"
+options:
+  - { id: a, text: "信頼できないユーザーのテキストのみを、リクエストの `tagSuffix` に一致する `<amazon-bedrock-guardrails-guardContent_xyz>` タグで囲む" }
+  - { id: b, text: "コンテンツフィルターはツール仕様をスキップするため、システムプロンプトを `toolSpec` ブロックに移す" }
+  - { id: c, text: "`PROMPT_ATTACK` で `outputStrength` を `HIGH` に設定し、モデルの生成後に Bedrock がプロンプトを検査するようにする" }
+  - { id: d, text: "`tierConfig` を `STANDARD` から `CLASSIC` に切り替え、プロンプト漏えいの検出が生のプロンプト文字列を検査するようにする" }
+explanation:
+  correct: "`InvokeModel` と `InvokeModelWithResponseStream` では、信頼できないユーザーのテキストが `<amazon-bedrock-guardrails-guardContent_xyz>` タグで囲まれていない限り、`PROMPT_ATTACK` フィルターはプロンプト攻撃を評価しません。ユーザーのテキストを分離すると、システム指示が誤検知を引き起こすことも防げます。"
+  wrong:
+    b: "`InvokeModel` では `tagSuffix` を伴う XML 入力タグを使用します。ユーザー入力をタグで囲まないと、プロンプト攻撃のフィルタリングが無効になります。"
+    c: "プロンプト攻撃は入力を標的にするものです。`InvokeModel` で入力タグがないと、プロンプト攻撃フィルターはまったく実行されません。"
+    d: "`CLASSIC` 階層にはプロンプト漏えいの検出機能がありません。また、入力タグを省略すると、`InvokeModel` でのプロンプト攻撃フィルタリングは依然として行われません。"

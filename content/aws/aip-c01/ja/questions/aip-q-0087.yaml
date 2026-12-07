@@ -1,0 +1,16 @@
+id: aip-q-0087
+exam: aip-c01
+lang: ja
+scenario: "オーケストレーション用の Lambda が、夜間ジョブの完了を検知するために 5 秒ごとに `GetModelInvocationJob` と `GetModelCustomizationJob` をポーリングしており、API のレート制限に達しています。"
+question: "イベントの料金をかけずに、ポーリングの負荷とレート制限エラーを解消するのは何ですか。"
+options:
+  - { id: a, text: "Amazon Bedrock のバッチ推論とモデルカスタマイズのジョブの状態変化イベントに一致する Amazon EventBridge ルールを作成する" }
+  - { id: b, text: "宣言型ポリシーの呼び出しには無制限のクォータがあるため、`DescribeEffectivePolicy` を 1 秒間隔でポーリングするように切り替える" }
+  - { id: c, text: "`AWS/Bedrock/Guardrails` の `Invocations` を 1 分ごとにクエリし、バッチジョブの完了時刻を推測する" }
+  - { id: d, text: "`Invocations` で `ANOMALY_DETECTION_BAND` を有効にし、夜間のバッチ推論が終了したときにアラームをトリガーする" }
+explanation:
+  correct: "Amazon Bedrock は、モデルカスタマイズのジョブとバッチ推論のジョブの状態変化イベントを、ほぼリアルタイムで Amazon EventBridge に発行します。イベントの料金はかからず、`Get*` のポーリングループを置き換え、API のレート制限によるスロットリングを防ぎます。"
+  wrong:
+    b: "`DescribeEffectivePolicy` は、バッチやカスタマイズのジョブの状態ではなく、`BEDROCK_POLICY` のガードレールの継承を確認します。"
+    c: "ガードレールのメトリクスは、非同期のバッチ推論やカスタマイズのジョブの状態ではなく、`ApplyGuardrail` のトラフィックを追跡します。"
+    d: "異常検知は、決定的なジョブ完了の状態イベントを発行するのではなく、予期しないメトリクスの変化を警告します。"

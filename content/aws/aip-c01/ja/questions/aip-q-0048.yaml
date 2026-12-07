@@ -1,0 +1,16 @@
+id: aip-q-0048
+exam: aip-c01
+lang: ja
+scenario: "事前のコスト見積もりツールは、Anthropic Claude のモデルに対して bedrock-runtime で count_tokens を呼び出します。このモデルは、bedrock-runtime では専らクロスリージョン推論（CRIS）経由でのみ提供されており、SDK が検証エラーを発生させます。"
+question: "この CRIS 専用の Claude モデルについて、推論の前に入力トークンを数えるにはどうすべきですか。"
+options:
+  - { id: a, text: "bedrock:InvokeModelWithResponseStream の権限を追加し、ConverseStream のペイロードを count_tokens に送信する" }
+  - { id: b, text: "Converse を additionalModelResponseFieldPaths 付きで呼び出し、課金されずにトークンの使用状況を調べる" }
+  - { id: c, text: "maxTokens を 0 に設定して bedrock-runtime の InvokeModel を呼び出し、入力トークンを測定する" }
+  - { id: d, text: "bedrock-mantle:CountTokens の権限を持つ bedrock-mantle の count_tokens エンドポイントに、SigV4 または API キーで POST リクエストを送信する" }
+explanation:
+  correct: "bedrock-runtime でのみクロスリージョン推論（CRIS）経由で提供される Anthropic Claude のモデルは、そこでの count_tokens の検証に失敗します。呼び出し元は、bedrock-mantle:CountTokens の権限で認可された bedrock-mantle の count_tokens エンドポイントを対象にする必要があります。"
+  wrong:
+    a: "CountTokens には bedrock:CountTokens と bedrock:InvokeModel が必要で、CRIS 専用の Claude モデルには、リージョナルの bedrock-runtime の CountTokens エンドポイントがありません。"
+    b: "Converse を呼び出すとモデルの推論が実行され、トークン料金が発生するため、無料の事前カウントにはなりません。"
+    c: "InvokeModel はトークン数を数える API ではなく推論の操作であり、CRIS エンドポイントの制限を回避することはできません。"

@@ -1,0 +1,16 @@
+id: aip-q-0075
+exam: aip-c01
+lang: ja
+scenario: "医療ポリシーの検索ポータルは、ポリシーと図を Amazon S3 に保存しています。テキストのチャンクと視覚要素の両方への引用を付けて、合成された回答を返す、単一のマネージドな Amazon Bedrock Knowledge Bases の API 呼び出しが必要です。"
+question: "この要件を満たす Knowledge Bases の操作はどれですか。"
+options:
+  - { id: a, text: "`Retrieve`" }
+  - { id: b, text: "`GenerateQuery`" }
+  - { id: c, text: "`RetrieveAndGenerate`" }
+  - { id: d, text: "`AgenticRetrieveStream`" }
+explanation:
+  correct: "`RetrieveAndGenerate` は、検索と基盤モデルによる生成を 1 回のマネージドな呼び出しで組み合わせ、裏付けとなるソースのチャンクと視覚要素を指す引用付きで、自然言語の回答を返します。"
+  wrong:
+    a: "`Retrieve` は、回答を生成するための基盤モデルを呼び出さず、ソースのチャンクまたは画像をそのまま返します。"
+    b: "`GenerateQuery` は、自然言語の質問を、構造化データストア向けの構造化クエリに変換します。"
+    d: "`AgenticRetrieveStream` は、クエリを分解し、重複排除されたチャンクとトレースをストリーミングするもので、最終的に生成された回答を返すものではありません。"

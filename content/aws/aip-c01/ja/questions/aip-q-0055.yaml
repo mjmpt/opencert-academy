@@ -1,0 +1,15 @@
+id: aip-q-0055
+exam: aip-c01
+lang: ja
+scenario: "エンジニアリングリードが、新しい Amazon Bedrock の開発者向けに、IDE のツール、AWS SDK の機能、IAM 認証情報の管理を扱うオンボーディングガイドを作成しています。"
+question: "AWS ドキュメントの記述のうち、正しいものを 2 つ選択してください。"
+options:
+  - { id: a, text: "AmazonBedrockFullAccess を持つ開発者は、aws-marketplace の IAM 権限がなくても、サードパーティの Marketplace モデルにサブスクライブできる" }
+  - { id: b, text: "AWS SDK を使うには、Converse を呼び出す前に開発者が独自の SigV4 署名ロジックを実装する必要がある" }
+  - { id: c, text: "開発者は、IAM ユーザーのアクセスキーを埋め込んだり、ルート認証情報を使ったりするのではなく、IAM Identity Center または IAM ロールを使って認証すべきである" }
+  - { id: d, text: "個人の開発者は、AWS Builder ID を使って、対応する IDE の Amazon Q Developer に無料でサインインし、インラインのコード補完やセキュリティスキャンを利用できる" }
+explanation:
+  correct: "AWS は、静的なアクセスキーやルート認証情報ではなく、IAM ロールまたは IAM Identity Center による一時的な認証情報の利用を推奨しています。また、個人の開発者は AWS Builder ID を使って、対応する IDE の Amazon Q Developer に無料でサインインできます。"
+  wrong:
+    a: "AmazonBedrockFullAccess があっても、サードパーティモデルをサブスクライブするには、aws-marketplace:ViewSubscriptions、Subscribe、Unsubscribe の権限が必要です。"
+    b: "AWS SDK は、暗号化された署名（SigV4）、再試行、各言語のエラー処理を自動的に行います。"

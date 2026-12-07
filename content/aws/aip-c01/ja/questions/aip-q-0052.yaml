@@ -1,0 +1,16 @@
+id: aip-q-0052
+exam: aip-c01
+lang: ja
+scenario: "運用チームが、Prompt management のテンプレート、ナレッジベース、Lambda のメールノードを接続した Amazon Bedrock Flow を更新しました。アプリケーションコードを再デプロイせずに、安全なアップグレードと即時のロールバックを行う必要があります。"
+question: "この要件を満たすデプロイのワークフローはどれですか。"
+options:
+  - { id: a, text: "作業ドラフトをテスト用に準備し、変更不可のバージョンを公開して、InvokeFlow で使用するエイリアスをそのバージョンに向ける" }
+  - { id: b, text: "本番の InvokeFlow の呼び出し元が、作業ドラフトを直接対象とするように構成する" }
+  - { id: c, text: "フローを Step Functions にエクスポートし、ワークフローの実行ごとに EndSession を呼び出す" }
+  - { id: d, text: "更新したフローを Bedrock コンソールのプレイグラウンドでテストし、Provisioned Throughput を接続する" }
+explanation:
+  correct: "Bedrock Flows には 3 段階のライフサイクルがあります。作業ドラフトをテスト用に準備し、変更不可のバージョンのスナップショットを公開し、エイリアス経由で InvokeFlow の呼び出しを振り分けます。このエイリアスは、コードを変更せずにバージョンを切り替えられます。"
+  wrong:
+    b: "本番環境で作業ドラフトを呼び出すと、変更不可のスナップショットを作成できず、エイリアスによる即時のロールバックもできなくなります。"
+    c: "EndSession は Bedrock のセッション管理 API に属するもので、Bedrock Flows のデプロイやロールバックには関係しません。"
+    d: "コンソールのプレイグラウンドは個々のモデルをテストするもので、Flows をデプロイするものではありません。Provisioned Throughput はモデルの容量を管理するものです。"

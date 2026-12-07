@@ -1,0 +1,16 @@
+id: aip-q-0084
+exam: aip-c01
+lang: ja
+scenario: "運用チームは、キャパシティのアラームに `bedrock-runtime` の `EstimatedTPMQuotaUsage` CloudWatch メトリクスだけに頼っています。それでもピーク時のトラフィックで、予期しない `InvocationThrottles` エラーが発生しています。"
+question: "`EstimatedTPMQuotaUsage` がスロットリングを予測できなかったのはなぜですか。"
+options:
+  - { id: a, text: "`EstimatedTPMQuotaUsage` は `InvokeModel` の呼び出しだけを追跡し、`Converse` と `ConverseStream` のトラフィックは除外する" }
+  - { id: b, text: "`EstimatedTPMQuotaUsage` は `CacheWriteInputTokenCount` を省略する。一方、スロットリングはキャッシュ読み取りのみをカウントする" }
+  - { id: c, text: "`EstimatedTPMQuotaUsage` は概算にすぎず、一方でスロットリングは入力トークンと `max_tokens` の事前予約を強制する" }
+  - { id: d, text: "`EstimatedTPMQuotaUsage` は、システムレベルのスロットリングの代わりに `InvocationClientErrors` を報告する" }
+explanation:
+  correct: "`EstimatedTPMQuotaUsage` は概算であり、それ単独でキャパシティ計画の信号とすべきではありません。実際のスロットリングの判断は、入力トークンと要求された `max_tokens` の事前予約に基づきます。"
+  wrong:
+    a: "`bedrock-runtime` の `AWS/Bedrock` 名前空間の実行時メトリクスは、`InvokeModel` と `Converse` の両 API を対象とします。"
+    b: "`CacheWriteInputTokenCount` は TPM クォータにカウントされますが、`CacheReadInputTokenCount` は TPM クォータにカウントされません。"
+    d: "クォータによる拒否は `InvocationClientErrors` または `InvocationThrottles` に現れますが、`EstimatedTPMQuotaUsage` はトークンのクォータ使用量を概算します。"

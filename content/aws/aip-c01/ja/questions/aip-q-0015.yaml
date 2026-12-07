@@ -1,0 +1,17 @@
+id: aip-q-0015
+exam: aip-c01
+lang: ja
+scenario: "Amazon Bedrock Converse API を使用している開発者は、決定論的な分類結果を求めており、閉じ区切り文字列を出力した時点で、モデルが直ちに生成を停止するようにしたいと考えています。"
+question: "どの inferenceConfig の設定でこれを実現できますか。"
+options:
+  - { id: a, text: "temperature を 1.0 付近に設定し、閉じ区切り文字列を additionalModelRequestFields で指定する" }
+  - { id: b, text: "inferenceConfig 内の topK を 1 に設定し、stopSequences を空のままにする" }
+  - { id: c, text: "topP を 1.0 に設定し、maxTokens を省略して、分類後にモデルが自然に停止するようにする" }
+  - { id: d, text: "temperature を 0 付近の低い値に設定し、閉じ区切り文字列を inferenceConfig 内の stopSequences に含める" }
+explanation:
+  correct: "temperature を下げると次のトークンの確率分布が急になり、回答が決定論的になります。また、stopSequences は、一致する文字が現れた時点で生成を直ちに停止させます。"
+  wrong:
+    a: "temperature を高くするとランダム性が増し、決定論的にはなりません。また、stopSequences は標準的な inferenceConfig のフィールドです。"
+    b: "Top K はプロバイダー固有の設定であり、inferenceConfig ではなく additionalModelRequestFields またはネイティブのボディに置かれます。"
+    c: "topP を 1.0 にしても、決定性のためにトークンのプールが制限されることも、特定の区切り文字で停止することもありません。"
+

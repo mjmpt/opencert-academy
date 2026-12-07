@@ -1,0 +1,16 @@
+id: aip-q-0047
+exam: aip-c01
+lang: ja
+scenario: "エンジニアが、Converse 呼び出しの outputConfig.textFormat に、15 個の任意のプロパティを持つ JSON スキーマを追加しました。最初のリクエストは HTTP 400 ValidationException で直ちに失敗し、スキーマを減らした後は、最初のリクエストが 30 秒でタイムアウトしました。"
+question: "両方の失敗の原因は何で、エンジニアはどのように解決すべきですか。"
+options:
+  - { id: a, text: "構造化出力は enum 値を禁止し、文法を 10 分間キャッシュします。InvokeModel と正規表現による解析に切り替える" }
+  - { id: b, text: "構造化出力では additionalProperties を true に設定し、maxTokens を 512 未満にする必要があるため、maxTokens を下げる" }
+  - { id: c, text: "スキーマでは任意のプロパティは最大 12 個までで、additionalProperties は false に設定する必要があります。また、初回の文法のコンパイルには最大 90 秒かかるため、SDK の読み取りタイムアウトを少なくとも 120 秒に引き上げる" }
+  - { id: d, text: "構造化出力は Converse ではサポートされていないため、スキーマを additionalModelRequestFields に渡し、適応型リトライを使う" }
+explanation:
+  correct: "構造化出力は、ネストしたオブジェクトをまたいで、additionalProperties を false に設定することと、任意のプロパティ 12 個までの上限を強制します。初回の文法のコンパイルには最大 90 秒かかり、その後 24 時間キャッシュされるため、SDK の読み取りタイムアウトは少なくとも 120 秒必要です。"
+  wrong:
+    a: "構造化出力は enum をサポートし、文法を 24 時間キャッシュします。正規表現による解析はスキーマのエラーを再び引き起こします。"
+    b: "すべてのオブジェクトで additionalProperties を false に設定する必要があり、maxTokens を低すぎる値にすると JSON のレスポンスが切り詰められます。"
+    d: "Converse は outputConfig.textFormat で構造化出力をサポートしており、90 秒のコンパイル中の 30 秒の読み取りタイムアウトは、リトライでは解決しません。"

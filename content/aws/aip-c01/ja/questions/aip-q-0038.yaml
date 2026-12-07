@@ -1,0 +1,16 @@
+id: aip-q-0038
+exam: aip-c01
+lang: ja
+scenario: "チームは、us-east-1 で 2025 年 7 月 16 日以降に Amazon Nova Pro モデルをファインチューニングしました。これは、日中にバースト的なトラフィックがあり、夜間はトラフィックがゼロになる社内のチケット分類器に使われます。経営陣は、固定の時間単位のコンピューティング料金なしで、最も低いコストを求めています。"
+question: "チームは、このファインチューニング済みモデルをどのようにデプロイして呼び出すべきですか。"
+options:
+  - { id: a, text: "CreateCustomModelDeployment を呼び出し、返された customModelDeploymentArn を modelId として渡す" }
+  - { id: b, text: "1 つの Model Unit と 6 か月の契約期間で Provisioned Throughput を購入する" }
+  - { id: c, text: "モデルの Provisioned Throughput ARN を対象とした Bedrock のバッチ推論ジョブを送信する" }
+  - { id: d, text: "ファインチューニング済みの Nova の重みを、SageMaker Serverless Inference の GPU エンドポイントにエクスポートする" }
+explanation:
+  correct: "us-east-1 で対象となるカスタムの Amazon Nova モデルは、CreateCustomModelDeployment を使ってオンデマンドでデプロイできるため、Provisioned Throughput の時間単位の料金なしで、トークンごとの料金を支払うだけで済みます。"
+  wrong:
+    b: "Provisioned Throughput は、夜間にアイドル状態であっても固定の Model Unit 料金を時間単位で課金し、途中で早期に削除することはできません。"
+    c: "バッチ推論は Provisioned Throughput のモデルではサポートされておらず、日中のインタラクティブなバーストではなく、Amazon S3 からオフラインで実行されます。"
+    d: "SageMaker Serverless Inference は GPU をサポートしておらず、Nova のカスタムモデルは Bedrock でホストされます。"

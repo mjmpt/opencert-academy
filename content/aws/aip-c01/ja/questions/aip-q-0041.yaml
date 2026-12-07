@@ -1,0 +1,16 @@
+id: aip-q-0041
+exam: aip-c01
+lang: ja
+scenario: "フィンテックのチームは、AWS Lambda と Amazon Bedrock を基盤とする、対話的でステートフルな全二重のチャットアプリケーションを構築しています。ユーザーは既存の Amazon Cognito ユーザープールで認証する必要があり、リクエストはウェブの攻撃に対して検査されなければなりません。"
+question: "これらの要件を満たす Amazon API Gateway の構成はどれですか。"
+options:
+  - { id: a, text: "認可機能なしの HTTP API を NAT Gateway 経由でルーティングする" }
+  - { id: b, text: "Cognito なしで PrivateLink エンドポイントのみに接続された REST API" }
+  - { id: c, text: "AWS WAF および Amazon Cognito ユーザープールと統合された WebSocket API" }
+  - { id: d, text: "チャットのフレームを InvokeModel に直接転送する Amazon EventBridge のルール" }
+explanation:
+  correct: "API Gateway の WebSocket API は、対話的なチャットのためにステートフルな全二重通信を提供します。また、API Gateway は Amazon Cognito ユーザープールおよび AWS WAF とネイティブに統合されます。"
+  wrong:
+    a: "HTTP API はステートレスなクライアントとサーバーの通信を使い、ステートフルな全二重接続ではなく、ここでは Cognito や WAF による保護もありません。"
+    b: "REST API はステートレスな HTTP 通信を提供するもので、ステートフルな全二重のメッセージングではありません。"
+    d: "EventBridge は非同期の AWS サービスの状態変化イベントをルーティングするもので、ステートフルな全二重のクライアント接続ではありません。"

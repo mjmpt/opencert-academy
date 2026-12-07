@@ -1,0 +1,16 @@
+id: aip-q-0072
+exam: aip-c01
+lang: ja
+scenario: "金融コンプライアンスチームは、Amazon Bedrock で、自動化された不正利用レビューの対象となる Anthropic のモデルを使用しています。ポリシーでは、フラグが立てられたプロンプトと出力は、会社自身のセキュリティチームが、自社の KMS で暗号化された S3 バケット内でのみレビューし、AWS の人間のレビュー担当者は決して関与しないことが義務付けられています。"
+question: "これらの Anthropic のモデルへのアクセスを維持しつつ、この要件を満たす構成はどれですか。"
+options:
+  - { id: a, text: "`UpdateProject` で `data_retention_mode` を `none` に設定し、`aws_review` を拒否する SCP を付与する" }
+  - { id: b, text: "AWS のレビュー担当者はケースのメタデータのみを受け取りトランスクリプトは受け取らないため、デフォルトの AWS による人間のレビューを有効のままにする" }
+  - { id: c, text: "アカウントを OpenAI Private Safety Processing（PSP）に登録し、トランスクリプトをレビューなしで S3 バケットに保持する" }
+  - { id: d, text: "アカウントを Anthropic Enterprise Frontier Safeguards（EFS）に登録し、フラグが立ったケースを、自社の KMS で暗号化された S3 バケットに直接書き込んで、自社でセルフレビューさせる" }
+explanation:
+  correct: "Anthropic Enterprise Frontier Safeguards（EFS）に登録すると、Bedrock はフラグが立ったケースとトランスクリプトを、自社の KMS で暗号化された Amazon S3 バケットに直接書き込むように構成されます。これにより、社内のチームがレビューを行い、レビュー期間が終わる前に対応できます。"
+  wrong:
+    a: "`aws_review` を拒否すると、アクセスの条件としてモデルの利用レビューを求めるプロバイダーのモデルが無効になります。"
+    b: "デフォルトの AWS による人間のレビューでは、スコープが限定された AWS のレビュー担当者がフラグの立ったトランスクリプトを確認します。プロバイダーが受け取るのはケースのメタデータのみです。"
+    c: "Private Safety Processing は、Anthropic のモデルではなく、OpenAI のモデル（自動レビューのみ）に適用されます。"

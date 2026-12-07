@@ -1,0 +1,16 @@
+id: aip-q-0024
+exam: aip-c01
+lang: ja
+scenario: "Managed Knowledge Base の試験運用中、サポートエンジニアは、複数の部分からなるトラブルシューティングの質問で重要な段落が見逃されていることに気づきました。一方、候補の集合が大きいと、話題は似ているが役に立たない文章が含まれ、プロンプトのトークン数と遅延を増やしています。"
+question: "両方の問題に対処する 2 つの機能を選択してください。"
+options:
+  - { id: a, text: "AgenticRetrieveStream を使用して複雑なクエリをサブクエリに分解し、重複を除いたソースチャンクをストリーミングで返す" }
+  - { id: b, text: "Amazon Bedrock のリランカーモデルを適用して、テキストの候補チャンクを関連性で並べ替え、生成モデルに送るチャンクを減らす" }
+  - { id: c, text: "Rerank API に生の機器の図の画像を送信し、生成の前にビジュアルグラウンディングのスコアを引き上げる" }
+  - { id: d, text: "非構造化の製品マニュアルを生成された SQL でクエリするために、Retrieve を GenerateQuery に置き換える" }
+explanation:
+  correct: "AgenticRetrieveStream は Managed Knowledge Bases 上で、複数の部分からなる質問をサブクエリに分解します。一方、リランカーモデルはテキストの候補を関連性で採点するため、より小さく整理されたプロンプトが FM に届きます。"
+  wrong:
+    c: "Amazon Bedrock のリランカーモデルは、生の画像ではなく、テキストデータに対してのみ機能します。"
+    d: "GenerateQuery は、非構造化のマニュアルではなく、構造化データストア向けのクエリに自然言語を変換します。"
+

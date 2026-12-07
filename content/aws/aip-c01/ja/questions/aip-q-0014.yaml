@@ -1,0 +1,16 @@
+id: aip-q-0014
+exam: aip-c01
+lang: ja
+scenario: "チームは、PDF の文書ブロックと outputConfig.textFormat の JSON スキーマによる構造化出力を用いて、Amazon Bedrock Converse API を呼び出すアプリケーションを更新しています。呼び出しは、Nova 以外のモデルでは 400 ValidationException エラーで失敗し、新しいスキーマでの最初の呼び出しでは読み取りタイムアウトが発生します。"
+question: "両方のエラーを解決するために必要な 2 つのアクションを選択してください。"
+options:
+  - { id: a, text: "Base64 エンコードを避けるため、すべての Bedrock 基盤モデルファミリーに対して、文書ブロック内に s3Location を渡す" }
+  - { id: b, text: "モデルが追加の説明フィールドを含められるように、ネストされた JSON スキーマのオブジェクトから additionalProperties を削除する" }
+  - { id: c, text: "文書の形式を、付随するテキストブロックと併せて含め、Nova 以外のモデルを呼び出す際には生の文書バイトを渡す" }
+  - { id: d, text: "スキーマのすべてのオブジェクトに \"additionalProperties\": false を設定し、初回の文法コンパイルのためにクライアントの読み取りタイムアウトを少なくとも 120 秒に構成する" }
+explanation:
+  correct: "Nova 以外のモデルでは、文書の ContentBlocks に生のバイトと、明示的な形式およびテキストブロックが必要です。一方、構造化出力では、すべてのオブジェクトに \"additionalProperties\": false を設定する必要があり、初回の文法コンパイルには最大 90 秒かかります。"
+  wrong:
+    a: "Amazon Nova モデルだけが文書ブロックの s3Location を受け付けます。他のモデルは s3Location を検証エラーで拒否します。"
+    b: "Bedrock の構造化出力スキーマのすべてのオブジェクトは、\"additionalProperties\": false を設定しなければ、400 ValidationException が発生します。"
+

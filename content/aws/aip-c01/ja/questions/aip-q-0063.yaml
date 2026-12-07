@@ -1,0 +1,16 @@
+id: aip-q-0063
+exam: aip-c01
+lang: ja
+scenario: "監査人が、アプリケーションの Bedrock ガードレールで `US_SOCIAL_SECURITY_NUMBER` が `ANONYMIZE` に設定されているにもかかわらず、Amazon CloudWatch のモデル呼び出しログの中に、生の社会保障番号が含まれていることを発見しました。"
+question: "ログに生の PII が含まれていた理由は何ですか。また、チームはどのように是正すべきですか。"
+options:
+  - { id: a, text: "`ANONYMIZE` は、カスタムの正規表現によるルックアラウンドのルールを追加しない限り、数値の識別子をスキップします。先読みを使って正規表現を書き直す" }
+  - { id: b, text: "CloudWatch Logs は、`outputAction` が `NONE` に設定されている場合にのみ、マスクされていない入力を記録します。`outputAction` を `BLOCK` に切り替える" }
+  - { id: c, text: "ガードレールのマスキングは `InvokeModel` にのみ適用され、`Converse` には適用されません。すべての呼び出し元を `InvokeModel` に移行する" }
+  - { id: d, text: "モデル呼び出しのログは元の変更されていないリクエストを記録します。ロググループで Amazon CloudWatch のログデータ保護を有効にして、機密ログデータをマスクする" }
+explanation:
+  correct: "モデル呼び出しのログが有効な場合、ガードレールのマスキングに関係なく、Bedrock は元の変更されていないリクエストを CloudWatch Logs または S3 に書き込みます。Amazon CloudWatch のログデータ保護を有効にすると、ロググループ内の機密値がマスクされます。"
+  wrong:
+    a: "ガードレールのカスタム正規表現フィルターはルックアラウンドの構文をサポートしておらず、呼び出しログも変更されていない入力を記録し続けます。"
+    b: "呼び出しログは、`ANONYMIZE` または `BLOCK` の出力設定に関係なく、常に元の変更されていない入力を保存します。"
+    c: "機密情報フィルターは `Converse` でも機能しますが、呼び出しログは依然として変更されていないリクエストを記録します。"

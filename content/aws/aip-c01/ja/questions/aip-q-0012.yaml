@@ -1,0 +1,17 @@
+id: aip-q-0012
+exam: aip-c01
+lang: ja
+scenario: "AWS Lambda のバリデーターが受信した webhook のペイロードを検証し、欠陥スコアのメトリクスを Amazon CloudWatch に発行しています。エンジニアリングチームは、メトリクスの動作を正確に保ちつつ、欠陥スコアに対して CloudWatch のパーセンタイルアラームを設定する必要があります。"
+question: "PutMetricData を介してメトリクスを発行するとき、Lambda 関数は何を行う必要がありますか。"
+options:
+  - { id: a, text: "複数サンプルの統計セットではなく、生のメトリクスデータポイントを発行し、欠落データのアラームが構成されている場合はアイドル期間中に 0 を発行する" }
+  - { id: b, text: "複数の観測値を --statistic-values のセットに集約し、SampleCount を 1 より大きくして、低い API コストで CloudWatch に p99 パーセンタイルを計算させる" }
+  - { id: c, text: "すべてのメトリクスを 1 秒の高解像度メトリクスに切り替え、PutMetricData の API 呼び出しに対して課金されないようにする" }
+  - { id: d, text: "欠陥がゼロの場合は PutMetricData の呼び出しを省略し、アラームが正常な実行と失敗した Lambda ジョブを自動的に区別できるようにする" }
+explanation:
+  correct: "SampleCount が 1 であるか、Minimum と Maximum が等しい場合を除き、CloudWatch は集約された統計セットからパーセンタイルを計算できません。また、明示的な 0 の値を発行することで、定期的なアラームの正確性が保たれます。"
+  wrong:
+    b: "SampleCount が 1 の場合、または Minimum と Maximum が等しい場合を除き、CloudWatch はパーセンタイルを計算するために生のデータポイントを必要とします。"
+    c: "高解像度メトリクスとアラームも、PutMetricData の呼び出しごとに課金され、コストが増加します。"
+    d: "アイドル期間中に 0 を発行すると、アラームは正常なゼロ欠陥の期間と、壊れたジョブを区別できます。"
+

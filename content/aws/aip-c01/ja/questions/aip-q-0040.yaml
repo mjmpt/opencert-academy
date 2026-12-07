@@ -1,0 +1,15 @@
+id: aip-q-0040
+exam: aip-c01
+lang: ja
+scenario: "エンジニアリングチームは、毎晩の Amazon Bedrock バッチ推論ジョブを実行しており、各レコードにツール定義を含めています。また、予測可能な午前 9 時のトラフィックの急増時にコールドスタートの遅延が発生している、CPU 専用の SageMaker Serverless Inference エンドポイントもあります。"
+question: "バッチでのツール呼び出しの失敗とサーバーレスのコールドスタートの急増を解決する 2 つの操作を選択してください。"
+options:
+  - { id: a, text: "toolConfig を受け付けるように、Converse の呼び出しタイプで Bedrock バッチジョブを構成する" }
+  - { id: b, text: "InvokeModel の呼び出しタイプとネイティブの modelInput ペイロードで Bedrock バッチジョブを構成する" }
+  - { id: c, text: "毎朝サーバーレスエンドポイントをリアルタイムエンドポイントに変換し、夜間にサーバーレスに戻す" }
+  - { id: d, text: "最大同時実行数まで、SageMaker Serverless Inference エンドポイントで Provisioned Concurrency を有効にする" }
+explanation:
+  correct: "ツール定義が必要な Bedrock バッチジョブは、Converse ではなく InvokeModel の呼び出しタイプを使う必要があります。Provisioned Concurrency を有効にすると、サーバーレスのリソースが初期化された状態で保たれ、予測可能なバースト時のコールドスタートによる OverheadLatency を解消します。"
+  wrong:
+    a: "Converse の形式を使う Bedrock バッチジョブは、レコードに toolConfig が含まれると 400 エラーで失敗します。"
+    c: "サーバーレスからリアルタイムへの変換は一方向のみで、リアルタイムエンドポイントをサーバーレスに戻す操作は ValidationError で失敗します。"

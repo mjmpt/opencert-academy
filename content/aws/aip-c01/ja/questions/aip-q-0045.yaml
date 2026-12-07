@@ -1,0 +1,15 @@
+id: aip-q-0045
+exam: aip-c01
+lang: ja
+scenario: "企業は生成 AI のアーキテクチャを統一しようとしています。レガシーな人事ファイル用に既存の Amazon Kendra GenAI インデックスを再利用し、マネージド検索を備えた新しいサポートのコーパスを立ち上げ、AWS CloudFormation を使って、すべてを複数の AWS アカウントとリージョンにデプロイしたいと考えています。"
+question: "AWS のガイダンスに従う設計の選択を 2 つ選択してください。"
+options:
+  - { id: a, text: "既存の Amazon Kendra GenAI インデックスをナレッジベースのソースとして接続し、新しいコーパスは Amazon Bedrock Managed Knowledge Base で構築する" }
+  - { id: b, text: "新しいカスタマーサポートのコーパス用に、2 つ目の Amazon Kendra GenAI インデックスを作成する" }
+  - { id: c, text: "すべての bedrock-mantle のプロジェクトを AWS::Bedrock の CloudFormation 名前空間の下に定義する" }
+  - { id: d, text: "エージェント、ナレッジベース、フロー、ガードレール、プロンプトは AWS::Bedrock の下に、Mantle のプロジェクトは AWS::BedrockMantle の下に定義する" }
+explanation:
+  correct: "既存の Amazon Kendra GenAI インデックスを接続すると、レガシーなドキュメントを再取り込みせずに済み、Amazon Bedrock Managed Knowledge Base は新規構築に適しています。CloudFormation のテンプレートでは、コントロールプレーンのリソースを AWS::Bedrock の下に、Mantle のプロジェクトを AWS::BedrockMantle の下に整理します。"
+  wrong:
+    b: "最適化された検索とマネージドな体験が必要な新規デプロイでは、AWS は Amazon Bedrock Managed Knowledge Base を推奨しています。"
+    c: "bedrock-mantle のプロジェクトは、AWS::Bedrock ではなく、AWS::BedrockMantle の CloudFormation 名前空間の下に属します。"

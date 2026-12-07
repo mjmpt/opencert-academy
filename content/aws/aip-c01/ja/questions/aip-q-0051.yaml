@@ -1,0 +1,16 @@
+id: aip-q-0051
+exam: aip-c01
+lang: ja
+scenario: "Step Functions のステートマシンが、Amazon S3 に保存された 2 MB のプロンプトを使って Amazon Bedrock の基盤モデルを呼び出します。大きなレスポンスは、ステートの実行履歴に残さないようにする必要があります。"
+question: "arn:aws:states:::bedrock:invokeModel の Task 状態は、どのように設定すべきですか。"
+options:
+  - { id: a, text: "スキーマ検証のために、2 MB のペイロードを Input.S3Uri と並べて Body に指定する" }
+  - { id: b, text: "最適化された統合は CreateModelCustomizationJob のみを対象としているため、InvokeModel を AWS Lambda 関数でラップする" }
+  - { id: c, text: "Input.S3Uri のみを設定し、Output.S3Uri は省略して、Step Functions がインラインのステート出力を圧縮するようにする" }
+  - { id: d, text: "Body を省略し、Input.S3Uri と Output.S3Uri の両方に Amazon S3 のパスを指定する" }
+explanation:
+  correct: "ペイロードが 256 KiB を超える場合、Step Functions の bedrock:invokeModel では Body を省略して Input.S3Uri を渡す必要があります。Output.S3Uri を設定すると、レスポンスは S3 に書き込まれ、ステートの履歴には参照のみが保存されます。"
+  wrong:
+    a: "Body と Input の両方を指定するのは無効です。Body は 256 KiB に制限されており、Step Functions は Body の内容を検証しません。"
+    b: "Step Functions は、InvokeModel と CreateModelCustomizationJob の両方に最適化された統合を提供しています。"
+    c: "Output.S3Uri を省略すると、モデルの完全なレスポンスがインラインでステートの出力に入り、Step Functions のペイロード上限に抵触するおそれがあります。"

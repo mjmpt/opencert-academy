@@ -1,0 +1,16 @@
+id: aip-q-0033
+exam: aip-c01
+lang: ja
+scenario: "エンジニアが、Amazon Bedrock の Converse API を、toolConfig にツール定義を含めて呼び出し、複数のモデルで toolChoice を any に設定しています。チームは、auto の設定のみをサポートするモデルに一部のリクエストをルーティングする計画です。"
+question: "サポートされていない toolChoice の値を含むリクエストはどうなり、stopReason が tool_use のとき、アプリケーションはどのように応答しなければなりませんか。"
+options:
+  - { id: a, text: "Bedrock は自動的に auto にフォールバックし、アプリは名前だけが一致する toolResult ブロックを返す" }
+  - { id: b, text: "Bedrock は toolConfig を無視して end_turn で停止するため、toolResult ブロックは不要である" }
+  - { id: c, text: "Bedrock はサーバー側でツールを自動的に実行し、出力を metadata 内に返す" }
+  - { id: d, text: "Bedrock は ValidationException を発生させ、有効なツール呼び出しに対してアプリは toolUseId に一致する toolResult ブロックを返す" }
+explanation:
+  correct: "any または tool をサポートしないモデルは、auto にフォールバックせず ValidationException で失敗します。有効な呼び出しが tool_use で停止した場合、アプリはツールを実行し、一致する toolUseId を含む toolResult を持つユーザーメッセージを送信します。"
+  wrong:
+    a: "Bedrock はサポートされていない toolChoice の設定をフォールバックせずに失敗させ、toolResult は toolUseId と一致しなければなりません。"
+    b: "サポートされていない toolChoice を送ると、toolConfig を黙って無視するのではなく、リクエストが失敗します。"
+    c: "サーバー側のツール実行は、Converse の自動的なフォールバックではなく、Responses API で利用できます。"

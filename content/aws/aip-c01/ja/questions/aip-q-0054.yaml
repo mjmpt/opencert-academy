@@ -1,0 +1,16 @@
+id: aip-q-0054
+exam: aip-c01
+lang: ja
+scenario: "開発者が Amazon Bedrock で画像生成モデルをファインチューニングし、そのモデル向けに Provisioned Throughput を購入しましたが、Bedrock コンソールのプレイグラウンドでカスタムモデルが見つかりません。"
+question: "カスタムモデルがコンソールのプレイグラウンドに表示されないのはなぜですか。また、開発者はどのようにモデルを呼び出す必要がありますか。"
+options:
+  - { id: a, text: "コンソールのプレイグラウンドは bedrock-mantle エンドポイントのみをサポートしているため、まず CreateCustomModelDeployment を呼び出す" }
+  - { id: b, text: "コンソールのプレイグラウンドはカスタムモデルをサポートしていないため、AWS SDK または CLI を使って Bedrock API からプログラムで呼び出す" }
+  - { id: c, text: "コンソールのプレイグラウンドでは、Provisioned Throughput のモデルを表示する前に AWS Builder ID でのサインインが必要である" }
+  - { id: d, text: "カスタムモデルがプレイグラウンドに表示されるのは、aws-marketplace:Subscribe の IAM 権限を付与した後のみである" }
+explanation:
+  correct: "コンソールのプレイグラウンドはカスタムモデルをサポートしていません。モデルをカスタマイズして Provisioned Throughput を購入した後は、Bedrock API を介してプログラムからテストし、呼び出す必要があります。"
+  wrong:
+    a: "エンドポイントに関係なく、カスタムモデルはコンソールのプレイグラウンドから除外されます。また、CreateCustomModelDeployment がサポートするのは特定の Nova モデルと Llama 3.3 70B モデルのみです。"
+    c: "AWS Builder ID は Amazon Q Developer への無料のサインインを提供するものであり、Bedrock のプレイグラウンドでカスタムモデルにアクセスするためのものではありません。"
+    d: "Marketplace の権限は、サードパーティモデルのサブスクリプションを管理するものであり、コンソールのプレイグラウンドにカスタムモデルを表示するためのものではありません。"

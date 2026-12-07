@@ -1,0 +1,16 @@
+id: aip-q-0039
+exam: aip-c01
+lang: ja
+scenario: "医療のパイプラインは、450 MB のマルチモーダル PDF のバンドルに対して、カスタムの GPU アクセラレーション対応コンテナを実行しています。各ジョブの実行には最大 25 分かかります。アーキテクトは、リクエストのキューが空のとき、インスタンスをゼロまでスケールダウンさせたいと考えています。"
+question: "ペイロードサイズ、GPU、実行時間、およびアイドル時のスケーリングの要件を満たすホスティングの選択肢はどれですか。"
+options:
+  - { id: a, text: "Provisioned Concurrency を備えた、6144 MB RAM の Amazon SageMaker Serverless Inference" }
+  - { id: b, text: "拡張メトリクスを有効にした Amazon SageMaker AI のリアルタイムエンドポイント" }
+  - { id: c, text: "AsyncInferenceConfig と InvokeEndpointAsync を使う Amazon SageMaker の非同期推論" }
+  - { id: d, text: "Converse の呼び出し形式で構成された Amazon Bedrock のバッチ推論" }
+explanation:
+  correct: "SageMaker の非同期推論は、GPU または CPU インスタンスで最大 1 GB のペイロードと最大 1 時間の処理時間をサポートし、キューが空のときはインスタンスをゼロまで自動スケーリングできます。"
+  wrong:
+    a: "Serverless Inference は CPU のコンテナのみをサポートしており、450 MB のペイロードや 25 分の実行時間を扱うことはできません。"
+    b: "リアルタイムエンドポイントは対話的な低レイテンシのトラフィックを処理するもので、25 分のリクエストや 450 MB の同期ペイロードではタイムアウトします。"
+    d: "Bedrock のバッチ推論は、カスタムの GPU コンテナではなく、Bedrock が管理する基盤モデルを実行します。"

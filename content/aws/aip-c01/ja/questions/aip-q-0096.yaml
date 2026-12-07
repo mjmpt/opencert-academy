@@ -1,0 +1,16 @@
+id: aip-q-0096
+exam: aip-c01
+lang: ja
+scenario: "階層チャンキングを構成し、Amazon S3 vector bucket を使用した Knowledge Base は、検索クエリで `numberOfResults` より少ないチャンクを返し、大きなチャンクの取り込みに失敗します。"
+question: "階層チャンキングにおける、両方の症状を説明するものは何ですか。"
+options:
+  - { id: a, text: "階層チャンキングは `Breakpoint percentile threshold` より小さいチャンクを破棄し、`x-amz-bedrock-kb-document-page-number` を省略する" }
+  - { id: b, text: "階層チャンキングには `AgenticRetrieveStream` が必要であり、音声を 5 秒の境界で分割する" }
+  - { id: c, text: "階層チャンキングは `size` の後に `post_filter` を設定するため、10,000 文字を超える表を含む文書が破棄される" }
+  - { id: d, text: "同じ親を共有する子チャンクは 1 つの結果にまとめられ、合計 8,000 トークンを超えると Amazon S3 vector bucket の上限に達する" }
+explanation:
+  correct: "階層チャンキングは、精度の高い子チャンクを検索したうえで、それらをより広い親チャンクに置き換えます。同じ親を共有する子チャンクはまとめられるため、返される項目は `numberOfResults` より少なくなります。Amazon S3 vector bucket では、階層チャンクの合計トークン数が 8,000 を超えないようにし、`AMAZON_BEDROCK_TEXT` と `AMAZON_BEDROCK_METADATA` をフィルタ不可としてマークしてください。"
+  wrong:
+    a: "`Breakpoint percentile threshold` はセマンティックチャンキングに属し、ページ番号の欠落は `no chunking` で発生します。"
+    b: "`AgenticRetrieveStream` はエージェント型の検索オペレーションであり、5 秒の境界は Nova のマルチモーダル埋め込みに適用されます。"
+    c: "`post_filter` は OpenSearch のクエリ句であり、10,000 文字を超える表は、一致したチャンクを、より広いコンテキストなしで返します。"

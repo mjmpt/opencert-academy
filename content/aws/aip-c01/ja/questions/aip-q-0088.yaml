@@ -1,0 +1,16 @@
+id: aip-q-0088
+exam: aip-c01
+lang: ja
+scenario: "コンプライアンスチームは、Amazon Bedrock の LLM-as-a-judge 評価ジョブで、AWS 外でホストされている既存のモデルが生成した回答を採点したいと考えています。Bedrock 内で推論を再実行する費用は避けたいです。"
+question: "チームは評価ジョブをどのように構成すべきですか。"
+options:
+  - { id: a, text: "外部モデルを Amazon Bedrock Marketplace の生成モデルとして登録し、プログラムによる自動評価を実行する" }
+  - { id: b, text: "評価の実行中に、Bedrock Flow の `PromptNode` の内側から外部モデルを呼び出す" }
+  - { id: c, text: "Bedrock コンソールの OpenAI Responses API の生成モデルのもとで、外部エンドポイントを選択する" }
+  - { id: d, text: "プロンプトデータセットに事前に取得したレスポンスデータを含めると、Bedrock は生成をスキップして直接評価する" }
+explanation:
+  correct: "LLM-as-a-judge で Amazon Bedrock 以外のモデルを評価する場合は、そのモデルの推論レスポンスデータをプロンプトデータセットに含めます。Amazon Bedrock は生成のステップをスキップし、レスポンスを選択した評価モデルに直接送信します。"
+  wrong:
+    a: "Marketplace のモデルは AWS 内でホストされており、自動評価は外部の生成結果を直接受け付けません。"
+    b: "評価ジョブは、外部推論の再実行を避けるため、生成ターゲットとして Bedrock Flows を実行しません。"
+    c: "Bedrock コンソールは OpenAI Responses API の生成モデルの選択をサポートしておらず、外部モデルは事前に取得したレスポンスデータを使用します。"

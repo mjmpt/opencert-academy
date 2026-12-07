@@ -1,0 +1,16 @@
+id: aip-q-0085
+exam: aip-c01
+lang: ja
+scenario: "いくつかのコンプライアンス文書が Amazon Bedrock Knowledge Base の回答に表示されません。運用チームは、CloudWatch Logs で `RESOURCE_IGNORED` や `EMBEDDING_FAILED` などの文書レベルのステータスを確認する必要があります。"
+question: "Knowledge Base の取り込みログを有効にする API の手順はどれですか。"
+options:
+  - { id: a, text: "Knowledge Base の ARN と CloudWatch のロググループを指定して `PutModelInvocationLoggingConfiguration` を呼び出す" }
+  - { id: b, text: "CloudWatch の `PutDeliverySource` (`APPLICATION_LOGS`)、`PutDeliveryDestination`、`CreateDelivery` を呼び出す" }
+  - { id: c, text: "Knowledge Base のデータソースで、`outputScope` を `FULL` に設定した `PutEnforcedGuardrailConfiguration` を有効にする" }
+  - { id: d, text: "CloudWatch Logs は Knowledge Base のログを受信しないため、`StartIngestionJob` のペイロードを対象とする Amazon EventBridge ルールを設定する" }
+explanation:
+  correct: "Knowledge Base の取り込みログ (`APPLICATION_LOGS`) は、CloudWatch の vended log API (`PutDeliverySource`、`PutDeliveryDestination`、`CreateDelivery`) を `bedrock:AllowVendedLogDeliveryForResource` のパーミッションとともに使用します。これにより、`RESOURCE_IGNORED` や `EMBEDDING_FAILED` のようなジョブレベルおよび文書レベルのステータス理由が出力されます。"
+  wrong:
+    a: "`PutModelInvocationLoggingConfiguration` は、Knowledge Base の取り込みイベントではなく、`bedrock-runtime` のモデルのリクエストとレスポンスを記録します。"
+    c: "ガードレールの適用と `outputScope` は、Knowledge Base の取り込みジョブのイベントではなく、モデルのテキストを検査します。"
+    d: "Knowledge Base は、vended log delivery API を介して `APPLICATION_LOGS` を CloudWatch Logs、S3、または Firehose に配信します。"

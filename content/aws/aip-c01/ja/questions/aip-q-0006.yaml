@@ -1,0 +1,17 @@
+id: aip-q-0006
+exam: aip-c01
+lang: ja
+scenario: "SaaS チームは、Amazon Bedrock 上の本番環境の基盤モデルの modelLifecycle フィールドが Legacy 状態になったことに気づきました。別のチームは、同じベースモデルのバージョンで新しい微調整ジョブを開始できるかを尋ねています。"
+question: "Legacy ライフサイクル状態では何が起こりますか。"
+options:
+  - { id: a, text: "アカウントが 15 日間の非アクティブ状態にならない限り、既存のエンドポイントは提供を継続します。一方、新しい微調整ジョブと新しい Provisioned Throughput エンドポイントはブロックされます" }
+  - { id: b, text: "Amazon Bedrock は End-of-Life の前にアクティブなワークロードを次のモデルバージョンへ自動的に移行するため、コードの更新は不要です" }
+  - { id: c, text: "Amazon Bedrock がモデルを AWS リージョンで無効にする時期は、モデルプロバイダーの外部の廃止日だけで決まります" }
+  - { id: d, text: "Provisioned Throughput を起動前に購入していない限り、Legacy が始まるとすべてのオンデマンド API 呼び出しが直ちに停止します" }
+explanation:
+  correct: "モデルが Legacy に入ると、新規の顧客はそのモデルを採用できなくなります。既存の顧客は 15 日間の非アクティブ状態の後にアクセスを失う可能性があります。また、End-of-Life によってモデルが削除されるまで、新しい Provisioned Throughput と微調整ジョブはブロックされます。"
+  wrong:
+    b: "移行は自動的には行われず、End-of-Life の後は、ワークロードを更新しない限りリクエストが失敗します。"
+    c: "Bedrock のライフサイクル日は AWS 固有のものであり、Bedrock の利用を左右するのは Amazon Bedrock のモデルカードに記載された日付だけです。"
+    d: "Legacy のモデルは、15 日間の非アクティブ規則に従いつつ、End-of-Life まで既存の顧客が引き続き利用できます。"
+

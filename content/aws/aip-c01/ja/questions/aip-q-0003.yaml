@@ -1,0 +1,17 @@
+id: aip-q-0003
+exam: aip-c01
+lang: ja
+scenario: "2 週間の概念実証の間、開発者は Amazon Bedrock でカスタム画像生成モデルを微調整し、チームメンバーにその評価を依頼したいと考えています。Amazon Bedrock コンソールのプレイグラウンドを開くと、そのカスタムモデルは使用できません。"
+question: "開発者はこのカスタムモデルに対するテストをどのように実行すべきですか。"
+options:
+  - { id: a, text: "Provisioned Throughput を使用して、Amazon Bedrock API 経由でカスタムモデルをプログラムから呼び出す" }
+  - { id: b, text: "IAM ユーザーに AmazonBedrockFullAccess を付与すれば、コンソールのプレイグラウンドでカスタム画像生成モデルが有効になる" }
+  - { id: c, text: "AWS Well-Architected Tool にカスタムモデルをインポートして、対話的なプロンプトテストを実行する" }
+  - { id: d, text: "30 日間有効な Amazon Bedrock API キーを生成し、コンソールのプレイグラウンドの設定ペインに貼り付ける" }
+explanation:
+  correct: "コンソールのプレイグラウンドは、対話的なテストのためにベースモデルをサポートします。一方、カスタムモデルには、Provisioned Throughput を用いたプログラムによる API 呼び出しが必要です。"
+  wrong:
+    b: "IAM の権限に関係なく、コンソールのプレイグラウンドはカスタムモデルをサポートしません。"
+    c: "AWS WA Tool はワークロードのアーキテクチャをベストプラクティスに照らしてレビューするものであり、モデル推論は実行しません。"
+    d: "30 日間有効な API キーは、最初のプログラムによる API 呼び出し用であり、プレイグラウンドでカスタムモデルを有効にするものではありません。"
+

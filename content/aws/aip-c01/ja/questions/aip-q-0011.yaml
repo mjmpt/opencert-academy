@@ -1,0 +1,17 @@
+id: aip-q-0011
+exam: aip-c01
+lang: ja
+scenario: "小売分析パイプラインは、ネストされた JSON フィールドや価格が欠落している場合がある、パートナーの商品ファイルを毎日取り込みます。データエンジニアリングチームは、自動スケーリングを支えつつ、カスタムコードを最小限に抑えて、個々の不正なレコードを、キュレーション済みストレージに入る前に分離したいと考えています。"
+question: "どの検証アプローチがこれらの要件を満たしますか。"
+options:
+  - { id: a, text: "生のネストされた JSON ファイルに対して、AWS Glue Data Catalog 上で AWS Glue Data Quality を直接構成する" }
+  - { id: b, text: "毎日のバッチごとに Amazon SageMaker Data Wrangler を対話的に使用し、クリーンな行を手動でエクスポートする" }
+  - { id: c, text: "AWS Glue ETL ジョブ内でネストされた構造を平坦化し、ETL ジョブ内で AWS Glue Data Quality の DQDL ルールを実行して、失敗した行を隔離する" }
+  - { id: d, text: "AWS Glue Data Catalog の Data Quality ルールセットで AWS Glue Flex を有効にして、不正な行を自動的に分離する" }
+explanation:
+  correct: "AWS Glue ETL ジョブ内で AWS Glue Data Quality を実行すると、自動スケーリング、Glue Flex、そして行レベルでの失敗の特定に対応できます。その際、DQDL ルールが評価できるよう、ネストされたフィールドは事前に平坦化されている必要があります。"
+  wrong:
+    a: "Data Catalog のチェックはネストされた構造を直接評価できず、個々の失敗したレコードを特定することもできません。"
+    b: "Data Wrangler は対話的な探索や特徴量の準備向けに設計されており、毎日の自動バッチの隔離には適していません。"
+    d: "AWS Glue Data Catalog 向けの Data Quality は、AWS Glue Flex、自動スケーリング、行レベルの失敗の特定をサポートしていません。"
+

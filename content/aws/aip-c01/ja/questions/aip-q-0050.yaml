@@ -1,0 +1,15 @@
+id: aip-q-0050
+exam: aip-c01
+lang: ja
+scenario: "アーキテクトは、埋め込みのパイプラインの Bedrock Service Quotas を計画し、本番のマイクロサービスのベアラートークン認証を標準化しています。"
+question: "Bedrock のクォータと API キーについて正確に説明している文を 2 つ選択してください。"
+options:
+  - { id: a, text: "埋め込みモデルは 1 分あたりのトークン数でのみスロットリングされ、bedrock-runtime と bedrock-mantle は 1 つのクォータを共有する" }
+  - { id: b, text: "埋め込みモデルは 1 分あたりのリクエスト数（RPM）でスロットリングされ、bedrock-runtime と bedrock-mantle は別々のモデルごとのクォータを適用する" }
+  - { id: c, text: "短期の Bedrock API キーは最大 12 時間で期限切れになり、1 つのリージョンにのみスコープされ、aws-bedrock-token-generator により自動更新できる" }
+  - { id: d, text: "iam:CreateServiceSpecificCredential で作成された長期の Bedrock API キーは、本番のマイクロサービスに推奨される" }
+explanation:
+  correct: "Bedrock の埋め込みモデルは、1 分あたりのリクエスト数（RPM）でスロットリングされ、bedrock-runtime と bedrock-mantle はクォータを独立して追跡します。短期 API キーは、リージョンごとに最大 12 時間有効で、aws-bedrock-token-generator により自動更新されます。"
+  wrong:
+    a: "埋め込みモデルは TPM ではなく RPM でスロットリングされ、bedrock-runtime と bedrock-mantle は別々のクォータを適用します。"
+    d: "長期の API キーは、本番のワークロードではなく、探索の目的のみに推奨されます。"

@@ -1,0 +1,16 @@
+id: aip-q-0037
+exam: aip-c01
+lang: ja
+scenario: "サポートチャットボットは、予測のつかない日中の急増時に、1 か月または 3 か月のキャパシティ予約をせずに、可能な限り高速な応答時間を必要としています。一方、夜間の評価ジョブは割引価格を必要とし、処理時間が長くなっても問題ありません。"
+question: "チャットボットと評価ジョブに対して、アプリケーションが指定すべき service_tier の値はどれですか。"
+options:
+  - { id: a, text: "チャットボットには reserved、評価ジョブには default" }
+  - { id: b, text: "チャットボットには priority、評価ジョブには flex" }
+  - { id: c, text: "チャットボットには default、評価ジョブには reserved" }
+  - { id: d, text: "チャットボットには priority、評価ジョブには default" }
+explanation:
+  correct: "Priority 層のリクエストは、予約なしで Standard および Flex のリクエストより先に処理されます。一方、Flex 層は処理時間が長くなっても問題のないワークロードに割引価格を提供します。"
+  wrong:
+    a: "Reserved 層には 1 か月または 3 か月の契約が必要であり、Standard（既定）には Flex の割引がありません。"
+    c: "Standard（既定）は他の層よりリクエストを優先しません。Reserved は、TPM を安定して必要とする、ミッションクリティカルなワークロード向けに設計されています。"
+    d: "Standard（既定）は通常料金で課金され、処理時間が長くても問題ない評価ジョブに割引価格を提供しません。"

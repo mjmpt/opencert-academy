@@ -1,0 +1,16 @@
+id: aip-q-0066
+exam: aip-c01
+lang: ja
+scenario: "外部監査人は、規制対象のヘルスケアポータルを承認する前に、Amazon Bedrock を対象とするサードパーティの SOC および ISO のコンプライアンス監査レポートを、エンジニアリングチームに求めています。"
+question: "Amazon Bedrock のサードパーティのコンプライアンス監査レポートは、どこで入手できますか。"
+options:
+  - { id: a, text: "`GetModelInvocationLoggingConfiguration` を実行し、CloudWatch Logs Insights からコンプライアンスの要約をエクスポートする" }
+  - { id: b, text: "Bedrock コンソール内で、Amazon SageMaker Model Cards から PDF をエクスポートする" }
+  - { id: c, text: "`AWS::Bedrock::Guardrail` のデータイベントに対して、AWS CloudTrail の高度なイベントセレクターを有効にする" }
+  - { id: d, text: "AWS Artifact からサードパーティの監査レポートをダウンロードし、AWS Services in Scope by Compliance Program で対象範囲を確認する" }
+explanation:
+  correct: "AWS Artifact は、AWS サービスに対するサードパーティのコンプライアンスレポート（SOC や ISO など）をオンデマンドで提供します。Amazon Bedrock の対象範囲を確認するには、AWS Services in Scope by Compliance Program と併せて使用します。"
+  wrong:
+    a: "呼び出しログは、AWS のサードパーティによるコンプライアンスの証明ではなく、プロンプトとレスポンスのペイロードを記録します。"
+    b: "SageMaker Model Cards は、カスタムモデルの想定用途とリスク評価を文書化するもので、AWS サービスの監査レポートではありません。"
+    c: "CloudTrail は、Bedrock に関するサードパーティの SOC や ISO の監査レポートではなく、顧客の API アクティビティを記録します。"

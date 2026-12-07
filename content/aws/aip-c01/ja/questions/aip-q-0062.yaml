@@ -1,0 +1,16 @@
+id: aip-q-0062
+exam: aip-c01
+lang: ja
+scenario: "病院のワークロードは、インターネットゲートウェイも NAT ゲートウェイもないプライベート VPC サブネットで稼働しています。セキュリティ上の要件として、Bedrock ランタイムのトラフィックをパブリックインターネットに出さないこと、SDK のコード変更を伴わないこと、エンドポイントの呼び出し元を `bedrock:InvokeModel` に限定することが求められています。"
+question: "3 つの要件をすべて満たす AWS PrivateLink の構成はどれですか。"
+options:
+  - { id: a, text: "`com.amazonaws.<region>.bedrock` エンドポイントを、プライベート DNS を無効にして作成し、`boto3` で `endpoint_url` を渡す" }
+  - { id: b, text: "インターネットゲートウェイを配置し、Bedrock のパブリック IP 範囲への送信を制限するセキュリティグループを設定する" }
+  - { id: c, text: "`com.amazonaws.<region>.bedrock-runtime` のインターフェース VPC エンドポイントを作成し、Enable Private DNS Name を有効にして、範囲を限定した VPC エンドポイントポリシーを接続する" }
+  - { id: d, text: "NAT ゲートウェイ経由でトラフィックを `bedrock-agent-runtime` エンドポイントにルーティングし、デフォルトのエンドポイント権限を使用する" }
+explanation:
+  correct: "`com.amazonaws.<region>.bedrock-runtime` 用の AWS PrivateLink インターフェース VPC エンドポイントで Enable Private DNS Name を有効にすると、標準のリージョン別 SDK のホスト名がプライベートに解決され、コードの変更は不要です。カスタムの VPC エンドポイントポリシーを接続すると、そのエンドポイント経由で許可されるアクションが `bedrock:InvokeModel` に限定されます。"
+  wrong:
+    a: "`bedrock` エンドポイントはランタイムの推論ではなくコントロールプレーン API を提供します。また、プライベート DNS を無効にするにはコードの変更が必要です。"
+    b: "インターネットゲートウェイ経由のルーティングは、PrivateLink ではなくパブリックインターネットを介してパケットを送信します。"
+    d: "NAT ゲートウェイにはインターネットへのルーティングが必要です。`bedrock-agent-runtime` は Agents を対象とするものです。また、デフォルトのエンドポイントポリシーはすべてのアクセスを許可します。"

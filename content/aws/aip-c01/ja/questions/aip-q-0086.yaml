@@ -1,0 +1,15 @@
+id: aip-q-0086
+exam: aip-c01
+lang: ja
+scenario: "IT サービスデスクのエージェントで断続的な応答の遅延が発生しており、エンジニアは CloudWatch に `AWS/Bedrock/Agents` のメトリクスが見つからないことに気づきました。"
+question: "エージェントの CloudWatch メトリクスを復旧させ、遅延が基盤モデルにあるのか、それともエージェントのオーケストレーションにあるのかを切り分ける、2 つのアクションを選択してください。"
+options:
+  - { id: a, text: "`AWS/Bedrock/Agents` のメトリクスは呼び出しログの配信に依存するため、`PutModelInvocationLoggingConfiguration` を有効にする" }
+  - { id: b, text: "エージェントのサービスロールに、`cloudwatch:namespace` が `AWS/Bedrock/Agents` に等しいという条件付きで `cloudwatch:PutMetricData` を付与する" }
+  - { id: c, text: "`TotalTime` は基盤モデルのネットワークレイテンシだけを測定するため、`TTFT` を `InvocationCount` と比較する" }
+  - { id: d, text: "`AWS/Bedrock/Agents` の `TotalTime` と `ModelLatency` を比較し、エージェント全体の処理と基盤モデルのレイテンシを切り分ける" }
+explanation:
+  correct: "エージェントのサービスロールに、`AWS/Bedrock/Agents` 名前空間に制限された `cloudwatch:PutMetricData` がない場合、`AWS/Bedrock/Agents` のメトリクスは表示されません。`TotalTime` と `ModelLatency` を比較すると、遅延が基盤モデルで発生しているのか、オーケストレーション、アクショングループ、ナレッジベースで発生しているのかが分かります。"
+  wrong:
+    a: "呼び出しログは、プロンプトとレスポンスの JSON 本文を記録しますが、`AWS/Bedrock/Agents` の実行時メトリクスは入力しません。"
+    c: "`TotalTime` はエージェントのサーバー全体の処理時間を測定します。`TotalTime` を `ModelLatency` と比較すると、オーケストレーションのオーバーヘッドを切り分けられます。"
