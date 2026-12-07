@@ -1,0 +1,16 @@
+id: aip-q-0041
+exam: aip-c01
+lang: ko
+scenario: "핀테크 팀이 AWS Lambda와 Amazon Bedrock을 기반으로 하는 대화형 상태 저장 전이중 채팅 애플리케이션을 구축하고 있습니다. 사용자는 기존 Amazon Cognito 사용자 풀로 인증해야 하며, 요청은 웹 익스플로잇 검사를 받아야 합니다."
+question: "이 요구 사항을 충족하는 Amazon API Gateway 구성은 무엇입니까?"
+options:
+  - { id: a, text: "NAT Gateway를 통해 라우팅되며 권한 부여자가 없는 HTTP API" }
+  - { id: b, text: "Cognito 없이 PrivateLink 엔드포인트에만 연결된 REST API" }
+  - { id: c, text: "AWS WAF 및 Amazon Cognito 사용자 풀과 통합된 WebSocket API" }
+  - { id: d, text: "채팅 프레임을 InvokeModel로 직접 전달하는 Amazon EventBridge 규칙" }
+explanation:
+  correct: "API Gateway WebSocket API는 대화형 채팅을 위한 상태 저장 전이중 통신을 제공하며, API Gateway는 Amazon Cognito 사용자 풀 및 AWS WAF와 기본적으로 통합됩니다."
+  wrong:
+    a: "HTTP API는 상태 저장 전이중 연결이 아니라 무상태 요청과 응답 방식을 사용하며, 여기서 필요한 Cognito 및 WAF 보호를 갖추지 못합니다."
+    b: "REST API는 상태 저장 전이중 메시징이 아니라 무상태 HTTP 통신을 제공합니다."
+    d: "EventBridge는 상태 저장 전이중 클라이언트 연결이 아니라 비동기 AWS 서비스 상태 변경 이벤트를 라우팅합니다."

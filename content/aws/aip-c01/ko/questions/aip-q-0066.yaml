@@ -1,0 +1,16 @@
+id: aip-q-0066
+exam: aip-c01
+lang: ko
+scenario: "외부 감사자는 규제 대상 의료 포털을 승인하기 전에, 엔지니어링 팀에 Amazon Bedrock을 다루는 제3자 SOC 및 ISO 규정 준수 감사 보고서를 요청합니다."
+question: "팀은 Amazon Bedrock에 대한 제3자 규정 준수 감사 보고서를 어디에서 얻을 수 있습니까?"
+options:
+  - { id: a, text: "`GetModelInvocationLoggingConfiguration`을 실행하고 CloudWatch Logs Insights에서 규정 준수 요약을 내보냅니다" }
+  - { id: b, text: "Bedrock 콘솔에서 Amazon SageMaker Model Cards의 PDF 내보내기를 생성합니다" }
+  - { id: c, text: "`AWS::Bedrock::Guardrail` 데이터 이벤트에 대해 AWS CloudTrail 고급 이벤트 선택기를 활성화합니다" }
+  - { id: d, text: "AWS Artifact에서 제3자 감사 보고서를 다운로드하고 AWS Services in Scope by Compliance Program에서 Amazon Bedrock 적용 범위를 확인합니다" }
+explanation:
+  correct: "AWS Artifact는 AWS 서비스의 제3자 규정 준수 보고서(예: SOC 및 ISO)를 요청 시 제공하며, AWS Services in Scope by Compliance Program과 함께 사용하여 Amazon Bedrock의 적용 범위를 확인할 수 있습니다."
+  wrong:
+    a: "호출 로깅은 AWS의 제3자 규정 준수 증명이 아니라 프롬프트와 응답 페이로드를 기록합니다."
+    b: "SageMaker Model Cards는 AWS 서비스 감사 보고서가 아니라 사용자 지정 모델의 의도된 용도와 위험 등급을 문서화합니다."
+    c: "CloudTrail은 Bedrock의 제3자 SOC 또는 ISO 감사 보고서가 아니라 고객 API 활동을 기록합니다."

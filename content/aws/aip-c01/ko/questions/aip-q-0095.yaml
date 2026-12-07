@@ -1,0 +1,16 @@
+id: aip-q-0095
+exam: aip-c01
+lang: ko
+scenario: "개발자가 Amazon Bedrock 에이전트의 지침과 작업 그룹을 작업 초안(`DRAFT`)에서 업데이트한 뒤, `TSTALIASID`를 대상으로 `InvokeAgent`를 호출하는 자동 테스트를 실행했습니다. 그런데 이전 동작이 관찰됩니다."
+question: "테스트가 이전 구성을 실행한 이유는 무엇이며, 개발자는 수정 사항을 어떻게 검증해야 합니까?"
+options:
+  - { id: a, text: "`TSTALIASID`는 게시된 버전 `1`을 가리킵니다. 대신 `DRAFT`를 대상으로 `aws bedrock-agent invoke-agent` 실행" }
+  - { id: b, text: "에이전트 초안은 전파에 15분이 걸리므로 기다린 뒤 CloudWatch `InvocationCount` 확인" }
+  - { id: c, text: "`PrepareAgent`를 호출하고, `GetAgent`로 `preparedAt`을 확인한 뒤, `enableTrace=True`를 설정하여 SDK로 `TSTALIASID` 호출" }
+  - { id: d, text: "작업 그룹은 기본적으로 `ReturnControlPayload`를 사용하며, 삭제하기 전까지 `DRAFT`의 지침 변경을 무시" }
+explanation:
+  correct: "에이전트 작업 초안에 저장한 편집 내용은 `PrepareAgent`로 패키징하기 전까지 `TSTALIASID`에 적용되지 않습니다. `GetAgent`로 업데이트된 `preparedAt` 타임스탬프를 확인한 다음, `enableTrace=True`를 설정하여 AWS SDK로 `TSTALIASID`를 호출하면 단계별 추론을 확인할 수 있습니다."
+  wrong:
+    a: "`TSTALIASID`는 `DRAFT`를 대상으로 하며, AWS CLI는 `InvokeAgent`를 지원하지 않습니다."
+    b: "초안 편집 내용은 시간이 지나도 자동으로 전파되지 않으며, `PrepareAgent`로 패키징해야 합니다."
+    d: "`ReturnControlPayload`는 작업 그룹이 Lambda 대신 제어 반환을 사용할 때만 적용되며, `DRAFT` 업데이트를 무시하지 않습니다."

@@ -1,0 +1,15 @@
+id: aip-q-0092
+exam: aip-c01
+lang: ko
+scenario: "금융 자문 팀이 Amazon SageMaker AI 다중 변형 엔드포인트에 새 미세 조정 모델(`Variant2`)을 `Variant1`과 함께 배포합니다. 두 변형의 `initial_weight` 값은 같습니다. QA는 사용자에게 노출하기 전에 `Variant2`를 직접 테스트해야 하며, 이후 엔드포인트 중단 없이 실시간 트래픽 비율을 50/50에서 25/75로 전환해야 합니다."
+question: "두 단계를 모두 충족하는 SageMaker 작업 2가지를 선택하십시오."
+options:
+  - { id: a, text: "QA `InvokeEndpoint` 요청에 `TargetVariant=\"Variant2\"`를 전달하여 무작위 가중치 라우팅 재정의" }
+  - { id: b, text: "`TargetVariant`를 호출하기 전에 엔드포인트 구성을 `initial_weight` `25`와 `75`로 다시 생성" }
+  - { id: c, text: "`UpdateEndpointWeightsAndCapacities`를 호출하고 `Variant1`에 `DesiredWeight` `25`, `Variant2`에 `75`를 지정하여 중단 없이 실시간 트래픽 전환" }
+  - { id: d, text: "`DeleteEndpointConfig`로 `Variant1`을 비활성화하여 모든 요청이 `Variant2`로 자동 장애 조치되도록 설정" }
+explanation:
+  correct: "`InvokeEndpoint`에서 `TargetVariant`를 전달하면 엔드포인트의 가중치 분할을 재정의하여 QA 요청이 `Variant2`에 직접 도달합니다. 검증이 끝나면 `UpdateEndpointWeightsAndCapacities`가 엔드포인트를 다시 생성하거나 중단하지 않고 실시간 트래픽 비율(예: 50/50에서 25/75로)을 조정합니다."
+  wrong:
+    b: "엔드포인트 구성을 재생성하거나 교체하면 실시간 가중치를 깔끔하게 바꾸지 않고, 구성을 중단하거나 교체하게 됩니다."
+    d: "엔드포인트 구성을 삭제해도 활성 운영 변형 사이에서 통제된 실시간 25/75 트래픽 전환이 이루어지지 않습니다."

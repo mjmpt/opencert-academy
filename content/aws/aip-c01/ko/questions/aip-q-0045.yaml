@@ -1,0 +1,15 @@
+id: aip-q-0045
+exam: aip-c01
+lang: ko
+scenario: "한 기업이 생성형 AI 아키텍처를 통합하고 있습니다. 레거시 HR 파일에는 기존 Amazon Kendra GenAI 인덱스를 재사용하려 하고, 관리형 검색을 갖춘 새로운 신규 지원 코퍼스를 출시하려 하며, AWS CloudFormation을 사용해 여러 AWS 계정과 리전에 모든 것을 배포하려 합니다."
+question: "AWS 지침을 따르는 설계 선택 두 가지를 선택하십시오."
+options:
+  - { id: a, text: "기존 Amazon Kendra GenAI 인덱스를 지식 베이스 소스로 연결하고, 새 코퍼스는 Amazon Bedrock Managed Knowledge Base로 구축합니다" }
+  - { id: b, text: "신규 고객 지원 코퍼스를 위해 두 번째 Amazon Kendra GenAI 인덱스를 만듭니다" }
+  - { id: c, text: "모든 bedrock-mantle 프로젝트를 AWS::Bedrock CloudFormation 네임스페이스 아래 정의합니다" }
+  - { id: d, text: "에이전트, 지식 베이스, 플로우, 가드레일, 프롬프트는 AWS::Bedrock 아래에, Mantle 프로젝트는 AWS::BedrockMantle 아래에 정의합니다" }
+explanation:
+  correct: "기존 Amazon Kendra GenAI 인덱스를 연결하면 레거시 문서를 다시 수집하지 않아도 되며, 새로 구축하는 경우에는 Amazon Bedrock Managed Knowledge Base가 적합합니다. CloudFormation 템플릿은 제어 플레인 리소스를 AWS::Bedrock 아래에, Mantle 프로젝트를 AWS::BedrockMantle 아래에 구성합니다."
+  wrong:
+    b: "최적화된 검색과 관리형 환경이 필요한 신규 배포에는 AWS가 Amazon Bedrock Managed Knowledge Base를 권장합니다."
+    c: "bedrock-mantle의 프로젝트는 AWS::Bedrock이 아니라 AWS::BedrockMantle CloudFormation 네임스페이스에 속합니다."

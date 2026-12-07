@@ -1,0 +1,16 @@
+id: aip-q-0039
+exam: aip-c01
+lang: ko
+scenario: "의료 파이프라인은 450 MB 멀티모달 PDF 묶음에 대해 사용자 지정 GPU 가속 컨테이너를 실행하며, 각 작업은 최대 25분이 걸립니다. 설계자는 요청 대기열이 비어 있을 때 인스턴스가 0으로 축소되기를 원합니다."
+question: "페이로드 크기, GPU, 실행 시간, 유휴 시 확장 요구 사항을 모두 충족하는 호스팅 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "Provisioned Concurrency를 사용하는 6144 MB RAM의 Amazon SageMaker Serverless Inference" }
+  - { id: b, text: "향상된 지표를 활성화한 Amazon SageMaker AI 실시간 엔드포인트" }
+  - { id: c, text: "AsyncInferenceConfig 및 InvokeEndpointAsync를 사용하는 Amazon SageMaker Asynchronous Inference" }
+  - { id: d, text: "Converse 호출 형식으로 구성된 Amazon Bedrock 배치 추론" }
+explanation:
+  correct: "SageMaker Asynchronous Inference는 GPU 또는 CPU 인스턴스에서 최대 1 GB 페이로드와 최대 1시간 처리 시간을 지원하며, 대기열이 비어 있을 때 인스턴스 0개로 자동 확장할 수 있습니다."
+  wrong:
+    a: "Serverless Inference는 CPU 컨테이너만 지원하므로 450 MB 페이로드나 25분 실행 시간을 처리할 수 없습니다."
+    b: "실시간 엔드포인트는 대화형 저지연 트래픽을 처리하며, 25분 요청이나 450 MB 동기 페이로드에서는 시간 초과가 발생합니다."
+    d: "Bedrock 배치 추론은 사용자 지정 GPU 컨테이너가 아니라 관리형 Bedrock 파운데이션 모델을 실행합니다."

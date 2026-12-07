@@ -1,0 +1,16 @@
+id: aip-q-0015
+exam: aip-c01
+lang: ko
+scenario: "Amazon Bedrock Converse API를 사용하는 개발자는 결정적인 분류 결과를 원하며, 모델이 종료 구분 문자열을 출력하는 즉시 생성을 멈추기를 원합니다."
+question: "어떤 inferenceConfig 설정이 이를 달성합니까?"
+options:
+  - { id: a, text: "temperature를 1.0 근처로 설정하고 additionalModelRequestFields에 종료 구분 문자열을 지정합니다" }
+  - { id: b, text: "inferenceConfig 안에서 topK를 1로 설정하고 stopSequences는 비워 둡니다" }
+  - { id: c, text: "topP를 1.0으로 설정하고 maxTokens를 생략해, 분류 후 모델이 자연스럽게 멈추게 합니다" }
+  - { id: d, text: "temperature를 0 근처의 낮은 값으로 설정하고 inferenceConfig 안의 stopSequences에 종료 구분 문자열을 포함합니다" }
+explanation:
+  correct: "낮은 temperature는 결정적인 답을 위해 다음 토큰 확률 분포를 더 뾰족하게 만듭니다. stopSequences는 일치하는 문자가 나타나는 즉시 생성을 중단합니다."
+  wrong:
+    a: "높은 temperature는 결정성이 아니라 무작위성을 높이며, stopSequences는 표준 inferenceConfig 필드입니다."
+    b: "Top K는 제공업체별 설정이므로 inferenceConfig가 아니라 additionalModelRequestFields 또는 네이티브 본문에 넣어야 합니다."
+    c: "Top P가 1.0이면 결정성을 위해 토큰 풀을 제한하지 않으며, 특정 구분 문자에서 멈추지도 않습니다."

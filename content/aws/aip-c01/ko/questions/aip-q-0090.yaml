@@ -1,0 +1,16 @@
+id: aip-q-0090
+exam: aip-c01
+lang: ko
+scenario: "엔지니어가 완료된 500개 프롬프트 LLM-as-a-judge 평가 작업의 Amazon Bedrock 콘솔에서 지표 요약 카드를 열었는데, 처음 다섯 개 프롬프트에 대한 점수 설명만 보입니다."
+question: "엔지니어는 500개 프롬프트 전체에 대한 자세한 설명과 지표를 어디에서 확인할 수 있습니까?"
+options:
+  - { id: a, text: "`outputScope`를 `FULL`로 설정하여 평가 작업을 다시 실행하면 콘솔에 500개 설명이 모두 표시" }
+  - { id: b, text: "평가자 모델 ID로 `enableTrace=True`를 설정하여 `InvokeAgent` 호출" }
+  - { id: c, text: "작업 생성 시 지정한 Amazon S3 버킷에서 전체 평가 보고서 파일 다운로드" }
+  - { id: d, text: "작업을 기본 제공 지표에서 사용자 지정 지표로 전환하면 모든 500개 설명이 콘솔 요약 카드에 표시" }
+explanation:
+  correct: "모델 평가 홈 페이지의 콘솔 지표 요약 카드에는 점수 히스토그램과 처음 다섯 개 프롬프트의 설명만 표시됩니다. 작업 상태가 `Ready`가 되면 전체 평가 보고서를 구성된 Amazon S3 버킷에서 확인할 수 있습니다."
+  wrong:
+    a: "`outputScope=\"FULL\"`은 `ApplyGuardrail` 매개변수이며, 콘솔 평가 요약 카드를 확장하지 않습니다."
+    b: "`InvokeAgent`는 완료된 모델 평가 작업 결과를 읽는 것이 아니라 에이전트 오케스트레이션 단계를 추적합니다."
+    d: "지표 유형과 관계없이 콘솔 지표 요약 카드는 히스토그램과 처음 다섯 개 프롬프트의 설명만 표시합니다."

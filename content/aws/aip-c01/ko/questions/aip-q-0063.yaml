@@ -1,0 +1,16 @@
+id: aip-q-0063
+exam: aip-c01
+lang: ko
+scenario: "감사자들이 애플리케이션의 Bedrock 가드레일에서 `US_SOCIAL_SECURITY_NUMBER`가 `ANONYMIZE`로 설정되어 있음에도 Amazon CloudWatch 모델 호출 로그에서 원시 사회보장번호를 발견했습니다."
+question: "로그에 원시 PII가 나타난 이유는 무엇이며, 팀은 이를 어떻게 해결해야 합니까?"
+options:
+  - { id: a, text: "`ANONYMIZE`는 사용자 지정 정규식 lookaround 규칙을 추가하지 않으면 숫자 식별자를 건너뜁니다. lookahead를 사용하도록 정규식을 다시 작성합니다" }
+  - { id: b, text: "CloudWatch Logs는 `outputAction`이 `NONE`으로 설정된 경우에만 마스킹되지 않은 입력을 기록합니다. `outputAction`을 `BLOCK`으로 전환합니다" }
+  - { id: c, text: "가드레일 마스킹은 `InvokeModel`에만 적용되고 `Converse`에는 적용되지 않습니다. 모든 호출자를 `InvokeModel`로 옮깁니다" }
+  - { id: d, text: "모델 호출 로깅은 원래의 수정되지 않은 요청을 기록합니다. 로그 그룹에서 Amazon CloudWatch 로그 데이터 보호를 활성화하여 민감한 로그 데이터를 마스킹합니다" }
+explanation:
+  correct: "모델 호출 로깅이 활성화되면 Bedrock은 가드레일 마스킹과 관계없이 원래의 수정되지 않은 요청을 CloudWatch Logs 또는 S3에 기록합니다. Amazon CloudWatch 로그 데이터 보호를 활성화하면 로그 그룹 내의 민감한 값이 마스킹됩니다."
+  wrong:
+    a: "가드레일의 사용자 지정 정규식 필터는 lookaround 구문을 지원하지 않으며, 호출 로그에도 여전히 수정되지 않은 입력이 기록됩니다."
+    b: "`ANONYMIZE` 또는 `BLOCK` 출력 설정과 관계없이 호출 로그에는 항상 원래의 수정되지 않은 입력이 저장됩니다."
+    c: "민감 정보 필터는 `Converse`에서도 작동하지만, 호출 로그에는 여전히 수정되지 않은 요청이 기록됩니다."

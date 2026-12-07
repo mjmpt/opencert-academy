@@ -1,0 +1,16 @@
+id: aip-q-0062
+exam: aip-c01
+lang: ko
+scenario: "병원 워크로드는 인터넷 게이트웨이나 NAT 게이트웨이가 없는 프라이빗 VPC 서브넷에서 실행됩니다. 보안 정책상 Bedrock 런타임 트래픽이 공용 인터넷으로 나가지 않아야 하고, SDK 코드를 변경하지 않아야 하며, 엔드포인트 호출자는 `bedrock:InvokeModel`로 제한되어야 합니다."
+question: "세 가지 요구 사항을 모두 충족하는 AWS PrivateLink 구성은 무엇입니까?"
+options:
+  - { id: a, text: "Private DNS를 비활성화한 `com.amazonaws.<region>.bedrock` 엔드포인트를 만들고 `boto3`에 `endpoint_url`을 전달합니다" }
+  - { id: b, text: "Bedrock 공용 IP 범위로의 아웃바운드를 제한하는 보안 그룹과 함께 인터넷 게이트웨이를 배포합니다" }
+  - { id: c, text: "Enable Private DNS Name을 활성화한 `com.amazonaws.<region>.bedrock-runtime` 인터페이스 VPC 엔드포인트를 만들고 범위가 지정된 VPC 엔드포인트 정책을 연결합니다" }
+  - { id: d, text: "기본 엔드포인트 권한을 사용하여 NAT 게이트웨이를 통해 `bedrock-agent-runtime` 엔드포인트로 트래픽을 라우팅합니다" }
+explanation:
+  correct: "Enable Private DNS Name을 활성화한 `com.amazonaws.<region>.bedrock-runtime` AWS PrivateLink 인터페이스 VPC 엔드포인트는 코드 변경 없이 표준 리전 SDK 호스트 이름을 비공개로 확인합니다. 사용자 지정 VPC 엔드포인트 정책을 연결하면 엔드포인트를 통해 허용되는 작업을 `bedrock:InvokeModel`로 제한할 수 있습니다."
+  wrong:
+    a: "`bedrock` 엔드포인트는 추론 런타임이 아니라 컨트롤 플레인 API를 제공하며, Private DNS를 비활성화하려면 코드 변경이 필요합니다."
+    b: "인터넷 게이트웨이를 통한 라우팅은 PrivateLink가 아니라 공용 인터넷으로 패킷을 보냅니다."
+    d: "NAT 게이트웨이는 인터넷 라우팅을 필요로 하며, `bedrock-agent-runtime`은 Agents를 대상으로 하고, 기본 엔드포인트 정책은 전체 액세스를 허용합니다."

@@ -1,0 +1,16 @@
+id: aip-q-0084
+exam: aip-c01
+lang: ko
+scenario: "운영 팀은 용량 경보를 위해 `bedrock-runtime`의 `EstimatedTPMQuotaUsage` CloudWatch 지표에만 의존합니다. 그런데 피크 트래픽에서 예상치 못한 `InvocationThrottles` 오류가 여전히 발생합니다."
+question: "`EstimatedTPMQuotaUsage`가 스로틀링을 예측하지 못한 이유는 무엇입니까?"
+options:
+  - { id: a, text: "`EstimatedTPMQuotaUsage`는 `InvokeModel` 호출만 추적하며 `Converse` 및 `ConverseStream` 트래픽은 제외" }
+  - { id: b, text: "`EstimatedTPMQuotaUsage`는 `CacheWriteInputTokenCount`를 생략하지만, 스로틀링은 캐시 읽기만 계산" }
+  - { id: c, text: "`EstimatedTPMQuotaUsage`는 근사치일 뿐이지만, 스로틀링은 입력 토큰과 `max_tokens`를 합친 선예약을 적용" }
+  - { id: d, text: "`EstimatedTPMQuotaUsage`는 시스템 수준 스로틀 대신 `InvocationClientErrors`를 보고" }
+explanation:
+  correct: "`EstimatedTPMQuotaUsage`는 근사치이므로 유일한 용량 계획 신호로 사용하면 안 됩니다. 실제 스로틀링 판단은 입력 토큰과 요청된 `max_tokens`를 합친 선예약에 의존합니다."
+  wrong:
+    a: "`AWS/Bedrock` 아래의 런타임 지표는 `bedrock-runtime`의 `InvokeModel`과 `Converse` API를 모두 포함합니다."
+    b: "`CacheWriteInputTokenCount`는 TPM 할당량에 포함되지만, `CacheReadInputTokenCount`는 TPM 할당량에 포함되지 않습니다."
+    d: "할당량 거부는 `InvocationClientErrors` 또는 `InvocationThrottles`에 나타나며, `EstimatedTPMQuotaUsage`는 토큰 할당량 사용량을 근사할 뿐입니다."

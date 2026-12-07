@@ -1,0 +1,16 @@
+id: aip-q-0075
+exam: aip-c01
+lang: ko
+scenario: "의료 정책 검색 포털은 정책과 다이어그램을 Amazon S3에 저장하며, 텍스트 청크와 시각 요소 모두에 대한 인용을 포함한 합성 답변을 하나의 관리형 Amazon Bedrock Knowledge Bases API 호출로 반환해야 합니다."
+question: "이 요구 사항을 충족하는 Knowledge Bases 작업은 무엇입니까?"
+options:
+  - { id: a, text: "`Retrieve`" }
+  - { id: b, text: "`GenerateQuery`" }
+  - { id: c, text: "`RetrieveAndGenerate`" }
+  - { id: d, text: "`AgenticRetrieveStream`" }
+explanation:
+  correct: "`RetrieveAndGenerate`는 검색과 파운데이션 모델 생성을 하나의 관리형 호출로 결합하며, 자연어 응답과 함께 뒷받침하는 소스 청크 및 시각 요소를 가리키는 인용을 반환합니다."
+  wrong:
+    a: "`Retrieve`는 답변을 생성하기 위해 파운데이션 모델을 호출하지 않고 원시 소스 청크나 이미지를 반환합니다."
+    b: "`GenerateQuery`는 자연어 질문을 구조화된 데이터 저장소용 구조화된 쿼리로 변환합니다."
+    d: "`AgenticRetrieveStream`은 최종 생성 답변이 아니라 쿼리를 분해하고 중복 제거된 청크와 추적 정보를 스트리밍합니다."

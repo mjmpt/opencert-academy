@@ -1,0 +1,16 @@
+id: aip-q-0065
+exam: aip-c01
+lang: ko
+scenario: "컴플라이언스 팀은 OpenAI Responses API 호출에서 `store=false`를 강제하고 `PutAccountDataRetention`을 `none`으로 제한하는 SCP를 연결했습니다. 그런데 개발자가 `aws_review` 아래에서 트래픽을 여전히 보관하는 프로젝트를 만들었습니다."
+question: "보관이 발생한 이유는 무엇이며, 무엇으로 거버넌스 격차를 막을 수 있습니까?"
+options:
+  - { id: a, text: "계정 설정이 프로젝트 설정보다 우선하므로 콘솔에서 `PutAccountDataRetention`도 리전별로 적용해야 합니다" }
+  - { id: b, text: "`store=false`는 제로 데이터 보관을 강제하지 않으며 프로젝트 모드가 계정 모드를 재정의합니다. `data_retention_mode`를 `none`으로 설정하고 SCP를 `CreateProject`와 `UpdateProject`까지 확장합니다" }
+  - { id: c, text: "`data_retention_mode`를 `none`으로 설정하면 `provider_data_share`가 명시적으로 거부되지 않는 한 모든 모델에 대해 `aws_review`로 자동 기본 설정됩니다" }
+  - { id: d, text: "`UpdateProject`는 `inherit`를 제로 데이터 보관으로 받아들이므로, SCP는 `bedrock-mantle:DataRetentionMode`가 `default`와 같은 경우만 차단하면 됩니다" }
+explanation:
+  correct: "유효 보관 설정은 `project -> account -> model default` 순서로 결정되며, Responses API에 `store=false`를 전달하는 것만으로는 제로 데이터 보관이 보장되지 않습니다. 조직은 `data_retention_mode`를 `none`으로 설정하고, SCP에 `PutAccountDataRetention`과 함께 `CreateProject` 및 `UpdateProject`를 포함해야 합니다."
+  wrong:
+    a: "데이터 보관에 대한 콘솔 UI는 없으며, 프로젝트 설정이 계정 설정을 재정의하고 그 반대는 아닙니다."
+    c: "`none`은 가장 엄격한 모드(`none < default < aws_review`)이며, 호환되지 않는 모델을 업그레이드하지 않고 `ValidationException`으로 거부합니다."
+    d: "`inherit`는 `none`을 강제하지 않고 계정 또는 모델 기본값으로 대체되며, SCP는 두 조건 키 모두에서 `none`을 강제해야 합니다."

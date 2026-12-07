@@ -1,0 +1,16 @@
+id: aip-q-0006
+exam: aip-c01
+lang: ko
+scenario: "소프트웨어 서비스형(SaaS) 팀은 Amazon Bedrock에서 운영 중인 파운데이션 모델이 modelLifecycle 필드에서 Legacy 상태로 전환된 것을 확인했습니다. 다른 팀은 같은 기본 모델 버전으로 새 미세 조정 작업을 시작할 수 있는지도 묻고 있습니다."
+question: "Legacy 수명 주기 상태에서는 무슨 일이 일어납니까?"
+options:
+  - { id: a, text: "기존 엔드포인트는 계정이 15일 동안 비활성 상태가 되지 않는 한 계속 서비스되며, 새 미세 조정 작업과 새 프로비저닝된 처리량 엔드포인트는 차단됩니다" }
+  - { id: b, text: "Amazon Bedrock은 End-of-Life 이전에 활성 워크로드를 다음 모델 버전으로 자동 마이그레이션하므로 코드 업데이트가 필요하지 않습니다" }
+  - { id: c, text: "Amazon Bedrock이 AWS 리전에서 모델을 비활성화하는 시점은 모델 제공업체의 외부 지원 중단 날짜만 결정합니다" }
+  - { id: d, text: "계정이 Legacy 시작 전에 프로비저닝된 처리량을 구매하지 않았다면, Legacy가 시작되는 즉시 모든 온디맨드 API 호출이 중단됩니다" }
+explanation:
+  correct: "모델이 Legacy 상태에 들어가면 신규 고객은 이를 도입할 수 없고, 기존 고객은 15일 동안 비활성 상태가 지나면 액세스를 잃을 수 있습니다. End-of-Life로 모델이 제거될 때까지 새 프로비저닝된 처리량 또는 미세 조정 작업은 차단됩니다."
+  wrong:
+    b: "마이그레이션은 자동으로 일어나지 않으며, End-of-Life 이후에는 워크로드를 업데이트하지 않으면 요청이 실패합니다."
+    c: "Bedrock 수명 주기 날짜는 AWS 고유의 것이며, Bedrock 사용에는 Amazon Bedrock 모델 카드의 날짜만 적용됩니다."
+    d: "Legacy 모델은 End-of-Life 전까지 기존 고객이 계속 사용할 수 있으며, 15일 비활성 규칙의 적용을 받습니다."

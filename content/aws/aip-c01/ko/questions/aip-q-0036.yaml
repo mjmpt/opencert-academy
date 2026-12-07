@@ -1,0 +1,16 @@
+id: aip-q-0036
+exam: aip-c01
+lang: ko
+scenario: "개발자는 background=true를 사용하는 비동기 장기 실행 OpenAI 호환 Responses API 요청, 서버 측 도구, 그리고 애플리케이션별 비용 귀속을 위한 Projects 및 Workspaces를 실행해야 합니다."
+question: "이 기능을 모두 지원하는 Amazon Bedrock 추론 엔드포인트는 무엇입니까?"
+options:
+  - { id: a, text: "애플리케이션 추론 프로필 ARN으로 구성된 bedrock-runtime" }
+  - { id: b, text: "리전 간 추론 및 Guardrails로 구성된 bedrock-runtime" }
+  - { id: c, text: "어댑터 추론 구성 요소가 있는 Amazon SageMaker AI 실시간 엔드포인트" }
+  - { id: d, text: "bedrock-mantle:CreateInference 작업으로 권한이 부여된 bedrock-mantle" }
+explanation:
+  correct: "두 엔드포인트는 기반 Mantle 추론 엔진과 토큰당 요금을 공유하지만, bedrock-mantle은 background=true 비동기 Responses 호출, 서버 측 도구, Projects 및 Workspaces를 지원합니다."
+  wrong:
+    a: "bedrock-runtime은 Responses API 호출에서 background=true와 애플리케이션 추론 프로필 ARN을 400 오류와 함께 거부합니다."
+    b: "bedrock-runtime은 Responses API 호출을 동기적으로 실행하며, Projects, Workspaces 또는 서버 측 도구를 지원하지 않습니다."
+    c: "SageMaker 실시간 엔드포인트는 Bedrock의 관리형 Responses API와 Projects 및 Workspaces가 아니라 사용자 지정 컨테이너를 호스팅합니다."

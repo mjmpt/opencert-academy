@@ -1,0 +1,16 @@
+id: aip-q-0049
+exam: aip-c01
+lang: ko
+scenario: "다중 테넌트 ECS 작업자가 NAT Gateway 뒤에 있으며, 한 테넌트에서 간헐적으로 HTTP 429 ThrottlingException 오류가 발생하고, 유휴 상태의 풀링된 연결에서 70초 정체와 연결 재설정이 나타납니다. 한 엔지니어는 Boto3에서 적응형 재시도 모드로 바꾸고 tcp_keepalive=True만 설정하자고 제안합니다."
+question: "테넌트 간 속도 저하를 피하고 NAT Gateway의 350초 유휴 연결 해제를 막는 구성은 무엇입니까?"
+options:
+  - { id: a, text: "Boto3 Config에서 레거시 재시도 모드로 전환하고, max_attempts를 5로 설정하며, connect_timeout을 400초로 늘립니다" }
+  - { id: b, text: "표준 재시도 모드를 유지하고, tcp_keepalive=True를 설정하며, net.ipv4.tcp_keepalive_time을 350초 미만으로 낮춥니다" }
+  - { id: c, text: "적응형 재시도 모드로 전환하고, tcp_keepalive=True를 설정하며, 트래픽을 bedrock-mantle 엔드포인트로 라우팅합니다" }
+  - { id: d, text: "표준 재시도 모드를 유지하고, max_attempts를 1로 설정하며, OS sysctl 변경 없이 tcp_keepalive=True에만 의존합니다" }
+explanation:
+  correct: "적응형 모드는 한 테넌트가 제한을 받으면 같은 SDK 클라이언트를 공유하는 모든 테넌트의 초기 요청을 지연시키므로, 다중 테넌트 서비스는 표준 모드를 유지해야 합니다. NAT Gateway의 350초 유휴 연결 해제를 막으려면 tcp_keepalive=True와 Linux net.ipv4.tcp_keepalive_time을 350초 미만으로 낮추는 설정이 모두 필요합니다."
+  wrong:
+    a: "레거시 모드에는 표준화된 재시도 할당량이 없으며, connect_timeout은 NAT Gateway의 350초 유휴 연결 해제를 막지 못합니다."
+    c: "적응형 모드는 클라이언트를 공유하는 모든 테넌트의 초기 요청을 느리게 하며, Linux의 7200초 keepalive는 350초 NAT 해제를 놓칩니다."
+    d: "max_attempts=1은 ThrottlingException에 대한 재시도를 비활성화하며, tcp_keepalive=True만으로는 Linux 기본값인 7200초에 의존합니다."

@@ -1,0 +1,16 @@
+id: aip-q-0091
+exam: aip-c01
+lang: ko
+scenario: "자동화된 회귀 스크립트가 `Converse`를 통해 버전이 지정된 Amazon Bedrock Prompt management 템플릿을 호출합니다. 프롬프트 ARN은 `modelId`에, 값은 `promptVariables`에 전달하며, `inferenceConfig` 및 `system`도 함께 보냅니다. 그러자 검증 오류가 발생합니다."
+question: "관리형 프롬프트 버전을 `Converse`로 깔끔하게 호출하려면 스크립트에서 무엇을 변경해야 합니까?"
+options:
+  - { id: a, text: "`Converse` 호출에서 `inferenceConfig`, `system`, `toolConfig`, `additionalModelRequestFields`를 생략" }
+  - { id: b, text: "변경 불가능한 프롬프트 버전은 `promptVariables`를 허용하지 않으므로, 버전 프롬프트 ARN을 `DRAFT` ARN으로 교체" }
+  - { id: c, text: "`Converse`가 버전 ARN에서 `promptVariables`를 거부하므로 `promptVariables`를 `requestMetadata` 안으로 이동" }
+  - { id: d, text: "Agents만 관리형 프롬프트를 실행하므로 `Converse` 대신 AWS CLI에서 `InvokeAgent` 호출" }
+explanation:
+  correct: "`Converse` 또는 `ConverseStream`의 `modelId`가 Prompt management ARN이면, Bedrock은 `additionalModelRequestFields`, `inferenceConfig`, `system`, `toolConfig`를 거부합니다. `promptVariables`(및 프롬프트에 덧붙이는 선택적 추가 `messages`)만 제공하십시오."
+  wrong:
+    b: "변경 불가능한 프롬프트 버전도 `promptVariables`를 지원합니다. 금지된 재정의 필드를 포함했기 때문에 오류가 발생합니다."
+    c: "`requestMetadata`는 로깅 태그용이며, `promptVariables`는 관리형 프롬프트 ARN에 템플릿 변수를 전달합니다."
+    d: "AWS CLI는 `InvokeAgent`를 지원하지 않으며, 금지된 필드를 생략하면 `Converse`가 관리형 프롬프트 ARN을 직접 지원합니다."

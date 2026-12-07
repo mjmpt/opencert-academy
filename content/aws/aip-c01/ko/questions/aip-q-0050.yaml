@@ -1,0 +1,15 @@
+id: aip-q-0050
+exam: aip-c01
+lang: ko
+scenario: "아키텍트가 임베딩 파이프라인을 위한 Bedrock 서비스 할당량을 계획하고, 프로덕션 마이크로서비스의 베어러 토큰 인증을 표준화하고 있습니다."
+question: "Bedrock 할당량과 API 키를 정확하게 설명하는 두 가지 진술을 선택하십시오."
+options:
+  - { id: a, text: "임베딩 모델은 엄격하게 분당 토큰 수로 제한되며, bedrock-runtime과 bedrock-mantle은 단일 할당량을 공유합니다" }
+  - { id: b, text: "임베딩 모델은 분당 요청 수로 제한되며, bedrock-runtime과 bedrock-mantle은 모델별 할당량을 각각 적용합니다" }
+  - { id: c, text: "단기 Bedrock API 키는 최대 12시간 안에 만료되고, 하나의 리전으로만 범위가 지정되며, aws-bedrock-token-generator를 통해 자동 갱신될 수 있습니다" }
+  - { id: d, text: "iam:CreateServiceSpecificCredential로 만든 장기 Bedrock API 키는 프로덕션 마이크로서비스에 권장됩니다" }
+explanation:
+  correct: "Bedrock 임베딩 모델은 분당 요청 수(RPM)로 제한되며, bedrock-runtime과 bedrock-mantle은 할당량을 독립적으로 추적합니다. 단기 API 키는 리전당 최대 12시간 동안 유효하며 aws-bedrock-token-generator를 통해 자동 갱신됩니다."
+  wrong:
+    a: "임베딩 모델은 TPM이 아니라 RPM으로 제한되며, bedrock-runtime과 bedrock-mantle은 별도의 할당량을 적용합니다."
+    d: "장기 API 키는 프로덕션 워크로드가 아니라 탐색용으로만 권장됩니다."

@@ -1,0 +1,16 @@
+id: aip-q-0048
+exam: aip-c01
+lang: ko
+scenario: "사전 비용 추정기가 bedrock-runtime에서 count_tokens를 호출하는데, 대상은 교차 리전 추론(CRIS)을 통해서만 bedrock-runtime에 제공되는 Anthropic Claude 모델이며, SDK가 검증 오류를 발생시킵니다."
+question: "CRIS 전용 Claude 모델의 추론 전 입력 토큰을 어떻게 세야 합니까?"
+options:
+  - { id: a, text: "bedrock:InvokeModelWithResponseStream 권한을 추가하고 ConverseStream 페이로드를 count_tokens에 보냅니다" }
+  - { id: b, text: "추가 요금 없이 토큰 사용량을 확인하도록 additionalModelResponseFieldPaths를 설정하여 Converse를 호출합니다" }
+  - { id: c, text: "입력 토큰을 측정하기 위해 maxTokens를 0으로 설정한 InvokeModel을 bedrock-runtime에서 호출합니다" }
+  - { id: d, text: "bedrock-mantle:CountTokens 권한을 가진 상태로 bedrock-mantle count_tokens 엔드포인트에 SigV4 또는 API 키 POST 요청을 보냅니다" }
+explanation:
+  correct: "bedrock-runtime에서 교차 리전 추론으로만 제공되는 Anthropic Claude 모델은 bedrock-runtime에서 count_tokens 검증에 실패합니다. 호출자는 bedrock-mantle:CountTokens 권한으로 허용된 bedrock-mantle count_tokens 엔드포인트를 대상으로 해야 합니다."
+  wrong:
+    a: "CountTokens에는 bedrock:CountTokens와 bedrock:InvokeModel이 필요하며, CRIS 전용 Claude 모델에는 리전 bedrock-runtime CountTokens 엔드포인트가 없습니다."
+    b: "Converse는 모델 추론을 실행하고 토큰 요금을 발생시키므로, 무료 사전 계산이 되지 않습니다."
+    c: "InvokeModel은 토큰 계산 API가 아니라 추론 작업이며, CRIS 엔드포인트 제한을 우회하지 못합니다."

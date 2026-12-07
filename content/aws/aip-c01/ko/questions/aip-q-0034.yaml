@@ -1,0 +1,16 @@
+id: aip-q-0034
+exam: aip-c01
+lang: ko
+scenario: "플랫폼 팀이 내부 어시스턴트를 Amazon Bedrock AgentCore로 이전하고 있습니다. 현재 프로토타입은 시스템 프롬프트에 수십 개의 OpenAPI 사양을 넣고, 애플리케이션 프롬프트에 하위 OAuth 토큰을 포함하여 토큰 지연 시간과 보안 위험을 키우고 있습니다."
+question: "API를 MCP 도구로 변환하고, 프롬프트 과다를 줄이며, 하위 토큰을 프롬프트 밖에 두는 AgentCore Gateway 기능은 무엇입니까?"
+options:
+  - { id: a, text: "Semantic Tool Selection 및 Secure Credential Exchange를 사용하는 MCP 대상 변환" }
+  - { id: b, text: "ConverseStream을 사용하고 toolChoice를 tool로 설정한 격리된 microVM 기반 AgentCore Harness" }
+  - { id: c, text: "감독 에이전트와 idleSessionTimeout을 사용하는 계층형 다중 에이전트 협업" }
+  - { id: d, text: "TSTALIASID를 대상으로 테스트한 Bedrock Agents Classic 내장 User input 액션 그룹" }
+explanation:
+  correct: "AgentCore Gateway는 OpenAPI, Smithy, Lambda 대상을 MCP 도구로 변환하고, Semantic Tool Selection으로 작업에 관련된 도구만 주입하며, Secure Credential Exchange로 하위 자격 증명이 프롬프트에 남지 않게 합니다."
+  wrong:
+    b: "Harness는 격리된 microVM에서 에이전트 루프를 실행하며, 큰 도구 카탈로그를 색인하거나 하위 OAuth 토큰 교환을 관리하지 않습니다."
+    c: "다중 에이전트 협업은 도메인 지침을 여러 에이전트에 나누는 방식이며, 도구를 의미 기반으로 필터링하거나 OAuth 자격 증명을 주입하지 않습니다."
+    d: "Agents Classic은 신규 가입을 받지 않으며, User input은 누락된 매개변수를 요청할 뿐 OAuth 자격 증명을 처리하지 않습니다."

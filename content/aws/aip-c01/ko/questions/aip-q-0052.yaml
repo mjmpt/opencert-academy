@@ -1,0 +1,16 @@
+id: aip-q-0052
+exam: aip-c01
+lang: ko
+scenario: "운영팀이 프롬프트 관리 템플릿, 지식 기반, Lambda 이메일 노드를 연결하는 Amazon Bedrock Flow를 업데이트했습니다. 애플리케이션 코드를 다시 배포하지 않고 안전하게 업그레이드하고 즉시 롤백할 수 있어야 합니다."
+question: "이 요구 사항을 충족하는 배포 워크플로는 무엇입니까?"
+options:
+  - { id: a, text: "테스트를 위해 작업 초안을 준비하고, 변경할 수 없는 버전을 게시한 다음, InvokeFlow가 사용하는 별칭이 해당 버전을 가리키도록 설정합니다" }
+  - { id: b, text: "운영 환경의 InvokeFlow 호출자가 작업 초안을 직접 대상으로 하도록 구성합니다" }
+  - { id: c, text: "플로우를 Step Functions로 내보내고 워크플로 실행이 끝날 때마다 EndSession을 호출합니다" }
+  - { id: d, text: "Bedrock 콘솔 플레이그라운드에서 업데이트된 플로우를 테스트하고 Provisioned Throughput을 연결합니다" }
+explanation:
+  correct: "Bedrock Flows는 세 단계 수명 주기를 따릅니다. 작업 초안을 테스트용으로 준비하고, 변경할 수 없는 버전 스냅샷을 게시한 뒤, InvokeFlow 호출을 코드 변경 없이 버전을 전환할 수 있는 별칭을 통해 라우팅합니다."
+  wrong:
+    b: "운영 환경에서 작업 초안을 호출하면 변경할 수 없는 스냅샷을 만들 수 없고 별칭을 즉시 롤백할 수 없습니다."
+    c: "EndSession은 Bedrock Flows 배포나 롤백이 아니라 Bedrock 세션 관리 API에 속합니다."
+    d: "콘솔 플레이그라운드는 플로우가 아니라 개별 모델을 테스트하며, Provisioned Throughput은 모델 용량을 관리합니다."

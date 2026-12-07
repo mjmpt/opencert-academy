@@ -1,0 +1,16 @@
+id: aip-q-0073
+exam: aip-c01
+lang: ko
+scenario: "컴플라이언스 책임자는 Amazon Bedrock에서 지원되는 OpenAI GPT-6 모델이 생성한 텍스트에 인지할 수 없는 워터마크 신호가 포함되기를 원하며, 호출은 표준 상용 리전을 통해 계속 이루어집니다."
+question: "애플리케이션은 Responses API 요청을 어떻게 구성해야 합니까?"
+options:
+  - { id: a, text: "정확한 HTTP 헤더 `x-openai-watermark: true`와 함께 `bedrock-runtime` 엔드포인트로 요청을 보냅니다" }
+  - { id: b, text: "`x-openai-watermark`를 `1`로 설정하고 `bedrock-mantle` 엔드포인트로 요청을 보냅니다" }
+  - { id: c, text: "AWS GovCloud (US) 리전의 Ultrafast `service_tier`에서 `x-openai-watermark: True`를 활성화합니다" }
+  - { id: d, text: "모든 OpenAI GPT 모델은 헤더 없이 자동으로 텍스트 워터마크를 포함하므로 기본 동작에 의존합니다" }
+explanation:
+  correct: "지원되는 OpenAI GPT-5.6 및 GPT-6 모델은 기본적으로 워터마크가 비활성화되어 있습니다. 애플리케이션은 상용 리전의 `bedrock-runtime`에서 Responses API를 호출하고 소문자 HTTP 헤더 `x-openai-watermark: true`를 사용하여 옵트인합니다."
+  wrong:
+    b: "OpenAI 워터마크는 `bedrock-mantle`에서 사용할 수 없으며, `1` 또는 `True` 같은 잘못된 헤더 값은 HTTP 400을 반환합니다."
+    c: "대문자 `True`는 HTTP 400을 반환하고, GovCloud (US)는 지원되지 않으며, 제외된 Ultrafast 모델은 워터마크를 거부합니다."
+    d: "Nova Sonic 음성 및 지원되는 Claude 모델과 달리, OpenAI GPT-5.6 및 GPT-6 모델은 기본적으로 워터마크가 꺼져 있습니다."

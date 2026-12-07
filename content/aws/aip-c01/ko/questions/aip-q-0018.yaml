@@ -1,0 +1,16 @@
+id: aip-q-0018
+exam: aip-c01
+lang: ko
+scenario: "신뢰성 팀은 수천 건의 장애 사후 분석 보고서를 Amazon S3에 저장합니다. 답변이 여러 보고서에 흩어진 상호 참조된 서비스 의존 관계를 따라가야 할 때, 평평한 벡터 검색은 근본 원인을 놓칩니다."
+question: "어떤 Amazon Bedrock 지식 기반 백엔드가 이 다단계 추론 문제를 가장 잘 해결합니까?"
+options:
+  - { id: a, text: "Amazon S3에 Amazon Kendra GenAI 인덱스를 연결해 Bedrock이 기존 엔터프라이즈 검색 커넥터를 재사용하게 합니다" }
+  - { id: b, text: "구조화된 데이터 저장소 지식 기반을 구성하고 GenerateQuery를 호출해 장애 질문을 SQL로 변환합니다" }
+  - { id: c, text: "Amazon S3 데이터 소스를 대상으로 Amazon Neptune Analytics GraphRAG로 뒷받침되는 지식 기반을 구축합니다" }
+  - { id: d, text: "SharePoint 커넥터와 문서 수준 ACL이 있는 고객 관리형 OpenSearch Serverless 인덱스를 사용합니다" }
+explanation:
+  correct: "Amazon Bedrock GraphRAG는 초기 벡터 검색과 Amazon Neptune Analytics 그래프 순회를 결합합니다. 이를 통해 S3 문서 전반에서 연결된 엔티티를 가져와 다단계 추론을 수행합니다."
+  wrong:
+    a: "Kendra GenAI 인덱스는 기존 Kendra 엔터프라이즈 인덱스를 재사용하지만, 문서 엔티티 사이의 그래프 순회는 수행하지 않습니다."
+    b: "장애 사후 분석 보고서는 SQL로 질의되는 관계형 테이블이 아니라 비정형 S3 문서입니다."
+    d: "서드파티 커넥터와 문서 수준 ACL은 고객 관리형 지식 기반에서 사용할 수 없으며, 일반 벡터에는 그래프 순회 기능이 없습니다."

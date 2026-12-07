@@ -1,0 +1,15 @@
+id: aip-q-0004
+exam: aip-c01
+lang: ko
+scenario: "한 리테일 엔지니어링 팀은 두 주짜리 Amazon Bedrock 개념 증명을 콘솔 플레이그라운드에서 개발자 노트북과 Amazon SageMaker AI 노트북의 Python 스크립트로 옮기고 있으며, 서드파티 모델도 테스트합니다. 보안 검토자는 강력한 자격 증명 거버넌스와 최소한의 수동 서명 코드를 요구합니다."
+question: "AWS 보안 및 SDK 지침을 충족하는 방법 두 가지를 선택하십시오."
+options:
+  - { id: a, text: "IAM 역할 또는 AWS IAM Identity Center를 사용해 임시 자격 증명을 얻고 AWS SDK로 Bedrock을 호출합니다" }
+  - { id: b, text: "자동화된 노트북 실행을 위해 Git 저장소 안의 공유 AWS 자격 증명 파일에 IAM 사용자 액세스 키를 저장합니다" }
+  - { id: c, text: "서드파티 모델을 구독하는 주체에게 aws-marketplace:ViewSubscriptions, aws-marketplace:Subscribe, aws-marketplace:Unsubscribe 권한을 부여하는 인라인 정책을 연결합니다" }
+  - { id: d, text: "향후 Bedrock 모델 추가가 자동으로 작동하도록 운영 환경에서 AmazonBedrockFullAccess와 만료되지 않는 IAM 사용자 키를 유지합니다" }
+explanation:
+  correct: "IAM 역할과 IAM Identity Center는 임시 자격 증명을 발급하고, AWS SDK는 요청 서명, 재시도, 오류를 자동으로 처리합니다. 서드파티 모델 구독에는 명시적인 aws-marketplace 구독 권한이 필요합니다."
+  wrong:
+    b: "공유 자격 증명 파일은 키를 평문으로 저장하며, 리터럴 키는 프로젝트 파일 안에 절대 두면 안 됩니다."
+    d: "AWS는 AmazonBedrockFullAccess를 최소 권한 권한으로 교체하고, 검증 후 임시 PoC IAM 사용자를 삭제하도록 권장합니다."

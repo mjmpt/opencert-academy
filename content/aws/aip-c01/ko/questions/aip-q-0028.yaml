@@ -1,0 +1,15 @@
+id: aip-q-0028
+exam: aip-c01
+lang: ko
+scenario: "보안 감사팀은 모든 관리형 프롬프트 렌더링과 가드레일 평가, 그리고 ConverseStream 호출에 대해 입력 및 출력 토큰 합계가 포함된 정확한 스트리밍 호출 횟수를 보여주는 AWS CloudTrail 기록이 필요합니다."
+question: "CloudTrail 구성 및 쿼리 방식 중 필요한 두 가지를 선택하십시오."
+options:
+  - { id: a, text: "RenderPrompt와 ApplyGuardrail이 선택기 없이 자동으로 기록되므로 기본 CloudTrail 관리 이벤트에 의존합니다" }
+  - { id: b, text: "AWS::Bedrock::Prompt와 AWS::Bedrock::Guardrail에 대해 eventCategory를 Data로 설정한 고급 이벤트 선택기를 활성화합니다" }
+  - { id: c, text: "호출 횟수는 eventType = \"AwsApiCall\"로 필터링하여 조회하고, 토큰 합계는 serviceEventDetails.parentRequestId를 통해 AwsServiceEvent 스트림 완료 기록을 조인합니다" }
+  - { id: d, text: "전체 ConverseStream 트래픽을 보고할 때 AwsApiCall과 AwsServiceEvent 항목을 각각 별도의 승인된 API 호출로 계산합니다" }
+explanation:
+  correct: "데이터 이벤트 선택기를 활성화하면 RenderPrompt와 ApplyGuardrail이 기록되며, eventType = \"AwsApiCall\"로 필터링하면 스트리밍 호출의 중복 계산을 피할 수 있고, parentRequestId로 AwsServiceEvent를 조인하면 토큰 지표를 얻을 수 있습니다."
+  wrong:
+    a: "RenderPrompt와 ApplyGuardrail은 데이터 이벤트이므로, 고급 데이터 이벤트 선택기를 활성화하지 않으면 CloudTrail이 기록하지 않습니다."
+    d: "AwsServiceEvent는 스트림 완료 후의 기록이므로, AwsApiCall과 AwsServiceEvent를 함께 세면 스트리밍 호출이 중복 계산됩니다."
