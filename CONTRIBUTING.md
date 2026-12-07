@@ -44,12 +44,14 @@ sh scan.sh                       # everything CI runs
 
 ## Publishing the site after content changes
 
-The browser edition on GitHub Pages is built from `main` by the `pages` workflow. The workflow runs only when someone starts it by hand, so a push alone does not update the site. For every commit that adds or changes lessons, questions, intros or templates:
+The browser edition on GitHub Pages is built from `main` by the `pages` workflow. It runs automatically on every push to `main` that changes `content/`, `data/`, `app/` or the workflow file. No token is needed. For every commit that adds or changes lessons, questions, intros or templates:
 
 1. Run the checks above, plus `go run ./cmd/oca check -links` when the network is available.
 2. Push to `main`.
-3. Start the **pages** workflow from the Actions tab (Run workflow, branch `main`). Wait for it to finish with a green check.
+3. Wait for the **pages** run for that commit to finish with a green check (Actions tab, or `https://api.github.com/repos/mjmpt/opencert-academy/actions/runs/<id>`, which needs no token).
 4. Open one new lesson page on the live site (`/<lang>/exams/<exam>/lessons/<id>/`) and confirm the text changed.
+
+Manual runs (Run workflow, branch `main`) are still possible if a run must be repeated.
 
 Record the run number and commit in the commit message or the pull request.
 
