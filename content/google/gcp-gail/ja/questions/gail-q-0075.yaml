@@ -1,0 +1,16 @@
+id: gail-q-0075
+exam: gcp-gail
+lang: ja
+scenario: "マーケティングチームは、対応している Gemini の画像モデルを使ってキャンペーンのビジュアルを生成しており、社外のパートナーに、各画像が AI による正当な出所の履歴を持つことを検証してほしいと考えています。"
+question: "Gemini Enterprise Agent Platform のどの機能が、この検証可能なメディアの出所を提供しますか。"
+options:
+  - { id: a, text: "Google マップによるグラウンディング" }
+  - { id: b, text: "Agent Platform Feature Store" }
+  - { id: c, text: "C2PA Content Credentials" }
+  - { id: d, text: "停止シーケンスの設定" }
+explanation:
+  correct: "対応する画像モデルは、暗号署名された C2PA Content Credentials を自動的に埋め込みます。これにより、受け取った人は、そのメディアが AI によって生成されたものであることを確認できる、検証可能な出所の履歴を得られます。"
+  wrong:
+    a: "Google マップによるグラウンディングは、テキストの回答に位置情報の文脈を提供するものであり、暗号学的な画像の出所を提供するものではありません。"
+    b: "Feature Store はテキストの RAG 向けのベクトルの埋め込みを提供するものであり、生成された画像に署名するものではありません。"
+    d: "停止シーケンスは、正確な文字列でテキストの生成を停止させるものであり、画像の出所には関係しません。"

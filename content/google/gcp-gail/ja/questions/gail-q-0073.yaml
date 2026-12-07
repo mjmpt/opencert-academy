@@ -1,0 +1,15 @@
+id: gail-q-0073
+exam: gcp-gail
+lang: ja
+scenario: "SecOps チームは、設定ミス、セキュリティ態勢のドリフト、実行時のエージェントの脅威を発見するため、Gemini Enterprise Agent Platform の環境全体でクラウドのリスクを一元的に監視する必要があります。"
+question: "この環境に対して Security Command Center が提供する機能を2つ選択してください。"
+options:
+  - { id: a, text: "応答のトーンがずれたときに、パラメータ効率の良いモデルのチューニングを自動で行う" }
+  - { id: b, text: "設定ミス、漏えいした認証情報、コンプライアンスのベンチマークに対する脆弱性の検出" }
+  - { id: c, text: "脅威の検出と緩和に加えて、態勢のドリフトの監視と Agent Anomaly Detection を提供する" }
+  - { id: d, text: "IAM Principal Access Boundary のポリシーを、公開されたオープンなバケットに置き換える" }
+explanation:
+  correct: "Security Command Center は、設定ミスやコンプライアンス標準にわたる脆弱性の検出を一元化します。同時に、実行時のエージェントに対する脅威の検出、態勢のドリフトのアラート、Agent Anomaly Detection を提供します。"
+  wrong:
+    a: "Security Command Center はクラウドのセキュリティ態勢と脅威を監視するものであり、モデルの重みを再学習させるものではありません。"
+    d: "Security Command Center はセキュリティの管理策を強制し、監査するものであり、リソースの境界を弱めるものではありません。"

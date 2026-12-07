@@ -1,0 +1,16 @@
+id: gail-q-0076
+exam: gcp-gail
+lang: ja
+scenario: "医療サポートセンターは、患者の電話番号や国民 ID をモデルのログや最終的な要約に残さずに、Gemini を使って通話の記録を要約したいと考えています。"
+question: "チームは、入力と出力の両方に適用して、これらの識別子を墨消しまたはマスクするために、どのサービスを適用すべきですか。"
+options:
+  - { id: a, text: "Google 検索によるグラウンディング" }
+  - { id: b, text: "Model Cards のドキュメント" }
+  - { id: c, text: "Continuous Online Monitors" }
+  - { id: d, text: "Sensitive Data Protection" }
+explanation:
+  correct: "Sensitive Data Protection (DLP API) は、infoType の検出器を使ってプロンプトと生成された出力の両方をスキャンし、ログやエンドユーザーに届く前に PII を墨消し、マスク、またはトークン化します。"
+  wrong:
+    a: "Web 検索は公開された Web の文脈を追加するものであり、患者の非公開の識別子をスキャンしたりマスクしたりはしません。"
+    b: "Model Cards はモデルの機能と評価の指標を文書化するものであり、ライブの記録を匿名化するものではありません。"
+    c: "Online Monitors は、実行後の品質の変化を確認するためにトレースをサンプリングするものであり、PII をインラインでマスクするものではありません。"

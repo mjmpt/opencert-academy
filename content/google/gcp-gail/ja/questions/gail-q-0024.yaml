@@ -1,0 +1,16 @@
+id: gail-q-0024
+exam: gcp-gail
+lang: ja
+scenario: "小売企業は、複数のクラウドベンダー向けにガバナンス、評価、デプロイのワークフローを書き直すことなく、Anthropic Claude と Mistral のモデルを Gemini と並べて評価したいと考えています。"
+question: "Model Garden はこのマルチモデル戦略をどのようにサポートしますか。"
+options:
+  - { id: a, text: "チームに Gemini の重みをエクスポートさせ、サードパーティのクラウド上で実行させることで" }
+  - { id: b, text: "Claude、Grok、Mistral などのキュレーションされたパートナーモデルをマネージド API として提供し、Google モデルやオープンモデルと一貫したデプロイパターンで並べて提供することで" }
+  - { id: c, text: "Claude API の呼び出しを、Gemma のローカルの重みに自動的に変換することで" }
+  - { id: d, text: "カスタム VM を構築しない限り、Model Garden を Google の第一者モデルのみに制限することで" }
+explanation:
+  correct: "Model Garden は、Google の第一者モデル、キュレーションされたパートナーモデル（Claude、Grok、Mistral など）、オープンモデルを、一貫したデプロイパターンの下に集約することで、オープンなアプローチをサポートします。"
+  wrong:
+    a: "Gemini の重みは Google Cloud 上で管理される独自の第一者モデルであり、他のクラウドにエクスポートされることはありません。"
+    c: "Model Garden は、キュレーションされたパートナーモデルを Gemma の重みに変換するのではなく、マネージド API として提供します。"
+    d: "Model Garden には、Google、キュレーションされたパートナー、オープンモデルが 1つの統合ライブラリに含まれています。"

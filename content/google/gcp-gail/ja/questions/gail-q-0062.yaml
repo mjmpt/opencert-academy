@@ -1,0 +1,16 @@
+id: gail-q-0062
+exam: gcp-gail
+lang: ja
+scenario: "大手銀行はすでに RAG を使って社内の規定のチャンクを取得していますが、コンプライアンス担当者は、生成されたすべての文が取得済みのソーステキストと一致することを確認する自動検証を求めています。"
+question: "ユーザーに出力が届く前にこの事実検証を行う、モジュール式の RAG の機能はどれですか。"
+options:
+  - { id: a, text: "Check grounding API" }
+  - { id: b, text: "Document layout parser" }
+  - { id: c, text: "Google Search Suggestions" }
+  - { id: d, text: "Stop sequences" }
+explanation:
+  correct: "Check grounding API は、生成された RAG の応答を取得済みのソースの一節と照合し、ユーザーに表示する前に、各記述が裏付けられているかどうかを検証します。"
+  wrong:
+    b: "Document layout parser は、取り込みの際に複雑な文書の構造を抽出するものであり、生成された主張を検証するものではありません。"
+    c: "Search Suggestions は、Google 検索によるグラウンディングの応答と並べて Web の検索クエリのチップを表示するものであり、RAG の主張を検証するものではありません。"
+    d: "停止シーケンスは、正確な文字列で生成を停止させるものであり、回答を取得済みの事実と比較するものではありません。"

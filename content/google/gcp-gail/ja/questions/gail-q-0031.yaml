@@ -1,0 +1,16 @@
+id: gail-q-0031
+exam: gcp-gail
+lang: ja
+scenario: "Gemini Enterprise の導入から 6か月後、IT 責任者は、経営スポンサーに対して、財務部門と法務部門の社員がこのツールを実際に活用しているか、検索の品質が向上しているかを示す必要があります。"
+question: "これらの利用状況と検索品質の指標を提供する、Gemini Enterprise の組み込み機能はどれですか。"
+options:
+  - { id: a, text: "Analytics。Looker を搭載した、インタラクティブなコンソールのダッシュボードを提供します" }
+  - { id: b, text: "Workflow Builder。社員が多段階のチャット自動化を作成できるようにします" }
+  - { id: c, text: "Agent Identity Auth Manager。OAuth 2.0 による委任されたツールアクセスを処理します" }
+  - { id: d, text: "Blended search。複数の接続済みデータストアの結果を統合します" }
+explanation:
+  correct: "Gemini Enterprise Analytics は、Looker を搭載したコンソールのダッシュボードを提供し、利用傾向、検索品質、エンドユーザーのエンゲージメントを表示します。Observability のトレースや利用監査ログを補完します。"
+  wrong:
+    b: "Workflow Builder はカスタムエージェントを作成するものであり、社内全体の利用状況のダッシュボードを報告するものではありません。"
+    c: "Auth Manager はツールの認証情報を保護するものであり、検索品質やユーザーのエンゲージメント傾向を可視化するものではありません。"
+    d: "Blended search はユーザーに統合された回答を返すものであり、管理者に利用指標を提供するものではありません。"

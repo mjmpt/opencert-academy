@@ -1,0 +1,16 @@
+id: gail-q-0033
+exam: gcp-gail
+lang: ja
+scenario: "家電小売業者は、サポートウィジェットを Web サイトに組み込み、保証と返品ポリシーの質問に対して、自社の PDF マニュアルとサポートの Web ページのみから厳密に回答させ、クリック可能なインライン引用を表示させたいと考えています。"
+question: "この独自コンテンツの要件向けに構築された、Google Cloud のグラウンディングサービスはどれですか。"
+options:
+  - { id: a, text: "内部データストアを一切使用しない Grounding with Google Search" }
+  - { id: b, text: "Cloud Storage の文書や Web サイトのデータストアに接続された Grounding with Agent Search" }
+  - { id: c, text: "Agent Platform Media Studio の Lyria 3 音声生成" }
+  - { id: d, text: "生の通話センターの音声ファイルに対する教師なしクラスタリング" }
+explanation:
+  correct: "Grounding with Agent Search は、Gemini モデルを最大 10個の独自の Web サイトまたは Cloud Storage の文書データストアに接続し、groundingMetadata を返します。これにより、アプリは検証可能なインライン引用を表示できます。"
+  wrong:
+    a: "Grounding with Google Search は、非公開の Cloud Storage にある PDF マニュアルではなく、公開 Web を検索します。"
+    c: "Lyria は音楽トラックを作成するものであり、保証に関する回答を会社の文書に基づかせるものではありません。"
+    d: "クラスタリングはラベルのないデータをグループ化するものであり、保証文書から引用付きの RAG による回答を提供するものではありません。"

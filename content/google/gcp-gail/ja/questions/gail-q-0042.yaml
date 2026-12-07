@@ -1,0 +1,15 @@
+id: gail-q-0042
+exam: gcp-gail
+lang: ja
+scenario: "プラットフォームチームは、自動化された CI/CD、Infrastructure as Code、オブザーバビリティ、厳格な VPC Service Controls を備えた本番環境に、カスタム ADK エージェントをデプロイする準備を進めています。"
+question: "Gemini Enterprise Agent Platform における Agent Runtime と Agents CLI の正しい機能を2つ選択してください。"
+options:
+  - { id: a, text: "Agent Runtime は、VPC-SC への準拠、IAM 認証、フレームワークを横断するエージェントの相互運用のためのオープンプロトコルである Agent2Agent (A2A) をサポートします" }
+  - { id: b, text: "Agents CLI は、プレビルドのテンプレートに加えて、自動化された Terraform インフラ、Cloud Build の CI/CD パイプライン、Cloud Trace と Cloud Logging によるオブザーバビリティを提供します" }
+  - { id: c, text: "Agent Runtime にデプロイするには、エンジニアが生の Compute Engine VM を手動でプロビジョニングし、パッチを適用する必要があります" }
+  - { id: d, text: "Agent Runtime はすべてのサードパーティ製フレームワークをブロックし、Java で書かれたモデルのみを受け付けます" }
+explanation:
+  correct: "Agent Runtime は、VPC-SC、IAM、A2A をサポートするマネージドな実行環境を提供します。また、統合された Agents CLI は、Terraform、Cloud Build、Cloud Trace、Cloud Logging を使って本番デプロイのひな形を生成します。"
+  wrong:
+    c: "Agent Runtime は、基盤となる VM インフラを抽象化する完全マネージドのランタイムです。"
+    d: "Agent Runtime は、Python、TypeScript、Go、Java、LangChain、LangGraph、LlamaIndex、カスタムコンテナで書かれたコンテナ化されたエージェントをサポートします。"

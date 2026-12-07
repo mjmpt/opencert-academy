@@ -1,0 +1,99 @@
+---
+id: gail-l-2.3
+exam: gcp-gail
+lang: ja
+title: "Agent Search、Google Search によるグラウンディング、Gemini for CX による顧客体験の変革"
+summary: "Agent Search、Grounding with Google Search、Gemini for customer experience の製品が、ストアフロントでの発見、会話型サポート、エージェントのコーチングをどのように支えるかを解説します。"
+---
+
+## シナリオ
+
+オムニチャネルの小売業者は、繁忙の休暇シーズンの四半期が終わった後、2 つの顧客からの苦情に直面しています。オンラインのショッパーは、Web サイトの検索バーが関係のないキーワード一致を返し、複数部分からなる商品の質問に答えられないと不満を述べています。一方、電話とチャットの顧客は、保留で長く待たされ、有人のオペレーターに転送されるたびに注文履歴を繰り返し伝えなければならないと訴えています。コンタクトセンターのスーパーバイザーは、ある地域で返金が急増した理由を突き止めるため、何週間もかけて通話の文字起こしを手作業でサンプリングしています。カスタマーエクスペリエンスのリーダーとして、あなたは Google Cloud のグラウンディングサービスと **Gemini for customer experience** のツールを組み合わせ、ストアフロントでの発見を近代化し、24 時間対応のサポートを自動化し、有人のオペレーターをコーチングし、ライブのサービスインサイトを明らかにする必要があります。
+
+## 押さえておくべきこと
+
+### Agent Search による顧客向け回答のグラウンディング
+
+顧客が Web サイトやモバイルアプリで質問するとき、グラウンディングされていない言語モデルは、製品ポリシーや古い保証条件を作り出すリスクがあります。**Grounding with Agent Search** は、対応する Gemini モデルを、自社の Web ページや非構造化ドキュメント（Cloud Storage に保存された PDF、HTML、TXT ファイルなど）に直接接続し、検索拡張生成（RAG）を実装します。
+
+**Grounding with Agent Search** の主要な実装上の事実は次のとおりです。
+
+- **データソースとセットアップ。** 管理者は、Google Cloud コンソールで **AI Applications** を有効にし（`global`、`eu`、`us` のロケーションで利用可能）、Web サイトの URL パターン（含めるルールと除外するルール、および任意の高度な Web サイトのインデックス作成を含む）、または、設定可能な同期の頻度とドキュメントの解析を伴う Cloud Storage のドキュメントフォルダからデータストアを作成します。
+- **規模と組み合わせ。** 1 つのリクエストは最大 **10 件の Agent Search データソース** をサポートし、**Grounding with Google Search** と組み合わせることができます。アクセスは IAM の権限で制御されます（`Discovery Engine Viewer` または `Discovery Engine Editor` のロールを通じた `discoveryengine.servingConfigs.search`）。
+- **検証可能な引用。** グラウンディングに成功した応答は、`groundingMetadata` を返します。これには、`retrievalQueries`、`groundingChunks`（取得された URI とタイトル）、`groundingSupport`（生成されたテキストのセグメントを特定のチャンクのインデックスに対応付けるもの）が含まれるため、ストアフロントやサポートのウィジェットに、インラインの引用を表示できます。ソースの関連性が低い場合や回答が不完全な場合には、メタデータが省略されることがあり、グラウンディングのサポートにおける信頼度スコアは Gemini 2.5 以降では利用できないことに注意してください。
+
+### 世界の知識と最新の Web 情報のための Grounding with Google Search
+
+**Agent Search** が回答を独自のカタログとヘルプセンターに根付かせる一方で、**Grounding with Google Search** は Gemini モデルを、公開されている Web データ、世界の知識、リアルタイムのインターネット情報に接続します。また、画像生成モデルに視覚的なコンテキストを提供するために、（プレビュー版の）**Grounding with Google Image Search** も含まれます。
+
+顧客向けのアプリで **Grounding with Google Search** をデプロイすることには、特定の運用上およびコンプライアンス上のルールが伴います。
+
+- **検索候補の表示要件。** API の応答に **Google Search Suggestions**（以前は Search Entry Points と呼ばれていました）が含まれる場合、本番のアプリケーションは、サービス固有の規約と料金の条件に基づく免除が適用されない限り、提供された検索候補のチップを表示しなければなりません。チップは、提供された HTML と CSS（`renderedContent`）を使って描画し、グラウンディングされた応答の幅に合わせ、ライトモードとダークモードの両方に綺麗に適応させ、中間画面や、並べて表示される競合する検索結果を挟まずに、タップすると直接 Search の結果ページに遷移させる必要があります。
+- **設定と上限。** Google は、検索のグラウンディングの結果を最適にするために、temperature を `1.0` に設定することを推奨しています。このサービスの既定の上限は、1 日あたり **100 万件のグラウンディングプロンプト** です。緯度と経度（`latLng`）による地理的なローカライズをサポートし、特定のドメインの除外（`exclude_domains`）を許可し、`robots.txt` の `Google-Extended` を通じた発行者のオプトアウトを尊重します。
+- **ツールの組み合わせと Gemini 3 の請求。** Gemini API では、同じ `generateContent` のリクエストで、検索ツール（`googleSearch`）と検索以外のツール（関数呼び出しや RAG Engine の取得など）を混在させることはできません。複数のツールは、すべてのツールが検索ツールである場合にのみサポートされます。**Gemini 3** モデルでは、課金は Gemini が生成し Search に送信した検索クエリごとに数えられます。つまり、1 つの複雑な顧客のプロンプトが、複数の課金対象の検索クエリを引き起こすことがあります。
+
+### Gemini for customer experience：コマース、サポート、コーチング
+
+**Gemini for customer experience**（**Gemini for CX**）は、検索、ショッピング、購入後のサービスを、言語やアクセントをまたいで自然なリアルタイムの音声を実現するネイティブの音声モデルと、**Universal Commerce Protocol（UCP）** や **Agent Payments Protocol（AP2）** を含むオープンプロトコルとともに、単一のプラットフォームに統合します。そのコアの提供内容は、顧客のライフサイクル全体をカバーします。
+
+- **AI Commerce Search。** 基本的なキーワードの検索バーを、コマース向けに調整された LLM に置き換えます。この LLM は、ショッパーの意図を理解し、パーソナライズされた結果と推薦を提供し、AI を活用した要約と複数ターンの回答を生成して、コンバージョンと訪問者あたりの売上を高めます。
+- **Shopping agent（プレビュー中）。** 商品の発見から会計まで、専用のマルチモーダルなショッピングのコンシェルジュとして機能します。リアルタイムの在庫を確認し、複雑なカートを作成し、ロイヤルティプログラムやプロモーションを適用し、同意に基づいたアクションを実行します。
+- **Customer Experience Agent Studio。** あらゆるスキルレベルの従業員が、エンジニアリングの手間をほとんどかけずに、数日で 24 時間対応のマルチモーダルなサポートエージェントを構築、テスト、デプロイできる、ドラッグアンドドロップのキャンバスです。これらのサポートエージェントは **Shopping agent** と直接接続するため、すべてのサービスのやり取りで過去のショッピングのコンテキストが保持されます。
+- **Agent Assist。** **AI Coach** と **AI Trainer** を通じて、有人のカスタマーサービスのオペレーターに、その場でのコーチング、次に取るべき最善のアクションのガイダンス、パーソナライズされたトレーニングのシミュレーションを提供します。これにより、チームは、より高い精度で問題をより速く解決し、同時に燃え尽き症候群と離職を減らせます。
+- **Customer Experience Insights。** オペレーション全体にわたる顧客の会話を分析し、リアルタイムの品質保証とより良い結果のために、自然言語でサービスのトレンドを明らかにします。
+- **Food Ordering agent。** レストラン向けに専用に作られており、モバイル、Web、電話、キオスク、車内システムをまたいだ多言語のマルチモーダルな注文を処理し、一貫したブランドの声を保ちます。
+
+| 機能または製品 | 主な顧客との接点 | 主なデータまたは AI の仕組み | 主なビジネス上の成果 |
+|---|---|---|---|
+| **Grounding with Agent Search** | Web のヘルプセンター、社内外の Q&A アプリ | 最大 10 件の Web サイトまたは Cloud Storage のドキュメントデータストアに対する RAG | 独自のコンテンツに基づく、事実に即した引用付きの回答 |
+| **Grounding with Google Search** | オープンワールドの質問、時事問題、視覚的なコンテキスト | 検索候補を伴う、公開された Google の Web と画像の検索 | インライン引用付きの最新の世界の知識 |
+| **AI Commerce Search** と **Shopping agent** | デジタルのストアフロントでの発見と会計 | コマース向けに調整された LLM、マルチモーダルな推論、UCP と AP2 | コンバージョンの向上、カートの完了、訪問者あたりの売上の増加 |
+| **Customer Experience Agent Studio** | 24 時間対応の音声およびチャットによる顧客サポート | ドラッグアンドドロップのワークフローのキャンバス、ネイティブのリアルタイム音声、Shopping agent のコンテキストの共有 | 履歴を繰り返さずに、より速いセルフサービスでの解決 |
+| **Agent Assist** と **Customer Experience Insights** | ライブのコンタクトセンターのオペレーターとサービスの QA | リアルタイムの AI Coach、AI Trainer のシミュレーション、自然言語によるトレンド分析 | 対応時間の短縮、オペレーターの燃え尽き症候群の軽減、データに基づく QA |
+
+## 実際の仕組み
+
+小売の CX チームは、ストアフロントの検索、セルフサービスのサポート、ライブのコンタクトセンターの運用をまたぐ、連携したロールアウトを設計します。
+
+```text
+OMNICHANNEL RETAIL CX ARCHITECTURE
+
+1. Storefront Discovery & Checkout
+   * AI Commerce Search replaces the keyword search bar for catalog intent.
+   * Shopping agent (preview) guides multi-item cart assembly and loyalty promos.
+   * Help and warranty Q&A widget uses Grounding with Agent Search (policy PDFs + site URLs)
+     and displays inline citations from groundingMetadata.
+
+2. 24/7 Self-Service Support
+   * Customer Experience Agent Studio deploys voice and chat support flows.
+   * Support agents read historical context directly from the Shopping agent.
+
+3. Live Representatives & Quality Assurance
+   * Complex escalations hand off to reps using Agent Assist (AI Coach + AI Trainer).
+   * Customer Experience Insights monitors all transcripts to flag regional refund spikes.
+```
+
+ポリシーに関する **Agent Search** のグラウンディングを、**AI Commerce Search**、**Customer Experience Agent Studio**、**Agent Assist**、**Customer Experience Insights** と組み合わせることで、この小売業者は、ストアフロントの検索の取り逃しを解消し、繰り返しの引き継ぎをなくし、スーパーバイザーに返金の傾向に対するリアルタイムの可視性を与えています。
+
+## よくある落とし穴
+
+- **1 回の API 呼び出しで Google Search のグラウンディングと関数呼び出しを組み合わせること。** Gemini API は、同じ `generateContent` の呼び出しで `googleSearch` と、関数呼び出しや RAG Engine などの検索以外のツールを混在させたリクエストを拒否します。検索以外のツールは、別々のリクエストまたはオーケストレーションのステップに分けてください。
+- **Google Search のグラウンディングの応答から検索候補を取り除くこと。** Grounding with Google Search が Search Suggestions を返す場合、指定どおりにチップを表示しない（スタイルを変更する、幅を合わせない、Search の結果ページへの直接のタップをさせない）と、免除の対象でない限り、表示要件に違反します。
+- **Google Search のグラウンディングに、顧客向けの temperature を低い既定値のままにしておくこと。** Google は、過度に制限的な設定ではなく、最適な Grounding with Google Search の結果のために、temperature を `1.0` にすることを推奨しています。
+- **ストアフロントの検索とポリシーに関する Q&A を、切り離されたサイロとして扱うこと。** **Customer Experience Agent Studio** が **Shopping agent** とグラウンディングされたポリシーのデータストアに直接接続されていれば、サポートの間に、顧客がカートや注文のコンテキストを繰り返し伝える必要はありません。
+- **Gemini 3 の Search グラウンディングのクエリごとの課金を無視すること。** 1 つの複雑なプロンプトが、Gemini 3 に複数の課金対象の Google Search クエリを発行させることがあるため、高いトラフィックの下では、プロンプトの設計とクエリの分岐を監視してください。
+
+## 試験のポイント
+
+- **Grounding with Agent Search**（最大 10 件の独自の Web サイトまたは Cloud Storage のドキュメントデータストア、IAM で制御、インラインの引用）と、**Grounding with Google Search**（公開された Web の知識、1 日あたり最大 100 万プロンプト、検索候補の表示ルール、temperature `1.0`）のどちらを選ぶかを知る。
+- 単一の `generateContent` の呼び出しで `googleSearch` と検索以外のツールを組み合わせることに対する **Gemini API** の制限を知り、**Gemini 3** が生成された検索クエリごとにどのように課金するかを理解する。
+- Google Cloud のドキュメントに記載されている **Gemini for customer experience**（**Gemini for CX**）の製品を特定する。**AI Commerce Search**、**Shopping agent**、**Customer Experience Agent Studio**、**Agent Assist**（**AI Coach** と **AI Trainer**）、**Customer Experience Insights**、**Food Ordering agent**。
+- **Customer Experience Agent Studio** を **Shopping agent** と接続することで、発見とサポートの間で顧客の履歴が保持される仕組みを理解する。
+
+## まとめ
+
+- **Grounding with Agent Search** は、Gemini の回答を、検証可能なインラインの引用と IAM のアクセス制御を備えた、最大 10 件のエンタープライズの Web サイトまたはドキュメントのデータストアに根付かせます。
+- **Grounding with Google Search** は、Search Suggestions の表示ルール、1 日あたりのプロンプトの上限、単一種類のツールの制約によって統制された、ライブの公開された Web と画像のコンテキストをモデルにもたらします。
+- **AI Commerce Search** と **Shopping agent** は、ストアフロントでの商品の発見、カートの作成、会計のコンバージョンを改善します。
+- **Customer Experience Agent Studio** は、ショッピングのワークフローと履歴のコンテキストを共有する、24 時間対応の音声およびチャットのサポートエージェントを迅速にデプロイできるようにします。
+- **Agent Assist** は、**AI Coach** と **AI Trainer** によってライブのオペレーターをコーチングし、**Customer Experience Insights** は、顧客の会話をリアルタイムのサービス分析に変えます。

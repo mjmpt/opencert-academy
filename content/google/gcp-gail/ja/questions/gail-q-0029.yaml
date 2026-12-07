@@ -1,0 +1,16 @@
+id: gail-q-0029
+exam: gcp-gail
+lang: ja
+scenario: "従業員 120名のマーケティング代理店は、Google Cloud コンソールのプロジェクトやプロジェクトレベルの IAM ロールを管理せずに、エンタープライズ向けの AI 検索およびアシスタントの Web アプリを求めています。一方、従業員 2,000名の小売業者は、IT が承認したエージェントのみを実行する店舗スタッフ向けに、制限付きのシートを求めています。"
+question: "代理店と店舗スタッフに、それぞれどの Gemini Enterprise エディションが適していますか。"
+options:
+  - { id: a, text: "代理店には Gemini Enterprise Frontline、店舗スタッフには Gemini Enterprise Business" }
+  - { id: b, text: "代理店には Gemini Enterprise Business、店舗スタッフには Gemini Enterprise Frontline (Standard または Plus のシートを 150 以上併用)" }
+  - { id: c, text: "代理店には一般消費者向けの Gemini、店舗スタッフには Gemini Enterprise の従量課金制" }
+  - { id: d, text: "Cloud コンソールへのアクセスを避けるため、代理店には Gemini Enterprise Plus、店舗スタッフには一般消費者向けの Gemini" }
+explanation:
+  correct: "Gemini Enterprise Business は、1 から 500 名のユーザーに対して、business.gemini.google で SaaS アプリとして提供されます。Cloud コンソールや IAM の設定は不要です。一方、Frontline は、Standard または Plus のシートを 150 以上持つ組織の従業員に、管理者が提供したエージェントをカスタムスキルを作成せずに実行できるようにします。"
+  wrong:
+    a: "Frontline には Standard または Plus のユーザーが 150 名以上必要であり、Business は Cloud IAM の負担なしで 1 から 500 名のユーザーに適しています。"
+    c: "一般消費者向けの Gemini にはエンタープライズ向けのプライバシーがなく、Frontline は店舗スタッフを管理者が提供したエージェントに限定します。"
+    d: "Plus には Google Cloud コンソールへのアクセスと開発者ツールが含まれますが、Business は Cloud コンソールの管理を不要にします。"

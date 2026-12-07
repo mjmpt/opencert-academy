@@ -1,0 +1,16 @@
+id: gail-q-0064
+exam: gcp-gail
+lang: ja
+scenario: "チームが FAQ 生成ツールを Gemini の思考モデルに切り替えたところ、maxOutputTokens が 250 に設定された状態で、finishReason が MAX_TOKENS となる空の応答を受け取るようになりました。"
+question: "応答が空になる理由は何であり、チームはどのように問題を修正すべきですか。"
+options:
+  - { id: a, text: "思考トークンは maxOutputTokens に決してカウントされないため、topP を下げる" }
+  - { id: b, text: "maxOutputTokens には内部の思考と表示される出力の両方が含まれるため、思考の予算を下げるか maxOutputTokens を上げる" }
+  - { id: c, text: "MAX_TOKENS は安全フィルタによるブロックを示すため、responseMimeType を application/json に変更する" }
+  - { id: d, text: "停止シーケンスが最初の単語の前で応答を切り詰めたため、temperature を 2.0 に設定する" }
+explanation:
+  correct: "思考モデルでは、maxOutputTokens は内部の思考トークンと表示される回答トークンの両方を対象とします。そのため、予算を使い切ると MAX_TOKENS が発生します。思考の予算を下げるか、トークン上限を上げると、表示される出力が戻ります。"
+  wrong:
+    a: "思考モデルでは、思考トークンは maxOutputTokens にカウントされ、topP はトークンの予算を広げるものではありません。"
+    c: "安全性によるブロックは SAFETY と報告され、responseMimeType は出力の形式を強制するものであり、トークンの余裕を増やすものではありません。"
+    d: "MAX_TOKENS の終了理由は、停止シーケンスや低い temperature ではなく、トークン上限に達したことを意味します。"

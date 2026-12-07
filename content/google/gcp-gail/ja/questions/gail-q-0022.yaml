@@ -1,0 +1,16 @@
+id: gail-q-0022
+exam: gcp-gail
+lang: ja
+scenario: "Model Garden のセキュリティ監査中に、コンプライアンス担当者が、マルウェアを含む HuggingFace Hub のモデルと、リモートコード実行の可能性があるとフラグが立てられたモデルを、Google Cloud がどのように扱うかを尋ねます。"
+question: "Model Garden のセキュリティスキャンは、安全でないサードパーティの HuggingFace モデルと、疑わしいモデルをどのように扱いますか。"
+options:
+  - { id: a, text: "安全でないモデルと疑わしいモデルの両方が、警告なしで自動的にデプロイされる" }
+  - { id: b, text: "安全でないモデルと疑わしいモデルの両方が、Google Cloud Storage から完全に削除される" }
+  - { id: c, text: "安全でないモデルは無料の Google AI Studio のサンドボックスで実行され、疑わしいモデルはブロックされる" }
+  - { id: d, text: "安全でないモデルはデプロイがブロックされ、疑わしいモデルまたはリモートコード実行が可能なモデルには、手動のセキュリティレビューのフラグが立てられる" }
+explanation:
+  correct: "Model Garden は、HuggingFace Hub のモデルをマルウェア、pickle ファイル、Keras の Lambda レイヤー、シークレットについてスキャンします。安全でないモデルはブロックし、疑わしいモデルはデプロイ前にレビューのためフラグを立てます。"
+  wrong:
+    a: "Model Garden は HuggingFace のチェックポイントを積極的にスキャンしており、安全でないアーティファクトを黙って無視することは決してありません。"
+    b: "Model Garden は外部リポジトリを削除するのではなく、デプロイのゲートを適用してフラグを立てます。"
+    c: "Google AI Studio は、Model Garden のチェックポイントを隔離するサンドボックスとしては機能しません。"

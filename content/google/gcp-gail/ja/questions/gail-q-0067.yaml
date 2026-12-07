@@ -1,0 +1,16 @@
+id: gail-q-0067
+exam: gcp-gail
+lang: ja
+scenario: "グローバル企業は、人事、財務、サポートの社員が Google Workspace とサードパーティの SaaS ツールを横断して検索できるようにし、複数段階のチケットのワークフローを自動化したいと考えています。"
+question: "企業全体の SaaS 検索とワークフローのエージェントによる自動化の両方に対応して設計された、プレビルドの製品はどれですか。"
+options:
+  - { id: a, text: "業務向け Gemini Notebook" }
+  - { id: b, text: "Agent Gateway 上の Model Armor" }
+  - { id: c, text: "Gemini Enterprise" }
+  - { id: d, text: "Agent Platform Feature Store" }
+explanation:
+  correct: "Gemini Enterprise は、Google と SaaS のサードパーティのリポジトリを接続して企業全体の検索を提供し、複数段階のワークフローを自動化する AI エージェントの構築と実行をサポートします。"
+  wrong:
+    a: "Notebook の回答は、手動でキュレーションされたソースに限定されます。エンタープライズ SaaS アプリを横断して検索したり、ワークフローのエージェントを実行したりするものではありません。"
+    b: "Model Armor はトラフィックのセキュリティ検査を強制するものであり、エンタープライズ検索やワークフロー自動化のスイートではありません。"
+    d: "Feature Store は、カスタム RAG パイプライン向けのベクトルの埋め込みを提供するものであり、プレビルドの SaaS コネクタや社員向けのチャットを提供するものではありません。"

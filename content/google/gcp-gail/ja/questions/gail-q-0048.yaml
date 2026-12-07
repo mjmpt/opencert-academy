@@ -1,0 +1,16 @@
+id: gail-q-0048
+exam: gcp-gail
+lang: ja
+scenario: "保険金請求のパイプラインは、数千件のスキャンされた修理見積書と構造化された税務フォームを受け取り、正確な明細項目、表、キーと値のペアを抽出して BigQuery に格納する必要があります。"
+question: "これらの文書を構造化データに変換するために特化して設計された、プレビルドの Google Cloud サービスはどれですか。"
+options:
+  - { id: a, text: "Cloud Speech-to-Text" }
+  - { id: b, text: "Document AI。Form Parser や Enterprise Document OCR などのプロセッサを使用する" }
+  - { id: c, text: "Cloud Natural Language API の構文解析" }
+  - { id: d, text: "Lyria 3 Clip" }
+explanation:
+  correct: "Document AI は、Form Parser や Enterprise Document OCR などのプロセッサを使い、非構造化文書を構造化されたフィールド、表、キーと値のペアに変換します。BigQuery や Cloud Storage と直接連携します。"
+  wrong:
+    a: "Cloud Speech-to-Text は、PDF のフォームや表を解析するのではなく、話し言葉の音声録音をテキストに書き起こします。"
+    c: "Natural Language API は、プレーンテキストの感情、エンティティ、構文を分析するものであり、スキャンされたフォームから表のレイアウトを抽出するものではありません。"
+    d: "Lyria は短い音楽のオーディオクリップを生成するものであり、PDF から構造化されたフィールドを抽出するものではありません。"

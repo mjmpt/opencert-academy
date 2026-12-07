@@ -1,0 +1,16 @@
+id: gail-q-0035
+exam: gcp-gail
+lang: ja
+scenario: "モバイルアプリのチームは、ライブの商品在庫に関する質問に答えるために Grounding with Google Search を統合しており、API は応答に `Google Search Suggestions` のメタデータを返します。"
+question: "`Google Search Suggestions` が返され、例外が適用されない場合、本番環境のアプリは何をしなければなりませんか。"
+options:
+  - { id: a, text: "UI から候補のチップを削除し、社内の広告に置き換える" }
+  - { id: b, text: "Search の結果を開く前に、ユーザーに 2画面の確認モーダルを経由させる" }
+  - { id: c, text: "HTML と CSS を書き換えて、ダークモードのスタイルを非表示にし、チップの幅を縮小する" }
+  - { id: d, text: "提供された HTML と CSS を使用して Search Suggestion のチップを表示し、レスポンスの幅に合わせ、Search の結果ページに直接リンクする" }
+explanation:
+  correct: "グラウンディングされた応答に Google Search Suggestions が含まれる場合、アプリは提供された renderedContent のチップを、一致する幅で、ライトモードとダークモードの両方に対応させ、Search の結果へ直接移動できるように表示する必要があります。"
+  wrong:
+    a: "必須の Search Suggestions を削除することは、例外が適用されない限り表示要件に違反します。"
+    b: "チップをタップすると、中間画面を経由せずに、ユーザーを直接 Search の結果ページに移動させる必要があります。"
+    c: "チップは、提供された renderedContent の HTML と CSS を使用して表示し、レスポンスの幅に合わせ、ライトモードとダークモードの両方に対応する必要があります。"

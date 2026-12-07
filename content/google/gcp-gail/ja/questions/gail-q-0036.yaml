@@ -1,0 +1,16 @@
+id: gail-q-0036
+exam: gcp-gail
+lang: ja
+scenario: "オンライン小売業者は、キーワードによるストアフロントの検索バーが、「平らな足向けの 120ドル以下の軽量ランニングシューズ」のような複数の要素を含む買い物客の検索に対して、適切な結果を返さないことに気づきました。"
+question: "基本的なキーワード検索バーを、コマースに特化した意図の理解と AI による要約に置き換える、Gemini for customer experience の製品はどれですか。"
+options:
+  - { id: a, text: "AI Commerce Search" }
+  - { id: b, text: "Customer Experience Insights" }
+  - { id: c, text: "Food Ordering エージェント" }
+  - { id: d, text: "Agent Assist AI Trainer" }
+explanation:
+  correct: "AI Commerce Search は、コマース向けにチューニングされた LLM を使用して買い物客の意図を理解し、パーソナライズされたおすすめを提供し、AI による要約と複数ターンの回答を生成して、コンバージョンを高めます。"
+  wrong:
+    b: "Customer Experience Insights は、ストアフロントの商品検索を支えるのではなく、監督者向けに対応後のサービス傾向を分析します。"
+    c: "Food Ordering エージェントは、小売のストアフロント検索ではなく、キオスク、Web、電話を通じたレストランのメニュー注文を処理します。"
+    d: "AI Trainer は、買い物客の検索クエリに答えるのではなく、人間のサポート担当者向けの研修シナリオをシミュレーションします。"

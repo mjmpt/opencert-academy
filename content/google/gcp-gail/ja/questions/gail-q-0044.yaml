@@ -1,0 +1,16 @@
+id: gail-q-0044
+exam: gcp-gail
+lang: ja
+scenario: "ヘルスケア分野のエンジニアリングチームは、複雑な複数列の表に対する専門的な解析や、最終的な回答の検証の前のカスタムのベクトルインデックス作成を含め、RAG パイプラインのすべての段階を細かく制御する必要があります。"
+question: "Gemini Enterprise Agent Platform において、この要件に最も適したアプローチはどれですか。"
+options:
+  - { id: a, text: "Consumer Gemini を使い、手動でコピーアンドペーストしたプロンプトを入力する" }
+  - { id: b, text: "デフォルトの Web サイトのクロールを行う Agent Search だけにプロジェクトを限定する" }
+  - { id: c, text: "グラウンディングを無効にし、ベースモデルの temperature を 1.0 に上げる" }
+  - { id: d, text: "Document layout parser、Vector Search、Grounding generation API、Check grounding API などの組み合わせ可能な RAG コンポーネント API を組み立てる" }
+explanation:
+  correct: "チームが解析、検索、検証を細かく制御する必要がある場合、Agent Platform では Document layout parser、Vector Search、Grounding generation API、Check grounding API を組み合わせることができます。"
+  wrong:
+    a: "Consumer Gemini には、エンタープライズ向けの RAG パイプライン、VPC 制御、組み合わせ可能な解析 API がありません。"
+    b: "プレビルドの Agent Search は設定の手間を減らしますが、組み合わせ可能な RAG API に比べて、コンポーネントレベルの細かい制御は限られます。"
+    c: "RAG を使わずに temperature を上げると、厳格なドキュメント解析と検証を行うのではなく、ハルシネーションが増加します。"

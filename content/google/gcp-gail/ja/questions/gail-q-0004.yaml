@@ -1,0 +1,16 @@
+id: gail-q-0004
+exam: gcp-gail
+lang: ja
+scenario: "物流会社は、低遅延かつリクエストあたりのコストを最小限に抑えながら、毎時 10,000件の受信 PDF 請求書から構造化された JSON フィールドを抽出する必要があります。"
+question: "Gemini Enterprise Agent Platform のどの Google モデル階層が、この大量処理のワークロードに最も適していますか。"
+options:
+  - { id: a, text: "Gemini 3.1 Flash-Lite、低遅延トラフィック向けの Google で最もコスト効率の高いモデル" }
+  - { id: b, text: "Gemini 4 Argon、深い多段階の法務および科学的推論のために設計されたフロンティアモデル" }
+  - { id: c, text: "Lyria 3、完全な長さの音楽トラックを作成するために構築された生成モデル" }
+  - { id: d, text: "Veo 3.1、Media Studio で管理される動画生成モデル" }
+explanation:
+  correct: "Gemini 3.1 Flash-Lite は、大量処理かつ遅延に敏感なワークロード向けに特化して構築されており、最も低いコスト階層でマルチモーダル入力の処理を提供します。"
+  wrong:
+    b: "フロンティア推論モデルは、大量の抽出タスクにとって不要なコストと遅延を追加します。"
+    c: "Lyria は PDF 請求書から構造化テキストを抽出するのではなく、音楽や音声クリップを生成します。"
+    d: "Veo は動画アセットを作成・編集するものであり、大量の請求書抽出処理には対応しません。"

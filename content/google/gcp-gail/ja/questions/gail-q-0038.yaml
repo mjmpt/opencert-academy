@@ -1,0 +1,15 @@
+id: gail-q-0038
+exam: gcp-gail
+lang: ja
+scenario: "コンタクトセンターのディレクターは、2つの改善を求めています。1つは、ある地域で返金が急増した理由を知るための自動化された自然言語分析、もう 1つは、人間の担当者向けのライブコーチングとトレーニングのシミュレーションです。"
+question: "これらの機能を提供する Gemini for customer experience の製品を 2つ選択してください。"
+options:
+  - { id: a, text: "Customer Experience Insights。会話を自然言語で分析し、サービスの傾向を明らかにします" }
+  - { id: b, text: "Veo 3.1 Fast。テキストのプロンプトから、プロモーション用の製品動画を生成します" }
+  - { id: c, text: "Agent Assist。AI Coach と AI Trainer を通じて、人間の担当者にリアルタイムのコーチングと個別のトレーニングを提供します" }
+  - { id: d, text: "Grounding with Google Image Search。クリエイティブな生成のために公開画像を提供します" }
+explanation:
+  correct: "Customer Experience Insights は、品質保証のために会話からサービスの傾向を明らかにします。一方、Agent Assist は、ライブの人間の担当者に対して、その場での AI Coach のガイダンスと AI Trainer のシミュレーションを提供します。"
+  wrong:
+    b: "Veo 3.1 はマーケティング用の動画アセットを生成するものであり、コンタクトセンターの傾向を分析したり、担当者をコーチングしたりするものではありません。"
+    d: "Google Image Search は、コンタクトセンターのコーチングや QA の分析ではなく、画像生成のための視覚的な文脈を提供します。"
