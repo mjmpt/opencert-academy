@@ -1,0 +1,16 @@
+id: gail-q-0013
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de aprendizaje profundo detecta una utilización deficiente después de mover un modelo de PyTorch con ramificaciones condicionales frecuentes, formas de tensor dinámicas y operaciones de respaldo en CPU personalizadas a un segmento de Cloud TPU."
+question: "¿Por qué esta carga de trabajo encaja mejor en GPU que en Cloud TPU?"
+options:
+  - { id: a, text: "Las Cloud TPU no tienen memoria de alto ancho de banda en el chip y no pueden ejecutar multiplicaciones de matrices" }
+  - { id: b, text: "El compilador XLA optimiza grafos de matrices estáticos para el arreglo sistólico de 128x128, así que las formas dinámicas y las operaciones personalizadas en el bucle principal de entrenamiento reducen la eficiencia de la TPU" }
+  - { id: c, text: "Las Cloud TPU solo admiten cargas de inferencia y no pueden ejecutar bucles de entrenamiento de varios pasos" }
+  - { id: d, text: "Las GPU convierten automáticamente la lógica de ramificación de PyTorch en prompts de Gemini Enterprise Agent Platform" }
+explanation:
+  correct: "Como XLA compila grafos estáticos para la unidad de multiplicación de matrices de arreglo sistólico de 128x128 de la TPU y rellena las dimensiones no alineadas, las cargas con formas de tensor dinámicas, ramificaciones frecuentes u operaciones personalizadas se ejecutan con más eficiencia en GPU."
+  wrong:
+    a: "Las Cloud TPU incluyen HBM en el chip y se especializan en multiplicaciones de matrices mediante su arreglo sistólico de 128x128."
+    c: "Las Cloud TPU se usan mucho en entrenamientos de varias semanas o meses cuando la carga coincide con operaciones matriciales estáticas."
+    d: "Las GPU ejecutan de forma nativa operaciones personalizadas de PyTorch y JAX, en lugar de convertir el código en prompts."

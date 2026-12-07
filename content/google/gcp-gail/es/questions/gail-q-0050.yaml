@@ -1,0 +1,15 @@
+id: gail-q-0050
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de entrega quiere acelerar el despliegue de un agente usando plantillas RAG predefinidas, asegurándose de que el modelo elija de forma fiable las herramientas correctas bajo la gobernanza empresarial."
+question: "Seleccione las DOS prácticas recomendadas al usar Agent Garden y las herramientas de agentes empresariales en Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Vincular las 150 APIs empresariales al prompt activo a la vez para que el modelo nunca pase por alto una opción" }
+  - { id: b, text: "Partir de los ejemplos listos para usar de Agent Garden y desplegar flujos de trabajo de producción mediante las plantillas de Application Design Center para FinOps, cumplimiento y CI/CD" }
+  - { id: c, text: "Omitir las descripciones de parámetros y las enumeraciones (enum) de los esquemas OpenAPI para que el modelo infiera libremente los tipos de argumentos" }
+  - { id: d, text: "Mantener el conjunto de herramientas activo centrado en 10 a 20 funciones relevantes y gobernar las llamadas salientes de herramientas mediante Agent Registry y Agent Gateway" }
+explanation:
+  correct: "Agent Garden ofrece ejemplos listos para usar de RAG y de soporte con plantillas empresariales de Application Design Center, mientras que mantener un conjunto de herramientas acotado y gobernar las llamadas mediante Agent Registry y Agent Gateway preserva la precisión y la seguridad."
+  wrong:
+    a: "Suministrar decenas de funciones superpuestas degrada la precisión en la selección de herramientas; mantenga las herramientas activas en torno a 10 a 20."
+    c: "Los modelos dependen de descripciones claras en el esquema y de tipos de parámetros sólidos, como enumeraciones y enteros, para proporcionar entradas válidas."

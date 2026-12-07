@@ -1,0 +1,15 @@
+id: gail-q-0003
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de ingeniería de IA quiere personalizar un modelo Gemini en Agent Platform para dos objetivos: la generación de SQL de varios pasos con corrección verificable y un tono de atención al cliente más cálido."
+question: "Seleccione las DOS afirmaciones que relacionan correctamente los métodos de ajuste de Gemini Enterprise Agent Platform con estos objetivos."
+options:
+  - { id: a, text: "El ajuste fino por aprendizaje por refuerzo usa funciones de recompensa para puntuar trazas de razonamiento candidatas y funciona muy bien en tareas verificables, como la generación de código o SQL" }
+  - { id: b, text: "El ajuste por preferencias solo requiere un corpus de documentos sin etiquetar para generar recompensas de verificación de SQL" }
+  - { id: c, text: "El ajuste por preferencias se basa en el ajuste fino supervisado y optimiza respuestas por pares, elegidas frente a rechazadas, para el tono y la utilidad subjetivos" }
+  - { id: d, text: "El ajuste fino por aprendizaje por refuerzo actualiza todos los parámetros del modelo mediante ajuste completo, en lugar de adaptadores eficientes en parámetros" }
+explanation:
+  correct: "RLFT puntúa trazas de razonamiento candidatas en una escala de [-1, 1] con funciones de recompensa programáticas o de autoevaluación para tareas verificables de varios pasos, mientras que el ajuste por preferencias usa pares elegidos frente a rechazados para alinear el estilo conversacional y la utilidad."
+  wrong:
+    b: "El ajuste por preferencias optimiza preferencias humanas por pares, elegidas frente a rechazadas, y no corpus sin etiquetar ni recompensas de SQL."
+    d: "En Agent Platform, RLFT actualiza un adaptador LoRA eficiente en parámetros en lugar de realizar un ajuste fino completo."

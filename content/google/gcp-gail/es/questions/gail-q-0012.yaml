@@ -1,0 +1,16 @@
+id: gail-q-0012
+exam: gcp-gail
+lang: es
+scenario: "Un grupo de investigación en ML necesita entrenar durante varias semanas un modelo de embeddings de gran tamaño para un sistema de recomendación, con lotes masivos dominados por operaciones de matrices densas."
+question: "¿Qué opción de cómputo en Google Cloud está diseñada específicamente para esta carga de trabajo?"
+options:
+  - { id: a, text: "CPU estándar en Compute Engine, porque los lotes pequeños maximizan el rendimiento de las matrices" }
+  - { id: b, text: "Aceleradores de borde locales, porque el entrenamiento de recomendaciones no requiere segmentación de red" }
+  - { id: c, text: "Contenedores sin servidor en Cloud Run, sin aceleradores, porque el cálculo matricial escala linealmente con la E/S del host" }
+  - { id: d, text: "Cloud TPU, que son ASIC personalizados con memoria de alto ancho de banda en el chip y segmentos conectados" }
+explanation:
+  correct: "Las Cloud TPU son ASIC personalizados de Google diseñados para operaciones matriciales a gran escala; ofrecen memoria HBM en el chip y segmentos conectados escalables, lo que las hace adecuadas para entrenamientos de varias semanas y embeddings de gran tamaño."
+  wrong:
+    a: "Las CPU sirven para prototipos pequeños y tareas limitadas por E/S, no para entrenamientos de varias semanas con lotes grandes de matrices."
+    b: "El entrenamiento masivo de embeddings durante varias semanas requiere segmentos de aceleradores conectados en la nube, no dispositivos de borde locales."
+    c: "Los contenedores sin servidor con CPU carecen de la memoria de alto ancho de banda y de los arreglos sistólicos que necesita el entrenamiento masivo."

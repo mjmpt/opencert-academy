@@ -1,0 +1,16 @@
+id: gail-q-0023
+exam: gcp-gail
+lang: es
+scenario: "Una firma de asesoría financiera quiere que su API de IA generativa orientada al cliente bloquee respuestas ofensivas según su propia tolerancia al riesgo, en lugar de depender solo de valores predeterminados no calibrados."
+question: "¿Qué capacidad de IA responsable en Agent Platform admite umbrales de riesgo ajustables?"
+options:
+  - { id: a, text: "Filtrado de contenido integrado y puntuación de atributos de seguridad en las API de IA generativa, junto con pruebas del caso de uso" }
+  - { id: b, text: "Eliminar todos los filtros de seguridad y confiar solo en avisos de descargo de responsabilidad para el usuario" }
+  - { id: c, text: "Cambiar cada llamada a la API por un modelo base preentrenado no revisado" }
+  - { id: d, text: "Desactivar Cloud Audit Logs para que los avisos bloqueados no generen alertas" }
+explanation:
+  correct: "Las API de IA generativa de Agent Platform incluyen filtrado de contenido integrado y puntuación de atributos de seguridad, para que los equipos prueben los umbrales según su tolerancia al riesgo junto con la supervisión humana en decisiones de alto impacto."
+  wrong:
+    b: "Desactivar los filtros deja las aplicaciones expuestas a entradas y salidas dañinas."
+    c: "Los modelos base preentrenados carecen de alineación conversacional y de configuración de seguridad."
+    d: "Desactivar los registros de auditoría reduce la visibilidad de gobernanza y no ajusta los umbrales de seguridad."

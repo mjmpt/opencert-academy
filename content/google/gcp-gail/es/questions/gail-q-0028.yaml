@@ -1,0 +1,16 @@
+id: gail-q-0028
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de cumplimiento legal quiere un espacio de trabajo de IA donde los investigadores hagan preguntas y generen preguntas frecuentes, guías de estudio y resúmenes en audio, estrictamente limitados a treinta PDF de cumplimiento aprobados, sin extraer respuestas de otros sistemas de la empresa."
+question: "¿Qué producto cumple mejor este requisito?"
+options:
+  - { id: a, text: "Gemini Code Assist dentro de un IDE" }
+  - { id: b, text: "Gemini para consumidores con extensiones personales de Google Search" }
+  - { id: c, text: "Gemini Notebook for business" }
+  - { id: d, text: "Gemini Cloud Assist en la consola de Google Cloud" }
+explanation:
+  correct: "Gemini Notebook for business limita las preguntas y respuestas estrictamente a fuentes seleccionadas a mano y genera con un clic artefactos como preguntas frecuentes, cronologías, guías de estudio y podcasts de audio interactivos."
+  wrong:
+    a: "Gemini Code Assist ayuda a los desarrolladores a escribir y depurar código, en lugar de analizar conjuntos de políticas en PDF seleccionados."
+    b: "Gemini para consumidores se basa en la búsqueda web pública y carece de espacios de cumplimiento limitados estrictamente a fuentes."
+    d: "Gemini Cloud Assist ayuda a diseñar y operar infraestructura en la nube, en lugar de generar guías de estudio a partir de PDF de cumplimiento."

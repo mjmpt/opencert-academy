@@ -1,0 +1,16 @@
+id: gail-q-0040
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de ingeniería de seguros construye un asistente de triaje de reclamaciones con RAG Engine, pero los revisores de cumplimiento exigen que cada respuesta generada se compare con los pasajes de políticas recuperados antes de que los usuarios finales la vean."
+question: "¿Qué API de componente RAG modular verifica el resultado generado frente a los hechos recuperados?"
+options:
+  - { id: a, text: "Reducción de dimensionalidad de la API de Embeddings" }
+  - { id: b, text: "Scaffolding de Terraform con Agents CLI" }
+  - { id: c, text: "Expiración por TTL de Memory Bank en Agent Platform" }
+  - { id: d, text: "API de Check grounding" }
+explanation:
+  correct: "La API de Check grounding compara la salida RAG generada con los pasajes fuente recuperados antes de devolver las respuestas a los usuarios finales, complementando a Document layout parser y Vector Search."
+  wrong:
+    a: "La dimensionalidad configura la longitud de los vectores durante la indexación, en lugar de verificar afirmaciones generadas después de la recuperación."
+    b: "Agents CLI automatiza la infraestructura de despliegue, en lugar de verificar la veracidad de las respuestas generadas."
+    c: "El TTL de Memory Bank gestiona la retención de la memoria de usuario, en lugar de verificar respuestas RAG frente a fragmentos recuperados."

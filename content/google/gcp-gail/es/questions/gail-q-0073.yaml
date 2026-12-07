@@ -1,0 +1,15 @@
+id: gail-q-0073
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de SecOps necesita un monitoreo centralizado de riesgos en la nube para su entorno de Gemini Enterprise Agent Platform, que detecte configuraciones incorrectas, deriva de postura y amenazas de agentes en ejecución."
+question: "Seleccione las DOS capacidades que ofrece Security Command Center para este entorno."
+options:
+  - { id: a, text: "Ajuste automático eficiente de parámetros del modelo cuando el tono de las respuestas se desvía" }
+  - { id: b, text: "Detección de vulnerabilidades por configuraciones incorrectas, credenciales filtradas y comparativas de cumplimiento" }
+  - { id: c, text: "Detección y mitigación de amenazas junto con el monitoreo de la deriva de postura y Agent Anomaly Detection" }
+  - { id: d, text: "Reemplazar las políticas de IAM Principal Access Boundary por buckets públicos abiertos" }
+explanation:
+  correct: "Security Command Center centraliza la detección de vulnerabilidades en configuraciones incorrectas y estándares de cumplimiento, a la vez que ofrece detección de amenazas, alertas de deriva de postura y Agent Anomaly Detection para los agentes en ejecución."
+  wrong:
+    a: "Security Command Center monitorea la postura de seguridad y las amenazas en la nube; no reentrena los pesos del modelo."
+    d: "Security Command Center aplica y audita los controles de seguridad, en lugar de debilitar los límites de los recursos."

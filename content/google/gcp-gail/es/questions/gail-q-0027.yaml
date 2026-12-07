@@ -1,0 +1,16 @@
+id: gail-q-0027
+exam: gcp-gail
+lang: es
+scenario: "Una revisión de seguridad de TI detecta que los empleados pegan contratos confidenciales de proveedores en el sitio web público gratuito de Gemini para consumidores (`gemini.google.com`)."
+question: "¿Por qué la empresa debe migrar a estos empleados a Gemini Enterprise en lugar de usar Gemini para consumidores?"
+options:
+  - { id: a, text: "Gemini Enterprise aplica Workforce Identity Federation (SSO), ACL de los sistemas de origen, CMEK, VPC Service Controls y garantiza que los datos del cliente no se usan para entrenar modelos base" }
+  - { id: b, text: "Gemini para consumidores exige que cada empleado configure manualmente clústeres de Terraform y Kubernetes" }
+  - { id: c, text: "Gemini Enterprise permite a los empleados compartir credenciales personales de @gmail.com entre departamentos" }
+  - { id: d, text: "Gemini para consumidores funciona exclusivamente sin conexión, sin conectarse a Google Search" }
+explanation:
+  correct: "A diferencia de Gemini para consumidores, Gemini Enterprise protege los datos de la organización con condiciones de privacidad empresariales, aplica SSO y ACL de los sistemas de origen, y añade controles como CMEK, VPC Service Controls y Cloud Audit Logs."
+  wrong:
+    b: "Gemini para consumidores es una aplicación web personal que no requiere configurar Terraform ni Kubernetes."
+    c: "Gemini Enterprise usa IAM empresarial y SSO en lugar de cuentas personales de consumidor compartidas."
+    d: "Gemini para consumidores se conecta a Google Search y a extensiones personales en línea; carece de controles de cumplimiento empresarial."

@@ -1,0 +1,16 @@
+id: gail-q-0004
+exam: gcp-gail
+lang: es
+scenario: "Una empresa de logística necesita extraer campos JSON estructurados de 10.000 facturas PDF entrantes por hora, con baja latencia y el menor costo posible por solicitud."
+question: "¿Qué nivel de modelo de Google en Gemini Enterprise Agent Platform se ajusta mejor a esta carga de trabajo de alto volumen?"
+options:
+  - { id: a, text: "Gemini 3.1 Flash-Lite, el modelo más eficiente en costo de Google para tráfico de baja latencia" }
+  - { id: b, text: "Gemini 4 Argon, un modelo de razonamiento de vanguardia diseñado para razonamiento jurídico y científico profundo de varios pasos" }
+  - { id: c, text: "Lyria 3, un modelo generativo creado para producir pistas musicales completas" }
+  - { id: d, text: "Veo 3.1, un modelo de generación de video que se administra desde Media Studio" }
+explanation:
+  correct: "Gemini 3.1 Flash-Lite está diseñado específicamente para cargas de trabajo de alto volumen y sensibles a la latencia, y ofrece a los equipos el manejo de entradas multimodales en el nivel de costo más bajo."
+  wrong:
+    b: "Los modelos de razonamiento de vanguardia añaden costo y latencia innecesarios para tareas de extracción de alto volumen."
+    c: "Lyria genera música y clips de audio, no extrae texto estructurado de facturas PDF."
+    d: "Veo crea y edita recursos de video y no procesa la extracción de facturas con alto rendimiento."

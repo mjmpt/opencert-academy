@@ -1,0 +1,15 @@
+id: gail-q-0053
+exam: gcp-gail
+lang: es
+scenario: "Una aseguradora global planea desplegar un asistente automatizado de reclamaciones en varios países y en categorías especializadas de pólizas médicas."
+question: "Seleccione las DOS limitaciones de los modelos fundacionales que el equipo debe tener en cuenta antes del despliegue."
+options:
+  - { id: a, text: "Los benchmarks de equidad se centran sobre todo en el inglés, por lo que la calidad puede variar en otros idiomas y dialectos" }
+  - { id: b, text: "Los modelos fundacionales aplican automáticamente revisión humana cuando un caso es inusual" }
+  - { id: c, text: "Los casos extremos poco frecuentes y los dominios especializados pueden provocar exceso de confianza o respuestas superficiales" }
+  - { id: d, text: "Superar el límite máximo de tokens de un modelo activa automáticamente clasificadores de seguridad más estrictos" }
+explanation:
+  correct: "Como las evaluaciones publicadas de equidad se inclinan hacia el inglés, los dialectos no ingleses necesitan pruebas específicas, y los casos extremos o los campos especializados exigen grounding de dominio y supervisión humana para evitar errores con exceso de confianza."
+  wrong:
+    b: "La revisión humana requiere un flujo de escalado explícito; los modelos no añaden supervisión humana por sí solos."
+    d: "Superar los límites de tokens puede impedir que los clasificadores de seguridad se apliquen como se pretende."

@@ -1,0 +1,16 @@
+id: gail-q-0035
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de una aplicación móvil integra Grounding with Google Search para responder preguntas en tiempo real sobre disponibilidad de productos, y la API devuelve metadatos de `Google Search Suggestions` en la respuesta."
+question: "¿Qué debe hacer la aplicación en producción cuando se devuelven `Google Search Suggestions` y no aplica ninguna excepción?"
+options:
+  - { id: a, text: "Eliminar los chips de sugerencias de la interfaz y reemplazarlos por anuncios internos" }
+  - { id: b, text: "Obligar a los usuarios a pasar por un modal de confirmación de dos pantallas antes de abrir los resultados de Search" }
+  - { id: c, text: "Reescribir el HTML y el CSS para ocultar el estilo de modo oscuro y reducir el ancho de los chips" }
+  - { id: d, text: "Renderizar los chips de Search Suggestions con el HTML y el CSS proporcionados, ajustándolos al ancho de la respuesta y enlazando directamente a la página de resultados de Search" }
+explanation:
+  correct: "Cuando una respuesta con grounding incluye Google Search Suggestions, la aplicación debe mostrar los chips renderedContent proporcionados con el mismo ancho, compatibilidad con modo claro y oscuro, y navegación directa a los resultados de Search."
+  wrong:
+    a: "Quitar las Search Suggestions obligatorias incumple los requisitos de visualización, salvo que aplique una excepción."
+    b: "Al tocar un chip, el usuario debe llegar directamente a la página de resultados de Search, sin pantallas intermedias."
+    c: "Los chips deben renderizarse con el HTML y el CSS de renderedContent proporcionados, ajustarse al ancho de la respuesta y admitir modo claro y oscuro."

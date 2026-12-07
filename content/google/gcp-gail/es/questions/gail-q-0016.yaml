@@ -1,0 +1,16 @@
+id: gail-q-0016
+exam: gcp-gail
+lang: es
+scenario: "Un grupo de ingeniería de campo trabaja en almacenes sin conexión y necesita un asistente de IA compacto que funcione localmente en laptops resistentes, sin acceso a internet."
+question: "¿Qué familia de modelos de Google está diseñada para el despliegue ligero de pesos abiertos en laptops y dispositivos de borde locales?"
+options:
+  - { id: a, text: "Veo 3.1, porque transmite video renderizado en la nube a navegadores sin conexión" }
+  - { id: b, text: "Lyria 3, porque se ejecuta exclusivamente dentro de Agent Platform Media Studio" }
+  - { id: c, text: "Gemini 4 Carbon, porque los modelos de razonamiento de vanguardia requieren endpoints en la nube con varios hosts" }
+  - { id: d, text: "Gemma, porque sus modelos de pesos abiertos vienen en tamaños compactos que se ejecutan localmente en laptops y dispositivos móviles" }
+explanation:
+  correct: "Gemma ofrece modelos ligeros de pesos abiertos en variantes compactas, como E2B y E4B, que los equipos pueden ejecutar localmente en laptops, equipos de escritorio y dispositivos móviles con herramientas como Ollama o llama.cpp."
+  wrong:
+    a: "Veo es una familia administrada de generación de video en la nube, no un modelo de texto local sin conexión para laptops."
+    b: "Lyria es una familia administrada de generación de música y no funciona sin conexión como asistente de pesos abiertos en laptops."
+    c: "Los modelos Gemini se ejecutan como API administradas en la nube y no como pesos descargables localmente."

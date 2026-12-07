@@ -1,0 +1,16 @@
+id: gail-q-0072
+exam: gcp-gail
+lang: es
+scenario: "Un arquitecto de plataforma quiere un único punto de control central para bloquear la inyección de prompts en los mensajes de los usuarios e inspeccionar las cargas útiles de herramientas externas del Model Context Protocol (MCP), sin duplicar código de filtrado dentro de cada agente."
+question: "¿Qué patrón de despliegue cumple este requisito?"
+options:
+  - { id: a, text: "Incorporar reglas de expresiones regulares dentro de la instrucción del usuario de cada agente" }
+  - { id: b, text: "Configurar políticas de Model Armor en Agent Gateway para el tráfico de entrada y salida" }
+  - { id: c, text: "Establecer temperature en 0.0 en todos los servidores MCP externos" }
+  - { id: d, text: "Confiar únicamente en el modo INSPECT_ONLY para redactar las cargas útiles de usuario en tiempo real" }
+explanation:
+  correct: "Desplegar Model Armor en Agent Gateway unifica la inspección del tráfico de entrada Client-to-Agent y del tráfico de salida Agent-to-Anywhere, detectando en un solo lugar la inyección de prompts, los jailbreaks y los riesgos de las cargas útiles MCP."
+  wrong:
+    a: "Las reglas por agente duplican el esfuerzo y los ataques de inyección las eluden con facilidad."
+    c: "La temperatura de muestreo controla la aleatoriedad de los tokens del modelo y no inspecciona el tráfico del gateway en busca de inyecciones."
+    d: "INSPECT_ONLY solo redacta los registros; la redacción del tráfico en vivo requiere INSPECT_AND_BLOCK con una plantilla de desidentificación."

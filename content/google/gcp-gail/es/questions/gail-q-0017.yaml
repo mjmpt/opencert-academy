@@ -1,0 +1,16 @@
+id: gail-q-0017
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de operaciones envía fotos de etiquetas de productos a Gemini para extraer pesos netos y listas de alérgenos, pero las respuestas llegan como párrafos de prosa impredecibles con campos inventados ocasionalmente."
+question: "¿Qué dos ajustes de prompts multimodales mejoran mejor la extracción estructurada, precisa y determinista?"
+options:
+  - { id: a, text: "Especificar un formato de salida JSON con instrucciones paso a paso y bajar la temperatura hacia 0 para reducir la aleatoriedad" }
+  - { id: b, text: "Subir la temperatura por encima de 1.0 y quitar las instrucciones de formato para que el modelo escriba libremente" }
+  - { id: c, text: "Enviar solo la imagen, sin una instrucción de tarea en texto, para que el modelo infiera el esquema" }
+  - { id: d, text: "Otorgar permisos storage.admin en lugar de storage.objectViewer y omitir los ejemplos few-shot" }
+explanation:
+  correct: "La guía de prompts multimodales de Google recomienda instrucciones claras, formatos de salida explícitos en JSON o Markdown, descomposición paso a paso y bajar la temperatura hacia 0 para reducir las alucinaciones."
+  wrong:
+    b: "Subir la temperatura aumenta la aleatoriedad y el riesgo de alucinaciones, y omitir las reglas de formato produce prosa."
+    c: "Los prompts multimodales necesitan instrucciones claras y detalladas, en lugar de depender de que el modelo adivine los requisitos."
+    d: "El agente de servicio solo necesita roles/storage.objectViewer para los archivos gs://, y los ejemplos few-shot mejoran el formato."

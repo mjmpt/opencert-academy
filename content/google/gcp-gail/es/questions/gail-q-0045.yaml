@@ -1,0 +1,16 @@
+id: gail-q-0045
+exam: gcp-gail
+lang: es
+scenario: "Durante una revisión de seguridad de un agente de siniestros, un responsable de cumplimiento pregunta si el modelo Gemini ejecuta directamente código SQL o de API en los servidores de la empresa durante el function calling."
+question: "¿Cómo ejecuta de forma segura las herramientas externas el function calling?"
+options:
+  - { id: a, text: "El modelo compila y ejecuta scripts arbitrarios de Python dentro del navegador del usuario" }
+  - { id: b, text: "El modelo omite IAM y escribe directamente en BigQuery a través de HTTP público" }
+  - { id: c, text: "El modelo devuelve datos estructurados que indican la función y sus argumentos en formato de esquema OpenAPI, y el entorno de ejecución de la aplicación ejecuta la herramienta y devuelve un functionResponse" }
+  - { id: d, text: "El modelo desactiva los esquemas de herramientas y adivina los resultados de la base de datos a partir de los pesos del preentrenamiento" }
+explanation:
+  correct: "Con function calling, el modelo selecciona una herramienta y genera argumentos estructurados basados en esquemas OpenAPI, mientras que el entorno de ejecución de la aplicación o del agente ejecuta la llamada y devuelve un functionResponse."
+  wrong:
+    a: "El modelo no compila ni ejecuta código directamente en los navegadores de los clientes ni en las bases de datos de la empresa."
+    b: "Las llamadas salientes de los agentes siguen regidas por la ejecución de la aplicación, IAM y Agent Gateway, en lugar de eludir la seguridad."
+    d: "Function calling depende de definiciones explícitas de esquemas OpenAPI para invocar sistemas externos, en lugar de adivinar."

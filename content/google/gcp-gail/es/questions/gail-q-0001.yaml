@@ -1,0 +1,16 @@
+id: gail-q-0001
+exam: gcp-gail
+lang: es
+scenario: "Un comité directivo de un banco revisa tres propuestas de IA y no se pone de acuerdo sobre qué se considera IA generativa frente a la analítica tradicional."
+question: "¿Qué descripción define con precisión la IA generativa en Google Cloud?"
+options:
+  - { id: a, text: "Un sistema basado en reglas que sigue árboles lógicos codificados a mano para calcular el riesgo crediticio" }
+  - { id: b, text: "Un campo del aprendizaje automático que usa modelos para generar resultados nuevos, como texto, código, imágenes, audio o video" }
+  - { id: c, text: "Un método de indexación de bases de datos que solo asigna etiquetas numéricas fijas a registros existentes" }
+  - { id: d, text: "Una capa de aceleración por hardware que reemplaza las API de software durante la inferencia del modelo" }
+explanation:
+  correct: "La IA generativa es un campo del aprendizaje automático que construye y usa modelos para generar contenido nuevo en texto, código, imágenes, audio y video, en lugar de solo predecir etiquetas a partir de registros existentes."
+  wrong:
+    a: "Los sistemas de reglas codificadas a mano no aprenden patrones de los datos ni crean contenido nuevo."
+    c: "Los modelos predictivos tradicionales asignan etiquetas o puntuaciones, mientras que los modelos generativos producen contenido nuevo."
+    d: "Las Cloud TPU ejecutan modelos, mientras que la IA generativa es el campo del aprendizaje automático que crea contenido."

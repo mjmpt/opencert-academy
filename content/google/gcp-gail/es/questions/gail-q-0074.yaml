@@ -1,0 +1,16 @@
+id: gail-q-0074
+exam: gcp-gail
+lang: es
+scenario: "Un comité directivo redacta una carta interna de IA basada en los Principios de IA de Google y quiere reflejar el pilar que cubre la supervisión del ciclo de vida, las pruebas de sesgo y las salvaguardas de privacidad."
+question: "¿Qué pilar de los Principios de IA de Google recoge directamente estas prácticas de gobernanza del ciclo de vida?"
+options:
+  - { id: a, text: "Despliegue rápido sin restricciones y sin pruebas" }
+  - { id: b, text: "Desarrollo y despliegue responsables" }
+  - { id: c, text: "Cero supervisión humana después del lanzamiento inicial" }
+  - { id: d, text: "Dependencia exclusiva de evaluaciones solo en inglés" }
+explanation:
+  correct: "El pilar de desarrollo y despliegue responsables aplica supervisión a lo largo de todo el ciclo de vida de la IA, lo que abarca la supervisión humana, la prueba de sesgos injustos y protecciones sólidas de privacidad y seguridad."
+  wrong:
+    a: "Los Principios de IA de Google enfatizan explícitamente el rigor científico y las pruebas rigurosas a lo largo del ciclo de vida."
+    c: "El despliegue responsable exige supervisión continua del ciclo de vida y supervisión humana donde el impacto es significativo."
+    d: "Evaluar solo en inglés deja vacíos en otros idiomas y no refleja pruebas de sesgo inclusivas."

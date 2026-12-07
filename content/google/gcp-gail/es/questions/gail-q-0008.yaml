@@ -1,0 +1,16 @@
+id: gail-q-0008
+exam: gcp-gail
+lang: es
+scenario: "Un banco europeo ejecuta un trabajo de ajuste fino supervisado de Gemini en el endpoint global, y su auditor de seguridad detecta que Customer-Managed Encryption Keys (CMEK) y Data Residency Zones (DRZ) no se aplicaron."
+question: "¿Qué debe cambiar el equipo para aplicar CMEK y la residencia de datos en el ajuste fino supervisado?"
+options:
+  - { id: a, text: "Ejecutar el trabajo de ajuste fino supervisado en un endpoint multirregión de us o eu compatible, en lugar del endpoint global" }
+  - { id: b, text: "Aumentar el tamaño del archivo de entrenamiento JSONL por encima de 1 GB para activar el cifrado automático" }
+  - { id: c, text: "Habilitar restricciones de generación controlada durante la inferencia en el adaptador ajustado global" }
+  - { id: d, text: "Cambiar el formato del conjunto de datos de JSONL a vistas de BigQuery sin etiquetar" }
+explanation:
+  correct: "Los trabajos de ajuste fino supervisado en Agent Platform se ejecutan en endpoints multirregión us y eu, y la región global no admite CMEK ni Data Residency Zones."
+  wrong:
+    b: "El ajuste fino supervisado impone un máximo de 1 GB para los archivos JSONL, y el tamaño del archivo no habilita CMEK ni DRZ."
+    c: "Las restricciones de generación controlada afectan el formato de salida y provocan desalineación en los modelos ajustados, en lugar de habilitar el cifrado."
+    d: "El ajuste fino supervisado requiere archivos JSONL etiquetados, y el formato no resuelve las limitaciones de residencia del endpoint global."

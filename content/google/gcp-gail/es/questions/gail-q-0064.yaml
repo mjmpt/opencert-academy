@@ -1,0 +1,16 @@
+id: gail-q-0064
+exam: gcp-gail
+lang: es
+scenario: "Un equipo cambia un generador de preguntas frecuentes a un modelo de razonamiento de Gemini con maxOutputTokens establecido en 250 y empieza a recibir respuestas vacías con finishReason igual a MAX_TOKENS."
+question: "¿Por qué las respuestas están vacías y cómo debe corregir el equipo el problema?"
+options:
+  - { id: a, text: "Los tokens de razonamiento nunca cuentan para maxOutputTokens, así que reduzca topP" }
+  - { id: b, text: "maxOutputTokens incluye el razonamiento interno y la salida visible, así que reduzca el presupuesto de razonamiento o aumente maxOutputTokens" }
+  - { id: c, text: "MAX_TOKENS indica un bloqueo del filtro de seguridad, así que cambie responseMimeType a application/json" }
+  - { id: d, text: "Las secuencias de parada cortaron la respuesta antes de la primera palabra, así que establezca temperature en 2.0" }
+explanation:
+  correct: "Como maxOutputTokens cubre tanto los tokens de razonamiento internos como los tokens de la respuesta visible en los modelos de razonamiento, agotar el presupuesto activa MAX_TOKENS; reducir el nivel de razonamiento o aumentar el límite de tokens restablece la salida visible."
+  wrong:
+    a: "En los modelos de razonamiento, los tokens de razonamiento sí cuentan para maxOutputTokens, y topP no amplía el presupuesto de tokens."
+    c: "Los bloqueos de seguridad se informan como SAFETY, y responseMimeType aplica el formato de salida en lugar de aumentar el espacio de tokens."
+    d: "El motivo de finalización MAX_TOKENS significa que se alcanzó el límite de tokens, no una secuencia de parada ni una temperatura baja."

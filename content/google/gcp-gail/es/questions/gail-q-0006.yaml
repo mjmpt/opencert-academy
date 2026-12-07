@@ -1,0 +1,16 @@
+id: gail-q-0006
+exam: gcp-gail
+lang: es
+scenario: "Un minorista de ropa descubre que los compradores que buscan «vestido de verano negro» no encuentran productos sin mangas relevantes, porque los títulos de los artículos solo contienen códigos internos de marca."
+question: "¿Cómo resuelven los embeddings de Gemini Enterprise Agent Platform esta brecha en el descubrimiento de productos?"
+options:
+  - { id: a, text: "Aplican un ordenamiento alfabético estricto a las columnas de títulos cortos de productos en BigQuery" }
+  - { id: b, text: "Entrenan un clasificador supervisado personalizado para renombrar cada SKU de producto a diario" }
+  - { id: c, text: "Comprimen las fotos de productos en archivos JPEG más pequeños para acelerar las consultas SQL por palabras clave" }
+  - { id: d, text: "Convierten fotos y descripciones de productos en arreglos vectoriales numéricos que capturan el significado semántico y la similitud visual" }
+explanation:
+  correct: "Los modelos de embeddings de texto y multimodales convierten descripciones e imágenes no estructuradas en arreglos vectoriales, de modo que los sistemas de búsqueda puedan relacionar la intención del comprador y el estilo visual sin depender de coincidencias exactas de palabras clave."
+  wrong:
+    a: "Ordenar los títulos alfabéticamente no captura el estilo visual ni el significado descriptivo."
+    b: "La clasificación supervisada asigna etiquetas fijas en lugar de indexar la semántica visual y textual rica para la búsqueda abierta."
+    c: "La compresión de imágenes reduce el tamaño del archivo, pero no crea representaciones semánticas que se puedan buscar."

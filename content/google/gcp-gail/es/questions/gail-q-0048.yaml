@@ -1,0 +1,16 @@
+id: gail-q-0048
+exam: gcp-gail
+lang: es
+scenario: "Una canalización de reclamaciones de seguros recibe miles de presupuestos de reparación escaneados y formularios fiscales estructurados, y debe extraer con exactitud las partidas, las tablas y los pares clave-valor hacia BigQuery."
+question: "¿Qué servicio prediseñado de Google Cloud está creado específicamente para convertir estos documentos en datos estructurados?"
+options:
+  - { id: a, text: "Cloud Speech-to-Text" }
+  - { id: b, text: "Document AI, con procesadores como Form Parser y Enterprise Document OCR" }
+  - { id: c, text: "Análisis sintáctico con Cloud Natural Language API" }
+  - { id: d, text: "Lyria 3 Clip" }
+explanation:
+  correct: "Document AI convierte documentos no estructurados en campos, tablas y pares clave-valor mediante procesadores como Form Parser y Enterprise Document OCR, con integración directa con BigQuery y Cloud Storage."
+  wrong:
+    a: "Cloud Speech-to-Text transcribe grabaciones de audio a texto y no analiza formularios PDF ni tablas."
+    c: "Natural Language API analiza el sentimiento, las entidades y la sintaxis de texto plano, en lugar de extraer tablas de formularios escaneados."
+    d: "Lyria genera clips cortos de música en audio y no extrae campos estructurados de archivos PDF."

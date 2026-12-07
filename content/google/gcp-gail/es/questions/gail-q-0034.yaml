@@ -1,0 +1,16 @@
+id: gail-q-0034
+exam: gcp-gail
+lang: es
+scenario: "Un desarrollador pasa tanto `googleSearch` como una declaración de llamada a función personalizada `get_order_status` dentro de una única solicitud `generateContent` de la API, y la API de Gemini rechaza la llamada."
+question: "¿Por qué la API de Gemini rechazó esta solicitud y cómo debe corregirla el equipo?"
+options:
+  - { id: a, text: "Grounding with Google Search no se puede invocar desde ninguna API y solo funciona en Gemini para consumidores" }
+  - { id: b, text: "Grounding with Google Search exige desactivar los permisos de IAM antes de llamar a funciones" }
+  - { id: c, text: "La API de Gemini prohíbe combinar herramientas de búsqueda con herramientas que no son de búsqueda en la misma solicitud generateContent, así que las llamadas a funciones deben ejecutarse en una solicitud separada o en un paso de orquestación independiente" }
+  - { id: d, text: "La solicitud superó el límite predeterminado de 10 Grounding Prompts diarios" }
+explanation:
+  correct: "La API de Gemini solo permite varias herramientas en una misma solicitud generateContent cuando todas son herramientas de búsqueda; combinar googleSearch con llamadas a funciones o con RAG Engine requiere pasos de orquestación separados."
+  wrong:
+    a: "Grounding with Google Search está disponible en la API de Gemini; el problema es combinar tipos de herramientas en una misma solicitud."
+    b: "Los permisos no causan errores de combinación de herramientas en la carga útil de generateContent."
+    d: "El límite diario predeterminado de Grounding with Google Search es de un millón de Grounding Prompts al día, no 10."

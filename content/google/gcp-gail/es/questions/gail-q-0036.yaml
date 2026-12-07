@@ -1,0 +1,16 @@
+id: gail-q-0036
+exam: gcp-gail
+lang: es
+scenario: "Un minorista en línea detecta que la barra de búsqueda por palabras clave de su tienda devuelve coincidencias pobres para consultas de varias partes de los compradores, como «zapatillas de running ligeras para pie plano por menos de 120 dólares»."
+question: "¿Qué oferta de Gemini para experiencia del cliente sustituye las barras de búsqueda por palabras clave básicas por una comprensión de intención ajustada al comercio y resúmenes con IA?"
+options:
+  - { id: a, text: "AI Commerce Search" }
+  - { id: b, text: "Customer Experience Insights" }
+  - { id: c, text: "Food Ordering agent" }
+  - { id: d, text: "Agent Assist AI Trainer" }
+explanation:
+  correct: "AI Commerce Search usa LLM ajustados al comercio para entender la intención del comprador, ofrecer recomendaciones personalizadas y generar resúmenes con IA y respuestas de varios turnos que aumenten la conversión."
+  wrong:
+    b: "Customer Experience Insights analiza tendencias de servicio posteriores a las interacciones para supervisores, en lugar de potenciar la búsqueda de productos en la tienda."
+    c: "Food Ordering agent gestiona pedidos de menús de restaurantes en quioscos, web y telefonía, en lugar de la búsqueda de una tienda minorista."
+    d: "AI Trainer simula escenarios de formación para representantes de soporte humano, en lugar de responder consultas de búsqueda de compradores."

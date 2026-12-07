@@ -1,0 +1,16 @@
+id: gail-q-0011
+exam: gcp-gail
+lang: es
+scenario: "Recursos Humanos quiere que los empleados busquen políticas internas en SharePoint, Jira y Confluence en un mes, sin esperar a un desarrollo de software a medida."
+question: "¿Qué capa del panorama de IA generativa de Google Cloud responde directamente a esta necesidad?"
+options:
+  - { id: a, text: "La capa de aplicación, con Gemini Enterprise, conectores SaaS predefinidos y acceso que respeta los permisos" }
+  - { id: b, text: "La capa de infraestructura, aprovisionando segmentos de Cloud TPU sin procesar en Compute Engine" }
+  - { id: c, text: "La capa de framework de agentes, escribiendo desde cero un orquestador personalizado de varios agentes en ADK" }
+  - { id: d, text: "La capa de modelos, realizando un ajuste fino de un modelo de pesos abiertos con documentos de políticas de Recursos Humanos" }
+explanation:
+  correct: "Gemini Enterprise se ubica en la capa de aplicación y ofrece búsqueda inmediata en la intranet, un asistente de IA, conectores SaaS predefinidos, SSO y acceso que respeta los permisos, sin código personalizado."
+  wrong:
+    b: "Aprovisionar TPU sin procesar requiere meses de ingeniería y no ofrece búsqueda SaaS lista para usar."
+    c: "El código ADK personalizado no es necesario cuando una aplicación lista para usar ya ofrece búsqueda SaaS y SSO."
+    d: "El ajuste fino no proporciona conectores de intranet, búsqueda que respete los permisos ni una interfaz de usuario lista para usar."

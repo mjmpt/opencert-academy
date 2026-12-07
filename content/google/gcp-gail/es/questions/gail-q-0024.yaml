@@ -1,0 +1,16 @@
+id: gail-q-0024
+exam: gcp-gail
+lang: es
+scenario: "Una empresa de retail quiere evaluar los modelos Claude de Anthropic y Mistral junto con Gemini sin reescribir sus flujos de gobernanza, evaluación y despliegue para varios proveedores de nube."
+question: "¿Cómo respalda Model Garden esta estrategia multimodelo?"
+options:
+  - { id: a, text: "Exigiendo a los equipos exportar los pesos de Gemini y ejecutarlos en nubes de terceros" }
+  - { id: b, text: "Ofreciendo modelos de socios seleccionados, como Claude, Grok y Mistral, como API gestionadas junto con modelos de Google y modelos abiertos, con un patrón de despliegue coherente" }
+  - { id: c, text: "Traduciendo automáticamente las llamadas a la API de Claude en pesos locales de Gemma" }
+  - { id: d, text: "Limitando Model Garden exclusivamente a los modelos propios de Google, salvo que se creen máquinas virtuales personalizadas" }
+explanation:
+  correct: "Model Garden adopta un enfoque abierto al centralizar los modelos propios de Google, los modelos de socios seleccionados (como Claude, Grok y Mistral) y los modelos abiertos bajo un único patrón de despliegue coherente."
+  wrong:
+    a: "Los pesos de Gemini son modelos propios y propietarios gestionados en Google Cloud, no se exportan a otras nubes."
+    c: "Model Garden sirve los modelos de socios seleccionados como API gestionadas en lugar de convertirlos en pesos de Gemma."
+    d: "Model Garden incluye modelos de Google, de socios seleccionados y abiertos en una única biblioteca unificada."

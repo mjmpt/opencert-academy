@@ -1,0 +1,15 @@
+id: gail-q-0068
+exam: gcp-gail
+lang: es
+scenario: "Un comité de arquitectura revisa una propuesta para reemplazar una instrucción de extracción con ejemplos de 2000 tokens por un modelo con ajuste eficiente de parámetros en Agent Platform."
+question: "Seleccione las DOS razones válidas para adoptar el ajuste eficiente de parámetros en este escenario."
+options:
+  - { id: a, text: "Reemplazar las instrucciones largas con pocos ejemplos acorta las instrucciones, lo que reduce la latencia y el costo de inferencia" }
+  - { id: b, text: "El ajuste elimina la necesidad de fundamentación cuando las políticas de la empresa cambian cada semana" }
+  - { id: c, text: "El ajuste eficiente de parámetros vuelve a entrenar todos los pesos del modelo base desde cero" }
+  - { id: d, text: "El ajuste mejora la consistencia en sintaxis especializada y reglas de dominio cuando existen ejemplos etiquetados" }
+explanation:
+  correct: "El ajuste eficiente de parámetros actualiza un pequeño subconjunto de parámetros para mejorar la consistencia de la sintaxis especializada y eliminar de cada llamada las instrucciones largas con pocos ejemplos, lo que reduce la latencia y el costo de inferencia."
+  wrong:
+    b: "El ajuste adapta el comportamiento y el formato, mientras que los hechos que cambian rápidamente siguen perteneciendo a la fundamentación o al RAG."
+    c: "Actualizar todos los parámetros es el ajuste fino completo; el ajuste eficiente de parámetros actualiza solo un pequeño subconjunto de ellos."

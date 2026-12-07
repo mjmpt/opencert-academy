@@ -1,0 +1,16 @@
+id: gail-q-0071
+exam: gcp-gail
+lang: es
+scenario: "Durante una revisión de seguridad, los auditores encuentran que cinco agentes de compras y RRHH comparten una única clave de cuenta de servicio de larga duración, lo que impide saber qué agente o usuario activó una llamada a la base de datos."
+question: "¿Cómo resuelve Agent Identity esta exposición?"
+options:
+  - { id: a, text: "Almacenando claves de API compartidas dentro del systemInstruction de cada agente" }
+  - { id: b, text: "Desactivando los registros de auditoría de las solicitudes de usuario delegadas" }
+  - { id: c, text: "Asignando a cada agente una identidad SPIFFE única con certificados de corta duración y registros de auditoría dobles de usuario y agente" }
+  - { id: d, text: "Otorgando el rol básico Owner a cada agente en toda la organización" }
+explanation:
+  correct: "Agent Identity asigna a cada agente una identidad criptográfica SPIFFE única respaldada por certificados X.509 de 24 horas, protección mediante mTLS o DPoP, y registros de auditoría que capturan tanto el agente como el usuario que inicia la acción."
+  wrong:
+    a: "Poner credenciales dentro de las instrucciones o del systemInstruction expone secretos e impide atribuir acciones a cada agente."
+    b: "Agent Identity mejora la auditabilidad al registrar tanto el agente como el usuario delegante, en lugar de desactivar los registros."
+    d: "Los roles básicos violan el principio de mínimo privilegio y amplían el radio de impacto hacia recursos no relacionados."

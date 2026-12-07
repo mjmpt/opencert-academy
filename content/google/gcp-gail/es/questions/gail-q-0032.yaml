@@ -1,0 +1,15 @@
+id: gail-q-0032
+exam: gcp-gail
+lang: es
+scenario: "Una firma financiera habilita modelos de socios de terceros y agentes de Google Cloud Marketplace dentro de Gemini Enterprise y quiere evitar cargos mensuales inesperados o instalaciones de herramientas no aprobadas."
+question: "Seleccione las DOS reglas de gobernanza correctas para los modelos de socios y los agentes de Marketplace en Gemini Enterprise."
+options:
+  - { id: a, text: "Los créditos mensuales incluidos por puesto en las ediciones Standard y Plus cubren todo el uso de modelos de socios de terceros" }
+  - { id: b, text: "Cualquier usuario de la aplicación puede desplegar de inmediato agentes de Marketplace de terceros, sin aprobación del administrador" }
+  - { id: c, text: "El uso de modelos de socios en las herramientas para desarrolladores de IA se factura como pago por uso y sigue limitado por el límite mensual de gasto del proyecto" }
+  - { id: d, text: "Los usuarios que navegan por los agentes de Marketplace en Agent Gallery deben enviar una solicitud de acceso para revisión del administrador antes de que esos agentes aparezcan para la organización" }
+explanation:
+  correct: "Los créditos de puesto solo cubren modelos Gemini propios, así que el uso de modelos de socios se factura por pago por uso hasta el límite mensual de gasto del proyecto, mientras que los agentes de Marketplace requieren aprobación del administrador mediante Request access."
+  wrong:
+    a: "Los créditos mensuales incluidos se aplican estrictamente a los modelos Gemini propios, no a los modelos de socios de terceros."
+    b: "Los usuarios deben hacer clic en Request access para que un administrador revise y apruebe primero los agentes de Marketplace."
