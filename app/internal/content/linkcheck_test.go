@@ -44,3 +44,35 @@ func TestCheckLinksChallengeIsWarning(t *testing.T) {
 		t.Fatalf("want one warning, got %+v", probs)
 	}
 }
+
+func TestCheckLinksServerErrorIsWarning(t *testing.T) {
+	old := retryWait
+	retryWait = time.Millisecond
+	defer func() { retryWait = old }()
+	var hits int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		atomic.AddInt32(&hits, 1)
+		w.WriteHeader(http.StatusServiceUnavailable)
+	}))
+	defer srv.Close()
+	lib := &Library{Lessons: []*Lesson{{Path: "l.md", Sources: []Source{{URL: srv.URL}}}}}
+	probs := lib.CheckLinks(context.Background(), srv.Client())
+	if len(probs) != 1 || !probs[0].Warn {
+		t.Fatalf("want one warning for 503, got %+v", probs)
+	}
+	if hits != 4 {
+		t.Fatalf("want 4 attempts (1 + 3 retries), got %d", hits)
+	}
+}
+
+func TestCheckLinks404StaysError(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer srv.Close()
+	lib := &Library{Lessons: []*Lesson{{Path: "l.md", Sources: []Source{{URL: srv.URL}}}}}
+	probs := lib.CheckLinks(context.Background(), srv.Client())
+	if len(probs) != 1 || probs[0].Warn {
+		t.Fatalf("want one error for 404, got %+v", probs)
+	}
+}
