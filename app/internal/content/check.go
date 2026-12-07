@@ -2,9 +2,11 @@ package content
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"html"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -375,9 +377,20 @@ func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Probl
 				for _, x := range uses {
 					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s answered %d with a bot challenge page, so it could not be checked automatically; open it in a browser", u, status), Warn: true})
 				}
+			case err != nil && isTimeout(err):
+				// The site did not answer in time after retries. That says nothing
+				// about the link itself, so it is a warning for a person to re-check.
+				for _, x := range uses {
+					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s timed out after retries, re-check later: %v", u, err), Warn: true})
+				}
 			case err != nil:
 				for _, x := range uses {
 					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s: %v", u, err)})
+				}
+			case status >= 500:
+				// Server error after retries: transient upstream outage, not a broken link.
+				for _, x := range uses {
+					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s answered %d after retries, re-check later", u, status), Warn: true})
 				}
 			case status != http.StatusOK:
 				for _, x := range uses {
@@ -416,6 +429,13 @@ func normalize(s string) string {
 	return strings.TrimSpace(reSpace.ReplaceAllString(strings.ToLower(s), " "))
 }
 
+// isTimeout reports whether err is a network timeout or a deadline hit while
+// waiting for the server (not a refused connection or a bad URL).
+func isTimeout(err error) bool {
+	var ne net.Error
+	return errors.As(err, &ne) && ne.Timeout() || errors.Is(err, context.DeadlineExceeded)
+}
+
 func fetchPage(ctx context.Context, client *http.Client, u string) (int, string, error) {
 	status, text, _, err := fetchPageInfo(ctx, client, u)
 	return status, text, err
@@ -438,9 +458,17 @@ func fetchPageInfo(ctx context.Context, client *http.Client, u string) (status i
 		req.Header.Set("User-Agent", "OpenCertAcademy-linkcheck/1.0")
 		resp, err := client.Do(req)
 		if err != nil {
+			if isTimeout(err) && attempt < 2 && ctx.Err() == nil {
+				select {
+				case <-ctx.Done():
+					return 0, "", false, ctx.Err()
+				case <-time.After(retryWait * time.Duration(attempt+1)):
+				}
+				continue
+			}
 			return 0, "", false, err
 		}
-		if resp.StatusCode == http.StatusTooManyRequests && attempt < 3 {
+		if (resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500) && attempt < 3 {
 			wait := retryWait * time.Duration(attempt+1)
 			if s, perr := strconv.Atoi(strings.TrimSpace(resp.Header.Get("Retry-After"))); perr == nil && s >= 0 {
 				wait = time.Duration(s) * time.Second
