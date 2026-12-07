@@ -1,0 +1,16 @@
+id: gail-q-0069
+exam: gcp-gail
+lang: es
+scenario: "Antes de desplegar un agente de pedidos de clientes, un responsable de ingeniería quiere probar tanto sus respuestas finales como sus llamadas intermedias a herramientas, incluido cómo maneja fallos simulados de API con HTTP 503."
+question: "¿Qué práctica de Gemini Enterprise Agent Platform cubre esta verificación previa al despliegue?"
+options:
+  - { id: a, text: "Activar candidateCount para devolver cuatro variaciones de salida en producción" }
+  - { id: b, text: "Definir casos de evaluación y ejecutar la evaluación del agente con simulación del entorno sobre las trazas" }
+  - { id: c, text: "Cambiar de SFT a ajuste por preferencias con los registros de chat de atención al cliente" }
+  - { id: d, text: "Aumentar topK para incluir tokens de vocabulario menos probables durante las llamadas a herramientas" }
+explanation:
+  correct: "Definir casos de evaluación y ejecutar la evaluación del agente captura las trazas completas de ejecución, incluidas las llamadas a herramientas, y usa simulación del entorno para verificar la resiliencia ante errores HTTP 503 simulados antes del lanzamiento."
+  wrong:
+    a: "Devolver varios candidatos de texto no simula interrupciones de API ni inspecciona las trazas de llamadas intermedias a herramientas."
+    c: "El ajuste por preferencias modifica el tono conversacional; no prueba la resiliencia ante fallos de API."
+    d: "Aumentar la aleatoriedad del muestreo perjudica la fiabilidad de las llamadas a herramientas en lugar de probar el manejo de fallos."

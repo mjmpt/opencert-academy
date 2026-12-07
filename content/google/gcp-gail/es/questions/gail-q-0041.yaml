@@ -1,0 +1,16 @@
+id: gail-q-0041
+exam: gcp-gail
+lang: es
+scenario: "Los equipos de desarrollo de backend quieren un framework de código abierto, independiente del modelo, en Python o Go, para crear un equipo de agentes especializados en suscripción de seguros que combine pasos de flujo de trabajo predecibles con enrutamiento dinámico."
+question: "¿Qué framework de Google Cloud está diseñado para este flujo de trabajo de desarrollo de software personalizado?"
+options:
+  - { id: a, text: "Agent Development Kit (ADK)" }
+  - { id: b, text: "Gemini Notebook for business" }
+  - { id: c, text: "Document AI Form Parser" }
+  - { id: d, text: "AI Commerce Search" }
+explanation:
+  correct: "Agent Development Kit (ADK) es un framework de código abierto, modular e independiente del modelo, disponible en Python, TypeScript, Go y Java, para crear agentes de flujo de trabajo predecibles, enrutamiento dinámico y arquitecturas multiagente."
+  wrong:
+    b: "Gemini Notebook es una aplicación de investigación para usuarios finales que trabaja con documentos seleccionados, no un framework de programación multiagente en Python o Go."
+    c: "Form Parser extrae campos estructurados de documentos en lugar de orquestar flujos de trabajo de software multiagente."
+    d: "AI Commerce Search impulsa el descubrimiento en tiendas minoristas, no la orquestación multiagente en el backend."

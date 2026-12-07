@@ -1,0 +1,16 @@
+id: gail-q-0020
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de investigación despliega una variante base preentrenada de Gemma directamente detrás de una interfaz de chat interna, y los usuarios reportan que el modelo completa oraciones en lugar de responder preguntas."
+question: "¿Por qué la interfaz de chat se comportó así y cómo debe corregirlo el equipo?"
+options:
+  - { id: a, text: "Los modelos Gemma preentrenados solo aceptan entradas de audio, así que el equipo debe convertir el texto en archivos WAV" }
+  - { id: b, text: "Las variantes base preentrenadas de Gemma no están entrenadas para seguir prompts conversacionales, así que el equipo debe cambiar a una variante ajustada por instrucciones o ajustar finamente el modelo base" }
+  - { id: c, text: "Los modelos Gemma no admiten preguntas y respuestas conversacionales y deben reemplazarse por Veo 3.1" }
+  - { id: d, text: "El equipo debe fijar la temperatura en 2.0 para forzar que los pesos base preentrenados entren en modo chat" }
+explanation:
+  correct: "Gemma se distribuye en versiones base preentrenadas, ajustadas por instrucciones y ajustadas por mezcla; los modelos base preentrenados requieren ajuste y no están listos para prompts conversacionales de forma inmediata."
+  wrong:
+    a: "Los modelos Gemma generales aceptan entradas de texto; el problema es la falta de ajuste por instrucciones, no la modalidad."
+    c: "Las variantes Gemma ajustadas por instrucciones admiten preguntas y respuestas conversacionales, mientras que Veo 3.1 genera video."
+    d: "Subir la temperatura aumenta la aleatoriedad y no enseña a un modelo base a seguir instrucciones de chat."

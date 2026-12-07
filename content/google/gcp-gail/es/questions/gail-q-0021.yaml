@@ -1,0 +1,16 @@
+id: gail-q-0021
+exam: gcp-gail
+lang: es
+scenario: "El responsable de seguridad de la información de una aseguradora teme que los equipos de producto desplieguen modelos de terceros no revisados, procedentes de repositorios públicos, en los proyectos de Google Cloud de la empresa."
+question: "¿Qué capacidad de Model Garden permite a los administradores permitir solo modelos aprobados en toda una organización, carpeta o proyecto?"
+options:
+  - { id: a, text: "Muestreo de trazas de Cloud Observability" }
+  - { id: b, text: "Grounding with Google Search con exclude_domains" }
+  - { id: c, text: "Una política de organización de Model Garden" }
+  - { id: d, text: "Puntuación adaptativa con rúbricas en el servicio de evaluación de IA generativa" }
+explanation:
+  correct: "Los administradores pueden configurar una política de organización de Model Garden a nivel de organización, carpeta o proyecto para controlar el acceso a modelos específicos y bloquear despliegues no revisados."
+  wrong:
+    a: "Observability supervisa la latencia en tiempo de ejecución y las trazas de ejecución, en lugar de bloquear despliegues de modelos."
+    b: "exclude_domains filtra los resultados de búsqueda web, no los modelos que los equipos pueden desplegar en Model Garden."
+    d: "Las rúbricas de evaluación miden la calidad de las respuestas después del despliegue, en lugar de aplicar listas de modelos permitidos."

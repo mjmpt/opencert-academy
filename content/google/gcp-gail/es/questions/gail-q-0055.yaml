@@ -1,0 +1,16 @@
+id: gail-q-0055
+exam: gcp-gail
+lang: es
+scenario: "Ingeniería recibe un aviso de que la versión del modelo Gemini que impulsa su agente de facturación llegará a su fecha de retiro el próximo trimestre."
+question: "¿Qué debe hacer el equipo para evitar una interrupción en producción?"
+options:
+  - { id: a, text: "Dejar fijado en la configuración el ID del modelo actual, porque los endpoints GA permanecen activos indefinidamente" }
+  - { id: b, text: "Subir maxOutputTokens en el endpoint que se retira para extender su ventana de vida" }
+  - { id: c, text: "Actualizar las configuraciones al ID del modelo de actualización recomendado y ejecutar pruebas de regresión en preproducción" }
+  - { id: d, text: "Cambiar el agente a la configuración de seguridad BLOCK_NONE hasta que salga un modelo de reemplazo" }
+explanation:
+  correct: "Gemini Enterprise Agent Platform publica las fechas de retiro y los ID de los modelos de reemplazo recomendados, así que los equipos deben migrar las configuraciones con antelación y ejecutar pruebas de regresión sobre los prompts críticos antes del cambio."
+  wrong:
+    a: "Los endpoints GA tienen fechas de retiro programadas y dejan de responder cuando esas fechas pasan."
+    b: "Los límites de tokens controlan la longitud de la generación y no afectan a los plazos de retiro de los modelos."
+    d: "Los umbrales de los filtros de seguridad no mantienen disponible el endpoint de un modelo retirado."

@@ -1,0 +1,16 @@
+id: gail-q-0005
+exam: gcp-gail
+lang: es
+scenario: "Durante una revisión de arquitectura, un gerente de producto pregunta si una aplicación orientada al cliente con compromisos estrictos de disponibilidad puede depender de un modelo Gemini en Preview sin un plan de respaldo."
+question: "¿Qué regla del ciclo de vida rige los modelos en Preview y los modelos de disponibilidad general (GA) en Gemini Enterprise Agent Platform?"
+options:
+  - { id: a, text: "Los modelos en Preview tienen la misma garantía mínima de disponibilidad de 12 meses que los modelos GA estándar" }
+  - { id: b, text: "Los modelos GA estándar pueden retirarse con 24 horas de aviso y sin ventana de migración" }
+  - { id: c, text: "Los modelos con periodos de disponibilidad más cortos ofrecen al menos 45 días para migrar después de anunciar una fecha de retiro, mientras que los modelos en Preview no tienen garantías de retiro de GA" }
+  - { id: d, text: "Todos los modelos GA permanecen en línea indefinidamente y nunca requieren actualizaciones de versión" }
+explanation:
+  correct: "Los modelos Gemini GA estándar permanecen disponibles durante al menos 12 meses, y los modelos GA de disponibilidad más corta ofrecen al menos 45 días de aviso para migrar, mientras que los modelos en Preview no tienen garantías de GA."
+  wrong:
+    a: "Los modelos en Preview quedan excluidos de las garantías de retiro de GA y pueden cambiar o retirarse sin compromisos de estabilidad de GA."
+    b: "Los modelos GA estándar permanecen disponibles durante al menos 12 meses después de su lanzamiento antes de retirarse."
+    d: "Los modelos GA tienen calendarios de retiro definidos, como los ciclos estándar de 12 meses, por lo que los equipos deben planificar las actualizaciones."

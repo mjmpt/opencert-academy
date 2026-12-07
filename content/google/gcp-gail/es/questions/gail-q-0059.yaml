@@ -1,0 +1,16 @@
+id: gail-q-0059
+exam: gcp-gail
+lang: es
+scenario: "Un responsable de operaciones quiere que los analistas reutilicen una plantilla de prompt en 30 líneas de producto, incluidas fotos de producto e instrucciones del sistema dinámicas."
+question: "¿Qué limitación de las plantillas de prompt en Gemini Enterprise Agent Platform afecta a este plan?"
+options:
+  - { id: a, text: "Los nombres de variables deben contener espacios dentro de las llaves para ser reconocidos" }
+  - { id: b, text: "Las plantillas de prompt no admiten prompts multimodales ni instrucciones del sistema como variables reemplazables" }
+  - { id: c, text: "Las plantillas de prompt solo pueden ejecutarse con la temperatura fijada en 2.0" }
+  - { id: d, text: "Las plantillas de prompt requieren un ajuste fino completo antes de que pueda sustituirse cualquier variable" }
+explanation:
+  correct: "Las plantillas de prompt permiten sustituir de forma sistemática los marcadores {variable_name}, pero no admiten prompts multimodales y no pueden parametrizar las instrucciones del sistema."
+  wrong:
+    a: "Los nombres de variables entre llaves no deben contener espacios, por ejemplo {product_name}."
+    c: "Las plantillas no fuerzan la temperatura a 2.0; los ajustes de muestreo dependen del modelo de destino."
+    d: "Las plantillas funcionan con prompting estándar y no requieren ajustar el modelo."

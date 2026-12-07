@@ -1,0 +1,16 @@
+id: gail-q-0076
+exam: gcp-gail
+lang: es
+scenario: "Un centro de atención médica quiere resumir transcripciones de llamadas con Gemini sin exponer números de teléfono ni números de identificación nacional de pacientes en los registros del modelo ni en los resúmenes finales."
+question: "¿Qué servicio debe aplicar el equipo tanto a las entradas como a las salidas para redactar o enmascarar estos identificadores?"
+options:
+  - { id: a, text: "Grounding with Google Search" }
+  - { id: b, text: "Documentación de Model Cards" }
+  - { id: c, text: "Continuous Online Monitors" }
+  - { id: d, text: "Sensitive Data Protection" }
+explanation:
+  correct: "Sensitive Data Protection (la API de DLP) analiza tanto las instrucciones como las salidas generadas usando detectores de infoType para redactar, enmascarar o tokenizar datos personales antes de que lleguen a los registros o a los usuarios finales."
+  wrong:
+    a: "La búsqueda web agrega contexto público de la web y no analiza ni enmascara identificadores privados de pacientes."
+    b: "Model Cards documenta las capacidades del modelo y las métricas de evaluación; no desidentifica transcripciones en vivo."
+    c: "Online Monitors muestrea trazas para detectar deriva de calidad después de la ejecución, en lugar de enmascarar datos personales en línea."

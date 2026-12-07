@@ -1,0 +1,16 @@
+id: gail-q-0067
+exam: gcp-gail
+lang: es
+scenario: "Una empresa global quiere que los empleados de RRHH, finanzas y soporte busquen en Google Workspace y en herramientas SaaS de terceros, y que automaticen flujos de trabajo de tickets de varios pasos."
+question: "¿Qué oferta prediseñada está pensada tanto para la búsqueda SaaS en toda la empresa como para la automatización de flujos de trabajo con agentes?"
+options:
+  - { id: a, text: "Gemini Notebook for business" }
+  - { id: b, text: "Model Armor on Agent Gateway" }
+  - { id: c, text: "Gemini Enterprise" }
+  - { id: d, text: "Agent Platform Feature Store" }
+explanation:
+  correct: "Gemini Enterprise conecta repositorios SaaS de Google y de terceros para la búsqueda en toda la empresa, y permite crear y ejecutar agentes de IA que automatizan flujos de trabajo de varios pasos."
+  wrong:
+    a: "Los cuadernos limitan las respuestas a fuentes seleccionadas manualmente, en lugar de buscar en aplicaciones SaaS empresariales o ejecutar agentes de flujo de trabajo."
+    b: "Model Armor aplica la revisión de seguridad al tráfico; no es un conjunto de búsqueda empresarial y automatización de flujos de trabajo."
+    d: "Feature Store sirve incrustaciones vectoriales para canalizaciones RAG personalizadas, en lugar de ofrecer conectores SaaS prediseñados y chat para empleados."

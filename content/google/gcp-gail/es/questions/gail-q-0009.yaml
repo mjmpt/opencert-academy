@@ -1,0 +1,16 @@
+id: gail-q-0009
+exam: gcp-gail
+lang: es
+scenario: "Una empresa de medios construye un chatbot de recomendación de libros con embeddings de texto, pero dos libros no relacionados con títulos cortos parecidos siguen apareciendo juntos en los resultados de búsqueda."
+question: "¿Qué ajuste de calidad de datos mejora mejor la precisión semántica de los embeddings?"
+options:
+  - { id: a, text: "Reducir la dimensionalidad del vector a un solo número para que los títulos coincidan más rápido" }
+  - { id: b, text: "Eliminar toda la puntuación de los títulos de libros antes de generar los embeddings" }
+  - { id: c, text: "Mejorar la completitud de los datos indexando los resúmenes y géneros de los libros junto con los títulos" }
+  - { id: d, text: "Duplicar diez veces el campo del título del libro dentro de cada solicitud de embedding" }
+explanation:
+  correct: "La completitud de los datos determina directamente la calidad de los embeddings; agregar resúmenes y géneros da al modelo de embeddings suficiente contexto para separar elementos cuyos títulos se parecen."
+  wrong:
+    a: "Reducir la dimensionalidad elimina matices semánticos en lugar de agregar el contexto que falta."
+    b: "Quitar la puntuación no agrega contexto de trama ni de género para distinguir dos títulos parecidos."
+    d: "Repetir el mismo título corto no introduce significado semántico nuevo sobre el contenido del libro."

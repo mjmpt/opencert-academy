@@ -1,0 +1,16 @@
+id: gail-q-0043
+exam: gcp-gail
+lang: es
+scenario: "Una organización de ingeniería ya tiene agentes creados con LangGraph y CrewAI y quiere saber cómo se despliega cada framework en Agent Runtime."
+question: "¿Cómo se corresponden LangGraph y CrewAI con los niveles de compatibilidad de frameworks documentados de Agent Runtime?"
+options:
+  - { id: a, text: "Ambos frameworks exigen reescribir cada agente en ADK antes de que se permita el despliegue" }
+  - { id: b, text: "LangGraph utiliza plantillas administradas de integración con el SDK de Agent Platform, mientras que CrewAI usa una plantilla de contenedor personalizada adaptada al contrato de Agent Runtime" }
+  - { id: c, text: "CrewAI tiene integración nativa completa con la CLI mediante adkgo, mientras que LangGraph no es compatible con Agent Runtime" }
+  - { id: d, text: "Ambos frameworks se despliegan solo dentro de Google AI Studio y no en Agent Runtime" }
+explanation:
+  correct: "Agent Runtime ofrece integración completa para ADK, plantillas administradas del SDK para LangChain, LangGraph, AG2 y LlamaIndex, y plantillas de contenedor personalizadas para CrewAI y frameworks propietarios."
+  wrong:
+    a: "Agent Runtime admite frameworks distintos de ADK mediante integraciones con el SDK y plantillas de contenedor personalizadas."
+    c: "ADK tiene integración completa mediante adk y adkgo, mientras que LangGraph usa plantillas del SDK y CrewAI usa plantillas personalizadas."
+    d: "Google AI Studio es un entorno de pruebas de prompts para la API de Gemini y no aloja contenedores de Agent Runtime."

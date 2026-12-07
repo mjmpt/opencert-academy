@@ -1,0 +1,16 @@
+id: gail-q-0049
+exam: gcp-gail
+lang: es
+scenario: "Una startup creó un prototipo de seguros en Google AI Studio con una clave de API personal y ahora necesita cumplimiento de HIPAA y SOC2, SLA empresariales, capacidad dedicada y la garantía de que sus prompts no mejorarán los productos de Google."
+question: "¿Qué ruta de migración cumple estos requisitos de producción?"
+options:
+  - { id: a, text: "Quedarse en el nivel gratuito de Google AI Studio y añadir un aviso de confidencialidad a cada prompt" }
+  - { id: b, text: "Desplegar el prototipo en Consumer Gemini, en gemini.google.com" }
+  - { id: c, text: "Migrar a Agent Studio en Gemini Enterprise Agent Platform con IAM, controles de VPC, CMEK y Provisioned Throughput" }
+  - { id: d, text: "Exportar la clave de API personal a un repositorio público de GitHub para compartirla con el equipo" }
+explanation:
+  correct: "Migrar de Google AI Studio a Agent Studio en Gemini Enterprise Agent Platform ofrece SLA empresariales, cumplimiento de HIPAA y SOC2, seguridad con IAM y VPC, Provisioned Throughput y garantías de que los datos no se usan para entrenamiento."
+  wrong:
+    a: "Los avisos en los prompts no aportan cumplimiento de HIPAA ni de SOC2, SLA ni compromisos empresariales de privacidad de datos."
+    b: "Consumer Gemini se rige por condiciones de consumo y carece de cumplimiento de HIPAA y SOC2, de CMEK y de SLA empresariales."
+    d: "Compartir una clave de API personal debilita la seguridad y no otorga SLA de Google Cloud ni certificaciones de cumplimiento."

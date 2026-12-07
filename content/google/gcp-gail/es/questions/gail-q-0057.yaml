@@ -1,0 +1,16 @@
+id: gail-q-0057
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de producto crea un asistente de soporte al cliente de varios turnos que debe responder siempre como especialista de facturación cortés, en tablas Markdown concisas."
+question: "¿Dónde debe definir el equipo esta identidad persistente y esta regla de formato?"
+options:
+  - { id: a, text: "Dentro del parámetro stopSequences" }
+  - { id: b, text: "Dentro del texto de la consulta en vivo de cada usuario, durante la ejecución" }
+  - { id: c, text: "Dentro de la política de IAM de un bucket de Cloud Storage" }
+  - { id: d, text: "Dentro del parámetro systemInstruction" }
+explanation:
+  correct: "Las instrucciones del sistema se procesan antes de la entrada del usuario y persisten a lo largo de los turnos de la conversación, por lo que systemInstruction es el lugar adecuado para definir una identidad o rol coherente, el tono y el formato."
+  wrong:
+    a: "Las secuencias de parada detienen la generación de texto en cadenas exactas; no definen una identidad ni un formato de tabla."
+    b: "Repetir directrices en los mensajes del usuario no impone límites persistentes a nivel de sistema a lo largo de los turnos."
+    c: "Las políticas de IAM controlan los permisos sobre recursos, no el tono conversacional ni el diseño de la respuesta."

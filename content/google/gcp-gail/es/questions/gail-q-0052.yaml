@@ -1,0 +1,16 @@
+id: gail-q-0052
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de operaciones tiene 1.500 envíos etiquetados y necesita que un modelo Gemini extraiga códigos de transportista con una sintaxis personalizada y estricta, después de que la ingeniería de prompts no diera buenos resultados."
+question: "¿Qué método de ajuste en Gemini Enterprise Agent Platform se ajusta mejor a este requisito?"
+options:
+  - { id: a, text: "Ajuste por preferencias" }
+  - { id: b, text: "Grounding con Google Search" }
+  - { id: c, text: "Prompting zero-shot" }
+  - { id: d, text: "Ajuste fino supervisado" }
+explanation:
+  correct: "El ajuste fino supervisado (SFT) entrena con cientos o miles de ejemplos etiquetados de entrada y salida para enseñar formato estricto, clasificación o extracción de entidades."
+  wrong:
+    a: "El ajuste por preferencias usa pares de respuestas preferidas y rechazadas para alinear el tono subjetivo, no para una extracción estricta a partir de registros etiquetados."
+    b: "La búsqueda web aporta hechos públicos del mundo, no un formato de salida personalizado aprendido de conjuntos de datos etiquetados."
+    c: "El prompting zero-shot no incluye ejemplos y ya no logró imponer la sintaxis personalizada y estricta."

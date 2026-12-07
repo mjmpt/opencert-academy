@@ -1,0 +1,16 @@
+id: gail-q-0056
+exam: gcp-gail
+lang: es
+scenario: "Un analista usa un prompt zero-shot para clasificar tickets de soporte, pero el modelo sigue cambiando los nombres de los campos JSON y la redacción entre ejecuciones."
+question: "¿Qué cambio en el prompt impone mejor un formato de salida y una redacción consistentes?"
+options:
+  - { id: a, text: "Añadir ejemplos few-shot de entrada y salida delimitados con XML, junto con instrucciones claras" }
+  - { id: b, text: "Eliminar todas las instrucciones para que el modelo elija libremente su estructura" }
+  - { id: c, text: "Guardar los nombres de campo JSON deseados dentro de un almacén de claves secretas" }
+  - { id: d, text: "Subir la temperatura a 2.0 para que cada ticket reciba un diseño creativo" }
+explanation:
+  correct: "Los prompts few-shot proporcionan varios ejemplos consistentes de entrada y salida, a menudo separados con marcado similar a XML como <EXAMPLE>, para anclar el formato de salida, la redacción y el tono."
+  wrong:
+    b: "Eliminar las instrucciones aumenta la inconsistencia en lugar de estandarizar los campos de salida."
+    c: "Los almacenes de secretos protegen credenciales; no orientan cómo un modelo de lenguaje da formato al texto."
+    d: "Una temperatura más alta aumenta la aleatoriedad y hace que el formato sea menos predecible."

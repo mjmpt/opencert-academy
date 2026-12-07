@@ -1,0 +1,16 @@
+id: gail-q-0065
+exam: gcp-gail
+lang: es
+scenario: "Un revisor de seguridad inspecciona una aplicación de chat para clientes con gemini-3.5-flash, recién desplegada con la configuración predeterminada, y espera que los filtros de contenido configurables bloqueen automáticamente las solicitudes abusivas de los usuarios."
+question: "¿Qué brecha existe en esta suposición?"
+options:
+  - { id: a, text: "Los filtros de contenido configurables evalúan las respuestas generadas y no las solicitudes del usuario, y están desactivados de forma predeterminada en gemini-3.5-flash" }
+  - { id: b, text: "Los filtros de contenido configurables bloquean CSAM y SPII automáticamente solo cuando la temperature está en 0.0" }
+  - { id: c, text: "Los filtros de contenido configurables revisan primero las solicitudes del usuario y usan BLOCK_LOW_AND_ABOVE de forma predeterminada en todos los modelos" }
+  - { id: d, text: "Los filtros de contenido configurables reemplazan systemInstruction para definir el tono de marca y el formato JSON" }
+explanation:
+  correct: "Los filtros de contenido configurables inspeccionan las respuestas del modelo en cuatro categorías de daño y no las solicitudes entrantes del usuario; a partir de gemini-3.5-flash, se desactivan de forma predeterminada salvo que se configuren explícitamente."
+  wrong:
+    b: "Los filtros no configurables gestionan CSAM y SPII independientemente de la temperature, no los filtros configurables."
+    c: "Evalúan las respuestas del modelo y no las solicitudes, y están desactivados de forma predeterminada a partir de gemini-3.5-flash."
+    d: "Los filtros de seguridad bloquean daños; no ajustan el tono ni los formatos estructurados como lo hacen las instrucciones del sistema."

@@ -1,0 +1,16 @@
+id: gail-q-0061
+exam: gcp-gail
+lang: es
+scenario: "Una aplicación de noticias financieras necesita que Gemini resuma los anuncios de los bancos centrales y los eventos del mercado de las últimas 24 horas."
+question: "¿Qué opción de grounding está diseñada para el conocimiento público del mundo y los eventos actuales de la web?"
+options:
+  - { id: a, text: "Grounding with Agent Search" }
+  - { id: b, text: "Model Armor on Agent Gateway" }
+  - { id: c, text: "Grounding with Google Search" }
+  - { id: d, text: "Ajuste fino supervisado con noticias pasadas" }
+explanation:
+  correct: "Grounding with Google Search conecta los modelos de Gemini con el índice web de Google para obtener información pública actualizada y conocimiento del mundo."
+  wrong:
+    a: "Agent Search fundamenta las respuestas en sitios web y documentos privados de la empresa, no en noticias de la web abierta."
+    b: "Model Armor filtra las instrucciones y las respuestas para detectar amenazas de seguridad; no obtiene noticias públicas actuales."
+    d: "El ajuste fino adapta el estilo y el formato con datos históricos estáticos y no puede aportar eventos de las últimas 24 horas."

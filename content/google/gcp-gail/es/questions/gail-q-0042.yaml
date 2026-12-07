@@ -1,0 +1,15 @@
+id: gail-q-0042
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de plataforma se prepara para desplegar agentes ADK personalizados en producción con CI/CD automatizado, infraestructura como código, observabilidad y VPC Service Controls estrictos."
+question: "Seleccione las DOS capacidades correctas de Agent Runtime y de Agents CLI en Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Agent Runtime admite cumplimiento de VPC-SC, autenticación con IAM y el protocolo abierto Agent2Agent (A2A) para la interoperabilidad de agentes entre frameworks" }
+  - { id: b, text: "Agents CLI proporciona plantillas predefinidas junto con Terraform automatizado, pipelines de CI/CD de Cloud Build y observabilidad con Cloud Trace y Cloud Logging" }
+  - { id: c, text: "El despliegue en Agent Runtime exige que los ingenieros aprovisionen y parcheen manualmente máquinas virtuales de Compute Engine sin procesar" }
+  - { id: d, text: "Agent Runtime bloquea todos los frameworks de terceros y solo acepta modelos escritos en Java" }
+explanation:
+  correct: "Agent Runtime ofrece ejecución administrada con soporte para VPC-SC, IAM y A2A, mientras que Agents CLI unificado genera despliegues de producción con Terraform, Cloud Build, Cloud Trace y Cloud Logging."
+  wrong:
+    c: "Agent Runtime es un entorno de ejecución totalmente administrado que abstrae la infraestructura subyacente de máquinas virtuales."
+    d: "Agent Runtime admite agentes en contenedores para Python, TypeScript, Go, Java, LangChain, LangGraph, LlamaIndex y contenedores personalizados."

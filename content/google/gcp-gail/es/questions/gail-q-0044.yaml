@@ -1,0 +1,16 @@
+id: gail-q-0044
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de ingeniería de un entorno sanitario necesita control detallado de cada etapa de su pipeline RAG, incluido el análisis especializado de tablas complejas de varias columnas y la indexación vectorial personalizada antes de la verificación final de las respuestas."
+question: "¿Qué enfoque en Gemini Enterprise Agent Platform se ajusta mejor a este requisito?"
+options:
+  - { id: a, text: "Usar Consumer Gemini con prompts copiados y pegados manualmente" }
+  - { id: b, text: "Restringir el proyecto exclusivamente a Agent Search con el rastreo web predeterminado" }
+  - { id: c, text: "Desactivar el grounding y subir la temperatura a 1.0 en un modelo base" }
+  - { id: d, text: "Combinar APIs modulares de componentes RAG, como Document layout parser, Vector Search, Grounding generation API y Check grounding API" }
+explanation:
+  correct: "Cuando los equipos necesitan control granular sobre el análisis, la recuperación y la verificación, Agent Platform les permite combinar Document layout parser, Vector Search, Grounding generation API y Check grounding API."
+  wrong:
+    a: "Consumer Gemini no ofrece pipelines RAG empresariales, controles de VPC ni APIs de análisis componibles."
+    b: "Agent Search preconfigurado minimiza la configuración, pero ofrece menos control granular de componentes que las APIs RAG componibles."
+    c: "Subir la temperatura sin RAG aumenta las alucinaciones en lugar de exigir un análisis estricto de documentos y una verificación rigurosa."

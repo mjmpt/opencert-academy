@@ -1,0 +1,16 @@
+id: gail-q-0077
+exam: gcp-gail
+lang: es
+scenario: "Un agente de soporte al cliente de cara al público ocasionalmente recomienda el producto de un competidor después de ediciones en las instrucciones, aunque los filtros de daño estándar no se activan."
+question: "¿Qué capa de seguridad adicional usa un modelo secundario rápido para verificar las salidas frente a políticas personalizadas de seguridad de marca?"
+options:
+  - { id: a, text: "Gemini as a Filter" }
+  - { id: b, text: "Seguimiento estándar del ciclo de vida del modelo" }
+  - { id: c, text: "Truncamiento de la longitud máxima de tokens de salida" }
+  - { id: d, text: "Plantillas de instrucciones con llaves" }
+explanation:
+  correct: "Gemini as a Filter invoca un modelo secundario rápido, como Gemini Flash o Flash-Lite, para evaluar las respuestas frente a políticas personalizadas de la organización y detectar riesgos matizados de seguridad de marca y alineación."
+  wrong:
+    b: "Los plazos del ciclo de vida del modelo rigen la duración del soporte de los endpoints, no la aplicación de políticas de seguridad de marca."
+    c: "Truncar la longitud de tokens corta el texto a mitad de una oración en lugar de evaluar la alineación con las políticas."
+    d: "Las plantillas de instrucciones sustituyen variables de entrada para pruebas por lotes; no clasifican la seguridad de marca de las respuestas."

@@ -1,0 +1,16 @@
+id: gail-q-0030
+exam: gcp-gail
+lang: es
+scenario: "Los analistas de datos de un grupo de retail quieren ayuda de IA integrada para generar consultas SQL, escribir scripts de Python de preparación de datos y explorar información directamente dentro de su almacén de datos analítico."
+question: "¿Qué oferta de Gemini para Google Cloud está diseñada para este flujo de trabajo?"
+options:
+  - { id: a, text: "Gemini Enterprise Agent Gallery Marketplace" }
+  - { id: b, text: "Gemini Notebook for business con podcasts de audio" }
+  - { id: c, text: "Gemini Enterprise Actions for Google Calendar" }
+  - { id: d, text: "Gemini in BigQuery" }
+explanation:
+  correct: "Gemini in BigQuery integra la IA generativa directamente dentro de BigQuery para apoyar la preparación de datos, la exploración con data canvas, los data insights y la generación de código SQL o Python."
+  wrong:
+    a: "Agent Gallery muestra agentes de espacio de trabajo preconstruidos, en lugar de integrar herramientas de data canvas para SQL y Python dentro de BigQuery."
+    b: "Notebook crea resúmenes en audio de documentos cargados, en lugar de transformaciones SQL y Python sobre el almacén de datos."
+    c: "Las acciones de Calendar modifican eventos de programación y no ayudan con la preparación del almacén de datos."

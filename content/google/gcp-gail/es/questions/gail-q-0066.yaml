@@ -1,0 +1,16 @@
+id: gail-q-0066
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de cumplimiento legal quiere un espacio de trabajo prediseñado donde los analistas carguen 35 manuales regulatorios aprobados y obtengan respuestas estrictamente limitadas a esos documentos, sin crear código personalizado."
+question: "¿Qué solución de Google Cloud se ajusta mejor a este requisito?"
+options:
+  - { id: a, text: "Ajuste fino completo en Agent Platform" }
+  - { id: b, text: "Grounding with Google Search" }
+  - { id: c, text: "Ajuste fino por aprendizaje por refuerzo" }
+  - { id: d, text: "Gemini Notebook for business" }
+explanation:
+  correct: "Gemini Notebook for business es un asistente prediseñado para personas y equipos pequeños que necesitan respuestas fundamentadas estrictamente en documentos cargados y fuentes seleccionadas."
+  wrong:
+    a: "El ajuste fino completo requiere grandes conjuntos de datos de entrenamiento e ingeniería personalizada, en lugar de ofrecer un espacio de trabajo instantáneo limitado a documentos."
+    b: "La búsqueda web pública trae resultados externos en lugar de limitar las respuestas a los manuales internos cargados."
+    c: "RLFT optimiza el razonamiento de varios pasos con funciones de recompensa y no ofrece un espacio de trabajo de documentos listo para usar."

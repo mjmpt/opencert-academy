@@ -1,0 +1,16 @@
+id: gail-q-0015
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de analistas de negocio quiere crear y probar visualmente un agente de soporte de varios pasos sin escribir código en Python ni en Go."
+question: "¿Qué herramienta de desarrollo de agentes en Gemini Enterprise Agent Platform se ajusta a este requisito?"
+options:
+  - { id: a, text: "Aprovisionamiento de segmentos de Cloud TPU mediante Compute Engine" }
+  - { id: b, text: "Agent Studio, un entorno de desarrollo de bajo código para descubrir modelos, probar prompts y crear agentes" }
+  - { id: c, text: "Agent Development Kit (ADK) en Go, que requiere escribir código modular personalizado" }
+  - { id: d, text: "El kit de herramientas del compilador XLA para la optimización de grafos estáticos" }
+explanation:
+  correct: "Agent Studio ofrece un espacio de trabajo visual de bajo código en Agent Platform para diseñar prompts y crear agentes orientados al negocio sin escribir código."
+  wrong:
+    a: "Las Cloud TPU proporcionan infraestructura de cómputo para ML sin procesar, no un creador visual de agentes."
+    c: "ADK es un framework para desarrolladores que escriben código, no un lienzo visual de bajo código."
+    d: "XLA compila grafos de operaciones tensoriales para las TPU y no crea agentes de negocio."

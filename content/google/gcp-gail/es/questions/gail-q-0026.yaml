@@ -1,0 +1,15 @@
+id: gail-q-0026
+exam: gcp-gail
+lang: es
+scenario: "Un vicepresidente de ingeniería resume cómo Google Cloud respalda una infraestructura de IA de alto rendimiento y una colaboración de ciencia de datos gobernada para equipos de ML empresariales."
+question: "Seleccione las DOS capacidades de Google Cloud diseñadas para una arquitectura de cómputo optimizada para IA y para cuadernos empresariales gestionados."
+options:
+  - { id: a, text: "Gemini para consumidores en gemini.google.com para entrenamiento distribuido de varias semanas en segmentos de TPU" }
+  - { id: b, text: "AI Hypercomputer, una arquitectura de supercomputación que usa codiseño a nivel de sistemas para el entrenamiento, el ajuste y el servicio de IA" }
+  - { id: c, text: "Colab Enterprise, que ofrece cuadernos gestionados con seguridad y cumplimiento integrados de Google Cloud" }
+  - { id: d, text: "Filtros de Agent Gallery Marketplace para compilar operaciones personalizadas de TensorFlow en C++" }
+explanation:
+  correct: "AI Hypercomputer optimiza la eficiencia del entrenamiento, el ajuste y el servicio a nivel de sistemas, mientras que Colab Enterprise ofrece a los ingenieros de ML cuadernos gestionados dentro del perímetro de seguridad de Google Cloud."
+  wrong:
+    a: "Gemini para consumidores es una aplicación de chat web individual y no ejecuta trabajos distribuidos de entrenamiento en TPU."
+    d: "Agent Gallery permite explorar agentes empresariales preconstruidos, no compila operaciones de TensorFlow en C++."

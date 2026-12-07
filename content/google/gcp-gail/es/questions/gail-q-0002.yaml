@@ -1,0 +1,16 @@
+id: gail-q-0002
+exam: gcp-gail
+lang: es
+scenario: "Un equipo de atención al cliente usa un prompt largo con ocho ejemplos few-shot en Agent Studio para clasificar tickets de soporte en JSON, pero el formato falla en el 16% de los tickets y los costos de los tokens de entrada están aumentando."
+question: "¿Qué paso siguiente resuelve mejor la inconsistencia de formato y reduce al mismo tiempo la latencia y el costo de los tokens del prompt?"
+options:
+  - { id: a, text: "Cambiar a aprendizaje no supervisado para agrupar los tickets entrantes sin etiquetas objetivo" }
+  - { id: b, text: "Reescribir el prompt como una narrativa más larga con veinte ejemplos adicionales en línea" }
+  - { id: c, text: "Reemplazar el modelo fundacional por un modelo de difusión para la clasificación de texto" }
+  - { id: d, text: "Reunir ejemplos etiquetados y verificados y ejecutar un ajuste fino supervisado en Gemini Enterprise Agent Platform" }
+explanation:
+  correct: "Cuando los prompts son muy largos o todavía no respetan un formato de salida estricto, el ajuste fino supervisado adapta el modelo con pares de entrada y salida etiquetados para que siga los esquemas de forma confiable sin instrucciones extensas."
+  wrong:
+    a: "El aprendizaje no supervisado encuentra agrupaciones ocultas sin etiquetas predefinidas y no aplica esquemas JSON estrictos."
+    b: "Agregar aún más ejemplos en línea aumenta el número de tokens de entrada, la latencia y el costo de inferencia."
+    c: "Los modelos de difusión se usan para la creación iterativa de medios, como imágenes, y no para la clasificación de texto estructurado."

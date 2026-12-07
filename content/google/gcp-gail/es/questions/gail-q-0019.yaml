@@ -1,0 +1,15 @@
+id: gail-q-0019
+exam: gcp-gail
+lang: es
+scenario: "Una empresa de medios y servicios empresariales evalúa familias de modelos especializados de Google para análisis jurídico complejo y la producción de una banda sonora original de marca."
+question: "Seleccione las DOS afirmaciones correctas sobre los modelos propios de Google en Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Gemini 4 Argon y Gemini 4 Carbon destacan en trabajo profundo de tareas complejas jurídicas, financieras y de programación, con generación de salidas largas de hasta 1 millón de tokens" }
+  - { id: b, text: "Gemini 3 Pro Image se limita a una sola foto de referencia y no puede renderizar texto legible dentro de las imágenes" }
+  - { id: c, text: "Gemma 3 es un modelo de API propietario que solo funciona en la nube y nunca expone sus pesos para alojamiento local" }
+  - { id: d, text: "Lyria 3 Pro genera pistas musicales completas a partir de prompts de texto e imagen" }
+explanation:
+  correct: "Gemini 4 Argon y Gemini 4 Carbon manejan razonamiento complejo y profundo con pensamiento configurable y salidas de hasta 1 millón de tokens, mientras que Lyria 3 Pro crea pistas musicales completas a partir de prompts de texto e imagen."
+  wrong:
+    b: "Gemini 3 Pro Image admite consistencia de personajes con hasta 14 entradas de referencia y renderizado de texto legible."
+    c: "Gemma es la familia de pesos abiertos de Google diseñada para un despliegue flexible en la nube o de forma local."
