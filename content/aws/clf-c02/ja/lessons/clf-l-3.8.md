@@ -45,7 +45,7 @@ SQS は非常に高いスループットを持つ**標準キュー**と、順序
 
 ### フロントエンド、モバイル、IoT
 
-- **AWS Amplify** は、サインイン、データ、ストレージ機能を AWS サービスと連携させたフルスタックの Web およびモバイルアプリを構築・ホスティングします。
+- **AWS Amplify** は、マネージド Postgres データベースとユーザーサインインを AWS サービスと連携させた Web アプリを構築・ホスティング・スケーリングします。
 - **AWS AppSync** はアプリ向けのマネージド GraphQL API を提供します。
 - **AWS IoT Core** はデバイスをクラウドに接続し、安全にメッセージを送受信させて、そのデータを他の AWS サービスへルーティングします。
 
@@ -114,7 +114,7 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - コンタクトセンターには Amazon Connect、メール送信には Amazon SES を識別する。
 - CodeBuild、CodePipeline、CodeDeploy、X-Ray をそれぞれの役割に対応づける。
 - エンドユーザーコンピューティングとして WorkSpaces と WorkSpaces Secure Browser を識別する。
-- フルスタック Web・モバイルアプリには AWS Amplify、デバイス接続には AWS IoT Core を把握する。
+- マネージドデータベースとサインインを備えた Web アプリのホスティングとスケーリングには AWS Amplify、デバイス接続には AWS IoT Core を把握する。
 
 ## まとめ
 
@@ -122,4 +122,4 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - EventBridge は AWS、自社アプリ、SaaS パートナーからのイベントをルールでルーティングします。
 - Amazon Connect はクラウドコンタクトセンター、Amazon SES は大規模メール送信サービスです。
 - CodeBuild はビルド、CodePipeline はリリース自動化、X-Ray はリクエストトレースを担います。
-- WorkSpaces は仮想デスクトップを提供し、Amplify は Web・モバイルアプリを構築し、IoT Core はデバイスを接続します。
+- WorkSpaces は仮想デスクトップを提供し、Amplify は Web アプリを構築・ホスティングし、IoT Core はデバイスを接続します。

@@ -45,7 +45,7 @@ SQS bietet **Standard Queues** mit sehr hohem Durchsatz sowie **FIFO Queues**, d
 
 ### Frontend, Mobile und IoT
 
-- **AWS Amplify** erstellt und hostet Full-Stack-Web- und Mobilanwendungen mit Anmeldung, Daten und Speicher, die an AWS-Dienste angebunden sind.
+- **AWS Amplify** erstellt, hostet und skaliert Webanwendungen mit einer verwalteten Postgres-Datenbank und Benutzeranmeldung, die mit AWS-Diensten verbunden sind.
 - **AWS AppSync** bietet verwaltete GraphQL-APIs für Anwendungen.
 - **AWS IoT Core** verbindet Geräte mit der Cloud, ermöglicht das sichere Senden und Empfangen von Nachrichten und leitet ihre Daten an andere AWS-Dienste weiter.
 
@@ -114,7 +114,7 @@ Die Entwickler aktivieren X-Ray-Tracing für die Checkout-API und ihre Lambda-Fu
 - Amazon Connect für Contact Center und Amazon SES für E-Mail erkennen.
 - CodeBuild, CodePipeline, CodeDeploy und X-Ray ihren jeweiligen Aufgaben zuordnen.
 - WorkSpaces und WorkSpaces Secure Browser für End-User Computing identifizieren.
-- AWS Amplify für Full-Stack-Web- und Mobilanwendungen sowie AWS IoT Core zur Geräteanbindung kennen.
+- AWS Amplify zum Hosten und Skalieren von Webanwendungen mit verwalteter Datenbank und Anmeldung sowie AWS IoT Core zur Geräteanbindung kennen.
 
 ## Zusammenfassung
 
@@ -122,4 +122,4 @@ Die Entwickler aktivieren X-Ray-Tracing für die Checkout-API und ihre Lambda-Fu
 - EventBridge leitet Ereignisse aus AWS, Ihren Anwendungen und SaaS-Partnern anhand von Regeln weiter.
 - Amazon Connect ist ein Cloud-Contact-Center; Amazon SES versendet E-Mails in großem Umfang.
 - CodeBuild kompiliert und testet, CodePipeline automatisiert Releases, X-Ray verfolgt Anfragen.
-- WorkSpaces stellt virtuelle Desktops bereit; Amplify erstellt Web- und Mobilanwendungen; IoT Core verbindet Geräte.
+- WorkSpaces stellt virtuelle Desktops bereit; Amplify erstellt und hostet Webanwendungen; IoT Core verbindet Geräte.
