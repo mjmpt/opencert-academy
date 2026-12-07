@@ -1,0 +1,15 @@
+id: aip-q-0078
+exam: aip-c01
+lang: ja
+scenario: "エンタープライズのプラットフォームチームは、AWS Cost Explorer と CUR 2.0 でチームごとの Bedrock のチャージバックを正確に行いたいと考えています。また、トレース ID によるリクエスト単位のトークンのデバッグを行い、請求レポートで PII が露出することを厳格に避けたいと考えています。"
+question: "これらの目標を適切に満たす、コスト配分の手法を 2 つ選択してください。"
+options:
+  - { id: a, text: "`InvokeModel` と `Converse` に対して、`team`、`application`、`costCenter` などの低カーディナリティのキーでタグ付けしたアプリケーション推論プロファイルを作成し、それらのコスト配分タグを有効にする" }
+  - { id: b, text: "IAM または SCP で強制される共有クライアントラッパーを通じて、高カーディナリティの `trace_id` の値とハッシュ化された内部ユーザー ID を `requestMetadata` に注入する" }
+  - { id: c, text: "統合請求のために、OpenAI の `Responses` と `Chat Completions` の呼び出しにアプリケーション推論プロファイルの ARN を渡す" }
+  - { id: d, text: "IAM セッションタグにユーザーのメールアドレスと `trace_id` の値を格納し、Cost Explorer にユーザーごとのコストをすぐに表示させる" }
+explanation:
+  correct: "低カーディナリティのコスト配分タグを持つアプリケーション推論プロファイルは、日次の請求額 (ドル) を Cost Explorer と CUR 2.0 に報告します。一方、`requestMetadata` にトレース ID とハッシュ化されたユーザー ID を付与する共有ラッパーは、請求タグを汚染したり PII を漏らしたりすることなく、呼び出しログでプロンプトごとのトークンの可視性を提供します。"
+  wrong:
+    c: "`Responses` と `Chat Completions` はどちらも、アプリケーション推論プロファイルを HTTP 400 で拒否します。代わりに `bedrock-mantle` で Projects を使用してください。"
+    d: "セッションタグは CUR 2.0 に表示されて PII が漏洩し、カーディナリティの高いタグは請求データを肥大化させます。また、タグの有効化には最大 24 時間かかります。"

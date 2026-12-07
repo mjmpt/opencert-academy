@@ -1,0 +1,16 @@
+id: aip-q-0046
+exam: aip-c01
+lang: ja
+scenario: "チームは、リクエストのシリアライザーを書き直すことなく基盤モデルのファミリーを切り替えたいと考えていますが、Anthropic Claude の stop_sequence のようなプロバイダー固有のレスポンスフィールドは引き続き読み取りたいと考えています。"
+question: "どの API とパラメーターを使うと、移植性のある呼び出しが可能になり、プロバイダー固有のレスポンスフィールドを取得できますか。"
+options:
+  - { id: a, text: "additionalModelResponseFieldPaths に RFC 6901 の JSON ポインターのパスを渡して Converse を呼び出す" }
+  - { id: b, text: "プロンプト管理の ARN を指定して InvokeModel を呼び出し、body にカスタムの解析ルールを渡す" }
+  - { id: c, text: "AWS CLI から ConverseStream を呼び出し、additionalModelRequestFields を設定する" }
+  - { id: d, text: "CountTokens を invokeModel.body のペイロードで呼び出し、ネイティブのレスポンスキーを調べる" }
+explanation:
+  correct: "Converse API は、モデルをまたいでペイロードを正規化し、additionalModelResponseFieldPaths に JSON ポインターのパスを渡すと、プロバイダー固有のレスポンス属性を additionalModelResponseFields で返します。"
+  wrong:
+    b: "InvokeModel はプロバイダー固有のペイロードを使い、プロンプト管理の ARN と一緒に渡された body は無視されます。"
+    c: "AWS CLI はストリーミングの操作をサポートしておらず、additionalModelRequestFields はレスポンスフィールドを抽出するのではなく、リクエストの設定を送信します。"
+    d: "CountTokens は推論の前の入力トークン数のみを返すもので、モデルを実行したり、stop_sequence を返したりはしません。"

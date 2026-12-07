@@ -1,0 +1,15 @@
+id: aip-q-0082
+exam: aip-c01
+lang: ja
+scenario: "32 GiB RAM のデータノードを持つ OpenSearch Service ドメインで、k-NN 検索中にレイテンシのスパイクが発生しています。また、マルチシャードのインデックスに対するベクトルクエリが、`k` よりはるかに多くのヒットを返します。"
+question: "両方の症状を解消する、2 つの所見と修正を選択してください。"
+options:
+  - { id: a, text: "`_cluster/settings` で `knn.memory.circuit_breaker.enabled` を `false` に設定し、k-NN グラフがノード RAM の 32 GiB すべてを使用できるようにする" }
+  - { id: b, text: "`_search` で `size` を省略し、`knn` 句の `k` のみに頼って、OpenSearch がグローバルに `k` 件のヒットを返すようにする" }
+  - { id: c, text: "16 GiB の非ヒープ RAM のうち 50% (8 GiB) のみが k-NN グラフに割り当てられることを考慮し、`KNNGraphMemoryUsage` を `knn.memory.circuit_breaker.limit` と照らし合わせて監視する" }
+  - { id: d, text: "`_search` リクエストに明示的なトップレベルの `size` フィールドを追加し、OpenSearch がすべてのシャードとセグメントにまたがる合計ヒット数を制限するようにする" }
+explanation:
+  correct: "32 GiB のノードでは、16 GiB が Java ヒープに割り当てられ、デフォルトの k-NN 設定では残りの 16 GiB の 50% (8 GiB) がグラフ用に割り当てられます。これは `KNNGraphMemoryUsage` と `knn.memory.circuit_breaker.limit` で監視されます。トップレベルの `size` を設定すると、`knn` クエリがシャードとセグメントごとに `k` 件を返すことを防げます。"
+  wrong:
+    a: "Managed OpenSearch Service では `knn.memory.circuit_breaker.enabled` を変更できず、16 GiB は Java ヒープ用に予約されています。"
+    b: "`size` を省略すると、OpenSearch はシャードとセグメントごとに `k` 件のヒットを返し、全体で `k` 件を返すわけではありません。"

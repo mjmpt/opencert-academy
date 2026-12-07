@@ -1,0 +1,16 @@
+id: aip-q-0042
+exam: aip-c01
+lang: ja
+scenario: "インターネットゲートウェイも NAT Gateway もない、隔離された VPC 内のプライベート AWS Lambda 関数は、コードを変更せずに、標準のリージョナルエンドポイントを使って bedrock-runtime と bedrock-agent-runtime の両方を呼び出す必要があります。一方、VPC 内の Bedrock バッチジョブは、標準の Amazon S3 URL を引き続き解決する必要があります。"
+question: "ネットワークエンジニアは、VPC と PrivateLink エンドポイントをどのように構成すべきですか。"
+options:
+  - { id: a, text: "bedrock-runtime と bedrock-agent-runtime のインターフェイス VPC エンドポイントを作成し、Enable Private DNS Name をオンにして、VPC のルートテーブルの既定の DNS 設定を維持する" }
+  - { id: b, text: "Private DNS を無効にした bedrock-runtime のインターフェイスエンドポイントのみを作成し、VPC のルートテーブルの DNS 設定をカスタムフォワーダーに置き換える" }
+  - { id: c, text: "すべての Bedrock トラフィックを NAT Gateway 経由でルーティングし、bedrock のコントロールプレーンのインターフェイスエンドポイントを追加する" }
+  - { id: d, text: "bedrock-mantle のインターフェイスエンドポイントを作成し、endpoint_url をパブリックなリージョナルのホスト名に向ける" }
+explanation:
+  correct: "Enable Private DNS Name をオンにすると、コードを変更せずに標準のリージョナル Bedrock ホスト名がプライベートにルーティングされます。ランタイムとエージェントランタイムは別々のエンドポイントで対応し、既定のルートテーブルの DNS 設定により Amazon S3 の名前解決が維持されます。"
+  wrong:
+    b: "bedrock-agent-runtime を省略するとエージェントとナレッジベースのランタイム呼び出しが失敗し、Private DNS を無効にすると endpoint_url の変更が必要になり、既定の DNS を変更すると S3 の名前解決が壊れます。"
+    c: "NAT Gateway を使うと転送料金が発生し、ランタイムのトラフィックが PrivateLink を経由しなくなります。bedrock エンドポイントはコントロールプレーンの API のみを対象とします。"
+    d: "Private DNS がない隔離された VPC では、パブリックなリージョナルのホスト名は解決できず、bedrock-runtime と bedrock-agent-runtime にはそれぞれ独自のエンドポイントが必要です。"

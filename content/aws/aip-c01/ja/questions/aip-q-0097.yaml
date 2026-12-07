@@ -1,0 +1,16 @@
+id: aip-q-0097
+exam: aip-c01
+lang: ja
+scenario: "`InvokeModelWithResponseStream` でガードレールの自動ストリーミングテストを実行中、開発者はプロンプトが `INTERVENED` を引き起こした理由を調べるため、ストリームの最初の数チャンクで `amazon-bedrock-trace` を確認しましたが、トレースデータは見つかりませんでした。"
+question: "初期のチャンクにトレースがない理由は何ですか。また、ガードレールのトレースを受信するために必要なリクエストパラメータは何ですか。"
+options:
+  - { id: a, text: "トレースは最後のチャンクにのみ表示されます。`X-Amzn-Bedrock-Trace: ENABLED` と `amazon-bedrock-guardrailConfig` が必要です" }
+  - { id: b, text: "`streamProcessingMode` が `ASYNCHRONOUS` に設定され、`Content-Type` が `text/plain` の場合にのみ、`InvokeModelWithResponseStream` はガードレールのトレースを出力します" }
+  - { id: c, text: "JSON 本文から `amazon-bedrock-guardrailConfig` を省略した場合にのみ、`InvokeModelWithResponseStream` のガードレールのトレースが表示されます" }
+  - { id: d, text: "ストリーミング API では `amazon-bedrock-trace` が無効になっており、`ModelInvocationLog` にのみ書き込まれます (CloudWatch Logs)" }
+explanation:
+  correct: "`InvokeModelWithResponseStream` では、`amazon-bedrock-trace` は最後のチャンクでのみ返されます。トレースを受信するには、`X-Amzn-Bedrock-Trace` を `ENABLED` に設定し、ガードレールの ID とバージョンのヘッダーを指定するとともに、`application/json` の本文に `amazon-bedrock-guardrailConfig` を含めてください。"
+  wrong:
+    b: "`application/json` 以外のコンテンツタイプは拒否され、トレースは初期のチャンクではなく、常に最後のチャンクに表示されます。"
+    c: "ガードレールのヘッダーが有効になっている場合に `amazon-bedrock-guardrailConfig` を省略すると、検証エラーが発生します。"
+    d: "ストリーミングのレスポンスは最後のチャンクで `amazon-bedrock-trace` を返します。`ModelInvocationLog` は、ガードレールのトレースの内訳ではなく、リクエストとレスポンスの本文を記録します。"

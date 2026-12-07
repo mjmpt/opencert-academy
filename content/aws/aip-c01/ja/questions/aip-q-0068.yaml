@@ -1,0 +1,16 @@
+id: aip-q-0068
+exam: aip-c01
+lang: ja
+scenario: "プラットフォームチームが、AWS Organizations に 2 つの `BEDROCK_POLICY` ガードレールの適用ドキュメントを付与しました。1 つは組織のルートに、もう 1 つは Finance OU に付与されています。コンプライアンスエンジニアは、両方のガードレールが Finance のアカウントで実行されると想定しています。"
+question: "AWS Organizations 内で複数の `BEDROCK_POLICY` の付与はどのように解決され、チームは有効なガードレールをどのように検証すべきですか。"
+options:
+  - { id: a, text: "`BEDROCK_POLICY` の付与は、両方とも和集合として実行される。管理アカウントから `ListEnforcedGuardrailsConfiguration` を一覧表示して検証する" }
+  - { id: b, text: "`BEDROCK_POLICY` は SCP のように論理積を使う。`DescribeEffectivePolicy` を IAM 条件として付与して検証する" }
+  - { id: c, text: "ルートの `BEDROCK_POLICY` は、OU のガードレールに Automated Reasoning ポリシーが付与されていない限り、常に OU のポリシーを上書きする" }
+  - { id: d, text: "宣言的な継承によって 1 つの有効な組織ポリシーに解決される。メンバーアカウントから `DescribeEffectivePolicy` を呼び出す" }
+explanation:
+  correct: "階層をまたぐ組み合わせとは異なり、AWS Organizations 内の複数の `BEDROCK_POLICY` の付与は、宣言的な継承演算子（`@@assign` など）を通じて、アカウントごとに 1 つの有効な組織ポリシーに解決されます。`DescribeEffectivePolicy` を呼び出すと、勝ったガードレールの構成を検証できます。"
+  wrong:
+    a: "組織、アカウント、リクエストの各階層をまたぐガードレールは和集合を形成しますが、複数の `BEDROCK_POLICY` の付与は、継承によって 1 つのポリシーに解決されます。"
+    b: "`DescribeEffectivePolicy` は IAM 条件キーではなく API 呼び出しであり、`BEDROCK_POLICY` は継承を使う宣言的ポリシーです。"
+    c: "子のポリシーは宣言的な継承演算子によって上書きでき、Automated Reasoning ポリシーは適用されたガードレールではサポートされていません。"

@@ -1,0 +1,15 @@
+id: aip-q-0092
+exam: aip-c01
+lang: ja
+scenario: "金融アドバイザリーチームが、Amazon SageMaker AI のマルチバリアントエンドポイントに、`initial_weight` の値が等しい新しいファインチューニング済みモデル (`Variant2`) を `Variant1` と並べてデプロイします。ユーザーに公開する前に QA が `Variant2` を直接テストする必要があり、その後、エンドポイントのダウンタイムなしで、ライブトラフィックを 50/50 から 25/75 に移行しなければなりません。"
+question: "両方の手順を満たす、2 つの SageMaker の操作を選択してください。"
+options:
+  - { id: a, text: "QA の `InvokeEndpoint` リクエストに `TargetVariant=\"Variant2\"` を渡し、重み付きのランダムなルーティングを上書きする" }
+  - { id: b, text: "`TargetVariant` を呼び出す前に、`initial_weight` を `25` と `75` に設定してエンドポイント構成を再作成する" }
+  - { id: c, text: "`UpdateEndpointWeightsAndCapacities` を呼び出し、`Variant1` の `DesiredWeight` を `25`、`Variant2` を `75` に設定して、中断なしでライブのトラフィックを移行する" }
+  - { id: d, text: "`DeleteEndpointConfig` で `Variant1` を無効にし、すべてのリクエストが自動的に `Variant2` にフェイルオーバーするようにする" }
+explanation:
+  correct: "`InvokeEndpoint` で `TargetVariant` を渡すと、エンドポイントの重み付きの分割を上書きし、QA のリクエストを直接 `Variant2` に送信できます。検証が完了したら、`UpdateEndpointWeightsAndCapacities` で、エンドポイントを再作成したり中断したりすることなく、ライブのトラフィック割合 (50/50 から 25/75 など) を調整します。"
+  wrong:
+    b: "エンドポイント構成の再作成や置き換えは、ライブの重みを安全に移行する代わりに、構成を中断させたり置き換えたりします。"
+    d: "エンドポイント構成を削除しても、稼働中の本番バリアント間で、制御された 25/75 のライブのトラフィック移行は行われません。"

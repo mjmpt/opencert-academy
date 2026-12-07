@@ -1,0 +1,16 @@
+id: aip-q-0036
+exam: aip-c01
+lang: ja
+scenario: "開発者は、background=true、サーバー側のツール、およびアプリケーションごとのコスト配分のためのプロジェクトとワークスペースを使い、OpenAI 互換の Responses API の非同期で長時間実行されるリクエストを実行する必要があります。"
+question: "これらのすべての機能をサポートする Amazon Bedrock の推論エンドポイントはどれですか。"
+options:
+  - { id: a, text: "アプリケーション推論プロファイル ARN で構成された bedrock-runtime" }
+  - { id: b, text: "クロスリージョン推論と Guardrails で構成された bedrock-runtime" }
+  - { id: c, text: "アダプター推論コンポーネントを備えた Amazon SageMaker AI のリアルタイムエンドポイント" }
+  - { id: d, text: "bedrock-mantle:CreateInference アクションで認可された bedrock-mantle" }
+explanation:
+  correct: "両方のエンドポイントは基盤となる Mantle 推論エンジンと、トークン単位の料金を共有しますが、bedrock-mantle は background=true の非同期 Responses 呼び出し、サーバー側のツール、およびプロジェクトとワークスペースをサポートします。"
+  wrong:
+    a: "bedrock-runtime は、Responses API の呼び出しで background=true とアプリケーション推論プロファイル ARN を 400 エラーで拒否します。"
+    b: "bedrock-runtime は Responses API の呼び出しを同期的に実行し、プロジェクト、ワークスペース、サーバー側のツールをサポートしません。"
+    c: "SageMaker のリアルタイムエンドポイントは、Bedrock の管理された Responses API でプロジェクトとワークスペースを使うのではなく、カスタムコンテナをホストします。"

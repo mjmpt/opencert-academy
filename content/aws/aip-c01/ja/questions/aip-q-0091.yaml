@@ -1,0 +1,16 @@
+id: aip-q-0091
+exam: aip-c01
+lang: ja
+scenario: "自動化された回帰テストのスクリプトが、`Converse` を介してバージョン管理された Prompt management のテンプレートを呼び出します。プロンプトの ARN を `modelId` に、値を `promptVariables` に渡し、`inferenceConfig` と `system` も併せて指定したところ、検証エラーを受け取りました。"
+question: "`Converse` でバージョン管理されたマネージドプロンプトを正しく呼び出すために、スクリプトは何を変更する必要がありますか。"
+options:
+  - { id: a, text: "`Converse` 呼び出しから `inferenceConfig`、`system`、`toolConfig`、`additionalModelRequestFields` を省略する" }
+  - { id: b, text: "不変のプロンプトバージョンは `promptVariables` を受け付けないため、バージョン付きのプロンプト ARN を `DRAFT` の ARN に置き換える" }
+  - { id: c, text: "`Converse` はバージョン付き ARN での `promptVariables` を拒否するため、`promptVariables` を `requestMetadata` の内側に移動する" }
+  - { id: d, text: "エージェントだけがマネージドプロンプトを実行できるため、`Converse` の代わりに AWS CLI から `InvokeAgent` を呼び出す" }
+explanation:
+  correct: "`Converse` または `ConverseStream` の `modelId` が Prompt management の ARN である場合、Bedrock は `additionalModelRequestFields`、`inferenceConfig`、`system`、`toolConfig` を拒否します。`promptVariables` (およびプロンプトに追加される任意の `messages`) のみを指定してください。"
+  wrong:
+    b: "不変のプロンプトバージョンは `promptVariables` をサポートします。エラーは、禁止された上書きフィールドが含まれていたために発生します。"
+    c: "`requestMetadata` はログ用のタグであり、`promptVariables` はマネージドプロンプト ARN にテンプレート変数を渡します。"
+    d: "AWS CLI は `InvokeAgent` をサポートしておらず、禁止されたフィールドを省略すれば、`Converse` はマネージドプロンプトの ARN を直接サポートします。"

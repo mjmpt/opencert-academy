@@ -1,0 +1,16 @@
+id: aip-q-0027
+exam: aip-c01
+lang: ja
+scenario: "マイクロサービスが、Converse API の modelId に公開済みのプロンプト管理バージョンの ARN を指定し、リクエストで promptVariables、guardrailConfig、inferenceConfig を渡しましたが、Amazon Bedrock が呼び出しを拒否します。"
+question: "リクエストが失敗する理由と、開発者はどのように修正すべきですか。"
+options:
+  - { id: a, text: "マネージドプロンプトのバージョン ARN は読み取り専用なので、代わりに変更可能なドラフトの ARN を modelId に渡す" }
+  - { id: b, text: "ガードレールはマネージドプロンプトと併用できないので、Converse リクエストから guardrailConfig を削除する" }
+  - { id: c, text: "system、inferenceConfig、toolConfig、additionalModelRequestFields は管理対象のプロンプトによって制御されるため、Converse リクエストから inferenceConfig を削除する" }
+  - { id: d, text: "プロンプト管理の変数は保存済みプロンプト内に永続化されるため、Converse から promptVariables を削除する" }
+explanation:
+  correct: "modelId がプロンプト管理のプロンプトを参照している場合、保存済みのプロンプトバージョンがそれらを定義するため、Converse は実行時の呼び出しで system、inferenceConfig、toolConfig、additionalModelRequestFields を禁止します。"
+  wrong:
+    a: "本番のワークロードは不変のバージョン ARN を指定すべきです。エラーの原因は、実行時のオーバーライドが禁止されたフィールドにあります。"
+    b: "Converse は、マネージドプロンプトと併せて guardrailConfig（または guardContent ブロック）を受け付けます。"
+    d: "コンソールでのテスト用の変数値は一時的なものであり、実行時の呼び出しでは promptVariables に値を指定する必要があります。"

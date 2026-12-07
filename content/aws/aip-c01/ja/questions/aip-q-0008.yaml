@@ -1,0 +1,16 @@
+id: aip-q-0008
+exam: aip-c01
+lang: ja
+scenario: "欧州の金融プラットフォームでは、Amazon Bedrock でクロスリージョン推論のスループットが必要ですが、プロンプトの処理は EU のデータ所在地の境界内に厳密に収める必要があります。セキュリティ監査人はさらに、各推論リクエストを実際にどの AWS リージョンが処理したかを示すログを求めています。"
+question: "これらの要件を満たす、アーキテクチャとガバナンスの 2 つの選択肢を選択してください。"
+options:
+  - { id: a, text: "Global のクロスリージョン推論プロファイルを使用して、サポートされるすべての AWS 商用リージョンで約 10% のコストを節約する" }
+  - { id: b, text: "EU Geographic のクロスリージョン推論プロファイルを使用し、移動先リージョンを許可するか、リージョン拒否の SCP に bedrock:InferenceProfileArn の例外を追加する" }
+  - { id: c, text: "アカウント内で移動先の候補リージョンをすべて手動で有効にし、クロスリージョン推論プロファイルに Provisioned Throughput を割り当てる" }
+  - { id: d, text: "ソースリージョンの AWS CloudTrail イベントを確認し、additionalEventData.inferenceRegion を調べて、処理が行われた場所を検証する" }
+explanation:
+  correct: "Geographic のクロスリージョン推論は、IAM と SCP のルールが移動先リージョンを許可するか、bedrock:InferenceProfileArn を例外とする場合に、リージョンの境界を適用します。また、CloudTrail は additionalEventData.inferenceRegion を含めて、元のリクエストを記録します。"
+  wrong:
+    a: "Global のクロスリージョン推論は、サポートされる世界中のすべての商用リージョンへリクエストをルーティングするため、EU のデータ所在地の要件に違反します。"
+    c: "クロスリージョン推論では、リージョンを手動で有効にする必要はありません。また、推論プロファイルは Provisioned Throughput をサポートしません。"
+

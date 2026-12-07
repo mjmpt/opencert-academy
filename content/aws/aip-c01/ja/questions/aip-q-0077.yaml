@@ -1,0 +1,16 @@
+id: aip-q-0077
+exam: aip-c01
+lang: ja
+scenario: "夜間のパイプラインが、`Converse` JSONL レコードの形式で `toolConfig` の関数定義を含む 200,000 件のサポートチケットのバッチ推論ジョブを送信したところ、ジョブが HTTP 400 で失敗しました。"
+question: "失敗の原因は何ですか。また、チームはバッチジョブをどのように修正すべきですか。"
+options:
+  - { id: a, text: "`Converse` のバッチ推論は `toolConfig` を拒否します。代わりに `InvokeModel` 形式を使用して JSONL レコードを再フォーマットします" }
+  - { id: b, text: "`toolConfig` が存在する場合、バッチ推論には Provisioned Throughput のモデル ARN が必要です。Model Units を購入して再送信します" }
+  - { id: c, text: "`Converse` のバッチジョブは、Explicit Prompt Caching のチェックポイントを `tools` の前に追加しない限り、`toolConfig` を拒否します" }
+  - { id: d, text: "`Converse` のバッチジョブは、JSONL 入力ファイルを 100 KB 未満のチャンクに分割した場合にのみ `toolConfig` をサポートします" }
+explanation:
+  correct: "Amazon Bedrock のバッチ推論は両方の形式で構造化出力をサポートしますが、`Converse` のバッチレコードは `toolConfig` を HTTP 400 で拒否します。バッチジョブでツール呼び出しを使用するには、モデル固有のペイロードを用いて `InvokeModel` の呼び出しタイプでレコードを形式化します。"
+  wrong:
+    b: "プロビジョンドモデルでは、バッチ推論は一切サポートされていません。"
+    c: "プロンプトキャッシュはオンデマンドエンドポイントでのみ動作し、バッチ推論ではサポートされていません。"
+    d: "失敗の原因は、ファイルサイズではなく、`Converse` のバッチ形式が `toolConfig` を拒否することです。"

@@ -1,0 +1,17 @@
+id: aip-q-0025
+exam: aip-c01
+lang: ja
+scenario: "アシスタントのチームは、基盤モデルに Knowledge Base の検索が必要かどうかを判断させ、クライアントアプリケーションのコードでツール呼び出しをオーケストレーションすることなく、Amazon Bedrock を通じて登録済みの AWS Lambda 関数または AgentCore Gateway を直接実行させたいと考えています。"
+question: "これを満たす Amazon Bedrock のツール利用パターンはどれですか。"
+options:
+  - { id: a, text: "Converse API でクライアント側のツール利用を構成し、アプリケーションがツールのリクエストを傍受して、Lambda をローカルで実行する" }
+  - { id: b, text: "InvokeModel で Anthropic Claude の bash_* ツールタイプを使用し、Bedrock がクライアントのホスト上で任意のシェルコマンドを実行する" }
+  - { id: c, text: "必要かどうかに関係なく、すべてのユーザープロンプトの前に RetrieveAndGenerate の呼び出しをハードコードする" }
+  - { id: d, text: "Responses API でサーバー側のツール利用を構成し、Amazon Bedrock が登録済みの AWS Lambda 関数または AgentCore Gateway を呼び出す" }
+explanation:
+  correct: "Amazon Bedrock Responses API でのサーバー側のツール利用では、Bedrock がモデルに代わって登録済みの AWS Lambda 関数または AgentCore Gateway を実行します。そのため、クライアント側でツールをオーケストレーションする必要はありません。"
+  wrong:
+    a: "クライアント側のツール利用では、ツールを実行してその結果を返送するために、アプリケーションのコードが必要です。"
+    b: "Anthropic のツールタイプは、中央のサーバー側での Lambda や AgentCore Gateway の実行ではなく、特殊な Messages API の機能を扱います。"
+    c: "RetrieveAndGenerate をハードコードすると、すべてのターンで検索が実行され、モデルがツールを動的に呼び出すことはできません。"
+

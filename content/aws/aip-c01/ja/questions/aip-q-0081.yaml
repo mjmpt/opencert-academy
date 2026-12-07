@@ -1,0 +1,16 @@
+id: aip-q-0081
+exam: aip-c01
+lang: ja
+scenario: "グローバルな SaaS チームには、データレジデンシーの制限はありません。商用リージョン全体でクロスリージョン推論のスループットを最大化し、推論料金を約 10% 下げたいと考えています。"
+question: "これらの利点を実現する、クロスリージョン推論の設定と SCP の構成はどれですか。"
+options:
+  - { id: a, text: "Geographic Cross-Region Inference プロファイルを構成し、SCP の `aws:RequestedRegion` を `us-east-1` のみに制限する" }
+  - { id: b, text: "Provisioned Throughput を購入し、それを Global Cross-Region Inference プロファイルの ARN に接続する" }
+  - { id: c, text: "Geographic Cross-Region Inference プロファイルを構成し、SCP で `\"aws:RequestedRegion\": \"unspecified\"` を許可する" }
+  - { id: d, text: "Global Cross-Region Inference プロファイルを構成し、組織の SCP で `\"aws:RequestedRegion\": \"unspecified\"` を許可する" }
+explanation:
+  correct: "Global Cross-Region Inference は、高いキャパシティと約 10% のコスト削減のために、サポートされている商用リージョン全体にリクエストを世界規模でルーティングします。また、SCP で `\"aws:RequestedRegion\": \"unspecified\"` を許可する必要があります。"
+  wrong:
+    a: "Geographic CRIS は標準のリージョン料金が適用され、プロファイル内のすべての宛先リージョンを許可する必要があります。"
+    b: "推論プロファイルは Provisioned Throughput をサポートしていません。"
+    c: "Geographic CRIS は、トラフィックを 1 つの地域内に保ち、標準料金で提供します。Global CRIS は約 10% のコスト削減を実現します。"

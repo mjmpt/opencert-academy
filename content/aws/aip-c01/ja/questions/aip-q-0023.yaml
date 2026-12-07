@@ -1,0 +1,17 @@
+id: aip-q-0023
+exam: aip-c01
+lang: ja
+scenario: "amazon.titan-embed-text-v2:0 を呼び出すバッチインデックス作成のパイプラインでは、スロットリングのエラーが発生し、OpenSearch Service でベクトルのメモリを過剰に消費しています。ベンチマークでは、より小さいベクトルでも検索の精度目標を満たすことが示されています。"
+question: "ベクトルのメモリを半分に減らし、適切な Bedrock のサービスクォータを対象にする 2 つのアクションはどれですか。"
+options:
+  - { id: a, text: "出力の次元数を 512 に設定し、Tokens Per Minute (TPM) のクォータ引き上げを申請する" }
+  - { id: b, text: "既定の 1,024 ではなく出力の次元数を 512 に設定し、Requests Per Minute (RPM) のクォータ引き上げを申請する" }
+  - { id: c, text: "埋め込みリクエストのボディで maxTokenCount を 512 に、topP を 0.5 に設定する" }
+  - { id: d, text: "1,536 次元の埋め込みに切り替え、バッチインデックス作成をレイテンシ最適化エンドポイントに移す" }
+explanation:
+  correct: "Amazon Titan Text Embeddings V2 は既定で 1,024 次元であり、ベクトルのメモリを減らすために 512 または 256 をサポートします。また、Bedrock の埋め込みモデルは Requests Per Minute (RPM) によりスロットリングされます。"
+  wrong:
+    a: "Bedrock の埋め込みモデルは Tokens Per Minute (TPM) ではなく、Requests Per Minute (RPM) によりスロットリングされます。"
+    c: "Titan Text Embeddings V2 は、maxTokenCount や topP などのテキスト生成の推論パラメーターを受け付けません。"
+    d: "1,536 次元は 1,024 次元よりもストレージを増やします。また、スループット最適化のバッチジョブは、一括インデックス作成により適しています。"
+

@@ -1,0 +1,16 @@
+id: aip-q-0094
+exam: aip-c01
+lang: ja
+scenario: "Amazon Bedrock の埋め込みモデルを呼び出す Knowledge Base の取り込みパイプラインが、HTTP 429 `ThrottlingException` で失敗するため、チームはトークン毎分 (TPM) のクォータの引き上げを申請しましたが、エラーは解消しませんでした。"
+question: "TPM の引き上げでスロットリングが解消しなかった理由は何ですか。また、チームはどのクォータを確認すべきですか。"
+options:
+  - { id: a, text: "埋め込みモデルは `bedrock-runtime` と `bedrock-mantle` でクォータを共有するため、エンドポイントを切り替えてクォータを 2 倍にする" }
+  - { id: b, text: "埋め込みモデルは、トークン毎分 (TPM) ではなく、リクエスト毎分 (RPM) でスロットリングされます。RPM クォータを確認し、その引き上げを申請する" }
+  - { id: c, text: "埋め込みに対する HTTP 429 は、アカウントのクォータではなく、一時的な `ServiceUnavailable` のキャパシティイベントを示している" }
+  - { id: d, text: "`EstimatedTPMQuotaUsage` が 80% を超えると、埋め込みのクォータは自動的に増加する" }
+explanation:
+  correct: "トークンのクォータで管理されるテキスト生成モデルとは異なり、Amazon Bedrock の埋め込みモデルは、リクエスト毎分 (RPM) でスロットリングされます。チームは、有効な Service Quotas を確認し、RPM の引き上げを申請する必要があります。その間、ジッターを伴う指数バックオフを使用します。"
+  wrong:
+    a: "`bedrock-runtime` と `bedrock-mantle` はモデルごとに別々のクォータを保持しますが、埋め込みのスロットリングは TPM ではなく RPM で管理されます。"
+    c: "HTTP 503 (`ServiceUnavailable`) と HTTP 529 (`overloaded_error`) は一時的なキャパシティのエラーですが、HTTP 429 (`ThrottlingException`) はアカウントのクォータを反映します。"
+    d: "クォータの引き上げが自動的に行われることはありません。有効な上限は Service Quotas で確認し、必要な場合は RPM の引き上げを申請してください。"

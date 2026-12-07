@@ -1,0 +1,16 @@
+id: aip-q-0095
+exam: aip-c01
+lang: ja
+scenario: "開発者は、Amazon Bedrock Agent の作業ドラフト (`DRAFT`) でインストラクションとアクショングループを更新してから、`TSTALIASID` に対して `InvokeAgent` を呼び出す自動テストを実行しました。すると、以前の動作が観察されました。"
+question: "テストが古い構成を実行したのはなぜですか。また、開発者は修正をどのように検証すべきですか。"
+options:
+  - { id: a, text: "`TSTALIASID` は公開バージョン `1` を指しています。代わりに `DRAFT` に対して `aws bedrock-agent invoke-agent` を実行してください" }
+  - { id: b, text: "Agent のドラフトが反映されるまでに 15 分かかります。待ってから、CloudWatch の `InvocationCount` を確認してください" }
+  - { id: c, text: "`PrepareAgent` を呼び出し、`GetAgent` で `preparedAt` を検証し、`enableTrace=True` を付けた SDK 経由で `TSTALIASID` を呼び出す" }
+  - { id: d, text: "アクショングループはデフォルトで `ReturnControlPayload` を使用し、削除されるまで `DRAFT` のインストラクションの編集を無視する" }
+explanation:
+  correct: "エージェントの作業ドラフトに保存された編集は、`PrepareAgent` でパッケージ化されるまで `TSTALIASID` に反映されません。`GetAgent` を使用して更新された `preparedAt` のタイムスタンプを確認し、その後 AWS SDK 経由で `enableTrace=True` を付けて `TSTALIASID` を呼び出し、ステップごとの推論過程を確認してください。"
+  wrong:
+    a: "`TSTALIASID` は `DRAFT` を対象としており、AWS CLI は `InvokeAgent` をサポートしていません。"
+    b: "ドラフトの編集は時間の経過とともに自動的に反映されることはありません。反映には `PrepareAgent` によるパッケージ化が必要です。"
+    d: "`ReturnControlPayload` は、アクショングループが Lambda ではなく return of control を使用する場合にのみ適用され、`DRAFT` の更新を無視することはありません。"

@@ -1,0 +1,16 @@
+id: aip-q-0044
+exam: aip-c01
+lang: ja
+scenario: "金融アナリストは、Amazon Redshift にある四半期の売上テーブルに関する自然言語の質問を SQL に変換するアシスタントを求めていますが、ガバナンスのポリシーにより、下流で実行する前に生成された SQL を検査してログに記録することが求められています。"
+question: "チームはどのようにデータを接続すべきで、どのナレッジベースのランタイム API が、検索を実行せずに SQL を返しますか。"
+options:
+  - { id: a, text: "Redshift の行をチャンク化して Amazon S3 Vectors に埋め込み、Retrieve を呼び出す" }
+  - { id: b, text: "Redshift を構造化データストアとして Amazon Redshift のクエリエンジン経由で接続し、GenerateQuery を呼び出す" }
+  - { id: c, text: "Redshift を構造化データストアとして接続し、RetrieveAndGenerate を呼び出す" }
+  - { id: d, text: "テーブルを Amazon Kendra GenAI インデックスにエクスポートし、Retrieve を呼び出す" }
+explanation:
+  correct: "構造化データストアは、ベクトルの埋め込みを使わずに Amazon Redshift のクエリエンジン経由で接続します。また、GenerateQuery API オペレーションは、検索を実行せずに、プロンプトを独立して SQL に変換します。"
+  wrong:
+    a: "構造化されたテーブルをベクトル化すると関係データの正確さが失われ、Retrieve は単独の SQL を返すのではなく検索を実行します。"
+    c: "RetrieveAndGenerate はクエリを実行して生成された回答を返すもので、単独の SQL 文を返すものではありません。"
+    d: "Kendra GenAI インデックスは非構造化ドキュメントを扱うもので、Redshift を通じて自然言語を検査可能な SQL に変換するものではありません。"

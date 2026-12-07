@@ -1,0 +1,16 @@
+id: aip-q-0076
+exam: aip-c01
+lang: ja
+scenario: "開発者は、`Converse` で Explicit Prompt Caching を有効にしています。システムプロンプトは 4,000 トークンで、ツールカタログを含みます。サポートされている Claude モデルを使用し、1 時間のキャッシュチェックポイント (`\"ttl\": \"1h\"`) と、会話履歴に対する 5 分のチェックポイントを設定しています。"
+question: "キャッシュミスや `ValidationException` エラーを防ぐのは、どの実装上の詳細ですか。"
+options:
+  - { id: a, text: "5 分のチェックポイントを `messages` 内に、`system` 内の 1 時間のチェックポイントより前に配置する" }
+  - { id: b, text: "`system` と `messages` のキャッシュは互いに独立して有効なため、各ターンで `tools` を動的に更新する" }
+  - { id: c, text: "`usage[\"inputTokens\"]` だけを総入力トークン数として読む。キャッシュされたトークンと未キャッシュのトークンを合算しているためである" }
+  - { id: d, text: "静的な `tools` を先頭に置き、`\"1h\"` のチェックポイントを持つ `system` を続け、TTL の短いチェックポイントを `messages` の最後に配置する" }
+explanation:
+  correct: "Explicit Prompt Caching は、プレフィックスを `tools`、`system`、`messages` の順に評価し、TTL の長いエントリを TTL の短いエントリより前に配置することを要求します。安定した `tools` と `system` を動的な `messages` より前に置くことで、キャッシュヒットが維持されます。"
+  wrong:
+    a: "TTL の長いチェックポイントは常に TTL の短いチェックポイントより前に置く必要があり、`system` は `messages` より前に評価されます。"
+    b: "チェックポイントは `tools`、`system`、`messages` の順に評価されます。`tools` を変更すると、後続のキャッシュが無効になります。"
+    c: "`Converse` では、`inputTokens` はキャッシュされていないトークンのみを報告します。総入力は `inputTokens + cacheReadInputTokens + cacheWriteInputTokens` に等しくなります。"

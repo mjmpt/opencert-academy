@@ -1,0 +1,16 @@
+id: aip-q-0019
+exam: aip-c01
+lang: ja
+scenario: "不動産ポータルでは、物件情報の CSV メタデータファイルで RECORD_BASED_STRUCTURE_METADATA を使用しており、さらに PDF の近隣ガイドには POST_CHUNKING のカスタム変換 AWS Lambda 関数を付与しています。テストの際、CSV 列の数値フィルターが失敗し、Lambda のメタデータの変更がファイルレベルのメタデータと衝突します。"
+question: "これらの問題を説明する、文書化された Knowledge Base の動作を 2 つ選択してください。"
+options:
+  - { id: a, text: "RECORD_BASED_STRUCTURE_METADATA で抽出された CSV のメタデータ列は STRING の値として保存されます。同じ列を fieldsToInclude と fieldsToExclude の両方に指定すると、検証例外が発生します" }
+  - { id: b, text: "RECORD_BASED_STRUCTURE_METADATA は整数の列を自動的に NUMBER として保存し、CSV ごとに複数の contentFields 列を埋め込めます" }
+  - { id: c, text: "サイドカーファイルのファイルレベルの fileMetadata は、POST_CHUNKING の Lambda 関数が生成した衝突するキーより優先され、それらを上書きします" }
+  - { id: d, text: "POST_CHUNKING のカスタム変換 Lambda 関数の内部では、チャンクレベルの contentMetadata が、ファイルレベルの fileMetadata と衝突するキーより優先され、それらを上書きします" }
+explanation:
+  correct: "RECORD_BASED_STRUCTURE_METADATA の下の CSV 列のメタデータは、常に STRING として保存されます (また、fieldsToInclude と fieldsToExclude は重複できません)。一方、POST_CHUNKING の Lambda によるチャンクレベルの contentMetadata は fileMetadata を上書きします。"
+  wrong:
+    b: "Bedrock は CSV ごとに 1 つのコンテンツ列しかサポートせず、抽出されたすべての CSV 列のメタデータを STRING の値として保存します。"
+    c: "カスタム変換中にキーが衝突すると、ファイルレベルのメタデータがチャンクレベルのメタデータを上書きするのではなく、チャンクレベルのメタデータがファイルレベルのメタデータを上書きします。"
+

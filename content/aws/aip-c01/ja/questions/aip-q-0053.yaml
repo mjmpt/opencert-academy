@@ -1,0 +1,16 @@
+id: aip-q-0053
+exam: aip-c01
+lang: ja
+scenario: "LangGraph のワークフローは、独自のデータベースを運用せずに、人間が介在する一時停止をまたいで、マネージドなチェックポイントの永続化を必要としています。ワークフローの完了後も、監査人は保存されたステップを読めなければならず、新たな書き込みはブロックする必要があります。"
+question: "これらの要件を満たす実装とライフサイクル操作はどれですか。"
+options:
+  - { id: a, text: "Bedrock Agents の InvokeAgent の sessionId を使い、AWS Management Console の Sessions タブで保存されたステップを確認する" }
+  - { id: b, text: "BedrockSessionSaver でステップを永続化し、ワークフローの完了時に DeleteSession を呼び出す" }
+  - { id: c, text: "BedrockSessionSaver で呼び出しステップを永続化し、ワークフローの完了時に EndSession を呼び出す" }
+  - { id: d, text: "Step Functions の CreateModelCustomizationJob.sync を使い、最大 5,000 ステップを保持したまま書き込みを凍結する" }
+explanation:
+  correct: "BedrockSessionSaver は、Amazon Bedrock のセッション管理 API の上に LangGraph の CheckpointSaver を実装します。EndSession は新たな書き込みを凍結し、保存されたセッション履歴の読み取りは引き続き可能にします。"
+  wrong:
+    a: "Agents の sessionId は LangGraph の CheckpointSaver を実装していません。また、セッション管理 API にはコンソールの画面がありません。"
+    b: "DeleteSession はセッションと保存されたすべてのデータを削除するため、その後は監査人が読めなくなります。"
+    d: "CreateModelCustomizationJob.sync はファインチューニングのジョブを実行するものです。また、Bedrock のセッションが持てる呼び出しステップは最大 1,000 件です。"

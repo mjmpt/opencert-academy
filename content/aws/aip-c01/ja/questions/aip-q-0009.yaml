@@ -1,0 +1,17 @@
+id: aip-q-0009
+exam: aip-c01
+lang: ja
+scenario: "インシデント後のレビューで、モデル ID がハードコードされていたため、完全な CI/CD の再デプロイなしでは緊急のモデル切り替えができず、同期された Lambda の再試行がスロットリングされた Bedrock エンドポイントに過剰な負荷をかけ、その後 AWS Step Functions のワークフローがクラッシュしたことが判明しました。"
+question: "両方の弱点を解決する設計はどれですか。"
+options:
+  - { id: a, text: "モデル ID を Lambda の環境変数に保存し、States.Runtime エラーを処理するために States.ALL 向けの Step Functions の Catch ルールを追加する" }
+  - { id: b, text: "モデル ID を AWS AppConfig の AI モデル呼び出し設定に保存し、CloudWatch アラームによるロールバックを設定する。さらに、Step Functions の Retry を JitterStrategy FULL で構成してから、Catch のフォールバックステートを設ける" }
+  - { id: c, text: "すべてのビルドステップで AWS AppConfig の GetLatestConfiguration をクエリし、Step Functions の Retry を JitterStrategy NONE で構成する" }
+  - { id: d, text: "タイムアウトが即座にフォールバックを引き起こすように、Retry を使用せずに States.TaskFailed 向けの Step Functions の Catch ブロックへ直接エラーを送る" }
+explanation:
+  correct: "AWS AppConfig の AI モデル呼び出し設定を使うと、アラームに基づくロールバックを伴ってアプリケーションがモデルを動的に切り替えられます。また、JitterStrategy を FULL に設定した Step Functions の Retry が再試行を分散させてから、Catch が適切にフォールバックします。"
+  wrong:
+    a: "環境変数を変更するには Lambda の設定を更新する必要があり、States.ALL は States.Runtime を捕捉しません。"
+    c: "AppConfig は、ローカルの Agent または StartConfigurationSession を介して実行時に取得すべきであり、NONE では再試行が同期されたままになります。"
+    d: "States.TaskFailed は States.Timeout を除外します。また、有限の再試行を省くと、短時間のスロットリングから回復できません。"
+

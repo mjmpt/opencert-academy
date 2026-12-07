@@ -1,0 +1,15 @@
+id: aip-q-0028
+exam: aip-c01
+lang: ja
+scenario: "セキュリティ監査担当者は、すべてのマネージドプロンプトのレンダリング、ガードレールの評価、および ConverseStream 呼び出しの正確なストリーミング呼び出し回数と入出力トークンの合計を示す AWS CloudTrail の記録を必要としています。"
+question: "必要な CloudTrail の設定とクエリの手法を 2 つ選択してください。"
+options:
+  - { id: a, text: "デフォルトの CloudTrail 管理イベントに頼る。RenderPrompt と ApplyGuardrail はセレクターなしで自動的に記録されるため" }
+  - { id: b, text: "AWS::Bedrock::Prompt と AWS::Bedrock::Guardrail を対象に、eventCategory を Data に設定した高度なイベントセレクターを有効にする" }
+  - { id: c, text: "呼び出し回数は eventType = \"AwsApiCall\" でフィルタリングし、トークン合計は serviceEventDetails.parentRequestId で AwsServiceEvent のストリーム完了レコードを結合する" }
+  - { id: d, text: "ConverseStream の総トラフィックを報告する際、AwsApiCall と AwsServiceEvent の両方を別々の認可された API 呼び出しとして数える" }
+explanation:
+  correct: "データイベントセレクターを有効にすると RenderPrompt と ApplyGuardrail が取得され、eventType = \"AwsApiCall\" でフィルタリングするとストリーミング呼び出しの二重計上を避けられ、parentRequestId で AwsServiceEvent を結合するとトークンの指標が得られます。"
+  wrong:
+    a: "RenderPrompt と ApplyGuardrail はデータイベントであり、高度なデータイベントセレクターを有効にしない限り CloudTrail は記録しません。"
+    d: "AwsApiCall と AwsServiceEvent の両方を数えると、AwsServiceEvent はストリーム完了後のレコードであるため、ストリーミング呼び出しが二重に計上されます。"

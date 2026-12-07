@@ -1,0 +1,16 @@
+id: aip-q-0080
+exam: aip-c01
+lang: ja
+scenario: "`bedrock-mantle` エンドポイントでモデルを呼び出すアプリケーションが、同時実行のバースト時に HTTP 429 のレート制限エラーを受け取ります。それでも、平均の入力トークンと出力トークンは、公開されている TPM 制限をかなり下回っているように見えます。"
+question: "`bedrock-mantle` で早すぎるスロットリングが発生する原因は何ですか。また、チームはそれをどのように是正すべきですか。"
+options:
+  - { id: a, text: "`bedrock-mantle` は、合算された TPM と併せて厳格な RPM クォータを適用します。クライアント側の RPM リミッターだけを追加してください" }
+  - { id: b, text: "受け付け時に、入力トークンと `max_tokens` の全量を予約します。`max_tokens` を絞り込み、トークンを考慮したレート制限を追加してください" }
+  - { id: c, text: "`bedrock-mantle` は、キャッシュ読み取りトークンを出力 TPM に二重にカウントします。`bedrock-mantle` でプロンプトキャッシュを無効にしてください" }
+  - { id: d, text: "`bedrock-mantle` で TPM の全量の同時実行を有効にするには、`performanceConfig: {\"latency\": \"optimized\"}` が必要です" }
+explanation:
+  correct: "受け付け時に、`bedrock-mantle` は実際の入力トークンに加えて、要求された `max_tokens` の全量を入力キャパシティに対してカウントします。未使用分は完了後にのみ補充されます。`max_tokens` を適切に絞り、トークンを考慮したレートリミッターを使用すると、不要なスロットリングを防げます。"
+  wrong:
+    a: "`bedrock-mantle` は RPM クォータを適用せず、入力 TPM と出力 TPM に別々のクォータを使用します。RPM のみのリミッターは、トークン量を無視します。"
+    c: "Anthropic と OpenAI のキャッシュモデルでは、キャッシュ読み取りトークンはレート制限にカウントされません。問題は `max_tokens` の受け付け時の予約です。"
+    d: "レイテンシ最適化推論は、一部の `bedrock-runtime` の CRIS モデルで応答速度を目標とするもので、より小さい独自のクォータを持ちます。"
