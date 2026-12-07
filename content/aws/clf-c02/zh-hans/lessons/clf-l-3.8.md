@@ -45,7 +45,7 @@ SQS 提供极高吞吐量的**标准队列（standard queues）**，以及保证
 
 ### 前端、移动端与物联网
 
-- **AWS Amplify** 用于构建和托管全栈 Web 及移动应用，内置与 AWS 服务集成的登录、数据和存储功能。
+- **AWS Amplify** 用于构建、托管和扩展 Web 应用，内置与 AWS 服务集成的托管 Postgres 数据库和用户登录功能。
 - **AWS AppSync** 为应用提供托管 GraphQL API。
 - **AWS IoT Core** 将设备安全连接到云端，实现消息收发，并将设备数据路由到其他 AWS 服务。
 
@@ -114,7 +114,7 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - 识别 Amazon Connect 用于联络中心，Amazon SES 用于电子邮件发送。
 - 将 CodeBuild、CodePipeline、CodeDeploy 和 X-Ray 匹配到各自职责。
 - 识别 WorkSpaces 和 WorkSpaces Secure Browser 属于终端用户计算服务。
-- 掌握 AWS Amplify 用于全栈 Web 和移动应用，AWS IoT Core 用于连接设备。
+- 掌握 AWS Amplify 用于托管和扩展 Web 应用（配备托管数据库和登录），AWS IoT Core 用于连接设备。
 
 ## 总结
 
@@ -122,4 +122,4 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - EventBridge 按规则路由来自 AWS、自有应用和 SaaS 合作伙伴的事件。
 - Amazon Connect 是云端联络中心；Amazon SES 大规模发送电子邮件。
 - CodeBuild 负责构建，CodePipeline 自动化发布，X-Ray 跟踪请求。
-- WorkSpaces 提供虚拟桌面；Amplify 构建 Web 与移动应用；IoT Core 连接设备。
+- WorkSpaces 提供虚拟桌面；Amplify 构建并托管 Web 应用；IoT Core 连接设备。

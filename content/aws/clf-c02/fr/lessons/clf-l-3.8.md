@@ -45,7 +45,7 @@ SQS propose des **files standard** à très haut débit et des **files FIFO** qu
 
 ### Front-end, mobile et IoT
 
-- **AWS Amplify** crée et héberge des applications web et mobiles full-stack, avec des fonctions de connexion, de données et de stockage reliées aux services AWS.
+- **AWS Amplify** crée, héberge et met à l'échelle des applications web, avec une base de données Postgres gérée et une authentification des utilisateurs, toutes reliées aux services AWS.
 - **AWS AppSync** fournit des API GraphQL gérées pour les applications.
 - **AWS IoT Core** connecte les appareils au cloud, leur permet d'envoyer et de recevoir des messages de manière sécurisée, et achemine leurs données vers d'autres services AWS.
 
@@ -114,7 +114,7 @@ Les développeurs activent le traçage X-Ray pour l'API de paiement et ses fonct
 - Reconnaître Amazon Connect pour les centres de contact et Amazon SES pour les e-mails.
 - Associer CodeBuild, CodePipeline, CodeDeploy et X-Ray à leurs rôles.
 - Identifier WorkSpaces et WorkSpaces Secure Browser pour l'informatique de l'utilisateur final.
-- Connaître AWS Amplify pour les applications web et mobiles full-stack et AWS IoT Core pour connecter des appareils.
+- Connaître AWS Amplify pour héberger et faire évoluer des applications web avec une base de données et une authentification gérées, et AWS IoT Core pour connecter des appareils.
 
 ## Résumé
 
@@ -122,4 +122,4 @@ Les développeurs activent le traçage X-Ray pour l'API de paiement et ses fonct
 - EventBridge achemine les événements venant d'AWS, de vos applications et des partenaires SaaS grâce à des règles.
 - Amazon Connect est un centre de contact dans le cloud ; Amazon SES envoie des e-mails à grande échelle.
 - CodeBuild construit, CodePipeline automatise les publications, X-Ray trace les requêtes.
-- WorkSpaces fournit des bureaux virtuels ; Amplify crée des applications web et mobiles ; IoT Core connecte les appareils.
+- WorkSpaces fournit des bureaux virtuels ; Amplify crée et héberge des applications web ; IoT Core connecte les appareils.

@@ -45,7 +45,7 @@ summary: "SQS وSNS وEventBridge لفك الارتباط، وAmazon Connect وA
 
 ### الواجهات الأمامية والهواتف المحمولة وإنترنت الأشياء
 
-- **AWS Amplify**: تبني تطبيقات الويب والهاتف المحمول المتكاملة وتستضيفها، مع ميزات تسجيل الدخول والبيانات والتخزين المرتبطة بخدمات AWS.
+- **AWS Amplify**: تبني تطبيقات الويب وتستضيفها وتوسعها، مع قاعدة بيانات Postgres مدارة وتسجيل دخول للمستخدمين مرتبط بخدمات AWS.
 - **AWS AppSync**: توفر واجهات GraphQL APIs مدارة للتطبيقات.
 - **AWS IoT Core**: تربط الأجهزة بالسحابة، وتتيح لها إرسال الرسائل واستقبالها بأمان، وتوجه بياناتها إلى خدمات AWS أخرى.
 
@@ -114,7 +114,7 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - التعرف على Amazon Connect لمراكز الاتصال وAmazon SES للبريد الإلكتروني.
 - مطابقة CodeBuild وCodePipeline وCodeDeploy وX-Ray بأدوارها.
 - تحديد WorkSpaces وWorkSpaces Secure Browser لحوسبة المستخدم النهائي.
-- معرفة AWS Amplify لتطبيقات الويب والهاتف المتكاملة وAWS IoT Core لربط الأجهزة.
+- معرفة AWS Amplify لاستضافة تطبيقات الويب وتوسيعها مع قاعدة بيانات مدارة وتسجيل دخول، وAWS IoT Core لربط الأجهزة.
 
 ## الملخص
 
@@ -122,4 +122,4 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - توجه EventBridge الأحداث من AWS وتطبيقاتك وشركاء SaaS وفق قواعد.
 - Amazon Connect مركز اتصال سحابي؛ وAmazon SES ترسل البريد الإلكتروني على نطاق واسع.
 - تبني CodeBuild الشيفرة، وتؤتمت CodePipeline الإصدارات، وتتتبع X-Ray الطلبات.
-- توفر WorkSpaces أسطح مكتب افتراضية؛ وتبني Amplify تطبيقات الويب والهاتف؛ وتربط IoT Core الأجهزة.
+- توفر WorkSpaces أسطح مكتب افتراضية؛ وتبني Amplify تطبيقات الويب وتستضيفها؛ وتربط IoT Core الأجهزة.

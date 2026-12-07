@@ -45,7 +45,7 @@ SQS는 매우 높은 처리량을 내는 **표준 큐**와, 메시지 순서를 
 
 ### 프런트엔드, 모바일, IoT
 
-- **AWS Amplify**는 로그인, 데이터, 스토리지 기능을 AWS 서비스에 연결한 풀스택 웹 및 모바일 앱을 빌드하고 호스팅합니다.
+- **AWS Amplify**는 관리형 Postgres 데이터베이스와 사용자 로그인을 AWS 서비스에 연결한 웹 앱을 빌드하고 호스팅하며 확장합니다.
 - **AWS AppSync**는 앱을 위한 관리형 GraphQL API를 제공합니다.
 - **AWS IoT Core**는 기기를 클라우드에 연결하고, 기기가 메시지를 안전하게 주고받게 하며, 기기 데이터를 다른 AWS 서비스로 라우팅합니다.
 
@@ -114,7 +114,7 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - 콜센터에는 Amazon Connect, 이메일에는 Amazon SES를 알아봅니다.
 - CodeBuild, CodePipeline, CodeDeploy, X-Ray를 각자의 역할에 맞춥니다.
 - 엔드 유저 컴퓨팅에서 WorkSpaces와 WorkSpaces Secure Browser를 식별합니다.
-- 풀스택 웹 및 모바일 앱에는 AWS Amplify를, 기기 연결에는 AWS IoT Core를 떠올립니다.
+- 웹 앱의 호스팅과 확장, 관리형 데이터베이스와 로그인에는 AWS Amplify를, 기기 연결에는 AWS IoT Core를 떠올립니다.
 
 ## 요약
 
@@ -122,4 +122,4 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - EventBridge는 규칙에 따라 AWS, 자체 앱, SaaS 파트너의 이벤트를 라우팅합니다.
 - Amazon Connect는 클라우드 콜센터이고, Amazon SES는 대규모로 이메일을 보냅니다.
 - CodeBuild는 빌드하고, CodePipeline은 릴리스를 자동화하며, X-Ray는 요청을 추적합니다.
-- WorkSpaces는 가상 데스크톱을 제공하고, Amplify는 웹 및 모바일 앱을 빌드하며, IoT Core는 기기를 연결합니다.
+- WorkSpaces는 가상 데스크톱을 제공하고, Amplify는 웹 앱을 빌드하고 호스팅하며, IoT Core는 기기를 연결합니다.

@@ -44,7 +44,7 @@ SQS ofrece **colas estándar** con un rendimiento muy alto y **colas FIFO** que 
 
 ### Front end, móvil e IoT
 
-- **AWS Amplify** construye y aloja aplicaciones web y móviles completas, con inicio de sesión, datos y almacenamiento conectados a servicios de AWS.
+- **AWS Amplify** construye, aloja y escala aplicaciones web, con una base de datos Postgres administrada e inicio de sesión de usuarios conectado a servicios de AWS.
 - **AWS AppSync** ofrece APIs GraphQL administradas para aplicaciones.
 - **AWS IoT Core** conecta dispositivos a la nube, les permite enviar y recibir mensajes de forma segura, y enruta sus datos a otros servicios de AWS.
 
@@ -113,7 +113,7 @@ Los desarrolladores activan el trazado de X-Ray para la API de pago y sus funcio
 - Reconocer Amazon Connect para centros de contacto y Amazon SES para correo electrónico.
 - Relacionar CodeBuild, CodePipeline, CodeDeploy y X-Ray con sus funciones.
 - Identificar WorkSpaces y WorkSpaces Secure Browser para la computación del usuario final.
-- Conocer AWS Amplify para aplicaciones web y móviles completas, y AWS IoT Core para conectar dispositivos.
+- Conocer AWS Amplify para alojar y escalar aplicaciones web con base de datos e inicio de sesión administrados, y AWS IoT Core para conectar dispositivos.
 
 ## Resumen
 
@@ -121,4 +121,4 @@ Los desarrolladores activan el trazado de X-Ray para la API de pago y sus funcio
 - EventBridge enruta eventos de AWS, de sus aplicaciones y de socios SaaS mediante reglas.
 - Amazon Connect es un centro de contacto en la nube; Amazon SES envía correos a gran escala.
 - CodeBuild compila, CodePipeline automatiza las publicaciones y X-Ray traza las peticiones.
-- WorkSpaces ofrece escritorios virtuales; Amplify construye aplicaciones web y móviles; IoT Core conecta dispositivos.
+- WorkSpaces ofrece escritorios virtuales; Amplify construye y aloja aplicaciones web; IoT Core conecta dispositivos.

@@ -39,7 +39,7 @@ sources:
   - url: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html
     title: "What is AWS Amplify Hosting? (AWS documentation)"
     checked: 2026-11-24
-    expect: ["full-stack"]
+    expect: ["builds, hosts, and scales your web app"]
   - url: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
     title: "What is AWS IoT? (AWS documentation)"
     checked: 2026-11-24
@@ -89,7 +89,7 @@ SQS offers **standard queues** with very high throughput and **FIFO queues** tha
 
 ### Front end, mobile and IoT
 
-- **AWS Amplify** builds and hosts full-stack web and mobile apps, with sign-in, data and storage features wired to AWS services.
+- **AWS Amplify** builds, hosts and scales web apps, with a managed Postgres database and user sign-in wired to AWS services.
 - **AWS AppSync** provides managed GraphQL APIs for apps.
 - **AWS IoT Core** connects devices to the cloud, lets them send and receive messages securely, and routes their data to other AWS services.
 
@@ -158,7 +158,7 @@ The developers turn on X-Ray tracing for the checkout API and its Lambda functio
 - Recognize Amazon Connect for contact centers and Amazon SES for email.
 - Match CodeBuild, CodePipeline, CodeDeploy and X-Ray to their roles.
 - Identify WorkSpaces and WorkSpaces Secure Browser for end-user computing.
-- Know AWS Amplify for full-stack web and mobile apps and AWS IoT Core for connecting devices.
+- Know AWS Amplify for hosting and scaling web apps with a managed database and sign-in, and AWS IoT Core for connecting devices.
 
 ## Summary
 
@@ -166,4 +166,4 @@ The developers turn on X-Ray tracing for the checkout API and its Lambda functio
 - EventBridge routes events from AWS, your apps and SaaS partners by rules.
 - Amazon Connect is a cloud contact center; Amazon SES sends email at scale.
 - CodeBuild builds, CodePipeline automates releases, X-Ray traces requests.
-- WorkSpaces gives virtual desktops; Amplify builds web and mobile apps; IoT Core connects devices.
+- WorkSpaces gives virtual desktops; Amplify builds and hosts web apps; IoT Core connects devices.
