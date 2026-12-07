@@ -1,0 +1,16 @@
+id: gail-q-0030
+exam: gcp-gail
+lang: ja
+scenario: "小売グループのデータアナリストは、分析用データウェアハウスの中で直接、SQL クエリの生成、Python のデータ準備スクリプトの作成、インサイトの探索を行うための、組み込みの AI サポートを求めています。"
+question: "このワークフロー向けに構築された Gemini for Google Cloud の製品はどれですか。"
+options:
+  - { id: a, text: "Gemini Enterprise Agent Gallery Marketplace" }
+  - { id: b, text: "ビジネス向けの Gemini Notebook の音声ポッドキャスト" }
+  - { id: c, text: "Gemini Enterprise の Google カレンダー向けアクション" }
+  - { id: d, text: "Gemini in BigQuery" }
+explanation:
+  correct: "Gemini in BigQuery は、BigQuery の内部に生成 AI を組み込み、データ準備、データキャンバスでの探索、データインサイト、SQL や Python のコード生成をサポートします。"
+  wrong:
+    a: "Agent Gallery は、BigQuery 内に SQL や Python のデータキャンバスツールを組み込むのではなく、事前構築済みのワークスペースエージェントを表示します。"
+    b: "Notebook は、ウェアハウスの SQL や Python の変換ではなく、アップロードされた文書の音声要約を作成します。"
+    c: "Calendar Actions はスケジュールの予定を変更するものであり、データウェアハウスの準備は支援しません。"

@@ -1,0 +1,16 @@
+id: gail-q-0014
+exam: gcp-gail
+lang: ja
+scenario: "セキュリティアーキテクトは、5つの社内 ERP エージェントを 1つの共有サービスアカウントでデプロイする提案を却下しました。監査ログでは、どのエージェントが機密性の高いツールを呼び出したかを区別できないためです。"
+question: "Gemini Enterprise Agent Platform のどのガバナンスパターンが、この問題を解決しますか。"
+options:
+  - { id: a, text: "5つすべてのエージェントを、IAM の外にある認証なしのパブリックエンドポイントに移動する" }
+  - { id: b, text: "機密性の高いツール呼び出しがログに書き込まれないように、Cloud Observability のトレースを無効にする" }
+  - { id: c, text: "エージェントを Agent Registry に登録し、各エージェントに IAM 内の一意の Agent Identity を割り当て、外向きの呼び出しを Agent Gateway 経由でルーティングする" }
+  - { id: d, text: "5つのカスタムエージェントすべてを、Cloud Storage に保存された静的な PDF ファイルに置き換える" }
+explanation:
+  correct: "Agent Platform は、デプロイされた各エージェントに IAM 内の一意の SPIFFE 形式の Agent Identity を割り当て、Agent Registry でエージェントとツールをカタログ化し、Agent Gateway を経由して呼び出しをルーティングします。Agent Gateway ではポリシーの検査や Model Armor による検査が行われます。"
+  wrong:
+    a: "認証を削除すると企業のセキュリティ要件に違反し、エージェントごとの説明責任も確保できません。"
+    b: "ログを隠すと可視性が失われるだけで、エージェントごとの ID やポリシーの適用は確立されません。"
+    d: "静的ファイルは、多段階の ERP ワークフローや API のツール呼び出しを実行できません。"

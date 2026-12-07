@@ -1,0 +1,16 @@
+id: gail-q-0021
+exam: gcp-gail
+lang: ja
+scenario: "保険会社の情報セキュリティ責任者は、製品チームが公開リポジトリから審査されていないサードパーティのモデルを、社内の Google Cloud プロジェクトにデプロイしてしまうことを懸念しています。"
+question: "管理者が組織、フォルダ、またはプロジェクト全体で承認済みのモデルのみを許可できる、Model Garden の機能はどれですか。"
+options:
+  - { id: a, text: "Cloud Observability のトレースサンプリング" }
+  - { id: b, text: "Grounding with Google Search の exclude_domains" }
+  - { id: c, text: "Model Garden の組織ポリシー" }
+  - { id: d, text: "Gen AI evaluation service の適応型ルーブリック採点" }
+explanation:
+  correct: "管理者は、組織、フォルダ、またはプロジェクトのレベルで Model Garden の組織ポリシーを構成し、特定のモデルへのアクセスを制御して、審査されていないデプロイを拒否できます。"
+  wrong:
+    a: "Observability は、モデルのデプロイをブロックするのではなく、実行時のレイテンシーと実行トレースを監視します。"
+    b: "exclude_domains は Web 検索結果をフィルタリングするものであり、Model Garden でチームがデプロイできるモデルを選ぶものではありません。"
+    d: "評価ルーブリックは、デプロイの許可リストを適用するのではなく、デプロイ後の出力品質を測定します。"

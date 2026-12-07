@@ -1,0 +1,16 @@
+id: gail-q-0015
+exam: gcp-gail
+lang: ja
+scenario: "ビジネスアナリストのチームは、Python や Go のコードを書かずに、多段階のサポートエージェントを視覚的に構築してテストしたいと考えています。"
+question: "Gemini Enterprise Agent Platform のどのエージェント開発ツールが、この要件に適していますか。"
+options:
+  - { id: a, text: "Compute Engine を介した Cloud TPU スライスのプロビジョニング" }
+  - { id: b, text: "モデルの検索、プロンプトのテスト、エージェントの構築を行うための、ローコード開発環境である Agent Studio" }
+  - { id: c, text: "Go で書く Agent Development Kit (ADK)。モジュール化されたカスタムコードの記述が必要です" }
+  - { id: d, text: "静的グラフの最適化のための XLA コンパイラツールキット" }
+explanation:
+  correct: "Agent Studio は、Agent Platform 上でビジネス中心のエージェントをプロトタイピングするための、ローコードのビジュアルワークスペースを提供します。コードを書く必要はありません。"
+  wrong:
+    a: "Cloud TPU は、ビジュアルなエージェントビルダーではなく、生の ML コンピュートインフラを提供します。"
+    c: "ADK はビジュアルなローコードのキャンバスではなく、ソフトウェア開発者向けのプロコード型フレームワークです。"
+    d: "XLA は TPU 向けにテンソル計算のグラフをコンパイルするものであり、ビジネス向けのエージェントは構築しません。"

@@ -1,0 +1,15 @@
+id: gail-q-0010
+exam: gcp-gail
+lang: ja
+scenario: "データエンジニアリングチームは、大規模な RAG Engine アプリケーションのベクトルデータベースとして、Agent Platform Feature Store を使用することを計画しています。"
+question: "Feature Store を RAG Engine に接続する際の、正しい要件または動作を 2つ選択してください。"
+options:
+  - { id: a, text: "RAG Engine では、未加工の PDF をチャンク化せずに FeatureOnlineStore 内に直接保存する必要があります" }
+  - { id: b, text: "ソースのチャンクと FLOAT64 のエンベディングは、null でない corpus_id、file_id、chunk_id フィールドを持つ BigQuery のテーブルまたはビューに保存されます" }
+  - { id: c, text: "この統合は、プロンプトごとに近似最近傍探索を、完全な手動の SQL テーブルスキャンに置き換えます" }
+  - { id: d, text: "開発者は、近似最近傍探索のために DOT_PRODUCT_DISTANCE を設定した FeatureView をリンクし、CreateRagCorpus API で登録します" }
+explanation:
+  correct: "Feature Store の RAG スキーマは、必須かつ null でない ID を持つ BigQuery のテーブルまたはビューから、チャンクと ARRAY<FLOAT64> のエンベディングを読み取ります。また、CreateRagCorpus を経由してリンクされた近似最近傍探索には DOT_PRODUCT_DISTANCE を使用します。"
+  wrong:
+    a: "Feature Store は、BigQuery から取り込んだ準備済みのチャンクと ARRAY<FLOAT64> のエンベディングを保存します。未加工でチャンク化されていない PDF は保存しません。"
+    c: "リンクされた FeatureView は、高速な近似最近傍探索のために DOT_PRODUCT_DISTANCE を使用します。"

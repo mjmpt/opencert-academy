@@ -1,0 +1,16 @@
+id: gail-q-0041
+exam: gcp-gail
+lang: ja
+scenario: "バックエンド開発者は、予測可能なワークフローの手順と動的なルーティングを組み合わせて、専門化された引受審査エージェントのチームを構築するための、Python または Go で使える、オープンソースでモデル非依存のフレームワークを求めています。"
+question: "このカスタムソフトウェア開発ワークフロー向けに設計された Google Cloud のフレームワークはどれですか。"
+options:
+  - { id: a, text: "Agent Development Kit (ADK)" }
+  - { id: b, text: "Gemini Notebook for business" }
+  - { id: c, text: "Document AI Form Parser" }
+  - { id: d, text: "AI Commerce Search" }
+explanation:
+  correct: "Agent Development Kit (ADK) は、Python、TypeScript、Go、Java で利用できる、オープンソースのモジュール式でモデル非依存のフレームワークです。予測可能なワークフローのエージェント、動的なルーティング、マルチエージェント構成を構築するためのものです。"
+  wrong:
+    b: "Gemini Notebook は、キュレーションされた文書を対象とするエンドユーザー向けのリサーチアプリであり、Python や Go のマルチエージェント開発フレームワークではありません。"
+    c: "Form Parser は文書から構造化されたフィールドを抽出するものであり、マルチエージェントのソフトウェアワークフローを編成するものではありません。"
+    d: "AI Commerce Search は小売のストアフロントでの検索を支えるものであり、バックエンドのマルチエージェント オーケストレーションを行うものではありません。"

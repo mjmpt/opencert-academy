@@ -1,0 +1,16 @@
+id: gail-q-0054
+exam: gcp-gail
+lang: ja
+scenario: "カスタマーサポートエージェントは本番稼働前のテストに合格しましたが、顧客のスラングや製品ラインが変化するにつれて、3か月にわたって解決の品質が低下しました。"
+question: "Gemini Enterprise Agent Platform のどの機能が、この本番環境での品質のドリフトを継続的に検出しますか。"
+options:
+  - { id: a, text: "Online Monitors" }
+  - { id: b, text: "パラメータ効率チューニング" }
+  - { id: c, text: "Agent Platform Feature Store" }
+  - { id: d, text: "C2PA Content Credentials" }
+explanation:
+  correct: "Online Monitors は、通常は10分ごとのスケジュールされたループで実行され、ライブの OpenTelemetry トレースをサンプリングします。そして、応答の品質やハルシネーションなどの指標を採点し、ドリフトを Cloud Monitoring に報告します。"
+  wrong:
+    b: "チューニングは学習データから重みをオフラインで調整するものであり、ライブのトラフィックのドリフトを監視するものではありません。"
+    c: "Feature Store は RAG 向けに低レイテンシのベクトル類似度検索を提供するものであり、ライブの会話の品質を採点するものではありません。"
+    d: "Content Credentials は生成された画像に出所のメタデータを埋め込むものであり、テキストのエージェントの品質を時間経過とともに追跡するものではありません。"

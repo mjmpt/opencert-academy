@@ -1,0 +1,16 @@
+id: gail-q-0034
+exam: gcp-gail
+lang: ja
+scenario: "開発者が、単一の `generateContent` API リクエストに `googleSearch` と、カスタムの `get_order_status` 関数呼び出しの宣言の両方を渡したところ、Gemini API がその呼び出しを拒否しました。"
+question: "Gemini API がこのリクエストを拒否したのはなぜで、チームはどのように修正すべきですか。"
+options:
+  - { id: a, text: "Grounding with Google Search はどの API からも呼び出せず、Consumer Gemini でのみ動作します" }
+  - { id: b, text: "Grounding with Google Search では、関数を呼び出す前に IAM の権限を無効にする必要があります" }
+  - { id: c, text: "Gemini API は、同じ generateContent リクエストで検索ツールと非検索ツールを混在させることを禁止しているため、関数呼び出しは別のリクエストまたはオーケストレーションのステップで実行する必要があります" }
+  - { id: d, text: "リクエストが、1日あたりのデフォルトの Grounding Prompts の上限 10件を超えました" }
+explanation:
+  correct: "Gemini API は、すべてのツールが検索ツールである場合にのみ、1つの generateContent リクエストで複数のツールを許可します。googleSearch を関数呼び出しや RAG Engine と混在させるには、別個のオーケストレーションのステップが必要です。"
+  wrong:
+    a: "Grounding with Google Search は Gemini API で利用可能です。問題は、1つのリクエストでツールの種類を混在させていることです。"
+    b: "権限が原因で generateContent のペイロードにツールの混在エラーが発生することはありません。"
+    d: "Grounding with Google Search の 1日あたりのデフォルトの上限は、10件ではなく 1日あたり 100万件の Grounding Prompts です。"

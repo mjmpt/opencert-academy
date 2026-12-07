@@ -1,0 +1,16 @@
+id: gail-q-0028
+exam: gcp-gail
+lang: ja
+scenario: "法務コンプライアンスチームは、研究者が質問をし、FAQ、学習ガイド、音声要約を生成できる AI ワークスペースを求めています。ただし、その回答は承認された 30件のコンプライアンス PDF のみに厳密に限定され、他の社内システムから回答を引き出さないものとします。"
+question: "この要件に最も適した製品はどれですか。"
+options:
+  - { id: a, text: "IDE 内の Gemini Code Assist" }
+  - { id: b, text: "個人の Google 検索拡張機能付きの一般消費者向け Gemini" }
+  - { id: c, text: "ビジネス向けの Gemini Notebook" }
+  - { id: d, text: "Google Cloud コンソール内の Gemini Cloud Assist" }
+explanation:
+  correct: "ビジネス向けの Gemini Notebook は、Q&A を手動で選択されたソースに厳密に限定し、FAQ、タイムライン、学習ガイド、インタラクティブな音声ポッドキャストなどのアーティファクトをワンクリックで生成します。"
+  wrong:
+    a: "Gemini Code Assist は、キュレーションされた PDF のポリシーセットを分析するのではなく、開発者がコードを書いたりデバッグしたりするのを支援します。"
+    b: "一般消費者向けの Gemini は公開 Web 検索を基盤としており、ソースを厳密に限定したコンプライアンスのワークスペースはありません。"
+    d: "Gemini Cloud Assist はクラウドインフラの設計と運用を支援するものであり、コンプライアンスの PDF から学習ガイドを生成するものではありません。"

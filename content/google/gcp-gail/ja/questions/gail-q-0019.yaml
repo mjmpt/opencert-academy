@@ -1,0 +1,15 @@
+id: gail-q-0019
+exam: gcp-gail
+lang: ja
+scenario: "メディアおよびエンタープライズサービス企業は、複雑な法務分析とオリジナルのブランドサウンドトラック制作のために、Google の専門的なモデルファミリーを評価しています。"
+question: "Gemini Enterprise Agent Platform 上の Google 第一者モデルに関する、正しい文を 2つ選択してください。"
+options:
+  - { id: a, text: "Gemini 4 Argon と Gemini 4 Carbon は、複雑な法務、財務、コーディングのタスクにおける深い作業に優れており、最大 100万トークンの長い出力を生成できます" }
+  - { id: b, text: "Gemini 3 Pro Image は参照写真 1枚に限られ、画像内の判読可能なテキストを描画できません" }
+  - { id: c, text: "Gemma 3 は独自のクラウド専用 API モデルであり、ローカルホスティング用の重みを公開することは決してありません" }
+  - { id: d, text: "Lyria 3 Pro は、テキストと画像のプロンプトから完全な長さの音楽トラックを生成します" }
+explanation:
+  correct: "Gemini 4 Argon と Gemini 4 Carbon は、設定可能な思考機能と最大 100万トークンの出力により、深く複雑な推論を処理します。一方、Lyria 3 Pro は、テキストと画像のプロンプトから完全な長さの音楽トラックを作成します。"
+  wrong:
+    b: "Gemini 3 Pro Image は、最大 14個の参照入力にわたるキャラクターの一貫性と、判読可能なテキストの描画をサポートします。"
+    c: "Gemma は、クラウドまたはローカルのデプロイに柔軟に対応するよう設計された、Google のオープンウェイトファミリーです。"

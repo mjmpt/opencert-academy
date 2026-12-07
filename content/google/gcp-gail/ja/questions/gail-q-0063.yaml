@@ -1,0 +1,16 @@
+id: gail-q-0063
+exam: gcp-gail
+lang: ja
+scenario: "監査チームは、Agent Search によるグラウンディングを利用した社内のポリシーアシスタントをレビューし、アプリケーションが生成された各主張の裏付けとなる文書の断片をどのように追跡しているかを尋ねています。"
+question: "監査可能性のために、取得されたソースの項目とセグメントのリンクを提供する応答フィールドはどれですか。"
+options:
+  - { id: a, text: "promptFeedback.blockReason。入力プロンプトがフィルタされた理由を示す" }
+  - { id: b, text: "renderedContent。Google 検索の候補のために HTML チップを返す" }
+  - { id: c, text: "maxOutputTokens。生成されるトークンの合計の上限を指定する" }
+  - { id: d, text: "groundingChunks と groundingSupport を含む groundingMetadata" }
+explanation:
+  correct: "Agent Search によるグラウンディングが成功した呼び出しは groundingMetadata を返します。これは、取得された groundingChunks と、groundingSupport 内の応答のセグメントを対応づけ、監査可能性を確保します。"
+  wrong:
+    a: "そのフィールドは、ソースの引用ではなく、安全ルールによって入力プロンプトがブロックされた理由を報告します。"
+    b: "renderedContent は、Agent Search の文書のチャンクではなく、Google 検索によるグラウンディングに必要な HTML と CSS のチップを提供します。"
+    c: "そのパラメータは生成されるトークン数を制限するものであり、ソースの参照を返すものではありません。"

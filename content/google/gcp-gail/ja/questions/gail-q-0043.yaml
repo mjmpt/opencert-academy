@@ -1,0 +1,16 @@
+id: gail-q-0043
+exam: gcp-gail
+lang: ja
+scenario: "あるエンジニアリング組織は、すでに LangGraph と CrewAI で構築されたエージェントを保有しており、各フレームワークが Agent Runtime にどのようにデプロイされるかを知りたいと考えています。"
+question: "LangGraph と CrewAI は、Agent Runtime が文書化しているフレームワークのサポートレベルにどのように対応していますか。"
+options:
+  - { id: a, text: "両フレームワークとも、デプロイが許可される前に、すべてのエージェントを ADK に書き直す必要があります" }
+  - { id: b, text: "LangGraph はマネージドな Agent Platform SDK の統合テンプレートを使用し、CrewAI は Agent Runtime の契約に合わせて調整されたカスタムコンテナテンプレートを使用します" }
+  - { id: c, text: "CrewAI は adkgo による完全なネイティブ CLI 統合を備えている一方、LangGraph は Agent Runtime でサポートされていません" }
+  - { id: d, text: "両フレームワークとも、Agent Runtime ではなく Google AI Studio の中でのみデプロイされます" }
+explanation:
+  correct: "Agent Runtime は、ADK に対する完全な統合、LangChain、LangGraph、AG2、LlamaIndex に対するマネージド SDK テンプレート、CrewAI やプロプライエタリなフレームワークに対するカスタムコンテナテンプレートを提供します。"
+  wrong:
+    a: "Agent Runtime は、SDK 統合とカスタムコンテナテンプレートを通じて、ADK 以外のフレームワークをサポートします。"
+    c: "ADK は adk と adkgo による完全な統合を備えています。一方、LangGraph は SDK テンプレートを、CrewAI はカスタムテンプレートを使用します。"
+    d: "Google AI Studio は Gemini API 用のプロンプト実験環境であり、Agent Runtime のコンテナをホストしません。"

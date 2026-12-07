@@ -1,0 +1,15 @@
+id: gail-q-0050
+exam: gcp-gail
+lang: ja
+scenario: "デリバリーチームは、エンタープライズのガバナンスの下でモデルが適切なツールを確実に選択できるようにしながら、プレビルドの RAG テンプレートを使ってエージェントの展開を加速したいと考えています。"
+question: "Gemini Enterprise Agent Platform で Agent Garden とエンタープライズ向けエージェントツールを使用する際の推奨プラクティスを2つ選択してください。"
+options:
+  - { id: a, text: "モデルが選択肢を見逃さないように、150 のエンタープライズ API をすべて同時にアクティブなプロンプトに組み込む" }
+  - { id: b, text: "Agent Garden のすぐに使えるサンプルから始め、FinOps、コンプライアンス、CI/CD 向けの Application Design Center テンプレートを使って本番ワークフローをデプロイする" }
+  - { id: c, text: "モデルが引数の型を自由に推測できるように、OpenAPI スキーマのパラメータの説明と enum を省略する" }
+  - { id: d, text: "アクティブなツールセットを関連性の高い10から20の関数に絞り、Agent Registry と Agent Gateway を通じて外向きのツール呼び出しを管理する" }
+explanation:
+  correct: "Agent Garden には、Application Design Center のエンタープライズ向けテンプレートとともに、すぐに使える RAG とサポートのサンプルが用意されています。アクティブなツールを絞り込み、Agent Registry と Agent Gateway を通じて呼び出しを管理することで、正確性とセキュリティを確保できます。"
+  wrong:
+    a: "重複する関数を数十個提供すると、ツールの選択精度が下がります。アクティブなツールは10から20程度に絞ってください。"
+    c: "モデルは、有効な入力値を提供するために、明確なスキーマの説明と、enum や整数などの強い型付けのパラメータに依存します。"

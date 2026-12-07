@@ -1,0 +1,16 @@
+id: gail-q-0047
+exam: gcp-gail
+lang: ja
+scenario: "セキュリティアーキテクトは、Agent Platform Memory Bank で永続的なセッション横断メモリを有効にする提案をレビューしており、悪意のある入力が将来のユーザーセッションを破損させるメモリポイズニング攻撃について警告しています。"
+question: "Memory Bank をメモリポイズニングや不正アクセスから保護する防御策の組み合わせはどれですか。"
+options:
+  - { id: a, text: "ユーザーごとのスコープや有効期限を設けず、すべてのメモリを1つの共有グローバルバケットに保存する" }
+  - { id: b, text: "Model Armor を無効にし、検証されていないツールの書き込みを長期メモリに直接許可する" }
+  - { id: c, text: "個人の API キーを使用して、Google AI Studio の無料枠に移行する" }
+  - { id: d, text: "Model Armor による検査、レッドチーム演習、重要なアクションのサンドボックス実行、ID によるスコープ設定、TTL による有効期限、CMEK、VPC Service Controls を適用する" }
+explanation:
+  correct: "メモリポイズニングを防ぐには、ID に基づくスコープ付きの取得、自動的な TTL による有効期限、Model Armor による検査、レッドチーム演習、重要なアクションのサンドボックス化、CMEK、リージョンでのデータ所在、VPC-SC が必要です。"
+  wrong:
+    a: "ユーザー間でスコープや TTL を設けずにメモリを共有すると、ポイズニングの影響が拡大し、プライバシーにも違反します。"
+    b: "Model Armor を無効にすると、悪意のあるメモリのペイロードを検出するために必要なプロンプトとコンテンツの検査がなくなります。"
+    c: "Google AI Studio の無料枠には、エンタープライズ向けの Memory Bank のガバナンス、CMEK、VPC Service Controls がありません。"

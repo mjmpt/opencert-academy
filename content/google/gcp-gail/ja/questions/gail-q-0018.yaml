@@ -1,0 +1,16 @@
+id: gail-q-0018
+exam: gcp-gail
+lang: ja
+scenario: "デジタルマーケティングチームは、Agent Platform Media Studio でキャンペーン動画を生成しており、クライアントの修正サイクル中に完全に同一の動画出力を再現する必要があります。"
+question: "Gemini Enterprise Agent Platform で再現可能な動画生成をサポートする機能はどれですか。"
+options:
+  - { id: a, text: "レンダリング前に Veo 3.1 から Embeddings for Text に切り替える" }
+  - { id: b, text: "Cloud Speech-to-Text のリクエストで top-P を 0.0 に設定する" }
+  - { id: c, text: "動画生成リクエストで generation_config.seed を構成する" }
+  - { id: d, text: "Agent Gateway を使用して、すべてのフレームを BigQuery にキャッシュする" }
+explanation:
+  correct: "Agent Platform の動画生成 API は generation_config.seed をサポートしており、テキストからの動画生成や、最初と最後のフレームの遷移などの機能と合わせて、再現可能な動画出力を生成できます。"
+  wrong:
+    a: "Embeddings は再現可能な動画クリップではなく、検索用のベクトル配列を生成します。"
+    b: "Cloud Speech-to-Text は音声をテキストに変換するものであり、動画生成の再現性を制御しません。"
+    d: "Agent Gateway はツールのトラフィックと Model Armor のポリシーを管理するものであり、動画合成をシードするものではありません。"

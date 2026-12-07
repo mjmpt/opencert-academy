@@ -1,0 +1,16 @@
+id: gail-q-0027
+exam: gcp-gail
+lang: ja
+scenario: "IT セキュリティのレビューで、従業員が機密性の高いサプライヤー契約書を、無料の一般消費者向け Gemini の Web サイト（`gemini.google.com`）に貼り付けていることがわかりました。"
+question: "会社は、一般消費者向けの Gemini ではなく Gemini Enterprise に従業員を移行させる必要があるのはなぜですか。"
+options:
+  - { id: a, text: "Gemini Enterprise は、Workforce Identity Federation（SSO）、ソースの ACL、CMEK、VPC Service Controls を適用し、顧客データが基盤モデルの学習に使用されないことを保証します" }
+  - { id: b, text: "一般消費者向けの Gemini では、すべての従業員が Terraform と Kubernetes クラスタを手動で構成する必要があります" }
+  - { id: c, text: "Gemini Enterprise では、従業員が個人の @gmail.com の認証情報を部門間で共有できます" }
+  - { id: d, text: "一般消費者向けの Gemini は、Google 検索に接続せずに完全にオフラインで動作します" }
+explanation:
+  correct: "一般消費者向けの Gemini と異なり、Gemini Enterprise は組織のデータを企業向けのプライバシー条件のもとで保護し、SSO とソースシステムの ACL を適用します。さらに、CMEK、VPC Service Controls、Cloud Audit Logs などの管理機能を追加します。"
+  wrong:
+    b: "一般消費者向けの Gemini は個人向けの Web アプリであり、Terraform や Kubernetes の設定は不要です。"
+    c: "Gemini Enterprise は、個人の消費者アカウントを共有するのではなく、エンタープライズの IAM と SSO を使用します。"
+    d: "一般消費者向けの Gemini はオンラインで Google 検索や個人用の拡張機能に接続しており、企業向けのコンプライアンス管理機能はありません。"

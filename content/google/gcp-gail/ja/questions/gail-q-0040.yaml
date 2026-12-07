@@ -1,0 +1,16 @@
+id: gail-q-0040
+exam: gcp-gail
+lang: ja
+scenario: "保険会社のエンジニアリングチームは、RAG Engine を使って保険金請求のトリアージ支援アシスタントを構築しています。ただし、コンプライアンス担当者は、エンドユーザーが確認する前に、生成された各回答を取得済みの保険約款の一節と照合することを求めています。"
+question: "生成された出力を取得済みの事実と照合する、組み合わせ可能な RAG コンポーネント API はどれですか。"
+options:
+  - { id: a, text: "Embeddings API の次元削減" }
+  - { id: b, text: "Agents CLI の Terraform スキャフォールディング" }
+  - { id: c, text: "Agent Platform Memory Bank の TTL 期限切れ" }
+  - { id: d, text: "Check grounding API" }
+explanation:
+  correct: "Check grounding API は、エンドユーザーに回答を返す前に、生成された RAG の出力を取得済みのソースの一節と比較します。Document layout parser や Vector Search を補完する機能です。"
+  wrong:
+    a: "次元数は、検索後に生成された主張を検証するのではなく、インデックス作成時にベクトルの長さを設定するものです。"
+    b: "Agents CLI はデプロイ用のインフラを自動化するものであり、生成された回答のファクトチェックを行うものではありません。"
+    c: "Memory Bank の TTL はユーザーのメモリの保持期間を管理するものであり、取得されたチャンクに対して RAG の回答を検証するものではありません。"

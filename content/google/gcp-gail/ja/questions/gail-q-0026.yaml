@@ -1,0 +1,15 @@
+id: gail-q-0026
+exam: gcp-gail
+lang: ja
+scenario: "エンジニアリング担当の副社長が、Google Cloud が高性能な AI インフラストラクチャと、エンタープライズ ML チーム向けの統制されたデータサイエンスの協業をどのようにサポートしているかをまとめています。"
+question: "AI に最適化されたコンピューティングアーキテクチャと、マネージド型のエンタープライズノートブックのために設計された Google Cloud の機能を 2つ選択してください。"
+options:
+  - { id: a, text: "分散型の数週間にわたる TPU スライス学習のための、gemini.google.com の一般消費者向け Gemini" }
+  - { id: b, text: "AI Hypercomputer。学習、チューニング、提供にまたがるシステムレベルの共同設計を用いたスーパーコンピュータのアーキテクチャ" }
+  - { id: c, text: "Colab Enterprise。組み込みの Google Cloud のセキュリティとコンプライアンスを備えた、マネージドノートブック" }
+  - { id: d, text: "Agent Gallery Marketplace のフィルター。カスタム C++ TensorFlow 演算をコンパイルするため" }
+explanation:
+  correct: "AI Hypercomputer は、学習、チューニング、提供にわたる効率をシステムレベルで最適化します。一方、Colab Enterprise は、Google Cloud のセキュリティ境界内で、ML エンジニアにマネージドノートブックを提供します。"
+  wrong:
+    a: "一般消費者向けの Gemini は個人向けの Web チャットアプリであり、分散型の TPU 学習ジョブを実行するものではありません。"
+    d: "Agent Gallery は、C++ TensorFlow の演算をコンパイルするのではなく、事前構築済みのビジネスエージェントを閲覧するものです。"

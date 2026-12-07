@@ -1,0 +1,15 @@
+id: gail-q-0060
+exam: gcp-gail
+lang: ja
+scenario: "Cloud Storage (gs://) に保存された棚の写真を分析する倉庫のプロンプトが、誤った品目数と断続的なアクセスの失敗を生じさせています。"
+question: "Gemini Enterprise Agent Platform のマルチモーダルプロンプトについて推奨されているトラブルシューティングの手順を2つ選択してください。"
+options:
+  - { id: a, text: "few-shot の例では、推論の手順より前に最終的な数を配置する" }
+  - { id: b, text: "まず画像を説明させ、その後で理由を説明させ、認識と推論を分離する" }
+  - { id: c, text: "すべての Cloud Storage のメディア入力と併せて、Google 検索によるグラウンディングを有効にする" }
+  - { id: d, text: "gs:// へのアクセスには roles/storage.objectViewer を付与し、ハルシネーションが起きた場合は temperature を0に近づける" }
+explanation:
+  correct: "診断用のプロンプトは、推論の前に画像の説明を確認することで、画像の読み取りミスと誤ったロジックを切り分けます。また、Cloud Storage のメディア入力には roles/storage.objectViewer が必要であり、temperature を下げると視覚的なハルシネーションが減ります。"
+  wrong:
+    a: "推論より前に答えを置くことはアンチパターンであり、推論の正確さを下げます。"
+    c: "Cloud Storage のメディア入力を処理する際は、Google 検索によるグラウンディングを無効にする必要があります。"

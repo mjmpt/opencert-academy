@@ -1,0 +1,16 @@
+id: gail-q-0049
+exam: gcp-gail
+lang: ja
+scenario: "あるスタートアップは、個人の API キーを使用して Google AI Studio で保険の初期プロトタイプを構築しました。現在、HIPAA と SOC2 への準拠、エンタープライズ SLA、専用のキャパシティ、そしてプロンプトが Google の製品改善に使われないことの保証が必要です。"
+question: "これらの本番要件を満たす移行経路はどれですか。"
+options:
+  - { id: a, text: "Google AI Studio の無料枠を使い続け、各プロンプトに機密性に関する注意書きを追加する" }
+  - { id: b, text: "プロトタイプを gemini.google.com の Consumer Gemini にデプロイする" }
+  - { id: c, text: "Gemini Enterprise Agent Platform の Agent Studio に、IAM、VPC の制御、CMEK、Provisioned Throughput を組み合わせて移行する" }
+  - { id: d, text: "チームで共有するために、個人の API キーを公開 GitHub リポジトリにエクスポートする" }
+explanation:
+  correct: "Google AI Studio から Gemini Enterprise Agent Platform の Agent Studio に移行すると、エンタープライズ向け SLA、HIPAA と SOC2 への準拠、IAM と VPC によるセキュリティ、Provisioned Throughput、学習に使用されないデータの保証が得られます。"
+  wrong:
+    a: "プロンプトの注意書きでは、HIPAA や SOC2 への準拠、SLA、エンタープライズ向けのデータプライバシーの約束は得られません。"
+    b: "Consumer Gemini は消費者向けの利用規約を使用しており、HIPAA や SOC2 への準拠、CMEK、エンタープライズ SLA がありません。"
+    d: "個人の API キーを共有するとセキュリティが弱まり、Google Cloud の SLA やコンプライアンス認証は得られません。"
