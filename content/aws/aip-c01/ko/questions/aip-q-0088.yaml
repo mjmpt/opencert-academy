@@ -1,0 +1,16 @@
+id: aip-q-0088
+exam: aip-c01
+lang: ko
+scenario: "컴플라이언스 팀은 AWS 외부에서 호스팅되는 기존 모델이 생성한 응답을 Amazon Bedrock LLM-as-a-judge 평가 작업으로 채점하려고 합니다. Bedrock 내부에서 추론을 다시 실행하는 비용은 내고 싶지 않습니다."
+question: "팀은 평가 작업을 어떻게 구성해야 합니까?"
+options:
+  - { id: a, text: "외부 모델을 Amazon Bedrock Marketplace 생성기 모델로 등록하고 프로그래밍 방식의 자동 평가 실행" }
+  - { id: b, text: "평가 실행 중 Bedrock Flow `PromptNode`에서 외부 모델 호출" }
+  - { id: c, text: "Bedrock 콘솔의 OpenAI Responses API 생성기 항목에서 외부 엔드포인트 선택" }
+  - { id: d, text: "프롬프트 데이터셋에 사전에 수집된 응답 데이터를 포함시켜, Bedrock이 생성 단계를 건너뛰고 바로 평가하도록 함" }
+explanation:
+  correct: "Amazon Bedrock이 아닌 모델을 LLM-as-a-judge로 평가할 때는 모델의 추론 응답 데이터를 프롬프트 데이터셋에 포함합니다. 그러면 Amazon Bedrock은 생성 단계를 건너뛰고 응답을 선택한 평가 모델에 직접 전달합니다."
+  wrong:
+    a: "Marketplace 모델은 AWS 내부에서 호스팅되며, 자동 평가는 외부 생성기 출력을 직접 받지 않습니다."
+    b: "평가 작업은 외부 추론을 다시 실행하지 않도록 Bedrock Flow를 생성기 대상으로 실행하지 않습니다."
+    c: "Bedrock 콘솔은 OpenAI Responses API 생성기를 선택하는 기능을 지원하지 않으며, 외부 모델은 사전에 수집된 응답 데이터를 사용합니다."

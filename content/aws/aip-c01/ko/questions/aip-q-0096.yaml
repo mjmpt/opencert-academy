@@ -1,0 +1,16 @@
+id: aip-q-0096
+exam: aip-c01
+lang: ko
+scenario: "계층적 청킹과 Amazon S3 벡터 버킷으로 구성된 Knowledge Base가 검색 쿼리에서 `numberOfResults`보다 적은 청크를 반환하며, 큰 청크에서 수집이 실패합니다."
+question: "계층적 청킹에서 두 증상을 모두 설명하는 원인은 무엇입니까?"
+options:
+  - { id: a, text: "계층적 청킹은 `Breakpoint percentile threshold`보다 작은 청크를 버리고 `x-amz-bedrock-kb-document-page-number`를 생략" }
+  - { id: b, text: "계층적 청킹은 `AgenticRetrieveStream`을 요구하며 오디오를 5초 경계에서 분할" }
+  - { id: c, text: "계층적 청킹은 `size` 뒤에 `post_filter`를 설정하므로, 10,000자가 넘는 표가 있는 문서가 버려짐" }
+  - { id: d, text: "같은 상위 청크를 공유하는 하위 청크는 하나의 결과로 합쳐지고, 결합된 토큰이 8,000을 넘으면 S3 벡터 한도에 도달" }
+explanation:
+  correct: "계층적 청킹은 정밀한 하위 청크를 검색한 다음, 이를 더 넓은 상위 청크로 대체합니다. 같은 상위를 공유하는 하위 청크는 병합되므로 `numberOfResults`보다 적은 항목이 반환됩니다. S3 벡터 버킷에서는 계층적 청크의 결합 토큰이 8,000을 넘지 않도록 하고, `AMAZON_BEDROCK_TEXT`와 `AMAZON_BEDROCK_METADATA`를 필터링할 수 없도록 표시하십시오."
+  wrong:
+    a: "`Breakpoint percentile threshold`는 의미 기반 청킹에 속하며, 페이지 번호 누락은 `no chunking`에서 발생합니다."
+    b: "`AgenticRetrieveStream`은 에이전트 검색 작업이며, 5초 경계는 Nova 멀티모달 임베딩에 적용됩니다."
+    c: "`post_filter`는 OpenSearch 쿼리 절이며, 10,000자가 넘는 표는 일치한 청크를 더 넓은 문맥 없이 반환합니다."

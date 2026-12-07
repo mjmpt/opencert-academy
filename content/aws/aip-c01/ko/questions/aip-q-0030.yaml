@@ -1,0 +1,16 @@
+id: aip-q-0030
+exam: aip-c01
+lang: ko
+scenario: "기존 AWS Step Functions 배치 파이프라인이 256 KiB를 초과하는 JSON 페이로드로 Amazon Bedrock InvokeModel을 호출하고, 큰 모델 출력을 Step Functions 상태 페이로드 한도를 넘지 않고 저장해야 합니다."
+question: "어떤 Step Functions 구성이 이 요구 사항을 충족합니까?"
+options:
+  - { id: a, text: "400 KiB JSON 페이로드를 Step Functions InvokeModel의 Body 매개변수로 전달하면 Step Functions가 검증 없이 전달합니다" }
+  - { id: b, text: "InvokeFlow를 호출하기 전에 Amazon Bedrock Session Management API의 PutInvocationStep으로 400 KiB 프롬프트를 체크포인트합니다" }
+  - { id: c, text: "Amazon Bedrock Session Management를 AWS Management Console에서 구성하여 Step Functions 상태 출력을 자동으로 오프로드합니다" }
+  - { id: d, text: "인라인 Body 대신 Input 및 Output S3Uri 필드를 사용하는 Step Functions Amazon Bedrock 최적화 통합 Task 상태를 사용합니다" }
+explanation:
+  correct: "Step Functions Amazon Bedrock 최적화 통합은 256 KiB Body 한도를 초과하는 InvokeModel 페이로드를 위해 Input 및 Output S3Uri 필드를 지원하며, 큰 응답을 Amazon S3에 직접 기록합니다."
+  wrong:
+    a: "최적화된 InvokeModel의 Body 매개변수는 페이로드를 256 KiB로 제한합니다."
+    b: "Session Management API는 다중 턴 LangGraph 또는 LlamaIndex 체크포인트를 1시간 유휴 시간 제한으로 유지하는 용도이며, Step Functions InvokeModel 페이로드 문제를 해결하지 않습니다."
+    c: "Session Management API는 API와 SDK에서만 사용할 수 있으며 AWS Management Console에서 관리되지 않습니다."

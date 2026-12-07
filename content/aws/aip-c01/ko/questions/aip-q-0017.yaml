@@ -1,0 +1,16 @@
+id: aip-q-0017
+exam: aip-c01
+lang: ko
+scenario: "엔지니어링 팀은 이미 애플리케이션 데이터용 Amazon Aurora PostgreSQL 16 클러스터를 운영하고 있으며, 다른 데이터베이스 엔진을 추가하지 않고 이를 Amazon Bedrock 지식 기반의 고객 관리형 벡터 저장소로 사용하기를 원합니다."
+question: "Aurora PostgreSQL에서 필요한 사전 조건과 인덱스 설정은 무엇입니까?"
+options:
+  - { id: a, text: "RDS Data API를 활성화하고, 자격 증명을 AWS Secrets Manager에 저장하고, 벡터 확장을 설치하고, HNSW vector_cosine_ops 인덱스가 있는 bedrock_integration 테이블을 생성합니다" }
+  - { id: b, text: "IAM 데이터베이스 인증을 위해 RDS Data API를 비활성화하고, 벡터 열에 B-tree 인덱스만 생성합니다" }
+  - { id: c, text: "GenerateQuery를 사용해 Bedrock을 Aurora에 구조화된 데이터 저장소로 연결하면 벡터 확장이 필요하지 않습니다" }
+  - { id: d, text: "id와 embedding 열만 있는 테이블을 만들고 chunks와 metadata는 생략해서 Bedrock이 스키마를 동적으로 생성하게 합니다" }
+explanation:
+  correct: "Aurora PostgreSQL 지식 기반 통합에는 pgvector 0.5.0 이상, RDS Data API, AWS Secrets Manager 자격 증명, 그리고 bedrock_integration 안의 테이블이 필요합니다. 이 테이블에는 vector_cosine_ops를 사용하는 HNSW 인덱스가 있어야 합니다."
+  wrong:
+    b: "Bedrock은 RDS Data API와 Secrets Manager 자격 증명을 요구하며, 벡터 검색에는 HNSW vector_cosine_ops 인덱스가 필요합니다."
+    c: "구조화된 데이터 저장소는 자연어를 SQL로 변환하며, pgvector에 벡터 임베딩을 저장하지 않습니다."
+    d: "Bedrock은 등록된 테이블에 id, embedding, chunks, metadata 열이 필요하며(선택 사항으로 custom_metadata jsonb 포함), 이 열을 생략할 수 없습니다."

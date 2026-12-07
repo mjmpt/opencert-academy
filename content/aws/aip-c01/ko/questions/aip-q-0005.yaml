@@ -1,0 +1,16 @@
+id: aip-q-0005
+exam: aip-c01
+lang: ko
+scenario: "클라우드 아키텍처 위원회는 Amazon Bedrock에서 구축하는 모든 팀이 AWS Well-Architected Framework Lens 및 내부 컴플라이언스 점검과 함께, AWS Well-Architected Tool의 Generative AI Lens를 사용한 표준화된 준비 상태 검토를 통과하기를 원합니다."
+question: "아키텍처 팀은 AWS Well-Architected Tool에서 Generative AI Lens를 어떻게 구성해야 합니까?"
+options:
+  - { id: a, text: "파일을 가져오지 않고 기본 제공 Lens Catalog에서 Generative AI Lens를 바로 활성화합니다" }
+  - { id: b, text: "하나의 렌즈만 적용되도록 기본 AWS Well-Architected Framework Lens를 Generative AI Lens로 교체합니다" }
+  - { id: c, text: "공개 AWS Well-Architected 사용자 지정 렌즈 GitHub 저장소에서 Generative AI Lens를 내려받아 가져오며, 워크로드당 최대 20개 렌즈 한도를 지킵니다" }
+  - { id: d, text: "모든 사업부를 다루기 위해 Generative AI Lens와 함께 조직 사용자 지정 렌즈 25개를 연결합니다" }
+explanation:
+  correct: "Generative AI Lens는 사용자 지정 렌즈이므로 AWS Well-Architected 사용자 지정 렌즈 GitHub 저장소에서 내려받아 AWS WA Tool로 가져와야 하며, 워크로드당 전체 렌즈 수를 20개 이하로 유지합니다."
+  wrong:
+    a: "Generative AI Lens는 기본 Lens Catalog 렌즈가 아니라 사용자 지정 렌즈로 제공됩니다."
+    b: "정의된 모든 워크로드는 자동으로 Well-Architected Framework Lens를 받으며, 렌즈를 최대 20개까지 지원합니다."
+    d: "AWS WA Tool은 하나의 워크로드에 적용되는 렌즈를 최대 20개로 제한하며, 한 번에 최대 5개까지 추가할 수 있습니다."

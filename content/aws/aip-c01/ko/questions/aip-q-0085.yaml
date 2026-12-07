@@ -1,0 +1,16 @@
+id: aip-q-0085
+exam: aip-c01
+lang: ko
+scenario: "여러 컴플라이언스 PDF가 Amazon Bedrock Knowledge Base 답변에 나타나지 않습니다. 운영 팀은 CloudWatch Logs에서 `RESOURCE_IGNORED` 및 `EMBEDDING_FAILED` 같은 문서 수준 상태를 확인해야 합니다."
+question: "Knowledge Base 수집 로깅을 활성화하는 API 순서는 무엇입니까?"
+options:
+  - { id: a, text: "Knowledge Base ARN과 CloudWatch 로그 그룹을 지정하여 `PutModelInvocationLoggingConfiguration` 호출" }
+  - { id: b, text: "CloudWatch `PutDeliverySource`(`APPLICATION_LOGS`), `PutDeliveryDestination`, `CreateDelivery` 호출" }
+  - { id: c, text: "Knowledge Base 데이터 소스에서 `outputScope`를 `FULL`로 설정하여 `PutEnforcedGuardrailConfiguration` 활성화" }
+  - { id: d, text: "CloudWatch Logs가 Knowledge Base 로그를 받지 않으므로 `StartIngestionJob` 페이로드용 Amazon EventBridge 규칙 구성" }
+explanation:
+  correct: "Knowledge Base 수집 로그(`APPLICATION_LOGS`)는 `bedrock:AllowVendedLogDeliveryForResource` 권한과 함께 CloudWatch 제공 로그 API(`PutDeliverySource`, `PutDeliveryDestination`, `CreateDelivery`)를 사용합니다. 이 로그에는 `RESOURCE_IGNORED` 및 `EMBEDDING_FAILED` 같은 작업 수준 및 문서 수준 상태 사유가 기록됩니다."
+  wrong:
+    a: "`PutModelInvocationLoggingConfiguration`은 Knowledge Base 수집 이벤트가 아니라 `bedrock-runtime` 모델 요청과 응답을 기록합니다."
+    c: "가드레일 적용과 `outputScope`는 Knowledge Base 수집 작업 이벤트가 아니라 모델 텍스트를 검사합니다."
+    d: "Knowledge Base는 제공 로그 전송 API를 통해 `APPLICATION_LOGS`를 CloudWatch Logs, S3 또는 Firehose로 전달합니다."

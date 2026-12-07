@@ -1,0 +1,16 @@
+id: aip-q-0079
+exam: aip-c01
+lang: ko
+scenario: "컴플라이언스 팀은 `bedrock-runtime`에서 야간 문서 요약 및 모델 평가 작업을 실행합니다. 이 작업들은 선결제 용량 약정 없이 토큰 요금을 낮출 수 있다면 처리 시간이 길어져도 괜찮습니다."
+question: "이 워크로드의 비용을 최소화하는 `service_tier` 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "`reserved`" }
+  - { id: b, text: "`priority`" }
+  - { id: c, text: "`flex`" }
+  - { id: d, text: "`default`" }
+explanation:
+  correct: "`flex` 서비스 티어는 처리 시간이 길어져도 괜찮은 워크로드에 대해 약정 없이 토큰당 요금을 할인해 제공합니다. 문서 요약, 모델 평가, 비동기 에이전트 워크플로가 여기에 해당합니다."
+  wrong:
+    a: "Reserved Tier는 미션 크리티컬하며 스로틀링이 없어야 하는 워크로드를 위해 1개월 또는 3개월 동안 1K TPM당 월간 약정을 요구합니다."
+    b: "Priority Tier는 가장 빠른 응답 시간을 위해 표준 온디맨드보다 높은 가격을 청구합니다."
+    d: "표준 티어(`default`)는 지연 시간을 허용하는 할인이 아니라 일반적인 성능을 표준 요금으로 제공합니다."

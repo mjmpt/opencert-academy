@@ -1,0 +1,16 @@
+id: aip-q-0089
+exam: aip-c01
+lang: ko
+scenario: "이해관계자들이 RAG 정책 어시스턴트의 부정확한 답변을 보고합니다. 엔지니어는 청크 크기와 리랭킹을 조정한 뒤 생성기 합성을 평가하기 전에, Knowledge Base 검색기가 올바른 구절을 반환하는지 확인해야 합니다."
+question: "검색 품질을 FM 생성과 분리하여 확인하는 Amazon Bedrock 평가 워크플로는 무엇입니까?"
+options:
+  - { id: a, text: "`Retrieve and generate` 모드에서 기준 정답 텍스트 없이 RAG 평가 실행" }
+  - { id: b, text: "`Retrieve only` 모드에서 사용자 쿼리와 예상 검색 텍스트가 포함된 데이터셋으로 RAG 평가 실행" }
+  - { id: c, text: "생성기 모델의 의미적 견고성을 측정하는 프로그래밍 방식의 자동 모델 평가 작업 실행" }
+  - { id: d, text: "Knowledge Base 없이 사람이 수행하는 평가 작업을 실행하여 두 파운데이션 모델을 비교" }
+explanation:
+  correct: "`Retrieve only` 모드의 Bedrock RAG 평가는 Knowledge Base 또는 외부 검색기가 반환한 구절만 기준 정답인 예상 검색 텍스트와 비교합니다. 이렇게 하면 청킹, 임베딩, k-NN, 리랭킹을 FM 생성과 분리하여 평가할 수 있습니다."
+  wrong:
+    a: "`Retrieve and generate`는 검색과 생성을 함께 평가하며, 기준 정답 텍스트와 기준 정답 응답을 모두 요구합니다."
+    c: "프로그래밍 방식의 모델 평가는 프롬프트에 대해 FM을 벤치마크하며, Knowledge Base 청크 검색 정합성은 측정하지 않습니다."
+    d: "사람 평가는 모델 출력을 채점하며, 벡터 청크 검색 지표를 분리하지 않습니다."

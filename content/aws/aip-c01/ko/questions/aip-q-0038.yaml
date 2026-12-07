@@ -1,0 +1,16 @@
+id: aip-q-0038
+exam: aip-c01
+lang: ko
+scenario: "팀이 2025년 7월 16일 이후 us-east-1에서 Amazon Nova Pro 모델을 미세 조정했습니다. 이 모델은 내부 티켓 분류기이며, 낮에는 트래픽이 몰리고 밤에는 트래픽이 전혀 없습니다. 경영진은 고정 시간당 컴퓨팅 요금 없이 가장 낮은 비용을 원합니다."
+question: "팀은 이 미세 조정 모델을 어떻게 배포하고 호출해야 합니까?"
+options:
+  - { id: a, text: "CreateCustomModelDeployment를 호출하고 반환된 customModelDeploymentArn을 modelId로 전달합니다" }
+  - { id: b, text: "1개의 Model Unit과 6개월 약정 기간으로 Provisioned Throughput을 구매합니다" }
+  - { id: c, text: "모델의 Provisioned Throughput ARN을 대상으로 Bedrock 배치 추론 작업을 제출합니다" }
+  - { id: d, text: "미세 조정된 Nova 가중치를 SageMaker Serverless Inference GPU 엔드포인트로 내보냅니다" }
+explanation:
+  correct: "us-east-1의 적격 Amazon Nova 사용자 지정 모델은 CreateCustomModelDeployment로 필요할 때 배포할 수 있으므로, 시간당 Provisioned Throughput 요금 없이 토큰당 요금만 지불합니다."
+  wrong:
+    b: "Provisioned Throughput은 유휴 상태여도 고정 시간당 Model Unit 요금을 청구하며, 조기에 삭제할 수 없습니다."
+    c: "배치 추론은 Provisioned Throughput 모델에서 지원되지 않으며, 대화형 낮 시간대 트래픽이 아니라 Amazon S3에서 오프라인으로 실행됩니다."
+    d: "SageMaker Serverless Inference는 GPU를 지원하지 않으며, Nova 사용자 지정 모델은 Bedrock에서 호스팅됩니다."

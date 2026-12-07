@@ -1,0 +1,16 @@
+id: aip-q-0013
+exam: aip-c01
+lang: ko
+scenario: "보험 플랫폼은 스캔된 PDF 청구 양식, 차량 손상 사진, 녹음된 전화 통화를 받습니다. 팀은 사용자 지정 OCR 스크립트를 연결하는 대신, 시각적 근거와 신뢰도 점수를 포함해 특정 스키마 필드를 추출하는 하나의 관리형 API 워크플로를 원합니다."
+question: "어떤 AWS 서비스와 구성이 이 요구 사항을 충족합니까?"
+options:
+  - { id: a, text: "문서, 이미지, 오디오, 비디오를 포함하도록 사용자 지정 출력 블루프린트를 갖춘 Amazon Bedrock Data Automation 프로젝트를 만듭니다" }
+  - { id: b, text: "양식, 사진, 오디오를 위한 사용자 지정 출력 블루프린트를 갖춘 Amazon Bedrock Data Automation 프로젝트를 만들고 InvokeDataAutomationAsync를 호출합니다" }
+  - { id: c, text: "시각적 근거와 구조화된 JSON 필드를 얻으려고 원시 스캔 PDF 바이트를 Amazon Comprehend DetectEntities로 직접 보냅니다" }
+  - { id: d, text: "스캔된 PDF와 사진에서 사용자 지정 블루프린트 필드를 추출하려고 Amazon Bedrock Converse API에서 StartAsyncInvoke를 호출합니다" }
+explanation:
+  correct: "Amazon Bedrock Data Automation은 InvokeDataAutomationAsync를 통해 비정형 문서, 이미지, 오디오를 시각적 근거와 신뢰도 점수가 포함된 구조화된 사용자 지정 블루프린트 출력으로 변환합니다."
+  wrong:
+    a: "Bedrock Data Automation의 사용자 지정 출력은 문서, 오디오, 이미지만 지원하며 비디오는 지원하지 않습니다."
+    c: "Comprehend DetectEntities는 텍스트 엔티티를 분석하며 다중 모달 PDF 시각적 근거 지정을 수행하지 않습니다."
+    d: "StartAsyncInvoke는 비동기 비디오 생성을 위한 Invoke API의 일부이며, BDA 블루프린트 추출을 위한 것이 아닙니다."

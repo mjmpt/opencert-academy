@@ -1,0 +1,15 @@
+id: aip-q-0040
+exam: aip-c01
+lang: ko
+scenario: "엔지니어링 팀이 모든 레코드에 도구 정의를 포함하는 야간 Amazon Bedrock 배치 추론 작업을 실행하고 있으며, CPU 전용 SageMaker Serverless Inference 엔드포인트는 예측 가능한 오전 9시 트래픽 급증 중에 콜드 스타트 지연 시간을 겪고 있습니다."
+question: "배치 도구 호출 실패와 서버리스 콜드 스타트 급증을 해결하는 두 가지 조치를 선택하십시오."
+options:
+  - { id: a, text: "Converse 호출 유형으로 Bedrock 배치 작업을 구성하여 toolConfig를 허용하게 합니다" }
+  - { id: b, text: "InvokeModel 호출 유형과 기본 modelInput 페이로드로 Bedrock 배치 작업을 구성합니다" }
+  - { id: c, text: "매일 아침 서버리스 엔드포인트를 실시간 엔드포인트로 전환하고 밤에 다시 서버리스로 되돌립니다" }
+  - { id: d, text: "SageMaker Serverless Inference 엔드포인트에서 최대 동시성까지 Provisioned Concurrency를 활성화합니다" }
+explanation:
+  correct: "도구 정의가 필요한 Bedrock 배치 작업은 Converse가 아니라 InvokeModel 호출 유형을 사용해야 합니다. Provisioned Concurrency를 활성화하면 서버리스 리소스가 초기화된 상태로 유지되어, 예측 가능한 급증 중의 콜드 스타트 OverheadLatency를 없앱니다."
+  wrong:
+    a: "Converse 형식을 사용하는 Bedrock 배치 작업은 어떤 레코드에라도 toolConfig가 포함되면 400 오류로 실패합니다."
+    c: "서버리스를 실시간으로 전환하는 것은 일방향이며, 실시간 엔드포인트를 다시 서버리스로 되돌리면 ValidationError로 실패합니다."

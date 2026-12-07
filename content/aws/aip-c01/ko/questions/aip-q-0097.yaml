@@ -1,0 +1,16 @@
+id: aip-q-0097
+exam: aip-c01
+lang: ko
+scenario: "`InvokeModelWithResponseStream`에서 가드레일의 자동 스트리밍 테스트를 실행하는 중, 개발자는 프롬프트가 `INTERVENED`를 유발한 이유를 알아보려고 처음 몇 개의 스트리밍 청크에서 `amazon-bedrock-trace`를 확인했지만 추적 데이터가 없습니다."
+question: "초기 청크에 추적 정보가 없는 이유는 무엇이며, 가드레일 추적을 받으려면 어떤 요청 매개변수가 필요합니까?"
+options:
+  - { id: a, text: "추적 정보는 마지막 청크에만 나타나며, `X-Amzn-Bedrock-Trace: ENABLED`와 `amazon-bedrock-guardrailConfig`가 필요" }
+  - { id: b, text: "`streamProcessingMode`가 `ASYNCHRONOUS`로 설정되고 `Content-Type`이 `text/plain`일 때만 `InvokeModelWithResponseStream`이 가드레일 추적을 내보냄" }
+  - { id: c, text: "JSON 본문에서 `amazon-bedrock-guardrailConfig`가 생략된 경우에만 `InvokeModelWithResponseStream`의 가드레일 추적이 나타남" }
+  - { id: d, text: "스트리밍 API에서는 `amazon-bedrock-trace`가 비활성화되며, CloudWatch Logs의 `ModelInvocationLog`에만 기록됨" }
+explanation:
+  correct: "`InvokeModelWithResponseStream`에서 `amazon-bedrock-trace`는 마지막 청크에서만 반환됩니다. 이를 받으려면 `X-Amzn-Bedrock-Trace`를 `ENABLED`로 설정하고, 가드레일 ID 및 버전 헤더를 함께 지정하며, `application/json` 본문에 `amazon-bedrock-guardrailConfig`를 포함하십시오."
+  wrong:
+    b: "`application/json`이 아닌 콘텐츠 유형은 거부되며, 추적 정보는 초기 청크가 아니라 항상 마지막 청크에 나타납니다."
+    c: "가드레일 헤더가 활성화된 상태에서 `amazon-bedrock-guardrailConfig`를 생략하면 검증 오류가 발생합니다."
+    d: "스트리밍 응답은 마지막 청크에서 `amazon-bedrock-trace`를 반환하며, `ModelInvocationLog`는 가드레일 추적 세부 정보가 아니라 요청 및 응답 본문을 기록합니다."

@@ -1,0 +1,15 @@
+id: aip-q-0014
+exam: aip-c01
+lang: ko
+scenario: "팀은 PDF 문서 블록과 outputConfig.textFormat JSON 스키마 구조화 출력을 사용해 Amazon Bedrock Converse API를 호출하는 애플리케이션을 업데이트합니다. 비 Nova 모델에서는 400 ValidationException 오류가 나고, 새 스키마의 첫 호출에서는 읽기 시간 초과가 발생합니다."
+question: "두 오류를 모두 해결하기 위해 필요한 조치 두 가지를 선택하십시오."
+options:
+  - { id: a, text: "모든 Bedrock 파운데이션 모델 계열에 대해 base64 인코딩을 피하려고 문서 블록 안에 s3Location을 전달합니다" }
+  - { id: b, text: "모델이 추가 설명 필드를 포함할 수 있도록 중첩 JSON 스키마 객체에서 additionalProperties를 제거합니다" }
+  - { id: c, text: "문서 형식과 함께 텍스트 블록을 포함하고, 비 Nova 모델을 호출할 때는 원시 문서 바이트를 전달합니다" }
+  - { id: d, text: "모든 스키마 객체에 \"additionalProperties\": false를 설정하고, 최초 문법 컴파일을 위해 클라이언트 읽기 시간 초과를 최소 120초로 구성합니다" }
+explanation:
+  correct: "비 Nova 모델은 문서 ContentBlock에서 원시 바이트와 명시적인 형식 및 텍스트 블록을 요구합니다. 구조화된 출력은 모든 객체에 \"additionalProperties\": false를 요구하며, 최초 문법 컴파일에 최대 90초가 걸릴 수 있습니다."
+  wrong:
+    a: "Amazon Nova 모델만 문서 블록에서 s3Location을 허용하며, 다른 모델은 검증 오류와 함께 s3Location을 거부합니다."
+    b: "Bedrock 구조화 출력 스키마의 모든 객체는 \"additionalProperties\": false를 설정해야 하며, 그렇지 않으면 400 ValidationException이 발생합니다."

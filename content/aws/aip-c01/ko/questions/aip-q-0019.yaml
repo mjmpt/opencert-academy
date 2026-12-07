@@ -1,0 +1,15 @@
+id: aip-q-0019
+exam: aip-c01
+lang: ko
+scenario: "부동산 포털은 부동산 매물 목록을 위한 CSV 메타데이터 파일에 RECORD_BASED_STRUCTURE_METADATA를 사용하며, 동네 가이드 PDF에는 POST_CHUNKING 사용자 지정 변환 AWS Lambda 함수를 연결합니다. 테스트 중 CSV 열의 숫자 필터가 실패하고, Lambda 메타데이터 변경이 파일 수준 메타데이터와 충돌합니다."
+question: "이 문제를 설명하는 문서화된 지식 기반 동작 두 가지를 선택하십시오."
+options:
+  - { id: a, text: "RECORD_BASED_STRUCTURE_METADATA로 추출된 CSV 메타데이터 열은 STRING 값으로 저장되며, 같은 열을 fieldsToInclude와 fieldsToExclude에 모두 넣으면 검증 예외가 발생합니다" }
+  - { id: b, text: "RECORD_BASED_STRUCTURE_METADATA는 정수 열을 자동으로 NUMBER로 저장하고, CSV마다 여러 contentFields 열을 포함하게 합니다" }
+  - { id: c, text: "사이드카 파일의 파일 수준 fileMetadata가 POST_CHUNKING Lambda 함수가 만든 충돌 키보다 우선하며 이를 덮어씁니다" }
+  - { id: d, text: "POST_CHUNKING 사용자 지정 변환 Lambda 함수 안에서는 청크 수준 contentMetadata가 파일 수준 fileMetadata의 충돌 키보다 우선하며 이를 덮어씁니다" }
+explanation:
+  correct: "RECORD_BASED_STRUCTURE_METADATA에 따른 CSV 열 메타데이터는 항상 STRING으로 저장되며, fieldsToInclude와 fieldsToExclude는 겹칠 수 없습니다. 반면 POST_CHUNKING Lambda의 청크 수준 contentMetadata는 fileMetadata를 덮어씁니다."
+  wrong:
+    b: "Bedrock은 CSV마다 콘텐츠 열 하나만 지원하며, 추출된 모든 CSV 열 메타데이터를 STRING 값으로 저장합니다."
+    c: "사용자 지정 변환 중 키가 충돌하면 파일 수준 메타데이터가 청크 수준 메타데이터를 덮어쓰는 것이 아니라, 청크 수준 메타데이터가 파일 수준 메타데이터를 덮어씁니다."

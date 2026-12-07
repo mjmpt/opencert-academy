@@ -1,0 +1,16 @@
+id: aip-q-0094
+exam: aip-c01
+lang: ko
+scenario: "Amazon Bedrock 임베딩 모델을 호출하는 Knowledge Base 수집 파이프라인이 HTTP 429 `ThrottlingException`으로 실패합니다. 팀은 분당 토큰 수(TPM) 할당량 증가를 요청했지만 오류가 해결되지 않았습니다."
+question: "TPM 증가가 스로틀링을 해결하지 못한 이유는 무엇이며, 팀은 어떤 할당량을 확인해야 합니까?"
+options:
+  - { id: a, text: "임베딩 모델은 `bedrock-runtime`과 `bedrock-mantle`에서 할당량을 공유하므로, 두 배의 할당량을 받으려면 엔드포인트 전환" }
+  - { id: b, text: "임베딩 모델은 분당 토큰 수(TPM)가 아니라 분당 요청 수(RPM)로 스로틀되므로, RPM 할당량을 확인하고 증가를 요청" }
+  - { id: c, text: "임베딩의 HTTP 429는 계정 할당량이 아니라 일시적인 `ServiceUnavailable` 용량 이벤트를 나타냄" }
+  - { id: d, text: "`EstimatedTPMQuotaUsage`가 80%를 넘으면 임베딩 할당량이 자동으로 증가" }
+explanation:
+  correct: "토큰 할당량의 적용을 받는 텍스트 생성 모델과 달리, Amazon Bedrock 임베딩 모델은 분당 요청 수(RPM)로 스로틀됩니다. 팀은 유효한 Service Quotas를 확인하고 RPM 증가를 요청해야 하며, 지터(jitter)를 포함한 지수 백오프를 함께 사용해야 합니다."
+  wrong:
+    a: "`bedrock-runtime`과 `bedrock-mantle`은 모델별 할당량을 따로 유지하지만, 임베딩 스로틀링은 TPM이 아니라 RPM으로 관리됩니다."
+    c: "HTTP 503(`ServiceUnavailable`)과 HTTP 529(`overloaded_error`)는 일시적인 용량 오류이며, HTTP 429(`ThrottlingException`)는 계정 할당량을 나타냅니다."
+    d: "할당량 증가는 자동으로 이루어지지 않습니다. Service Quotas에서 유효한 한도를 확인하고, 필요할 때 RPM 증가를 요청하십시오."

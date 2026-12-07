@@ -1,0 +1,16 @@
+id: aip-q-0044
+exam: aip-c01
+lang: ko
+scenario: "금융 분석가들은 Amazon Redshift의 분기별 매출 테이블에 관한 자연어 질문을 SQL로 변환하는 어시스턴트를 원합니다. 하지만 거버넌스 정책상 생성된 SQL을 하위 시스템에서 실행하기 전에 검사하고 기록해야 합니다."
+question: "팀은 데이터를 어떻게 연결해야 하며, 검색을 실행하지 않고 SQL을 반환하는 지식 베이스 런타임 API는 무엇입니까?"
+options:
+  - { id: a, text: "Redshift 행을 청크로 나누어 Amazon S3 Vectors에 임베딩하고 Retrieve를 호출합니다" }
+  - { id: b, text: "Amazon Redshift 쿼리 엔진을 통해 Redshift를 구조화된 데이터 저장소로 연결하고 GenerateQuery를 호출합니다" }
+  - { id: c, text: "Redshift를 구조화된 데이터 저장소로 연결하고 RetrieveAndGenerate를 호출합니다" }
+  - { id: d, text: "테이블을 Amazon Kendra GenAI 인덱스로 내보내고 Retrieve를 호출합니다" }
+explanation:
+  correct: "구조화된 데이터 저장소는 벡터 임베딩 없이 Amazon Redshift 쿼리 엔진을 통해 Redshift에 연결하며, GenerateQuery API 작업은 검색을 실행하지 않고 프롬프트를 독립적으로 SQL로 변환합니다."
+  wrong:
+    a: "구조화된 테이블을 벡터화하면 관계형 정밀도가 손실되며, Retrieve는 독립형 SQL을 반환하지 않고 검색을 실행합니다."
+    c: "RetrieveAndGenerate는 SQL 문을 반환하지 않고 쿼리를 실행하여 생성된 답변을 반환합니다."
+    d: "Kendra GenAI 인덱스는 비정형 문서를 대상으로 하며, Redshift를 통해 자연어를 검사 가능한 SQL로 변환하지 않습니다."

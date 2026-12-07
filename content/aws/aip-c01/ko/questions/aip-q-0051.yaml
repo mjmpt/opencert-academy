@@ -1,0 +1,16 @@
+id: aip-q-0051
+exam: aip-c01
+lang: ko
+scenario: "Step Functions 상태 머신이 Amazon S3에 저장된 2 MB 프롬프트로 Bedrock 파운데이션 모델을 호출하며, 큰 응답은 상태 실행 기록에 남지 않아야 합니다."
+question: "arn:aws:states:::bedrock:invokeModel 태스크 상태는 어떻게 구성해야 합니까?"
+options:
+  - { id: a, text: "스키마 검증을 위해 2 MB 페이로드를 Input.S3Uri와 함께 Body에 넣습니다" }
+  - { id: b, text: "최적화된 통합은 CreateModelCustomizationJob만 다루므로 InvokeModel을 AWS Lambda 함수로 감쌉니다" }
+  - { id: c, text: "Input.S3Uri만 설정하고 Output.S3Uri는 생략하여 Step Functions가 인라인 상태 출력을 압축하게 합니다" }
+  - { id: d, text: "Body를 생략하고 Input.S3Uri와 Output.S3Uri를 모두 Amazon S3를 가리키도록 지정합니다" }
+explanation:
+  correct: "페이로드가 256 KiB를 초과하면 Step Functions의 bedrock:invokeModel은 Body를 생략하고 Input.S3Uri를 전달해야 합니다. Output.S3Uri를 설정하면 응답이 S3에 기록되고 상태 기록에는 참조만 저장됩니다."
+  wrong:
+    a: "Body와 Input을 함께 제공하는 것은 잘못되었습니다. Body는 256 KiB로 제한되며, Step Functions는 Body 내용을 검증하지 않습니다."
+    b: "Step Functions는 InvokeModel과 CreateModelCustomizationJob 모두에 대해 최적화된 통합을 제공합니다."
+    c: "Output.S3Uri를 생략하면 전체 모델 응답이 상태 출력에 인라인으로 들어가 Step Functions 페이로드 한도를 넘을 위험이 있습니다."

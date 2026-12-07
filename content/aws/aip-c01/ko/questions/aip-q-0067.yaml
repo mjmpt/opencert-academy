@@ -1,0 +1,16 @@
+id: aip-q-0067
+exam: aip-c01
+lang: ko
+scenario: "보안 분석가가 Amazon S3의 AWS CloudTrail 로그를 쿼리하여 `ConverseStream` 호출 횟수를 세고 SCP가 요청을 차단했는지 확인하려 하지만, 집계 결과가 예상 API 볼륨의 정확히 두 배입니다."
+question: "집계가 두 배가 된 이유는 무엇이며, 분석가는 CloudTrail 쿼리를 어떻게 필터링해야 합니까?"
+options:
+  - { id: a, text: "`ConverseStream`은 호출당 관리 이벤트 하나와 데이터 이벤트 하나를 발생시킵니다. `eventCategory = \"Management\"`로 필터링합니다" }
+  - { id: b, text: "스트리밍 호출은 토큰 수가 포함된 두 번째 `AwsServiceEvent` 스트림 완료 이벤트를 발생시킵니다. `eventType = \"AwsApiCall\"`로 쿼리를 필터링합니다" }
+  - { id: c, text: "교차 리전 추론은 원본 및 대상 리전의 모든 `ConverseStream` 호출을 기록합니다. `awsRegion`으로 필터링합니다" }
+  - { id: d, text: "S3 전송이 활성화되면 모델 호출 로깅이 CloudTrail에 중복 항목을 기록합니다. S3 호출 로깅을 비활성화합니다" }
+explanation:
+  correct: "모든 `ConverseStream` 또는 `InvokeModelWithResponseStream` 호출은 토큰 지표를 담은 후속 스트림 완료 이벤트를 생성하며, 이 이벤트의 `eventType`은 `AwsServiceEvent`입니다. API 권한 부여 이벤트가 아니므로, CloudTrail 집계와 IAM/SCP 감사는 `eventType = \"AwsApiCall\"`로 필터링합니다."
+  wrong:
+    a: "`ConverseStream`은 기본적으로 관리 이벤트로 기록되며, 중복 데이터 이벤트를 발생시키지 않습니다."
+    c: "교차 리전 추론은 원본 리전에 이벤트를 기록하며, `inferenceRegion`은 `additionalEventData` 안에 기록됩니다."
+    d: "모델 호출 로깅은 CloudTrail API 이벤트와 무관하게 `ModelInvocationLog` 레코드를 CloudWatch 또는 S3에 전달합니다."

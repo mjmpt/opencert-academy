@@ -1,0 +1,15 @@
+id: aip-q-0086
+exam: aip-c01
+lang: ko
+scenario: "IT 서비스 데스크 에이전트에서 간헐적인 응답 지연이 발생하며, 엔지니어가 CloudWatch에서 `AWS/Bedrock/Agents` 지표를 찾지 못합니다."
+question: "에이전트 CloudWatch 지표를 복구하고 지연이 파운데이션 모델에서 발생하는지 에이전트 오케스트레이션에서 발생하는지 구분하는 조치 2가지를 선택하십시오."
+options:
+  - { id: a, text: "`AWS/Bedrock/Agents` 지표가 호출 로그 전송에 의존하므로 `PutModelInvocationLoggingConfiguration` 활성화" }
+  - { id: b, text: "에이전트의 IAM 서비스 역할에 `cloudwatch:namespace`가 `AWS/Bedrock/Agents`와 같을 때 적용되는 `cloudwatch:PutMetricData` 권한 부여" }
+  - { id: c, text: "`TTFT`를 `InvocationCount`와 비교. `TotalTime`은 파운데이션 모델의 네트워크 지연 시간만 측정하므로" }
+  - { id: d, text: "`AWS/Bedrock/Agents`의 `TotalTime`과 `ModelLatency`를 비교하여 전체 에이전트 처리와 기반 FM 지연 시간을 구분" }
+explanation:
+  correct: "에이전트 서비스 역할에 `AWS/Bedrock/Agents` 네임스페이스로 제한된 `cloudwatch:PutMetricData` 권한이 없으면 `AWS/Bedrock/Agents` 지표가 나타나지 않습니다. `TotalTime`과 `ModelLatency`를 비교하면 지연이 파운데이션 모델에서 발생하는지, 아니면 오케스트레이션, 작업 그룹, Knowledge Base에서 발생하는지 알 수 있습니다."
+  wrong:
+    a: "호출 로깅은 프롬프트와 응답 JSON 본문을 기록하지만, `AWS/Bedrock/Agents` 런타임 지표는 채우지 않습니다."
+    c: "`TotalTime`은 에이전트 서버의 전체 처리 시간을 측정하며, `TotalTime`과 `ModelLatency`를 비교하면 오케스트레이션 오버헤드를 구분할 수 있습니다."

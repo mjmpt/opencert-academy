@@ -1,0 +1,15 @@
+id: aip-q-0064
+exam: aip-c01
+lang: ko
+scenario: "건강보험사는 Knowledge Base에 수집하기 전에, Amazon S3에 저장된 과거 영문 청구 파일 50,000건에서 PII를 가려야 합니다. 또한 S3 전반에서 암호화되지 않은 버킷과 새로 업로드된 PII를 지속적으로 탐지해야 합니다."
+question: "두 요구 사항을 모두 해결하는 AWS 서비스와 모드 두 가지를 선택하십시오."
+options:
+  - { id: a, text: "50,000개 S3 문서에 Amazon Comprehend 비동기 배치 작업(`Redact` PII 엔티티)을 실행하여 PII 문자를 별표로 바꿉니다" }
+  - { id: b, text: "단일 동기 요청으로 전체 50,000개 파일 아카이브에 Amazon Comprehend 실시간 `Locate` PII API를 호출합니다" }
+  - { id: c, text: "Amazon Macie 자동 민감 데이터 탐색을 활성화하여 S3 버킷의 접근/암호화 위험을 인벤토리화하고, 객체를 지속적으로 샘플링하여 민감 데이터를 찾습니다" }
+  - { id: d, text: "Amazon Bedrock 가드레일의 민감 정보 필터를 S3 버킷에 직접 연결하여 저장된 파일을 저장 상태에서 가립니다" }
+explanation:
+  correct: "Amazon Comprehend의 비동기 배치 PII 가리기 작업은 S3에 있는 영어 또는 스페인어 문서 모음을 처리하고, 별표(`*`)로 마스킹된 가려진 사본을 출력합니다. Amazon Macie는 S3 버킷의 보안 상태를 모니터링하며, 자동 민감 데이터 탐색을 사용해 민감한 객체를 지속적으로 샘플링하고 알림을 보냅니다."
+  wrong:
+    b: "실시간 `Locate`는 한 번의 동기 호출당 최대 100 KB의 UTF-8 문서 하나를 처리하며, 50,000개 S3 파일을 한꺼번에 처리하지 않습니다."
+    d: "Bedrock 민감 정보 필터는 FM 프롬프트와 응답을 평가하며, 저장 상태의 S3 객체를 스캔하거나 가리지 않습니다."

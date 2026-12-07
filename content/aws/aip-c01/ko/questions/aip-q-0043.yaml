@@ -1,0 +1,16 @@
+id: aip-q-0043
+exam: aip-c01
+lang: ko
+scenario: "데이터 파이프라인이 AWS Lambda 루프에서 5초마다 GetModelInvocationJob과 GetModelCustomizationJob을 호출하여 컴퓨팅을 낭비하고 API 속도 제한 오류를 유발합니다."
+question: "AWS 서비스 이벤트에 대해 요금 없이, 거의 실시간으로 Bedrock 작업 상태 변경을 전달하여 폴링을 없애는 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Bedrock 인터페이스 VPC 엔드포인트에 연결된 VPC Flow Logs" }
+  - { id: b, text: "Amazon API Gateway에서 활성화된 AWS X-Ray 활성 추적" }
+  - { id: c, text: "Bedrock 지식 베이스 벡터 저장소로 연결된 Amazon OpenSearch Serverless" }
+  - { id: d, text: "Bedrock 작업 상태 변경 이벤트와 일치하는 Amazon EventBridge 규칙" }
+explanation:
+  correct: "Amazon Bedrock은 모델 사용자 지정 작업과 배치 추론 작업의 상태 변경을 거의 실시간으로 Amazon EventBridge에 전송하며, AWS 서비스 이벤트에는 비용이 없어 폴링 루프가 필요 없습니다."
+  wrong:
+    a: "VPC Flow Logs는 Bedrock 배치 또는 사용자 지정 작업의 상태 전환이 아니라 IP 네트워크 트래픽 메타데이터를 기록합니다."
+    b: "AWS X-Ray는 Bedrock 작업 완료 이벤트를 발생시키지 않고 홉 간의 동기 요청 지연 시간을 추적합니다."
+    c: "OpenSearch Serverless는 비동기 작업 상태 이벤트를 라우팅하지 않고 벡터 임베딩을 저장하고 검색합니다."

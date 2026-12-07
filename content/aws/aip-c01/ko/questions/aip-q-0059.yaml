@@ -1,0 +1,15 @@
+id: aip-q-0059
+exam: aip-c01
+lang: ko
+scenario: "`ApplyGuardrail`을 사용하는 은행 RAG 도우미는 고객이 해외 송금 수수료를 물었을 때 국내 송금 수수료를 정확히 답변했고, 검색된 수수료 안내문의 법률 용어가 단어 필터에 걸렸습니다."
+question: "관련 없는 근거 기반 답변을 잡아내고, 검색된 청크가 단어 필터에 걸리지 않게 하는 두 가지 변경 사항을 선택하십시오."
+options:
+  - { id: a, text: "`contextualGroundingPolicyConfig`에서 근거 임계값과 관련성 임계값을 모두 `1.0`으로 설정합니다" }
+  - { id: b, text: "사용자 질문에 답하지 않는 응답을 거부하도록 `contextualGroundingPolicyConfig`의 `relevance` 임계값을 `0`과 `0.99` 사이에서 조정합니다" }
+  - { id: c, text: "`ApplyGuardrail`에서 검색된 모든 구절 블록에 `[\"grounding_source\", \"guard_content\"]` 한정자를 전달합니다" }
+  - { id: d, text: "검색된 구절에 `qualifiers: [\"grounding_source\"]`만 태그를 달고, 해당 참조 블록에서는 `guard_content`를 생략합니다" }
+explanation:
+  correct: "문맥 기반 검사(contextual grounding check)는 사실적 근거(`grounding`)와 응답이 질문에 답하는지 여부(`relevance`)를 구분하며, 임계값은 `0`과 `0.99` 사이를 사용합니다. `grounding_source` 또는 `query` 한정자만 있는 블록은 문맥 기반 검사로만 평가되며 단어 필터에서는 건너뜁니다."
+  wrong:
+    a: "임계값을 `1`로 설정하면 모든 콘텐츠를 차단하므로 잘못된 설정입니다. 유효한 임계값은 `0`에서 `0.99`까지입니다."
+    c: "`guard_content`를 추가하면 콘텐츠, 주제, 단어 필터도 검색된 구절을 평가합니다."

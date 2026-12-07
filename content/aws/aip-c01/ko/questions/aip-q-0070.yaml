@@ -1,0 +1,16 @@
+id: aip-q-0070
+exam: aip-c01
+lang: ko
+scenario: "18개 계정에서 중앙 가드레일 시행을 활성화하기 전에, 보안 엔지니어링 팀은 콘솔에서 향후 편집이 시행 중인 기준 정책을 몰래 바꾸지 못하도록 보장하려고 합니다."
+question: "시행 전에 가드레일 구성을 잠그는 단계는 무엇입니까?"
+options:
+  - { id: a, text: "`DRAFT` 버전으로 가드레일 ID를 `BEDROCK_POLICY`에서 참조합니다. 시행이 `DRAFT`를 자동으로 고정하기 때문입니다" }
+  - { id: b, text: "가드레일 ARN에 `TagResource`로 `immutable=true` 태그를 연결합니다" }
+  - { id: c, text: "`CreateGuardrailVersion`을 호출하여 변경할 수 없는 숫자 버전을 게시하고, 시행에서 그 버전 ARN을 참조합니다" }
+  - { id: d, text: "가드레일 구성을 Object Lock이 적용된 Amazon S3로 내보내고 S3 URI를 `guardrailIdentifier`로 전달합니다" }
+explanation:
+  correct: "`CreateGuardrailVersion`을 호출하면 변경 가능한 작업 초안(`DRAFT`)에서 변경할 수 없는 숫자 스냅샷(예: `1` 또는 `2`)이 생성됩니다. 그 숫자 버전을 참조하면 이후의 초안 편집이 시행된 운영 동작을 바꾸지 못합니다."
+  wrong:
+    a: "`DRAFT`는 변경 가능한 작업 초안으로 남아 있으며, 애플리케이션이 게시된 숫자 버전을 참조할 때만 `DRAFT` 편집이 라이브 트래픽에 영향을 주지 않습니다."
+    b: "리소스 태그는 비용 할당과 ABAC 정책을 위한 메타데이터이며, 변경할 수 없는 가드레일 스냅샷을 만들지 않습니다."
+    d: "시행에는 S3 JSON URI가 아니라 게시된 Bedrock 가드레일 ARN과 버전이 필요합니다."

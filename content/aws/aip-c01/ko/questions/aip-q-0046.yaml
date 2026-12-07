@@ -1,0 +1,16 @@
+id: aip-q-0046
+exam: aip-c01
+lang: ko
+scenario: "팀은 요청 직렬화 코드를 다시 작성하지 않고 파운데이션 모델 제품군을 전환하려 하며, 동시에 Anthropic Claude의 stop_sequence와 같은 제공자 고유 응답 필드는 계속 읽어야 합니다."
+question: "이동 가능한 호출을 가능하게 하면서 제공자 고유 응답 필드를 노출하는 API와 매개변수는 무엇입니까?"
+options:
+  - { id: a, text: "additionalModelResponseFieldPaths에 RFC 6901 JSON Pointer 경로를 전달하여 Converse를 호출합니다" }
+  - { id: b, text: "Prompt management ARN으로 InvokeModel을 호출하고 body에 사용자 지정 파싱 규칙을 전달합니다" }
+  - { id: c, text: "AWS CLI에서 ConverseStream을 호출하고 additionalModelRequestFields를 설정합니다" }
+  - { id: d, text: "invokeModel.body 페이로드로 CountTokens를 호출하여 기본 응답 키를 확인합니다" }
+explanation:
+  correct: "Converse API는 모델 간 페이로드를 표준화하며, additionalModelResponseFieldPaths에 JSON Pointer 경로를 전달하면 제공자 고유 응답 속성을 additionalModelResponseFields로 노출합니다."
+  wrong:
+    b: "InvokeModel은 제공자별 페이로드를 사용하며, Prompt management ARN과 함께 전달된 body는 무시됩니다."
+    c: "AWS CLI는 스트리밍 작업을 지원하지 않으며, additionalModelRequestFields는 응답 필드를 추출하지 않고 요청 설정을 보냅니다."
+    d: "CountTokens는 추론 전에 입력 토큰 수만 반환하며, 모델을 실행하거나 stop_sequence를 반환하지 않습니다."

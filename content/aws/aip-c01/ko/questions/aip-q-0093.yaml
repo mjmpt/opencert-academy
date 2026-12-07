@@ -1,0 +1,15 @@
+id: aip-q-0093
+exam: aip-c01
+lang: ko
+scenario: "NAT Gateway 뒤의 Amazon EKS 파드는 바쁜 시간대에 Amazon Bedrock을 원활하게 호출합니다. 그러나 유휴 상태 후 첫 호출은 70초 넘게 멈춘 뒤 재설정됩니다. NAT Gateway가 350초의 고정 유휴 연결 제한 시간을 적용하기 때문입니다."
+question: "이 유휴 중단을 없애려면 함께 적용해야 하는 구성 변경 2가지를 선택하십시오."
+options:
+  - { id: a, text: "`botocore`에서만 `Config(tcp_keepalive=True)`를 활성화하고 Linux 기본 커널 타이머는 그대로 유지" }
+  - { id: b, text: "`bedrock-runtime`용 `botocore` 클라이언트 구성에서 `Config(tcp_keepalive=True)` 활성화" }
+  - { id: c, text: "SDK가 반쯤 열린 소켓에서 더 오래 기다리도록 `botocore`의 `read_timeout`을 `600`초로 증가" }
+  - { id: d, text: "`sysctl`로 파드 또는 노드의 Linux 커널 `net.ipv4.tcp_keepalive_time`을 350초 미만(예: `45`)으로 낮추기" }
+explanation:
+  correct: "NAT Gateway, 인터페이스 VPC 엔드포인트, Network Load Balancer는 350초 후 유휴 TCP 연결을 조용히 끊습니다. `botocore`에서 `Config(tcp_keepalive=True)`를 활성화하고 Linux의 `net.ipv4.tcp_keepalive_time`을 350초 미만(예: `45`)으로 낮추면 풀링된 소켓이 유지됩니다."
+  wrong:
+    a: "Linux 기본 `net.ipv4.tcp_keepalive_time`은 7,200초이므로, `tcp_keepalive=True`만으로는 350초 NAT 끊김 전에 프로브가 전송되지 않습니다."
+    c: "`read_timeout`을 늘리면 호출자가 조용히 끊긴 NAT 소켓을 살려 두지 않고 더 오래 기다리게 됩니다."

@@ -1,0 +1,16 @@
+id: aip-q-0023
+exam: aip-c01
+lang: ko
+scenario: "amazon.titan-embed-text-v2:0을 호출하는 일괄 색인 파이프라인은 스로틀링 오류를 겪고, OpenSearch Service에서 벡터 메모리를 너무 많이 사용합니다. 벤치마크에 따르면 더 작은 벡터도 검색 정확도 목표를 충족합니다."
+question: "벡터 메모리를 절반으로 줄이고 올바른 Bedrock 서비스 할당량을 겨냥하는 두 가지 조치는 무엇입니까?"
+options:
+  - { id: a, text: "출력 차원을 512로 설정하고 TPM(Tokens Per Minute) 할당량 증가를 요청합니다" }
+  - { id: b, text: "기본값 1,024 대신 출력 차원을 512로 설정하고 RPM(Requests Per Minute) 할당량 증가를 요청합니다" }
+  - { id: c, text: "임베딩 요청 본문에 maxTokenCount를 512로, topP를 0.5로 전달합니다" }
+  - { id: d, text: "1,536차원 임베딩으로 전환하고 일괄 색인 작업을 지연 시간 최적화 엔드포인트로 옮깁니다" }
+explanation:
+  correct: "Amazon Titan Text Embeddings V2의 기본 차원은 1,024이며, 벡터 메모리를 줄이려면 512 또는 256을 지원합니다. Bedrock 임베딩 모델은 분당 요청 수(RPM)로 스로틀링됩니다."
+  wrong:
+    a: "Bedrock 임베딩 모델은 분당 토큰 수(TPM)가 아니라 분당 요청 수(RPM)로 스로틀링됩니다."
+    c: "Titan Text Embeddings V2는 maxTokenCount나 topP 같은 텍스트 생성 추론 파라미터를 받지 않습니다."
+    d: "1,536차원은 1,024보다 저장 공간을 더 많이 사용하며, 대량 색인에는 처리량 최적화 일괄 작업이 더 적합합니다."

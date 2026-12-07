@@ -1,0 +1,16 @@
+id: aip-q-0087
+exam: aip-c01
+lang: ko
+scenario: "오케스트레이션 Lambda가 야간 작업 완료 여부를 확인하려고 5초마다 `GetModelInvocationJob`과 `GetModelCustomizationJob`을 폴링하여 API 속도 제한에 걸립니다."
+question: "이벤트 비용 없이 폴링 부담과 속도 제한 오류를 없애는 방법은 무엇입니까?"
+options:
+  - { id: a, text: "Amazon Bedrock 배치 추론 및 모델 사용자 지정 작업 상태 변경 이벤트와 일치하는 Amazon EventBridge 규칙 생성" }
+  - { id: b, text: "`DescribeEffectivePolicy`를 1초 간격으로 폴링. 선언적 정책 호출에는 무제한 할당량이 있기 때문" }
+  - { id: c, text: "배치 또는 사용자 지정 작업 완료 시점을 추론하려고 `AWS/Bedrock/Guardrails` `Invocations`를 1분마다 조회" }
+  - { id: d, text: "`Invocations`에서 `ANOMALY_DETECTION_BAND`를 활성화하여 야간 배치 추론이 끝날 때 경보 발생" }
+explanation:
+  correct: "Amazon Bedrock은 모델 사용자 지정 작업과 배치 추론 작업의 상태 변경 이벤트를 준실시간으로 Amazon EventBridge에 전송하며, 이벤트 요금은 없습니다. 이 이벤트는 `Get*` 폴링 루프를 대체하고 API 속도 제한 스로틀링을 방지합니다."
+  wrong:
+    b: "`DescribeEffectivePolicy`는 배치 또는 사용자 지정 작업 상태가 아니라 `BEDROCK_POLICY` 가드레일 상속을 확인합니다."
+    c: "가드레일 지표는 비동기 배치 추론이나 사용자 지정 작업 상태가 아니라 `ApplyGuardrail` 트래픽을 추적합니다."
+    d: "이상 탐지는 결정적인 작업 완료 상태 이벤트를 내보내지 않고, 예상치 못한 지표 변화에 대해 경보를 보냅니다."
