@@ -1,8 +1,16 @@
 # Builds the browser edition (static site, offline capable) and publishes it to
-# GitHub Pages. Manual only: a person starts each release from the Actions tab.
+# GitHub Pages. Runs on every push to main that changes the site inputs, and can
+# also be started by hand from the Actions tab (workflow_dispatch).
 # Actions are pinned to full commit SHAs (docs/security/launch-checklist.md, A9 & S8).
 name: pages
 on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "data/**"
+      - "app/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
   contents: read
