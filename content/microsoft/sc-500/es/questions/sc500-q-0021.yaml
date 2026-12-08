@@ -1,0 +1,16 @@
+id: sc500-q-0021
+exam: sc-500
+lang: es
+scenario: "Un responsable de cumplimiento en salud exige que los administradores de bases de datos con privilegios sysadmin o db_owner no puedan ver en texto plano los SSN de los pacientes en Azure SQL Database."
+question: "¿Qué característica de seguridad de Azure SQL cumple este requisito?"
+options:
+  - { id: a, text: "Always Encrypted" }
+  - { id: b, text: "Transparent Data Encryption (TDE) con claves administradas por el cliente" }
+  - { id: c, text: "Enmascaramiento dinámico de datos (DDM)" }
+  - { id: d, text: "Auditoría de Azure SQL" }
+explanation:
+  correct: "Always Encrypted cifra las columnas confidenciales en el lado del cliente antes de que los datos lleguen a SQL Server, por lo que los DBA y el motor de base de datos nunca ven texto plano."
+  wrong:
+    b: "TDE cifra los archivos físicos y copias de seguridad en reposo, pero los DBA que consultan la base de datos siguen viendo texto plano."
+    c: "El Enmascaramiento dinámico de datos es una máscara en la capa de presentación que no impide a los usuarios con privilegios (db_owner/sysadmin) ver datos sin máscara."
+    d: "La auditoría registra consultas para cumplimiento; no cifra ni oculta valores de columna frente a los DBA."

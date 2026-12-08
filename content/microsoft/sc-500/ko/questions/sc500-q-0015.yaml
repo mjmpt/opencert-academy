@@ -1,0 +1,16 @@
+id: sc500-q-0015
+exam: sc-500
+lang: ko
+scenario: "운영자가 단일 리소스 그룹에서 VM을 다시 시작할 수 있도록 허용하는 Azure 사용자 지정 RBAC 역할 JSON 정의를 작성하고 있습니다."
+question: "사용자 지정 역할을 할당할 수 있는 구독 또는 리소스 그룹을 제한하는 JSON 속성 이름을 완성하십시오: \"____\": [\"/subscriptions/<sub-id>/resourceGroups/rg-prod\"]"
+options:
+  - { id: a, text: "AssignableScopes" }
+  - { id: b, text: "TargetResources" }
+  - { id: c, text: "AllowedSubscriptions" }
+  - { id: d, text: "NotActions" }
+explanation:
+  correct: "`AssignableScopes`는 Azure 사용자 지정 역할 정의를 할당할 수 있는 관리 그룹, 구독 또는 리소스 그룹을 나열합니다."
+  wrong:
+    b: "TargetResources는 Azure 사용자 지정 RBAC 역할 JSON 정의의 속성이 아닙니다."
+    c: "AllowedSubscriptions는 유효한 Azure RBAC 역할 스키마 필드가 아닙니다."
+    d: "NotActions는 Actions에서 권한을 빼는 것이지 할당 범위를 정의하지 않습니다."

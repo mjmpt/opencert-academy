@@ -1,0 +1,16 @@
+id: sc500-q-0025
+exam: sc-500
+lang: de
+scenario: "Sie müssen die SQL Server-Kennwortauthentifizierung auf einem logischen Azure SQL-Server deaktivieren, sodass sich nur Microsoft Entra-Identitäten anmelden können."
+question: "Vervollständigen Sie den Azure CLI-Befehl: az sql server ____ enable --name sql-prod --resource-group rg-data"
+options:
+  - { id: a, text: "ad-only-auth" }
+  - { id: b, text: "entra-lock" }
+  - { id: c, text: "disable-sql-login" }
+  - { id: d, text: "tde-key" }
+explanation:
+  correct: "`az sql server ad-only-auth enable` erzwingt die reine Microsoft Entra-Authentifizierung auf einem logischen Azure SQL-Server."
+  wrong:
+    b: "entra-lock ist kein gültiger Unterbefehl von `az sql server`."
+    c: "disable-sql-login ist kein gültiger Unterbefehl von `az sql server`."
+    d: "tde-key konfiguriert Transparent Data Encryption-Schlüssel, keine reine Entra-Authentifizierung."

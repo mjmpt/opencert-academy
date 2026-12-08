@@ -1,0 +1,16 @@
+id: sc500-q-0047
+exam: sc-500
+lang: de
+scenario: "Ihr Unternehmen hat eine AWS-Umgebung mit 15 AWS-Konten übernommen und möchte, dass Defender for Cloud sowohl bestehende als auch neu erstellte AWS-Konten automatisch erkennt."
+question: "Wie sollten Sie AWS in Defender for Cloud einbinden?"
+options:
+  - { id: a, text: "Einen AWS Organization-Connector mithilfe des generierten CloudFormation StackSet im AWS-Verwaltungskonto erstellen" }
+  - { id: b, text: "Den Azure Connected Machine-Agent manuell ohne AWS-Connector installieren" }
+  - { id: c, text: "Für jedes AWS-Konto eine separate Azure-Ressourcensperre erstellen" }
+  - { id: d, text: "Microsoft Defender EASM als alleinigen AWS-Posture-Connector verwenden" }
+explanation:
+  correct: "Die Anbindung auf Ebene der AWS Organization mit dem CloudFormation StackSet von Defender for Cloud erkennt und schützt automatisch alle aktuellen und künftigen Mitgliedskonten."
+  wrong:
+    b: "Manuelle Arc-Agents auf EC2-Instanzen liefern keine Transparenz über den AWS-IAM-/S3-/CSPM-Sicherheitsstatus."
+    c: "Azure-Ressourcensperren gelten nur für Azure-ARM-Ressourcen, nicht für AWS-Konten."
+    d: "Defender EASM entdeckt externe öffentliche Assets von außen nach innen, nicht den internen AWS-IAM-/Konfigurationsstatus."

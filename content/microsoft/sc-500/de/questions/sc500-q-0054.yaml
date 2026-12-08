@@ -1,0 +1,16 @@
+id: sc500-q-0054
+exam: sc-500
+lang: de
+scenario: "Regulatorische Compliance erfordert die Aufbewahrung von Microsoft Sentinel CommonSecurityLog-Datensätzen für 5 Jahre. Sie möchten 90 Tage schnelle interaktive KQL-Alarmierung sowie 5 Jahre kostengünstige Speicherung innerhalb derselben Log Analytics-Tabelle."
+question: "Wie sollten Sie die Aufbewahrung für die Tabelle CommonSecurityLog konfigurieren?"
+options:
+  - { id: a, text: "Interaktive Aufbewahrung auf 90 Tage und Gesamtaufbewahrung (einschließlich Langzeitaufbewahrung) auf 1.826 Tage für CommonSecurityLog setzen" }
+  - { id: b, text: "Die interaktive Aufbewahrung des gesamten Arbeitsbereichs auf 730 Tage setzen" }
+  - { id: c, text: "CommonSecurityLog nur für 90 Tage auf den Auxiliary-Tarif umstellen" }
+  - { id: d, text: "Protokolle nach 90 Tagen löschen und sich auf vorläufiges Löschen in Azure Backup verlassen" }
+explanation:
+  correct: "Das Einstellen der interaktiven Aufbewahrung pro Tabelle auf 90 Tage (in Sentinel kostenlos enthalten) und der Gesamtaufbewahrung auf bis zu 12 Jahre speichert ältere Daten kostengünstig in der Langzeitaufbewahrung innerhalb derselben Tabelle."
+  wrong:
+    b: "Arbeitsbereichsweite 730-tägige interaktive Aufbewahrung ist teuer und erreicht dennoch keine 5 Jahre."
+    c: "Der Auxiliary-Tarif allein mit 90 Tagen bewahrt Daten nicht 5 Jahre lang auf."
+    d: "Vorläufiges Löschen in Azure Backup sichert keine Zeilen von Log Analytics-Tabellen."

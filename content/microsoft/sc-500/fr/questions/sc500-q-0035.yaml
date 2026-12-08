@@ -1,0 +1,16 @@
+id: sc500-q-0035
+exam: sc-500
+lang: fr
+scenario: "Vous configurez une stratégie entrante Azure API Management AI Gateway pour filtrer les invites utilisateur afin de détecter les contournements et contenus dangereux à l'aide d'Azure AI Content Safety."
+question: "Complétez le nom de l'élément de stratégie APIM : <____ backend-id=\"content-safety-backend\" shield-prompt=\"true\">"
+options:
+  - { id: a, text: "llm-content-safety" }
+  - { id: b, text: "llm-token-limit" }
+  - { id: c, text: "validate-jwt" }
+  - { id: d, text: "ip-filter" }
+explanation:
+  correct: "La stratégie `<llm-content-safety>` intègre Azure AI Content Safety (y compris Prompt Shields lorsque `shield-prompt=\"true\"`) dans APIM AI Gateway."
+  wrong:
+    b: "`llm-token-limit` impose des quotas de jetons plutôt qu'un filtrage de sécurité du contenu."
+    c: "`validate-jwt` valide les jetons porteurs OAuth, pas la sécurité des invites."
+    d: "`ip-filter` restreint les adresses IP appelantes, pas le contenu des invites."

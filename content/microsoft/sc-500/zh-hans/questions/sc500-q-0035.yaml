@@ -1,0 +1,16 @@
+id: sc500-q-0035
+exam: sc-500
+lang: zh-hans
+scenario: "您正在配置 Azure API Management AI Gateway 入站策略，以使用 Azure AI Content Safety 筛查用户提示词中的越狱和有害内容。"
+question: "请补全 APIM 策略元素名称：<____ backend-id=\"content-safety-backend\" shield-prompt=\"true\">"
+options:
+  - { id: a, text: "llm-content-safety" }
+  - { id: b, text: "llm-token-limit" }
+  - { id: c, text: "validate-jwt" }
+  - { id: d, text: "ip-filter" }
+explanation:
+  correct: "`<llm-content-safety>` 策略将 Azure AI Content Safety（当 `shield-prompt=\"true\"` 时包括 Prompt Shields）集成到 APIM AI Gateway 中。"
+  wrong:
+    b: "`llm-token-limit` 强制执行令牌配额，而非内容安全筛查。"
+    c: "`validate-jwt` 验证 OAuth 持有者令牌，而非提示词安全。"
+    d: "`ip-filter` 限制调用方 IP 地址，而非提示词内容。"

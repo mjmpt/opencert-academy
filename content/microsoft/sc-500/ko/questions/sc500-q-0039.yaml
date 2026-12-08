@@ -1,0 +1,16 @@
+id: sc500-q-0039
+exam: sc-500
+lang: ko
+scenario: "여러 프로덕션 Linux VM이 커널 인증 제약으로 인해 게스트 보안 에이전트를 실행할 수 없지만, 보안 팀은 여전히 해당 디스크에서 OS/패키지 CVE와 휴면 맬웨어를 탐지해야 합니다."
+question: "어떤 Defender for Cloud 기능이 이 기능을 제공합니까?"
+options:
+  - { id: a, text: "Defender for Servers Plan 2의 VM용 에이전트 없는 스캔" }
+  - { id: b, text: "JIT(Just-in-Time) VM 액세스" }
+  - { id: c, text: "Microsoft Defender for Servers Plan 1" }
+  - { id: d, text: "Azure Bastion 세션 녹화" }
+explanation:
+  correct: "Defender for Servers Plan 2에는 게스트 에이전트를 설치하지 않고 대역 외 디스크 스냅샷에서 CVE와 맬웨어를 모두 분석하는 에이전트 없는 VM 스캔이 포함됩니다."
+  wrong:
+    b: "JIT VM 액세스는 RDP/SSH용 인바운드 NSG 규칙을 제어할 뿐 디스크에서 CVE나 맬웨어를 스캔하지 않습니다."
+    c: "Plan 1은 MDE 게스트 에이전트에 의존하며 에이전트 없는 스캔을 포함하지 않습니다."
+    d: "Azure Bastion 세션 녹화는 디스크 CVE나 맬웨어가 아니라 RDP/SSH 비디오를 캡처합니다."

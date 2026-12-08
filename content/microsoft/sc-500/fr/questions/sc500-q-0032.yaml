@@ -1,0 +1,16 @@
+id: sc500-q-0032
+exam: sc-500
+lang: fr
+scenario: "Votre équipe de sécurité doit empêcher les employés de coller du code source propriétaire dans des sites web d'IA générative tiers non approuvés et également empêcher Microsoft 365 Copilot de résumer les fichiers étiquetés Highly Confidential."
+question: "Quelle capacité Microsoft Purview fournit des évaluations unifiées et des stratégies DLP en un clic pour les deux scénarios ?"
+options:
+  - { id: a, text: "Microsoft Purview Data Security Posture Management (DSPM) for AI" }
+  - { id: b, text: "Enregistrement de session Azure Bastion" }
+  - { id: c, text: "Journaux de flux NSG Azure Network Watcher" }
+  - { id: d, text: "Microsoft Defender EASM" }
+explanation:
+  correct: "Microsoft Purview DSPM for AI fournit des évaluations hebdomadaires du partage excessif, la journalisation des interactions IA, DLP pour Microsoft 365 Copilot et Endpoint DLP pour les sites web d'IA tiers."
+  wrong:
+    b: "Azure Bastion enregistre les sessions RDP/SSH de VM, pas les invites IA ni DLP pour Copilot."
+    c: "Les journaux de flux NSG enregistrent les flux réseau de couche 4, pas les étiquettes de sensibilité ni les envois vers des navigateurs IA."
+    d: "Defender EASM découvre les actifs publics exposés à Internet, pas les stratégies DLP Purview internes."

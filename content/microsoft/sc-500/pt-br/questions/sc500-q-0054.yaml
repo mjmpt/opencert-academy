@@ -1,0 +1,16 @@
+id: sc500-q-0054
+exam: sc-500
+lang: pt-br
+scenario: "A conformidade regulatória exige manter os registros CommonSecurityLog do Microsoft Sentinel por 5 anos. Você deseja 90 dias de alertas KQL interativos rápidos e 5 anos de armazenamento de baixo custo dentro da mesma tabela do Log Analytics."
+question: "Como você deve configurar a retenção na tabela CommonSecurityLog?"
+options:
+  - { id: a, text: "Definir a retenção interativa como 90 dias e a retenção total (incluindo retenção de longo prazo) como 1.826 dias em CommonSecurityLog" }
+  - { id: b, text: "Definir a retenção interativa de todo o workspace como 730 dias" }
+  - { id: c, text: "Alternar CommonSecurityLog para a camada Auxiliary por apenas 90 dias" }
+  - { id: d, text: "Excluir logs após 90 dias e contar com a exclusão temporária do Azure Backup" }
+explanation:
+  correct: "Definir a retenção interativa por tabela para 90 dias (incluída gratuitamente no Sentinel) e a retenção total até 12 anos armazena dados mais antigos em Retenção de longo prazo de baixo custo dentro da mesma tabela."
+  wrong:
+    b: "A retenção interativa de 730 dias em todo o workspace é cara e ainda fica abaixo de 5 anos."
+    c: "A camada Auxiliary sozinha com 90 dias não retém dados por 5 anos."
+    d: "A exclusão temporária do Azure Backup não faz backup de linhas de tabela do Log Analytics."

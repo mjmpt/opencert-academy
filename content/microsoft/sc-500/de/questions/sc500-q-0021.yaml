@@ -1,0 +1,16 @@
+id: sc500-q-0021
+exam: sc-500
+lang: de
+scenario: "Ein Compliance-Beauftragter im Gesundheitswesen verlangt, dass Datenbankadministratoren mit sysadmin- oder db_owner-Rechten keine Klartext-Sozialversicherungsnummern von Patienten in Azure SQL Database einsehen können."
+question: "Welche Azure SQL-Sicherheitsfunktion erfüllt diese Anforderung?"
+options:
+  - { id: a, text: "Always Encrypted" }
+  - { id: b, text: "Transparent Data Encryption (TDE) mit vom Kunden verwalteten Schlüsseln" }
+  - { id: c, text: "Dynamische Datenmaskierung (DDM)" }
+  - { id: d, text: "Azure SQL Auditing" }
+explanation:
+  correct: "Always Encrypted verschlüsselt sensible Spalten clientseitig, bevor Daten SQL Server erreichen, sodass DBAs und die Datenbank-Engine niemals Klartext sehen."
+  wrong:
+    b: "TDE verschlüsselt physische Dateien und Sicherungen im Ruhezustand, doch DBAs sehen bei Abfragen der Datenbank weiterhin Klartext."
+    c: "Dynamische Datenmaskierung ist eine Maskierung auf der Darstellungsebene, die privilegierte Benutzer (db_owner/sysadmin) nicht daran hindert, unmaskierte Daten zu sehen."
+    d: "Auditing protokolliert Abfragen für Compliance; es verschlüsselt oder verbirgt keine Spaltenwerte vor DBAs."

@@ -1,0 +1,16 @@
+id: sc500-q-0021
+exam: sc-500
+lang: ja
+scenario: "ヘルスケア コンプライアンス担当者は、sysadmin または db_owner 特権を持つデータベース管理者が Azure SQL Database 内のプレーンテキストの患者 SSN を閲覧できないようにすることを求めています。"
+question: "この要件を満たす Azure SQL セキュリティ機能はどれですか？"
+options:
+  - { id: a, text: "Always Encrypted" }
+  - { id: b, text: "カスタマー マネージド キーを使用した Transparent Data Encryption (TDE)" }
+  - { id: c, text: "動的データ マスク (DDM)" }
+  - { id: d, text: "Azure SQL 監査" }
+explanation:
+  correct: "Always Encrypted はデータが SQL Server に到達する前にクライアント側で機密列を暗号化するため、DBA やデータベース エンジンがプレーンテキストを見ることは決してありません。"
+  wrong:
+    b: "TDE は保存時の物理ファイルとバックアップを暗号化しますが、データベースをクエリする DBA には引き続きプレーンテキストが表示されます。"
+    c: "動的データ マスクはプレゼンテーション レイヤーのマスクであり、特権ユーザー (`db_owner`/`sysadmin`) がマスクされていないデータを閲覧することをブロックしません。"
+    d: "監査はコンプライアンスのためにクエリを記録するものであり、DBA から列の値を暗号化したり隠したりするものではありません。"

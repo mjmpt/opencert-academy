@@ -1,0 +1,16 @@
+id: sc500-q-0058
+exam: sc-500
+lang: es
+scenario: "Habilitó el complemento de Microsoft Sentinel en Security Copilot, pero los prompts que consultan su área de trabajo de Sentinel no logran localizar incidentes ni tablas."
+question: "¿Qué paso de configuración se requiere para el complemento de Microsoft Sentinel?"
+options:
+  - { id: a, text: "Configurar los ajustes del complemento de Sentinel con su Subscription ID de Azure, Resource Group y nombre del área de trabajo de Sentinel" }
+  - { id: b, text: "Aprovisionar un StackSet de CloudFormation de AWS independiente" }
+  - { id: c, text: "Habilitar Always Encrypted en el área de trabajo de Sentinel" }
+  - { id: d, text: "Convertir todas las tablas de Sentinel en tablas personalizadas `_CL`" }
+explanation:
+  correct: "El complemento de Microsoft Sentinel en Security Copilot requiere la configuración explícita de Subscription ID, Resource Group y nombre del área de trabajo antes de poder consultar su área de trabajo."
+  wrong:
+    b: "AWS CloudFormation se usa para la incorporación de AWS en Defender for Cloud, no para el complemento de Sentinel."
+    c: "Always Encrypted es una característica de Azure SQL, no una configuración del área de trabajo de Log Analytics."
+    d: "Las tablas estándar de Sentinel no necesitan convertirse a `_CL`."

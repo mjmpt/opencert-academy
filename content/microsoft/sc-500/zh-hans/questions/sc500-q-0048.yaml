@@ -1,0 +1,16 @@
+id: sc500-q-0048
+exam: sc-500
+lang: zh-hans
+scenario: "一支红队在贵公司市场团队多年前注册却已遗忘的域名上，发现了一台未打补丁的 Jenkins 服务器以及一条指向已删除 Azure App Service 的悬空 CNAME 记录。"
+question: "哪项 Microsoft 安全服务专为由外向内发现这些未知外部资产而设计？"
+options:
+  - { id: a, text: "Microsoft Defender 外部攻击面管理 (Defender EASM)" }
+  - { id: b, text: "Azure Policy DeployIfNotExists" }
+  - { id: c, text: "Microsoft Defender for Key Vault" }
+  - { id: d, text: "Azure SQL 漏洞评估" }
+explanation:
+  correct: "Defender EASM 从已知种子（域、IP、ASN）爬取公共 Internet，以攻击者由外向内的视角发现影子 IT、被遗忘的域、悬空 DNS 和暴露的漏洞。"
+  wrong:
+    b: "Azure Policy 仅评估已连接 Azure 管理组和订阅中的已知资源。"
+    c: "Defender for Key Vault 监控 Key Vault 访问遥测。"
+    d: "SQL 漏洞评估扫描已知的 Azure SQL 数据库。"

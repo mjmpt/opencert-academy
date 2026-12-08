@@ -1,0 +1,16 @@
+id: sc500-q-0057
+exam: sc-500
+lang: ja
+scenario: "SOC エンジニアがワークスペースのデータ所在地設定を変更したりカスタム プラグインをアップロードしたりできないようにしつつ、Security Copilot プロンプトを実行し、プロンプトブックを構築して共有し、承認済みプラグインを使用できるようにしたいと考えています。"
+question: "どの Security Copilot ロールと所有者設定を構成する必要がありますか？"
+options:
+  - { id: a, text: "エンジニアに Copilot Contributor を割り当て、カスタム プラグインの管理を所有者のみに制限する" }
+  - { id: b, text: "すべての SOC エンジニアに Copilot Owner を割り当てる" }
+  - { id: c, text: "エンジニアに Microsoft Sentinel Automation Contributor を割り当てる" }
+  - { id: d, text: "ワークスペース内のすべての Microsoft プラグインを無効にする" }
+explanation:
+  correct: "Copilot Contributor はアナリストによるプロンプトおよびプロンプトブックの実行を許可し、カスタム プラグイン管理を Copilot 所有者に制限することで未承認のプラグインのアップロードを防止します。"
+  wrong:
+    b: "Copilot Owner はワークスペース設定とロール割り当てに対する完全な制御を付与します。"
+    c: "Sentinel Automation Contributor は Sentinel サービス プリンシパル ロールであり、Security Copilot ロールではありません。"
+    d: "Microsoft プラグインを無効にすると、アナリストが Sentinel や Defender XDR をクエリできなくなります。"

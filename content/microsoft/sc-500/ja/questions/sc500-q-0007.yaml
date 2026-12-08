@@ -1,0 +1,16 @@
+id: sc500-q-0007
+exam: sc-500
+lang: ja
+scenario: "Azure Storage と Azure SQL Transparent Data Encryption 用のカスタマー マネージド キー (CMK) を格納するために Azure Key Vault を構成しています。"
+question: "Key Vault で有効にする必要がある 2 つの削除保護設定はどれですか？"
+options:
+  - { id: a, text: "論理的な削除 (Soft delete) と消去保護 (Purge protection)" }
+  - { id: b, text: "ReadOnly ロックと診断ログ記録" }
+  - { id: c, text: "コンテナー アクセス ポリシーと Standard SKU" }
+  - { id: d, text: "ファイアウォール バイパスと証明書の自動ローテーション" }
+explanation:
+  correct: "侵害された削除や誤った削除によって暗号化されたデータが永久に破壊されないよう、カスタマー マネージド キーを格納するすべての Key Vault では論理的な削除と消去保護の両方が必須です。"
+  wrong:
+    b: "リソース ロックとログ記録は優れたガバナンス制御ですが、消去保護に関するプラットフォームの CMK 要件を満たしません。"
+    c: "アクセス モデルと SKU はキーの完全消去から保護しません。"
+    d: "ファイアウォール バイパスと自動ローテーションは、キーの完全削除を防止しません。"

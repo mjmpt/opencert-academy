@@ -1,0 +1,16 @@
+id: sc500-q-0004
+exam: sc-500
+lang: es
+scenario: "Debe implementar una nueva directiva de Conditional Access que exija dispositivos compatibles para todo acceso a Azure Management, asegurándose de no bloquear accidentalmente a los administradores ni interrumpir scripts de automatización."
+question: "¿Qué debe hacer antes de activar la directiva?"
+options:
+  - { id: a, text: "Habilitar la directiva en modo Solo informes, excluir las cuentas de acceso de emergencia e inspeccionar los Registros de inicio de sesión" }
+  - { id: b, text: "Deshabilitar primero todas las directivas existentes de Conditional Access para que no entren en conflicto" }
+  - { id: c, text: "Habilitar el MFA heredado por usuario para todos los usuarios como respaldo" }
+  - { id: d, text: "Eliminar las asignaciones del rol Global Administrator para todos los usuarios" }
+explanation:
+  correct: "El modo Solo informes evalúa y registra el impacto de la directiva en los Registros de inicio de sesión sin bloquear a los usuarios, y excluir las cuentas de acceso de emergencia (break-glass) evita el bloqueo del inquilino."
+  wrong:
+    b: "Deshabilitar las directivas existentes debilita la seguridad del inquilino y no prueba la nueva directiva de manera segura."
+    c: "El MFA heredado por usuario no prueba el cumplimiento del dispositivo ni reemplaza la validación de Conditional Access."
+    d: "Eliminar las asignaciones de Global Administrator no prueba el impacto de la directiva y puede provocar un bloqueo administrativo."

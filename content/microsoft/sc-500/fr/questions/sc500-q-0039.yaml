@@ -1,0 +1,16 @@
+id: sc500-q-0039
+exam: sc-500
+lang: fr
+scenario: "Plusieurs VM Linux de production ne peuvent pas exécuter d'agents de sécurité invités en raison de contraintes de certification du noyau, mais votre équipe de sécurité doit tout de même détecter les CVE OS/paquets et les programmes malveillants dormants sur leurs disques."
+question: "Quelle fonctionnalité de Defender for Cloud offre cette capacité ?"
+options:
+  - { id: a, text: "L'analyse sans agent des VM dans Defender for Servers Plan 2" }
+  - { id: b, text: "L'accès Just-in-time (JIT) aux VM" }
+  - { id: c, text: "Microsoft Defender for Servers Plan 1" }
+  - { id: d, text: "L'enregistrement de session Azure Bastion" }
+explanation:
+  correct: "Defender for Servers Plan 2 inclut l'analyse sans agent des VM, qui analyse des instantanés de disques hors bande pour les CVE et les malwares sans installer aucun agent invité."
+  wrong:
+    b: "L'accès JIT aux VM contrôle les règles NSG entrantes pour RDP/SSH ; il n'analyse pas les disques pour les CVE ou les malwares."
+    c: "Le Plan 1 s'appuie sur l'agent invité MDE et n'inclut pas l'analyse sans agent."
+    d: "L'enregistrement de session Azure Bastion capture la vidéo RDP/SSH, pas les CVE ou malwares sur disque."

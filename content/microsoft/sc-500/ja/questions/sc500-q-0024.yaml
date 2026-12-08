@@ -1,0 +1,16 @@
+id: sc500-q-0024
+exam: sc-500
+lang: ja
+scenario: "SOC は、Azure SQL Database に対して実行されたすべてのスキーマ変更、ログイン失敗、およびクエリに対して、リアルタイムの KQL ハンティング クエリと Sentinel 分析ルールを実行したいと考えています。"
+question: "どの Azure SQL 監査の宛先を有効にする必要がありますか？"
+options:
+  - { id: a, text: "Log Analytics ワークスペース" }
+  - { id: b, text: "Azure Blob Storage の不変コンテナーのみ" }
+  - { id: c, text: "Azure Key Vault AuditEvent" }
+  - { id: d, text: "ローカル VM Windows イベント ログ" }
+explanation:
+  correct: "Azure SQL 監査ログを Log Analytics ワークスペースに送信すると、KQL と Microsoft Sentinel で即座にクエリ可能になります。"
+  wrong:
+    b: "Azure Storage は低コストのアーカイブには最適ですが、リアルタイムの KQL ハンティングや Sentinel 分析ルールには適していません。"
+    c: "Key Vault `AuditEvent` はコンテナーのシークレット/キー操作を記録するものであり、SQL データベースのクエリではありません。"
+    d: "Azure SQL Database は PaaS サービスであり、アクセス可能な VM Windows イベント ログを持ちません。"

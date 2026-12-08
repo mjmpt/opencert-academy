@@ -1,0 +1,16 @@
+id: sc500-q-0027
+exam: sc-500
+lang: zh-hans
+scenario: "VNet 中的一台 VM 无法通过 TCP 8443 访问外部 API。该处同时附加了子网 NSG 和 NIC NSG，您希望立即验证究竟是哪一条确切规则丢弃了出站数据包。"
+question: "您应运行哪项 Azure Network Watcher 工具？"
+options:
+  - { id: a, text: "IP 流验证" }
+  - { id: b, text: "连接监视器" }
+  - { id: c, text: "数据包捕获" }
+  - { id: d, text: "VPN 故障排除" }
+explanation:
+  correct: "IP 流验证针对 VM NIC 评估特定的五元组，并报告 Allowed 或 Denied 以及确切的生效 NSG 或 AVNM 规则名称。"
+  wrong:
+    b: "连接监视器长期跟踪端到端延迟和可达性，而不是指出确切的阻止性 NSG 规则。"
+    c: "数据包捕获在 VM NIC 上记录原始流量，无法显示哪条 NSG 规则丢弃了出站数据包。"
+    d: "VPN 故障排除用于诊断 VPN 网关和连接，而非 VM NSG 规则。"

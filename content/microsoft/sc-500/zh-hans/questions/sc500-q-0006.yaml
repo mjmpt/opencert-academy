@@ -1,0 +1,16 @@
+id: sc500-q-0006
+exam: sc-500
+lang: zh-hans
+scenario: "一个应用程序仅需要读取 Azure Key Vault 中名为 DbPassword 的单个特定机密的权限，而该保管库中还存有另外 40 个敏感机密。"
+question: "您应配置哪种 Key Vault 权限模型和角色？"
+options:
+  - { id: a, text: "具有 Get 和 List 机密权限的保管库访问策略" }
+  - { id: b, text: "在单个机密作用域分配了 Key Vault Secrets User 的 Azure RBAC 授权" }
+  - { id: c, text: "在 Key Vault 资源作用域分配的 Azure RBAC Contributor" }
+  - { id: d, text: "在资源组作用域分配的管理平面 Reader 角色" }
+explanation:
+  correct: "Azure RBAC 支持按对象划分作用域，使您能够在单个机密的资源 ID 上分配 `Key Vault Secrets User`。"
+  wrong:
+    a: "保管库访问策略应用于整个保管库，无法将访问限制到单个机密。"
+    c: "Contributor 是管理平面角色，不授予读取机密值的数据平面权限。"
+    d: "Reader 是管理平面角色，允许主体查看保管库属性，而不能读取机密值。"

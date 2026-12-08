@@ -1,0 +1,16 @@
+id: sc500-q-0012
+exam: sc-500
+lang: zh-hans
+scenario: "您希望防止任何管理员（包括订阅 Owner）意外删除生产恢复服务保管库，同时仍允许日常备份作业和策略更新正常运行。"
+question: "您应配置哪种资源锁和 Azure 备份功能？"
+options:
+  - { id: a, text: "在保管库上配置 CanNotDelete 资源锁，外加锁定不可变性和使用隔离资源防护的多用户授权 (MUA)" }
+  - { id: b, text: "在保管库上配置 ReadOnly 资源锁，不配置 MUA" }
+  - { id: c, text: "不配置任何资源锁，仅使用 Audit Azure Policy 定义" }
+  - { id: d, text: "向所有备份操作员分配 Contributor RBAC 角色" }
+explanation:
+  correct: "CanNotDelete 会阻止删除操作同时允许运营写入，而锁定不可变性加上配合隔离资源防护的 MUA 可保护备份免受内部人员或勒索软件的篡改。"
+  wrong:
+    b: "ReadOnly 锁会阻止恢复服务保管库操作所需的控制平面写入。"
+    c: "Audit 策略不会阻止删除操作。"
+    d: "Contributor 角色分配无法阻止 Owner 删除保管库。"

@@ -1,0 +1,16 @@
+id: sc500-q-0026
+exam: sc-500
+lang: ja
+scenario: "中央のネットワーク チームは、30 個の VNet 全体でインターネットからの受信 TCP 3389 をブロックし、ローカルのワークロード チームが優先度 100 で NSG Allow ルールを作成したとしてもトラフィックがドロップされるようにしたいと考えています。"
+question: "どの Azure Virtual Network Manager (AVNM) セキュリティ管理者ルール アクションを構成する必要がありますか？"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Allow" }
+  - { id: c, text: "AlwaysAllow" }
+  - { id: d, text: "Audit" }
+explanation:
+  correct: "AVNM セキュリティ管理者ルールは NSG より前に評価されます。`Deny` アクションは一致するトラフィックを即座にドロップし、ローカルの NSG ルールでオーバーライドすることはできません。"
+  wrong:
+    b: "`Allow` は管理者レイヤーを通過するトラフィックを許可しますが、評価を引き続きローカル NSG に渡します。"
+    c: "`AlwaysAllow` はトラフィックを許可し、ローカル NSG をバイパスします。"
+    d: "`Audit` は Azure Policy の効果であり、AVNM セキュリティ管理者ルール アクションではありません。"

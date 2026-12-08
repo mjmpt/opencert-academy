@@ -1,0 +1,16 @@
+id: sc500-q-0006
+exam: sc-500
+lang: fr
+scenario: "Une application a besoin d'un accès en lecture à un seul secret spécifique nommé DbPassword dans un Azure Key Vault qui contient également 40 autres secrets sensibles."
+question: "Quel modèle d'autorisation Key Vault et quel rôle devez-vous configurer ?"
+options:
+  - { id: a, text: "Stratégie d'accès du coffre avec autorisations Get et List sur les secrets" }
+  - { id: b, text: "Autorisation Azure RBAC avec Key Vault Secrets User attribué à la portée individuelle du secret" }
+  - { id: c, text: "Azure RBAC Contributor attribué à la portée de la ressource Key Vault" }
+  - { id: d, text: "Rôle Reader du plan de gestion à la portée du groupe de ressources" }
+explanation:
+  correct: "Azure RBAC prend en charge le ciblage par objet, vous permettant d'attribuer `Key Vault Secrets User` sur l'ID de ressource du secret unique."
+  wrong:
+    a: "Les stratégies d'accès du coffre s'appliquent à tout le coffre et ne peuvent pas restreindre l'accès à un seul secret."
+    c: "Contributor est un rôle du plan de gestion et n'accorde pas d'autorisation sur le plan de données pour lire les valeurs de secrets."
+    d: "Reader est un rôle du plan de gestion qui permet à un principal de consulter les propriétés du coffre, pas de lire les valeurs de secrets."

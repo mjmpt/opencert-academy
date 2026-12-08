@@ -1,0 +1,16 @@
+id: sc500-q-0018
+exam: sc-500
+lang: es
+scenario: "Los clientes cargan archivos PDF en un contenedor de Azure Blob. Habilitó el análisis de malware al cargar de Microsoft Defender for Storage y debe impedir que las aplicaciones administrativas lean cualquier blob que no haya pasado el análisis."
+question: "¿Qué dos mecanismos aplican esto automáticamente?"
+options:
+  - { id: a, text: "Suscribir una Azure Function a eventos MalwareScanningResult de Event Grid para poner en cuarentena los blobs maliciosos, y aplicar una condición ABAC de Azure RBAC que compruebe la etiqueta de índice de blob Malware Scanning scan result" }
+  - { id: b, text: "Habilitar la eliminación temporal en la cuenta de almacenamiento y esperar 14 días antes de leer" }
+  - { id: c, text: "Confiar en que Defender for Storage elimine automáticamente los blobs maliciosos al cargarlos" }
+  - { id: d, text: "Deshabilitar los Private Endpoints en la cuenta de almacenamiento" }
+explanation:
+  correct: "Defender for Storage escribe el veredicto del análisis en etiquetas de índice de blob y emite eventos de Event Grid en lugar de eliminar blobs automáticamente; combinar la cuarentena de Event Grid con una condición ABAC bloquea las lecturas hasta que el archivo esté limpio."
+  wrong:
+    b: "La eliminación temporal conserva blobs eliminados; no bloquea la lectura de blobs infectados."
+    c: "Defender for Storage informa veredictos y no elimina blobs automáticamente."
+    d: "Deshabilitar los Private Endpoints debilita la seguridad de red y no filtra malware."

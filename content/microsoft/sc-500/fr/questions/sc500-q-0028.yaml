@@ -1,0 +1,16 @@
+id: sc500-q-0028
+exam: sc-500
+lang: fr
+scenario: "Vous souhaitez empêcher une VM Azure compromise d'exfiltrer des données vers le compte Azure Storage d'un attaquant dans la même région Azure, tout en lui permettant d'atteindre votre compte de stockage d'entreprise de manière privée."
+question: "Quel contrôle réseau devez-vous déployer ?"
+options:
+  - { id: a, text: "Un Azure Private Endpoint ciblant votre compte de stockage d'entreprise spécifique" }
+  - { id: b, text: "Un VNet Service Endpoint pour Microsoft.Storage" }
+  - { id: c, text: "Un Application Security Group sur le compte de stockage" }
+  - { id: d, text: "Azure Bastion SKU Standard" }
+explanation:
+  correct: "Un Private Endpoint pointe vers un seul ID de ressource spécifique et s'associe aux NSG/DNS pour empêcher l'exfiltration vers d'autres comptes de stockage de la région, contrairement aux Service Endpoints."
+  wrong:
+    b: "Les VNet Service Endpoints autorisent le trafic vers n'importe quel compte de stockage de la région Azure, y compris le compte d'un attaquant."
+    c: "Les Application Security Groups regroupent les cartes réseau de VM, pas les comptes de stockage PaaS."
+    d: "Azure Bastion relaie les sessions de gestion RDP/SSH, pas l'exfiltration du plan de données Storage."

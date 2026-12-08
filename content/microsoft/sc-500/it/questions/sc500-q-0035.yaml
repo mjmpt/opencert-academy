@@ -1,0 +1,16 @@
+id: sc500-q-0035
+exam: sc-500
+lang: it
+scenario: "Sta configurando una policy in ingresso di Azure API Management AI Gateway per filtrare i prompt degli utenti contro jailbreak e contenuti dannosi utilizzando Azure AI Content Safety."
+question: "Completi il nome dell'elemento di policy APIM: <____ backend-id=\"content-safety-backend\" shield-prompt=\"true\">"
+options:
+  - { id: a, text: "llm-content-safety" }
+  - { id: b, text: "llm-token-limit" }
+  - { id: c, text: "validate-jwt" }
+  - { id: d, text: "ip-filter" }
+explanation:
+  correct: "La policy `<llm-content-safety>` integra Azure AI Content Safety (incluso Prompt Shields quando `shield-prompt=\"true\"`) in APIM AI Gateway."
+  wrong:
+    b: "`llm-token-limit` impone quote di token anziché il controllo di sicurezza dei contenuti."
+    c: "`validate-jwt` convalida i token bearer OAuth, non la sicurezza dei prompt."
+    d: "`ip-filter` limita gli indirizzi IP dei chiamanti, non il contenuto dei prompt."

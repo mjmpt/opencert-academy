@@ -1,0 +1,16 @@
+id: sc500-q-0006
+exam: sc-500
+lang: es
+scenario: "Una aplicación necesita acceso de lectura únicamente a un secreto específico llamado DbPassword dentro de un Azure Key Vault que también contiene otros 40 secretos confidenciales."
+question: "¿Qué modelo de permisos y rol de Key Vault debe configurar?"
+options:
+  - { id: a, text: "Directiva de acceso del almacén con permisos de secretos Get y List" }
+  - { id: b, text: "Autorización de Azure RBAC con Key Vault Secrets User asignado en el ámbito del secreto individual" }
+  - { id: c, text: "Contributor de Azure RBAC asignado en el ámbito del recurso de Key Vault" }
+  - { id: d, text: "Rol Reader del plano de administración en el ámbito del grupo de recursos" }
+explanation:
+  correct: "Azure RBAC admite ámbito por objeto, lo que le permite asignar `Key Vault Secrets User` en el ID de recurso del secreto individual."
+  wrong:
+    a: "Las directivas de acceso del almacén se aplican a todo el almacén y no pueden restringir el acceso a un solo secreto."
+    c: "Contributor es un rol del plano de administración y no concede permiso del plano de datos para leer valores de secretos."
+    d: "Reader es un rol del plano de administración que permite a una entidad ver las propiedades del almacén, no leer valores de secretos."

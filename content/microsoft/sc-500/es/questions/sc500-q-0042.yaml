@@ -1,0 +1,16 @@
+id: sc500-q-0042
+exam: sc-500
+lang: es
+scenario: "Su equipo utiliza Azure Logic Apps (Consumption) para procesar flujos de trabajo de incorporación de clientes que incluyen claves de API y datos personales. Los auditores informan que cualquier persona con acceso RBAC de Logic App Operator puede leer esos secretos en texto plano dentro del Historial de ejecuciones."
+question: "¿Qué característica de Logic Apps oculta las cargas útiles confidenciales en el Historial de ejecuciones?"
+options:
+  - { id: a, text: "Habilitar Entradas seguras y Salidas seguras en las acciones confidenciales del flujo de trabajo" }
+  - { id: b, text: "Habilitar la eliminación temporal de Azure Backup" }
+  - { id: c, text: "Cambiar la Logic App para usar HTTP en lugar de HTTPS" }
+  - { id: d, text: "Asignar Logic App Contributor a todos los operadores" }
+explanation:
+  correct: "Habilitar Entradas seguras y Salidas seguras en las acciones de Logic Apps ofusca los datos confidenciales en los registros del Historial de ejecuciones para que los operadores no puedan leer secretos ni PII."
+  wrong:
+    b: "La eliminación temporal de Azure Backup no enmascara el Historial de ejecuciones de Logic Apps."
+    c: "Usar HTTP debilita la seguridad del transporte y no enmascara el Historial de ejecuciones."
+    d: "Asignar Contributor concede permisos aún más amplios en lugar de ocultar las cargas útiles confidenciales de ejecución."

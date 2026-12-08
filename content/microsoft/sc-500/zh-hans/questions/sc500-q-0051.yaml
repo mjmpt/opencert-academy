@@ -1,0 +1,16 @@
+id: sc500-q-0051
+exam: sc-500
+lang: zh-hans
+scenario: "您正在将一级 SOC 分析人员接入 Microsoft Sentinel。他们必须对事件进行分类处置、分配、注释和关闭，但绝不能创建或修改分析规则或数据连接器。"
+question: "您应分配哪个内置 Sentinel RBAC 角色？"
+options:
+  - { id: a, text: "Microsoft Sentinel Responder" }
+  - { id: b, text: "Microsoft Sentinel Contributor" }
+  - { id: c, text: "Microsoft Sentinel Reader" }
+  - { id: d, text: "Microsoft Sentinel Automation Contributor" }
+explanation:
+  correct: "Microsoft Sentinel Responder 允许分析人员查看数据和管理事件（分配、分类处置、关闭），而没有创建或编辑分析规则的权限。"
+  wrong:
+    b: "Sentinel Contributor 还允许创建和编辑分析规则与工作簿，违反了最小特权原则。"
+    c: "Sentinel Reader 是只读的，无法分配、更新或关闭事件。"
+    d: "Sentinel Automation Contributor 由 Sentinel 的服务主体用于从自动化规则运行 playbook，不用于人类分析人员。"

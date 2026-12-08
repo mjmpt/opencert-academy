@@ -1,0 +1,16 @@
+id: sc500-q-0029
+exam: sc-500
+lang: it
+scenario: "Il Suo team di sicurezza richiede che Azure Firewall decrittografi il traffico HTTPS in uscita, ispezioni i percorsi URL completi (oltre ai FQDN di dominio) e blocchi le firme degli exploit tramite IDPS."
+question: "Quale SKU di Azure Firewall è necessario?"
+options:
+  - { id: a, text: "Azure Firewall Premium" }
+  - { id: b, text: "Azure Firewall Standard" }
+  - { id: c, text: "Azure Firewall Basic" }
+  - { id: d, text: "Standard Load Balancer con NSG" }
+explanation:
+  correct: "Ispezione TLS, filtraggio completo dei percorsi URL e IDPS basato su firme sono esclusivi di Azure Firewall Premium."
+  wrong:
+    b: "Azure Firewall Standard supporta il filtraggio FQDN a livello di dominio e l'intelligence sulle minacce, non l'ispezione TLS, il filtraggio URL o l'IDPS."
+    c: "Azure Firewall Basic è uno SKU base privo di ispezione TLS o IDPS."
+    d: "Load Balancer e NSG operano a livello 4 e non eseguono ispezione TLS né IDPS."

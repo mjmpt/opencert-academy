@@ -1,0 +1,16 @@
+id: sc500-q-0038
+exam: sc-500
+lang: es
+scenario: "Desea implementar una única instancia de Azure Bastion en una VNet concentradora para proporcionar acceso RDP y SSH a VM en tres VNets radiales emparejadas, además de admitir túneles de CLI nativos y conexiones basadas en IP hacia servidores locales."
+question: "¿Qué SKU mínima de Azure Bastion se requiere?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Developer" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Free" }
+explanation:
+  correct: "Azure Bastion Standard (o Premium) es necesario para compatibilidad con emparejamiento de VNet, túnel de cliente nativo y conexiones basadas en IP."
+  wrong:
+    b: "La SKU Developer se conecta a una única VM en el portal sin emparejamiento de VNet ni compatibilidad con cliente nativo."
+    c: "La SKU Basic solo admite acceso basado en explorador dentro de una única VNet (sin emparejamiento, sin cliente nativo y sin conexión basada en IP)."
+    d: "No existe ninguna SKU Free para Azure Bastion."

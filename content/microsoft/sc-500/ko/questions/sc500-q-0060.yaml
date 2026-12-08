@@ -1,0 +1,16 @@
+id: sc500-q-0060
+exam: sc-500
+lang: ko
+scenario: "새 Microsoft Security Copilot 작업 영역을 구동하기 위해 Azure에서 컴퓨팅 용량을 배포하고 있습니다."
+question: "Microsoft Security Copilot 용량은 ____라는 단위로 프로비저닝되고 과금됩니다."
+options:
+  - { id: a, text: "Security Compute Units" }
+  - { id: b, text: "Database Transaction Units" }
+  - { id: c, text: "Provisioned Throughput Units" }
+  - { id: d, text: "Virtual Machine Core Units" }
+explanation:
+  correct: "Microsoft Security Copilot 용량은 `Microsoft.SecurityCopilot/capacities`를 통해 보안 컴퓨팅 단위(Security Compute Units, SCU)를 사용하여 프로비저닝되고 과금됩니다."
+  wrong:
+    b: "Database Transaction Units(DTU)는 Azure SQL Database 성능 메트릭입니다."
+    c: "Provisioned Throughput Units(PTU)는 Security Copilot이 아니라 Azure OpenAI / Microsoft Foundry 모델 배포에 사용됩니다."
+    d: "Virtual Machine Core Units는 Security Copilot 용량 단위가 아닙니다."

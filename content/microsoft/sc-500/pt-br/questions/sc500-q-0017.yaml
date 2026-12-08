@@ -1,0 +1,16 @@
+id: sc500-q-0017
+exam: sc-500
+lang: pt-br
+scenario: "Você definiu a ação padrão do firewall de uma conta de Armazenamento do Azure como Deny e adicionou o endereço IP público da sua VM do Azure à lista de permissões de IP. No entanto, scripts executados nessa VM na mesma região do Azure ainda recebem 403 AuthorizationFailure."
+question: "Por que a conexão está falhando e como você corrige isso?"
+options:
+  - { id: a, text: "O tráfego de VMs do Azure na mesma região usa IPs internos do Azure; adicione a regra de sub-rede da VNet (endpoint de serviço) ou use um Endpoint Privado" }
+  - { id: b, text: "Os firewalls de armazenamento bloqueiam apenas endereços IPv6, portanto você deve desabilitar o IPv6 na VM" }
+  - { id: c, text: "Você deve habilitar o acesso por Chave Compartilhada na conta de armazenamento" }
+  - { id: d, text: "Você deve definir a versão mínima do TLS como 1.0" }
+explanation:
+  correct: "O tráfego de VMs na mesma região do Azure para o Armazenamento do Azure trafega por endereços IP internos do Azure, ignorando listas de permissões de IP público. Use uma regra de sub-rede de VNet ou Endpoint Privado."
+  wrong:
+    b: "As regras de IP do firewall de armazenamento avaliam IPv4; o problema é o roteamento interno do Azure, não o IPv6."
+    c: "O acesso por Chave Compartilhada não contorna regras de firewall de rede."
+    d: "Reduzir o TLS para 1.0 enfraquece a segurança e não resolve o roteamento do firewall."

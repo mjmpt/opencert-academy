@@ -1,0 +1,16 @@
+id: sc500-q-0033
+exam: sc-500
+lang: de
+scenario: "Bei einem autonomen KI-Agent, der mit Microsoft Entra Agent ID authentifiziert ist, besteht der Verdacht einer Manipulation durch indirekte Prompt-Injection. Sie müssen jede Microsoft Graph-Berechtigung, jede Azure RBAC-Rolle und jeden sensiblen Datenspeicher sehen, den der Agent erreichen kann."
+question: "Wo sollten Sie den Explosionsradius der Agent-Identität analysieren?"
+options:
+  - { id: a, text: "Microsoft Defender XDR Exposure Management / Angriffsflächenkarte (Attack Surface Map)" }
+  - { id: b, text: "Blatt für vorläufiges Löschen in Azure Key Vault" }
+  - { id: c, text: "Umgebungseinstellungen der Azure Storage-Firewall" }
+  - { id: d, text: "Abrechnungsseite im Microsoft 365 Admin Center" }
+explanation:
+  correct: "Microsoft Defender XDR integriert sich in Exposure Management mit Microsoft Entra Agent ID, um Explosionsradius, Sponsoren, Berechtigungen und mehrstufige Angriffspfade zu visualisieren."
+  wrong:
+    b: "Vorläufiges Löschen in Key Vault zeigt gelöschte Tresorobjekte, keine Angriffspfade von Agent-Identitäten."
+    c: "Storage-Firewalleinstellungen bilden keine Entra Agent ID-Berechtigungen oder Graph-Bereiche ab."
+    d: "Die Abrechnungsseite zeigt Lizenzen, keinen Sicherheits-Explosionsradius."

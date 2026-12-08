@@ -1,0 +1,16 @@
+id: sc500-q-0055
+exam: sc-500
+lang: es
+scenario: "Está creando una tabla de registros personalizada en un área de trabajo de Log Analytics de Microsoft Sentinel para almacenar registros de auditoría JSON de un servicio interno de pagos mediante la Logs Ingestion API."
+question: "Complete el comando de Azure CLI con un sufijo válido de nombre de tabla personalizada: az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____"
+options:
+  - { id: a, text: "_CL" }
+  - { id: b, text: "_LOG" }
+  - { id: c, text: "_AZ" }
+  - { id: d, text: "_JSON" }
+explanation:
+  correct: "Las tablas de registros personalizadas en Azure Monitor Log Analytics / Microsoft Sentinel deben terminar con el sufijo `_CL`."
+  wrong:
+    b: "`_LOG` no es el sufijo obligatorio de tabla personalizada en Log Analytics."
+    c: "`_AZ` no es un sufijo válido de tabla personalizada."
+    d: "`_JSON` no es el sufijo obligatorio de tabla personalizada."

@@ -1,0 +1,16 @@
+id: sc500-q-0003
+exam: sc-500
+lang: it
+scenario: "Sta distribuendo un pool di cinque istanze di Azure Virtual Machine Scale Set che necessitano tutte delle identiche autorizzazioni Storage Blob Data Reader su un singolo account di archiviazione, e desidera effettuare il pre-provisioning dell'assegnazione RBAC prima di distribuire le VM."
+question: "Quale tipo di identità è opportuno utilizzare?"
+options:
+  - { id: a, text: "Identità gestita assegnata dal sistema su ciascuna VM" }
+  - { id: b, text: "Identità gestita assegnata dall'utente condivisa tra le istanze" }
+  - { id: c, text: "Registrazione app con un client secret condiviso" }
+  - { id: d, text: "Account utente personale di Microsoft Entra" }
+explanation:
+  correct: "Un'identità gestita assegnata dall'utente è una risorsa Azure autonoma con un ciclo di vita indipendente, che consente il pre-provisioning RBAC e la condivisione tra più risorse di calcolo."
+  wrong:
+    a: "Le identità gestite assegnate dal sistema hanno un rapporto 1 a 1 con una singola risorsa e non possono essere create né ricevere assegnazioni RBAC prima che esista la risorsa di calcolo."
+    c: "I client secret introducono rischi di archiviazione e rotazione delle credenziali che le identità gestite eliminano."
+    d: "Gli account utente non devono essere utilizzati per carichi di lavoro server-to-server non interattivi."

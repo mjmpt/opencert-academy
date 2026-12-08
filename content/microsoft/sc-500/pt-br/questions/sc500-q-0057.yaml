@@ -1,0 +1,16 @@
+id: sc500-q-0057
+exam: sc-500
+lang: pt-br
+scenario: "Você deseja que engenheiros do SOC executem prompts do Security Copilot, criem e compartilhem promptbooks e usem plugins aprovados, sem permitir que alterem configurações de residência de dados do workspace ou carreguem plugins personalizados."
+question: "Qual função do Security Copilot e configuração de Proprietário você deve configurar?"
+options:
+  - { id: a, text: "Atribuir Copilot Contributor aos engenheiros e restringir o gerenciamento de plugins personalizados apenas para Proprietários" }
+  - { id: b, text: "Atribuir Copilot Owner a todos os engenheiros do SOC" }
+  - { id: c, text: "Atribuir Microsoft Sentinel Automation Contributor aos engenheiros" }
+  - { id: d, text: "Desabilitar todos os plugins da Microsoft no workspace" }
+explanation:
+  correct: "Copilot Contributor permite que analistas executem prompts e promptbooks, enquanto restringir o gerenciamento de plugins personalizados aos Copilot Owners impede uploads de plugins não autorizados."
+  wrong:
+    b: "Copilot Owner concede controle total sobre configurações do workspace e atribuições de função."
+    c: "Sentinel Automation Contributor é uma função de principal de serviço do Sentinel, não uma função do Security Copilot."
+    d: "Desabilitar plugins da Microsoft impede que analistas consultem o Sentinel e o Defender XDR."

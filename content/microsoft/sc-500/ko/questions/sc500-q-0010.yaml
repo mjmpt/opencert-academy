@@ -1,0 +1,16 @@
+id: sc500-q-0010
+exam: sc-500
+lang: ko
+scenario: "Azure CLI를 통해 새 Azure Key Vault를 배포하고 있으며 RBAC 권한 부여와 되돌릴 수 없는 삭제 보호가 사용 설정되었는지 확인해야 합니다."
+question: "Azure CLI 명령을 완성하십시오: az keyvault create -n kv-prod -g rg-sec --enable-rbac-authorization true --enable-____-protection true"
+options:
+  - { id: a, text: "purge" }
+  - { id: b, text: "soft" }
+  - { id: c, text: "lock" }
+  - { id: d, text: "vault" }
+explanation:
+  correct: "`--enable-purge-protection true` 플래그는 제거 보호를 사용하도록 설정하여 보존 기간이 만료되기 전에 일시 삭제된 자격 증명 모음과 키가 영구적으로 제거되지 않도록 합니다."
+  wrong:
+    b: "일시 삭제는 기본적으로 사용 설정되며 `--enable-soft-protection`이 아니라 `--enable-soft-delete`를 사용합니다."
+    c: "`az keyvault create`에는 `--enable-lock-protection` 매개 변수가 없습니다."
+    d: "`az keyvault create`에는 `--enable-vault-protection` 매개 변수가 없습니다."

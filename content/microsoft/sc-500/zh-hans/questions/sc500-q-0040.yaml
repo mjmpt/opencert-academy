@@ -1,0 +1,16 @@
+id: sc500-q-0040
+exam: sc-500
+lang: zh-hans
+scenario: "您正在创建一个在中心虚拟网络中部署 Azure Bastion Standard 所需的专用子网。"
+question: "请使用必需的子网名称补全 Azure CLI 命令：az network vnet subnet create -g rg-hub --vnet-name vnet-hub --name ____ --address-prefixes 10.0.10.0/26"
+options:
+  - { id: a, text: "AzureBastionSubnet" }
+  - { id: b, text: "GatewaySubnet" }
+  - { id: c, text: "AzureFirewallSubnet" }
+  - { id: d, text: "BastionHostSubnet" }
+explanation:
+  correct: "Azure Bastion 要求子网名称严格为 `AzureBastionSubnet`，且最小前缀为 `/26`。"
+  wrong:
+    b: "`GatewaySubnet` 保留给 VPN 和 ExpressRoute 网关，不用于 Azure Bastion。"
+    c: "`AzureFirewallSubnet` 保留给 Azure Firewall，不用于 Azure Bastion。"
+    d: "`BastionHostSubnet` 不是可识别的 Azure 保留子网名称。"

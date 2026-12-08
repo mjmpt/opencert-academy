@@ -1,0 +1,16 @@
+id: sc500-q-0055
+exam: sc-500
+lang: ja
+scenario: "Logs Ingestion API 経由で内部決済サービスからの JSON 監査ログを格納するため、Microsoft Sentinel Log Analytics ワークスペースにカスタム ログ テーブルを作成しています。"
+question: "有効なカスタム テーブル名サフィックスを指定して次の Azure CLI コマンドを完成させてください: az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____"
+options:
+  - { id: a, text: "_CL" }
+  - { id: b, text: "_LOG" }
+  - { id: c, text: "_AZ" }
+  - { id: d, text: "_JSON" }
+explanation:
+  correct: "Azure Monitor Log Analytics / Microsoft Sentinel のカスタム ログ テーブルは、必ず `_CL` サフィックスで終わる必要があります。"
+  wrong:
+    b: "`_LOG` は Log Analytics で必要なカスタム テーブル サフィックスではありません。"
+    c: "`_AZ` は有効なカスタム テーブル サフィックスではありません。"
+    d: "`_JSON` は必要なカスタム テーブル サフィックスではありません。"

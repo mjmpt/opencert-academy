@@ -1,0 +1,16 @@
+id: sc500-q-0054
+exam: sc-500
+lang: it
+scenario: "La conformità normativa richiede di conservare i record CommonSecurityLog di Microsoft Sentinel per 5 anni. Desidera 90 giorni di avvisi KQL interattivi rapidi e 5 anni di archiviazione a basso costo all'interno della stessa tabella Log Analytics."
+question: "Come occorre configurare la conservazione sulla tabella CommonSecurityLog?"
+options:
+  - { id: a, text: "Impostare la conservazione interattiva a 90 giorni e la conservazione totale (inclusa la conservazione a lungo termine) a 1.826 giorni su CommonSecurityLog" }
+  - { id: b, text: "Impostare la conservazione interattiva dell'intera area di lavoro a 730 giorni" }
+  - { id: c, text: "Passare CommonSecurityLog al livello Auxiliary soltanto per 90 giorni" }
+  - { id: d, text: "Eliminare i log dopo 90 giorni e affidarsi al soft delete di Azure Backup" }
+explanation:
+  correct: "Impostare la conservazione interattiva per singola tabella a 90 giorni (inclusa gratuitamente in Sentinel) e la conservazione totale fino a 12 anni archivia i dati più vecchi nella conservazione a lungo termine a basso costo all'interno della stessa tabella."
+  wrong:
+    b: "La conservazione interattiva a 730 giorni a livello di area di lavoro è costosa e resta comunque inferiore a 5 anni."
+    c: "Il solo livello Auxiliary con 90 giorni non conserva i dati per 5 anni."
+    d: "Il soft delete di Azure Backup non esegue il backup delle righe delle tabelle Log Analytics."

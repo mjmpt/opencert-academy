@@ -1,0 +1,16 @@
+id: sc500-q-0005
+exam: sc-500
+lang: es
+scenario: "Un equipo de DevOps está configurando GitHub Actions para implementar en Azure sin almacenar un secreto de cliente mediante la asociación de una credencial OIDC a una identidad administrada asignada por el usuario."
+question: "Complete el comando de Azure CLI para crear la credencial federada: az identity ____ create --name github-deploy --identity-name id-prod -g rg-prod"
+options:
+  - { id: a, text: "federated-credential" }
+  - { id: b, text: "client-secret" }
+  - { id: c, text: "service-principal" }
+  - { id: d, text: "access-policy" }
+explanation:
+  correct: "El subcomando de Azure CLI `az identity federated-credential create` configura una credencial de identidad federada OIDC en una identidad administrada asignada por el usuario."
+  wrong:
+    b: "client-secret no es un subcomando de `az identity` y las identidades administradas no utilizan secretos de cliente."
+    c: "service-principal no es un subcomando bajo `az identity` para federación OIDC."
+    d: "access-policy se utiliza para Key Vault o contenedores de Storage, no para `az identity`."

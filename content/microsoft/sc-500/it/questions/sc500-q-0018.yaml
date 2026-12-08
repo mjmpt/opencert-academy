@@ -1,0 +1,16 @@
+id: sc500-q-0018
+exam: sc-500
+lang: it
+scenario: "I clienti caricano file PDF in un contenitore Azure Blob. Ha abilitato Microsoft Defender for Storage On-upload malware scanning e deve impedire alle applicazioni di back-office di leggere qualsiasi BLOB che non abbia superato la scansione."
+question: "Quali due meccanismi applicano automaticamente questa protezione?"
+options:
+  - { id: a, text: "Sottoscrivere una Azure Function agli eventi Event Grid MalwareScanningResult per mettere in quarantena i BLOB malevoli e imporre una condizione ABAC Azure RBAC che verifichi il tag di indice del BLOB Malware Scanning scan result" }
+  - { id: b, text: "Abilitare il soft delete sull'account di archiviazione e attendere 14 giorni prima della lettura" }
+  - { id: c, text: "Affidarsi a Defender for Storage per eliminare automaticamente i BLOB malevoli al caricamento" }
+  - { id: d, text: "Disabilitare i Private Endpoints sull'account di archiviazione" }
+explanation:
+  correct: "Defender for Storage scrive il verdetto della scansione nei tag di indice del BLOB ed emette eventi Event Grid anziché eliminare automaticamente i BLOB; combinare la quarantena Event Grid con una condizione ABAC blocca le letture finché il file non risulta pulito."
+  wrong:
+    b: "Il soft delete conserva i BLOB eliminati; non impedisce la lettura dei BLOB infetti."
+    c: "Defender for Storage segnala i verdetti e non elimina automaticamente i BLOB."
+    d: "Disabilitare i Private Endpoints indebolisce la sicurezza di rete e non filtra il malware."

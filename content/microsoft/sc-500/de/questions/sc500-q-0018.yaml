@@ -1,0 +1,16 @@
+id: sc500-q-0018
+exam: sc-500
+lang: de
+scenario: "Kunden laden PDFs in einen Azure Blob-Container hoch. Sie haben Microsoft Defender for Storage Schadsoftware-Scans beim Hochladen aktiviert und müssen verhindern, dass Back-Office-Anwendungen einen Blob lesen, der den Scan nicht bestanden hat."
+question: "Welche beiden Mechanismen erzwingen dies automatisch?"
+options:
+  - { id: a, text: "Eine Azure Function für Event Grid MalwareScanningResult-Ereignisse abonnieren, um schädliche Blobs unter Quarantäne zu stellen, und eine Azure RBAC-ABAC-Bedingung erzwingen, die das Blob-Indextag Malware Scanning scan result prüft" }
+  - { id: b, text: "Vorläufiges Löschen auf dem Speicherkonto aktivieren und vor dem Lesen 14 Tage warten" }
+  - { id: c, text: "Sich darauf verlassen, dass Defender for Storage schädliche Blobs beim Hochladen automatisch löscht" }
+  - { id: d, text: "Private Endpunkte auf dem Speicherkonto deaktivieren" }
+explanation:
+  correct: "Defender for Storage schreibt das Scanergebnis in Blob-Indextags und gibt Event Grid-Ereignisse aus, statt Blobs automatisch zu löschen; die Kombination aus Event Grid-Quarantäne und einer ABAC-Bedingung blockiert Lesezugriffe, bis der Scan sauber ist."
+  wrong:
+    b: "Vorläufiges Löschen bewahrt gelöschte Blobs auf; es blockiert nicht das Lesen infizierter Blobs."
+    c: "Defender for Storage meldet Ergebnisse und löscht Blobs nicht automatisch."
+    d: "Das Deaktivieren privater Endpunkte schwächt die Netzwerksicherheit und filtert keine Schadsoftware."

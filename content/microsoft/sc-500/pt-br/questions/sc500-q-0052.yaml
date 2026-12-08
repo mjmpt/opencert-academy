@@ -1,0 +1,16 @@
+id: sc500-q-0052
+exam: sc-500
+lang: pt-br
+scenario: "Você precisa ingerir logs Common Event Format (CEF) de firewalls Palo Alto locais no Microsoft Sentinel usando a arquitetura recomendada atual."
+question: "Quais componentes você deve implantar?"
+options:
+  - { id: a, text: "Uma VM encaminhadora de logs Linux executando rsyslog/syslog-ng com o Azure Monitor Agent (AMA) e uma Regra de Coleta de Dados (DCR), gravando em CommonSecurityLog" }
+  - { id: b, text: "O agente legado do Log Analytics (MMA) instalado diretamente no firewall" }
+  - { id: c, text: "Azure Bastion Standard apontando para o firewall" }
+  - { id: d, text: "Uma assinatura do Event Grid do Key Vault" }
+explanation:
+  correct: "CEF via AMA usa um encaminhador de logs Linux executando rsyslog ou syslog-ng mais o Azure Monitor Agent e uma Regra de Coleta de Dados para ingerir eventos CEF em `CommonSecurityLog`."
+  wrong:
+    b: "O agente legado MMA foi aposentado, e firewalls não podem instalar o agente diretamente."
+    c: "O Azure Bastion não encaminha telemetria syslog CEF."
+    d: "O Event Grid do Key Vault não ingere logs CEF de firewall."

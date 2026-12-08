@@ -1,0 +1,16 @@
+id: sc500-q-0015
+exam: sc-500
+lang: fr
+scenario: "Vous rédigez une définition JSON de rôle personnalisé Azure RBAC pour permettre à un opérateur de redémarrer des VM dans un seul groupe de ressources."
+question: "Complétez le nom de la propriété JSON qui restreint les abonnements ou groupes de ressources auxquels le rôle personnalisé peut être attribué : \"____\": [\"/subscriptions/<sub-id>/resourceGroups/rg-prod\"]"
+options:
+  - { id: a, text: "AssignableScopes" }
+  - { id: b, text: "TargetResources" }
+  - { id: c, text: "AllowedSubscriptions" }
+  - { id: d, text: "NotActions" }
+explanation:
+  correct: "`AssignableScopes` répertorie les groupes d'administration, abonnements ou groupes de ressources où une définition de rôle personnalisé Azure peut être attribuée."
+  wrong:
+    b: "TargetResources n'est pas une propriété dans une définition JSON de rôle personnalisé Azure RBAC."
+    c: "AllowedSubscriptions n'est pas un champ valide du schéma de rôle Azure RBAC."
+    d: "NotActions soustrait des autorisations à Actions ; il ne définit pas les portées d'attribution."

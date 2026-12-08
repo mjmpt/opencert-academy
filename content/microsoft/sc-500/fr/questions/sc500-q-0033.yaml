@@ -1,0 +1,16 @@
+id: sc500-q-0033
+exam: sc-500
+lang: fr
+scenario: "Un agent d'IA autonome authentifié avec Microsoft Entra Agent ID est soupçonné d'avoir été manipulé par injection d'invite indirecte. Vous devez voir chaque autorisation Microsoft Graph, rôle Azure RBAC et magasin de données sensible que l'agent peut atteindre."
+question: "Où devez-vous analyser le rayon d'impact de l'identité d'agent ?"
+options:
+  - { id: a, text: "Microsoft Defender XDR Exposure Management / Attack Surface Map" }
+  - { id: b, text: "Panneau de suppression réversible Azure Key Vault" }
+  - { id: c, text: "Paramètres de contournement du pare-feu Azure Storage" }
+  - { id: d, text: "Page de facturation du centre d'administration Microsoft 365" }
+explanation:
+  correct: "Microsoft Defender XDR s'intègre à Microsoft Entra Agent ID dans Exposure Management pour visualiser le rayon d'impact, les sponsors, les autorisations et les chemins d'attaque à sauts multiples."
+  wrong:
+    b: "La suppression réversible Key Vault affiche les objets supprimés du coffre, pas les chemins d'attaque d'identité d'agent."
+    c: "Les paramètres du pare-feu Storage ne cartographient pas les autorisations Entra Agent ID ni les étendues Graph."
+    d: "La page de facturation affiche les licences, pas le rayon d'impact de sécurité."

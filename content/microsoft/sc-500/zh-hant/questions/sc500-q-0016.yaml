@@ -1,0 +1,16 @@
+id: sc500-q-0016
+exam: sc-500
+lang: zh-hant
+scenario: "一個合作夥伴應用程式目前使用服務 SAS 權杖向 Azure Blob 容器進行驗證。一次安全稽核要求若權杖外洩，必須能在不輪替儲存體帳戶金鑰的情況下立即撤銷該 SAS。"
+question: "您應該如何設定？"
+options:
+  - { id: a, text: "將服務 SAS 繫結至容器上的預存存取原則（stored access policy）（或改用使用者委派 SAS）" }
+  - { id: b, text: "產生一個 1 年到期的帳戶 SAS" }
+  - { id: c, text: "在儲存體帳戶上啟用基礎架構加密" }
+  - { id: d, text: "將 --allow-blob-public-access 設為 true" }
+explanation:
+  correct: "將服務 SAS 繫結至預存存取原則可讓您藉由刪除或修改該原則立即撤銷 SAS，無須輪替帳戶金鑰；使用者委派 SAS 亦可透過 Entra ID 撤銷。"
+  wrong:
+    b: "臨時的帳戶 SAS 無法單獨撤銷，除非輪替整個儲存體帳戶金鑰。"
+    c: "基礎架構加密提供待用雙重加密，無法用於撤銷 SAS。"
+    d: "啟用公用 Blob 存取會移除驗證機制，而非改善 SAS 撤銷能力。"

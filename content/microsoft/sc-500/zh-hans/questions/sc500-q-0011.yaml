@@ -1,0 +1,16 @@
+id: sc500-q-0011
+exam: sc-500
+lang: zh-hans
+scenario: "您在订阅作用域分配了一条 Modify Azure Policy，以在所有存储账户上启用仅限 HTTPS。新建的存储账户会自动更新，但 18 个现有存储账户仍显示为“不合规”。"
+question: "您必须采取什么措施使这 18 个现有存储账户恢复合规？"
+options:
+  - { id: a, text: "使用策略分配的托管标识为其创建一个修正任务" }
+  - { id: b, text: "将策略效果从 Modify 更改为 Audit" }
+  - { id: c, text: "对订阅应用 ReadOnly 资源锁" }
+  - { id: d, text: "向所有存储所有者分配 User Access Administrator 角色" }
+explanation:
+  correct: "Modify 和 DeployIfNotExists 策略会自动应用于新建/更新的资源，而现有的不合规资源则需要通过修正任务进行修复。"
+  wrong:
+    b: "Audit 仅记录不合规情况；它绝不会修改现有资源。"
+    c: "ReadOnly 锁会阻止修改，从而妨碍修正。"
+    d: "分配 User Access Administrator 不会触发 Azure Policy 修正。"

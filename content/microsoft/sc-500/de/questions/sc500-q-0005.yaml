@@ -1,0 +1,16 @@
+id: sc500-q-0005
+exam: sc-500
+lang: de
+scenario: "Ein DevOps-Team konfiguriert GitHub Actions für Bereitstellungen in Azure ohne Speicherung eines geheimen Clientschlüssels, indem es einer benutzerseitig zugewiesenen verwalteten Identität OIDC-Anmeldeinformationen anfügt."
+question: "Vervollständigen Sie den Azure CLI-Befehl zum Erstellen der Verbundanmeldeinformationen: az identity ____ create --name github-deploy --identity-name id-prod -g rg-prod"
+options:
+  - { id: a, text: "federated-credential" }
+  - { id: b, text: "client-secret" }
+  - { id: c, text: "service-principal" }
+  - { id: d, text: "access-policy" }
+explanation:
+  correct: "Der Azure CLI-Unterbefehl `az identity federated-credential create` konfiguriert OIDC-Verbundidentitätsanmeldeinformationen auf einer benutzerseitig zugewiesenen verwalteten Identität."
+  wrong:
+    b: "client-secret ist kein Unterbefehl von `az identity`, und verwaltete Identitäten verwenden keine geheimen Clientschlüssel."
+    c: "service-principal ist kein Unterbefehl unter `az identity` für die OIDC-Föderation."
+    d: "access-policy wird für Key Vault oder Storage-Container verwendet, nicht für `az identity`."

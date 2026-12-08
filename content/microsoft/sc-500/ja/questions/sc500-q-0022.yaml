@@ -1,0 +1,16 @@
+id: sc500-q-0022
+exam: sc-500
+lang: ja
+scenario: "Azure SQL Database 論理サーバーで SQL 脆弱性評価を有効にしており、スキャン レポート用の専用 Azure Storage アカウントをプロビジョニングおよび管理することなく週次スキャンを実行したいと考えています。"
+question: "どの構成モードを選択する必要がありますか？"
+options:
+  - { id: a, text: "エクスプレス構成 (Express configuration)" }
+  - { id: b, text: "クラシック構成 (Classic configuration)" }
+  - { id: c, text: "手動 PowerShell ベースライン モード" }
+  - { id: d, text: "Event Hubs ストリーミング モード" }
+explanation:
+  correct: "エクスプレス構成は SQL 脆弱性評価の推奨モードであり、顧客のストレージ アカウントを必要とせずにスキャン結果を内部的に保存します。"
+  wrong:
+    b: "クラシック構成では、JSON スキャン レポートを保存するために専用の Azure Storage アカウントを構成する必要があります。"
+    c: "PowerShell ベースライン モードは VA ストレージ構成オプションではありません。"
+    d: "Event Hubs は監査の宛先であり、SQL 脆弱性評価の構成モードではありません。"

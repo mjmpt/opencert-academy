@@ -1,0 +1,16 @@
+id: sc500-q-0053
+exam: sc-500
+lang: es
+scenario: "Desea que Microsoft Sentinel cierre automáticamente incidentes benignos conocidos de escáneres de vulnerabilidades y asigne incidentes de fuerza bruta de gravedad alta a analistas de nivel 2, y luego desencadene un playbook de Logic App para enriquecer la IP del atacante."
+question: "¿Qué característica de Sentinel debe configurar como orquestador?"
+options:
+  - { id: a, text: "Reglas de automatización (configuradas para cerrar/asignar automáticamente de forma directa e invocar el playbook)" }
+  - { id: b, text: "Data Collection Endpoints" }
+  - { id: c, text: "Trabajos de búsqueda de retención a largo plazo" }
+  - { id: d, text: "Libros de Content Hub" }
+explanation:
+  correct: "Las reglas de automatización de Sentinel gestionan la clasificación rápida integrada de incidentes (asignar propietarios, cerrar incidentes benignos, etiquetar) y desencadenan playbooks de Azure Logic Apps para enriquecimiento externo."
+  wrong:
+    b: "Los Data Collection Endpoints reciben registros ingeridos mediante la Logs Ingestion API; no clasifican incidentes."
+    c: "Los Trabajos de búsqueda consultan registros archivados o de retención a largo plazo; no orquestan la respuesta a incidentes."
+    d: "Los libros visualizan datos; no automatizan la clasificación de incidentes."

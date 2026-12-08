@@ -1,0 +1,16 @@
+id: sc500-q-0026
+exam: sc-500
+lang: zh-hans
+scenario: "您的中央网络团队希望在 30 个 VNet 中阻止来自 Internet 的入站 TCP 3389，使得即使本地工作负载团队在优先级 100 创建了一条 NSG Allow 规则，该流量仍会被丢弃。"
+question: "您应配置哪种 Azure Virtual Network Manager (AVNM) 安全管理规则操作？"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Allow" }
+  - { id: c, text: "AlwaysAllow" }
+  - { id: d, text: "Audit" }
+explanation:
+  correct: "AVNM 安全管理规则在 NSG 之前进行评估；`Deny` 操作会立即丢弃匹配的流量，且无法被本地 NSG 规则覆盖。"
+  wrong:
+    b: "Allow 允许流量通过管理层，并仍将评估传递给本地 NSG。"
+    c: "AlwaysAllow 允许流量并绕过本地 NSG。"
+    d: "Audit 是一种 Azure Policy 效果，而非 AVNM 安全管理规则操作。"

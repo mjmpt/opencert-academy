@@ -1,0 +1,16 @@
+id: sc500-q-0002
+exam: sc-500
+lang: zh-hans
+scenario: "一名财务用户在未经验证的第三方 OAuth 应用提示上点击了“接受”，在您的租户中授予了该应用委派的 Mail.Read 权限。您需要在租户中立即撤销该应用的访问权限。"
+question: "您应在 Microsoft Entra ID 中禁用哪个对象并移除哪些授权？"
+options:
+  - { id: a, text: "禁用企业应用程序（服务主体）并移除其 oauth2PermissionGrants" }
+  - { id: b, text: "从供应商的主租户中删除其全局应用注册" }
+  - { id: c, text: "重置该财务用户的密码而不触动企业应用程序" }
+  - { id: d, text: "移除该用户的条件访问策略排除项" }
+explanation:
+  correct: "在客户租户中，企业应用程序（服务主体）持有本地安全实例以及已授予的 OAuth 权限 (`oauth2PermissionGrants`)。禁用它并移除这些授权即可撤销访问权限。"
+  wrong:
+    b: "您无法在多租户供应商的主租户中删除其应用程序对象（应用注册）。"
+    c: "重置用户密码不会自动撤销服务主体所持有的已颁发 OAuth 刷新令牌。"
+    d: "条件访问排除项不会移除已存在的 OAuth 权限授权。"

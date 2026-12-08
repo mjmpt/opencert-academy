@@ -1,0 +1,16 @@
+id: sc500-q-0054
+exam: sc-500
+lang: zh-hans
+scenario: "法规合规性要求将 Microsoft Sentinel CommonSecurityLog 记录保留 5 年。您希望在同一张 Log Analytics 表中实现 90 天的快速交互式 KQL 警报以及 5 年的低成本存储。"
+question: "您应如何配置 CommonSecurityLog 表上的保留期？"
+options:
+  - { id: a, text: "在 CommonSecurityLog 上将交互式保留期设置为 90 天，并将总保留期（含长期保留）设置为 1,826 天" }
+  - { id: b, text: "将整个工作区的交互式保留期设置为 730 天" }
+  - { id: c, text: "仅将 CommonSecurityLog 切换到 Auxiliary 层 90 天" }
+  - { id: d, text: "90 天后删除日志并依赖 Azure 备份软删除" }
+explanation:
+  correct: "将按表交互式保留期设置为 90 天（Sentinel 免费包含）并将总保留期设置为长达 12 年，会在同一张表中将较旧数据存储在低成本的长期保留中。"
+  wrong:
+    b: "工作区范围的 730 天交互式保留成本高昂，且仍未达到 5 年要求。"
+    c: "仅 90 天的 Auxiliary 层无法将数据保留 5 年。"
+    d: "Azure 备份软删除不会备份 Log Analytics 表行。"

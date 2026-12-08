@@ -1,0 +1,16 @@
+id: sc500-q-0019
+exam: sc-500
+lang: de
+scenario: "Ihre Organisation untersagt statische Speicherkonto-Zugriffsschlüssel und verlangt, dass sich alle Anwendungen bei Blob Storage mit Microsoft Entra ID authentifizieren."
+question: "Welche Speicherkontoeigenschaft deaktiviert sowohl die Shared-Key-Autorisierung als auch schlüsselsignierte SAS-Token?"
+options:
+  - { id: a, text: "allowSharedKeyAccess auf false gesetzt" }
+  - { id: b, text: "allowBlobPublicAccess auf false gesetzt" }
+  - { id: c, text: "supportsHttpsTrafficOnly auf true gesetzt" }
+  - { id: d, text: "requireInfrastructureEncryption auf true gesetzt" }
+explanation:
+  correct: "Das Setzen von `allowSharedKeyAccess` auf `false` weist alle Anfragen ab, die mit Shared Key oder schlüsselsignierten Konto-/Dienst-SAS-Token autorisiert sind, und erzwingt Microsoft Entra ID."
+  wrong:
+    b: "allowBlobPublicAccess deaktiviert nur anonymen öffentlichen Zugriff, nicht Shared Key oder SAS-Token."
+    c: "supportsHttpsTrafficOnly erzwingt HTTPS-Transport, keine Entra ID-Authentifizierung."
+    d: "requireInfrastructureEncryption aktiviert doppelte Verschlüsselung im Ruhezustand."

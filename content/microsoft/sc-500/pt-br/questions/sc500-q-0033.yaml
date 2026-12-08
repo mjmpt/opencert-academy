@@ -1,0 +1,16 @@
+id: sc500-q-0033
+exam: sc-500
+lang: pt-br
+scenario: "Há suspeita de que um agente de IA autônomo autenticado com o Microsoft Entra Agent ID tenha sido manipulado por injeção indireta de prompt. Você precisa ver cada permissão do Microsoft Graph, função do Azure RBAC e armazenamento de dados confidenciais que o agente pode alcançar."
+question: "Onde você deve analisar o raio de impacto da identidade do agente?"
+options:
+  - { id: a, text: "Gerenciamento de Exposição / Mapa da Superfície de Ataque do Microsoft Defender XDR" }
+  - { id: b, text: "Folha de exclusão temporária do Azure Key Vault" }
+  - { id: c, text: "Configurações de exceção do Firewall de Armazenamento do Azure" }
+  - { id: d, text: "Página de cobrança do centro de administração do Microsoft 365" }
+explanation:
+  correct: "O Microsoft Defender XDR integra-se ao Microsoft Entra Agent ID no Gerenciamento de Exposição para visualizar o raio de impacto, patrocinadores, permissões e caminhos de ataque de vários saltos."
+  wrong:
+    b: "A exclusão temporária do Key Vault mostra objetos de cofre excluídos, não caminhos de ataque de identidade de agente."
+    c: "Configurações do firewall de armazenamento não mapeiam permissões do Entra Agent ID ou escopos do Graph."
+    d: "A página de cobrança mostra licenças, não o raio de impacto de segurança."

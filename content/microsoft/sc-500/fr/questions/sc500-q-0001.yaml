@@ -1,0 +1,16 @@
+id: sc500-q-0001
+exam: sc-500
+lang: fr
+scenario: "Votre équipe de sécurité doit remplacer les attributions permanentes de Global Administrator par un accès juste-à-temps et exiger une MFA résistante à l'hameçonnage adossée au matériel chaque fois qu'un administrateur active le rôle."
+question: "Quelle combinaison de fonctionnalités Microsoft Entra ID répond aux deux exigences ?"
+options:
+  - { id: a, text: "Ancienne MFA par utilisateur à l'état Enforced et attributions de rôles actives permanentes" }
+  - { id: b, text: "Attributions de rôles éligibles PIM liées à un contexte d'authentification Conditional Access exigeant Phishing-resistant MFA" }
+  - { id: c, text: "Correspondance de numéros Microsoft Authenticator avec attributions de rôles actives permanentes" }
+  - { id: d, text: "Réinitialisation de mot de passe en libre-service (SSPR) associée aux codes à usage unique par SMS" }
+explanation:
+  correct: "Les attributions éligibles PIM suppriment les privilèges permanents, et l'association d'un contexte d'authentification Conditional Access avec Phishing-resistant MFA (FIDO2, Windows Hello for Business ou CBA) impose une authentification renforcée forte lors de l'activation."
+  wrong:
+    a: "Les attributions actives permanentes laissent le privilège actif 24 h/24 et 7 j/7, et l'ancienne MFA par utilisateur n'est pas résistante à l'hameçonnage."
+    c: "La correspondance de numéros stoppe la fatigue MFA mais ne protège pas contre les proxys d'hameçonnage AiTM, et les attributions permanentes n'offrent pas d'élévation juste-à-temps."
+    d: "SSPR ne régit pas l'activation des rôles privilégiés, et le SMS est vulnérable au détournement de carte SIM et à l'interception."

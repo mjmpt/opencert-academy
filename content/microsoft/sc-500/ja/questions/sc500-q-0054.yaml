@@ -1,0 +1,16 @@
+id: sc500-q-0054
+exam: sc-500
+lang: ja
+scenario: "規制コンプライアンスにより、Microsoft Sentinel の CommonSecurityLog レコードを 5 年間保持する必要があります。同じ Log Analytics テーブル内で、90 日間の高速な対話型 KQL アラートと 5 年間の低コスト ストレージの両方を実現したいと考えています。"
+question: "CommonSecurityLog テーブルの保持期間をどのように構成する必要がありますか？"
+options:
+  - { id: a, text: "CommonSecurityLog の対話型保持を 90 日間に設定し、合計保持 (長期保持を含む) を 1,826 日間に設定する" }
+  - { id: b, text: "ワークスペース全体の対話型保持を 730 日間に設定する" }
+  - { id: c, text: "CommonSecurityLog を 90 日間のみ Auxiliary レベルに切り替える" }
+  - { id: d, text: "90 日後にログを削除し、Azure Backup の論理的な削除に依存する" }
+explanation:
+  correct: "テーブルごとの対話型保持を 90 日間 (Sentinel に無料で付属) に設定し、合計保持を最大 12 年間に設定することで、古いデータが同じテーブル内の低コストの長期保持に格納されます。"
+  wrong:
+    b: "ワークスペース全体の 730 日間の対話型保持は高コストであり、それでも 5 年間に達しません。"
+    c: "90 日間のみの Auxiliary レベルでは 5 年間データを保持できません。"
+    d: "Azure Backup の論理的な削除は Log Analytics テーブル行をバックアップしません。"

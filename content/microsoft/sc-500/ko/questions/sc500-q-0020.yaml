@@ -1,0 +1,16 @@
+id: sc500-q-0020
+exam: sc-500
+lang: ko
+scenario: "신뢰할 수 있는 Microsoft 서비스는 허용하면서 기본적으로 방화벽이 모든 네트워크를 차단하도록 Azure CLI를 통해 Azure Storage 계정을 업데이트하고 있습니다."
+question: "Azure CLI 명령을 완성하십시오: az storage account update -n stprod01 -g rg-data --default-action ____ --bypass AzureServices"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Block" }
+  - { id: c, text: "Reject" }
+  - { id: d, text: "Private" }
+explanation:
+  correct: "`--default-action` 매개 변수는 `Allow` 또는 `Deny`를 허용하며, `Deny`는 명시적으로 허용된 VNet, IP 및 `--bypass AzureServices`를 제외한 모든 네트워크를 차단합니다."
+  wrong:
+    b: "Block은 `az storage account update`의 `--default-action`에 유효한 값이 아닙니다."
+    c: "Reject는 `--default-action`에 유효한 값이 아닙니다."
+    d: "Private은 `--default-action`에 유효한 값이 아닙니다."

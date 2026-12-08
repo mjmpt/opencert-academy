@@ -1,0 +1,16 @@
+id: sc500-q-0055
+exam: sc-500
+lang: fr
+scenario: "Vous créez une table de journaux personnalisée dans un espace de travail Log Analytics Microsoft Sentinel pour stocker les journaux d'audit JSON d'un service de paiement interne via l'API Logs Ingestion."
+question: "Complétez la commande Azure CLI avec un suffixe de nom de table personnalisée valide : az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____"
+options:
+  - { id: a, text: "_CL" }
+  - { id: b, text: "_LOG" }
+  - { id: c, text: "_AZ" }
+  - { id: d, text: "_JSON" }
+explanation:
+  correct: "Les tables de journaux personnalisées dans Azure Monitor Log Analytics / Microsoft Sentinel doivent se terminer par le suffixe `_CL`."
+  wrong:
+    b: "`_LOG` n'est pas le suffixe requis pour les tables personnalisées dans Log Analytics."
+    c: "`_AZ` n'est pas un suffixe de table personnalisée valide."
+    d: "`_JSON` n'est pas le suffixe requis pour les tables personnalisées."

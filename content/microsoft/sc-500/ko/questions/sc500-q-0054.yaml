@@ -1,0 +1,16 @@
+id: sc500-q-0054
+exam: sc-500
+lang: ko
+scenario: "규정 준수를 위해 Microsoft Sentinel CommonSecurityLog 레코드를 5년 동안 보관해야 합니다. 동일한 Log Analytics 테이블 내부에서 90일간의 빠른 대화형 KQL 경고와 5년간의 저비용 스토리지를 모두 구현하고자 합니다."
+question: "CommonSecurityLog 테이블의 보존을 어떻게 구성해야 합니까?"
+options:
+  - { id: a, text: "CommonSecurityLog에서 대화형 보존을 90일로 설정하고 총 보존(장기 보존 포함)을 1,826일로 설정합니다." }
+  - { id: b, text: "전체 작업 영역의 대화형 보존을 730일로 설정합니다." }
+  - { id: c, text: "CommonSecurityLog를 90일 동안만 Auxiliary 계층으로 전환합니다." }
+  - { id: d, text: "90일 후 로그를 삭제하고 Azure Backup 일시 삭제에 의존합니다." }
+explanation:
+  correct: "테이블별 대화형 보존을 90일(Sentinel에 무료 포함)로 설정하고 총 보존을 최대 12년까지 설정하면 오래된 데이터가 동일한 테이블 내부의 저비용 장기 보존에 저장됩니다."
+  wrong:
+    b: "작업 영역 전체의 730일 대화형 보존은 비용이 많이 들며 5년에도 미치지 못합니다."
+    c: "90일짜리 Auxiliary 계층만으로는 데이터를 5년 동안 보존하지 못합니다."
+    d: "Azure Backup 일시 삭제는 Log Analytics 테이블 행을 백업하지 않습니다."

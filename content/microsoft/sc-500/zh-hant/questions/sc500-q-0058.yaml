@@ -1,0 +1,16 @@
+id: sc500-q-0058
+exam: sc-500
+lang: zh-hant
+scenario: "您在 Security Copilot 中啟用了 Microsoft Sentinel 外掛程式，但查詢您 Sentinel 工作區的提示詞卻找不到任何事件或資料表。"
+question: "Microsoft Sentinel 外掛程式需要哪一個組態步驟？"
+options:
+  - { id: a, text: "使用您的 Azure 訂用帳戶 ID、資源群組與 Sentinel 工作區名稱設定 Sentinel 外掛程式設定" }
+  - { id: b, text: "佈建一個獨立的 AWS CloudFormation StackSet" }
+  - { id: c, text: "在 Sentinel 工作區上啟用 Always Encrypted" }
+  - { id: d, text: "將所有 Sentinel 資料表轉換為 `_CL` 自訂資料表" }
+explanation:
+  correct: "Security Copilot 中的 Microsoft Sentinel 外掛程式必須先明確設定訂用帳戶 ID、資源群組與工作區名稱，才能查詢您的工作區。"
+  wrong:
+    b: "AWS CloudFormation 用於 Defender for Cloud AWS 上線，而非 Sentinel 外掛程式。"
+    c: "Always Encrypted 是 Azure SQL 功能，而非 Log Analytics 工作區設定。"
+    d: "標準 Sentinel 資料表不需要轉換為 `_CL`。"

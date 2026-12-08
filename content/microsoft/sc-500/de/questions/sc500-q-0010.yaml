@@ -1,0 +1,16 @@
+id: sc500-q-0010
+exam: sc-500
+lang: de
+scenario: "Sie stellen einen neuen Azure Key Vault über die Azure CLI bereit und müssen sicherstellen, dass RBAC-Autorisierung sowie unumkehrbarer Löschschutz aktiviert sind."
+question: "Vervollständigen Sie den Azure CLI-Befehl: az keyvault create -n kv-prod -g rg-sec --enable-rbac-authorization true --enable-____-protection true"
+options:
+  - { id: a, text: "purge" }
+  - { id: b, text: "soft" }
+  - { id: c, text: "lock" }
+  - { id: d, text: "vault" }
+explanation:
+  correct: "Das Flag `--enable-purge-protection true` aktiviert den Löschschutz, sodass vorläufig gelöschte Tresore und Schlüssel vor Ablauf der Aufbewahrungsfrist nicht endgültig bereinigt werden können."
+  wrong:
+    b: "Vorläufiges Löschen ist standardmäßig aktiviert und verwendet `--enable-soft-delete`, nicht `--enable-soft-protection`."
+    c: "Es gibt keinen Parameter `--enable-lock-protection` bei `az keyvault create`."
+    d: "Es gibt keinen Parameter `--enable-vault-protection` bei `az keyvault create`."

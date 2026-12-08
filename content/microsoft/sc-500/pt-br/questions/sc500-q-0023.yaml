@@ -1,0 +1,16 @@
+id: sc500-q-0023
+exam: sc-500
+lang: pt-br
+scenario: "Seu ambiente executa o Azure Database for PostgreSQL Flexible Server e o Azure Cosmos DB junto com o Azure SQL Database. Você deseja alertas de detecção de ameaças para logins por força bruta e acesso anômalo a dados no PostgreSQL e no Cosmos DB."
+question: "Quais planos de preço do Defender for Cloud você deve habilitar?"
+options:
+  - { id: a, text: "OpenSourceRelationalDatabases e CosmosDbs além de SqlServers" }
+  - { id: b, text: "Apenas SqlServers, porque cobre todos os mecanismos de banco de dados do Azure" }
+  - { id: c, text: "StorageAccounts, porque PostgreSQL e Cosmos DB armazenam arquivos no Armazenamento do Azure" }
+  - { id: d, text: "Apenas CloudPosture" }
+explanation:
+  correct: "O Defender for Databases é dividido em subplanos específicos de mecanismo: SqlServers, SqlServerVirtualMachines, OpenSourceRelationalDatabases (PostgreSQL/MySQL/MariaDB) e CosmosDbs."
+  wrong:
+    b: "SqlServers cobre apenas Azure SQL Database, Managed Instance e pools SQL do Synapse."
+    c: "StorageAccounts protege Blob, Files e ADLS Gen2, não a telemetria de banco de dados do PostgreSQL ou Cosmos DB."
+    d: "CloudPosture (Defender CSPM) fornece gerenciamento de postura, não alertas de ameaças em tempo de execução de banco de dados."

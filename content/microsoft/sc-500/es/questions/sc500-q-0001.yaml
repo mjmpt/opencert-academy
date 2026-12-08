@@ -1,0 +1,16 @@
+id: sc500-q-0001
+exam: sc-500
+lang: es
+scenario: "Su equipo de seguridad debe reemplazar las asignaciones permanentes de Global Administrator por acceso Just-In-Time y exigir MFA resistente al phishing respaldado por hardware cada vez que un administrador active el rol."
+question: "¿Qué combinación de características de Microsoft Entra ID cumple ambos requisitos?"
+options:
+  - { id: a, text: "MFA heredado por usuario en estado Exigido y asignaciones de rol activas permanentes" }
+  - { id: b, text: "Asignaciones de rol elegibles en PIM vinculadas a un contexto de autenticación de Conditional Access que exija MFA resistente al phishing" }
+  - { id: c, text: "Coincidencia de números de Microsoft Authenticator con asignaciones de rol activas permanentes" }
+  - { id: d, text: "Restablecimiento de contraseña de autoservicio (SSPR) combinado con códigos de un solo uso por SMS" }
+explanation:
+  correct: "Las asignaciones elegibles en PIM eliminan los privilegios permanentes, y vincular un contexto de autenticación de Conditional Access con MFA resistente al phishing (FIDO2, Windows Hello for Business o CBA) exige una autenticación segura de elevación al activar el rol."
+  wrong:
+    a: "Las asignaciones activas permanentes mantienen el privilegio permanente activo las 24 horas del día, y el MFA heredado por usuario no es resistente al phishing."
+    c: "La coincidencia de números detiene la fatiga de MFA pero no protege frente a proxies de phishing AiTM, y las asignaciones permanentes no proporcionan elevación Just-In-Time."
+    d: "SSPR no gobierna la activación de roles con privilegios, y los SMS son vulnerables al intercambio de SIM y a la interceptación."

@@ -1,0 +1,16 @@
+id: sc500-q-0008
+exam: sc-500
+lang: de
+scenario: "Microsoft Defender for Cloud meldet eine Warnung mit hohem Schweregrad, die darauf hinweist, dass ein Key Vault-Geheimnis von einem Tor-Exit-Node mithilfe eines Dienstprinzipals aufgezählt wurde."
+question: "Welcher Defender for Cloud-Plan hat diese Warnung erzeugt, und welche Aktion führt er aus?"
+options:
+  - { id: a, text: "Defender for Key Vault; es erzeugt eine Warnung wegen anomalen Zugriffs und erfordert Firewall/RBAC oder Automatisierung zum Blockieren künftiger Aufrufe" }
+  - { id: b, text: "Defender for Key Vault; es löscht den aufrufenden Dienstprinzipal automatisch inline" }
+  - { id: c, text: "Defender CSPM; es blockiert die Tor-IP-Adresse am Azure-Backbone, bevor die Anfrage Key Vault erreicht" }
+  - { id: d, text: "Defender for Resource Manager; es rotiert automatisch alle Geheimnisse im Tresor" }
+explanation:
+  correct: "Defender for Key Vault erkennt anomalen Zugriff (wie Tor-Exit-Nodes oder ungewöhnliches Volumen) und löst Warnungen aus; es blockiert keine Anfragen inline und löscht Prinzipale nicht automatisch."
+  wrong:
+    b: "Defender for Key Vault arbeitet erkennend, nicht inline blockierend oder automatisch löschend."
+    c: "Defender CSPM bewertet den Sicherheitsstatus und sucht nach offengelegten Geheimnissen; es fungiert nicht als Laufzeit-Netzwerkfirewall."
+    d: "Defender for Resource Manager überwacht ARM-Steuerungsebenenoperationen, nicht die Aufzählung von Key Vault-Geheimnissen, und rotiert keine Geheimnisse."

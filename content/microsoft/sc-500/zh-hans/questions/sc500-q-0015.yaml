@@ -1,0 +1,16 @@
+id: sc500-q-0015
+exam: sc-500
+lang: zh-hans
+scenario: "您正在编写一个 Azure 自定义 RBAC 角色 JSON 定义，以允许操作员在单个资源组中重启 VM。"
+question: "请补全限制该自定义角色可分配给哪些订阅或资源组的 JSON 属性名称：\"____\": [\"/subscriptions/<sub-id>/resourceGroups/rg-prod\"]"
+options:
+  - { id: a, text: "AssignableScopes" }
+  - { id: b, text: "TargetResources" }
+  - { id: c, text: "AllowedSubscriptions" }
+  - { id: d, text: "NotActions" }
+explanation:
+  correct: "`AssignableScopes` 列出了可分配 Azure 自定义角色定义的管理组、订阅或资源组。"
+  wrong:
+    b: "TargetResources 不是 Azure 自定义 RBAC 角色 JSON 定义中的属性。"
+    c: "AllowedSubscriptions 不是有效的 Azure RBAC 角色架构字段。"
+    d: "NotActions 从 Actions 中减去权限；它不定义分配作用域。"

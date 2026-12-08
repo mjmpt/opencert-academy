@@ -1,0 +1,16 @@
+id: sc500-q-0007
+exam: sc-500
+lang: fr
+scenario: "Vous configurez un Azure Key Vault pour stocker les clés gérées par le client (CMK) destinées à Azure Storage et au chiffrement transparent des données (TDE) d'Azure SQL."
+question: "Quels sont les deux paramètres de protection contre la suppression qui doivent être activés sur le Key Vault ?"
+options:
+  - { id: a, text: "Suppression réversible et protection contre le vidage" }
+  - { id: b, text: "Verrou ReadOnly et journalisation de diagnostic" }
+  - { id: c, text: "Stratégie d'accès du coffre et SKU Standard" }
+  - { id: d, text: "Contournement du pare-feu et rotation automatique des certificats" }
+explanation:
+  correct: "La suppression réversible et la protection contre le vidage sont toutes deux obligatoires sur tout Key Vault stockant des clés gérées par le client afin qu'une suppression compromise ou accidentelle ne puisse pas détruire définitivement les données chiffrées."
+  wrong:
+    b: "Les verrous de ressources et la journalisation sont de bons contrôles de gouvernance mais ne satisfont pas l'exigence CMK de la plateforme pour la protection contre le vidage."
+    c: "Le modèle d'accès et le SKU ne protègent pas contre le vidage définitif des clés."
+    d: "Le contournement du pare-feu et la rotation automatique n'empêchent pas la suppression définitive des clés."

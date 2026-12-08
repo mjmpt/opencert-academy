@@ -1,0 +1,16 @@
+id: sc500-q-0019
+exam: sc-500
+lang: zh-hans
+scenario: "贵组织禁止使用静态存储账户访问密钥，并要求所有应用程序使用 Microsoft Entra ID 向 Blob 存储进行身份验证。"
+question: "哪个存储账户属性可同时禁用共享密钥授权和由密钥签名的 SAS 令牌？"
+options:
+  - { id: a, text: "将 allowSharedKeyAccess 设置为 false" }
+  - { id: b, text: "将 allowBlobPublicAccess 设置为 false" }
+  - { id: c, text: "将 supportsHttpsTrafficOnly 设置为 true" }
+  - { id: d, text: "将 requireInfrastructureEncryption 设置为 true" }
+explanation:
+  correct: "将 `allowSharedKeyAccess` 设置为 `false` 会拒绝所有使用共享密钥或由密钥签名的账户/服务 SAS 令牌授权的请求，从而强制执行 Microsoft Entra ID。"
+  wrong:
+    b: "allowBlobPublicAccess 仅禁用匿名公共访问，不会禁用共享密钥或 SAS 令牌。"
+    c: "supportsHttpsTrafficOnly 强制执行 HTTPS 传输，而非 Entra ID 身份验证。"
+    d: "requireInfrastructureEncryption 启用静态双重加密。"

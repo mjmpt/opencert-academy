@@ -1,0 +1,16 @@
+id: sc500-q-0051
+exam: sc-500
+lang: zh-hant
+scenario: "您正在將 Tier 1 SOC 分析師上線至 Microsoft Sentinel。他們必須能夠分類處理、指派、註解與關閉事件，但絕不可建立或修改分析規則或資料連接器。"
+question: "您應該指派哪一個內建 Sentinel RBAC 角色？"
+options:
+  - { id: a, text: "Microsoft Sentinel Responder" }
+  - { id: b, text: "Microsoft Sentinel Contributor" }
+  - { id: c, text: "Microsoft Sentinel Reader" }
+  - { id: d, text: "Microsoft Sentinel Automation Contributor" }
+explanation:
+  correct: "Microsoft Sentinel Responder 允許分析師檢視資料並管理事件（指派、分類處理、關閉），但不具備建立或編輯分析規則的權限。"
+  wrong:
+    b: "Sentinel Contributor 還允許建立與編輯分析規則及活頁簿，違反了最小權限原則。"
+    c: "Sentinel Reader 僅供唯讀，無法指派、更新或關閉事件。"
+    d: "Sentinel Automation Contributor 是供 Sentinel 服務主體從自動化規則執行劇本使用的，不適用於人類分析師。"

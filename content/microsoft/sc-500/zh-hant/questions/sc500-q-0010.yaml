@@ -1,0 +1,16 @@
+id: sc500-q-0010
+exam: sc-500
+lang: zh-hant
+scenario: "您正在透過 Azure CLI 部署新的 Azure Key Vault，並必須確保已啟用 RBAC 授權與不可逆的刪除保護。"
+question: "請完成 Azure CLI 命令：az keyvault create -n kv-prod -g rg-sec --enable-rbac-authorization true --enable-____-protection true"
+options:
+  - { id: a, text: "purge" }
+  - { id: b, text: "soft" }
+  - { id: c, text: "lock" }
+  - { id: d, text: "vault" }
+explanation:
+  correct: "旗標 `--enable-purge-protection true` 會啟用清除保護，使已虛刪除的保存庫與金鑰在保留期間屆滿前無法遭到永久清除。"
+  wrong:
+    b: "虛刪除預設已啟用且使用的是 `--enable-soft-delete`，而非 `--enable-soft-protection`。"
+    c: "`az keyvault create` 上沒有 `--enable-lock-protection` 參數。"
+    d: "`az keyvault create` 上沒有 `--enable-vault-protection` 參數。"

@@ -1,0 +1,16 @@
+id: sc500-q-0036
+exam: sc-500
+lang: de
+scenario: "Ihr Compliance-Team verlangt, dass Betriebssystemdatenträger, Datenträger, temporärer Datenträger und Datenträgercaches einer Azure-VM sämtlich mit einem vom Kunden verwalteten Schlüssel (CMK) verschlüsselt sind, ohne CPU im Gastbetriebssystem zu beanspruchen."
+question: "Welche Option zur Datenträgerverschlüsselung sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Hostverschlüsselung (Encryption at host) mit einem Disk Encryption Set" }
+  - { id: b, text: "Nur standardmäßige serverseitige Verschlüsselung (SSE)" }
+  - { id: c, text: "Azure Disk Encryption (BitLocker / DM-Crypt)" }
+  - { id: d, text: "Standardsicherheitstyp ohne Verschlüsselung" }
+explanation:
+  correct: "Hostverschlüsselung verschlüsselt Betriebssystem-, Daten-, temporäre Datenträger und Datenträgercaches auf Ebene des VM-Hosts mithilfe eines Disk Encryption Set (CMK) ohne Gast-CPU-Overhead."
+  wrong:
+    b: "Standard-SSE verschlüsselt weder temporäre Datenträger noch VM-Hostcaches mit CMK."
+    c: "Azure Disk Encryption führt BitLocker/DM-Crypt innerhalb des Gastbetriebssystems aus und verbraucht Gast-CPU."
+    d: "Der Standardsicherheitstyp allein verschlüsselt weder temporäre Datenträger noch Caches mit CMK."

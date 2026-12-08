@@ -1,0 +1,16 @@
+id: sc500-q-0045
+exam: sc-500
+lang: de
+scenario: "Sie schreiben eine eingehende XML-Richtlinie für Azure API Management, um von Microsoft Entra ID ausgestellte OAuth-Bearer-Token zu prüfen, bevor Anfragen an eine Backend-API weitergeleitet werden."
+question: "Vervollständigen Sie den Namen des APIM-Richtlinienelements: <____ tenant-id=\"<tenant-id>\"><audiences><audience>api://orders</audience></audiences></____>"
+options:
+  - { id: a, text: "validate-azure-ad-token" }
+  - { id: b, text: "rate-limit-by-key" }
+  - { id: c, text: "ip-filter" }
+  - { id: d, text: "cors" }
+explanation:
+  correct: "`validate-azure-ad-token` (oder `validate-jwt`) validiert Microsoft Entra ID OAuth 2.0-Bearer-Token, Zielgruppen und erforderliche Claims in APIM."
+  wrong:
+    b: "`rate-limit-by-key` drosselt Anfragezahlen, statt JWT-Signaturen und Claims zu validieren."
+    c: "`ip-filter` beschränkt Client-IP-Adressen, statt OAuth-Token zu validieren."
+    d: "`cors` konfiguriert Cross-Origin-Resource-Sharing-Header, keine JWT-Validierung."

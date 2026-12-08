@@ -1,0 +1,16 @@
+id: sc500-q-0013
+exam: sc-500
+lang: ja
+scenario: "開発チームは、Azure に何かがデプロイされる前に、GitHub プル リクエスト中に安全でない Terraform および Bicep 構成 (パブリック ストレージや開放された SSH など) を検出したいと考えています。"
+question: "どの Defender for Cloud 機能を構成する必要がありますか？"
+options:
+  - { id: a, text: "CI/CD パイプラインで Microsoft Security DevOps (MSDO) IaC スキャンを使用する Defender for Cloud DevOps Security" }
+  - { id: b, text: "Azure Network Watcher IP フローの確認" }
+  - { id: c, text: "Microsoft Defender for Resource Manager" }
+  - { id: d, text: "Azure Backup の論理的な削除" }
+explanation:
+  correct: "Defender for Cloud DevOps Security は GitHub/Azure DevOps パイプラインに MSDO を統合し、デプロイ前に IaC テンプレート (Terraform、Bicep、ARM) をスキャンしてプル リクエストに注釈を付けます。"
+  wrong:
+    b: "IP フローの確認はデプロイ後のライブ VM NIC トラフィックをテストするものであり、IaC コードは対象外です。"
+    c: "Defender for Resource Manager はライブの ARM API 呼び出しを監視するものであり、デプロイ前の GitHub プル リクエストではありません。"
+    d: "Azure Backup の論理的な削除はバックアップ復旧ポイントを保護するものであり、IaC パイプラインではありません。"

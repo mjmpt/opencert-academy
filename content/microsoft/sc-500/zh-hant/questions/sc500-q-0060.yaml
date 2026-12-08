@@ -1,0 +1,16 @@
+id: sc500-q-0060
+exam: sc-500
+lang: zh-hant
+scenario: "您正在 Azure 中部署計算容量，以驅動新的 Microsoft Security Copilot 工作區。"
+question: "Microsoft Security Copilot 容量是以稱為 ____ 的單位佈建與計費。"
+options:
+  - { id: a, text: "Security Compute Units" }
+  - { id: b, text: "Database Transaction Units" }
+  - { id: c, text: "Provisioned Throughput Units" }
+  - { id: d, text: "Virtual Machine Core Units" }
+explanation:
+  correct: "Microsoft Security Copilot 容量透過 `Microsoft.SecurityCopilot/capacities` 使用安全性計算單位（Security Compute Units，SCU）進行佈建與計費。"
+  wrong:
+    b: "Database Transaction Units（DTU）是 Azure SQL Database 的效能計量。"
+    c: "Provisioned Throughput Units（PTU）用於 Azure OpenAI / Microsoft Foundry 模型部署，而非 Security Copilot。"
+    d: "Virtual Machine Core Units 並非 Security Copilot 容量單位。"

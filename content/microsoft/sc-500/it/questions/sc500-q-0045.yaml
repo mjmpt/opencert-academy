@@ -1,0 +1,16 @@
+id: sc500-q-0045
+exam: sc-500
+lang: it
+scenario: "Sta scrivendo una policy XML in ingresso di Azure API Management per verificare i token bearer OAuth emessi da Microsoft Entra ID prima di inoltrare le richieste a un'API di backend."
+question: "Completi il nome dell'elemento di policy APIM: <____ tenant-id=\"<tenant-id>\"><audiences><audience>api://orders</audience></audiences></____>"
+options:
+  - { id: a, text: "validate-azure-ad-token" }
+  - { id: b, text: "rate-limit-by-key" }
+  - { id: c, text: "ip-filter" }
+  - { id: d, text: "cors" }
+explanation:
+  correct: "`validate-azure-ad-token` (o `validate-jwt`) convalida i token bearer OAuth 2.0 di Microsoft Entra ID, i destinatari e le attestazioni richieste in APIM."
+  wrong:
+    b: "`rate-limit-by-key` limita il conteggio delle richieste anziché convalidare firme e attestazioni JWT."
+    c: "`ip-filter` limita gli indirizzi IP dei client anziché convalidare i token OAuth."
+    d: "`cors` configura le intestazioni Cross-Origin Resource Sharing, non la convalida JWT."

@@ -1,0 +1,16 @@
+id: sc500-q-0016
+exam: sc-500
+lang: fr
+scenario: "Une application partenaire s'authentifie actuellement auprès d'un conteneur Azure Blob à l'aide d'un jeton Service SAS. Un audit de sécurité exige la capacité de révoquer immédiatement la SAS en cas de fuite sans effectuer de rotation des clés du compte de stockage."
+question: "Que devez-vous configurer ?"
+options:
+  - { id: a, text: "Lier la Service SAS à une stratégie d'accès stockée sur le conteneur (ou passer à une User delegation SAS)" }
+  - { id: b, text: "Générer une Account SAS avec une expiration d'un an" }
+  - { id: c, text: "Activer le chiffrement de l'infrastructure sur le compte de stockage" }
+  - { id: d, text: "Définir --allow-blob-public-access sur true" }
+explanation:
+  correct: "Lier une Service SAS à une stratégie d'accès stockée permet une révocation instantanée en supprimant ou en modifiant la stratégie sans rotation des clés du compte ; la User delegation SAS peut aussi être révoquée via Entra ID."
+  wrong:
+    b: "Une Account SAS ad hoc ne peut pas être révoquée individuellement sans effectuer la rotation de la clé du compte de stockage."
+    c: "Le chiffrement de l'infrastructure fournit un double chiffrement au repos, pas la révocation de SAS."
+    d: "Activer l'accès public aux blobs supprime l'authentification plutôt que d'améliorer la révocation de SAS."

@@ -1,0 +1,16 @@
+id: sc500-q-0055
+exam: sc-500
+lang: it
+scenario: "Sta creando una tabella di log personalizzata in un'area di lavoro Log Analytics di Microsoft Sentinel per archiviare log di audit JSON provenienti da un servizio di pagamento interno tramite Logs Ingestion API."
+question: "Completi il comando Azure CLI con un suffisso valido per il nome della tabella personalizzata: az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____"
+options:
+  - { id: a, text: "_CL" }
+  - { id: b, text: "_LOG" }
+  - { id: c, text: "_AZ" }
+  - { id: d, text: "_JSON" }
+explanation:
+  correct: "Le tabelle di log personalizzate in Azure Monitor Log Analytics / Microsoft Sentinel devono terminare con il suffisso `_CL`."
+  wrong:
+    b: "`_LOG` non è il suffisso richiesto per le tabelle personalizzate in Log Analytics."
+    c: "`_AZ` non è un suffisso valido per le tabelle personalizzate."
+    d: "`_JSON` non è il suffisso richiesto per le tabelle personalizzate."

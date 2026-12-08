@@ -1,0 +1,16 @@
+id: sc500-q-0012
+exam: sc-500
+lang: fr
+scenario: "Vous souhaitez empêcher tout administrateur, y compris les Owners d'abonnement, de supprimer accidentellement un coffre Recovery Services de production tout en continuant d'autoriser les tâches de sauvegarde quotidiennes et les mises à jour de stratégies."
+question: "Quel verrou de ressource et quelle fonctionnalité Azure Backup devez-vous configurer ?"
+options:
+  - { id: a, text: "Un verrou de ressource CanNotDelete sur le coffre, plus l'immuabilité verrouillée et l'autorisation multi-utilisateurs (MUA) avec un Resource Guard isolé" }
+  - { id: b, text: "Un verrou de ressource ReadOnly sur le coffre sans MUA" }
+  - { id: c, text: "Une définition Azure Policy Audit sans aucun verrou de ressource" }
+  - { id: d, text: "Le rôle RBAC Contributor attribué à tous les opérateurs de sauvegarde" }
+explanation:
+  correct: "CanNotDelete bloque la suppression tout en autorisant les écritures opérationnelles, et l'immuabilité verrouillée plus MUA avec un Resource Guard isolé protègent les sauvegardes contre toute altération interne ou par rançongiciel."
+  wrong:
+    b: "Un verrou ReadOnly bloque les écritures sur le plan de contrôle nécessaires aux opérations du coffre Recovery Services."
+    c: "Les stratégies Audit ne bloquent pas les suppressions."
+    d: "L'attribution du rôle Contributor n'empêche pas un Owner de supprimer le coffre."

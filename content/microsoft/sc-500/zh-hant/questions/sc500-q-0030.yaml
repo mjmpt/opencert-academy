@@ -1,0 +1,16 @@
+id: sc500-q-0030
+exam: sc-500
+lang: zh-hant
+scenario: "您希望使用 Azure CLI 檢視套用至 VM 網路介面的 AVNM 安全性管理員規則、子網路 NSG 規則與 NIC NSG 規則的合併清單。"
+question: "請完成 Azure CLI 命令：az network nic ____ --resource-group rg-app --name vm-web-nic"
+options:
+  - { id: a, text: "list-effective-nsg" }
+  - { id: b, text: "show-effective-route-table" }
+  - { id: c, text: "test-ip-flow" }
+  - { id: d, text: "nsg-show" }
+explanation:
+  correct: "`az network nic list-effective-nsg` 會傳回在網路介面上評估的所有有效安全性規則。"
+  wrong:
+    b: "show-effective-route-table 顯示的是有效的 UDR/BGP 路由，而非安全性規則。"
+    c: "test-ip-flow 位於 `az network watcher` 下，而非 `az network nic`。"
+    d: "nsg-show 並非有效的 `az network nic` 子命令。"

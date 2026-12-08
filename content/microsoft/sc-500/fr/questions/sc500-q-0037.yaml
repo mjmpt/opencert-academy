@@ -1,0 +1,16 @@
+id: sc500-q-0037
+exam: sc-500
+lang: fr
+scenario: "Vous déployez une VM Azure de génération 2 avec Trusted Launch (Secure Boot et vTPM activés) et vous souhaitez que Microsoft Defender for Cloud vérifie et alerte sur l'intégrité du démarrage."
+question: "Quelle extension de VM doit être installée sur la VM ?"
+options:
+  - { id: a, text: "GuestAttestation" }
+  - { id: b, text: "AzureMonitorLinuxAgent" }
+  - { id: c, text: "CustomScriptExtension" }
+  - { id: d, text: "AzureBackupWindows" }
+explanation:
+  correct: "L'extension GuestAttestation lit les mesures PCR du vTPM et signale l'état d'attestation de l'intégrité du démarrage à Microsoft Defender for Cloud."
+  wrong:
+    b: "AzureMonitorLinuxAgent collecte les journaux/métriques pour Azure Monitor et Sentinel, pas l'attestation de démarrage vTPM."
+    c: "CustomScriptExtension exécute des scripts arbitraires, pas l'attestation d'intégrité du démarrage."
+    d: "AzureBackupWindows gère les sauvegardes de VM, pas l'attestation Trusted Launch."

@@ -1,0 +1,16 @@
+id: sc500-q-0012
+exam: sc-500
+lang: pt-br
+scenario: "Você deseja impedir que qualquer administrador, incluindo Owners da assinatura, exclua acidentalmente um cofre dos Serviços de Recuperação de produção, permitindo ainda trabalhos diários de backup e atualizações de política."
+question: "Qual bloqueio de recurso e recurso do Azure Backup você deve configurar?"
+options:
+  - { id: a, text: "Um bloqueio de recurso CanNotDelete no cofre, além de Imutabilidade bloqueada e Autorização multiusuário (MUA) com um Resource Guard isolado" }
+  - { id: b, text: "Um bloqueio de recurso ReadOnly no cofre sem MUA" }
+  - { id: c, text: "Uma definição Audit do Azure Policy sem nenhum bloqueio de recurso" }
+  - { id: d, text: "Função Contributor do RBAC atribuída a todos os operadores de backup" }
+explanation:
+  correct: "CanNotDelete bloqueia a exclusão enquanto permite gravações operacionais, e a Imutabilidade bloqueada junto com MUA com um Resource Guard isolado protege backups contra adulteração interna ou por ransomware."
+  wrong:
+    b: "Um bloqueio ReadOnly bloqueia gravações no plano de controle necessárias pelas operações do cofre dos Serviços de Recuperação."
+    c: "Políticas Audit não bloqueiam exclusões."
+    d: "A atribuição da função Contributor não impede que um Owner exclua o cofre."

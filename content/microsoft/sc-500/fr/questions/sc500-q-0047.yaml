@@ -1,0 +1,16 @@
+id: sc500-q-0047
+exam: sc-500
+lang: fr
+scenario: "Votre entreprise a acquis un environnement AWS comptant 15 comptes AWS et souhaite que Defender for Cloud découvre automatiquement les comptes AWS existants et nouvellement créés."
+question: "Comment devez-vous intégrer AWS dans Defender for Cloud ?"
+options:
+  - { id: a, text: "Créer un connecteur AWS Organization à l'aide du CloudFormation StackSet généré dans le compte de gestion AWS" }
+  - { id: b, text: "Installer manuellement l'agent Azure Connected Machine sans connecteur AWS" }
+  - { id: c, text: "Créer un verrou de ressource Azure distinct pour chaque compte AWS" }
+  - { id: d, text: "Utiliser Microsoft Defender EASM comme unique connecteur de posture AWS" }
+explanation:
+  correct: "Connecter au niveau AWS Organization avec le CloudFormation StackSet de Defender for Cloud découvre et protège automatiquement tous les comptes membres actuels et futurs."
+  wrong:
+    b: "Des agents Arc manuels sur les instances EC2 ne fournissent pas de visibilité sur la posture IAM/S3/CSPM d'AWS."
+    c: "Les verrous de ressources Azure s'appliquent uniquement aux ressources ARM Azure, pas aux comptes AWS."
+    d: "Defender EASM découvre les actifs publics externes de l'extérieur vers l'intérieur, pas la posture IAM/configuration interne d'AWS."

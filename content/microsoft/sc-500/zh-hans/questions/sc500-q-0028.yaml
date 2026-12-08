@@ -1,0 +1,16 @@
+id: sc500-q-0028
+exam: sc-500
+lang: zh-hans
+scenario: "您希望防止被盗用的 Azure VM 将数据渗漏到同一 Azure 区域内攻击者的 Azure 存储账户，同时仍允许其私密地访问贵公司的存储账户。"
+question: "您应部署哪项网络控制？"
+options:
+  - { id: a, text: "以贵公司特定存储账户为目标的 Azure 专用终结点" }
+  - { id: b, text: "面向 Microsoft.Storage 的 VNet 服务终结点" }
+  - { id: c, text: "存储账户上的应用程序安全组" }
+  - { id: d, text: "Azure Bastion Standard SKU" }
+explanation:
+  correct: "专用终结点映射到单个特定资源 ID，并与 NSG/DNS 配合使用以防止向该区域内的其他存储账户渗漏数据，这与服务终结点不同。"
+  wrong:
+    b: "VNet 服务终结点允许流量到达该 Azure 区域内的任意存储账户，包括攻击者的账户。"
+    c: "应用程序安全组用于对 VM NIC 分组，而非 PaaS 存储账户。"
+    d: "Azure Bastion 代理 RDP/SSH 管理会话，不控制存储数据平面渗漏。"

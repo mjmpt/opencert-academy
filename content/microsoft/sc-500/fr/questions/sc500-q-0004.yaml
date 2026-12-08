@@ -1,0 +1,16 @@
+id: sc500-q-0004
+exam: sc-500
+lang: fr
+scenario: "Vous devez déployer une nouvelle stratégie Conditional Access exigeant des appareils conformes pour tout accès à Azure Management, tout en veillant à ne pas bloquer accidentellement les administrateurs ni interrompre les scripts d'automatisation."
+question: "Que devez-vous faire avant de passer la stratégie sur On ?"
+options:
+  - { id: a, text: "Activer la stratégie en mode Report-only, exclure vos comptes d'accès d'urgence et inspecter les journaux de connexion" }
+  - { id: b, text: "Désactiver d'abord toutes les stratégies Conditional Access existantes afin qu'elles n'entrent pas en conflit" }
+  - { id: c, text: "Activer l'ancienne MFA par utilisateur pour tous les utilisateurs comme solution de secours" }
+  - { id: d, text: "Supprimer les attributions de rôle Global Administrator pour tous les utilisateurs" }
+explanation:
+  correct: "Le mode Report-only évalue et journalise l'impact de la stratégie dans les journaux de connexion sans bloquer les utilisateurs, et exclure les comptes d'accès d'urgence break-glass empêche le blocage du locataire."
+  wrong:
+    b: "Désactiver les stratégies existantes affaiblit la sécurité du locataire et ne teste pas la nouvelle stratégie en toute sécurité."
+    c: "L'ancienne MFA par utilisateur ne teste pas la conformité des appareils et ne remplace pas la validation Conditional Access."
+    d: "Supprimer les attributions Global Administrator ne teste pas l'impact de la stratégie et peut provoquer un blocage administratif."

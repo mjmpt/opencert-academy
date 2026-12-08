@@ -1,0 +1,16 @@
+id: sc500-q-0013
+exam: sc-500
+lang: zh-hans
+scenario: "您的开发团队希望在将任何内容部署到 Azure 之前，在 GitHub 拉取请求期间捕获不安全的 Terraform 和 Bicep 配置（例如公共存储或开放 SSH）。"
+question: "您应配置哪项 Defender for Cloud 功能？"
+options:
+  - { id: a, text: "在 CI/CD 流水线中使用 Microsoft Security DevOps (MSDO) IaC 扫描的 Defender for Cloud DevOps Security" }
+  - { id: b, text: "Azure Network Watcher IP 流验证" }
+  - { id: c, text: "Microsoft Defender for Resource Manager" }
+  - { id: d, text: "Azure 备份软删除" }
+explanation:
+  correct: "Defender for Cloud DevOps Security 将 MSDO 集成到 GitHub/Azure DevOps 流水线中，在部署前扫描 IaC 模板（Terraform、Bicep、ARM）并在拉取请求上添加注释。"
+  wrong:
+    b: "IP 流验证在部署后测试实时 VM NIC 流量，而不是测试 IaC 代码。"
+    c: "Defender for Resource Manager 监控实时 ARM API 调用，而非部署前的 GitHub 拉取请求。"
+    d: "Azure 备份软删除保护备份恢复点，而非 IaC 流水线。"

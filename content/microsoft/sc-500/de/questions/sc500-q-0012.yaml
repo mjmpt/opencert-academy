@@ -1,0 +1,16 @@
+id: sc500-q-0012
+exam: sc-500
+lang: de
+scenario: "Sie möchten verhindern, dass irgendein Administrator einschließlich Abonnement-Owners versehentlich einen produktiven Recovery Services-Tresor löscht, während tägliche Sicherungsaufträge und Richtlinienaktualisierungen weiterhin möglich bleiben."
+question: "Welche Ressourcensperre und Azure Backup-Funktion sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Eine CanNotDelete-Ressourcensperre auf dem Tresor plus gesperrte Unveränderlichkeit und Autorisierung mehrerer Benutzer (MUA) mit einem isolierten Resource Guard" }
+  - { id: b, text: "Eine ReadOnly-Ressourcensperre auf dem Tresor ohne MUA" }
+  - { id: c, text: "Eine Audit-Azure-Policy-Definition ohne Ressourcensperre" }
+  - { id: d, text: "Die RBAC-Rolle Contributor für alle Sicherungsoperatoren zuweisen" }
+explanation:
+  correct: "CanNotDelete blockiert Löschungen und lässt betriebliche Schreibvorgänge zu, während gesperrte Unveränderlichkeit plus MUA mit einem isolierten Resource Guard Sicherungen vor Manipulationen durch Insider oder Ransomware schützt."
+  wrong:
+    b: "Eine ReadOnly-Sperre blockiert Schreibvorgänge auf der Steuerungsebene, die für den Betrieb des Recovery Services-Tresors benötigt werden."
+    c: "Audit-Richtlinien blockieren keine Löschungen."
+    d: "Die Zuweisung der Rolle Contributor hindert einen Owner nicht daran, den Tresor zu löschen."

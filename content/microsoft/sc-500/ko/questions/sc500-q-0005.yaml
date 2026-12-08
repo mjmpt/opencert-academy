@@ -1,0 +1,16 @@
+id: sc500-q-0005
+exam: sc-500
+lang: ko
+scenario: "DevOps 팀이 사용자 할당 관리 ID에 OIDC 자격 증명을 연결하여 클라이언트 암호를 저장하지 않고 Azure에 배포하도록 GitHub Actions를 구성하고 있습니다."
+question: "페더레이션 자격 증명을 만드는 Azure CLI 명령을 완성하십시오: az identity ____ create --name github-deploy --identity-name id-prod -g rg-prod"
+options:
+  - { id: a, text: "federated-credential" }
+  - { id: b, text: "client-secret" }
+  - { id: c, text: "service-principal" }
+  - { id: d, text: "access-policy" }
+explanation:
+  correct: "Azure CLI 하위 명령 `az identity federated-credential create`는 사용자 할당 관리 ID에 OIDC 페더레이션 ID 자격 증명을 구성합니다."
+  wrong:
+    b: "client-secret은 `az identity` 하위 명령이 아니며 관리 ID는 클라이언트 암호를 사용하지 않습니다."
+    c: "service-principal은 OIDC 페더레이션을 위한 `az identity` 아래의 하위 명령이 아닙니다."
+    d: "access-policy는 `az identity`가 아니라 Key Vault 또는 Storage 컨테이너에 사용됩니다."

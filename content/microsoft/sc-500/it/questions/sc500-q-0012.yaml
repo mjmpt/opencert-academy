@@ -1,0 +1,16 @@
+id: sc500-q-0012
+exam: sc-500
+lang: it
+scenario: "Desidera impedire a qualsiasi amministratore, inclusi gli Owner della sottoscrizione, di eliminare accidentalmente un Recovery Services vault di produzione consentendo al contempo i processi di backup giornalieri e gli aggiornamenti dei criteri."
+question: "Quale blocco delle risorse e quale funzionalità di Azure Backup occorre configurare?"
+options:
+  - { id: a, text: "Un blocco delle risorse CanNotDelete sull'insieme, oltre a Immutability bloccata e Multi-user authorization (MUA) con una Resource Guard isolata" }
+  - { id: b, text: "Un blocco delle risorse ReadOnly sull'insieme senza MUA" }
+  - { id: c, text: "Una definizione Azure Policy Audit senza alcun blocco delle risorse" }
+  - { id: d, text: "Ruolo RBAC Contributor assegnato a tutti gli operatori di backup" }
+explanation:
+  correct: "CanNotDelete blocca l'eliminazione pur consentendo le scritture operative, mentre Immutability bloccata e MUA con una Resource Guard isolata proteggono i backup da manomissioni interne o ransomware."
+  wrong:
+    b: "Un blocco ReadOnly blocca le scritture del piano di controllo necessarie alle operazioni del Recovery Services vault."
+    c: "I criteri Audit non bloccano le eliminazioni."
+    d: "L'assegnazione del ruolo Contributor non impedisce a un Owner di eliminare l'insieme."

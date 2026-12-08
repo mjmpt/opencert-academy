@@ -1,0 +1,16 @@
+id: sc500-q-0037
+exam: sc-500
+lang: ko
+scenario: "신뢰할 수 있는 시작(보안 부팅 및 vTPM 사용 설정)으로 2세대 Azure VM을 배포하고, Microsoft Defender for Cloud가 부팅 무결성을 확인하고 경고하도록 하려고 합니다."
+question: "VM에 어떤 VM 확장을 설치해야 합니까?"
+options:
+  - { id: a, text: "GuestAttestation" }
+  - { id: b, text: "AzureMonitorLinuxAgent" }
+  - { id: c, text: "CustomScriptExtension" }
+  - { id: d, text: "AzureBackupWindows" }
+explanation:
+  correct: "GuestAttestation 확장은 vTPM PCR 측정값을 읽고 Microsoft Defender for Cloud에 부팅 무결성 증명 상태를 보고합니다."
+  wrong:
+    b: "AzureMonitorLinuxAgent는 vTPM 부팅 증명이 아니라 Azure Monitor 및 Sentinel용 로그/메트릭을 수집합니다."
+    c: "CustomScriptExtension은 부팅 무결성 증명이 아니라 임의 스크립트를 실행합니다."
+    d: "AzureBackupWindows는 신뢰할 수 있는 시작 증명이 아니라 VM 백업을 처리합니다."

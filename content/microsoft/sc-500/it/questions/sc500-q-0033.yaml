@@ -1,0 +1,16 @@
+id: sc500-q-0033
+exam: sc-500
+lang: it
+scenario: "Si sospetta che un agente IA autonomo autenticato con Microsoft Entra Agent ID sia stato manipolato tramite iniezione indiretta di prompt. È necessario vedere ogni autorizzazione Microsoft Graph, ruolo Azure RBAC e archivio dati sensibili che l'agente può raggiungere."
+question: "Dove occorre analizzare il raggio di impatto dell'identità dell'agente?"
+options:
+  - { id: a, text: "Microsoft Defender XDR Exposure Management / Attack Surface Map" }
+  - { id: b, text: "Pannello soft-delete di Azure Key Vault" }
+  - { id: c, text: "Impostazioni di esclusione del firewall di Azure Storage" }
+  - { id: d, text: "Pagina di fatturazione di Microsoft 365 admin center" }
+explanation:
+  correct: "Microsoft Defender XDR si integra con Microsoft Entra Agent ID in Exposure Management per visualizzare raggio di impatto, sponsor, autorizzazioni e percorsi di attacco multi-hop."
+  wrong:
+    b: "Soft delete di Key Vault mostra gli oggetti eliminati dell'insieme, non i percorsi di attacco dell'identità dell'agente."
+    c: "Le impostazioni del firewall di Storage non mappano le autorizzazioni Entra Agent ID né gli ambiti Graph."
+    d: "La pagina di fatturazione mostra le licenze, non il raggio di impatto della sicurezza."

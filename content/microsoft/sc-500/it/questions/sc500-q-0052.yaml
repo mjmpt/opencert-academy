@@ -1,0 +1,16 @@
+id: sc500-q-0052
+exam: sc-500
+lang: it
+scenario: "È necessario acquisire i log Common Event Format (CEF) dai firewall Palo Alto locali in Microsoft Sentinel utilizzando l'architettura attualmente consigliata."
+question: "Quali componenti occorre distribuire?"
+options:
+  - { id: a, text: "Una VM Linux di inoltro dei log che esegue rsyslog/syslog-ng con Azure Monitor Agent (AMA) e una Data Collection Rule (DCR), scrivendo in CommonSecurityLog" }
+  - { id: b, text: "L'agente legacy Log Analytics (MMA) installato direttamente sul firewall" }
+  - { id: c, text: "Azure Bastion Standard puntato al firewall" }
+  - { id: d, text: "Una sottoscrizione Key Vault Event Grid" }
+explanation:
+  correct: "CEF tramite AMA utilizza un forwarder di log Linux che esegue rsyslog o syslog-ng oltre ad Azure Monitor Agent e una Data Collection Rule per acquisire gli eventi CEF in `CommonSecurityLog`."
+  wrong:
+    b: "L'agente MMA legacy è ritirato e i firewall non possono installare direttamente l'agente."
+    c: "Azure Bastion non inoltra telemetria syslog CEF."
+    d: "Key Vault Event Grid non acquisisce i log CEF dei firewall."

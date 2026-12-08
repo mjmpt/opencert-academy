@@ -1,0 +1,16 @@
+id: sc500-q-0003
+exam: sc-500
+lang: fr
+scenario: "Vous déployez un pool de cinq instances Azure Virtual Machine Scale Set qui ont toutes besoin d'autorisations Storage Blob Data Reader identiques sur un seul compte de stockage, et vous souhaitez préprovisionner l'attribution RBAC avant de déployer les VM."
+question: "Quel type d'identité devez-vous utiliser ?"
+options:
+  - { id: a, text: "Identité managée attribuée par le système sur chaque VM" }
+  - { id: b, text: "Identité managée attribuée par l'utilisateur partagée entre les instances" }
+  - { id: c, text: "Inscription d'application avec un secret client partagé" }
+  - { id: d, text: "Compte utilisateur Microsoft Entra personnel" }
+explanation:
+  correct: "Une identité managée attribuée par l'utilisateur est une ressource Azure autonome dotée d'un cycle de vie indépendant, permettant le préprovisionnement RBAC et le partage entre plusieurs ressources de calcul."
+  wrong:
+    a: "Les identités managées attribuées par le système sont en relation 1 pour 1 avec une seule ressource et ne peuvent être ni créées ni attribuées dans RBAC avant l'existence de la ressource de calcul."
+    c: "Les secrets clients introduisent un risque de stockage et de rotation des identifiants que les identités managées éliminent."
+    d: "Les comptes utilisateurs ne doivent pas être utilisés pour des charges de travail serveur à serveur non interactives."

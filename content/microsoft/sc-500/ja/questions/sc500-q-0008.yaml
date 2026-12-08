@@ -1,0 +1,16 @@
+id: sc500-q-0008
+exam: sc-500
+lang: ja
+scenario: "Microsoft Defender for Cloud が、サービス プリンシパルを使用して Tor 出口ノードから Key Vault シークレットが列挙されたことを示す重大度「高」のアラートにフラグを立てました。"
+question: "このアラートを生成したのはどの Defender for Cloud プランであり、どのようなアクションを実行しますか？"
+options:
+  - { id: a, text: "Defender for Key Vault。異常なアクセスに対するアラートを生成し、今後の呼び出しをブロックするにはファイアウォール/RBAC または自動化が必要" }
+  - { id: b, text: "Defender for Key Vault。呼び出し元のサービス プリンシパルをインラインで自動的に削除する" }
+  - { id: c, text: "Defender CSPM。要求が Key Vault に到達する前に Azure バックボーンで Tor IP アドレスをブロックする" }
+  - { id: d, text: "Defender for Resource Manager。コンテナー内のすべてのシークレットを自動的にローテーションする" }
+explanation:
+  correct: "Defender for Key Vault は異常なアクセス (Tor 出口ノードや異常な大量アクセスなど) を検出してアラートを発生させます。インラインで要求をブロックしたり、プリンシパルを自動的に削除したりはしません。"
+  wrong:
+    b: "Defender for Key Vault は検出型であり、インライン ブロックや自動削除は行いません。"
+    c: "Defender CSPM は態勢を評価して露出したシークレットをスキャンしますが、ランタイム ネットワーク ファイアウォールとしては機能しません。"
+    d: "Defender for Resource Manager は ARM コントロール プレーン操作を監視するものであり、Key Vault シークレットの列挙は対象外で、シークレットのローテーションも行いません。"

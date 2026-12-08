@@ -1,0 +1,16 @@
+id: sc500-q-0026
+exam: sc-500
+lang: ko
+scenario: "중앙 네트워크 팀이 30개 VNet 전반에서 인터넷으로부터의 인바운드 TCP 3389를 차단하여 로컬 워크로드 팀이 우선 순위 100에서 NSG Allow 규칙을 만들더라도 트래픽이 여전히 드롭되도록 하려고 합니다."
+question: "어떤 Azure Virtual Network Manager(AVNM) 보안 관리자 규칙 작업을 구성해야 합니까?"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Allow" }
+  - { id: c, text: "AlwaysAllow" }
+  - { id: d, text: "Audit" }
+explanation:
+  correct: "AVNM 보안 관리자 규칙은 NSG보다 먼저 평가되므로 `Deny` 작업은 일치하는 트래픽을 즉시 드롭하며 로컬 NSG 규칙으로 재정의할 수 없습니다."
+  wrong:
+    b: "Allow는 관리자 계층을 통해 트래픽을 허용하고 평가를 계속 로컬 NSG로 전달합니다."
+    c: "AlwaysAllow는 트래픽을 허용하고 로컬 NSG를 우회합니다."
+    d: "Audit은 AVNM 보안 관리자 규칙 작업이 아니라 Azure Policy 효과입니다."

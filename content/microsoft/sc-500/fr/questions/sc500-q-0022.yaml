@@ -1,0 +1,16 @@
+id: sc500-q-0022
+exam: sc-500
+lang: fr
+scenario: "Vous activez SQL Vulnerability Assessment sur un serveur logique Azure SQL Database et souhaitez des analyses hebdomadaires sans provisionner ni gérer un compte Azure Storage dédié pour les rapports d'analyse."
+question: "Quel mode de configuration devez-vous choisir ?"
+options:
+  - { id: a, text: "Express configuration" }
+  - { id: b, text: "Classic configuration" }
+  - { id: c, text: "Mode de ligne de base PowerShell manuel" }
+  - { id: d, text: "Mode de diffusion Event Hubs" }
+explanation:
+  correct: "Express configuration est le mode recommandé pour SQL Vulnerability Assessment et stocke les résultats d'analyse en interne sans nécessiter de compte de stockage client."
+  wrong:
+    b: "Classic configuration nécessite de configurer un compte Azure Storage dédié pour stocker les rapports d'analyse JSON."
+    c: "Le mode de ligne de base PowerShell n'est pas une option de configuration de stockage VA."
+    d: "Event Hubs est une destination d'audit, pas un mode de configuration de SQL Vulnerability Assessment."

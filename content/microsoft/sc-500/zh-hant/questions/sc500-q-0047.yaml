@@ -1,0 +1,16 @@
+id: sc500-q-0047
+exam: sc-500
+lang: zh-hant
+scenario: "貴公司收購了一個包含 15 個 AWS 帳戶的 AWS 環境，並希望 Defender for Cloud 自動探索既有與新建立的 AWS 帳戶。"
+question: "您應該如何在 Defender for Cloud 中上線 AWS？"
+options:
+  - { id: a, text: "在 AWS 管理帳戶中使用產生的 CloudFormation StackSet 建立 AWS Organization 連接器" }
+  - { id: b, text: "手動安裝 Azure Connected Machine 代理程式而不建立 AWS 連接器" }
+  - { id: c, text: "為每個 AWS 帳戶建立一個獨立的 Azure 資源鎖定" }
+  - { id: d, text: "使用 Microsoft Defender EASM 作為唯一的 AWS 態勢連接器" }
+explanation:
+  correct: "使用 Defender for Cloud 的 CloudFormation StackSet 在 AWS Organization 層級連線，會自動探索並保護所有目前與未來的成員帳戶。"
+  wrong:
+    b: "在 EC2 執行個體上手動安裝 Arc 代理程式並無法提供 AWS IAM/S3/CSPM 態勢可視性。"
+    c: "Azure 資源鎖定僅適用於 Azure ARM 資源，不適用於 AWS 帳戶。"
+    d: "Defender EASM 由外而內探索外部公用資產，而非內部 AWS IAM/組態態勢。"

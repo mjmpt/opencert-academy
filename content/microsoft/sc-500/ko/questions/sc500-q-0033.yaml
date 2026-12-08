@@ -1,0 +1,16 @@
+id: sc500-q-0033
+exam: sc-500
+lang: ko
+scenario: "Microsoft Entra Agent ID로 인증된 자율 AI 에이전트가 간접 프롬프트 삽입을 통해 조작된 것으로 의심됩니다. 에이전트가 도달할 수 있는 모든 Microsoft Graph 권한, Azure RBAC 역할 및 민감한 데이터 저장소를 확인해야 합니다."
+question: "에이전트 ID의 폭발 반경(blast radius)을 어디에서 분석해야 합니까?"
+options:
+  - { id: a, text: "Microsoft Defender XDR 노출 관리 / 공격 표면 맵" }
+  - { id: b, text: "Azure Key Vault 일시 삭제 블레이드" }
+  - { id: c, text: "Azure Storage 방화벽 우회 설정" }
+  - { id: d, text: "Microsoft 365 관리 센터 청구 페이지" }
+explanation:
+  correct: "Microsoft Defender XDR은 노출 관리에서 Microsoft Entra Agent ID와 통합되어 폭발 반경, 스폰서, 권한 및 다중 홉 공격 경로를 시각화합니다."
+  wrong:
+    b: "Key Vault 일시 삭제는 에이전트 ID 공격 경로가 아니라 삭제된 자격 증명 모음 개체를 표시합니다."
+    c: "Storage 방화벽 설정은 Entra Agent ID 권한이나 Graph 범위를 매핑하지 않습니다."
+    d: "청구 페이지는 보안 폭발 반경이 아니라 라이선스를 표시합니다."

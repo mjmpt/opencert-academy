@@ -1,0 +1,16 @@
+id: sc500-q-0030
+exam: sc-500
+lang: de
+scenario: "Sie möchten mithilfe der Azure CLI die kombinierte Liste aus AVNM-Sicherheitsadministratorregeln, Subnetz-NSG-Regeln und NIC-NSG-Regeln anzeigen, die auf die Netzwerkschnittstelle einer VM angewendet werden."
+question: "Vervollständigen Sie den Azure CLI-Befehl: az network nic ____ --resource-group rg-app --name vm-web-nic"
+options:
+  - { id: a, text: "list-effective-nsg" }
+  - { id: b, text: "show-effective-route-table" }
+  - { id: c, text: "test-ip-flow" }
+  - { id: d, text: "nsg-show" }
+explanation:
+  correct: "`az network nic list-effective-nsg` gibt alle effektiven Sicherheitsregeln zurück, die auf einer Netzwerkschnittstelle ausgewertet werden."
+  wrong:
+    b: "show-effective-route-table zeigt effektive UDR-/BGP-Routen an, keine Sicherheitsregeln."
+    c: "test-ip-flow gehört zu `az network watcher`, nicht zu `az network nic`."
+    d: "nsg-show ist kein gültiger Unterbefehl von `az network nic`."

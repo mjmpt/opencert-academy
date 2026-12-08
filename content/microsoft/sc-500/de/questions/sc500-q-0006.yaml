@@ -1,0 +1,16 @@
+id: sc500-q-0006
+exam: sc-500
+lang: de
+scenario: "Eine Anwendung benötigt Lesezugriff auf genau ein bestimmtes Geheimnis namens DbPassword in einem Azure Key Vault, der außerdem 40 weitere sensible Geheimnisse enthält."
+question: "Welches Key Vault-Berechtigungsmodell und welche Rolle sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Tresorzugriffsrichtlinie mit den Geheimnisberechtigungen Get und List" }
+  - { id: b, text: "Azure RBAC-Autorisierung mit Key Vault Secrets User, zugewiesen auf Ebene des einzelnen Geheimnisses" }
+  - { id: c, text: "Azure RBAC Contributor, zugewiesen auf Ebene der Key Vault-Ressource" }
+  - { id: d, text: "Verwaltungsebenenrolle Reader auf Ressourcengruppenebene" }
+explanation:
+  correct: "Azure RBAC unterstützt eine objektbezogene Eingrenzung, sodass Sie `Key Vault Secrets User` auf der Ressourcen-ID des einzelnen Geheimnisses zuweisen können."
+  wrong:
+    a: "Tresorzugriffsrichtlinien gelten für den gesamten Tresor und können den Zugriff nicht auf ein einzelnes Geheimnis beschränken."
+    c: "Contributor ist eine Verwaltungsebenenrolle und gewährt keine Datenebenenberechtigung zum Lesen von Geheimniswerten."
+    d: "Reader ist eine Verwaltungsebenenrolle, die einem Prinzipal das Anzeigen von Tresoreigenschaften erlaubt, nicht das Lesen von Geheimniswerten."

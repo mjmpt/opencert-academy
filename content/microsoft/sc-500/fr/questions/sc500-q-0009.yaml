@@ -1,0 +1,16 @@
+id: sc500-q-0009
+exam: sc-500
+lang: fr
+scenario: "Votre équipe de sécurité souhaite découvrir les clés privées SSH et identifiants d'API en texte clair stockés dans les disques de VM Azure sans installer d'agents ni affecter les performances CPU des VM."
+question: "Quelle capacité de Defender for Cloud offre cette fonctionnalité ?"
+options:
+  - { id: a, text: "L'analyse sans agent des secrets dans Microsoft Defender CSPM" }
+  - { id: b, text: "Les notifications Event Grid d'Azure Key Vault" }
+  - { id: c, text: "Microsoft Defender for Key Vault" }
+  - { id: d, text: "Les verrous de ressources Azure Policy ReadOnly" }
+explanation:
+  correct: "Defender CSPM effectue une analyse sans agent des secrets en inspectant des instantanés hors bande des disques de VM à la recherche d'identifiants en texte clair, sans aucun impact à l'exécution sur la VM."
+  wrong:
+    b: "Key Vault Event Grid notifie des événements du cycle de vie des objets du coffre, pas des secrets présents sur les disques de VM."
+    c: "Defender for Key Vault surveille la télémétrie d'accès Key Vault, pas les disques de VM."
+    d: "Les verrous de ressources empêchent la suppression ou les mises à jour ; ils n'analysent pas les disques à la recherche de secrets."

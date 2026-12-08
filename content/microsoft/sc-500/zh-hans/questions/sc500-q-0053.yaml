@@ -1,0 +1,16 @@
+id: sc500-q-0053
+exam: sc-500
+lang: zh-hans
+scenario: "您希望 Microsoft Sentinel 自动关闭已知良性的漏洞扫描器事件，并将高严重性暴力破解事件分配给二级分析人员，然后触发逻辑应用 playbook 来丰富攻击者 IP。"
+question: "您应配置哪项 Sentinel 功能作为编排器？"
+options:
+  - { id: a, text: "自动化规则（配置为直接自动关闭/分配并调用 playbook）" }
+  - { id: b, text: "数据收集终结点 (Data Collection Endpoints)" }
+  - { id: c, text: "长期保留搜索作业" }
+  - { id: d, text: "内容中心工作簿" }
+explanation:
+  correct: "Sentinel 自动化规则处理快速的内置事件分类处置（分配所有者、关闭良性事件、打标记），并触发 Azure 逻辑应用 playbook 进行外部丰富。"
+  wrong:
+    b: "数据收集终结点通过 Logs Ingestion API 接收引入的日志；它们不会对事件进行分类处置。"
+    c: "搜索作业查询归档/长期保留的日志；它们不会编排事件响应。"
+    d: "工作簿用于可视化数据；它们不会自动对事件进行分类处置。"

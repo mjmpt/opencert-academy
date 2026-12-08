@@ -1,0 +1,16 @@
+id: sc500-q-0020
+exam: sc-500
+lang: fr
+scenario: "Vous mettez à jour un compte Azure Storage via Azure CLI afin que son pare-feu bloque tous les réseaux par défaut tout en autorisant les services Microsoft de confiance."
+question: "Complétez la commande Azure CLI : az storage account update -n stprod01 -g rg-data --default-action ____ --bypass AzureServices"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Block" }
+  - { id: c, text: "Reject" }
+  - { id: d, text: "Private" }
+explanation:
+  correct: "Le paramètre `--default-action` accepte `Allow` ou `Deny` ; `Deny` bloque tous les réseaux sauf les VNet et IP explicitement autorisés ainsi que `--bypass AzureServices`."
+  wrong:
+    b: "Block n'est pas une valeur valide pour `--default-action` sur `az storage account update`."
+    c: "Reject n'est pas une valeur valide pour `--default-action`."
+    d: "Private n'est pas une valeur valide pour `--default-action`."

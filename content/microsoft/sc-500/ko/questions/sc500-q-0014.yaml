@@ -1,0 +1,16 @@
+id: sc500-q-0014
+exam: sc-500
+lang: ko
+scenario: "주니어 팀이 테넌트의 다른 앱 등록은 수정하지 않고 특정 Microsoft Entra 애플리케이션 등록 하나에 대해서만 자격 증명을 업데이트할 수 있도록 권한을 위임해야 합니다."
+question: "무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "microsoft.directory/applications/credentials/update 권한으로 사용자 지정 Microsoft Entra 역할을 만들고 해당 특정 애플리케이션 등록으로 범위를 지정하여 할당합니다." }
+  - { id: b, text: "테넌트 범위에 기본 제공 Application Administrator 역할을 할당합니다." }
+  - { id: c, text: "Microsoft.Compute/* 작업으로 사용자 지정 Azure RBAC 역할을 만듭니다." }
+  - { id: d, text: "Azure 리소스 그룹 Contributor 역할을 할당합니다." }
+explanation:
+  correct: "Microsoft Entra 사용자 지정 역할은 세분화된 `microsoft.directory/*` 권한을 지원하며 개별 애플리케이션 등록 또는 관리 단위로 범위를 지정할 수 있습니다."
+  wrong:
+    b: "Application Administrator는 디렉터리의 모든 애플리케이션에 대한 광범위한 관리 권한을 부여합니다."
+    c: "Azure RBAC 사용자 지정 역할은 Microsoft Entra 애플리케이션 등록이 아니라 Azure 리소스를 제어합니다."
+    d: "리소스 그룹 Contributor는 Entra 디렉터리 개체가 아니라 Azure 리소스에 적용됩니다."

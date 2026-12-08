@@ -1,0 +1,16 @@
+id: sc500-q-0007
+exam: sc-500
+lang: zh-hant
+scenario: "您正在設定一個 Azure Key Vault，用來儲存 Azure 儲存體與 Azure SQL 透明資料加密的客戶自控金鑰（CMK）。"
+question: "必須在該 Key Vault 上啟用哪兩項刪除保護設定？"
+options:
+  - { id: a, text: "虛刪除（Soft delete）與清除保護（purge protection）" }
+  - { id: b, text: "ReadOnly 鎖定與診斷記錄" }
+  - { id: c, text: "保存庫存取原則與 Standard SKU" }
+  - { id: d, text: "防火牆略過與憑證自動輪替" }
+explanation:
+  correct: "任何儲存客戶自控金鑰的 Key Vault 都必須同時啟用虛刪除與清除保護，以確保遭入侵或意外的刪除動作不會永久摧毀加密資料。"
+  wrong:
+    b: "資源鎖定與記錄是良好的治理控制，但並不符合平台對 CMK 清除保護的要求。"
+    c: "存取模型與 SKU 無法防止金鑰遭到永久清除。"
+    d: "防火牆略過與自動輪替無法防止金鑰遭到永久刪除。"

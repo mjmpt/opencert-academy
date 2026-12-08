@@ -1,0 +1,16 @@
+id: sc500-q-0038
+exam: sc-500
+lang: pt-br
+scenario: "Você deseja implantar uma única instância do Azure Bastion em uma VNet de hub para fornecer acesso RDP e SSH a VMs em três VNets spoke emparelhadas, além de oferecer suporte a tunelamento nativo por CLI e conexões baseadas em IP com servidores locais."
+question: "Qual SKU mínimo do Azure Bastion é necessário?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Developer" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Free" }
+explanation:
+  correct: "O Azure Bastion Standard (ou Premium) é obrigatório para suporte a emparelhamento de VNet, tunelamento de cliente nativo e conexões baseadas em IP."
+  wrong:
+    b: "O SKU Developer conecta-se a uma única VM no portal sem suporte a emparelhamento de VNet ou cliente nativo."
+    c: "O SKU Basic oferece suporte apenas a acesso baseado em navegador dentro de uma única VNet (sem emparelhamento, sem cliente nativo, sem conexão baseada em IP)."
+    d: "Não existe um SKU Free para o Azure Bastion."

@@ -1,0 +1,16 @@
+id: sc500-q-0022
+exam: sc-500
+lang: de
+scenario: "Sie aktivieren SQL Vulnerability Assessment auf einem logischen Azure SQL Database-Server und möchten wöchentliche Scans, ohne ein dediziertes Azure-Speicherkonto für Scanberichte bereitzustellen und zu verwalten."
+question: "Welchen Konfigurationsmodus sollten Sie wählen?"
+options:
+  - { id: a, text: "Express-Konfiguration" }
+  - { id: b, text: "Classic-Konfiguration" }
+  - { id: c, text: "Manueller PowerShell-Baseline-Modus" }
+  - { id: d, text: "Event Hubs-Streaming-Modus" }
+explanation:
+  correct: "Die Express-Konfiguration ist der empfohlene Modus für SQL Vulnerability Assessment und speichert Scanergebnisse intern, ohne dass ein Kundenspeicherkonto erforderlich ist."
+  wrong:
+    b: "Die Classic-Konfiguration erfordert das Einrichten eines dedizierten Azure-Speicherkontos zur Speicherung von JSON-Scanberichten."
+    c: "Der PowerShell-Baseline-Modus ist keine VA-Speicherkonfigurationsoption."
+    d: "Event Hubs ist ein Ziel für Auditing, kein Konfigurationsmodus für SQL Vulnerability Assessment."

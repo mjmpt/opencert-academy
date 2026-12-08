@@ -1,0 +1,16 @@
+id: sc500-q-0034
+exam: sc-500
+lang: fr
+scenario: "Vous placez Azure API Management (APIM) devant Microsoft Foundry en tant qu'AI Gateway. Vous devez empêcher une seule application cliente d'épuiser votre quota de jetons par minute (TPM) backend et authentifier APIM auprès de Foundry sans clés API statiques."
+question: "Quelles sont les deux stratégies APIM à configurer dans la section inbound ?"
+options:
+  - { id: a, text: "llm-token-limit et authentication-managed-identity" }
+  - { id: b, text: "cors et cache-lookup uniquement" }
+  - { id: c, text: "rate-limit par nombre de requêtes HTTP uniquement et en-tête Basic auth" }
+  - { id: d, text: "mock-response et set-backend-service uniquement" }
+explanation:
+  correct: "`llm-token-limit` impose une limitation de débit basée sur les jetons par appelant, et `authentication-managed-identity` authentifie APIM auprès de Microsoft Foundry sans clés API statiques."
+  wrong:
+    b: "CORS et la mise en cache n'imposent pas de limites de débit de jetons et n'authentifient pas APIM auprès de Foundry."
+    c: "Les limites par nombre de requêtes HTTP ignorent la taille des invites en jetons, et Basic auth utilise des identifiants statiques."
+    d: "mock-response renvoie des charges utiles statiques plutôt que de sécuriser les appels Foundry en direct."

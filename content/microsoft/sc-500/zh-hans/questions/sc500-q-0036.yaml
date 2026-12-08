@@ -1,0 +1,16 @@
+id: sc500-q-0036
+exam: sc-500
+lang: zh-hans
+scenario: "您的合规团队要求 Azure VM 的 OS 磁盘、数据磁盘、临时磁盘和磁盘缓存全部使用客户管理的密钥 (CMK) 加密，且不消耗来宾 OS CPU。"
+question: "您应配置哪种磁盘加密选项？"
+options:
+  - { id: a, text: "配合磁盘加密集的主机加密" }
+  - { id: b, text: "仅默认服务器端加密 (SSE)" }
+  - { id: c, text: "Azure 磁盘加密 (BitLocker / DM-Crypt)" }
+  - { id: d, text: "不加密的标准安全类型" }
+explanation:
+  correct: "主机加密使用磁盘加密集 (CMK) 在 VM 主机级别加密 OS 磁盘、数据磁盘、临时磁盘和磁盘缓存，且对来宾 CPU 零开销。"
+  wrong:
+    b: "默认 SSE 不会使用 CMK 加密临时磁盘或 VM 主机缓存。"
+    c: "Azure 磁盘加密在来宾 OS 内部运行 BitLocker/DM-Crypt，会消耗来宾 CPU。"
+    d: "仅标准安全类型不会使用 CMK 加密临时磁盘或缓存。"

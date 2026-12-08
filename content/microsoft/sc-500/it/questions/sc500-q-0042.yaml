@@ -1,0 +1,16 @@
+id: sc500-q-0042
+exam: sc-500
+lang: it
+scenario: "Il Suo team utilizza Azure Logic Apps (Consumption) per elaborare flussi di lavoro di onboarding dei clienti che includono chiavi API e dati personali. Gli auditor segnalano che chiunque disponga dell'accesso RBAC Logic App Operator può leggere tali secret in chiaro all'interno di Run History."
+question: "Quale funzionalità di Logic Apps nasconde i payload sensibili in Run History?"
+options:
+  - { id: a, text: "Abilitare Secure Inputs e Secure Outputs sulle azioni sensibili del flusso di lavoro" }
+  - { id: b, text: "Abilitare il soft delete di Azure Backup" }
+  - { id: c, text: "Impostare Logic App per utilizzare HTTP anziché HTTPS" }
+  - { id: d, text: "Assegnare Logic App Contributor a tutti gli operatori" }
+explanation:
+  correct: "L'abilitazione di Secure Inputs e Secure Outputs sulle azioni di Logic Apps offusca i dati sensibili nei log di Run History affinché gli operatori non possano leggere secret o PII."
+  wrong:
+    b: "Il soft delete di Azure Backup non maschera la Run History di Logic Apps."
+    c: "Utilizzare HTTP indebolisce la sicurezza del trasporto e non maschera la Run History."
+    d: "Assegnare Contributor concede autorizzazioni ancora più ampie anziché nascondere i payload sensibili delle esecuzioni."

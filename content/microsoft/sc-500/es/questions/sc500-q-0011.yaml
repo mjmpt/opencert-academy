@@ -1,0 +1,16 @@
+id: sc500-q-0011
+exam: sc-500
+lang: es
+scenario: "Asigna una directiva Modify de Azure Policy en el ámbito de suscripción para habilitar solo HTTPS en todas las cuentas de Storage. Las cuentas de almacenamiento nuevas se actualizan automáticamente, pero 18 cuentas de almacenamiento existentes siguen apareciendo como No conformes."
+question: "¿Qué debe hacer para llevar las 18 cuentas de almacenamiento existentes al cumplimiento?"
+options:
+  - { id: a, text: "Crear una tarea de remediación para la asignación de directiva usando su identidad administrada" }
+  - { id: b, text: "Cambiar el efecto de la directiva de Modify a Audit" }
+  - { id: c, text: "Aplicar un bloqueo de recursos ReadOnly a la suscripción" }
+  - { id: d, text: "Asignar el rol User Access Administrator a todos los propietarios de almacenamiento" }
+explanation:
+  correct: "Las directivas Modify y DeployIfNotExists se aplican automáticamente a los recursos nuevos o actualizados, mientras que los recursos existentes no conformes requieren una tarea de remediación."
+  wrong:
+    b: "Audit solo registra el incumplimiento; nunca modifica los recursos existentes."
+    c: "Un bloqueo ReadOnly bloquea las modificaciones, lo que impide la remediación."
+    d: "Asignar User Access Administrator no desencadena la remediación de Azure Policy."

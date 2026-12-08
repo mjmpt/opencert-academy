@@ -1,0 +1,16 @@
+id: sc500-q-0052
+exam: sc-500
+lang: fr
+scenario: "Vous devez ingérer des journaux Common Event Format (CEF) provenant de pare-feu Palo Alto sur site dans Microsoft Sentinel à l'aide de l'architecture recommandée actuelle."
+question: "Quels composants devez-vous déployer ?"
+options:
+  - { id: a, text: "Une VM de transfert de journaux Linux exécutant rsyslog/syslog-ng avec l'Azure Monitor Agent (AMA) et une Data Collection Rule (DCR), écrivant dans CommonSecurityLog" }
+  - { id: b, text: "L'ancien agent Log Analytics (MMA) installé directement sur le pare-feu" }
+  - { id: c, text: "Azure Bastion Standard pointant vers le pare-feu" }
+  - { id: d, text: "Un abonnement Event Grid Key Vault" }
+explanation:
+  correct: "CEF via AMA utilise un redirecteur de journaux Linux exécutant rsyslog ou syslog-ng plus l'Azure Monitor Agent et une Data Collection Rule pour ingérer les événements CEF dans `CommonSecurityLog`."
+  wrong:
+    b: "L'ancien agent MMA est retiré, et les pare-feu ne peuvent pas installer l'agent directement."
+    c: "Azure Bastion ne transfère pas la télémétrie syslog CEF."
+    d: "Key Vault Event Grid n'ingère pas les journaux CEF de pare-feu."

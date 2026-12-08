@@ -1,0 +1,16 @@
+id: sc500-q-0035
+exam: sc-500
+lang: ko
+scenario: "Azure AI Content Safety를 사용하여 탈옥 및 유해 콘텐츠에 대해 사용자 프롬프트를 검사하도록 Azure API Management AI Gateway 인바운드 정책을 구성하고 있습니다."
+question: "APIM 정책 요소 이름을 완성하십시오: <____ backend-id=\"content-safety-backend\" shield-prompt=\"true\">"
+options:
+  - { id: a, text: "llm-content-safety" }
+  - { id: b, text: "llm-token-limit" }
+  - { id: c, text: "validate-jwt" }
+  - { id: d, text: "ip-filter" }
+explanation:
+  correct: "`<llm-content-safety>` 정책은 Azure AI Content Safety(`shield-prompt=\"true\"`인 경우 Prompt Shields 포함)를 APIM AI Gateway에 통합합니다."
+  wrong:
+    b: "`llm-token-limit`은 콘텐츠 안전 검사가 아니라 토큰 할당량을 적용합니다."
+    c: "`validate-jwt`는 프롬프트 안전이 아니라 OAuth 전달자 토큰을 검증합니다."
+    d: "`ip-filter`는 프롬프트 콘텐츠가 아니라 호출자 IP 주소를 제한합니다."

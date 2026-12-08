@@ -1,0 +1,16 @@
+id: sc500-q-0053
+exam: sc-500
+lang: zh-hant
+scenario: "您希望 Microsoft Sentinel 自動關閉已知良性的弱點掃描器事件，並將高嚴重性暴力密碼破解事件指派給 Tier 2 分析師，然後觸發 Logic App 劇本來豐富攻擊者 IP 情報。"
+question: "您應該將哪一項 Sentinel 功能設定為協調器（orchestrator）？"
+options:
+  - { id: a, text: "自動化規則（Automation rules，設定為直接自動關閉/指派並呼叫劇本）" }
+  - { id: b, text: "資料收集端點（Data Collection Endpoints）" }
+  - { id: c, text: "長期保留搜尋作業（Search jobs）" }
+  - { id: d, text: "內容中樞活頁簿" }
+explanation:
+  correct: "Sentinel 自動化規則處理快速的內建事件分類處理（指派擁有者、關閉良性事件、加上標籤），並觸發 Azure Logic Apps 劇本以進行外部情報豐富。"
+  wrong:
+    b: "資料收集端點透過 Logs Ingestion API 接收內嵌的記錄，不會分類處理事件。"
+    c: "搜尋作業查詢封存/長期保留的記錄，不會協調事件回應。"
+    d: "活頁簿用於視覺化呈現資料，不會自動化事件分類處理。"

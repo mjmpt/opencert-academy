@@ -1,0 +1,16 @@
+id: sc500-q-0053
+exam: sc-500
+lang: it
+scenario: "Desidera che Microsoft Sentinel chiuda automaticamente gli incidenti noti benigni dello scanner di vulnerabilità e assegni gli incidenti brute-force ad alta gravità agli analisti Tier 2, attivando poi un playbook Logic App per arricchire l'IP dell'aggressore."
+question: "Quale funzionalità di Sentinel occorre configurare come orchestratore?"
+options:
+  - { id: a, text: "Regole di automazione (configurate per chiudere/assegnare automaticamente in modo diretto e richiamare il playbook)" }
+  - { id: b, text: "Data Collection Endpoints" }
+  - { id: c, text: "Job di ricerca della conservazione a lungo termine" }
+  - { id: d, text: "Cartelle di lavoro di Content Hub" }
+explanation:
+  correct: "Le regole di automazione di Sentinel gestiscono il triage rapido integrato degli incidenti (assegnazione di proprietari, chiusura di incidenti benigni, tagging) e attivano i playbook Azure Logic Apps per l'arricchimento esterno."
+  wrong:
+    b: "I Data Collection Endpoints ricevono i log acquisiti tramite la Logs Ingestion API; non eseguono il triage degli incidenti."
+    c: "I job di ricerca interrogano i log archiviati/a lungo termine; non orchestrano la risposta agli incidenti."
+    d: "Le cartelle di lavoro visualizzano i dati; non automatizzano il triage degli incidenti."

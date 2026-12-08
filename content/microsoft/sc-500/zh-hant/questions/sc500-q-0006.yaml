@@ -1,0 +1,16 @@
+id: sc500-q-0006
+exam: sc-500
+lang: zh-hant
+scenario: "一個應用程式僅需要讀取 Azure Key Vault 中名為 DbPassword 的特定機密，而該保存庫同時存放另外 40 個敏感機密。"
+question: "您應該設定哪一種 Key Vault 權限模型與角色？"
+options:
+  - { id: a, text: "具備 Get 與 List 機密權限的保存庫存取原則" }
+  - { id: b, text: "Azure RBAC 授權，並在個別機密範圍指派 Key Vault Secrets User" }
+  - { id: c, text: "在 Key Vault 資源範圍指派 Azure RBAC Contributor" }
+  - { id: d, text: "在資源群組範圍指派管理平面 Reader 角色" }
+explanation:
+  correct: "Azure RBAC 支援個別物件範圍限定，可讓您在單一機密的資源 ID 上指派 `Key Vault Secrets User`。"
+  wrong:
+    a: "保存庫存取原則套用至整個保存庫，無法將存取權限制於單一機密。"
+    c: "Contributor 是管理平面角色，不會授與讀取機密值的資料平面權限。"
+    d: "Reader 是管理平面角色，僅能讓主體檢視保存庫屬性，無法讀取機密值。"

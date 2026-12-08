@@ -1,0 +1,16 @@
+id: sc500-q-0005
+exam: sc-500
+lang: zh-hant
+scenario: "一個 DevOps 團隊正在為使用者指派受控識別附加 OIDC 認證，以便讓 GitHub Actions 在不儲存用戶端密碼的情況下部署至 Azure。"
+question: "請完成建立同盟認證的 Azure CLI 命令：az identity ____ create --name github-deploy --identity-name id-prod -g rg-prod"
+options:
+  - { id: a, text: "federated-credential" }
+  - { id: b, text: "client-secret" }
+  - { id: c, text: "service-principal" }
+  - { id: d, text: "access-policy" }
+explanation:
+  correct: "Azure CLI 子命令 `az identity federated-credential create` 會在使用者指派受控識別上設定 OIDC 同盟身分識別認證。"
+  wrong:
+    b: "client-secret 並非 `az identity` 的子命令，且受控識別不使用用戶端密碼。"
+    c: "service-principal 並非 `az identity` 下用於 OIDC 同盟的子命令。"
+    d: "access-policy 用於 Key Vault 或儲存體容器，而非 `az identity`。"

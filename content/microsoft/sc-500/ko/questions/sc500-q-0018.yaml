@@ -1,0 +1,16 @@
+id: sc500-q-0018
+exam: sc-500
+lang: ko
+scenario: "고객이 Azure Blob 컨테이너에 PDF를 업로드합니다. Microsoft Defender for Storage 업로드 시 멀웨어 검사를 사용하도록 설정했으며, 백오피스 애플리케이션이 검사를 통과하지 않은 Blob을 읽지 못하도록 방지해야 합니다."
+question: "어떤 두 가지 메커니즘이 이를 자동으로 적용합니까?"
+options:
+  - { id: a, text: "Azure Function이 Event Grid MalwareScanningResult 이벤트를 구독하여 악성 Blob을 격리하고, Malware Scanning scan result Blob 인덱스 태그를 확인하는 Azure RBAC ABAC 조건을 적용합니다." }
+  - { id: b, text: "스토리지 계정에서 일시 삭제를 사용하도록 설정하고 읽기 전에 14일을 기다립니다." }
+  - { id: c, text: "업로드 시 Defender for Storage가 악성 Blob을 자동으로 삭제하도록 의존합니다." }
+  - { id: d, text: "스토리지 계정에서 프라이빗 엔드포인트를 비활성화합니다." }
+explanation:
+  correct: "Defender for Storage는 Blob을 자동으로 삭제하는 대신 Blob 인덱스 태그에 검사 판정을 기록하고 Event Grid 이벤트를 내보냅니다. Event Grid 격리와 ABAC 조건을 결합하면 정상으로 확인될 때까지 읽기를 차단합니다."
+  wrong:
+    b: "일시 삭제는 삭제된 Blob을 보존할 뿐 감염된 Blob 읽기를 차단하지 못합니다."
+    c: "Defender for Storage는 판정만 보고하며 Blob을 자동으로 삭제하지 않습니다."
+    d: "프라이빗 엔드포인트를 비활성화하면 네트워크 보안이 약화될 뿐 멀웨어를 필터링하지 못합니다."

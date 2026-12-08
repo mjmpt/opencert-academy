@@ -1,0 +1,16 @@
+id: sc500-q-0057
+exam: sc-500
+lang: zh-hans
+scenario: "您希望 SOC 工程师能够运行 Security Copilot 提示词、构建和共享提示词手册并使用经批准的插件，但不允许他们更改工作区数据驻留设置或上传自定义插件。"
+question: "您应配置哪个 Security Copilot 角色和 Owner 设置？"
+options:
+  - { id: a, text: "向工程师分配 Copilot Contributor，并将自定义插件管理限制为仅限 Owners" }
+  - { id: b, text: "向所有 SOC 工程师分配 Copilot Owner" }
+  - { id: c, text: "向工程师分配 Microsoft Sentinel Automation Contributor" }
+  - { id: d, text: "禁用工作区中的所有 Microsoft 插件" }
+explanation:
+  correct: "Copilot Contributor 允许分析人员运行提示词和提示词手册，而将自定义插件管理限制为 Copilot Owners 可防止未经授权的插件上传。"
+  wrong:
+    b: "Copilot Owner 会授予对工作区设置和角色分配的完全控制权。"
+    c: "Sentinel Automation Contributor 是 Sentinel 服务主体角色，而非 Security Copilot 角色。"
+    d: "禁用 Microsoft 插件会阻止分析人员查询 Sentinel 和 Defender XDR。"

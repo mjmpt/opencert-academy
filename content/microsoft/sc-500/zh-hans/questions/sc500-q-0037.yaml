@@ -1,0 +1,16 @@
+id: sc500-q-0037
+exam: sc-500
+lang: zh-hans
+scenario: "您部署了一台启用受信任的启动（已启用安全启动和 vTPM）的第 2 代 Azure VM，并希望 Microsoft Defender for Cloud 验证启动完整性并在出现问题时发出警报。"
+question: "必须在 VM 上安装哪个 VM 扩展？"
+options:
+  - { id: a, text: "GuestAttestation" }
+  - { id: b, text: "AzureMonitorLinuxAgent" }
+  - { id: c, text: "CustomScriptExtension" }
+  - { id: d, text: "AzureBackupWindows" }
+explanation:
+  correct: "GuestAttestation 扩展读取 vTPM PCR 度量值，并将启动完整性证明状态报告给 Microsoft Defender for Cloud。"
+  wrong:
+    b: "AzureMonitorLinuxAgent 为 Azure Monitor 和 Sentinel 收集日志/指标，不执行 vTPM 启动证明。"
+    c: "CustomScriptExtension 运行任意脚本，不执行启动完整性证明。"
+    d: "AzureBackupWindows 处理 VM 备份，不负责受信任的启动证明。"

@@ -1,0 +1,16 @@
+id: sc500-q-0059
+exam: sc-500
+lang: ja
+scenario: "SOC は、Microsoft Defender でユーザーから報告されたフィッシング メールを継続的にトリアージし、Microsoft Entra で条件付きアクセス ポリシーのギャップを特定する自律型 AI ワークフローをデプロイするとともに、審査済みのパートナー製セキュリティ エージェントも参照したいと考えています。"
+question: "これらを提供する Security Copilot の機能はどれですか？"
+options:
+  - { id: a, text: "Microsoft エージェント (Phishing Triage Agent、Conditional Access Optimization Agent) および Security Store エージェント" }
+  - { id: b, text: "Azure Bastion Developer SKU および Network Watcher" }
+  - { id: c, text: "Azure Storage の保存されたアクセス ポリシー" }
+  - { id: d, text: "Azure Policy ReadOnly リソース ロック" }
+explanation:
+  correct: "Security Copilot は、Microsoft Security Store 内のパートナー製エージェントと並んで、ファーストパーティの Microsoft エージェント (Phishing Triage や Conditional Access Optimization など) を提供します。"
+  wrong:
+    b: "Azure Bastion と Network Watcher は Azure ネットワーク ツールであり、Security Copilot エージェントではありません。"
+    c: "保存されたアクセス ポリシーは Azure Storage SAS トークンを管理します。"
+    d: "リソース ロックは Azure リソースの変更や削除を防止します。"

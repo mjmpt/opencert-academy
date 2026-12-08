@@ -1,0 +1,16 @@
+id: sc500-q-0017
+exam: sc-500
+lang: de
+scenario: "Sie haben die Firewall-Standardaktion eines Azure-Speicherkontos auf Deny gesetzt und die öffentliche IP-Adresse Ihrer Azure-VM zur IP-Zulassungsliste hinzugefügt. Skripte auf dieser VM in derselben Azure-Region erhalten jedoch weiterhin 403 AuthorizationFailure."
+question: "Warum schlägt die Verbindung fehl und wie beheben Sie das Problem?"
+options:
+  - { id: a, text: "Datenverkehr von Azure-VMs in derselben Region nutzt interne Azure-IPs; fügen Sie die VNet-Subnetzregel der VM (Dienstendpunkt) hinzu oder nutzen Sie einen privaten Endpunkt" }
+  - { id: b, text: "Storage-Firewalls blockieren nur IPv6-Adressen, daher müssen Sie IPv6 auf der VM deaktivieren" }
+  - { id: c, text: "Sie müssen den Shared-Key-Zugriff auf dem Speicherkonto aktivieren" }
+  - { id: d, text: "Sie müssen die minimale TLS-Version auf 1.0 setzen" }
+explanation:
+  correct: "Datenverkehr von VMs in derselben Azure-Region zu Azure Storage verläuft über interne Azure-IP-Adressen und umgeht öffentliche IP-Zulassungslisten. Nutzen Sie eine VNet-Subnetzregel oder einen privaten Endpunkt."
+  wrong:
+    b: "IP-Regeln der Storage-Firewall werten IPv4 aus; die Ursache ist das interne Azure-Routing, nicht IPv6."
+    c: "Shared-Key-Zugriff umgeht keine Netzwerk-Firewallregeln."
+    d: "Das Herabsetzen von TLS auf 1.0 schwächt die Sicherheit und löst das Firewall-Routing nicht."

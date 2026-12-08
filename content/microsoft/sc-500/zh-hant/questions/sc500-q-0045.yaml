@@ -1,0 +1,16 @@
+id: sc500-q-0045
+exam: sc-500
+lang: zh-hant
+scenario: "您正在撰寫 Azure API Management 輸入 XML 原則，以便在將要求轉發至後端 API 之前，驗證由 Microsoft Entra ID 核發的 OAuth 持有人權杖。"
+question: "請完成 APIM 原則元素名稱：<____ tenant-id=\"<tenant-id>\"><audiences><audience>api://orders</audience></audiences></____>"
+options:
+  - { id: a, text: "validate-azure-ad-token" }
+  - { id: b, text: "rate-limit-by-key" }
+  - { id: c, text: "ip-filter" }
+  - { id: d, text: "cors" }
+explanation:
+  correct: "`validate-azure-ad-token`（或 `validate-jwt`）會在 APIM 中驗證 Microsoft Entra ID OAuth 2.0 持有人權杖、對象與必要宣告。"
+  wrong:
+    b: "`rate-limit-by-key` 節流的是要求次數，而非驗證 JWT 簽章與宣告。"
+    c: "`ip-filter` 限制的是用戶端 IP 位址，而非驗證 OAuth 權杖。"
+    d: "`cors` 設定的是跨來源資源共用標頭，而非 JWT 驗證。"

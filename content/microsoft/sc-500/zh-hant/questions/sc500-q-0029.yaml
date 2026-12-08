@@ -1,0 +1,16 @@
+id: sc500-q-0029
+exam: sc-500
+lang: zh-hant
+scenario: "您的安全團隊需要 Azure 防火牆能夠解密輸出 HTTPS 流量、檢查完整的 URL 路徑（不僅限於網域 FQDN），並使用 IDPS 封鎖漏洞利用特徵碼。"
+question: "需要哪一個 Azure 防火牆 SKU？"
+options:
+  - { id: a, text: "Azure 防火牆 Premium" }
+  - { id: b, text: "Azure 防火牆 Standard" }
+  - { id: c, text: "Azure 防火牆 Basic" }
+  - { id: d, text: "搭配 NSG 的 Standard Load Balancer" }
+explanation:
+  correct: "TLS 檢查、完整 URL 路徑篩選以及特徵碼式 IDPS 為 Azure 防火牆 Premium 專屬功能。"
+  wrong:
+    b: "Azure 防火牆 Standard 支援網域層級 FQDN 篩選與威脅情報，但不支援 TLS 檢查、URL 篩選或 IDPS。"
+    c: "Azure 防火牆 Basic 是入門級 SKU，不含 TLS 檢查或 IDPS。"
+    d: "負載平衡器與 NSG 在 Layer 4 運作，不會執行 TLS 檢查或 IDPS。"

@@ -1,0 +1,16 @@
+id: sc500-q-0010
+exam: sc-500
+lang: fr
+scenario: "Vous déployez un nouvel Azure Key Vault via Azure CLI et devez vous assurer que l'autorisation RBAC et la protection irréversible contre la suppression sont activées."
+question: "Complétez la commande Azure CLI : az keyvault create -n kv-prod -g rg-sec --enable-rbac-authorization true --enable-____-protection true"
+options:
+  - { id: a, text: "purge" }
+  - { id: b, text: "soft" }
+  - { id: c, text: "lock" }
+  - { id: d, text: "vault" }
+explanation:
+  correct: "L'indicateur `--enable-purge-protection true` active la protection contre le vidage afin que les coffres et clés supprimés de manière réversible ne puissent pas être vidés définitivement avant l'expiration de la rétention."
+  wrong:
+    b: "La suppression réversible est activée par défaut et utilise `--enable-soft-delete`, pas `--enable-soft-protection`."
+    c: "Il n'existe aucun paramètre `--enable-lock-protection` sur `az keyvault create`."
+    d: "Il n'existe aucun paramètre `--enable-vault-protection` sur `az keyvault create`."

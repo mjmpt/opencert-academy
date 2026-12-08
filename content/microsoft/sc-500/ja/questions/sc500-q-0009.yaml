@@ -1,0 +1,16 @@
+id: sc500-q-0009
+exam: sc-500
+lang: ja
+scenario: "セキュリティ チームは、エージェントをインストールしたり VM の CPU パフォーマンスに影響を与えたりすることなく、Azure VM ディスク内に保存されたプレーンテキストの SSH 秘密キーと API 資格情報を検出したいと考えています。"
+question: "これを提供するのはどの Defender for Cloud の機能ですか？"
+options:
+  - { id: a, text: "Microsoft Defender CSPM のエージェントレス シークレット スキャン" }
+  - { id: b, text: "Azure Key Vault Event Grid 通知" }
+  - { id: c, text: "Microsoft Defender for Key Vault" }
+  - { id: d, text: "Azure Policy ReadOnly リソース ロック" }
+explanation:
+  correct: "Defender CSPM は、VM ランタイムへの負荷ゼロでプレーンテキストの資格情報を検出するため、帯域外の VM ディスク スナップショットを検査してエージェントレス シークレット スキャンを実行します。"
+  wrong:
+    b: "Key Vault Event Grid はコンテナー オブジェクトのライフサイクル イベントを通知するものであり、VM ディスク上のシークレットは対象外です。"
+    c: "Defender for Key Vault は Key Vault のアクセス テレメトリを監視するものであり、VM ディスクは監視しません。"
+    d: "リソース ロックは削除や更新を防ぐものであり、ディスクのシークレットをスキャンしません。"

@@ -1,0 +1,16 @@
+id: sc500-q-0023
+exam: sc-500
+lang: zh-hans
+scenario: "您的环境除 Azure SQL 数据库外，还运行着 Azure Database for PostgreSQL 灵活服务器和 Azure Cosmos DB。您希望针对 PostgreSQL 和 Cosmos DB 上的暴力破解登录与异常数据访问获取威胁检测警报。"
+question: "您必须启用哪些 Defender for Cloud 定价计划？"
+options:
+  - { id: a, text: "除 SqlServers 外，还启用 OpenSourceRelationalDatabases 和 CosmosDbs" }
+  - { id: b, text: "仅启用 SqlServers，因为它涵盖所有 Azure 数据库引擎" }
+  - { id: c, text: "启用 StorageAccounts，因为 PostgreSQL 和 Cosmos DB 在 Azure 存储上存储文件" }
+  - { id: d, text: "仅启用 CloudPosture" }
+explanation:
+  correct: "Defender for Databases 划分为特定于引擎的子计划：`SqlServers`、`SqlServerVirtualMachines`、`OpenSourceRelationalDatabases`（PostgreSQL/MySQL/MariaDB）和 `CosmosDbs`。"
+  wrong:
+    b: "SqlServers 仅涵盖 Azure SQL 数据库、托管实例和 Synapse SQL 池。"
+    c: "StorageAccounts 保护 Blob、文件存储和 ADLS Gen2，不涵盖 PostgreSQL 或 Cosmos DB 数据库遥测。"
+    d: "CloudPosture (Defender CSPM) 提供态势管理，而非运行时数据库威胁警报。"

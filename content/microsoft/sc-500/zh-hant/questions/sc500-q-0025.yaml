@@ -1,0 +1,16 @@
+id: sc500-q-0025
+exam: sc-500
+lang: zh-hant
+scenario: "您需要在 Azure SQL 邏輯伺服器上停用 SQL Server 密碼驗證，使只有 Microsoft Entra 身分識別能夠登入。"
+question: "請完成 Azure CLI 命令：az sql server ____ enable --name sql-prod --resource-group rg-data"
+options:
+  - { id: a, text: "ad-only-auth" }
+  - { id: b, text: "entra-lock" }
+  - { id: c, text: "disable-sql-login" }
+  - { id: d, text: "tde-key" }
+explanation:
+  correct: "`az sql server ad-only-auth enable` 會在 Azure SQL 邏輯伺服器上強制執行僅限 Microsoft Entra 驗證。"
+  wrong:
+    b: "entra-lock 並非有效的 `az sql server` 子命令。"
+    c: "disable-sql-login 並非有效的 `az sql server` 子命令。"
+    d: "tde-key 用於設定透明資料加密金鑰，而非僅限 Entra 驗證。"

@@ -1,0 +1,16 @@
+id: sc500-q-0004
+exam: sc-500
+lang: pt-br
+scenario: "Você precisa implantar uma nova política de Acesso Condicional exigindo dispositivos em conformidade para todo o acesso ao Azure Management, garantindo que não bloqueie acidentalmente administradores nem interrompa scripts de automação."
+question: "O que você deve fazer antes de ativar a política?"
+options:
+  - { id: a, text: "Habilitar a política no modo Somente relatório, excluir suas contas de acesso de emergência e inspecionar os logs de entrada" }
+  - { id: b, text: "Desabilitar todas as políticas de Acesso Condicional existentes primeiro para que não entrem em conflito" }
+  - { id: c, text: "Habilitar o MFA herdado por usuário para todos os usuários como alternativa" }
+  - { id: d, text: "Excluir as atribuições da função Global Administrator para todos os usuários" }
+explanation:
+  correct: "O modo Somente relatório avalia e registra o impacto da política nos logs de entrada sem bloquear usuários, e excluir contas de acesso de emergência (break-glass) evita o bloqueio do tenant."
+  wrong:
+    b: "Desabilitar políticas existentes enfraquece a segurança do tenant e não testa a nova política com segurança."
+    c: "O MFA herdado por usuário não testa a conformidade do dispositivo nem substitui a validação do Acesso Condicional."
+    d: "Remover atribuições de Global Administrator não testa o impacto da política e pode causar bloqueio administrativo."

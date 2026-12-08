@@ -1,0 +1,16 @@
+id: sc500-q-0060
+exam: sc-500
+lang: fr
+scenario: "Vous déployez de la capacité de calcul dans Azure pour alimenter un nouvel espace de travail Microsoft Security Copilot."
+question: "La capacité Microsoft Security Copilot est provisionnée et facturée en unités appelées ____."
+options:
+  - { id: a, text: "Security Compute Units" }
+  - { id: b, text: "Database Transaction Units" }
+  - { id: c, text: "Provisioned Throughput Units" }
+  - { id: d, text: "Virtual Machine Core Units" }
+explanation:
+  correct: "La capacité Microsoft Security Copilot est provisionnée et facturée à l'aide de Security Compute Units (SCU) via `Microsoft.SecurityCopilot/capacities`."
+  wrong:
+    b: "Les Database Transaction Units (DTU) sont une métrique de performance Azure SQL Database."
+    c: "Les Provisioned Throughput Units (PTU) sont utilisées pour les déploiements de modèles Azure OpenAI / Microsoft Foundry, pas Security Copilot."
+    d: "Virtual Machine Core Units n'est pas l'unité de capacité Security Copilot."

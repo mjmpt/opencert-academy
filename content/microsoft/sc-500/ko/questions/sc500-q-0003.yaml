@@ -1,0 +1,16 @@
+id: sc500-q-0003
+exam: sc-500
+lang: ko
+scenario: "단일 스토리지 계정에 대해 동일한 Storage Blob Data Reader 권한이 모두 필요한 5개의 Azure Virtual Machine Scale Set 인스턴스 풀을 배포하고 있으며, VM을 배포하기 전에 역할 기반 액세스 제어(RBAC) 할당을 미리 프로비저닝하려고 합니다."
+question: "어떤 ID 유형을 사용해야 합니까?"
+options:
+  - { id: a, text: "각 VM의 시스템 할당 관리 ID" }
+  - { id: b, text: "인스턴스 전반에서 공유되는 사용자 할당 관리 ID" }
+  - { id: c, text: "공유 클라이언트 암호가 있는 앱 등록" }
+  - { id: d, text: "개인 Microsoft Entra 사용자 계정" }
+explanation:
+  correct: "사용자 할당 관리 ID는 독립적인 수명 주기를 가진 독립 실행형 Azure 리소스이므로 RBAC 사전 프로비저닝과 여러 컴퓨팅 리소스 간 공유를 허용합니다."
+  wrong:
+    a: "시스템 할당 관리 ID는 단일 리소스와 1:1로 연결되며 컴퓨팅 리소스가 존재하기 전에 생성하거나 RBAC를 할당할 수 없습니다."
+    c: "클라이언트 암호는 관리 ID가 제거해 주는 자격 증명 저장 및 순환 위험을 초래합니다."
+    d: "사용자 계정은 비대화형 서버 간 워크로드에 사용해서는 안 됩니다."

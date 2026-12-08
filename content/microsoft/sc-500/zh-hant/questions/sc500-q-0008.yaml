@@ -1,0 +1,16 @@
+id: sc500-q-0008
+exam: sc-500
+lang: zh-hant
+scenario: "Microsoft Defender for Cloud 標記了一項高嚴重性警示，指出有人使用服務主體從 Tor 出口節點列舉了 Key Vault 機密。"
+question: "此警示是由哪個 Defender for Cloud 方案產生的，且它會採取什麼動作？"
+options:
+  - { id: a, text: "Defender for Key Vault；它會針對異常存取產生警示，且需要防火牆/RBAC 或自動化來封鎖未來的呼叫" }
+  - { id: b, text: "Defender for Key Vault；它會立即內嵌刪除呼叫端的服務主體" }
+  - { id: c, text: "Defender CSPM；它會在要求抵達 Key Vault 前於 Azure 骨幹網路封鎖該 Tor IP 位址" }
+  - { id: d, text: "Defender for Resource Manager；它會自動輪替保存庫中的所有機密" }
+explanation:
+  correct: "Defender for Key Vault 會偵測異常存取（例如 Tor 出口節點或異常大量存取）並引發警示；它不會內嵌封鎖要求或自動刪除主體。"
+  wrong:
+    b: "Defender for Key Vault 屬於偵測性質，不會內嵌封鎖或自動刪除。"
+    c: "Defender CSPM 用於評估態勢與掃描外洩機密，不會作為執行階段網路防火牆運作。"
+    d: "Defender for Resource Manager 監控 ARM 控制平面作業，而非 Key Vault 機密列舉，也不會輪替機密。"

@@ -1,0 +1,16 @@
+id: sc500-q-0036
+exam: sc-500
+lang: ja
+scenario: "コンプライアンス チームは、ゲスト OS の CPU を消費することなく、Azure VM の OS ディスク、データ ディスク、一時ディスク、およびディスク キャッシュのすべてをカスタマー マネージド キー (CMK) で暗号化することを要求しています。"
+question: "どのディスク暗号化オプションを構成する必要がありますか？"
+options:
+  - { id: a, text: "ディスク暗号化セットを使用したホストでの暗号化" }
+  - { id: b, text: "既定のサーバー側暗号化 (SSE) のみ" }
+  - { id: c, text: "Azure Disk Encryption (BitLocker / DM-Crypt)" }
+  - { id: d, text: "暗号化なしの標準セキュリティの種類" }
+explanation:
+  correct: "ホストでの暗号化は、ゲスト CPU のオーバーヘッドをゼロに抑えながら、ディスク暗号化セット (CMK) を使用して VM ホスト レベルで OS ディスク、データ ディスク、一時ディスク、およびディスク キャッシュを暗号化します。"
+  wrong:
+    b: "既定の SSE は一時ディスクや VM ホスト キャッシュを CMK で暗号化しません。"
+    c: "Azure Disk Encryption はゲスト OS 内で BitLocker/DM-Crypt を実行するため、ゲスト CPU を消費します。"
+    d: "標準セキュリティの種類だけでは一時ディスクやキャッシュは CMK で暗号化されません。"

@@ -1,0 +1,16 @@
+id: sc500-q-0018
+exam: sc-500
+lang: ja
+scenario: "顧客が Azure Blob コンテナーに PDF をアップロードします。Microsoft Defender for Storage のアップロード時マルウェア スキャンを有効にしており、スキャンに合格していない BLOB をバックオフィス アプリケーションが読み取れないようにする必要があります。"
+question: "これを自動的に強制する 2 つのメカニズムはどれですか？"
+options:
+  - { id: a, text: "悪意ある BLOB を検疫するために Event Grid の MalwareScanningResult イベントに Azure Function をサブスクライブし、Malware Scanning scan result の BLOB インデックス タグを確認する Azure RBAC ABAC 条件を強制する" }
+  - { id: b, text: "ストレージ アカウントで論理的な削除を有効にし、読み取る前に 14 日間待機する" }
+  - { id: c, text: "アップロード時に Defender for Storage が悪意ある BLOB を自動的に削除することに依存する" }
+  - { id: d, text: "ストレージ アカウントでプライベート エンドポイントを無効にする" }
+explanation:
+  correct: "Defender for Storage は BLOB を自動的に削除するのではなく、BLOB インデックス タグにスキャン判定を書き込み、Event Grid イベントを発行します。Event Grid による検疫と ABAC 条件を組み合わせることで、クリーンと判定されるまで読み取りをブロックできます。"
+  wrong:
+    b: "論理的な削除は削除された BLOB を保持するものであり、感染した BLOB の読み取りをブロックしません。"
+    c: "Defender for Storage は判定を報告するだけで、BLOB を自動的に削除しません。"
+    d: "プライベート エンドポイントを無効にするとネットワーク セキュリティが低下し、マルウェアのフィルタリングも行われません。"

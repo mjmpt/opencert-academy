@@ -1,0 +1,16 @@
+id: sc500-q-0044
+exam: sc-500
+lang: ja
+scenario: "Azure プライベート エンドポイントの背後に分離し、保存されたイメージを Azure Key Vault 内のカスタマー マネージド キーで暗号化する必要がある Azure Container Registry (ACR) を構成しています。"
+question: "どの ACR SKU が必要ですか？"
+options:
+  - { id: a, text: "Premium" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Developer" }
+explanation:
+  correct: "Private Link (プライベート エンドポイント)、ファイアウォール ルール、およびカスタマー マネージド キー (CMK) には ACR Premium SKU が必要です。"
+  wrong:
+    b: "ACR Standard はプライベート エンドポイントや CMK をサポートしていません。"
+    c: "ACR Basic はプライベート エンドポイントや CMK をサポートしていません。"
+    d: "ACR に Developer SKU はありません。"

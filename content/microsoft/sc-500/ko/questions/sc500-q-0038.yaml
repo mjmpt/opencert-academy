@@ -1,0 +1,16 @@
+id: sc500-q-0038
+exam: sc-500
+lang: ko
+scenario: "허브 VNet에 단일 Azure Bastion 인스턴스를 배포하여 피어링된 3개의 스포크 VNet에 있는 VM에 RDP 및 SSH 액세스를 제공하고, 온프레미스 서버에 대한 네이티브 CLI 터널링 및 IP 기반 연결도 지원하려고 합니다."
+question: "필요한 최소 Azure Bastion SKU는 무엇입니까?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Developer" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Free" }
+explanation:
+  correct: "VNet 피어링 지원, 네이티브 클라이언트 터널링 및 IP 기반 연결에는 Azure Bastion Standard(또는 Premium)가 필요합니다."
+  wrong:
+    b: "Developer SKU는 VNet 피어링이나 네이티브 클라이언트 지원 없이 포털에서 단일 VM에만 연결합니다."
+    c: "Basic SKU는 단일 VNet 내에서만 브라우저 기반 액세스를 지원합니다(피어링, 네이티브 클라이언트, IP 기반 연결 불가)."
+    d: "Azure Bastion에는 Free SKU가 없습니다."

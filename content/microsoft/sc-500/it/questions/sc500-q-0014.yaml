@@ -1,0 +1,16 @@
+id: sc500-q-0014
+exam: sc-500
+lang: it
+scenario: "È necessario delegare l'autorizzazione a un team junior affinché possa aggiornare le credenziali su una specifica registrazione applicazione di Microsoft Entra senza modificare alcuna altra registrazione app nel tenant."
+question: "Cosa occorre configurare?"
+options:
+  - { id: a, text: "Creare un ruolo personalizzato Microsoft Entra con microsoft.directory/applications/credentials/update e assegnarlo delimitato a quella specifica registrazione applicazione" }
+  - { id: b, text: "Assegnare il ruolo integrato Application Administrator nell'ambito del tenant" }
+  - { id: c, text: "Creare un ruolo personalizzato Azure RBAC con azioni Microsoft.Compute/*" }
+  - { id: d, text: "Assegnare il ruolo Azure Resource Group Contributor" }
+explanation:
+  correct: "I ruoli personalizzati Microsoft Entra supportano autorizzazioni granulari `microsoft.directory/*` e possono essere delimitati a una singola registrazione applicazione o a un'Administrative Unit."
+  wrong:
+    b: "Application Administrator concede ampi diritti di gestione su tutte le applicazioni nella directory."
+    c: "I ruoli personalizzati Azure RBAC governano le risorse Azure, non le registrazioni delle applicazioni Microsoft Entra."
+    d: "Resource Group Contributor si applica alle risorse Azure, non agli oggetti della directory Entra."

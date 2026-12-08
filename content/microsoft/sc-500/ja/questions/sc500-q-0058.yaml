@@ -1,0 +1,16 @@
+id: sc500-q-0058
+exam: sc-500
+lang: ja
+scenario: "Security Copilot で Microsoft Sentinel プラグインを有効にしましたが、Sentinel ワークスペースをクエリするプロンプトがインシデントやテーブルを見つけられずに失敗します。"
+question: "Microsoft Sentinel プラグインに必要な構成手順はどれですか？"
+options:
+  - { id: a, text: "Azure サブスクリプション ID、リソース グループ、および Sentinel ワークスペース名で Sentinel プラグイン設定を構成する" }
+  - { id: b, text: "別の AWS CloudFormation StackSet をプロビジョニングする" }
+  - { id: c, text: "Sentinel ワークスペースで Always Encrypted を有効にする" }
+  - { id: d, text: "すべての Sentinel テーブルを `_CL` カスタム テーブルに変換する" }
+explanation:
+  correct: "Security Copilot の Microsoft Sentinel プラグインは、ワークスペースをクエリする前にサブスクリプション ID、リソース グループ、およびワークスペース名を明示的に構成する必要があります。"
+  wrong:
+    b: "AWS CloudFormation は Defender for Cloud の AWS オンボーディングに使用されるものであり、Sentinel プラグイン用ではありません。"
+    c: "Always Encrypted は Azure SQL の機能であり、Log Analytics ワークスペース設定ではありません。"
+    d: "標準の Sentinel テーブルを `_CL` に変換する必要はありません。"

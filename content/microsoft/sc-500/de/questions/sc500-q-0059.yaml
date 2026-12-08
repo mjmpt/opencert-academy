@@ -1,0 +1,16 @@
+id: sc500-q-0059
+exam: sc-500
+lang: de
+scenario: "Ihr SOC möchte autonome KI-Workflows bereitstellen, die fortlaufend von Benutzern gemeldete Phishing-E-Mails in Microsoft Defender sichten und Lücken in Conditional-Access-Richtlinien in Microsoft Entra erkennen sowie geprüfte Partner-Sicherheitsagents durchsuchen."
+question: "Welche Security Copilot-Funktionen bieten dies?"
+options:
+  - { id: a, text: "Microsoft-Agents (Phishing Triage Agent, Conditional Access Optimization Agent) und Security Store-Agents" }
+  - { id: b, text: "Azure Bastion Developer-SKU und Network Watcher" }
+  - { id: c, text: "Gespeicherte Zugriffsrichtlinien in Azure Storage" }
+  - { id: d, text: "Azure Policy ReadOnly-Ressourcensperren" }
+explanation:
+  correct: "Security Copilot bietet Erstanbieter-Microsoft-Agents (wie Phishing Triage und Conditional Access Optimization) neben von Partnern entwickelten Agents im Microsoft Security Store."
+  wrong:
+    b: "Azure Bastion und Network Watcher sind Azure-Netzwerktools, keine Security Copilot-Agents."
+    c: "Gespeicherte Zugriffsrichtlinien steuern Azure Storage-SAS-Token."
+    d: "Ressourcensperren verhindern Änderungen oder Löschungen von Azure-Ressourcen."

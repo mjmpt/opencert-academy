@@ -1,0 +1,16 @@
+id: sc500-q-0002
+exam: sc-500
+lang: es
+scenario: "Un usuario de finanzas hace clic en Aceptar en una solicitud de una aplicación OAuth de terceros no verificada, concediéndole permisos delegados Mail.Read en su inquilino. Debe revocar el acceso de la aplicación de inmediato en su inquilino."
+question: "¿Qué objeto debe deshabilitar y qué concesiones debe eliminar en Microsoft Entra ID?"
+options:
+  - { id: a, text: "Deshabilitar la aplicación empresarial (entidad de servicio) y eliminar sus oauth2PermissionGrants" }
+  - { id: b, text: "Eliminar el registro global de la aplicación del proveedor desde su inquilino principal" }
+  - { id: c, text: "Restablecer la contraseña del usuario de finanzas sin modificar la aplicación empresarial" }
+  - { id: d, text: "Eliminar las exclusiones de directivas de Conditional Access del usuario" }
+explanation:
+  correct: "En un inquilino cliente, la aplicación empresarial (entidad de servicio) mantiene la instancia de seguridad local y los permisos OAuth concedidos (oauth2PermissionGrants). Deshabilitarla y eliminar las concesiones revoca el acceso."
+  wrong:
+    b: "No puede eliminar el objeto de aplicación (registro de aplicación) de un proveedor multiinquilino en su inquilino principal."
+    c: "Restablecer la contraseña del usuario no revoca automáticamente los tokens de actualización OAuth ya emitidos que conserva la entidad de servicio."
+    d: "Las exclusiones de Conditional Access no eliminan una concesión de permisos OAuth existente."

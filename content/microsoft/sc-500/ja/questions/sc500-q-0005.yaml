@@ -1,0 +1,16 @@
+id: sc500-q-0005
+exam: sc-500
+lang: ja
+scenario: "DevOps チームは、ユーザー割り当てマネージド ID に OIDC 資格情報をアタッチすることで、クライアント シークレットを保存せずに GitHub Actions から Azure にデプロイできるよう構成しています。"
+question: "フェデレーション資格情報を作成する次の Azure CLI コマンドを完成させてください: az identity ____ create --name github-deploy --identity-name id-prod -g rg-prod"
+options:
+  - { id: a, text: "federated-credential" }
+  - { id: b, text: "client-secret" }
+  - { id: c, text: "service-principal" }
+  - { id: d, text: "access-policy" }
+explanation:
+  correct: "Azure CLI サブコマンド `az identity federated-credential create` は、ユーザー割り当てマネージド ID 上に OIDC フェデレーション ID 資格情報を構成します。"
+  wrong:
+    b: "`client-secret` は `az identity` のサブコマンドではなく、マネージド ID はクライアント シークレットを使用しません。"
+    c: "`service-principal` は OIDC フェデレーション用の `az identity` 配下のサブコマンドではありません。"
+    d: "`access-policy` は Key Vault または Storage コンテナーに使用されるものであり、`az identity` ではありません。"

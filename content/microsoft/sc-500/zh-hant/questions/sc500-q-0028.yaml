@@ -1,0 +1,16 @@
+id: sc500-q-0028
+exam: sc-500
+lang: zh-hant
+scenario: "您希望防止遭入侵的 Azure VM 將資料外洩至同一 Azure 區域中攻擊者的 Azure 儲存體帳戶，同時仍允許它私密地連線至貴公司的企業儲存體帳戶。"
+question: "您應該部署哪一項網路控制？"
+options:
+  - { id: a, text: "鎖定您特定企業儲存體帳戶的 Azure 私人端點（Azure Private Endpoint）" }
+  - { id: b, text: "針對 Microsoft.Storage 的 VNet 服務端點" }
+  - { id: c, text: "在儲存體帳戶上設定應用程式安全性群組" }
+  - { id: d, text: "Azure Bastion Standard SKU" }
+explanation:
+  correct: "私人端點會對應至單一特定的資源 ID，並搭配 NSG/DNS 防止資料外洩至該區域中的其他儲存體帳戶，與服務端點不同。"
+  wrong:
+    b: "VNet 服務端點允許流量前往該 Azure 區域中的任何儲存體帳戶，包含攻擊者的帳戶。"
+    c: "應用程式安全性群組是用於分組 VM NIC，而非 PaaS 儲存體帳戶。"
+    d: "Azure Bastion 代理的是 RDP/SSH 管理工作階段，而非儲存體資料平面資料外洩防護。"

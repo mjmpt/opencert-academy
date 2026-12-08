@@ -1,0 +1,16 @@
+id: sc500-q-0031
+exam: sc-500
+lang: zh-hant
+scenario: "在 Microsoft 365 Copilot 試點期間，一位員工向 Copilot 詢問高階主管薪酬，並收到來自一個與 Everyone except external users（EEEU）共用的 SharePoint 網站的摘要。您希望採取一項長期修正方案，同時仍讓獲授權的高階主管可在該網站上使用 Copilot。"
+question: "您應該如何設定？"
+options:
+  - { id: a, text: "使用 SharePoint 資料存取治理（DAG）報告識別過度共用，並套用受限制的存取控制（RAC）將該網站鎖定至高階主管安全性群組" }
+  - { id: b, text: "為所有高階主管停用 Microsoft 365 Copilot 授權" }
+  - { id: c, text: "永久啟用受限制的 SharePoint 搜尋（RSS）作為唯一的權限控制" }
+  - { id: d, text: "從該 SharePoint 網站移除所有敏感度標籤" }
+explanation:
+  correct: "DAG 報告能定位過度共用的網站，而受限制的存取控制（RAC）則可將網站存取權限制於明確的安全性群組，從根本修正權限問題。"
+  wrong:
+    b: "移除授權會阻擋獲授權的高階主管使用 Copilot，卻未修正底層過度共用的網站。"
+    c: "RSS 僅暫時將網站從 Copilot 的全租用戶搜尋索引中隱藏，並不會移除直接的 SharePoint 存取權。"
+    d: "移除敏感度標籤會削弱資料保護，而非修正網站權限。"

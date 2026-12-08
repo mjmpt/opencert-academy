@@ -1,0 +1,16 @@
+id: sc500-q-0046
+exam: sc-500
+lang: ja
+scenario: "SOC は、どのインターネット公開 VM が脆弱性を保持しており、かつ機密データを含むストレージ アカウントに到達可能なマネージド ID を持っているかを特定することで、Defender for Cloud の推奨事項に優先順位を付けたいと考えています。"
+question: "このコンテキスト グラフ分析を提供する Defender for Cloud の機能はどれですか？"
+options:
+  - { id: a, text: "Microsoft Defender CSPM の攻撃パス分析と Cloud Security Explorer" }
+  - { id: b, text: "基本的な CSPM のセキュア スコアのみ" }
+  - { id: c, text: "Azure Network Watcher パケット キャプチャ" }
+  - { id: d, text: "Microsoft Sentinel データ収集ルール" }
+explanation:
+  correct: "Microsoft Defender CSPM はクラウド セキュリティ グラフを構築して悪用可能な攻撃パスを表面化し、エンジニアが Cloud Security Explorer でグラフ クエリを実行できるようにします。"
+  wrong:
+    b: "基本的な CSPM は、攻撃パス分析や Cloud Security Explorer なしでフラットな推奨事項リストとセキュア スコアを提供します。"
+    c: "パケット キャプチャは VM ネットワーク パケットを検査するものであり、クラウド IAM やデータの攻撃パスではありません。"
+    d: "Sentinel DCR は取り込まれたログをフィルタリングするものであり、クラウド態勢の攻撃パスを計算しません。"

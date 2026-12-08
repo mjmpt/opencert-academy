@@ -1,0 +1,16 @@
+id: sc500-q-0018
+exam: sc-500
+lang: pt-br
+scenario: "Clientes enviam PDFs para um contêiner do Azure Blob. Você habilitou a verificação de malware no upload do Microsoft Defender for Storage e deve impedir que aplicativos da retaguarda leiam qualquer blob que não tenha sido aprovado na verificação."
+question: "Quais dois mecanismos impõem isso automaticamente?"
+options:
+  - { id: a, text: "Assinar uma Azure Function nos eventos MalwareScanningResult do Event Grid para colocar blobs mal-intencionados em quarentena e impor uma condição ABAC do Azure RBAC verificando a tag de índice de blob Malware Scanning scan result" }
+  - { id: b, text: "Habilitar exclusão temporária na conta de armazenamento e aguardar 14 dias antes de ler" }
+  - { id: c, text: "Contar com o Defender for Storage para excluir blobs mal-intencionados automaticamente no upload" }
+  - { id: d, text: "Desabilitar Endpoints Privados na conta de armazenamento" }
+explanation:
+  correct: "O Defender for Storage grava o veredito da verificação em tags de índice de blob e emite eventos do Event Grid em vez de excluir blobs automaticamente; combinar quarentena do Event Grid com uma condição ABAC bloqueia leituras até estar limpo."
+  wrong:
+    b: "A exclusão temporária retém blobs excluídos; ela não impede a leitura de blobs infectados."
+    c: "O Defender for Storage relata vereditos e não exclui blobs automaticamente."
+    d: "Desabilitar Endpoints Privados enfraquece a segurança de rede e não filtra malware."

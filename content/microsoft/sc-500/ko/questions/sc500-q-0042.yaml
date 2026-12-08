@@ -1,0 +1,16 @@
+id: sc500-q-0042
+exam: sc-500
+lang: ko
+scenario: "팀은 API 키와 개인 데이터가 포함된 고객 온보딩 워크플로를 처리하기 위해 Azure Logic Apps(종량제)를 사용합니다. 감사자는 Logic App Operator RBAC 액세스 권한이 있는 누구나 실행 기록(Run History) 내부에서 해당 비밀을 일반 텍스트로 읽을 수 있다고 보고합니다."
+question: "실행 기록에서 민감한 페이로드를 숨기는 Logic Apps 기능은 무엇입니까?"
+options:
+  - { id: a, text: "민감한 워크플로 작업에서 보안 입력(Secure Inputs) 및 보안 출력(Secure Outputs) 사용 설정" }
+  - { id: b, text: "Azure Backup 일시 삭제 사용 설정" }
+  - { id: c, text: "Logic App을 HTTPS 대신 HTTP를 사용하도록 전환" }
+  - { id: d, text: "모든 운영자에게 Logic App Contributor 할당" }
+explanation:
+  correct: "Logic Apps 작업에서 보안 입력 및 보안 출력을 사용하도록 설정하면 실행 기록 로그의 민감한 데이터가 난독화되어 운영자가 비밀이나 PII를 읽을 수 없습니다."
+  wrong:
+    b: "Azure Backup 일시 삭제는 Logic Apps 실행 기록을 마스킹하지 않습니다."
+    c: "HTTP를 사용하면 전송 보안이 약화되며 실행 기록을 마스킹하지 않습니다."
+    d: "Contributor를 할당하면 민감한 실행 페이로드를 숨기는 대신 더 광범위한 권한이 부여됩니다."

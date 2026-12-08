@@ -1,0 +1,16 @@
+id: sc500-q-0017
+exam: sc-500
+lang: ko
+scenario: "Azure Storage 계정 방화벽 기본 작업을 Deny로 설정하고 IP 허용 목록에 Azure VM의 공용 IP 주소를 추가했습니다. 그러나 동일한 Azure 지역의 해당 VM에서 실행되는 스크립트가 여전히 403 AuthorizationFailure를 수신합니다."
+question: "연결이 실패하는 이유와 해결 방법은 무엇입니까?"
+options:
+  - { id: a, text: "동일 지역 Azure VM 트래픽은 내부 Azure IP를 사용하므로 VM의 VNet 서브넷 규칙(서비스 엔드포인트)을 추가하거나 프라이빗 엔드포인트를 사용해야 합니다." }
+  - { id: b, text: "Storage 방화벽은 IPv6 주소만 차단하므로 VM에서 IPv6를 비활성화해야 합니다." }
+  - { id: c, text: "스토리지 계정에서 공유 키 액세스를 사용하도록 설정해야 합니다." }
+  - { id: d, text: "최소 TLS 버전을 1.0으로 설정해야 합니다." }
+explanation:
+  correct: "동일한 Azure 지역의 VM에서 Azure Storage로 가는 트래픽은 내부 Azure IP 주소를 통해 이동하므로 공용 IP 허용 목록을 우회합니다. VNet 서브넷 규칙이나 프라이빗 엔드포인트를 사용하십시오."
+  wrong:
+    b: "Storage 방화벽 IP 규칙은 IPv4를 평가하며, 문제는 IPv6가 아니라 내부 Azure 라우팅입니다."
+    c: "공유 키 액세스는 네트워크 방화벽 규칙을 우회하지 못합니다."
+    d: "TLS를 1.0으로 낮추면 보안이 약화될 뿐 방화벽 라우팅 문제를 해결하지 못합니다."

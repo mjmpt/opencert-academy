@@ -1,0 +1,16 @@
+id: sc500-q-0035
+exam: sc-500
+lang: ja
+scenario: "Azure AI Content Safety を使用して、ジェイルブレイクや有害なコンテンツについてユーザー プロンプトを検査するための Azure API Management AI Gateway の inbound ポリシーを構成しています。"
+question: "次の APIM ポリシー要素名を完成させてください: <____ backend-id=\"content-safety-backend\" shield-prompt=\"true\">"
+options:
+  - { id: a, text: "llm-content-safety" }
+  - { id: b, text: "llm-token-limit" }
+  - { id: c, text: "validate-jwt" }
+  - { id: d, text: "ip-filter" }
+explanation:
+  correct: "`<llm-content-safety>` ポリシーは Azure AI Content Safety (`shield-prompt=\"true\"` の場合は Prompt Shields を含む) を APIM AI Gateway に統合します。"
+  wrong:
+    b: "`llm-token-limit` はコンテンツ セーフティ検査ではなくトークン クォータを強制します。"
+    c: "`validate-jwt` は OAuth ベアラー トークンを検証するものであり、プロンプトの安全性ではありません。"
+    d: "`ip-filter` は呼び出し元の IP アドレスを制限するものであり、プロンプトの内容ではありません。"

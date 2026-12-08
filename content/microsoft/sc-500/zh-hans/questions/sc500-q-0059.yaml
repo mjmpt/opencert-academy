@@ -1,0 +1,16 @@
+id: sc500-q-0059
+exam: sc-500
+lang: zh-hans
+scenario: "您的 SOC 希望部署自主 AI 工作流，持续对 Microsoft Defender 中用户报告的网络钓鱼电子邮件进行分类处置并识别 Microsoft Entra 中的条件访问策略差距，同时浏览经审查的合作伙伴构建的安全代理。"
+question: "哪些 Security Copilot 功能提供这些能力？"
+options:
+  - { id: a, text: "Microsoft 代理（Phishing Triage Agent、Conditional Access Optimization Agent）和 Security Store 代理" }
+  - { id: b, text: "Azure Bastion Developer SKU 和 Network Watcher" }
+  - { id: c, text: "Azure 存储的存储访问策略" }
+  - { id: d, text: "Azure Policy ReadOnly 资源锁" }
+explanation:
+  correct: "Security Copilot 提供第一方 Microsoft 代理（例如 Phishing Triage 和 Conditional Access Optimization），以及 Microsoft Security Store 中的合作伙伴构建代理。"
+  wrong:
+    b: "Azure Bastion 和 Network Watcher 是 Azure 网络工具，而非 Security Copilot 代理。"
+    c: "存储访问策略治理 Azure 存储 SAS 令牌。"
+    d: "资源锁防止修改或删除 Azure 资源。"

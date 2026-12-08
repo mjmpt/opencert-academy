@@ -1,0 +1,16 @@
+id: sc500-q-0022
+exam: sc-500
+lang: zh-hans
+scenario: "您正在 Azure SQL 数据库逻辑服务器上启用 SQL 漏洞评估，并希望在不置备或管理用于存储扫描报告的专用 Azure 存储账户的情况下进行每周扫描。"
+question: "您应选择哪种配置模式？"
+options:
+  - { id: a, text: "快速配置 (Express configuration)" }
+  - { id: b, text: "经典配置 (Classic configuration)" }
+  - { id: c, text: "手动 PowerShell 基线模式" }
+  - { id: d, text: "Event Hubs 流式传输模式" }
+explanation:
+  correct: "快速配置是 SQL 漏洞评估的推荐模式，它在内部存储扫描结果，无需客户配置存储账户。"
+  wrong:
+    b: "经典配置需要配置专用 Azure 存储账户来存储 JSON 扫描报告。"
+    c: "PowerShell 基线模式不是 VA 存储配置选项。"
+    d: "Event Hubs 是审计目标，而非 SQL 漏洞评估配置模式。"

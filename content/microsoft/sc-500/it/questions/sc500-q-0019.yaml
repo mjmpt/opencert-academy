@@ -1,0 +1,16 @@
+id: sc500-q-0019
+exam: sc-500
+lang: it
+scenario: "La Sua organizzazione vieta le chiavi statiche di accesso agli account di archiviazione e richiede che tutte le applicazioni si autentichino a Blob Storage utilizzando Microsoft Entra ID."
+question: "Quale proprietà dell'account di archiviazione disabilita sia l'autorizzazione Shared Key sia i token SAS firmati con chiave?"
+options:
+  - { id: a, text: "allowSharedKeyAccess impostato su false" }
+  - { id: b, text: "allowBlobPublicAccess impostato su false" }
+  - { id: c, text: "supportsHttpsTrafficOnly impostato su true" }
+  - { id: d, text: "requireInfrastructureEncryption impostato su true" }
+explanation:
+  correct: "Impostare `allowSharedKeyAccess` su `false` respinge tutte le richieste autorizzate con Shared Key o token Account/Service SAS firmati con chiave, imponendo Microsoft Entra ID."
+  wrong:
+    b: "allowBlobPublicAccess disabilita soltanto l'accesso pubblico anonimo, non Shared Key né i token SAS."
+    c: "supportsHttpsTrafficOnly impone il trasporto HTTPS, non l'autenticazione Entra ID."
+    d: "requireInfrastructureEncryption abilita la doppia crittografia a riposo."

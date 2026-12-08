@@ -1,0 +1,16 @@
+id: sc500-q-0050
+exam: sc-500
+lang: es
+scenario: "Está habilitando Microsoft Defender CSPM a nivel de suscripción mediante Azure CLI."
+question: "Complete el comando de Azure CLI con el nombre del plan de precios de Defender CSPM: az security pricing create --name ____ --tier Standard"
+options:
+  - { id: a, text: "CloudPosture" }
+  - { id: b, text: "DefenderCSPM" }
+  - { id: c, text: "VirtualMachines" }
+  - { id: d, text: "SecurityScore" }
+explanation:
+  correct: "En Azure CLI y en la API de precios de Defender for Cloud, Microsoft Defender CSPM se denomina `CloudPosture`."
+  wrong:
+    b: "`DefenderCSPM` no es el nombre del recurso de precios de ARM; la API usa `CloudPosture`."
+    c: "`VirtualMachines` es el nombre del plan de precios para Defender for Servers."
+    d: "`SecurityScore` no es un nombre de plan válido en `az security pricing`."

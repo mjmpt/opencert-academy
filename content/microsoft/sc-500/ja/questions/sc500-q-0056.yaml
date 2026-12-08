@@ -1,0 +1,16 @@
+id: sc500-q-0056
+exam: sc-500
+lang: ja
+scenario: "Tier 1 アナリストには Microsoft Security Copilot の Copilot Contributor ロールが割り当てられていますが、Security Copilot に Microsoft Sentinel インシデントの要約を依頼すると承認エラーを受け取ります。"
+question: "なぜ要求が失敗したのですか？"
+options:
+  - { id: a, text: "Security Copilot は代理 (OBO) 承認を使用しており、アナリストが Sentinel ワークスペースに対する Microsoft Sentinel Reader/Responder RBAC アクセス許可を持っていないため" }
+  - { id: b, text: "Copilot Owner のみが Sentinel インシデントを要約できるため" }
+  - { id: c, text: "Security Copilot はすべてのアナリスト アカウントに Global Administrator を要求するため" }
+  - { id: d, text: "アナリストは SCU 容量リソースに対する Azure Subscription Owner が必要なため" }
+explanation:
+  correct: "Security Copilot は代理 (OBO) 承認を強制します。アナリストはデータにアクセスするために、基盤となる製品で必要な RBAC ロール (Sentinel Reader/Responder など) を保持している必要があります。"
+  wrong:
+    b: "Copilot Contributor は、Sentinel RBAC アクセス許可を持ち Sentinel プラグインが有効になっていれば Sentinel インシデントを調査できます。"
+    c: "Security Copilot を使用するアナリストに Global Administrator は不要です。"
+    d: "SCU 容量に対する Azure RBAC は容量のプロビジョニング/スケーリングを管理するものであり、プロンプトの実行ではありません。"

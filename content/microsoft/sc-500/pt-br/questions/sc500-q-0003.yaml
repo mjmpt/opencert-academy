@@ -1,0 +1,16 @@
+id: sc500-q-0003
+exam: sc-500
+lang: pt-br
+scenario: "Você está implantando um pool de cinco instâncias de Conjunto de Dimensionamento de Máquinas Virtuais do Azure que precisam de permissões idênticas de Storage Blob Data Reader em uma única conta de armazenamento, e deseja pré-provisionar a atribuição RBAC antes de implantar as VMs."
+question: "Qual tipo de identidade você deve usar?"
+options:
+  - { id: a, text: "Identidade gerenciada atribuída pelo sistema em cada VM" }
+  - { id: b, text: "Identidade gerenciada atribuída pelo usuário compartilhada entre as instâncias" }
+  - { id: c, text: "Registro de aplicativo com um segredo do cliente compartilhado" }
+  - { id: d, text: "Conta pessoal de usuário do Microsoft Entra" }
+explanation:
+  correct: "Uma identidade gerenciada atribuída pelo usuário é um recurso autônomo do Azure com ciclo de vida independente, permitindo pré-provisionamento de RBAC e compartilhamento entre vários recursos de computação."
+  wrong:
+    a: "Identidades gerenciadas atribuídas pelo sistema são 1 para 1 com um único recurso e não podem ser criadas nem receber RBAC antes da existência do recurso de computação."
+    c: "Segredos do cliente introduzem risco de armazenamento e rotação de credenciais que as identidades gerenciadas eliminam."
+    d: "Contas de usuário não devem ser usadas para cargas de trabalho servidor a servidor não interativas."

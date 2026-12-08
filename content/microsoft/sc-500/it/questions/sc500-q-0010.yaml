@@ -1,0 +1,16 @@
+id: sc500-q-0010
+exam: sc-500
+lang: it
+scenario: "Sta distribuendo un nuovo Azure Key Vault tramite Azure CLI e deve garantire che l'autorizzazione RBAC e la protezione irreversibile contro l'eliminazione siano abilitate."
+question: "Completi il comando Azure CLI: az keyvault create -n kv-prod -g rg-sec --enable-rbac-authorization true --enable-____-protection true"
+options:
+  - { id: a, text: "purge" }
+  - { id: b, text: "soft" }
+  - { id: c, text: "lock" }
+  - { id: d, text: "vault" }
+explanation:
+  correct: "Il flag `--enable-purge-protection true` abilita la protezione dalla ripulitura affinché gli insiemi di credenziali e le chiavi eliminati temporaneamente non possano essere ripuliti definitivamente prima della scadenza della conservazione."
+  wrong:
+    b: "Soft delete è abilitato per impostazione predefinita e utilizza `--enable-soft-delete`, non `--enable-soft-protection`."
+    c: "Non esiste alcun parametro `--enable-lock-protection` in `az keyvault create`."
+    d: "Non esiste alcun parametro `--enable-vault-protection` in `az keyvault create`."

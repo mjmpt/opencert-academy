@@ -1,0 +1,16 @@
+id: sc500-q-0008
+exam: sc-500
+lang: zh-hans
+scenario: "Microsoft Defender for Cloud 标记了一条高严重性警报，指出有人使用服务主体从 Tor 出口节点枚举了 Key Vault 机密。"
+question: "是哪个 Defender for Cloud 计划生成了此警报，它会采取什么操作？"
+options:
+  - { id: a, text: "Defender for Key Vault；它针对异常访问生成警报，并需要防火墙/RBAC 或自动化来阻止后续调用" }
+  - { id: b, text: "Defender for Key Vault；它会自动以内联方式删除发起调用的服务主体" }
+  - { id: c, text: "Defender CSPM；它会在请求到达 Key Vault 之前在 Azure 主干网上阻止 Tor IP 地址" }
+  - { id: d, text: "Defender for Resource Manager；它会自动轮换保管库中的所有机密" }
+explanation:
+  correct: "Defender for Key Vault 检测异常访问（例如 Tor 出口节点或异常容量）并引发警报；它不会以内联方式阻止请求或自动删除主体。"
+  wrong:
+    b: "Defender for Key Vault 属于检测型服务，不会以内联方式阻止或自动删除。"
+    c: "Defender CSPM 评估态势并扫描暴露的机密；它不充当运行时网络防火墙。"
+    d: "Defender for Resource Manager 监控 ARM 控制平面操作，而非 Key Vault 机密枚举，也不会轮换机密。"

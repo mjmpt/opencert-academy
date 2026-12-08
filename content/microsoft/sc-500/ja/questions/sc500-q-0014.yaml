@@ -1,0 +1,16 @@
+id: sc500-q-0014
+exam: sc-500
+lang: ja
+scenario: "ジュニア チームがテナント内の他のアプリの登録を変更することなく、特定の 1 つの Microsoft Entra アプリケーションの登録の資格情報を更新できるよう権限を委任する必要があります。"
+question: "何を構成する必要がありますか？"
+options:
+  - { id: a, text: "microsoft.directory/applications/credentials/update を持つカスタム Microsoft Entra ロールを作成し、その特定のアプリケーションの登録にスコープ設定して割り当てる" }
+  - { id: b, text: "テナント スコープで組み込みの Application Administrator ロールを割り当てる" }
+  - { id: c, text: "Microsoft.Compute/* アクションを持つカスタム Azure RBAC ロールを作成する" }
+  - { id: d, text: "Azure リソース グループ Contributor ロールを割り当てる" }
+explanation:
+  correct: "Microsoft Entra カスタム ロールはきめ細かい `microsoft.directory/*` アクセス許可をサポートしており、個別のアプリケーションの登録または管理単位にスコープ設定できます。"
+  wrong:
+    b: "Application Administrator はディレクトリ内のすべてのアプリケーションに対する広範な管理権限を付与します。"
+    c: "Azure RBAC カスタム ロールは Azure リソースを管理するものであり、Microsoft Entra アプリケーションの登録ではありません。"
+    d: "リソース グループ Contributor は Azure リソースに適用され、Entra ディレクトリ オブジェクトには適用されません。"

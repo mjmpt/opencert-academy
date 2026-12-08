@@ -1,0 +1,16 @@
+id: sc500-q-0058
+exam: sc-500
+lang: zh-hans
+scenario: "您在 Security Copilot 中启用了 Microsoft Sentinel 插件，但查询 Sentinel 工作区的提示词未能找到事件或表。"
+question: "Microsoft Sentinel 插件需要哪项配置步骤？"
+options:
+  - { id: a, text: "使用您的 Azure Subscription ID、资源组和 Sentinel 工作区名称配置 Sentinel 插件设置" }
+  - { id: b, text: "置备一个单独的 AWS CloudFormation StackSet" }
+  - { id: c, text: "在 Sentinel 工作区上启用 Always Encrypted" }
+  - { id: d, text: "将所有 Sentinel 表转换为 `_CL` 自定义表" }
+explanation:
+  correct: "Security Copilot 中的 Microsoft Sentinel 插件要求在能够查询您的工作区之前显式配置 Subscription ID、资源组和工作区名称。"
+  wrong:
+    b: "AWS CloudFormation 用于 Defender for Cloud AWS 接入，而非 Sentinel 插件。"
+    c: "Always Encrypted 是 Azure SQL 功能，而非 Log Analytics 工作区设置。"
+    d: "标准 Sentinel 表无需转换为 `_CL`。"

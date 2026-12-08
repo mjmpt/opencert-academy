@@ -1,0 +1,16 @@
+id: sc500-q-0027
+exam: sc-500
+lang: de
+scenario: "Eine VM in einem VNet kann eine externe API auf TCP 8443 nicht erreichen. Sowohl eine Subnetz-NSG als auch eine NIC-NSG sind angefügt, und Sie möchten sofort prüfen, welche genaue Regel das ausgehende Paket verwirft."
+question: "Welches Azure Network Watcher-Tool sollten Sie ausführen?"
+options:
+  - { id: a, text: "IP-Flussüberprüfung (IP flow verify)" }
+  - { id: b, text: "Verbindungsmonitor (Connection monitor)" }
+  - { id: c, text: "Paketerfassung (Packet capture)" }
+  - { id: d, text: "VPN-Problembehandlung (VPN troubleshoot)" }
+explanation:
+  correct: "Die IP-Flussüberprüfung wertet ein bestimmtes 5-Tupel gegen die VM-NIC aus und meldet Allowed oder Denied zusammen mit dem genauen Namen der gewinnenden NSG- oder AVNM-Regel."
+  wrong:
+    b: "Connection monitor verfolgt End-to-End-Latenz und Erreichbarkeit über die Zeit, statt den genauen Namen der blockierenden NSG-Regel zu nennen."
+    c: "Packet capture zeichnet Rohdatenverkehr auf der VM-NIC auf, was nicht zeigt, welche NSG-Regel ein ausgehendes Paket verworfen hat."
+    d: "VPN troubleshoot diagnostiziert VPN Gateways und Verbindungen, keine VM-NSG-Regeln."

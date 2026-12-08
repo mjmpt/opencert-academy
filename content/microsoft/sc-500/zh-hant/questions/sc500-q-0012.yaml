@@ -1,0 +1,16 @@
+id: sc500-q-0012
+exam: sc-500
+lang: zh-hant
+scenario: "您希望防止任何管理員（包含訂用帳戶 Owner）意外刪除正式環境的復原服務保存庫（Recovery Services vault），同時仍允許每日備份作業與原則更新。"
+question: "您應該設定哪一種資源鎖定與 Azure Backup 功能？"
+options:
+  - { id: a, text: "在保存庫上設定 CanNotDelete 資源鎖定，加上已鎖定的不可變性（Immutability）以及搭配隔離之 Resource Guard 的多使用者授權（MUA）" }
+  - { id: b, text: "在保存庫上設定 ReadOnly 資源鎖定且不啟用 MUA" }
+  - { id: c, text: "使用 Audit Azure Policy 定義而不設定任何資源鎖定" }
+  - { id: d, text: "將 Contributor RBAC 角色指派給所有備份操作員" }
+explanation:
+  correct: "CanNotDelete 會封鎖刪除動作同時允許營運寫入作業，而鎖定的不可變性加上搭配隔離之 Resource Guard 的 MUA 則可保護備份免於內部人員或勒索軟體竄改。"
+  wrong:
+    b: "ReadOnly 鎖定會封鎖復原服務保存庫作業所需的控制平面寫入。"
+    c: "Audit 原則不會封鎖刪除動作。"
+    d: "Contributor 角色指派無法阻止 Owner 刪除該保存庫。"

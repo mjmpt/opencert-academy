@@ -1,0 +1,16 @@
+id: sc500-q-0007
+exam: sc-500
+lang: ko
+scenario: "Azure Storage 및 Azure SQL 투명한 데이터 암호화를 위한 고객 관리형 키(CMK)를 저장하도록 Azure Key Vault를 구성하고 있습니다."
+question: "Key Vault에서 사용 설정해야 하는 두 가지 삭제 보호 설정은 무엇입니까?"
+options:
+  - { id: a, text: "일시 삭제 및 제거 보호" }
+  - { id: b, text: "ReadOnly 잠금 및 진단 로깅" }
+  - { id: c, text: "자격 증명 모음 액세스 정책 및 Standard SKU" }
+  - { id: d, text: "방화벽 우회 및 인증서 자동 순환" }
+explanation:
+  correct: "일시 삭제와 제거 보호는 손상되거나 실수로 인한 삭제로 인해 암호화된 데이터가 영구적으로 파괴되지 않도록 고객 관리형 키를 저장하는 모든 Key Vault에서 필수입니다."
+  wrong:
+    b: "리소스 잠금과 로깅은 좋은 거버넌스 제어이지만 제거 보호에 대한 플랫폼 CMK 요구 사항을 충족하지 못합니다."
+    c: "액세스 모델과 SKU는 영구적인 키 제거로부터 보호하지 못합니다."
+    d: "방화벽 우회와 자동 순환은 키의 영구 삭제를 방지하지 못합니다."

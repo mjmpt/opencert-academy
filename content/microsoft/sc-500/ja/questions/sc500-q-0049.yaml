@@ -1,0 +1,16 @@
+id: sc500-q-0049
+exam: sc-500
+lang: ja
+scenario: "Defender for Cloud の重大度「高」の推奨事項に修復担当者と 14 日間の SLA を割り当て、期限切れの通知が自動的にマネージャーに送信されるようにしたいと考えています。"
+question: "どの Defender for Cloud 機能を構成する必要がありますか？"
+options:
+  - { id: a, text: "ガバナンス ルール (Governance rules)" }
+  - { id: b, text: "JIT VM アクセス ポリシー" }
+  - { id: c, text: "アダプティブ ネットワーク強化" }
+  - { id: d, text: "Azure Bastion 共有可能なリンク" }
+explanation:
+  correct: "Defender for Cloud のガバナンス ルールは、推奨事項の所有者を割り当て、修復期間 (SLA) を設定し、所有者とマネージャーにメール通知を送信します。"
+  wrong:
+    b: "JIT VM アクセスは一時的な RDP/SSH ポート開放を制御します。"
+    c: "アダプティブ ネットワーク強化はトラフィック ベースラインに基づいて NSG ルールを提案します。"
+    d: "Bastion の共有可能なリンクは VM へのブラウザー アクセスを提供します。"

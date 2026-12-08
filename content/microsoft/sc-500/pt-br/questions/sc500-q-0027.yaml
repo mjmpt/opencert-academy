@@ -1,0 +1,16 @@
+id: sc500-q-0027
+exam: sc-500
+lang: pt-br
+scenario: "Uma VM em uma VNet não consegue acessar uma API externa na porta TCP 8443. Tanto um NSG de sub-rede quanto um NSG de NIC estão anexados, e você deseja verificar imediatamente qual regra exata está descartando o pacote de saída."
+question: "Qual ferramenta do Azure Network Watcher você deve executar?"
+options:
+  - { id: a, text: "Verificação de fluxo IP (IP flow verify)" }
+  - { id: b, text: "Monitor de conexão (Connection monitor)" }
+  - { id: c, text: "Captura de pacotes (Packet capture)" }
+  - { id: d, text: "Solução de problemas de VPN (VPN troubleshoot)" }
+explanation:
+  correct: "A Verificação de fluxo IP avalia uma tupla de 5 específica contra a NIC da VM e relata Allowed ou Denied junto com o nome exato da regra vencedora do NSG ou AVNM."
+  wrong:
+    b: "O Monitor de conexão rastreia latência de ponta a ponta e acessibilidade ao longo do tempo, em vez de apontar o nome exato da regra de NSG bloqueadora."
+    c: "A Captura de pacotes registra tráfego bruto na NIC da VM, o que não mostra qual regra de NSG descartou um pacote de saída."
+    d: "A Solução de problemas de VPN diagnostica gateways e conexões VPN, não regras de NSG de VM."

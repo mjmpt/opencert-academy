@@ -1,0 +1,16 @@
+id: sc500-q-0057
+exam: sc-500
+lang: es
+scenario: "Desea que los ingenieros del SOC ejecuten prompts de Security Copilot, creen y compartan promptbooks y usen complementos aprobados, sin permitirles cambiar la configuración de residencia de datos del área de trabajo ni cargar complementos personalizados."
+question: "¿Qué rol de Security Copilot y configuración de propietario debe configurar?"
+options:
+  - { id: a, text: "Asignar Copilot Contributor a los ingenieros y restringir la administración de complementos personalizados solo a los Owners" }
+  - { id: b, text: "Asignar Copilot Owner a todos los ingenieros del SOC" }
+  - { id: c, text: "Asignar Microsoft Sentinel Automation Contributor a los ingenieros" }
+  - { id: d, text: "Deshabilitar todos los complementos de Microsoft en el área de trabajo" }
+explanation:
+  correct: "Copilot Contributor permite a los analistas ejecutar prompts y promptbooks, mientras que restringir la administración de complementos personalizados a los Copilot Owners evita cargas de complementos no autorizadas."
+  wrong:
+    b: "Copilot Owner concede control total sobre la configuración del área de trabajo y las asignaciones de roles."
+    c: "Sentinel Automation Contributor es un rol de entidad de servicio de Sentinel, no un rol de Security Copilot."
+    d: "Deshabilitar los complementos de Microsoft impide que los analistas consulten Sentinel y Defender XDR."

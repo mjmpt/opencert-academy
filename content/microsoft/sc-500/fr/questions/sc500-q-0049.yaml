@@ -1,0 +1,16 @@
+id: sc500-q-0049
+exam: sc-500
+lang: fr
+scenario: "Vous souhaitez attribuer des responsables de correction et des SLA de 14 jours aux recommandations de gravité High dans Defender for Cloud, avec des notifications automatiques de retard envoyées aux managers."
+question: "Quelle fonctionnalité de Defender for Cloud devez-vous configurer ?"
+options:
+  - { id: a, text: "Governance rules" }
+  - { id: b, text: "Stratégies d'accès JIT aux VM" }
+  - { id: c, text: "Durcissement adaptatif du réseau (Adaptive network hardening)" }
+  - { id: d, text: "Liens partageables Azure Bastion" }
+explanation:
+  correct: "Les Governance rules dans Defender for Cloud attribuent des responsables de recommandation, définissent des délais de correction (SLA) et envoient des notifications par e-mail aux responsables et managers."
+  wrong:
+    b: "L'accès JIT aux VM contrôle les ouvertures temporaires des ports RDP/SSH."
+    c: "Le durcissement adaptatif du réseau suggère des règles NSG basées sur les références de trafic."
+    d: "Les liens partageables Bastion fournissent un accès navigateur aux VM."

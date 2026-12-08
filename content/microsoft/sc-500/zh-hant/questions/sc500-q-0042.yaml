@@ -1,0 +1,16 @@
+id: sc500-q-0042
+exam: sc-500
+lang: zh-hant
+scenario: "您的團隊使用 Azure Logic Apps（Consumption）處理包含 API 金鑰與個人資料的客戶上線工作流程。稽核人員回報，任何具備 Logic App Operator RBAC 存取權的人員都可在執行歷程記錄中以純文字讀取這些機密。"
+question: "哪一項 Logic Apps 功能可在執行歷程記錄中隱藏敏感酬載？"
+options:
+  - { id: a, text: "在敏感的工作流程動作上啟用安全輸入（Secure Inputs）與安全輸出（Secure Outputs）" }
+  - { id: b, text: "啟用 Azure Backup 虛刪除" }
+  - { id: c, text: "將 Logic App 切換為使用 HTTP 而非 HTTPS" }
+  - { id: d, text: "將 Logic App Contributor 指派給所有操作員" }
+explanation:
+  correct: "在 Logic Apps 動作上啟用安全輸入與安全輸出會混淆執行歷程記錄中的敏感資料，使操作員無法讀取機密或 PII。"
+  wrong:
+    b: "Azure Backup 虛刪除不會遮罩 Logic Apps 執行歷程記錄。"
+    c: "使用 HTTP 會削弱傳輸安全性，不會遮罩執行歷程記錄。"
+    d: "指派 Contributor 會授與更廣泛的權限，而非隱藏敏感的執行酬載。"

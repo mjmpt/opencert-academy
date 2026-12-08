@@ -1,0 +1,16 @@
+id: sc500-q-0041
+exam: sc-500
+lang: zh-hans
+scenario: "您已在 AKS 集群上启用带 Azure RBAC 的 Microsoft Entra ID，但审计人员指出，拥有 Cluster Admin Azure 角色的用户仍可下载静态本地 kubeconfig 证书并绕过条件访问。"
+question: "哪项 AKS 设置可以解决此问题？"
+options:
+  - { id: a, text: "禁用本地账户 (--disable-local-accounts)" }
+  - { id: b, text: "启用 ACR 管理员用户" }
+  - { id: c, text: "部署基本负载均衡器" }
+  - { id: d, text: "移除 Kubernetes NetworkPolicy 对象" }
+explanation:
+  correct: "设置 `--disable-local-accounts` 会禁用本地 Kubernetes clusterAdmin/clusterUser 证书，从而要求所有 API 服务器访问必须通过 Microsoft Entra ID 进行身份验证。"
+  wrong:
+    b: "启用 ACR 管理员用户会削弱容器注册表安全性，且不影响 AKS kubeconfig 访问。"
+    c: "负载均衡器 SKU 不会禁用本地 Kubernetes 账户。"
+    d: "移除 NetworkPolicy 对象会降低 Pod 网络隔离，且不影响 API 服务器身份验证。"

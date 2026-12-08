@@ -1,0 +1,16 @@
+id: sc500-q-0013
+exam: sc-500
+lang: de
+scenario: "Ihr Entwicklungsteam möchte unsichere Terraform- und Bicep-Konfigurationen (wie öffentlichen Speicher oder offenes SSH) während GitHub-Pull-Requests abfangen, bevor irgendetwas in Azure bereitgestellt wird."
+question: "Welche Funktion von Defender for Cloud sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Defender for Cloud DevOps Security mit Microsoft Security DevOps (MSDO) IaC-Scanning in der CI/CD-Pipeline" }
+  - { id: b, text: "Azure Network Watcher IP-Flussüberprüfung" }
+  - { id: c, text: "Microsoft Defender for Resource Manager" }
+  - { id: d, text: "Vorläufiges Löschen in Azure Backup" }
+explanation:
+  correct: "Defender for Cloud DevOps Security integriert MSDO in GitHub-/Azure DevOps-Pipelines, um IaC-Vorlagen (Terraform, Bicep, ARM) zu scannen und Pull Requests vor der Bereitstellung zu kommentieren."
+  wrong:
+    b: "IP-Flussüberprüfung testet Live-VM-NIC-Datenverkehr nach der Bereitstellung, keinen IaC-Code."
+    c: "Defender for Resource Manager überwacht Live-ARM-API-Aufrufe, keine GitHub-Pull-Requests vor der Bereitstellung."
+    d: "Vorläufiges Löschen in Azure Backup schützt Wiederherstellungspunkte, keine IaC-Pipelines."

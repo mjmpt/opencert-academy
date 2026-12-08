@@ -1,0 +1,16 @@
+id: sc500-q-0048
+exam: sc-500
+lang: ja
+scenario: "レッドチームが、マーケティング チームが何年も前に登録して忘れていたドメイン上で、パッチ未適用の Jenkins サーバーと削除された Azure App Service を指す宙に浮いた CNAME レコードを発見しました。"
+question: "これらの未知の外部資産を外側から内側へ発見するように設計された Microsoft セキュリティ サービスはどれですか？"
+options:
+  - { id: a, text: "Microsoft Defender External Attack Surface Management (Defender EASM)" }
+  - { id: b, text: "Azure Policy DeployIfNotExists" }
+  - { id: c, text: "Microsoft Defender for Key Vault" }
+  - { id: d, text: "Azure SQL 脆弱性評価" }
+explanation:
+  correct: "Defender EASM は既知のシード (ドメイン、IP、ASN) からパブリック インターネットをクロールし、攻撃者のアウトサイドインの視点からシャドー IT、忘れられたドメイン、宙に浮いた DNS、露出した脆弱性を発見します。"
+  wrong:
+    b: "Azure Policy は接続された Azure 管理グループおよびサブスクリプション内の既知のリソースのみを評価します。"
+    c: "Defender for Key Vault は Key Vault アクセス テレメトリを監視します。"
+    d: "SQL 脆弱性評価は既知の Azure SQL データベースをスキャンします。"

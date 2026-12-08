@@ -1,0 +1,16 @@
+id: sc500-q-0028
+exam: sc-500
+lang: pt-br
+scenario: "Você deseja impedir que uma VM do Azure comprometida exfiltre dados para a conta de Armazenamento do Azure de um invasor na mesma região do Azure, mantendo a capacidade de alcançar sua conta de armazenamento corporativa de forma privada."
+question: "Qual controle de rede você deve implantar?"
+options:
+  - { id: a, text: "Um Endpoint Privado do Azure direcionado à sua conta de armazenamento corporativa específica" }
+  - { id: b, text: "Um Endpoint de Serviço de VNet para Microsoft.Storage" }
+  - { id: c, text: "Um Grupo de Segurança de Aplicativo na conta de armazenamento" }
+  - { id: d, text: "Azure Bastion SKU Standard" }
+explanation:
+  correct: "Um Endpoint Privado mapeia para um único ID de recurso específico e combina-se com NSGs/DNS para impedir a exfiltração para outras contas de armazenamento na região, ao contrário dos Endpoints de Serviço."
+  wrong:
+    b: "Endpoints de Serviço de VNet permitem tráfego para qualquer conta de armazenamento na região do Azure, incluindo a conta de um invasor."
+    c: "Grupos de Segurança de Aplicativo agrupam NICs de VM, não contas de armazenamento PaaS."
+    d: "O Azure Bastion intermedia sessões de gerenciamento RDP/SSH, não exfiltração no plano de dados do Armazenamento."

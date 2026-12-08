@@ -1,0 +1,16 @@
+id: sc500-q-0036
+exam: sc-500
+lang: zh-hant
+scenario: "您的合規性團隊要求 Azure VM 的作業系統磁碟、資料磁碟、暫存磁碟與磁碟快取全部都必須使用客戶自控金鑰（CMK）加密，且不得消耗客體作業系統 CPU。"
+question: "您應該設定哪一種磁碟加密選項？"
+options:
+  - { id: a, text: "搭配磁碟加密集的主機加密（Encryption at host）" }
+  - { id: b, text: "僅使用預設伺服器端加密（SSE）" }
+  - { id: c, text: "Azure 磁碟加密（BitLocker / DM-Crypt）" }
+  - { id: d, text: "未加密的標準（Standard）安全性類型" }
+explanation:
+  correct: "主機加密會在 VM 主機層級使用磁碟加密集（CMK）加密作業系統、資料、暫存磁碟與磁碟快取，且對客體 CPU 零負荷。"
+  wrong:
+    b: "預設 SSE 不會使用 CMK 加密暫存磁碟或 VM 主機快取。"
+    c: "Azure 磁碟加密是在客體作業系統內部執行 BitLocker/DM-Crypt，會消耗客體 CPU。"
+    d: "單獨使用標準安全性類型不會以 CMK 加密暫存磁碟或快取。"

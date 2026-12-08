@@ -1,0 +1,16 @@
+id: sc500-q-0042
+exam: sc-500
+lang: de
+scenario: "Ihr Team nutzt Azure Logic Apps (Consumption) zur Verarbeitung von Kunden-Onboarding-Workflows, die API-Schlüssel und personenbezogene Daten enthalten. Prüfer berichten, dass jeder mit Logic App Operator-RBAC-Zugriff diese Geheimnisse im Klartext im Ausführungsverlauf lesen kann."
+question: "Welche Logic Apps-Funktion verbirgt sensible Nutzlasten im Ausführungsverlauf?"
+options:
+  - { id: a, text: "Sichere Eingaben (Secure Inputs) und Sichere Ausgaben (Secure Outputs) bei den sensiblen Workflow-Aktionen aktivieren" }
+  - { id: b, text: "Vorläufiges Löschen in Azure Backup aktivieren" }
+  - { id: c, text: "Die Logic App von HTTPS auf HTTP umstellen" }
+  - { id: d, text: "Allen Operatoren Logic App Contributor zuweisen" }
+explanation:
+  correct: "Das Aktivieren von Secure Inputs und Secure Outputs bei Logic Apps-Aktionen verschleiert sensible Daten in den Protokollen des Ausführungsverlaufs, sodass Operatoren keine Geheimnisse oder personenbezogenen Daten lesen können."
+  wrong:
+    b: "Vorläufiges Löschen in Azure Backup maskiert den Ausführungsverlauf von Logic Apps nicht."
+    c: "Die Nutzung von HTTP schwächt die Transportsicherheit und maskiert den Ausführungsverlauf nicht."
+    d: "Das Zuweisen von Contributor gewährt noch breitere Berechtigungen, statt sensible Ausführungsnutzlasten zu verbergen."

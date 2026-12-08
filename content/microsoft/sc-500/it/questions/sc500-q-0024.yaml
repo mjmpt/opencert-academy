@@ -1,0 +1,16 @@
+id: sc500-q-0024
+exam: sc-500
+lang: it
+scenario: "Il Suo SOC desidera eseguire query di hunting KQL in tempo reale e regole di analisi Sentinel su tutte le modifiche dello schema, gli accessi non riusciti e le query eseguite su Azure SQL Database."
+question: "Quale destinazione di Azure SQL Auditing occorre abilitare?"
+options:
+  - { id: a, text: "Area di lavoro Log Analytics" }
+  - { id: b, text: "Solo contenitore immutabile Azure Blob Storage" }
+  - { id: c, text: "Azure Key Vault AuditEvent" }
+  - { id: d, text: "Registro eventi Windows locale della VM" }
+explanation:
+  correct: "L'invio dei log di Azure SQL Auditing a un'area di lavoro Log Analytics li rende immediatamente interrogabili in KQL e Microsoft Sentinel."
+  wrong:
+    b: "Azure Storage è ideale per l'archiviazione a basso costo, non per il threat hunting KQL in tempo reale o le regole di analisi Sentinel."
+    c: "AuditEvent di Key Vault registra le operazioni su secret e chiavi dell'insieme, non le query del database SQL."
+    d: "Azure SQL Database è un servizio PaaS privo di registro eventi Windows di VM accessibile."

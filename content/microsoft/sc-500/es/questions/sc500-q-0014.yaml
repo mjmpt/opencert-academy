@@ -1,0 +1,16 @@
+id: sc500-q-0014
+exam: sc-500
+lang: es
+scenario: "Debe delegar permiso a un equipo júnior para que puedan actualizar credenciales en un registro de aplicación específico de Microsoft Entra sin modificar ningún otro registro de aplicación en el inquilino."
+question: "¿Qué debe configurar?"
+options:
+  - { id: a, text: "Crear un rol personalizado de Microsoft Entra con microsoft.directory/applications/credentials/update y asignarlo delimitado a ese registro de aplicación específico" }
+  - { id: b, text: "Asignar el rol integrado Application Administrator en el ámbito del inquilino" }
+  - { id: c, text: "Crear un rol personalizado de Azure RBAC con acciones Microsoft.Compute/*" }
+  - { id: d, text: "Asignar el rol Contributor del grupo de recursos de Azure" }
+explanation:
+  correct: "Los roles personalizados de Microsoft Entra admiten permisos granulares `microsoft.directory/*` y pueden delimitarse a un registro de aplicación individual o a una Unidad administrativa."
+  wrong:
+    b: "Application Administrator concede derechos amplios de administración sobre todas las aplicaciones del directorio."
+    c: "Los roles personalizados de Azure RBAC gobiernan recursos de Azure, no registros de aplicaciones de Microsoft Entra."
+    d: "Contributor del grupo de recursos se aplica a recursos de Azure, no a objetos de directorio de Entra."

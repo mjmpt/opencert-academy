@@ -1,0 +1,16 @@
+id: sc500-q-0002
+exam: sc-500
+lang: fr
+scenario: "Un utilisateur de la finance clique sur Accept sur une invite d'application OAuth tierce non vérifiée, lui accordant les autorisations déléguées Mail.Read dans votre locataire. Vous devez révoquer immédiatement l'accès de l'application dans votre locataire."
+question: "Quel objet devez-vous désactiver et quels octrois devez-vous supprimer dans Microsoft Entra ID ?"
+options:
+  - { id: a, text: "Désactiver l'application d'entreprise (principal de service) et supprimer ses oauth2PermissionGrants" }
+  - { id: b, text: "Supprimer l'inscription d'application globale du fournisseur depuis son locataire d'origine" }
+  - { id: c, text: "Réinitialiser le mot de passe de l'utilisateur de la finance sans toucher à l'application d'entreprise" }
+  - { id: d, text: "Supprimer les exclusions de stratégie Conditional Access de l'utilisateur" }
+explanation:
+  correct: "Dans un locataire client, l'application d'entreprise (principal de service) contient l'instance de sécurité locale et les autorisations OAuth accordées (oauth2PermissionGrants). La désactiver et supprimer les octrois révoque l'accès."
+  wrong:
+    b: "Vous ne pouvez pas supprimer l'objet application (inscription d'application) d'un fournisseur multilocataire dans son locataire d'origine."
+    c: "Réinitialiser le mot de passe de l'utilisateur ne révoque pas automatiquement les jetons d'actualisation OAuth déjà émis détenus par le principal de service."
+    d: "Les exclusions Conditional Access ne suppriment pas un octroi d'autorisation OAuth existant."

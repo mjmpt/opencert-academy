@@ -1,0 +1,16 @@
+id: sc500-q-0031
+exam: sc-500
+lang: zh-hans
+scenario: "在 Microsoft 365 Copilot 试点期间，一名员工向 Copilot 询问高管薪酬情况，并收到了来自一个共享给“除外部用户外的所有人” (EEEU) 的 SharePoint 网站的摘要。您希望采取一个仍允许获授权的高管在该网站上使用 Copilot 的长期修复方案。"
+question: "您应如何配置？"
+options:
+  - { id: a, text: "使用 SharePoint 数据访问治理 (DAG) 报告识别过度共享，并应用受限访问控制 (RAC) 将该网站锁定到高管安全组" }
+  - { id: b, text: "为所有高管禁用 Microsoft 365 Copilot 许可证" }
+  - { id: c, text: "永久启用受限 SharePoint 搜索 (RSS) 作为唯一的权限控制" }
+  - { id: d, text: "移除该 SharePoint 网站上的所有敏感度标签" }
+explanation:
+  correct: "DAG 报告可定位过度共享的网站，而受限访问控制 (RAC) 可将网站访问限制到显式的安全组，从而从根本上解决权限问题。"
+  wrong:
+    b: "移除许可证会阻止获授权的高管使用 Copilot，而未修复底层的过度共享网站。"
+    c: "RSS 仅临时将网站从 Copilot 的租户范围搜索索引中隐藏，不会移除直接的 SharePoint 访问权限。"
+    d: "移除敏感度标签会削弱数据保护，而非修复网站权限。"

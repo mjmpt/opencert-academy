@@ -1,0 +1,16 @@
+id: sc500-q-0016
+exam: sc-500
+lang: de
+scenario: "Eine Partneranwendung authentifiziert sich derzeit bei einem Azure Blob-Container über ein Dienst-SAS-Token. Ein Sicherheitsaudit erfordert die Möglichkeit, die SAS im Falle eines Leaks sofort zu widerrufen, ohne die Speicherkontoschlüssel zu rotieren."
+question: "Was sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Die Dienst-SAS an eine gespeicherte Zugriffsrichtlinie auf dem Container binden (oder zu einer Benutzerdelegierungs-SAS wechseln)" }
+  - { id: b, text: "Eine Konto-SAS mit einer Ablaufzeit von 1 Jahr generieren" }
+  - { id: c, text: "Infrastrukturverschlüsselung auf dem Speicherkonto aktivieren" }
+  - { id: d, text: "--allow-blob-public-access auf true setzen" }
+explanation:
+  correct: "Durch das Binden einer Dienst-SAS an eine gespeicherte Zugriffsrichtlinie ist ein sofortiger Widerruf durch Löschen oder Ändern der Richtlinie ohne Rotation der Kontoschlüssel möglich; eine Benutzerdelegierungs-SAS lässt sich zudem über Entra ID widerrufen."
+  wrong:
+    b: "Eine Ad-hoc-Konto-SAS kann nicht einzeln widerrufen werden, ohne den Speicherkontoschlüssel zu rotieren."
+    c: "Infrastrukturverschlüsselung bietet doppelte Verschlüsselung im Ruhezustand, keinen SAS-Widerruf."
+    d: "Das Aktivieren von öffentlichem Blob-Zugriff entfernt die Authentifizierung, statt den SAS-Widerruf zu verbessern."

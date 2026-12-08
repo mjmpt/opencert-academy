@@ -1,0 +1,16 @@
+id: sc500-q-0052
+exam: sc-500
+lang: ja
+scenario: "現在推奨されているアーキテクチャを使用して、オンプレミスの Palo Alto ファイアウォールから Common Event Format (CEF) ログを Microsoft Sentinel に取り込む必要があります。"
+question: "どのコンポーネントをデプロイする必要がありますか？"
+options:
+  - { id: a, text: "Azure Monitor Agent (AMA) とデータ収集ルール (DCR) を備えた rsyslog/syslog-ng を実行し、CommonSecurityLog に書き込む Linux ログ フォワーダー VM" }
+  - { id: b, text: "ファイアウォールに直接インストールされたレガシの Log Analytics (MMA) エージェント" }
+  - { id: c, text: "ファイアウォールを指す Azure Bastion Standard" }
+  - { id: d, text: "Key Vault Event Grid サブスクリプション" }
+explanation:
+  correct: "CEF via AMA では、`rsyslog` または `syslog-ng` に加えて Azure Monitor Agent およびデータ収集ルールを実行する Linux ログ フォワーダーを使用し、CEF イベントを `CommonSecurityLog` に取り込みます。"
+  wrong:
+    b: "レガシの MMA エージェントは廃止されており、ファイアウォールに直接エージェントをインストールすることはできません。"
+    c: "Azure Bastion は CEF syslog テレメトリを転送しません。"
+    d: "Key Vault Event Grid はファイアウォールの CEF ログを取り込みません。"

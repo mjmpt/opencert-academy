@@ -1,0 +1,16 @@
+id: sc500-q-0047
+exam: sc-500
+lang: it
+scenario: "La Sua azienda ha acquisito un ambiente AWS con 15 account AWS e desidera che Defender for Cloud rilevi automaticamente sia gli account AWS esistenti sia quelli appena creati."
+question: "Come occorre effettuare l'onboarding di AWS in Defender for Cloud?"
+options:
+  - { id: a, text: "Creare un connettore AWS Organization utilizzando il CloudFormation StackSet generato nell'account di gestione AWS" }
+  - { id: b, text: "Installare manualmente l'agente Azure Connected Machine senza un connettore AWS" }
+  - { id: c, text: "Creare un Azure Resource Lock separato per ciascun account AWS" }
+  - { id: d, text: "Utilizzare Microsoft Defender EASM come unico connettore di postura AWS" }
+explanation:
+  correct: "La connessione a livello di AWS Organization con il CloudFormation StackSet di Defender for Cloud individua e protegge automaticamente tutti gli account membri attuali e futuri."
+  wrong:
+    b: "Gli agenti Arc manuali sulle istanze EC2 non forniscono visibilità sulla postura AWS IAM/S3/CSPM."
+    c: "Gli Azure Resource Locks si applicano soltanto alle risorse Azure ARM, non agli account AWS."
+    d: "Defender EASM individua asset pubblici esterni dall'esterno verso l'interno, non la postura interna AWS IAM/di configurazione."

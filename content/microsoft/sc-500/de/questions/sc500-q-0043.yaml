@@ -1,0 +1,16 @@
+id: sc500-q-0043
+exam: sc-500
+lang: de
+scenario: "Sie haben Azure Front Door mit WAF im Modus Prevention vor eine Azure App Service-Web-App geschaltet und App Service-Zugriffsbeschränkungen so konfiguriert, dass das Diensttag AzureFrontDoor.Backend zugelassen wird. Ein Penetrationstester umgeht Ihre WAF dennoch, indem er über seine eigene Azure Front Door-Instanz routet."
+question: "Wie verhindern Sie, dass Front Door-Instanzen anderer Mandanten Ihren App Service erreichen?"
+options:
+  - { id: a, text: "Einen HTTP-Headerfilter in der App Service-Zugriffsbeschränkung hinzufügen, der auf Ihren spezifischen Header X-Azure-FDID abgleicht (oder Front Door Premium mit Private Link verwenden)" }
+  - { id: b, text: "Die WAF vom Modus Prevention in den Modus Detection umschalten" }
+  - { id: c, text: "FTP-Basis-Veröffentlichungsanmeldeinformationen auf App Service aktivieren" }
+  - { id: d, text: "Die Regel AzureFrontDoor.Backend entfernen und 0.0.0.0/0 zulassen" }
+explanation:
+  correct: "Da alle Kunden sich die IPs des Diensttags `AzureFrontDoor.Backend` teilen, müssen Sie zusätzlich nach Ihrem eindeutigen Header `X-Azure-FDID` filtern (oder Front Door Premium + Private Link nutzen)."
+  wrong:
+    b: "Der Modus Detection stoppt die Blockierung von Angriffen und verhindert keine Front Door-Umgehung."
+    c: "FTP-Anmeldeinformationen stehen in keinem Zusammenhang mit dem HTTP-Ursprungsschutz von Front Door."
+    d: "Das Zulassen von 0.0.0.0/0 öffnet den App Service für das gesamte Internet."

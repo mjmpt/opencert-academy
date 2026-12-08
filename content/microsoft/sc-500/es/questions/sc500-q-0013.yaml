@@ -1,0 +1,16 @@
+id: sc500-q-0013
+exam: sc-500
+lang: es
+scenario: "Su equipo de desarrollo desea detectar configuraciones inseguras de Terraform y Bicep (como almacenamiento público o SSH abierto) durante las solicitudes de extracción en GitHub antes de implementar nada en Azure."
+question: "¿Qué capacidad de Defender for Cloud debe configurar?"
+options:
+  - { id: a, text: "Defender for Cloud DevOps Security con análisis de IaC de Microsoft Security DevOps (MSDO) en la canalización CI/CD" }
+  - { id: b, text: "Comprobación de flujo IP de Azure Network Watcher" }
+  - { id: c, text: "Microsoft Defender for Resource Manager" }
+  - { id: d, text: "Eliminación temporal de Azure Backup" }
+explanation:
+  correct: "Defender for Cloud DevOps Security integra MSDO en canalizaciones de GitHub o Azure DevOps para analizar plantillas de IaC (Terraform, Bicep, ARM) y anotar solicitudes de extracción antes de la implementación."
+  wrong:
+    b: "La comprobación de flujo IP prueba el tráfico en la NIC de una VM activa después de la implementación, no el código IaC."
+    c: "Defender for Resource Manager supervisa llamadas activas a la API de ARM, no solicitudes de extracción de GitHub previas a la implementación."
+    d: "La eliminación temporal de Azure Backup protege los puntos de recuperación de copias de seguridad, no las canalizaciones de IaC."

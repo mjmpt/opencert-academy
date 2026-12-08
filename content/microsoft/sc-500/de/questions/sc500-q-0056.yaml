@@ -1,0 +1,16 @@
+id: sc500-q-0056
+exam: sc-500
+lang: de
+scenario: "Einem Tier-1-Analysten ist in Microsoft Security Copilot die Rolle Copilot Contributor zugewiesen, aber er erhält einen Autorisierungsfehler, wenn er Security Copilot bittet, einen Microsoft Sentinel-Vorfall zusammenzufassen."
+question: "Warum ist die Anfrage fehlgeschlagen?"
+options:
+  - { id: a, text: "Security Copilot verwendet On-Behalf-of (OBO)-Autorisierung, und dem Analysten fehlen die RBAC-Berechtigungen Microsoft Sentinel Reader/Responder auf dem Sentinel-Arbeitsbereich" }
+  - { id: b, text: "Nur Copilot Owners können Sentinel-Vorfälle zusammenfassen" }
+  - { id: c, text: "Security Copilot erfordert Global Administrator auf jedem Analystenkonto" }
+  - { id: d, text: "Der Analyst benötigt Azure-Abonnement-Owner auf der SCU-Kapazitätsressource" }
+explanation:
+  correct: "Security Copilot erzwingt On-Behalf-of (OBO)-Autorisierung; Analysten müssen die erforderlichen RBAC-Rollen im zugrunde liegenden Produkt (wie Sentinel Reader/Responder) besitzen, um auf dessen Daten zuzugreifen."
+  wrong:
+    b: "Copilot Contributors können Sentinel-Vorfälle untersuchen, sofern sie Sentinel-RBAC-Berechtigungen haben und das Sentinel-Plugin aktiviert ist."
+    c: "Global Administrator ist für Analysten, die Security Copilot nutzen, nicht erforderlich."
+    d: "Azure RBAC auf der SCU-Kapazität steuert die Bereitstellung und Skalierung von Kapazität, nicht das Ausführen von Prompts."

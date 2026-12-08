@@ -1,0 +1,16 @@
+id: sc500-q-0039
+exam: sc-500
+lang: de
+scenario: "Auf mehreren produktiven Linux-VMs können aufgrund von Kernel-Zertifizierungsauflagen keine Gast-Sicherheitsagents ausgeführt werden, dennoch muss Ihr Sicherheitsteam Betriebssystem-/Paket-CVEs sowie ruhende Schadsoftware auf deren Datenträgern erkennen."
+question: "Welche Funktion von Defender for Cloud bietet diese Möglichkeit?"
+options:
+  - { id: a, text: "Agentenlose Scans für VMs in Defender for Servers Plan 2" }
+  - { id: b, text: "Just-in-Time (JIT)-VM-Zugriff" }
+  - { id: c, text: "Microsoft Defender for Servers Plan 1" }
+  - { id: d, text: "Azure Bastion-Sitzungsaufzeichnung" }
+explanation:
+  correct: "Defender for Servers Plan 2 umfasst agentenlose VM-Scans, die Out-of-Band-Datenträgermomentaufnahmen sowohl auf CVEs als auch auf Schadsoftware analysieren, ohne einen Gast-Agent zu installieren."
+  wrong:
+    b: "JIT-VM-Zugriff steuert eingehende NSG-Regeln für RDP/SSH; es scannt keine Datenträger nach CVEs oder Schadsoftware."
+    c: "Plan 1 setzt auf den MDE-Gast-Agent und enthält keine agentenlosen Scans."
+    d: "Die Azure Bastion-Sitzungsaufzeichnung zeichnet RDP-/SSH-Videos auf, keine Datenträger-CVEs oder Schadsoftware."

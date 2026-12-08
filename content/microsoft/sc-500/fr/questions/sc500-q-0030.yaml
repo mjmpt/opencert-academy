@@ -1,0 +1,16 @@
+id: sc500-q-0030
+exam: sc-500
+lang: fr
+scenario: "Vous souhaitez afficher la liste combinée des règles d'administrateur de sécurité AVNM, des règles NSG de sous-réseau et des règles NSG de carte réseau appliquées à une interface réseau de VM à l'aide d'Azure CLI."
+question: "Complétez la commande Azure CLI : az network nic ____ --resource-group rg-app --name vm-web-nic"
+options:
+  - { id: a, text: "list-effective-nsg" }
+  - { id: b, text: "show-effective-route-table" }
+  - { id: c, text: "test-ip-flow" }
+  - { id: d, text: "nsg-show" }
+explanation:
+  correct: "`az network nic list-effective-nsg` renvoie toutes les règles de sécurité effectives évaluées sur une interface réseau."
+  wrong:
+    b: "show-effective-route-table affiche les itinéraires UDR/BGP effectifs, pas les règles de sécurité."
+    c: "test-ip-flow se trouve sous `az network watcher`, pas sous `az network nic`."
+    d: "nsg-show n'est pas une sous-commande valide d'`az network nic`."

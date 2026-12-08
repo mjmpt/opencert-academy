@@ -1,0 +1,16 @@
+id: sc500-q-0031
+exam: sc-500
+lang: pt-br
+scenario: "Durante um piloto do Microsoft 365 Copilot, um funcionário pergunta ao Copilot sobre remuneração executiva e recebe um resumo de um site do SharePoint compartilhado com Todos, exceto usuários externos (EEEU). Você deseja uma correção de longo prazo que ainda permita aos executivos autorizados usar o Copilot nesse site."
+question: "O que você deve configurar?"
+options:
+  - { id: a, text: "Usar relatórios de Governança de Acesso a Dados (DAG) do SharePoint para identificar compartilhamento excessivo e aplicar Controle de Acesso Restrito (RAC) para bloquear o site para o grupo de segurança executivo" }
+  - { id: b, text: "Desabilitar licenças do Microsoft 365 Copilot para todos os executivos" }
+  - { id: c, text: "Habilitar Pesquisa Restrita do SharePoint (RSS) permanentemente como único controle de permissão" }
+  - { id: d, text: "Remover todos os rótulos de confidencialidade do site do SharePoint" }
+explanation:
+  correct: "Os relatórios DAG localizam sites compartilhados em excesso, e o Controle de Acesso Restrito (RAC) restringe o acesso ao site a um grupo de segurança explícito, corrigindo o problema raiz de permissão."
+  wrong:
+    b: "Remover licenças impede que executivos autorizados usem o Copilot sem corrigir o site subjacente compartilhado em excesso."
+    c: "A RSS apenas oculta sites temporariamente do índice de pesquisa de todo o tenant do Copilot e não remove o acesso direto ao SharePoint."
+    d: "Remover rótulos de confidencialidade enfraquece a proteção de dados em vez de corrigir as permissões do site."

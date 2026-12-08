@@ -1,0 +1,16 @@
+id: sc500-q-0045
+exam: sc-500
+lang: ko
+scenario: "요청을 백엔드 API로 전달하기 전에 Microsoft Entra ID에서 발급한 OAuth 전달자 토큰을 검증하는 Azure API Management 인바운드 XML 정책을 작성하고 있습니다."
+question: "APIM 정책 요소 이름을 완성하십시오: <____ tenant-id=\"<tenant-id>\"><audiences><audience>api://orders</audience></audiences></____>"
+options:
+  - { id: a, text: "validate-azure-ad-token" }
+  - { id: b, text: "rate-limit-by-key" }
+  - { id: c, text: "ip-filter" }
+  - { id: d, text: "cors" }
+explanation:
+  correct: "`validate-azure-ad-token`(또는 `validate-jwt`)은 APIM에서 Microsoft Entra ID OAuth 2.0 전달자 토큰, 대상 및 필수 클레임을 검증합니다."
+  wrong:
+    b: "`rate-limit-by-key`는 JWT 서명과 클레임을 검증하는 대신 요청 수를 제한합니다."
+    c: "`ip-filter`는 OAuth 토큰을 검증하는 대신 클라이언트 IP 주소를 제한합니다."
+    d: "`cors`는 JWT 유효성 검사가 아니라 교차 원본 리소스 공유(CORS) 헤더를 구성합니다."

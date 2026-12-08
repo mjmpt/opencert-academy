@@ -1,0 +1,16 @@
+id: sc500-q-0011
+exam: sc-500
+lang: it
+scenario: "Viene assegnata una Azure Policy Modify a livello di sottoscrizione per abilitare solo HTTPS su tutti gli account di archiviazione. I nuovi account di archiviazione vengono aggiornati automaticamente, ma 18 account di archiviazione esistenti risultano ancora Non-compliant."
+question: "Cosa è necessario fare per rendere conformi i 18 account di archiviazione esistenti?"
+options:
+  - { id: a, text: "Creare un'attività di correzione (remediation task) per l'assegnazione del criterio utilizzando la relativa identità gestita" }
+  - { id: b, text: "Modificare l'effetto del criterio da Modify ad Audit" }
+  - { id: c, text: "Applicare un blocco delle risorse ReadOnly alla sottoscrizione" }
+  - { id: d, text: "Assegnare il ruolo User Access Administrator a tutti i proprietari dell'archiviazione" }
+explanation:
+  correct: "I criteri Modify e DeployIfNotExists si applicano automaticamente alle risorse nuove o aggiornate, mentre le risorse esistenti non conformi richiedono un'attività di correzione (remediation task)."
+  wrong:
+    b: "Audit registra soltanto la non conformità; non modifica mai le risorse esistenti."
+    c: "Un blocco ReadOnly impedisce le modifiche, ostacolando la correzione."
+    d: "Assegnare User Access Administrator non attiva la correzione di Azure Policy."

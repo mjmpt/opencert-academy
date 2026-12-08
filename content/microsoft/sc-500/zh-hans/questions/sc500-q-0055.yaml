@@ -1,0 +1,16 @@
+id: sc500-q-0055
+exam: sc-500
+lang: zh-hans
+scenario: "您正在 Microsoft Sentinel Log Analytics 工作区中创建一个自定义日志表，用于通过 Logs Ingestion API 存储来自内部支付服务的 JSON 审计日志。"
+question: "请使用有效的自定义表名称后缀补全 Azure CLI 命令：az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____"
+options:
+  - { id: a, text: "_CL" }
+  - { id: b, text: "_LOG" }
+  - { id: c, text: "_AZ" }
+  - { id: d, text: "_JSON" }
+explanation:
+  correct: "Azure Monitor Log Analytics / Microsoft Sentinel 中的自定义日志表必须以 `_CL` 后缀结尾。"
+  wrong:
+    b: "`_LOG` 不是 Log Analytics 中必需的自定义表后缀。"
+    c: "`_AZ` 不是有效的自定义表后缀。"
+    d: "`_JSON` 不是必需的自定义表后缀。"

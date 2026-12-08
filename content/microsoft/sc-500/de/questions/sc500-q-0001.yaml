@@ -1,0 +1,16 @@
+id: sc500-q-0001
+exam: sc-500
+lang: de
+scenario: "Ihr Sicherheitsteam muss dauerhafte Global Administrator-Zuweisungen durch Just-in-time-Zugriff ersetzen und hardwaregestützte phishing-resistente MFA verlangen, sobald ein Administrator die Rolle aktiviert."
+question: "Welche Kombination von Microsoft Entra ID-Funktionen erfüllt beide Anforderungen?"
+options:
+  - { id: a, text: "Ältere benutzerbezogene MFA im Status Erzwungen und dauerhafte aktive Rollenzuweisungen" }
+  - { id: b, text: "Berechtigte PIM-Rollenzuweisungen, verknüpft mit einem Conditional-Access-Authentifizierungskontext, der Phishing-resistente MFA erfordert" }
+  - { id: c, text: "Microsoft Authenticator-Zahlenabgleich mit dauerhaften aktiven Rollenzuweisungen" }
+  - { id: d, text: "Self-Service-Kennwortzurücksetzung (SSPR) kombiniert mit SMS-Einmalcodes" }
+explanation:
+  correct: "Berechtigte PIM-Zuweisungen beseitigen dauerhafte Berechtigungen, und die Verknüpfung eines Conditional-Access-Authentifizierungskontexts mit phishing-resistenter MFA (FIDO2, Windows Hello for Business oder CBA) erzwingt eine starke Step-up-Authentifizierung bei der Aktivierung."
+  wrong:
+    a: "Dauerhafte aktive Zuweisungen lassen Berechtigungen rund um die Uhr aktiv, und ältere benutzerbezogene MFA ist nicht phishing-resistent."
+    c: "Zahlenabgleich stoppt MFA-Ermüdung, schützt jedoch nicht vor AiTM-Phishing-Proxys, und dauerhafte Zuweisungen bieten keine Just-in-time-Rechteerweiterung."
+    d: "SSPR steuert keine Aktivierung privilegierter Rollen, und SMS ist anfällig für SIM-Swapping und Abfangen."

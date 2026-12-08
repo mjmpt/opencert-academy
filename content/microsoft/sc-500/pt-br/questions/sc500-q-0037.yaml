@@ -1,0 +1,16 @@
+id: sc500-q-0037
+exam: sc-500
+lang: pt-br
+scenario: "Você implanta uma VM do Azure de Geração 2 com Inicialização Confiável (Inicialização Segura e vTPM habilitados) e deseja que o Microsoft Defender for Cloud verifique e alerte sobre a integridade da inicialização."
+question: "Qual extensão de VM deve ser instalada na VM?"
+options:
+  - { id: a, text: "GuestAttestation" }
+  - { id: b, text: "AzureMonitorLinuxAgent" }
+  - { id: c, text: "CustomScriptExtension" }
+  - { id: d, text: "AzureBackupWindows" }
+explanation:
+  correct: "A extensão GuestAttestation lê medições de PCR do vTPM e relata o status de atestado de integridade da inicialização para o Microsoft Defender for Cloud."
+  wrong:
+    b: "AzureMonitorLinuxAgent coleta logs/métricas para o Azure Monitor e Sentinel, não atestado de inicialização do vTPM."
+    c: "CustomScriptExtension executa scripts arbitrários, não atestado de integridade da inicialização."
+    d: "AzureBackupWindows cuida de backups de VM, não de atestado da Inicialização Confiável."

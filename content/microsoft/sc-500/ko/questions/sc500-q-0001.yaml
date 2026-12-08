@@ -1,0 +1,16 @@
+id: sc500-q-0001
+exam: sc-500
+lang: ko
+scenario: "보안 팀은 상시 Global Administrator 역할 할당을 JIT(Just-In-Time) 액세스로 대체하고, 관리자가 역할을 활성화할 때마다 하드웨어 기반 피싱 방지 다단계 인증(MFA)을 요구해야 합니다."
+question: "두 가지 요구 사항을 모두 충족하는 Microsoft Entra ID 기능의 조합은 무엇입니까?"
+options:
+  - { id: a, text: "Enforced 상태의 레거시 사용자별 MFA 및 영구 활성 역할 할당" }
+  - { id: b, text: "피싱 방지 MFA를 요구하는 조건부 액세스 인증 컨텍스트에 연결된 PIM 적격 역할 할당" }
+  - { id: c, text: "영구 활성 역할 할당과 함께 Microsoft Authenticator 번호 일치 사용" }
+  - { id: d, text: "셀프 서비스 암호 재설정(SSPR)과 SMS 일회용 암호의 조합" }
+explanation:
+  correct: "PIM 적격 할당은 상시 권한을 제거하며, 피싱 방지 MFA(FIDO2, 비즈니스용 Windows Hello 또는 CBA)와 함께 조건부 액세스 인증 컨텍스트를 연결하면 활성화 시 강력한 단계별 인증을 적용합니다."
+  wrong:
+    a: "영구 활성 할당은 상시 권한을 연중무휴 활성 상태로 남기며 레거시 사용자별 MFA는 피싱 방지가 되지 않습니다."
+    c: "번호 일치는 MFA 피로 공격을 차단하지만 AiTM 피싱 프록시로부터 보호하지 못하며, 영구 할당은 JIT 권한 상승을 제공하지 않습니다."
+    d: "SSPR은 권한 있는 역할 활성화를 제어하지 않으며 SMS는 SIM 스와핑과 가로채기에 취약합니다."

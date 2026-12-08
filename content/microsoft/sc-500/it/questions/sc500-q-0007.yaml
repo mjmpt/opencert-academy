@@ -1,0 +1,16 @@
+id: sc500-q-0007
+exam: sc-500
+lang: it
+scenario: "Sta configurando un Azure Key Vault per archiviare chiavi gestite dal cliente (CMK) per Azure Storage e Azure SQL Transparent Data Encryption."
+question: "Quali due impostazioni di protezione contro l'eliminazione devono essere abilitate su Key Vault?"
+options:
+  - { id: a, text: "Soft delete e purge protection" }
+  - { id: b, text: "Blocco ReadOnly e registrazione diagnostica" }
+  - { id: c, text: "Vault access policy e SKU Standard" }
+  - { id: d, text: "Esclusione firewall e rotazione automatica dei certificati" }
+explanation:
+  correct: "Sia soft delete sia purge protection sono obbligatori su qualsiasi Key Vault che archivia chiavi gestite dal cliente, affinché un'eliminazione accidentale o compromessa non possa distruggere definitivamente i dati crittografati."
+  wrong:
+    b: "I blocchi delle risorse e la registrazione sono buoni controlli di governance ma non soddisfano il requisito CMK della piattaforma per purge protection."
+    c: "Il modello di accesso e lo SKU non proteggono dalla ripulitura definitiva delle chiavi."
+    d: "L'esclusione del firewall e la rotazione automatica non impediscono l'eliminazione definitiva delle chiavi."

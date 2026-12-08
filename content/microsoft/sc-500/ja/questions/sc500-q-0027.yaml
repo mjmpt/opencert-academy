@@ -1,0 +1,16 @@
+id: sc500-q-0027
+exam: sc-500
+lang: ja
+scenario: "VNet 内の VM が TCP 8443 で外部 API に到達できません。サブネット NSG と NIC NSG の両方がアタッチされており、どの正確なルールが送信パケットをドロップしているのか即座に確認したいと考えています。"
+question: "どの Azure Network Watcher ツールを実行する必要がありますか？"
+options:
+  - { id: a, text: "IP フローの確認 (IP flow verify)" }
+  - { id: b, text: "接続モニター (Connection monitor)" }
+  - { id: c, text: "パケット キャプチャ (Packet capture)" }
+  - { id: d, text: "VPN のトラブルシューティング (VPN troubleshoot)" }
+explanation:
+  correct: "IP フローの確認は VM NIC に対して特定の 5 タプルを評価し、`Allowed` または `Denied` の結果とともに一致した正確な NSG または AVNM ルール名を報告します。"
+  wrong:
+    b: "接続モニターは、正確なブロック対象 NSG ルール名を特定するのではなく、長期的なエンドツーエンドのレイテンシと到達可能性を追跡します。"
+    c: "パケット キャプチャは VM NIC 上の生のトラフィックを記録しますが、どの NSG ルールが送信パケットをドロップしたかは表示しません。"
+    d: "VPN のトラブルシューティングは VPN ゲートウェイと接続を診断するものであり、VM NSG ルールではありません。"

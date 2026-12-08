@@ -1,0 +1,16 @@
+id: sc500-q-0040
+exam: sc-500
+lang: ko
+scenario: "허브 가상 네트워크에 Azure Bastion Standard를 배포하는 데 필요한 전용 서브넷을 만들고 있습니다."
+question: "필수 서브넷 이름으로 Azure CLI 명령을 완성하십시오: az network vnet subnet create -g rg-hub --vnet-name vnet-hub --name ____ --address-prefixes 10.0.10.0/26"
+options:
+  - { id: a, text: "AzureBastionSubnet" }
+  - { id: b, text: "GatewaySubnet" }
+  - { id: c, text: "AzureFirewallSubnet" }
+  - { id: d, text: "BastionHostSubnet" }
+explanation:
+  correct: "Azure Bastion에는 최소 접두사가 `/26`이고 이름이 정확히 `AzureBastionSubnet`인 서브넷이 필요합니다."
+  wrong:
+    b: "`GatewaySubnet`은 Azure Bastion이 아니라 VPN 및 ExpressRoute 게이트웨이용으로 예약되어 있습니다."
+    c: "`AzureFirewallSubnet`은 Azure Bastion이 아니라 Azure Firewall용으로 예약되어 있습니다."
+    d: "`BastionHostSubnet`은 인식되는 Azure 예약 서브넷 이름이 아닙니다."
