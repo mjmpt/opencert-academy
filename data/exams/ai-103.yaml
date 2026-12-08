@@ -2,7 +2,7 @@
 exams:
   - id: ai-103
     vendor: Microsoft
-    name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate (Exam AI-103: Developing AI Apps and Agents on Azure)"
+    name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate"
     code: AI-103
     version: "skills measured as of April 16, 2026"
     target_for_content: true
@@ -12,7 +12,7 @@ exams:
     question_types: [multiple choice, "interactive components: case studies, labs or drag and drop may appear"]
     duration_minutes: 100
     passing_score: "700 (study guide: 'A score of 700 or greater is required to pass'); scale to confirm"
-    aliases: ["AI103", "Azure AI Apps and Agents Developer", "successor of AI-102"]
+    aliases: ["AI103", "Azure AI Apps and Agents Developer", "Developing AI Apps and Agents on Azure", "successor of AI-102"]
     practice: { questions: 50, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; associate exams usually have 40 to 60 questions." }
     price_usd: "to confirm (page says price depends on country or region)"
     retirement: not stated

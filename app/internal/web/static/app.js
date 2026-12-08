@@ -505,4 +505,77 @@
       if (outEl) outEl.textContent = n ? fmt(clr.getAttribute("data-t-done") || "%d", n) : (clr.getAttribute("data-t-empty") || "");
     });
   }
+
+  // ---------- home: instant catalog filter and "/" search shortcut ----------
+  var catInput = document.getElementById("cq");
+  var vgroups = document.querySelector(".vgroups");
+  if (catInput && vgroups) {
+    var groups = Array.prototype.slice.call(vgroups.querySelectorAll(".vgroup"));
+    var filterCatalog = function () {
+      var q = catInput.value.trim().toLowerCase();
+      var terms = q ? q.split(/\s+/) : [];
+      groups.forEach(function (g) {
+        var rows = g.querySelectorAll(".index > li");
+        var shown = 0;
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i];
+          var hay = (row.textContent || "").toLowerCase();
+          var ok = true;
+          for (var j = 0; j < terms.length; j++) {
+            if (hay.indexOf(terms[j]) < 0) { ok = false; break; }
+          }
+          row.hidden = !ok;
+          if (ok) shown++;
+        }
+        g.hidden = terms.length > 0 && shown === 0;
+      });
+    };
+    catInput.addEventListener("input", filterCatalog);
+    if (catInput.value) filterCatalog();
+  }
+
+  var searchBox = catInput || document.querySelector('.searchbar input[type="search"]');
+  if (searchBox) {
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var t = ev.target;
+      if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+      ev.preventDefault();
+      searchBox.focus();
+      searchBox.select();
+    });
+  }
+
+  // ---------- lesson: copy button on code blocks ----------
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    var pres = document.querySelectorAll(".prose pre");
+    for (var pi = 0; pi < pres.length; pi++) {
+      (function (pre) {
+        if (!pre.parentNode || pre.parentNode.classList.contains("code-wrap")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrap";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "code-copy";
+        btn.textContent = "Copy";
+        var timer = 0;
+        btn.addEventListener("click", function () {
+          var code = pre.querySelector("code");
+          var text = (code || pre).textContent || "";
+          navigator.clipboard.writeText(text).then(function () {
+            btn.classList.add("copied");
+            btn.textContent = "Copied";
+            if (timer) window.clearTimeout(timer);
+            timer = window.setTimeout(function () {
+              btn.classList.remove("copied");
+              btn.textContent = "Copy";
+            }, 1600);
+          }, function () { /* clipboard denied */ });
+        });
+        wrap.appendChild(btn);
+      })(pres[pi]);
+    }
+  }
 })();

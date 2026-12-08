@@ -17,7 +17,7 @@
           {{if .D.pool}}<li>{{template "icon" "check"}}{{.T "home.questions" .D.pool}}</li>{{end}}
           {{if $e.DurationMinutes.Int}}<li>{{template "icon" "timer"}}{{.T "course.exam_time" $e.DurationMinutes.Int}}</li>{{end}}
           <li>{{template "icon" "globe"}}{{.T "home.exam_langs" (len $e.ExamLanguages)}}</li>
-          {{if and $total .D.courseLangs}}<li class="clangs">{{template "icon" "feather"}}{{.T "nav.language"}}: {{range $i, $l := .D.courseLangs}}{{if $i}}, {{end}}<a class="clang" href="{{$.SetLang $l}}"{{if eq $l $.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</li>{{end}}
+          {{if and $total .D.courseLangs}}<li class="clangs">{{template "icon" "feather"}}<span>{{.T "nav.language"}}: {{range $i, $l := .D.courseLangs}}{{if $i}}, {{end}}<a class="clang" href="{{$.SetLang $l}}"{{if eq $l $.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</span></li>{{end}}
         </ul>
       </div>
       <div class="course-card"{{if .Static}} data-course="{{$e.ID}}"{{end}}>
@@ -33,13 +33,15 @@
             <p class="next" id="done"><b>{{.T "course.all_done"}}</b>{{.T "course.all_done_p"}}</p>
             {{if .User}}{{template "studyaid" .}}{{end}}
           {{end}}
-          {{if .Static}}<p class="muted small">{{.T "static.progress_hint"}} <a href="{{.L "/progress/"}}">{{.T "static.progress"}}</a></p>
-          <p class="offline-save"><button type="button" class="btn ghost small" data-offline="{{$e.ID}}" hidden>{{.T "static.offline_save"}}</button> <span class="muted small" data-offline-out aria-live="polite"></span></p>
-          {{else if not .User}}<p class="muted small">{{if .Local}}{{.T "profiles.progress_hint"}}{{else}}{{.T "course.signin_progress"}}{{end}} <a href="{{.L "/login/"}}?next={{.L .Path}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a></p>{{end}}
         {{else}}
           <p class="next"><b>{{.T "home.soon"}}</b>{{.T "course.soon_p"}}</p>
         {{end}}
         {{if .D.pool}}<a class="btn ghost" href="#practice">{{template "icon" "timer"}}{{.T "exam.practice"}}</a>{{end}}
+        {{if $total}}
+          {{if .Static}}<p class="offline-save"><button type="button" class="btn ghost" data-offline="{{$e.ID}}" hidden>{{template "icon" "download"}}{{.T "static.offline_save"}}</button><span class="muted small" data-offline-out aria-live="polite"></span></p>
+          <p class="muted small card-hint">{{.T "static.progress_hint"}} <a href="{{.L "/progress/"}}">{{.T "static.progress"}}</a></p>
+          {{else if not .User}}<p class="muted small card-hint">{{if .Local}}{{.T "profiles.progress_hint"}}{{else}}{{.T "course.signin_progress"}}{{end}} <a href="{{.L "/login/"}}?next={{.L .Path}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a></p>{{end}}
+        {{end}}
       </div>
     </div>
   </div>

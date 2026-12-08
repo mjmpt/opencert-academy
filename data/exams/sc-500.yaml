@@ -2,7 +2,7 @@
 exams:
   - id: sc-500
     vendor: Microsoft
-    name: "Microsoft Certified: Cloud and AI Security Engineer Associate (Exam SC-500: Implementing End-to-End Security Controls for Cloud and AI Workloads)"
+    name: "Microsoft Certified: Cloud and AI Security Engineer Associate"
     code: SC-500
     version: "study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated"
     target_for_content: true
@@ -12,7 +12,7 @@ exams:
     question_types: [multiple choice, interactive components (case studies, labs or drag and drop may appear)]
     duration_minutes: 120
     passing_score: "700 (study guide: 'A score of 700 or greater is required to pass'); scale to confirm"
-    aliases: ["SC500", "Cloud and AI Security Engineer", "successor of AZ-500"]
+    aliases: ["SC500", "Cloud and AI Security Engineer", "Implementing End-to-End Security Controls for Cloud and AI Workloads", "successor of AZ-500"]
     practice: { questions: 50, minutes: 120, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; associate exams usually have 40 to 60 questions." }
     price_usd: "to confirm (page says price depends on country or region)"
     retirement: not stated
