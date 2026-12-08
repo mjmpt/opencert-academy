@@ -14,11 +14,10 @@ import (
 //go:embed locales/*.json
 var files embed.FS
 
-// Supported is the order shown in the language switcher: English first, then
-// the launch languages roughly by number of speakers, then the exam languages
-// that were added for course content (Japanese, Korean, German, Indonesian,
-// Italian, Traditional Chinese).
-var Supported = []string{"en", "zh-hans", "zh-hant", "hi", "es", "ar", "fr", "bn", "pt-br", "ru", "ur", "ja", "ko", "de", "id", "it"}
+// Supported is the order shown in the language switcher: English, Spanish,
+// French, German, Italian first, then the remaining languages roughly by
+// number of speakers.
+var Supported = []string{"en", "es", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "pt-br", "ru", "ur", "id", "ja", "ko", "zh-hant"}
 
 var rtl = map[string]bool{"ar": true, "ur": true}
 
@@ -82,7 +81,7 @@ func init() {
 }
 
 // Launch is the full launch language set (catalogs may still be missing).
-var Launch = []string{"en", "zh-hans", "zh-hant", "hi", "es", "ar", "fr", "bn", "pt-br", "ru", "ur", "ja", "ko", "de", "id", "it"}
+var Launch = []string{"en", "es", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "pt-br", "ru", "ur", "id", "ja", "ko", "zh-hant"}
 
 func IsSupported(l string) bool {
 	_, ok := catalogs[l]
