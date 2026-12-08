@@ -1,0 +1,31 @@
+id: secai-q-0074
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regulated enterprise must retain employee AI prompts and responses for legal eDiscovery searches while also ensuring conflicting retention policies do not prematurely purge records under a 7-year compliance hold."
+question: "How does Microsoft Purview handle AI compliance retention, eDiscovery, and policy conflicts?"
+options:
+  - { id: a, text: "AI prompts are never stored or searchable in eDiscovery cases" }
+  - { id: b, text: "When multiple retention policies apply to the same location, the shortest deletion timer always overrides legal holds" }
+  - { id: c, text: "Compliance Manager provides only on-premises firewall rules and excludes AI regulations" }
+  - { id: d, text: "Purview captures Copilot and AI prompts/responses for eDiscovery review sets, provides Compliance Manager AI regulatory templates, and resolves conflicts by keeping data for the longest retention duration" }
+answer: [d]
+explanation:
+  correct: "Microsoft Purview stores AI app prompts and responses in user mailboxes searchable via eDiscovery, offers AI regulatory assessment templates in Compliance Manager, and applies principles of retention so data is kept for the longest applicable duration or eDiscovery hold."
+  wrong:
+    a: "Purview explicitly indexes Copilot and AI activity for eDiscovery content search and review sets."
+    b: "Microsoft Purview retention principles ensure retention and eDiscovery holds take precedence over shorter deletion rules."
+    c: "Compliance Manager includes dedicated regulatory templates for assessing and managing AI compliance requirements."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview
+    title: "Microsoft Purview data security and compliance protections for generative AI apps"
+    checked: 2026-12-08
+    expect: ["eDiscovery", "Compliance Manager", "longest duration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

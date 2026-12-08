@@ -1,0 +1,31 @@
+id: mist-q-0003
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail store loses its WAN internet link during business hours, and a brief electrical flicker causes one Mist AP to reboot while the WAN is still down. The administrator previously enabled AP Config Persistence on the site."
+question: "What happens to Wi-Fi service on that AP after it finishes rebooting without cloud connectivity?"
+options:
+  - { id: a, text: "The AP broadcasts only a recovery SSID until it reaches ep-terminator.mistsys.net" }
+  - { id: b, text: "The AP retains its full configuration and resumes serving Wi-Fi clients locally (except new users on WLANs with bypass guest/external portal disabled)" }
+  - { id: c, text: "The AP keeps only its static IP address and waits to download WLAN settings from the Mist cloud" }
+  - { id: d, text: "The AP disables all client radios for 90 seconds and then enters standalone controller mode" }
+answer: [b]
+explanation:
+  correct: "With AP Config Persistence enabled under Site Configurations, an AP remembers its full configuration across a power failure and serves Wi-Fi clients regardless of internet connectivity (except new users when bypass guest/external portal is disabled)."
+  wrong:
+    a: "Mist APs do not broadcast a recovery SSID when AP Config Persistence is enabled."
+    c: "Keeping only critical information such as a static IP is the default behavior when AP Config Persistence is disabled."
+    d: "Mist APs do not have a standalone controller mode; 90 seconds is the cloud disconnect detection threshold."
+sources:
+  - url: https://www.mist.com/documentation/ap-connectivity-to-the-mist-cloud/
+    title: "AP Connectivity to the Mist Cloud, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["ap config persistence", "remember the full config"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

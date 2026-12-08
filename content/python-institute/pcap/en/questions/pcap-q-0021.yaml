@@ -1,0 +1,35 @@
+id: pcap-q-0021
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: |
+  try:
+      value = int("abc")
+  except ValueError as err:
+      print(type(err).__name__)
+question: "What is printed?"
+options:
+  - { id: a, text: "Exception" }
+  - { id: b, text: "int" }
+  - { id: c, text: "abc" }
+  - { id: d, text: "ValueError" }
+answer: [d]
+explanation:
+  correct: "int('abc') raises ValueError. The __name__ of its class is the text 'ValueError'."
+  wrong:
+    a: "Exception is the base class of many errors. The actual class of this error is ValueError."
+    b: "type(err) is the exception class, not int. int is the function that raised the error."
+    c: "abc is the input string. The program prints the class name, not the input."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["right type but an inappropriate value"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

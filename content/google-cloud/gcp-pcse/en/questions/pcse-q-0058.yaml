@@ -1,0 +1,31 @@
+id: pcse-q-0058
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations team manages 350 Linux and Windows Compute Engine VMs across multiple projects and needs automated OS patch scheduling, installed package inventory tracking, and desired OS configuration enforcement."
+question: "Which Compute Engine suite should the team enable?"
+options:
+  - { id: a, text: "Cloud IDS" }
+  - { id: b, text: "Identity-Aware Proxy" }
+  - { id: c, text: "VM Manager" }
+  - { id: d, text: "Certificate Authority Service" }
+answer: [c]
+explanation:
+  correct: "VM Manager provides OS patch management, OS inventory management, and OS policy configuration across fleets of Linux and Windows Compute Engine VMs."
+  wrong:
+    a: "Cloud IDS provides network intrusion detection rather than OS patch and inventory management."
+    b: "Identity-Aware Proxy controls HTTPS and SSH/RDP access rather than patching guest operating systems."
+    d: "Certificate Authority Service manages private PKI certificates rather than OS configuration."
+sources:
+  - url: https://cloud.google.com/compute/docs/manage-os
+    title: "Set up VM Manager"
+    checked: 2026-12-08
+    expect: ["VM Manager", "patch", "inventory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

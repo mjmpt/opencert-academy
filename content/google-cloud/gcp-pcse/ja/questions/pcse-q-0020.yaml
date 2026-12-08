@@ -1,0 +1,15 @@
+id: pcse-q-0020
+exam: gcp-pcse
+lang: ja
+scenario: "監査により、たまに緊急のトラブルシューティングを行うだけで滅多に管理上の書き込みアクセスを必要としないにもかかわらず、本番プロジェクトで常設のプロジェクト編集者（Editor）ロールを保持している40名のエンジニアが指摘されました。"
+question: "常設の特権を排除し、既存のロールバインディングを適正化するのに役立つ2つのGoogle Cloud IAM機能はどれですか。"
+options:
+  - { id: a, text: "Cloud Identity Google Cloud Directory Sync" }
+  - { id: b, text: "承認ゲート付きのジャストインタイム一時昇格を行うPrivileged Access Manager（PAM）エンタイトルメント" }
+  - { id: c, text: "過剰な未使用権限を特定して削除するためのIAM Recommenderのロール推奨" }
+  - { id: d, text: "API権限の使用状況を追跡するためのVPC Flow Logs" }
+explanation:
+  correct: "Privileged Access Manager（PAM）は常設の高権限アクセスを期限付きかつ承認ゲート付きのジャストインタイム付与に置き換え、IAM Recommenderは過去の使用状況を分析して過剰に広いロールを最小権限の代替ロールに置き換える推奨事項を提示します。"
+  wrong:
+    a: "GCDSはディレクトリアカウントとグループを同期するものであり、ジャストインタイムIAM昇格や過剰権限分析は管理しません。"
+    d: "VPC Flow Logsはネットワークトラフィックのメタデータを記録するものであり、IAM権限の使用状況は記録しません。"

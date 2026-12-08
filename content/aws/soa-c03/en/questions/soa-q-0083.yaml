@@ -1,0 +1,31 @@
+id: soa-q-0083
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new VPC attachment was added to a transit gateway. Instances in the new VPC can reach the transit gateway, but they cannot reach a VPC on the other side of it. The VPC route tables send the remote CIDR to the transit gateway."
+question: "Which item should the engineer check next?"
+options:
+  - { id: a, text: "The instance type of the remote VPC" }
+  - { id: b, text: "The transit gateway route table, for a route that points the remote VPC attachment's CIDR" }
+  - { id: c, text: "The CloudWatch alarm on the remote VPC" }
+  - { id: d, text: "The S3 bucket policy in the new VPC" }
+answer: [b]
+explanation:
+  correct: "A transit gateway uses its own route tables to decide where traffic goes between attachments. A missing or wrong route for the remote attachment blocks the path, even when the VPC route tables are correct."
+  wrong:
+    a: "The instance type does not change how traffic is routed between VPCs."
+    c: "An alarm reports metrics. It does not route or block network traffic."
+    d: "An S3 bucket policy controls access to S3 objects. It has no part in VPC-to-VPC routing."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html
+    title: "What is AWS Transit Gateway for Amazon VPC?"
+    checked: 2026-12-08
+    expect: ["What is AWS Transit Gateway for Amazon VPC?"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

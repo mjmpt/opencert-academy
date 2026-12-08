@@ -1,0 +1,31 @@
+id: mist-q-0064
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mobile engineering team integrates the Mist SDK into an iOS retail app for blue-dot indoor navigation. A developer attempts to run the app in the Xcode iOS Simulator and asks whether to compile the DR or non-DR SDK variant."
+question: "What should the wireless architect advise regarding simulator testing and SDK selection?"
+options:
+  - { id: a, text: "Use the Xcode simulator with mock BLE packets and deploy the non-DR SDK for smoothest blue-dot movement" }
+  - { id: b, text: "Run tests on a physical iOS/Android device (simulators lack BLE/location sensor support) and choose the DR (Dead Reckoning) SDK for sensor-fusion continuity during brief disconnects" }
+  - { id: c, text: "Run tests on an Android emulator instead of Xcode and disable location permissions until runtime" }
+  - { id: d, text: "The non-DR SDK uses dead reckoning locally without needing Bluetooth hardware" }
+answer: [b]
+explanation:
+  correct: "The Mist SDK cannot run on the Xcode simulator or Android emulator because they lack required Bluetooth and location sensor support; a physical device is required, and Mist recommends the DR (Dead Reckoning) SDK for higher accuracy via sensor fusion across brief disconnects."
+  wrong:
+    a: "Neither Xcode simulator nor Android emulator supports the Mist SDK, and non-DR lacks dead reckoning."
+    c: "Android emulators also do not support the Mist SDK, and location/Bluetooth permissions are required."
+    d: "DR (not non-DR) provides dead reckoning using device sensors."
+sources:
+  - url: https://www.mist.com/documentation/mist-sdk-faq/
+    title: "Mist SDK FAQ, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["can not run the app on the simulator", "recommend using mist sdk dr"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pcse-q-0029
+exam: gcp-pcse
+lang: ja
+scenario: "プライベートVPC内で稼働するワークロードおよびAIエージェントは、ホスト名またはURLパスによって外部パートナーのHTTPSエンドポイントの小さな許可リストに到達する必要がある一方で、他のすべての送信Web宛先はブロックされなければなりません。"
+question: "URLおよびホストポリシーを備えた送信Webゲートウェイとして機能するGoogle Cloudサービスはどれですか。"
+options:
+  - { id: a, text: "Identity-Aware Proxy TCP転送" }
+  - { id: b, text: "Cloud Interconnect MACsec" }
+  - { id: c, text: "内部パススルーネットワークロードバランサー" }
+  - { id: d, text: "Secure Web Proxy" }
+explanation:
+  correct: "Secure Web ProxyはワークロードおよびAIエージェント向けのマネージド送信HTTP/HTTPSプロキシゲートウェイとして機能し、トラフィックがVPCを出る前にURLリスト、ホスト、TLSインスペクションポリシーを適用します。"
+  wrong:
+    a: "IAP TCP転送はVMへの受信SSH/RDP管理接続を保護するものであり、送信HTTP/HTTPS URLフィルタリングは行いません。"
+    b: "MACsecはCloud Interconnectリンク上のレイヤー2フレームを暗号化するものであり、送信URLをフィルタリングしません。"
+    c: "内部パススルーネットワークロードバランサーはURLインスペクションを行わずにVPC内の内部レイヤー4トラフィックを分散します。"

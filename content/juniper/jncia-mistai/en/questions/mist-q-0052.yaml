@@ -1,0 +1,35 @@
+id: mist-q-0052
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a quarterly security audit, the compliance officer asks for a record showing which administrator initiated an AP firmware upgrade, which SAML SSO users logged in with which roles, and how to retain those records long-term."
+question: "Where does Mist track these administrative events and provide long-term retention insights?"
+options:
+  - { id: a, text: "In Organization > Audit Logs (with long-term storage and top-action insights available via the Premium Analytics Audit Logs dashboard, plus real-time export via the audits webhook)" }
+  - { id: b, text: "In Client Insights under the Dynamic Packet Captures paperclip icon" }
+  - { id: c, text: "Only in local syslog files stored on each AP's flash memory" }
+  - { id: d, text: "In the SLE Roaming classifier history" }
+answer: [a]
+explanation:
+  correct: "Mist records firmware upgrades (including who initiated them), config changes, and SSO logins with roles in Organization > Audit Logs; Premium Analytics offers an Audit Logs dashboard for long-term storage and insights, and the audits webhook relays them in real time."
+  wrong:
+    b: "Client Insights Dynamic Packet Captures store wireless client failure packet traces, not admin audit logs."
+    c: "Mist stores event and audit logs centrally in the cloud platform rather than relying on local AP flash."
+    d: "The Roaming SLE tracks wireless client roaming performance, not administrator audit trails."
+sources:
+  - url: https://www.mist.com/documentation/ap-troubleshooting-steps/
+    title: "AP Troubleshooting steps, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["audit logs", "who initiated the change"]
+  - url: https://www.mist.com/documentation/other-dashboards/
+    title: "Other Dashboards, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["long-term storage of audit logs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcap-q-0006
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.1.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A student asks where Python looks for a module file after it checks the built-in modules."
+question: "The list of directories that Python searches for module files is stored in the variable ____."
+options:
+  - { id: a, text: "sys.modules" }
+  - { id: b, text: "sys.argv" }
+  - { id: c, text: "sys.path" }
+  - { id: d, text: "os.environ" }
+answer: [c]
+explanation:
+  correct: "sys.path is the list of directory names that the import system searches for modules."
+  wrong:
+    a: "sys.modules is the cache of modules that were already imported, not the search list."
+    b: "sys.argv holds the command-line arguments of the program."
+    d: "os.environ holds environment variables. It does not list module locations."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["a list of directories given by the variable sys.path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

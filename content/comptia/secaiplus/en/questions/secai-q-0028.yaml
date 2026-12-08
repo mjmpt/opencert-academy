@@ -1,0 +1,30 @@
+id: secai-q-0028
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A personal productivity AI agent integrates with users' code repositories and cloud storage to summarize files and open pull requests when requested."
+question: "Which two access control practices best protect downstream systems from Excessive Agency? (Choose two.)"
+options:
+  - { id: a, text: "Execute extensions in each user's security context via OAuth with minimum required scopes, rather than a shared privileged service account" }
+  - { id: b, text: "Provide a generic shell-execution plugin so the agent can run arbitrary system commands instead of granular APIs" }
+  - { id: c, text: "Enforce human-in-the-loop approval and downstream authorization checks before executing high-impact write or delete actions" }
+  - { id: d, text: "Grant every read-only summarization tool full INSERT, UPDATE, and DELETE database privileges for future flexibility" }
+answer: [a, c]
+explanation:
+  correct: "OWASP LLM06 recommends executing extensions in the specific user's OAuth scope with least privilege, requiring human approval for high-impact operations, and enforcing complete mediation in downstream systems."
+  wrong:
+    b: "Open-ended shell extensions vastly expand blast radius; granular single-purpose tools should be used instead."
+    d: "Granting unused write and delete permissions creates excessive permissions that attackers can abuse."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+    title: "OWASP LLM06:2025 Excessive Agency"
+    checked: 2026-12-08
+    expect: ["Execute extensions in user's context", "human-in-the-loop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

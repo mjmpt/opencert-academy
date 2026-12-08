@@ -1,0 +1,31 @@
+id: soa-q-0038
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "At 14:05 a developer drops a table in a production RDS for MySQL database. The team needs the data as it was at 14:00 and must not overwrite the production instance until the data is checked."
+question: "What is the best recovery action?"
+options:
+  - { id: a, text: "Restore the snapshot taken at 23:00 the previous night into the production instance." }
+  - { id: b, text: "Use point-in-time recovery to restore the database to 14:00 as a new DB instance." }
+  - { id: c, text: "Promote the read replica, because it still has the table before the drop." }
+  - { id: d, text: "Enable Multi-AZ, which rolls the table back to a previous state." }
+answer: [b]
+explanation:
+  correct: "Point-in-time recovery restores a DB instance to a time inside the backup retention period. RDS creates a new DB instance, so production stays unchanged while the team checks the data."
+  wrong:
+    a: "A snapshot from 23:00 would lose the changes made after it. Restoring into production also overwrites the live data."
+    c: "Replication is asynchronous and copies the drop to the replica too. The replica does not keep the table from before the drop."
+    d: "Multi-AZ provides failover for availability. It does not roll data back."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html
+    title: "Introduction to backups"
+    checked: 2026-12-08
+    expect: ["Point-in-time recovery (PITR)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

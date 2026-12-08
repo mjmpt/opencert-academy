@@ -1,0 +1,35 @@
+id: pcap-q-0042
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.1.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A logging helper needs the Unicode code point of a single character, such as the letter A."
+question: "The built-in function that returns this code point for a one-character string is ____."
+options:
+  - { id: a, text: "chr" }
+  - { id: b, text: "isalpha" }
+  - { id: c, text: "ord" }
+  - { id: d, text: "casefold" }
+answer: [c]
+explanation:
+  correct: "ord() takes a one-character string and returns its code point value."
+  wrong:
+    a: "chr() goes the other way. It returns the character for a code point."
+    b: "isalpha() tests whether all characters are alphabetic and returns True or False."
+    d: "casefold() returns a case-insensitive form of a string, not a code point."
+sources:
+  - url: https://docs.python.org/3/howto/unicode.html
+    title: "Unicode HOWTO (Python documentation)"
+    checked: 2026-12-08
+    expect: ["returns the code point value"]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["with the specified Unicode code point"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

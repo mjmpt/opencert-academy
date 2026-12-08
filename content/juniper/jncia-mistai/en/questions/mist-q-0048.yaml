@@ -1,0 +1,30 @@
+id: mist-q-0048
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network team enables Mist Wired Assurance on EX switches and reviews the Wired SLE dashboard, but notices DHCP connection failures are not appearing under the Successful Connects SLE."
+question: "Which two statements accurately describe Mist Wired SLE metrics and classifiers? (Choose two.)"
+options:
+  - { id: a, text: "The three Wired SLE metrics are Throughput, Switch Health, and Successful Connects" }
+  - { id: b, text: "Wired SLEs include a Roaming metric to track laptops moving between switch ports" }
+  - { id: c, text: "DHCP snooping must be enabled on the switches (it is disabled by default) for the Successful Connects DHCP classifier to track failures" }
+  - { id: d, text: "Disconnected switches age out of the Switch Health SLE after 24 hours" }
+answer: [a, c]
+explanation:
+  correct: "Wired SLEs are divided into Throughput, Switch Health, and Successful Connects (which contains Authentication and DHCP classifiers), and DHCP snooping must be enabled on switches to populate DHCP failure tracking."
+  wrong:
+    b: "Roaming is a Wireless SLE metric, not a Wired SLE metric."
+    d: "Disconnected switches age out of the Switch Health SLE after seven days (not 24 hours) from last seen time."
+sources:
+  - url: https://www.mist.com/documentation/wired-service-level-expectations-sle/
+    title: "Wired Service Level Expectations (SLE), Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["throughput , switch health , and successful connects", "dhcp snooping (not enabled by default)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

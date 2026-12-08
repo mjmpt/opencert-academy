@@ -1,0 +1,31 @@
+id: secai-q-0067
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hiring screening model achieves 94% overall accuracy in aggregate tests, yet post-deployment review reveals it rejects qualified applicants from a specific age demographic at twice the rate of other groups."
+question: "How should an AI risk team assess and identify this risk before release?"
+options:
+  - { id: a, text: "Inspect only aggregate accuracy across the whole test set" }
+  - { id: b, text: "Run fairness assessments across sensitive demographic groups and error analysis to detect cohorts with higher error rates" }
+  - { id: c, text: "Remove demographic evaluation completely so bias metrics are never computed" }
+  - { id: d, text: "Disable model interpretability so reviewers only see final binary decisions" }
+answer: [b]
+explanation:
+  correct: "Microsoft's Responsible AI framework uses fairness assessment across sensitive groups and error analysis to uncover specific data cohorts experiencing higher error rates than the overall benchmark."
+  wrong:
+    a: "Aggregate accuracy hides disparate failure rates affecting minority or underrepresented cohorts."
+    c: "Ignoring fairness metrics prevents detecting and remediating discriminatory outcomes."
+    d: "Interpretability and cohort diagnostics are essential to uncover why the model underperforms on specific groups."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI?"
+    checked: 2026-12-08
+    expect: ["fairness assessment", "higher error rate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

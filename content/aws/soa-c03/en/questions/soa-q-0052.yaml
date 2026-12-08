@@ -1,0 +1,31 @@
+id: soa-q-0052
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AWS Config rule reports that a security group allows SSH from 0.0.0.0/0. The security team wants the group fixed automatically whenever the rule finds it non-compliant, with no engineer in the loop."
+question: "Which AWS Config feature should be configured?"
+options:
+  - { id: a, text: "A conformance pack with no remediation action" }
+  - { id: b, text: "An automatic remediation action for the rule that runs a Systems Manager Automation document" }
+  - { id: c, text: "A second Config rule that sends an email" }
+  - { id: d, text: "A CloudTrail trail that records the rule result" }
+answer: [b]
+explanation:
+  correct: "AWS Config remediation can apply an automatic fix to a non-compliant resource. The fix is performed with a Systems Manager Automation document."
+  wrong:
+    a: "A conformance pack groups rules. Without a remediation action, it reports the problem and changes nothing."
+    c: "An email from a second rule is a notification. It does not fix the security group."
+    d: "CloudTrail records API activity. It does not run a fix for a non-compliant rule."
+sources:
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/remediation.html
+    title: "Remediating Noncompliant Resources with AWS Config"
+    checked: 2026-12-08
+    expect: ["applies remediation using AWS Systems Manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,15 @@
+id: pcse-q-0070
+exam: gcp-pcse
+lang: ja
+scenario: "CISOが、Google Cloudの責任共有モデルの下でCompute Engine（IaaS）上のワークロードとBigQueryやCloud Run（PaaS/サーバーレス）などのマネージドサービスを比較するコンプライアンス責任マトリックスを作成しています。"
+question: "すべてのクラウドサービスモデルにおいて顧客側に残る2つのセキュリティ責任はどれですか。"
+options:
+  - { id: a, text: "Googleデータセンター内の物理的セキュリティ、ケーブル配線、および環境制御" }
+  - { id: b, text: "ユーザーID、IAM認可ポリシー、およびアクセス制御の管理" }
+  - { id: c, text: "顧客データおよび機密コンテンツの分類、ガバナンス、および保護" }
+  - { id: d, text: "Google Cloudゾーン全体の基盤となるホストハイパーバイザーファームウェアのパッチ適用" }
+explanation:
+  correct: "Google Cloudの責任共有モデルの下では、IaaS、PaaS、SaaSのすべてにおいて、顧客は常に自社のデータ（分類、機密性、保護）およびIDとアクセス管理（IAMポリシー、アカウント、認可）に対する責任を保持します。"
+  wrong:
+    a: "物理的なデータセンターのセキュリティは、すべてのクラウドサービスモデルにおいて常にGoogleの責任です。"
+    d: "ホストハードウェアとハイパーバイザーインフラの維持はGoogleの責任です。"

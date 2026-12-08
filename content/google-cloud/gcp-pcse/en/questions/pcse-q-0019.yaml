@@ -1,0 +1,31 @@
+id: pcse-q-0019
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security team must enforce a strict organization-wide guardrail ensuring that no principal, including project Owners, can delete Cloud Logging log buckets or logging sinks, except a single designated break-glass security group."
+question: "Which IAM mechanism enforces this non-overridable guardrail?"
+options:
+  - { id: a, text: "Remove roles/logging.admin from all users and rely on project owners" }
+  - { id: b, text: "Apply a custom role without delete permissions to the organization node" }
+  - { id: c, text: "Configure IAM Recommender to alert on logging permissions" }
+  - { id: d, text: "Attach an IAM deny policy at the organization node denying logging delete permissions with an exception principal for the break-glass group" }
+answer: [d]
+explanation:
+  correct: "IAM deny policies take precedence over allow policies (including Owner) and let you block specific permissions across all descendants of an organization while exempting a named break-glass group."
+  wrong:
+    a: "Project Owners inherit logging delete permissions regardless of whether roles/logging.admin is granted."
+    b: "IAM allow policies are additive, so a restrictive custom role at the organization does not strip Owner permissions granted at a project."
+    c: "IAM Recommender generates suggestions for removing unused permissions rather than enforcing hard blocks."
+sources:
+  - url: https://cloud.google.com/iam/docs/deny-overview
+    title: "Deny policies"
+    checked: 2026-12-08
+    expect: ["deny policies", "deny rules"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

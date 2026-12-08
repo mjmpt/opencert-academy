@@ -1,0 +1,31 @@
+id: pcse-q-0037
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare company wants VMs in its VPC and on-premises servers over Cloud Interconnect to reach Google Cloud APIs through a dedicated internal IP address inside the VPC rather than shared virtual IP ranges, while maintaining compatibility with VPC Service Controls."
+question: "What should the network security engineer deploy?"
+options:
+  - { id: a, text: "An external Application Load Balancer with public DNS" }
+  - { id: b, text: "Cloud NAT gateways in every subnet" }
+  - { id: c, text: "A Private Service Connect endpoint for Google APIs" }
+  - { id: d, text: "A bastion host running Squid proxy on an external IP" }
+answer: [c]
+explanation:
+  correct: "Private Service Connect lets you create an internal IP endpoint inside your VPC for accessing Google APIs (including the vpc-sc bundle for VPC Service Controls) privately from VPC workloads and connected on-premises networks."
+  wrong:
+    a: "An external load balancer exposes traffic over public IP addresses rather than private VPC endpoints."
+    b: "Cloud NAT translates private traffic out to external internet IPs rather than providing a private endpoint for Google APIs."
+    d: "A public bastion proxy routes traffic through an externally addressed host instead of native private connectivity."
+sources:
+  - url: https://cloud.google.com/vpc/docs/private-service-connect
+    title: "Private Service Connect"
+    checked: 2026-12-08
+    expect: ["Private Service Connect", "service consumer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

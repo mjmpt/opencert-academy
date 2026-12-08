@@ -1,0 +1,31 @@
+id: pcse-q-0044
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A BigQuery table stores employee compensation data including department, salary, and national ID columns. Business analysts need to query department and salary columns in that table, while only HR compliance officers may query the national ID column."
+question: "Which BigQuery feature enforces column-level restrictions at query time?"
+options:
+  - { id: a, text: "Authorized views granted project-wide BigQuery Admin" }
+  - { id: b, text: "Cloud Storage uniform bucket-level access" }
+  - { id: c, text: "VPC Service Controls ingress rules" }
+  - { id: d, text: "BigQuery column-level access control using Data Catalog policy tags and Fine-Grained Reader roles" }
+answer: [d]
+explanation:
+  correct: "BigQuery column-level access control attaches Data Catalog policy tags to sensitive columns and verifies Fine-Grained Reader permissions at query time, restricting national ID access while allowing queries on non-restricted columns."
+  wrong:
+    a: "Granting project-wide BigQuery Admin gives analysts full access to all tables and columns."
+    b: "Uniform bucket-level access applies to Cloud Storage buckets, not BigQuery table columns."
+    c: "VPC Service Controls restricts cross-perimeter API calls rather than per-column SQL visibility."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/column-level-security-intro
+    title: "Introduction to column-level access control"
+    checked: 2026-12-08
+    expect: ["policy tags", "Fine-Grained Reader"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: secai-q-0019
+exam: secaiplus
+lang: ja
+scenario: "MITRE ATLAS で LLM の Web 要約脅威シナリオを文書化する際、防御担当者は、悪意のあるコマンドがエンドユーザーによって直接入力されるのではなく、外部の Web ページ内に隠されている点に気づきました。"
+question: "この攻撃経路を具体的に分類している MITRE ATLAS テクニックはどれですか。"
+options:
+  - { id: a, text: "AML.T0051.000: LLM Prompt Injection: Direct" }
+  - { id: b, text: "AML.T0029: Denial of ML Service" }
+  - { id: c, text: "AML.T0051.001: LLM Prompt Injection: Indirect" }
+  - { id: d, text: "AML.T0034: Cost Harvesting" }
+explanation:
+  correct: "MITRE ATLAS テクニック AML.T0051.001 は間接的 LLM プロンプトインジェクション (Indirect) を捉えており、モデルが取得する Web ページやファイルなどの外部データソースに敵対的指示が埋め込まれるケースを指します。"
+  wrong:
+    a: "AML.T0051.000 は、ユーザープロンプトから直接送信される直接プロンプトインジェクションを表します。"
+    b: "AML.T0029 は、取得されたコンテンツ経由でモデルの指示を乗っ取ることではなく、サービス可用性の枯渇を扱います。"
+    d: "AML.T0034 は、間接的な指示インジェクションではなく、プロバイダーや顧客の課金クォータを枯渇させる攻撃を扱います。"

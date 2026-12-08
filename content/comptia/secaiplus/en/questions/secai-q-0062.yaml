@@ -1,0 +1,35 @@
+id: secai-q-0062
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A financial institution is establishing governance oversight before launching high-impact AI systems that inform loan approvals and clinical triage."
+question: "Which governance structure aligns with Responsible AI accountability standards?"
+options:
+  - { id: a, text: "Making the AI model the final unappealable authority on loan approvals" }
+  - { id: b, text: "Allowing individual developers to approve high-risk deployments without cross-functional review" }
+  - { id: c, text: "Eliminating model lineage tracking to speed up release velocity" }
+  - { id: d, text: "Establishing diverse ethical and risk review bodies and maintaining meaningful human control over autonomous decisions" }
+answer: [d]
+explanation:
+  correct: "Both Google Cloud Responsible AI and Microsoft's Responsible AI Standard emphasize diverse review bodies performing risk and opportunity assessments alongside accountability norms ensuring humans retain meaningful control over high-impact systems."
+  wrong:
+    a: "Microsoft's Responsible AI accountability principle warns against making AI the final authority on decisions affecting people's lives."
+    b: "Self-approval without independent oversight bypasses governance checks."
+    c: "MLOps lineage tracking (who published models, why changes were made) is essential for accountability."
+sources:
+  - url: https://cloud.google.com/responsible-ai
+    title: "Google Cloud Responsible AI"
+    checked: 2026-12-08
+    expect: ["review bodies", "risk and opportunity assessments"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI?"
+    checked: 2026-12-08
+    expect: ["Accountability", "meaningful control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

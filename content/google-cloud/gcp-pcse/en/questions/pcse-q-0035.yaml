@@ -1,0 +1,30 @@
+id: pcse-q-0035
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization connects three VPC networks: VPC-A is peered with VPC-B, and VPC-B is peered with VPC-C. A security engineer is reviewing segmentation across these networks."
+question: "Which two statements are true about VPC Network Peering security and reachability?"
+options:
+  - { id: a, text: "VPC Network Peering is non-transitive, so resources in VPC-A cannot reach resources in VPC-C through VPC-B" }
+  - { id: b, text: "Peered VPC networks automatically share all firewall rules from the connected peer VPC" }
+  - { id: c, text: "Each VPC must still configure firewall rules to restrict which peered subnets and ports are permitted" }
+  - { id: d, text: "VPC Network Peering automatically creates a VPC Service Controls perimeter around all peered projects" }
+answer: [a, c]
+explanation:
+  correct: "VPC Network Peering is strictly non-transitive, preventing implicit transit from VPC-A through VPC-B to VPC-C, and each VPC manages its own firewall rules independently to control traffic across peered ranges."
+  wrong:
+    b: "Firewall rules are not shared across peered VPC networks; each VPC evaluates its own firewall rules."
+    d: "VPC Network Peering operates at the VPC network layer and does not configure VPC Service Controls API perimeters."
+sources:
+  - url: https://cloud.google.com/vpc/docs/vpc-peering
+    title: "VPC Network Peering"
+    checked: 2026-12-08
+    expect: ["VPC Network Peering", "Peered VPC networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

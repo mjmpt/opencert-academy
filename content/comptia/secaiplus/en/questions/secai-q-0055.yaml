@@ -1,0 +1,31 @@
+id: secai-q-0055
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker repeatedly probes a target organization's machine-learning spam filter, observes which messages are blocked versus delivered, and reconstructs a surrogate model to craft phishing payloads that reliably slip past defenses."
+question: "Which AI-targeted attack pattern is demonstrated in this scenario (illustrated historically by the Proof Pudding attack, CVE-2019-20634)?"
+options:
+  - { id: a, text: "Model extraction and inversion enabling evasion of ML-based security filters" }
+  - { id: b, text: "Overreliance by human SOC analysts on SIEM dashboards" }
+  - { id: c, text: "Accidental log retention expiration in CloudWatch Logs" }
+  - { id: d, text: "Excessive agency in an internal HR database extension" }
+answer: [a]
+explanation:
+  correct: "As noted in OWASP LLM02 referencing the Proof Pudding attack (CVE-2019-20634), model extraction and inversion let adversaries infer model behavior or training patterns and bypass ML email security filters."
+  wrong:
+    b: "Human overreliance is a governance/operational risk rather than adversarial extraction against a spam classifier."
+    c: "Log retention settings affect audit history, not adversary probing of ML classification boundaries."
+    d: "Excessive agency involves overprivileged LLM tools rather than bypassing defensive ML classifiers."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+    title: "OWASP LLM02:2025 Sensitive Information Disclosure"
+    checked: 2026-12-08
+    expect: ["Proof Pudding", "bypass email filters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

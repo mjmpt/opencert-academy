@@ -1,0 +1,90 @@
+# Python Institute (OpenEDG), exam PCAP-31-04. Facts read on 2026-12-05 from pythoninstitute.org/pcap and pythoninstitute.org/pcap-exam-syllabus.
+exams:
+  - id: pcap
+    vendor: Python Institute (OpenEDG)
+    name: "PCAP: Certified Associate Python Programmer"
+    code: PCAP-31-04
+    version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "Not listed on the certification page. The site is offered in English and Japanese; exam languages to confirm."
+    question_count: "42"
+    question_types: [single-select, multiple-select, interactive, code-based, scenario-based]
+    duration_minutes: 65
+    passing_score: "72%"
+    aliases: ["PCAP", "PCAP-31-04", "Certified Associate Python Programmer"]
+    practice: { questions: 42, minutes: 65, percent: true, pass: 72 }
+    price_usd: "to confirm (voucher sold in the OpenEDG store)"
+    retirement: "not stated for PCAP-31-04. Credential validity 5 years."
+    level: associate
+    checked: 2026-12-05
+    sources:
+      - https://pythoninstitute.org/pcap
+      - https://pythoninstitute.org/pcap-exam-syllabus
+    domains:
+      - id: pcap-1
+        name: Modules and Packages
+        weight: "12%"
+        objectives:
+          - { id: pcap-1.1.1, name: Apply module import statements and namespace rules }
+          - { id: pcap-1.1.2, name: Inspect module contents and resolve module search paths }
+          - { id: pcap-1.2.1, name: Create and use user-defined modules }
+          - { id: pcap-1.2.2, name: Create and organize Python packages }
+          - { id: pcap-1.3.1, name: Manage external packages and project dependencies }
+      - id: pcap-2
+        name: Exceptions
+        weight: "12%"
+        objectives:
+          - { id: pcap-2.1.1, name: Handle exception types and inspect exception objects }
+          - { id: pcap-2.1.2, name: Control exception-handling flow with else and finally }
+          - { id: pcap-2.1.3, name: Analyze Python's exception hierarchy and exception objects }
+          - { id: pcap-2.1.4, name: Raise and propagate exceptions }
+          - { id: pcap-2.2.1, name: Define and integrate custom exception classes }
+      - id: pcap-3
+        name: Strings
+        weight: "9.5%"
+        objectives:
+          - { id: pcap-3.1.1, name: Work with character encoding and Unicode code points }
+          - { id: pcap-3.2.1, name: Analyze string immutability and comparison behavior }
+          - { id: pcap-3.2.2, name: Classify and validate string contents using is...() methods }
+          - { id: pcap-3.2.3, name: Analyze string search and ordering behavior }
+      - id: pcap-4
+        name: Object-Oriented Programming
+        weight: "28.5%"
+        objectives:
+          - { id: pcap-4.1.1, name: Explain the fundamental principles of object-oriented programming }
+          - { id: pcap-4.1.2, name: Identify class components and object relationships in Python code }
+          - { id: pcap-4.2.1, name: Create and use instance and class variables }
+          - { id: pcap-4.2.2, name: Inspect namespaces and apply name mangling }
+          - { id: pcap-4.3.1, name: Define and invoke instance methods }
+          - { id: pcap-4.4.1, name: Inspect objects and classes using introspection }
+          - { id: pcap-4.4.2, name: Discover class metadata and inheritance information }
+          - { id: pcap-4.5.1, name: Build class hierarchies using single inheritance }
+          - { id: pcap-4.5.2, name: Apply multiple inheritance and resolve diamond-shaped hierarchies }
+          - { id: pcap-4.5.3, name: Use type and identity checks in polymorphic code }
+          - { id: pcap-4.6.1, name: Construct and initialize class instances }
+          - { id: pcap-4.6.2, name: Use flexible and safe initialization patterns }
+      - id: pcap-5
+        name: Advanced Python Constructs and I/O
+        weight: "24%"
+        objectives:
+          - { id: pcap-5.1.1, name: Build and filter data structures using comprehensions }
+          - { id: pcap-5.1.2, name: Construct and interpret nested comprehensions }
+          - { id: pcap-5.2.1, name: Perform structural pattern matching with match-case }
+          - { id: pcap-5.2.2, name: Use else clauses with loops }
+          - { id: pcap-5.3.1, name: Define and use lambda functions }
+          - { id: pcap-5.3.2, name: Transform and filter iterable data using map() and filter() }
+          - { id: pcap-5.3.3, name: Define and use closures }
+          - { id: pcap-5.4.1, name: Explain Python input/output terminology and modes }
+          - { id: pcap-5.4.2, name: Perform text and binary file operations safely }
+          - { id: pcap-5.4.3, name: Navigate and manipulate the filesystem using pathlib }
+      - id: pcap-6
+        name: "Testing, Debugging, Collaborative Development, and AI Assistance"
+        weight: "14%"
+        objectives:
+          - { id: pcap-6.1.1, name: Apply unit testing concepts using test cases and assertions }
+          - { id: pcap-6.1.2, name: Debug Python programs and identify the causes of defects }
+          - { id: pcap-6.2.1, name: Coordinate development work using shared repositories and version control }
+          - { id: pcap-6.2.2, name: "Communicate, review, and validate changes in collaborative development workflows" }
+          - { id: pcap-6.3.1, name: Use AI-assisted tools to generate and improve Python code }
+          - { id: pcap-6.3.2, name: Validate and use AI-generated Python code responsibly }

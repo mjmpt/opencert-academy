@@ -1,0 +1,31 @@
+id: mist-q-0034
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization wants access switch ports to stay in a restricted VLAN 99 by default, automatically switch to a trunk port profile when a Mist AP is plugged in, and revert to restricted VLAN 99 when the AP is unplugged, without deploying a RADIUS server."
+question: "Which Mist Wired Assurance feature fulfills this requirement?"
+options:
+  - { id: a, text: "Static port ranges in the switch details view" }
+  - { id: b, text: "EVPN-VXLAN ESI-LAG link aggregation" }
+  - { id: c, text: "Dynamic Port Profiles matching devices via LLDP chassis ID (MAC OUI) or LLDP system name" }
+  - { id: d, text: "Storm control set to 80 percent on Layer 2 interfaces" }
+answer: [c]
+explanation:
+  correct: "Dynamic Port Profiles ('colorless to colored ports') inspect LLDP information (chassis ID / MAC prefix or system name) or RADIUS username to apply the matching port profile automatically on link-up and revert to the default restricted profile on disconnect, without requiring a RADIUS server."
+  wrong:
+    a: "Static port ranges fix ports to one profile and do not dynamically adapt or revert on device connect/disconnect."
+    b: "ESI-LAG provides multihomed link aggregation, not dynamic per-port profile assignment."
+    d: "Storm control limits broadcast, multicast, and unknown unicast traffic rather than changing port profiles."
+sources:
+  - url: https://www.mist.com/documentation/dynamic-port-profiles-2/
+    title: "Dynamic Port Profiles, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["dynamic port profile", "do this via lldp", "don't need a radius server"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

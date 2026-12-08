@@ -1,0 +1,31 @@
+id: soa-q-0004
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fleet of Linux instances runs in an Auto Scaling group. The team needs memory utilization in CloudWatch. The default EC2 metrics do not include memory use."
+question: "Which approach publishes memory metrics for these instances?"
+options:
+  - { id: a, text: "Install and configure the CloudWatch agent on each instance with a memory metric collection section." }
+  - { id: b, text: "Enable detailed monitoring on the Auto Scaling group." }
+  - { id: c, text: "Alarm on the StatusCheckFailed_Memory metric." }
+  - { id: d, text: "Read memory data from the serial console of each instance." }
+answer: [a]
+explanation:
+  correct: "The CloudWatch agent collects in-guest metrics such as memory use. By default it publishes them to the CWAgent namespace as custom metrics."
+  wrong:
+    b: "Detailed monitoring changes the frequency of the standard EC2 metrics. It does not add in-guest memory metrics."
+    c: "There is no such metric. Status checks report instance health, not memory use."
+    d: "The serial console gives terminal access. It does not publish metrics to CloudWatch."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html
+    title: "Collect metrics, logs, and traces using the CloudWatch agent"
+    checked: 2026-12-08
+    expect: ["CWAgent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

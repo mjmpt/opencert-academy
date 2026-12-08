@@ -1,0 +1,31 @@
+id: pcap-q-0031
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script wraps its main work in a try statement with except Exception. While the script runs, the user presses Ctrl-C."
+question: "What happens to the Ctrl-C interrupt?"
+options:
+  - { id: a, text: "It is caught, because every interrupt is a subclass of Exception." }
+  - { id: b, text: "It becomes a SyntaxError on the next line." }
+  - { id: c, text: "Python converts it to ValueError before the handler runs." }
+  - { id: d, text: "except Exception does not catch it, because KeyboardInterrupt inherits from BaseException." }
+answer: [d]
+explanation:
+  correct: "KeyboardInterrupt derives from BaseException, not from Exception. An except Exception clause does not match it."
+  wrong:
+    a: "KeyboardInterrupt is not a subclass of Exception."
+    b: "A key press during execution does not create a syntax error."
+    c: "Python does not convert the interrupt to another exception type."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["inherits from BaseException"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

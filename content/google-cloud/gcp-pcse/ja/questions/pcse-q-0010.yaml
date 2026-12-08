@@ -1,0 +1,15 @@
+id: pcse-q-0010
+exam: gcp-pcse
+lang: ja
+scenario: "セキュリティ監査により、複数プロジェクトにわたるユーザー管理サービスアカウントの秘密鍵が開発者のノートPCにダウンロードされていることが判明しました。ワークロードはアタッチされたサービスアカウントとWorkload Identity Federationへ移行中です。"
+question: "既存のキーリスクを排除し、組織全体で今後のキー作成を防止する2つのアクションはどれですか。"
+options:
+  - { id: a, text: "365日ごとにキーをローテーションし、コピーをCloud Storageに保存する" }
+  - { id: b, text: "組織ポリシー制約constraints/iam.disableServiceAccountKeyCreationを適用する" }
+  - { id: c, text: "ワークロードの移行後に、既存のユーザー管理サービスアカウントキーを無効化して削除する" }
+  - { id: d, text: "組織内のすべてのプロジェクトでIAM APIを無効化する" }
+explanation:
+  correct: "iam.disableServiceAccountKeyCreationを適用することで組織全体での新規キー生成がブロックされ、移行後に既存のキーを無効化して削除することでアクティブな長期認証情報が排除されます。"
+  wrong:
+    a: "Cloud Storageに秘密鍵を保存しても、キーの作成は止まらず長期キーの露出リスクも解消されません。"
+    d: "IAM APIを無効化すると、Google Cloud全体のIAM管理およびワークロードの運用が停止してしまいます。"

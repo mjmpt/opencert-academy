@@ -1,0 +1,16 @@
+id: pcse-q-0049
+exam: gcp-pcse
+lang: ja
+scenario: "コードレビューにより、Terraform定義内の環境変数にデータベースパスワードとサードパーティAPIトークンが平文で保存されていることが判明しました。セキュリティ要件として、これらの認証情報に対する一元化されたバージョニング、IAM制御による取得、および監査ロギングが求められています。"
+question: "これらの認証情報を保存すべきGoogle Cloudサービスはどれですか。"
+options:
+  - { id: a, text: "Compute Engineインスタンスカスタムメタデータ" }
+  - { id: b, text: "ライフサイクルルールを備えたCloud Storageパブリックバケット" }
+  - { id: c, text: "Cloud Loggingのログバケット" }
+  - { id: d, text: "Secret Manager" }
+explanation:
+  correct: "Secret Managerは、シークレットバージョン、きめ細かいIAMアクセス制御、およびCloud Audit Logs統合を備えてAPIキー、パスワード、証明書を一元的に保存します。"
+  wrong:
+    a: "Compute EngineインスタンスメタデータはVMメタデータ読み取り権限を持つプロセスやユーザーから参照でき、シークレットのバージョニングがありません。"
+    b: "Cloud Storageバケットは専用のシークレットバージョンライフサイクルやシークレットアクセスのセマンティクスを提供しません。"
+    c: "Cloud Loggingは認証情報の保管庫として機能するのではなく、ログレコードを保存します。"

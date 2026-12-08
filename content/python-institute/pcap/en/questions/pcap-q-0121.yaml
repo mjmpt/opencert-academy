@@ -1,0 +1,33 @@
+id: pcap-q-0121
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A team keeps only the passing scores from a list.
+  scores = [55, 72, 90, 38]
+question: "What does list(filter(lambda s: s >= 60, scores)) return?"
+options:
+  - { id: a, text: "[55, 38]" }
+  - { id: b, text: "[60, 90]" }
+  - { id: c, text: "[72, 90]" }
+  - { id: d, text: "[True, True, True, False]" }
+answer: [c]
+explanation:
+  correct: "filter keeps the items for which the function returns true. Only 72 and 90 pass the test s >= 60, and list collects them."
+  wrong:
+    a: "These are the scores below 60. The test removes them, so filter keeps the other two."
+    b: "60 is not in the list, so it cannot appear in the result."
+    d: "filter keeps the original items for which the function is true. It does not return the test results."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Construct an iterator from those elements of iterable for which function is true"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

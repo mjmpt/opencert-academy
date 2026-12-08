@@ -1,0 +1,16 @@
+id: pcse-q-0039
+exam: gcp-pcse
+lang: ja
+scenario: "バックエンドのCompute Engineインスタンスには組織ポリシーにより外部IPアドレスが付与されていませんが、非要求の受信インターネット接続を受け入れることなく、外部サードパーティベンダーのリポジトリからセキュリティ更新プログラムを取得するために送信HTTPS接続を開始する必要があります。"
+question: "VMに外部IPを割り当てずに制御された送信インターネット接続を可能にするGoogle Cloudサービスはどれですか。"
+options:
+  - { id: a, text: "Identity-Aware Proxy" }
+  - { id: b, text: "外部パススルーネットワークロードバランサー" }
+  - { id: c, text: "VPC Service Controls" }
+  - { id: d, text: "制限的な下り（外向き）ファイアウォールルールと組み合わせたCloud NAT" }
+explanation:
+  correct: "Cloud NATは外部IPのないプライベートVM向けに送信ネットワークアドレス変換を実行し、非要求の受信トラフィックを防ぎつつ外部リポジトリへの接続開始を許可します。"
+  wrong:
+    a: "Identity-Aware ProxyはVMからのインターネットへの送信トラフィックではなく、Google Cloudリソースへの受信HTTPS/TCPアクセスを保護します。"
+    b: "外部パススルーネットワークロードバランサーはプライベートVMの送信変換ではなく、バックエンドへの受信インターネットトラフィックを処理します。"
+    c: "VPC Service ControlsはGoogle Cloud APIを保護するものであり、サードパーティのインターネットエンドポイントへのプライベートVMトラフィックは変換しません。"

@@ -1,0 +1,39 @@
+id: pcap-q-0127
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A developer creates three functions in a loop and calls them later.
+  funcs = []
+  for i in range(3):
+      funcs.append(lambda: i)
+question: "What do the three functions return when they are called after the loop?"
+options:
+  - { id: a, text: "0, 1, 2" }
+  - { id: b, text: "1, 2, 3" }
+  - { id: c, text: "2, 2, 2" }
+  - { id: d, text: "A NameError for i" }
+answer: [c]
+explanation:
+  correct: "Each lambda refers to the variable i, not to the value i had when the lambda was created. After the loop, i is 2, so all three calls return 2."
+  wrong:
+    a: "The lambdas do not store the value of i at creation. They refer to the variable, which holds 2 when they are called."
+    b: "The loop stops at 2, so i never becomes 3."
+    d: "The loop defines i before the functions are called, so i exists and no NameError occurs."
+sources:
+  - url: https://docs.python.org/3/glossary.html
+    title: "Glossary (Python documentation)"
+    checked: 2026-12-08
+    expect: ["A free variable referenced from a nested scope"]
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Lambda Expressions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

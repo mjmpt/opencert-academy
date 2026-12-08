@@ -1,0 +1,31 @@
+id: pcap-q-0113
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script searches a list of server names for 'db01'. It must print 'not found' only when the search finishes without a match."
+question: "Which statement about the for loop's else clause is true?"
+options:
+  - { id: a, text: "The else block runs only if the loop ends without a break." }
+  - { id: b, text: "The else block runs when the first item matches." }
+  - { id: c, text: "The else block runs after every iteration." }
+  - { id: d, text: "The else block replaces the break statement." }
+answer: [a]
+explanation:
+  correct: "The else clause runs after the loop finishes its final iteration, which means no break occurred. That is why it fits a not found message."
+  wrong:
+    b: "A break skips the else clause, so the else block does not run when the search stops on a match."
+    c: "The else clause runs once, after the loop has finished, not after every iteration."
+    d: "A break ends the loop early, and the page says the else clause is skipped in that case. The two are not interchangeable."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["else Clauses on Loops", "the else clause is not executed if the"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

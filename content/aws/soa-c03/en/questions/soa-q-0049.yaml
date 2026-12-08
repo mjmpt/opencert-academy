@@ -1,0 +1,31 @@
+id: soa-q-0049
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Every month the team replaces an old AMI on a set of instances. The steps are always the same: stop the instance, create an image, launch a replacement, and tag it. Engineers keep making mistakes when they do it by hand."
+question: "Which approach automates these steps with a repeatable, step-by-step document?"
+options:
+  - { id: a, text: "A Run Command shell script that engineers run from a laptop" }
+  - { id: b, text: "A CloudFormation stack that holds the instances" }
+  - { id: c, text: "A Systems Manager Automation runbook" }
+  - { id: d, text: "A CloudWatch dashboard with a button" }
+answer: [c]
+explanation:
+  correct: "An Automation runbook is a document with ordered steps. It runs the same actions each time, and it can use parameters and logs each step."
+  wrong:
+    a: "A script on a laptop depends on one person and has no built-in step log for each run."
+    b: "A stack defines resources. It does not provide an ordered runbook for an operational task like this."
+    d: "A dashboard shows metrics. It does not run actions."
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+    title: "AWS Systems Manager Automation"
+    checked: 2026-12-08
+    expect: ["runbook"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: soa-q-0054
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The security team sees an EC2 instance that starts contacting a known malicious IP address and makes unusual API calls. They want a managed service that analyzes account activity and network signals and reports likely threats, without installing agents."
+question: "Which service should the team use?"
+options:
+  - { id: a, text: "AWS Config, which evaluates resource configurations" }
+  - { id: b, text: "AWS Trusted Advisor, which lists best-practice checks" }
+  - { id: c, text: "Amazon GuardDuty, a threat detection service" }
+  - { id: d, text: "AWS Budgets, which tracks spending" }
+answer: [c]
+explanation:
+  correct: "Amazon GuardDuty is a threat detection service. It analyzes account and network activity and reports findings such as suspicious API calls and communication with known malicious addresses."
+  wrong:
+    a: "AWS Config checks resource configurations against rules. It does not detect threats in activity logs."
+    b: "Trusted Advisor gives best-practice checks. It does not report live threats."
+    d: "AWS Budgets tracks cost and usage against limits. It does not detect threats."
+sources:
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty?"
+    checked: 2026-12-08
+    expect: ["threat detection service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: soa-q-0063
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer role has an IAM policy that allows s3:DeleteObject on a bucket. A permissions boundary and a resource policy on the bucket also apply. The resource policy contains an explicit Deny for s3:DeleteObject for this role."
+question: "What is the result when the developer deletes an object?"
+options:
+  - { id: a, text: "The request is denied, because an explicit deny in any applicable policy overrides an allow." }
+  - { id: b, text: "The request is allowed, because the IAM allow is more specific." }
+  - { id: c, text: "The request is allowed once, then the deny applies to later requests." }
+  - { id: d, text: "The request is allowed if the developer uses the root user." }
+answer: [a]
+explanation:
+  correct: "IAM evaluates all applicable policies. An explicit deny in any of them overrides any allow, so the delete is denied."
+  wrong:
+    b: "Specificity does not override an explicit deny. The deny wins."
+    c: "Policy evaluation does not allow a request once and deny the next one. The same result applies each time."
+    d: "The root user is not a way around an explicit deny in this evaluation. The request is denied for this role."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "Policy evaluation logic"
+    checked: 2026-12-08
+    expect: ["explicit deny"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

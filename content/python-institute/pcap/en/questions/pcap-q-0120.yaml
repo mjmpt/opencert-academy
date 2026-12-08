@@ -1,0 +1,31 @@
+id: pcap-q-0120
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A report reads user ages as strings from a file. The developer wants the integers, and wants to keep the code short."
+question: "What does list(map(int, ['3', '10'])) return?"
+options:
+  - { id: a, text: "[3, 10]" }
+  - { id: b, text: "['3', '10']" }
+  - { id: c, text: "[30]" }
+  - { id: d, text: "<map object>" }
+answer: [a]
+explanation:
+  correct: "map applies int to every item of the list, and list collects the results. The result is the integers 3 and 10."
+  wrong:
+    b: "map applies the function to each item, so the items are converted and not kept as strings."
+    c: "map applies the function to each item. It does not join the items into one number."
+    d: "map returns an iterator, and list() collects its results into a list."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Return an iterator that applies function to every item of iterable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

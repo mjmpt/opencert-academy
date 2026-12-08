@@ -1,0 +1,34 @@
+id: pcse-q-0065
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A SOC team investigates lateral movement inside a production VPC and needs to capture east-west network flow metadata across subnets while correlating cloud audit logs and network telemetry using YARA-L detection rules at enterprise scale."
+question: "Which two services should the SOC team configure?"
+options:
+  - { id: a, text: "Enable VPC Flow Logs on the target VPC subnets to capture network flow metadata" }
+  - { id: b, text: "Enable DNSSEC on external zones to inspect east-west VPC traffic" }
+  - { id: c, text: "Disable Cloud Logging to send raw packets directly to Cloud Storage" }
+  - { id: d, text: "Ingest security telemetry into Google Security Operations SIEM and author YARA-L detection rules" }
+answer: [a, d]
+explanation:
+  correct: "VPC Flow Logs records network flow metadata for east-west and north-south subnet traffic, and Google Security Operations SIEM normalizes and correlates multi-source telemetry using YARA-L detection rules."
+  wrong:
+    b: "DNSSEC signs public DNS records and does not capture internal VPC east-west flow metadata."
+    c: "Disabling Cloud Logging removes essential audit and flow log routing needed by the SIEM."
+sources:
+  - url: https://cloud.google.com/vpc/docs/flow-logs
+    title: "VPC Flow Logs"
+    checked: 2026-12-08
+    expect: ["VPC Flow Logs"]
+  - url: https://cloud.google.com/chronicle/docs/overview
+    title: "SIEM platform overview"
+    checked: 2026-12-08
+    expect: ["Google Security Operations", "YARA-L"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

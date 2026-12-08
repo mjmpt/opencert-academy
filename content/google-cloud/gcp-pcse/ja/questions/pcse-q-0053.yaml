@@ -1,0 +1,16 @@
+id: pcse-q-0053
+exam: gcp-pcse
+lang: ja
+scenario: "投資会社がVertex AI上で独自の市場データセットを使用してカスタムモデルをトレーニングしています。セキュリティ要件として、侵害されたトレーニングジョブやノートブックがモデルアーティファクトやトレーニングデータセットを組織外の外部Cloud Storageバケットへエクスポートすることを防ぐ必要があります。"
+question: "トレーニングデータとモデルアーティファクトが認可されたGoogle Cloud境界から流出するのを防ぐ制御はどれですか。"
+options:
+  - { id: a, text: "Vertex AIプロジェクトにCloud Armor WAFポリシーをアタッチする" }
+  - { id: b, text: "Vertex AIプロジェクトをVPC Service Controls境界内に配置する" }
+  - { id: c, text: "内部Cloud DNSプライベートゾーンでDNSSECを有効化する" }
+  - { id: d, text: "すべてのトレーニングワーカーノードにCloud NATを使用する" }
+explanation:
+  correct: "VPC Service ControlsはGeminiプラットフォーム/Vertex AIリソースの周囲にサービス境界を作成し、トレーニングデータ、カスタムモデル、予測結果が境界外へ持ち出されないようにします。"
+  wrong:
+    a: "Cloud Armorは外部HTTP(S) Load Balancer上で動作し、Vertex AI API呼び出しは保護しません。"
+    c: "DNSSECはDNSゾーンに署名するものであり、Vertex AIからのAPIレベルの持ち出しは制限しません。"
+    d: "Cloud NATはAIアーティファクトの持ち出しを制限するのではなく、送信インターネット接続を有効にします。"

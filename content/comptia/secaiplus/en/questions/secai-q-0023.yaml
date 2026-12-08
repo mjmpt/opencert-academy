@@ -1,0 +1,30 @@
+id: secai-q-0023
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A SaaS provider exposes an inference API backed by a proprietary model. Requirements state that the system must prevent Denial of Wallet (DoW) billing spikes and hinder attackers from extracting model behavior via detailed token probability responses."
+question: "Which two controls satisfy these requirements? (Choose two.)"
+options:
+  - { id: a, text: "Return full top-100 logprobs and logit_bias telemetry on every anonymous API response" }
+  - { id: b, text: "Enforce strict input size limits, per-user rate limiting, and usage quotas" }
+  - { id: c, text: "Remove all request timeouts so complex recursive prompts can finish running" }
+  - { id: d, text: "Limit or obfuscate exposure of logit_bias and logprobs in API responses" }
+answer: [b, d]
+explanation:
+  correct: "OWASP LLM10 mitigates Unbounded Consumption and Denial of Wallet through input validation, rate limiting, and quotas, and mitigates model extraction by restricting logit_bias and logprobs exposure."
+  wrong:
+    a: "Exposing detailed logprobs and logit probabilities helps adversaries reconstruct shadow models."
+    c: "Removing timeouts lets resource-intensive queries exhaust compute and drive up cloud billing."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+    title: "OWASP LLM10:2025 Unbounded Consumption"
+    checked: 2026-12-08
+    expect: ["Denial of Wallet", "Limit Exposure of Logits and Logprobs", "Rate Limiting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

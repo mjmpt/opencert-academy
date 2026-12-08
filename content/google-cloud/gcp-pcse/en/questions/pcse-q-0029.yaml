@@ -1,0 +1,31 @@
+id: pcse-q-0029
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Workloads and AI agents running in a private VPC must reach a small allowlist of external partner HTTPS endpoints by hostname or URL path, while all other outbound web destinations are blocked."
+question: "Which Google Cloud service acts as an outbound web gateway with URL and host policies?"
+options:
+  - { id: a, text: "Identity-Aware Proxy TCP forwarding" }
+  - { id: b, text: "Cloud Interconnect MACsec" }
+  - { id: c, text: "Internal Passthrough Network Load Balancer" }
+  - { id: d, text: "Secure Web Proxy" }
+answer: [d]
+explanation:
+  correct: "Secure Web Proxy acts as a managed outbound HTTP/HTTPS proxy gateway for workloads and AI agents, enforcing URL list, host, and TLS inspection policies before traffic leaves the VPC."
+  wrong:
+    a: "IAP TCP forwarding secures inbound SSH/RDP administrative connections into VMs, not outbound HTTP/HTTPS URL filtering."
+    b: "MACsec encrypts Layer 2 frames over Cloud Interconnect links and does not filter outbound URLs."
+    c: "An Internal Passthrough Network Load Balancer distributes internal Layer 4 traffic within a VPC without URL inspection."
+sources:
+  - url: https://cloud.google.com/secure-web-proxy/docs/overview
+    title: "Secure Web Proxy overview"
+    checked: 2026-12-08
+    expect: ["Secure Web Proxy", "outbound"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

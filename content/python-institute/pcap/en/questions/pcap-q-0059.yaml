@@ -1,0 +1,31 @@
+id: pcap-q-0059
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads a class object in a script and asks which operation creates a new object from it."
+question: "Which operation of a class object creates a new instance?"
+options:
+  - { id: a, text: "Attribute reference" }
+  - { id: b, text: "Instantiation" }
+  - { id: c, text: "Bundling" }
+  - { id: d, text: "Name mangling" }
+answer: [b]
+explanation:
+  correct: "Class objects support two kinds of operations: attribute references and instantiation. Instantiation creates the instance."
+  wrong:
+    a: "An attribute reference reads a name from the class. The tutorial lists it as the other kind of operation, not the one that creates an instance."
+    c: "Bundling is the purpose of a class. It is not one of the two operations that class objects support."
+    d: "The tutorial describes name mangling as a textual replacement of identifiers. It does not create instances."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Class objects support two kinds of operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

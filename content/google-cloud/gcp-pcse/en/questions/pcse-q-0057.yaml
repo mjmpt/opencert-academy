@@ -1,0 +1,31 @@
+id: pcse-q-0057
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A DevSecOps team pushes container images to Artifact Registry and wants automatic identification of known OS and language-package CVEs whenever new images are uploaded or new vulnerabilities are disclosed."
+question: "Which capability provides automated vulnerability scanning for container images in Artifact Registry?"
+options:
+  - { id: a, text: "Artifact Analysis container scanning" }
+  - { id: b, text: "VPC Service Controls dry run mode" }
+  - { id: c, text: "Cloud Armor Adaptive Protection" }
+  - { id: d, text: "Access Transparency" }
+answer: [a]
+explanation:
+  correct: "Artifact Analysis performs automatic and on-demand container scanning on images stored in Artifact Registry to detect vulnerabilities and malicious packages in dependencies."
+  wrong:
+    b: "VPC Service Controls dry run mode logs API boundary violations rather than scanning container image packages."
+    c: "Cloud Armor Adaptive Protection mitigates Layer 7 DDoS traffic rather than inspecting container dependencies."
+    d: "Access Transparency logs Google support personnel access to customer data, not container image CVEs."
+sources:
+  - url: https://cloud.google.com/artifact-analysis/docs/container-scanning-overview
+    title: "Container scanning overview"
+    checked: 2026-12-08
+    expect: ["Container scanning", "Artifact Analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

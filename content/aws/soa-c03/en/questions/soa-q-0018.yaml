@@ -1,0 +1,30 @@
+id: soa-q-0018
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A DynamoDB table in provisioned capacity mode has traffic that rises and falls during the day. The team wants capacity to follow the load without manual changes."
+question: "Choose TWO correct statements about DynamoDB auto scaling. The answer lists both ids."
+options:
+  - { id: a, text: "Auto scaling works only for tables in on-demand capacity mode." }
+  - { id: b, text: "Auto scaling adjusts provisioned read and write capacity within the minimum and maximum values you set." }
+  - { id: c, text: "The scaling policy works to keep consumed capacity near the target utilization." }
+  - { id: d, text: "Auto scaling removes the need to choose a capacity mode for the table." }
+answer: [b, c]
+explanation:
+  correct: "DynamoDB auto scaling changes provisioned capacity between the limits you set. Its scaling policy aims to keep utilization near a target value."
+  wrong:
+    a: "Auto scaling applies to tables in provisioned capacity mode. On-demand tables do not use this feature."
+    d: "You still choose the capacity mode. Auto scaling only adjusts the provisioned capacity of a table that uses provisioned mode."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html
+    title: "Managing throughput capacity automatically with DynamoDB auto scaling"
+    checked: 2026-12-08
+    expect: ["target utilization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

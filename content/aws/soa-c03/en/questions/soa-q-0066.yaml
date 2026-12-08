@@ -1,0 +1,31 @@
+id: soa-q-0066
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A web server in subnet A must accept traffic from the internet. A junior engineer asks what makes subnet A a public subnet, since the subnet name alone does not say."
+question: "What makes subnet A a public subnet?"
+options:
+  - { id: a, text: "Its route table sends 0.0.0.0/0 to an internet gateway." }
+  - { id: b, text: "Its route table sends 0.0.0.0/0 to a NAT gateway." }
+  - { id: c, text: "Its security group is named public." }
+  - { id: d, text: "It has no route table, so it uses the default route." }
+answer: [a]
+explanation:
+  correct: "A route table route for 0.0.0.0/0 that targets an internet gateway is what makes a subnet public. Each route specifies a destination and a target."
+  wrong:
+    b: "A NAT gateway route lets private instances reach the internet outbound. It does not make the subnet public for inbound traffic."
+    c: "A security group name has no effect on routing. Routing is set by the route table."
+    d: "Every subnet is associated with a route table. A subnet without an internet gateway route is not public."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
+    title: "Configure route tables"
+    checked: 2026-12-08
+    expect: ["Configure route tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

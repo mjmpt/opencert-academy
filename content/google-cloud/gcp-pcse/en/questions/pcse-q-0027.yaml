@@ -1,0 +1,31 @@
+id: pcse-q-0027
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An internal HR portal runs on Compute Engine VMs without external IP addresses. Remote employees must access the portal over HTTPS from the internet based on verified user identity and device context, without installing or managing a corporate VPN."
+question: "Which architecture should the security engineer implement?"
+options:
+  - { id: a, text: "Expose the application through an Application Load Balancer protected by Identity-Aware Proxy (IAP)" }
+  - { id: b, text: "Assign ephemeral external IP addresses to the VMs and allow TCP 443 from 0.0.0.0/0" }
+  - { id: c, text: "Deploy Cloud NAT in front of the HR portal VMs for inbound connections" }
+  - { id: d, text: "Use VPC Network Peering between employees' home routers and the VPC" }
+answer: [a]
+explanation:
+  correct: "Identity-Aware Proxy (IAP) sits in front of HTTPS applications behind Cloud Load Balancing, authenticating users and enforcing identity and context-aware authorization without requiring a VPN or public VM IPs."
+  wrong:
+    b: "Assigning external IPs and opening 0.0.0.0/0 exposes the VMs directly to unauthenticated internet traffic."
+    c: "Cloud NAT provides outbound internet access for private VMs and cannot accept unsolicited inbound connections."
+    d: "VPC Network Peering connects Google Cloud VPC networks, not remote employee laptops over the internet."
+sources:
+  - url: https://cloud.google.com/iap/docs/concepts-overview
+    title: "Identity-Aware Proxy overview"
+    checked: 2026-12-08
+    expect: ["Identity-Aware Proxy", "HTTPS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

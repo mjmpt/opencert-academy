@@ -1,0 +1,31 @@
+id: pcap-q-0007
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer has imported a module named sound and wants to see which names it defines."
+question: "Which call lists the names defined in the module?"
+options:
+  - { id: a, text: "type(sound)" }
+  - { id: b, text: "dir(sound)" }
+  - { id: c, text: "id(sound)" }
+  - { id: d, text: "len(sound)" }
+answer: [b]
+explanation:
+  correct: "The built-in function dir() returns the names that a module defines."
+  wrong:
+    a: "type() returns the class of an object, such as module. It does not list names."
+    c: "id() returns the identity number of an object. It does not list names."
+    d: "len() fails on a module object, because a module has no length."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["The dir() Function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

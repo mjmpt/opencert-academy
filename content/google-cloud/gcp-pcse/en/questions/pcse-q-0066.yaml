@@ -1,0 +1,31 @@
+id: pcse-q-0066
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A federal contractor must deploy an application on Google Cloud under FedRAMP High controls, enforcing strict US data residency, approved encryption controls, and restrictions so only vetted US-based Google support personnel can access the environment."
+question: "Which Google Cloud capability establishes this regulated compliance boundary?"
+options:
+  - { id: a, text: "Shared VPC host project" }
+  - { id: b, text: "Assured Workloads folder configured for the FedRAMP High compliance regime" }
+  - { id: c, text: "Cloud NAT regional gateway" }
+  - { id: d, text: "Artifact Analysis container scanning" }
+answer: [b]
+explanation:
+  correct: "Assured Workloads configures sovereign data and access boundaries at the folder level, enforcing data residency, organization policies, and support personnel controls aligned with regimes such as FedRAMP."
+  wrong:
+    a: "Shared VPC centralizes networking across projects but does not enforce regulatory data residency or Google personnel access restrictions."
+    c: "Cloud NAT handles outbound network translation rather than compliance regime enforcement."
+    d: "Artifact Analysis scans container images for vulnerabilities and does not establish FedRAMP residency or personnel boundaries."
+sources:
+  - url: https://cloud.google.com/assured-workloads/docs/overview
+    title: "Overview of Assured Workloads"
+    checked: 2026-12-08
+    expect: ["Assured Workloads", "FedRAMP", "data residency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: soa-q-0078
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An Application Load Balancer serves an HTTPS site for a public domain. The team wants a public TLS certificate that renews itself, so no one has to replace it by hand before it expires."
+question: "Which AWS service should issue the certificate?"
+options:
+  - { id: a, text: "AWS Certificate Manager (ACM)" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS Key Management Service (AWS KMS)" }
+  - { id: d, text: "AWS IAM server certificate upload with a manual file" }
+answer: [a]
+explanation:
+  correct: "AWS Certificate Manager handles the creation, storage, and renewal of public certificates. A certificate it issues can be attached to a load balancer without manual renewal."
+  wrong:
+    b: "Secrets Manager stores and rotates secrets. It does not issue public TLS certificates."
+    c: "KMS manages encryption keys. It does not issue TLS certificates for a domain."
+    d: "A manually uploaded certificate has to be renewed and uploaded by hand. That does not meet the requirement."
+sources:
+  - url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+    title: "What is AWS Certificate Manager?"
+    checked: 2026-12-08
+    expect: ["AWS Certificate Manager (ACM)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

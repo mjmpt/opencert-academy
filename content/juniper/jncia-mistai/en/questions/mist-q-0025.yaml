@@ -1,0 +1,30 @@
+id: mist-q-0025
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An IT team enables Auto-Provisioning under Organization > Settings before shipping 300 APs to 50 remote clinics so installers only need to mount and cable the APs."
+question: "Which two rules govern Mist Auto-Provisioning site assignment and AP naming? (Choose two.)"
+options:
+  - { id: a, text: "Site assignment runs on claimed APs not yet assigned to a site using AP name, LLDP system name, subnet, or (via API) DNS suffix" }
+  - { id: b, text: "Device profile assignment runs before site assignment and automatically creates missing sites" }
+  - { id: c, text: "AP name generation extracts names from the switch port's LLDP port description after site assignment and does not overwrite an existing AP name" }
+  - { id: d, text: "Auto-provisioning suppresses audit logs so bulk onboarding does not fill Organization > Audit Logs" }
+answer: [a, c]
+explanation:
+  correct: "Auto-provisioning site assignment evaluates AP name, LLDP system name, subnet, or DNS suffix (API) on claimed unassigned APs against pre-created sites, while AP name generation uses LLDP port description after site assignment without overwriting existing names."
+  wrong:
+    b: "Sites must be pre-configured before rules run, and device profile assignment works after APs are assigned to sites."
+    d: "Audit logs are generated for every AP naming, site assignment, and profile assignment event."
+sources:
+  - url: https://www.mist.com/documentation/auto-provisioning/
+    title: "Auto-Provisioning, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["claimed but not assigned to any site", "does not overwrite the name"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

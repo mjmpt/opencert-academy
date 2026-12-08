@@ -1,0 +1,31 @@
+id: soa-q-0068
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Instances in a private subnet must download operating system updates from the internet. The security team does not allow any inbound connection from the internet to those instances."
+question: "Which design meets both requirements?"
+options:
+  - { id: a, text: "Give each private instance a public IP address and an internet gateway route." }
+  - { id: b, text: "Place a NAT gateway in a public subnet and route 0.0.0.0/0 from the private subnet to the NAT gateway." }
+  - { id: c, text: "Open all inbound ports in the security group of the private instances." }
+  - { id: d, text: "Move the instances to a public subnet and keep the same security group." }
+answer: [b]
+explanation:
+  correct: "A NAT gateway in a public subnet lets instances in private subnets start outbound connections to the internet. Inbound connections from the internet are not allowed."
+  wrong:
+    a: "A public IP and an internet gateway route make the instance reachable from the internet, which the security team forbids."
+    c: "Opening inbound ports exposes the instances. It does not give them outbound internet access."
+    d: "A public subnet exposes the instances to the internet. That breaks the inbound requirement."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+    title: "NAT gateways"
+    checked: 2026-12-08
+    expect: ["NAT gateways"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

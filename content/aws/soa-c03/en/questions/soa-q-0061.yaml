@@ -1,0 +1,31 @@
+id: soa-q-0061
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team stores a database password in Secrets Manager. The security policy says the password must change every 30 days, and no engineer should do it by hand."
+question: "What should the team configure?"
+options:
+  - { id: a, text: "A reminder in the team calendar every 30 days" }
+  - { id: b, text: "Automatic rotation for the secret, on a 30-day schedule" }
+  - { id: c, text: "A longer secret version history so old passwords stay valid" }
+  - { id: d, text: "A Parameter Store String parameter with the same password" }
+answer: [b]
+explanation:
+  correct: "In Secrets Manager, you can set up automatic rotation for a secret. The service changes the credential on the schedule you set, with no manual step."
+  wrong:
+    a: "A calendar reminder is a manual step. It depends on a person and can be missed."
+    c: "Keeping old versions does not change the password. The old password would stay in use."
+    d: "A plain String parameter stores the value without rotation. It does not meet the policy."
+sources:
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+    title: "Rotate AWS Secrets Manager secrets"
+    checked: 2026-12-08
+    expect: ["automatic rotation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

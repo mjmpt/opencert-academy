@@ -1,0 +1,31 @@
+id: pcap-q-0149
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A contributor wants to bring in a change that is several years old. The patch applies to an old revision and now conflicts with main."
+question: "Which approach does the boot camp page describe for very old changes?"
+options:
+  - { id: a, text: "git rebase main, with no conflicts to check" }
+  - { id: b, text: "Never use git merge, because it always loses history" }
+  - { id: c, text: "A force push to main, without review" }
+  - { id: d, text: "git merge --no-ff, which may be easier than a rebase for resolving conflicts" }
+answer: [d]
+explanation:
+  correct: "The boot camp page says that for very old changes, git merge --no-ff may be easier than a rebase, with regard to resolving conflicts."
+  wrong:
+    a: "The page says that when a patch applies to an old revision, the developer runs git rebase main and then resolves the merge conflicts. Conflicts still need resolving."
+    b: "The page does not say that merge always loses history. It names git merge --no-ff as an option for very old changes."
+    c: "The page does not describe a force push to main for old changes."
+sources:
+  - url: https://devguide.python.org/getting-started/git-boot-camp/
+    title: "Git boot camp (Python Developer's Guide)"
+    checked: 2026-12-08
+    expect: ["For very old changes, git merge --no-ff may be easier than a rebase", "git rebase main"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

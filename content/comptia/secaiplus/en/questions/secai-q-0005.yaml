@@ -1,0 +1,35 @@
+id: secai-q-0005
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security architect must select AI paradigms for three workloads: scoring login risk from 0 to 1, drafting plain-language incident briefings for executives, and autonomously querying SIEM tables and quarantining compromised hosts via APIs."
+question: "Which assignment correctly maps Predictive AI, Generative AI, and Agentic AI to these three workloads?"
+options:
+  - { id: a, text: "Agentic AI for risk scoring, Predictive AI for executive briefings, and Generative AI for autonomous quarantine" }
+  - { id: b, text: "Generative AI for risk scoring, Agentic AI for executive briefings, and Predictive AI for autonomous quarantine" }
+  - { id: c, text: "Predictive AI for all three workloads because every security model only outputs probability scores" }
+  - { id: d, text: "Predictive AI for risk scoring, Generative AI for executive briefings, and Agentic AI for multi-step tool execution" }
+answer: [d]
+explanation:
+  correct: "Predictive AI produces classification or risk scores from historical patterns, Generative AI synthesizes prose briefings, and Agentic AI orchestrates iterative tool calls and actions."
+  wrong:
+    a: "Assigns tool-calling autonomy to simple numeric scoring and expects predictive models to author narrative summaries."
+    b: "Generative AI is unnecessary for numeric risk scoring, and predictive models cannot autonomously invoke response APIs."
+    c: "Predictive models cannot author natural-language briefings or plan multi-step tool invocations."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AWS Certified AI Practitioner Domain 1: Fundamentals of AI and ML"
+    checked: 2026-12-08
+    expect: ["generative AI", "agentic AI"]
+  - url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+    title: "NIST AI 100-2 E2025: Adversarial Machine Learning"
+    checked: 2026-12-08
+    expect: ["adversarial machine learning", "large language model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pcse-q-0068
+exam: gcp-pcse
+lang: ja
+scenario: "医療コンプライアンス責任者は、サポートアクセス発生後の事後的な可視性以上のものを求めています。サポートケース中にGoogle担当者が顧客データにアクセスする前に、顧客側のセキュリティ管理者が各リクエストを明示的にレビューし、暗号学的に承認しなければなりません。"
+question: "Googleサポートアクセス前に顧客による明示的な承認を強制するGoogle Cloudサービスはどれですか。"
+options:
+  - { id: a, text: "Privileged Access Manager" }
+  - { id: b, text: "Access Context Manager" }
+  - { id: c, text: "Access Approval" }
+  - { id: d, text: "サービスアカウントの借用" }
+explanation:
+  correct: "Access Approvalは、Google担当者が顧客データにアクセスする前に顧客による明示的な認可を要求し、Access Transparencyロギングと併せてその承認を暗号学的に検証します。"
+  wrong:
+    a: "Privileged Access ManagerはGoogleサポート担当者ではなく、顧客自身のIAMプリンシパルに対するジャストインタイム昇格を制御します。"
+    b: "Access Context ManagerはGoogle担当者のアクセスを承認するのではなく、顧客ユーザーおよびサービス境界のコンテキスト属性を定義します。"
+    d: "サービスアカウントの借用は顧客プリンシパルがサービスアカウントを引き受けるものであり、プロバイダーのサポートリクエストを承認するものではありません。"

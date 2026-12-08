@@ -1,0 +1,31 @@
+id: mist-q-0017
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator creates a global Switch Template with RADIUS server 192.168.1.10, VLAN 30 for cameras, and a global CLI banner command. On Site A, the admin overrides RADIUS to 172.20.1.10, and on Switch-01 adds a switch-specific additional CLI command."
+question: "How does Mist resolve the template values versus the additional CLI commands on Switch-01?"
+options:
+  - { id: a, text: "Template values follow a global -> site -> switch override hierarchy, while additional CLI commands are combined across levels with an AND operation" }
+  - { id: b, text: "Both template values and additional CLI commands at the switch level completely replace everything defined at the global and site levels" }
+  - { id: c, text: "Global template values always take precedence over site overrides, while CLI commands overwrite each other" }
+  - { id: d, text: "Site-level templates overwrite switch-level settings, and CLI commands are ignored when a global template is bound" }
+answer: [a]
+explanation:
+  correct: "Switch templates use an override hierarchy (global org template -> site -> individual switch) for structured settings like RADIUS and VLANs, whereas additional CLI commands are combined (AND operation) across org, site, and switch levels rather than overridden."
+  wrong:
+    b: "Additional CLI commands are merged with an AND operation rather than replacing upper-level CLI commands."
+    c: "Site overrides replace global template values, not the reverse."
+    d: "Switch-level settings override site-level settings, and additional CLI commands remain active alongside templates."
+sources:
+  - url: https://www.mist.com/documentation/config-templates-and-hierarchy/
+    title: "Config Templates and Hierarchy, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["override", "and operation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

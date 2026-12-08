@@ -1,0 +1,37 @@
+id: pcap-q-0103
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A reviewer checks this code. The author wants ordered pairs from two ranges.
+  pairs = [(x, y) for x in range(3) for y in range(3) if x < y]
+question: "What does pairs hold after this line runs?"
+options:
+  - { id: a, text: "[(0, 0), (1, 1), (2, 2)]" }
+  - { id: b, text: "[(0, 1), (0, 2), (1, 2)]" }
+  - { id: c, text: "[(1, 0), (2, 0), (2, 1)]" }
+  - { id: d, text: "[(0, 1), (0, 2), (1, 2), (2, 2)]" }
+answer: [b]
+explanation:
+  correct: "The two for clauses make all nine pairs. The if clause keeps only the pairs where x is less than y, which leaves three pairs in order."
+  wrong:
+    a: "These pairs have x equal to y, so the if clause removes them."
+    c: "These pairs have x greater than y, so the if clause removes them."
+    d: "The pair (2, 2) has x equal to y, so the if clause removes it."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["Filtering in comprehensions"]
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["A list comprehension consists of brackets containing an expression followed by a for clause"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

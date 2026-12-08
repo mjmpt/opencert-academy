@@ -1,0 +1,33 @@
+id: pcap-q-0107
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A code review flags this line. The reviewer says the result is not the flat list the caller expects.
+  pairs = [[a, b] for a in range(2) for b in range(2)]
+question: "Which statement about pairs is true?"
+options:
+  - { id: a, text: "pairs is [0, 0, 0, 1, 1, 0, 1, 1]" }
+  - { id: b, text: "pairs is [0, 1, 2, 3]" }
+  - { id: c, text: "pairs is [[0, 0], [0, 1], [1, 0], [1, 1]]" }
+  - { id: d, text: "pairs is a tuple with four items" }
+answer: [c]
+explanation:
+  correct: "The expression [a, b] builds a two-item list for each combination of a and b. The result is a new list that holds four inner lists."
+  wrong:
+    a: "The expression makes one inner list per pair, so the result is a list of lists, not one flat list."
+    b: "Each item is a two-item list, not a single integer."
+    d: "The brackets around the comprehension make a list, not a tuple."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Nested List Comprehensions", "The result will be a new list resulting from evaluating the expression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

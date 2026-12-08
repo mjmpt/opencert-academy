@@ -1,0 +1,16 @@
+id: pcse-q-0043
+exam: gcp-pcse
+lang: ja
+scenario: "セキュリティエンジニアは、Google Cloud組織全体において、開発者やプロジェクト管理者がいかなるCloud Storageバケットに対してもパブリックインターネットアクセス（allUsersまたはallAuthenticatedUsers）を決して付与できないという保証を求めています。"
+question: "セキュリティチームは組織レベルでどの制御を適用すべきですか。"
+options:
+  - { id: a, text: "パブリックアクセス防止の組織ポリシー制約（constraints/storage.publicAccessPrevention）を適用する" }
+  - { id: b, text: "すべてのCloud StorageバケットでCloud CDNを有効にする" }
+  - { id: c, text: "30日後にオブジェクトを削除するオブジェクトライフサイクルルールを構成する" }
+  - { id: d, text: "ドキュメントのガイドラインのみで署名付きURLを必須とする" }
+explanation:
+  correct: "constraints/storage.publicAccessPrevention組織ポリシー制約を適用すると、組織階層内のすべてのバケットにわたってallUsersおよびallAuthenticatedUsers経由のパブリックアクセスがブロックされます。"
+  wrong:
+    b: "Cloud CDNはエッジロケーションでパブリックまたは署名付きWebコンテンツをキャッシュするものであり、パブリックIAM付与をブロックしません。"
+    c: "ライフサイクルルールはパブリックバケット権限をブロックすることなく、時間の経過とともにオブジェクトを削除または移行します。"
+    d: "文書化されたガイドラインだけでは、IAMやACLにおける設定ミスを技術的に防止できません。"

@@ -1,0 +1,31 @@
+id: pcap-q-0099
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.6.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A class takes an optional list of tags. A reviewer wants the signature to avoid sharing one list between all instances."
+question: "The safer default in the signature is ____."
+options:
+  - { id: a, text: "[]" }
+  - { id: b, text: "None" }
+  - { id: c, text: "{}" }
+  - { id: d, text: "0" }
+answer: [b]
+explanation:
+  correct: "Use None as the default, then create a new list inside the method. The default is evaluated once, so a mutable default would be shared."
+  wrong:
+    a: "A list default is evaluated once, at function definition, and then shared by all calls."
+    c: "A dict default is also evaluated once, at function definition, and then shared by all calls."
+    d: "0 is not a container for tags. The default must be replaced by a new list when no tags are given."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "4. More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["The default values are evaluated at the point of function definition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

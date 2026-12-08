@@ -1,0 +1,31 @@
+id: pcap-q-0089
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A design review asks for the term Python uses for the order in which base classes are searched in a diamond hierarchy."
+question: "The term is method resolution ____."
+options:
+  - { id: a, text: "order" }
+  - { id: b, text: "path" }
+  - { id: c, text: "chain" }
+  - { id: d, text: "tree" }
+answer: [a]
+explanation:
+  correct: "The tutorial names the search order the Method Resolution Order."
+  wrong:
+    b: "The tutorial's term is Method Resolution Order. path is not the name it gives."
+    c: "The tutorial's term is Method Resolution Order. chain is not the name it gives."
+    d: "The tutorial describes a search order for bases, not a tree. The term is Method Resolution Order."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Method Resolution Order"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

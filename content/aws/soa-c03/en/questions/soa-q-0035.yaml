@@ -1,0 +1,31 @@
+id: soa-q-0035
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team protects an EBS volume, an EFS file system, and an RDS database. They want one schedule and one retention rule for all three, managed in one place."
+question: "Which AWS Backup construct defines the schedule and retention for these backups?"
+options:
+  - { id: a, text: "A backup vault" }
+  - { id: b, text: "A backup plan" }
+  - { id: c, text: "An S3 lifecycle rule" }
+  - { id: d, text: "An AMI" }
+answer: [b]
+explanation:
+  correct: "A backup plan is the policy in AWS Backup. It sets the backup schedule and retention and applies to the resources you assign to it."
+  wrong:
+    a: "A backup vault is a container that stores recovery points. It does not set the schedule."
+    c: "An S3 lifecycle rule applies to S3 objects. It does not back up EBS, EFS, or RDS."
+    d: "An AMI is a machine image. It is not a backup policy for several services."
+sources:
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: "What is AWS Backup?"
+    checked: 2026-12-08
+    expect: ["backup plans"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcse-q-0064
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security operations team wants one centralized organization-wide service to flag misconfigurations such as open firewall ports or public buckets and detect active threats like cryptocurrency mining or anomalous IAM privilege abuse."
+question: "Which Google Cloud service delivers both misconfiguration findings and near real-time cloud threat detection?"
+options:
+  - { id: a, text: "Cloud Deployment Manager" }
+  - { id: b, text: "Google Cloud Directory Sync" }
+  - { id: c, text: "Cloud DNS" }
+  - { id: d, text: "Security Command Center (Security Health Analytics and Event Threat Detection)" }
+answer: [d]
+explanation:
+  correct: "Security Command Center integrates Security Health Analytics to detect posture misconfigurations and Event Threat Detection to spot active threats across Google Cloud projects."
+  wrong:
+    a: "Deployment Manager is an infrastructure deployment tool rather than a security posture and threat detection platform."
+    b: "GCDS synchronizes directory identities rather than monitoring cloud posture or threats."
+    c: "Cloud DNS manages DNS resolution and does not detect cloud misconfigurations or cryptocurrency mining."
+sources:
+  - url: https://cloud.google.com/security-command-center/docs/concepts-security-command-center-overview
+    title: "Security Command Center overview"
+    checked: 2026-12-08
+    expect: ["Security Health Analytics", "Event Threat Detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

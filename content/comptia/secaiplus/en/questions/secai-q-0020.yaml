@@ -1,0 +1,31 @@
+id: secai-q-0020
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud security team is evaluating an external agent-orchestration vendor and wants a control matrix that maps threat categories and shared responsibilities between the vendor and the customer."
+question: "Which CSA framework and role designation fit this assessment?"
+options:
+  - { id: a, text: "CSA AI Controls Matrix (AICM), distinguishing Orchestrated Service Provider (OSP) and AI Customer (AIC) control ownership" }
+  - { id: b, text: "OWASP ASVS output encoding tables, which assign all cloud responsibilities to the end user" }
+  - { id: c, text: "MITRE ATT&CK T1566 phishing sub-techniques" }
+  - { id: d, text: "NIST SP 800-188 k-anonymity statistical disclosure thresholds" }
+answer: [a]
+explanation:
+  correct: "The CSA AI Controls Matrix (AICM) classifies 243 control objectives across Threat Category and Control Applicability/Ownership, including Orchestrated Service Provider (OSP) and AI Customer (AIC) guidelines."
+  wrong:
+    b: "OWASP ASVS focuses on web application verification controls, not cloud AI shared responsibility matrices."
+    c: "T1566 catalogs phishing delivery vectors rather than vendor governance control ownership."
+    d: "NIST SP 800-188 covers dataset de-identification rather than cloud AI vendor responsibility boundaries."
+sources:
+  - url: https://cloudsecurityalliance.org/artifacts/ai-controls-matrix
+    title: "CSA AI Controls Matrix (AICM)"
+    checked: 2026-12-08
+    expect: ["AI Controls Matrix", "Threat Category", "Orchestrated Service Provider"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

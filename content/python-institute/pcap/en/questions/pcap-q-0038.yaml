@@ -1,0 +1,31 @@
+id: pcap-q-0038
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.2.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer writes class PaymentError(...): pass so that the payment code can raise its own error type."
+question: "A custom exception is a class that inherits from ____."
+options:
+  - { id: a, text: "Error" }
+  - { id: b, text: "BaseError" }
+  - { id: c, text: "Exception" }
+  - { id: d, text: "Throwable" }
+answer: [c]
+explanation:
+  correct: "Exception is the built-in base class for user-defined exceptions."
+  wrong:
+    a: "Error is not a built-in Python class. Names ending in Error are a naming convention only."
+    b: "BaseError is not defined in Python."
+    d: "Throwable is a class name from Java, not from Python."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["All user-defined exceptions should also be derived from this class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

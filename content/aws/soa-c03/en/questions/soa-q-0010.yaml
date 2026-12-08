@@ -1,0 +1,31 @@
+id: soa-q-0010
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Auto Scaling group launches instances that need six minutes to finish their bootstrap script. The group marks new instances unhealthy before the bootstrap finishes, terminates them, and launches replacements in a loop."
+question: "Which change stops the replacement loop?"
+options:
+  - { id: a, text: "Set the health check type to EC2 and the grace period to 0 seconds." }
+  - { id: b, text: "Set the desired capacity to zero." }
+  - { id: c, text: "Disable all scaling policies." }
+  - { id: d, text: "Set the health check grace period to longer than the bootstrap time." }
+answer: [d]
+explanation:
+  correct: "The health check grace period tells Auto Scaling to wait before it checks an instance's health. A grace period longer than the bootstrap time gives the instance time to finish starting."
+  wrong:
+    a: "A zero grace period makes the group check health too early. That is the cause of the loop."
+    b: "Zero capacity stops the service. It does not fix the health check timing."
+    c: "Scaling policies change group size. They do not control when health checks start, so the replacement loop continues."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-check-grace-period.html
+    title: "Set the health check grace period for an Auto Scaling group"
+    checked: 2026-12-08
+    expect: ["grace period"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

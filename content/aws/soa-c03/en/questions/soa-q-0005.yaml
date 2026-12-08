@@ -1,0 +1,30 @@
+id: soa-q-0005
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants an alarm on the count of 403 responses in an application log. The engineer must explain how the log data becomes an alarm input."
+question: "Choose TWO correct statements. The answer lists both ids."
+options:
+  - { id: a, text: "A metric filter looks for a pattern in log events as they are sent to CloudWatch Logs and creates a metric from the matches." }
+  - { id: b, text: "A metric filter reads the history of an S3 bucket to count object errors." }
+  - { id: c, text: "An alarm can watch the metric that a metric filter publishes." }
+  - { id: d, text: "A metric filter always publishes its metric to the AWS/EC2 namespace." }
+answer: [a, c]
+explanation:
+  correct: "A metric filter defines the terms or patterns to look for in log data as it is sent to CloudWatch Logs. The metric it produces can be used by an alarm."
+  wrong:
+    b: "Metric filters work on log events. They do not read S3 bucket history."
+    d: "The namespace is set in the filter definition. It is not fixed to AWS/EC2."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+    title: "Creating metrics from log events using filters"
+    checked: 2026-12-08
+    expect: ["metric filters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

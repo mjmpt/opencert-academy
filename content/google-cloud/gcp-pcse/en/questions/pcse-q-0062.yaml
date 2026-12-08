@@ -1,0 +1,34 @@
+id: pcse-q-0062
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Financial regulators require audit logs from every project across the organization to be collected centrally in a dedicated security logging project and protected against premature deletion or retention shortening for seven years, even by project Owners."
+question: "Which two Cloud Logging controls should the security engineer implement?"
+options:
+  - { id: a, text: "Create an aggregated organization-level log sink that routes logs to a central Cloud Logging bucket in the security project" }
+  - { id: b, text: "Grant every application team project Owner on the central security logging project" }
+  - { id: c, text: "Leave logs in each project's default _Default bucket without a retention lock" }
+  - { id: d, text: "Configure a seven-year retention period on the central Cloud Logging bucket and lock the bucket" }
+answer: [a, d]
+explanation:
+  correct: "An aggregated organization log sink collects logs from all child folders and projects into a centralized bucket, and locking a Cloud Logging bucket's retention policy prevents anyone from reducing retention or deleting logs before the period expires."
+  wrong:
+    b: "Granting application teams Owner on the central security project would allow them to tamper with sink configurations or buckets without a retention lock."
+    c: "Default per-project buckets without retention locks allow authorized project administrators to alter or lose log continuity."
+sources:
+  - url: https://cloud.google.com/logging/docs/routing/overview
+    title: "Route log entries"
+    checked: 2026-12-08
+    expect: ["Cloud Logging", "log sinks"]
+  - url: https://cloud.google.com/logging/docs/buckets
+    title: "Configure log buckets"
+    checked: 2026-12-08
+    expect: ["Cloud Logging buckets", "lock buckets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

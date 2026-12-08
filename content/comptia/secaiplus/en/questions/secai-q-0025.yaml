@@ -1,0 +1,31 @@
+id: secai-q-0025
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise RAG application running on Amazon Bedrock must block or flag generated answers whenever the model invents facts not supported by the retrieved internal knowledge base passages."
+question: "Which Amazon Bedrock Guardrails feature directly checks response accuracy against the retrieved context?"
+options:
+  - { id: a, text: "Word filters configured with a list of competitor names" }
+  - { id: b, text: "Contextual grounding checks evaluating grounding in the retrieved source and relevance to the query" }
+  - { id: c, text: "Increasing the model's max_tokens parameter in the Converse API" }
+  - { id: d, text: "Enabling VPC interface endpoints with private DNS disabled" }
+answer: [b]
+explanation:
+  correct: "Amazon Bedrock Guardrails contextual grounding checks detect hallucinations in RAG applications by measuring whether responses deviate from retrieved source documents or fail to answer the user's query."
+  wrong:
+    a: "Word filters block exact prohibited words or phrases and cannot verify factual grounding against retrieved context."
+    c: "Increasing output token limits does not check whether claims match retrieved evidence."
+    d: "VPC endpoints secure network transport and do not inspect response factuality."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Amazon Bedrock Guardrails"
+    checked: 2026-12-08
+    expect: ["Contextual grounding checks", "retrieved source"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

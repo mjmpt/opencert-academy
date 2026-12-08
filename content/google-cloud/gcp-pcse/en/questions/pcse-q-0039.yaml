@@ -1,0 +1,31 @@
+id: pcse-q-0039
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Backend Compute Engine instances have no external IP addresses per organization policy, yet they must initiate outbound HTTPS connections to retrieve security updates from an external third-party vendor repository without accepting unsolicited inbound internet connections."
+question: "Which Google Cloud service enables controlled outbound internet connectivity without assigning external IPs to the VMs?"
+options:
+  - { id: a, text: "Identity-Aware Proxy" }
+  - { id: b, text: "External Passthrough Network Load Balancer" }
+  - { id: c, text: "VPC Service Controls" }
+  - { id: d, text: "Cloud NAT paired with restrictive egress firewall rules" }
+answer: [d]
+explanation:
+  correct: "Cloud NAT performs outbound network address translation for private VMs without external IPs, allowing them to initiate connections to external repositories while preventing unsolicited inbound traffic."
+  wrong:
+    a: "Identity-Aware Proxy secures inbound HTTPS/TCP access to Google Cloud resources rather than outbound VM internet egress."
+    b: "An External Passthrough Network Load Balancer handles inbound internet traffic to backends rather than private VM outbound translation."
+    c: "VPC Service Controls protects Google Cloud APIs and does not translate private VM traffic to third-party internet endpoints."
+sources:
+  - url: https://cloud.google.com/nat/docs/overview
+    title: "Cloud NAT overview"
+    checked: 2026-12-08
+    expect: ["Cloud NAT", "outbound traffic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

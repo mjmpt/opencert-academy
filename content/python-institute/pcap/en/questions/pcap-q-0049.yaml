@@ -1,0 +1,35 @@
+id: pcap-q-0049
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A signup form must accept a first name only if every character is a letter. Digits, spaces and symbols must be rejected."
+question: "Which string method performs this check?"
+options:
+  - { id: a, text: "isdigit()" }
+  - { id: b, text: "isalpha()" }
+  - { id: c, text: "isupper()" }
+  - { id: d, text: "isidentifier()" }
+answer: [b]
+explanation:
+  correct: "isalpha() returns True when all characters are alphabetic and there is at least one character."
+  wrong:
+    a: "isdigit() tests whether all characters are digits. A name made of letters returns False."
+    c: "isupper() tests whether cased characters are uppercase. It does not check for letters in general."
+    d: "isidentifier() checks for a valid identifier under the language rules. It does not check for letters only."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["are alphabetic and there is"]
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["all characters in the string are digits"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

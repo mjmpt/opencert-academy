@@ -1,0 +1,31 @@
+id: soa-q-0082
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Instances in a private subnet cannot reach the internet. The NAT gateway is in a public subnet and is available. The public subnet route table sends 0.0.0.0/0 to an internet gateway. The private subnet route table has only the local route."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The internet gateway must be deleted and created again." }
+  - { id: b, text: "The private subnet route table has no 0.0.0.0/0 route to the NAT gateway." }
+  - { id: c, text: "The NAT gateway needs an inbound rule from the internet." }
+  - { id: d, text: "The security group of the private instances must allow port 80 inbound." }
+answer: [b]
+explanation:
+  correct: "Each subnet uses its own route table. Without a 0.0.0.0/0 route to the NAT gateway in the private route table, outbound traffic has no path out."
+  wrong:
+    a: "The internet gateway already serves the public subnet. The private subnet needs its own route to the NAT gateway."
+    c: "Outbound traffic through a NAT gateway does not need an inbound internet rule. The route is the missing piece."
+    d: "Inbound port rules do not create an outbound path. The problem is the route."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+    title: "NAT gateways"
+    checked: 2026-12-08
+    expect: ["NAT gateways"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

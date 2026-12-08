@@ -1,0 +1,31 @@
+id: pcap-q-0143
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A student runs a script. Python stops before any line runs and reports a missing colon after an if condition."
+question: "What kind of error is this?"
+options:
+  - { id: a, text: "A syntax error, found before the code runs" }
+  - { id: b, text: "An exception raised during execution" }
+  - { id: c, text: "A ZeroDivisionError raised by a division" }
+  - { id: d, text: "A warning that the program can ignore" }
+answer: [a]
+explanation:
+  correct: "Syntax errors, also known as parsing errors, are found while Python reads the code. Nothing runs when the parser fails."
+  wrong:
+    b: "Errors detected during execution are exceptions. A missing colon is found before execution starts."
+    c: "ZeroDivisionError is an exception raised during execution. The script never reaches a division here."
+    d: "A parsing error stops the program. The page does not describe it as a warning."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "Errors and Exceptions (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Syntax errors, also known as parsing errors", "Errors detected during execution are called exceptions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

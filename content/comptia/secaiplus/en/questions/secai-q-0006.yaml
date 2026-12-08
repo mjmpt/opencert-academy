@@ -1,0 +1,30 @@
+id: secai-q-0006
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.2]
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An organization trains an intrusion detection classifier using crowdsourced threat feeds without verifying data integrity. After deployment, the classifier mislabels a specific attacker payload family as benign."
+question: "Which two reasons explain why data security is critical to AI systems in this scenario? (Choose two.)"
+options:
+  - { id: a, text: "Data encryption at rest automatically removes mislabeled samples during model training" }
+  - { id: b, text: "Model accuracy, integrity, and trustworthiness depend directly on protecting training data from tampering and poisoning" }
+  - { id: c, text: "Data security and integrity risks affect every phase of the AI lifecycle, from development through deployment and operation" }
+  - { id: d, text: "Inference-time TLS certificates validate whether historical training labels were honest" }
+answer: [b, c]
+explanation:
+  correct: "CISA's AI Data Security guidance emphasizes that data security is essential to the accuracy, integrity, and trustworthiness of AI outcomes and that data security risks span all phases of the AI lifecycle."
+  wrong:
+    a: "Encryption protects confidentiality at rest but cannot detect or remove poisoned labels already inside the dataset."
+    d: "TLS secures network transport during inference and does not verify training data provenance."
+sources:
+  - url: https://www.cisa.gov/news-events/alerts/2025/05/22/new-best-practices-guide-securing-ai-data-released
+    title: "CISA: New Best Practices Guide for Securing AI Data Released"
+    checked: 2026-12-08
+    expect: ["AI Data Security", "accuracy, integrity, and trustworthiness", "all phases of the AI lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

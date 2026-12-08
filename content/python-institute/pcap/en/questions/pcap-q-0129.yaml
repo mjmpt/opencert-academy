@@ -1,0 +1,31 @@
+id: pcap-q-0129
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A junior admin asks which stream a script reads when a user types an answer to input()."
+question: "Which statement about the standard streams is true?"
+options:
+  - { id: a, text: "sys.stdin is used for the output of print()." }
+  - { id: b, text: "sys.stdout is used for all interactive input." }
+  - { id: c, text: "sys.stdin is used for all interactive input, including calls to input()." }
+  - { id: d, text: "sys.stderr is used for the output of print()." }
+answer: [c]
+explanation:
+  correct: "The sys page says stdin is used for all interactive input, including calls to input(). So the answer typed at the prompt arrives on stdin."
+  wrong:
+    a: "stdin is for input. The output of print() goes to stdout."
+    b: "stdout is for output. Interactive input is read from stdin."
+    d: "print() output goes to stdout. The page says stderr carries the interpreter's own prompts and error messages."
+sources:
+  - url: https://docs.python.org/3/library/sys.html
+    title: "sys (Python documentation)"
+    checked: 2026-12-08
+    expect: ["stdin is used for all interactive input"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: soa-q-0065
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer needs a shell on a private EC2 instance to check a log file. The security policy forbids inbound SSH from the corporate network and forbids bastion hosts."
+question: "Which option meets the policy?"
+options:
+  - { id: a, text: "Open port 22 to the corporate CIDR range for the engineer's session" }
+  - { id: b, text: "Start a bastion host with a public IP address" }
+  - { id: c, text: "Use Systems Manager Session Manager to start a session on the instance" }
+  - { id: d, text: "Use the root account password over the console" }
+answer: [c]
+explanation:
+  correct: "Session Manager gives shell access to the instance without opening inbound ports and without managing bastion hosts. Access is controlled through IAM."
+  wrong:
+    a: "Opening port 22 is an inbound port, which the policy forbids."
+    b: "A bastion host is exactly what the policy forbids."
+    d: "A shared root password is not a control the policy allows, and it does not meet the need for auditable access."
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+    title: "AWS Systems Manager Session Manager"
+    checked: 2026-12-08
+    expect: ["without the need to open inbound ports"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

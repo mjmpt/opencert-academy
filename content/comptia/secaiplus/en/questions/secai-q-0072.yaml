@@ -1,0 +1,31 @@
+id: secai-q-0072
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A European e-commerce firm wants to personalize an AI support assistant with customer profile history while remaining compliant with GDPR 'right to erasure' requests."
+question: "How does this compliance requirement shape the AI system architecture?"
+options:
+  - { id: a, text: "Avoid baking personal data into model training or fine-tuning weights because removing data from a trained model requires deleting it from the training set and training a new version" }
+  - { id: b, text: "Train a custom foundation model from scratch on raw EU customer PII every month because weights erase records automatically" }
+  - { id: c, text: "Store customer PII inside the global system prompt so all users share one cached context" }
+  - { id: d, text: "Disable audit logging so regulators cannot verify whether erasure requests succeeded" }
+answer: [a]
+explanation:
+  correct: "Per the AWS Generative AI Security Scoping Matrix, GDPR right-to-erasure obligations make fine-tuning on PII impractical because deleting an individual's data from a model requires removing it from the training set and retraining; injecting dynamic data via RAG avoids this."
+  wrong:
+    b: "Training custom models on raw PII makes individual deletion extremely costly and slow."
+    c: "Placing PII in a shared system prompt causes cross-user data leakage."
+    d: "Disabling audit trails violates accountability and makes compliance verification impossible."
+sources:
+  - url: https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/
+    title: "AWS Generative AI Security Scoping Matrix"
+    checked: 2026-12-08
+    expect: ["right to erasure", "train a new version of the model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pcse-q-0047
+exam: gcp-pcse
+lang: ja
+scenario: "政府機関との契約により、Compute EngineディスクおよびBigQueryテーブルを保護する暗号鍵をGoogle Cloudインフラ内に決して保存せず、Google Cloud外で運用されるサードパーティの外部鍵マネージャー内に保持することが義務付けられています。"
+question: "この要件を満たすCloud KMSの機能はどれですか。"
+options:
+  - { id: a, text: "Google管理のデフォルト暗号鍵" }
+  - { id: b, text: "ソフトウェアベースのCloud KMS対称鍵" }
+  - { id: c, text: "Cloud External Key Manager（Cloud EKM）" }
+  - { id: d, text: "Cloud Storage署名付きURL" }
+explanation:
+  correct: "Cloud External Key Manager（Cloud EKM）を使用すると、Google CloudサービスはGoogleのインフラ外部にあるサポートされた外部鍵マネージャー内に存在し管理される鍵を使用してデータを暗号化できます。"
+  wrong:
+    a: "Google管理のデフォルト鍵は完全にGoogle Cloud内で保存および管理されます。"
+    b: "標準のCloud KMSソフトウェア鍵はGoogle Cloud内で生成および保存されます。"
+    d: "署名付きURLは外部暗号鍵を管理するのではなく、Cloud Storageオブジェクトへの一時的なHTTPアクセスを付与します。"

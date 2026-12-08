@@ -1,0 +1,30 @@
+id: pcse-q-0014
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A financial services security team wants to reduce the window of exposure if an engineer's Google Cloud console or gcloud CLI session cookie is compromised, and enforce strong verification when sessions expire."
+question: "Which two Google Cloud session control settings should the team configure in the Admin console?"
+options:
+  - { id: a, text: "Set a shorter Google Cloud session duration before reauthentication is required" }
+  - { id: b, text: "Set session length to never expire to reduce login prompts" }
+  - { id: c, text: "Require reauthentication with a security key or full sign-in when the session expires" }
+  - { id: d, text: "Disable 2-Step Verification for Google Cloud CLI users" }
+answer: [a, c]
+explanation:
+  correct: "Google Cloud session control lets administrators shorten how long Cloud Console and Cloud SDK sessions stay valid and specify strong reauthentication methods such as security keys or full sign-in upon expiration."
+  wrong:
+    b: "Never-expiring sessions maximize the window an attacker can abuse a stolen session token."
+    d: "Disabling 2-Step Verification weakens authentication for CLI sessions."
+sources:
+  - url: https://support.google.com/a/answer/9368756
+    title: "Set session length for Google Cloud services"
+    checked: 2026-12-08
+    expect: ["session", "Google Cloud", "reauthentication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

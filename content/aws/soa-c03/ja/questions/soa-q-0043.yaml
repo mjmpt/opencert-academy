@@ -1,0 +1,16 @@
+id: soa-q-0043
+exam: soa-c03
+lang: ja
+scenario: "デプロイのパイプラインは、デプロイ時にデータベースのパスワードを必要とします。パスワードは AWS KMS で保存時に暗号化される必要があり、テンプレートには値を書かずに参照しなければなりません。"
+question: "チームはどの Systems Manager のオプションを使うべきですか。"
+options:
+  - { id: a, text: "パスワードを平文で保存する String パラメータ" }
+  - { id: b, text: "パスワードとカンマを保持する StringList パラメータ" }
+  - { id: c, text: "パスワードを出力する Run Command ドキュメント" }
+  - { id: d, text: "Parameter Store の SecureString パラメータ" }
+explanation:
+  correct: "Parameter Store の SecureString パラメータは、値を KMS で暗号化して保存します。パイプラインはデプロイ時にそれを読み取り、テンプレートには値が含まれません。"
+  wrong:
+    a: "String パラメータは、値を暗号化せずに保存します。この要件を満たしません。"
+    b: "StringList は、カンマ区切りの値を、SecureString の暗号化タイプなしで保存します。"
+    c: "Run Command は、インスタンス上でコマンドを実行します。デプロイパイプラインのためのシークレットストアではありません。"

@@ -1,0 +1,31 @@
+id: mist-q-0066
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An automation script needs to change only the timezone field of an existing Mist site via the RESTful API without resetting any other configured site properties."
+question: "Which HTTP method should the script use, and why?"
+options:
+  - { id: a, text: "POST, because it updates only specified fields while preserving omitted ones" }
+  - { id: b, text: "PUT, because it modifies only the specified values in the JSON payload and leaves omitted fields intact" }
+  - { id: c, text: "GET, because it modifies site metadata idempotently" }
+  - { id: d, text: "PATCH, because Mist REST APIs reject PUT payloads on site objects" }
+answer: [b]
+explanation:
+  correct: "In the Mist RESTful API, PUT modifies only the specified fields in the JSON payload while leaving omitted fields intact, whereas POST overwrites all existing values and reverts omitted fields."
+  wrong:
+    a: "In Mist's REST conventions, POST overwrites all existing values and reverts omitted fields."
+    c: "GET retrieves resources without modifying them."
+    d: "Mist documentation highlights GET, POST, PUT, and DELETE, with PUT specifically used for partial updates."
+sources:
+  - url: https://www.mist.com/documentation/mist-api-introduction/
+    title: "Mist API Introduction, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["put will modify all specified values", "post will overwrite all existing values"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pcap-q-0080
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.4.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script must show the full search order that Python uses to find an inherited attribute."
+question: "The class attribute that stores this method resolution order is ____."
+options:
+  - { id: a, text: "__bases__" }
+  - { id: b, text: "__mro__" }
+  - { id: c, text: "__name__" }
+  - { id: d, text: "__dict__" }
+answer: [b]
+explanation:
+  correct: "__mro__ holds the method resolution order as a tuple of classes."
+  wrong:
+    a: "__bases__ holds only the direct base classes. It does not give the full search order."
+    c: "__name__ holds a name. It does not hold the search order."
+    d: "__dict__ is the attribute mapping of an object. It does not hold the search order."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["__mro__"]
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["the base classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: soa-q-0034
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An EC2 instance runs a service with an EBS root volume and a fixed private IP. The team has automatic recovery configured. An alarm watches the instance metrics, and the on-call engineer wants to know which condition starts the recovery."
+question: "Which condition triggers the recover action in this setup?"
+options:
+  - { id: a, text: "A low CPU utilization alarm on the instance" }
+  - { id: b, text: "The system status check failing, shown by the StatusCheckFailed_System metric" }
+  - { id: c, text: "The instance status check failing, without any system status check failure" }
+  - { id: d, text: "A manual stop of the instance from the console" }
+answer: [b]
+explanation:
+  correct: "Automatic recovery uses an alarm on the system status check. When the system status check fails, the recover action moves the instance to healthy hardware."
+  wrong:
+    a: "CPU utilization is a performance metric. It does not show that the underlying host failed."
+    c: "The instance status check covers the guest operating system. The recover action is tied to the system status check."
+    d: "A manual stop is not a failure signal. It does not start recovery."
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html
+    title: "Automatic instance recovery"
+    checked: 2026-12-08
+    expect: ["system status check"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

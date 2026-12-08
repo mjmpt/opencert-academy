@@ -1,0 +1,16 @@
+id: pcse-q-0005
+exam: gcp-pcse
+lang: ja
+scenario: "ある企業では毎月数百名の季節労働者の採用と退職対応を行っています。ID管理チームは、プロビジョニングパイプラインから直接Cloud Identityのユーザーアカウントとグループの作成、更新、一時停止を自動化する必要があります。"
+question: "ユーザーとグループのプログラムによるライフサイクル管理をサポートするCloud Identityの機能はどれですか。"
+options:
+  - { id: a, text: "Cloud Resource Manager Tags API" }
+  - { id: b, text: "Identity-Aware Proxyのポリシーバインディング" }
+  - { id: c, text: "VPC Service Controlsのアクセスレベル" }
+  - { id: d, text: "Cloud Identity APIおよびAdmin SDK Directory API" }
+explanation:
+  correct: "Cloud Identity API（およびAdmin SDK Directory API）は、Cloud Identity内のユーザーアカウントとグループをプロビジョニング、更新、管理するためのプログラム可能なエンドポイントを提供します。"
+  wrong:
+    a: "Resource Manager Tagsは条件付きポリシーのためにGoogle Cloudインフラリソースを分類するものであり、ユーザーアカウント用ではありません。"
+    b: "Identity-Aware ProxyはHTTPSアプリケーションやVMへのアクセス制御を適用するものであり、IDライフサイクルのプロビジョニングは行いません。"
+    c: "VPC Service ControlsはGoogle Cloud API周囲のサービス境界を定義するものであり、ユーザーディレクトリの管理は行いません。"

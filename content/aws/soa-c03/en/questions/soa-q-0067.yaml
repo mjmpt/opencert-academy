@@ -1,0 +1,31 @@
+id: soa-q-0067
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A subnet network ACL allows inbound HTTPS on port 443 from any address. Clients connect, but they never receive a response. The network ACL has no outbound rule for the return traffic, because an engineer removed it last week."
+question: "What should the engineer do?"
+options:
+  - { id: a, text: "Open port 443 in the security group, because network ACLs cannot block return traffic." }
+  - { id: b, text: "Add an outbound rule that allows the return traffic, because network ACLs are stateless." }
+  - { id: c, text: "Change the inbound rule to allow all protocols, which removes the need for outbound rules." }
+  - { id: d, text: "Delete the network ACL, because the security group handles return traffic for it." }
+answer: [b]
+explanation:
+  correct: "Network ACLs are stateless. The response traffic is checked as a separate flow, so the outbound rules must allow it."
+  wrong:
+    a: "Security groups are a different control. The network ACL still blocks the response, so the security group change does not fix it."
+    c: "Allowing all protocols inbound does not affect the response path. The outbound rules still block it."
+    d: "Deleting the network ACL removes a control the team may need. The fix is the outbound rule."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network access control lists"
+    checked: 2026-12-08
+    expect: ["NACLs are stateless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

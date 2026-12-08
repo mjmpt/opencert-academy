@@ -1,0 +1,34 @@
+id: pcse-q-0025
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.5]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security architect is designing a greenfield Google Cloud landing zone and explaining policy inheritance across organizations, folders, and projects to the platform engineering team."
+question: "Which two statements accurately describe inheritance in the Google Cloud resource hierarchy?"
+options:
+  - { id: a, text: "IAM allow policies are inherited downward and additive, so a child resource cannot remove permissions granted at a parent folder or organization" }
+  - { id: b, text: "IAM allow policies at a project level override and revoke IAM allow policies set on the parent folder" }
+  - { id: c, text: "Organization policy constraints are inherited downward by default, and an authorized Organization Policy Administrator can configure overrides at child nodes" }
+  - { id: d, text: "A project can belong to two parent folders simultaneously to combine policies" }
+answer: [a, c]
+explanation:
+  correct: "IAM allow policies are strictly additive down the hierarchy (parent grants always apply to children), whereas organization policy constraints inherit downward and support explicit child overrides by an Organization Policy Administrator."
+  wrong:
+    b: "A child allow policy can add more permissions, never subtract permissions inherited from a parent allow policy."
+    d: "Every resource below the organization node has exactly one parent in the hierarchy."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "About resource hierarchy"
+    checked: 2026-12-08
+    expect: ["organizations, folders, and projects"]
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Organization Policy overview"
+    checked: 2026-12-08
+    expect: ["Organization Policy", "resource hierarchy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

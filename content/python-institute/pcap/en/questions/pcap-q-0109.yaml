@@ -1,0 +1,35 @@
+id: pcap-q-0109
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A small API client maps HTTP status codes to labels. Codes 200 and 404 have their own labels. Every other code must get the label 'Other'."
+question: "Which case must come last in the match block to catch every other status code?"
+options:
+  - { id: a, text: "case 400 | 500:" }
+  - { id: b, text: "case None:" }
+  - { id: c, text: "case _:" }
+  - { id: d, text: "case 'other':" }
+answer: [c]
+explanation:
+  correct: "The wildcard pattern, written as a single underscore, matches any subject value. It must be the last case, so the earlier cases get the first chance to match."
+  wrong:
+    a: "An OR pattern matches each of its subpatterns in turn, so this case matches only 400 or 500."
+    b: "None is a singleton, and the page says it is matched with the is operator, so this case matches only None."
+    d: "A literal pattern succeeds only if the subject equals the literal, so this case never matches an integer status code."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["Wildcard Patterns", "at most one irrefutable case block"]
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["match Statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

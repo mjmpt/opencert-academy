@@ -1,0 +1,35 @@
+id: pcap-q-0144
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A function returns the wrong total. The developer wants to pause at the function and inspect the values.
+  def total(prices):
+      breakpoint()
+      return sum(prices) * 1.2
+question: "What does breakpoint() do when the program runs?"
+options:
+  - { id: a, text: "It skips the rest of the function and returns None." }
+  - { id: b, text: "It stops the whole program at once and exits." }
+  - { id: c, text: "It opens the debugger at that line, and the continue command resumes the program." }
+  - { id: d, text: "It prints a traceback and keeps running without a pause." }
+answer: [c]
+explanation:
+  correct: "The pdb page says breakpoint() is used to break into the debugger. You can then step through the code and continue running without the debugger using the continue command."
+  wrong:
+    a: "breakpoint() opens the debugger at that line. The page does not say it skips the function or returns None."
+    b: "The page says you can continue running without the debugger using the continue command, so the program is not exited."
+    d: "The page describes breakpoint() as a way to enter the debugger. It is not a traceback printer, and the program pauses."
+sources:
+  - url: https://docs.python.org/3/library/pdb.html
+    title: "pdb (Python documentation)"
+    checked: 2026-12-08
+    expect: ["continue running without the debugger using the continue command", "Changed in version 3.7"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

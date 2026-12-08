@@ -1,0 +1,30 @@
+id: mist-q-0057
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-5.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An IT team wants proactive synthetic connectivity and application-reachability checks running overnight across user VLANs before employees arrive, without purchasing standalone hardware sensors."
+question: "Which two statements accurately describe Marvis Minis? (Choose two.)"
+options:
+  - { id: a, text: "Marvis Minis requires buying a dedicated hardware USB sensor for each AP" }
+  - { id: b, text: "Marvis Minis acts as a network digital twin running hourly user-connection tests on APs even when no real user devices are on the network" }
+  - { id: c, text: "Marvis Minis requires no separate license (activated with Marvis for Wireless) and requires APs at the site to run firmware 0.14.29313 or newer" }
+  - { id: d, text: "Admins cannot exclude specific VLANs from Marvis Minis testing" }
+answer: [b, c]
+explanation:
+  correct: "Marvis Minis is a network digital twin that automatically runs hourly connection and application reachability tests on APs even with zero real clients present, requires no separate license beyond Marvis for Wireless, and requires all APs at the site to run firmware 0.14.29313 or newer."
+  wrong:
+    a: "Marvis Minis runs natively on Mist APs without extra hardware sensors."
+    d: "Admins can exclude VLANs from testing at the site or organization level."
+sources:
+  - url: https://www.mist.com/documentation/march-18th-2024-updates/
+    title: "March 18th 2024 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["network digital twin", "0.14.29313 or newer", "does not require a separate license"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

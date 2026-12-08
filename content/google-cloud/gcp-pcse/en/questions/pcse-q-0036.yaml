@@ -1,0 +1,31 @@
+id: pcse-q-0036
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Compute Engine instances in a private subnet have only internal RFC 1918 IP addresses and no external IPs. They need to fetch software artifacts from Cloud Storage and send telemetry to Cloud Logging without traversing the public internet."
+question: "Which subnet setting enables these internal-only VMs to reach Google APIs and services?"
+options:
+  - { id: a, text: "Cloud Armor Adaptive Protection" }
+  - { id: b, text: "Private Google Access" }
+  - { id: c, text: "DNSSEC zone signing" }
+  - { id: d, text: "VPC Flow Logs" }
+answer: [b]
+explanation:
+  correct: "Enabling Private Google Access on a VPC subnet allows VMs with only internal IP addresses to reach Google APIs and services over Google's internal network."
+  wrong:
+    a: "Cloud Armor protects external load balancer backends from L7 attacks and does not route VM traffic to Google APIs."
+    c: "DNSSEC authenticates DNS responses and does not enable private routing to Google APIs."
+    d: "VPC Flow Logs captures network flow telemetry rather than providing connectivity."
+sources:
+  - url: https://cloud.google.com/vpc/docs/private-google-access
+    title: "Private Google Access"
+    checked: 2026-12-08
+    expect: ["Private Google Access", "internal IP addresses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

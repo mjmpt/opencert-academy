@@ -1,0 +1,34 @@
+id: mist-q-0075
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before a change window on a Global 03 organization, an administrator wants to review Mist cloud feature updates, AP firmware release notes, and Mist Edge tunterm release notes, and also clicks an embedded API documentation link that returns an authentication error."
+question: "Which two statements explain where to find update notes and how to fix the embedded documentation link? (Choose two.)"
+options:
+  - { id: a, text: "AP firmware release notes are unavailable online and must be requested via an RMA ticket" }
+  - { id: b, text: "Click the ? menu in the top-right corner of the Mist portal and select Feature Updates, Firmware Updates, or Mist Edge Updates" }
+  - { id: c, text: "Cloud feature updates are published only once per year" }
+  - { id: d, text: "For a non-Global 01 cloud such as Global 03, replace api.mist.com in the embedded documentation URL with the matching regional API host (such as api.ac2.mist.com)" }
+answer: [b, d]
+explanation:
+  correct: "Clicking ? in the top-right corner of the Mist portal links to Feature Updates (biweekly/monthly release notes), Firmware Updates, and Mist Edge Updates; if an embedded API doc link fails authentication on another cloud instance, changing api.mist.com to that cloud's API host (e.g., api.ac2.mist.com for Global 03) resolves it."
+  wrong:
+    a: "AP firmware release notes are directly accessible via ? > Firmware Updates."
+    c: "Mist feature updates are posted on a biweekly/monthly cadence."
+sources:
+  - url: https://www.mist.com/documentation/where-to-check-firmware-release-notes-for-aps-mist-edges/
+    title: "Where to Check Firmware Release Notes for APs / Mist Edges?, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["firmware updates", "feature updates"]
+  - url: https://www.mist.com/documentation/ports-enable-firewall/
+    title: "Ports to enable on your firewall, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["api.ac2.mist.com", "auth error"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

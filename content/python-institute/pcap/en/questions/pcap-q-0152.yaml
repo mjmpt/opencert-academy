@@ -1,0 +1,31 @@
+id: pcap-q-0152
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer leaves three comments on an open pull request. The author changes the code on the same branch and pushes the commits."
+question: "What happens to the pull request after the push?"
+options:
+  - { id: a, text: "A new pull request is opened automatically for the new commits" }
+  - { id: b, text: "The reviewer's comments are deleted" }
+  - { id: c, text: "The existing pull request updates with the new commits" }
+  - { id: d, text: "The branch is locked until the reviewer approves it" }
+answer: [c]
+explanation:
+  correct: "The pull-request page says that pushing commits to the branch updates the existing pull request automatically."
+  wrong:
+    a: "The page describes pushing to the same branch to update the pull request. It does not say a new one is opened."
+    b: "The page describes addressing comments by making changes and pushing them. It does not describe deleting comments."
+    d: "The page does not describe locking a branch. The author pushes to the branch to update the pull request."
+sources:
+  - url: https://devguide.python.org/getting-started/pull-request-lifecycle/
+    title: "Pull request lifecycle (Python Developer's Guide)"
+    checked: 2026-12-08
+    expect: ["When people start adding review comments", "pushing them to automatically update your PR"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -81,13 +81,13 @@ To build a program you can keep and start without Go: `go build -o oca ./cmd/oca
 
 | | |
 |---|---|
-| Courses | 32 certifications from 13 vendor catalogs (and growing) |
-| Lessons | 5,146+ (English courses plus vendor-language translations) |
-| Practice questions | 15,610+ |
+| Courses | 37 certifications from 13 vendor catalogs (and growing) |
+| Lessons | 5,327 (1,125 in English, the rest translations) |
+| Practice questions | 16,306 |
 | Course languages | 13: English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish |
 | Interface languages | 16, including right-to-left Arabic and Urdu |
 
-Courses: AZ-900, AZ-104, AZ-305, AI-901, AI-103, SC-900, SC-200, SC-500 (Microsoft); CLF-C02, AIF-C01, SAA-C03, DVA-C02, AIP-C01 (AWS); Cloud Digital Leader, Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect (Google Cloud); CCNA, CyberOps Associate (Cisco); A+, Network+, Security+, CySA+ (CompTIA); CC, CISSP, CCSP (ISC2); JNCIA-Junos (Juniper); HPE6-A85 (HPE Aruba Networking); 1Z0-811 Java Foundations (Oracle); PCEP (Python Institute); JSE (JS Institute); CPE (C++ Institute).
+Courses: AZ-900, AZ-104, AZ-305, AI-901, AI-103, SC-900, SC-200, SC-500 (Microsoft); CLF-C02, AIF-C01, SAA-C03, DVA-C02, SOA-C03, AIP-C01 (AWS); Cloud Digital Leader, Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Cloud Security Engineer (Google Cloud); CCNA, CyberOps Associate (Cisco); A+, Network+, Security+, CySA+, SecAI+ (CompTIA); CC, CISSP, CCSP (ISC2); JNCIA-Junos, JNCIA-MistAI (Juniper); HPE6-A85 (HPE Aruba Networking); 1Z0-811 Java Foundations (Oracle); PCEP, PCAP (Python Institute); JSE (JS Institute); CPE (C++ Institute).
 
 Each English lesson follows one depth standard (`docs/content-depth.md`): a real admin scenario, the concepts, how it works in practice, common traps, the exam focus and a summary, at 1,100 words or more. A checkpoint quiz follows every three lessons.
 

@@ -1,0 +1,34 @@
+id: secai-q-0053
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A red-team report warns the board about how threat actors adopt artificial intelligence during resource development and payload creation (MITRE ATT&CK T1588.007)."
+question: "Which two ways does AI enhance adversary attack vectors? (Choose two.)"
+options:
+  - { id: a, text: "Generating polymorphic malware variants that rapidly alter structure to evade static signature detection" }
+  - { id: b, text: "Guaranteeing that adversaries cannot obtain exploits or malware from third-party markets" }
+  - { id: c, text: "Automatically reporting adversary infrastructure to CISA via the JCDC playbook" }
+  - { id: d, text: "Accelerating adversary capability acquisition and malicious script or exploit generation via malicious use of generative AI" }
+answer: [a, d]
+explanation:
+  correct: "CompTIA SecAI+ and MITRE ATT&CK (T1588.007 Artificial Intelligence) highlight adversaries using AI to obtain or develop capabilities faster and generate polymorphic malware and malicious scripts."
+  wrong:
+    b: "Adversaries actively combine AI tools with third-party malware and exploit acquisition."
+    c: "Voluntary JCDC sharing is a defensive practice by defenders and providers, not an attacker behavior."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/secai/
+    title: "CompTIA SecAI+ V1 Certification Overview"
+    checked: 2026-12-08
+    expect: ["polymorphic malware", "malicious use of generative AI"]
+  - url: https://attack.mitre.org/techniques/T1588/
+    title: "MITRE ATT&CK T1588: Obtain Capabilities"
+    checked: 2026-12-08
+    expect: ["T1588.007", "Artificial Intelligence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

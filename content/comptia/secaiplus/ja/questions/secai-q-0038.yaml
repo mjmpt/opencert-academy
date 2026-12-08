@@ -1,0 +1,15 @@
+id: secai-q-0038
+exam: secaiplus
+lang: ja
+scenario: "マルチクラウド企業が Azure OpenAI と Amazon Bedrock の両方で生成 AI ワークロードを実行しており、リアルタイムの AI 脅威アラートをセキュリティ運用ワークフローへ相関付けたいと考えています。"
+question: "AI ワークロード向けに専用のランタイム監視とアラート機能を提供する 2 つのクラウドネイティブ機能を選択してください。"
+options:
+  - { id: a, text: "アクティビティおよびプロンプト証跡アラートを生成し Defender XDR と統合する Microsoft Defender for Cloud の AI 脅威保護" }
+  - { id: b, text: "パブリック権威リゾルバー上での静的な DNS ゾーンファイルのハッシュ化" }
+  - { id: c, text: "アラート疲れを防ぐための CloudTrail 管理イベントの無効化" }
+  - { id: d, text: "異常なモデル呼び出しやコストハーベスティングについて Bedrock と SageMaker のアクティビティを監視する Amazon GuardDuty AI Protection" }
+explanation:
+  correct: "Defender for Cloud の AI 脅威保護はジェイルブレイク、データ漏えい、認証情報窃取を検知して Defender XDR でアラートを相関付け、GuardDuty AI Protection は異常な呼び出しやコストハーベスティングについて Bedrock と SageMaker のデータイベントを監視します。"
+  wrong:
+    b: "DNS ゾーンのハッシュ化は、AI モデルのプロンプトやクラウド AI API の挙動を検査しません。"
+    c: "CloudTrail を無効にすると、GuardDuty やセキュリティ調査に必要な基盤となる監査の可視性が失われます。"

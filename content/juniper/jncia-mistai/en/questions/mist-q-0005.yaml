@@ -1,0 +1,30 @@
+id: mist-q-0005
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-1.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a PCI DSS readiness review, an external auditor asks how Mist handles payment-card traffic isolation and how Mist secures administrative access and event logs in its cloud platform."
+question: "Which two statements accurately describe Juniper Mist cloud security and compliance? (Choose two.)"
+options:
+  - { id: a, text: "The Mist cloud is outside the cardholder data environment because it does not carry wireless packet data" }
+  - { id: b, text: "Mist APs ship with a default SNMP community string that admins must change during Day-0 onboarding" }
+  - { id: c, text: "All event logs are stored in centralized servers in the Mist cloud platform hosted in a SOC 2 Type 2 data center" }
+  - { id: d, text: "All wireless frames from POS terminals are tunneled to the Mist cloud for WxLAN policy enforcement" }
+answer: [a, c]
+explanation:
+  correct: "The Mist cloud does not carry wireless packet data, keeping it outside the cardholder data environment, and all event logs are stored centrally in a SOC 2 Type 2 data center with audit trails and obfuscation."
+  wrong:
+    b: "Mist does not have default passwords, encryption keys, or SNMP community strings."
+    d: "WxLAN policies are enforced inline at the wireless infrastructure; wireless packet payloads do not travel to the Mist cloud."
+sources:
+  - url: https://www.mist.com/documentation/ensuring-pci-dss-compliance-with-the-juniper-mist-cloud-2/
+    title: "Ensuring PCI DSS Compliance with the Juniper Mist Cloud, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["does not carry any wireless packet data", "soc 2 type 2 data center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

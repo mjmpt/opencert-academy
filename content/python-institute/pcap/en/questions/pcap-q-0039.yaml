@@ -1,0 +1,44 @@
+id: pcap-q-0039
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  class PaymentError(Exception):
+      def __init__(self, code, message):
+          super().__init__(message)
+          self.code = code
+
+  try:
+      raise PaymentError(402, "card declined")
+  except PaymentError as err:
+      print(err.code, err.args[0])
+question: "What is printed?"
+options:
+  - { id: a, text: "card declined 402" }
+  - { id: b, text: "TypeError, because __init__ cannot take two arguments" }
+  - { id: c, text: "402 ('card declined',)" }
+  - { id: d, text: "402 card declined" }
+answer: [d]
+explanation:
+  correct: "self.code holds 402. super().__init__(message) sets args to ('card declined',), so args[0] is the message text."
+  wrong:
+    a: "The code is printed first, then the first argument of args. The order is not reversed."
+    b: "__init__ takes self, code and message, so the call with two values is valid."
+    c: "args[0] is the string itself. The tuple brackets are not printed."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["args"]
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "8. Errors and Exceptions (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["User-defined Exceptions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

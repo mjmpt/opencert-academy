@@ -1,0 +1,31 @@
+id: pcse-q-0031
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A centralized network security team must manage all VPC subnets, firewall rules, and Cloud Interconnect routes in one location, while allowing 15 application teams to deploy Compute Engine VMs and GKE clusters inside separate projects with independent IAM permissions."
+question: "Which VPC architecture should the network security team deploy?"
+options:
+  - { id: a, text: "Create 15 standalone VPCs connected in a full mesh with VPC Network Peering" }
+  - { id: b, text: "Deploy all 15 application workloads inside a single shared project" }
+  - { id: c, text: "Configure a Shared VPC in a central host project and attach the 15 application projects as service projects" }
+  - { id: d, text: "Connect 15 standalone VPCs over public external IP addresses through Cloud NAT" }
+answer: [c]
+explanation:
+  correct: "Shared VPC centralizes VPC networks, subnets, routes, and firewall administration in a host project owned by network security while permitting service project teams to deploy and manage compute resources using those subnets."
+  wrong:
+    a: "Full-mesh VPC peering decentralizes firewall management and scales poorly as project counts grow."
+    b: "Putting all teams in one project collapses project-level IAM, billing, and quota boundaries."
+    d: "Routing internal application communication over external IPs increases exposure and latency."
+sources:
+  - url: https://cloud.google.com/vpc/docs/shared-vpc
+    title: "Shared VPC"
+    checked: 2026-12-08
+    expect: ["Shared VPC", "host project", "service projects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

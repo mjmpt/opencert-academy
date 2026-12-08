@@ -1,0 +1,15 @@
+id: pcse-q-0060
+exam: gcp-pcse
+lang: ja
+scenario: "プラットフォームチームは、組織ポリシーとSecurity Health Analyticsの検出器構成をGitで宣言的に定義し、管理者がGoogle Cloudコンソールで手動で制御を変更したときにはいつでも自動的にアラートを受信したいと考えています。"
+question: "予防的なPolicy-as-Codeとドリフト検出をサポートするSecurity Command Centerの2つの機能はどれですか。"
+options:
+  - { id: a, text: "毎週Cloud Loggingシンクを手動でCSVにエクスポートする" }
+  - { id: b, text: "TerraformまたはYAML経由でSecurity Command Centerのセキュリティポスチャ（ポスチャテンプレート）をデプロイする" }
+  - { id: c, text: "ライブの制御がデプロイ済みポスチャから乖離したときに生成されるセキュリティポスチャのドリフト検出結果を監視する" }
+  - { id: d, text: "すべてのフォルダで組織ポリシーの継承を無効化する" }
+explanation:
+  correct: "Security Command Centerのセキュリティポスチャを使用すると、チームは組織ポリシーと検出器を宣言的なポスチャ（Terraform/YAML経由でデプロイ可能）として定義でき、ライブ設定が乖離した場合に継続的にドリフト検出結果を生成します。"
+  wrong:
+    a: "手動のCSVエクスポートは事後的であり、宣言的な予防的ポスチャを強制しません。"
+    d: "ポリシー継承を無効化すると、構成ドリフトを防ぐのではなく集中ガバナンスが損なわれます。"

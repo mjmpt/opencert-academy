@@ -1,0 +1,30 @@
+id: soa-q-0037
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer deleted a config file in a versioned S3 bucket by mistake. The team wants to understand what the delete did and how to get the file back."
+question: "Choose TWO correct statements about S3 versioning. The answer lists both ids."
+options:
+  - { id: a, text: "A delete request on a versioned object inserts a delete marker, and the earlier versions stay in the bucket." }
+  - { id: b, text: "Versioning is turned on by default for every new bucket." }
+  - { id: c, text: "The team can restore the previous version by removing the delete marker or copying an older version." }
+  - { id: d, text: "Versioning removes the storage cost for old versions." }
+answer: [a, c]
+explanation:
+  correct: "With versioning on, a delete adds a delete marker as the current version, and older versions remain. Removing the delete marker or copying an earlier version brings the file back."
+  wrong:
+    b: "Versioning is a bucket setting that the team turns on. It is not the default for new buckets in this scenario."
+    d: "Old versions keep incurring storage charges until the team removes them or a lifecycle rule expires them."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html
+    title: "Retaining multiple versions of objects with S3 Versioning"
+    checked: 2026-12-08
+    expect: ["delete marker"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

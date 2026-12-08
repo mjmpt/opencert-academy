@@ -1,0 +1,30 @@
+id: mist-q-0051
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations lead creates an Alert Template under Monitor > Alerts > Alerts Configuration and adds three admins as email recipients. One admin confirms their email address is correct but receives no alert emails."
+question: "Which two facts accurately explain Mist's Alert Framework behavior? (Choose two.)"
+options:
+  - { id: a, text: "If an admin disables email notifications, alerts are also hidden from the Monitor > Alerts UI page" }
+  - { id: b, text: "Each admin must individually enable email notifications in their own My Account settings to receive alert emails" }
+  - { id: c, text: "AP Level Insights cannot highlight a custom time period on the graph" }
+  - { id: d, text: "Alerts are categorized across infrastructure, Marvis, and security and color-coded by severity (red critical, orange warning, blue information)" }
+answer: [b, d]
+explanation:
+  correct: "Admins must individually enable email notifications in My Account to receive alert emails even when listed on a template, and Mist alerts cover infrastructure, Marvis, and security with red (critical), orange (warning), and blue (information) severity colors."
+  wrong:
+    a: "Enabled alerts without email notifications still appear on the Monitor > Alerts page."
+    c: "Both Site Insights and AP Level Insights allow dragging and highlighting a specific time period on the graph."
+sources:
+  - url: https://www.mist.com/documentation/alerts/
+    title: "Alert Framework, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["individually enable email notifications", "red=critical, orange=warning, blue=information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

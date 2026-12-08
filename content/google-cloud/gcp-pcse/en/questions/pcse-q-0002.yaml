@@ -1,0 +1,35 @@
+id: pcse-q-0002
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise configures SAML 2.0 single sign-on (SSO) between its corporate identity provider (IdP) and Cloud Identity. During an incident drill, the external IdP becomes unreachable and platform administrators must still recover the Google Cloud organization."
+question: "How should the security team ensure emergency access remains available?"
+options:
+  - { id: a, text: "Disable SAML SSO across all organizational units permanently" }
+  - { id: b, text: "Create a shared super administrator account synced through GCDS" }
+  - { id: c, text: "Keep dedicated super administrator accounts that bypass SSO and require hardware security keys" }
+  - { id: d, text: "Store service account JSON keys in a local vault for console sign-in" }
+answer: [c]
+explanation:
+  correct: "Super administrator accounts bypass external SAML SSO by design so administrators can still sign in to Google Cloud and Cloud Identity if the external IdP experiences an outage, provided those accounts are protected with hardware security keys."
+  wrong:
+    a: "Disabling SSO for all users removes centralized corporate authentication controls."
+    b: "Super administrator accounts should never be shared, and syncing them from external directories ties recovery to external sync tooling."
+    d: "Service account keys authenticate API workloads, not interactive console administrator sessions."
+sources:
+  - url: https://cloud.google.com/architecture/identity/single-sign-on
+    title: "Single sign-on"
+    checked: 2026-12-08
+    expect: ["single sign-on", "identity provider"]
+  - url: https://cloud.google.com/resource-manager/docs/super-admin-best-practices
+    title: "Super administrator account best practices"
+    checked: 2026-12-08
+    expect: ["super admin", "security key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

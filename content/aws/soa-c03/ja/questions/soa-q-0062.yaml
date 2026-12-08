@@ -1,0 +1,15 @@
+id: soa-q-0062
+exam: soa-c03
+lang: ja
+scenario: "ある企業では、バケットポリシーによって公開されたバケットから、データが漏えいしました。セキュリティ責任者は、バケットポリシーが公開アクセスを許可しようとしても、アカウント内のすべてのバケットで公開アクセスを止める統制を求めています。"
+question: "S3 Block Public Access に関する正しい記述を 2 つ選んでください。解答には両方の ID を記載します。"
+options:
+  - { id: a, text: "アカウントレベルの Block Public Access の設定は、アカウント内のすべてのバケットに適用される。" }
+  - { id: b, text: "Block Public Access は新しいバケットでは既定でオフになっているため、バケットごとに手作業で変更しなければならない。" }
+  - { id: c, text: "Block Public Access には、組み合わせて使える 4 つの設定がある。" }
+  - { id: d, text: "公開アクセスを許可するバケットポリシーは、Block Public Access の設定を上書きする。" }
+explanation:
+  correct: "Block Public Access には 4 つの設定があり、アカウントレベルの設定はアカウント内のすべてのバケットを対象とします。バケットポリシーが公開アクセスを許可しようとしても、公開アクセスを止められます。"
+  wrong:
+    b: "新しいバケットでは Block Public Access が既定で有効になっているため、この記述は正しくありません。"
+    d: "Block Public Access の設定は、公開アクセスを与えるバケットポリシーより優先されます。"

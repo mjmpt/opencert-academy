@@ -1,0 +1,31 @@
+id: mist-q-0050
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "To prove whether a DHCP offer is ever reaching a Mist AP from the upstream switch, an engineer opens Network > Packet Captures and wants to capture wired packets on the AP's eth0 port alongside wireless frames at the same time."
+question: "What capability and limitation apply to Wired Packet Capture on a Mist AP?"
+options:
+  - { id: a, text: "The AP can capture both wired eth0 packets and wireless frames simultaneously on every radio" }
+  - { id: b, text: "The AP can capture wired packets on eth0 using tcpdump expressions, or wireless packets, but cannot capture both simultaneously" }
+  - { id: c, text: "Wired packet capture works only on EX switches and cannot run on Mist APs" }
+  - { id: d, text: "The tcpdump expression builder requires removing the vlan keyword before starting capture" }
+answer: [b]
+explanation:
+  correct: "Mist APs (0.5.x+) can run wired packet captures on the eth0 port using tcpdump expressions under Network > Packet Captures to inspect traffic toward DHCP/RADIUS/DNS servers, but simultaneous wired and wireless capture is not supported."
+  wrong:
+    a: "Simultaneous capture of both wireless and wired packets on the AP is not available."
+    c: "Mist APs support wired packet captures directly from their eth0 interface."
+    d: "Mist warns NOT to remove the automatically inserted vlan keyword in the tcpdump expression builder."
+sources:
+  - url: https://www.mist.com/documentation/wired-packet-capture/
+    title: "Wired Packet Capture, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["eth0 port", "simultaneous capture of both is not yet available"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

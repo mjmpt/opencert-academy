@@ -1,0 +1,16 @@
+id: pcse-q-0038
+exam: gcp-pcse
+lang: ja
+scenario: "ある銀行は、プライマリデータセンターとGoogleのエッジルーター間で100 GbpsのDedicated Interconnectリンクを運用しています。コンプライアンス要件により、IPsecカプセル化によるスループット低下を伴わずに、オンプレミスルーターとGoogleエッジ間の物理ファイバー区間全体でリンク層暗号化が求められています。"
+question: "Dedicated Interconnect上でIEEE 802.1AEリンク層暗号化を提供する機能はどれですか。"
+options:
+  - { id: a, text: "MACsec for Cloud Interconnect" }
+  - { id: b, text: "Cloud Armorセキュリティポリシー" }
+  - { id: c, text: "VPCネットワークピアリング" }
+  - { id: d, text: "限定公開のGoogleアクセス" }
+explanation:
+  correct: "MACsec for Cloud InterconnectはIEEE 802.1AE（Media Access Control Security）を使用して、オンプレミスルーターとGoogleのエッジルーター間の物理リンク上のトラフィックをラインレートで直接暗号化します。"
+  wrong:
+    b: "Cloud Armorはロードバランサーでレイヤー7 HTTPフィルタリングを提供するものであり、レイヤー2リンク暗号化ではありません。"
+    c: "VPCネットワークピアリングは2つのVPCネットワークを内部的に接続するものであり、物理的なInterconnectファイバーリンクは暗号化しません。"
+    d: "限定公開のGoogleアクセスは内部専用VMがGoogle APIに到達できるようにするものであり、Interconnectリンクを暗号化しません。"

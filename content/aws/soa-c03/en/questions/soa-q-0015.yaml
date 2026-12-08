@@ -1,0 +1,31 @@
+id: soa-q-0015
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reporting job runs heavy SELECT queries on the primary RDS instance. Write latency rises during the job. The reports can tolerate data that is a few seconds old."
+question: "Which change reduces the load on the primary instance?"
+options:
+  - { id: a, text: "Create a read replica and point the reporting queries at its endpoint." }
+  - { id: b, text: "Turn on Multi-AZ and send the reporting queries to the standby." }
+  - { id: c, text: "Increase the allocated storage of the primary instance." }
+  - { id: d, text: "Turn off automated backups on the primary instance." }
+answer: [a]
+explanation:
+  correct: "A read replica receives changes from the primary asynchronously, so its data can lag slightly. Reporting queries on the replica take read load off the primary."
+  wrong:
+    b: "The Multi-AZ standby provides failover support and does not serve read traffic."
+    c: "More storage does not reduce query load on the primary."
+    d: "Backups do not add read capacity. Turning them off also removes recovery points."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+    title: "Working with DB instance read replicas"
+    checked: 2026-12-08
+    expect: ["asynchronously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

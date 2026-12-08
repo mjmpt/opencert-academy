@@ -1,0 +1,31 @@
+id: mist-q-0073
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator needs to open an urgent Mist support ticket for a connected AP experiencing client authentication drops and wants to send AP diagnostic logs before rebooting the AP."
+question: "What is the correct procedure for sending AP logs and opening the ticket?"
+options:
+  - { id: a, text: "Click Utilities -> Send AP Log to Mist on the AP page and wait at least 1 minute before rebooting, then click ? -> Support Tickets -> Create a Ticket (or email support@mist.com)" }
+  - { id: b, text: "Reboot the AP first to clear memory, then call the Mist 24/7 phone hotline to dictate the serial number" }
+  - { id: c, text: "Download the logs locally via SSH and upload them to Organization > Audit Logs" }
+  - { id: d, text: "Send AP logs only after releasing the AP from Organization > Inventory" }
+answer: [a]
+explanation:
+  correct: "Sending AP logs via Utilities -> Send AP Log to Mist takes 30 seconds to 1 minute, so you must wait at least 1 minute before rebooting; tickets are created via ? -> Support Tickets -> Create a Ticket (24/7 urgent priority available; Mist does not use a support phone number to open tickets) or by emailing support@mist.com."
+  wrong:
+    b: "Mist states it does not have a phone number for opening tickets (you create an urgent priority ticket in the portal or email support@mist.com), and logs must be sent before rebooting."
+    c: "AP diagnostic logs are sent directly from the AP's Utilities menu, not uploaded to Audit Logs."
+    d: "Releasing an AP disconnects it from your org and prevents sending logs from the portal."
+sources:
+  - url: https://www.mist.com/documentation/open-support-ticket-2/
+    title: "How to open a support ticket, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["send ap log to mist", "support tickets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

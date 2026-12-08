@@ -1,0 +1,31 @@
+id: pcse-q-0033
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise is ready to place 25 active production analytics projects into a VPC Service Controls perimeter, but the team needs to verify whether any automated ETL pipelines or cross-project calls would fail before enforcing blocks."
+question: "How should the security engineer test the perimeter safely in production?"
+options:
+  - { id: a, text: "Enforce the perimeter immediately and roll back if tickets arrive" }
+  - { id: b, text: "Configure the VPC Service Controls perimeter in dry run mode and inspect audit logs for violations" }
+  - { id: c, text: "Create a temporary IAM deny policy in audit-only mode" }
+  - { id: d, text: "Disable BigQuery and Cloud Storage APIs for one hour during off-peak hours" }
+answer: [b]
+explanation:
+  correct: "VPC Service Controls dry run mode logs requests that would violate the proposed perimeter policy without denying them, letting teams discover missing ingress/egress rules or access levels safely."
+  wrong:
+    a: "Immediate enforcement can cause unexpected outages for legitimate cross-project pipelines."
+    c: "IAM deny policies enforce permission blocks rather than simulating VPC Service Controls perimeter checks."
+    d: "Disabling APIs causes full downtime and does not identify which cross-perimeter flows need rules."
+sources:
+  - url: https://cloud.google.com/vpc-service-controls/docs/dry-run-mode
+    title: "Dry run mode for service perimeters"
+    checked: 2026-12-08
+    expect: ["dry run mode", "not denied, only logged"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

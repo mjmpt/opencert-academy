@@ -1,0 +1,34 @@
+id: pcse-q-0050
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security architect is documenting Google Cloud's encryption at rest capabilities and hardware security module options for an upcoming regulatory review."
+question: "Which two statements accurately describe encryption at rest and Cloud KMS key storage in Google Cloud?"
+options:
+  - { id: a, text: "Google Cloud encrypts customer content at rest by default using AES-256 without any customer configuration" }
+  - { id: b, text: "Customer data stored in Cloud Storage and BigQuery remains unencrypted unless CMEK is manually enabled" }
+  - { id: c, text: "Cloud HSM hosts encryption keys and performs cryptographic operations inside FIPS 140-2 Level 3 certified hardware security modules" }
+  - { id: d, text: "Cloud HSM requires customers to rack and maintain physical HSM appliances inside their own data centers" }
+answer: [a, c]
+explanation:
+  correct: "Google Cloud encrypts all customer content at rest by default using AES-256, and Cloud HSM provides a managed cluster of FIPS 140-2 Level 3 certified HSMs in Cloud KMS."
+  wrong:
+    b: "Google Cloud services encrypt data at rest by default even when CMEK is not configured."
+    d: "Cloud HSM is a Google-managed cloud service; customers do not maintain physical HSM appliances."
+sources:
+  - url: https://cloud.google.com/docs/security/encryption/default-encryption
+    title: "Default encryption at rest"
+    checked: 2026-12-08
+    expect: ["AES-256", "encryption at rest"]
+  - url: https://cloud.google.com/kms/docs/hsm
+    title: "Cloud HSM"
+    checked: 2026-12-08
+    expect: ["Cloud HSM", "FIPS 140-2 Level 3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

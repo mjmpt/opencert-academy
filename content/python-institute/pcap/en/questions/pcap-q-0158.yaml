@@ -1,0 +1,35 @@
+id: pcap-q-0158
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An AI assistant suggests eval() to turn user text such as '[1, 2, 3]' into a list. The reviewer wants a function that accepts only plain Python literals."
+question: "Which function should the team use?"
+options:
+  - { id: a, text: "ast.literal_eval" }
+  - { id: b, text: "eval" }
+  - { id: c, text: "int" }
+  - { id: d, text: "print" }
+answer: [a]
+explanation:
+  correct: "The ast page says literal_eval evaluates a string containing only a Python literal. It is not capable of evaluating arbitrarily complex expressions."
+  wrong:
+    b: "The ast page describes literal_eval as the function for evaluating only Python literals. The page does not describe eval that way."
+    c: "The ast page describes literal_eval for Python literal values. int is not described there as a literal evaluator."
+    d: "print writes objects to a text stream. It does not convert text into a list."
+sources:
+  - url: https://docs.python.org/3/library/ast.html
+    title: "ast (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Evaluate an expression node or a string containing only a Python literal", "It is not capable of evaluating arbitrarily complex expressions"]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Print objects to the text stream"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

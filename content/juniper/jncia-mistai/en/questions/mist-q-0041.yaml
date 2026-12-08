@@ -1,0 +1,31 @@
+id: mist-q-0041
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a phased network upgrade, a company has Mist Access Assurance deployed for Mist APs, while several buildings still use third-party Cisco switches and Aruba controllers that support only standard UDP RADIUS."
+question: "How can those third-party switches and controllers authenticate clients using Mist Access Assurance?"
+options:
+  - { id: a, text: "Enable Access Assurance directly in the third-party device's local web UI without any proxy" }
+  - { id: b, text: "Point RADIUS from the third-party devices to Mist Edge acting as an authentication proxy, which converts RADIUS to secure RadSec" }
+  - { id: c, text: "Install the Mist AI mobile app on a desktop server to relay UDP 1812 packets" }
+  - { id: d, text: "Configure an EX switch as a static NAT gateway in front of the Mist cloud" }
+answer: [b]
+explanation:
+  correct: "For third-party network infrastructure such as Cisco switches or Aruba controllers, Mist Edge serves as an authentication proxy: third-party devices send RADIUS to Mist Edge, and Mist Edge converts it to secure RadSec toward Access Assurance."
+  wrong:
+    a: "Third-party devices without native Mist RadSec integration require Mist Edge as the RADIUS-to-RadSec authentication proxy."
+    c: "The Mist AI mobile app is for hardware installation and onboarding, not proxying RADIUS."
+    d: "An EX switch does not act as a RADIUS-to-RadSec proxy for third-party network devices."
+sources:
+  - url: https://www.mist.com/documentation/introduction-to-mist-access-assurance-part-1/
+    title: "Introduction to Mist Access Assurance part 1, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["third-party network infrastructure", "authentication proxy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

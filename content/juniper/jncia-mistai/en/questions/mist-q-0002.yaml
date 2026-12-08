@@ -1,0 +1,31 @@
+id: mist-q-0002
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A healthcare company based in Frankfurt needs its Mist management plane hosted in Germany to satisfy regional data residency rules. A new administrator opens the Mist global sign-in page to create an account."
+question: "What must the administrator do when selecting Create Account on the Mist global sign-in page?"
+options:
+  - { id: a, text: "Choose the target region so the account is created in that region's default cloud instance" }
+  - { id: b, text: "Create the account in Global 01 first and then migrate the organization to EMEA 01 via support ticket" }
+  - { id: c, text: "Specify a custom DNS CNAME before selecting a cloud region" }
+  - { id: d, text: "Enable two-factor authentication before the region chooser becomes visible" }
+answer: [a]
+explanation:
+  correct: "When selecting Create Account on the global sign-in page, you choose a region (such as EMEA 01 in Germany), which directs you to the account creation page for that region's default cloud instance."
+  wrong:
+    b: "Accounts and organizations are created directly on the chosen regional cloud instance rather than migrated from Global 01."
+    c: "No custom DNS CNAME is required to choose a Mist cloud region."
+    d: "Two-factor authentication is configured inside My Account after the account is created."
+sources:
+  - url: https://www.mist.com/documentation/cloud-instances/
+    title: "Cloud Instances, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["choose a region", "emea 01"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

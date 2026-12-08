@@ -1,0 +1,31 @@
+id: soa-q-0001
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web app on EC2 writes application errors to /var/log/app/app.log. The team wants an alarm when more than 10 lines containing ERROR appear within five minutes."
+question: "Which setup meets this requirement with the least custom work?"
+options:
+  - { id: a, text: "Enable detailed monitoring on the instance and alarm on CPUUtilization." }
+  - { id: b, text: "Create a dashboard that counts ERROR lines and email it every hour." }
+  - { id: c, text: "Install the CloudWatch agent to send the log file, create a metric filter on the ERROR pattern, and alarm on the resulting metric." }
+  - { id: d, text: "Alarm on the StatusCheckFailed metric of the instance." }
+answer: [c]
+explanation:
+  correct: "The CloudWatch agent sends the log file to CloudWatch Logs. A metric filter turns matching log events into a metric, and an alarm watches that metric."
+  wrong:
+    a: "CPUUtilization measures processor use. It does not count application errors in a log file."
+    b: "A dashboard displays data. It does not create an alarm or count log lines for alerting."
+    d: "StatusCheckFailed reports instance and system health. It does not show application log content."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+    title: "Creating metrics from log events using filters"
+    checked: 2026-12-08
+    expect: ["metric filters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

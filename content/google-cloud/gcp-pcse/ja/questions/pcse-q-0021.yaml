@@ -1,0 +1,16 @@
+id: pcse-q-0021
+exam: gcp-pcse
+lang: ja
+scenario: "ある企業は3つの製品ラインにわたってProduction、Staging、Sandboxワークロードを運用しています。セキュリティアーキテクトは、すべてのProductionプロジェクトに厳格な組織ポリシーとIAM境界を強制しつつ、Sandboxの管理を製品チームに委任したいと考えています。"
+question: "セキュリティアーキテクトはGoogle Cloudのリソース階層をどのように構成すべきですか。"
+options:
+  - { id: a, text: "組織ノードの配下に環境別フォルダ（Production、Staging、Sandbox）を作成してプロジェクトをグループ化する" }
+  - { id: b, text: "ラベルで分離してすべてのProductionおよびSandboxリソースを単一のプロジェクト内に配置する" }
+  - { id: c, text: "フォルダを使用せずに3つの独立したGoogle Cloud組織を作成する" }
+  - { id: d, text: "Compute Engineインスタンスメタデータを使用してProductionとSandboxのIAMポリシーを分離する" }
+explanation:
+  correct: "Google Cloudリソース階層のフォルダを使用すると、環境や部門ごとにプロジェクトをグループ化できるため、IAMロールと環境固有の組織ポリシーをきれいに下位へ継承させることができます。"
+  wrong:
+    b: "ラベルは1つのプロジェクト内でIAMや組織ポリシーの分離境界を作成しません。"
+    c: "別々の組織に分割すると、一元化されたID、請求、組織全体のガバナンスが不必要に分断されます。"
+    d: "Compute EngineインスタンスメタデータはプロジェクトレベルのIAMや組織ポリシーを制御しません。"

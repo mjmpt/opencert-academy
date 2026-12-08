@@ -1,0 +1,31 @@
+id: pcse-q-0018
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "External auditors need read-only access to a BigQuery dataset for a two-week compliance review, and their access must automatically stop working after the end date without relying on someone remembering to remove the binding manually."
+question: "Which IAM feature enforces automatic expiration on the role binding?"
+options:
+  - { id: a, text: "An IAM deny policy applied at the dataset level" }
+  - { id: b, text: "An IAM Condition on the allow policy binding using request.time" }
+  - { id: c, text: "A VPC firewall rule with a scheduled cron job" }
+  - { id: d, text: "An organization policy constraint on resource locations" }
+answer: [b]
+explanation:
+  correct: "IAM Conditions let you attach attribute-based expressions such as request.time < timestamp(...) to an allow policy binding so permissions are granted only until the specified expiration time."
+  wrong:
+    a: "IAM deny policies cannot attach directly to individual BigQuery datasets and are designed for broad guardrails rather than automatic time-limited grants."
+    c: "VPC firewall rules filter VM network packets and do not expire IAM permissions on BigQuery APIs."
+    d: "Resource location constraints restrict where resources are created, not when a user's role expires."
+sources:
+  - url: https://cloud.google.com/iam/docs/conditions-overview
+    title: "Overview of IAM Conditions"
+    checked: 2026-12-08
+    expect: ["IAM Conditions", "attribute-based access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

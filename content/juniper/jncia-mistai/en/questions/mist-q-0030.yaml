@@ -1,0 +1,31 @@
+id: mist-q-0030
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician investigates intermittent VoIP audio glitches using Mist's Client Roaming Visualization (`roaming of <client>`) and sees both a warning roam icon and a bad roam icon on the timeline."
+question: "What do the warning roam and bad roam indicators represent in Client Roaming Visualization?"
+options:
+  - { id: a, text: "Warning means 802.11r was used; bad means the client switched from 5 GHz to 2.4 GHz" }
+  - { id: b, text: "Warning means transient associations lasted under 10 seconds; bad means DNS latency spiked" }
+  - { id: c, text: "Warning means RSSI improved by 6 dB; bad means the client changed its DHCP lease" }
+  - { id: d, text: "Warning occurs when the client switches radio bands (such as 5 GHz to 2.4 GHz) or WLANs during a roam; bad occurs when the client roams to an AP with a worse, low RSSI" }
+answer: [d]
+explanation:
+  correct: "In Client Roaming Visualization, a warning roam indicates the client switched bands (e.g., 5 GHz to 2.4 GHz) or WLANs during the roam, whereas a bad roam indicates low RSSI when roaming to an AP with worse signal strength."
+  wrong:
+    a: "Band switching from 5 GHz to 2.4 GHz triggers the warning status, not bad; 802.11r does not trigger a warning."
+    b: "Transient associations appear as dots on the timeline; DNS latency is tracked in Time to Connect SLE, not roam status."
+    c: "Improving RSSI is a good roam, not a warning."
+sources:
+  - url: https://www.mist.com/documentation/client-roaming/
+    title: "Client Roaming Visualization, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["bad roam statuses", "different radio band"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

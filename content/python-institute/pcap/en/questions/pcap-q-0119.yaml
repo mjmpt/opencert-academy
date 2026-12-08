@@ -1,0 +1,31 @@
+id: pcap-q-0119
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team passes a lambda to a helper function. A reviewer asks what a lambda can and cannot contain."
+question: "Which statement about lambda expressions is true?"
+options:
+  - { id: a, text: "A lambda can hold a for loop in its body." }
+  - { id: b, text: "A lambda must be given a name with def before it is used." }
+  - { id: c, text: "A lambda creates an anonymous function whose body is one expression." }
+  - { id: d, text: "A lambda returns None unless it contains a return statement." }
+answer: [c]
+explanation:
+  correct: "Lambda expressions are used to create anonymous functions. The body is a single expression, and its value is the result."
+  wrong:
+    a: "A lambda cannot contain statements, and a for loop is a statement."
+    b: "A lambda creates an anonymous function, so it does not need a def statement or a name."
+    d: "A lambda returns the value of its expression. It has no return statement."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["Lambda expressions (sometimes called lambda forms) are used to create anonymous", "cannot contain statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

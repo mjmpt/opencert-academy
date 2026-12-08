@@ -1,0 +1,34 @@
+id: mist-q-0022
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An MSP manages a staging organization (Org-A) and two customer organizations (Org-B and Org-C). Purchased active subscriptions were claimed into Org-A and transferred to Org-B. Later, an admin wants to move spare licenses from Org-B to Org-C and also clean up expired subscriptions in Org-B."
+question: "Which two rules apply to MSP subscription transfers and removing expired subscriptions? (Choose two.)"
+options:
+  - { id: a, text: "Trial and evaluation licenses in Org-A can be transferred to Org-B in the same way as purchased licenses" }
+  - { id: b, text: "Subscriptions transferred from Org-A to Org-B can only be transferred back to Org-A, not onward from Org-B to Org-C" }
+  - { id: c, text: "A site-group Network Admin can transfer active subscriptions from the MSP dashboard" }
+  - { id: d, text: "Expired subscriptions can be removed from an organization using PUT /api/v1/orgs/:org_id/licenses with op set to delete" }
+answer: [b, d]
+explanation:
+  correct: "MSP subscription transfers are limited to 1 hop from the originally claimed org (so Org-B can only return them to Org-A, not send them to Org-C), and expired subscriptions can be removed via PUT /api/v1/orgs/:org_id/licenses with {\"op\": \"delete\", \"subscription_id\": \"...\"}."
+  wrong:
+    a: "Only purchased active subscriptions can be transferred, not trial, eval, or usage-based licenses."
+    c: "Only MSP Super Users can perform subscription transfers."
+sources:
+  - url: https://www.mist.com/documentation/move-subscriptions-between-organizations/
+    title: "Move Subscriptions between Organizations, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["1 hop", "only purchased subs"]
+  - url: https://www.mist.com/documentation/removing-expired-subscriptions/
+    title: "Removing Expired Subscriptions, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["put", "\"op\": \"delete\""]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

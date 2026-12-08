@@ -1,0 +1,31 @@
+id: secai-q-0017
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A threat-modeling team needs a vendor-neutral taxonomy to classify whether an adversary has white-box or black-box model access and whether the attack targets availability, integrity, or privacy."
+question: "Which resource provides this structured taxonomy for adversarial machine learning?"
+options:
+  - { id: a, text: "Payment Card Industry Data Security Standard (PCI DSS) network segmentation rules" }
+  - { id: b, text: "HTTP/2 header compression specifications" }
+  - { id: c, text: "DNS Security Extensions (DNSSEC) signing guidelines" }
+  - { id: d, text: "NIST AI 100-2 E2025: Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations" }
+answer: [d]
+explanation:
+  correct: "NIST AI 100-2 E2025 defines a conceptual hierarchy covering ML methods, lifecycle stages, and attacker goals, objectives, capabilities, and knowledge."
+  wrong:
+    a: "PCI DSS governs payment card environments and does not provide an adversarial ML attack taxonomy."
+    b: "HTTP/2 specifications address web transport efficiency rather than ML threat modeling."
+    c: "DNSSEC protects DNS record authenticity and does not categorize AI attacker knowledge or goals."
+sources:
+  - url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+    title: "NIST AI 100-2 E2025: Adversarial Machine Learning"
+    checked: 2026-12-08
+    expect: ["adversarial machine learning", "attacker goals, objectives, capabilities, and knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

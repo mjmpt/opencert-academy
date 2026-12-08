@@ -1,0 +1,34 @@
+id: pcap-q-0138
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A deployment script must create the folder data/archive/2026. The data folder may not exist yet, and the script may run twice.
+  from pathlib import Path
+  target = Path('data') / 'archive' / '2026'
+question: "Which call creates target, creates any missing parent folders, and does not fail if the folder already exists?"
+options:
+  - { id: a, text: "target.mkdir()" }
+  - { id: b, text: "target.touch()" }
+  - { id: c, text: "target.mkdir(parents=False, exist_ok=True)" }
+  - { id: d, text: "target.mkdir(parents=True, exist_ok=True)" }
+answer: [d]
+explanation:
+  correct: "mkdir with parents=True creates missing parent folders. With exist_ok=True, a second run does not raise an error."
+  wrong:
+    a: "With the default arguments, mkdir fails when a parent is missing and when the folder already exists."
+    b: "touch creates a file at the path. It does not create a folder."
+    c: "parents=False does not create missing parent folders, so the call fails when data is missing."
+sources:
+  - url: https://docs.python.org/3/library/pathlib.html
+    title: "pathlib (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Create a new directory at this given path", "Create a file at this given path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

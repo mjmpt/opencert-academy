@@ -1,0 +1,31 @@
+id: soa-q-0074
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team releases version 2 of a web service. It wants 10 percent of the DNS queries for the app name to go to the new endpoint, and 90 percent to stay on version 1, with a simple way to change the split later."
+question: "Which Route 53 routing policy fits this need?"
+options:
+  - { id: a, text: "Simple routing with two values in one record" }
+  - { id: b, text: "Failover routing with a health check on version 2" }
+  - { id: c, text: "Weighted routing with weights of 90 and 10" }
+  - { id: d, text: "Geolocation routing with a country for each version" }
+answer: [c]
+explanation:
+  correct: "Weighted routing splits DNS answers by the weights you set. Changing the weights later changes the split without a new design."
+  wrong:
+    a: "Simple routing does not split traffic by weight. A record with two values returns the values without a weight."
+    b: "Failover routing is active-passive. It sends traffic to one endpoint at a time, not a 90 and 10 split."
+    d: "Geolocation routing splits by user location, not by a chosen percentage."
+sources:
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+    title: "Choosing a routing policy"
+    checked: 2026-12-08
+    expect: ["Weighted routing policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

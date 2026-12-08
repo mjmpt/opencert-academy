@@ -1,0 +1,31 @@
+id: secai-q-0030
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise is deploying internal AI agents across cloud services, remote laptops, and on-premises Kubernetes clusters. Legacy firewall rules previously trusted all API requests originating from the corporate LAN subnet."
+question: "How does NIST SP 800-207 Zero Trust Architecture change access control for these AI services?"
+options:
+  - { id: a, text: "No implicit trust is granted based on physical or network location; every subject and device is authenticated and authorized before session access" }
+  - { id: b, text: "All traffic originating from RFC 1918 corporate subnets skips token validation" }
+  - { id: c, text: "Authorization is checked once per year at VPN enrollment rather than per session" }
+  - { id: d, text: "Security controls focus exclusively on the perimeter firewall while internal AI microservices remain unauthenticated" }
+answer: [a]
+explanation:
+  correct: "NIST SP 800-207 Zero Trust Architecture eliminates implicit trust based on network location or asset ownership, requiring discrete subject and device authentication and authorization before accessing enterprise resources."
+  wrong:
+    b: "Trusting internal subnets solely by IP address violates the core Zero Trust assumption."
+    c: "Zero Trust requires per-session authentication and authorization, not annual static trust."
+    d: "Perimeter-only defense leaves lateral movement between internal AI components unprotected."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207: Zero Trust Architecture"
+    checked: 2026-12-08
+    expect: ["Zero Trust Architecture", "no implicit trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

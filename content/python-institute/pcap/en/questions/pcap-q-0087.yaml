@@ -1,0 +1,45 @@
+id: pcap-q-0087
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class A:
+    def who(self):
+        return 'A'
+
+class B:
+    def who(self):
+        return 'B'
+
+class C(A, B):
+    pass
+
+print(C().who())
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "A" }
+  - { id: b, text: "B" }
+  - { id: c, text: "AttributeError" }
+  - { id: d, text: "C" }
+answer: [a]
+explanation:
+  correct: "C defines no who. The lookup goes depth-first and left-to-right through the bases, so A.who is found first."
+  wrong:
+    b: "B also defines who, but B is listed after A. The left-to-right search finds A.who first."
+    c: "who is inherited from one of the bases, so the lookup succeeds."
+    d: "C does not define who, and the name C is not a method result. The lookup finds A.who."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["depth-first, left-to-right"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

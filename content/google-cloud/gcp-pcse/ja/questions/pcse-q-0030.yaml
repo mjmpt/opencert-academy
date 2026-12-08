@@ -1,0 +1,15 @@
+id: pcse-q-0030
+exam: gcp-pcse
+lang: ja
+scenario: "Google Cloud上でホストされている公開の金融ポータルは、突発的なレイヤー7 HTTPフラッドDDoS攻撃を自動検出して軽減シグネチャを生成し、さらに外部DNSリゾルバーがDNSレコードのなりすましがないことを暗号学的に検証できるようにする必要があります。"
+question: "セキュリティエンジニアが有効にすべき2つの境界制御はどれですか。"
+options:
+  - { id: a, text: "すべてのフロントエンドサブネットで限定公開のGoogleアクセスを有効化する" }
+  - { id: b, text: "セキュリティポリシーでGoogle Cloud Armor Adaptive Protectionを有効化する" }
+  - { id: c, text: "5秒間隔でVPC Flow Logsの集計を有効化する" }
+  - { id: d, text: "Cloud DNSマネージドパブリックゾーンでDNSSECを有効化する" }
+explanation:
+  correct: "Cloud Armor Adaptive Protectionは機械学習モデルを使用して異常なレイヤー7 DDoSトラフィックを検出し、推奨される軽減シグネチャを生成します。一方、DNSSECはCloud DNSパブリックゾーンのレコードに署名してDNSなりすましやキャッシュポイズニングを防止します。"
+  wrong:
+    a: "限定公開のGoogleアクセスは外部IPを持たないVMがGoogle APIに到達できるようにするものであり、L7 DDoS防御もDNS認証も提供しません。"
+    c: "VPC Flow LogsはVPC内のフローテレメトリを提供するものであり、自動化されたL7 DDoS保護やDNSレコード署名は行いません。"

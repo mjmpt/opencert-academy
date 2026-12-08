@@ -1,0 +1,39 @@
+id: pcap-q-0052
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A validator reads this code:
+```
+code = 'A1'
+print(code.isalpha(), code.isalnum())
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "True True" }
+  - { id: b, text: "False True" }
+  - { id: c, text: "True False" }
+  - { id: d, text: "False False" }
+answer: [b]
+explanation:
+  correct: "The digit 1 is not alphabetic, so isalpha() returns False. Every character is alphanumeric, so isalnum() returns True."
+  wrong:
+    a: "isalpha() requires every character to be alphabetic, and the digit 1 is not."
+    c: "isalnum() accepts letters and digits, so it returns True for 'A1'. The False result belongs to isalpha()."
+    d: "Every character in 'A1' is alphanumeric, so isalnum() returns True."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["alphanumeric"]
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["are alphabetic and there is"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

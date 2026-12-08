@@ -1,0 +1,33 @@
+id: pcap-q-0106
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.1.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer transposes a matrix so that each column becomes a row. The matrix has three columns."
+question: |
+  matrix = [[1, 2, 3], [4, 5, 6]]
+  transposed = [[row[i] for row in matrix] for ____ in range(3)]
+options:
+  - { id: a, text: "row" }
+  - { id: b, text: "matrix" }
+  - { id: c, text: "i" }
+  - { id: d, text: "j" }
+answer: [c]
+explanation:
+  correct: "The outer loop variable i selects one column index. The inner loop walks the rows and reads row[i] from each one."
+  wrong:
+    a: "row is the inner loop variable, so it cannot select the column."
+    b: "matrix is the list being read, not a loop index."
+    d: "j is never defined in this expression, so Python cannot evaluate it."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Nested List Comprehensions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

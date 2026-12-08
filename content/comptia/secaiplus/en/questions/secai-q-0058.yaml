@@ -1,0 +1,34 @@
+id: secai-q-0058
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineering team is automating runtime policy enforcement across an enterprise generative AI gateway that routes traffic to multiple foundation models and tool-calling agents."
+question: "Which two automated security mechanisms operate inline without embedding policy logic inside application prompt strings? (Choose two.)"
+options:
+  - { id: a, text: "Configuring Google Model Armor in Inspect and block mode so the Policy Enforcement Point halts violating prompts and responses automatically" }
+  - { id: b, text: "Asking the LLM politely inside its system message to enforce GDPR and PCI rules" }
+  - { id: c, text: "Removing all rate limits and authentication checks from the gateway to lower latency" }
+  - { id: d, text: "Invoking Amazon Bedrock Guardrails via the ApplyGuardrail API as a centralized automated validation checkpoint" }
+answer: [a, d]
+explanation:
+  correct: "Model Armor Inspect and block mode and Bedrock's ApplyGuardrail API both provide external, centralized automated runtime enforcement of safety, PII, and prompt-injection rules independent of application code."
+  wrong:
+    b: "Prompt-level instructions can be bypassed by prompt injection and are not reliable enforcement controls."
+    c: "Removing authentication and rate limits increases exposure to unauthorized access and Denial of Wallet."
+sources:
+  - url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+    title: "Model Armor overview"
+    checked: 2026-12-08
+    expect: ["Inspect and block", "Policy Enforcement Point"]
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Amazon Bedrock Guardrails"
+    checked: 2026-12-08
+    expect: ["ApplyGuardrail API"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

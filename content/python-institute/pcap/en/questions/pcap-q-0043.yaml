@@ -1,0 +1,40 @@
+id: pcap-q-0043
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A teammate writes this code to store text as numbers and then restore it:
+```
+codes = [ord(c) for c in 'abc']
+text = ''.join(chr(n) for n in codes)
+print(text)
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "abc" }
+  - { id: b, text: "ABC" }
+  - { id: c, text: "cba" }
+  - { id: d, text: "TypeError is raised" }
+answer: [a]
+explanation:
+  correct: "ord() and chr() are inverses. chr(ord(c)) returns c, so the restored text is the original text."
+  wrong:
+    b: "ord() and chr() do not change case. The code points map back to the same characters."
+    c: "The list keeps the order of the input, so the restored text keeps the original order."
+    d: "ord() accepts a one-character string, and each c in this loop is one character."
+sources:
+  - url: https://docs.python.org/3/howto/unicode.html
+    title: "Unicode HOWTO (Python documentation)"
+    checked: 2026-12-08
+    expect: ["The reverse operation is the built-in"]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["with the specified Unicode code point"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

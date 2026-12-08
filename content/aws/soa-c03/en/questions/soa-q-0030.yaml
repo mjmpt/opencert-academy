@@ -1,0 +1,31 @@
+id: soa-q-0030
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Application Load Balancer has healthy targets in two Availability Zones. Every target in one zone fails its health checks because of a network fault in that zone."
+question: "How does the load balancer handle client requests during this event?"
+options:
+  - { id: a, text: "It stops serving all requests until the zone recovers." }
+  - { id: b, text: "It routes requests only to the healthy targets, so clients keep getting responses from the other zone." }
+  - { id: c, text: "It sends all requests to the failed zone and waits for it to recover." }
+  - { id: d, text: "It creates a new load balancer in the healthy zone and waits for a DNS change." }
+answer: [b]
+explanation:
+  correct: "Each load balancer node routes requests only to the healthy targets in its enabled zones. Requests keep flowing to healthy targets in the other zone."
+  wrong:
+    a: "The load balancer does not stop all traffic when one zone's targets are unhealthy."
+    c: "Sending requests to unhealthy targets is the behavior the health checks prevent, unless every target is unhealthy."
+    d: "The load balancer does not need a new instance or a DNS change to keep serving from the healthy zone."
+sources:
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups"
+    checked: 2026-12-08
+    expect: ["routes requests only to the healthy targets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,34 @@
+id: secai-q-0038
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.5]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A multi-cloud enterprise runs generative AI workloads on both Azure OpenAI and Amazon Bedrock and wants real-time AI threat alerts correlated into their security operations workflows."
+question: "Which two cloud-native capabilities provide dedicated runtime monitoring and alerting for AI workloads? (Choose two.)"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud AI threat protection generating activity and prompt evidence alerts integrated with Defender XDR" }
+  - { id: b, text: "Static DNS zone file hashing on public authoritative resolvers" }
+  - { id: c, text: "Disabling CloudTrail management events to prevent alert fatigue" }
+  - { id: d, text: "Amazon GuardDuty AI Protection monitoring Bedrock and SageMaker activity for anomalous model invocations and cost harvesting" }
+answer: [a, d]
+explanation:
+  correct: "Defender for Cloud AI threat protection detects jailbreaks, data leakage, and credential theft and correlates alerts in Defender XDR, while GuardDuty AI Protection monitors Bedrock and SageMaker data events for anomalous invocations and cost harvesting."
+  wrong:
+    b: "DNS zone hashing does not inspect AI model prompts or cloud AI API behavior."
+    c: "Disabling CloudTrail removes foundational audit visibility required by GuardDuty and security investigations."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection
+    title: "AI threat protection in Microsoft Defender for Cloud"
+    checked: 2026-12-08
+    expect: ["Defender Extended Detection and Response (XDR)", "prompt evidence"]
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty?"
+    checked: 2026-12-08
+    expect: ["AI Protection", "cost harvesting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

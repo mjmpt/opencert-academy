@@ -1,0 +1,31 @@
+id: mist-q-0049
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "At 2:15 AM, a wireless barcode scanner fails to obtain an IP address due to a DHCP timeout. The network engineer arrives at 8:00 AM and needs packet-level evidence without reproducing the outage."
+question: "How does Mist capture and expose that failure automatically?"
+options:
+  - { id: a, text: "A manual capture must have been started before 2:15 AM under Network > Packet Captures" }
+  - { id: b, text: "Mist emails a full 24-hour raw radio dump to all Super Users every midnight" }
+  - { id: c, text: "The engineer must SSH to the AP to run tcpdump and pull local flash files" }
+  - { id: d, text: "Mist automatically saves a Dynamic Packet Capture triggered by the failing DHCP event, shown with a paperclip icon in Client Insights" }
+answer: [d]
+explanation:
+  correct: "Mist automatically triggers and saves Dynamic Packet Captures (DPCAP) for failing client events such as DHCP timeout/denied/terminated, authorization failure, 11r FBT failure, OKC auth failure, and association failure, marked with a paperclip icon in Client Insights."
+  wrong:
+    a: "Dynamic Packet Captures trigger automatically on failing events without pre-starting a manual capture."
+    b: "Mist does not email 24-hour radio dumps; captures are event-driven and downloadable from Client Insights."
+    c: "Captures are stored in the Mist cloud and downloaded directly from the event details in the UI."
+sources:
+  - url: https://www.mist.com/documentation/dynamic-packet-captures/
+    title: "Dynamic Packet Captures, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["paperclip icon", "dhcp timeout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

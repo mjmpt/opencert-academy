@@ -1,0 +1,31 @@
+id: soa-q-0036
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor requires that backup recovery points cannot be deleted before seven years, even by an administrator with full permissions. The team uses AWS Backup."
+question: "Which control meets this requirement?"
+options:
+  - { id: a, text: "Enable S3 versioning on the bucket that holds the backups." }
+  - { id: b, text: "Add an IAM deny policy for the backup administrator role only." }
+  - { id: c, text: "Lock the backup vault in governance mode with a seven-year minimum retention." }
+  - { id: d, text: "Lock the backup vault in compliance mode with a seven-year minimum retention." }
+answer: [d]
+explanation:
+  correct: "Vault Lock in compliance mode makes the retention rule immutable, so no user can delete the recovery points before the minimum retention ends."
+  wrong:
+    a: "S3 versioning is not the AWS Backup vault control. Users with permission can still delete versions."
+    b: "An IAM deny on one role does not stop every administrator, and it can be changed by someone with IAM permissions."
+    c: "Governance mode can be changed by users with the right permissions. The auditor needs a control that no one can remove."
+sources:
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html
+    title: "AWS Backup Vault Lock"
+    checked: 2026-12-08
+    expect: ["Vault lock modes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

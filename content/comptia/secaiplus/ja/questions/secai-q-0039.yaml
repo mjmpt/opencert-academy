@@ -1,0 +1,16 @@
+id: secai-q-0039
+exam: secaiplus
+lang: ja
+scenario: "フォレンジック調査において、アナリストはどの従業員が Microsoft 365 Copilot にプロンプトを送信したか、そのやり取りの間にどの秘密度ラベル付き SharePoint ファイルにアクセスされたか、およびリスクの高い AI 使用シグナルが発生したかどうかを追跡する必要があります。"
+question: "これらの AI インタラクション監査レコードとシグナルはどこに統合されますか。"
+options:
+  - { id: a, text: "ユーザーの管理対象外スマートフォンにのみ保存されるローカルブラウザ Cookie" }
+  - { id: b, text: "Azure DNS クエリログ" }
+  - { id: c, text: "パブリックなモデルプロバイダーのリリースノート" }
+  - { id: d, text: "Microsoft Purview 統合監査ログおよび DSPM for AI アクティビティエクスプローラー (リスクの高い AI シグナルは Defender XDR に統合)" }
+explanation:
+  correct: "Microsoft Purview は、AI プロンプト、応答、アクセスされた Microsoft 365 ファイル参照、および秘密度ラベルを統合監査ログに記録し、DSPM for AI アクティビティエクスプローラーに表示し、Insider Risk Management の AI シグナルを Defender XDR に送信します。"
+  wrong:
+    a: "ブラウザ Cookie は、テナント全体の SharePoint ファイル参照や秘密度ラベルを記録しません。"
+    b: "DNS ログはプロンプト内容やアクセスされたファイルラベルではなく、ドメイン参照を記録します。"
+    c: "プロバイダーのリリースノートには製品の更新情報が記載されており、テナントのフォレンジックログは含まれません。"

@@ -1,0 +1,16 @@
+id: soa-q-0048
+exam: soa-c03
+lang: ja
+scenario: "運用担当者は、今すぐ、管理対象の 200 台の EC2 インスタンスのディスク使用量を確認しなければなりません。セキュリティチームは、各インスタンスへの SSH を開けることを許可していません。"
+question: "運用担当者はどの Systems Manager の機能を使うべきですか。"
+options:
+  - { id: a, text: "Run Command" }
+  - { id: b, text: "Parameter Store" }
+  - { id: c, text: "Patch Manager" }
+  - { id: d, text: "ライフサイクルフック" }
+explanation:
+  correct: "Run Command は、多数の管理対象インスタンスでコマンドを一度に実行し、出力を返します。インバウンドの SSH アクセスは必要ありません。"
+  wrong:
+    b: "Parameter Store は、構成の値やシークレットを保存します。インスタンス上でコマンドを実行するものではありません。"
+    c: "Patch Manager は、パッチベースラインとパッチの適用を管理します。汎用のコマンドツールではありません。"
+    d: "ライフサイクルフックは、Auto Scaling グループの起動や終了の途中で、インスタンスを一時停止させます。コマンドは実行しません。"

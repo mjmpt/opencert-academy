@@ -1,0 +1,44 @@
+id: pcap-q-0060
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class Dog:
+    kind = 'canine'
+    def __init__(self, name):
+        self.name = name
+
+d = Dog('Rex')
+print(type(d).__name__)
+```"
+question: "What does the print call show?"
+options:
+  - { id: a, text: "Rex" }
+  - { id: b, text: "Dog" }
+  - { id: c, text: "canine" }
+  - { id: d, text: "d" }
+answer: [b]
+explanation:
+  correct: "type() returns the type of an object. For d, that type is the class Dog."
+  wrong:
+    a: "name is an instance variable that holds data unique to each instance. It is not the class name."
+    c: "kind is a class variable shared by all instances. It is not the class name."
+    d: "d is the variable that refers to the instance. It is not the type of the object."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["one argument, return the type"]
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["unique to each instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

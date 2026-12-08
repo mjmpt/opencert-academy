@@ -1,0 +1,30 @@
+id: mist-q-0029
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital wireless team is tuning 802.1X WLAN settings for handheld clinical phones that move frequently between access points on busy wards."
+question: "Which two statements accurately describe 802.11k, 802.11r, and 802.11v support in Mist Wi-Fi Assurance? (Choose two.)"
+options:
+  - { id: a, text: "802.11k neighbor reports and 802.11v BSS Transition Management (BTM) are enabled by default in Mist" }
+  - { id: b, text: "Enabling 802.11v forces every wireless client to roam immediately when the AP issues a BTM recommendation" }
+  - { id: c, text: "802.11k requires an active Access Assurance subscription before APs can send neighbor reports" }
+  - { id: d, text: "802.11r fast roaming can be enabled on a per-WLAN basis, though roaming ultimately remains the client's decision" }
+answer: [a, d]
+explanation:
+  correct: "In Mist, 802.11k and 802.11v BTM are enabled by default, and 802.11r can be enabled per WLAN; while the infrastructure assists with neighbor reports and BTM recommendations, roaming is ultimately the client's decision."
+  wrong:
+    b: "Clients are free to ignore 802.11v BTM recommendations and often do."
+    c: "802.11k is a Wi-Fi Assurance WLAN feature enabled by default and does not require Access Assurance."
+sources:
+  - url: https://www.mist.com/documentation/802-11k-802-11r-802-11v/
+    title: "802.11k, 802.11r, and 802.11v, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["802.11k is enabled by default", "enabled on a per wlan basis", "decision of the client"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

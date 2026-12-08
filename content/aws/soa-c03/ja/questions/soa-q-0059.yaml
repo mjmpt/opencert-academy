@@ -1,0 +1,16 @@
+id: soa-q-0059
+exam: soa-c03
+lang: ja
+scenario: "1 つのアカウントを持つ小規模なチームは、毎月のセキュリティミーティングで確認するために、セキュリティとコストのベストプラクティスのチェックの一覧と、それぞれのステータスを求めています。"
+question: "どの AWS サービスがこれらのチェックを提供しますか。"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS CloudFormation" }
+  - { id: c, text: "AWS Systems Manager Session Manager" }
+  - { id: d, text: "Amazon EventBridge" }
+explanation:
+  correct: "AWS Trusted Advisor は AWS のベストプラクティスに基づき、それぞれにステータスを付けてチェックを報告します。チェックは、セキュリティやコストなどの分野をカバーします。"
+  wrong:
+    b: "CloudFormation は、テンプレートからリソースをプロビジョニングします。ベストプラクティスのチェックは実行しません。"
+    c: "Session Manager は、インバウンドポートを開けずにインスタンスへのシェルアクセスを提供します。チェックのレポートは作りません。"
+    d: "EventBridge は、サービス間でイベントをルーティングします。ベストプラクティスに照らしてアカウントを評価するものではありません。"

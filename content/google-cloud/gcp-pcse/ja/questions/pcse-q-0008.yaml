@@ -1,0 +1,16 @@
+id: pcse-q-0008
+exam: gcp-pcse
+lang: ja
+scenario: "同じGoogle Kubernetes Engine（GKE）クラスター内で複数のマイクロサービスが稼働しています。1つの決済PodはCloud Storageバケットへの読み取り専用アクセスが必要ですが、同じノード上の他のPodはそのバケットへのアクセス権を継承したり、エクスポートされたサービスアカウントキーを使用したりしてはなりません。"
+question: "静的キーを使用せずにPod単位のGoogle Cloud IDを提供する仕組みはどれですか。"
+options:
+  - { id: a, text: "GKEノードサービスアカウントにバケットのロールを割り当てる" }
+  - { id: b, text: "サービスアカウントのJSONキーをKubernetes Secretとしてマウントする" }
+  - { id: c, text: "restrictedモードでPod Security Admissionを有効にする" }
+  - { id: d, text: "Workload Identity Federation for GKEを有効にし、Kubernetesサービスアカウントを専用のIAMサービスアカウントにバインドする" }
+explanation:
+  correct: "Workload Identity Federation for GKEはKubernetesサービスアカウントをIAMサービスアカウントにマッピングするため、ノードの権限を共有したりキーファイルをマウントしたりすることなく、個々のPodがそのワークロードのみに限定された短期間の認証情報を取得できます。"
+  wrong:
+    a: "ノードサービスアカウントに権限を付与すると、そのノード上にスケジュールされたすべてのPodにバケットが公開されてしまいます。"
+    b: "静的JSONキーをKubernetes Secretとしてマウントすると、長期的な認証情報の管理および漏洩のリスクが生じます。"
+    c: "Pod Security AdmissionはPodのLinux権限を制限するものであり、Google Cloud IAM権限は制御しません。"

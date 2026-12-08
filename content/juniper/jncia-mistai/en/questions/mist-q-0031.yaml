@@ -1,0 +1,31 @@
+id: mist-q-0031
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization deploys new AP47 access points in the United States and notices that 5 GHz UNII-4 channels (169, 173, and 177) do not appear in the RF template or RRM channel selection by default."
+question: "Why are UNII-4 channels hidden by default, and how does an admin allow RRM to use them?"
+options:
+  - { id: a, text: "They require an Access Assurance license; enable them under Organization > Subscriptions" }
+  - { id: b, text: "They are disabled by default due to mixed client support (such as Apple devices) and can be enabled per site under Organization > Site Configuration in Access Point Settings" }
+  - { id: c, text: "They are reserved exclusively for Mist Edge tunnels and cannot be used for client WLANs" }
+  - { id: d, text: "They are enabled only when 2.4 GHz Auto Cancellation is turned off on every AP" }
+answer: [b]
+explanation:
+  correct: "UNII-4 channels (169, 173, 177) are disabled by default because client support varies (for example, Apple devices do not support them); enabling them per site under Organization > Site Configuration allows RRM to select them on supported APs."
+  wrong:
+    a: "UNII-4 channel enablement is a per-site Access Point Setting, not an Access Assurance subscription."
+    c: "UNII-4 channels are standard 5 GHz Wi-Fi channels for supported APs like the AP47."
+    d: "UNII-4 enablement is independent of 2.4 GHz Auto Cancellation."
+sources:
+  - url: https://www.mist.com/documentation/february-27th-2025-updates/
+    title: "February 27th 2025 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["unii-4 channels", "organization > site configuration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

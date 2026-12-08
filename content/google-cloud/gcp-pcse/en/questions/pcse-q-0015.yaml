@@ -1,0 +1,34 @@
+id: pcse-q-0015
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hybrid architecture needs both an on-premises batch application running in a local Kubernetes cluster and an external vendor's support analysts (authenticated by an external OIDC IdP) to access Google Cloud resources without creating static service account keys or Cloud Identity user accounts."
+question: "Which two federation mechanisms satisfy these requirements?"
+options:
+  - { id: a, text: "Google Cloud Directory Sync for the batch application" }
+  - { id: b, text: "Workload Identity Federation for the on-premises batch application" }
+  - { id: c, text: "Exported service account JSON keys distributed to the vendor analysts" }
+  - { id: d, text: "Workforce Identity Federation for the external vendor analysts" }
+answer: [b, d]
+explanation:
+  correct: "Workload Identity Federation allows external non-human workloads to exchange federated tokens for short-lived Google Cloud credentials without static keys, while Workforce Identity Federation authenticates external human users through an external IdP without Cloud Identity accounts."
+  wrong:
+    a: "GCDS synchronizes human users and groups into Cloud Identity and does not authenticate on-premises workloads."
+    c: "Distributing static service account keys violates both security best practices and the no-key requirement."
+sources:
+  - url: https://cloud.google.com/iam/docs/workload-identity-federation
+    title: "Workload Identity Federation"
+    checked: 2026-12-08
+    expect: ["Workload Identity Federation", "service account keys"]
+  - url: https://cloud.google.com/iam/docs/workforce-identity-federation
+    title: "Workforce Identity Federation"
+    checked: 2026-12-08
+    expect: ["Workforce Identity Federation", "external IdP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

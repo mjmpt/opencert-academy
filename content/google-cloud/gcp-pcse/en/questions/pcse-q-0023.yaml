@@ -1,0 +1,31 @@
+id: pcse-q-0023
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization enforces constraints/iam.allowedPolicyMemberDomains at the organization node so only corporate accounts can receive IAM roles. One isolated partner-sandbox project now needs to grant viewer access to an external vendor's Cloud Identity domain without relaxing the restriction for any other project."
+question: "How should the Organization Policy Administrator configure the constraint?"
+options:
+  - { id: a, text: "Remove the constraint at the organization node and reapply it manually to every other project" }
+  - { id: b, text: "Keep the constraint at the organization node and configure a project-level organization policy override on the partner-sandbox project" }
+  - { id: c, text: "Use a project IAM deny policy to allow the external domain" }
+  - { id: d, text: "Move the partner-sandbox project outside the organization without a parent" }
+answer: [b]
+explanation:
+  correct: "Organization policies are inherited downward, and an Organization Policy Administrator can define a policy override (such as replacing or merging allowed values) on the specific child project while keeping strict inheritance everywhere else."
+  wrong:
+    a: "Removing the organization-level policy creates risk that newly created projects lack the domain restriction."
+    c: "IAM deny policies block permissions rather than overriding organization policy domain restrictions."
+    d: "Detaching a project removes centralized billing, audit, and governance controls."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Organization Policy overview"
+    checked: 2026-12-08
+    expect: ["Organization Policy", "resource hierarchy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

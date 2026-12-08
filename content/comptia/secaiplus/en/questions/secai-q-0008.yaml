@@ -1,0 +1,30 @@
+id: secai-q-0008
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company stores sensitive HR and legal documents as dense numerical vectors in a shared vector database for a multi-department RAG chatbot."
+question: "Which two data security risks specifically threaten vector and embedding stores in RAG architectures? (Choose two.)"
+options:
+  - { id: a, text: "Deterministic hash collisions forcing CPU fan throttling on inference GPUs" }
+  - { id: b, text: "Cross-context data leakage when multi-tenant vector queries retrieve embeddings belonging to another department" }
+  - { id: c, text: "Embedding inversion attacks where adversaries reconstruct substantial portions of original source text from stored vectors" }
+  - { id: d, text: "Automatic conversion of vector cosine similarity scores into plaintext IAM root passwords" }
+answer: [b, c]
+explanation:
+  correct: "Shared vector stores without logical partitioning risk cross-context leakage between user groups, and embedding vectors themselves can be inverted to recover sensitive source text."
+  wrong:
+    a: "Hardware thermal throttling is not a vector-embedding data security vulnerability."
+    d: "Similarity scores measure semantic distance and do not convert into IAM credentials."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/
+    title: "OWASP LLM08:2025 Vector and Embedding Weaknesses"
+    checked: 2026-12-08
+    expect: ["Vector and Embedding Weaknesses", "Embedding Inversion Attacks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

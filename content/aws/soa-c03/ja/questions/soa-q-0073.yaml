@@ -1,0 +1,16 @@
+id: soa-q-0073
+exam: soa-c03
+lang: ja
+scenario: "会社は、www を付けない example.com というドメイン名を、Application Load Balancer に向けたいと考えています。チームはゾーンアペックスに CNAME レコードを作成しようとしましたが、Route 53 はそれを受け付けません。"
+question: "チームはゾーンアペックスにどの種類のレコードを使うべきですか。"
+options:
+  - { id: a, text: "より低い TTL を持つ 2 つ目の CNAME レコード" }
+  - { id: b, text: "ロードバランサーを指す、タイプ A のエイリアスレコード" }
+  - { id: c, text: "ロードバランサーを指す MX レコード" }
+  - { id: d, text: "ロードバランサーの DNS 名を持つ TXT レコード" }
+explanation:
+  correct: "エイリアスレコードは、ゾーンアペックスを Application Load Balancer などの AWS リソースに向けることができます。標準の CNAME は、ゾーンアペックスでは使えません。"
+  wrong:
+    a: "標準の DNS では、ゾーンアペックスに CNAME を置くことは許可されていません。2 つ目の CNAME や低い TTL では解決しません。"
+    c: "MX レコードはメールサーバーを定義します。ウェブのトラフィックをロードバランサーに送るものではありません。"
+    d: "TXT レコードは、確認用の値などのテキストデータを保持します。トラフィックをルーティングするものではありません。"

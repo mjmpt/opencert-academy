@@ -1,0 +1,39 @@
+id: mist-q-0070
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An integration team deploys a webhook receiver behind a corporate firewall. The security team requires IP source filtering, a custom authentication header in each HTTP POST, and a way to inspect delivery failures from the last month."
+question: "How does Mist support these three webhook integration requirements?"
+options:
+  - { id: a, text: "Webhook source IPs are dynamic per hour, custom headers are unsupported, and logs expire after 24 hours" }
+  - { id: b, text: "Mist publishes static webhook source IPs per cloud instance for firewall allowlists, supports custom HTTP headers via the webhooks API, and shows 61 days of delivery status in the UI" }
+  - { id: c, text: "Webhook traffic uses TCP 2083 from ep-terminator.mistsys.net and stores delivery logs only in Premium Analytics" }
+  - { id: d, text: "Custom HTTP headers replace the payload JSON body and drop delivery if any header fails validation" }
+answer: [b]
+explanation:
+  correct: "Mist provides static outbound webhook source IP addresses per cloud instance, lets admins attach custom HTTP headers via the org/site webhooks API for auth/integrity, and displays 61 days of webhook delivery status (success/failure and status codes) for alerts, audits, device up/down, and ping topics."
+  wrong:
+    a: "Mist webhook source IPs are static, custom HTTP headers are supported via API, and delivery status covers 61 days."
+    c: "TCP 2083 is for Access Assurance RadSec, not outbound webhooks."
+    d: "Custom HTTP headers are sent alongside the webhook JSON payload."
+sources:
+  - url: https://www.mist.com/documentation/ports-enable-firewall/
+    title: "Ports to enable on your firewall, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["source ips for webhooks are static"]
+  - url: https://www.mist.com/documentation/custom-http-headers-authentication-for-webhooks/
+    title: "Custom HTTP Headers Authentication for Webhooks, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["custom http headers"]
+  - url: https://www.mist.com/documentation/february-27th-2025-updates/
+    title: "February 27th 2025 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["webhook delivery status", "61 days"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

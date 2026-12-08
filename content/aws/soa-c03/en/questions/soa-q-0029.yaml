@@ -1,0 +1,31 @@
+id: soa-q-0029
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company runs its primary site in one Region and a standby site in another Region. DNS must send users to the standby only while the primary endpoint fails its Route 53 health check."
+question: "Which Route 53 configuration meets this requirement?"
+options:
+  - { id: a, text: "A failover routing policy with a health check attached to the primary record" }
+  - { id: b, text: "A weighted routing policy with weights of 100 and 0" }
+  - { id: c, text: "A simple routing policy with a 60-second TTL" }
+  - { id: d, text: "A geolocation routing policy for all users" }
+answer: [a]
+explanation:
+  correct: "A failover routing policy is an active-passive setup. Route 53 answers with the primary record while its health check passes, and with the secondary record when the check fails."
+  wrong:
+    b: "A weighted policy splits traffic by weight. A 100 and 0 split still returns the primary record even when its health check fails."
+    c: "A simple routing policy does not use health checks. It returns the record even when the endpoint is down."
+    d: "Geolocation routing answers by user location. It does not switch on endpoint health."
+sources:
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+    title: "Choosing a routing policy"
+    checked: 2026-12-08
+    expect: ["Failover routing policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

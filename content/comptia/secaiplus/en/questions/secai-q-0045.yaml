@@ -1,0 +1,31 @@
+id: secai-q-0045
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Browser network traces show that when a chatbot rendered an LLM-generated Markdown response, the user's browser automatically requested an attacker-controlled image URL carrying conversation text in query parameters."
+question: "Which compensating controls stop this output-handling exfiltration path?"
+options:
+  - { id: a, text: "Increase the prompt token limit so Markdown images render faster" }
+  - { id: b, text: "Apply context-aware output encoding or sanitization before browser rendering and enforce a strict Content Security Policy (CSP)" }
+  - { id: c, text: "Move the chatbot's backend API key into the system prompt" }
+  - { id: d, text: "Allow unrestricted external image loads in the browser CSP header" }
+answer: [b]
+explanation:
+  correct: "OWASP LLM05 mitigates browser-side exploitation of LLM output by sanitizing and encoding generated HTML or Markdown and enforcing a strict Content Security Policy (CSP) that blocks unauthorized external requests."
+  wrong:
+    a: "Token limits do not sanitize URLs or scripts in generated Markdown."
+    c: "Placing keys in system prompts creates credential leakage without fixing browser exfiltration."
+    d: "Allowing arbitrary external image loads enables the exact exfiltration channel observed."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/
+    title: "OWASP LLM05:2025 Improper Output Handling"
+    checked: 2026-12-08
+    expect: ["Content Security Policies (CSP)", "output encoding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pcse-q-0057
+exam: gcp-pcse
+lang: ja
+scenario: "DevSecOpsチームはArtifact Registryにコンテナイメージをプッシュしており、新しいイメージがアップロードされたときや新しい脆弱性が公開されたときに、既知のOSおよび言語パッケージのCVEを自動的に特定したいと考えています。"
+question: "Artifact Registry内のコンテナイメージに対する自動脆弱性スキャンを提供する機能はどれですか。"
+options:
+  - { id: a, text: "Artifact Analysisコンテナスキャン" }
+  - { id: b, text: "VPC Service Controlsドライランモード" }
+  - { id: c, text: "Cloud Armor Adaptive Protection" }
+  - { id: d, text: "Access Transparency" }
+explanation:
+  correct: "Artifact AnalysisはArtifact Registryに保存されたイメージに対して自動およびオンデマンドのコンテナスキャンを実行し、依存関係に含まれる脆弱性や悪意あるパッケージを検出します。"
+  wrong:
+    b: "VPC Service Controlsドライランモードはコンテナイメージのパッケージをスキャンするのではなく、API境界違反をログに記録します。"
+    c: "Cloud Armor Adaptive Protectionはコンテナ依存関係を検査するのではなく、レイヤー7 DDoSトラフィックを軽減します。"
+    d: "Access TransparencyはコンテナイメージのCVEではなく、Googleサポート担当者による顧客データへのアクセスをログに記録します。"

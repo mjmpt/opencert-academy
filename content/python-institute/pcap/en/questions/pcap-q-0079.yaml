@@ -1,0 +1,42 @@
+id: pcap-q-0079
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer examines a diamond hierarchy:
+```
+class A: pass
+class B(A): pass
+class C(A): pass
+class D(B, C): pass
+```
+The team wants the lookup order that D.__mro__ reports."
+question: "Which tuple does D.__mro__ report?"
+options:
+  - { id: a, text: "(D, B, C, A, object)" }
+  - { id: b, text: "(D, B, A, C, object)" }
+  - { id: c, text: "(D, C, B, A, object)" }
+  - { id: d, text: "(D, B, C, object, A)" }
+answer: [a]
+explanation:
+  correct: "The method resolution order keeps the left-to-right order of the bases and places the shared base A after both B and C. object comes last."
+  wrong:
+    b: "The simple depth-first rule would put A before C. The tutorial calls that rule a simplification, and the method resolution order handles overlapping hierarchies."
+    c: "The search runs left to right through the bases. B comes before C, so C cannot come first."
+    d: "object is the ultimate base of all classes, so it comes after A in the order."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["depth-first, left-to-right"]
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["the base classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

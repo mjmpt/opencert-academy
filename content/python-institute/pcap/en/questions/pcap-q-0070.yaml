@@ -1,0 +1,43 @@
+id: pcap-q-0070
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class Dog:
+    pass
+
+Dog.kind = 'canine'
+dog1 = Dog()
+print('kind' in dog1.__dict__)
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "False" }
+  - { id: b, text: "True" }
+  - { id: c, text: "canine" }
+  - { id: d, text: "A NameError" }
+answer: [a]
+explanation:
+  correct: "kind was set on the class namespace, not on dog1. The instance namespace does not contain it."
+  wrong:
+    b: "kind was added to Dog, not to dog1. The instance mapping does not hold it."
+    c: "The test asks whether the name is in the instance mapping. It does not print the value."
+    d: "The name Dog exists and kind was set on it. No name is undefined here."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["mapping from names to objects"]
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["shared by all instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

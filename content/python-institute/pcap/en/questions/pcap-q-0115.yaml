@@ -1,0 +1,38 @@
+id: pcap-q-0115
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A retry loop tries up to three times. The team wants to log 'gave up' only when all three attempts fail.
+  for attempt in range(3):
+      if try_connect():
+          print('connected')
+          break
+  else:
+      print('gave up')
+question: "try_connect() returns False on the first attempt and True on the second. What does the program print?"
+options:
+  - { id: a, text: "connected and gave up" }
+  - { id: b, text: "gave up" }
+  - { id: c, text: "connected" }
+  - { id: d, text: "nothing" }
+answer: [c]
+explanation:
+  correct: "The second attempt succeeds, so connected prints and the break runs. The break skips the else clause, so gave up does not print."
+  wrong:
+    a: "The else clause is not executed after a break, so gave up is never printed."
+    b: "The loop ended with a break, so the else clause does not run."
+    d: "The success branch prints connected before the break stops the loop."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["the else clause is not executed if the"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

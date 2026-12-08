@@ -1,0 +1,31 @@
+id: soa-q-0072
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Instances in a private subnet call DynamoDB. The team wants this traffic to avoid the NAT gateway and stay inside the VPC. An engineer adds a gateway endpoint for DynamoDB, but the calls still go through the NAT gateway."
+question: "What is the likely missing step?"
+options:
+  - { id: a, text: "Changing the instance type of the application servers" }
+  - { id: b, text: "Adding a route for the gateway endpoint in the route table of the private subnet" }
+  - { id: c, text: "Turning on termination protection for the endpoint" }
+  - { id: d, text: "Creating an interface endpoint for the same subnet" }
+answer: [b]
+explanation:
+  correct: "A gateway endpoint works through a route table entry. The route table of the subnet must point the DynamoDB prefix list at the endpoint, or the traffic keeps using the default route."
+  wrong:
+    a: "The instance type does not change the route the traffic takes."
+    c: "Termination protection applies to instances. It has no effect on routing."
+    d: "An interface endpoint uses PrivateLink and a different setup. It is not needed for a gateway endpoint that is already created."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints.html
+    title: "AWS PrivateLink concepts"
+    checked: 2026-12-08
+    expect: ["gateway endpoint to send traffic to Amazon S3 or DynamoDB"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

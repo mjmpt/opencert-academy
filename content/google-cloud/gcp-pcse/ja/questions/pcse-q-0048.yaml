@@ -1,0 +1,16 @@
+id: pcse-q-0048
+exam: gcp-pcse
+lang: ja
+scenario: "医療コンソーシアムがCompute Engine VM上でゲノム解析を実行しており、実行中にメモリ内容がハードウェアで暗号化されたまま維持され、ホストOSやハイパーバイザーからさえアクセスできないようにする使用時データ保護を必要としています。"
+question: "システムメモリ内の使用時データを保護するCompute Engineの機能はどれですか。"
+options:
+  - { id: a, text: "永続ディスク上の顧客指定の暗号鍵（CSEK）" }
+  - { id: b, text: "ハードウェアベースのメモリ暗号化を使用するConfidential VM" }
+  - { id: c, text: "Cloud VPN IPsecトンネル" }
+  - { id: d, text: "Cloud Armor WAFルール" }
+explanation:
+  correct: "Confidential VMインスタンスは、専用のCPUハードウェアによって鍵が生成および保持されるハードウェアベースのメモリ暗号化を使用し、アクティブなメモリをハイパーバイザーから隔離して使用時データを保護します。"
+  wrong:
+    a: "CSEKは保存時の永続ディスクを暗号化するものであり、ワークロードがデータを処理している間のアクティブなRAMは暗号化しません。"
+    c: "Cloud VPNはハイブリッドネットワークリンク上の転送中データを暗号化するものであり、実行中のメモリは暗号化しません。"
+    d: "Cloud ArmorはVMメモリを暗号化するのではなく、ロードバランサーで受信HTTPトラフィックをフィルタリングします。"

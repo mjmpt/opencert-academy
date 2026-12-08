@@ -1,0 +1,45 @@
+id: pcap-q-0077
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A test script checks a class hierarchy with this code:
+```
+class A:
+    pass
+
+class B(A):
+    pass
+
+b = B()
+print(isinstance(b, A), issubclass(B, A))
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "True True" }
+  - { id: b, text: "True False" }
+  - { id: c, text: "False True" }
+  - { id: d, text: "False False" }
+answer: [a]
+explanation:
+  correct: "b is an instance of B, and B derives from A, so isinstance(b, A) is True. issubclass(B, A) is True because B is a subclass of A."
+  wrong:
+    b: "issubclass() checks class inheritance. B derives from A, so the second result is True."
+    c: "An instance of B is also an instance of its base class A. isinstance() returns True here."
+    d: "Both checks are True in this hierarchy. The class and its instance follow the same inheritance chain."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["check an instance"]
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["is a subclass of int"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

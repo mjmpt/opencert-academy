@@ -1,0 +1,31 @@
+id: mist-q-0007
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A structured cabling contractor is hired for two weeks to mount 50 Mist APs at a new warehouse, claim them to the organization, assign them to the warehouse site, and place them on the floor plan, without viewing organization settings or unclaiming hardware."
+question: "Which Mist administrator role provides the least privilege needed for this contractor?"
+options:
+  - { id: a, text: "Observer" }
+  - { id: b, text: "Helpdesk" }
+  - { id: c, text: "Network Admin (All Sites)" }
+  - { id: d, text: "Installer" }
+answer: [d]
+explanation:
+  correct: "The Installer role has minimum org access to claim APs, assign them to sites, and place them on maps using the Mist AI mobile app or API, cannot unclaim devices, and has no native admin UI access (with a default 7-day grace period)."
+  wrong:
+    a: "Observer is read-only and cannot claim APs or place them on maps."
+    b: "Helpdesk has read-only access plus basic troubleshooting actions, and cannot claim APs to an organization."
+    c: "Network Admin (All Sites) can modify all site-level features across the org, exceeding least privilege for an installer."
+sources:
+  - url: https://www.mist.com/documentation/administrator-roles/
+    title: "Administrator Roles, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["installer has minimum access", "cannot unclaim or remove"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

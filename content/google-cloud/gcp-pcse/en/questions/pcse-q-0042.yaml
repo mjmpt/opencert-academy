@@ -1,0 +1,31 @@
+id: pcse-q-0042
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An analytics team must join customer purchase records with customer support logs in BigQuery using email addresses as the join key, while hiding raw email addresses from analysts in the resulting tables."
+question: "Which Sensitive Data Protection transformation preserves joinability while hiding raw email values?"
+options:
+  - { id: a, text: "Full character redaction replacing emails with empty strings" }
+  - { id: b, text: "Deterministic encryption (cryptographic tokenization) via Sensitive Data Protection de-identification" }
+  - { id: c, text: "Random masking with asterisks across all characters" }
+  - { id: d, text: "Enabling Cloud Audit Logs Data Access logging" }
+answer: [b]
+explanation:
+  correct: "Deterministic cryptographic tokenization in Sensitive Data Protection produces the same surrogate token for identical input values under a given key, preserving table joinability while protecting raw PII."
+  wrong:
+    a: "Redaction deletes the value completely, breaking the ability to join records by email."
+    c: "Masking every character to identical asterisks destroys distinct join keys."
+    d: "Audit logs record data access events and do not de-identify table columns."
+sources:
+  - url: https://cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data
+    title: "De-identifying sensitive data"
+    checked: 2026-12-08
+    expect: ["De-identification", "Sensitive Data Protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

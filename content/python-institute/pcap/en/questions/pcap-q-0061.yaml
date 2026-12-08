@@ -1,0 +1,37 @@
+id: pcap-q-0061
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class Account:
+    interest = 0.02
+    def __init__(self, owner):
+        self.owner = owner
+```"
+question: "Which name is defined in the class body as a class attribute?"
+options:
+  - { id: a, text: "owner" }
+  - { id: b, text: "interest" }
+  - { id: c, text: "self" }
+  - { id: d, text: "Account" }
+answer: [b]
+explanation:
+  correct: "interest is assigned in the class body, so it is a class attribute shared by all instances."
+  wrong:
+    a: "owner is set on self inside __init__. That makes it an instance variable, not a class attribute."
+    c: "self is the first parameter of the method. It is not a class attribute."
+    d: "Account is the name of the class itself. It is not defined as an attribute inside the class body."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["shared by all instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

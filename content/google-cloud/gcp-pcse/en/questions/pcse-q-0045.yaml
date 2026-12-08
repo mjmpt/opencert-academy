@@ -1,0 +1,34 @@
+id: pcse-q-0045
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An audit reveals that several Cloud Storage buckets storing financial statements still allow individual object ACLs, making it difficult to verify who can read specific files using IAM alone."
+question: "Which two actions disable object ACLs on existing buckets and enforce IAM-only bucket access for all new buckets?"
+options:
+  - { id: a, text: "Enable Object Versioning on all financial buckets" }
+  - { id: b, text: "Enable uniform bucket-level access on the existing financial buckets" }
+  - { id: c, text: "Create custom ACL entries denying public read on every object" }
+  - { id: d, text: "Enforce the constraints/storage.uniformBucketLevelAccess organization policy constraint" }
+answer: [b, d]
+explanation:
+  correct: "Enabling uniform bucket-level access disables legacy Access Control Lists (ACLs) so only bucket-level IAM permissions apply, and enforcing the storage.uniformBucketLevelAccess organization policy guarantees all newly created buckets follow this model."
+  wrong:
+    a: "Object Versioning retains prior object versions for recovery and does not disable object ACLs."
+    c: "Maintaining object-level ACLs increases complexity and cannot replace centralized IAM enforcement."
+sources:
+  - url: https://cloud.google.com/storage/docs/uniform-bucket-level-access
+    title: "Uniform bucket-level access"
+    checked: 2026-12-08
+    expect: ["Uniform bucket-level access", "Access Control Lists (ACLs)"]
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/org-policy-constraints
+    title: "Organization policy constraints"
+    checked: 2026-12-08
+    expect: ["storage.uniformBucketLevelAccess"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

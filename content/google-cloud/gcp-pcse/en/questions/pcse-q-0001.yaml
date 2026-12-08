@@ -1,0 +1,31 @@
+id: pcse-q-0001
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company acquires a subsidiary that maintains all employee accounts and security groups in an on-premises Active Directory domain. The security team needs automated one-way synchronization of those users and groups into Cloud Identity without modifying Active Directory."
+question: "Which tool should the security team deploy?"
+options:
+  - { id: a, text: "Workforce Identity Federation with an OIDC pool" }
+  - { id: b, text: "Google Cloud Directory Sync (GCDS)" }
+  - { id: c, text: "Cloud IAM custom roles mapped to LDAP groups" }
+  - { id: d, text: "Workload Identity Federation for Active Directory" }
+answer: [b]
+explanation:
+  correct: "Google Cloud Directory Sync (GCDS) runs as a utility that synchronizes users, groups, and shared contacts from Microsoft Active Directory or an LDAP server into Cloud Identity with one-way sync that leaves the source directory untouched."
+  wrong:
+    a: "Workforce Identity Federation authenticates external users without provisioning accounts or groups in Cloud Identity."
+    c: "IAM custom roles define permissions rather than synchronizing directory identities."
+    d: "Workload Identity Federation is for non-human workloads and applications, not employee directory synchronization."
+sources:
+  - url: https://support.google.com/cloudidentity/answer/106368
+    title: "About Google Cloud Directory Sync"
+    checked: 2026-12-08
+    expect: ["Google Cloud Directory Sync", "Active Directory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

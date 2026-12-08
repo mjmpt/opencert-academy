@@ -1,0 +1,31 @@
+id: secai-q-0050
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security architect is explaining to SOC analysts why Microsoft Security Copilot produces organization-specific answers instead of generic public web summaries when asked about an active incident."
+question: "Which step in Security Copilot's workflow provides this organizational context, and what remains the analyst's responsibility?"
+options:
+  - { id: a, text: "It trains a brand-new public foundation model on every prompt, removing the need for analyst review" }
+  - { id: b, text: "It bypasses all role-based permissions in Defender and Sentinel to gather global internet telemetry" }
+  - { id: c, text: "It preprocesses prompts via grounding using security plugins for logs and threat intelligence, and the analyst must review and assess the response" }
+  - { id: d, text: "It stores every enterprise incident permanently in public OpenAI training datasets" }
+answer: [c]
+explanation:
+  correct: "Security Copilot preprocesses prompts through grounding and post-processes model output using security plugins (such as Defender XDR, Sentinel, and Threat Intelligence), returning a contextualized response for the human user to review and assess."
+  wrong:
+    a: "Security Copilot grounds prompts via plugins rather than retraining weights per query, and human review remains essential."
+    b: "Plugins pull authorized organizational context and threat intel profiles rather than bypassing access controls."
+    d: "Grounding retrieves tenant context at runtime without publishing enterprise incidents into public training sets."
+sources:
+  - url: https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot
+    title: "What is Microsoft Security Copilot?"
+    checked: 2026-12-08
+    expect: ["grounding", "post-processes", "review and assess"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

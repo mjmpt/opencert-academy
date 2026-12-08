@@ -1,0 +1,40 @@
+id: pcap-q-0003
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  # shapes.py
+  __all__ = ["circle"]
+  def circle(r):
+      return 3.14 * r * r
+  def area(r):
+      return 3.14 * r * r
+
+  # main.py
+  from shapes import *
+question: "Which names does the star import make available in main.py?"
+options:
+  - { id: a, text: "circle and area, because a star import always binds every name in the module." }
+  - { id: b, text: "circle only, because __all__ lists the names that a star import exports." }
+  - { id: c, text: "area only, because functions are exported before other names." }
+  - { id: d, text: "none, because a star import is a SyntaxError at module level." }
+answer: [b]
+explanation:
+  correct: "When __all__ is defined, a star import binds only the names listed in it, so only circle is bound."
+  wrong:
+    a: "A star import does not bind every name once __all__ is defined. The list limits what is exported."
+    c: "Python does not rank functions for export. The list in __all__ decides."
+    d: "A star import is valid at module level. It is only restricted inside a function."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["__all__", "from fibo import *"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: soa-q-0057
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A central security team uses AWS Organizations. It wants to stop member accounts from disabling CloudTrail, whatever their IAM policies say."
+question: "Choose TWO correct statements about service control policies (SCPs). The answer lists both ids."
+options:
+  - { id: a, text: "An SCP sets the maximum permissions that accounts in the organization can use." }
+  - { id: b, text: "An SCP restricts users and roles in the management account." }
+  - { id: c, text: "An SCP grants permissions to IAM roles in member accounts." }
+  - { id: d, text: "An SCP does not grant permissions. Users still need IAM permissions to act." }
+answer: [a, d]
+explanation:
+  correct: "An SCP is a guardrail. It limits the maximum permissions for accounts in the organization, and it does not grant any permissions by itself."
+  wrong:
+    b: "SCPs do not affect users or roles in the management account."
+    c: "SCPs do not grant permissions. They only limit what IAM policies can allow."
+sources:
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+    title: "Service control policies (SCPs)"
+    checked: 2026-12-08
+    expect: ["Service control policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

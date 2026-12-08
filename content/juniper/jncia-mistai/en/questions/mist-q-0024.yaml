@@ -1,0 +1,31 @@
+id: mist-q-0024
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security engineer is generating a custom RADIUS server certificate to upload under Organization > Access > Certificates for Mist Access Assurance so existing 802.1X laptops trust it without installing the default Mist Org CA."
+question: "Which guideline must the custom server certificate follow?"
+options:
+  - { id: a, text: "Use a wildcard certificate such as *.acme.com so all regional branches share one SAN" }
+  - { id: b, text: "Use X.509 v1 format and omit Extended Key Usage so older Android supplicants accept it" }
+  - { id: c, text: "Configure clients to bypass server certificate validation to avoid rotation issues" }
+  - { id: d, text: "Use an X.509 v3 certificate without wildcards, include a DNS SAN and TLS Web Server Authentication EKU, and include intermediate and root CA certificates" }
+answer: [d]
+explanation:
+  correct: "Mist recommends X.509 v3 certificates with a DNS SAN, Extended Key Usage set to TLS Web Server Authentication, no wildcard names, and the full intermediate and root CA chain included when importing a custom RADIUS server certificate."
+  wrong:
+    a: "Mist strongly recommends avoiding wildcard certificates (*.acme.com) for 802.1X authentication."
+    b: "Mist recommends v3 (not v1) and explicitly requires TLS Web Server Authentication EKU for most Android devices."
+    c: "Bypassing server validation exposes credential-based auth to man-in-the-middle attacks and should never be used in production."
+sources:
+  - url: https://www.mist.com/documentation/mist-access-assurance-server-certificate/
+    title: "Mist Access Assurance: Server Certificate, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["do not use wildcard certificates", "tls web server authentication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

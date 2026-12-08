@@ -1,0 +1,16 @@
+id: pcse-q-0001
+exam: gcp-pcse
+lang: ja
+scenario: "ある企業が、すべての従業員アカウントとセキュリティグループをオンプレミスのActive Directoryドメインで管理している子会社を買収しました。セキュリティチームは、Active Directoryを変更することなく、それらのユーザーとグループをCloud Identityへ一方向で自動同期する必要があります。"
+question: "セキュリティチームはどのツールをデプロイすべきですか。"
+options:
+  - { id: a, text: "OIDCプールを使用したWorkforce Identity Federation" }
+  - { id: b, text: "Google Cloud Directory Sync（GCDS）" }
+  - { id: c, text: "LDAPグループにマッピングされたCloud IAMカスタムロール" }
+  - { id: d, text: "Active Directory向けのWorkload Identity Federation" }
+explanation:
+  correct: "Google Cloud Directory Sync（GCDS）は、ソースディレクトリを変更しない一方向同期により、Microsoft Active DirectoryまたはLDAPサーバーからCloud Identityへユーザー、グループ、共有連絡先を同期するユーティリティとして動作します。"
+  wrong:
+    a: "Workforce Identity Federationは、Cloud Identityにアカウントやグループをプロビジョニングすることなく外部ユーザーを認証します。"
+    c: "IAMカスタムロールは権限を定義するものであり、ディレクトリIDを同期するものではありません。"
+    d: "Workload Identity Federationは人間以外のワークロードやアプリケーション向けであり、従業員ディレクトリの同期には使用しません。"

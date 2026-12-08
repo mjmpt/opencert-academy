@@ -1,0 +1,37 @@
+id: pcap-q-0100
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+def make(name, size=1):
+    return name, size
+
+print(make(size=3, name='a'))
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "('a', 3)" }
+  - { id: b, text: "(3, 'a')" }
+  - { id: c, text: "('a', 1)" }
+  - { id: d, text: "TypeError" }
+answer: [a]
+explanation:
+  correct: "Keyword arguments are matched by parameter name, so their order in the call does not matter. name is 'a' and size is 3."
+  wrong:
+    b: "Keyword arguments are matched by name, not by position. The result is ('a', 3), in parameter order."
+    c: "size=3 is passed in the call, so the default value 1 is not used."
+    d: "Both parameters receive a value by name. No error is raised."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "4. More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Keyword Arguments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

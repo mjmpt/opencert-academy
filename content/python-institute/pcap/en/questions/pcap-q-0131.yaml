@@ -1,0 +1,34 @@
+id: pcap-q-0131
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.4.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script reads a settings file and writes a log line. A reviewer asks which two practices keep the file handling safe."
+question: "Which TWO practices are safe? Select two answers."
+options:
+  - { id: a, text: "Open the file in a with statement, so Python closes it after the block" }
+  - { id: b, text: "Call f.write() without a with statement and without f.close()" }
+  - { id: c, text: "Catch FileNotFoundError when the settings file is missing" }
+  - { id: d, text: "Ignore UnicodeDecodeError when the file holds bytes that are not text" }
+answer: [a, c]
+explanation:
+  correct: "The with keyword closes the file after its block, even when an exception is raised. Catching FileNotFoundError lets the script report a missing file."
+  wrong:
+    b: "The page warns that calling f.write() without the with keyword or f.close() might leave the arguments not completely written to disk."
+    d: "UnicodeDecodeError signals that bytes could not be decoded. Ignoring it hides the problem instead of handling it."
+sources:
+  - url: https://docs.python.org/3/tutorial/inputoutput.html
+    title: "Input and Output (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["It is good practice to use the with keyword when dealing", "Calling f.write() without using the with keyword"]
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["exception FileNotFoundError", "Raised when a Unicode-related"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: secai-q-0016
+exam: secaiplus
+lang: ja
+scenario: "脅威モデリング中、アナリストは全メールボックスに対する読み取り、送信、および削除の権限を持つサービスアカウントを使って企業のメールサーバーに接続するメール要約アシスタントをレビューしています。"
+question: "このアシスタントの過剰に広いツール権限に関する根本的な問題を説明する OWASP Top 10 for LLM Applications のリスクカテゴリはどれですか。"
+options:
+  - { id: a, text: "LLM09: 誤情報 (Misinformation)" }
+  - { id: b, text: "LLM06: 過剰なエージェンシー (Excessive Agency)" }
+  - { id: c, text: "LLM10: 無制限の消費 (Unbounded Consumption)" }
+  - { id: d, text: "LLM07: システムプロンプトの漏えい (System Prompt Leakage)" }
+explanation:
+  correct: "OWASP LLM06 (Excessive Agency) は、LLM の拡張機能や下流コネクタに付与された過剰な機能、過剰な権限、または過剰な自律性によって生じるリスクを扱います。"
+  wrong:
+    a: "誤情報は、過剰な権限を持つツールアカウントではなく、ハルシネーションや事実誤認の主張を扱います。"
+    c: "無制限の消費は、リソース枯渇、Denial of Wallet、および API 抽出を扱います。"
+    d: "システムプロンプトの漏えいは、システムプロンプトから機密指示やシークレットが露出する問題に関するものです。"

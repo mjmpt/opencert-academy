@@ -1,0 +1,33 @@
+id: pcap-q-0111
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A parser receives a two-item tuple for each command. It must handle only a move command and read its target.
+  event = ('move', 'north')
+question: "Which case pattern matches a two-item sequence whose first item is 'move', and binds the second item to target?"
+options:
+  - { id: a, text: "{'move': target}" }
+  - { id: b, text: "('move', target)" }
+  - { id: c, text: "'move' | target" }
+  - { id: d, text: "move(target)" }
+answer: [b]
+explanation:
+  correct: "A sequence pattern written in parentheses matches a sequence with the same number of items. 'move' matches the first item, and target captures the second."
+  wrong:
+    a: "Braces make a mapping pattern, which matches a dictionary with a key, not a tuple."
+    c: "Both sides of an OR pattern must bind the same names, and target is bound on only one side, so this pattern is invalid."
+    d: "move(target) is a class pattern. It matches an instance of a class named move, and move is not a class here."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["A mapping pattern contains one or more key-value patterns", "A class pattern represents a class and its positional and keyword arguments", "each subpattern must bind the same set of names to avoid ambiguity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

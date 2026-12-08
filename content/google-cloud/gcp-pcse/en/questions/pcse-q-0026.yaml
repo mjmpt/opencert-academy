@@ -1,0 +1,31 @@
+id: pcse-q-0026
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A public retail API fronted by a global external Application Load Balancer experiences repeated SQL injection payloads and automated credential-stuffing request bursts from rotating client IP addresses."
+question: "Which Google Cloud control should be attached to the load balancer's backend service?"
+options:
+  - { id: a, text: "Cloud NAT with static external IP allocation" }
+  - { id: b, text: "A Google Cloud Armor security policy with preconfigured WAF rules and rate-limiting rules" }
+  - { id: c, text: "A VPC Service Controls perimeter in dry-run mode" }
+  - { id: d, text: "VPC Flow Logs with 100% sampling" }
+answer: [b]
+explanation:
+  correct: "Google Cloud Armor security policies inspect Layer 7 traffic at the edge on external Application Load Balancers, providing preconfigured WAF rules (such as SQLi detection) and rate-limiting rules to throttle abusive clients."
+  wrong:
+    a: "Cloud NAT translates outbound private VM traffic to the internet and does not inspect inbound HTTP requests."
+    c: "VPC Service Controls protects Google Cloud APIs from data exfiltration rather than filtering public HTTP web traffic."
+    d: "VPC Flow Logs records network metadata for diagnostics and does not block malicious Layer 7 payloads."
+sources:
+  - url: https://cloud.google.com/armor/docs/security-policy-overview
+    title: "Security policy overview"
+    checked: 2026-12-08
+    expect: ["Cloud Armor security policies", "Layer 7"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

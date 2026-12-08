@@ -1,0 +1,34 @@
+id: pcap-q-0001
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A script contains these two lines.
+  import math as m
+  print(math.sqrt(16))
+question: "What happens when the script runs?"
+options:
+  - { id: a, text: "It prints 4.0, because math is also bound to the module." }
+  - { id: b, text: "It prints 4.0, because m is an alias for the sqrt function." }
+  - { id: c, text: "It stops with NameError: name 'math' is not defined." }
+  - { id: d, text: "It stops with SyntaxError, because import cannot use as." }
+answer: [c]
+explanation:
+  correct: "The statement binds only the name m. The name math is never bound, so the lookup fails with NameError."
+  wrong:
+    a: "The as clause replaces the name. The name math is not bound."
+    b: "m is bound to the whole module, not to a single function."
+    d: "import with as is valid Python syntax."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["import fibo as fib"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

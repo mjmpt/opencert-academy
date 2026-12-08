@@ -1,0 +1,40 @@
+id: pcap-q-0045
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code in a pull request:
+```
+name = 'alpha'
+name.upper()
+print(name)
+```"
+question: "What does the print call show?"
+options:
+  - { id: a, text: "ALPHA" }
+  - { id: b, text: "alpha" }
+  - { id: c, text: "The list object from the upper call" }
+  - { id: d, text: "A TypeError" }
+answer: [b]
+explanation:
+  correct: "str objects are immutable. upper() returns a new string and does not change name, so name still holds 'alpha'."
+  wrong:
+    a: "upper() does not change the string in place, because str objects are immutable. The result is discarded here."
+    c: "name holds a str, not a list. Lists are mutable, but the result of upper() is a string."
+    d: "The call is valid. Nothing in the code tries to change an immutable value in place."
+sources:
+  - url: https://docs.python.org/3/reference/datamodel.html
+    title: "Data model (Python reference)"
+    checked: 2026-12-08
+    expect: ["are immutable"]
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Concatenating immutable sequences always results in a new object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

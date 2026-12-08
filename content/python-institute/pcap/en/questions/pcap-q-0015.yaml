@@ -1,0 +1,31 @@
+id: pcap-q-0015
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two teams keep folders named shop on different paths: site-a/shop/ and site-b/shop/. Neither folder has an __init__.py file, and both parent folders are on sys.path."
+question: "How does Python treat shop?"
+options:
+  - { id: a, text: "As a regular package, because the folder names match." }
+  - { id: b, text: "As a namespace package whose portions come from both folders." }
+  - { id: c, text: "As a module, because a folder without __init__.py cannot hold code." }
+  - { id: d, text: "It raises ImportError, because two portions with one name are not allowed." }
+answer: [b]
+explanation:
+  correct: "A directory without __init__.py can form a namespace package. Its portions can come from several places on sys.path."
+  wrong:
+    a: "A regular package needs an __init__.py file, and neither folder has one."
+    c: "A folder without __init__.py is treated as a namespace package portion, not as a module."
+    d: "Namespace packages allow several portions with the same name."
+sources:
+  - url: https://docs.python.org/3/reference/import.html
+    title: "5. The import system (Python reference)"
+    checked: 2026-12-08
+    expect: ["Namespace packages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

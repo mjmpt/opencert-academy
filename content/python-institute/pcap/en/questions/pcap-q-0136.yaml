@@ -1,0 +1,34 @@
+id: pcap-q-0136
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A cleanup script lists the entries in a folder named tmp. It must keep only the .log files.
+  from pathlib import Path
+  folder = Path('tmp')
+question: "Which expression returns only the .log entries?"
+options:
+  - { id: a, text: "folder.iterdir()" }
+  - { id: b, text: "folder.glob('*.txt')" }
+  - { id: c, text: "[p for p in folder.iterdir() if p.suffix == '.log']" }
+  - { id: d, text: "folder.iterdir('*.log')" }
+answer: [c]
+explanation:
+  correct: "iterdir yields every child of the folder. The if clause keeps the entries whose suffix is .log."
+  wrong:
+    a: "iterdir yields every child, so the result still includes files that are not .log."
+    b: "This pattern matches .txt files, not .log files."
+    d: "iterdir() takes no pattern argument. Pattern matching is done with glob."
+sources:
+  - url: https://docs.python.org/3/library/pathlib.html
+    title: "pathlib (Python documentation)"
+    checked: 2026-12-08
+    expect: ["The children are yielded in arbitrary order", "Path.glob"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

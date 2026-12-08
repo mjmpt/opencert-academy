@@ -1,0 +1,35 @@
+id: pcap-q-0092
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A validator must confirm that a payment object is a CardPayment or a subclass of it, before the code calls its method."
+question: "The built-in function that performs this check is ____."
+options:
+  - { id: a, text: "issubclass" }
+  - { id: b, text: "isinstance" }
+  - { id: c, text: "type" }
+  - { id: d, text: "dir" }
+answer: [b]
+explanation:
+  correct: "isinstance() checks whether an object is an instance of a class, as the tutorial describes."
+  wrong:
+    a: "issubclass() checks class inheritance between classes. The validator tests an object, not a class."
+    c: "type() returns the type of an object. It does not test membership in a class or its subclasses."
+    d: "dir() returns the list of names in a scope or of an object. It does not test the class of an object."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["check an instance"]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["return the list of names in the current local scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

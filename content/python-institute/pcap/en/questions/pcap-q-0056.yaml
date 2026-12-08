@@ -1,0 +1,31 @@
+id: pcap-q-0056
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new developer asks what the class statement does before any object is made from it."
+question: "What does defining a class create?"
+options:
+  - { id: a, text: "A new type of object from which instances can be made" }
+  - { id: b, text: "One instance that exists at startup" }
+  - { id: c, text: "A namespace with no type attached" }
+  - { id: d, text: "A string that holds the class name" }
+answer: [a]
+explanation:
+  correct: "Creating a new class creates a new type of object. Instances of that type are made later."
+  wrong:
+    b: "The class statement creates the type. Instances of that type are made later, so no instance exists at this point."
+    c: "The tutorial states that creating a new class creates a new type of object, not a namespace without a type."
+    d: "A class is a type of object, not a string. The name is only the label the class is bound to."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Creating a new class creates a new type of object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

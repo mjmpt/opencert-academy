@@ -1,0 +1,31 @@
+id: mist-q-0036
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise operates Juniper Session Smart Routers (SSRs) running version 5.4.4 managed by a central Conductor and wants Mist AI visibility and SLE analytics immediately without moving configuration management away from Conductor."
+question: "Which Mist WAN Assurance deployment option fits this scenario?"
+options:
+  - { id: a, text: "Full-mesh SD-WAN management in Mist without Conductor" }
+  - { id: b, text: "Monitor-only mode using a script added to the SSRs while Conductor continues managing configurations" }
+  - { id: c, text: "Replace the SSRs with SRX gateways because SSRs cannot report telemetry to Mist" }
+  - { id: d, text: "Deploy Mist Edge as a transparent Layer 2 bridge in front of each SSR" }
+answer: [b]
+explanation:
+  correct: "Mist WAN Assurance offers a Monitor-Only mode for existing SRX and SSR deployments (SSR 5.4.4+ with Conductor) where a simple script connects the router to the Mist cloud for AI monitoring and analytics while keeping existing configuration management intact."
+  wrong:
+    a: "Mist WAN Assurance manages standalone or hub-and-spoke topologies (not full mesh), and full Mist management requires SSR 6.0.0.42+."
+    c: "SSR platforms are natively supported by Mist WAN Assurance."
+    d: "Mist Edge is not used to bridge SSR telemetry to the Mist cloud."
+sources:
+  - url: https://www.mist.com/documentation/wan-assurance-cloud-based-platforms-to-monitor-and-manage-the-juniper-sd-wan-portfolio/
+    title: "WAN Assurance cloud-based platforms to monitor and manage the Juniper SD-WAN portfolio, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["monitor only", "5.4.4"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

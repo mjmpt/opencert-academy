@@ -1,0 +1,15 @@
+id: pcse-q-0055
+exam: gcp-pcse
+lang: ja
+scenario: "ある企業は、決済カード番号と顧客電話番号を含む過去のカスタマーサポート記録を使用してVertex AI上で基盤モデルをファインチューニングする計画を立てており、同時にすべてのMLデータセットとトレーニング済みモデルに対する顧客管理鍵の制御を要求するポリシーに準拠する必要があります。"
+question: "チームが適用すべき2つのセキュリティ制御はどれですか。"
+options:
+  - { id: a, text: "モデルのチューニング前にSensitive Data Protectionの匿名化を使用して記録からPIIをマスキングまたは墨消しする" }
+  - { id: b, text: "チューニング用に未処理・未墨消しの記録をパブリックなCloud Storageバケットに保存する" }
+  - { id: c, text: "Cloud KMS権限が不要になるようGoogleデフォルト暗号化のみを使用する" }
+  - { id: d, text: "Geminiプラットフォーム/Vertex AIリソース向けにCloud KMSで顧客管理の暗号鍵（CMEK）を構成する" }
+explanation:
+  correct: "Sensitive Data Protectionで機密PIIを匿名化することでファインチューニング中に機密の顧客データが記憶されるのを防ぎ、Cloud KMSでCMEKを構成することで顧客がAIリソースの暗号鍵ローテーションと失効を直接制御できます。"
+  wrong:
+    b: "生の記録をパブリックバケットに配置すると、未認可の外部ユーザーに機密PIIが露出します。"
+    c: "デフォルト暗号化はGoogle所有の鍵に依存しており、顧客管理鍵の制御要件を満たしません。"

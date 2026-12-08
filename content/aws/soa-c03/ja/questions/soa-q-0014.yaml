@@ -1,0 +1,16 @@
+id: soa-q-0014
+exam: soa-c03
+lang: ja
+scenario: "運用チームは、Application Load Balancer のターゲットグループ内で、短時間でも 1 つ以上のターゲットが正常ではない状態になったときに発報するアラームを求めています。"
+question: "アラームはどのメトリクスと統計を使うべきですか。"
+options:
+  - { id: a, text: "RequestCount と Sum の統計" }
+  - { id: b, text: "UnhealthyHostCount と Maximum の統計。値が 0 より大きいときにアラームを発報する" }
+  - { id: c, text: "TargetResponseTime と p99 の統計" }
+  - { id: d, text: "HTTPCode_ELB_5XX_Count と Sum の統計" }
+explanation:
+  correct: "UnhealthyHostCount は、ターゲットグループ内で正常ではないターゲットの数を報告します。期間内の Maximum が 0 より大きい場合、少なくとも 1 つのターゲットが正常ではなかったことを意味します。"
+  wrong:
+    a: "RequestCount はリクエストを数えます。ターゲットの正常性は示しません。"
+    c: "TargetResponseTime はレスポンスの遅延を示します。応答の遅いターゲットと、正常ではないターゲットは同じではありません。"
+    d: "HTTPCode_ELB_5XX_Count は 5XX エラーを数えます。正常ではないターゲットの数は数えません。"

@@ -1,0 +1,31 @@
+id: pcap-q-0017
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer has activated a virtual environment and needs the requests package installed in it."
+question: "Which command installs the package into the active environment?"
+options:
+  - { id: a, text: "python -m pip install requests" }
+  - { id: b, text: "pip download requests" }
+  - { id: c, text: "python -m venv requests" }
+  - { id: d, text: "pip show requests" }
+answer: [a]
+explanation:
+  correct: "python -m pip install installs the latest version of the package and its dependencies into the interpreter's environment."
+  wrong:
+    b: "pip download fetches the package files without installing them."
+    c: "venv creates a virtual environment in a directory. It does not install packages."
+    d: "pip show prints details about a package that is already installed. It does not install anything."
+sources:
+  - url: https://docs.python.org/3/installing/index.html
+    title: "Installing Python Modules (Python documentation)"
+    checked: 2026-12-08
+    expect: ["python -m pip install"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

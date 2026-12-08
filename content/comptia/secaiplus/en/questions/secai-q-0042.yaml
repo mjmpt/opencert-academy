@@ -1,0 +1,31 @@
+id: secai-q-0042
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "API telemetry shows an external client sending tens of thousands of systematic queries requesting detailed token log probabilities (`logprobs`) and driving a 400% surge in inference costs while probing boundary responses."
+question: "Which attack pattern does this evidence indicate, and which compensating controls mitigate it?"
+options:
+  - { id: a, text: "Model extraction via API and Denial of Wallet; mitigate with rate limiting, user quotas, and restricting logprobs and logit_bias exposure" }
+  - { id: b, text: "Training-time split-view data poisoning; mitigate by rotating SSH keys on developer laptops" }
+  - { id: c, text: "Reflected XSS in the browser; mitigate by adding HTML escaping to markdown tables" }
+  - { id: d, text: "Hardware GPU firmware tampering; mitigate by disabling HTTPS on the inference API" }
+answer: [a]
+explanation:
+  correct: "Systematic API probing with logprobs combined with excessive inference spend indicates model extraction and Denial of Wallet under OWASP LLM10; compensating controls include rate limiting, quotas, anomaly alerts, and hiding logit_bias and logprobs."
+  wrong:
+    b: "The evidence shows live inference API querying rather than offline dataset poisoning."
+    c: "High-volume API token probability harvesting is not a browser XSS vulnerability."
+    d: "Disabling HTTPS exposes API traffic in plaintext and does not stop extraction or billing abuse."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+    title: "OWASP LLM10:2025 Unbounded Consumption"
+    checked: 2026-12-08
+    expect: ["Model Extraction via API", "logit_bias", "Denial of Wallet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

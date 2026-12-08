@@ -1,0 +1,34 @@
+id: pcse-q-0040
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise requires an encrypted IPsec tunnel between its headquarters and Google Cloud with a 99.99% availability SLA, and also needs to consume a partner's SaaS database hosted in another organization's VPC privately without CIDR overlap conflicts."
+question: "Which two networking services meet these requirements?"
+options:
+  - { id: a, text: "HA VPN configured with dual interfaces and dynamic BGP routing for the encrypted hybrid tunnel" }
+  - { id: b, text: "Classic VPN with a single static route for the 99.99% SLA tunnel" }
+  - { id: c, text: "VPC Network Peering between the overlapping-CIDR consumer and SaaS producer VPCs" }
+  - { id: d, text: "Private Service Connect to consume the partner's published managed service privately" }
+answer: [a, d]
+explanation:
+  correct: "HA VPN provides a 99.99% availability SLA over encrypted IPsec tunnels using two gateway interfaces and BGP, while Private Service Connect allows private service consumption across separate VPCs without peering or overlapping CIDR issues."
+  wrong:
+    b: "Classic VPN does not provide the 99.99% SLA offered by dual-interface HA VPN."
+    c: "VPC Network Peering fails if the two VPC networks have overlapping IP CIDR ranges."
+sources:
+  - url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+    title: "Cloud VPN overview"
+    checked: 2026-12-08
+    expect: ["HA VPN", "99.99%"]
+  - url: https://cloud.google.com/vpc/docs/private-service-connect
+    title: "Private Service Connect"
+    checked: 2026-12-08
+    expect: ["Private Service Connect", "service consumer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

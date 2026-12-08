@@ -1,0 +1,65 @@
+# HPE Juniper Networking (Juniper Networks Certification Program), exam JN0-253. Facts read on 2026-12-05 from networking-training.hpe.com (JNCIA-MistAI certification overview, id 14358).
+exams:
+  - id: jncia-mistai
+    vendor: HPE Juniper Networking
+    name: "Mist AI, Associate (JNCIA-MistAI)"
+    code: JN0-253
+    version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "The page says the exam is only provided in English."
+    question_count: "65"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "to confirm (pass/fail shown immediately; mark not published on the page)"
+    aliases: ["JNCIA-MistAI", "JN0-253", "Juniper Mist AI Associate", "JN0253"]
+    practice: { questions: 65, minutes: 90, scale_min: 0, scale_max: 100, pass: 70 }
+    price_usd: "to confirm (not on the page)"
+    retirement: not stated
+    level: associate
+    checked: 2026-12-05
+    sources:
+      - https://networking-training.hpe.com/content/user_activity_info.aspx?id=14358
+      - https://networking-training.hpe.com/content/user_activity_info.aspx?id=14346
+    notes: "AI-related (Mist AI, Marvis Virtual Network Assistant, machine learning). Delivered by Pearson VUE, no prerequisite certification. Certification valid three years. The practice block pass mark is a placeholder, not vendor data. Juniper publishes objectives without weights."
+    domains:
+      - id: mist-1
+        name: Juniper Mist Cloud Fundamentals
+        weight: "not stated"
+        objectives:
+          - { id: mist-1.1, name: "Identify fundamental concepts about the Juniper Mist cloud-native architecture: AI concepts, machine learning, benefits of cloud-based management, Mist cloud capabilities and use cases" }
+      - id: mist-2
+        name: Juniper Mist Configuration Basics
+        weight: "not stated"
+        objectives:
+          - { id: mist-2.1, name: "Identify the concepts or functionality of Juniper Mist cloud accounts: user accounts, account roles, authentication methods" }
+          - { id: mist-2.2, name: "Describe initial configurations: factory defaults and network prerequisites, device claiming and onboarding, organizations and sites, templates, labels and policies" }
+          - { id: mist-2.3, name: "Identify advanced configurations: subscriptions (licensing), certificates (Radsec, Mist), auto provisioning" }
+      - id: mist-3
+        name: Juniper Mist Network Operations and Management
+        weight: "not stated"
+        objectives:
+          - { id: mist-3.1, name: "Identify wireless network management features: benefits and features of Mist Wi-Fi Assurance" }
+          - { id: mist-3.2, name: "Identify wired network management features: Mist Wired Assurance, WAN Assurance, Routing Assurance" }
+          - { id: mist-3.3, name: "Identify network access management features: Mist Access Assurance" }
+      - id: mist-4
+        name: Juniper Mist Monitoring and Analytics
+        weight: "not stated"
+        objectives:
+          - { id: mist-4.1, name: "Identify the concepts or components of Mist AI insights, monitoring, and analytics: service-level expectations (SLEs), packet captures, insights, alerts, audit logs" }
+      - id: mist-5
+        name: Marvis Virtual Network Assistant AI
+        weight: "not stated"
+        objectives:
+          - { id: mist-5.1, name: "Identify the concepts or functionality of Marvis Virtual Network Assistant: Marvis actions (organization level, site level), Marvis queries, Marvis Minis" }
+      - id: mist-6
+        name: Location-based Services
+        weight: "not stated"
+        objectives:
+          - { id: mist-6.1, name: "Identify the concepts or components of Location-based Services: Mist vBLE concepts such as asset visibility and vBLE engagement" }
+      - id: mist-7
+        name: Juniper Mist Cloud Operations
+        weight: "not stated"
+        objectives:
+          - { id: mist-7.1, name: "Identify the concepts or components of Mist APIs: RESTful, Websocket, Webhook" }
+          - { id: mist-7.2, name: "Identify the options of Mist support: support tickets, update information, documentation" }

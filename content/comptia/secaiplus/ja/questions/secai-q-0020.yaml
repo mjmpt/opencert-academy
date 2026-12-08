@@ -1,0 +1,16 @@
+id: secai-q-0020
+exam: secaiplus
+lang: ja
+scenario: "クラウドセキュリティチームは、外部のエージェントオーケストレーションベンダーを評価しており、脅威カテゴリとベンダーおよび顧客間の責任共有をマッピングするコントロールマトリックスを求めています。"
+question: "この評価に適合する CSA フレームワークと役割区分はどれですか。"
+options:
+  - { id: a, text: "CSA AI Controls Matrix (AICM)。Orchestrated Service Provider (OSP) と AI Customer (AIC) の管理所有権を区別する" }
+  - { id: b, text: "OWASP ASVS の出力エンコーディング表。クラウド上のすべての責任をエンドユーザーに割り当てる" }
+  - { id: c, text: "MITRE ATT&CK T1566 フィッシングのサブテクニック" }
+  - { id: d, text: "NIST SP 800-188 の k-匿名性統計的開示しきい値" }
+explanation:
+  correct: "CSA AI Controls Matrix (AICM) は、Orchestrated Service Provider (OSP) や AI Customer (AIC) のガイドラインを含め、脅威カテゴリとコントロールの適用性・所有権にわたって 243 の管理目標を分類しています。"
+  wrong:
+    b: "OWASP ASVS はクラウド AI の責任共有マトリックスではなく、Web アプリケーションの検証コントロールに焦点を当てています。"
+    c: "T1566 はベンダーガバナンスの管理所有権ではなく、フィッシングの配信経路を分類しています。"
+    d: "NIST SP 800-188 はクラウド AI ベンダーの責任境界ではなく、データセットの匿名化を扱っています。"

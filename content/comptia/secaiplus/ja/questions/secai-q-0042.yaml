@@ -1,0 +1,16 @@
+id: secai-q-0042
+exam: secaiplus
+lang: ja
+scenario: "API テレメトリによると、外部クライアントが詳細なトークンの対数確率 (`logprobs`) を要求する体系的なクエリを何万件も送信しており、境界応答を探索しながら推論コストを 400% 急増させています。"
+question: "この証跡が示している攻撃パターンと、それを緩和する補完的制御はどれですか。"
+options:
+  - { id: a, text: "API 経由のモデル抽出と Denial of Wallet。レート制限、ユーザークォータ、および logprobs と logit_bias の公開制限によって緩和する" }
+  - { id: b, text: "学習時の split-view データポイズニング。開発者ノート PC の SSH キーをローテーションすることで緩和する" }
+  - { id: c, text: "ブラウザにおける反射型 XSS。Markdown テーブルに HTML エスケープを追加することで緩和する" }
+  - { id: d, text: "ハードウェア GPU ファームウェアの改ざん。推論 API の HTTPS を無効にすることで緩和する" }
+explanation:
+  correct: "過剰な推論コストと組み合わさった logprobs を用いた体系的な API プロービングは、OWASP LLM10 におけるモデル抽出と Denial of Wallet を示しています。補完的制御には、レート制限、クォータ、異常アラート、および logit_bias と logprobs の非公開化が含まれます。"
+  wrong:
+    b: "証跡はオフラインのデータセットポイズニングではなく、ライブ推論 API へのクエリを示しています。"
+    c: "大量の API トークン確率の収集は、ブラウザの XSS 脆弱性ではありません。"
+    d: "HTTPS を無効にすると API トラフィックが平文で露出するだけで、抽出や課金の悪用は止まりません。"

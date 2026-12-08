@@ -1,0 +1,34 @@
+id: mist-q-0019
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator is designing a multi-rule WxLAN access policy for a branch site and also preparing to delete an obsolete sandbox organization."
+question: "Which two statements accurately reflect Mist WxLAN policy evaluation and organization deletion rules? (Choose two.)"
+options:
+  - { id: a, text: "WxLAN rules are read top to bottom and left to right, and a rule applies to a client only when all user labels in that rule are satisfied" }
+  - { id: b, text: "WxLAN resource labels can be assigned dynamically from RADIUS AAA attributes during client authentication" }
+  - { id: c, text: "Any Network Admin with All Sites access can delete a Mist organization once all sites are empty" }
+  - { id: d, text: "Deleting an organization requires the Super User role, releasing all claimed devices from inventory first, and typing the organization name to confirm" }
+answer: [a, d]
+explanation:
+  correct: "WxLAN rules are evaluated top to bottom and left to right (requiring all user labels in a rule to match), and deleting a Mist organization requires Super User privileges, an empty inventory with all devices released, and typing the org name."
+  wrong:
+    b: "User labels can be derived from AAA attributes, whereas resource labels must be statically defined."
+    c: "Only a Super User for that organization can delete it."
+sources:
+  - url: https://www.mist.com/documentation/wxlan-access-policy/
+    title: "WxLAN Access Policy, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["top to bottom", "all the user labels"]
+  - url: https://www.mist.com/documentation/creating-deleting-organization/
+    title: "Creating and deleting an Organization, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["super-user", "type the name of the organization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: secai-q-0066
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A customer support chatbot invents a non-existent refund policy when answering a traveler, and a legal team's AI assistant cites fabricated court cases that attorneys submit without verification."
+question: "Which pair of AI risks caused these incidents?"
+options:
+  - { id: a, text: "Side-channel GPU memory leakage and BGP hijacking" }
+  - { id: b, text: "Malicious LoRA adapter pickling and VPC peering misconfiguration" }
+  - { id: c, text: "Token rate-limit throttling and CMEK key expiration" }
+  - { id: d, text: "Hallucination (generating fabricated yet credible-looking output) and overreliance (trusting AI output without human verification)" }
+answer: [d]
+explanation:
+  correct: "OWASP LLM09 explains that hallucinations occur when LLMs fill knowledge gaps statistically with fabricated facts, and overreliance amplifies harm when users accept outputs without cross-verification."
+  wrong:
+    a: "Hardware memory leaks and routing attacks do not cause an LLM to invent policy or legal citations."
+    b: "These incidents arose from unverified statistical text generation rather than malicious weights or network peering."
+    c: "Rate limits and key rotation affect availability, not factual accuracy of generated prose."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm092025-misinformation/
+    title: "OWASP LLM09:2025 Misinformation"
+    checked: 2026-12-08
+    expect: ["Misinformation", "Overreliance", "hallucination"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

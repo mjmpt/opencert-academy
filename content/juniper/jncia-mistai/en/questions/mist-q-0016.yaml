@@ -1,0 +1,35 @@
+id: mist-q-0016
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A campus refresh includes brand-new factory-default EX4100 switches alongside existing EX2300 switches already running production Junos OS configurations that cannot be wiped."
+question: "How does Mist onboarding differ between the greenfield EX4100 switches and the brownfield EX2300 switches?"
+options:
+  - { id: a, text: "Both greenfield and brownfield switches require manually entering a 7-line SSH script over a serial console" }
+  - { id: b, text: "Greenfield switches must be connected through a Mist Edge appliance, whereas brownfield switches connect directly" }
+  - { id: c, text: "Brownfield switches automatically contact the Phone-Home Server at boot, whereas greenfield switches require CLI adoption" }
+  - { id: d, text: "Greenfield cloud-ready switches onboard via Day-0 Zero-Touch Provisioning using the Phone-Home Client, whereas brownfield switches are adopted by committing the Mist-generated CLI snippet" }
+answer: [d]
+explanation:
+  correct: "Cloud-ready greenfield EX switches use Day-0 ZTP (where the Phone-Home Client contacts a redirect server and Phone-Home Server or DHCP ZTP), whereas brownfield EX switches are adopted by pasting and committing the Mist-generated outbound SSH CLI snippet."
+  wrong:
+    a: "Greenfield cloud-ready switches support Zero-Touch Provisioning without serial console CLI entry."
+    b: "EX switches connect directly to the Mist cloud (oc-term and jma-terminator) and do not require Mist Edge."
+    c: "This reverses the two workflows: greenfield uses ZTP/PHC and brownfield uses CLI adoption."
+sources:
+  - url: https://www.mist.com/documentation/cloud-ready-connection-process/
+    title: "Cloud-Ready Connection Process, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["zero-touch-provisioning", "phone-home client"]
+  - url: https://www.mist.com/documentation/adopting-a-juniper-ex-switch/
+    title: "Adopting a Juniper EX Switch: Video, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["brownfield", "outbound ssh"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: soa-q-0062
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company had a data leak from a bucket that was made public by a bucket policy. The security lead wants a control that stops public access across all buckets in the account, even when a bucket policy tries to allow it."
+question: "Choose TWO correct statements about S3 Block Public Access. The answer lists both ids."
+options:
+  - { id: a, text: "An account-level Block Public Access setting applies to every bucket in the account." }
+  - { id: b, text: "Block Public Access is turned off by default for new buckets, so each bucket must be changed by hand." }
+  - { id: c, text: "Block Public Access has four settings that you can combine." }
+  - { id: d, text: "A bucket policy that allows public access overrides the Block Public Access settings." }
+answer: [a, c]
+explanation:
+  correct: "Block Public Access has four settings, and an account-level setting covers every bucket in the account. This stops public access even when a bucket policy would allow it."
+  wrong:
+    b: "New buckets have Block Public Access enabled by default, so this statement is not correct."
+    d: "Block Public Access settings take precedence over bucket policies that would grant public access."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+    title: "Blocking public access to your Amazon S3 storage"
+    checked: 2026-12-08
+    expect: ["Block public access settings"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

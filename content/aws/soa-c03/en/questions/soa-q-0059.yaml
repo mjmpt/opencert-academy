@@ -1,0 +1,31 @@
+id: soa-q-0059
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A small team with one account wants a list of security and cost best-practice checks, with a status for each, to review during its monthly security meeting."
+question: "Which AWS service provides these checks?"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS CloudFormation" }
+  - { id: c, text: "AWS Systems Manager Session Manager" }
+  - { id: d, text: "Amazon EventBridge" }
+answer: [a]
+explanation:
+  correct: "AWS Trusted Advisor draws on AWS best practices and reports checks with a status for each. Its checks cover areas such as security and cost."
+  wrong:
+    b: "CloudFormation provisions resources from templates. It does not run best-practice checks."
+    c: "Session Manager gives shell access to instances without inbound ports. It does not produce check reports."
+    d: "EventBridge routes events between services. It does not evaluate the account against best practices."
+sources:
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+    title: "AWS Trusted Advisor"
+    checked: 2026-12-08
+    expect: ["Trusted Advisor draws upon best practices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pcap-q-0157
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI assistant rewrites a function and adds interactive examples to its docstring. The team wants those examples checked on every change."
+question: "Which standard module checks the examples written in docstrings?"
+options:
+  - { id: a, text: "unittest" }
+  - { id: b, text: "doctest" }
+  - { id: c, text: "pdb" }
+  - { id: d, text: "ast" }
+answer: [b]
+explanation:
+  correct: "The doctest page says the module searches for pieces of text that look like interactive Python sessions, and it can check that they still work as documented."
+  wrong:
+    a: "unittest runs test cases written as TestCase subclasses. The doctest page is the one that searches docstrings for examples."
+    c: "pdb is the debugger. The page describes it for stepping through code, not for checking examples."
+    d: "ast works with syntax trees and Python literal structures. It does not check docstring examples."
+sources:
+  - url: https://docs.python.org/3/library/doctest.html
+    title: "doctest (Python documentation)"
+    checked: 2026-12-08
+    expect: ["The doctest module searches for pieces of text that look like interactive", "regression testing by verifying that interactive examples"]
+  - url: https://docs.python.org/3/library/pdb.html
+    title: "pdb (Python documentation)"
+    checked: 2026-12-08
+    expect: ["continue running without the debugger using the continue command"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

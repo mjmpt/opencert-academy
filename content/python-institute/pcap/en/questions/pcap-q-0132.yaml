@@ -1,0 +1,35 @@
+id: pcap-q-0132
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script reads notes.txt and prints it. The file must close even if an error occurs while the text is printed."
+question: "Which code meets that rule?"
+options:
+  - { id: a, text: "f = open('notes.txt'); print(f.read())" }
+  - { id: b, text: "with open('notes.txt') as f: print(f.read())" }
+  - { id: c, text: "with open('notes.txt', 'w') as f: print(f.read())" }
+  - { id: d, text: "f = open('notes.txt'); f.close(); print(f.read())" }
+answer: [b]
+explanation:
+  correct: "The with keyword closes the file after its block finishes, even if an exception is raised inside the block."
+  wrong:
+    a: "No with statement and no close call are used, so the file is not closed if an error occurs."
+    c: "The 'w' mode truncates the file if it already exists, so the text is lost, and reading a file opened for writing fails."
+    d: "The file is closed before the read, so the read cannot work."
+sources:
+  - url: https://docs.python.org/3/tutorial/inputoutput.html
+    title: "Input and Output (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["It is good practice to use the with keyword when dealing", "The advantage is that the file is properly closed after its suite finishes"]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["truncating the file if it already"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

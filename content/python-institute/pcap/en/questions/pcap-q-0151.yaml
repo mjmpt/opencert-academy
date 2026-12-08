@@ -1,0 +1,31 @@
+id: pcap-q-0151
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A pull request shows a failing test job in continuous integration. The reviewer asks the author what to do first."
+question: "What should the author do first?"
+options:
+  - { id: a, text: "Look at what the failure is about, because it is usually related to the change" }
+  - { id: b, text: "Merge the pull request anyway, because the failing job is not in your code" }
+  - { id: c, text: "Close the pull request and open a new one" }
+  - { id: d, text: "Remove the failing test from the project" }
+answer: [a]
+explanation:
+  correct: "The pull-request page says to have a look at what a CI failure is about, because the failure is usually directly related to the changes in the pull request."
+  wrong:
+    b: "The page says change management workflows generally will not allow merging a pull request with failures."
+    c: "The page describes fixing the failure on the same branch. A new pull request is not the step it describes."
+    d: "The page says the entire test suite needs to pass to keep continuous integration green. Removing a test is not that step."
+sources:
+  - url: https://devguide.python.org/getting-started/pull-request-lifecycle/
+    title: "Pull request lifecycle (Python Developer's Guide)"
+    checked: 2026-12-08
+    expect: ["Keeping continuous integration green", "The entire test suite needs to", "Usually the failure will be directly related"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,42 @@
+id: pcap-q-0083
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class Animal:
+    def speak(self):
+        return 'sound'
+
+class Dog(Animal):
+    def speak(self):
+        return 'woof ' + super().speak()
+
+print(Dog().speak())
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "woof sound" }
+  - { id: b, text: "woof" }
+  - { id: c, text: "sound" }
+  - { id: d, text: "AttributeError" }
+answer: [a]
+explanation:
+  correct: "Dog.speak runs first and calls super().speak(), which runs Animal.speak and returns 'sound'. The result is 'woof sound'."
+  wrong:
+    b: "super().speak() is called and its return value is added. The result includes 'sound'."
+    c: "Dog overrides speak, so Dog.speak runs first. Animal.speak only runs through super()."
+    d: "super() finds Animal.speak in the base class, so no attribute is missing."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["changes dynamically to support cooperative calls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

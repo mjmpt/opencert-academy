@@ -1,0 +1,31 @@
+id: mist-q-0033
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A campus network architect wants to deploy an EVPN-VXLAN Campus Fabric across EX and QFX switches from the Mist cloud without manually configuring VNI bindings on every switch CLI."
+question: "How does Mist Wired Assurance simplify Campus Fabric deployments?"
+options:
+  - { id: a, text: "Admins choose the topology (such as EVPN multihoming, Core-Distribution, or IP Clos), define physical links and networks, and Mist pushes the intent automatically" }
+  - { id: b, text: "Wired Assurance converts all EX switches into Layer 2 hubs with spanning tree disabled" }
+  - { id: c, text: "Admins must configure VXLAN VNIs manually in Junos CLI before adopting switches into Mist" }
+  - { id: d, text: "Campus Fabric requires an external SDN controller appliance separate from the Mist cloud" }
+answer: [a]
+explanation:
+  correct: "Mist Wired Assurance provides intent-based Campus Fabric workflows (EVPN multihoming, Core-Distribution, and IP Clos with GBP) where admins select the topology, physical connections, and networks while Mist automates the underlying VXLAN/EVPN configuration."
+  wrong:
+    b: "Wired Assurance configures full Layer 2/Layer 3 EVPN-VXLAN fabrics rather than disabling switching intelligence."
+    c: "Mist abstracts away manual VNI configuration through intent-based workflows."
+    d: "Campus Fabric orchestration is built directly into the Mist cloud."
+sources:
+  - url: https://www.mist.com/documentation/an-introduction-to-wired-assurance/
+    title: "An Introduction to Wired Assurance, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["campus fabric", "evpn multi-homing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

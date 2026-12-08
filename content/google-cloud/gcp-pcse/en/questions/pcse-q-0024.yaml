@@ -1,0 +1,31 @@
+id: pcse-q-0024
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Projects are organized into folders by business unit (Finance, Retail, Healthcare). The security team wants an IAM binding on the organization node to grant deployment privileges only to projects classified as staging, without reorganizing the folder tree."
+question: "Which Resource Manager feature enables conditional policy enforcement across folders?"
+options:
+  - { id: a, text: "Compute Engine network tags" }
+  - { id: b, text: "Cloud Storage object metadata labels" }
+  - { id: c, text: "Folder-level IAM deny exceptions" }
+  - { id: d, text: "Resource Manager Tags referenced in an IAM Condition" }
+answer: [d]
+explanation:
+  correct: "Resource Manager Tags are governed key-value pairs attachable to organizations, folders, projects, and resources that can be referenced in IAM Conditions and organization policies independently of the folder tree."
+  wrong:
+    a: "Compute Engine network tags are non-IAM strings used only for VPC firewall and route targeting."
+    b: "Cloud Storage metadata labels do not govern cross-folder IAM bindings on projects."
+    c: "Deny exceptions exempt specific principals from deny rules, not projects based on environment classification."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/tags/tags-overview
+    title: "Tags overview"
+    checked: 2026-12-08
+    expect: ["Tags", "conditionally enforce policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,39 @@
+id: pcap-q-0066
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class A:
+    x = 1
+
+a = A()
+a.x = 5
+print(A.x, a.x)
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "5 5" }
+  - { id: b, text: "1 1" }
+  - { id: c, text: "1 5" }
+  - { id: d, text: "5 1" }
+answer: [c]
+explanation:
+  correct: "a.x = 5 creates an instance variable on a. The class variable A.x stays 1."
+  wrong:
+    a: "The assignment on a does not change the class variable. A.x still holds 1."
+    b: "a.x is unique to a after the assignment, so a.x is 5, not 1."
+    d: "The class variable and the instance variable are separate. The order in the output is A.x first, then a.x."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["unique to each instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

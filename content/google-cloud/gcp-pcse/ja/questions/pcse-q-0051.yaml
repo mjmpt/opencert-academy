@@ -1,0 +1,16 @@
+id: pcse-q-0051
+exam: gcp-pcse
+lang: ja
+scenario: "エンジニアリングチームは、大規模言語モデルを活用した顧客向け生成AIアシスタントをデプロイしています。セキュリティテストにより、プロンプトインジェクション、ジェイルブレイクの試み、およびモデルのプロンプトやレスポンスにおける意図しない機密データ漏洩のリスクが明らかになりました。"
+question: "LLMのプロンプトとレスポンスをスクリーニングして実行時のガードレールを強制するGoogle Cloudサービスはどれですか。"
+options:
+  - { id: a, text: "Binary Authorization" }
+  - { id: b, text: "Cloud Armorレート制限ルール" }
+  - { id: c, text: "Model Armor" }
+  - { id: d, text: "Cloud IDS" }
+explanation:
+  correct: "Model ArmorはLLMのプロンプトとレスポンスを事前にスクリーニングし、プロンプトインジェクション、ジェイルブレイク、安全でないコンテンツ、および機密データの漏洩から保護します。"
+  wrong:
+    a: "Binary Authorizationはデプロイ前にコンテナイメージの証明書を検証するものであり、LLMプロンプトは検査しません。"
+    b: "Cloud Armorのレート制限はIPやヘッダー単位でリクエストレートを制限するものであり、自然言語のプロンプトインジェクションの意味論は分析しません。"
+    d: "Cloud IDSはLLMプロンプトの意味的リスクではなく、従来のネットワーク侵入に対してVPCネットワークパケットを検査します。"

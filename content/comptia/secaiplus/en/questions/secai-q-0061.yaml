@@ -1,0 +1,31 @@
+id: secai-q-0061
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An organization adopts the NIST AI Risk Management Framework (AI RMF 1.0) to structure enterprise AI governance across legal, security, and engineering teams."
+question: "Which four core functions operationalize the NIST AI RMF?"
+options:
+  - { id: a, text: "Identify, Protect, Detect, Respond" }
+  - { id: b, text: "Govern, Map, Measure, Manage" }
+  - { id: c, text: "Plan, Do, Check, Act" }
+  - { id: d, text: "Train, Tune, Prompt, Deploy" }
+answer: [b]
+explanation:
+  correct: "The NIST AI RMF Core is operationalized through four functions: Govern, Map, Measure, and Manage, where Govern establishes organizational policies, roles, and risk culture across the other three functions."
+  wrong:
+    a: "Those are functions from the NIST Cybersecurity Framework (CSF) 1.1 rather than the AI RMF Core."
+    c: "Plan-Do-Check-Act is the general Deming quality management cycle."
+    d: "Those describe technical ML workflow stages rather than NIST AI RMF governance functions."
+sources:
+  - url: https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF
+    title: "NIST AI Risk Management Framework (AI RMF)"
+    checked: 2026-12-08
+    expect: ["Govern, Map, Measure, and Manage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

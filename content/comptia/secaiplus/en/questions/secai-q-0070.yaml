@@ -1,0 +1,35 @@
+id: secai-q-0070
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security reviews uncover two workplace trends: engineers pasting proprietary source code into free public consumer AI websites, and an internal enterprise Copilot returning confidential HR memos that were accidentally left readable by 'Everyone' in SharePoint."
+question: "Which pair of risks do these two behaviors represent?"
+options:
+  - { id: a, text: "Unapproved Scope 1 consumer AI data exposure (shadow AI) and internal data oversharing amplified by enterprise AI retrieval" }
+  - { id: b, text: "Cryptographic key compromise in Cloud KMS and hardware fault injection" }
+  - { id: c, text: "Distributed Denial of Wallet and model weight pickling" }
+  - { id: d, text: "Model card version drift and differential privacy noise saturation" }
+answer: [a]
+explanation:
+  correct: "The AWS Scoping Matrix warns that Scope 1 consumer apps should only receive public, non-proprietary data, while Microsoft Purview highlights that generative AI amplifies existing internal permission oversharing by rapidly surfacing accessible files."
+  wrong:
+    b: "Neither behavior involves KMS key theft or physical hardware fault injection."
+    c: "Pasting code to public sites and oversharing SharePoint permissions are data exposure issues, not billing floods or pickle exploits."
+    d: "These issues stem from unapproved consumer tool use and overly permissive file ACLs rather than differential privacy noise."
+sources:
+  - url: https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/
+    title: "AWS Generative AI Security Scoping Matrix"
+    checked: 2026-12-08
+    expect: ["Scope 1: Consumer app", "non-proprietary data"]
+  - url: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview
+    title: "Microsoft Purview data security and compliance protections for generative AI apps"
+    checked: 2026-12-08
+    expect: ["oversharing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: soa-q-0046
+exam: soa-c03
+lang: ja
+scenario: "チームは、AWS Config でリソースの構成のインベントリを管理しています。監査のために、各リソースの構成変更の履歴を、時間を追って記録しておきたいと考えています。"
+question: "どのサービスがこの構成履歴を提供しますか。"
+options:
+  - { id: a, text: "API 呼び出しだけを記録する AWS CloudTrail" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "アプリケーションのログを保存する Amazon CloudWatch Logs" }
+  - { id: d, text: "サービスイベントを表示する AWS Health" }
+explanation:
+  correct: "AWS Config は、AWS リソースの構成を詳しく表示し、その構成がどのように変わったかを時間を追って記録します。"
+  wrong:
+    a: "CloudTrail は API のアクティビティを記録します。リソースごとの構成の状態を時間を追って示すものではありません。"
+    c: "CloudWatch Logs は、アプリケーションのログイベントを保存します。構成の履歴ではありません。"
+    d: "AWS Health は、アカウントに影響するイベントを報告します。リソースの構成は記録しません。"

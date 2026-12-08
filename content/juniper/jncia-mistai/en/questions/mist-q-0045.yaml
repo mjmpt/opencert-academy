@@ -1,0 +1,31 @@
+id: mist-q-0045
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A remote warehouse needs 802.1X and MAB authentication via Mist Access Assurance to continue authenticating known corporate laptops and scanners even if the branch WAN link to the Mist cloud goes offline."
+question: "Which Access Assurance feature provides local authentication resilience during a WAN outage?"
+options:
+  - { id: a, text: "Access Assurance Site Survivability running on a local Mist Edge device that caches recently authenticated clients" }
+  - { id: b, text: "Enabling AP Config Persistence, which replicates the entire IdP database onto every Mist AP" }
+  - { id: c, text: "Configuring RRM Auto Conversion to keep authentication radios active" }
+  - { id: d, text: "Setting the switch port storm control threshold to 100 percent" }
+answer: [a]
+explanation:
+  correct: "Access Assurance Site Survivability runs on an on-site Mist Edge device and maintains a cache of clients successfully authenticated over a configured number of past days, keeping Access Assurance operational when WAN links are down."
+  wrong:
+    b: "AP Config Persistence preserves AP WLAN config, not the Access Assurance authentication cache."
+    c: "RRM Auto Conversion manages 2.4/5 GHz Wi-Fi radios, not NAC survivability."
+    d: "Storm control throttles BUM traffic on switch ports and is unrelated to WAN outage survivability."
+sources:
+  - url: https://www.mist.com/documentation/november-7th-2024-updates/
+    title: "November 7th 2024 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["access assurance site survivability", "mist edge device"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

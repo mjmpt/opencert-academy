@@ -1,0 +1,31 @@
+id: pcap-q-0010
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.2.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer writes a module and wants the code to know whether the file is running as the main program or being imported."
+question: "Inside a module, the variable that holds the module's name is ____."
+options:
+  - { id: a, text: "__main__" }
+  - { id: b, text: "__name__" }
+  - { id: c, text: "__all__" }
+  - { id: d, text: "__init__" }
+answer: [b]
+explanation:
+  correct: "__name__ holds the module name. When the file runs as the main program, it is set to '__main__'."
+  wrong:
+    a: "__main__ is the value that __name__ takes for the main program. It is not the variable name."
+    c: "__all__ lists the names that a star import exports."
+    d: "__init__ is the file name used for package initialization. It is not a module name variable."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["__name__"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

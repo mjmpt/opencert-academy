@@ -1,0 +1,36 @@
+id: pcap-q-0110
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.2.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer writes a match block for a command name. The catch-all case must come last, and it must not bind a name."
+question: |
+  match command:
+      case 'start':
+          print('starting')
+      case ____:
+          print('unknown command')
+options:
+  - { id: a, text: "*" }
+  - { id: b, text: "'unknown'" }
+  - { id: c, text: "_" }
+  - { id: d, text: "0" }
+answer: [c]
+explanation:
+  correct: "The single underscore is the wildcard pattern. It matches any value, and the page says it is not a capture pattern, so it binds no name."
+  wrong:
+    a: "The page shows the wildcard written as an underscore. A star is not the wildcard pattern."
+    b: "A string literal matches only that exact string, so this case does not catch other commands."
+    d: "0 is a literal pattern, so it matches only the value 0."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["Wildcard Patterns", "A single underscore _ is not a capture pattern"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

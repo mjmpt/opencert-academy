@@ -1,0 +1,31 @@
+id: mist-q-0004
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail security team must run continuous wireless intrusion detection for PCI DSS compliance without buying dedicated overlay sensor APs or sacrificing a client-serving radio strictly to scanning."
+question: "How do Mist APs and the Mist cloud platform address this requirement?"
+options:
+  - { id: a, text: "APs pause client access for 15 minutes every hour to scan all 2.4 GHz, 5 GHz, and 6 GHz channels" }
+  - { id: b, text: "Admins must deploy dedicated sensor-only APs running a separate overlay management database" }
+  - { id: c, text: "The Mist cloud inspects decrypted client packet payloads in real time inside the cardholder data environment" }
+  - { id: d, text: "Mist APs perform continuous 24x7 spectrum scanning alongside client access while Mist AI maintains baselines to detect rogues and anomalies" }
+answer: [d]
+explanation:
+  correct: "Mist APs provide continuous 24x7 spectrum scanning alongside 2.4 GHz, 5 GHz, and 6 GHz client access, and Mist's AI-powered platform maintains baselines per device and entity to detect rogues, honeypots, and behavioral anomalies."
+  wrong:
+    a: "Mist APs do not use part-time scanning that interrupts client access."
+    b: "Mist integrates 24x7 scanning directly into client-serving APs rather than requiring a separate overlay sensor infrastructure."
+    c: "The Mist cloud sits outside the cardholder data environment and does not carry wireless packet data."
+sources:
+  - url: https://www.mist.com/documentation/ensuring-pci-dss-compliance-with-the-juniper-mist-cloud-2/
+    title: "Ensuring PCI DSS Compliance with the Juniper Mist Cloud, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["continuous 24×7 scanning", "machine learning framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

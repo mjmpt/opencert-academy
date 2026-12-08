@@ -1,0 +1,31 @@
+id: mist-q-0011
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new administrator enables Two-Factor Authentication in My Account to comply with company policy and asks whether verification codes can be delivered via SMS text message or corporate email."
+question: "Which 2FA method does Juniper Mist support for administrator accounts?"
+options:
+  - { id: a, text: "SMS text codes or mobile authenticator app" }
+  - { id: b, text: "Mobile authenticator app (such as Google Authenticator) using a QR code only" }
+  - { id: c, text: "Email one-time passcodes and hardware FIDO2 keys only" }
+  - { id: d, text: "Voice call verification or SMS text codes" }
+answer: [b]
+explanation:
+  correct: "Mist Two-Factor Authentication can only be set up with a mobile authenticator app (such as Google Authenticator) by scanning a QR code; SMS and email 2FA are not supported."
+  wrong:
+    a: "Mist explicitly notes that it does not support SMS two-factor authentication."
+    c: "Mist explicitly notes that it does not support email two-factor authentication."
+    d: "Neither voice calls nor SMS are supported for Mist 2FA."
+sources:
+  - url: https://www.mist.com/documentation/two-factor-authentication-mobile-authenticator/
+    title: "Two Factor Authentication (with Mobile Authenticator), Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["does not support sms or email two factor authentication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

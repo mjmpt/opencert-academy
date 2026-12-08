@@ -1,0 +1,30 @@
+id: pcse-q-0070
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-5.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CISO is preparing a compliance responsibility matrix comparing workloads on Compute Engine (IaaS) against managed services like BigQuery and Cloud Run (PaaS/serverless) under Google Cloud's shared responsibility model."
+question: "Which two security responsibilities remain with the customer across all cloud service models?"
+options:
+  - { id: a, text: "Physical security, cabling, and environmental controls inside Google data centers" }
+  - { id: b, text: "Managing user identities, IAM authorization policies, and access controls" }
+  - { id: c, text: "Classifying, governing, and protecting customer data and sensitive content" }
+  - { id: d, text: "Patching the underlying host hypervisor firmware across Google Cloud zones" }
+answer: [b, c]
+explanation:
+  correct: "Under Google Cloud's shared responsibility model, customers always retain responsibility for their data (classification, sensitivity, and protection) and for identity and access management (IAM policies, accounts, and authorization) across IaaS, PaaS, and SaaS."
+  wrong:
+    a: "Physical data center security is always Google's responsibility across every cloud service model."
+    d: "Maintaining host hardware and hypervisor infrastructure is Google's responsibility."
+sources:
+  - url: https://cloud.google.com/architecture/framework/security
+    title: "Well-Architected Framework: Security, privacy, and compliance pillar"
+    checked: 2026-12-08
+    expect: ["shared responsibility", "IAM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

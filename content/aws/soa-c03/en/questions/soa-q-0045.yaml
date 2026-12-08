@@ -1,0 +1,31 @@
+id: soa-q-0045
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security team approves only critical security updates for its Linux fleet, and only after a seven-day wait. Other updates must stay out of the fleet until someone reviews them."
+question: "Which Patch Manager object defines these approval rules?"
+options:
+  - { id: a, text: "A custom patch baseline with auto-approval rules for security updates" }
+  - { id: b, text: "The default patch baseline with no changes" }
+  - { id: c, text: "A maintenance window with a seven-day duration" }
+  - { id: d, text: "A Run Command document that installs every update" }
+answer: [a]
+explanation:
+  correct: "A custom patch baseline lets the team set auto-approval rules, such as approving patches a set number of days after their release."
+  wrong:
+    b: "The default baseline does not match the team's approval rules. The team needs a custom baseline."
+    c: "A maintenance window sets when tasks run. It does not decide which patches are approved."
+    d: "Run Command runs a command. It would install updates without the approval rules."
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-patch.html
+    title: "AWS Systems Manager Patch Manager"
+    checked: 2026-12-08
+    expect: ["patch baseline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

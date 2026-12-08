@@ -1,0 +1,16 @@
+id: soa-q-0016
+exam: soa-c03
+lang: ja
+scenario: "チームは、EC2 上に小規模なトランザクション処理のデータベースを構築します。200 GiB のデータボリュームで、ランダムな読み取りと書き込みに低いレイテンシーが必要です。チームは適切な既定のボリュームタイプを求めており、極端な IOPS は必要ありません。"
+question: "既定の選択として最適な EBS ボリュームタイプはどれですか。"
+options:
+  - { id: a, text: "st1 (Throughput Optimized HDD)" }
+  - { id: b, text: "sc1 (Cold HDD)" }
+  - { id: c, text: "gp3 (General Purpose SSD)" }
+  - { id: d, text: "io2 (Provisioned IOPS SSD)" }
+explanation:
+  correct: "gp3 は General Purpose SSD です。多くのトランザクション処理のワークロードに適しており、IOPS とスループットをボリュームのサイズとは別に設定できます。"
+  wrong:
+    a: "st1 は、大きな連続 I/O のワークロード向けの Throughput Optimized HDD です。小さなランダムな読み取りと書き込みには不向きです。"
+    b: "sc1 は、アクセス頻度の低いデータ向けの Cold HDD です。稼働中のデータベースには不適切です。"
+    d: "io2 は、要求の厳しい I/O 負荷の高いワークロード向けです。このデータベースに必要な水準を超えており、費用がかかります。"

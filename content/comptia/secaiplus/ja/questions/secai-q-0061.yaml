@@ -1,0 +1,16 @@
+id: secai-q-0061
+exam: secaiplus
+lang: ja
+scenario: "ある組織は、法務、セキュリティ、およびエンジニアリングの各チームにわたって企業全体の AI ガバナンスを構造化するために NIST AI Risk Management Framework (AI RMF 1.0) を採用しました。"
+question: "NIST AI RMF を運用化する 4 つのコア機能はどれですか。"
+options:
+  - { id: a, text: "Identify、Protect、Detect、Respond" }
+  - { id: b, text: "Govern、Map、Measure、Manage" }
+  - { id: c, text: "Plan、Do、Check、Act" }
+  - { id: d, text: "Train、Tune、Prompt、Deploy" }
+explanation:
+  correct: "NIST AI RMF Core は Govern、Map、Measure、Manage の 4 つの機能を通じて運用化され、Govern が他の 3 つの機能全体にわたる組織のポリシー、役割、およびリスク文化を確立します。"
+  wrong:
+    a: "これらは AI RMF Core ではなく、NIST Cybersecurity Framework (CSF) 1.1 の機能です。"
+    c: "Plan-Do-Check-Act は一般的なデミングの品質管理サイクルです。"
+    d: "これらは NIST AI RMF のガバナンス機能ではなく、技術的な ML ワークフローの段階を表しています。"

@@ -1,0 +1,31 @@
+id: mist-q-0046
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A wireless administrator is onboarding a new operations analyst to the Mist Service Level Expectations (SLE) dashboard powered by PACE (Predictive Analytics and Correlation Engine)."
+question: "Which set accurately lists the 7 wireless SLE metrics monitored by Mist PACE?"
+options:
+  - { id: a, text: "Time to Connect, Throughput, Coverage, Capacity, Roaming, Successful Connects, and AP Health" }
+  - { id: b, text: "Switch Health, Congestion, Coverage, Capacity, Roaming, DNS Latency, and Storm Control" }
+  - { id: c, text: "Time to Connect, Throughput, Packet Loss, Jitter, Roaming, Cable Issues, and Switch Health" }
+  - { id: d, text: "Availability, Utilization, Encryption, Coverage, Capacity, DHCP Snooping, and AP Health" }
+answer: [a]
+explanation:
+  correct: "Mist PACE monitors 7 wireless SLE metrics: Time to Connect, Throughput, Coverage, Capacity, Roaming, Successful Connects, and AP Health."
+  wrong:
+    b: "Switch Health, Congestion, and Storm Control are Wired SLE metrics/classifiers rather than the 7 wireless SLE metrics."
+    c: "Cable Issues and Switch Health belong to Wired SLEs."
+    d: "Availability, Utilization, Encryption, and DHCP Snooping are not the 7 wireless SLE metric names."
+sources:
+  - url: https://www.mist.com/documentation/service-level-expectations-sle/
+    title: "Service Level Expectations (SLE), Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["7 services level experience", "time to connect", "ap health"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

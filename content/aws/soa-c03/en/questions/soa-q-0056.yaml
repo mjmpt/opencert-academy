@@ -1,0 +1,31 @@
+id: soa-q-0056
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An audit requires a report on how the account's resources compare with a published security standard. The team has findings from GuardDuty, Config, and Inspector, and wants them in one place with a score per control."
+question: "Which service should the team use to collect these findings against a security standard?"
+options:
+  - { id: a, text: "AWS CloudTrail, which stores API logs" }
+  - { id: b, text: "AWS Security Hub, which supports multiple security standards" }
+  - { id: c, text: "Amazon CloudWatch, which stores metric dashboards" }
+  - { id: d, text: "AWS Budgets, which tracks spending" }
+answer: [b]
+explanation:
+  correct: "AWS Security Hub collects security findings from several services and checks the account against supported security standards, with a score for each control."
+  wrong:
+    a: "CloudTrail stores API activity logs. It does not compare resources with a security standard."
+    c: "CloudWatch stores metrics and dashboards. It is not a security standards report."
+    d: "Budgets tracks costs. It has no security findings."
+sources:
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+    title: "Introduction to AWS Security Hub CSPM"
+    checked: 2026-12-08
+    expect: ["security standards"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

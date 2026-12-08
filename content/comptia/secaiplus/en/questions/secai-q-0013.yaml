@@ -1,0 +1,30 @@
+id: secai-q-0013
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security engineer maps adversarial machine learning threats across the AI life cycle using NIST AI 100-2 E2025."
+question: "Which two attack classes target distinct stages of the AI life cycle? (Choose two.)"
+options:
+  - { id: a, text: "Data poisoning attacks targeting the data collection and training stages to corrupt model behavior" }
+  - { id: b, text: "TLS cipher downgrade attacks targeting offline hyperparameter tuning spreadsheets" }
+  - { id: c, text: "Evasion attacks crafting adversarial inputs at inference time to cause misclassification" }
+  - { id: d, text: "BGP route hijacking targeting local CPU cache line sizes during matrix multiplication" }
+answer: [a, c]
+explanation:
+  correct: "NIST AI 100-2 maps attacks across life cycle stages, contrasting training-time data poisoning with deployment or inference-time evasion attacks."
+  wrong:
+    b: "Offline spreadsheets do not negotiate TLS sessions."
+    d: "BGP operates on internet routing prefixes, not internal CPU cache matrix operations."
+sources:
+  - url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+    title: "NIST AI 100-2 E2025: Adversarial Machine Learning"
+    checked: 2026-12-08
+    expect: ["life cycle stages of attack", "data poisoning", "evasion"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

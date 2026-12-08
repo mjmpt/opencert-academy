@@ -1,0 +1,31 @@
+id: pcap-q-0067
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A class Vault defines a private attribute named __key. A reviewer asks what name the interpreter stores for it."
+question: "Inside the class, which name is stored for __key?"
+options:
+  - { id: a, text: "__key" }
+  - { id: b, text: "_Vault__key" }
+  - { id: c, text: "Vault__key" }
+  - { id: d, text: "key" }
+answer: [b]
+explanation:
+  correct: "An identifier of the form __spam is textually replaced with _classname__spam, so __key becomes _Vault__key."
+  wrong:
+    a: "The name is replaced. The stored name does not keep the two leading underscores."
+    c: "The replacement form has one leading underscore before the class name, so the result is _Vault__key."
+    d: "Only the form __spam is replaced, and the class name is part of the new name. The name key is not created."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["is textually replaced with"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

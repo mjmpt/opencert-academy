@@ -1,0 +1,31 @@
+id: mist-q-0021
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization's Mist subscriptions reach their expiration date while the finance team is still finalizing the renewal purchase order."
+question: "What happens to deployed Mist APs and portal management after subscription expiration?"
+options:
+  - { id: a, text: "The Mist cloud immediately drops all APs offline and stops Wi-Fi SSIDs from broadcasting" }
+  - { id: b, text: "APs continue operating normally for 7 days and then factory-reset automatically" }
+  - { id: c, text: "APs remain operational during a 30-day renewal grace period, after which portal access and config changes can be shut off (and access may terminate after 90 days)" }
+  - { id: d, text: "Subscriptions auto-renew automatically for 12 months without an activation code" }
+answer: [c]
+explanation:
+  correct: "Mist does not drop APs when subscriptions expire; a 30-day grace period applies for renewal while APs keep running their existing configuration, though cloud portal access and config changes can be disabled if unrenewed (and Mist reserves the right to restrict or terminate access after 90 days)."
+  wrong:
+    a: "The Mist cloud does not automatically drop APs upon subscription expiration."
+    b: "The grace period is 30 days (not 7), and APs do not factory-reset."
+    d: "Renewals require purchasing and applying a new activation code."
+sources:
+  - url: https://www.mist.com/documentation/subscriptions-and-activations/
+    title: "Subscriptions and Activations, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["grace period of 30 days", "continue to operate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

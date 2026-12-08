@@ -1,0 +1,35 @@
+id: pcap-q-0076
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.4.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A debugging session needs the dictionary that holds the attributes stored on one object. The developer types the attribute name."
+question: "The attribute that holds an object's attribute dictionary is ____."
+options:
+  - { id: a, text: "__init__" }
+  - { id: b, text: "__name__" }
+  - { id: c, text: "__dict__" }
+  - { id: d, text: "__class__" }
+answer: [c]
+explanation:
+  correct: "__dict__ is the attribute mapping that vars() returns for an object with that attribute."
+  wrong:
+    a: "__init__ is the method called after the instance has been created. It is not the attribute mapping."
+    b: "__name__ holds the function's name on the functions page. It is not the attribute mapping of an object."
+    d: "__class__ refers to the class of an object. The page describes it as a reference, not as the attribute mapping."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["for a module, class, instance"]
+  - url: https://docs.python.org/3/reference/datamodel.html
+    title: "Data model (Python reference)"
+    checked: 2026-12-08
+    expect: ["Called after the instance has been created"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

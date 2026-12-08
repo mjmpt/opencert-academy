@@ -1,0 +1,31 @@
+id: pcse-q-0041
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data governance team needs continuous visibility into which BigQuery tables and Cloud Storage buckets across hundreds of projects hold high-risk PII or payment card numbers, without manually creating one-off inspection jobs whenever a team creates a new dataset."
+question: "Which Sensitive Data Protection feature provides continuous organization-wide classification?"
+options:
+  - { id: a, text: "Manual inspection triggers run on demand via gcloud" }
+  - { id: b, text: "Cloud KMS automatic key rotation" }
+  - { id: c, text: "Sensitive Data Protection discovery service generating data profiles" }
+  - { id: d, text: "VPC Flow Logs sampling" }
+answer: [c]
+explanation:
+  correct: "The Sensitive Data Protection discovery service (data profiler) continuously monitors data stores across projects, folders, or an organization, generating data profiles that classify sensitivity and risk."
+  wrong:
+    a: "On-demand manual scans miss newly created datasets unless manually scheduled and maintained."
+    b: "Cloud KMS key rotation refreshes encryption keys but does not inspect or classify stored data."
+    d: "VPC Flow Logs inspects network packet metadata rather than data contents in BigQuery or Cloud Storage."
+sources:
+  - url: https://cloud.google.com/sensitive-data-protection/docs/data-profiles
+    title: "Overview of sensitive data discovery"
+    checked: 2026-12-08
+    expect: ["Sensitive Data Protection", "discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

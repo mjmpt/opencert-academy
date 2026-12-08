@@ -1,0 +1,36 @@
+id: pcap-q-0023
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  prices = {"apple": 2}
+  try:
+      print(prices["pear"])
+  except KeyError as err:
+      print(err.args)
+question: "What is printed?"
+options:
+  - { id: a, text: "pear" }
+  - { id: b, text: "('pear',)" }
+  - { id: c, text: "KeyError: 'pear'" }
+  - { id: d, text: "2" }
+answer: [b]
+explanation:
+  correct: "A KeyError is raised with the missing key as its argument, so args is a one-item tuple."
+  wrong:
+    a: "args is a tuple, so the output has parentheses and a comma, not a bare string."
+    c: "That text is how a traceback reports the error. It is not the args attribute."
+    d: "2 is the value stored for apple. The missing key here is pear."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Raised when a mapping (dictionary) key is not found"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

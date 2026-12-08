@@ -1,0 +1,33 @@
+id: pcap-q-0137
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.4.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A backup script builds the path to a database dump. It uses pathlib, not string concatenation."
+question: |
+  from pathlib import Path
+  dump = Path('/srv') ____ 'backups' / 'db.sql'
+options:
+  - { id: a, text: "/" }
+  - { id: b, text: "+" }
+  - { id: c, text: "%" }
+  - { id: d, text: "." }
+answer: [a]
+explanation:
+  correct: "The slash operator helps create child paths, so each slash adds one part to the path."
+  wrong:
+    b: "The page names the slash operator for building child paths. + is not used for that."
+    c: "% is not mentioned on the page as a way to build paths."
+    d: "A dot is not an operator between path parts. The page uses the slash."
+sources:
+  - url: https://docs.python.org/3/library/pathlib.html
+    title: "pathlib (Python documentation)"
+    checked: 2026-12-08
+    expect: ["The slash operator helps create child paths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

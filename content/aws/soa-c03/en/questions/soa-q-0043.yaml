@@ -1,0 +1,31 @@
+id: soa-q-0043
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A deployment pipeline needs a database password at deploy time. The password must be encrypted at rest with AWS KMS, and the template must reference it without putting the value in the template."
+question: "Which Systems Manager option should the team use?"
+options:
+  - { id: a, text: "A String parameter with the password in plain text" }
+  - { id: b, text: "A StringList parameter that holds the password and a comma" }
+  - { id: c, text: "A Run Command document that prints the password" }
+  - { id: d, text: "A SecureString parameter in Parameter Store" }
+answer: [d]
+explanation:
+  correct: "A SecureString parameter in Parameter Store stores the value encrypted with KMS. The pipeline reads it at deploy time, and the template never contains the value."
+  wrong:
+    a: "A String parameter stores the value unencrypted. That breaks the requirement."
+    b: "A StringList stores comma-separated values without the SecureString encryption type."
+    c: "Run Command runs commands on instances. It is not a secret store for a deployment pipeline."
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
+    title: "AWS Systems Manager Parameter Store"
+    checked: 2026-12-08
+    expect: ["SecureString"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: soa-q-0056
+exam: soa-c03
+lang: ja
+scenario: "監査では、アカウントのリソースが、公開されたセキュリティ標準とどのように比較されるかのレポートが求められています。チームは GuardDuty、Config、Inspector の検出結果を持っており、それらを 1 か所にまとめて、コントロールごとのスコアを付けたいと考えています。"
+question: "チームはこれらの検出結果をセキュリティ標準と照らし合わせて収集するために、どのサービスを使うべきですか。"
+options:
+  - { id: a, text: "API のログを保存する AWS CloudTrail" }
+  - { id: b, text: "複数のセキュリティ標準をサポートする AWS Security Hub" }
+  - { id: c, text: "メトリクスのダッシュボードを保存する Amazon CloudWatch" }
+  - { id: d, text: "支出を追跡する AWS Budgets" }
+explanation:
+  correct: "AWS Security Hub は、複数のサービスからセキュリティの検出結果を収集し、サポートされているセキュリティ標準に照らしてアカウントを確認します。コントロールごとにスコアを表示します。"
+  wrong:
+    a: "CloudTrail は API のアクティビティログを保存します。リソースをセキュリティ標準と比較するものではありません。"
+    c: "CloudWatch は、メトリクスとダッシュボードを保存します。セキュリティ標準のレポートではありません。"
+    d: "Budgets は、コストを追跡します。セキュリティの検出結果は持ちません。"

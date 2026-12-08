@@ -1,0 +1,15 @@
+id: pcse-q-0054
+exam: gcp-pcse
+lang: ja
+scenario: "ある企業が社内ドキュメントストアに接続されたGemini Enterprise（Gemini Enterprise Agent Platform）を導入しています。セキュリティ要件として、アプリやデータコネクタを構成する管理者とエージェントにクエリを実行する従業員の間での厳格な最小権限分離と、新規作成されるすべてのデータストアに対する顧客制御の暗号鍵が求められています。"
+question: "セキュリティエンジニアが実装すべき2つの制御はどれですか。"
+options:
+  - { id: a, text: "すべての従業員にGemini EnterpriseプロジェクトのOwnerロールを付与する" }
+  - { id: b, text: "管理構成とエンドユーザーのクエリアクセスを分離するきめ細かいGemini Enterprise IAMロールを割り当てる" }
+  - { id: c, text: "CMEKは既存のコネクタも遡って自動的に再暗号化するため、すべてのデータコネクタを作成した後にCMEKを適用する" }
+  - { id: d, text: "Gemini Enterpriseアプリまたはデータコネクタを作成する前にCloud KMS CmekConfigを登録して構成する" }
+explanation:
+  correct: "Gemini Enterpriseは管理者権限とユーザー権限を分離するためのきめ細かいIAMロールをサポートしており、アプリやデータコネクタを作成する前にCmekConfigを登録することで、基盤となるデータストアが顧客管理の暗号鍵で確実に保護されます。"
+  wrong:
+    a: "すべてのユーザーにOwnerを付与すると最小権限に違反し、誰でもコネクタやIAM設定を変更できるようになってしまいます。"
+    c: "Gemini EnterpriseのCMEK設定はCMEK鍵が登録された後にのみ適用されるため、それ以前に作成されたアプリやデータコネクタはそのCmekConfigで保護されないままになります。"

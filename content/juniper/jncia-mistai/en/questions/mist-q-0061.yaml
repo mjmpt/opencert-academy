@@ -1,0 +1,31 @@
+id: mist-q-0061
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital architect evaluates Mist indoor wayfinding and asks whether traditional RF fingerprinting site surveys are required and what algorithm calculates a mobile user's x,y coordinates."
+question: "How does the Mist vBLE location engine determine user position and adapt to changing RF conditions?"
+options:
+  - { id: a, text: "The Mist SDK sends BLE RSSI from the AP's 8 directional beams and device sensor data to the cloud every second, where machine learning builds probability surfaces and refines path loss formulas without site surveys" }
+  - { id: b, text: "Each AP runs local trilateration using only a single omnidirectional BLE antenna and static floorplan calibration" }
+  - { id: c, text: "Administrators must walk every hallway with a survey laptop monthly to rebuild static Wi-Fi RSSI heatmaps" }
+  - { id: d, text: "The mobile phone computes its own coordinates strictly offline using GPS satellites" }
+answer: [a]
+explanation:
+  correct: "Mist uses a 16-antenna vBLE array (8 directional beams plus 8 reflectors); the Mist mobile SDK sends BLE RSSI and sensor data to the cloud every second, where machine learning uses probability surfaces (not triangulation) and continuously updates per-device path loss formulas (PLE and intercept) without site surveys."
+  wrong:
+    b: "Mist explicitly uses 8 directional beams and probability surfaces in the cloud, not single-antenna trilateration."
+    c: "Mist machine learning eliminates the need for manual location RF site surveys."
+    d: "Indoor vBLE positioning works indoors via Mist AP BLE beams and cloud probability surfaces rather than GPS."
+sources:
+  - url: https://www.mist.com/documentation/location-how-it-works/
+    title: "Location: how it works, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["probability surfaces", "path loss formula"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

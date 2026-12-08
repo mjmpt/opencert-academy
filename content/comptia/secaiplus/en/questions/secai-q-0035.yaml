@@ -1,0 +1,31 @@
+id: secai-q-0035
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security policy requires customer-managed KMS encryption for all custom Bedrock fine-tuning jobs, Bedrock Agents, and knowledge base ingestion jobs, as well as encrypted API transit."
+question: "Which statement accurately describes how Amazon Bedrock implements these encryption controls?"
+options:
+  - { id: a, text: "Amazon Bedrock communicates internally over unencrypted HTTP and only encrypts S3 buckets" }
+  - { id: b, text: "Inter-network data in transit supports TLS 1.2 encryption, and custom KMS keys can be specified for model customization jobs, agents, and knowledge base ingestion jobs" }
+  - { id: c, text: "Customer KMS keys can encrypt API requests in flight, but custom models at rest only use hardcoded shared keys" }
+  - { id: d, text: "KMS encryption is supported only for S3 buckets and cannot be applied to Bedrock Agents or evaluation jobs" }
+answer: [b]
+explanation:
+  correct: "Amazon Bedrock supports TLS 1.2 for data in transit and allows specifying customer KMS keys (such as customModelKmsKeyId, customerEncryptionKeyArn, and kmsKeyArn) across customization jobs, agents, data sources, and evaluation jobs."
+  wrong:
+    a: "All inter-network traffic supports TLS 1.2 and API/console requests use SSL/TLS."
+    c: "Bedrock explicitly supports customer-managed KMS keys for custom models and jobs at rest."
+    d: "Bedrock supports KMS key ARNs for Agents, ingestion jobs, OpenSearch vector stores, and evaluation jobs."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-encryption.html
+    title: "Data encryption in Amazon Bedrock"
+    checked: 2026-12-08
+    expect: ["TLS 1.2", "customModelKmsKeyId"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

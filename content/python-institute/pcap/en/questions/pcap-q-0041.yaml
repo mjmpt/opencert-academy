@@ -1,0 +1,35 @@
+id: pcap-q-0041
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A protocol sends a Unicode code point as an integer. The receiving code must turn that number back into a one-character string."
+question: "Which built-in function performs this conversion?"
+options:
+  - { id: a, text: "ord()" }
+  - { id: b, text: "chr()" }
+  - { id: c, text: "casefold()" }
+  - { id: d, text: "isalpha()" }
+answer: [b]
+explanation:
+  correct: "chr() returns the string for the character with the given Unicode code point."
+  wrong:
+    a: "ord() does the reverse. It takes a one-character string and returns the code point value."
+    c: "casefold() returns a case-insensitive form of a string. It does not return a character for a code point."
+    d: "isalpha() returns True or False. It does not return a character."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["with the specified Unicode code point"]
+  - url: https://docs.python.org/3/howto/unicode.html
+    title: "Unicode HOWTO (Python documentation)"
+    checked: 2026-12-08
+    expect: ["returns the code point value"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

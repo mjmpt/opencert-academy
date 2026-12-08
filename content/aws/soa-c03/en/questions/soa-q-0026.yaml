@@ -1,0 +1,31 @@
+id: soa-q-0026
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retail site sees a known traffic peak every Monday at 08:00. Dynamic policies react too late, so the team wants capacity ready before the peak starts, every week."
+question: "Which Auto Scaling feature should the team use?"
+options:
+  - { id: a, text: "A scheduled action that sets the minimum and desired capacity before 08:00 every Monday" }
+  - { id: b, text: "A step scaling policy with an alarm on CPU" }
+  - { id: c, text: "A lifecycle hook on instance launch" }
+  - { id: d, text: "A target tracking policy with a target of 90 percent CPU" }
+answer: [a]
+explanation:
+  correct: "A scheduled action changes group capacity at a set time. A recurring scheduled action gets the group ready before the known peak."
+  wrong:
+    b: "A step scaling policy reacts after the alarm fires. The peak would already be under way."
+    c: "A lifecycle hook pauses instances during launch or termination. It does not add capacity ahead of time."
+    d: "A target tracking policy reacts to the metric. It does not set capacity at a fixed time."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html
+    title: "Dynamic scaling for Amazon EC2 Auto Scaling"
+    checked: 2026-12-08
+    expect: ["scheduled action"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,15 @@
+id: secai-q-0046
+exam: secaiplus
+lang: ja
+scenario: "Tier-1 SOC アナリストは、難読化された PowerShell スクリプトを含む複数ページのアラートキューを受け取りましたが、KQL 構文に深く習熟していなくても迅速に脅威を調査する必要があります。"
+question: "このアナリストのワークフローを支援する Microsoft Security Copilot の機能を 2 つ選択してください。"
+options:
+  - { id: a, text: "自然言語のプロンプトを KQL クエリに変換し、不審なスクリプトのリバースエンジニアリングや分析を支援する" }
+  - { id: b, text: "アナリストの可視性なしに、感染したホスト上のすべてのファイアウォールルールを自動的に無効化する" }
+  - { id: c, text: "複雑なセキュリティアラートをトリアージし、段階的な修復ガイダンスを含む実用的な要約にまとめる" }
+  - { id: d, text: "生のテレメトリを保存する必要がなくなるよう、Microsoft Sentinel のログ取り込みを置き換える" }
+explanation:
+  correct: "Microsoft Security Copilot は自然言語を KQL クエリに変換し、不審なスクリプトの分析を支援し、複雑なセキュリティアラートを修復手順付きの実用的な要約へとトリアージします。"
+  wrong:
+    b: "Security Copilot はアナリストが応答をレビューする支援ツールであり、盲目的にファイアウォールを落とすものではありません。"
+    d: "Security Copilot は Sentinel や Defender XDR のデータソースと統合するものであり、SIEM のテレメトリ保存を置き換えるものではありません。"

@@ -1,0 +1,15 @@
+id: pcse-q-0065
+exam: gcp-pcse
+lang: ja
+scenario: "SOCチームは本番VPC内の横展開（ラテラルムーブメント）を調査しており、エンタープライズ規模でYARA-L検出ルールを使用してクラウド監査ログとネットワークテレメトリを相関させながら、サブネット間の東西（east-west）ネットワークフローメタデータを取得する必要があります。"
+question: "SOCチームが構成すべき2つのサービスはどれですか。"
+options:
+  - { id: a, text: "ネットワークフローメタデータを取得するために対象VPCサブネットでVPC Flow Logsを有効にする" }
+  - { id: b, text: "東西VPCトラフィックを検査するために外部ゾーンでDNSSECを有効にする" }
+  - { id: c, text: "生のパケットを直接Cloud Storageに送信するためにCloud Loggingを無効化する" }
+  - { id: d, text: "Google Security Operations SIEMにセキュリティテレメトリを取り込み、YARA-L検出ルールを作成する" }
+explanation:
+  correct: "VPC Flow Logsは東西および南北サブネットトラフィックのネットワークフローメタデータを記録し、Google Security Operations SIEMはYARA-L検出ルールを使用してマルチソースのテレメトリを正規化および相関分析します。"
+  wrong:
+    b: "DNSSECはパブリックDNSレコードに署名するものであり、内部VPCの東西フローメタデータは取得しません。"
+    c: "Cloud Loggingを無効化すると、SIEMが必要とする不可欠な監査ログおよびフローログのルーティングが失われます。"

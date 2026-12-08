@@ -1,0 +1,35 @@
+id: pcap-q-0096
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.6.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A call site writes Point(y=2, x=1). A reviewer wants the correct term for the form y=2 in the call."
+question: "In the call Point(y=2, x=1), each name=value pair is a ____ argument."
+options:
+  - { id: a, text: "keyword" }
+  - { id: b, text: "default" }
+  - { id: c, text: "variable" }
+  - { id: d, text: "positional" }
+answer: [a]
+explanation:
+  correct: "The tutorial's section on keyword arguments covers arguments passed by name in the form name=value."
+  wrong:
+    b: "A default argument is the value a parameter takes when no argument is passed. It is not the form used at the call site."
+    c: "Arbitrary argument lists collect extra arguments. They are a different topic from name=value arguments."
+    d: "The tutorial's term for name=value arguments is keyword arguments. The page does not call them positional."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "4. More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Keyword Arguments"]
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "4. More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Arbitrary Argument Lists"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

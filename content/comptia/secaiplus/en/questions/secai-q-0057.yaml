@@ -1,0 +1,31 @@
+id: secai-q-0057
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Whenever Amazon Macie detects unencrypted PII uploaded to a public-facing S3 bucket, a cloud security team wants an automated serverless workflow to quarantine the object and alert the data owner within seconds."
+question: "Which AWS integration pattern automates this near-real-time remediation?"
+options:
+  - { id: a, text: "Downloading Macie CSV findings manually at the end of each quarter" }
+  - { id: b, text: "Routing Macie findings to Amazon EventBridge to invoke an AWS Lambda remediation function and SNS notification" }
+  - { id: c, text: "Disabling Macie automated discovery jobs on public buckets" }
+  - { id: d, text: "Replacing IAM policies with bucket ACLs on all S3 buckets" }
+answer: [b]
+explanation:
+  correct: "Amazon Macie publishes findings as events to Amazon EventBridge, which can automatically trigger targets such as AWS Lambda functions and Amazon SNS topics for near-real-time remediation."
+  wrong:
+    a: "Quarterly manual reviews leave exposed PII accessible for months."
+    c: "Disabling discovery prevents detection of sensitive uploads."
+    d: "Re-enabling legacy bucket ACLs weakens modern S3 policy governance and does not automate remediation."
+sources:
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-08
+    expect: ["EventBridge", "AWS Lambda"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

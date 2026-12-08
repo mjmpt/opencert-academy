@@ -1,0 +1,16 @@
+id: pcse-q-0061
+exam: gcp-pcse
+lang: ja
+scenario: "コンプライアンス監査人は、アナリストがBigQueryテーブルから行を読み取ったり、機密のCloud Storageバケットからオブジェクトをダウンロードしたりするすべての記録の証拠を求めています。現在、Cloud Audit LogsはIAM変更とバケット作成イベントのみを取得しています。"
+question: "セキュリティエンジニアはどのCloud Audit Logs構成を有効にする必要がありますか。"
+options:
+  - { id: a, text: "Cloud StorageおよびBigQuery向けの管理アクティビティ監査ログ" }
+  - { id: b, text: "組織ノードでのシステムイベント監査ログ" }
+  - { id: c, text: "BigQueryおよびCloud Storage向けのデータアクセス監査ログ（Data ReadおよびData Write）" }
+  - { id: d, text: "BigQueryサブネット上のVPC Flow Logs" }
+explanation:
+  correct: "管理アクティビティログはデフォルトで有効になっており構成変更を対象としますが、BigQueryやCloud Storageなどのサービスにおけるユーザー主導のデータ読み取りと書き込みを記録するには、データアクセス監査ログを明示的に有効にする必要があります。"
+  wrong:
+    a: "管理アクティビティ監査ログはすでにデフォルトで有効になっており、オブジェクトのダウンロードやクエリ読み取りは記録しません。"
+    b: "システムイベント監査ログはユーザーデータの読み取りではなく、Google主導のメンテナンスイベントを記録します。"
+    d: "VPC Flow LogsはVPC VMネットワークパケットを記録するものであり、BigQueryの行読み取りやCloud Storageのオブジェクトダウンロードはログに記録しません。"

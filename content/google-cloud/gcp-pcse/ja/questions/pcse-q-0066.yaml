@@ -1,0 +1,16 @@
+id: pcse-q-0066
+exam: gcp-pcse
+lang: ja
+scenario: "連邦政府の契約業者は、FedRAMP High制御の下でGoogle Cloud上にアプリケーションをデプロイする必要があり、厳格な米国データレジデンシー、承認された暗号化制御、および審査済みの米国ベースのGoogleサポート担当者のみが環境にアクセスできる制限を適用しなければなりません。"
+question: "この規制されたコンプライアンス境界を確立するGoogle Cloudの機能はどれですか。"
+options:
+  - { id: a, text: "共有VPCホストプロジェクト" }
+  - { id: b, text: "FedRAMP Highコンプライアンス体制向けに構成されたAssured Workloadsフォルダ" }
+  - { id: c, text: "Cloud NATリージョナルゲートウェイ" }
+  - { id: d, text: "Artifact Analysisコンテナスキャン" }
+explanation:
+  correct: "Assured Workloadsはフォルダレベルでソブリンデータおよびアクセス境界を構成し、FedRAMPなどの体制に沿ったデータレジデンシー、組織ポリシー、およびサポート担当者の制御を強制します。"
+  wrong:
+    a: "共有VPCはプロジェクト間でネットワーキングを一元化しますが、規制上のデータレジデンシーやGoogle担当者のアクセス制限は強制しません。"
+    c: "Cloud NATはコンプライアンス体制の強制ではなく、送信ネットワーク変換を処理します。"
+    d: "Artifact Analysisはコンテナイメージの脆弱性をスキャンするものであり、FedRAMPレジデンシーや担当者の境界は確立しません。"

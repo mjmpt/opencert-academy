@@ -1,0 +1,15 @@
+id: soa-q-0024
+exam: soa-c03
+lang: ja
+scenario: "チームは、Application Load Balancer の背後にあるグループに対してターゲット追跡を設定します。カスタムメトリクスではなく、事前定義のメトリクスを選びたいと考えています。"
+question: "ターゲット追跡で使える事前定義のメトリクスを 2 つ選んでください。解答には両方の ID を記載します。"
+options:
+  - { id: a, text: "ASGAverageCPUUtilization" }
+  - { id: b, text: "ALBRequestCountPerTarget" }
+  - { id: c, text: "インスタンスの DiskReadBytes" }
+  - { id: d, text: "CloudWatch エージェントの RAMUsedPercent" }
+explanation:
+  correct: "ASGAverageCPUUtilization は、グループ全体の平均 CPU です。ALBRequestCountPerTarget は、ロードバランサーからのターゲットあたりの平均リクエスト数です。"
+  wrong:
+    c: "DiskReadBytes は標準のインスタンスメトリクスです。事前定義のターゲット追跡メトリクスの 1 つではありません。"
+    d: "RAMUsedPercent は CloudWatch エージェントから得られます。事前定義のものではなく、カスタムメトリクスです。"

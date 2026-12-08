@@ -1,0 +1,34 @@
+id: pcse-q-0054
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise rolls out Gemini Enterprise (the Gemini Enterprise Agent Platform) connected to internal document stores. Security requires strict least-privilege separation between administrators who configure apps or data connectors and employees who query agents, plus customer-controlled encryption keys for all newly created data stores."
+question: "Which two controls should the security engineer implement?"
+options:
+  - { id: a, text: "Grant every employee the Owner role on the Gemini Enterprise project" }
+  - { id: b, text: "Assign granular Gemini Enterprise IAM roles separating administrative configuration from end-user query access" }
+  - { id: c, text: "Apply CMEK after creating all data connectors, because CMEK automatically re-encrypts existing connectors retroactively" }
+  - { id: d, text: "Register and configure a Cloud KMS CmekConfig before creating Gemini Enterprise apps or data connectors" }
+answer: [b, d]
+explanation:
+  correct: "Gemini Enterprise supports granular IAM roles to separate administrative and user permissions, and registering a CmekConfig before creating apps or data connectors ensures customer-managed encryption keys protect the underlying data stores."
+  wrong:
+    a: "Granting Owner to all users violates least privilege and allows anyone to alter connectors and IAM settings."
+    c: "Gemini Enterprise CMEK settings apply only after the CMEK key is registered; apps or data connectors created earlier remain unprotected by that CmekConfig."
+sources:
+  - url: https://cloud.google.com/gemini/enterprise/docs/access-control
+    title: "IAM roles and permissions for Gemini Enterprise"
+    checked: 2026-12-08
+    expect: ["Gemini Enterprise", "IAM"]
+  - url: https://cloud.google.com/gemini/enterprise/docs/cmek
+    title: "Customer-managed encryption keys for Gemini Enterprise"
+    checked: 2026-12-08
+    expect: ["Gemini Enterprise", "CmekConfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

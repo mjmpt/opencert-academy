@@ -1,0 +1,16 @@
+id: secai-q-0047
+exam: secaiplus
+lang: ja
+scenario: "AWS セキュリティチームは、IAM、EC2、S3 にまたがって数日間にわたり孤立した低深刻度のイベントを確認しました。個々には重大に見えませんが、AI 支援による相関分析と調査要約を求めています。"
+question: "多段階のイベントを統合し、構造化された調査コンテキストを生成する Amazon GuardDuty の機能はどれですか。"
+options:
+  - { id: a, text: "Amazon S3 のライフサイクル有効期限ルールと静的ウェブサイトホスティング" }
+  - { id: b, text: "CloudTrail を無効にした状態の AWS PrivateLink DNS フォワーディング" }
+  - { id: c, text: "Amazon SageMaker Model Cards のリスク評価フィールド" }
+  - { id: d, text: "攻撃シーケンス向けの GuardDuty Extended Threat Detection と、AI を活用した検出結果要約および MITRE ATT&CK 分類を行う GuardDuty Investigation" }
+explanation:
+  correct: "GuardDuty Extended Threat Detection はデータソースと時間にまたがる多段階イベントを攻撃シーケンスの検出結果として相関付け、GuardDuty Investigation は AI による要約、リスク評価、および MITRE ATT&CK 分類を提供します。"
+  wrong:
+    a: "S3 ライフサイクルルールはオブジェクトをアーカイブまたは期限切れにするものであり、多段階攻撃を相関付けません。"
+    b: "PrivateLink はプライベートトラフィックをルーティングするものであり、脅威調査を実行しません。"
+    c: "SageMaker Model Cards は AWS アカウントの脅威シーケンスではなく、ML ガバナンスメタデータを文書化します。"

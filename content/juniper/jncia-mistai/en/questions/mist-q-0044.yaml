@@ -1,0 +1,31 @@
+id: mist-q-0044
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A campus security team wants to configure a single WPA3-Personal (SAE) SSID using Mist Access Assurance RADIUS PSK so different groups of devices receive unique passphrases and dynamic VLANs."
+question: "What special requirement applies to WPA3 multiple passphrases in Access Assurance compared to WPA2 Multi-PSK?"
+options:
+  - { id: a, text: "Clients can share a single passphrase without any MAC address association" }
+  - { id: b, text: "Due to SAE authentication, each client's MAC address or MAC OUI must be pre-associated with its passphrase under Organization > Wireless > Pre-shared Keys" }
+  - { id: c, text: "WPA3 RADIUS PSK works only with local switch authentication and cannot use Mist Auth" }
+  - { id: d, text: "Dynamic VLANs cannot be combined with WPA3 RADIUS PSK" }
+answer: [b]
+explanation:
+  correct: "Unlike WPA2 Multi-PSK, WPA3 SAE authentication requires the client's MAC address or MAC OUI to be pre-registered with the passphrase under Organization > Wireless > Pre-shared Keys (with Mist Auth and Dynamic VLANs configured on the WLAN, AP firmware 0.14.x+, and Access Assurance Standard or higher)."
+  wrong:
+    a: "SAE requires pre-associating the client MAC or OUI with the passphrase for the key lookup to match."
+    c: "WPA3 RADIUS PSK specifically uses Mist Auth on the WLAN configuration."
+    d: "Dynamic VLANs are explicitly configured in the WLAN settings to map each passphrase to its target VLAN ID."
+sources:
+  - url: https://www.mist.com/documentation/access-assurance-wpa3-radius-psk/
+    title: "Access Assurance: WPA3 RADIUS PSK, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["pre-associated with the passphrase", "0.14.x"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

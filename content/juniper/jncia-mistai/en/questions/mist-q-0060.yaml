@@ -1,0 +1,31 @@
+id: mist-q-0060
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A large conference center wants attendees' mobile apps to receive room-specific schedule notifications that dynamically change between 3:00 PM and 5:00 PM without deploying or reprogramming physical battery-powered BLE beacons."
+question: "How does Juniper Mist Location-Based Services solve this use case?"
+options:
+  - { id: a, text: "Admins tape third-party USB beacons onto ceiling tiles and reconfigure them manually every two hours" }
+  - { id: b, text: "Mist APs include an integrated 16-antenna vBLE array controlled from the cloud, allowing unlimited virtual beacons to be created or changed via the UI or API" }
+  - { id: c, text: "Mist uses 5 GHz Wi-Fi triangulation to push lock-screen alerts without Bluetooth" }
+  - { id: d, text: "Attendees must scan QR codes printed on each AP before entering each session room" }
+answer: [b]
+explanation:
+  correct: "Mist APs include an integrated 16-element dynamic BLE antenna array managed from the cloud; using patented virtual beacon (vBLE) technology, unlimited virtual beacons can be created, updated, or deleted dynamically via the Mist UI or API without battery beacons."
+  wrong:
+    a: "Mist vBLE eliminates the operational burden of deploying and reprogramming battery-operated beacons."
+    c: "Mist User Engagement uses Bluetooth Low Energy (BLE) with the Mist SDK, not Wi-Fi triangulation."
+    d: "Virtual beacons trigger automatically via BLE proximity without scanning AP QR codes."
+sources:
+  - url: https://www.mist.com/documentation/location-introduction/
+    title: "Location Introduction, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["16 antenna array", "virtual beacon"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

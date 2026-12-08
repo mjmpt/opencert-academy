@@ -1,0 +1,35 @@
+id: pcap-q-0054
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A config loader must stop with an error when a required key is missing from a line of text. It must not return -1 for a missing key."
+question: "The str method that searches for a substring and raises ValueError when it is not found is ____."
+options:
+  - { id: a, text: "find()" }
+  - { id: b, text: "count()" }
+  - { id: c, text: "index()" }
+  - { id: d, text: "rfind()" }
+answer: [c]
+explanation:
+  correct: "index() works like find(), but it raises ValueError when the substring is not found."
+  wrong:
+    a: "find() returns -1 when the substring is not found. It does not raise an error."
+    b: "count() returns the number of non-overlapping occurrences of the substring. It does not search for a missing key with an error."
+    d: "rfind() searches from the right and returns -1 when the substring is not found. It does not raise ValueError."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["ValueError"]
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["number of non-overlapping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

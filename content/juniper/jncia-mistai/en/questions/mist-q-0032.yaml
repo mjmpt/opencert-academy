@@ -1,0 +1,31 @@
+id: mist-q-0032
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A hospital runs tunneled corporate WLANs terminated on Mist Edge clusters and wants to prevent wireless devices from staying associated to a black-holed SSID if an AP loses its default gateway or its Mist Edge tunnel goes down."
+question: "Which per-WLAN settings address these failure scenarios?"
+options:
+  - { id: a, text: "Enable AP Config Persistence and set peer-to-peer isolation to Same Subnet" }
+  - { id: b, text: "Disable 802.11k and configure a fallback local breakout VLAN in the RF template" }
+  - { id: c, text: "Select Disable WLAN when AP gateway is unreachable and/or Disable WLAN when Mist Edge tunnel is down on the WLAN configuration page" }
+  - { id: d, text: "Configure WxLAN rules to deny 0.0.0.0/0 whenever the switch uplink port flaps" }
+answer: [c]
+explanation:
+  correct: "Mist provides per-WLAN options on the WLAN configuration page to disable a WLAN when the AP's default gateway is unreachable or when the Mist Edge tunnel is down (plus forcing client reconnect upon cluster failover)."
+  wrong:
+    a: "AP Config Persistence keeps WLANs broadcasting during cloud outages, which is the opposite of disabling a WLAN when gateway/tunnel connectivity fails."
+    b: "RF templates manage radio settings, not Mist Edge tunnel failover behavior."
+    d: "WxLAN rules enforce traffic policies rather than disabling SSID broadcasts on gateway or tunnel failure."
+sources:
+  - url: https://www.mist.com/documentation/february-27th-2025-updates/
+    title: "February 27th 2025 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["disable wlan when ap gateway is unreachable", "mist edge tunnel is down"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcse-q-0046
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A financial regulator requires that a bank control encryption key rotation schedules for its Cloud Storage buckets and BigQuery datasets and retain the ability to revoke access to encrypted data at rest by disabling or destroying the key."
+question: "Which encryption option meets this requirement?"
+options:
+  - { id: a, text: "Customer-managed encryption keys (CMEK) in Cloud KMS" }
+  - { id: b, text: "Google default encryption at rest without Cloud KMS" }
+  - { id: c, text: "TLS 1.3 transport encryption on external load balancers" }
+  - { id: d, text: "Uniform bucket-level access with IAM Conditions" }
+answer: [a]
+explanation:
+  correct: "Customer-managed encryption keys (CMEK) in Cloud KMS let customers own, rotate, disable, and destroy the keys used by integrated Google Cloud services to protect data at rest."
+  wrong:
+    b: "Google default encryption automatically rotates and manages Google-owned keys, so customers cannot disable or schedule rotation."
+    c: "TLS protects data in transit over the network rather than controlling encryption keys at rest."
+    d: "IAM controls identity permissions and does not provide cryptographic key revocation or rotation."
+sources:
+  - url: https://cloud.google.com/kms/docs/cmek
+    title: "Customer-managed encryption keys (CMEK)"
+    checked: 2026-12-08
+    expect: ["Customer-managed encryption keys", "Cloud Key Management Service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

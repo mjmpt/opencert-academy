@@ -1,0 +1,31 @@
+id: pcap-q-0051
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A form accepts a numeric order code only when every character is a digit. A tester tries four inputs."
+question: "Which input makes isdigit() return False?"
+options:
+  - { id: a, text: "'2024'" }
+  - { id: b, text: "'20.24'" }
+  - { id: c, text: "'999'" }
+  - { id: d, text: "'7'" }
+answer: [b]
+explanation:
+  correct: "The dot in '20.24' is not a digit, so not all characters are digits and isdigit() returns False."
+  wrong:
+    a: "Every character in '2024' is a digit, so isdigit() returns True."
+    c: "Every character in '999' is a digit, so isdigit() returns True."
+    d: "The single character '7' is a digit, so isdigit() returns True."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["all characters in the string are digits"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

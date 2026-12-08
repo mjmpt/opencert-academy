@@ -1,0 +1,31 @@
+id: soa-q-0080
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A VPC flow log is enabled for the subnet of an application server. Users report timeouts on port 5432 to a database. The engineer filters the flow log for the database IP address and port 5432."
+question: "What does a REJECT entry for that traffic tell the engineer?"
+options:
+  - { id: a, text: "The database server is down and not listening on any port." }
+  - { id: b, text: "The traffic reached the database, and the application received an error response." }
+  - { id: c, text: "A security group or network ACL blocked the traffic before it reached the destination." }
+  - { id: d, text: "The flow log is missing the packet contents, so the result is unknown." }
+answer: [c]
+explanation:
+  correct: "A flow log record with REJECT means the traffic was denied, for example by a security group or a network ACL. The block happens on the path, so the engineer checks those rules."
+  wrong:
+    a: "A REJECT entry does not prove the database is down. A listening database with a blocked path gives the same record."
+    b: "A REJECT means the traffic was not allowed to pass. It did not reach the application."
+    d: "Flow logs record metadata about traffic, such as the result. The record has the decision, even without packet contents."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+    title: "Logging IP traffic using VPC Flow Logs"
+    checked: 2026-12-08
+    expect: ["Logging IP traffic using VPC Flow Logs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

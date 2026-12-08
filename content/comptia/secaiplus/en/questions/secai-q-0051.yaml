@@ -1,0 +1,35 @@
+id: secai-q-0051
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A threat intelligence team observes a sharp increase in highly convincing, grammatically flawless spearphishing emails customized to specific executives' writing styles and recent conference appearances."
+question: "How does generative AI enhance this initial-access vector?"
+options:
+  - { id: a, text: "It automatically patches SPF, DKIM, and DMARC records on the victim's mail server" }
+  - { id: b, text: "It enables automated phishing campaigns that craft personalized, persuasive social-engineering lures at scale" }
+  - { id: c, text: "It limits attackers strictly to non-targeted mass spam with obvious spelling errors" }
+  - { id: d, text: "It prevents adversaries from spoofing sender display names or hijacking email threads" }
+answer: [b]
+explanation:
+  correct: "Generative AI lowers the cost and effort of spearphishing (MITRE ATT&CK T1566) by automating fluent, localized, and persona-tailored lures at scale."
+  wrong:
+    a: "SPF, DKIM, and DMARC are defensive anti-spoofing mechanisms configured by email administrators."
+    c: "AI removes traditional language barriers and spelling mistakes rather than forcing generic spam."
+    d: "Adversaries continue to combine AI-written content with spoofing and thread hijacking."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/secai/
+    title: "CompTIA SecAI+ V1 Certification Overview"
+    checked: 2026-12-08
+    expect: ["Automated phishing", "polymorphic malware"]
+  - url: https://attack.mitre.org/techniques/T1566/
+    title: "MITRE ATT&CK T1566: Phishing"
+    checked: 2026-12-08
+    expect: ["Phishing", "spearphishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

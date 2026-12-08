@@ -1,0 +1,31 @@
+id: mist-q-0053
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Marvis Actions flags a Missing VLAN issue affecting an AP port on an access switch. The network engineer adds the missing VLAN on the switch directly, without clicking any Resolve button in the Mist dashboard."
+question: "What happens to that issue in Marvis Actions once the VLAN is fixed?"
+options:
+  - { id: a, text: "It remains open indefinitely until a Super User manually closes the ticket" }
+  - { id: b, text: "It moves immediately into the Reoccurring Issue bucket" }
+  - { id: c, text: "Marvis detects that the issue is no longer present and automatically moves it to the AI Validated category under resolved issues" }
+  - { id: d, text: "It is deleted completely from all history without appearing under Latest Updates" }
+answer: [c]
+explanation:
+  correct: "When a user resolves an issue on the network without notifying Mist, Marvis confirms the issue is no longer seen and automatically moves it into the AI Validated category on the right side (resolved in the past 7 days)."
+  wrong:
+    a: "Marvis automatically validates and closes resolved actions without requiring manual closure."
+    b: "Reoccurring Issue is used when a previously resolved issue resurfaces."
+    d: "Resolved items remain visible under Latest Updates for 7 days under AI Validated or Resolved."
+sources:
+  - url: https://www.mist.com/documentation/what-is-marvis-actions/
+    title: "What is Marvis Actions?, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["ai validated", "no longer present"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: mist-q-0035
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network operations team upgrades its EX2300, EX3400, EX4400, and QFX5120 switches to supported Junos OS releases to use Juniper CloudX with Mist Wired Assurance."
+question: "Which two capabilities does Juniper CloudX bring to Mist Wired Assurance? (Choose two.)"
+options:
+  - { id: a, text: "Replaces all outbound firewall rules with a single UDP port 1812 connection" }
+  - { id: b, text: "Uses Junos Telemetry Interface (JTI) to transmit switch events every 10 to 15 seconds and statistics every 60 seconds" }
+  - { id: c, text: "Requires re-pasting the brownfield CLI adoption snippet after every switch reboot" }
+  - { id: d, text: "Supports static and dynamic proxy configurations (via DHCP Option 43) and on-demand or dynamic wired packet captures on switch ports" }
+answer: [b, d]
+explanation:
+  correct: "CloudX uses JTI for near-real-time updates (events every 10 to 15 seconds, statistics every 60 seconds), supports static and dynamic proxy servers (DHCP Option 43), and provides on-demand and dynamic packet captures on switch ports."
+  wrong:
+    a: "CloudX still requires firewall access to jma-terminator.xx.mist.com without SSL inspection; it does not use UDP 1812."
+    c: "Once adopted or ZTP-onboarded, switches persist their Mist cloud connection across reboots."
+sources:
+  - url: https://www.mist.com/documentation/april-14th-2025-updates/
+    title: "April 14th 2025 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["junos telemetry interface", "dhcp option 43", "on-demand packet capture"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

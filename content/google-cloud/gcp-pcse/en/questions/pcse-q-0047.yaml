@@ -1,0 +1,31 @@
+id: pcse-q-0047
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A government contract mandates that cryptographic keys protecting Compute Engine disks and BigQuery tables must never be stored inside Google Cloud infrastructure and must stay inside a third-party external key manager operated outside Google Cloud."
+question: "Which Cloud KMS capability satisfies this requirement?"
+options:
+  - { id: a, text: "Google-managed default encryption keys" }
+  - { id: b, text: "Software-backed Cloud KMS symmetric keys" }
+  - { id: c, text: "Cloud External Key Manager (Cloud EKM)" }
+  - { id: d, text: "Cloud Storage signed URLs" }
+answer: [c]
+explanation:
+  correct: "Cloud External Key Manager (Cloud EKM) allows Google Cloud services to encrypt data using keys that reside and are managed inside a supported external key manager outside Google's infrastructure."
+  wrong:
+    a: "Google-managed default keys are stored and managed entirely within Google Cloud."
+    b: "Standard Cloud KMS software keys are generated and stored inside Google Cloud."
+    d: "Signed URLs grant temporary HTTP access to Cloud Storage objects rather than managing external cryptographic keys."
+sources:
+  - url: https://cloud.google.com/kms/docs/ekm
+    title: "Cloud External Key Manager"
+    checked: 2026-12-08
+    expect: ["Cloud External Key Manager", "external key manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

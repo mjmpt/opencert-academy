@@ -1,0 +1,31 @@
+id: soa-q-0077
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A static site is served by CloudFront from a private S3 bucket. Users have found the bucket URL and load files from it directly, skipping CloudFront. The team wants only CloudFront to read the bucket."
+question: "What should the team configure?"
+options:
+  - { id: a, text: "A public bucket policy that allows s3:GetObject for all users" }
+  - { id: b, text: "A CloudFront origin access control for the S3 origin, with a bucket policy that allows only that CloudFront distribution" }
+  - { id: c, text: "A higher TTL on the CloudFront cache behavior" }
+  - { id: d, text: "A Route 53 weighted record that points to the bucket" }
+answer: [b]
+explanation:
+  correct: "An origin access control lets CloudFront sign its requests to the S3 origin. A bucket policy that allows only that distribution blocks direct requests to the bucket."
+  wrong:
+    a: "A public bucket policy lets anyone read the objects, including users who skip CloudFront."
+    c: "A TTL changes how long CloudFront caches objects. It does not stop direct requests to the bucket."
+    d: "A weighted DNS record changes name resolution. It does not restrict who can read the bucket."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistS3AndCustomOrigins.html
+    title: "Use various origins with CloudFront distributions"
+    checked: 2026-12-08
+    expect: ["origin access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

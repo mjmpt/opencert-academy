@@ -1,0 +1,31 @@
+id: secai-q-0037
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team plans to roll out Google Cloud Model Armor to screen prompts for a high-traffic customer support app. They want to measure false positive rates and audit triggered filters in Cloud Logging before actively blocking live customer messages."
+question: "Which Model Armor configuration supports this staged audit rollout?"
+options:
+  - { id: a, text: "Set enforcement to Inspect and block with LOW_AND_ABOVE thresholds on day one" }
+  - { id: b, text: "Disable Cloud Logging and rely on model refusal messages to count Model Armor triggers" }
+  - { id: c, text: "Configure templates in Inspect only mode with Cloud Logging enabled and monitor SanitizeOperationLogEntry records" }
+  - { id: d, text: "Enable stateless logging without Cloud Logging so payloads persist in memory" }
+answer: [c]
+explanation:
+  correct: "Configuring Model Armor in Inspect only mode with Cloud Logging enabled records SanitizeOperationLogEntry events for policy violations without interrupting traffic, allowing teams to tune thresholds before enabling Inspect and block."
+  wrong:
+    a: "LOW_AND_ABOVE in active blocking mode risks high false positive rates before tuning."
+    b: "Model refusals come from the model itself, not Model Armor, and Inspect only produces no insights without Cloud Logging."
+    d: "Model Armor is stateless and discards analyzed data immediately unless Cloud Logging is configured."
+sources:
+  - url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+    title: "Model Armor overview"
+    checked: 2026-12-08
+    expect: ["Inspect only", "SanitizeOperationLogEntry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

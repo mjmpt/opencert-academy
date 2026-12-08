@@ -1,0 +1,34 @@
+id: secai-q-0043
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.6]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Forensic review of a compromised ML workstation reveals that loading a community-shared model file executed a reverse shell via malicious pickle deserialization, and test evaluations show the model flips predictions whenever a rare trigger token appears."
+question: "Which two compensating controls should be implemented to prevent recurrence? (Choose two.)"
+options:
+  - { id: a, text: "Allow engineers to load arbitrary unverified pickle checkpoints directly on production GPU hosts" }
+  - { id: b, text: "Verify model provenance using cryptographic signing and file hashes, and maintain a signed AI/ML Software Bill of Materials (SBOM)" }
+  - { id: c, text: "Sandbox untrusted models during inspection and run adversarial red-team evaluations to detect backdoor triggers" }
+  - { id: d, text: "Disable endpoint anti-malware scanning on model development servers to speed up checkpoint loading" }
+answer: [b, c]
+explanation:
+  correct: "OWASP LLM03 and LLM04 recommend verifying third-party models with file hashes and signed SBOMs/ML-BOMs, enforcing strict sandboxing around unverified models and datasets, and running red-team backdoor evaluations."
+  wrong:
+    a: "Loading unverified pickle files outside sandboxes enables arbitrary code execution."
+    d: "Disabling endpoint protection removes detection of dropped reverse shells and payloads."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm032025-supply-chain/
+    title: "OWASP LLM03:2025 Supply Chain"
+    checked: 2026-12-08
+    expect: ["file hashes", "Software Bill of Materials"]
+  - url: https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/
+    title: "OWASP LLM04:2025 Data and Model Poisoning"
+    checked: 2026-12-08
+    expect: ["malicious pickling", "backdoor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

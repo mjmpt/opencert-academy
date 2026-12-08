@@ -1,0 +1,31 @@
+id: soa-q-0021
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web tier in an Auto Scaling group has traffic that changes through the day. The team wants average CPU across the group to stay near 50 percent, without writing alarm thresholds and step sizes by hand."
+question: "Which scaling policy meets this goal?"
+options:
+  - { id: a, text: "A simple scaling policy that adds two instances when CPU is above 60 percent" }
+  - { id: b, text: "A scheduled action that sets the desired capacity to 10 at 09:00" }
+  - { id: c, text: "A target tracking policy that uses the predefined ASGAverageCPUUtilization metric with a target value of 50" }
+  - { id: d, text: "A step scaling policy with fixed step sizes and alarms that the team sets at 40 and 60 percent" }
+answer: [c]
+explanation:
+  correct: "A target tracking policy adjusts capacity to hold a metric near a target value. Auto Scaling creates and manages the CloudWatch alarms for it."
+  wrong:
+    a: "A simple scaling policy uses fixed adjustments and a cooldown. It does not hold a metric near a target value."
+    b: "A scheduled action changes capacity at a set time. It does not respond to the actual CPU load."
+    d: "Step scaling can work, but the team must write the alarms and step sizes, which the request avoids."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+    title: "Target tracking scaling policies for Amazon EC2 Auto Scaling"
+    checked: 2026-12-08
+    expect: ["ASGAverageCPUUtilization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

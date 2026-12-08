@@ -1,0 +1,31 @@
+id: pcap-q-0016
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Inside shop/orders.py, the developer needs a function from shop/helpers.py, which is in the same package."
+question: "Which statement imports helpers from inside orders.py?"
+options:
+  - { id: a, text: "import shop/helpers" }
+  - { id: b, text: "from .. import helpers" }
+  - { id: c, text: "from . import helpers" }
+  - { id: d, text: "import helpers.py" }
+answer: [c]
+explanation:
+  correct: "A single dot refers to the current package, so this relative import finds helpers in shop."
+  wrong:
+    a: "A slash is not valid in an import statement. This line is a SyntaxError."
+    b: "Two dots go up one level, past the top-level package in this layout, so the import fails."
+    d: "An import with a dot treats helpers as a package name, not as a file name."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["from . import"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

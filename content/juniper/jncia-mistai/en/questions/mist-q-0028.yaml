@@ -1,0 +1,31 @@
+id: mist-q-0028
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A multi-site retailer manages Corporate, Guest, IoT, and Voice SSIDs across 120 stores, with some SSIDs needed only on outdoor APs or specific site groups."
+question: "What is Mist's recommended best practice for organizing WLAN Templates at scale?"
+options:
+  - { id: a, text: "Put all SSIDs into a single organization-wide WLAN template and disable unwanted SSIDs manually per AP" }
+  - { id: b, text: "Create one WLAN template per WLAN, named to match the SSID, and apply each template selectively to sites, site groups, or AP device profiles" }
+  - { id: c, text: "Avoid WLAN templates and configure every SSID independently under each site's WLAN page" }
+  - { id: d, text: "Create one WLAN template per AP model so SSID names are bound to hardware SKUs" }
+answer: [b]
+explanation:
+  correct: "Mist recommends creating one WLAN template per WLAN (with the template name matching the SSID) for modular automation, allowing selective application to sites, site groups, excluded sites, or AP device profiles."
+  wrong:
+    a: "Putting every SSID into a single template reduces modularity when different sites or AP profiles need different SSIDs."
+    c: "Per-site manual configuration does not scale cleanly across 120 stores."
+    d: "WLAN templates bind to sites, site groups, and AP device profiles rather than strictly one template per AP hardware SKU."
+sources:
+  - url: https://www.mist.com/documentation/wlan-templates-and-configuration/
+    title: "WLAN Templates and Configuration , Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["one template per wlan", "device profiles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

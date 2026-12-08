@@ -1,0 +1,30 @@
+id: mist-q-0015
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A deployment team receives 80 new Mist APs on a single purchase order. Ten APs were mounted in a high atrium before anyone wrote down the claim codes on the back labels."
+question: "Which two methods let the team claim the order in bulk or retrieve claim codes via API once claimed? (Choose two.)"
+options:
+  - { id: a, text: "Run an LLDP query on the access switch to read the AP's claim code over Ethernet" }
+  - { id: b, text: "Enter the sales activation code under Organization > Subscriptions > Add Activation Code to claim all ordered APs and subscriptions together" }
+  - { id: c, text: "Connect the APs directly to an ISP cable modem so the cloud auto-claims them by public IP" }
+  - { id: d, text: "Query GET /api/v1/orgs/:org_id/inventory and read the magic field for each claimed AP" }
+answer: [b, d]
+explanation:
+  correct: "Entering the order's activation code under Organization > Subscriptions > Add Activation Code claims all APs and subscriptions in one step, and GET /api/v1/orgs/:org_id/inventory returns each AP's claim code in the magic key-pair."
+  wrong:
+    a: "LLDP does not advertise Mist AP claim codes."
+    c: "Mist documentation explicitly advises against connecting APs directly to a modem without a LAN router/DHCP, and public IPs do not claim APs."
+sources:
+  - url: https://www.mist.com/documentation/claiming-aps/
+    title: "Claiming APs, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["add activation code", "magic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

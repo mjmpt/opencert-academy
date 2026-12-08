@@ -1,0 +1,35 @@
+id: pcap-q-0024
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  try:
+      total = int(None)
+  except (ValueError, TypeError) as err:
+      print("bad input")
+question: "What does this handler do?"
+options:
+  - { id: a, text: "It is a SyntaxError, because a tuple of exception types is not allowed." }
+  - { id: b, text: "It catches only ValueError, because only the first type in the tuple is used." }
+  - { id: c, text: "It does not catch TypeError, because a tuple may list only exception classes defined by the user." }
+  - { id: d, text: "It catches TypeError and prints 'bad input', because one except clause can name several types." }
+answer: [d]
+explanation:
+  correct: "An except clause may name multiple exceptions. int(None) raises TypeError, which this clause catches."
+  wrong:
+    a: "A tuple of exception classes is valid in an except clause."
+    b: "Every type in the tuple is matched, not only the first one."
+    c: "TypeError is a built-in exception, and it is caught here."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "8. Errors and Exceptions (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["may name multiple"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

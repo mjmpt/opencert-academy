@@ -1,0 +1,35 @@
+id: pcse-q-0052
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A healthcare provider builds a clinical summarization workflow using Gemini models on Vertex AI. Privacy compliance requires guarantees that prompts and responses are neither cached across requests nor stored in Google's infrastructure or used to train foundation models."
+question: "Which configuration and governance guarantee should the security engineer implement and verify?"
+options:
+  - { id: a, text: "Configure zero data retention for the Gemini platform alongside Google Cloud's AI/ML data governance policy" }
+  - { id: b, text: "Disable Cloud Audit Logs on the Vertex AI API" }
+  - { id: c, text: "Send all clinical prompts through an unauthenticated public endpoint" }
+  - { id: d, text: "Enable context caching with a 30-day TTL on Vertex AI" }
+answer: [a]
+explanation:
+  correct: "Zero data retention on the Gemini platform prevents customer prompts and responses from being stored in memory or storage across requests, complementing Google Cloud's commitment not to use customer data to train foundation models without permission."
+  wrong:
+    b: "Disabling audit logs removes visibility without changing model prompt retention or training behavior."
+    c: "Unauthenticated public endpoints expose clinical prompts without access control."
+    d: "Context caching intentionally persists prompt context across requests, conflicting with zero data retention."
+sources:
+  - url: https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance
+    title: "Gemini platform and zero data retention"
+    checked: 2026-12-08
+    expect: ["zero data retention", "prompts"]
+  - url: https://cloud.google.com/gemini/docs/discover/data-governance
+    title: "How Gemini products in Google Cloud use your data"
+    checked: 2026-12-08
+    expect: ["Gemini", "privacy commitment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

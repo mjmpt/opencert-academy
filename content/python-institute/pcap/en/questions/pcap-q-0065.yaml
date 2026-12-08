@@ -1,0 +1,40 @@
+id: pcap-q-0065
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class Counter:
+    items = []
+
+a = Counter()
+b = Counter()
+a.items.append(1)
+print(b.items)
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "[1]" }
+  - { id: b, text: "[]" }
+  - { id: c, text: "AttributeError" }
+  - { id: d, text: "[1, 1]" }
+answer: [a]
+explanation:
+  correct: "items is a class variable. a.items and b.items refer to the same list, so the append is visible through b."
+  wrong:
+    b: "b.items is the same list object as a.items, because items is a class variable shared by all instances."
+    c: "Instances can read class variables. No attribute is missing here."
+    d: "append runs once, on the one shared list. The list does not get a second copy."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["shared by all instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: secai-q-0060
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CISO asks how AI automation delivers measurable operational value in a 24x7 Security Operations Center overwhelmed by alert volume."
+question: "Which combination of SOC tasks is specifically targeted by AI-driven security automation in CompTIA SecAI+?"
+options:
+  - { id: a, text: "Event triage, alert correlation, and response orchestration" }
+  - { id: b, text: "Replacing physical badge readers with unverified public chatbots" }
+  - { id: c, text: "Eliminating all human incident commanders and legal counsel from breach response" }
+  - { id: d, text: "Publishing raw SIEM logs to external model hubs for public fine-tuning" }
+answer: [a]
+explanation:
+  correct: "CompTIA SecAI+ Domain 3 emphasizes integrating AI to automate security workflows including event triage, alert correlation, and response orchestration while keeping human oversight for high-impact decisions."
+  wrong:
+    b: "Public chatbots should never control physical access enforcement."
+    c: "Human oversight and governance remain essential for major incident decisions and legal accountability."
+    d: "Publishing raw logs publicly violates confidentiality and data protection standards."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/secai/
+    title: "CompTIA SecAI+ V1 Certification Overview"
+    checked: 2026-12-08
+    expect: ["event triage, alert correlation, and response orchestration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

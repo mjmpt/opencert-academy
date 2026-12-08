@@ -1,0 +1,31 @@
+id: pcse-q-0006
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A billing microservice runs on Compute Engine VMs that currently use the Compute Engine default service account, which has the broad Editor role on the project. A security review flags this as excessive privilege."
+question: "What should the security engineer do to follow least privilege?"
+options:
+  - { id: a, text: "Keep the default service account and restrict access using VM tags" }
+  - { id: b, text: "Grant the Owner role to a shared team service account" }
+  - { id: c, text: "Create a dedicated user-managed service account with minimal IAM roles and attach it to the VMs" }
+  - { id: d, text: "Export a JSON key for the default service account and store it in environment variables" }
+answer: [c]
+explanation:
+  correct: "Google Cloud recommends replacing default service accounts that hold broad basic roles with dedicated user-managed service accounts scoped to the exact permissions each workload requires, attached directly to the VMs."
+  wrong:
+    a: "Network tags control firewall targeting, not IAM permissions granted to the service account."
+    b: "Owner is an even broader basic role that violates least privilege."
+    d: "Exporting a JSON key introduces long-lived credential risk without reducing excessive permissions."
+sources:
+  - url: https://cloud.google.com/iam/docs/best-practices-service-accounts
+    title: "Best practices for using service accounts securely"
+    checked: 2026-12-08
+    expect: ["service accounts", "Service accounts represent non-human users"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pcse-q-0067
+exam: gcp-pcse
+lang: ja
+scenario: "欧州の銀行の規制当局は、トラブルシューティング中にGoogle Cloudサポートまたはエンジニアリング担当者が顧客データにアクセスするたびに、正当な理由やチケット参照を含む監査可能な記録を求めています。"
+question: "これらのほぼリアルタイムのログを生成するGoogle Cloudサービスはどれですか。"
+options:
+  - { id: a, text: "Access Transparency" }
+  - { id: b, text: "VPC Flow Logs" }
+  - { id: c, text: "IAM Recommender" }
+  - { id: d, text: "Cloud Armor" }
+explanation:
+  correct: "Access Transparencyは、Google担当者が顧客データにアクセスするたびに詳細なログを生成し、コンプライアンス監査のために理由、時刻、影響を受けたリソースを記録します。"
+  wrong:
+    b: "VPC Flow LogsはGoogle担当者の管理サポートアクセスではなく、VMネットワークトラフィックフローを取得します。"
+    c: "IAM RecommenderはGoogle担当者のアクセスを監査するのではなく、未使用の顧客IAMロールを特定します。"
+    d: "Cloud Armorは受信ロードバランサートラフィックをフィルタリングするものであり、プロバイダーのサポートアクセスログは生成しません。"

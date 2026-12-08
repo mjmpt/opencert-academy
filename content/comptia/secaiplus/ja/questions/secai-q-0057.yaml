@@ -1,0 +1,16 @@
+id: secai-q-0057
+exam: secaiplus
+lang: ja
+scenario: "パブリック向けの S3 バケットに暗号化されていない PII がアップロードされたことを Amazon Macie が検知した際、クラウドセキュリティチームは数秒以内にそのオブジェクトを隔離してデータ所有者に通知する自動サーバーレスワークフローを実行したいと考えています。"
+question: "このニアリアルタイムの修復を自動化する AWS 統合パターンはどれですか。"
+options:
+  - { id: a, text: "各四半期末に Macie の CSV 検出結果を手動でダウンロードする" }
+  - { id: b, text: "Macie の検出結果を Amazon EventBridge にルーティングし、AWS Lambda 修復関数と SNS 通知を呼び出す" }
+  - { id: c, text: "パブリックバケットでの Macie 自動検出ジョブを無効にする" }
+  - { id: d, text: "すべての S3 バケットで IAM ポリシーをバケット ACL に置き換える" }
+explanation:
+  correct: "Amazon Macie は検出結果をイベントとして Amazon EventBridge に発行し、EventBridge が AWS Lambda 関数や Amazon SNS トピックなどのターゲットを自動的にトリガーしてニアリアルタイムの修復を行えます。"
+  wrong:
+    a: "四半期ごとの手動レビューでは、露出した PII が何か月もアクセス可能なままになります。"
+    c: "検出を無効にすると、機密アップロードの検知自体ができなくなります。"
+    d: "レガシーのバケット ACL を再度有効にすると、最新の S3 ポリシーガバナンスが弱まり、修復も自動化されません。"

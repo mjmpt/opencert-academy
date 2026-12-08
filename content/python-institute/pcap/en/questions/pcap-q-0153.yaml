@@ -1,0 +1,35 @@
+id: pcap-q-0153
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer asks why a retry loop was added to a pull request. The author believes the loop is correct, but the reviewer is not convinced."
+question: "Which response follows the review feedback objective?"
+options:
+  - { id: a, text: "Push a new commit with no reply, so the code speaks for itself" }
+  - { id: b, text: "Explain the decision, revise the code where it helps, and record how the comment was resolved" }
+  - { id: c, text: "Merge the pull request before the reviewer replies" }
+  - { id: d, text: "Close the pull request, so the question is not raised again" }
+answer: [b]
+explanation:
+  correct: "The syllabus objective asks the candidate to respond to review feedback by clarifying decisions, revising code where appropriate, and documenting resolutions."
+  wrong:
+    a: "A commit with no reply does not clarify the decision or document how the comment was resolved."
+    c: "The objective asks for a response to review feedback. Merging before the reviewer replies skips that step."
+    d: "Closing the pull request does not clarify the decision or document the resolution."
+sources:
+  - url: https://pythoninstitute.org/pcap-exam-syllabus
+    title: "PCAP exam syllabus (Python Institute)"
+    checked: 2026-12-08
+    expect: ["Respond to review feedback by clarifying decisions, revising code where appropriate, and documenting resolutions"]
+  - url: https://devguide.python.org/getting-started/pull-request-lifecycle/
+    title: "Pull request lifecycle (Python Developer's Guide)"
+    checked: 2026-12-08
+    expect: ["When people start adding review comments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

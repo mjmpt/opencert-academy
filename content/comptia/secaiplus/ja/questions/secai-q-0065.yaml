@@ -1,0 +1,16 @@
+id: secai-q-0065
+exam: secaiplus
+lang: ja
+scenario: "重要インフラ事業者が AI システムをデプロイしており、AI に関連するサイバーセキュリティインシデントおよび脆弱性を政府や業界パートナーと自発的に共有するためのガバナンスプロトコルを確立したいと考えています。"
+question: "組織における自発的な AI サイバーセキュリティ情報共有の指針となるリソースはどれですか。"
+options:
+  - { id: a, text: "Joint Cyber Defense Collaborative (JCDC) を通じた CISA SI Cybersecurity Collaboration Playbook" }
+  - { id: b, text: "OWASP Machine Learning Security Top 10 の憲章 Wiki" }
+  - { id: c, text: "Azure OpenAI の Cognitive Services Usages Reader ロール定義" }
+  - { id: d, text: "Google Cloud Private Service Connect の IP 予約ガイド" }
+explanation:
+  correct: "CISA の Collaboration Playbook は、AI プロバイダー、開発者、および導入者に対し、Joint Cyber Defense Collaborative (JCDC) を通じて CISA やパートナーと AI 関連のサイバーセキュリティインシデントおよび脆弱性を自発的に共有するための指針を提供しています。"
+  wrong:
+    b: "OWASP ML Top 10 の憲章は、JCDC のインシデント情報共有プロトコルではなくオープンソースの技術タクソノミを定義するものです。"
+    c: "その Azure RBAC ロールは、サブスクリプションのクォータ使用状況に対する読み取りアクセスのみを付与します。"
+    d: "Private Service Connect ガイドは、外部のインシデント連携ではなく VPC ネットワークエンドポイントを扱います。"

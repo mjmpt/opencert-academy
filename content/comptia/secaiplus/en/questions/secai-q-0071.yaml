@@ -1,0 +1,31 @@
+id: secai-q-0071
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A multinational organization operates AI systems in both the United States and Europe and must demonstrate alignment across ISO/IEC 42001, ISO 27001, the EU AI Act, and NIST AI 600-1 without rebuilding separate control spreadsheets for every audit."
+question: "Which compliance resource provides pre-built crosswalks mapping cloud AI controls across all of those standards?"
+options:
+  - { id: a, text: "MITRE ATT&CK T1566 phishing sub-technique definitions" }
+  - { id: b, text: "Amazon Bedrock Converse API JSON schema" }
+  - { id: c, text: "Cloud Security Alliance AI Controls Matrix (AICM)" }
+  - { id: d, text: "Azure AI Content Safety Spotlighting base-64 toggle" }
+answer: [c]
+explanation:
+  correct: "The CSA AI Controls Matrix (AICM) includes built-in mappings to ISO 42001:2023, ISO 27001, NIST AI RMF 1.0, NIST AI 600-1, BSI AIC4, and the EU AI Act, alongside AI-CAIQ assessment questionnaires."
+  wrong:
+    a: "MITRE ATT&CK catalogs adversary tactics and techniques rather than regulatory compliance mappings."
+    b: "The Converse API schema defines inference message formatting, not international standards crosswalks."
+    d: "Spotlighting is a prompt-injection mitigation control, not a multi-standard compliance mapping framework."
+sources:
+  - url: https://cloudsecurityalliance.org/artifacts/ai-controls-matrix
+    title: "CSA AI Controls Matrix (AICM)"
+    checked: 2026-12-08
+    expect: ["ISO 42001", "AI EU Act", "NIST AI 600-1"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
