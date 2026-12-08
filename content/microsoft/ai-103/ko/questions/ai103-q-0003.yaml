@@ -1,0 +1,15 @@
+id: ai103-q-0003
+exam: ai-103
+lang: ko
+scenario: "Model router 배포의 라우팅 모드를 검토하고 있습니다."
+question: "라우팅 모드에 해당하는 두 가지 항목을 선택하십시오."
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Random" }
+  - { id: d, text: "Offline" }
+explanation:
+  correct: "Model router 모드는 Balanced, Quality 및 Cost입니다. Balanced가 기본값입니다."
+  wrong:
+    c: "Random은 라우팅 모드가 아닙니다."
+    d: "Offline은 라우팅 모드가 아닙니다."

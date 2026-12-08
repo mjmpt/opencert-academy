@@ -1,0 +1,17 @@
+id: ai103-q-0037
+exam: ai-103
+lang: de
+scenario: "Eine App startet einen Sora-2-Videoauftrag und möchte die fertige Datei."
+question: "Wie erhalten Sie das Ergebnis?"
+options:
+  - { id: a, text: "Die Anfrage liefert das Video sofort zurück" }
+  - { id: b, text: "Ein Webhook ist die einzige Möglichkeit" }
+  - { id: c, text: "Die Bild-API aufrufen" }
+  - { id: d, text: "Den Auftrag abfragen, bis er erfolgreich ist, und dann den Inhalt herunterladen" }
+answer: [d]
+explanation:
+  correct: "Die Videoerzeugung ist ein asynchroner Auftrag. Fragen Sie den Status ab, bis succeeded, failed oder cancelled erreicht ist, und laden Sie dann das Video herunter."
+  wrong:
+    a: "Die Videoerzeugung ist asynchron."
+    b: "Der dokumentierte Ablauf ist das Abfragen des Auftrags."
+    c: "Das gilt für Bilder."

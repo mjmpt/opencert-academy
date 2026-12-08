@@ -1,0 +1,16 @@
+id: ai103-q-0039
+exam: ai-103
+lang: ja
+scenario: "マーケティングチームが生成されたビデオを気に入っていますが、その一部だけを変更したいと考えています。"
+question: "最初からやり直さずに、生成されたビデオの一部を変更する機能はどれですか？"
+options:
+  - { id: a, text: "Spillover" }
+  - { id: b, text: "Prompt caching" }
+  - { id: c, text: "Remix" }
+  - { id: d, text: "Model router" }
+explanation:
+  correct: "Remix を使用すると、最初から再生成することなく、生成されたビデオの一部を変更できます。"
+  wrong:
+    a: "Spillover はオーバーフローしたトラフィックを処理します。"
+    b: "Prompt caching はコストを削減します。"
+    d: "Model router はモデルを選択します。"

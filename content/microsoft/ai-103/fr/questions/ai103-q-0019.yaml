@@ -1,0 +1,17 @@
+id: ai103-q-0019
+exam: ai-103
+lang: fr
+scenario: "Avant le lancement, une équipe veut tester son agent pour détecter des comportements nuisibles à l'aide de stratégies d'attaque automatisées."
+question: "Quel outil convient ?"
+options:
+  - { id: a, text: "Routeur de modèles" }
+  - { id: b, text: "AI Red Teaming Agent" }
+  - { id: c, text: "Débordement (spillover)" }
+  - { id: d, text: "Mise en cache des invites" }
+answer: [b]
+explanation:
+  correct: "L'AI Red Teaming Agent exécute des attaques automatisées contre un modèle ou un agent, et indique à quelle fréquence elles réussissent."
+  wrong:
+    a: "Le routeur de modèles sélectionne des modèles et ne lance pas d'attaques."
+    c: "Le débordement gère le trafic excédentaire."
+    d: "La mise en cache des invites réduit le coût des invites répétées."

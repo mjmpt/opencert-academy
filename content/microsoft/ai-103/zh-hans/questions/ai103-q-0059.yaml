@@ -1,0 +1,17 @@
+id: ai103-q-0059
+exam: ai-103
+lang: zh-hans
+scenario: "一个搜索查询同时包含文本查询和向量查询。"
+question: "两个结果集是如何合并的？"
+options:
+  - { id: a, text: "Reciprocal Rank Fusion（RRF）" }
+  - { id: b, text: "只保留文本结果" }
+  - { id: c, text: "随机合并" }
+  - { id: d, text: "排序之后丢弃向量结果" }
+answer: [a]
+explanation:
+  correct: "混合搜索并行运行全文查询和向量查询，并使用 Reciprocal Rank Fusion 将它们合并。"
+  wrong:
+    b: "两个结果集都会被合并。"
+    c: "合并并不是随机的。"
+    d: "向量结果是合并后排名的一部分。"

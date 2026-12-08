@@ -1,0 +1,17 @@
+id: ai103-q-0023
+exam: ai-103
+lang: zh-hant
+scenario: "某服務必須每次都從模型取得含固定欄位的物件，欄位值為 enum，且不能有多餘的文字。"
+question: "哪一種做法符合需求？"
+options:
+  - { id: a, text: "使用 responses.parse 搭配 text_format 類別的結構化輸出" }
+  - { id: b, text: "加長 system 訊息，要求輸出 JSON" }
+  - { id: c, text: "把 temperature 降到 0" }
+  - { id: d, text: "用正規表示式解析回答" }
+answer: [a]
+explanation:
+  correct: "結構化輸出會讓模型遵循您的結構描述，而 responses.parse 會回傳具型別的物件。"
+  wrong:
+    b: "提示中的要求並不保證會符合結構描述。"
+    c: "較低的 temperature 無法強制執行結構描述。"
+    d: "這種做法很脆弱。"

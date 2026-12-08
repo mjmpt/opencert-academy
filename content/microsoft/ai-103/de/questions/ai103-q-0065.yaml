@@ -1,0 +1,17 @@
+id: ai103-q-0065
+exam: ai-103
+lang: de
+scenario: "Eine Wissensdatenbank ist auf den minimalen Suchaufwand eingestellt."
+question: "Was passiert bei der Abfrageplanung?"
+options:
+  - { id: a, text: "Ein Modell plant fünf Teilabfragen" }
+  - { id: b, text: "Die Anfrage wird abgelehnt" }
+  - { id: c, text: "Es wird zufällig nur eine Quelle ausgewählt" }
+  - { id: d, text: "Die modellbasierte Planung entfällt, und alle infrage kommenden Quellen werden durchsucht" }
+answer: [d]
+explanation:
+  correct: "Beim minimalen Aufwand entfällt die modellbasierte Planung, und alle infrage kommenden Quellen werden durchsucht. Legen Sie den Aufwand ausdrücklich fest."
+  wrong:
+    a: "Die modellbasierte Planung wird bei niedrigem und mittlerem Aufwand verwendet."
+    b: "Die Anfrage wird nicht abgelehnt."
+    c: "Alle infrage kommenden Quellen werden durchsucht."

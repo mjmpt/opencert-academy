@@ -1,0 +1,16 @@
+id: ai103-q-0009
+exam: ai-103
+lang: ja
+scenario: "クライアントがデプロイを呼び出し、トラフィックの急増時に HTTP 429 を受信しました。"
+question: "429 応答には ____ ヘッダーが含まれており、再試行するまでの待機時間をクライアントに伝えます。"
+options:
+  - { id: a, text: "x-ratelimit-reset" }
+  - { id: b, text: "retry-after-ms" }
+  - { id: c, text: "wait-time" }
+  - { id: d, text: "timeout-ms" }
+explanation:
+  correct: "429 応答には retry-after-ms ヘッダーが含まれます。クライアントはその時間待機するか、リダイレクトまたは負荷の軽減を行う必要があります。"
+  wrong:
+    a: "デプロイの 429 ガイダンスではこのヘッダーではなく retry-after-ms が記載されています。"
+    c: "wait-time はサービスが返すヘッダーではありません。"
+    d: "timeout-ms はサービスが返すヘッダーではありません。"

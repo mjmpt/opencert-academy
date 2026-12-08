@@ -1,0 +1,17 @@
+id: ai103-q-0013
+exam: ai-103
+lang: de
+scenario: "Ein Ingenieur möchte Anfrageprotokolle von Azure AI Search mit KQL in Log Analytics abfragen. Es erscheinen keine Protokolle."
+question: "Was muss auf dem Suchdienst konfiguriert sein?"
+options:
+  - { id: a, text: "Eine semantische Konfiguration" }
+  - { id: b, text: "Eine Diagnoseeinstellung, die Protokolle an Log Analytics sendet" }
+  - { id: c, text: "Ein zweiter Indexer" }
+  - { id: d, text: "Ein Vektorprofil" }
+answer: [b]
+explanation:
+  correct: "Ressourcenprotokolle werden nur aufbewahrt, wenn eine Diagnoseeinstellung sie an ein Ziel sendet, etwa einen Log-Analytics-Arbeitsbereich."
+  wrong:
+    a: "Das ändert das Ranking, nicht die Protokollierung."
+    c: "Ein Indexer erzeugt keine Ressourcenprotokolle."
+    d: "Ein Vektorprofil konfiguriert die Vektorsuche, nicht die Protokollierung."

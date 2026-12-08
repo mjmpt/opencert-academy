@@ -1,0 +1,16 @@
+id: ai103-q-0013
+exam: ai-103
+lang: es
+scenario: "Un ingeniero quiere consultar registros de solicitudes de Azure AI Search con KQL en Log Analytics. No aparece ningún registro."
+question: "¿Qué debe configurarse en el servicio de búsqueda?"
+options:
+  - { id: a, text: "Una configuración semántica" }
+  - { id: b, text: "Una configuración de diagnóstico que envíe registros a Log Analytics" }
+  - { id: c, text: "Un segundo indexador" }
+  - { id: d, text: "Un perfil vectorial" }
+explanation:
+  correct: "Los registros de recursos se conservan solo cuando una configuración de diagnóstico los envía a un destino como un área de trabajo de Log Analytics."
+  wrong:
+    a: "Esto cambia la clasificación, no el registro."
+    c: "Un indexador no crea registros de recursos."
+    d: "Un perfil vectorial configura la búsqueda vectorial, no el registro."

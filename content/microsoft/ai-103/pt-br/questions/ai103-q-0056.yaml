@@ -1,0 +1,16 @@
+id: ai103-q-0056
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe tem um modelo de custom speech que usará apenas para transcrição em lote."
+question: "O que é verdade sobre a hospedagem?"
+options:
+  - { id: a, text: "Um endpoint hospedado é sempre obrigatório" }
+  - { id: b, text: "O modelo não pode ser usado para transcrição em lote" }
+  - { id: c, text: "O treinamento é gratuito para todo modelo" }
+  - { id: d, text: "Um endpoint de implantação hospedado não é obrigatório, o que pode economizar recursos" }
+explanation:
+  correct: "Exceto para transcrição em lote, um modelo de custom speech deve ser implantado em um endpoint personalizado. A transcrição em lote pode usá-lo sem um."
+  wrong:
+    a: "Um endpoint hospedado não é obrigatório para transcrição em lote."
+    b: "Ele pode."
+    c: "O treinamento pode ser cobrado para modelos base mais novos."

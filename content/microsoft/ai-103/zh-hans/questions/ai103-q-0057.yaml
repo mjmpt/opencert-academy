@@ -1,0 +1,17 @@
+id: ai103-q-0057
+exam: ai-103
+lang: zh-hans
+scenario: "一个语音代理听到了自己朗读的回复，并对其作出了反应。"
+question: "哪项 Voice Live 功能可以解决这个问题？"
+options:
+  - { id: a, text: "短语列表" }
+  - { id: b, text: "在 session.update 中配置的回声消除" }
+  - { id: c, text: "更大的补全模型" }
+  - { id: d, text: "虚拟形象输出" }
+answer: [b]
+explanation:
+  correct: "回声消除可以防止代理把自己的输出再次采集为输入。它与降噪需要分别配置。"
+  wrong:
+    a: "短语列表用于提高词汇识别。"
+    c: "模型大小无法阻止回声。"
+    d: "虚拟形象只是增加了视觉效果。"

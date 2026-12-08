@@ -1,0 +1,15 @@
+id: ai103-q-0003
+exam: ai-103
+lang: es
+scenario: "Está revisando los modos de enrutamiento de una implementación de model router."
+question: "Seleccione los DOS elementos que son modos de enrutamiento."
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Random" }
+  - { id: d, text: "Offline" }
+explanation:
+  correct: "Los modos del model router son Balanced, Quality y Cost. Balanced es el predeterminado."
+  wrong:
+    c: "Random no es un modo de enrutamiento."
+    d: "Offline no es un modo de enrutamiento."

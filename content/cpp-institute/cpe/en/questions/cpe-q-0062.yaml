@@ -1,0 +1,46 @@
+id: cpe-q-0062
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  Assume `sizeof(int)` is `4` bytes. Trace the following code:
+  ```cpp
+  int arr[4] = {10, 20, 30, 40};
+  int* p = arr;
+  int* q = p + 3;
+  std::cout << *(p + 2) << " " << (q-arr) << '\n';
+  ```
+question: What does this code print?
+options:
+  - { id: a, text: "`30 3`" }
+  - { id: b, text: "`30 12`" }
+  - { id: c, text: "`12 3`" }
+  - { id: d, text: "`20 12`" }
+answer:
+  - a
+explanation:
+  correct: "Pointer arithmetic scales by `sizeof(int)`. `*(p + 2)` accesses `arr[2]`, which is `30`. `q` points to `arr[3]`, so `q-arr` returns the element distance `3` (not `12` bytes)."
+  wrong:
+    b: "Subtracting two `int*` pointers yields the difference in elements (`3`), not in bytes (`12`)."
+    c: "`p + 2` advances by two `int` elements to `arr[2]` (`30`), not by adding `2` to `10`."
+    d: "`*(p + 2)` is `arr[2]` (`30`), not `arr[1]` (`20`), and `q-arr` is `3`."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/indirection-operator-star
+    title: Microsoft Learn Indirection Operator (*) reference
+    checked: 2026-12-08
+    expect:
+      - Indirection
+      - pointer
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

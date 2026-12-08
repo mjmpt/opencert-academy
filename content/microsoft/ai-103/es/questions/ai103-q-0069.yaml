@@ -1,0 +1,16 @@
+id: ai103-q-0069
+exam: ai-103
+lang: es
+scenario: "Una canalización de extracción envía cada valor a personas, lo cual es lento. Los líderes quieren que solo se revisen los valores inciertos."
+question: "¿Qué respalda este diseño?"
+options:
+  - { id: a, text: "Elegir valores al azar para revisar" }
+  - { id: b, text: "Eliminar el paso de revisión" }
+  - { id: c, text: "Revisar solo la primera página" }
+  - { id: d, text: "Usar confianza y fundamentación en el origen para enviar valores de baja confianza a un revisor" }
+explanation:
+  correct: "Content Understanding proporciona puntuación de confianza y extracción fundamentada, para que los revisores vean de dónde vino un valor."
+  wrong:
+    a: "Esto ignora el riesgo."
+    b: "Esto es inseguro para decisiones costosas."
+    c: "Esto ignora las demás páginas."

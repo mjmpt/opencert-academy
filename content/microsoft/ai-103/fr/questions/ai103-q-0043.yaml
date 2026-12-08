@@ -1,0 +1,17 @@
+id: ai103-q-0043
+exam: ai-103
+lang: fr
+scenario: "Une équipe veut que le mode pro de Content Understanding compare une facture, un bon de commande et un contrat, et plus tard analyse de la vidéo."
+question: "Quelle affirmation est correcte ?"
+options:
+  - { id: a, text: "Le mode pro est généralement disponible pour tous les types de contenu" }
+  - { id: b, text: "Le mode pro ne prend en charge qu'un seul fichier d'entrée" }
+  - { id: c, text: "Le mode pro supprime le besoin de déploiements de modèles" }
+  - { id: d, text: "Le mode pro est une préversion limitée aux documents, qui ajoute le raisonnement, les entrées multiples et une base de connaissances externe" }
+answer: [d]
+explanation:
+  correct: "Le mode pro est une préversion limitée aux documents d'entrée. Il ajoute le raisonnement, plusieurs documents d'entrée et une base de connaissances externe."
+  wrong:
+    a: "C'est une préversion."
+    b: "Le mode pro ajoute la prise en charge de plusieurs entrées."
+    c: "Les analyseurs utilisent toujours des modèles de votre ressource."

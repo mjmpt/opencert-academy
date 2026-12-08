@@ -1,0 +1,17 @@
+id: ai103-q-0070
+exam: ai-103
+lang: zh-hant
+scenario: "一個 Python 呼叫使用 begin_analyze_document 並搭配模型 ID 來分析文件。"
+question: "能擷取文字、表格與選取標記的模型 ID 是 ____。"
+options:
+  - { id: a, text: "prebuilt-layout" }
+  - { id: b, text: "prebuilt-text" }
+  - { id: c, text: "prebuilt-table" }
+  - { id: d, text: "prebuilt-forms" }
+answer: [a]
+explanation:
+  correct: "prebuilt-layout 是 Document Intelligence 版面模型的模型 ID。"
+  wrong:
+    b: "prebuilt-text 不是 Document Intelligence 的模型 ID。只取文字的模型是 prebuilt-read。"
+    c: "prebuilt-table 不是 Document Intelligence 的模型 ID。"
+    d: "prebuilt-forms 不是 Document Intelligence 的模型 ID。"

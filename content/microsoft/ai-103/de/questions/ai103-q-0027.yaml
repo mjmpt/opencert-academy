@@ -1,0 +1,17 @@
+id: ai103-q-0027
+exam: ai-103
+lang: de
+scenario: "Eine Pipeline benötigt einen Agenten, der einen Text entwirft, einen zweiten, der ihn prüft, und einen dritten, der ihn formatiert, und zwar immer in dieser Reihenfolge."
+question: "Welches Orchestrierungsmuster passt?"
+options:
+  - { id: a, text: "Parallel" }
+  - { id: b, text: "Gruppenchat" }
+  - { id: c, text: "Handoff" }
+  - { id: d, text: "Sequenziell" }
+answer: [d]
+explanation:
+  correct: "Die sequenzielle Orchestrierung gibt die Arbeit in fester Reihenfolge von einem Agenten an den nächsten weiter."
+  wrong:
+    a: "Parallel lässt Agenten gleichzeitig arbeiten."
+    b: "Im Gruppenchat diskutieren Agenten in einer gemeinsamen Konversation."
+    c: "Beim Handoff wird die Steuerung anhand der Konversation übergeben."

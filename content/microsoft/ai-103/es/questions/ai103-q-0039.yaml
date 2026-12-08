@@ -1,0 +1,16 @@
+id: ai103-q-0039
+exam: ai-103
+lang: es
+scenario: "A un equipo de marketing le gusta un video generado pero quiere cambiar una parte de él."
+question: "¿Qué función cambia parte de un video generado sin empezar de nuevo?"
+options:
+  - { id: a, text: "Spillover" }
+  - { id: b, text: "Prompt caching" }
+  - { id: c, text: "Remix" }
+  - { id: d, text: "Model router" }
+explanation:
+  correct: "Remix le permite cambiar parte de un video generado sin regenerarlo desde cero."
+  wrong:
+    a: "Spillover maneja el tráfico excedente."
+    b: "Prompt caching reduce costos."
+    d: "Model router selecciona modelos."

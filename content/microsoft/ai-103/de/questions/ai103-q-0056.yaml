@@ -1,0 +1,17 @@
+id: ai103-q-0056
+exam: ai-103
+lang: de
+scenario: "Ein Team hat ein benutzerdefiniertes Sprachmodell, das es nur für die Batch-Transkription einsetzt."
+question: "Was stimmt bei der Bereitstellung?"
+options:
+  - { id: a, text: "Ein gehosteter Endpunkt ist immer erforderlich" }
+  - { id: b, text: "Das Modell kann nicht für die Batch-Transkription verwendet werden" }
+  - { id: c, text: "Das Training ist für jedes Modell kostenlos" }
+  - { id: d, text: "Eine gehostete Bereitstellung mit eigenem Endpunkt ist nicht erforderlich, was Ressourcen spart" }
+answer: [d]
+explanation:
+  correct: "Außer für die Batch-Transkription muss ein benutzerdefiniertes Sprachmodell auf einem benutzerdefinierten Endpunkt bereitgestellt werden. Die Batch-Transkription kann es ohne Endpunkt verwenden."
+  wrong:
+    a: "Für die Batch-Transkription ist kein gehosteter Endpunkt erforderlich."
+    b: "Doch, es kann verwendet werden."
+    c: "Für neuere Basismodelle kann das Training kostenpflichtig sein."

@@ -1,0 +1,16 @@
+id: ai103-q-0048
+exam: ai-103
+lang: ja
+scenario: "チームが Azure Language の感情分析を使用する新しいプロジェクトを計画しています。"
+question: "ドキュメントにはどのように記載されていますか？"
+options:
+  - { id: a, text: "感情分析は 2029 年 3 月 31 日に Azure Language から廃止されるため、新規プロジェクトでは Foundry モデルを使用する必要がある" }
+  - { id: b, text: "感情分析はすべての新規開発で推奨されている" }
+  - { id: c, text: "感情分析は Content Safety に移行した" }
+  - { id: d, text: "感情分析は 2026 年に廃止される" }
+explanation:
+  correct: "感情分析、オピニオンマイニング、および要約は 2029 年 3 月 31 日に Azure Language から廃止されます。"
+  wrong:
+    b: "廃止が予定されています。"
+    c: "移行していません。"
+    d: "廃止日は 2029 年 3 月 31 日です。"

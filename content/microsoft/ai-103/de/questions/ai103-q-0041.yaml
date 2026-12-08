@@ -1,0 +1,17 @@
+id: ai103-q-0041
+exam: ai-103
+lang: de
+scenario: "Ein Team möchte Felder aus gescannten Belegen auslesen und probiert einen Bildanalysator in Content Understanding aus. Die Hauptaufgabe ist das Lesen von Text."
+question: "Was empfiehlt die Dokumentation?"
+options:
+  - { id: a, text: "Stattdessen ein Schema zur Feldextraktion aus Dokumenten verwenden" }
+  - { id: b, text: "Einen Videoanalysator verwenden" }
+  - { id: c, text: "Den Pro-Modus für Bilder verwenden" }
+  - { id: d, text: "Bilderzeugung verwenden" }
+answer: [a]
+explanation:
+  correct: "Bildanalysatoren sind nicht für textzentrierte Aufgaben optimiert. Ein Schema zur Feldextraktion aus Dokumenten passt zu diesem Ziel."
+  wrong:
+    b: "Ein Videoanalysator ist für Videos gedacht."
+    c: "Der Pro-Modus ist auf Dokumente beschränkt."
+    d: "Das erzeugt Bilder und liest keinen Text."

@@ -1,0 +1,17 @@
+id: ai103-q-0001
+exam: ai-103
+lang: de
+scenario: "Ein Team möchte eine einzige Bereitstellung, die einfache Prompts an ein kleines Modell und schwierige an ein größeres schickt, ohne Routing-Code zu schreiben."
+question: "Welche Foundry-Funktion leistet das?"
+options:
+  - { id: a, text: "Feinabstimmung" }
+  - { id: b, text: "Ein Inhaltsfilter" }
+  - { id: c, text: "Model Router" }
+  - { id: d, text: "Eine bereitgestellte Bereitstellung" }
+answer: [c]
+explanation:
+  correct: "Der Model Router ist eine Bereitstellung, die für jeden Prompt ein zugrunde liegendes Modell auswählt. Balanced ist der Standardmodus."
+  wrong:
+    a: "Die Feinabstimmung verändert ein Modell mit Ihren Daten. Sie wählt nicht pro Prompt ein Modell aus."
+    b: "Ein Inhaltsfilter prüft auf schädliche Inhalte. Er wählt keine Modelle aus."
+    d: "Eine bereitgestellte Bereitstellung reserviert Durchsatz für ein einzelnes Modell."

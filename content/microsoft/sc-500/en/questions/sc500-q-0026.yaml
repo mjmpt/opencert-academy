@@ -1,0 +1,42 @@
+id: sc500-q-0026
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Your central network team wants to block inbound TCP 3389 from the internet across 30 VNets so that even if a local workload team creates an NSG Allow rule at priority 100, the traffic is still dropped.
+question: Which Azure Virtual Network Manager (AVNM) security admin rule action should you configure?
+options:
+- id: a
+  text: Deny
+- id: b
+  text: Allow
+- id: c
+  text: AlwaysAllow
+- id: d
+  text: Audit
+answer:
+- a
+explanation:
+  correct: AVNM security admin rules are evaluated before NSGs; a `Deny` action drops matching traffic immediately and cannot be overridden by local NSG rules.
+  wrong:
+    b: Allow permits traffic through the admin layer and still passes evaluation to local NSGs.
+    c: AlwaysAllow permits traffic and bypasses local NSGs.
+    d: Audit is an Azure Policy effect, not an AVNM security admin rule action.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview
+  title: What is Azure Virtual Network Manager?
+  checked: '2026-12-08'
+  expect:
+  - Virtual Network Manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

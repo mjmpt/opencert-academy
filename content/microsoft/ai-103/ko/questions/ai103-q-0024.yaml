@@ -1,0 +1,16 @@
+id: ai103-q-0024
+exam: ai-103
+lang: ko
+scenario: "RAG 앱이 때때로 검색된 구절에 없는 사실을 진술합니다."
+question: "이 문제를 측정하는 평가기(evaluator)는 무엇입니까?"
+options:
+  - { id: a, text: "Fluency" }
+  - { id: b, text: "Groundedness" }
+  - { id: c, text: "Coherence" }
+  - { id: d, text: "Violence" }
+explanation:
+  correct: "Groundedness 평가기는 답변이 제공된 컨텍스트에 의해 뒷받침되는지 확인합니다."
+  wrong:
+    a: "Fluency는 언어 품질을 측정합니다."
+    c: "Coherence는 논리적 흐름을 측정합니다."
+    d: "이것은 안전 평가기입니다."

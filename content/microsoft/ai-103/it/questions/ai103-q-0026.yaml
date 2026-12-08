@@ -1,0 +1,17 @@
+id: ai103-q-0026
+exam: ai-103
+lang: it
+scenario: "Un agente per lo shopping usa un memory store. Le preferenze di un utente non devono mai comparire per un altro utente."
+question: "Cosa isola le memorie per utente?"
+options:
+  - { id: a, text: "Il nome della distribuzione del modello" }
+  - { id: b, text: "Il valore di scope nelle chiamate al memory store" }
+  - { id: c, text: "Il numero di versione dell'agente" }
+  - { id: d, text: "L'impostazione di temperature" }
+answer: [b]
+explanation:
+  correct: "La memoria è isolata per scope, per esempio un ID utente, quindi le memorie di un utente non vengono restituite a un altro."
+  wrong:
+    a: "Il nome della distribuzione non isola la memoria."
+    c: "Le versioni non isolano gli utenti."
+    d: "La temperature influisce solo sulla casualità."

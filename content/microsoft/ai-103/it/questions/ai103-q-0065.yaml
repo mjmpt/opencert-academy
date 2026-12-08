@@ -1,0 +1,17 @@
+id: ai103-q-0065
+exam: ai-103
+lang: it
+scenario: "Una knowledge base è impostata con uno sforzo di recupero minimo."
+question: "Cosa succede durante la pianificazione della query?"
+options:
+  - { id: a, text: "Un modello pianifica cinque sottoquery" }
+  - { id: b, text: "La richiesta viene rifiutata" }
+  - { id: c, text: "Viene scelta una sola fonte a caso" }
+  - { id: d, text: "La pianificazione basata su modello viene saltata e vengono cercate tutte le fonti candidate" }
+answer: [d]
+explanation:
+  correct: "Con sforzo minimo la pianificazione basata su modello viene saltata e vengono cercate tutte le fonti candidate. Imposti lo sforzo in modo esplicito."
+  wrong:
+    a: "La pianificazione basata su modello si usa con sforzo basso e medio."
+    b: "La richiesta non viene rifiutata."
+    c: "Vengono cercate tutte le fonti candidate, non una sola."

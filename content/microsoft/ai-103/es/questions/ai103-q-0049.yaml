@@ -1,0 +1,16 @@
+id: ai103-q-0049
+exam: ai-103
+lang: es
+scenario: "Un equipo de auditoría necesita un resumen que no pueda agregar hechos que no estén en el texto de origen."
+question: "¿Qué estilo encaja?"
+options:
+  - { id: a, text: "Resumen abstractivo" }
+  - { id: b, text: "Subtitulado de imágenes" }
+  - { id: c, text: "Resumen extractivo" }
+  - { id: d, text: "Chat de formato libre" }
+explanation:
+  correct: "El resumen extractivo selecciona oraciones con mayor puntuación del origen, por lo que no inventa oraciones nuevas."
+  wrong:
+    a: "Redacta oraciones nuevas y puede agregar errores."
+    b: "Esto no es resumen de texto."
+    d: "Puede agregar hechos."

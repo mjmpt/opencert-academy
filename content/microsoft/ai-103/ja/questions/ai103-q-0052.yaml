@@ -1,0 +1,16 @@
+id: ai103-q-0052
+exam: ai-103
+lang: ja
+scenario: "チームがマーケティングコピー向けにトーン制御と参照翻訳を求めています。"
+question: "Translator 2026-06-06 で LLM ベースの翻訳を使用するには何が必要ですか？"
+options:
+  - { id: a, text: "Microsoft Foundry リソース" }
+  - { id: b, text: "プライベート仮想ネットワークのみ" }
+  - { id: c, text: "カスタム音声モデル" }
+  - { id: d, text: "何も不要、NMT がトーン制御をサポートしている" }
+explanation:
+  correct: "LLM 翻訳には Foundry リソースが必要です。トーンと性別の制御、および最大 5 つの参照翻訳をサポートしています。"
+  wrong:
+    b: "ネットワークは要件ではありません。"
+    c: "音声モデルは無関係です。"
+    d: "トーンと性別の制御は LLM ベースの翻訳に適用されます。"

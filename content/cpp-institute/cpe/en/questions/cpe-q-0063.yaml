@@ -1,0 +1,45 @@
+id: cpe-q-0063
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.4
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A developer is reviewing pointer expressions involving `*`, `&`, and `nullptr` during a code audit.
+question: Which TWO statements are true in standard C++?
+options:
+  - { id: a, text: "Dereferencing `nullptr` (`*p` when `p == nullptr`) causes undefined behavior rather than throwing a standard C++ exception." }
+  - { id: b, text: "In `*p++`, postfix `++` has higher precedence than unary `*`, so `p` is incremented to the next element and the old `*p` value is returned." }
+  - { id: c, text: "Applying `&` to a literal constant such as `&42` returns a temporary `const int*`." }
+  - { id: d, text: "A pointer arithmetic expression `p + 1` always advances the address by `1` byte regardless of the pointed-to type." }
+answer:
+  - a
+  - b
+explanation:
+  correct: "Dereferencing `nullptr` is undefined behavior in C++, and `*p++` parses as `*(p++)`, advancing the pointer while returning the original element."
+  wrong:
+    c: "The address-of operator `&` requires an lvalue; `&42` is a compile error."
+    d: "`p + 1` advances by `sizeof(*p)` bytes (the size of one element of the target type), not `1` byte (unless `*p` is a 1-byte type like `char`)."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/indirection-operator-star
+    title: Microsoft Learn Indirection Operator (*) reference
+    checked: 2026-12-08
+    expect:
+      - Indirection
+      - pointer
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/address-of-operator-amp
+    title: Microsoft Learn Address-of Operator (&) reference
+    checked: 2026-12-08
+    expect:
+      - Address-of
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

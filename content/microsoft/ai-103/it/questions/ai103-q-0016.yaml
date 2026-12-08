@@ -1,0 +1,17 @@
+id: ai103-q-0016
+exam: ai-103
+lang: it
+scenario: "Un assistente legge pagine web ed e-mail che possono nascondere istruzioni volte a dirottarlo."
+question: "Qual è lo stato predefinito del rilevamento degli attacchi nei documenti in Prompt Shields?"
+options:
+  - { id: a, text: "Attivo per ogni distribuzione" }
+  - { id: b, text: "Sempre attivo e non modificabile" }
+  - { id: c, text: "Disattivato finché non viene attivato" }
+  - { id: d, text: "Rimosso da Foundry" }
+answer: [c]
+explanation:
+  correct: "Il rilevamento degli attacchi nei prompt utente è attivo per impostazione predefinita. Il rilevamento degli attacchi nei documenti è disattivato per impostazione predefinita e va attivato."
+  wrong:
+    a: "Il rilevamento degli attacchi nei prompt utente è attivo per impostazione predefinita, non quello nei documenti."
+    b: "Non è attivato in modo obbligatorio."
+    d: "È ancora un controllo documentato."

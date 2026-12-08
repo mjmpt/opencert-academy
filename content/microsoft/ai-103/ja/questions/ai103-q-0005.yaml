@@ -1,0 +1,16 @@
+id: ai103-q-0005
+exam: ai-103
+lang: ja
+scenario: "規制対象企業が、EU などの定義されたデータ ゾーン内にプロンプト処理をとどめる必要があります。"
+question: "どのデプロイの種類が適していますか。"
+options:
+  - { id: a, text: "DataZoneStandard" }
+  - { id: b, text: "GlobalStandard" }
+  - { id: c, text: "GlobalBatch" }
+  - { id: d, text: "GlobalProvisionedManaged" }
+explanation:
+  correct: "Data Zone デプロイの種類は処理をゾーン内にとどめます。Global の種類はどこでも処理できます。"
+  wrong:
+    b: "Global デプロイの種類は、サポートされている任意の場所でプロンプトを処理できます。"
+    c: "Global バッチ デプロイは遅延ジョブ向けであり、どこでも処理できます。"
+    d: "Global プロビジョニング済みデプロイはスループットを予約しますが、データ ゾーンには限定されません。"

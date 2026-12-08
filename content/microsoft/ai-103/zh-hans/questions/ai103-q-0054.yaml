@@ -1,0 +1,17 @@
+id: ai103-q-0054
+exam: ai-103
+lang: zh-hans
+scenario: "一家公司需要在一夜之间转录 20,000 条已归档的通话录音。没有人会等待结果。"
+question: "哪种模式最合适？"
+options:
+  - { id: a, text: "实时转录" }
+  - { id: b, text: "快速转录" }
+  - { id: c, text: "批量转录" }
+  - { id: d, text: "Voice Live API" }
+answer: [c]
+explanation:
+  correct: "批量转录以异步方式处理大量预先录制的音频。"
+  wrong:
+    a: "实时转录用于实时音频。"
+    b: "快速转录适合现在就需要处理的单个文件，而不是大型存档。"
+    d: "Voice Live API 用于实时语音代理。"

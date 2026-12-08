@@ -1,0 +1,16 @@
+id: ai103-q-0044
+exam: ai-103
+lang: ko
+scenario: "조정 서비스가 Content Safety 이미지 분석 API를 호출합니다."
+question: "이미지 결과에서 반환할 수 있는 심각도 값은 무엇입니까?"
+options:
+  - { id: a, text: "1씩 증가하는 0에서 10까지" }
+  - { id: b, text: "0, 2, 4 또는 6" }
+  - { id: c, text: "안전 또는 안전하지 않음만" }
+  - { id: d, text: "1에서 5까지" }
+explanation:
+  correct: "이미지 조정 API는 FourSeverityLevels 출력만 지원하므로 값은 0, 2, 4 및 6입니다."
+  wrong:
+    a: "이미지 API는 이 척도를 사용하지 않습니다."
+    c: "API는 4개의 심각도 수준을 반환합니다."
+    d: "이미지 API는 이 척도를 사용하지 않습니다."

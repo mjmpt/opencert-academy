@@ -1,0 +1,15 @@
+id: ai103-q-0042
+exam: ai-103
+lang: zh-hant
+scenario: "一個團隊使用預建的影片搜尋分析器來分析訓練影片。"
+question: "選出輸出包含的三個部分。"
+options:
+  - { id: a, text: "WEBVTT 格式的逐字稿" }
+  - { id: b, text: "關鍵畫格" }
+  - { id: c, text: "已訓練的自訂模型" }
+  - { id: d, text: "自動場景分段" }
+answer: [a, b, d]
+explanation:
+  correct: "prebuilt-videoSearch 的輸出包含 WEBVTT 逐字稿、關鍵畫格、片段描述與自動場景分段。"
+  wrong:
+    c: "分析器不會回傳已訓練的模型。"

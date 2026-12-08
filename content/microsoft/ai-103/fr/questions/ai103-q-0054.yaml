@@ -1,0 +1,17 @@
+id: ai103-q-0054
+exam: ai-103
+lang: fr
+scenario: "Une entreprise doit transcrire 20 000 enregistrements d'appels archivés pendant la nuit. Personne n'attend les résultats."
+question: "Quel mode convient le mieux ?"
+options:
+  - { id: a, text: "Transcription en temps réel" }
+  - { id: b, text: "Transcription rapide" }
+  - { id: c, text: "Transcription par lots" }
+  - { id: d, text: "API Voice Live" }
+answer: [c]
+explanation:
+  correct: "La transcription par lots traite de grands volumes d'audio préenregistré de façon asynchrone."
+  wrong:
+    a: "Elle est destinée à l'audio en direct."
+    b: "Elle convient à un fichier que vous voulez tout de suite, et non à une grande archive."
+    d: "Elle est destinée aux agents vocaux en direct."

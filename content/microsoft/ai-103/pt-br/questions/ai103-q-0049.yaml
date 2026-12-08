@@ -1,0 +1,16 @@
+id: ai103-q-0049
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe de auditoria precisa de um resumo que não possa adicionar fatos que não estão no texto de origem."
+question: "Qual estilo se encaixa?"
+options:
+  - { id: a, text: "Sumarização abstrativa" }
+  - { id: b, text: "Legenda de imagem" }
+  - { id: c, text: "Sumarização extrativa" }
+  - { id: d, text: "Chat em formato livre" }
+explanation:
+  correct: "A sumarização extrativa seleciona frases de maior pontuação da origem, portanto não inventa novas frases."
+  wrong:
+    a: "Ela escreve novas frases e pode adicionar erros."
+    b: "Isso não é sumarização de texto."
+    d: "Ele pode adicionar fatos."

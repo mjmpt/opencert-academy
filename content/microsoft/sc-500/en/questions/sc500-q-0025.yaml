@@ -1,0 +1,42 @@
+id: sc500-q-0025
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You need to disable SQL Server password authentication on an Azure SQL logical server so only Microsoft Entra identities can sign in.
+question: 'Complete the Azure CLI command: az sql server ____ enable --name sql-prod --resource-group rg-data'
+options:
+- id: a
+  text: ad-only-auth
+- id: b
+  text: entra-lock
+- id: c
+  text: disable-sql-login
+- id: d
+  text: tde-key
+answer:
+- a
+explanation:
+  correct: '`az sql server ad-only-auth enable` enforces Microsoft Entra-only authentication on an Azure SQL logical server.'
+  wrong:
+    b: entra-lock is not a valid `az sql server` subcommand.
+    c: disable-sql-login is not a valid `az sql server` subcommand.
+    d: tde-key configures Transparent Data Encryption keys, not Entra-only authentication.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview
+  title: "Security Overview: Azure SQL Database & Azure SQL Managed Instance"
+  checked: '2026-12-08'
+  expect:
+  - Azure SQL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

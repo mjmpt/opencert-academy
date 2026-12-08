@@ -1,0 +1,17 @@
+id: ai103-q-0062
+exam: ai-103
+lang: fr
+scenario: "Une équipe a besoin que l'index soit mis à jour plus souvent que toutes les quelques minutes, à partir d'une base de données."
+question: "Que dit la documentation des indexeurs au sujet des planifications ?"
+options:
+  - { id: a, text: "Les indexeurs peuvent s'exécuter chaque seconde" }
+  - { id: b, text: "Les indexeurs peuvent s'exécuter jusqu'à toutes les cinq minutes, et des mises à jour plus fréquentes exigent un modèle push" }
+  - { id: c, text: "Les indexeurs ne peuvent pas être planifiés" }
+  - { id: d, text: "Les indexeurs ne s'exécutent qu'une seule fois" }
+answer: [b]
+explanation:
+  correct: "Une exécution planifiée d'indexeur peut avoir une fréquence de cinq minutes au minimum. Des mises à jour plus fréquentes exigent un modèle push."
+  wrong:
+    a: "La planification la plus courte est de cinq minutes."
+    c: "Les indexeurs peuvent être planifiés."
+    d: "Ils peuvent s'exécuter à plusieurs reprises."

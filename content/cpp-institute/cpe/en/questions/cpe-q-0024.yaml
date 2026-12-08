@@ -1,0 +1,31 @@
+id: cpe-q-0024
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer includes <iostream> and <iomanip> and runs: double price = 12.5; std::cout << std::fixed << std::setprecision(2) << price;"
+question: "What is printed to standard output?"
+options:
+  - { id: a, text: "12.5" }
+  - { id: b, text: "12.50" }
+  - { id: c, text: "13" }
+  - { id: d, text: "1.2e+01" }
+answer: [b]
+explanation:
+  correct: "With std::fixed active, std::setprecision(2) formats the value with exactly 2 digits after the decimal point, producing 12.50."
+  wrong:
+    a: "12.5 is printed when std::fixed and std::setprecision(2) are not used."
+    c: "13 would only occur with std::fixed << std::setprecision(0)."
+    d: "1.2e+01 is scientific notation, which std::fixed explicitly disables."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/standard-library/iomanip
+    title: "iomanip (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["setw"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

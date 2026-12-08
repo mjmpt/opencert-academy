@@ -1,0 +1,17 @@
+id: ai103-q-0061
+exam: ai-103
+lang: fr
+scenario: "Un index stocke des vecteurs créés avec text-embedding-3-small. Au moment de la requête, le texte est converti en vecteur."
+question: "Qu'est-ce qui doit être vrai concernant le vectoriseur ?"
+options:
+  - { id: a, text: "Il peut utiliser n'importe quel modèle d'embedding" }
+  - { id: b, text: "Il doit utiliser un modèle de parole" }
+  - { id: c, text: "Il est facultatif et n'a aucun effet" }
+  - { id: d, text: "Il doit utiliser le même modèle d'embedding que celui qui a encodé le contenu" }
+answer: [d]
+explanation:
+  correct: "Un vectoriseur du schéma d'index crée les embeddings des requêtes textuelles, et il doit utiliser le modèle d'embedding qui a servi à encoder le contenu."
+  wrong:
+    a: "Des modèles différents donnent des comparaisons dénuées de sens."
+    b: "Cette réponse n'a aucun rapport."
+    c: "Il convertit les requêtes textuelles en vecteurs."

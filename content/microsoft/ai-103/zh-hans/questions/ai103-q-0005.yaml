@@ -1,0 +1,17 @@
+id: ai103-q-0005
+exam: ai-103
+lang: zh-hans
+scenario: "一家受监管的公司必须把提示词处理限制在指定的数据区域内，例如欧盟。"
+question: "哪种部署类型符合要求？"
+options:
+  - { id: a, text: "DataZoneStandard" }
+  - { id: b, text: "GlobalStandard" }
+  - { id: c, text: "GlobalBatch" }
+  - { id: d, text: "GlobalProvisionedManaged" }
+answer: [a]
+explanation:
+  correct: "Data Zone 部署类型会把处理保持在该区域内。Global 类型则可以在任何地方处理。"
+  wrong:
+    b: "Global 部署类型可以在任何受支持的位置处理提示词。"
+    c: "Global 批处理部署用于延迟执行的作业，可以在任何地方处理。"
+    d: "Global 预置部署预留吞吐量，但并不限于某个数据区域。"

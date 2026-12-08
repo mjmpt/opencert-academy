@@ -1,0 +1,17 @@
+id: ai103-q-0052
+exam: ai-103
+lang: zh-hant
+scenario: "一個團隊需要為行銷文案提供語氣控制與參考譯文。"
+question: "Translator 2026-06-06 的 LLM 翻譯需要什麼？"
+options:
+  - { id: a, text: "Microsoft Foundry 資源" }
+  - { id: b, text: "只要一個私有虛擬網路" }
+  - { id: c, text: "自訂語音模型" }
+  - { id: d, text: "不需要任何東西，NMT 就支援語氣控制" }
+answer: [a]
+explanation:
+  correct: "LLM 翻譯需要 Foundry 資源。它支援語氣與性別控制，以及最多五個參考譯文。"
+  wrong:
+    b: "網路不是這項需求。"
+    c: "語音模型與此無關。"
+    d: "語氣與性別控制適用於以 LLM 為基礎的翻譯。"

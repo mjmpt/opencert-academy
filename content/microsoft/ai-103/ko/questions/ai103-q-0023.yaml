@@ -1,0 +1,16 @@
+id: ai103-q-0023
+exam: ai-103
+lang: ko
+scenario: "서비스가 모델로부터 항상 열거형(enum) 값을 포함하고 추가 텍스트 없이 고정된 필드가 있는 개체를 받아야 합니다."
+question: "어떤 접근 방식이 적합합니까?"
+options:
+  - { id: a, text: "responses.parse 및 text_format 클래스를 사용한 구조화된 출력(Structured outputs)" }
+  - { id: b, text: "JSON을 요청하는 더 긴 시스템 메시지" }
+  - { id: c, text: "temperature를 0으로 낮춤" }
+  - { id: d, text: "정규식으로 응답을 파싱함" }
+explanation:
+  correct: "구조화된 출력(Structured outputs)은 모델이 스키마를 따르도록 하며, responses.parse는 형식이 지정된 개체를 반환합니다."
+  wrong:
+    b: "프롬프트 요청은 스키마를 보장하지 않습니다."
+    c: "낮은 temperature는 스키마를 강제하지 않습니다."
+    d: "이 방법은 불안정합니다."

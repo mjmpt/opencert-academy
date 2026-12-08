@@ -1,0 +1,16 @@
+id: ai103-q-0053
+exam: ai-103
+lang: pt-br
+scenario: "Um aplicativo Python transcreve uma fala de até 30 segundos do microfone padrão."
+question: "Chame recognizer.____().get() para reconhecer uma única fala."
+options:
+  - { id: a, text: "recognize_continuous_async" }
+  - { id: b, text: "recognize_once_async" }
+  - { id: c, text: "start_listening" }
+  - { id: d, text: "transcribe_file" }
+explanation:
+  correct: "recognize_once_async transcreve uma fala de até 30 segundos ou até o silêncio. O reconhecimento contínuo lida com áudio mais longo."
+  wrong:
+    a: "O reconhecimento contínuo é para áudio mais longo, não para uma única fala."
+    c: "start_listening não é um método do recognizer no Speech SDK."
+    d: "transcribe_file não é um método do recognizer no Speech SDK."

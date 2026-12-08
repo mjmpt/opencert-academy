@@ -1,0 +1,17 @@
+id: ai103-q-0033
+exam: ai-103
+lang: it
+scenario: "Un modello di ragionamento viene usato per semplici ricerche e costa troppo perché ragiona a lungo."
+question: "Abbassi il parametro ____ per ridurre quanto il modello ragiona."
+options:
+  - { id: a, text: "temperature" }
+  - { id: b, text: "top_p" }
+  - { id: c, text: "reasoning_effort" }
+  - { id: d, text: "max_tokens" }
+answer: [c]
+explanation:
+  correct: "reasoning_effort controlla quanto ragiona un modello di ragionamento. Valori più bassi riducono i token di ragionamento, il costo e la latenza."
+  wrong:
+    a: "temperature cambia la casualità, non la durata del ragionamento."
+    b: "top_p cambia il campionamento dei token, non la quantità di ragionamento."
+    d: "max_tokens limita la lunghezza dell'output. Non dice al modello di ragionare meno."

@@ -1,0 +1,16 @@
+id: ai103-q-0009
+exam: ai-103
+lang: es
+scenario: "Un cliente llama a una implementación y recibe HTTP 429 durante una ráfaga de tráfico."
+question: "La respuesta 429 incluye el encabezado ____, que indica al cliente cuánto tiempo esperar antes de reintentar."
+options:
+  - { id: a, text: "x-ratelimit-reset" }
+  - { id: b, text: "retry-after-ms" }
+  - { id: c, text: "wait-time" }
+  - { id: d, text: "timeout-ms" }
+explanation:
+  correct: "Una respuesta 429 incluye el encabezado retry-after-ms. Los clientes deben esperar ese tiempo, redirigir o reducir la carga."
+  wrong:
+    a: "La guía de 429 para implementaciones nombra retry-after-ms, no este encabezado."
+    c: "wait-time no es un encabezado que devuelva el servicio."
+    d: "timeout-ms no es un encabezado que devuelva el servicio."

@@ -1,0 +1,17 @@
+id: ai103-q-0030
+exam: ai-103
+lang: zh-hans
+scenario: "一个推理模型返回的可见答案为空，并且响应因达到令牌上限而结束。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "推理令牌不计入上限" }
+  - { id: b, text: "上限同时涵盖推理令牌和可见令牌，而且设得太小" }
+  - { id: c, text: "temperature 被设为高于 1" }
+  - { id: d, text: "系统消息太短" }
+answer: [b]
+explanation:
+  correct: "max_output_tokens 包含推理令牌。如果它设得太小，答案可能还没显示出来就被截断。"
+  wrong:
+    a: "推理令牌确实会计入上限。"
+    c: "temperature 不会导致这种情况。"
+    d: "消息长度并不是原因。"

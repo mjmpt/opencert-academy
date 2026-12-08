@@ -1,0 +1,17 @@
+id: ai103-q-0005
+exam: ai-103
+lang: de
+scenario: "Ein reguliertes Unternehmen muss die Verarbeitung von Prompts innerhalb einer festgelegten Datenzone halten, etwa der EU."
+question: "Welcher Bereitstellungstyp passt?"
+options:
+  - { id: a, text: "DataZoneStandard" }
+  - { id: b, text: "GlobalStandard" }
+  - { id: c, text: "GlobalBatch" }
+  - { id: d, text: "GlobalProvisionedManaged" }
+answer: [a]
+explanation:
+  correct: "Bereitstellungstypen der Data Zone halten die Verarbeitung innerhalb der Zone. Globale Typen können überall verarbeiten."
+  wrong:
+    b: "Globale Bereitstellungstypen können Prompts an jedem unterstützten Ort verarbeiten."
+    c: "Eine globale Batch-Bereitstellung ist für verzögerbare Jobs gedacht und kann überall verarbeiten."
+    d: "Globale bereitgestellte Bereitstellungen reservieren Durchsatz, sind aber nicht auf eine Datenzone beschränkt."

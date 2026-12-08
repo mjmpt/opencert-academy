@@ -1,0 +1,17 @@
+id: ai103-q-0010
+exam: ai-103
+lang: fr
+scenario: "Deux équipes partagent un même abonnement et déploient le même modèle dans la même région. Le déploiement d'une équipe utilise l'essentiel de la capacité disponible."
+question: "Comment le quota est-il organisé ?"
+options:
+  - { id: a, text: "Chaque déploiement dispose d'un quota illimité" }
+  - { id: b, text: "Le quota est défini par compte utilisateur" }
+  - { id: c, text: "Le quota est défini uniquement par groupe de ressources" }
+  - { id: d, text: "Le quota est un pool par abonnement, modèle et région, et les déploiements en prennent une part" }
+answer: [d]
+explanation:
+  correct: "Le quota de jetons par minute est un pool pour chaque abonnement, modèle et région. Chaque déploiement en prend une part."
+  wrong:
+    a: "Le quota est limité."
+    b: "Le quota n'est pas défini par utilisateur."
+    c: "Il n'est pas défini par groupe de ressources."

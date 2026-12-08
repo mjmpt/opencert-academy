@@ -1,0 +1,17 @@
+id: ai103-q-0061
+exam: ai-103
+lang: de
+scenario: "Ein Index speichert Vektoren, die mit text-embedding-3-small erzeugt wurden. Zur Abfragezeit wird Text in einen Vektor umgewandelt."
+question: "Was muss beim Vektorisierer gelten?"
+options:
+  - { id: a, text: "Er kann jedes beliebige Embedding-Modell verwenden" }
+  - { id: b, text: "Er muss ein Sprachmodell verwenden" }
+  - { id: c, text: "Er ist optional und hat keine Wirkung" }
+  - { id: d, text: "Er muss zu dem Embedding-Modell passen, mit dem die Inhalte kodiert wurden" }
+answer: [d]
+explanation:
+  correct: "Ein Vektorisierer im Indexschema erzeugt Embeddings für Textabfragen und muss zu dem Modell passen, mit dem die Inhalte kodiert wurden."
+  wrong:
+    a: "Nicht zueinander passende Modelle liefern sinnlose Vergleiche."
+    b: "Das hat damit nichts zu tun."
+    c: "Er wandelt Textabfragen in Vektoren um."

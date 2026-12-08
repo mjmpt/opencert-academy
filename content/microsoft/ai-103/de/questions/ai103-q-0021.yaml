@@ -1,0 +1,17 @@
+id: ai103-q-0021
+exam: ai-103
+lang: de
+scenario: "Ein Team speichert einen API-Schlüssel in den Anwendungseinstellungen und möchte ihn entfernen."
+question: "Welcher Berechtigungsnachweis ersetzt Schlüssel in den Beispielen des Foundry SDK?"
+options:
+  - { id: a, text: "Ein gemeinsames Passwort" }
+  - { id: b, text: "Ein fest eingetragenes Token" }
+  - { id: c, text: "DefaultAzureCredential mit Microsoft Entra ID" }
+  - { id: d, text: "Eine anonyme Verbindung" }
+answer: [c]
+explanation:
+  correct: "Die Beispiele des SDK verwenden DefaultAzureCredential, das sich mit Microsoft Entra ID oder einer verwalteten Identität anmeldet."
+  wrong:
+    a: "Ein Passwort ist wie ein Schlüssel ein Geheimnis."
+    b: "Ein fest eingetragenes Token ist ein Geheimnis im Code."
+    d: "Foundry erlaubt keine anonymen Aufrufe."

@@ -1,0 +1,43 @@
+id: sc500-q-0040
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are creating the dedicated subnet required to deploy Azure Bastion Standard in a hub virtual network.
+question: 'Complete the Azure CLI command with the mandatory subnet name: az network vnet subnet create -g rg-hub --vnet-name vnet-hub --name ____ --address-prefixes 10.0.10.0/26'
+options:
+- id: a
+  text: AzureBastionSubnet
+- id: b
+  text: GatewaySubnet
+- id: c
+  text: AzureFirewallSubnet
+- id: d
+  text: BastionHostSubnet
+answer:
+- a
+explanation:
+  correct: Azure Bastion requires a subnet named exactly `AzureBastionSubnet` with a minimum prefix of `/26`.
+  wrong:
+    b: '`GatewaySubnet` is reserved for VPN and ExpressRoute gateways, not Azure Bastion.'
+    c: '`AzureFirewallSubnet` is reserved for Azure Firewall, not Azure Bastion.'
+    d: '`BastionHostSubnet` is not a recognized Azure reserved subnet name.'
+sources:
+- url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  title: What is Azure Bastion?
+  checked: '2026-12-08'
+  expect:
+  - Azure Bastion
+  - RDP
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

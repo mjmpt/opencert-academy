@@ -1,0 +1,17 @@
+id: ai103-q-0006
+exam: ai-103
+lang: fr
+scenario: "Un relecteur sécurité demande où sont stockées les données au repos d'un déploiement de modèle."
+question: "Quel est le comportement documenté ?"
+options:
+  - { id: a, text: "Dans la région la moins chère" }
+  - { id: b, text: "Dans n'importe quelle région choisie au hasard par le service" }
+  - { id: c, text: "Dans la géographie choisie pour la ressource" }
+  - { id: d, text: "Uniquement sur l'appareil de l'appelant" }
+answer: [c]
+explanation:
+  correct: "Les données au repos restent dans la géographie que vous avez choisie, pour chaque type de déploiement. Seul le traitement diffère selon le type."
+  wrong:
+    a: "Le prix ne décide pas où sont stockées les données au repos."
+    b: "Le stockage n'est pas placé au hasard."
+    d: "Le service stocke les données dans Azure, et non sur l'appareil de l'appelant."

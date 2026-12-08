@@ -1,0 +1,42 @@
+id: sc500-q-0056
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Tier 1 analyst is assigned the Copilot Contributor role in Microsoft Security Copilot, but receives an authorization error when asking Security Copilot to summarize a Microsoft Sentinel incident.
+question: Why did the request fail?
+options:
+- id: a
+  text: Security Copilot uses on-behalf-of (OBO) authorization, and the analyst lacks Microsoft Sentinel Reader/Responder RBAC permissions on the Sentinel workspace
+- id: b
+  text: Only Copilot Owners can summarize Sentinel incidents
+- id: c
+  text: Security Copilot requires Global Administrator on every analyst account
+- id: d
+  text: The analyst needs Azure Subscription Owner on the SCU capacity resource
+answer:
+- a
+explanation:
+  correct: Security Copilot enforces on-behalf-of (OBO) authorization; analysts must hold the required RBAC roles in the underlying product (such as Sentinel Reader/Responder) to access its data.
+  wrong:
+    b: Copilot Contributors can investigate Sentinel incidents if they have Sentinel RBAC permissions and the Sentinel plugin is enabled.
+    c: Global Administrator is not required for analysts using Security Copilot.
+    d: Azure RBAC on the SCU capacity governs capacity provisioning/scaling, not running prompts.
+sources:
+- url: https://learn.microsoft.com/en-us/copilot/security/authentication
+  title: Understand authentication in Microsoft Security Copilot
+  checked: '2026-12-08'
+  expect:
+  - Security Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

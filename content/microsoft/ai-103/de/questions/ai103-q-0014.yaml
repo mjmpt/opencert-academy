@@ -1,0 +1,17 @@
+id: ai103-q-0014
+exam: ai-103
+lang: de
+scenario: "Ein Unternehmen möchte keinen öffentlichen eingehenden Zugriff auf seine Foundry-Ressource. Der ausgehende Datenverkehr der Agenten soll in einem privaten Netzwerk bleiben."
+question: "Welche Kombination passt?"
+options:
+  - { id: a, text: "Öffentlichen Netzwerkzugriff deaktivieren, mit Private Endpoints für den eingehenden Zugriff und VNet Injection für den ausgehenden Zugriff" }
+  - { id: b, text: "Private Endpoints nur für den ausgehenden Zugriff verwenden" }
+  - { id: c, text: "Nur API-Schlüssel mit einer Firewallregel verwenden" }
+  - { id: d, text: "VNet Injection nur für den eingehenden Zugriff verwenden" }
+answer: [a]
+explanation:
+  correct: "Das Flag für öffentlichen Netzwerkzugriff und Private Endpoints steuern den eingehenden Zugriff. VNet Injection steuert den ausgehenden Zugriff."
+  wrong:
+    b: "Private Endpoints steuern den eingehenden Zugriff auf die Ressource."
+    c: "Schlüssel bieten keine Netzwerkisolation."
+    d: "VNet Injection steuert den ausgehenden Datenverkehr der Agenten-Compute-Ressourcen."

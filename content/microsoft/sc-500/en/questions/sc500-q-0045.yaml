@@ -1,0 +1,43 @@
+id: sc500-q-0045
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.3
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You are writing an Azure API Management inbound XML policy to verify OAuth bearer tokens issued by Microsoft Entra ID before forwarding requests to a backend API.
+question: 'Complete the APIM policy element name: <____ tenant-id="<tenant-id>"><audiences><audience>api://orders</audience></audiences></____>'
+options:
+- id: a
+  text: validate-azure-ad-token
+- id: b
+  text: rate-limit-by-key
+- id: c
+  text: ip-filter
+- id: d
+  text: cors
+answer:
+- a
+explanation:
+  correct: '`validate-azure-ad-token` (or `validate-jwt`) validates Microsoft Entra ID OAuth 2.0 bearer tokens, audiences, and required claims in APIM.'
+  wrong:
+    b: '`rate-limit-by-key` throttles request counts rather than validating JWT signatures and claims.'
+    c: '`ip-filter` restricts client IP addresses rather than validating OAuth tokens.'
+    d: '`cors` configures Cross-Origin Resource Sharing headers, not JWT validation.'
+sources:
+- url: https://learn.microsoft.com/en-us/azure/api-management/api-management-policies
+  title: Azure API Management Policy Reference
+  checked: '2026-12-08'
+  expect:
+  - API Management
+  - policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

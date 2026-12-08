@@ -1,0 +1,16 @@
+id: ai103-q-0059
+exam: ai-103
+lang: ja
+scenario: "検索クエリにテキストクエリとベクタークエリの両方が含まれています。"
+question: "2 つの結果セットはどのように結合されますか？"
+options:
+  - { id: a, text: "Reciprocal Rank Fusion (RRF)" }
+  - { id: b, text: "テキスト結果のみが保持される" }
+  - { id: c, text: "ランダムなマージ" }
+  - { id: d, text: "並べ替え後にベクター結果が破棄される" }
+explanation:
+  correct: "ハイブリッド検索はフルテキストクエリとベクタークエリを並列で実行し、Reciprocal Rank Fusion でマージします。"
+  wrong:
+    b: "両方の結果セットがマージされます。"
+    c: "マージはランダムではありません。"
+    d: "これらはマージされたランキングの一部になります。"

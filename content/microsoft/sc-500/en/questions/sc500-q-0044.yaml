@@ -1,0 +1,42 @@
+id: sc500-q-0044
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are configuring an Azure Container Registry (ACR) that must be isolated behind an Azure Private Endpoint and encrypt stored images with a customer-managed key in Azure Key Vault.
+question: Which ACR SKU is required?
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Developer
+answer:
+- a
+explanation:
+  correct: Private Link (Private Endpoints), firewall rules, and Customer-Managed Keys (CMK) require the ACR Premium SKU.
+  wrong:
+    b: ACR Standard does not support Private Endpoints or CMK.
+    c: ACR Basic does not support Private Endpoints or CMK.
+    d: ACR does not have a Developer SKU.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-concepts
+  title: "About Registries, Repositories, Images, and Artifacts: Azure Container Registry"
+  checked: '2026-12-08'
+  expect:
+  - Container Registry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

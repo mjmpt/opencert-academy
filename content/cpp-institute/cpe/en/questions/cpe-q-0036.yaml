@@ -1,0 +1,38 @@
+id: cpe-q-0036
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  You are reading legacy C++ code that jumps unconditionally to an error-handling label named fail within the same function.
+question: >
+  Complete the C++ keyword in the blank:
+  if (badInput) { ____ fail; }
+options:
+  - { id: a, text: "goto" }
+  - { id: b, text: "jump" }
+  - { id: c, text: "break" }
+  - { id: d, text: "label" }
+answer: [a]
+explanation:
+  correct: >
+    The goto keyword transfers control unconditionally to the named label (fail:) within the same function.
+  wrong:
+    b: jump is not a C++ keyword.
+    c: break does not take a label name in C++ (unlike Java).
+    d: label is not a C++ jump statement.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/goto-statement-cpp
+    title: "goto Statement (C++)"
+    checked: 2026-12-08
+    expect: ["goto", "label"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0007
+exam: ai-103
+lang: zh-hans
+scenario: "一个脚本发布提示代理，并希望每次更改都保存为一个新版本。"
+question: "使用 Python SDK 时，调用 project_client.agents.____ 来为代理创建新版本。"
+options:
+  - { id: a, text: "create_agent" }
+  - { id: b, text: "publish_version" }
+  - { id: c, text: "deploy" }
+  - { id: d, text: "create_version" }
+answer: [d]
+explanation:
+  correct: "提示代理版本管理的官方方法是 create_version，它接受代理名称和定义作为参数。"
+  wrong:
+    a: "create_agent 不是快速入门中用于保存新代理版本的方法。"
+    b: "project_client.agents 上没有 publish_version 方法。"
+    c: "deploy 不是 project_client.agents 的方法。"

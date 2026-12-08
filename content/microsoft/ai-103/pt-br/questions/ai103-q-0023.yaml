@@ -1,0 +1,16 @@
+id: ai103-q-0023
+exam: ai-103
+lang: pt-br
+scenario: "Um serviço precisa sempre receber do modelo um objeto com campos fixos, valores enum e nenhum texto extra."
+question: "Qual abordagem se encaixa?"
+options:
+  - { id: a, text: "Saídas estruturadas com responses.parse e uma classe text_format" }
+  - { id: b, text: "Uma mensagem de sistema mais longa pedindo JSON" }
+  - { id: c, text: "Reduzir a temperatura para 0" }
+  - { id: d, text: "Analisar a resposta com uma expressão regular" }
+explanation:
+  correct: "Saídas estruturadas fazem o modelo seguir o seu esquema, e responses.parse retorna um objeto tipado."
+  wrong:
+    b: "Um pedido no prompt não garante um esquema."
+    c: "Temperatura baixa não impõe um esquema."
+    d: "Isso é frágil."

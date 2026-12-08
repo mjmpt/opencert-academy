@@ -1,0 +1,17 @@
+id: ai103-q-0044
+exam: ai-103
+lang: de
+scenario: "Ein Moderationsdienst ruft die Bildanalyse-API von Content Safety auf."
+question: "Welche Schweregradwerte kann ein Bildergebnis zurückgeben?"
+options:
+  - { id: a, text: "0 bis 10 in Schritten von eins" }
+  - { id: b, text: "0, 2, 4 oder 6" }
+  - { id: c, text: "Nur sicher oder unsicher" }
+  - { id: d, text: "1 bis 5" }
+answer: [b]
+explanation:
+  correct: "Die Bildmoderations-API unterstützt nur die Ausgabe FourSeverityLevels, daher sind die Werte 0, 2, 4 und 6."
+  wrong:
+    a: "Die Bild-API verwendet diese Skala nicht."
+    c: "Die API liefert vier Schweregrade."
+    d: "Die Bild-API verwendet diese Skala nicht."

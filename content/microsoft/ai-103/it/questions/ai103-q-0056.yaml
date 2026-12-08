@@ -1,0 +1,17 @@
+id: ai103-q-0056
+exam: ai-103
+lang: it
+scenario: "Un team ha un modello custom speech che userà solo per la trascrizione batch."
+question: "Cosa è vero riguardo all'hosting?"
+options:
+  - { id: a, text: "Un endpoint ospitato è sempre richiesto" }
+  - { id: b, text: "Il modello non può essere usato per la trascrizione batch" }
+  - { id: c, text: "L'addestramento è gratuito per ogni modello" }
+  - { id: d, text: "Un endpoint di distribuzione ospitato non è richiesto, il che può far risparmiare risorse" }
+answer: [d]
+explanation:
+  correct: "Tranne che per la trascrizione batch, un modello custom speech deve essere distribuito su un endpoint personalizzato. La trascrizione batch può usarlo senza endpoint."
+  wrong:
+    a: "Per la trascrizione batch non serve un endpoint ospitato."
+    b: "Il modello può essere usato per la trascrizione batch."
+    c: "L'addestramento può essere a pagamento per i modelli di base più recenti."

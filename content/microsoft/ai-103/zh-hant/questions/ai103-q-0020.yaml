@@ -1,0 +1,17 @@
+id: ai103-q-0020
+exam: ai-103
+lang: zh-hant
+scenario: "一個 Python 應用程式使用專案端點建立 AIProjectClient，並需要一個與 OpenAI 相容的用戶端來呼叫 Responses API。"
+question: "呼叫 project_client.____() 取得該用戶端。"
+options:
+  - { id: a, text: "get_openai_client" }
+  - { id: b, text: "create_openai" }
+  - { id: c, text: "openai_client" }
+  - { id: d, text: "get_responses" }
+answer: [a]
+explanation:
+  correct: "AIProjectClient 提供 get_openai_client()，它會回傳已連接到專案的 OpenAI 用戶端。"
+  wrong:
+    b: "AIProjectClient 沒有 create_openai 方法。"
+    c: "openai_client 不是方法名稱，方法名稱以 get_ 開頭。"
+    d: "get_responses 不是 AIProjectClient 的方法。Responses API 是透過 OpenAI 用戶端呼叫的。"

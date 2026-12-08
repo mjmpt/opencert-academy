@@ -1,0 +1,17 @@
+id: ai103-q-0062
+exam: ai-103
+lang: de
+scenario: "Ein Team braucht Indexaktualisierungen aus einer Datenbank häufiger als alle paar Minuten."
+question: "Was sagt die Dokumentation der Indexer zu Zeitplänen?"
+options:
+  - { id: a, text: "Indexer können jede Sekunde laufen" }
+  - { id: b, text: "Indexer können bis zu alle fünf Minuten laufen, häufigere Aktualisierungen brauchen ein Push-Modell" }
+  - { id: c, text: "Indexer lassen sich nicht planen" }
+  - { id: d, text: "Indexer laufen nur einmal" }
+answer: [b]
+explanation:
+  correct: "Geplante Indexerläufe können bis zu alle fünf Minuten stattfinden. Häufigere Aktualisierungen erfordern ein Push-Modell."
+  wrong:
+    a: "Der kürzeste Zeitplan beträgt fünf Minuten."
+    c: "Sie lassen sich planen."
+    d: "Sie können wiederholt laufen."

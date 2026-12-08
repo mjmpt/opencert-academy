@@ -1,0 +1,16 @@
+id: ai103-q-0005
+exam: ai-103
+lang: pt-br
+scenario: "Uma empresa regulada precisa manter o processamento de prompts dentro de uma zona de dados definida, como a UE."
+question: "Qual tipo de implantação se encaixa?"
+options:
+  - { id: a, text: "DataZoneStandard" }
+  - { id: b, text: "GlobalStandard" }
+  - { id: c, text: "GlobalBatch" }
+  - { id: d, text: "GlobalProvisionedManaged" }
+explanation:
+  correct: "Tipos de implantação Data Zone mantêm o processamento dentro da zona. Tipos Global podem processar em qualquer lugar."
+  wrong:
+    b: "Tipos de implantação Global podem processar prompts em qualquer local compatível."
+    c: "Uma implantação Global Batch é para trabalhos que podem aguardar e pode processar em qualquer lugar."
+    d: "Implantações Global Provisioned reservam taxa de transferência, mas não se limitam a uma zona de dados."

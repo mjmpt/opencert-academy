@@ -1,0 +1,16 @@
+id: ai103-q-0062
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe precisa de atualizações no índice com mais frequência do que a cada poucos minutos a partir de um banco de dados."
+question: "O que a documentação de indexadores informa sobre programações?"
+options:
+  - { id: a, text: "Indexadores podem rodar a cada segundo" }
+  - { id: b, text: "Indexadores podem rodar a cada cinco minutos, e atualizações mais frequentes exigem um modelo push" }
+  - { id: c, text: "Indexadores não podem ser programados" }
+  - { id: d, text: "Indexadores rodam apenas uma vez" }
+explanation:
+  correct: "Execuções programadas de indexador podem ocorrer no máximo a cada cinco minutos. Atualizações mais frequentes exigem um modelo push."
+  wrong:
+    a: "A programação mais curta é cinco minutos."
+    c: "Eles podem ser programados."
+    d: "Eles podem rodar repetidamente."

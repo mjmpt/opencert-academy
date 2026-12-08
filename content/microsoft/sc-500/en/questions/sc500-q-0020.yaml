@@ -1,0 +1,43 @@
+id: sc500-q-0020
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You are updating an Azure Storage account via Azure CLI so that its firewall blocks all networks by default while allowing trusted Microsoft services.
+question: 'Complete the Azure CLI command: az storage account update -n stprod01 -g rg-data --default-action ____ --bypass AzureServices'
+options:
+- id: a
+  text: Deny
+- id: b
+  text: Block
+- id: c
+  text: Reject
+- id: d
+  text: Private
+answer:
+- a
+explanation:
+  correct: The `--default-action` parameter accepts `Allow` or `Deny`; `Deny` blocks all networks except explicitly permitted VNets, IPs, and `--bypass AzureServices`.
+  wrong:
+    b: Block is not a valid value for `--default-action` on `az storage account update`.
+    c: Reject is not a valid value for `--default-action`.
+    d: Private is not a valid value for `--default-action`.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security
+  title: Firewall rules and network access for Azure Blob, Data Lake, Queue, and Table Storage
+  checked: '2026-12-08'
+  expect:
+  - Storage firewall
+  - trusted Azure services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

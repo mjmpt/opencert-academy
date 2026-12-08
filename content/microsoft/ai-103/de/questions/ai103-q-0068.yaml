@@ -1,0 +1,17 @@
+id: ai103-q-0068
+exam: ai-103
+lang: de
+scenario: "Ein Entwickler definiert einen benutzerdefinierten Content-Understanding-Analysator für Verträge."
+question: "Welche Aussage zur Definition des Analysators ist richtig?"
+options:
+  - { id: a, text: "baseAnalyzerId muss immer prebuilt-video sein" }
+  - { id: b, text: "Die Eigenschaft models nimmt Bereitstellungsnamen" }
+  - { id: c, text: "baseAnalyzerId kann prebuilt-document sein, und das fieldSchema listet die auszulesenden Felder" }
+  - { id: d, text: "fieldSchema ist bei benutzerdefinierten Analysatoren nicht erlaubt" }
+answer: [c]
+explanation:
+  correct: "Ein Dokumentanalysator erbt von prebuilt-document. Die Eigenschaft models verwendet Modellnamen, keine Bereitstellungsnamen."
+  wrong:
+    a: "Dokumentanalysatoren verwenden prebuilt-document."
+    b: "Sie nimmt Modellnamen aus Foundry."
+    d: "Das fieldSchema legt die auszulesenden Felder fest."

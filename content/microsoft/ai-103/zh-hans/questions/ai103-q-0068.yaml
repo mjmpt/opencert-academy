@@ -1,0 +1,17 @@
+id: ai103-q-0068
+exam: ai-103
+lang: zh-hans
+scenario: "一位开发人员为合同定义了一个自定义 Content Understanding 分析器。"
+question: "关于该分析器定义，下列哪项说法正确？"
+options:
+  - { id: a, text: "baseAnalyzerId 必须始终为 prebuilt-video" }
+  - { id: b, text: "models 属性接受部署名称" }
+  - { id: c, text: "baseAnalyzerId 可以是 prebuilt-document，而 fieldSchema 列出要抽取的字段" }
+  - { id: d, text: "自定义分析器中不允许使用 fieldSchema" }
+answer: [c]
+explanation:
+  correct: "文档分析器继承自 prebuilt-document。models 属性使用的是模型名称，而不是部署名称。"
+  wrong:
+    a: "文档分析器使用 prebuilt-document。"
+    b: "它接受的是 Foundry 模型名称。"
+    d: "fieldSchema 用于定义要抽取的字段。"

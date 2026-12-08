@@ -1,0 +1,17 @@
+id: ai103-q-0055
+exam: ai-103
+lang: fr
+scenario: "Des infirmiers dictent des noms de médicaments que le modèle de base se trompe souvent à reconnaître. L'équipe veut une amélioration rapide, sans entraînement."
+question: "Que doit-elle essayer en premier ?"
+options:
+  - { id: a, text: "Une liste de phrases" }
+  - { id: b, text: "Une voix personnalisée" }
+  - { id: c, text: "La transcription par lots" }
+  - { id: d, text: "Un fichier audio plus grand" }
+answer: [a]
+explanation:
+  correct: "Une liste de phrases donne au modèle les mots probables et ne demande aucun entraînement. La parole personnalisée est l'étape suivante si le taux d'erreur reste élevé."
+  wrong:
+    b: "Elle concerne la parole de sortie."
+    c: "Elle n'améliore pas la reconnaissance par elle-même."
+    d: "La taille du fichier ne corrige pas les erreurs de vocabulaire."

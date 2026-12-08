@@ -1,0 +1,43 @@
+id: cpe-q-0053
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  You want to read element `idx` from `std::vector<int> scores` inside a `try` block so that an invalid index throws `std::out_of_range` instead of causing undefined behavior:
+  ```cpp
+  int value = scores.____(idx);
+  ```
+question: Fill in the blank with the `std::vector` member function name that performs bounds checking.
+options:
+  - { id: a, text: "at" }
+  - { id: b, text: "get" }
+  - { id: c, text: "operator[]" }
+  - { id: d, text: "back" }
+answer:
+  - a
+explanation:
+  correct: "`std::vector::at(idx)` checks whether `idx < size()` and throws `std::out_of_range` if the index is invalid."
+  wrong:
+    b: "`std::vector` does not have a `get()` member function."
+    c: "`operator[]` (used as `scores[idx]`) performs no bounds checking and causes undefined behavior when `idx` is out of range."
+    d: "`back()` returns a reference to the last element and takes no index argument."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
+    title: Microsoft Learn vector class reference
+    checked: 2026-12-08
+    expect:
+      - vector
+      - data
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

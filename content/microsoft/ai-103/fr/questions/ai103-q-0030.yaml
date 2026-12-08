@@ -1,0 +1,17 @@
+id: ai103-q-0030
+exam: ai-103
+lang: fr
+scenario: "Un modèle de raisonnement renvoie une réponse visible vide, et la réponse s'arrête parce qu'elle a atteint le plafond de jetons."
+question: "Quelle est la cause probable ?"
+options:
+  - { id: a, text: "Les jetons de raisonnement ne comptent pas dans le plafond" }
+  - { id: b, text: "Le plafond couvre ensemble les jetons de raisonnement et les jetons visibles, et il était trop petit" }
+  - { id: c, text: "La température était réglée au-dessus de 1" }
+  - { id: d, text: "Le message système était trop court" }
+answer: [b]
+explanation:
+  correct: "max_output_tokens inclut les jetons de raisonnement. S'il est trop petit, la réponse peut être coupée avant d'apparaître."
+  wrong:
+    a: "Ils comptent bel et bien."
+    c: "La température ne provoque pas ce problème."
+    d: "La longueur du message n'est pas la cause."

@@ -1,0 +1,16 @@
+id: ai103-q-0005
+exam: ai-103
+lang: es
+scenario: "Una empresa regulada debe mantener el procesamiento de prompts dentro de una zona de datos definida, como la UE."
+question: "¿Qué tipo de implementación encaja?"
+options:
+  - { id: a, text: "DataZoneStandard" }
+  - { id: b, text: "GlobalStandard" }
+  - { id: c, text: "GlobalBatch" }
+  - { id: d, text: "GlobalProvisionedManaged" }
+explanation:
+  correct: "Los tipos de implementación Data Zone mantienen el procesamiento dentro de la zona. Los tipos Global pueden procesar en cualquier lugar."
+  wrong:
+    b: "Los tipos de implementación Global pueden procesar prompts en cualquier ubicación compatible."
+    c: "Una implementación Global Batch es para trabajos diferidos y puede procesar en cualquier lugar."
+    d: "Las implementaciones Global Provisioned reservan rendimiento, pero no se limitan a una zona de datos."

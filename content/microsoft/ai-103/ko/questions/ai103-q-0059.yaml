@@ -1,0 +1,16 @@
+id: ai103-q-0059
+exam: ai-103
+lang: ko
+scenario: "검색 쿼리에 텍스트 쿼리와 벡터 쿼리가 모두 포함됩니다."
+question: "두 결과 집합은 어떻게 결합됩니까?"
+options:
+  - { id: a, text: "Reciprocal Rank Fusion (RRF)" }
+  - { id: b, text: "텍스트 결과만 유지됩니다" }
+  - { id: c, text: "임의 병합" }
+  - { id: d, text: "정렬 후 벡터 결과는 삭제됩니다" }
+explanation:
+  correct: "하이브리드 검색은 전체 텍스트 쿼리와 벡터 쿼리를 병렬로 실행하고 Reciprocal Rank Fusion으로 병합합니다."
+  wrong:
+    b: "두 결과 집합이 모두 병합됩니다."
+    c: "병합은 임의가 아닙니다."
+    d: "병합된 순위의 일부로 포함됩니다."

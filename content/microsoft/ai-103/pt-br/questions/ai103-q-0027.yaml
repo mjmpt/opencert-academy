@@ -1,0 +1,16 @@
+id: ai103-q-0027
+exam: ai-103
+lang: pt-br
+scenario: "Um pipeline precisa de um agente para redigir texto, um segundo agente para revisar e um terceiro para formatar, sempre nessa ordem."
+question: "Qual padrão de orquestração se encaixa?"
+options:
+  - { id: a, text: "Concurrent" }
+  - { id: b, text: "Group chat" }
+  - { id: c, text: "Handoff" }
+  - { id: d, text: "Sequential" }
+explanation:
+  correct: "A orquestração Sequential passa o trabalho de um agente para o próximo em uma ordem fixa."
+  wrong:
+    a: "Concurrent executa agentes em paralelo."
+    b: "Group chat faz agentes discutirem em uma conversa compartilhada."
+    c: "Handoff transfere o controle com base na conversa."

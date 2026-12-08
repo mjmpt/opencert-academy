@@ -1,0 +1,17 @@
+id: ai103-q-0009
+exam: ai-103
+lang: zh-hant
+scenario: "用戶端在流量突增期間呼叫部署，並收到 HTTP 429。"
+question: "429 回應帶有的標頭 ____ 會告訴用戶端在重試前應等待多久。"
+options:
+  - { id: a, text: "x-ratelimit-reset" }
+  - { id: b, text: "retry-after-ms" }
+  - { id: c, text: "wait-time" }
+  - { id: d, text: "timeout-ms" }
+answer: [b]
+explanation:
+  correct: "429 回應包含 retry-after-ms 標頭。用戶端應等待該時間，或改道，或降低負載。"
+  wrong:
+    a: "部署的 429 指引提到的是 retry-after-ms，而不是這個標頭。"
+    c: "wait-time 不是服務會回傳的標頭。"
+    d: "timeout-ms 不是服務會回傳的標頭。"

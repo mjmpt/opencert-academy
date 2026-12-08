@@ -1,0 +1,17 @@
+id: ai103-q-0038
+exam: ai-103
+lang: zh-hans
+scenario: "一个 Python 应用使用蒙版编辑一张已有的图像。"
+question: "调用 client.images.____ 来修改给定的图像。"
+options:
+  - { id: a, text: "generate" }
+  - { id: b, text: "edit" }
+  - { id: c, text: "variation" }
+  - { id: d, text: "mask" }
+answer: [b]
+explanation:
+  correct: "images.generate 会创建新图像，images.edit 则修改所提供的图像，并可以附带可选的蒙版。"
+  wrong:
+    a: "images.generate 根据提示词创建新图像，它不会修改给定的图像。"
+    c: "使用蒙版编辑图像时调用的并不是 variation。"
+    d: "蒙版是 edit 调用的参数，而不是方法。"

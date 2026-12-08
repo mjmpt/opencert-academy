@@ -1,0 +1,17 @@
+id: ai103-q-0040
+exam: ai-103
+lang: zh-hant
+scenario: "一個請求必須透過 Responses API，把一張照片與一個文字問題送到多模態模型。"
+question: "哪些輸入部分的型別用來承載圖片與文字？"
+options:
+  - { id: a, text: "image_file 與 text_block" }
+  - { id: b, text: "input_image 與 input_text" }
+  - { id: c, text: "media 與 message" }
+  - { id: d, text: "attachment 與 prompt" }
+answer: [b]
+explanation:
+  correct: "在 Responses API 中，內容部分使用的型別是 input_text 與 input_image。"
+  wrong:
+    a: "這不是文件記載的型別。"
+    c: "這不是文件記載的型別。"
+    d: "這不是文件記載的型別。"

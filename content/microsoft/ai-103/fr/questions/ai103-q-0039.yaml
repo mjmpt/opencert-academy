@@ -1,0 +1,17 @@
+id: ai103-q-0039
+exam: ai-103
+lang: fr
+scenario: "Une équipe marketing apprécie une vidéo générée, mais veut modifier une partie de celle-ci."
+question: "Quelle fonctionnalité modifie une partie d'une vidéo générée sans repartir de zéro ?"
+options:
+  - { id: a, text: "Débordement (spillover)" }
+  - { id: b, text: "Mise en cache des invites" }
+  - { id: c, text: "Remix" }
+  - { id: d, text: "Routeur de modèles" }
+answer: [c]
+explanation:
+  correct: "Le remix permet de modifier une partie d'une vidéo générée sans la régénérer entièrement."
+  wrong:
+    a: "Le débordement gère le trafic excédentaire."
+    b: "La mise en cache des invites réduit le coût."
+    d: "Le routeur de modèles sélectionne des modèles."

@@ -1,0 +1,31 @@
+id: cpe-q-0010
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer runs the following C++ snippet: int a = 17, b = 5; double x = a / b; int r = a % b;"
+question: "What are the values of x and r?"
+options:
+  - { id: a, text: "x is 3.4, r is 2" }
+  - { id: b, text: "x is 3.0, r is 2" }
+  - { id: c, text: "x is 3.0, r is 3" }
+  - { id: d, text: "x is 3.4, r is 0" }
+answer: [b]
+explanation:
+  correct: "Because a and b are both int, a / b performs integer division (17 / 5 = 3), which is then converted to 3.0; 17 % 5 gives remainder 2."
+  wrong:
+    a: "a / b divides two integers before assigning to double x, so the fractional .4 is truncated."
+    c: "17 % 5 evaluates to 2, not 3."
+    d: "Both the division result and the remainder are incorrect."
+sources:
+  - url: https://cppinstitute.org/cpe
+    title: "CPE: C++ Certified Entry-Level Programmer (C++ Institute)"
+    checked: 2026-12-08
+    expect: ["CPE-20-01", "Syntax, Literals, and Operators"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

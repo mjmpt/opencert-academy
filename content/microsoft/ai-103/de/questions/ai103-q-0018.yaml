@@ -1,0 +1,17 @@
+id: ai103-q-0018
+exam: ai-103
+lang: de
+scenario: "Ein Agent verbindet sich mit einem entfernten MCP-Server, der Lese- und Lösch-Tools anbietet. Der Agent braucht nur das Lese-Tool. Löschvorgänge brauchen, falls sie je genutzt werden, die Genehmigung einer Person."
+question: "Welche Einstellungen senken das Risiko?"
+options:
+  - { id: a, text: "allowed_tools auf das Lese-Tool beschränken und require_approval für riskante Aufrufe setzen" }
+  - { id: b, text: "Jedes Tool erlauben und sich auf die System-Nachricht verlassen" }
+  - { id: c, text: "Dem Agenten einen Schlüssel mit vollem Zugriff geben" }
+  - { id: d, text: "Tracing deaktivieren" }
+answer: [a]
+explanation:
+  correct: "allowed_tools begrenzt, welche Tools der Agent aufrufen kann, und require_approval lässt Aufrufe auf eine Entscheidung warten."
+  wrong:
+    b: "Eine System-Nachricht ist keine erzwungene Kontrolle."
+    c: "Das erhöht das Risiko."
+    d: "Tracing unterstützt die Prüfung und senkt das Risiko nicht."

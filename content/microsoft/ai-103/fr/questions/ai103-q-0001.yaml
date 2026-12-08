@@ -1,0 +1,17 @@
+id: ai103-q-0001
+exam: ai-103
+lang: fr
+scenario: "Une équipe veut un seul déploiement qui envoie les invites simples à un petit modèle et les invites difficiles à un modèle plus grand, sans écrire de code de routage."
+question: "Quelle fonctionnalité de Foundry fait cela ?"
+options:
+  - { id: a, text: "Réglage fin (fine-tuning)" }
+  - { id: b, text: "Un filtre de contenu" }
+  - { id: c, text: "Routeur de modèles" }
+  - { id: d, text: "Un déploiement provisionné" }
+answer: [c]
+explanation:
+  correct: "Le routeur de modèles est un déploiement qui sélectionne un modèle sous-jacent pour chaque invite. Balanced est son mode par défaut."
+  wrong:
+    a: "Le réglage fin modifie un modèle avec vos données. Il ne choisit pas de modèle pour chaque invite."
+    b: "Un filtre de contenu contrôle les contenus nuisibles. Il ne sélectionne pas de modèles."
+    d: "Un déploiement provisionné réserve du débit pour un seul modèle."

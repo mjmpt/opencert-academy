@@ -1,0 +1,17 @@
+id: ai103-q-0049
+exam: ai-103
+lang: zh-hans
+scenario: "一个审计团队需要一份摘要，且摘要中不能添加原文中没有的事实。"
+question: "哪种风格适合？"
+options:
+  - { id: a, text: "生成式摘要" }
+  - { id: b, text: "图像说明" }
+  - { id: c, text: "抽取式摘要" }
+  - { id: d, text: "自由格式的聊天" }
+answer: [c]
+explanation:
+  correct: "抽取式摘要从原文中挑选得分较高的句子，因此不会编造新的句子。"
+  wrong:
+    a: "生成式摘要会撰写新的句子，并可能引入错误。"
+    b: "这不是文本摘要。"
+    d: "它可能会添加事实。"

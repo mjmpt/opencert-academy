@@ -1,0 +1,16 @@
+id: ai103-q-0050
+exam: ai-103
+lang: ja
+scenario: "チャットアプリは、各メッセージがログに記録される前にリクエスト内で個人データを墨消しする必要があります。別の夜間ジョブでは保存された PDF ファイルを墨消しします。"
+question: "どの PII 機能が一致しますか？"
+options:
+  - { id: a, text: "メッセージには Document PII、PDF には Text PII" }
+  - { id: b, text: "メッセージには Text PII、PDF には Document PII" }
+  - { id: c, text: "両方に Conversation PII" }
+  - { id: d, text: "両方に Text PII" }
+explanation:
+  correct: "Text PII は文字列に対して同期結果を返します。Document PII はストレージ上の PDF、DOCX、TXT ファイルを非同期で処理します。"
+  wrong:
+    a: "組み合わせが逆です。"
+    c: "これは会話やトランスクリプト向けです。"
+    d: "Text PII は文字列を処理するものであり、ネイティブファイルは処理しません。"

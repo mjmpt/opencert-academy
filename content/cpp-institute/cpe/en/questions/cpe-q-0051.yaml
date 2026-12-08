@@ -1,0 +1,37 @@
+id: cpe-q-0051
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  You need to compute `fibonacci(45)` in a performance-sensitive C++ application.
+question: >
+  Why is an iterative loop preferred over naive recursion (`return fib(n-1) + fib(n-2);`) for this task?
+options:
+  - { id: a, text: "Naive recursion recomputes the same subproblems exponentially many times and uses extra call stack frames, whereas iteration runs in linear time with constant stack space" }
+  - { id: b, text: "C++ forbids calling the same function twice in a single return statement" }
+  - { id: c, text: "Iterative loops automatically use multiple CPU threads" }
+  - { id: d, text: "Recursive functions cannot return int values larger than 1000" }
+answer: [a]
+explanation:
+  correct: >
+    Naive double recursion for Fibonacci has exponential time complexity due to redundant subproblem calls and consumes call stack frames, whereas an iterative loop computes the result in O(n) time and O(1) stack space.
+  wrong:
+    b: C++ allows multiple recursive calls in a single expression such as fib(n-1) + fib(n-2).
+    c: Standard for and while loops execute sequentially on a single thread.
+    d: Return values are limited only by the int type's range, not by recursion itself.
+
+sources:
+  - url: https://cppinstitute.org/cpe
+    title: "C++ Institute CPE-20-01 Certification"
+    checked: 2026-12-08
+    expect: ["CPE-20-01", "Flow Control and Functions"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

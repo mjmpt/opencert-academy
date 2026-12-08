@@ -1,0 +1,17 @@
+id: ai103-q-0043
+exam: ai-103
+lang: it
+scenario: "Un team vuole che la modalità pro di Content Understanding confronti una fattura, un ordine di acquisto e un contratto, e in seguito analizzi video."
+question: "Quale affermazione è corretta?"
+options:
+  - { id: a, text: "La modalità pro è disponibile in generale per tutti i tipi di contenuto" }
+  - { id: b, text: "La modalità pro supporta un solo file di input" }
+  - { id: c, text: "La modalità pro elimina la necessità delle distribuzioni dei modelli" }
+  - { id: d, text: "La modalità pro è un'anteprima limitata ai documenti e aggiunge ragionamento, più input e una knowledge base esterna" }
+answer: [d]
+explanation:
+  correct: "La modalità pro è un'anteprima limitata agli input documentali. Aggiunge ragionamento, più documenti di input e una knowledge base esterna."
+  wrong:
+    a: "È un'anteprima."
+    b: "La modalità pro aggiunge il supporto a più input."
+    c: "Gli analizzatori usano ancora modelli nella risorsa."

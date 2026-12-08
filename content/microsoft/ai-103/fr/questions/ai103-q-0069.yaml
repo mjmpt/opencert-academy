@@ -1,0 +1,17 @@
+id: ai103-q-0069
+exam: ai-103
+lang: fr
+scenario: "Un flux d'extraction envoie chaque valeur à des relecteurs, ce qui est lent. Les responsables veulent que seules les valeurs incertaines soient relues."
+question: "Qu'est-ce qui permet cette conception ?"
+options:
+  - { id: a, text: "Choisir au hasard les valeurs à relire" }
+  - { id: b, text: "Supprimer l'étape de relecture" }
+  - { id: c, text: "Relire seulement la première page" }
+  - { id: d, text: "Utiliser le score de confiance et l'ancrage dans la source pour envoyer les valeurs peu fiables à un relecteur" }
+answer: [d]
+explanation:
+  correct: "Content Understanding fournit un score de confiance et une extraction ancrée, de sorte que le relecteur voit d'où vient chaque valeur."
+  wrong:
+    a: "Cette approche ignore le risque."
+    b: "C'est risqué pour des décisions coûteuses."
+    c: "Cette approche ignore les autres pages."

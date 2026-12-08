@@ -1,0 +1,16 @@
+id: ai103-q-0052
+exam: ai-103
+lang: ko
+scenario: "팀이 마케팅 문구에 대한 어조 제어 및 참조 번역을 원합니다."
+question: "Translator 2026-06-06에서 LLM 기반 번역을 위해 무엇이 필요합니까?"
+options:
+  - { id: a, text: "Microsoft Foundry 리소스" }
+  - { id: b, text: "프라이빗 가상 네트워크만" }
+  - { id: c, text: "사용자 지정 음성 모델" }
+  - { id: d, text: "필요 없음, NMT가 어조 제어를 지원합니다" }
+explanation:
+  correct: "LLM 번역에는 Foundry 리소스가 필요합니다. 어조 및 성별 제어와 최대 5개의 참조 번역을 지원합니다."
+  wrong:
+    b: "네트워크는 요구 사항이 아닙니다."
+    c: "음성 모델은 관련이 없습니다."
+    d: "어조 및 성별 제어는 LLM 기반 번역에 적용됩니다."

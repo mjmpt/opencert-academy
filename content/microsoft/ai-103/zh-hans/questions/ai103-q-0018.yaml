@@ -1,0 +1,17 @@
+id: ai103-q-0018
+exam: ai-103
+lang: zh-hans
+scenario: "一个代理连接到一个远程 MCP 服务器，该服务器同时提供读取和删除工具。代理只需要读取工具，而如果将来要使用删除操作，则需要有人批准。"
+question: "哪些设置可以降低风险？"
+options:
+  - { id: a, text: "将 allowed_tools 限制为读取工具，并为有风险的调用设置 require_approval" }
+  - { id: b, text: "允许所有工具，并依赖系统消息" }
+  - { id: c, text: "给代理一个拥有完全访问权限的密钥" }
+  - { id: d, text: "关闭跟踪" }
+answer: [a]
+explanation:
+  correct: "allowed_tools 限制代理可以调用的工具，require_approval 则使调用等待人工决定。"
+  wrong:
+    b: "系统消息并不是强制执行的控制措施。"
+    c: "这会增加风险。"
+    d: "跟踪用于支持审计，并不能降低风险。"

@@ -1,0 +1,31 @@
+id: cpe-q-0007
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer is porting an old C++ program to a strict ISO C++17 compiler."
+question: "Which main() signature is non-standard and rejected by ISO C++ compilers?"
+options:
+  - { id: a, text: "int main()" }
+  - { id: b, text: "int main(int argc, char* argv[])" }
+  - { id: c, text: "int main(int argc, char** argv)" }
+  - { id: d, text: "void main()" }
+answer: [d]
+explanation:
+  correct: "ISO C++ requires main() to return int; void main() is non-standard and fails compilation on conforming compilers."
+  wrong:
+    a: "int main() is the standard signature when no command-line arguments are needed."
+    b: "int main(int argc, char* argv[]) is the standard signature for accepting command-line arguments."
+    c: "int main(int argc, char** argv) is equivalent to char* argv[] and is completely standard."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
+    title: "main function and command-line arguments (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["main", "argc", "argv"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

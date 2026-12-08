@@ -1,0 +1,42 @@
+id: sc500-q-0018
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Customers upload PDFs to an Azure Blob container. You enabled Microsoft Defender for Storage On-upload malware scanning, and you must prevent back-office applications from reading any blob that has not passed scanning.
+question: Which two mechanisms enforce this automatically?
+options:
+- id: a
+  text: Subscribe an Azure Function to Event Grid MalwareScanningResult events to quarantine malicious blobs, and enforce an Azure RBAC ABAC condition checking the Malware Scanning scan result blob index tag
+- id: b
+  text: Enable soft delete on the storage account and wait 14 days before reading
+- id: c
+  text: Rely on Defender for Storage to delete malicious blobs automatically on upload
+- id: d
+  text: Disable Private Endpoints on the storage account
+answer:
+- a
+explanation:
+  correct: Defender for Storage writes the scan verdict to blob index tags and emits Event Grid events rather than deleting blobs automatically; combining Event Grid quarantine with an ABAC condition blocks reads until clean.
+  wrong:
+    b: Soft delete retains deleted blobs; it does not block reading infected blobs.
+    c: Defender for Storage reports verdicts and does not automatically delete blobs.
+    d: Disabling Private Endpoints weakens network security and does not filter malware.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-storage-introduction
+  title: "What is Microsoft Defender for Storage: Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - Defender for Storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

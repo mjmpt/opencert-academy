@@ -1,0 +1,17 @@
+id: ai103-q-0051
+exam: ai-103
+lang: fr
+scenario: "Une équipe de localisation migre vers la version 2026-06-06 de l'API Translator."
+question: "Dans le nouveau schéma de requête, le tableau des éléments à traduire s'appelle ____."
+options:
+  - { id: a, text: "texts" }
+  - { id: b, text: "items" }
+  - { id: c, text: "values" }
+  - { id: d, text: "inputs" }
+answer: [d]
+explanation:
+  correct: "La version 2026-06-06 utilise inputs pour le tableau de la requête et value pour le tableau de la réponse."
+  wrong:
+    a: "texts n'est pas le nom du champ dans le schéma 2026-06-06."
+    b: "items n'est pas le nom du champ dans le schéma 2026-06-06."
+    c: "value est le tableau de la réponse, et values n'est pas un champ de requête."

@@ -1,0 +1,17 @@
+id: ai103-q-0004
+exam: ai-103
+lang: zh-hans
+scenario: "一家公司每天需要从数千张发票中读取字段。版式比较常见，字段也是固定的。"
+question: "您应该首先选择什么？"
+options:
+  - { id: a, text: "训练一个新的基础模型" }
+  - { id: b, text: "构建一个多代理工作流" }
+  - { id: c, text: "用发票文本微调一个聊天模型" }
+  - { id: d, text: "使用用于文档的预构建 Foundry Tool" }
+answer: [d]
+explanation:
+  correct: "当任务常见且字段固定时，预构建的 Foundry Tool 比通用模型更简单、更便宜，也更可预测。"
+  wrong:
+    a: "对于常见的固定任务，这种做法既慢又昂贵。"
+    b: "编排会增加该任务并不需要的复杂性。"
+    c: "当存在预构建工具时，微调并不是首选。"

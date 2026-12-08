@@ -1,0 +1,43 @@
+id: sc500-q-0007
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are configuring an Azure Key Vault to store customer-managed keys (CMKs) for Azure Storage and Azure SQL Transparent Data Encryption.
+question: Which two deletion-protection settings must be enabled on the Key Vault?
+options:
+- id: a
+  text: Soft delete and purge protection
+- id: b
+  text: ReadOnly lock and diagnostic logging
+- id: c
+  text: Vault access policy and Standard SKU
+- id: d
+  text: Firewall bypass and certificate auto-rotation
+answer:
+- a
+explanation:
+  correct: Both soft delete and purge protection are mandatory on any Key Vault storing customer-managed keys so a compromised or accidental delete cannot permanently destroy encrypted data.
+  wrong:
+    b: Resource locks and logging are good governance controls but do not satisfy the platform CMK requirement for purge protection.
+    c: Access model and SKU do not protect against permanent key purging.
+    d: Firewall bypass and auto-rotation do not prevent permanent deletion of keys.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+  title: "Azure Key Vault Overview: Azure Key Vault"
+  checked: '2026-12-08'
+  expect:
+  - Key Vault
+  - secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

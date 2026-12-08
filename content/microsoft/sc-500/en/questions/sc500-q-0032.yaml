@@ -1,0 +1,43 @@
+id: sc500-q-0032
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your security team needs to prevent employees from pasting proprietary source code into unapproved third-party generative AI websites and also prevent Microsoft 365 Copilot from summarizing files labeled Highly Confidential.
+question: Which Microsoft Purview capability provides unified assessments and one-click DLP policies for both scenarios?
+options:
+- id: a
+  text: Microsoft Purview Data Security Posture Management (DSPM) for AI
+- id: b
+  text: Azure Bastion session recording
+- id: c
+  text: Azure Network Watcher NSG flow logs
+- id: d
+  text: Microsoft Defender EASM
+answer:
+- a
+explanation:
+  correct: Microsoft Purview DSPM for AI provides weekly oversharing assessments, AI interaction logging, DLP for Microsoft 365 Copilot, and Endpoint DLP for third-party AI websites.
+  wrong:
+    b: Azure Bastion records VM RDP/SSH sessions, not AI prompts or Copilot DLP.
+    c: NSG flow logs record Layer 4 network flows, not sensitivity labels or AI browser uploads.
+    d: Defender EASM discovers public internet-facing assets, not internal Purview DLP policies.
+sources:
+- url: https://learn.microsoft.com/en-us/purview/dspm-for-ai
+  title: Learn how Microsoft Purview Data Security Posture Management for AI provides data security and compliance protections for Copilots and other generative AI apps
+  checked: '2026-12-08'
+  expect:
+  - DSPM for AI
+  - Purview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

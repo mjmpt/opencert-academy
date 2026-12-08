@@ -1,0 +1,17 @@
+id: ai103-q-0016
+exam: ai-103
+lang: zh-hans
+scenario: "一个助手会读取网页和邮件，而这些内容中可能隐藏着劫持它的指令。"
+question: "Prompt Shields 中文档攻击检测的默认状态是什么？"
+options:
+  - { id: a, text: "每个部署都默认开启" }
+  - { id: b, text: "始终开启，且无法更改" }
+  - { id: c, text: "默认关闭，需要您手动启用" }
+  - { id: d, text: "已从 Foundry 中移除" }
+answer: [c]
+explanation:
+  correct: "用户提示词攻击检测默认开启。文档攻击检测默认关闭，必须手动启用。"
+  wrong:
+    a: "默认开启的是用户提示词攻击检测，而不是文档攻击检测。"
+    b: "它并不是被强制开启的。"
+    d: "它仍然是文档中记载的控制项。"

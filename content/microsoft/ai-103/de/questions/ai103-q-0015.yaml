@@ -1,0 +1,16 @@
+id: ai103-q-0015
+exam: ai-103
+lang: de
+scenario: "Ein Team fügt eine Guardrail für einen Agenten hinzu, der Tools aufruft."
+question: "Wählen Sie die ZWEI Interventionspunkte aus, die für Agenten gelten, aber nicht für einen einfachen Modellaufruf."
+options:
+  - { id: a, text: "Benutzereingabe" }
+  - { id: b, text: "Tool-Aufruf" }
+  - { id: c, text: "Ausgabe" }
+  - { id: d, text: "Tool-Antwort" }
+answer: [b, d]
+explanation:
+  correct: "Modellaufrufe nutzen Benutzereingabe und Ausgabe. Agenten ergänzen die Interventionspunkte Tool-Aufruf und Tool-Antwort."
+  wrong:
+    a: "Dieser Punkt gilt auch für Modellaufrufe."
+    c: "Dieser Punkt gilt auch für Modellaufrufe."

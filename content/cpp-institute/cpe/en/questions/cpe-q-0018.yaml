@@ -1,0 +1,31 @@
+id: cpe-q-0018
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.5]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer wants to test if any bit in MASK is set in flags, knowing that == has higher precedence than &."
+question: "Which parenthesized expression correctly tests whether the bit(s) in MASK are set? if (____ != 0)"
+options:
+  - { id: a, text: "(flags & MASK)" }
+  - { id: b, text: "flags & MASK" }
+  - { id: c, text: "(flags && MASK)" }
+  - { id: d, text: "(flags | MASK)" }
+answer: [a]
+explanation:
+  correct: "(flags & MASK) forces bitwise AND to evaluate before != 0."
+  wrong:
+    b: "Without parentheses, flags & MASK != 0 parses as flags & (MASK != 0) because != has higher precedence than &."
+    c: "&& is logical AND, which only checks if both values are non-zero rather than matching bit positions."
+    d: "| is bitwise OR, which does not isolate the bits in MASK."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
+    title: "C++ built-in operators, precedence, and associativity (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["precedence", "associativity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

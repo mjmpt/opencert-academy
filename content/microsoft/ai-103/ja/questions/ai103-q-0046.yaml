@@ -1,0 +1,15 @@
+id: ai103-q-0046
+exam: ai-103
+lang: ja
+scenario: "企業が AI 生成のポスターを公開し、閲覧者やパートナーがその出所を検証できるようにしたいと考えています。"
+question: "Foundry で AI 生成コンテンツをマークするために Microsoft が使用する 2 つのテクノロジーを選択してください。"
+options:
+  - { id: a, text: "Content Credentials (C2PA)" }
+  - { id: b, text: "すべての画像に表示される公開スコア" }
+  - { id: c, text: "不可視透かし" }
+  - { id: d, text: "ファイル名に含まれる隠しプロンプト" }
+explanation:
+  correct: "Foundry は C2PA に基づく Content Credentials (署名付きメタデータ) と不可視透かしを使用します。"
+  wrong:
+    b: "これは出所証明テクノロジーではありません。"
+    d: "これは出所証明テクノロジーではありません。"

@@ -1,0 +1,17 @@
+id: ai103-q-0018
+exam: ai-103
+lang: zh-hant
+scenario: "一個代理連接到遠端的 MCP 伺服器，該伺服器提供讀取與刪除工具。代理只需要讀取工具，而刪除操作若被使用，則需要人員核准。"
+question: "哪些設定能降低風險？"
+options:
+  - { id: a, text: "把 allowed_tools 限制為讀取工具，並為有風險的呼叫設定 require_approval" }
+  - { id: b, text: "允許所有工具，並依賴系統訊息" }
+  - { id: c, text: "給代理一把擁有完整存取權限的金鑰" }
+  - { id: d, text: "停用追蹤" }
+answer: [a]
+explanation:
+  correct: "allowed_tools 限制代理能呼叫哪些工具，而 require_approval 會讓呼叫等待決定後才執行。"
+  wrong:
+    b: "系統訊息並不是強制執行的控制項。"
+    c: "這會提高風險。"
+    d: "追蹤支援稽核，但不會降低風險。"

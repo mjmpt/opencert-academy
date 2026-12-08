@@ -1,0 +1,16 @@
+id: ai103-q-0069
+exam: ai-103
+lang: pt-br
+scenario: "Um pipeline de extração envia cada valor para pessoas, o que é lento. Líderes querem que apenas valores incertos sejam revisados."
+question: "O que apoia esse desenho?"
+options:
+  - { id: a, text: "Escolher valores aleatoriamente para revisar" }
+  - { id: b, text: "Remover a etapa de revisão" }
+  - { id: c, text: "Revisar apenas a primeira página" }
+  - { id: d, text: "Usar confiança e embasamento na origem para encaminhar valores de baixa confiança a um revisor" }
+explanation:
+  correct: "O Content Understanding fornece pontuação de confiança e extração embasada, para que revisores vejam de onde veio um valor."
+  wrong:
+    a: "Isso ignora o risco."
+    b: "Isso é inseguro para decisões caras."
+    c: "Isso ignora as outras páginas."

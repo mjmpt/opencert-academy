@@ -1,0 +1,17 @@
+id: ai103-q-0037
+exam: ai-103
+lang: zh-hant
+scenario: "一個應用程式啟動了一個 Sora 2 影片工作，並希望取得完成的檔案。"
+question: "要如何取得結果？"
+options:
+  - { id: a, text: "請求會立即回傳影片" }
+  - { id: b, text: "webhook 是唯一的選項" }
+  - { id: c, text: "呼叫圖片 API" }
+  - { id: d, text: "輪詢工作直到成功，然後下載內容" }
+answer: [d]
+explanation:
+  correct: "影片生成是非同步的工作。請輪詢 succeeded、failed 或 cancelled 狀態，然後下載影片。"
+  wrong:
+    a: "影片生成是非同步的。"
+    b: "文件記載的流程是輪詢工作。"
+    c: "這是用於圖片的。"

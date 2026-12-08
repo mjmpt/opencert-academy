@@ -1,0 +1,43 @@
+id: sc500-q-0016
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A partner application currently authenticates to an Azure Blob container using a Service SAS token. A security audit requires the ability to revoke the SAS immediately if leaked without rotating the storage account keys.
+question: What should you configure?
+options:
+- id: a
+  text: Bind the Service SAS to a stored access policy on the container (or switch to a User delegation SAS)
+- id: b
+  text: Generate an Account SAS with a 1-year expiration
+- id: c
+  text: Enable infrastructure encryption on the storage account
+- id: d
+  text: Set --allow-blob-public-access to true
+answer:
+- a
+explanation:
+  correct: Binding a Service SAS to a stored access policy allows instant revocation by deleting or modifying the policy without rotating account keys; User delegation SAS can also be revoked via Entra ID.
+  wrong:
+    b: An ad-hoc Account SAS cannot be revoked individually without rotating the storage account key.
+    c: Infrastructure encryption provides double encryption at rest, not SAS revocation.
+    d: Enabling public blob access removes authentication rather than improving SAS revocation.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview
+  title: "Grant limited access to data with shared access signatures (SAS): Azure Storage"
+  checked: '2026-12-08'
+  expect:
+  - shared access signature
+  - stored access policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

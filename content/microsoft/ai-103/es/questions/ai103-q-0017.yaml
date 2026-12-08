@@ -1,0 +1,16 @@
+id: ai103-q-0017
+exam: ai-103
+lang: es
+scenario: "Una implementación de modelo usa un guardrail estricto. Un agente construido sobre esa implementación tiene su propio guardrail más flexible."
+question: "¿Qué guardrail se aplica al agente?"
+options:
+  - { id: a, text: "El más estricto de los dos" }
+  - { id: b, text: "Ambos, aplicados uno tras otro" }
+  - { id: c, text: "Solo el guardrail del modelo" }
+  - { id: d, text: "Solo el guardrail del agente, que anula por completo el guardrail del modelo" }
+explanation:
+  correct: "Un guardrail de agente reemplaza el guardrail de su modelo para ese agente, así que revíselo con cuidado."
+  wrong:
+    a: "La documentación no describe una fusión por rigor."
+    b: "No se apilan."
+    c: "El guardrail del agente tiene prioridad para el agente."

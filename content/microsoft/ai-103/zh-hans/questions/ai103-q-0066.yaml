@@ -1,0 +1,17 @@
+id: ai103-q-0066
+exam: ai-103
+lang: zh-hans
+scenario: "一个团队需要从扫描表单中获取文字、表格和勾选框，并要求输出 Markdown 以便分块。"
+question: "哪个 Document Intelligence 模型适合？"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "自定义图像生成器" }
+  - { id: d, text: "语言检测" }
+answer: [b]
+explanation:
+  correct: "版面模型会抽取文字、表格、选择标记和结构，并且可以输出 Markdown。"
+  wrong:
+    a: "Read 返回文字，但不返回表格和勾选框的结构。"
+    c: "这不是文档抽取模型。"
+    d: "它只检测语言。"

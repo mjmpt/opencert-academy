@@ -1,0 +1,17 @@
+id: ai103-q-0057
+exam: ai-103
+lang: de
+scenario: "Ein Sprachagent hört seine eigenen gesprochenen Antworten und reagiert darauf."
+question: "Welche Voice-Live-Funktion löst dieses Problem?"
+options:
+  - { id: a, text: "Eine Phrasenliste" }
+  - { id: b, text: "Echounterdrückung, konfiguriert in session.update" }
+  - { id: c, text: "Ein größeres Vervollständigungsmodell" }
+  - { id: d, text: "Avatar-Ausgabe" }
+answer: [b]
+explanation:
+  correct: "Die Echounterdrückung verhindert, dass der Agent seine eigene Ausgabe aufnimmt. Sie wird getrennt von der Rauschunterdrückung konfiguriert."
+  wrong:
+    a: "Sie verbessert die Erkennung des Wortschatzes."
+    c: "Die Modellgröße verhindert kein Echo."
+    d: "Ein Avatar fügt visuelle Elemente hinzu."

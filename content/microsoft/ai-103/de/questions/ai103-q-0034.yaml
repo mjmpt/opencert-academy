@@ -1,0 +1,17 @@
+id: ai103-q-0034
+exam: ai-103
+lang: de
+scenario: "Ein Aufruf dauert 40 Sekunden. Sein Prompt ist kurz, erzeugt aber eine sehr lange Antwort."
+question: "Was sollten Sie laut der Beziehung TTLT = TTFT + TBT x erzeugte Tokens zuerst prüfen?"
+options:
+  - { id: a, text: "Nur die Größe des Prompts" }
+  - { id: b, text: "Die Anzahl der erzeugten Ausgabe-Tokens" }
+  - { id: c, text: "Den Namen der Bereitstellung" }
+  - { id: d, text: "Die Farbe der Antwort" }
+answer: [b]
+explanation:
+  correct: "Die Länge der Ausgabe bestimmt die Gesamtzeit am stärksten, weil jedes erzeugte Token Zeit zwischen den Tokens hinzufügt."
+  wrong:
+    a: "Prompt-Tokens kosten deutlich weniger Zeit als erzeugte Tokens."
+    c: "Der Name hat keinen Einfluss auf die Latenz."
+    d: "Das ist kein Latenzfaktor."

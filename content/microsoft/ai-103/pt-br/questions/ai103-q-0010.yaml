@@ -1,0 +1,16 @@
+id: ai103-q-0010
+exam: ai-103
+lang: pt-br
+scenario: "Duas equipes compartilham uma assinatura e ambas implantam o mesmo modelo na mesma região. A implantação de uma equipe usa a maior parte da capacidade disponível."
+question: "Como a cota é organizada?"
+options:
+  - { id: a, text: "Cada implantação tem uma cota ilimitada" }
+  - { id: b, text: "A cota é definida por conta de usuário" }
+  - { id: c, text: "A cota é definida apenas por grupo de recursos" }
+  - { id: d, text: "A cota é um pool por assinatura, modelo e região, e as implantações consomem uma fatia" }
+explanation:
+  correct: "A cota de tokens por minuto é um pool para cada assinatura, modelo e região. Cada implantação consome uma fatia dele."
+  wrong:
+    a: "A cota é limitada."
+    b: "A cota não é por usuário."
+    c: "Ela não é definida por grupo de recursos."

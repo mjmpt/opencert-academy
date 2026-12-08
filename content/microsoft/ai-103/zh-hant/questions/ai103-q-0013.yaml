@@ -1,0 +1,17 @@
+id: ai103-q-0013
+exam: ai-103
+lang: zh-hant
+scenario: "一位工程師想用 Log Analytics 中的 KQL 查詢 Azure AI Search 的要求記錄，但沒有看到任何記錄。"
+question: "搜尋服務上必須設定什麼？"
+options:
+  - { id: a, text: "語意設定" }
+  - { id: b, text: "將記錄送到 Log Analytics 的診斷設定" }
+  - { id: c, text: "第二個索引器" }
+  - { id: d, text: "向量設定檔" }
+answer: [b]
+explanation:
+  correct: "只有當診斷設定把資源記錄送到目的地（例如 Log Analytics 工作區）時，這些記錄才會被保留。"
+  wrong:
+    a: "語意設定改變的是排序，而不是記錄。"
+    c: "索引器不會建立資源記錄。"
+    d: "向量設定檔用來設定向量搜尋，而不是記錄。"

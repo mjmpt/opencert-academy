@@ -1,0 +1,43 @@
+id: cpe-q-0056
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A C library function has the signature `void process_samples(const double* buf, std::size_t count);`. You want to pass the contiguous buffer of `std::vector<double> readings` directly to this function without copying:
+  ```cpp
+  process_samples(readings.____(), readings.size());
+  ```
+question: Fill in the blank with the `std::vector` member function name that returns a pointer to the underlying array.
+options:
+  - { id: a, text: "data" }
+  - { id: b, text: "front" }
+  - { id: c, text: "begin" }
+  - { id: d, text: "capacity" }
+answer:
+  - a
+explanation:
+  correct: "`readings.data()` returns `const double*` (or `double*` for a non-const vector) pointing to the contiguous storage of `readings`, and it is safe to call even if `readings` is empty."
+  wrong:
+    b: "`front()` returns a `double&` reference to the first element, not a pointer, and is undefined behavior on an empty vector."
+    c: "`begin()` returns a `std::vector<double>::iterator`, which is not guaranteed to be a raw `double*`."
+    d: "`capacity()` returns a `std::size_t` count of allocated slots, not a pointer."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
+    title: Microsoft Learn vector class reference
+    checked: 2026-12-08
+    expect:
+      - vector
+      - data
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

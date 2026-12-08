@@ -1,0 +1,17 @@
+id: ai103-q-0061
+exam: ai-103
+lang: zh-hans
+scenario: "索引中存储的向量由 text-embedding-3-small 生成。在查询时，文本会被转换为向量。"
+question: "关于向量化器，必须满足什么条件？"
+options:
+  - { id: a, text: "可以使用任何嵌入模型" }
+  - { id: b, text: "必须使用语音模型" }
+  - { id: c, text: "它是可选的，没有任何作用" }
+  - { id: d, text: "它必须与用于编码内容的嵌入模型相匹配" }
+answer: [d]
+explanation:
+  correct: "索引架构中的向量化器负责为文本查询生成嵌入，并且必须与内容所用的嵌入模型相匹配。"
+  wrong:
+    a: "模型不匹配会导致比较结果毫无意义。"
+    b: "这与此无关。"
+    c: "它会把文本查询转换为向量。"

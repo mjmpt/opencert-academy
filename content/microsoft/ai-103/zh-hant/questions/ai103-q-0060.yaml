@@ -1,0 +1,16 @@
+id: ai103-q-0060
+exam: ai-103
+lang: zh-hant
+scenario: "一個團隊在混合查詢上啟用了語意排名器。"
+question: "選出語意排名器提供的兩項能力。"
+options:
+  - { id: a, text: "為每份文件建立嵌入向量" }
+  - { id: b, text: "對結果進行 L2 重新排序" }
+  - { id: c, text: "語意摘要與醒目提示" }
+  - { id: d, text: "以資料庫取代索引" }
+answer: [b, c]
+explanation:
+  correct: "語意排名器會以語言模型重新排序結果，並回傳摘要與答案。它是依用量計費的進階功能。"
+  wrong:
+    a: "嵌入是由嵌入模型或技能完成的。"
+    d: "它不會取代索引。"

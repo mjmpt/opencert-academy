@@ -1,0 +1,17 @@
+id: ai103-q-0050
+exam: ai-103
+lang: de
+scenario: "Eine Chat-App muss personenbezogene Daten in jeder Nachricht schwärzen, bevor sie protokolliert wird, und zwar innerhalb der Anfrage. Ein separater nächtlicher Job schwärzt gespeicherte PDF-Dateien."
+question: "Welche PII-Funktionen passen?"
+options:
+  - { id: a, text: "Document PII für Nachrichten, Text PII für PDFs" }
+  - { id: b, text: "Text PII für Nachrichten, Document PII für PDFs" }
+  - { id: c, text: "Conversation PII für beides" }
+  - { id: d, text: "Text PII für beides" }
+answer: [b]
+explanation:
+  correct: "Text PII liefert synchrone Ergebnisse für Zeichenketten. Document PII verarbeitet PDF-, DOCX- und TXT-Dateien asynchron aus dem Speicher."
+  wrong:
+    a: "Die Zuordnung ist vertauscht."
+    c: "Sie ist für Unterhaltungen und Transkripte gedacht."
+    d: "Text PII verarbeitet Zeichenketten, keine nativen Dateien."

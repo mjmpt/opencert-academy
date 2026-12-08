@@ -1,0 +1,16 @@
+id: ai103-q-0014
+exam: ai-103
+lang: es
+scenario: "Una empresa no quiere acceso público entrante a su recurso de Foundry y quiere que el tráfico saliente de los agentes permanezca en una red privada."
+question: "¿Qué combinación encaja?"
+options:
+  - { id: a, text: "Deshabilitar el acceso a red pública con puntos de conexión privados para entrada y usar inyección de VNet para salida" }
+  - { id: b, text: "Usar puntos de conexión privados solo para salida" }
+  - { id: c, text: "Usar claves de API solo con una regla de firewall" }
+  - { id: d, text: "Usar inyección de VNet solo para entrada" }
+explanation:
+  correct: "La marca de acceso a red pública y los puntos de conexión privados controlan el acceso entrante. La inyección de VNet controla el acceso saliente."
+  wrong:
+    b: "Los puntos de conexión privados controlan el acceso entrante al recurso."
+    c: "Las claves no brindan aislamiento de red."
+    d: "La inyección de VNet controla el tráfico saliente del cómputo del agente."

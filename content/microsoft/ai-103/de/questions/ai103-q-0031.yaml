@@ -1,0 +1,17 @@
+id: ai103-q-0031
+exam: ai-103
+lang: de
+scenario: "Viele Anfragen teilen eine lange Menge an Regeln und Beispielen, danach folgt jedes Mal ein anderer Vertrag. Sie möchten Cache-Treffer erzielen."
+question: "Wie sollten Sie den Prompt aufbauen?"
+options:
+  - { id: a, text: "Den identischen statischen Inhalt zuerst und den variablen Inhalt zuletzt setzen, mit einem Anfang von mindestens 1.024 Tokens" }
+  - { id: b, text: "Zuerst den variablen Inhalt setzen" }
+  - { id: c, text: "Die Beispiele bei jedem Aufruf mischen" }
+  - { id: d, text: "Den Anfang unter 100 Tokens halten" }
+answer: [a]
+explanation:
+  correct: "Prompt Caching nutzt einen identischen Anfang von mindestens 1.024 Tokens wieder. Daher muss der statische Inhalt zuerst stehen."
+  wrong:
+    b: "Ein variabler Anfang verhindert die Wiederverwendung."
+    c: "Ein veränderter Anfang bricht das Caching."
+    d: "Der Anfang muss mindestens 1.024 Tokens umfassen, damit er cachebar ist."

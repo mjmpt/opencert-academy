@@ -1,0 +1,43 @@
+id: cpe-q-0068
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A code reviewer recommends writing:
+  ```cpp
+  delete item;
+  item = nullptr;
+  ```
+question: Why is setting `item = nullptr;` after `delete item;` a good defensive practice?
+options:
+  - { id: a, text: "`delete` leaves the old address in `item` (a dangling pointer); setting `item = nullptr;` ensures any later null check detects it and any accidental second `delete item;` is a safe no-op." }
+  - { id: b, text: "Setting `item = nullptr;` is required for the operating system to actually reclaim the heap memory." }
+  - { id: c, text: "Without `item = nullptr;`, `delete item;` throws a `std::runtime_error`." }
+  - { id: d, text: "Assigning `nullptr` automatically frees any other pointers that also pointed to the same object." }
+answer:
+  - a
+explanation:
+  correct: "`delete` frees the heap block without modifying the pointer variable itself. Resetting `item` to `nullptr` prevents dangling-pointer dereferences guarded by `if (item != nullptr)` and prevents double-delete crashes because `delete nullptr;` does nothing."
+  wrong:
+    b: "`delete item;` immediately releases the object and returns the memory to the C++ allocator regardless of what you assign to `item` afterward."
+    c: "`delete` does not throw `std::runtime_error`."
+    d: "Other copies of the pointer still hold the freed address and remain dangling pointers."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/delete-operator-cpp
+    title: Microsoft Learn delete Operator (C++) reference
+    checked: 2026-12-08
+    expect:
+      - delete
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

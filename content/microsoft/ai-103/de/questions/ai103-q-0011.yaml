@@ -1,0 +1,17 @@
+id: ai103-q-0011
+exam: ai-103
+lang: de
+scenario: "Eine bereitgestellte Bereitstellung bewältigt eine gleichmäßige Last, erhält aber gelegentlich kurze Spitzen über ihrer Kapazität. Sie möchten, dass der Überlauf von einer Pay-as-you-go-Bereitstellung bedient wird."
+question: "Welche Eigenschaft konfigurieren Sie?"
+options:
+  - { id: a, text: "spilloverDeploymentName" }
+  - { id: b, text: "retryDeploymentName" }
+  - { id: c, text: "failoverRegion" }
+  - { id: d, text: "quotaPoolId" }
+answer: [a]
+explanation:
+  correct: "Spillover leitet den Überlauf einer bereitgestellten Bereitstellung an eine Bereitstellung weiter, die in spilloverDeploymentName genannt ist."
+  wrong:
+    b: "Es gibt für den Überlauf keine solche Eigenschaft."
+    c: "Das ist keine dokumentierte Überlauf-Einstellung."
+    d: "Das ist keine dokumentierte Überlauf-Einstellung."

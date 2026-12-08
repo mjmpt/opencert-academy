@@ -1,0 +1,43 @@
+id: sc500-q-0036
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your compliance team requires that an Azure VM's OS disk, data disks, temporary disk, and disk caches are all encrypted with a Customer-Managed Key (CMK) without consuming guest-OS CPU.
+question: Which disk encryption option should you configure?
+options:
+- id: a
+  text: Encryption at host with a Disk Encryption Set
+- id: b
+  text: Default server-side encryption (SSE) only
+- id: c
+  text: Azure Disk Encryption (BitLocker / DM-Crypt)
+- id: d
+  text: Standard security type without encryption
+answer:
+- a
+explanation:
+  correct: Encryption at host encrypts OS, data, temporary disks, and disk caches at the VM host level using a Disk Encryption Set (CMK) with zero guest CPU overhead.
+  wrong:
+    b: Default SSE does not encrypt temporary disks or VM host caches with CMK.
+    c: Azure Disk Encryption runs BitLocker/DM-Crypt inside the guest OS, consuming guest CPU.
+    d: Standard security type alone does not encrypt temporary disks or caches with CMK.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  title: "Overview of managed disk encryption options: Azure Virtual Machines"
+  checked: '2026-12-08'
+  expect:
+  - disk encryption
+  - Azure Disk Encryption
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

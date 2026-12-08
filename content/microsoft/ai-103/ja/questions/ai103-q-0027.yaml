@@ -1,0 +1,16 @@
+id: ai103-q-0027
+exam: ai-103
+lang: ja
+scenario: "パイプラインでは、最初のエージェントがテキストを下書きし、2 つ目のエージェントがレビューし、3 つ目のエージェントが書式設定を行う必要があり、常にこの順序で実行されます。"
+question: "どのオーケストレーション パターンが適していますか。"
+options:
+  - { id: a, text: "Concurrent" }
+  - { id: b, text: "Group chat" }
+  - { id: c, text: "Handoff" }
+  - { id: d, text: "Sequential" }
+explanation:
+  correct: "Sequential オーケストレーションは、固定された順序で 1 つのエージェントから次のエージェントへ作業を引き継ぎます。"
+  wrong:
+    a: "Concurrent はエージェントを並列に実行します。"
+    b: "Group chat は共有会話内でエージェントが議論します。"
+    c: "Handoff は会話に基づいて制御を転送します。"

@@ -1,0 +1,16 @@
+id: ai103-q-0067
+exam: ai-103
+lang: ko
+scenario: "기록 팀이 스캔한 PDF가 텍스트가 포함된 검색 가능한 PDF가 되기를 원합니다."
+question: "어느 모델이 검색 가능한 PDF 기능을 지원합니까?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "prebuilt-invoice" }
+  - { id: d, text: "prebuilt-receipt" }
+explanation:
+  correct: "읽기 OCR 모델인 prebuilt-read만 검색 가능한 PDF 기능을 지원합니다."
+  wrong:
+    b: "읽기 모델만 이 기능을 지원합니다."
+    c: "읽기 모델만 이 기능을 지원합니다."
+    d: "읽기 모델만 이 기능을 지원합니다."

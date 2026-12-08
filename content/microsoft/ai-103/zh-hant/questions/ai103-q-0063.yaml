@@ -1,0 +1,17 @@
+id: ai103-q-0063
+exam: ai-103
+lang: zh-hant
+scenario: "文字切分技能會把文件切分為頁面。每一頁都必須以前一頁結尾的最後 200 個字元開始。"
+question: "在技能中把參數 ____ 設為 200。"
+options:
+  - { id: a, text: "pageOverlapLength" }
+  - { id: b, text: "maximumPageLength" }
+  - { id: c, text: "maximumPagesToTake" }
+  - { id: d, text: "textSplitMode" }
+answer: [a]
+explanation:
+  correct: "pageOverlapLength 設定前一頁結尾有多少文字會成為下一頁的開頭。maximumPageLength 則設定頁面大小。"
+  wrong:
+    b: "maximumPageLength 設定的是頁面大小，而不是重疊長度。"
+    c: "maximumPagesToTake 限制回傳的頁數。"
+    d: "textSplitMode 用來選擇以頁面或句子切分，它並不設定重疊。"

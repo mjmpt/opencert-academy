@@ -1,0 +1,36 @@
+id: cpe-q-0038
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  You are refactoring several multi-way selection blocks in a C++17 codebase to use switch statements.
+question: >
+  Which TWO controlling expression types are valid in a C++ switch statement?
+options:
+  - { id: a, text: "char" }
+  - { id: b, text: "std::string" }
+  - { id: c, text: "double" }
+  - { id: d, text: "enum class Status" }
+answer: [a, d]
+explanation:
+  correct: >
+    C++ switch statements require an integral type (such as int, char, short, long, or bool) or an enumeration type (enum or enum class).
+  wrong:
+    b: std::string is a class type and cannot be used as the controlling expression in switch.
+    c: Floating-point types such as float and double are not allowed in switch statements.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/switch-statement-cpp
+    title: "switch Statement (C++)"
+    checked: 2026-12-08
+    expect: ["switch", "case", "default"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

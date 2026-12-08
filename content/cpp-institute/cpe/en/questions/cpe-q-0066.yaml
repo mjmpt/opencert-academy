@@ -1,0 +1,39 @@
+id: cpe-q-0066
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.5
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A developer is replacing legacy C-style casts with `static_cast` in a C++17 codebase.
+question: Which TWO expressions are valid uses of `static_cast` that compile without error?
+options:
+  - { id: a, text: "`double avg = static_cast<double>(sum) / count;` (where `sum` and `count` are `int`)" }
+  - { id: b, text: "`int* p = static_cast<int*>(raw);` (where `raw` is `void*` holding the address of an `int`)" }
+  - { id: c, text: "`double* dp = static_cast<double*>(ip);` (where `ip` is `int*`)" }
+  - { id: d, text: "`int* mp = static_cast<int*>(cp);` (where `cp` is `const int*`)" }
+answer:
+  - a
+  - b
+explanation:
+  correct: "`static_cast` supports standard numeric conversions (`int` to `double`) and converting `void*` back to a typed pointer (`int*`)."
+  wrong:
+    c: "`static_cast` cannot convert between unrelated concrete pointer types such as `int*` and `double*`."
+    d: "`static_cast` cannot strip away the `const` qualifier; removing `const` requires `const_cast`."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/static-cast-operator
+    title: Microsoft Learn static_cast Operator reference
+    checked: 2026-12-08
+    expect:
+      - static_cast
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

@@ -1,0 +1,44 @@
+id: cpe-q-0065
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  `Device` has a `virtual ~Device() = default;` destructor. Both `Sensor` and `Actuator` inherit publicly from `Device`.
+  ```cpp
+  Actuator act;
+  Device* dev = &act;
+  Sensor* sp = dynamic_cast<Sensor*>(dev);
+  ```
+question: What is the value of `sp` after the `dynamic_cast` executes?
+options:
+  - { id: a, text: "`nullptr`" }
+  - { id: b, text: "A valid `Sensor*` pointing to `act`" }
+  - { id: c, text: "It throws `std::bad_cast`." }
+  - { id: d, text: "It fails to compile because `Actuator` and `Sensor` are sibling classes." }
+answer:
+  - a
+explanation:
+  correct: "Because `dev` actually points to an `Actuator` rather than a `Sensor`, `dynamic_cast<Sensor*>(dev)` fails at runtime and returns `nullptr`."
+  wrong:
+    b: "`act` is an `Actuator`, not a `Sensor`, so `dynamic_cast` will not return a non-null `Sensor*`."
+    c: "`dynamic_cast` throws `std::bad_cast` only when casting a reference (`dynamic_cast<Sensor&>(*dev)`), not when casting a pointer."
+    d: "Casting a polymorphic `Device*` to `Sensor*` is valid at compile time; the mismatch is detected at runtime."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator
+    title: Microsoft Learn dynamic_cast Operator reference
+    checked: 2026-12-08
+    expect:
+      - dynamic_cast
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0049
+exam: ai-103
+lang: fr
+scenario: "Une équipe d'audit a besoin d'une synthèse qui ne peut pas ajouter de faits absents du texte source."
+question: "Quel style convient ?"
+options:
+  - { id: a, text: "Synthèse abstractive" }
+  - { id: b, text: "Légendage d'images" }
+  - { id: c, text: "Synthèse extractive" }
+  - { id: d, text: "Chat libre" }
+answer: [c]
+explanation:
+  correct: "La synthèse extractive sélectionne les phrases les mieux notées du texte source, si bien qu'elle n'invente pas de nouvelles phrases."
+  wrong:
+    a: "Elle rédige de nouvelles phrases et peut introduire des erreurs."
+    b: "Ce n'est pas une synthèse de texte."
+    d: "Elle peut ajouter des faits."

@@ -1,0 +1,49 @@
+id: cpe-q-0060
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  Given these two function overloads:
+  ```cpp
+  void inspect(int v) { std::cout << "A"; }
+  void inspect(int* p) { std::cout << "B"; }
+  ```
+  `main()` executes:
+  ```cpp
+  inspect(0);
+  inspect(nullptr);
+  ```
+question: What does this code print?
+options:
+  - { id: a, text: "`AB`" }
+  - { id: b, text: "`BB`" }
+  - { id: c, text: "`AA`" }
+  - { id: d, text: "It fails to compile because `inspect(nullptr)` is ambiguous." }
+answer:
+  - a
+explanation:
+  correct: "`0` has type `int`, so `inspect(0)` is an exact match for `inspect(int)` and prints `A`. `nullptr` has type `std::nullptr_t` and converts to `int*` (not `int`), so `inspect(nullptr)` calls `inspect(int*)` and prints `B`."
+  wrong:
+    b: "`0` matches `inspect(int)` directly rather than converting to `int*`."
+    c: "`nullptr` does not convert to `int`, so it never calls `inspect(int)`."
+    d: "`nullptr` is specifically designed to resolve this ambiguity by matching only pointer overloads."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: Microsoft Learn Pointers (C++) reference
+    checked: 2026-12-08
+    expect:
+      - Pointers
+      - pointer
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

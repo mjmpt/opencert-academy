@@ -1,0 +1,16 @@
+id: ai103-q-0050
+exam: ai-103
+lang: es
+scenario: "Una aplicación de chat debe ocultar datos personales en cada mensaje antes de registrarlo, dentro de la solicitud. Un trabajo nocturno separado oculta archivos PDF almacenados."
+question: "¿Qué funciones de PII corresponden?"
+options:
+  - { id: a, text: "Document PII para mensajes, Text PII para PDF" }
+  - { id: b, text: "Text PII para mensajes, Document PII para PDF" }
+  - { id: c, text: "Conversation PII para ambos" }
+  - { id: d, text: "Text PII para ambos" }
+explanation:
+  correct: "Text PII devuelve resultados síncronos para cadenas. Document PII maneja archivos PDF, DOCX y TXT de forma asíncrona desde almacenamiento."
+  wrong:
+    a: "El emparejamiento está invertido."
+    c: "Es para conversaciones y transcripciones."
+    d: "Text PII maneja cadenas, no archivos nativos."

@@ -1,0 +1,17 @@
+id: ai103-q-0009
+exam: ai-103
+lang: de
+scenario: "Ein Client ruft eine Bereitstellung auf und erhält während eines Verkehrsspitzes HTTP 429."
+question: "Die 429-Antwort enthält den Header ____, der dem Client angibt, wie lange er vor dem nächsten Versuch warten soll."
+options:
+  - { id: a, text: "x-ratelimit-reset" }
+  - { id: b, text: "retry-after-ms" }
+  - { id: c, text: "wait-time" }
+  - { id: d, text: "timeout-ms" }
+answer: [b]
+explanation:
+  correct: "Eine 429-Antwort enthält den Header retry-after-ms. Clients sollten so lange warten, umleiten oder die Last senken."
+  wrong:
+    a: "Die Hinweise zu 429 bei Bereitstellungen nennen retry-after-ms, nicht diesen Header."
+    c: "wait-time ist kein Header, den der Dienst zurückgibt."
+    d: "timeout-ms ist kein Header, den der Dienst zurückgibt."

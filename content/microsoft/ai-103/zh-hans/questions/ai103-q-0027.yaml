@@ -1,0 +1,17 @@
+id: ai103-q-0027
+exam: ai-103
+lang: zh-hans
+scenario: "一条流水线需要一个代理起草文本，第二个代理审阅，第三个代理排版，并且始终按这个顺序执行。"
+question: "哪种编排模式适合？"
+options:
+  - { id: a, text: "并发" }
+  - { id: b, text: "群聊" }
+  - { id: c, text: "交接" }
+  - { id: d, text: "顺序" }
+answer: [d]
+explanation:
+  correct: "顺序编排会按固定顺序，把工作从一个代理传递给下一个代理。"
+  wrong:
+    a: "并发会让代理并行运行。"
+    b: "群聊让代理在共享对话中讨论。"
+    c: "交接会根据对话内容转移控制权。"

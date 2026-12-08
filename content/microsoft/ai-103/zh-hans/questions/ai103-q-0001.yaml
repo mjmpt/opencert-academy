@@ -1,0 +1,17 @@
+id: ai103-q-0001
+exam: ai-103
+lang: zh-hans
+scenario: "某团队希望只用一个部署，让简单的提示词交给小模型处理，困难的提示词交给大模型处理，并且不需要编写路由代码。"
+question: "哪项 Foundry 功能可以实现这一点？"
+options:
+  - { id: a, text: "微调" }
+  - { id: b, text: "内容过滤器" }
+  - { id: c, text: "模型路由器" }
+  - { id: d, text: "预置部署" }
+answer: [c]
+explanation:
+  correct: "模型路由器是一种为每个提示词选择底层模型的部署。其默认模式为 Balanced。"
+  wrong:
+    a: "微调使用您的数据改变模型，它不会为每个提示词选择模型。"
+    b: "内容过滤器筛查有害内容，它不选择模型。"
+    d: "预置部署为单个模型预留吞吐量。"

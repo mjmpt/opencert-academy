@@ -1,0 +1,16 @@
+id: ai103-q-0052
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe quer controle de tom e traduções de referência para texto de marketing."
+question: "O que o Translator 2026-06-06 exige para tradução baseada em LLM?"
+options:
+  - { id: a, text: "Um recurso do Microsoft Foundry" }
+  - { id: b, text: "Apenas uma rede virtual privada" }
+  - { id: c, text: "Um modelo de fala personalizado" }
+  - { id: d, text: "Nada, NMT oferece suporte a controles de tom" }
+explanation:
+  correct: "A tradução por LLM precisa de um recurso do Foundry. Ela oferece suporte a controles de tom e gênero e até cinco traduções de referência."
+  wrong:
+    b: "Uma rede não é o requisito."
+    c: "Modelos de fala não têm relação."
+    d: "Controles de tom e gênero aplicam-se à tradução baseada em LLM."

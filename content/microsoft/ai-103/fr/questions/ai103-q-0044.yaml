@@ -1,0 +1,17 @@
+id: ai103-q-0044
+exam: ai-103
+lang: fr
+scenario: "Un service de modération appelle l'API d'analyse d'images de Content Safety."
+question: "Quelles valeurs de gravité un résultat d'image peut-il renvoyer ?"
+options:
+  - { id: a, text: "De 0 à 10, par pas de un" }
+  - { id: b, text: "0, 2, 4 ou 6" }
+  - { id: c, text: "Seulement sûr ou non sûr" }
+  - { id: d, text: "De 1 à 5" }
+answer: [b]
+explanation:
+  correct: "L'API de modération d'image ne prend en charge que la sortie FourSeverityLevels, donc les valeurs sont 0, 2, 4 et 6."
+  wrong:
+    a: "L'API d'image n'utilise pas cette échelle."
+    c: "L'API renvoie quatre niveaux de gravité."
+    d: "L'API d'image n'utilise pas cette échelle."

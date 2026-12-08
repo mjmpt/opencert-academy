@@ -1,0 +1,16 @@
+id: ai103-q-0031
+exam: ai-103
+lang: pt-br
+scenario: "Muitas solicitações compartilham um conjunto longo de regras e exemplos, seguido por um contrato diferente a cada vez. Você quer acertos de cache."
+question: "Como você deve estruturar o prompt?"
+options:
+  - { id: a, text: "Colocar o conteúdo estático idêntico primeiro e o conteúdo variável por último, com um prefixo de pelo menos 1.024 tokens" }
+  - { id: b, text: "Colocar o conteúdo variável primeiro" }
+  - { id: c, text: "Embaralhar os exemplos a cada chamada" }
+  - { id: d, text: "Manter o prefixo abaixo de 100 tokens" }
+explanation:
+  correct: "O cache de prompt reutiliza um prefixo idêntico de pelo menos 1.024 tokens, portanto o conteúdo estático deve vir primeiro."
+  wrong:
+    b: "Um prefixo variável impede a reutilização."
+    c: "Alterar o prefixo quebra o cache."
+    d: "O prefixo precisa ter pelo menos 1.024 tokens para ser elegível ao cache."

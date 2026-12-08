@@ -1,0 +1,16 @@
+id: ai103-q-0013
+exam: ai-103
+lang: ko
+scenario: "엔지니어가 Log Analytics에서 KQL을 사용하여 Azure AI Search 요청 로그를 쿼리하려고 합니다. 로그가 나타나지 않습니다."
+question: "검색 서비스에서 무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "의미 체계(semantic) 구성" }
+  - { id: b, text: "Log Analytics로 로그를 보내는 진단 설정" }
+  - { id: c, text: "두 번째 인덱서" }
+  - { id: d, text: "벡터 프로필" }
+explanation:
+  correct: "리소스 로그는 진단 설정이 Log Analytics 작업 영역과 같은 대상으로 로그를 보낼 때만 유지됩니다."
+  wrong:
+    a: "이는 로깅이 아니라 순위 지정을 변경합니다."
+    c: "인덱서는 리소스 로그를 생성하지 않습니다."
+    d: "벡터 프로필은 로깅이 아니라 벡터 검색을 구성합니다."

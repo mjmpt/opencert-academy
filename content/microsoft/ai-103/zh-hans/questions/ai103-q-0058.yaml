@@ -1,0 +1,17 @@
+id: ai103-q-0058
+exam: ai-103
+lang: zh-hans
+scenario: "一场会议需要进行语音到语音的翻译，发言人会切换语言，而且输入语言事先并不确定。"
+question: "哪项功能适合？"
+options:
+  - { id: a, text: "源语言固定的标准语音翻译" }
+  - { id: b, text: "批量转录" }
+  - { id: c, text: "Live Interpreter" }
+  - { id: d, text: "仅文本转语音" }
+answer: [c]
+explanation:
+  correct: "Live Interpreter 会持续识别所说的语言，并支持在同一会话中切换语言。"
+  wrong:
+    a: "必须设置源语言。"
+    b: "批量转录是异步的，并不提供口译功能。"
+    d: "它不进行翻译。"

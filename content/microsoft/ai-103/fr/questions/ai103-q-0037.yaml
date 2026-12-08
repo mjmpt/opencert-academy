@@ -1,0 +1,17 @@
+id: ai103-q-0037
+exam: ai-103
+lang: fr
+scenario: "Une application lance une tâche vidéo Sora 2 et veut le fichier final."
+question: "Comment obtenez-vous le résultat ?"
+options:
+  - { id: a, text: "La requête renvoie la vidéo immédiatement" }
+  - { id: b, text: "Un webhook est la seule option" }
+  - { id: c, text: "Appeler l'API d'images" }
+  - { id: d, text: "Interroger la tâche jusqu'à sa réussite, puis télécharger le contenu" }
+answer: [d]
+explanation:
+  correct: "La génération vidéo est une tâche asynchrone. Interrogez-la jusqu'à succeeded, failed ou cancelled, puis téléchargez la vidéo."
+  wrong:
+    a: "La génération vidéo est asynchrone."
+    b: "Le flux documenté consiste à interroger la tâche."
+    c: "Cette API sert aux images."

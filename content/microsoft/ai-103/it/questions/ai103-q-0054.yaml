@@ -1,0 +1,17 @@
+id: ai103-q-0054
+exam: ai-103
+lang: it
+scenario: "Un'azienda deve trascrivere durante la notte 20.000 registrazioni archiviate di chiamate. Nessuno aspetta i risultati."
+question: "Quale modalità è più adatta?"
+options:
+  - { id: a, text: "Trascrizione in tempo reale" }
+  - { id: b, text: "Trascrizione rapida" }
+  - { id: c, text: "Trascrizione batch" }
+  - { id: d, text: "Voice Live API" }
+answer: [c]
+explanation:
+  correct: "La trascrizione batch elabora in modo asincrono grandi volumi di audio preregistrato."
+  wrong:
+    a: "La trascrizione in tempo reale è per l'audio in diretta."
+    b: "La trascrizione rapida si adatta a un file che serve subito, non a un grande archivio."
+    d: "Voice Live API è per gli agenti vocali in tempo reale."

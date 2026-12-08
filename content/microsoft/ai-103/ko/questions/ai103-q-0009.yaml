@@ -1,0 +1,16 @@
+id: ai103-q-0009
+exam: ai-103
+lang: ko
+scenario: "클라이언트가 배포를 호출하고 트래픽 급증 중에 HTTP 429를 수신합니다."
+question: "429 응답에는 ____ 헤더가 포함되어 있어 클라이언트에 재시도 전 대기 시간을 알려줍니다."
+options:
+  - { id: a, text: "x-ratelimit-reset" }
+  - { id: b, text: "retry-after-ms" }
+  - { id: c, text: "wait-time" }
+  - { id: d, text: "timeout-ms" }
+explanation:
+  correct: "429 응답에는 retry-after-ms 헤더가 포함됩니다. 클라이언트는 해당 시간만큼 대기하거나 리디렉션하거나 부하를 줄여야 합니다."
+  wrong:
+    a: "배포에 대한 429 지침은 이 헤더가 아닌 retry-after-ms를 명시합니다."
+    c: "wait-time은 서비스가 반환하는 헤더가 아닙니다."
+    d: "timeout-ms는 서비스가 반환하는 헤더가 아닙니다."

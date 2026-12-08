@@ -1,0 +1,17 @@
+id: ai103-q-0025
+exam: ai-103
+lang: de
+scenario: "Ein HR-Agent muss eine große, berechtigungsgeschützte Menge an Richtliniendokumenten durchsuchen, die täglich aktualisiert wird."
+question: "Welches Retrieval-Tool passt besser?"
+options:
+  - { id: a, text: "Eine einzelne hochgeladene Datei in einem Vektorspeicher" }
+  - { id: b, text: "Der Code Interpreter" }
+  - { id: c, text: "Das Tool für Azure AI Search (Foundry IQ)" }
+  - { id: d, text: "Ein Memory Store" }
+answer: [c]
+explanation:
+  correct: "Die Dateisuche eignet sich für kleine Dateimengen. Azure AI Search eignet sich für große, berechtigungsgeschützte und häufig aktualisierte Inhalte."
+  wrong:
+    a: "Das eignet sich für eine kleine Menge an Dateien."
+    b: "Er führt Code aus und ist kein Retrieval-Index."
+    d: "Der Speicher hält Nutzerkontext und ist kein Dokumentenindex."

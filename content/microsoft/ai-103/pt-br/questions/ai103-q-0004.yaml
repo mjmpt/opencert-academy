@@ -1,0 +1,16 @@
+id: ai103-q-0004
+exam: ai-103
+lang: pt-br
+scenario: "Uma empresa precisa ler campos de milhares de faturas todos os dias. O layout é comum e os campos são fixos."
+question: "O que você deve escolher primeiro?"
+options:
+  - { id: a, text: "Treinar um novo modelo de base" }
+  - { id: b, text: "Construir um fluxo de trabalho multiagente" }
+  - { id: c, text: "Fazer fine-tuning de um modelo de chat com texto de faturas" }
+  - { id: d, text: "Uma Foundry Tool pré-construída para documentos" }
+explanation:
+  correct: "Quando a tarefa é comum e fixa, uma Foundry Tool pré-construída é mais simples, mais barata e mais previsível do que um modelo geral."
+  wrong:
+    a: "Isso é lento e caro para uma tarefa comum e fixa."
+    b: "Orquestração adiciona complexidade de que a tarefa não precisa."
+    c: "Fine-tuning não é a primeira escolha quando existe uma ferramenta pré-construída."

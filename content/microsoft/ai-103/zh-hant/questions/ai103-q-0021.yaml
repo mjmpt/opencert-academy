@@ -1,0 +1,17 @@
+id: ai103-q-0021
+exam: ai-103
+lang: zh-hant
+scenario: "一個團隊把 API 金鑰存放在應用程式設定中，並想要移除它。"
+question: "在 Foundry SDK 範例中，哪一種憑證做法可以取代金鑰？"
+options:
+  - { id: a, text: "共用密碼" }
+  - { id: b, text: "寫死的權杖" }
+  - { id: c, text: "搭配 Microsoft Entra ID 的 DefaultAzureCredential" }
+  - { id: d, text: "匿名連線" }
+answer: [c]
+explanation:
+  correct: "SDK 範例使用 DefaultAzureCredential，它會以 Microsoft Entra ID 或受管身分登入。"
+  wrong:
+    a: "密碼和金鑰一樣，都是祕密。"
+    b: "寫死的權杖是程式碼中的祕密。"
+    d: "Foundry 不允許匿名呼叫。"

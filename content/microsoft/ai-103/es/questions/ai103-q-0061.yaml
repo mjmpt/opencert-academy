@@ -1,0 +1,16 @@
+id: ai103-q-0061
+exam: ai-103
+lang: es
+scenario: "Un índice almacena vectores creados con text-embedding-3-small. En tiempo de consulta, el texto se convierte en un vector."
+question: "¿Qué debe cumplirse sobre el vectorizador?"
+options:
+  - { id: a, text: "Puede usar cualquier modelo de embedding" }
+  - { id: b, text: "Debe usar un modelo de voz" }
+  - { id: c, text: "Es opcional y no tiene efecto" }
+  - { id: d, text: "Debe coincidir con el modelo de embedding usado para codificar el contenido" }
+explanation:
+  correct: "Un vectorizador en el esquema del índice incrusta consultas de texto y debe coincidir con el modelo de embedding usado para el contenido."
+  wrong:
+    a: "Modelos incompatibles producen comparaciones sin sentido."
+    b: "Esto no guarda relación."
+    c: "Convierte consultas de texto en vectores."

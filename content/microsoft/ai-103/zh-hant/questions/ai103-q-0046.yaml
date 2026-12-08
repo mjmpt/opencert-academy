@@ -1,0 +1,16 @@
+id: ai103-q-0046
+exam: ai-103
+lang: zh-hant
+scenario: "一家公司發布 AI 生成的海報，並希望觀眾與合作夥伴能驗證其來源。"
+question: "選出 Microsoft 在 Foundry 中用來標示 AI 生成內容的兩項技術。"
+options:
+  - { id: a, text: "Content Credentials（C2PA）" }
+  - { id: b, text: "每張圖片上的公開分數" }
+  - { id: c, text: "不可見浮水印" }
+  - { id: d, text: "檔名中的隱藏提示" }
+answer: [a, c]
+explanation:
+  correct: "Foundry 使用以 C2PA 為基礎的 Content Credentials（即已簽章的中繼資料），以及不可見浮水印。"
+  wrong:
+    b: "這不是來源追溯技術。"
+    d: "這不是來源追溯技術。"

@@ -1,0 +1,16 @@
+id: ai103-q-0035
+exam: ai-103
+lang: ja
+scenario: "プロジェクトが引き続き dall-e-3 デプロイを呼び出しており、要求が失敗しています。"
+question: "原因と修正方法は何ですか。"
+options:
+  - { id: a, text: "DALL-E 3 にはマスクが必要になりました" }
+  - { id: b, text: "画像は 50 ピクセルより小さくする必要があります" }
+  - { id: c, text: "dall-e-3 は廃止されたため、gpt-image デプロイを使用します" }
+  - { id: d, text: "Responses API では画像を作成できません" }
+explanation:
+  correct: "dall-e-3 は廃止されており、画像生成には gpt-image モデルを使用します。"
+  wrong:
+    a: "マスクは編集用であり、廃止とは関係ありません。"
+    b: "これは原因ではありません。"
+    d: "これは原因ではありません。"

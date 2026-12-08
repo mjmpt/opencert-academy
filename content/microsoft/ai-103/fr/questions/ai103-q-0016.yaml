@@ -1,0 +1,17 @@
+id: ai103-q-0016
+exam: ai-103
+lang: fr
+scenario: "Un assistant lit des pages web et des e-mails qui peuvent cacher des instructions destinées à le détourner."
+question: "Quel est l'état par défaut de la détection des attaques par document dans Prompt Shields ?"
+options:
+  - { id: a, text: "Activée pour chaque déploiement" }
+  - { id: b, text: "Toujours active et impossible à modifier" }
+  - { id: c, text: "Désactivée tant que vous ne l'activez pas" }
+  - { id: d, text: "Retirée de Foundry" }
+answer: [c]
+explanation:
+  correct: "La détection des attaques par invite utilisateur est activée par défaut. La détection des attaques par document est désactivée par défaut et doit être activée."
+  wrong:
+    a: "La détection des attaques par invite utilisateur est activée par défaut, et non celle des attaques par document."
+    b: "Elle n'est pas imposée."
+    d: "C'est toujours un contrôle documenté."

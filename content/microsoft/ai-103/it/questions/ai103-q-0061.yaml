@@ -1,0 +1,17 @@
+id: ai103-q-0061
+exam: ai-103
+lang: it
+scenario: "Un indice memorizza vettori creati con text-embedding-3-small. Al momento della query, il testo viene convertito in un vettore."
+question: "Cosa deve essere vero per il vectorizer?"
+options:
+  - { id: a, text: "Può usare qualsiasi modello di embedding" }
+  - { id: b, text: "Deve usare un modello vocale" }
+  - { id: c, text: "È facoltativo e non ha effetto" }
+  - { id: d, text: "Deve corrispondere al modello di embedding usato per codificare il contenuto" }
+answer: [d]
+explanation:
+  correct: "Un vectorizer nello schema dell'indice crea l'embedding delle query testuali e deve corrispondere al modello di embedding usato per il contenuto."
+  wrong:
+    a: "Modelli diversi producono confronti privi di significato."
+    b: "Non c'entra."
+    c: "Converte le query testuali in vettori."

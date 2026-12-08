@@ -1,0 +1,16 @@
+id: ai103-q-0060
+exam: ai-103
+lang: it
+scenario: "Un team attiva il semantic ranker su una query ibrida."
+question: "Selezioni le DUE funzionalità che il semantic ranker offre."
+options:
+  - { id: a, text: "Creare embedding per ogni documento" }
+  - { id: b, text: "Riordinamento L2 dei risultati" }
+  - { id: c, text: "Didascalie ed evidenziazioni semantiche" }
+  - { id: d, text: "Sostituire l'indice con un database" }
+answer: [b, c]
+explanation:
+  correct: "Il semantic ranker riordina i risultati con modelli linguistici e restituisce didascalie e risposte. È una funzionalità premium, fatturata in base all'uso."
+  wrong:
+    a: "Gli embedding sono creati da un modello di embedding o da una skill."
+    d: "Non sostituisce l'indice."

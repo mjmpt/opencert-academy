@@ -1,0 +1,16 @@
+id: ai103-q-0015
+exam: ai-103
+lang: fr
+scenario: "Une équipe ajoute un garde-fou pour un agent qui appelle des outils."
+question: "Sélectionnez les DEUX points d'intervention qui s'appliquent aux agents mais pas à un simple appel de modèle."
+options:
+  - { id: a, text: "Entrée utilisateur" }
+  - { id: b, text: "Appel d'outil" }
+  - { id: c, text: "Sortie" }
+  - { id: d, text: "Réponse de l'outil" }
+answer: [b, d]
+explanation:
+  correct: "Les appels de modèle utilisent l'entrée utilisateur et la sortie. Les agents ajoutent les points d'intervention d'appel d'outil et de réponse d'outil."
+  wrong:
+    a: "Ce point s'applique aussi aux appels de modèle."
+    c: "Ce point s'applique aussi aux appels de modèle."

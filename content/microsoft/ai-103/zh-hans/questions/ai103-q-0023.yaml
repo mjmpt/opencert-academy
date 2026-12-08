@@ -1,0 +1,17 @@
+id: ai103-q-0023
+exam: ai-103
+lang: zh-hans
+scenario: "某项服务必须始终从模型获得一个具有固定字段、枚举值且不含多余文字的对象。"
+question: "哪种方法符合要求？"
+options:
+  - { id: a, text: "使用 responses.parse 配合 text_format 类的结构化输出" }
+  - { id: b, text: "加长系统消息，要求输出 JSON" }
+  - { id: c, text: "把 temperature 降为 0" }
+  - { id: d, text: "用正则表达式解析回答" }
+answer: [a]
+explanation:
+  correct: "结构化输出使模型遵循您的架构，responses.parse 则返回带类型的对象。"
+  wrong:
+    b: "在提示词中请求 JSON 并不能保证符合某种架构。"
+    c: "较低的 temperature 无法强制执行架构。"
+    d: "这种做法很脆弱。"

@@ -1,0 +1,17 @@
+id: ai103-q-0030
+exam: ai-103
+lang: zh-hant
+scenario: "一個推理模型回傳的可見答案是空的，而且回應因為達到 token 上限而結束。"
+question: "最可能的原因是什麼？"
+options:
+  - { id: a, text: "推理 token 不計入上限" }
+  - { id: b, text: "上限同時涵蓋推理 token 與可見 token，而且設定得太小" }
+  - { id: c, text: "temperature 設定超過 1" }
+  - { id: d, text: "system 訊息太短" }
+answer: [b]
+explanation:
+  correct: "max_output_tokens 包含推理 token。如果它設得太小，答案可能還沒出現就被截斷。"
+  wrong:
+    a: "推理 token 確實會計入。"
+    c: "temperature 不會造成這個問題。"
+    d: "訊息長度不是原因。"

@@ -1,0 +1,17 @@
+id: ai103-q-0033
+exam: ai-103
+lang: fr
+scenario: "Un modèle de raisonnement est utilisé pour de simples recherches, et coûte trop cher parce qu'il réfléchit longuement."
+question: "Abaissez le paramètre ____ pour réduire le temps de réflexion du modèle."
+options:
+  - { id: a, text: "temperature" }
+  - { id: b, text: "top_p" }
+  - { id: c, text: "reasoning_effort" }
+  - { id: d, text: "max_tokens" }
+answer: [c]
+explanation:
+  correct: "reasoning_effort contrôle la réflexion d'un modèle de raisonnement. Des valeurs plus basses réduisent les jetons de raisonnement, le coût et la latence."
+  wrong:
+    a: "temperature modifie le caractère aléatoire, et non la durée de réflexion d'un modèle de raisonnement."
+    b: "top_p modifie l'échantillonnage des jetons, et non la quantité de raisonnement."
+    d: "max_tokens plafonne la longueur de la sortie. Il n'indique pas au modèle de raisonner moins."

@@ -1,0 +1,47 @@
+id: cpe-q-0041
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A developer writes a function prototype with a default argument and defines it below main():
+  ```cpp
+  int scale(int v, int factor = 3);
+  int main() {
+      std::cout << scale(4);
+      return 0;
+  }
+  int scale(int v, int factor = 3) {
+      return v * factor;
+  }
+  ```
+question: >
+  What is the result of compiling this program?
+options:
+  - { id: a, text: "It compiles and prints 12" }
+  - { id: b, text: "It compiles and prints 4" }
+  - { id: c, text: "Compilation error: default argument for factor is redefined in the definition" }
+  - { id: d, text: "Compilation error: scale cannot be called with one argument" }
+answer: [c]
+explanation:
+  correct: >
+    In C++, a default argument may be specified only once in a given scope. Repeating = 3 in both the prototype and the function definition causes a redefinition compile error. Removing = 3 from the definition fixes the code.
+  wrong:
+    a: Although the logic intends 12, repeating the default argument in the definition prevents compilation.
+    b: The code does not compile due to the repeated default argument.
+    d: A function with a default second parameter can be called with one argument once the duplicate default is removed.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (C++)"
+    checked: 2026-12-08
+    expect: ["Functions", "return"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0008
+exam: ai-103
+lang: fr
+scenario: "Un workflow GitHub Actions déploie un agent hébergé sur Azure. L'équipe ne veut pas stocker de secret de longue durée dans le dépôt."
+question: "Quelle méthode de connexion le workflow doit-il utiliser ?"
+options:
+  - { id: a, text: "Un mot de passe de compte partagé" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "Une clé de compte de stockage" }
+  - { id: d, text: "Une clé d'API validée dans le dépôt" }
+answer: [b]
+explanation:
+  correct: "Le modèle CI/CD utilise OpenID Connect pour que le workflow se connecte à Azure sans secret stocké."
+  wrong:
+    a: "Un mot de passe partagé est un secret, et il n'est pas recommandé."
+    c: "Une clé est un secret de longue durée."
+    d: "Valider une clé dans un dépôt l'expose."

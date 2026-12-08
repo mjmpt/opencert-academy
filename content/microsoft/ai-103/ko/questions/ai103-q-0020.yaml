@@ -1,0 +1,16 @@
+id: ai103-q-0020
+exam: ai-103
+lang: ko
+scenario: "Python 앱이 프로젝트 엔드포인트에서 AIProjectClient를 생성하며, Responses API를 호출하기 위해 OpenAI 호환 클라이언트가 필요합니다."
+question: "해당 클라이언트를 가져오려면 project_client.____()를 호출하십시오."
+options:
+  - { id: a, text: "get_openai_client" }
+  - { id: b, text: "create_openai" }
+  - { id: c, text: "openai_client" }
+  - { id: d, text: "get_responses" }
+explanation:
+  correct: "AIProjectClient는 프로젝트에 연결된 OpenAI 클라이언트를 반환하는 get_openai_client()를 제공합니다."
+  wrong:
+    b: "AIProjectClient에는 create_openai 메서드가 없습니다."
+    c: "openai_client는 메서드 이름이 아닙니다. 메서드는 get_으로 시작합니다."
+    d: "get_responses는 AIProjectClient의 메서드가 아닙니다. Responses API는 OpenAI 클라이언트를 통해 호출됩니다."

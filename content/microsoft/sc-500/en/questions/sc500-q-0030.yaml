@@ -1,0 +1,43 @@
+id: sc500-q-0030
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.3
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You want to view the combined list of AVNM security admin rules, subnet NSG rules, and NIC NSG rules applied to a VM network interface using Azure CLI.
+question: 'Complete the Azure CLI command: az network nic ____ --resource-group rg-app --name vm-web-nic'
+options:
+- id: a
+  text: list-effective-nsg
+- id: b
+  text: show-effective-route-table
+- id: c
+  text: test-ip-flow
+- id: d
+  text: nsg-show
+answer:
+- a
+explanation:
+  correct: '`az network nic list-effective-nsg` returns all effective security rules evaluated on a network interface.'
+  wrong:
+    b: show-effective-route-table displays effective UDR/BGP routes, not security rules.
+    c: test-ip-flow is under `az network watcher`, not `az network nic`.
+    d: nsg-show is not a valid `az network nic` subcommand.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+  title: Azure network security groups overview
+  checked: '2026-12-08'
+  expect:
+  - network security group
+  - application security group
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

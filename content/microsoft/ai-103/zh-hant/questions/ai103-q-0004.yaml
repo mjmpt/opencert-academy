@@ -1,0 +1,17 @@
+id: ai103-q-0004
+exam: ai-103
+lang: zh-hant
+scenario: "某公司每天需要從數千張發票中讀取欄位。版面很常見，欄位也是固定的。"
+question: "您應該先選擇什麼？"
+options:
+  - { id: a, text: "訓練一個新的基礎模型" }
+  - { id: b, text: "建置多代理工作流程" }
+  - { id: c, text: "以發票文字微調聊天模型" }
+  - { id: d, text: "用於文件的預建 Foundry Tool" }
+answer: [d]
+explanation:
+  correct: "當任務常見且固定時，預建的 Foundry Tool 比通用模型更簡單、更便宜，也更可預測。"
+  wrong:
+    a: "對於常見且固定的任務，這既慢又昂貴。"
+    b: "編排會增加這項任務不需要的複雜度。"
+    c: "既然已有預建工具，微調就不應是第一選擇。"

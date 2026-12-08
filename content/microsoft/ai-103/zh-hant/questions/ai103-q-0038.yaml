@@ -1,0 +1,17 @@
+id: ai103-q-0038
+exam: ai-103
+lang: zh-hant
+scenario: "一個 Python 應用程式使用遮罩編輯既有的圖片。"
+question: "呼叫 client.images.____ 來修改提供的圖片。"
+options:
+  - { id: a, text: "generate" }
+  - { id: b, text: "edit" }
+  - { id: c, text: "variation" }
+  - { id: d, text: "mask" }
+answer: [b]
+explanation:
+  correct: "images.generate 會建立新圖片，images.edit 則會修改提供的圖片，並可選擇性地加上遮罩。"
+  wrong:
+    a: "images.generate 會依提示建立新圖片，它不會修改提供的圖片。"
+    c: "使用遮罩編輯圖片並不是 variation 的呼叫。"
+    d: "遮罩是 edit 呼叫的參數，不是一個方法。"

@@ -1,0 +1,40 @@
+id: cpe-q-0054
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A team is comparing a C-style 2D array `int matrix[3][4]` with a 2D vector `std::vector<std::vector<int>> grid` for storing integer tables.
+question: Which TWO statements are true about these multidimensional containers?
+options:
+  - { id: a, text: "`int matrix[3][4]` stores all 12 integers in a single contiguous block in row-major order." }
+  - { id: b, text: "In `std::vector<std::vector<int>>`, each inner vector manages its own separate heap allocation, so rows can have different lengths." }
+  - { id: c, text: "When initializing `int matrix[][4] = {{1, 2, 3, 4}};`, omitting the first dimension fails to compile." }
+  - { id: d, text: "Both `matrix[3][4]` and `grid` automatically throw `std::out_of_range` when indexed with `[]`." }
+answer:
+  - a
+  - b
+explanation:
+  correct: "C-style multidimensional arrays use a single contiguous row-major memory block, whereas `std::vector<std::vector<int>>` is a vector of independent vectors whose rows can differ in length."
+  wrong:
+    c: "C++ allows omitting the leftmost (first) dimension when an initializer is provided, because the compiler deduces it from the initializer rows."
+    d: "Neither C-style `[]` nor `std::vector::operator[]` performs bounds checking; only `std::vector::at()` throws `std::out_of_range`."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/arrays-cpp
+    title: Microsoft Learn Arrays (C++) reference
+    checked: 2026-12-08
+    expect:
+      - Arrays
+      - array
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0013
+exam: ai-103
+lang: it
+scenario: "Un ingegnere vuole interrogare con KQL in Log Analytics i log delle richieste di Azure AI Search. Non compare alcun log."
+question: "Cosa va configurato nel servizio di ricerca?"
+options:
+  - { id: a, text: "Una configurazione semantica" }
+  - { id: b, text: "Un'impostazione diagnostica che invia i log a Log Analytics" }
+  - { id: c, text: "Un secondo indexer" }
+  - { id: d, text: "Un profilo vettoriale" }
+answer: [b]
+explanation:
+  correct: "I log delle risorse vengono conservati solo quando un'impostazione diagnostica li invia a una destinazione, come un workspace di Log Analytics."
+  wrong:
+    a: "Questa configurazione modifica il ranking, non il logging."
+    c: "Un indexer non crea i log delle risorse."
+    d: "Un profilo vettoriale configura la ricerca vettoriale, non il logging."

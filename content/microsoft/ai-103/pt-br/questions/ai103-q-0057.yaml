@@ -1,0 +1,16 @@
+id: ai103-q-0057
+exam: ai-103
+lang: pt-br
+scenario: "Um agente de voz ouve as próprias respostas faladas e responde a elas."
+question: "Qual capacidade do Voice Live resolve isso?"
+options:
+  - { id: a, text: "Uma lista de frases" }
+  - { id: b, text: "Cancelamento de eco, configurado em session.update" }
+  - { id: c, text: "Um modelo de conclusão maior" }
+  - { id: d, text: "Saída de avatar" }
+explanation:
+  correct: "O cancelamento de eco impede que o agente capte a própria saída. Ele é configurado separadamente da supressão de ruído."
+  wrong:
+    a: "Ela melhora o reconhecimento de vocabulário."
+    c: "O tamanho do modelo não impede eco."
+    d: "Um avatar adiciona visuais."

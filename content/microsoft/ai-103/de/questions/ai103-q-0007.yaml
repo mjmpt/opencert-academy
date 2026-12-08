@@ -1,0 +1,17 @@
+id: ai103-q-0007
+exam: ai-103
+lang: de
+scenario: "Ein Skript veröffentlicht einen Prompt Agent und möchte, dass jede Änderung als neue Version gespeichert wird."
+question: "Rufen Sie mit dem Python-SDK project_client.agents.____ auf, um eine neue Version des Agenten anzulegen."
+options:
+  - { id: a, text: "create_agent" }
+  - { id: b, text: "publish_version" }
+  - { id: c, text: "deploy" }
+  - { id: d, text: "create_version" }
+answer: [d]
+explanation:
+  correct: "Die dokumentierte Methode zur Versionierung eines Prompt Agent ist create_version. Sie nimmt einen Agentennamen und eine Definition entgegen."
+  wrong:
+    a: "create_agent ist nicht die Methode, mit der der Schnellstart eine neue Agentenversion speichert."
+    b: "Das SDK hat keine Methode publish_version auf project_client.agents."
+    c: "deploy ist keine Methode von project_client.agents."

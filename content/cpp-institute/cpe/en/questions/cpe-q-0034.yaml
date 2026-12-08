@@ -1,0 +1,47 @@
+id: cpe-q-0034
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A teammate writes the following function using goto:
+  ```cpp
+  void check(bool flag) {
+      if (flag) {
+          goto finish;
+      }
+      int retries = 3;
+  finish:
+      std::cout << "Done\n";
+  }
+  ```
+question: >
+  What happens when you compile this function with a C++17 compiler?
+options:
+  - { id: a, text: "It compiles cleanly and prints Done when flag is true" }
+  - { id: b, text: "Compilation fails because goto jumps past the initialization of retries" }
+  - { id: c, text: "Compilation fails because finish cannot be placed inside the same function" }
+  - { id: d, text: "Undefined behavior at runtime because retries is uninitialized" }
+answer: [b]
+explanation:
+  correct: >
+    C++ forbids a goto statement from jumping forward across the initialization of a variable (int retries = 3;) into a point where that variable is still in scope. The compiler rejects this with a compilation error.
+  wrong:
+    a: Even though finish does not read retries, retries is still in scope at finish, so bypassing its initialization is a compile error.
+    c: Labels are required to be in the same function as the goto statement; placing finish in the same function is normal.
+    d: The program does not compile at all, so there is no runtime undefined behavior.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/goto-statement-cpp
+    title: "goto Statement (C++)"
+    checked: 2026-12-08
+    expect: ["goto", "label"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

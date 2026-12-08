@@ -1,0 +1,43 @@
+id: sc500-q-0052
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You need to ingest Common Event Format (CEF) logs from on-premises Palo Alto firewalls into Microsoft Sentinel using the current recommended architecture.
+question: Which components must you deploy?
+options:
+- id: a
+  text: A Linux log forwarder VM running rsyslog/syslog-ng with the Azure Monitor Agent (AMA) and a Data Collection Rule (DCR), writing to CommonSecurityLog
+- id: b
+  text: The legacy Log Analytics (MMA) agent installed directly on the firewall
+- id: c
+  text: Azure Bastion Standard pointing to the firewall
+- id: d
+  text: A Key Vault Event Grid subscription
+answer:
+- a
+explanation:
+  correct: CEF via AMA uses a Linux log forwarder running rsyslog or syslog-ng plus the Azure Monitor Agent and a Data Collection Rule to ingest CEF events into `CommonSecurityLog`.
+  wrong:
+    b: The legacy MMA agent is retired, and firewalls cannot install the agent directly.
+    c: Azure Bastion does not forward CEF syslog telemetry.
+    d: Key Vault Event Grid does not ingest firewall CEF logs.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-ama
+  title: "Ingest syslog and CEF messages to Microsoft Sentinel: AMA"
+  checked: '2026-12-08'
+  expect:
+  - CEF
+  - Data Collection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

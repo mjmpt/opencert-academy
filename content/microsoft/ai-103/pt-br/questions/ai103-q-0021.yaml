@@ -1,0 +1,16 @@
+id: ai103-q-0021
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe armazena uma chave de API nas configurações do aplicativo e quer removê-la."
+question: "Qual abordagem de credencial substitui chaves nos exemplos do SDK do Foundry?"
+options:
+  - { id: a, text: "Uma senha compartilhada" }
+  - { id: b, text: "Um token fixo no código" }
+  - { id: c, text: "DefaultAzureCredential com Microsoft Entra ID" }
+  - { id: d, text: "Uma conexão anônima" }
+explanation:
+  correct: "Os exemplos do SDK usam DefaultAzureCredential, que faz login com Microsoft Entra ID ou uma identidade gerenciada."
+  wrong:
+    a: "Uma senha é um segredo como uma chave."
+    b: "Um token fixo no código é um segredo no código."
+    d: "O Foundry não permite chamadas anônimas."

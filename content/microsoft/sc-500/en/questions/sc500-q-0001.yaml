@@ -1,0 +1,43 @@
+id: sc500-q-0001
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your security team must replace standing Global Administrator assignments with just-in-time access and require hardware-backed phishing-resistant MFA whenever an administrator activates the role.
+question: Which combination of Microsoft Entra ID features satisfies both requirements?
+options:
+- id: a
+  text: Legacy per-user MFA in Enforced state and permanent active role assignments
+- id: b
+  text: PIM eligible role assignments linked to a Conditional Access authentication context requiring Phishing-resistant MFA
+- id: c
+  text: Microsoft Authenticator number matching with permanent active role assignments
+- id: d
+  text: Self-service password reset (SSPR) combined with SMS one-time passcodes
+answer:
+- b
+explanation:
+  correct: PIM eligible assignments remove standing privilege, and linking a Conditional Access authentication context with Phishing-resistant MFA (FIDO2, Windows Hello for Business, or CBA) enforces strong step-up authentication at activation.
+  wrong:
+    a: Permanent active assignments leave standing privilege active 24/7, and legacy per-user MFA is not phishing-resistant.
+    c: Number matching stops MFA fatigue but does not protect against AiTM phishing proxies, and permanent assignments do not provide just-in-time elevation.
+    d: SSPR does not govern privileged role activation, and SMS is vulnerable to SIM swapping and interception.
+sources:
+- url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+  title: "What is Privileged Identity Management?: Microsoft Entra ID Governance"
+  checked: '2026-12-08'
+  expect:
+  - Privileged Identity Management
+  - eligible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: ai103-q-0051
+exam: ai-103
+lang: es
+scenario: "Un equipo de localización migra a la versión 2026-06-06 de la API de Translator."
+question: "En el nuevo esquema de solicitud, la matriz de elementos a traducir se llama ____."
+options:
+  - { id: a, text: "texts" }
+  - { id: b, text: "items" }
+  - { id: c, text: "values" }
+  - { id: d, text: "inputs" }
+explanation:
+  correct: "La versión 2026-06-06 usa inputs para la matriz de solicitud y value para la matriz de respuesta."
+  wrong:
+    a: "texts no es el nombre del campo en el esquema 2026-06-06."
+    b: "items no es el nombre del campo en el esquema 2026-06-06."
+    c: "value es la matriz de respuesta, y values no es un campo de solicitud."

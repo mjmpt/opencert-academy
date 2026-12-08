@@ -1,0 +1,16 @@
+id: ai103-q-0015
+exam: ai-103
+lang: zh-hans
+scenario: "一个团队为调用工具的代理添加护栏。"
+question: "选出两个适用于代理、但不适用于单纯模型调用的干预点。"
+options:
+  - { id: a, text: "用户输入" }
+  - { id: b, text: "工具调用" }
+  - { id: c, text: "输出" }
+  - { id: d, text: "工具响应" }
+answer: [b, d]
+explanation:
+  correct: "模型调用使用用户输入和输出。代理额外增加了工具调用和工具响应两个干预点。"
+  wrong:
+    a: "这个干预点同样适用于模型调用。"
+    c: "这个干预点同样适用于模型调用。"

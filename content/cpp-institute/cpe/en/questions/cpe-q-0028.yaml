@@ -1,0 +1,44 @@
+id: cpe-q-0028
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A retry routine uses the following loop:
+  ```cpp
+  int count = 5;
+  int runs = 0;
+  do {
+      ++runs;
+  } while (count < 3);
+  ```
+question: >
+  What is the value of runs after the loop finishes?
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "1" }
+  - { id: c, text: "3" }
+  - { id: d, text: "Infinite loop" }
+answer: [b]
+explanation:
+  correct: >
+    do-while is an exit-controlled loop, so its body executes once before the condition (count < 3) is evaluated. After ++runs sets runs to 1, count < 3 is false (5 < 3), and the loop terminates.
+  wrong:
+    a: An entry-controlled while or for loop would execute 0 times, but do-while always runs at least once.
+    c: count is 5, so the condition is false on the first check and does not repeat 3 times.
+    d: Because count < 3 is false at the end of the first iteration, the loop terminates immediately.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/do-while-statement-cpp
+    title: "do-while Statement (C++)"
+    checked: 2026-12-08
+    expect: ["do"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

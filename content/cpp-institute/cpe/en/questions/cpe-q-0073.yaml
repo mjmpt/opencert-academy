@@ -1,0 +1,38 @@
+id: cpe-q-0073
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A colleague wrote two helper functions to update a Counter structure, one taking the structure by value and the other by reference."
+question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n\nstruct Counter {\n    int value;\n};\n\nvoid addByValue(Counter c, int delta) {\n    c.value += delta;\n}\n\nvoid addByRef(Counter& c, int delta) {\n    c.value += delta;\n}\n\nint main() {\n    Counter cnt{10};\n    addByValue(cnt, 5);\n    addByRef(cnt, 3);\n    std::cout << cnt.value << \"\\n\";\n    return 0;\n}\n```"
+options:
+  - { id: a, text: "13" }
+  - { id: b, text: "18" }
+  - { id: c, text: "15" }
+  - { id: d, text: "10" }
+answer:
+  - a
+explanation:
+  correct: "addByValue receives a copy of cnt, so its modification (+5) is discarded when the function returns. addByRef receives a reference to cnt and adds 3 to the original object, yielding 13."
+  wrong:
+    b: "18 would be printed only if addByValue also took Counter&."
+    c: "15 ignores addByRef and assumes addByValue modified cnt."
+    d: "10 ignores the effect of addByRef."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
+    title: "struct (C++) | Microsoft Learn"
+    checked: 2026-12-08
+    expect:
+      - struct
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

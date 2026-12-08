@@ -1,0 +1,43 @@
+id: sc500-q-0017
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: You set an Azure Storage account firewall default action to Deny and added your Azure VM's public IP address to the IP allowlist. However, scripts running on that VM in the same Azure region still receive 403 AuthorizationFailure.
+question: Why is the connection failing and how do you fix it?
+options:
+- id: a
+  text: Same-region Azure VM traffic uses internal Azure IPs; add the VM's VNet subnet rule (service endpoint) or use a Private Endpoint
+- id: b
+  text: Storage firewalls only block IPv6 addresses, so you must disable IPv6 on the VM
+- id: c
+  text: You must enable Shared Key access on the storage account
+- id: d
+  text: You must set minimum TLS version to 1.0
+answer:
+- a
+explanation:
+  correct: Traffic from VMs in the same Azure region to Azure Storage travels over internal Azure IP addresses, bypassing public IP allowlists. Use a VNet subnet rule or Private Endpoint.
+  wrong:
+    b: Storage firewall IP rules evaluate IPv4; the issue is internal Azure routing, not IPv6.
+    c: Shared Key access does not bypass network firewall rules.
+    d: Lowering TLS to 1.0 weakens security and does not resolve firewall routing.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security
+  title: Firewall rules and network access for Azure Blob, Data Lake, Queue, and Table Storage
+  checked: '2026-12-08'
+  expect:
+  - Storage firewall
+  - trusted Azure services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

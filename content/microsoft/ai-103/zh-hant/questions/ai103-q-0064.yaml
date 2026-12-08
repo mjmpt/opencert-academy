@@ -1,0 +1,17 @@
+id: ai103-q-0064
+exam: ai-103
+lang: zh-hant
+scenario: "一個代理透過 MCP 連接到 Foundry IQ 知識庫。"
+question: "對於 Foundry Agent Service，知識庫公開的是哪一個工具？"
+options:
+  - { id: a, text: "search_documents" }
+  - { id: b, text: "kb_query" }
+  - { id: c, text: "knowledge_base_retrieve" }
+  - { id: d, text: "index_lookup" }
+answer: [c]
+explanation:
+  correct: "knowledge_base_retrieve 是目前唯一支援用於 Foundry Agent Service 的知識庫工具。"
+  wrong:
+    a: "這不是文件記載的工具。"
+    b: "這不是文件記載的工具。"
+    d: "這不是文件記載的工具。"

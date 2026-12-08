@@ -1,0 +1,42 @@
+id: sc500-q-0055
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are creating a custom log table in a Microsoft Sentinel Log Analytics workspace to store JSON audit logs from an internal payment service via the Logs Ingestion API.
+question: 'Complete the Azure CLI command with a valid custom table name suffix: az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____'
+options:
+- id: a
+  text: _CL
+- id: b
+  text: _LOG
+- id: c
+  text: _AZ
+- id: d
+  text: _JSON
+answer:
+- a
+explanation:
+  correct: Custom log tables in Azure Monitor Log Analytics / Microsoft Sentinel must end with the `_CL` suffix.
+  wrong:
+    b: '`_LOG` is not the required custom table suffix in Log Analytics.'
+    c: '`_AZ` is not a valid custom table suffix.'
+    d: '`_JSON` is not the required custom table suffix.'
+sources:
+- url: https://learn.microsoft.com/en-us/azure/sentinel/create-custom-connector
+  title: Resources for creating Microsoft Sentinel custom connectors
+  checked: '2026-12-08'
+  expect:
+  - custom
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

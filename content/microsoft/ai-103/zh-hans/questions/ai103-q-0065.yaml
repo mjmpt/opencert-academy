@@ -1,0 +1,17 @@
+id: ai103-q-0065
+exam: ai-103
+lang: zh-hans
+scenario: "知识库的检索推理强度被设置为 minimal。"
+question: "在查询规划阶段会发生什么？"
+options:
+  - { id: a, text: "由模型规划五个子查询" }
+  - { id: b, text: "请求被拒绝" }
+  - { id: c, text: "随机选择一个来源" }
+  - { id: d, text: "跳过基于模型的规划，搜索所有候选来源" }
+answer: [d]
+explanation:
+  correct: "在 minimal 推理强度下，会跳过基于模型的规划，并搜索所有候选来源。应显式设置推理强度。"
+  wrong:
+    a: "在低和中推理强度下才使用基于模型的规划。"
+    b: "请求不会被拒绝。"
+    c: "候选来源都会被搜索。"

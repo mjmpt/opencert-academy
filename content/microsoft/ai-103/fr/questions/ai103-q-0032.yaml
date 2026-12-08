@@ -1,0 +1,17 @@
+id: ai103-q-0032
+exam: ai-103
+lang: fr
+scenario: "Un développeur modifie temperature et top_p dans la même expérience et ne peut pas dire lequel a aidé."
+question: "Quelle est la pratique recommandée ?"
+options:
+  - { id: a, text: "Modifier les deux et comparer" }
+  - { id: b, text: "Toujours régler les deux sur 1" }
+  - { id: c, text: "Supprimer le message système" }
+  - { id: d, text: "Modifier un seul paramètre d'échantillonnage à la fois" }
+answer: [d]
+explanation:
+  correct: "Modifiez soit temperature, soit top_p à la fois, pour voir ce que fait chacun."
+  wrong:
+    a: "Vous ne pouvez pas séparer leurs effets."
+    b: "Ce n'est pas une recommandation."
+    c: "Cela n'a aucun rapport."

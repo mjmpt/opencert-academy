@@ -1,0 +1,17 @@
+id: ai103-q-0013
+exam: ai-103
+lang: fr
+scenario: "Un ingénieur veut interroger les journaux de requêtes d'Azure AI Search avec KQL dans Log Analytics. Aucun journal n'apparaît."
+question: "Que faut-il configurer sur le service de recherche ?"
+options:
+  - { id: a, text: "Une configuration sémantique" }
+  - { id: b, text: "Un paramètre de diagnostic qui envoie les journaux vers Log Analytics" }
+  - { id: c, text: "Un second indexeur" }
+  - { id: d, text: "Un profil vectoriel" }
+answer: [b]
+explanation:
+  correct: "Les journaux de ressource ne sont conservés que si un paramètre de diagnostic les envoie vers une destination, comme un espace de travail Log Analytics."
+  wrong:
+    a: "Ce réglage modifie le classement, et non la journalisation."
+    c: "Un indexeur ne crée pas de journaux de ressource."
+    d: "Un profil vectoriel configure la recherche vectorielle, et non la journalisation."

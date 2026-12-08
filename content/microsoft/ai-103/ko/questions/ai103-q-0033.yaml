@@ -1,0 +1,16 @@
+id: ai103-q-0033
+exam: ai-103
+lang: ko
+scenario: "추론 모델이 간단한 조회에 사용되고 있으며, 오래 사고하기 때문에 비용이 너무 많이 듭니다."
+question: "모델이 사고하는 양을 줄이려면 매개변수 ____의 값을 낮추십시오."
+options:
+  - { id: a, text: "temperature" }
+  - { id: b, text: "top_p" }
+  - { id: c, text: "reasoning_effort" }
+  - { id: d, text: "max_tokens" }
+explanation:
+  correct: "reasoning_effort는 추론 모델이 사고하는 정도를 제어합니다. 값을 낮추면 추론 토큰, 비용 및 지연 시간이 줄어듭니다."
+  wrong:
+    a: "temperature는 무작위성을 변경할 뿐 추론 모델이 사고하는 시간을 변경하지 않습니다."
+    b: "top_p는 토큰 샘플링을 변경할 뿐 추론량을 변경하지 않습니다."
+    d: "max_tokens는 출력 길이를 제한하며 모델에 추론을 줄이도록 지시하지 않습니다."

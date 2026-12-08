@@ -1,0 +1,16 @@
+id: ai103-q-0020
+exam: ai-103
+lang: ja
+scenario: "Python アプリがプロジェクト エンドポイントから AIProjectClient を作成し、Responses API を呼び出すために OpenAI 互換クライアントを必要としています。"
+question: "そのクライアントを取得するには project_client.____() を呼び出します。"
+options:
+  - { id: a, text: "get_openai_client" }
+  - { id: b, text: "create_openai" }
+  - { id: c, text: "openai_client" }
+  - { id: d, text: "get_responses" }
+explanation:
+  correct: "AIProjectClient には get_openai_client() があり、プロジェクトに接続された OpenAI クライアントを返します。"
+  wrong:
+    b: "AIProjectClient には create_openai メソッドはありません。"
+    c: "openai_client はメソッド名ではありません。メソッドは get_ で始まります。"
+    d: "get_responses は AIProjectClient のメソッドではありません。Responses API は OpenAI クライアント経由で呼び出します。"

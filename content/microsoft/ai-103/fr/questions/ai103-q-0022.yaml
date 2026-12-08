@@ -1,0 +1,17 @@
+id: ai103-q-0022
+exam: ai-103
+lang: fr
+scenario: "Un modèle renvoie un appel d'outil nommé get_order_status avec un identifiant de commande."
+question: "Que se passe-t-il ensuite dans l'appel de fonction ?"
+options:
+  - { id: a, text: "Le modèle exécute la fonction de lui-même" }
+  - { id: b, text: "Le service exécute la fonction dans Foundry" }
+  - { id: c, text: "L'appel est ignoré jusqu'à la prochaine invite" }
+  - { id: d, text: "Votre code exécute la fonction et renvoie le résultat avec l'identifiant de l'appel d'outil" }
+answer: [d]
+explanation:
+  correct: "Le modèle ne fait que demander l'appel. Votre application exécute la fonction et renvoie la sortie avec le tool_call_id correspondant."
+  wrong:
+    a: "Le modèle n'exécute jamais votre code."
+    b: "Foundry n'exécute pas votre fonction personnalisée."
+    c: "L'appel doit être traité."

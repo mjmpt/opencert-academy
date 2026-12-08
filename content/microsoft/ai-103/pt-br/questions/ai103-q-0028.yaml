@@ -1,0 +1,16 @@
+id: ai103-q-0028
+exam: ai-103
+lang: pt-br
+scenario: "Uma ferramenta pode emitir reembolsos. Uma pessoa precisa aprovar cada chamada antes que ela seja executada."
+question: "Qual configuração de modo de aprovação o Agent Framework documenta para isso?"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+explanation:
+  correct: "Definir approval_mode como always_require pausa a chamada até que uma pessoa responda."
+  wrong:
+    b: "Isso executa a ferramenta sem pausa."
+    c: "Esta não é a configuração documentada para pausar."
+    d: "Registrar em log não pausa a ferramenta."

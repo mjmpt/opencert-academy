@@ -1,0 +1,45 @@
+id: cpe-q-0026
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  While reviewing an access-control check, you spot the following snippet:
+  ```cpp
+  int level = 1;
+  if (level = 0) {
+      std::cout << "Denied";
+  } else {
+      std::cout << "Granted";
+  }
+  ```
+question: >
+  What does this code print, and what is the final value of level?
+options:
+  - { id: a, text: "Prints Denied, level is 1" }
+  - { id: b, text: "Prints Granted, level is 0" }
+  - { id: c, text: "Prints Denied, level is 0" }
+  - { id: d, text: "Compilation error because = is not allowed inside if" }
+answer: [b]
+explanation:
+  correct: >
+    The condition uses assignment (=) instead of equality (==). It assigns 0 to level and evaluates to 0, which converts to false in a boolean context, so the else branch runs and prints Granted while level becomes 0.
+  wrong:
+    a: level = 0 overwrites level with 0 and evaluates to false, not true.
+    c: Assigning 0 produces a falsy value (0 converts to false), so the if branch is skipped and the else branch runs.
+    d: Assignment inside an if condition is syntactically valid in C++, though compilers with -Wall warn about it.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/if-else-statement-cpp
+    title: "if-else Statement (C++)"
+    checked: 2026-12-08
+    expect: ["if-else", "condition"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

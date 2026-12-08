@@ -1,0 +1,17 @@
+id: ai103-q-0028
+exam: ai-103
+lang: zh-hant
+scenario: "一個工具可以發出退款。每次呼叫在執行前，都必須由人員核准。"
+question: "Agent Framework 文件中為此記載的核准模式設定是什麼？"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+answer: [a]
+explanation:
+  correct: "將 approval_mode 設為 always_require，會讓呼叫暫停，直到有人回應為止。"
+  wrong:
+    b: "這會讓工具不經暫停就執行。"
+    c: "這不是文件中記載的暫停設定。"
+    d: "記錄並不會暫停工具。"

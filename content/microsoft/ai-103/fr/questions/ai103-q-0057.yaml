@@ -1,0 +1,17 @@
+id: ai103-q-0057
+exam: ai-103
+lang: fr
+scenario: "Un agent vocal entend ses propres réponses parlées et y réagit."
+question: "Quelle fonctionnalité de Voice Live règle ce problème ?"
+options:
+  - { id: a, text: "Une liste de phrases" }
+  - { id: b, text: "L'annulation d'écho, configurée dans session.update" }
+  - { id: c, text: "Un modèle de complétion plus grand" }
+  - { id: d, text: "La sortie avatar" }
+answer: [b]
+explanation:
+  correct: "L'annulation d'écho empêche l'agent de capter sa propre sortie. Elle se configure séparément de la suppression du bruit."
+  wrong:
+    a: "Elle améliore la reconnaissance du vocabulaire."
+    c: "La taille du modèle n'empêche pas l'écho."
+    d: "Un avatar ajoute des visuels."

@@ -1,0 +1,17 @@
+id: ai103-q-0067
+exam: ai-103
+lang: fr
+scenario: "Une équipe chargée des archives veut que des PDF numérisés deviennent des PDF consultables, avec le texte intégré."
+question: "Quel modèle prend en charge la fonctionnalité de PDF consultable ?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "prebuilt-invoice" }
+  - { id: d, text: "prebuilt-receipt" }
+answer: [a]
+explanation:
+  correct: "Seul le modèle OCR Read, prebuilt-read, prend en charge la fonctionnalité de PDF consultable."
+  wrong:
+    b: "Seul le modèle Read prend en charge cette fonctionnalité."
+    c: "Seul le modèle Read prend en charge cette fonctionnalité."
+    d: "Seul le modèle Read prend en charge cette fonctionnalité."

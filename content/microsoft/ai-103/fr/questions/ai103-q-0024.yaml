@@ -1,0 +1,17 @@
+id: ai103-q-0024
+exam: ai-103
+lang: fr
+scenario: "Une application RAG affirme parfois des faits absents des passages récupérés."
+question: "Quel évaluateur mesure ce problème ?"
+options:
+  - { id: a, text: "Fluidité" }
+  - { id: b, text: "Ancrage" }
+  - { id: c, text: "Cohérence" }
+  - { id: d, text: "Violence" }
+answer: [b]
+explanation:
+  correct: "L'évaluateur d'ancrage vérifie que la réponse est étayée par le contexte fourni."
+  wrong:
+    a: "La fluidité mesure la qualité de la langue."
+    c: "La cohérence mesure l'enchaînement logique."
+    d: "C'est un évaluateur de sécurité."

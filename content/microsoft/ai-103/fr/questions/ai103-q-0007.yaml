@@ -1,0 +1,17 @@
+id: ai103-q-0007
+exam: ai-103
+lang: fr
+scenario: "Un script publie un agent de prompt et souhaite que chaque modification soit stockée comme une nouvelle version."
+question: "Avec le SDK Python, appelez project_client.agents.____ pour créer une nouvelle version de l'agent."
+options:
+  - { id: a, text: "create_agent" }
+  - { id: b, text: "publish_version" }
+  - { id: c, text: "deploy" }
+  - { id: d, text: "create_version" }
+answer: [d]
+explanation:
+  correct: "La méthode documentée pour versionner un agent de prompt est create_version, qui prend un nom d'agent et une définition."
+  wrong:
+    a: "create_agent n'est pas la méthode que le guide de démarrage utilise pour stocker une nouvelle version d'agent."
+    b: "Le SDK n'a pas de méthode publish_version sur project_client.agents."
+    c: "deploy n'est pas une méthode de project_client.agents."

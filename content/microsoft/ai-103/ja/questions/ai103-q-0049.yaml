@@ -1,0 +1,16 @@
+id: ai103-q-0049
+exam: ai-103
+lang: ja
+scenario: "監査チームが、元のテキストにない事実を追加できない要約を必要としています。"
+question: "どのスタイルが適していますか？"
+options:
+  - { id: a, text: "抽象的要約 (Abstractive summarization)" }
+  - { id: b, text: "画像キャプション生成" }
+  - { id: c, text: "抽出的要約 (Extractive summarization)" }
+  - { id: d, text: "自由形式のチャット" }
+explanation:
+  correct: "抽出的要約は元のテキストからスコアの高い文を選択するため、新しい文を作り出しません。"
+  wrong:
+    a: "新しい文を作成するため、誤りが追加される可能性があります。"
+    b: "これはテキスト要約ではありません。"
+    d: "事実が追加される可能性があります。"

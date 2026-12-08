@@ -1,0 +1,16 @@
+id: ai103-q-0038
+exam: ai-103
+lang: ja
+scenario: "Python アプリがマスクを使用して既存の画像を編集します。"
+question: "指定した画像を修正するには client.images.____ を呼び出します。"
+options:
+  - { id: a, text: "generate" }
+  - { id: b, text: "edit" }
+  - { id: c, text: "variation" }
+  - { id: d, text: "mask" }
+explanation:
+  correct: "images.generate は新しい画像を作成し、images.edit はオプションのマスクを使用して提供された画像を修正します。"
+  wrong:
+    a: "images.generate はプロンプトから新しい画像を作成します。指定された画像を修正するものではありません。"
+    c: "variation はマスクを使用して画像を編集するための呼び出しではありません。"
+    d: "mask は edit 呼び出しのパラメーターであり、メソッドではありません。"

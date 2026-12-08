@@ -1,0 +1,43 @@
+id: sc500-q-0014
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: You need to delegate permission to a junior team so they can update credentials on one specific Microsoft Entra application registration without modifying any other app registrations in the tenant.
+question: What should you configure?
+options:
+- id: a
+  text: Create a custom Microsoft Entra role with microsoft.directory/applications/credentials/update and assign it scoped to that specific application registration
+- id: b
+  text: Assign the built-in Application Administrator role at the tenant scope
+- id: c
+  text: Create a custom Azure RBAC role with Microsoft.Compute/* actions
+- id: d
+  text: Assign the Azure Resource Group Contributor role
+answer:
+- a
+explanation:
+  correct: Microsoft Entra custom roles support fine-grained `microsoft.directory/*` permissions and can be scoped to an individual application registration or Administrative Unit.
+  wrong:
+    b: Application Administrator grants broad management rights over all applications in the directory.
+    c: Azure RBAC custom roles govern Azure resources, not Microsoft Entra application registrations.
+    d: Resource Group Contributor applies to Azure resources, not Entra directory objects.
+sources:
+- url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/custom-create
+  title: "Create a custom role in Microsoft Entra ID: Microsoft Entra ID"
+  checked: '2026-12-08'
+  expect:
+  - custom role
+  - Microsoft Entra
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

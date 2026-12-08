@@ -1,0 +1,17 @@
+id: ai103-q-0014
+exam: ai-103
+lang: fr
+scenario: "Une entreprise ne veut aucun accès public entrant à sa ressource Foundry, et veut que le trafic sortant des agents reste sur un réseau privé."
+question: "Quelle combinaison convient ?"
+options:
+  - { id: a, text: "Désactiver l'accès réseau public avec des points de terminaison privés pour l'entrant, et utiliser l'injection dans un VNet pour le sortant" }
+  - { id: b, text: "Utiliser des points de terminaison privés pour le sortant uniquement" }
+  - { id: c, text: "Utiliser des clés d'API avec une seule règle de pare-feu" }
+  - { id: d, text: "Utiliser l'injection dans un VNet pour l'entrant uniquement" }
+answer: [a]
+explanation:
+  correct: "L'indicateur d'accès réseau public et les points de terminaison privés contrôlent l'accès entrant. L'injection dans un VNet contrôle l'accès sortant."
+  wrong:
+    b: "Les points de terminaison privés contrôlent l'accès entrant à la ressource."
+    c: "Les clés n'assurent aucune isolation réseau."
+    d: "L'injection dans un VNet contrôle le trafic sortant des ressources de calcul des agents."

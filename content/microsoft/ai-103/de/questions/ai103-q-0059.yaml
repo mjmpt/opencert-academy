@@ -1,0 +1,17 @@
+id: ai103-q-0059
+exam: ai-103
+lang: de
+scenario: "Eine Suchanfrage enthält sowohl eine Textabfrage als auch eine Vektorabfrage."
+question: "Wie werden die beiden Ergebnismengen kombiniert?"
+options:
+  - { id: a, text: "Reciprocal Rank Fusion (RRF)" }
+  - { id: b, text: "Nur die Textergebnisse bleiben erhalten" }
+  - { id: c, text: "Ein zufälliges Zusammenführen" }
+  - { id: d, text: "Die Vektorergebnisse werden nach dem Sortieren verworfen" }
+answer: [a]
+explanation:
+  correct: "Die hybride Suche führt Volltext- und Vektorabfragen parallel aus und fügt die Ergebnisse mit Reciprocal Rank Fusion zusammen."
+  wrong:
+    b: "Beide Ergebnismengen werden zusammengeführt."
+    c: "Das Zusammenführen erfolgt nicht zufällig."
+    d: "Sie sind Teil der zusammengeführten Rangliste."

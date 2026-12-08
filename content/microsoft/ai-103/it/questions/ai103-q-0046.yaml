@@ -1,0 +1,16 @@
+id: ai103-q-0046
+exam: ai-103
+lang: it
+scenario: "Un'azienda pubblica poster generati con l'IA e vuole che spettatori e partner possano verificarne l'origine."
+question: "Selezioni le DUE tecnologie che Microsoft usa per contrassegnare i contenuti generati dall'IA in Foundry."
+options:
+  - { id: a, text: "Content Credentials (C2PA)" }
+  - { id: b, text: "Un punteggio pubblico su ogni immagine" }
+  - { id: c, text: "Filigrane invisibili" }
+  - { id: d, text: "Un prompt nascosto nel nome del file" }
+answer: [a, c]
+explanation:
+  correct: "Foundry usa Content Credentials basate su C2PA, cioè metadati firmati, e filigrane invisibili."
+  wrong:
+    b: "Non è una tecnologia di provenienza."
+    d: "Non è una tecnologia di provenienza."

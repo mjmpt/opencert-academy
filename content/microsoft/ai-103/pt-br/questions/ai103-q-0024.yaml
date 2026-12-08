@@ -1,0 +1,16 @@
+id: ai103-q-0024
+exam: ai-103
+lang: pt-br
+scenario: "Um aplicativo RAG às vezes afirma fatos que não estão nos trechos recuperados."
+question: "Qual avaliador mede esse problema?"
+options:
+  - { id: a, text: "Fluency" }
+  - { id: b, text: "Groundedness" }
+  - { id: c, text: "Coherence" }
+  - { id: d, text: "Violence" }
+explanation:
+  correct: "O avaliador groundedness verifica se a resposta tem apoio no contexto fornecido."
+  wrong:
+    a: "Fluency mede qualidade da linguagem."
+    c: "Coherence mede fluxo lógico."
+    d: "Esse é um avaliador de segurança."

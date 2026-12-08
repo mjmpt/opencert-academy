@@ -1,0 +1,17 @@
+id: ai103-q-0024
+exam: ai-103
+lang: zh-hant
+scenario: "一個 RAG 應用程式有時會陳述檢索段落中不存在的事實。"
+question: "哪一個評估器能衡量這個問題？"
+options:
+  - { id: a, text: "流暢度" }
+  - { id: b, text: "基礎性" }
+  - { id: c, text: "連貫性" }
+  - { id: d, text: "暴力" }
+answer: [b]
+explanation:
+  correct: "基礎性評估器會檢查答案是否有提供的脈絡作為依據。"
+  wrong:
+    a: "流暢度衡量的是語言品質。"
+    c: "連貫性衡量的是邏輯的流暢程度。"
+    d: "這是安全評估器。"

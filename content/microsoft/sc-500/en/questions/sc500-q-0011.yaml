@@ -1,0 +1,43 @@
+id: sc500-q-0011
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You assign a Modify Azure Policy at the subscription scope to enable HTTPS-only on all Storage accounts. New storage accounts are updated automatically, but 18 existing storage accounts still show as Non-compliant.
+question: What must you do to bring the 18 existing storage accounts into compliance?
+options:
+- id: a
+  text: Create a remediation task for the policy assignment using its managed identity
+- id: b
+  text: Change the policy effect from Modify to Audit
+- id: c
+  text: Apply a ReadOnly resource lock to the subscription
+- id: d
+  text: Assign the User Access Administrator role to all storage owners
+answer:
+- a
+explanation:
+  correct: Modify and DeployIfNotExists policies apply to new/updated resources automatically, while existing non-compliant resources require a remediation task.
+  wrong:
+    b: Audit only logs non-compliance; it never modifies existing resources.
+    c: A ReadOnly lock blocks modifications, preventing remediation.
+    d: Assigning User Access Administrator does not trigger Azure Policy remediation.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+  title: "Overview of Azure Policy: Azure Policy"
+  checked: '2026-12-08'
+  expect:
+  - Azure Policy
+  - policy definition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

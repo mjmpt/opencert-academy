@@ -1,0 +1,31 @@
+id: cpe-q-0015
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer writes: unsigned int val = 3u; val <<= 2; val >>= 1;"
+question: "What is the final value of val?"
+options:
+  - { id: a, text: "3" }
+  - { id: b, text: "6" }
+  - { id: c, text: "12" }
+  - { id: d, text: "1" }
+answer: [b]
+explanation:
+  correct: "3 (0b0011) shifted left by 2 becomes 12 (0b1100); shifted right by 1 becomes 6 (0b0110)."
+  wrong:
+    a: "3 would result if left and right shift counts were equal."
+    c: "12 is the intermediate value after val <<= 2; before val >>= 1;."
+    d: "1 would result from shifting 3 right by 1 without the earlier left shift."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/bitwise-and-operator-amp
+    title: "Bitwise AND operator: & (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["Bitwise AND"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

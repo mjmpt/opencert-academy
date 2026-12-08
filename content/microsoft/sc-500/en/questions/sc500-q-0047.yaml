@@ -1,0 +1,42 @@
+id: sc500-q-0047
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Your company acquired an AWS environment with 15 AWS accounts and wants Defender for Cloud to automatically discover both existing and newly created AWS accounts.
+question: How should you onboard AWS in Defender for Cloud?
+options:
+- id: a
+  text: Create an AWS Organization connector using the generated CloudFormation StackSet in the AWS management account
+- id: b
+  text: Install the Azure Connected Machine agent manually without an AWS connector
+- id: c
+  text: Create a separate Azure Resource Lock for each AWS account
+- id: d
+  text: Use Microsoft Defender EASM as the sole AWS posture connector
+answer:
+- a
+explanation:
+  correct: Connecting at the AWS Organization level with the Defender for Cloud CloudFormation StackSet automatically discovers and protects all current and future member accounts.
+  wrong:
+    b: Manual Arc agents on EC2 instances do not provide AWS IAM/S3/CSPM posture visibility.
+    c: Azure Resource Locks only apply to Azure ARM resources, not AWS accounts.
+    d: Defender EASM discovers external public assets from the outside in, not internal AWS IAM/config posture.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-aws
+  title: "Connect your AWS Account: Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - AWS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

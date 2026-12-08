@@ -1,0 +1,16 @@
+id: ai103-q-0026
+exam: ai-103
+lang: pt-br
+scenario: "Um agente de compras usa um memory store. As preferências de um usuário nunca podem aparecer para outro usuário."
+question: "O que isola as memórias por usuário?"
+options:
+  - { id: a, text: "O nome da implantação do modelo" }
+  - { id: b, text: "O valor de scope nas chamadas ao memory store" }
+  - { id: c, text: "O número da versão do agente" }
+  - { id: d, text: "A configuração de temperatura" }
+explanation:
+  correct: "A memória é isolada por scope, por exemplo um ID de usuário, para que as memórias de um usuário não sejam retornadas para outro."
+  wrong:
+    a: "O nome da implantação não isola memória."
+    c: "Versões não isolam usuários."
+    d: "Temperatura afeta apenas a aleatoriedade."

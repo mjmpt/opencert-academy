@@ -1,0 +1,42 @@
+id: sc500-q-0059
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your SOC wants to deploy autonomous AI workflows that continuously triage user-reported phishing emails in Microsoft Defender and identify Conditional Access policy gaps in Microsoft Entra, as well as browse vetted partner-built security agents.
+question: Which Security Copilot capabilities provide these?
+options:
+- id: a
+  text: Microsoft agents (Phishing Triage Agent, Conditional Access Optimization Agent) and Security Store agents
+- id: b
+  text: Azure Bastion Developer SKU and Network Watcher
+- id: c
+  text: Azure Storage stored access policies
+- id: d
+  text: Azure Policy ReadOnly resource locks
+answer:
+- a
+explanation:
+  correct: Security Copilot provides first-party Microsoft agents (such as Phishing Triage and Conditional Access Optimization) alongside partner-built agents in the Microsoft Security Store.
+  wrong:
+    b: Azure Bastion and Network Watcher are Azure networking tools, not Security Copilot agents.
+    c: Stored access policies govern Azure Storage SAS tokens.
+    d: Resource locks prevent Azure resource modifications or deletions.
+sources:
+- url: https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot
+  title: What is Microsoft Security Copilot?
+  checked: '2026-12-08'
+  expect:
+  - Security Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

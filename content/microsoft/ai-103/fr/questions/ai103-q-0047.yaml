@@ -1,0 +1,17 @@
+id: ai103-q-0047
+exam: ai-103
+lang: fr
+scenario: "Les téléversements échouent lorsqu'une image est envoyée à l'API Analyze image."
+question: "Quelle limite d'entrée s'applique ?"
+options:
+  - { id: a, text: "Au maximum 100 x 100 pixels" }
+  - { id: b, text: "Au maximum 10 Mo, sans limite de pixels" }
+  - { id: c, text: "Seules les URL de blob sont autorisées" }
+  - { id: d, text: "Au maximum 7 200 x 7 200 pixels et 4 Mo, et au minimum 50 x 50 pixels" }
+answer: [d]
+explanation:
+  correct: "Le guide de démarrage rapide indique un maximum de 7 200 x 7 200 pixels et 4 Mo, et un minimum de 50 x 50 pixels."
+  wrong:
+    a: "C'est bien trop petit."
+    b: "La limite est de 4 Mo."
+    c: "Un contenu base64 ou une URL de blob peut être utilisé."

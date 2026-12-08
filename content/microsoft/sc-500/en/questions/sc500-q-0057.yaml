@@ -1,0 +1,43 @@
+id: sc500-q-0057
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You want SOC engineers to run Security Copilot prompts, build and share promptbooks, and use approved plugins, without letting them change workspace data residency settings or upload custom plugins.
+question: Which Security Copilot role and Owner setting should you configure?
+options:
+- id: a
+  text: Assign Copilot Contributor to the engineers and restrict custom plugin management to Owners only
+- id: b
+  text: Assign Copilot Owner to all SOC engineers
+- id: c
+  text: Assign Microsoft Sentinel Automation Contributor to the engineers
+- id: d
+  text: Disable all Microsoft plugins in the workspace
+answer:
+- a
+explanation:
+  correct: Copilot Contributor lets analysts run prompts and promptbooks, while restricting custom plugin management to Copilot Owners prevents unauthorized plugin uploads.
+  wrong:
+    b: Copilot Owner grants full control over workspace settings and role assignments.
+    c: Sentinel Automation Contributor is a Sentinel service principal role, not a Security Copilot role.
+    d: Disabling Microsoft plugins prevents analysts from querying Sentinel and Defender XDR.
+sources:
+- url: https://learn.microsoft.com/en-us/copilot/security/manage-plugins
+  title: Manage plugins in Microsoft Security Copilot
+  checked: '2026-12-08'
+  expect:
+  - plugins
+  - Security Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0008
+exam: ai-103
+lang: it
+scenario: "Un workflow di GitHub Actions distribuisce un agente ospitato su Azure. Il team non vuole memorizzare nel repository un segreto di lunga durata."
+question: "Quale metodo di accesso dovrebbe usare il workflow?"
+options:
+  - { id: a, text: "Una password di account condiviso" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "Una chiave dell'account di archiviazione" }
+  - { id: d, text: "Una chiave API inserita nel repository" }
+answer: [b]
+explanation:
+  correct: "Il modello CI/CD usa OpenID Connect, così il workflow può accedere ad Azure senza un segreto memorizzato."
+  wrong:
+    a: "Una password condivisa è un segreto e non è consigliata."
+    c: "Una chiave è un segreto di lunga durata."
+    d: "Inserire una chiave in un repository la espone."

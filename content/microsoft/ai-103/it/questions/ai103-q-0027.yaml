@@ -1,0 +1,17 @@
+id: ai103-q-0027
+exam: ai-103
+lang: it
+scenario: "Una pipeline richiede che un agente scriva una bozza di testo, un secondo agente la revisioni e un terzo la formatti, sempre in quest'ordine."
+question: "Quale schema di orchestrazione è adatto?"
+options:
+  - { id: a, text: "Concorrente" }
+  - { id: b, text: "Group chat" }
+  - { id: c, text: "Handoff" }
+  - { id: d, text: "Sequenziale" }
+answer: [d]
+explanation:
+  correct: "L'orchestrazione sequenziale passa il lavoro da un agente al successivo, in un ordine fisso."
+  wrong:
+    a: "L'orchestrazione concorrente esegue gli agenti in parallelo."
+    b: "Group chat fa discutere gli agenti in una conversazione condivisa."
+    c: "Handoff trasferisce il controllo in base alla conversazione."

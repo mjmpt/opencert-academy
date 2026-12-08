@@ -1,0 +1,16 @@
+id: ai103-q-0015
+exam: ai-103
+lang: zh-hant
+scenario: "一個團隊為會呼叫工具的代理加入防護機制。"
+question: "選出兩個適用於代理、但不適用於單純模型呼叫的介入點。"
+options:
+  - { id: a, text: "使用者輸入" }
+  - { id: b, text: "工具呼叫" }
+  - { id: c, text: "輸出" }
+  - { id: d, text: "工具回應" }
+answer: [b, d]
+explanation:
+  correct: "模型呼叫使用的是使用者輸入與輸出。代理另外增加了工具呼叫與工具回應這兩個介入點。"
+  wrong:
+    a: "這個介入點同樣適用於模型呼叫。"
+    c: "這個介入點同樣適用於模型呼叫。"

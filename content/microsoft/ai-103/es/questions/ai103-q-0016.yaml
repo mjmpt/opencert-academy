@@ -1,0 +1,16 @@
+id: ai103-q-0016
+exam: ai-103
+lang: es
+scenario: "Un asistente lee páginas web y correos que pueden ocultar instrucciones destinadas a secuestrarlo."
+question: "¿Cuál es el estado predeterminado de la detección de ataques de documentos en Prompt Shields?"
+options:
+  - { id: a, text: "Activada para cada implementación" }
+  - { id: b, text: "Siempre activada y no se puede cambiar" }
+  - { id: c, text: "Desactivada hasta que la habilite" }
+  - { id: d, text: "Eliminada de Foundry" }
+explanation:
+  correct: "La detección de ataques de prompt de usuario viene activada por defecto. La detección de ataques de documentos viene desactivada por defecto y debe habilitarse."
+  wrong:
+    a: "La detección de ataques de prompt de usuario viene activada por defecto, no la de ataques de documentos."
+    b: "No está forzada a permanecer activada."
+    d: "Sigue siendo un control documentado."

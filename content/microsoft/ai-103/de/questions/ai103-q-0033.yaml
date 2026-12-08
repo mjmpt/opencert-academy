@@ -1,0 +1,17 @@
+id: ai103-q-0033
+exam: ai-103
+lang: de
+scenario: "Ein Reasoning-Modell wird für einfache Nachschlagevorgänge genutzt und ist zu teuer, weil es lange nachdenkt."
+question: "Senken Sie den Parameter ____, um zu verringern, wie stark das Modell nachdenkt."
+options:
+  - { id: a, text: "temperature" }
+  - { id: b, text: "top_p" }
+  - { id: c, text: "reasoning_effort" }
+  - { id: d, text: "max_tokens" }
+answer: [c]
+explanation:
+  correct: "reasoning_effort steuert, wie stark ein Reasoning-Modell nachdenkt. Niedrigere Werte senken Reasoning-Tokens, Kosten und Latenz."
+  wrong:
+    a: "temperature ändert die Zufälligkeit, nicht die Dauer des Nachdenkens eines Reasoning-Modells."
+    b: "top_p ändert die Token-Auswahl, nicht den Umfang des Nachdenkens."
+    d: "max_tokens begrenzt die Länge der Ausgabe. Es weist das Modell nicht an, weniger nachzudenken."

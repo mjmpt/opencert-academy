@@ -1,0 +1,43 @@
+id: sc500-q-0010
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You are deploying a new Azure Key Vault via Azure CLI and must ensure RBAC authorization and irreversible deletion protection are enabled.
+question: 'Complete the Azure CLI command: az keyvault create -n kv-prod -g rg-sec --enable-rbac-authorization true --enable-____-protection true'
+options:
+- id: a
+  text: purge
+- id: b
+  text: soft
+- id: c
+  text: lock
+- id: d
+  text: vault
+answer:
+- a
+explanation:
+  correct: The flag `--enable-purge-protection true` enables purge protection so soft-deleted vaults and keys cannot be permanently purged before retention expires.
+  wrong:
+    b: Soft delete is enabled by default and uses `--enable-soft-delete`, not `--enable-soft-protection`.
+    c: There is no `--enable-lock-protection` parameter on `az keyvault create`.
+    d: There is no `--enable-vault-protection` parameter on `az keyvault create`.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+  title: "Azure Key Vault Overview: Azure Key Vault"
+  checked: '2026-12-08'
+  expect:
+  - Key Vault
+  - secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

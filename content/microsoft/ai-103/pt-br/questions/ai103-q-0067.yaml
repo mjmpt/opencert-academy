@@ -1,0 +1,16 @@
+id: ai103-q-0067
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe de registros quer que PDFs digitalizados se tornem PDFs pesquisáveis com texto incorporado."
+question: "Qual modelo oferece suporte ao recurso de PDF pesquisável?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "prebuilt-invoice" }
+  - { id: d, text: "prebuilt-receipt" }
+explanation:
+  correct: "Apenas o modelo de OCR Read, prebuilt-read, oferece suporte à capacidade de PDF pesquisável."
+  wrong:
+    b: "Apenas o modelo Read oferece suporte a esse recurso."
+    c: "Apenas o modelo Read oferece suporte a esse recurso."
+    d: "Apenas o modelo Read oferece suporte a esse recurso."

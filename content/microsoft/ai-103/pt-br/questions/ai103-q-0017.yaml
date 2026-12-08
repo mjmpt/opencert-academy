@@ -1,0 +1,16 @@
+id: ai103-q-0017
+exam: ai-103
+lang: pt-br
+scenario: "Uma implantação de modelo usa um guardrail rígido. Um agente construído sobre essa implantação tem seu próprio guardrail mais flexível."
+question: "Qual guardrail se aplica ao agente?"
+options:
+  - { id: a, text: "O mais rígido dos dois" }
+  - { id: b, text: "Ambos, aplicados um após o outro" }
+  - { id: c, text: "Apenas o guardrail do modelo" }
+  - { id: d, text: "Apenas o guardrail do agente, que substitui totalmente o guardrail do modelo" }
+explanation:
+  correct: "Um guardrail de agente substitui o guardrail do seu modelo para aquele agente, portanto revise-o com cuidado."
+  wrong:
+    a: "A documentação não descreve mesclagem por rigor."
+    b: "Eles não são empilhados."
+    c: "O guardrail do agente tem prioridade para o agente."

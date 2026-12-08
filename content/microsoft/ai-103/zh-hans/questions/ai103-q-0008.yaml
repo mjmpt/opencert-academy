@@ -1,0 +1,17 @@
+id: ai103-q-0008
+exam: ai-103
+lang: zh-hans
+scenario: "一个 GitHub Actions 工作流把托管代理部署到 Azure。团队不希望在代码仓库中存储长期有效的机密。"
+question: "工作流应使用哪种登录方式？"
+options:
+  - { id: a, text: "共享账户密码" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "存储帐户密钥" }
+  - { id: d, text: "提交到代码仓库中的 API 密钥" }
+answer: [b]
+explanation:
+  correct: "CI/CD 模板使用 OpenID Connect，使工作流无需存储机密即可登录 Azure。"
+  wrong:
+    a: "共享密码本身就是机密，不推荐使用。"
+    c: "密钥是长期有效的机密。"
+    d: "把密钥提交到代码仓库会导致其暴露。"

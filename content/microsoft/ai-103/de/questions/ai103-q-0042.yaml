@@ -1,0 +1,15 @@
+id: ai103-q-0042
+exam: ai-103
+lang: de
+scenario: "Ein Team analysiert Schulungsvideos mit dem vorgefertigten Analysator für die Videosuche."
+question: "Wählen Sie die DREI Teile aus, die die Ausgabe enthält."
+options:
+  - { id: a, text: "Ein Transkript im WEBVTT-Format" }
+  - { id: b, text: "Schlüsselbilder" }
+  - { id: c, text: "Ein trainiertes benutzerdefiniertes Modell" }
+  - { id: d, text: "Automatische Szenensegmentierung" }
+answer: [a, b, d]
+explanation:
+  correct: "Die Ausgabe von prebuilt-videoSearch enthält ein WEBVTT-Transkript, Schlüsselbilder, Segmentbeschreibungen und eine automatische Szenensegmentierung."
+  wrong:
+    c: "Der Analysator liefert kein trainiertes Modell zurück."

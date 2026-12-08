@@ -1,0 +1,17 @@
+id: ai103-q-0044
+exam: ai-103
+lang: zh-hans
+scenario: "一个内容审核服务调用 Content Safety 图像分析 API。"
+question: "图像结果可以返回哪些严重性数值？"
+options:
+  - { id: a, text: "0 到 10，每次增加 1" }
+  - { id: b, text: "0、2、4 或 6" }
+  - { id: c, text: "只有安全或不安全" }
+  - { id: d, text: "1 到 5" }
+answer: [b]
+explanation:
+  correct: "图像审核 API 仅支持 FourSeverityLevels 输出，因此取值为 0、2、4 和 6。"
+  wrong:
+    a: "图像 API 不使用这一取值范围。"
+    c: "该 API 返回四个严重性级别。"
+    d: "图像 API 不使用这一取值范围。"

@@ -1,0 +1,17 @@
+id: ai103-q-0008
+exam: ai-103
+lang: de
+scenario: "Ein GitHub-Actions-Workflow stellt einen gehosteten Agenten in Azure bereit. Das Team möchte kein langlebiges Geheimnis im Repository speichern."
+question: "Welche Anmeldemethode soll der Workflow verwenden?"
+options:
+  - { id: a, text: "Ein gemeinsames Konto mit Passwort" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "Ein Speicherkontoschlüssel" }
+  - { id: d, text: "Ein im Repository eingecheckter API-Schlüssel" }
+answer: [b]
+explanation:
+  correct: "Die CI/CD-Vorlage verwendet OpenID Connect, damit sich der Workflow ohne gespeichertes Geheimnis bei Azure anmelden kann."
+  wrong:
+    a: "Ein gemeinsames Passwort ist ein Geheimnis und wird nicht empfohlen."
+    c: "Ein Schlüssel ist ein langlebiges Geheimnis."
+    d: "Ein im Repository eingecheckter Schlüssel liegt offen."

@@ -1,0 +1,16 @@
+id: ai103-q-0048
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe planeja um novo projeto que usa análise de sentimento do Azure Language."
+question: "O que a documentação informa?"
+options:
+  - { id: a, text: "A análise de sentimento será descontinuada do Azure Language em 31 de março de 2029, portanto novos projetos devem usar modelos do Foundry" }
+  - { id: b, text: "A análise de sentimento é recomendada para todo novo desenvolvimento" }
+  - { id: c, text: "A análise de sentimento mudou para o Content Safety" }
+  - { id: d, text: "A análise de sentimento será descontinuada em 2026" }
+explanation:
+  correct: "Análise de sentimento, mineração de opinião e sumarização serão descontinuadas do Azure Language em 31 de março de 2029."
+  wrong:
+    b: "Ela está programada para descontinuação."
+    c: "Ela não mudou de serviço."
+    d: "A data é 31 de março de 2029."

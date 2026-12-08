@@ -1,0 +1,43 @@
+id: sc500-q-0053
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You want Microsoft Sentinel to automatically close known benign vulnerability-scanner incidents and assign high-severity brute-force incidents to Tier 2 analysts, then trigger a Logic App playbook to enrich the attacker IP.
+question: Which Sentinel feature should you configure as the orchestrator?
+options:
+- id: a
+  text: Automation rules (configured to auto-close/assign directly and invoke the playbook)
+- id: b
+  text: Data Collection Endpoints
+- id: c
+  text: Long-term retention Search jobs
+- id: d
+  text: Content Hub workbooks
+answer:
+- a
+explanation:
+  correct: Sentinel automation rules handle fast built-in incident triage (assigning owners, closing benign incidents, tagging) and trigger Azure Logic Apps playbooks for external enrichment.
+  wrong:
+    b: Data Collection Endpoints receive ingested logs via the Logs Ingestion API; they do not triage incidents.
+    c: Search jobs query archived/long-term retention logs; they do not orchestrate incident response.
+    d: Workbooks visualize data; they do not automate incident triage.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules
+  title: Automate threat response in Microsoft Sentinel with automation rules
+  checked: '2026-12-08'
+  expect:
+  - automation rules
+  - playbooks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

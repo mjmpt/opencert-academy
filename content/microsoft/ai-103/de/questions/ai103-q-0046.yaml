@@ -1,0 +1,16 @@
+id: ai103-q-0046
+exam: ai-103
+lang: de
+scenario: "Ein Unternehmen veröffentlicht KI-erzeugte Plakate und möchte, dass Betrachter und Partner deren Herkunft prüfen können."
+question: "Wählen Sie die ZWEI Technologien aus, mit denen Microsoft KI-erzeugte Inhalte in Foundry kennzeichnet."
+options:
+  - { id: a, text: "Content Credentials (C2PA)" }
+  - { id: b, text: "Ein öffentlicher Wert auf jedem Bild" }
+  - { id: c, text: "Unsichtbare Wasserzeichen" }
+  - { id: d, text: "Ein versteckter Prompt im Dateinamen" }
+answer: [a, c]
+explanation:
+  correct: "Foundry verwendet Content Credentials auf Basis von C2PA, also signierte Metadaten, sowie unsichtbare Wasserzeichen."
+  wrong:
+    b: "Das ist keine Herkunftstechnologie."
+    d: "Das ist keine Herkunftstechnologie."

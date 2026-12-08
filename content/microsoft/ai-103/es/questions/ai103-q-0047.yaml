@@ -1,0 +1,16 @@
+id: ai103-q-0047
+exam: ai-103
+lang: es
+scenario: "Las cargas fallan cuando se envía una imagen a la API Analyze image."
+question: "¿Qué límite de entrada aplica?"
+options:
+  - { id: a, text: "Como máximo 100 x 100 píxeles" }
+  - { id: b, text: "Como máximo 10 MB sin límite de píxeles" }
+  - { id: c, text: "Solo se permiten URL de blob" }
+  - { id: d, text: "Como máximo 7,200 x 7,200 píxeles y 4 MB, y al menos 50 x 50 píxeles" }
+explanation:
+  correct: "La guía rápida indica un máximo de 7,200 x 7,200 píxeles y 4 MB, y un mínimo de 50 x 50 píxeles."
+  wrong:
+    a: "Esto es demasiado pequeño."
+    b: "El límite es 4 MB."
+    c: "Se puede usar contenido base64 o una URL de blob."

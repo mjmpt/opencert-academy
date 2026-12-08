@@ -1,0 +1,17 @@
+id: ai103-q-0035
+exam: ai-103
+lang: zh-hant
+scenario: "某專案仍在呼叫 dall-e-3 部署，而且請求失敗。"
+question: "原因與修正方式分別是什麼？"
+options:
+  - { id: a, text: "DALL-E 3 現在需要遮罩" }
+  - { id: b, text: "圖片必須小於 50 像素" }
+  - { id: c, text: "dall-e-3 已淘汰，請改用 gpt-image 部署" }
+  - { id: d, text: "Responses API 無法建立圖片" }
+answer: [c]
+explanation:
+  correct: "dall-e-3 已經淘汰，圖片生成改用 gpt-image 模型。"
+  wrong:
+    a: "遮罩是用於編輯的，與淘汰無關。"
+    b: "這不是原因。"
+    d: "這不是原因。"

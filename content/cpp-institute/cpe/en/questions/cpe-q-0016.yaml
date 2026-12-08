@@ -1,0 +1,31 @@
+id: cpe-q-0016
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Consider the C++ expression: int result = 20 / 5 * 2 + 1;"
+question: "What value is stored in result?"
+options:
+  - { id: a, text: "3" }
+  - { id: b, text: "9" }
+  - { id: c, text: "1" }
+  - { id: d, text: "7" }
+answer: [b]
+explanation:
+  correct: "/ and * have equal precedence and associate left-to-right, so (20 / 5) * 2 = 8, and 8 + 1 = 9."
+  wrong:
+    a: "3 would happen if you incorrectly grouped 20 / (5 * 2) + 1."
+    c: "1 would happen if you grouped 20 / (5 * (2 + 1))."
+    d: "7 does not match any valid precedence grouping of these operators."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
+    title: "C++ built-in operators, precedence, and associativity (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["precedence", "associativity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

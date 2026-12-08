@@ -1,0 +1,17 @@
+id: ai103-q-0048
+exam: ai-103
+lang: fr
+scenario: "Une équipe prévoit un nouveau projet qui utilise l'analyse de sentiment d'Azure Language."
+question: "Que dit la documentation ?"
+options:
+  - { id: a, text: "L'analyse de sentiment sera retirée d'Azure Language le 31 mars 2029. Les nouveaux projets doivent donc utiliser les modèles Foundry" }
+  - { id: b, text: "L'analyse de sentiment est recommandée pour tout nouveau développement" }
+  - { id: c, text: "L'analyse de sentiment est passée à Content Safety" }
+  - { id: d, text: "L'analyse de sentiment sera retirée en 2026" }
+answer: [a]
+explanation:
+  correct: "L'analyse de sentiment, l'extraction d'opinions et la synthèse seront retirées d'Azure Language le 31 mars 2029."
+  wrong:
+    b: "Elle est programmée pour être retirée."
+    c: "Elle n'a pas été déplacée."
+    d: "La date est le 31 mars 2029."

@@ -1,0 +1,17 @@
+id: ai103-q-0025
+exam: ai-103
+lang: fr
+scenario: "Un agent RH doit rechercher dans un grand ensemble de documents de politique soumis à permissions, mis à jour chaque jour."
+question: "Quel outil de récupération convient le mieux ?"
+options:
+  - { id: a, text: "Un seul fichier importé dans un magasin vectoriel" }
+  - { id: b, text: "L'interpréteur de code" }
+  - { id: c, text: "L'outil Azure AI Search (Foundry IQ)" }
+  - { id: d, text: "Un magasin de mémoire" }
+answer: [c]
+explanation:
+  correct: "La recherche de fichiers convient à de petits ensembles de fichiers. Azure AI Search convient aux contenus volumineux, soumis à permissions et souvent mis à jour."
+  wrong:
+    a: "Cela convient à un petit ensemble de fichiers."
+    b: "Il exécute du code et n'est pas un index de récupération."
+    d: "La mémoire conserve le contexte utilisateur et n'est pas un index de documents."

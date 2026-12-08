@@ -1,0 +1,17 @@
+id: ai103-q-0037
+exam: ai-103
+lang: zh-hans
+scenario: "一个应用启动了一个 Sora 2 视频任务，并希望获得最终的文件。"
+question: "应如何获得结果？"
+options:
+  - { id: a, text: "请求会立即返回视频" }
+  - { id: b, text: "只能使用 webhook" }
+  - { id: c, text: "调用图像 API" }
+  - { id: d, text: "轮询任务直到成功，然后下载内容" }
+answer: [d]
+explanation:
+  correct: "视频生成是异步任务。轮询直到 succeeded、failed 或 cancelled 状态，然后下载视频。"
+  wrong:
+    a: "视频生成是异步的。"
+    b: "文档中记载的流程是轮询任务。"
+    c: "这适用于图像。"

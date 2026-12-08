@@ -1,0 +1,16 @@
+id: ai103-q-0012
+exam: ai-103
+lang: pt-br
+scenario: "Um portal de suporte chama agentes publicados em nome de funcionários. A identidade chamadora deve poder usar agentes, mas não criá-los nem alterá-los."
+question: "Qual função é destinada para isso?"
+options:
+  - { id: a, text: "Foundry Project Manager" }
+  - { id: b, text: "Foundry Account Owner" }
+  - { id: c, text: "Foundry Agent Consumer" }
+  - { id: d, text: "Foundry Owner" }
+explanation:
+  correct: "Foundry Agent Consumer permite que uma identidade chame agentes sem construí-los ou administrá-los."
+  wrong:
+    a: "Essa função pode gerenciar projetos e conexões, o que é mais do que chamar agentes."
+    b: "Essa função administra a conta."
+    d: "Essa função concede controle amplo."

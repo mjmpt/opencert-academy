@@ -1,0 +1,17 @@
+id: ai103-q-0069
+exam: ai-103
+lang: zh-hans
+scenario: "抽取流水线把每个值都交给人工处理，速度很慢。负责人希望只审核不确定的值。"
+question: "哪种机制支持这一设计？"
+options:
+  - { id: a, text: "随机挑选一些值进行审核" }
+  - { id: b, text: "取消审核步骤" }
+  - { id: c, text: "只审核第一页" }
+  - { id: d, text: "利用置信度和来源依据，把低置信度的值转交审阅人员" }
+answer: [d]
+explanation:
+  correct: "Content Understanding 提供置信度评分和基于依据的抽取，审阅人员可以看到某个值的来源。"
+  wrong:
+    a: "这种做法忽略了风险。"
+    b: "对于代价高昂的决策，这种做法并不安全。"
+    c: "这种做法忽略了其他页面。"

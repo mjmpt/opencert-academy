@@ -1,0 +1,17 @@
+id: ai103-q-0054
+exam: ai-103
+lang: zh-hant
+scenario: "一家公司必須在夜間轉錄 20,000 通已典藏的通話錄音。沒有人需要等待結果。"
+question: "哪一種模式最適合？"
+options:
+  - { id: a, text: "即時轉錄" }
+  - { id: b, text: "快速轉錄" }
+  - { id: c, text: "批次轉錄" }
+  - { id: d, text: "Voice Live API" }
+answer: [c]
+explanation:
+  correct: "批次轉錄會以非同步方式處理大量的預錄音訊。"
+  wrong:
+    a: "即時轉錄是用於現場音訊的。"
+    b: "快速轉錄適合現在就要處理的單一檔案，而不是龐大的典藏。"
+    d: "Voice Live API 是用於即時語音代理的。"

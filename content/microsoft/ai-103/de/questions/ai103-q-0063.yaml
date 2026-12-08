@@ -1,0 +1,17 @@
+id: ai103-q-0063
+exam: ai-103
+lang: de
+scenario: "Eine Text-Split-Fähigkeit teilt Dokumente in Seiten. Jede Seite muss mit den letzten 200 Zeichen der vorherigen Seite beginnen."
+question: "Setzen Sie den Parameter ____ in der Fähigkeit auf 200."
+options:
+  - { id: a, text: "pageOverlapLength" }
+  - { id: b, text: "maximumPageLength" }
+  - { id: c, text: "maximumPagesToTake" }
+  - { id: d, text: "textSplitMode" }
+answer: [a]
+explanation:
+  correct: "pageOverlapLength legt fest, wie viel Text vom Ende der vorherigen Seite zu Beginn der nächsten Seite steht. maximumPageLength legt die Seitengröße fest."
+  wrong:
+    b: "maximumPageLength legt die Seitengröße fest, nicht die Überlappung."
+    c: "maximumPagesToTake begrenzt, wie viele Seiten zurückgegeben werden."
+    d: "textSplitMode wählt Seiten oder Sätze. Es legt keine Überlappung fest."

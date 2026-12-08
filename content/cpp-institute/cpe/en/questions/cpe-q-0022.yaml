@@ -1,0 +1,31 @@
+id: cpe-q-0022
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer writes: std::cout << std::setw(5) << 12 << 34;"
+question: "What does this statement print?"
+options:
+  - { id: a, text: "   12   34 (three spaces before 12, three spaces before 34)" }
+  - { id: b, text: "   1234 (three spaces before 12, no spaces before 34)" }
+  - { id: c, text: "12   34    (left-aligned 12 and 34)" }
+  - { id: d, text: "1234 (no spaces at all)" }
+answer: [b]
+explanation:
+  correct: "std::setw(5) is non-sticky and applies only to the next output item (12, padded with 3 spaces on the left), so 34 prints immediately with no padding."
+  wrong:
+    a: "std::setw(5) does not persist to 34; it resets after printing 12."
+    c: "The default alignment is right-aligned, not left-aligned, and setw applies only once."
+    d: "12 is padded to width 5 with three leading spaces."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/standard-library/iomanip
+    title: "iomanip (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["setw"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0014
+exam: ai-103
+lang: zh-hant
+scenario: "一家公司不希望其 Foundry 資源接受任何公用的入站存取，並希望代理的出站流量留在私有網路上。"
+question: "哪一種組合符合需求？"
+options:
+  - { id: a, text: "停用公用網路存取並使用私人端點處理入站，並使用 VNet 注入處理出站" }
+  - { id: b, text: "只用私人端點處理出站" }
+  - { id: c, text: "只使用 API 金鑰搭配防火牆規則" }
+  - { id: d, text: "只用 VNet 注入處理入站" }
+answer: [a]
+explanation:
+  correct: "公用網路存取旗標與私人端點控制入站存取。VNet 注入則控制出站存取。"
+  wrong:
+    b: "私人端點控制的是進入資源的入站存取。"
+    c: "金鑰並不提供網路隔離。"
+    d: "VNet 注入控制的是代理運算資源的出站流量。"

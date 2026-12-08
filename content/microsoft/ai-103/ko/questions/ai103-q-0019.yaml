@@ -1,0 +1,16 @@
+id: ai103-q-0019
+exam: ai-103
+lang: ko
+scenario: "출시 전에 한 팀이 자동화된 공격 전략을 사용하여 에이전트의 유해한 동작을 테스트하려고 합니다."
+question: "어떤 도구가 적합합니까?"
+options:
+  - { id: a, text: "Model router" }
+  - { id: b, text: "AI Red Teaming Agent" }
+  - { id: c, text: "Spillover" }
+  - { id: d, text: "Prompt caching" }
+explanation:
+  correct: "AI Red Teaming Agent는 모델이나 에이전트에 대해 자동화된 공격을 실행하고 성공 빈도를 보고합니다."
+  wrong:
+    a: "Model router는 모델을 선택하며 공격을 실행하지 않습니다."
+    c: "Spillover는 초과 트래픽을 처리합니다."
+    d: "Prompt caching은 반복되는 프롬프트 비용을 줄입니다."

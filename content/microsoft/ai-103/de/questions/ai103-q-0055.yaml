@@ -1,0 +1,17 @@
+id: ai103-q-0055
+exam: ai-103
+lang: de
+scenario: "Pflegekräfte diktieren Arzneimittelnamen, die das Basismodell oft falsch erkennt. Das Team möchte eine schnelle Verbesserung ohne Training."
+question: "Was sollten sie zuerst ausprobieren?"
+options:
+  - { id: a, text: "Eine Phrasenliste" }
+  - { id: b, text: "Eine benutzerdefinierte Stimme" }
+  - { id: c, text: "Batch-Transkription" }
+  - { id: d, text: "Eine größere Audiodatei" }
+answer: [a]
+explanation:
+  correct: "Eine Phrasenliste gibt dem Modell wahrscheinliche Wörter vor und erfordert kein Training. Benutzerdefinierte Spracherkennung ist der nächste Schritt, wenn die Fehlerrate hoch bleibt."
+  wrong:
+    b: "Das betrifft die Sprachausgabe."
+    c: "Sie verbessert die Erkennung nicht von allein."
+    d: "Die Dateigröße behebt keine Fehler im Wortschatz."

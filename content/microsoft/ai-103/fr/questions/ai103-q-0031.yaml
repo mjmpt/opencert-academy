@@ -1,0 +1,17 @@
+id: ai103-q-0031
+exam: ai-103
+lang: fr
+scenario: "Plusieurs requêtes partagent un long ensemble de règles et d'exemples, suivi d'un contrat différent à chaque fois. Vous voulez obtenir des succès de cache."
+question: "Comment structurer l'invite ?"
+options:
+  - { id: a, text: "Placer le contenu statique identique en premier et le contenu variable en dernier, avec un préfixe d'au moins 1 024 jetons" }
+  - { id: b, text: "Placer le contenu variable en premier" }
+  - { id: c, text: "Mélanger les exemples à chaque appel" }
+  - { id: d, text: "Garder le préfixe sous 100 jetons" }
+answer: [a]
+explanation:
+  correct: "La mise en cache des invites réutilise un préfixe identique d'au moins 1 024 jetons, donc le contenu statique doit venir en premier."
+  wrong:
+    b: "Un préfixe variable empêche la réutilisation."
+    c: "Modifier le préfixe casse la mise en cache."
+    d: "Le préfixe doit faire au moins 1 024 jetons pour être mis en cache."

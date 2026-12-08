@@ -1,0 +1,17 @@
+id: ai103-q-0054
+exam: ai-103
+lang: de
+scenario: "Ein Unternehmen muss über Nacht 20.000 archivierte Anrufaufzeichnungen transkribieren. Niemand wartet auf die Ergebnisse."
+question: "Welcher Modus passt am besten?"
+options:
+  - { id: a, text: "Echtzeit-Transkription" }
+  - { id: b, text: "Schnelle Transkription" }
+  - { id: c, text: "Batch-Transkription" }
+  - { id: d, text: "Voice Live API" }
+answer: [c]
+explanation:
+  correct: "Die Batch-Transkription verarbeitet große Mengen vorab aufgezeichneter Audiodaten asynchron."
+  wrong:
+    a: "Er ist für Live-Audio gedacht."
+    b: "Er passt zu einer Datei, die Sie sofort brauchen, nicht zu einem großen Archiv."
+    d: "Sie ist für Live-Sprachagenten gedacht."

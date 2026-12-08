@@ -1,0 +1,17 @@
+id: ai103-q-0041
+exam: ai-103
+lang: fr
+scenario: "Une équipe veut extraire des champs de reçus numérisés et essaie un analyseur d'images de Content Understanding. La tâche principale est la lecture de texte."
+question: "Que recommande la documentation ?"
+options:
+  - { id: a, text: "Utiliser à la place un schéma d'extraction de champs de document" }
+  - { id: b, text: "Utiliser un analyseur vidéo" }
+  - { id: c, text: "Utiliser le mode pro pour les images" }
+  - { id: d, text: "Utiliser la génération d'images" }
+answer: [a]
+explanation:
+  correct: "Les analyseurs d'images ne sont pas optimisés pour le travail centré sur le texte. Un schéma d'extraction de champs de document convient à cet objectif."
+  wrong:
+    b: "Un analyseur vidéo sert à la vidéo."
+    c: "Le mode pro est limité aux documents."
+    d: "Cela crée des images et ne lit pas le texte."

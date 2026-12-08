@@ -1,0 +1,17 @@
+id: ai103-q-0034
+exam: ai-103
+lang: it
+scenario: "Una chiamata impiega 40 secondi. Il suo prompt è breve, ma genera una risposta molto lunga."
+question: "Cosa bisogna controllare per prima cosa, secondo la relazione di latenza TTLT = TTFT + TBT x token generati?"
+options:
+  - { id: a, text: "Solo la dimensione del prompt" }
+  - { id: b, text: "Il numero di token di output generati" }
+  - { id: c, text: "Il nome della distribuzione" }
+  - { id: d, text: "Il colore della risposta" }
+answer: [b]
+explanation:
+  correct: "La lunghezza dell'output domina il tempo totale, perché ogni token generato aggiunge tempo tra un token e il successivo."
+  wrong:
+    a: "I token del prompt costano molto meno dei token generati."
+    c: "Il nome non ha effetto sulla latenza."
+    d: "Non è un fattore di latenza."

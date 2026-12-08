@@ -1,0 +1,16 @@
+id: ai103-q-0040
+exam: ai-103
+lang: ja
+scenario: "リクエストで、Responses API を使用して写真とテキストの質問をマルチモーダルモデルに送信する必要があります。"
+question: "画像とテキストを運ぶ入力パートのタイプはどれですか？"
+options:
+  - { id: a, text: "image_file と text_block" }
+  - { id: b, text: "input_image と input_text" }
+  - { id: c, text: "media と message" }
+  - { id: d, text: "attachment と prompt" }
+explanation:
+  correct: "Responses API では、コンテンツパートに input_text と input_image というタイプを使用します。"
+  wrong:
+    a: "これらはドキュメントに記載されているタイプではありません。"
+    c: "これらはドキュメントに記載されているタイプではありません。"
+    d: "これらはドキュメントに記載されているタイプではありません。"

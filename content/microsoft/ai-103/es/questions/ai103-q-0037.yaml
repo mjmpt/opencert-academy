@@ -1,0 +1,16 @@
+id: ai103-q-0037
+exam: ai-103
+lang: es
+scenario: "Una aplicación inicia un trabajo de video de Sora 2 y quiere el archivo terminado."
+question: "¿Cómo obtiene el resultado?"
+options:
+  - { id: a, text: "La solicitud devuelve el video de inmediato" }
+  - { id: b, text: "Un webhook es la única opción" }
+  - { id: c, text: "Llamar a la API de imágenes" }
+  - { id: d, text: "Sondear el trabajo hasta que tenga éxito y luego descargar el contenido" }
+explanation:
+  correct: "La generación de video es un trabajo asíncrono. Sondee hasta succeeded, failed o cancelled, luego descargue el video."
+  wrong:
+    a: "La generación de video es asíncrona."
+    b: "El flujo documentado es sondear el trabajo."
+    c: "Esto es para imágenes."

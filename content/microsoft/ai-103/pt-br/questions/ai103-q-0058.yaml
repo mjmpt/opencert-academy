@@ -1,0 +1,16 @@
+id: ai103-q-0058
+exam: ai-103
+lang: pt-br
+scenario: "Uma conferência precisa de tradução de fala para fala em que locutores alternam idiomas e o idioma de entrada não é conhecido antecipadamente."
+question: "Qual recurso se encaixa?"
+options:
+  - { id: a, text: "Tradução de fala padrão com idioma de origem fixo" }
+  - { id: b, text: "Transcrição em lote" }
+  - { id: c, text: "Live Interpreter" }
+  - { id: d, text: "Apenas texto para fala" }
+explanation:
+  correct: "O Live Interpreter identifica o idioma falado continuamente e oferece suporte à troca de idioma em uma única sessão."
+  wrong:
+    a: "O idioma de origem precisa ser definido."
+    b: "Ela é assíncrona e não é interpretação."
+    d: "Ele não traduz."

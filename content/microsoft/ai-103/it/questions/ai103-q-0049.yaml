@@ -1,0 +1,17 @@
+id: ai103-q-0049
+exam: ai-103
+lang: it
+scenario: "Un team di audit ha bisogno di un riepilogo che non possa aggiungere fatti non presenti nel testo di origine."
+question: "Quale stile è adatto?"
+options:
+  - { id: a, text: "Riepilogo astrattivo" }
+  - { id: b, text: "Didascalia di immagini" }
+  - { id: c, text: "Riepilogo estrattivo" }
+  - { id: d, text: "Chat a formato libero" }
+answer: [c]
+explanation:
+  correct: "Il riepilogo estrattivo seleziona le frasi con punteggio più alto dal testo di origine, quindi non inventa frasi nuove."
+  wrong:
+    a: "Il riepilogo astrattivo scrive frasi nuove e può aggiungere errori."
+    b: "Questo non è un riepilogo di testo."
+    d: "Può aggiungere fatti."

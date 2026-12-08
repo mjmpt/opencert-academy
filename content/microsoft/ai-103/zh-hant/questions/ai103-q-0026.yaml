@@ -1,0 +1,17 @@
+id: ai103-q-0026
+exam: ai-103
+lang: zh-hant
+scenario: "一個購物代理使用記憶存放區。某位使用者的偏好絕不能出現在另一位使用者的體驗中。"
+question: "什麼能讓每位使用者的記憶彼此隔離？"
+options:
+  - { id: a, text: "模型部署名稱" }
+  - { id: b, text: "記憶存放區呼叫中的 scope 值" }
+  - { id: c, text: "代理的版本號" }
+  - { id: d, text: "temperature 設定" }
+answer: [b]
+explanation:
+  correct: "記憶會依 scope（例如使用者 ID）隔離，因此某位使用者的記憶不會被回傳給另一位使用者。"
+  wrong:
+    a: "部署名稱不會隔離記憶。"
+    c: "版本不會隔離使用者。"
+    d: "temperature 只影響隨機性。"

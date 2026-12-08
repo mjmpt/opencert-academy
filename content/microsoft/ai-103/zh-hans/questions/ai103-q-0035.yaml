@@ -1,0 +1,17 @@
+id: ai103-q-0035
+exam: ai-103
+lang: zh-hans
+scenario: "某个项目仍在调用 dall-e-3 部署，请求开始失败。"
+question: "原因和修复方法分别是什么？"
+options:
+  - { id: a, text: "DALL-E 3 现在需要蒙版" }
+  - { id: b, text: "图像必须小于 50 像素" }
+  - { id: c, text: "dall-e-3 已退役，因此应使用 gpt-image 部署" }
+  - { id: d, text: "Responses API 无法创建图像" }
+answer: [c]
+explanation:
+  correct: "dall-e-3 已经退役，图像生成使用的是 gpt-image 模型。"
+  wrong:
+    a: "蒙版用于编辑，与退役无关。"
+    b: "这不是原因。"
+    d: "这不是原因。"

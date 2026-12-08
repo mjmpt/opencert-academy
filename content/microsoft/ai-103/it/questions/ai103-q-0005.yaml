@@ -1,0 +1,17 @@
+id: ai103-q-0005
+exam: ai-103
+lang: it
+scenario: "Un'azienda regolamentata deve mantenere l'elaborazione dei prompt all'interno di una zona dati definita, ad esempio l'UE."
+question: "Quale tipo di distribuzione è adatto?"
+options:
+  - { id: a, text: "DataZoneStandard" }
+  - { id: b, text: "GlobalStandard" }
+  - { id: c, text: "GlobalBatch" }
+  - { id: d, text: "GlobalProvisionedManaged" }
+answer: [a]
+explanation:
+  correct: "I tipi di distribuzione Data Zone mantengono l'elaborazione all'interno della zona. I tipi Global possono elaborare ovunque."
+  wrong:
+    b: "I tipi di distribuzione Global possono elaborare i prompt in qualsiasi area supportata."
+    c: "Una distribuzione batch globale è per i lavori differiti e può elaborare ovunque."
+    d: "Le distribuzioni provisioned globali riservano throughput, ma non sono limitate a una zona dati."

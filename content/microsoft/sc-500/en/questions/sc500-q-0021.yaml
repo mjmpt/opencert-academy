@@ -1,0 +1,42 @@
+id: sc500-q-0021
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A healthcare compliance officer requires that database administrators with sysadmin or db_owner privileges cannot view plaintext patient SSNs in Azure SQL Database.
+question: Which Azure SQL security feature meets this requirement?
+options:
+- id: a
+  text: Always Encrypted
+- id: b
+  text: Transparent Data Encryption (TDE) with customer-managed keys
+- id: c
+  text: Dynamic Data Masking (DDM)
+- id: d
+  text: Azure SQL Auditing
+answer:
+- a
+explanation:
+  correct: Always Encrypted encrypts sensitive columns on the client side before data reaches SQL Server, so DBAs and the database engine never see plaintext.
+  wrong:
+    b: TDE encrypts physical files and backups at rest, but DBAs querying the database still see plaintext.
+    c: Dynamic Data Masking is a presentation-layer mask that does not block privileged users (db_owner/sysadmin) from seeing unmasked data.
+    d: Auditing logs queries for compliance; it does not encrypt or hide column values from DBAs.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview
+  title: "Security Overview: Azure SQL Database & Azure SQL Managed Instance"
+  checked: '2026-12-08'
+  expect:
+  - Azure SQL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0018
+exam: ai-103
+lang: it
+scenario: "Un agente si collega a un server MCP remoto che offre strumenti di lettura e di cancellazione. L'agente ha bisogno solo dello strumento di lettura, e le cancellazioni, se mai usate, richiedono l'approvazione di una persona."
+question: "Quali impostazioni riducono il rischio?"
+options:
+  - { id: a, text: "Limitare allowed_tools allo strumento di lettura e impostare require_approval per le chiamate rischiose" }
+  - { id: b, text: "Consentire ogni strumento e affidarsi al messaggio di sistema" }
+  - { id: c, text: "Dare all'agente una chiave con accesso completo" }
+  - { id: d, text: "Disattivare il tracing" }
+answer: [a]
+explanation:
+  correct: "allowed_tools limita gli strumenti che l'agente può chiamare, e require_approval fa attendere le chiamate in attesa di una decisione."
+  wrong:
+    b: "Un messaggio di sistema non è un controllo applicato."
+    c: "Questo aumenta il rischio."
+    d: "Il tracing supporta l'audit e non riduce il rischio."

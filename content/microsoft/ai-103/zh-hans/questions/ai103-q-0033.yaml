@@ -1,0 +1,17 @@
+id: ai103-q-0033
+exam: ai-103
+lang: zh-hans
+scenario: "一个推理模型被用于简单的查询，但由于它进行长时间思考，成本过高。"
+question: "降低参数 ____ 可以减少模型的思考量。"
+options:
+  - { id: a, text: "temperature" }
+  - { id: b, text: "top_p" }
+  - { id: c, text: "reasoning_effort" }
+  - { id: d, text: "max_tokens" }
+answer: [c]
+explanation:
+  correct: "reasoning_effort 控制推理模型的思考量。数值越低，推理令牌、成本和延迟越少。"
+  wrong:
+    a: "temperature 改变的是随机性，而不是推理模型思考的时长。"
+    b: "top_p 改变的是令牌采样方式，而不是推理量。"
+    d: "max_tokens 限制输出长度，它并不会让模型少做推理。"

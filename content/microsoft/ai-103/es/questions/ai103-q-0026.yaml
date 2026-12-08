@@ -1,0 +1,16 @@
+id: ai103-q-0026
+exam: ai-103
+lang: es
+scenario: "Un agente de compras usa un memory store. Las preferencias de un usuario nunca deben aparecer para otro usuario."
+question: "¿Qué aísla las memorias por usuario?"
+options:
+  - { id: a, text: "El nombre de implementación del modelo" }
+  - { id: b, text: "El valor de scope en las llamadas al memory store" }
+  - { id: c, text: "El número de versión del agente" }
+  - { id: d, text: "El ajuste de temperatura" }
+explanation:
+  correct: "La memoria se aísla por scope, por ejemplo un ID de usuario, para que las memorias de un usuario no se devuelvan a otro."
+  wrong:
+    a: "El nombre de implementación no aísla la memoria."
+    c: "Las versiones no aíslan usuarios."
+    d: "La temperatura solo afecta la aleatoriedad."

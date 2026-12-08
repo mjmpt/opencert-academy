@@ -1,0 +1,16 @@
+id: ai103-q-0038
+exam: ai-103
+lang: es
+scenario: "Una aplicación de Python edita una imagen existente con una máscara."
+question: "Llame a client.images.____ para modificar la imagen proporcionada."
+options:
+  - { id: a, text: "generate" }
+  - { id: b, text: "edit" }
+  - { id: c, text: "variation" }
+  - { id: d, text: "mask" }
+explanation:
+  correct: "images.generate crea una nueva imagen, e images.edit modifica imágenes proporcionadas, con una máscara opcional."
+  wrong:
+    a: "images.generate crea una nueva imagen desde un prompt. No modifica una imagen dada."
+    c: "variation no es la llamada para editar una imagen con máscara."
+    d: "La máscara es un parámetro de la llamada edit, no un método."

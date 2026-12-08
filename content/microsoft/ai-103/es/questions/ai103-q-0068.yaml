@@ -1,0 +1,16 @@
+id: ai103-q-0068
+exam: ai-103
+lang: es
+scenario: "Un desarrollador define un analizador personalizado de Content Understanding para contratos."
+question: "¿Qué afirmación sobre la definición del analizador es correcta?"
+options:
+  - { id: a, text: "baseAnalyzerId debe ser siempre prebuilt-video" }
+  - { id: b, text: "La propiedad models recibe nombres de implementación" }
+  - { id: c, text: "baseAnalyzerId puede ser prebuilt-document, y fieldSchema enumera los campos a extraer" }
+  - { id: d, text: "fieldSchema no está permitido en analizadores personalizados" }
+explanation:
+  correct: "Un analizador de documentos hereda de prebuilt-document. La propiedad models usa nombres de modelos, no nombres de implementación."
+  wrong:
+    a: "Los analizadores de documentos usan prebuilt-document."
+    b: "Recibe nombres de modelos de Foundry."
+    d: "Define los campos extraídos."

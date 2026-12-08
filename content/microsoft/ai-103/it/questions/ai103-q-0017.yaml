@@ -1,0 +1,17 @@
+id: ai103-q-0017
+exam: ai-103
+lang: it
+scenario: "Una distribuzione di modello usa un guardrail severo. Un agente costruito su quella distribuzione ha un guardrail proprio, meno restrittivo."
+question: "Quale guardrail si applica all'agente?"
+options:
+  - { id: a, text: "Il più severo dei due" }
+  - { id: b, text: "Entrambi, applicati uno dopo l'altro" }
+  - { id: c, text: "Solo il guardrail del modello" }
+  - { id: d, text: "Solo il guardrail dell'agente, che sostituisce completamente quello del modello" }
+answer: [d]
+explanation:
+  correct: "Il guardrail di un agente sostituisce quello del suo modello per quell'agente, quindi va esaminato con attenzione."
+  wrong:
+    a: "La documentazione non descrive una fusione basata sulla severità."
+    b: "I due guardrail non vengono sommati."
+    c: "Per l'agente ha la priorità il guardrail dell'agente."

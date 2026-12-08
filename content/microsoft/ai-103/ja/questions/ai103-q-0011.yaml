@@ -1,0 +1,16 @@
+id: ai103-q-0011
+exam: ai-103
+lang: ja
+scenario: "プロビジョニング済みデプロイは定常的な負荷を処理していますが、容量を超える短いバーストが発生することがあります。超過分は従量課金制デプロイで処理したいと考えています。"
+question: "どのプロパティを構成しますか。"
+options:
+  - { id: a, text: "spilloverDeploymentName" }
+  - { id: b, text: "retryDeploymentName" }
+  - { id: c, text: "failoverRegion" }
+  - { id: d, text: "quotaPoolId" }
+explanation:
+  correct: "スピルオーバーは、プロビジョニング済みデプロイからの超過トラフィックを spilloverDeploymentName で指定されたデプロイに送信します。"
+  wrong:
+    b: "超過処理用のそのようなプロパティはありません。"
+    c: "これはドキュメントに記載されている超過設定ではありません。"
+    d: "これはドキュメントに記載されている超過設定ではありません。"

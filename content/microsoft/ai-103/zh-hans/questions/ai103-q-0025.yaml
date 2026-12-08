@@ -1,0 +1,17 @@
+id: ai103-q-0025
+exam: ai-103
+lang: zh-hans
+scenario: "一个 HR 代理必须搜索一大批有访问权限控制、并且每天更新的政策文档。"
+question: "哪种检索工具更合适？"
+options:
+  - { id: a, text: "向量存储中的一个已上传文件" }
+  - { id: b, text: "代码解释器" }
+  - { id: c, text: "Azure AI Search 工具（Foundry IQ）" }
+  - { id: d, text: "记忆存储" }
+answer: [c]
+explanation:
+  correct: "文件搜索适合文件数量较少的情况。Azure AI Search 适合大量、有权限控制且经常更新的内容。"
+  wrong:
+    a: "这适合文件数量较少的情况。"
+    b: "它运行代码，不是检索索引。"
+    d: "记忆保存用户上下文，并不是文档索引。"

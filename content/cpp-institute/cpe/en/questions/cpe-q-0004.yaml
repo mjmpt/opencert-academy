@@ -1,0 +1,31 @@
+id: cpe-q-0004
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer writes int port = 052; in a configuration file, thinking 052 means decimal 52."
+question: "What decimal value is stored in port?"
+options:
+  - { id: a, text: "52" }
+  - { id: b, text: "42" }
+  - { id: c, text: "82" }
+  - { id: d, text: "Compile error because leading zeros are forbidden" }
+answer: [b]
+explanation:
+  correct: "A leading 0 denotes an octal (base 8) literal, so 052 equals 5 * 8 + 2 = 42 in decimal."
+  wrong:
+    a: "52 would require writing 52 without a leading zero."
+    c: "82 would be 0x52 in hexadecimal, not 052 in octal."
+    d: "Leading zeros are legal in C++ for octal literals as long as all digits are 0 through 7."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
+    title: "Built-in types (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["Built-in types", "int", "double", "bool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

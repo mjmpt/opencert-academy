@@ -1,0 +1,31 @@
+id: cpe-q-0019
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Consider the code: int a = 0, b = 5; bool res = (a != 0) && (++b > 5);"
+question: "What are the values of res and b after this statement executes?"
+options:
+  - { id: a, text: "res is false, b is 5" }
+  - { id: b, text: "res is false, b is 6" }
+  - { id: c, text: "res is true, b is 6" }
+  - { id: d, text: "res is true, b is 5" }
+answer: [a]
+explanation:
+  correct: "Because (a != 0) is false, logical AND (&&) short-circuits and never evaluates ++b > 5, leaving b at 5 and res as false."
+  wrong:
+    b: "++b is on the right side of && and is skipped when the left side is false."
+    c: "res cannot be true when the left operand of && is false."
+    d: "res is false, not true."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/logical-and-operator-amp-amp
+    title: "Logical AND operator: && (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["Logical AND", "short-circuit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

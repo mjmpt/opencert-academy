@@ -1,0 +1,16 @@
+id: ai103-q-0008
+exam: ai-103
+lang: ko
+scenario: "GitHub Actions 워크플로가 호스팅된 에이전트를 Azure에 배포합니다. 팀은 리포지토리에 수명이 긴 비밀을 저장하고 싶지 않습니다."
+question: "워크플로는 어떤 로그인 방법을 사용해야 합니까?"
+options:
+  - { id: a, text: "공유 계정 암호" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "스토리지 계정 키" }
+  - { id: d, text: "리포지토리에 커밋된 API 키" }
+explanation:
+  correct: "CI/CD 템플릿은 OpenID Connect를 사용하여 워크플로가 저장된 비밀 없이 Azure에 로그인할 수 있도록 합니다."
+  wrong:
+    a: "공유 암호는 비밀에 해당하므로 권장되지 않습니다."
+    c: "키는 수명이 긴 비밀입니다."
+    d: "리포지토리에 키를 커밋하면 키가 노출됩니다."

@@ -1,0 +1,15 @@
+id: ai103-q-0042
+exam: ai-103
+lang: zh-hans
+scenario: "一个团队使用预构建的视频搜索分析器分析培训视频。"
+question: "选出输出包含的三个部分。"
+options:
+  - { id: a, text: "WEBVTT 格式的文字稿" }
+  - { id: b, text: "关键帧" }
+  - { id: c, text: "经过训练的自定义模型" }
+  - { id: d, text: "自动场景分段" }
+answer: [a, b, d]
+explanation:
+  correct: "prebuilt-videoSearch 的输出包括 WEBVTT 文字稿、关键帧、分段描述和自动场景分段。"
+  wrong:
+    c: "该分析器不会返回经过训练的模型。"

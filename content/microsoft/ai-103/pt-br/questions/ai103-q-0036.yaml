@@ -1,0 +1,16 @@
+id: ai103-q-0036
+exam: ai-103
+lang: pt-br
+scenario: "Um designer quer alterar apenas o céu em uma foto."
+question: "Como você marca a área a alterar ao chamar a operação de edição?"
+options:
+  - { id: a, text: "Fornecer uma máscara PNG com pixels transparentes onde a edição deve ocorrer" }
+  - { id: b, text: "Fornecer um JPEG com uma caixa vermelha" }
+  - { id: c, text: "Descrever a área apenas no prompt" }
+  - { id: d, text: "Excluir o céu do arquivo primeiro" }
+explanation:
+  correct: "Uma máscara PNG com pixels transparentes marca a área que o modelo pode alterar em uma edição de imagem."
+  wrong:
+    b: "A máscara precisa ser um PNG."
+    c: "Uma máscara define a área com precisão."
+    d: "Este não é o método documentado."

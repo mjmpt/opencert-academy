@@ -1,0 +1,17 @@
+id: ai103-q-0050
+exam: ai-103
+lang: fr
+scenario: "Une application de chat doit caviarder les données personnelles de chaque message avant leur journalisation, pendant la requête. Une tâche nocturne distincte caviarde les fichiers PDF stockés."
+question: "Quelles fonctionnalités de PII correspondent ?"
+options:
+  - { id: a, text: "PII document pour les messages, PII texte pour les PDF" }
+  - { id: b, text: "PII texte pour les messages, PII document pour les PDF" }
+  - { id: c, text: "PII conversation pour les deux" }
+  - { id: d, text: "PII texte pour les deux" }
+answer: [b]
+explanation:
+  correct: "PII texte renvoie des résultats synchrones pour les chaînes. PII document traite les fichiers PDF, DOCX et TXT de façon asynchrone depuis le stockage."
+  wrong:
+    a: "L'association est inversée."
+    c: "Elle est destinée aux conversations et aux transcriptions."
+    d: "PII texte traite des chaînes, et non des fichiers natifs."

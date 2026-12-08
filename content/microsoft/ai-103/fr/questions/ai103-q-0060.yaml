@@ -1,0 +1,16 @@
+id: ai103-q-0060
+exam: ai-103
+lang: fr
+scenario: "Une équipe active le classeur sémantique sur une requête hybride."
+question: "Sélectionnez les DEUX capacités que fournit le classeur sémantique."
+options:
+  - { id: a, text: "Créer des embeddings pour chaque document" }
+  - { id: b, text: "Le reclassement L2 des résultats" }
+  - { id: c, text: "Les légendes et les passages en surbrillance sémantiques" }
+  - { id: d, text: "Remplacer l'index par une base de données" }
+answer: [b, c]
+explanation:
+  correct: "Le classeur sémantique reclasse les résultats avec des modèles de langage et renvoie des légendes et des réponses. C'est une fonctionnalité premium facturée à l'usage."
+  wrong:
+    a: "L'embedding est réalisé par un modèle ou une compétence d'embedding."
+    d: "Il ne remplace pas l'index."

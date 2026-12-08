@@ -1,0 +1,44 @@
+id: cpe-q-0064
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.5
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  `Device` is a polymorphic base class with a `virtual` destructor, and `Sensor` inherits publicly from `Device`. You want to perform a runtime-checked downcast from `Device* dev` that returns `nullptr` if `dev` does not actually point to a `Sensor`:
+  ```cpp
+  if (Sensor* sp = ____<Sensor*>(dev)) {
+      std::cout << sp->read_celsius() << '\n';
+  }
+  ```
+question: Fill in the blank with the C++ cast operator that performs a runtime-checked polymorphic downcast.
+options:
+  - { id: a, text: "dynamic_cast" }
+  - { id: b, text: "static_cast" }
+  - { id: c, text: "const_cast" }
+  - { id: d, text: "reinterpret_cast" }
+answer:
+  - a
+explanation:
+  correct: "`dynamic_cast<Sensor*>(dev)` uses RTTI at runtime to verify whether `dev` points to a `Sensor`, returning `nullptr` if the cast is invalid."
+  wrong:
+    b: "`static_cast` performs no runtime check on downcasts and would produce an invalid pointer if `dev` pointed to a different derived type."
+    c: "`const_cast` only adds or removes `const` or `volatile` qualifiers."
+    d: "`reinterpret_cast` performs low-level bit reinterpretation with no runtime type checking."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator
+    title: Microsoft Learn dynamic_cast Operator reference
+    checked: 2026-12-08
+    expect:
+      - dynamic_cast
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

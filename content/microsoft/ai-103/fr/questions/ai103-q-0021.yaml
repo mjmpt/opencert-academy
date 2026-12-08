@@ -1,0 +1,17 @@
+id: ai103-q-0021
+exam: ai-103
+lang: fr
+scenario: "Une équipe stocke une clé d'API dans les paramètres de l'application et veut la supprimer."
+question: "Quelle approche d'authentification remplace les clés dans les exemples du SDK Foundry ?"
+options:
+  - { id: a, text: "Un mot de passe partagé" }
+  - { id: b, text: "Un jeton saisi en dur" }
+  - { id: c, text: "DefaultAzureCredential avec Microsoft Entra ID" }
+  - { id: d, text: "Une connexion anonyme" }
+answer: [c]
+explanation:
+  correct: "Les exemples du SDK utilisent DefaultAzureCredential, qui se connecte avec Microsoft Entra ID ou une identité managée."
+  wrong:
+    a: "Un mot de passe est un secret, comme une clé."
+    b: "Un jeton saisi en dur est un secret dans le code."
+    d: "Foundry n'autorise pas les appels anonymes."

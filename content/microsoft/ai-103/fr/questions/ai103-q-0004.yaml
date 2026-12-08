@@ -1,0 +1,17 @@
+id: ai103-q-0004
+exam: ai-103
+lang: fr
+scenario: "Une entreprise doit lire les champs de milliers de factures chaque jour. La mise en page est courante et les champs sont fixes."
+question: "Que faut-il choisir en premier ?"
+options:
+  - { id: a, text: "Entraîner un nouveau modèle de fondation" }
+  - { id: b, text: "Construire un flux de travail multi-agents" }
+  - { id: c, text: "Affiner un modèle de conversation sur le texte des factures" }
+  - { id: d, text: "Un Foundry Tool prêt à l'emploi pour les documents" }
+answer: [d]
+explanation:
+  correct: "Lorsque la tâche est courante et fixe, un Foundry Tool prêt à l'emploi est plus simple, moins coûteux et plus prévisible qu'un modèle général."
+  wrong:
+    a: "C'est lent et coûteux pour une tâche courante et fixe."
+    b: "L'orchestration ajoute une complexité dont la tâche n'a pas besoin."
+    c: "Le réglage fin n'est pas le premier choix lorsqu'un outil prêt à l'emploi existe."

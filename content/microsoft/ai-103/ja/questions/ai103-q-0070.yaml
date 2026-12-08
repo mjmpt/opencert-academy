@@ -1,0 +1,16 @@
+id: ai103-q-0070
+exam: ai-103
+lang: ja
+scenario: "Python の呼び出しが begin_analyze_document とモデル ID を使用してドキュメントを分析します。"
+question: "テキスト、テーブル、および選択マークを抽出するモデル ID は ____ です。"
+options:
+  - { id: a, text: "prebuilt-layout" }
+  - { id: b, text: "prebuilt-text" }
+  - { id: c, text: "prebuilt-table" }
+  - { id: d, text: "prebuilt-forms" }
+explanation:
+  correct: "prebuilt-layout は Document Intelligence の layout モデル ID です。"
+  wrong:
+    b: "prebuilt-text は Document Intelligence のモデル ID ではありません。テキストのみのモデルは prebuilt-read です。"
+    c: "prebuilt-table は Document Intelligence のモデル ID ではありません。"
+    d: "prebuilt-forms は Document Intelligence のモデル ID ではありません。"

@@ -1,0 +1,17 @@
+id: ai103-q-0023
+exam: ai-103
+lang: fr
+scenario: "Un service doit toujours obtenir du modèle un objet aux champs fixes, avec des valeurs d'énumération et sans texte supplémentaire."
+question: "Quelle approche convient ?"
+options:
+  - { id: a, text: "Sorties structurées avec responses.parse et une classe text_format" }
+  - { id: b, text: "Un message système plus long demandant du JSON" }
+  - { id: c, text: "Abaisser la température à 0" }
+  - { id: d, text: "Analyser la réponse avec une expression régulière" }
+answer: [a]
+explanation:
+  correct: "Les sorties structurées font suivre votre schéma au modèle, et responses.parse renvoie un objet typé."
+  wrong:
+    b: "Une demande dans l'invite ne garantit pas un schéma."
+    c: "Une température basse n'impose pas de schéma."
+    d: "Cette méthode est fragile."

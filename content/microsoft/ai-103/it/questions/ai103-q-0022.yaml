@@ -1,0 +1,17 @@
+id: ai103-q-0022
+exam: ai-103
+lang: it
+scenario: "Un modello restituisce una chiamata a uno strumento chiamata get_order_status con un ID ordine."
+question: "Cosa succede dopo nel function calling?"
+options:
+  - { id: a, text: "Il modello esegue da solo la funzione" }
+  - { id: b, text: "Il servizio esegue la funzione in Foundry" }
+  - { id: c, text: "La chiamata viene ignorata fino al prompt successivo" }
+  - { id: d, text: "Il codice esegue la funzione e restituisce il risultato usando l'ID della chiamata allo strumento" }
+answer: [d]
+explanation:
+  correct: "Il modello si limita a richiedere la chiamata. L'applicazione esegue la funzione e invia il risultato indietro con il tool_call_id corrispondente."
+  wrong:
+    a: "Il modello non esegue mai il codice."
+    b: "Foundry non esegue la funzione personalizzata."
+    c: "La chiamata deve essere gestita."

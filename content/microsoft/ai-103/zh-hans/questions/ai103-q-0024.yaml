@@ -1,0 +1,17 @@
+id: ai103-q-0024
+exam: ai-103
+lang: zh-hans
+scenario: "一个 RAG 应用有时会陈述检索到的段落中并不存在的事实。"
+question: "哪个评估器可以衡量这一问题？"
+options:
+  - { id: a, text: "流畅度" }
+  - { id: b, text: "依据性" }
+  - { id: c, text: "连贯性" }
+  - { id: d, text: "暴力" }
+answer: [b]
+explanation:
+  correct: "依据性评估器检查回答是否有所提供的上下文作为支持。"
+  wrong:
+    a: "流畅度衡量语言质量。"
+    c: "连贯性衡量逻辑上的衔接。"
+    d: "这是一个安全评估器。"

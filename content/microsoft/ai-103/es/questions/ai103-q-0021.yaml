@@ -1,0 +1,16 @@
+id: ai103-q-0021
+exam: ai-103
+lang: es
+scenario: "Un equipo almacena una clave de API en la configuración de la aplicación y quiere eliminarla."
+question: "¿Qué enfoque de credenciales reemplaza las claves en los ejemplos del SDK de Foundry?"
+options:
+  - { id: a, text: "Una contraseña compartida" }
+  - { id: b, text: "Un token codificado de forma rígida" }
+  - { id: c, text: "DefaultAzureCredential con Microsoft Entra ID" }
+  - { id: d, text: "Una conexión anónima" }
+explanation:
+  correct: "Los ejemplos del SDK usan DefaultAzureCredential, que inicia sesión con Microsoft Entra ID o una identidad administrada."
+  wrong:
+    a: "Una contraseña es un secreto como una clave."
+    b: "Un token codificado de forma rígida es un secreto en el código."
+    d: "Foundry no permite llamadas anónimas."

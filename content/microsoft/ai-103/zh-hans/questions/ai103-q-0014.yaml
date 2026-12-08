@@ -1,0 +1,17 @@
+id: ai103-q-0014
+exam: ai-103
+lang: zh-hans
+scenario: "一家公司不希望 Foundry 资源接受任何公共入站访问，并希望代理的出站流量保留在专用网络中。"
+question: "哪种组合符合要求？"
+options:
+  - { id: a, text: "入站使用禁用公共网络访问并配合专用终结点，出站使用 VNet 注入" }
+  - { id: b, text: "只为出站使用专用终结点" }
+  - { id: c, text: "使用 API 密钥加防火墙规则即可" }
+  - { id: d, text: "只为入站使用 VNet 注入" }
+answer: [a]
+explanation:
+  correct: "公共网络访问标志和专用终结点控制入站访问，VNet 注入控制出站访问。"
+  wrong:
+    b: "专用终结点控制的是对资源的入站访问。"
+    c: "密钥无法提供网络隔离。"
+    d: "VNet 注入控制的是代理计算的出站流量。"

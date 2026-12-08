@@ -1,0 +1,37 @@
+id: cpe-q-0048
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  You have a function `void clearIfPresent(int* ptr)` that sets the pointed-to integer to 0 if ptr is not null, and a local variable `int counter = 42;`.
+question: >
+  Which call correctly passes counter to clearIfPresent?
+options:
+  - { id: a, text: "clearIfPresent(counter);" }
+  - { id: b, text: "clearIfPresent(&counter);" }
+  - { id: c, text: "clearIfPresent(*counter);" }
+  - { id: d, text: "clearIfPresent(int& counter);" }
+answer: [b]
+explanation:
+  correct: >
+    clearIfPresent expects an int* (pointer to int). Using the address-of operator (&counter) passes the memory address of counter.
+  wrong:
+    a: Passing counter directly provides an int, which cannot implicitly convert to int*.
+    c: "*counter attempts to dereference an int, which is a compilation error."
+    d: Type declarations are not written inside function call arguments.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (C++)"
+    checked: 2026-12-08
+    expect: ["Functions", "return"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

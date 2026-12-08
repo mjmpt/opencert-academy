@@ -1,0 +1,17 @@
+id: ai103-q-0047
+exam: ai-103
+lang: de
+scenario: "Uploads schlagen fehl, wenn ein Bild an die Analyze-image-API gesendet wird."
+question: "Welches Eingabelimit gilt?"
+options:
+  - { id: a, text: "Höchstens 100 x 100 Pixel" }
+  - { id: b, text: "Höchstens 10 MB ohne Pixelgrenze" }
+  - { id: c, text: "Nur Blob-URLs sind erlaubt" }
+  - { id: d, text: "Höchstens 7.200 x 7.200 Pixel und 4 MB, mindestens 50 x 50 Pixel" }
+answer: [d]
+explanation:
+  correct: "Die Schnellstartanleitung nennt maximal 7.200 x 7.200 Pixel und 4 MB sowie minimal 50 x 50 Pixel."
+  wrong:
+    a: "Das ist viel zu klein."
+    b: "Das Limit beträgt 4 MB."
+    c: "Base64-Inhalte oder eine Blob-URL können verwendet werden."

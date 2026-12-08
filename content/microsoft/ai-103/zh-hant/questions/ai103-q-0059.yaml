@@ -1,0 +1,17 @@
+id: ai103-q-0059
+exam: ai-103
+lang: zh-hant
+scenario: "一個搜尋查詢同時包含文字查詢與向量查詢。"
+question: "兩組結果是如何合併的？"
+options:
+  - { id: a, text: "Reciprocal Rank Fusion（RRF）" }
+  - { id: b, text: "只保留文字結果" }
+  - { id: c, text: "隨機合併" }
+  - { id: d, text: "排序後捨棄向量結果" }
+answer: [a]
+explanation:
+  correct: "混合搜尋會平行執行全文與向量查詢，並以 Reciprocal Rank Fusion 合併結果。"
+  wrong:
+    b: "兩組結果都會被合併。"
+    c: "合併並非隨機。"
+    d: "它們都是合併後排序結果的一部分。"

@@ -1,0 +1,43 @@
+id: sc500-q-0035
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You are configuring an Azure API Management AI Gateway inbound policy to screen user prompts for jailbreaks and harmful content using Azure AI Content Safety.
+question: 'Complete the APIM policy element name: <____ backend-id="content-safety-backend" shield-prompt="true">'
+options:
+- id: a
+  text: llm-content-safety
+- id: b
+  text: llm-token-limit
+- id: c
+  text: validate-jwt
+- id: d
+  text: ip-filter
+answer:
+- a
+explanation:
+  correct: The `<llm-content-safety>` policy integrates Azure AI Content Safety (including Prompt Shields when `shield-prompt="true"`) into APIM AI Gateway.
+  wrong:
+    b: '`llm-token-limit` enforces token quotas rather than content safety screening.'
+    c: '`validate-jwt` validates OAuth bearer tokens, not prompt safety.'
+    d: '`ip-filter` restricts caller IP addresses, not prompt content.'
+sources:
+- url: https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
+  title: AI gateway capabilities in Azure API Management
+  checked: '2026-12-08'
+  expect:
+  - API Management
+  - AI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

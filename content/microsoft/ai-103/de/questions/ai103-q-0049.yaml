@@ -1,0 +1,17 @@
+id: ai103-q-0049
+exam: ai-103
+lang: de
+scenario: "Ein Prüfteam braucht eine Zusammenfassung, die keine Fakten hinzufügen kann, die nicht im Quelltext stehen."
+question: "Welcher Stil passt?"
+options:
+  - { id: a, text: "Abstraktive Zusammenfassung" }
+  - { id: b, text: "Bildbeschriftung" }
+  - { id: c, text: "Extraktive Zusammenfassung" }
+  - { id: d, text: "Freier Chat" }
+answer: [c]
+explanation:
+  correct: "Die extraktive Zusammenfassung wählt die am höchsten bewerteten Sätze aus der Quelle aus und erfindet daher keine neuen Sätze."
+  wrong:
+    a: "Sie schreibt neue Sätze und kann Fehler einbringen."
+    b: "Das ist keine Textzusammenfassung."
+    d: "Er kann Fakten hinzufügen."

@@ -1,0 +1,17 @@
+id: ai103-q-0036
+exam: ai-103
+lang: zh-hant
+scenario: "一位設計師只想更改照片中的天空。"
+question: "呼叫編輯作業時，您要如何標示要更改的區域？"
+options:
+  - { id: a, text: "提供一個 PNG 遮罩，在應該編輯的位置使用透明像素" }
+  - { id: b, text: "提供一張附有紅色方框的 JPEG" }
+  - { id: c, text: "只在提示中描述該區域" }
+  - { id: d, text: "先把檔案中的天空刪除" }
+answer: [a]
+explanation:
+  correct: "帶有透明像素的 PNG 遮罩，會在圖片編輯中標示模型可以更改的區域。"
+  wrong:
+    b: "遮罩必須是 PNG。"
+    c: "遮罩能精確定義區域。"
+    d: "這不是文件中記載的方法。"

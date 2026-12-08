@@ -1,0 +1,15 @@
+id: ai103-q-0042
+exam: ai-103
+lang: fr
+scenario: "Une équipe analyse des vidéos de formation avec l'analyseur de recherche vidéo prédéfini."
+question: "Sélectionnez les TROIS éléments que comprend la sortie."
+options:
+  - { id: a, text: "Une transcription au format WEBVTT" }
+  - { id: b, text: "Des images clés" }
+  - { id: c, text: "Un modèle personnalisé entraîné" }
+  - { id: d, text: "Une segmentation automatique en scènes" }
+answer: [a, b, d]
+explanation:
+  correct: "La sortie de prebuilt-videoSearch comprend une transcription WEBVTT, des images clés, des descriptions de segments et une segmentation automatique en scènes."
+  wrong:
+    c: "L'analyseur ne renvoie pas de modèle entraîné."

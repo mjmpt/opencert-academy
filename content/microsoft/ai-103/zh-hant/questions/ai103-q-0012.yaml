@@ -1,0 +1,17 @@
+id: ai103-q-0012
+exam: ai-103
+lang: zh-hant
+scenario: "一個客服入口網站會代表員工呼叫已發布的代理。呼叫的身分必須能使用代理，但不能建立或變更代理。"
+question: "哪一個角色適用於這種情況？"
+options:
+  - { id: a, text: "Foundry Project Manager" }
+  - { id: b, text: "Foundry Account Owner" }
+  - { id: c, text: "Foundry Agent Consumer" }
+  - { id: d, text: "Foundry Owner" }
+answer: [c]
+explanation:
+  correct: "Foundry Agent Consumer 讓身分能呼叫代理，而不需要建置或管理代理。"
+  wrong:
+    a: "這個角色可以管理專案與連線，超出了只呼叫代理的範圍。"
+    b: "這個角色負責管理帳戶。"
+    d: "這個角色授予廣泛的控制權。"

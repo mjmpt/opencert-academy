@@ -1,0 +1,16 @@
+id: ai103-q-0048
+exam: ai-103
+lang: es
+scenario: "Un equipo planea un nuevo proyecto que usa análisis de sentimiento de Azure Language."
+question: "¿Qué dice la documentación?"
+options:
+  - { id: a, text: "El análisis de sentimiento se retira de Azure Language el 31 de marzo de 2029, por lo que los proyectos nuevos deben usar modelos de Foundry" }
+  - { id: b, text: "El análisis de sentimiento se recomienda para todo desarrollo nuevo" }
+  - { id: c, text: "El análisis de sentimiento pasó a Content Safety" }
+  - { id: d, text: "El análisis de sentimiento se retira en 2026" }
+explanation:
+  correct: "El análisis de sentimiento, la minería de opiniones y el resumen se retiran de Azure Language el 31 de marzo de 2029."
+  wrong:
+    b: "Está programado para retirarse."
+    c: "No se trasladó."
+    d: "La fecha es el 31 de marzo de 2029."

@@ -1,0 +1,44 @@
+id: sc500-q-0005
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A DevOps team is configuring GitHub Actions to deploy to Azure without storing a client secret by attaching an OIDC credential to a user-assigned managed identity.
+question: 'Complete the Azure CLI command to create the federated credential: az identity ____ create --name github-deploy --identity-name id-prod -g rg-prod'
+options:
+- id: a
+  text: federated-credential
+- id: b
+  text: client-secret
+- id: c
+  text: service-principal
+- id: d
+  text: access-policy
+answer:
+- a
+explanation:
+  correct: The Azure CLI subcommand `az identity federated-credential create` configures an OIDC federated identity credential on a user-assigned managed identity.
+  wrong:
+    b: client-secret is not an `az identity` subcommand and managed identities do not use client secrets.
+    c: service-principal is not a subcommand under `az identity` for OIDC federation.
+    d: access-policy is used for Key Vault or Storage containers, not `az identity`.
+sources:
+- url: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+  title: "Managed identities for Azure resources: Managed identities for Azure resources"
+  checked: '2026-12-08'
+  expect:
+  - managed identities
+  - system-assigned
+  - user-assigned
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

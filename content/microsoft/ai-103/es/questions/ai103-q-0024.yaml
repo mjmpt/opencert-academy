@@ -1,0 +1,16 @@
+id: ai103-q-0024
+exam: ai-103
+lang: es
+scenario: "Una aplicación RAG a veces afirma hechos que no están en los pasajes recuperados."
+question: "¿Qué evaluador mide este problema?"
+options:
+  - { id: a, text: "Fluency" }
+  - { id: b, text: "Groundedness" }
+  - { id: c, text: "Coherence" }
+  - { id: d, text: "Violence" }
+explanation:
+  correct: "El evaluador groundedness comprueba si la respuesta está respaldada por el contexto proporcionado."
+  wrong:
+    a: "Fluency mide la calidad del lenguaje."
+    c: "Coherence mide el flujo lógico."
+    d: "Este es un evaluador de seguridad."

@@ -1,0 +1,17 @@
+id: ai103-q-0005
+exam: ai-103
+lang: fr
+scenario: "Une entreprise réglementée doit garder le traitement des invites dans une zone de données définie, comme l'UE."
+question: "Quel type de déploiement convient ?"
+options:
+  - { id: a, text: "DataZoneStandard" }
+  - { id: b, text: "GlobalStandard" }
+  - { id: c, text: "GlobalBatch" }
+  - { id: d, text: "GlobalProvisionedManaged" }
+answer: [a]
+explanation:
+  correct: "Les types de déploiement Data Zone gardent le traitement dans la zone. Les types Global peuvent traiter n'importe où."
+  wrong:
+    b: "Les types de déploiement Global peuvent traiter les invites dans n'importe quel emplacement pris en charge."
+    c: "Un déploiement batch global sert aux tâches différées et peut traiter n'importe où."
+    d: "Les déploiements provisionnés globaux réservent du débit, mais ne sont pas limités à une zone de données."

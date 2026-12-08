@@ -1,0 +1,17 @@
+id: ai103-q-0047
+exam: ai-103
+lang: zh-hans
+scenario: "向 Analyze image API 发送图像时请求失败。"
+question: "适用哪一项输入限制？"
+options:
+  - { id: a, text: "最大 100 x 100 像素" }
+  - { id: b, text: "最大 10 MB，且没有像素限制" }
+  - { id: c, text: "只允许 Blob URL" }
+  - { id: d, text: "最大 7,200 x 7,200 像素和 4 MB，且至少 50 x 50 像素" }
+answer: [d]
+explanation:
+  correct: "快速入门给出的限制是：最大 7,200 x 7,200 像素和 4 MB，最小 50 x 50 像素。"
+  wrong:
+    a: "这个限制过小。"
+    b: "限制为 4 MB。"
+    c: "可以使用 base64 内容或 Blob URL。"

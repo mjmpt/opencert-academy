@@ -1,0 +1,17 @@
+id: ai103-q-0002
+exam: ai-103
+lang: fr
+scenario: "Une équipe finance compare deux façons d'exécuter un modèle ouvert du catalogue. L'une facture selon les jetons utilisés, l'autre selon les heures d'exécution d'une machine virtuelle."
+question: "Quelle association est correcte ?"
+options:
+  - { id: a, text: "Le calcul géré facture au jeton, le serverless facture à l'heure de VM" }
+  - { id: b, text: "Le serverless facture au jeton, le calcul géré facture à l'heure de VM" }
+  - { id: c, text: "Les deux facturent uniquement le stockage utilisé" }
+  - { id: d, text: "Les deux facturent un forfait mensuel fixe" }
+answer: [b]
+explanation:
+  correct: "Les déploiements serverless facturent au jeton. Les déploiements en calcul géré tournent sur des machines virtuelles et facturent à l'heure de VM."
+  wrong:
+    a: "L'association est inversée."
+    c: "Aucune des deux options ne facture uniquement le stockage."
+    d: "Aucune des deux n'utilise un forfait mensuel fixe, comme décrit dans l'aperçu."

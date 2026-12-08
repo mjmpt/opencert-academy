@@ -1,0 +1,51 @@
+id: cpe-q-0037
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  Examine the following switch statement where break is omitted on some cases:
+  ```cpp
+  int code = 2;
+  switch (code) {
+      case 1:
+          std::cout << "A";
+      case 2:
+          std::cout << "B";
+      case 3:
+          std::cout << "C";
+          break;
+      default:
+          std::cout << "D";
+  }
+  ```
+question: >
+  What does this code print?
+options:
+  - { id: a, text: "B" }
+  - { id: b, text: "BC" }
+  - { id: c, text: "BCD" }
+  - { id: d, text: "ABC" }
+answer: [b]
+explanation:
+  correct: >
+    Execution jumps to case 2: and prints B. Because case 2: has no break, execution falls through into case 3: and prints C, where break exits the switch before default:.
+  wrong:
+    a: "Without a break at the end of case 2, execution falls through into case 3."
+    c: "case 3 ends with break;, which stops execution before default."
+    d: "code is 2, so case 1 is skipped completely."
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/switch-statement-cpp
+    title: "switch Statement (C++)"
+    checked: 2026-12-08
+    expect: ["switch", "case", "default"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0058
+exam: ai-103
+lang: fr
+scenario: "Une conférence a besoin d'une traduction voix à voix où les intervenants changent de langue, et la langue d'entrée n'est pas connue à l'avance."
+question: "Quelle fonctionnalité convient ?"
+options:
+  - { id: a, text: "Traduction vocale standard avec une langue source fixe" }
+  - { id: b, text: "Transcription par lots" }
+  - { id: c, text: "Live Interpreter" }
+  - { id: d, text: "Synthèse vocale seule" }
+answer: [c]
+explanation:
+  correct: "Live Interpreter identifie la langue parlée en continu et prend en charge le changement de langue dans une même session."
+  wrong:
+    a: "La langue source doit être définie."
+    b: "C'est asynchrone, et ce n'est pas de l'interprétation."
+    d: "Elle ne traduit pas."

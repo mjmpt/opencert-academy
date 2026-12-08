@@ -1,0 +1,17 @@
+id: ai103-q-0011
+exam: ai-103
+lang: it
+scenario: "Una distribuzione provisioned gestisce un carico costante, ma a volte riceve brevi picchi sopra la sua capacità. Si vuole che l'eccedenza sia servita da una distribuzione pay-as-you-go."
+question: "Quale proprietà si configura?"
+options:
+  - { id: a, text: "spilloverDeploymentName" }
+  - { id: b, text: "retryDeploymentName" }
+  - { id: c, text: "failoverRegion" }
+  - { id: d, text: "quotaPoolId" }
+answer: [a]
+explanation:
+  correct: "Lo spillover invia il traffico in eccesso da una distribuzione provisioned a una distribuzione indicata in spilloverDeploymentName."
+  wrong:
+    b: "Non esiste una proprietà di questo tipo per l'eccedenza."
+    c: "Questa non è l'impostazione documentata per l'overflow."
+    d: "Questa non è l'impostazione documentata per l'overflow."

@@ -1,0 +1,16 @@
+id: ai103-q-0064
+exam: ai-103
+lang: es
+scenario: "Un agente se conecta a una base de conocimiento de Foundry IQ mediante MCP."
+question: "¿Qué herramienta expone la base de conocimiento para Foundry Agent Service?"
+options:
+  - { id: a, text: "search_documents" }
+  - { id: b, text: "kb_query" }
+  - { id: c, text: "knowledge_base_retrieve" }
+  - { id: d, text: "index_lookup" }
+explanation:
+  correct: "knowledge_base_retrieve es la única herramienta de base de conocimiento actualmente compatible para usar con Foundry Agent Service."
+  wrong:
+    a: "Esta no es la herramienta documentada."
+    b: "Esta no es la herramienta documentada."
+    d: "Esta no es la herramienta documentada."

@@ -1,0 +1,16 @@
+id: ai103-q-0008
+exam: ai-103
+lang: pt-br
+scenario: "Um fluxo de trabalho do GitHub Actions implanta um hosted agent no Azure. A equipe não quer armazenar um segredo de longa duração no repositório."
+question: "Qual método de login o fluxo de trabalho deve usar?"
+options:
+  - { id: a, text: "Uma senha de conta compartilhada" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "Uma chave de conta de armazenamento" }
+  - { id: d, text: "Uma chave de API gravada no repositório" }
+explanation:
+  correct: "O modelo de CI/CD usa OpenID Connect para que o fluxo de trabalho possa fazer login no Azure sem um segredo armazenado."
+  wrong:
+    a: "Uma senha compartilhada é um segredo e não é recomendada."
+    c: "Uma chave é um segredo de longa duração."
+    d: "Gravar uma chave em um repositório a expõe."

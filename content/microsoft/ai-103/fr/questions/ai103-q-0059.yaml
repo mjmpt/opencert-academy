@@ -1,0 +1,17 @@
+id: ai103-q-0059
+exam: ai-103
+lang: fr
+scenario: "Une requête de recherche comporte à la fois une requête texte et une requête vectorielle."
+question: "Comment les deux ensembles de résultats sont-ils combinés ?"
+options:
+  - { id: a, text: "Reciprocal Rank Fusion (RRF)" }
+  - { id: b, text: "Seuls les résultats textuels sont conservés" }
+  - { id: c, text: "Une fusion aléatoire" }
+  - { id: d, text: "Les résultats vectoriels sont supprimés après le tri" }
+answer: [a]
+explanation:
+  correct: "La recherche hybride exécute les requêtes plein texte et vectorielles en parallèle, puis les fusionne avec la Reciprocal Rank Fusion."
+  wrong:
+    b: "Les deux ensembles de résultats sont fusionnés."
+    c: "La fusion n'est pas aléatoire."
+    d: "Ils font partie du classement fusionné."

@@ -1,0 +1,16 @@
+id: ai103-q-0066
+exam: ai-103
+lang: ja
+scenario: "チームがスキャンしたフォームからテキスト、テーブル、チェックボックスを取得し、チャンク化のために Markdown 出力を必要としています。"
+question: "どの Document Intelligence モデルが適していますか？"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "カスタム画像ジェネレーター" }
+  - { id: d, text: "言語検出" }
+explanation:
+  correct: "layout モデルはテキスト、テーブル、選択マーク、および構造を抽出し、Markdown を出力できます。"
+  wrong:
+    a: "Read はテキストを返しますが、テーブルやチェックボックスの構造は返しません。"
+    c: "これはドキュメント抽出モデルではありません。"
+    d: "言語を検出するのみです。"

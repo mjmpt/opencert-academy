@@ -1,0 +1,38 @@
+id: cpe-q-0071
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-4.1
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "You are defining a lightweight data record in C++ whose members should be publicly accessible by default."
+question: "Complete the type definition by filling in the missing C++ keyword:\n\n```cpp\n____ Packet {\n    int id;\n    double size;\n};\n```"
+options:
+  - { id: a, text: "struct" }
+  - { id: b, text: "class" }
+  - { id: c, text: "record" }
+  - { id: d, text: "type" }
+answer:
+  - a
+explanation:
+  correct: "The struct keyword defines a structure whose members are public by default."
+  wrong:
+    b: "The class keyword makes members private by default rather than public."
+    c: "record is not a keyword in standard C++."
+    d: "type is not a C++ keyword for defining structures."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
+    title: "struct (C++) | Microsoft Learn"
+    checked: 2026-12-08
+    expect:
+      - struct
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

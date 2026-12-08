@@ -1,0 +1,16 @@
+id: ai103-q-0008
+exam: ai-103
+lang: ja
+scenario: "GitHub Actions ワークフローが、ホストされたエージェントを Azure にデプロイします。チームはリポジトリに長期的なシークレットを保存したくありません。"
+question: "ワークフローはどのサインイン方法を使用すべきですか。"
+options:
+  - { id: a, text: "共有アカウント パスワード" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "ストレージ アカウント キー" }
+  - { id: d, text: "リポジトリにコミットされた API キー" }
+explanation:
+  correct: "CI/CD テンプレートでは OpenID Connect を使用するため、ワークフローはシークレットを保存せずに Azure にサインインできます。"
+  wrong:
+    a: "共有パスワードはシークレットであり、推奨されません。"
+    c: "キーは長期的なシークレットです。"
+    d: "キーをリポジトリにコミットすると漏洩する恐れがあります。"

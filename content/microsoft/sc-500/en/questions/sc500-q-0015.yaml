@@ -1,0 +1,43 @@
+id: sc500-q-0015
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are writing an Azure custom RBAC role JSON definition to allow an operator to restart VMs in a single resource group.
+question: 'Complete the JSON property name that restricts which subscriptions or resource groups the custom role can be assigned to: "____": ["/subscriptions/<sub-id>/resourceGroups/rg-prod"]'
+options:
+- id: a
+  text: AssignableScopes
+- id: b
+  text: TargetResources
+- id: c
+  text: AllowedSubscriptions
+- id: d
+  text: NotActions
+answer:
+- a
+explanation:
+  correct: '`AssignableScopes` lists the management groups, subscriptions, or resource groups where an Azure custom role definition can be assigned.'
+  wrong:
+    b: TargetResources is not a property in an Azure custom RBAC role JSON definition.
+    c: AllowedSubscriptions is not a valid Azure RBAC role schema field.
+    d: NotActions subtracts permissions from Actions; it does not define assignment scopes.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles
+  title: "Azure custom roles: Azure RBAC"
+  checked: '2026-12-08'
+  expect:
+  - custom role
+  - AssignableScopes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: ai103-q-0040
+exam: ai-103
+lang: es
+scenario: "Una solicitud debe enviar una foto y una pregunta de texto a un modelo multimodal con Responses API."
+question: "¿Qué tipos de parte de entrada llevan la imagen y el texto?"
+options:
+  - { id: a, text: "image_file y text_block" }
+  - { id: b, text: "input_image y input_text" }
+  - { id: c, text: "media y message" }
+  - { id: d, text: "attachment y prompt" }
+explanation:
+  correct: "En Responses API, las partes de contenido usan los tipos input_text e input_image."
+  wrong:
+    a: "Estos no son los tipos documentados."
+    c: "Estos no son los tipos documentados."
+    d: "Estos no son los tipos documentados."

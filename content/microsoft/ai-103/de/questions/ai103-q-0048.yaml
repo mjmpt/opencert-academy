@@ -1,0 +1,17 @@
+id: ai103-q-0048
+exam: ai-103
+lang: de
+scenario: "Ein Team plant ein neues Projekt mit der Stimmungsanalyse von Azure Language."
+question: "Was sagt die Dokumentation?"
+options:
+  - { id: a, text: "Die Stimmungsanalyse wird am 31. März 2029 aus Azure Language eingestellt, daher sollten neue Projekte Foundry-Modelle verwenden" }
+  - { id: b, text: "Die Stimmungsanalyse wird für alle neuen Entwicklungen empfohlen" }
+  - { id: c, text: "Die Stimmungsanalyse wurde zu Content Safety verschoben" }
+  - { id: d, text: "Die Stimmungsanalyse wird 2026 eingestellt" }
+answer: [a]
+explanation:
+  correct: "Stimmungsanalyse, Meinungsanalyse und Zusammenfassung werden am 31. März 2029 aus Azure Language eingestellt."
+  wrong:
+    b: "Sie ist zur Einstellung vorgesehen."
+    c: "Sie wurde nicht verschoben."
+    d: "Das Datum ist der 31. März 2029."

@@ -1,0 +1,43 @@
+id: cpe-q-0059
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: |
+  You want to initialize a pointer `head` so that it clearly points to no object and has type `std::nullptr_t` rather than an integer type:
+  ```cpp
+  int* head = ____;
+  ```
+question: Fill in the blank with the modern C++ keyword for a null pointer literal.
+options:
+  - { id: a, text: "nullptr" }
+  - { id: b, text: "NULL" }
+  - { id: c, text: "void" }
+  - { id: d, text: "empty" }
+answer:
+  - a
+explanation:
+  correct: "`nullptr` is the C++11 keyword of type `std::nullptr_t` that converts to any pointer type without matching integer overloads."
+  wrong:
+    b: "`NULL` is a legacy macro typically defined as `0` or `0L`, which has an integer type rather than `std::nullptr_t`."
+    c: "`void` is a type keyword, not a null pointer literal."
+    d: "`empty` is not a C++ keyword or null pointer constant."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: Microsoft Learn Pointers (C++) reference
+    checked: 2026-12-08
+    expect:
+      - Pointers
+      - pointer
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

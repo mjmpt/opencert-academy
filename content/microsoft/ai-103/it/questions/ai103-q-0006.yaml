@@ -1,0 +1,17 @@
+id: ai103-q-0006
+exam: ai-103
+lang: it
+scenario: "Un revisore di sicurezza chiede dove sono memorizzati i dati a riposo di una distribuzione di modello."
+question: "Qual è il comportamento documentato?"
+options:
+  - { id: a, text: "Nella regione con il prezzo più basso" }
+  - { id: b, text: "In una regione scelta a caso dal servizio" }
+  - { id: c, text: "Nella geografia scelta per la risorsa" }
+  - { id: d, text: "Solo sul dispositivo del chiamante" }
+answer: [c]
+explanation:
+  correct: "I dati a riposo restano nella geografia selezionata per ogni tipo di distribuzione. Cambia solo l'elaborazione, in base al tipo."
+  wrong:
+    a: "Il prezzo non determina dove sono memorizzati i dati a riposo."
+    b: "Lo storage non viene collocato a caso."
+    d: "Il servizio memorizza i dati in Azure, non sul dispositivo del chiamante."
