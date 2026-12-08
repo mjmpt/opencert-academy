@@ -15,9 +15,9 @@ import (
 var files embed.FS
 
 // Supported is the order shown in the language switcher: English, Spanish,
-// French, German, Italian first, then the remaining languages roughly by
-// number of speakers.
-var Supported = []string{"en", "es", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "pt-br", "ru", "ur", "id", "ja", "ko", "zh-hant"}
+// Portuguese, French, German, Italian first, then the remaining languages
+// roughly by number of speakers.
+var Supported = []string{"en", "es", "pt-br", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "ru", "ur", "id", "ja", "ko", "zh-hant"}
 
 var rtl = map[string]bool{"ar": true, "ur": true}
 
@@ -81,7 +81,7 @@ func init() {
 }
 
 // Launch is the full launch language set (catalogs may still be missing).
-var Launch = []string{"en", "es", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "pt-br", "ru", "ur", "id", "ja", "ko", "zh-hant"}
+var Launch = []string{"en", "es", "pt-br", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "ru", "ur", "id", "ja", "ko", "zh-hant"}
 
 func IsSupported(l string) bool {
 	_, ok := catalogs[l]
