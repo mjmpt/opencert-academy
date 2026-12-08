@@ -4,7 +4,7 @@ Free training for real IT certifications, in the languages people actually take 
 
 **Start here: https://opencertacademy.org/**
 
-OpenCert Academy teaches 24 industry certifications from Microsoft, AWS, Google Cloud, Cisco, CompTIA, ISC2, Juniper and HPE Aruba Networking. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
+OpenCert Academy teaches industry certifications from Microsoft, AWS, Google Cloud, Cisco, CompTIA, ISC2, Juniper and HPE Aruba Networking. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
 
 ![Landing page](docs/screenshots/home.png)
 
