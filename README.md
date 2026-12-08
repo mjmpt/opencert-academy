@@ -2,7 +2,7 @@
 
 Free training for real IT certifications, in the languages people actually take the exams in. Open it in your browser, install it if you like, and keep studying offline.
 
-**Start here: https://mjmpt.github.io/opencert-academy/**
+**Start here: https://opencertacademy.org/**
 
 OpenCert Academy teaches 24 industry certifications from Microsoft, AWS, Google Cloud, Cisco, CompTIA, ISC2, Juniper and HPE Aruba Networking. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
 
@@ -22,7 +22,7 @@ OpenCert Academy aims to be the honest, free option:
 
 ## Use it in your browser
 
-Open **https://mjmpt.github.io/opencert-academy/** in any current browser (Chrome, Edge, Firefox, Safari), on a computer or a phone. Nothing to install and nothing to pay. The site is a set of plain files served by GitHub Pages; it has no server code and no database.
+Open **https://opencertacademy.org/** in any current browser (Chrome, Edge, Firefox, Safari), on a computer or a phone. Nothing to install and nothing to pay. The site is a set of plain files served by GitHub Pages; it has no server code and no database.
 
 - **Your progress stays in your browser.** Lessons you mark as done and your practice results are stored on your device (browser storage), never sent anywhere. The site asks the browser to keep this storage permanently.
 - **Keep a backup file.** On **My progress**, save your progress to a small file and load it back on another browser or computer. The site reminds you every week if you have not saved, and warns you when the browser may not keep your data (private windows, storage turned off, low space). Clearing your browser data removes the progress, so keep the file.
