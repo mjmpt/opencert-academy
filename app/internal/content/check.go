@@ -69,7 +69,7 @@ var ContentLanguages = map[string]bool{
 
 // LangOrder is the display order of languages (same as the site's language
 // menu), used when listing which languages a course is available in.
-var LangOrder = []string{"en", "es", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "pt-br", "ru", "ur", "id", "ja", "ko", "zh-hant"}
+var LangOrder = []string{"en", "es", "pt-br", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "ru", "ur", "id", "ja", "ko", "zh-hant"}
 
 var validStatus = map[string]bool{"draft": true, "in-review": true, "published": true, "needs-recheck": true, "retired": true}
 var validTypes = map[string]bool{"single": true, "multi": true, "fill": true}
