@@ -358,7 +358,10 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 
 	// Pages, language by language.
 	for _, l := range i18n.Supported {
-		list := []string{"/", "/about/", "/support/", "/privacy/", "/terms/", "/search/", "/paths/", "/my/", "/progress/"}
+		list := []string{"/", "/about/", "/privacy/", "/terms/", "/search/", "/paths/", "/my/", "/progress/"}
+		if s.cfg.SupportURL != "" {
+			list = append(list, "/support/")
+		}
 		if ps := s.lib.Paths; ps != nil {
 			for _, r := range ps.Roles {
 				list = append(list, "/paths/role-"+r.ID+"/")

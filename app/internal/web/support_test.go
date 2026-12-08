@@ -85,11 +85,12 @@ func TestHomeResume(t *testing.T) {
 }
 
 func TestSupportPageAndNavDonate(t *testing.T) {
-	e := newEnv(t, false)
-	c := e.client()
-	resp, home := c.get("/en/")
-	if !strings.Contains(home, `class="nav-donate" href="/en/support/"`) {
-		t.Error("home navbar is missing Donate button link")
+	// Hidden by default when no SupportURL is configured.
+	e0 := newEnv(t, false)
+	c0 := e0.client()
+	resp, home := c0.get("/en/")
+	if strings.Contains(home, `class="nav-donate"`) {
+		t.Error("home navbar should hide Donate button without a support URL")
 	}
 	if !strings.Contains(home, `<meta name="referrer" content="strict-origin-when-cross-origin">`) {
 		t.Error("home page is missing strict referrer meta tag")
@@ -100,13 +101,24 @@ func TestSupportPageAndNavDonate(t *testing.T) {
 	if csp := resp.Header.Get("Content-Security-Policy"); !strings.Contains(csp, "object-src 'none'") {
 		t.Errorf("CSP missing object-src 'none': %q", csp)
 	}
+	if sresp, _ := c0.get("/en/support/"); sresp.StatusCode != 404 {
+		t.Fatalf("/en/support/ status without SupportURL = %d, want 404", sresp.StatusCode)
+	}
 
+	// Shown when SupportURL is configured.
+	const give = "https://github.com/sponsors/mjmpt"
+	e := newEnvWith(t, false, func(c *Config) { c.SupportURL = give })
+	c := e.client()
+	_, home2 := c.get("/en/")
+	if !strings.Contains(home2, `class="nav-donate" href="/en/support/"`) {
+		t.Error("home navbar is missing Donate button link when SupportURL is set")
+	}
 	sresp, body := c.get("/en/support/")
 	if sresp.StatusCode != 200 {
 		t.Fatalf("/en/support/ status = %d, want 200", sresp.StatusCode)
 	}
 	for _, want := range []string{
-		`https://www.paypal.com/donate/`,
+		give,
 		`rel="noopener noreferrer external"`,
 		`target="_blank"`,
 	} {
