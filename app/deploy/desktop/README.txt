@@ -2,15 +2,19 @@ OpenCert Academy: offline edition
 =================================
 
 Free training for real IT certifications, on your own computer.
-Lessons, checkpoint quizzes and timed practice exams for 24 certifications.
-No account, no email, no internet connection needed. Your progress stays on
-this computer.
+Lessons, checkpoint quizzes and timed practice exams, in the languages the
+vendors offer each exam in. No account, no email, no internet connection
+needed. Your progress stays on this computer.
 
 START
 -----
 Windows   Double-click OpenCertAcademy.exe.
 macOS     Double-click "Start OpenCert Academy.command".
 Linux     Run ./start.sh (or ./opencert-academy) in this folder.
+
+Installed with the setup program (Windows), the disk image (macOS) or a
+.deb/.rpm package (Linux)? Start "OpenCert Academy" from the Start menu,
+Applications or Launchpad, or your desktop's application menu.
 
 A small window opens and your web browser shows the site at
 http://127.0.0.1:8642/ . Keep the window open while you study. Close it to
