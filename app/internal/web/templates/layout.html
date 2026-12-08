@@ -31,7 +31,7 @@
       <a href="{{.L "/paths/"}}">{{.T "nav.paths"}}</a>
       {{if or .User .Static}}<a href="{{.L "/my/"}}">{{.T "nav.my"}}</a>{{else}}<a href="{{.L "/about/"}}">{{.T "footer.about"}}</a>{{end}}
       <a class="nav-search" href="{{if .Repo}}{{.Repo}}{{else}}https://github.com/mjmpt/opencert-academy{{end}}" rel="noopener noreferrer" target="_blank" aria-label="GitHub" title="GitHub">{{template "icon" "github"}}<span class="nav-search-l">GitHub</span></a>
-      <a class="nav-donate" href="{{.L "/support/"}}" aria-label="{{.T "nav.donate"}}" title="{{.T "nav.donate"}}">{{template "icon" "coffee"}}<span>{{.T "nav.donate"}}</span></a>
+      {{if .Support}}<a class="nav-donate" href="{{.L "/support/"}}" aria-label="{{.T "nav.donate"}}" title="{{.T "nav.donate"}}">{{template "icon" "coffee"}}<span>{{.T "nav.donate"}}</span></a>{{end}}
       <a class="nav-search" href="{{.L "/search/"}}" aria-label="{{.T "nav.search"}}" title="{{.T "nav.search"}}">{{template "icon" "search"}}<span class="nav-search-l">{{.T "nav.search"}}</span></a>
       {{if not (or .Local .Static)}}<a href="{{.L "/contact/"}}">{{.T "nav.contact"}}</a>{{end}}
       <span class="nav-sep"></span>

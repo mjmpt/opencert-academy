@@ -141,17 +141,13 @@ func (s *Server) resumeLesson(r *http.Request, userID int64, lang string) *resum
 	return &resumeItem{Exam: e, Lesson: next}
 }
 
-// defaultDonateURL is the PayPal donation link used on the Support page when
-// OCA_SUPPORT_URL is not configured. It is a plain HTTPS link with no
-// third-party script or embedded form.
-const defaultDonateURL = "https://www.paypal.com/donate/?business=marcos.jorge%40me.com&no_recurring=0&item_name=OpenCert+Academy&currency_code=USD"
-
 func (s *Server) supportPage(w http.ResponseWriter, r *http.Request) {
-	p := s.page(r, "donate.title")
 	u := SupportURL(s.cfg.SupportURL)
 	if u == "" {
-		u = SupportURL(defaultDonateURL)
+		s.notFound(w, r)
+		return
 	}
+	p := s.page(r, "donate.title")
 	p.D["donateURL"] = u
 	s.render(w, http.StatusOK, "support", p)
 }
