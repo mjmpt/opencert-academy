@@ -49,7 +49,7 @@ var supportPages = map[string]bool{"home": true, "exam": true, "lesson": true, "
 func SupportURL(raw string) string {
 	raw = strings.TrimSpace(raw)
 	u, err := url.Parse(raw)
-	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil {
+	if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil {
 		return ""
 	}
 	return u.String()

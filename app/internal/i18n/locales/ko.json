@@ -657,5 +657,12 @@
   "static.loading": "문제를 불러오는 중입니다.",
   "static.load_fail": "문제를 불러오지 못했습니다. 연결을 확인하고 페이지를 새로 고치세요.",
   "static.no_attempt": "이 모의고사는 더 이상 이 브라우저에 저장되어 있지 않습니다.",
-  "static.noscript": "이 페이지에는 JavaScript가 필요합니다."
+  "static.noscript": "이 페이지에는 JavaScript가 필요합니다.",
+  "nav.donate": "후원",
+  "donate.eyebrow": "독립 프로젝트",
+  "donate.title": "OpenCert Academy 후원하기",
+  "donate.lead": "OpenCert Academy는 한 사람이 직접 개발하고 유지 관리하는 프로젝트입니다. 모든 강의, 모의고사, 학습 경로는 광고, 유료 장벽, 추적기 없이 무료로 제공됩니다.",
+  "donate.body": "강의를 정확하고 최신 상태로 유지하며 무료로 운영하려면 꾸준한 작업과 도메인 및 호스팅 비용이 필요합니다. 자격증 준비에 도움이 되었다면 커피 한 잔으로 응원해 주시면 큰 힘이 됩니다.",
+  "donate.cta": "PayPal로 커피 한 잔 후원하기",
+  "donate.note": "후원은 자발적인 기부이며 PayPal(www.paypal.com)에서 직접 처리됩니다. OpenCert Academy는 결제 정보를 수집하거나 저장하지 않으며 모든 과정은 계속 무료로 제공됩니다."
 }

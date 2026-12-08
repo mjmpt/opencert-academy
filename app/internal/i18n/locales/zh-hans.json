@@ -657,5 +657,12 @@
   "static.loading": "正在加载题目。",
   "static.load_fail": "无法加载题目。请检查网络连接并重新加载页面。",
   "static.no_attempt": "此模拟考试已不再保存在这个浏览器中。",
-  "static.noscript": "此页面需要 JavaScript。"
+  "static.noscript": "此页面需要 JavaScript。",
+  "nav.donate": "捐赠",
+  "donate.eyebrow": "独立项目",
+  "donate.title": "支持 OpenCert Academy",
+  "donate.lead": "OpenCert Academy 由个人独立开发、支持与维护。所有课程、模拟考试和学习路径均免费开放，没有广告、没有付费墙，也没有追踪器。",
+  "donate.body": "保持课程准确、及时更新并持续免费需要长期投入，以及域名和托管等日常开支。如果本项目帮助了您的认证备考，请作者喝一杯咖啡将不胜感激。",
+  "donate.cta": "通过 PayPal 请喝一杯咖啡",
+  "donate.note": "捐赠属于自愿赠与，直接在 PayPal (www.paypal.com) 上完成处理。OpenCert Academy 不会接触或存储您的支付信息，所有课程始终对所有人免费。"
 }

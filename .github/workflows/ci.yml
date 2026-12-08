@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           patterns='-----BEGIN (RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{36,}|github_pat_[A-Za-z0-9_]{22,}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[0-9A-Za-z-]{10,}|sk_live_[0-9A-Za-z]{24,}|^(OCA_SECRET|OCA_SMTP_PASS|LITESTREAM_SECRET_ACCESS_KEY)=.+'
-          if git grep -nI -E "$patterns" -- . ':(exclude).github/workflows/ci.yml' ':(exclude)*.example'; then
+          if git grep -nI -E -e "$patterns" -- . ':(exclude).github/workflows/ci.yml' ':(exclude)*.example'; then
             echo "ERROR: Potential secret detected in tracked files."
             exit 1
           fi

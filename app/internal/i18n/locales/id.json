@@ -657,5 +657,12 @@
   "static.loading": "Memuat soal.",
   "static.load_fail": "Soal tidak dapat dimuat. Periksa koneksi Anda dan muat ulang halaman.",
   "static.no_attempt": "Ujian latihan ini tidak lagi tersimpan di browser ini.",
-  "static.noscript": "Halaman ini memerlukan JavaScript."
+  "static.noscript": "Halaman ini memerlukan JavaScript.",
+  "nav.donate": "Donasi",
+  "donate.eyebrow": "Proyek independen",
+  "donate.title": "Dukung OpenCert Academy",
+  "donate.lead": "OpenCert Academy dibangun, didukung, dan dikelola oleh satu orang saja. Setiap pelajaran, ujian latihan, dan jalur belajar gratis, tanpa iklan, tanpa paywall, dan tanpa pelacak.",
+  "donate.body": "Menjaga materi tetap akurat, mutakhir, dan tersedia gratis membutuhkan kerja berkelanjutan serta biaya domain dan hosting. Jika proyek ini membantu Anda mempersiapkan sertifikasi, mentraktir secangkir kopi akan sangat dihargai.",
+  "donate.cta": "Traktir kopi dengan PayPal",
+  "donate.note": "Donasi bersifat sukarela dan diproses langsung di PayPal (www.paypal.com). OpenCert Academy tidak pernah menangani atau menyimpan detail pembayaran Anda, dan semua kursus tetap gratis untuk semua orang."
 }

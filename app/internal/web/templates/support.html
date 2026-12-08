@@ -1,0 +1,14 @@
+{{define "content"}}
+<article class="narrow support-page">
+  <div class="support-card">
+    <p class="eyebrow support-eyebrow">{{template "icon" "coffee"}}<span>{{.T "donate.eyebrow"}}</span></p>
+    <h1>{{.T "donate.title"}}</h1>
+    <p class="lead">{{.T "donate.lead"}}</p>
+    <p>{{.T "donate.body"}}</p>
+    <div class="support-actions">
+      <a class="btn big donate-btn" href="{{.D.donateURL}}" rel="noopener noreferrer external" target="_blank">{{template "icon" "coffee"}}<span>{{.T "donate.cta"}}</span></a>
+    </div>
+    <p class="support-note muted small">{{template "icon" "lock"}}<span>{{.T "donate.note"}}</span></p>
+  </div>
+</article>
+{{end}}

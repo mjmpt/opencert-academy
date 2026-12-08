@@ -30,7 +30,7 @@ import (
 
 // staticCSP is the policy of the static pages. A static host cannot send
 // headers, so it goes in a meta element; frame-ancestors is not allowed there.
-const staticCSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'"
+const staticCSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; form-action 'self'; base-uri 'none'"
 
 // SetLang is the link that shows the current page in language l.
 func (p *Page) SetLang(l string) string {
@@ -358,7 +358,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 
 	// Pages, language by language.
 	for _, l := range i18n.Supported {
-		list := []string{"/", "/about/", "/privacy/", "/terms/", "/search/", "/paths/", "/my/", "/progress/"}
+		list := []string{"/", "/about/", "/support/", "/privacy/", "/terms/", "/search/", "/paths/", "/my/", "/progress/"}
 		if ps := s.lib.Paths; ps != nil {
 			for _, r := range ps.Roles {
 				list = append(list, "/paths/role-"+r.ID+"/")

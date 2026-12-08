@@ -151,6 +151,7 @@ func (s *Server) routes() {
 
 	pub("GET /{lang}/{$}", s.home) // landing page: open even in private mode
 	pub("GET /{lang}/about/{$}", s.textPage("about"))
+	pub("GET /{lang}/support/{$}", s.supportPage)
 	pub("GET /{lang}/privacy/{$}", s.textPage("privacy"))
 	pub("GET /{lang}/terms/{$}", s.textPage("terms"))
 	pub("GET /{lang}/search/{$}", s.search) // public like the catalog on the landing page
@@ -320,12 +321,13 @@ func (s *Server) logRequests(next http.Handler) http.Handler {
 func (s *Server) headers(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
-		h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
+		h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
 		h.Set("X-Content-Type-Options", "nosniff")
 		h.Set("X-Frame-Options", "DENY")
 		h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()")
 		h.Set("Cross-Origin-Opener-Policy", "same-origin")
+		h.Set("Cross-Origin-Resource-Policy", "same-origin")
 		if s.cfg.Secure {
 			h.Set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload")
 		}
@@ -387,10 +389,13 @@ func (s *Server) sameOrigin(r *http.Request) bool {
 		return o == ""
 	}
 	u, err := url.Parse(o)
-	if err != nil {
+	if err != nil || u.Host == "" {
 		return false
 	}
-	if base, err := url.Parse(s.cfg.BaseURL); err == nil && base.Host == u.Host {
+	if s.cfg.Secure && u.Scheme != "https" {
+		return false
+	}
+	if base, err := url.Parse(s.cfg.BaseURL); err == nil && base.Host != "" && base.Scheme == u.Scheme && base.Host == u.Host {
 		return true
 	}
 	return u.Host == r.Host

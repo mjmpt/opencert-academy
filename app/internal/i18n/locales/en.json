@@ -657,5 +657,12 @@
   "static.loading": "Loading the questions.",
   "static.load_fail": "The questions could not be loaded. Check your connection and reload the page.",
   "static.no_attempt": "This practice exam is no longer stored in this browser.",
-  "static.noscript": "This page needs JavaScript."
+  "static.noscript": "This page needs JavaScript.",
+  "nav.donate": "Donate",
+  "donate.eyebrow": "Independent project",
+  "donate.title": "Support OpenCert Academy",
+  "donate.lead": "OpenCert Academy is built, supported, and maintained by one person. Every lesson, practice exam, and study path is free, with no ads, no paywalls, and no trackers.",
+  "donate.body": "Keeping the courses accurate, updated, and freely available takes steady work and ongoing domain and hosting costs. If this project has helped you prepare for a certification, buying a coffee is much appreciated.",
+  "donate.cta": "Buy a coffee with PayPal",
+  "donate.note": "Donations are voluntary gifts processed directly on PayPal (www.paypal.com). OpenCert Academy never handles or stores your payment details, and all courses remain free for everyone."
 }
