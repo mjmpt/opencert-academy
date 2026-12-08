@@ -117,7 +117,7 @@ func (s *Server) legalSource(name, lang string) (string, string) {
 func (s *Server) loadLegal() error {
 	s.legal = map[string]template.HTML{}
 	s.legalSHA = map[string]string{}
-	md := goldmark.New(goldmark.WithExtensions(extension.Table), goldmark.WithParserOptions(parser.WithAutoHeadingID()))
+	md := goldmark.New(goldmark.WithExtensions(extension.NewTable(extension.WithTableCellAlignMethod(extension.TableCellAlignAttribute))), goldmark.WithParserOptions(parser.WithAutoHeadingID()))
 	for _, l := range i18n.Supported {
 		// privacy-browser and terms-browser are the documents of the static
 		// browser edition (no accounts, progress only in the browser); they

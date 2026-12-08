@@ -76,7 +76,7 @@ func Load(root string) (*Library, error) {
 		return nil, err
 	}
 
-	md := goldmark.New(goldmark.WithExtensions(extension.Table))
+	md := Markdown()
 	dir := filepath.Join(root, "content")
 	err = filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
@@ -453,4 +453,11 @@ func leadingNum(s string) (int, string) {
 		i++
 	}
 	return n, s[i:]
+}
+
+// Markdown returns the renderer for lessons and intros. Table alignment
+// becomes an align attribute, never a style attribute: the CSP allows no
+// inline styles, and style.css maps align to text-align.
+func Markdown() goldmark.Markdown {
+	return goldmark.New(goldmark.WithExtensions(extension.NewTable(extension.WithTableCellAlignMethod(extension.TableCellAlignAttribute))))
 }
