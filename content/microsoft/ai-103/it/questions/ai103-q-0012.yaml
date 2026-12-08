@@ -1,0 +1,17 @@
+id: ai103-q-0012
+exam: ai-103
+lang: it
+scenario: "Un portale di assistenza richiama agenti pubblicati per conto dei dipendenti. L'identità chiamante deve poter usare gli agenti, ma non crearli o modificarli."
+question: "Quale ruolo è previsto per questo scopo?"
+options:
+  - { id: a, text: "Foundry Project Manager" }
+  - { id: b, text: "Foundry Account Owner" }
+  - { id: c, text: "Foundry Agent Consumer" }
+  - { id: d, text: "Foundry Owner" }
+answer: [c]
+explanation:
+  correct: "Foundry Agent Consumer permette a un'identità di richiamare agenti senza costruirli o amministrarli."
+  wrong:
+    a: "Questo ruolo può gestire progetti e connessioni, più di quanto serva per richiamare agenti."
+    b: "Questo ruolo amministra l'account."
+    d: "Questo ruolo concede un controllo ampio."

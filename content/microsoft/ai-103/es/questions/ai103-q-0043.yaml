@@ -1,0 +1,16 @@
+id: ai103-q-0043
+exam: ai-103
+lang: es
+scenario: "Un equipo quiere el modo pro de Content Understanding para comparar una factura, una orden de compra y un contrato, y luego analizar video."
+question: "¿Qué afirmación es correcta?"
+options:
+  - { id: a, text: "El modo pro está en disponibilidad general para todos los tipos de contenido" }
+  - { id: b, text: "El modo pro admite solo un archivo de entrada" }
+  - { id: c, text: "El modo pro elimina la necesidad de implementaciones de modelos" }
+  - { id: d, text: "El modo pro es una vista previa limitada a documentos y agrega razonamiento, múltiples entradas y una base de conocimiento externa" }
+explanation:
+  correct: "El modo pro es una vista previa limitada a entradas de documentos. Agrega razonamiento, múltiples documentos de entrada y una base de conocimiento externa."
+  wrong:
+    a: "Es una vista previa."
+    b: "El modo pro agrega soporte para múltiples entradas."
+    c: "Los analizadores siguen usando modelos en su recurso."

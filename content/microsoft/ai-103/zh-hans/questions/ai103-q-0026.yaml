@@ -1,0 +1,17 @@
+id: ai103-q-0026
+exam: ai-103
+lang: zh-hans
+scenario: "一个购物代理使用记忆存储。某个用户的偏好绝不能出现在另一个用户的会话中。"
+question: "什么可以按用户隔离记忆？"
+options:
+  - { id: a, text: "模型部署名称" }
+  - { id: b, text: "记忆存储调用中的 scope 值" }
+  - { id: c, text: "代理版本号" }
+  - { id: d, text: "temperature 设置" }
+answer: [b]
+explanation:
+  correct: "记忆通过 scope 进行隔离，例如用户 ID，因此一个用户的记忆不会被返回给另一个用户。"
+  wrong:
+    a: "部署名称不能隔离记忆。"
+    c: "版本号不能隔离用户。"
+    d: "temperature 只影响随机性。"

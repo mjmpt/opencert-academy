@@ -1,0 +1,16 @@
+id: ai103-q-0012
+exam: ai-103
+lang: es
+scenario: "Un portal de soporte llama a agentes publicados en nombre de empleados. La identidad llamadora debe poder usar agentes, pero no crearlos ni cambiarlos."
+question: "¿Qué rol está destinado para esto?"
+options:
+  - { id: a, text: "Foundry Project Manager" }
+  - { id: b, text: "Foundry Account Owner" }
+  - { id: c, text: "Foundry Agent Consumer" }
+  - { id: d, text: "Foundry Owner" }
+explanation:
+  correct: "Foundry Agent Consumer permite que una identidad llame a agentes sin construirlos ni administrarlos."
+  wrong:
+    a: "Este rol puede administrar proyectos y conexiones, lo cual es más que llamar agentes."
+    b: "Este rol administra la cuenta."
+    d: "Este rol otorga control amplio."

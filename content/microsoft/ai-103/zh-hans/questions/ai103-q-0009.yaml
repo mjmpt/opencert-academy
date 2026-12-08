@@ -1,0 +1,18 @@
+id: ai103-q-0009
+exam: ai-103
+lang: zh-hans
+fold_case: true
+scenario: "在流量突增期间，客户端调用部署并收到 HTTP 429。"
+question: "429 响应中包含标头 ____，它告诉客户端在重试前应等待多长时间。"
+options:
+  - { id: a, text: "x-ratelimit-reset" }
+  - { id: b, text: "retry-after-ms" }
+  - { id: c, text: "wait-time" }
+  - { id: d, text: "timeout-ms" }
+answer: [b]
+explanation:
+  correct: "429 响应包含 retry-after-ms 标头。客户端应等待该时长，或转发请求，或减轻负载。"
+  wrong:
+    a: "部署的 429 指南中提到的是 retry-after-ms，而不是这个标头。"
+    c: "wait-time 不是服务返回的标头。"
+    d: "timeout-ms 不是服务返回的标头。"

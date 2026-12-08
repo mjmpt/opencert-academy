@@ -1,0 +1,17 @@
+id: ai103-q-0017
+exam: ai-103
+lang: de
+scenario: "Eine Modellbereitstellung nutzt eine strenge Guardrail. Ein Agent, der auf dieser Bereitstellung aufbaut, hat seine eigene, lockerere Guardrail."
+question: "Welche Guardrail gilt für den Agenten?"
+options:
+  - { id: a, text: "Die strengere der beiden" }
+  - { id: b, text: "Beide, nacheinander angewendet" }
+  - { id: c, text: "Nur die Guardrail des Modells" }
+  - { id: d, text: "Nur die Guardrail des Agenten, die die Guardrail des Modells vollständig überschreibt" }
+answer: [d]
+explanation:
+  correct: "Eine Agent-Guardrail ersetzt für diesen Agenten die Guardrail seines Modells. Prüfen Sie sie daher sorgfältig."
+  wrong:
+    a: "Die Dokumentation beschreibt kein Zusammenführen nach Strenge."
+    b: "Sie werden nicht gestapelt."
+    c: "Für den Agenten hat die Agent-Guardrail Vorrang."

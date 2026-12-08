@@ -1,0 +1,43 @@
+id: sc500-q-0043
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You placed Azure Front Door with WAF in Prevention mode in front of an Azure App Service web app, and configured App Service Access Restrictions to allow the AzureFrontDoor.Backend service tag. A penetration tester still bypasses your WAF by routing through their own Azure Front Door instance.
+question: How do you prevent other tenants' Front Door instances from reaching your App Service?
+options:
+- id: a
+  text: Add an HTTP header filter on the App Service Access Restriction matching your specific X-Azure-FDID header (or use Front Door Premium with Private Link)
+- id: b
+  text: Switch the WAF from Prevention mode to Detection mode
+- id: c
+  text: Enable FTP basic publishing credentials on App Service
+- id: d
+  text: Remove the AzureFrontDoor.Backend rule and allow 0.0.0.0/0
+answer:
+- a
+explanation:
+  correct: Because all customers share the `AzureFrontDoor.Backend` service tag IPs, you must also filter on your unique `X-Azure-FDID` header (or use Front Door Premium + Private Link).
+  wrong:
+    b: Detection mode stops blocking attacks and does not prevent Front Door bypass.
+    c: FTP credentials are unrelated to Front Door HTTP origin protection.
+    d: Allowing 0.0.0.0/0 opens the App Service to the entire internet.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/overview
+  title: Introduction to Azure Web Application Firewall
+  checked: '2026-12-08'
+  expect:
+  - Web Application Firewall
+  - WAF
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

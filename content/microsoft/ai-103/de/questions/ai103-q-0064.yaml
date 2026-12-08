@@ -1,0 +1,17 @@
+id: ai103-q-0064
+exam: ai-103
+lang: de
+scenario: "Ein Agent verbindet sich über MCP mit einer Foundry-IQ-Wissensdatenbank."
+question: "Welches Tool stellt die Wissensdatenbank für den Foundry Agent Service bereit?"
+options:
+  - { id: a, text: "search_documents" }
+  - { id: b, text: "kb_query" }
+  - { id: c, text: "knowledge_base_retrieve" }
+  - { id: d, text: "index_lookup" }
+answer: [c]
+explanation:
+  correct: "knowledge_base_retrieve ist das einzige Wissensdatenbank-Tool, das derzeit für den Foundry Agent Service unterstützt wird."
+  wrong:
+    a: "Das ist nicht das dokumentierte Tool."
+    b: "Das ist nicht das dokumentierte Tool."
+    d: "Das ist nicht das dokumentierte Tool."

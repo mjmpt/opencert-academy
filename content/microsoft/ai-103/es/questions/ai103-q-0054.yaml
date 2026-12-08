@@ -1,0 +1,16 @@
+id: ai103-q-0054
+exam: ai-103
+lang: es
+scenario: "Una empresa debe transcribir 20,000 grabaciones de llamadas archivadas durante la noche. Nadie espera por los resultados."
+question: "¿Qué modo encaja mejor?"
+options:
+  - { id: a, text: "Transcripción en tiempo real" }
+  - { id: b, text: "Transcripción rápida" }
+  - { id: c, text: "Transcripción por lotes" }
+  - { id: d, text: "Voice Live API" }
+explanation:
+  correct: "La transcripción por lotes procesa grandes volúmenes de audio pregrabado de forma asíncrona."
+  wrong:
+    a: "Es para audio en vivo."
+    b: "Sirve para un archivo que quiere ahora, no para un archivo grande."
+    d: "Es para agentes de voz en vivo."

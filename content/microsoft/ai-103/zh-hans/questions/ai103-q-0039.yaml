@@ -1,0 +1,17 @@
+id: ai103-q-0039
+exam: ai-103
+lang: zh-hans
+scenario: "营销团队喜欢某段生成的视频，但希望只改动其中的一部分。"
+question: "哪项功能可以在不从头开始的情况下改动已生成视频的一部分？"
+options:
+  - { id: a, text: "Spillover" }
+  - { id: b, text: "Prompt caching" }
+  - { id: c, text: "Remix" }
+  - { id: d, text: "Model router" }
+answer: [c]
+explanation:
+  correct: "Remix 允许您改动已生成视频的一部分，而无需从头重新生成。"
+  wrong:
+    a: "Spillover 用于处理超出的流量。"
+    b: "Prompt caching 用于降低成本。"
+    d: "Model router 用于选择模型。"

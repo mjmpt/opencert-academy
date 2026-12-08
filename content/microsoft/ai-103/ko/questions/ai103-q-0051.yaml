@@ -1,0 +1,16 @@
+id: ai103-q-0051
+exam: ai-103
+lang: ko
+scenario: "현지화 팀이 Translator API 버전 2026-06-06으로 마이그레이션합니다."
+question: "새 요청 스키마에서 번역할 항목 배열의 이름은 ____입니다."
+options:
+  - { id: a, text: "texts" }
+  - { id: b, text: "items" }
+  - { id: c, text: "values" }
+  - { id: d, text: "inputs" }
+explanation:
+  correct: "버전 2026-06-06은 요청 배열에 inputs를 사용하고 응답 배열에 value를 사용합니다."
+  wrong:
+    a: "texts는 2026-06-06 스키마의 필드 이름이 아닙니다."
+    b: "items는 2026-06-06 스키마의 필드 이름이 아닙니다."
+    c: "value가 응답 배열이며, values는 요청 필드가 아닙니다."

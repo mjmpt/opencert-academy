@@ -1,0 +1,16 @@
+id: ai103-q-0028
+exam: ai-103
+lang: es
+scenario: "Una herramienta puede emitir reembolsos. Una persona debe aprobar cada llamada antes de que se ejecute."
+question: "¿Qué ajuste de modo de aprobación documenta Agent Framework para esto?"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+explanation:
+  correct: "Establecer approval_mode en always_require pausa la llamada hasta que una persona responda."
+  wrong:
+    b: "Esto ejecuta la herramienta sin pausa."
+    c: "Este no es el ajuste documentado para pausar."
+    d: "Registrar no pausa la herramienta."

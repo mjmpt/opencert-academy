@@ -1,0 +1,17 @@
+id: ai103-q-0035
+exam: ai-103
+lang: de
+scenario: "Ein Projekt ruft noch eine Bereitstellung von dall-e-3 auf, und die Anfragen schlagen fehl."
+question: "Was ist die Ursache und was ist die Lösung?"
+options:
+  - { id: a, text: "DALL-E 3 braucht jetzt eine Maske" }
+  - { id: b, text: "Bilder müssen kleiner als 50 Pixel sein" }
+  - { id: c, text: "dall-e-3 ist außer Betrieb, also eine gpt-image-Bereitstellung verwenden" }
+  - { id: d, text: "Die Responses API kann keine Bilder erzeugen" }
+answer: [c]
+explanation:
+  correct: "dall-e-3 wurde außer Betrieb genommen, und die Bilderzeugung verwendet gpt-image-Modelle."
+  wrong:
+    a: "Eine Maske dient der Bearbeitung und hat mit der Außerbetriebnahme nichts zu tun."
+    b: "Das ist nicht die Ursache."
+    d: "Das ist nicht die Ursache."

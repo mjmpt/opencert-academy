@@ -1,0 +1,16 @@
+id: ai103-q-0003
+exam: ai-103
+lang: it
+scenario: "Un revisore esamina le modalità di instradamento di una distribuzione di Model router."
+question: "Selezioni i DUE elementi che sono modalità di instradamento."
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Casuale" }
+  - { id: d, text: "Offline" }
+answer: [a, b]
+explanation:
+  correct: "Le modalità di Model router sono Balanced, Quality e Cost. Balanced è la modalità predefinita."
+  wrong:
+    c: "Casuale non è una modalità di instradamento."
+    d: "Offline non è una modalità di instradamento."

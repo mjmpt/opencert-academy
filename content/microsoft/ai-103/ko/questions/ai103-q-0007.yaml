@@ -1,0 +1,16 @@
+id: ai103-q-0007
+exam: ai-103
+lang: ko
+scenario: "스크립트가 프롬프트 에이전트를 게시하며 각 변경 사항이 새 버전으로 저장되기를 원합니다."
+question: "Python SDK에서 에이전트의 새 버전을 만들려면 project_client.agents.____을 호출하십시오."
+options:
+  - { id: a, text: "create_agent" }
+  - { id: b, text: "publish_version" }
+  - { id: c, text: "deploy" }
+  - { id: d, text: "create_version" }
+explanation:
+  correct: "프롬프트 에이전트의 버전을 지정하기 위해 문서화된 메서드는 create_version이며, 에이전트 이름과 정의를 인수로 받습니다."
+  wrong:
+    a: "create_agent는 빠른 시작에서 새 에이전트 버전을 저장하는 데 사용하는 메서드가 아닙니다."
+    b: "SDK의 project_client.agents에는 publish_version 메서드가 없습니다."
+    c: "deploy는 project_client.agents의 메서드가 아닙니다."

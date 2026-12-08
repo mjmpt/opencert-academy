@@ -1,0 +1,16 @@
+id: ai103-q-0003
+exam: ai-103
+lang: zh-hant
+scenario: "您正在審查一個 model router 部署的路由模式。"
+question: "選出兩個屬於路由模式的選項。"
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Random" }
+  - { id: d, text: "Offline" }
+answer: [a, b]
+explanation:
+  correct: "Model router 的模式為 Balanced、Quality 與 Cost。Balanced 是預設值。"
+  wrong:
+    c: "Random 不是路由模式。"
+    d: "Offline 不是路由模式。"

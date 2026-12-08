@@ -1,0 +1,16 @@
+id: ai103-q-0001
+exam: ai-103
+lang: ko
+scenario: "한 팀이 라우팅 코드를 작성하지 않고도 간단한 프롬프트는 소형 모델로, 복잡한 프롬프트는 더 큰 모델로 보내는 단일 배포를 원합니다."
+question: "이 작업을 수행하는 Foundry 기능은 무엇입니까?"
+options:
+  - { id: a, text: "Fine-tuning" }
+  - { id: b, text: "콘텐츠 필터" }
+  - { id: c, text: "Model router" }
+  - { id: d, text: "프로비전된 배포" }
+explanation:
+  correct: "Model router는 각 프롬프트에 대해 기본 모델을 선택하는 배포입니다. Balanced가 기본 모드입니다."
+  wrong:
+    a: "Fine-tuning은 사용자의 데이터로 모델을 변경하며, 프롬프트별로 모델을 선택하지 않습니다."
+    b: "콘텐츠 필터는 유해한 콘텐츠를 차단하며, 모델을 선택하지 않습니다."
+    d: "프로비전된 배포는 단일 모델의 처리량을 예약합니다."

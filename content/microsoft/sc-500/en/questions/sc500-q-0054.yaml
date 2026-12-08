@@ -1,0 +1,43 @@
+id: sc500-q-0054
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Regulatory compliance requires keeping Microsoft Sentinel CommonSecurityLog records for 5 years. You want 90 days of fast interactive KQL alerting and 5 years of low-cost storage inside the same Log Analytics table.
+question: How should you configure retention on the CommonSecurityLog table?
+options:
+- id: a
+  text: Set interactive retention to 90 days and total retention (including long-term retention) to 1,826 days on CommonSecurityLog
+- id: b
+  text: Set the entire workspace interactive retention to 730 days
+- id: c
+  text: Switch CommonSecurityLog to Auxiliary tier for 90 days only
+- id: d
+  text: Delete logs after 90 days and rely on Azure Backup soft delete
+answer:
+- a
+explanation:
+  correct: Setting per-table interactive retention to 90 days (included free in Sentinel) and total retention up to 12 years stores older data in low-cost Long-term retention inside the same table.
+  wrong:
+    b: Workspace-wide 730-day interactive retention is expensive and still falls short of 5 years.
+    c: Auxiliary tier alone with 90 days does not retain data for 5 years.
+    d: Azure Backup soft delete does not back up Log Analytics table rows.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/sentinel/overview
+  title: What is Microsoft Sentinel SIEM?
+  checked: '2026-12-08'
+  expect:
+  - Microsoft Sentinel
+  - SIEM
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

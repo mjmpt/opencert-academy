@@ -1,0 +1,39 @@
+id: cpe-q-0076
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You want to double the score of every Player stored in a std::vector<Player> using a range-based for loop."
+question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n#include <vector>\n\nstruct Player {\n    int score;\n};\n\nint main() {\n    std::vector<Player> team{{10}, {20}};\n    for (auto p : team) {\n        p.score *= 2;\n    }\n    std::cout << team[0].score << \" \" << team[1].score << \"\\n\";\n    return 0;\n}\n```"
+options:
+  - { id: a, text: "10 20" }
+  - { id: b, text: "20 40" }
+  - { id: c, text: "20 20" }
+  - { id: d, text: "Compilation error because p is read-only" }
+answer:
+  - a
+explanation:
+  correct: "Because auto p (without &) iterates by value, each iteration copies the Player element into p. Multiplying p.score by 2 modifies only the temporary copy, leaving team unchanged (10 20)."
+  wrong:
+    b: "20 40 would be printed only if the loop used a reference: for (auto& p : team)."
+    c: "Neither element in team is modified when iterating by value."
+    d: "auto p is mutable; it simply holds a copy of each element rather than a reference."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
+    title: "vector class | Microsoft Learn"
+    checked: 2026-12-08
+    expect:
+      - vector
+      - data
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

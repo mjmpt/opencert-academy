@@ -1,0 +1,17 @@
+id: ai103-q-0049
+exam: ai-103
+lang: zh-hant
+scenario: "稽核團隊需要一份摘要，而且它不能加入來源文字中沒有的事實。"
+question: "哪一種風格適合？"
+options:
+  - { id: a, text: "生成式摘要" }
+  - { id: b, text: "圖片說明文字" }
+  - { id: c, text: "抽取式摘要" }
+  - { id: d, text: "自由格式的聊天" }
+answer: [c]
+explanation:
+  correct: "抽取式摘要會從來源中挑選分數高的句子，因此不會虛構新的句子。"
+  wrong:
+    a: "生成式摘要會寫出新的句子，可能會引入錯誤。"
+    b: "這不是文字摘要。"
+    d: "它可能會加入事實。"

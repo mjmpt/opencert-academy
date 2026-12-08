@@ -1,0 +1,17 @@
+id: ai103-q-0061
+exam: ai-103
+lang: zh-hant
+scenario: "一個索引儲存了用 text-embedding-3-small 產生的向量。在查詢時，文字會被轉換為向量。"
+question: "關於向量化器，什麼必須為真？"
+options:
+  - { id: a, text: "它可以使用任何嵌入模型" }
+  - { id: b, text: "它必須使用語音模型" }
+  - { id: c, text: "它是選用的，沒有任何作用" }
+  - { id: d, text: "它必須與用來編碼內容的嵌入模型相符" }
+answer: [d]
+explanation:
+  correct: "索引結構描述中的向量化器會為文字查詢產生嵌入，而且必須與內容所用的嵌入模型相符。"
+  wrong:
+    a: "模型不一致會產生沒有意義的比較。"
+    b: "這與問題無關。"
+    c: "它會把文字查詢轉換為向量。"

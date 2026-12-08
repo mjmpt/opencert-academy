@@ -1,0 +1,50 @@
+id: cpe-q-0046
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  Trace the following program:
+  ```cpp
+  void adjust(int a, int& b) {
+      a += 10;
+      b += 10;
+  }
+  int main() {
+      int x = 5;
+      int y = 5;
+      adjust(x, y);
+      std::cout << x << " " << y;
+      return 0;
+  }
+  ```
+question: >
+  What does this program print?
+options:
+  - { id: a, text: "5 5" }
+  - { id: b, text: "15 15" }
+  - { id: c, text: "5 15" }
+  - { id: d, text: "15 5" }
+answer: [c]
+explanation:
+  correct: >
+    Parameter a is passed by value, so a += 10 modifies only a local copy and x remains 5. Parameter b is passed by non-const reference (int&), so b += 10 mutates y directly to 15.
+  wrong:
+    a: b is a reference to y, so y is modified to 15.
+    b: a is passed by value, so x is not modified.
+    d: "You have the value and reference parameters reversed: a is by value and b is by reference."
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/references-cpp
+    title: "References (C++)"
+    checked: 2026-12-08
+    expect: ["References", "reference"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

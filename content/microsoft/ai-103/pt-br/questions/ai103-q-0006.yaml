@@ -1,0 +1,16 @@
+id: ai103-q-0006
+exam: ai-103
+lang: pt-br
+scenario: "Um revisor de segurança pergunta onde ficam armazenados os dados em repouso de uma implantação de modelo."
+question: "Qual é o comportamento documentado?"
+options:
+  - { id: a, text: "Na região com o menor preço" }
+  - { id: b, text: "Em qualquer região que o serviço escolher aleatoriamente" }
+  - { id: c, text: "Na geografia que você escolheu para o recurso" }
+  - { id: d, text: "Apenas no dispositivo do chamador" }
+explanation:
+  correct: "Os dados em repouso permanecem na geografia selecionada por você em todos os tipos de implantação. Apenas o processamento varia por tipo."
+  wrong:
+    a: "O preço não decide onde os dados em repouso são armazenados."
+    b: "O armazenamento não é alocado aleatoriamente."
+    d: "O serviço armazena dados no Azure, não no dispositivo do chamador."

@@ -1,0 +1,15 @@
+id: ai103-q-0015
+exam: ai-103
+lang: es
+scenario: "Un equipo agrega un guardrail para un agente que llama a herramientas."
+question: "Seleccione los DOS puntos de intervención que aplican a agentes, pero no a una llamada simple de modelo."
+options:
+  - { id: a, text: "User input" }
+  - { id: b, text: "Tool call" }
+  - { id: c, text: "Output" }
+  - { id: d, text: "Tool response" }
+explanation:
+  correct: "Las llamadas a modelos usan entrada de usuario (user input) y salida (output). Los agentes agregan los puntos de intervención tool call y tool response."
+  wrong:
+    a: "Este punto también aplica a llamadas de modelo."
+    c: "Este punto también aplica a llamadas de modelo."

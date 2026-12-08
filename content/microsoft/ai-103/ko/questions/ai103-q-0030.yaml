@@ -1,0 +1,16 @@
+id: ai103-q-0030
+exam: ai-103
+lang: ko
+scenario: "추론(reasoning) 모델이 빈 가시적 답변을 반환하며, 토큰 상한에 도달하여 응답이 종료됩니다."
+question: "가능한 원인은 무엇입니까?"
+options:
+  - { id: a, text: "추론 토큰은 상한에 포함되지 않습니다" }
+  - { id: b, text: "상한은 추론 토큰과 가시적 토큰을 함께 포함하며, 설정된 값이 너무 작았습니다" }
+  - { id: c, text: "temperature가 1보다 높게 설정되었습니다" }
+  - { id: d, text: "시스템 메시지가 너무 짧았습니다" }
+explanation:
+  correct: "max_output_tokens에는 추론 토큰이 포함됩니다. 이 값이 너무 작으면 답변이 표시되기 전에 잘릴 수 있습니다."
+  wrong:
+    a: "추론 토큰도 포함됩니다."
+    c: "temperature는 이 현상을 일으키지 않습니다."
+    d: "메시지 길이는 원인이 아닙니다."

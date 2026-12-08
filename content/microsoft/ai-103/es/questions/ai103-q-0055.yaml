@@ -1,0 +1,16 @@
+id: ai103-q-0055
+exam: ai-103
+lang: es
+scenario: "El personal de enfermería dicta nombres de medicamentos en los que el modelo base suele equivocarse. El equipo quiere una mejora rápida sin entrenamiento."
+question: "¿Qué deben probar primero?"
+options:
+  - { id: a, text: "Una lista de frases" }
+  - { id: b, text: "Una voz personalizada" }
+  - { id: c, text: "Transcripción por lotes" }
+  - { id: d, text: "Un archivo de audio más grande" }
+explanation:
+  correct: "Una lista de frases da al modelo palabras probables y no necesita entrenamiento. Custom speech es el siguiente paso si la tasa de error sigue alta."
+  wrong:
+    b: "Esto es para voz de salida."
+    c: "No mejora el reconocimiento por sí misma."
+    d: "El tamaño del archivo no corrige errores de vocabulario."

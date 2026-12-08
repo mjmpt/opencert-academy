@@ -1,0 +1,17 @@
+id: ai103-q-0050
+exam: ai-103
+lang: zh-hans
+scenario: "一个聊天应用必须在请求过程中，在每条消息写入日志之前对其中的个人数据进行脱敏。另外，一个每晚运行的单独作业需要对已存储的 PDF 文件进行脱敏。"
+question: "哪一组 PII 功能匹配？"
+options:
+  - { id: a, text: "消息使用文档 PII，PDF 使用文本 PII" }
+  - { id: b, text: "消息使用文本 PII，PDF 使用文档 PII" }
+  - { id: c, text: "两者都使用会话 PII" }
+  - { id: d, text: "两者都使用文本 PII" }
+answer: [b]
+explanation:
+  correct: "文本 PII 对字符串返回同步结果。文档 PII 从存储中异步处理 PDF、DOCX 和 TXT 文件。"
+  wrong:
+    a: "这一组对应关系颠倒了。"
+    c: "会话 PII 用于对话和转录文本。"
+    d: "文本 PII 处理的是字符串，而不是原生文件。"

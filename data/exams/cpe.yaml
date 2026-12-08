@@ -1,0 +1,66 @@
+# C++ Institute (OpenEDG), exam CPE-20-01. Facts read on 2026-12-05 from cppinstitute.org/cpe (certification page with syllabus section).
+exams:
+  - id: cpe
+    vendor: C++ Institute (OpenEDG)
+    name: "CPE: C++ Certified Entry-Level Programmer"
+    code: CPE-20-01
+    version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "Languages as listed on the certification page on 2026-12-05."
+    question_count: "30 (each item has its own score value, max 120 points)"
+    question_types: [single-choice, multiple-choice, gap fill, drag and drop]
+    duration_minutes: 45
+    passing_score: "70% cumulative of total points (not a simple average of blocks)"
+    aliases: ["CPE", "CPE-20-01", "C++ Certified Entry-Level Programmer"]
+    practice: { questions: 30, minutes: 45, scale_min: 0, scale_max: 100, pass: 70 }
+    price_usd: "69 (exam); 86 (exam + retake)"
+    retirement: not stated
+    level: fundamentals
+    checked: 2026-12-05
+    sources:
+      - https://cppinstitute.org/cpe
+    notes: "45 minutes exam plus about 5 minutes NDA/tutorial. Delivery: OpenEDG TestNow. No prerequisites."
+    domains:
+      - id: cpe-1
+        name: "Syntax, Literals, and Operators"
+        weight: "28%"
+        objectives:
+          - { id: cpe-1.1, name: "Identify valid C++ syntax elements, keywords, and code structures" }
+          - { id: cpe-1.2, name: Recognize C++ built-in data types and corresponding literals }
+          - { id: cpe-1.3, name: Describe the structure and declaration of the main() function and its parameters }
+          - { id: cpe-1.4, name: "Apply arithmetic, relational, logical, bitwise, and assignment operators" }
+          - { id: cpe-1.5, name: "Determine operator precedence, associativity, and the impact on expressions" }
+          - { id: cpe-1.6, name: Apply short-circuit logic in control expressions }
+          - { id: cpe-1.7, name: "Use basic input/output streams (cin, cout, cerr) and manipulators (endl, setw)" }
+      - id: cpe-2
+        name: Flow Control and Functions
+        weight: "28%"
+        objectives:
+          - { id: cpe-2.1, name: "Describe and use conditional statements (if, else)" }
+          - { id: cpe-2.2, name: "Use loop constructs (while, do, for) and loop control statements (break, continue)" }
+          - { id: cpe-2.3, name: Recognize the purpose of the goto statement and labeled statements }
+          - { id: cpe-2.4, name: "Apply multiple-selection structures using switch, case, and default keywords" }
+          - { id: cpe-2.5, name: "Define, declare, and invoke functions with correct syntax" }
+          - { id: cpe-2.6, name: Use return statements in typed and void functions }
+          - { id: cpe-2.7, name: "Pass arguments by value, by reference, and by pointer" }
+          - { id: cpe-2.8, name: Apply basic recursion to solve simple problems }
+      - id: cpe-3
+        name: Vectors and Pointers
+        weight: "24%"
+        objectives:
+          - { id: cpe-3.1, name: "Declare, initialize, and manipulate vectors and arrays, including multidimensional arrays" }
+          - { id: cpe-3.2, name: Access vector data using the data() method }
+          - { id: cpe-3.3, name: "Declare and initialize pointers, including the use of nullptr" }
+          - { id: cpe-3.4, name: Dereference pointers and use the address-of operator (&) }
+          - { id: cpe-3.5, name: Perform pointer conversions using static_cast and dynamic_cast }
+          - { id: cpe-3.6, name: "Manage dynamic memory with new, delete, and delete[]" }
+      - id: cpe-4
+        name: Structures and Strings
+        weight: "20%"
+        objectives:
+          - { id: cpe-4.1, name: Declare and define structures }
+          - { id: cpe-4.2, name: Access structure members using the dot (.) operator }
+          - { id: cpe-4.3, name: Declare vectors of structures and access their fields }
+          - { id: cpe-4.4, name: "Declare, initialize, and manipulate std::string objects" }
+          - { id: cpe-4.5, name: Perform basic string operations and comparisons }

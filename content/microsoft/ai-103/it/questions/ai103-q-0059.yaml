@@ -1,0 +1,17 @@
+id: ai103-q-0059
+exam: ai-103
+lang: it
+scenario: "Una query di ricerca include sia una query di testo sia una query vettoriale."
+question: "Come vengono combinati i due insiemi di risultati?"
+options:
+  - { id: a, text: "Reciprocal Rank Fusion (RRF)" }
+  - { id: b, text: "Vengono mantenuti solo i risultati testuali" }
+  - { id: c, text: "Una fusione casuale" }
+  - { id: d, text: "I risultati vettoriali vengono scartati dopo l'ordinamento" }
+answer: [a]
+explanation:
+  correct: "La ricerca ibrida esegue in parallelo le query full-text e vettoriali, e le unisce con Reciprocal Rank Fusion."
+  wrong:
+    b: "Entrambi gli insiemi di risultati vengono uniti."
+    c: "La fusione non è casuale."
+    d: "I risultati vettoriali fanno parte della graduatoria unita."

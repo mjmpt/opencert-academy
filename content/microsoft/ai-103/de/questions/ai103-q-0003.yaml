@@ -1,0 +1,16 @@
+id: ai103-q-0003
+exam: ai-103
+lang: de
+scenario: "Sie prüfen die Routing-Modi einer Router-Bereitstellung für Modelle."
+question: "Wählen Sie die ZWEI Einträge aus, die Routing-Modi sind."
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Zufällig" }
+  - { id: d, text: "Offline" }
+answer: [a, b]
+explanation:
+  correct: "Die Modi des Model Router sind Balanced, Quality und Cost. Balanced ist der Standard."
+  wrong:
+    c: "Zufällig ist kein Routing-Modus."
+    d: "Offline ist kein Routing-Modus."

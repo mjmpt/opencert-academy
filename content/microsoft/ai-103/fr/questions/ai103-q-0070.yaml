@@ -1,0 +1,17 @@
+id: ai103-q-0070
+exam: ai-103
+lang: fr
+scenario: "Un appel Python analyse un document avec begin_analyze_document et un identifiant de modèle."
+question: "L'identifiant de modèle qui extrait le texte, les tableaux et les cases à cocher est ____."
+options:
+  - { id: a, text: "prebuilt-layout" }
+  - { id: b, text: "prebuilt-text" }
+  - { id: c, text: "prebuilt-table" }
+  - { id: d, text: "prebuilt-forms" }
+answer: [a]
+explanation:
+  correct: "prebuilt-layout est l'identifiant du modèle layout de Document Intelligence."
+  wrong:
+    b: "prebuilt-text n'est pas un identifiant de modèle Document Intelligence. Le modèle qui ne traite que le texte est prebuilt-read."
+    c: "prebuilt-table n'est pas un identifiant de modèle Document Intelligence."
+    d: "prebuilt-forms n'est pas un identifiant de modèle Document Intelligence."

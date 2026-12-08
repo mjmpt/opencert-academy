@@ -1,0 +1,17 @@
+id: ai103-q-0052
+exam: ai-103
+lang: de
+scenario: "Ein Team möchte für Marketingtexte Tonsteuerung und Referenzübersetzungen nutzen."
+question: "Was setzt Translator 2026-06-06 für die LLM-basierte Übersetzung voraus?"
+options:
+  - { id: a, text: "Eine Microsoft-Foundry-Ressource" }
+  - { id: b, text: "Nur ein privates virtuelles Netzwerk" }
+  - { id: c, text: "Ein benutzerdefiniertes Sprachmodell" }
+  - { id: d, text: "Nichts, NMT unterstützt Tonsteuerung" }
+answer: [a]
+explanation:
+  correct: "Die LLM-Übersetzung benötigt eine Foundry-Ressource. Sie unterstützt Ton- und Geschlechtersteuerung sowie bis zu fünf Referenzübersetzungen."
+  wrong:
+    b: "Ein Netzwerk ist nicht die Voraussetzung."
+    c: "Sprachmodelle haben damit nichts zu tun."
+    d: "Ton- und Geschlechtersteuerung gelten für die LLM-basierte Übersetzung."

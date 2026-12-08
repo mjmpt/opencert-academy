@@ -1,0 +1,17 @@
+id: ai103-q-0066
+exam: ai-103
+lang: de
+scenario: "Ein Team braucht Text, Tabellen und Kontrollkästchen aus gescannten Formularen, mit Markdown-Ausgabe für die Aufteilung in Abschnitte."
+question: "Welches Modell von Document Intelligence passt?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "Ein benutzerdefinierter Bildgenerator" }
+  - { id: d, text: "Erkennung der Sprache" }
+answer: [b]
+explanation:
+  correct: "Das Layoutmodell extrahiert Text, Tabellen, Auswahlmarkierungen und Struktur, und es kann Markdown ausgeben."
+  wrong:
+    a: "Read liefert Text, aber nicht die Struktur von Tabellen und Kontrollkästchen."
+    c: "Das ist kein Modell zur Dokumentenextraktion."
+    d: "Es erkennt nur die Sprache."

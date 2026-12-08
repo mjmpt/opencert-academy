@@ -1,0 +1,17 @@
+id: ai103-q-0058
+exam: ai-103
+lang: de
+scenario: "Auf einer Konferenz wird Sprache-zu-Sprache-Übersetzung benötigt. Die Sprechenden wechseln die Sprache, und die Eingabesprache ist im Voraus nicht bekannt."
+question: "Welche Funktion passt?"
+options:
+  - { id: a, text: "Standard-Sprachübersetzung mit fester Ausgangssprache" }
+  - { id: b, text: "Batch-Transkription" }
+  - { id: c, text: "Live Interpreter" }
+  - { id: d, text: "Nur Text-to-Speech" }
+answer: [c]
+explanation:
+  correct: "Live Interpreter erkennt die gesprochene Sprache fortlaufend und unterstützt den Sprachwechsel innerhalb einer Sitzung."
+  wrong:
+    a: "Die Ausgangssprache muss festgelegt werden."
+    b: "Sie arbeitet asynchron und ist keine Dolmetschfunktion."
+    d: "Sie übersetzt nicht."

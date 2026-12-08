@@ -1,0 +1,16 @@
+id: ai103-q-0008
+exam: ai-103
+lang: es
+scenario: "Un flujo de trabajo de GitHub Actions implementa un hosted agent en Azure. El equipo no quiere almacenar un secreto de larga duración en el repositorio."
+question: "¿Qué método de inicio de sesión debe usar el flujo de trabajo?"
+options:
+  - { id: a, text: "Una contraseña de cuenta compartida" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "Una clave de cuenta de almacenamiento" }
+  - { id: d, text: "Una clave de API confirmada en el repositorio" }
+explanation:
+  correct: "La plantilla de CI/CD usa OpenID Connect para que el flujo de trabajo pueda iniciar sesión en Azure sin un secreto almacenado."
+  wrong:
+    a: "Una contraseña compartida es un secreto y no se recomienda."
+    c: "Una clave es un secreto de larga duración."
+    d: "Confirmar una clave en un repositorio la expone."

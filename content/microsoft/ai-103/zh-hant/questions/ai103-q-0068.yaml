@@ -1,0 +1,17 @@
+id: ai103-q-0068
+exam: ai-103
+lang: zh-hant
+scenario: "開發人員為合約定義了一個自訂的 Content Understanding 分析器。"
+question: "關於分析器定義，哪一項敘述正確？"
+options:
+  - { id: a, text: "baseAnalyzerId 必須永遠是 prebuilt-video" }
+  - { id: b, text: "models 屬性接受的是部署名稱" }
+  - { id: c, text: "baseAnalyzerId 可以是 prebuilt-document，而 fieldSchema 會列出要擷取的欄位" }
+  - { id: d, text: "自訂分析器不允許使用 fieldSchema" }
+answer: [c]
+explanation:
+  correct: "文件分析器繼承自 prebuilt-document。models 屬性使用的是模型名稱，而不是部署名稱。"
+  wrong:
+    a: "文件分析器使用的是 prebuilt-document。"
+    b: "它接受的是 Foundry 模型名稱。"
+    d: "fieldSchema 定義的正是要擷取的欄位。"

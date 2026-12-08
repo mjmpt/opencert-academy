@@ -1,0 +1,17 @@
+id: ai103-q-0027
+exam: ai-103
+lang: fr
+scenario: "Un pipeline exige qu'un agent rédige un texte, qu'un deuxième agent le relise et qu'un troisième le mette en forme, toujours dans cet ordre."
+question: "Quel modèle d'orchestration convient ?"
+options:
+  - { id: a, text: "Concurrent" }
+  - { id: b, text: "Discussion de groupe" }
+  - { id: c, text: "Transfert" }
+  - { id: d, text: "Séquentiel" }
+answer: [d]
+explanation:
+  correct: "L'orchestration séquentielle transmet le travail d'un agent au suivant dans un ordre fixe."
+  wrong:
+    a: "Concurrent exécute les agents en parallèle."
+    b: "La discussion de groupe fait échanger les agents dans une conversation partagée."
+    c: "Le transfert confie le contrôle selon le déroulement de la conversation."

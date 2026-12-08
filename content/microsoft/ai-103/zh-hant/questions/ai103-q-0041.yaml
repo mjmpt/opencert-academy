@@ -1,0 +1,17 @@
+id: ai103-q-0041
+exam: ai-103
+lang: zh-hant
+scenario: "一個團隊想從掃描的收據中擷取欄位，因此嘗試使用 Content Understanding 的圖片分析器。但主要任務是讀取文字。"
+question: "文件的建議是什麼？"
+options:
+  - { id: a, text: "改用文件欄位擷取結構描述" }
+  - { id: b, text: "使用影片分析器" }
+  - { id: c, text: "對圖片使用專業模式" }
+  - { id: d, text: "使用圖片生成" }
+answer: [a]
+explanation:
+  correct: "圖片分析器並非針對以文字為主的工作而最佳化。文件欄位擷取結構描述適合這個目標。"
+  wrong:
+    b: "影片分析器是用於影片的。"
+    c: "專業模式僅限文件。"
+    d: "圖片生成會產生圖片，並不會讀取文字。"

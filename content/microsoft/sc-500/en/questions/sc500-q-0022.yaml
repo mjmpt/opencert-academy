@@ -1,0 +1,43 @@
+id: sc500-q-0022
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are enabling SQL Vulnerability Assessment on an Azure SQL Database logical server and want weekly scans without provisioning or managing a dedicated Azure Storage account for scan reports.
+question: Which configuration mode should you choose?
+options:
+- id: a
+  text: Express configuration
+- id: b
+  text: Classic configuration
+- id: c
+  text: Manual PowerShell baseline mode
+- id: d
+  text: Event Hubs streaming mode
+answer:
+- a
+explanation:
+  correct: Express configuration is the recommended mode for SQL Vulnerability Assessment and stores scan results internally without requiring a customer storage account.
+  wrong:
+    b: Classic configuration requires configuring a dedicated Azure Storage account to store JSON scan reports.
+    c: PowerShell baseline mode is not a VA storage configuration option.
+    d: Event Hubs is an auditing destination, not a SQL Vulnerability Assessment configuration mode.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-databases-introduction
+  title: "Overview of Defender for Open-Source Relational Databases: Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - Defender for Databases
+  - SQL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0032
+exam: ai-103
+lang: de
+scenario: "Eine Entwicklerin ändert in einem Experiment temperature und top_p gleichzeitig und kann nicht erkennen, was geholfen hat."
+question: "Was ist die empfohlene Vorgehensweise?"
+options:
+  - { id: a, text: "Beide ändern und vergleichen" }
+  - { id: b, text: "Beide immer auf 1 setzen" }
+  - { id: c, text: "Die System-Nachricht entfernen" }
+  - { id: d, text: "Jeweils nur einen Sampling-Parameter ändern" }
+answer: [d]
+explanation:
+  correct: "Ändern Sie jeweils nur temperature oder top_p, damit Sie sehen, was jeder bewirkt."
+  wrong:
+    a: "Ihre Wirkungen lassen sich dann nicht trennen."
+    b: "Das ist keine Empfehlung."
+    c: "Das hat damit nichts zu tun."

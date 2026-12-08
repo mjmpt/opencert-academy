@@ -1,0 +1,17 @@
+id: ai103-q-0002
+exam: ai-103
+lang: de
+scenario: "Ein Finanzteam vergleicht zwei Wege, ein offenes Modell aus dem Katalog zu betreiben. Der eine rechnet nach verbrauchten Tokens ab, der andere nach den Stunden, in denen eine virtuelle Maschine läuft."
+question: "Welche Zuordnung ist richtig?"
+options:
+  - { id: a, text: "Verwalteter Compute rechnet nach Tokens ab, Serverless nach VM-Stunden" }
+  - { id: b, text: "Serverless rechnet nach Tokens ab, verwalteter Compute nach VM-Stunden" }
+  - { id: c, text: "Beide rechnen nur nach genutztem Speicher ab" }
+  - { id: d, text: "Beide rechnen mit einer festen Monatspauschale ab" }
+answer: [b]
+explanation:
+  correct: "Serverless-Bereitstellungen rechnen nach Tokens ab. Bereitstellungen mit verwaltetem Compute laufen auf virtuellen Maschinen und rechnen nach VM-Stunden ab."
+  wrong:
+    a: "Die Zuordnung ist vertauscht."
+    c: "Keine der beiden Optionen rechnet nur nach Speicher ab."
+    d: "Keine der beiden verwendet eine feste Monatspauschale, wie sie im Überblick beschrieben ist."

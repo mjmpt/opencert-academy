@@ -1,0 +1,16 @@
+id: ai103-q-0064
+exam: ai-103
+lang: ko
+scenario: "에이전트가 MCP를 통해 Foundry IQ 기술 자료에 연결합니다."
+question: "기술 자료가 Foundry Agent Service용으로 노출하는 도구는 무엇입니까?"
+options:
+  - { id: a, text: "search_documents" }
+  - { id: b, text: "kb_query" }
+  - { id: c, text: "knowledge_base_retrieve" }
+  - { id: d, text: "index_lookup" }
+explanation:
+  correct: "knowledge_base_retrieve는 현재 Foundry Agent Service와 함께 사용하도록 지원되는 유일한 기술 자료 도구입니다."
+  wrong:
+    a: "이것은 문서화된 도구가 아닙니다."
+    b: "이것은 문서화된 도구가 아닙니다."
+    d: "이것은 문서화된 도구가 아닙니다."

@@ -1,0 +1,15 @@
+id: ai103-q-0042
+exam: ai-103
+lang: it
+scenario: "Un team analizza video di formazione con il prebuilt video search analyzer."
+question: "Selezioni i TRE elementi che l'output include."
+options:
+  - { id: a, text: "Una trascrizione in formato WEBVTT" }
+  - { id: b, text: "Fotogrammi chiave" }
+  - { id: c, text: "Un modello personalizzato addestrato" }
+  - { id: d, text: "Segmentazione automatica delle scene" }
+answer: [a, b, d]
+explanation:
+  correct: "L'output di prebuilt-videoSearch include una trascrizione WEBVTT, i fotogrammi chiave, le descrizioni dei segmenti e la segmentazione automatica delle scene."
+  wrong:
+    c: "L'analizzatore non restituisce un modello addestrato."

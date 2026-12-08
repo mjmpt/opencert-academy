@@ -1,0 +1,47 @@
+id: cpe-q-0032
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+
+scenario: >
+  A developer writes a while loop using continue to skip printing the number 2:
+  ```cpp
+  int i = 0;
+  while (i < 4) {
+      if (i == 2) {
+          continue;
+      }
+      std::cout << i;
+      ++i;
+  }
+  ```
+question: >
+  What happens when this code runs?
+options:
+  - { id: a, text: "It prints 013 and terminates" }
+  - { id: b, text: "It prints 0123 and terminates" }
+  - { id: c, text: "It prints 01 and then enters an infinite loop" }
+  - { id: d, text: "It prints 0 and then enters an infinite loop" }
+answer: [c]
+explanation:
+  correct: >
+    For i = 0 and i = 1, the loop prints 0 and 1 and increments i to 2. When i == 2, continue jumps directly to the while (i < 4) condition, skipping ++i. Because i stays 2 forever, the loop runs infinitely without printing anything further.
+  wrong:
+    a: Unlike a for loop, a while loop has no separate update clause; continue skips ++i inside the body.
+    b: When i == 2, continue skips std::cout << i, so 2 is never printed.
+    d: i == 1 does not trigger continue, so 1 is printed before i reaches 2.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/continue-statement-cpp
+    title: "continue Statement (C++)"
+    checked: 2026-12-08
+    expect: ["continue"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

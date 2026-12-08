@@ -1,0 +1,17 @@
+id: ai103-q-0020
+exam: ai-103
+lang: fr
+scenario: "Une application Python crée un AIProjectClient à partir du point de terminaison du projet et a besoin d'un client compatible OpenAI pour appeler l'API Responses."
+question: "Appelez project_client.____() pour obtenir ce client."
+options:
+  - { id: a, text: "get_openai_client" }
+  - { id: b, text: "create_openai" }
+  - { id: c, text: "openai_client" }
+  - { id: d, text: "get_responses" }
+answer: [a]
+explanation:
+  correct: "AIProjectClient fournit get_openai_client(), qui renvoie un client OpenAI rattaché au projet."
+  wrong:
+    b: "AIProjectClient n'a pas de méthode create_openai."
+    c: "openai_client n'est pas le nom de la méthode. La méthode commence par get_."
+    d: "get_responses n'est pas une méthode d'AIProjectClient. L'API Responses s'appelle via le client OpenAI."

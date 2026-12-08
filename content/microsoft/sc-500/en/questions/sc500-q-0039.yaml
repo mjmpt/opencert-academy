@@ -1,0 +1,42 @@
+id: sc500-q-0039
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Several production Linux VMs cannot run guest security agents due to kernel certification constraints, yet your security team must still detect OS/package CVEs and dormant malware on their disks.
+question: Which Defender for Cloud feature provides this capability?
+options:
+- id: a
+  text: Agentless scanning for VMs in Defender for Servers Plan 2
+- id: b
+  text: Just-in-time (JIT) VM access
+- id: c
+  text: Microsoft Defender for Servers Plan 1
+- id: d
+  text: Azure Bastion session recording
+answer:
+- a
+explanation:
+  correct: Defender for Servers Plan 2 includes agentless VM scanning, which analyzes out-of-band disk snapshots for both CVEs and malware without installing any guest agent.
+  wrong:
+    b: JIT VM access controls inbound NSG rules for RDP/SSH; it does not scan disks for CVEs or malware.
+    c: Plan 1 relies on the MDE guest agent and does not include agentless scanning.
+    d: Azure Bastion session recording captures RDP/SSH video, not disk CVEs or malware.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-introduction
+  title: "Plan a Defender for Servers deployment: Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - Defender for Servers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

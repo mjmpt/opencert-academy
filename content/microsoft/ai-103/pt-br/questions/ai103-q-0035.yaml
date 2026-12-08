@@ -1,0 +1,16 @@
+id: ai103-q-0035
+exam: ai-103
+lang: pt-br
+scenario: "Um projeto ainda chama uma implantação dall-e-3, e as solicitações falham."
+question: "Qual é o motivo e a correção?"
+options:
+  - { id: a, text: "DALL-E 3 agora precisa de uma máscara" }
+  - { id: b, text: "Imagens precisam ser menores que 50 pixels" }
+  - { id: c, text: "dall-e-3 foi descontinuado, então use uma implantação gpt-image" }
+  - { id: d, text: "A Responses API não consegue criar imagens" }
+explanation:
+  correct: "dall-e-3 foi descontinuado, e a geração de imagens usa modelos gpt-image."
+  wrong:
+    a: "Uma máscara serve para edição, não para a descontinuação."
+    b: "Essa não é a causa."
+    d: "Essa não é a causa."

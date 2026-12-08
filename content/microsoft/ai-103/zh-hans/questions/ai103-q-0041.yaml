@@ -1,0 +1,17 @@
+id: ai103-q-0041
+exam: ai-103
+lang: zh-hans
+scenario: "一个团队想从扫描的收据中抽取字段，并尝试在 Content Understanding 中使用图像分析器。主要任务是读取文字。"
+question: "文档建议怎么做？"
+options:
+  - { id: a, text: "改用文档字段抽取架构" }
+  - { id: b, text: "使用视频分析器" }
+  - { id: c, text: "为图像使用 pro 模式" }
+  - { id: d, text: "使用图像生成" }
+answer: [a]
+explanation:
+  correct: "图像分析器并未针对以文字为主的工作进行优化。文档字段抽取架构更适合这一目标。"
+  wrong:
+    b: "视频分析器用于视频。"
+    c: "pro 模式仅限于文档。"
+    d: "图像生成用于创建图像，不用于读取文字。"

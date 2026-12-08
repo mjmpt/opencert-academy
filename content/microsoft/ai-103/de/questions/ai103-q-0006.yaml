@@ -1,0 +1,17 @@
+id: ai103-q-0006
+exam: ai-103
+lang: de
+scenario: "Ein Sicherheitsprüfer fragt, wo die ruhenden Daten einer Modellbereitstellung gespeichert werden."
+question: "Was ist das dokumentierte Verhalten?"
+options:
+  - { id: a, text: "In der Region mit dem niedrigsten Preis" }
+  - { id: b, text: "In einer beliebigen Region, die der Dienst zufällig wählt" }
+  - { id: c, text: "In der Geografie, die Sie für die Ressource gewählt haben" }
+  - { id: d, text: "Nur auf dem Gerät des Aufrufers" }
+answer: [c]
+explanation:
+  correct: "Ruhende Daten bleiben bei jedem Bereitstellungstyp in der Geografie, die Sie gewählt haben. Nur die Verarbeitung unterscheidet sich je nach Typ."
+  wrong:
+    a: "Der Preis bestimmt nicht, wo ruhende Daten gespeichert werden."
+    b: "Die Speicherung erfolgt nicht zufällig."
+    d: "Der Dienst speichert Daten in Azure, nicht auf dem Gerät des Aufrufers."

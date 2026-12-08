@@ -1,0 +1,16 @@
+id: ai103-q-0002
+exam: ai-103
+lang: ko
+scenario: "재무 팀이 카탈로그에서 오픈 모델을 실행하는 두 가지 방법을 비교합니다. 하나는 사용된 토큰 수에 따라 과금되고, 다른 하나는 가상 머신이 실행된 시간에 따라 과금됩니다."
+question: "올바른 조합은 무엇입니까?"
+options:
+  - { id: a, text: "Managed compute는 토큰 기준으로, serverless는 VM 시간 기준으로 과금됩니다" }
+  - { id: b, text: "Serverless는 토큰 기준으로, managed compute는 VM 시간 기준으로 과금됩니다" }
+  - { id: c, text: "둘 다 사용된 스토리지 기준으로만 과금됩니다" }
+  - { id: d, text: "둘 다 월간 고정 요금으로 과금됩니다" }
+explanation:
+  correct: "Serverless 배포는 토큰 단위로 과금됩니다. Managed compute 배포는 가상 머신에서 실행되며 VM 시간 단위로 과금됩니다."
+  wrong:
+    a: "조합이 반대로 되어 있습니다."
+    c: "두 옵션 모두 스토리지만으로 과금되지 않습니다."
+    d: "개요에 설명된 대로 두 옵션 모두 월간 고정 요금을 사용하지 않습니다."

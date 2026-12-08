@@ -1,0 +1,17 @@
+id: ai103-q-0058
+exam: ai-103
+lang: zh-hant
+scenario: "一場會議需要語音對語音的翻譯，講者會切換語言，而且輸入語言事先並不知道。"
+question: "哪一項功能符合需求？"
+options:
+  - { id: a, text: "來源語言固定的標準語音翻譯" }
+  - { id: b, text: "批次轉錄" }
+  - { id: c, text: "Live Interpreter" }
+  - { id: d, text: "只有文字轉語音" }
+answer: [c]
+explanation:
+  correct: "Live Interpreter 會持續辨識所說的語言，並在同一個工作階段中支援語言切換。"
+  wrong:
+    a: "必須設定來源語言。"
+    b: "它是非同步的，也不是口譯。"
+    d: "它不會翻譯。"

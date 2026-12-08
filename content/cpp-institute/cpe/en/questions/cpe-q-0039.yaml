@@ -1,0 +1,43 @@
+id: cpe-q-0039
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.4]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  You are writing a switch statement to handle menu options 1, 2, and 3, plus a fallback branch for any other number.
+question: >
+  Complete the C++ label keyword for the fallback branch in a switch statement:
+  switch (choice) {
+      case 1: /* ... */ break;
+      ____:
+          std::cout << "Invalid option\n";
+          break;
+  }
+options:
+  - { id: a, text: "default" }
+  - { id: b, text: "else" }
+  - { id: c, text: "other" }
+  - { id: d, text: "fallback" }
+answer: [a]
+explanation:
+  correct: >
+    The default keyword defines the fallback label in a switch statement when none of the case constants match.
+  wrong:
+    b: else is used with if statements, not inside switch.
+    c: other is not a C++ keyword.
+    d: fallback is not a C++ keyword.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/switch-statement-cpp
+    title: "switch Statement (C++)"
+    checked: 2026-12-08
+    expect: ["switch", "case", "default"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

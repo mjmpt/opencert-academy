@@ -1,0 +1,16 @@
+id: ai103-q-0047
+exam: ai-103
+lang: ja
+scenario: "Analyze image API に画像を送信するとアップロードが失敗します。"
+question: "どの入力制限が適用されますか？"
+options:
+  - { id: a, text: "最大 100 x 100 ピクセル" }
+  - { id: b, text: "ピクセル制限なしで最大 10 MB" }
+  - { id: c, text: "Blob URL のみが許可される" }
+  - { id: d, text: "最大 7,200 x 7,200 ピクセルかつ 4 MB、最小 50 x 50 ピクセル" }
+explanation:
+  correct: "クイックスタートでは、最大 7,200 x 7,200 ピクセルかつ 4 MB、最小 50 x 50 ピクセルと記載されています。"
+  wrong:
+    a: "これは小さすぎます。"
+    b: "上限は 4 MB です。"
+    c: "Base64 コンテンツまたは Blob URL を使用できます。"

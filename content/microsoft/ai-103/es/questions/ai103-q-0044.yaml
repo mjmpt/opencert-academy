@@ -1,0 +1,16 @@
+id: ai103-q-0044
+exam: ai-103
+lang: es
+scenario: "Un servicio de moderación llama a la API de análisis de imágenes de Content Safety."
+question: "¿Qué valores de gravedad puede devolver un resultado de imagen?"
+options:
+  - { id: a, text: "0 a 10 en pasos de uno" }
+  - { id: b, text: "0, 2, 4 o 6" }
+  - { id: c, text: "Solo seguro o inseguro" }
+  - { id: d, text: "1 a 5" }
+explanation:
+  correct: "La API de moderación de imágenes solo admite la salida FourSeverityLevels, por lo que los valores son 0, 2, 4 y 6."
+  wrong:
+    a: "La API de imágenes no usa esta escala."
+    c: "La API devuelve cuatro niveles de gravedad."
+    d: "La API de imágenes no usa esta escala."

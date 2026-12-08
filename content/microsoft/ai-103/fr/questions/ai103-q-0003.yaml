@@ -1,0 +1,16 @@
+id: ai103-q-0003
+exam: ai-103
+lang: fr
+scenario: "Vous examinez les modes de routage d'un déploiement de routeur de modèles."
+question: "Sélectionnez les DEUX éléments qui sont des modes de routage."
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Aléatoire" }
+  - { id: d, text: "Hors ligne" }
+answer: [a, b]
+explanation:
+  correct: "Les modes du routeur de modèles sont Balanced, Quality et Cost. Balanced est le mode par défaut."
+  wrong:
+    c: "Aléatoire n'est pas un mode de routage."
+    d: "Hors ligne n'est pas un mode de routage."

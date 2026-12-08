@@ -1,0 +1,17 @@
+id: ai103-q-0029
+exam: ai-103
+lang: fr
+scenario: "Une équipe prévoit cinq agents spécialisés pour un simple bot de FAQ."
+question: "Que recommande la consigne ?"
+options:
+  - { id: a, text: "Toujours utiliser cinq agents pour plus de clarté" }
+  - { id: b, text: "Utiliser un agent distinct pour chaque phrase" }
+  - { id: c, text: "Privilégier un seul agent avec les bons outils, et ne le diviser que pour des raisons claires" }
+  - { id: d, text: "Éviter les outils et s'appuyer uniquement sur le modèle" }
+answer: [c]
+explanation:
+  correct: "Un seul agent avec des outils est plus simple à construire, tester et tracer. Ne le divisez que lorsque les rôles, les permissions ou l'échelle l'exigent."
+  wrong:
+    a: "Davantage d'agents ajoutent des coûts et des points de défaillance."
+    b: "C'est excessif."
+    d: "Les outils sont le moyen par lequel les agents agissent et récupèrent des données."

@@ -1,0 +1,31 @@
+id: cpe-q-0011
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Consider the code: int n = 4; int a = ++n; int b = n--;"
+question: "What are the values of a, b, and n after these three statements execute?"
+options:
+  - { id: a, text: "a is 4, b is 5, n is 4" }
+  - { id: b, text: "a is 5, b is 4, n is 4" }
+  - { id: c, text: "a is 5, b is 5, n is 4" }
+  - { id: d, text: "a is 5, b is 5, n is 5" }
+answer: [c]
+explanation:
+  correct: "Prefix ++n increments n to 5 first and assigns 5 to a; postfix n-- returns 5 to b and then decrements n back to 4."
+  wrong:
+    a: "Prefix ++n increments n before returning its value, so a is 5, not 4."
+    b: "Postfix n-- returns the current value (5) before decrementing, so b is 5, not 4."
+    d: "Postfix n-- still decrements n to 4 after returning 5."
+sources:
+  - url: https://cppinstitute.org/cpe
+    title: "CPE: C++ Certified Entry-Level Programmer (C++ Institute)"
+    checked: 2026-12-08
+    expect: ["CPE-20-01", "Syntax, Literals, and Operators"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

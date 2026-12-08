@@ -1,0 +1,16 @@
+id: ai103-q-0024
+exam: ai-103
+lang: ja
+scenario: "RAG アプリが、取得されたパッセージに含まれていない事実を述べることがあります。"
+question: "この問題を測定する評価指標 (evaluator) はどれですか。"
+options:
+  - { id: a, text: "Fluency" }
+  - { id: b, text: "Groundedness" }
+  - { id: c, text: "Coherence" }
+  - { id: d, text: "Violence" }
+explanation:
+  correct: "Groundedness 評価指標は、回答が提供されたコンテキストによって裏付けられているかどうかを確認します。"
+  wrong:
+    a: "Fluency は言語の品質を測定します。"
+    c: "Coherence は論理的な流れを測定します。"
+    d: "これは安全性評価指標です。"

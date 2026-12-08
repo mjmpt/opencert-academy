@@ -1,0 +1,16 @@
+id: ai103-q-0050
+exam: ai-103
+lang: pt-br
+scenario: "Um aplicativo de chat precisa ocultar dados pessoais em cada mensagem antes de ela ser registrada em log, dentro da solicitação. Um trabalho noturno separado oculta arquivos PDF armazenados."
+question: "Quais recursos de PII correspondem?"
+options:
+  - { id: a, text: "Document PII para mensagens, Text PII para PDFs" }
+  - { id: b, text: "Text PII para mensagens, Document PII para PDFs" }
+  - { id: c, text: "Conversation PII para ambos" }
+  - { id: d, text: "Text PII para ambos" }
+explanation:
+  correct: "Text PII retorna resultados síncronos para strings. Document PII trata arquivos PDF, DOCX e TXT de forma assíncrona a partir do armazenamento."
+  wrong:
+    a: "A associação está invertida."
+    c: "Ele é para conversas e transcrições."
+    d: "Text PII trata strings, não arquivos nativos."

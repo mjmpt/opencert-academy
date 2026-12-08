@@ -1,0 +1,43 @@
+id: sc500-q-0024
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your SOC wants to run real-time KQL hunting queries and Sentinel analytics rules on all schema changes, failed logins, and queries executed against Azure SQL Database.
+question: Which Azure SQL Auditing destination should you enable?
+options:
+- id: a
+  text: Log Analytics workspace
+- id: b
+  text: Azure Blob Storage immutable container only
+- id: c
+  text: Azure Key Vault AuditEvent
+- id: d
+  text: Local VM Windows Event Log
+answer:
+- a
+explanation:
+  correct: Sending Azure SQL Auditing logs to a Log Analytics workspace makes them immediately queryable in KQL and Microsoft Sentinel.
+  wrong:
+    b: Azure Storage is best for low-cost archival, not real-time KQL hunting or Sentinel analytics rules.
+    c: Key Vault AuditEvent logs vault secret/key operations, not SQL database queries.
+    d: Azure SQL Database is a PaaS service with no accessible VM Windows Event Log.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/auditing-overview
+  title: "Auditing: Azure SQL Database"
+  checked: '2026-12-08'
+  expect:
+  - auditing
+  - Log Analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0040
+exam: ai-103
+lang: de
+scenario: "Eine Anfrage soll ein Foto und eine Textfrage mit der Responses API an ein multimodales Modell senden."
+question: "Welche Eingabeteiltypen tragen das Bild und den Text?"
+options:
+  - { id: a, text: "image_file und text_block" }
+  - { id: b, text: "input_image und input_text" }
+  - { id: c, text: "media und message" }
+  - { id: d, text: "attachment und prompt" }
+answer: [b]
+explanation:
+  correct: "In der Responses API verwenden Inhaltsteile die Typen input_text und input_image."
+  wrong:
+    a: "Das sind nicht die dokumentierten Typen."
+    c: "Das sind nicht die dokumentierten Typen."
+    d: "Das sind nicht die dokumentierten Typen."

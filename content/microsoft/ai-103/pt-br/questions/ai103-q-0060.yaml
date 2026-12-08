@@ -1,0 +1,15 @@
+id: ai103-q-0060
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe habilita o semantic ranker em uma consulta híbrida."
+question: "Selecione as DUAS capacidades que o semantic ranker fornece."
+options:
+  - { id: a, text: "Criar embeddings para cada documento" }
+  - { id: b, text: "Reordenação L2 dos resultados" }
+  - { id: c, text: "Legendas e destaques semânticos" }
+  - { id: d, text: "Substituir o índice por um banco de dados" }
+explanation:
+  correct: "O Semantic ranker reordena resultados com modelos de linguagem e retorna legendas e respostas. Ele é um recurso premium cobrado por uso."
+  wrong:
+    a: "O embedding é feito por um modelo ou habilidade de embedding."
+    d: "Ele não substitui o índice."

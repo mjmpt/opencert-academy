@@ -1,0 +1,17 @@
+id: ai103-q-0066
+exam: ai-103
+lang: it
+scenario: "Un team ha bisogno di testo, tabelle e caselle di controllo da moduli scansionati, con output in Markdown per il chunking."
+question: "Quale modello di Document Intelligence è adatto?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "Un generatore di immagini personalizzato" }
+  - { id: d, text: "Rilevamento della lingua" }
+answer: [b]
+explanation:
+  correct: "Il modello layout estrae testo, tabelle, caselle di selezione e struttura, e può produrre output in Markdown."
+  wrong:
+    a: "Read restituisce il testo, ma non la struttura di tabelle e caselle di controllo."
+    c: "Non è un modello di estrazione dei documenti."
+    d: "Rileva solo la lingua."

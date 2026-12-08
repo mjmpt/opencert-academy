@@ -1,0 +1,42 @@
+id: sc500-q-0009
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your security team wants to discover plaintext SSH private keys and API credentials stored inside Azure VM disks without installing agents or affecting VM CPU performance.
+question: Which Defender for Cloud capability provides this?
+options:
+- id: a
+  text: Agentless secret scanning in Microsoft Defender CSPM
+- id: b
+  text: Azure Key Vault Event Grid notifications
+- id: c
+  text: Microsoft Defender for Key Vault
+- id: d
+  text: Azure Policy ReadOnly resource locks
+answer:
+- a
+explanation:
+  correct: Defender CSPM performs agentless secret scanning by inspecting out-of-band VM disk snapshots for plaintext credentials with zero VM runtime impact.
+  wrong:
+    b: Key Vault Event Grid notifies on vault object lifecycle events, not secrets sitting on VM disks.
+    c: Defender for Key Vault monitors Key Vault access telemetry, not VM disks.
+    d: Resource locks prevent deletion or updates; they do not scan disks for secrets.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secrets-scanning
+  title: "Protecting secrets in Microsoft Defender for Cloud: Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - Defender CSPM
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

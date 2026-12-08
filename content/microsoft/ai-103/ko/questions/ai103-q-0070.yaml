@@ -1,0 +1,16 @@
+id: ai103-q-0070
+exam: ai-103
+lang: ko
+scenario: "Python 호출이 begin_analyze_document 및 모델 ID를 사용하여 문서를 분석합니다."
+question: "텍스트, 테이블 및 선택 표시를 추출하는 모델 ID는 ____입니다."
+options:
+  - { id: a, text: "prebuilt-layout" }
+  - { id: b, text: "prebuilt-text" }
+  - { id: c, text: "prebuilt-table" }
+  - { id: d, text: "prebuilt-forms" }
+explanation:
+  correct: "prebuilt-layout은 Document Intelligence 레이아웃 모델 ID입니다."
+  wrong:
+    b: "prebuilt-text는 Document Intelligence 모델 ID가 아닙니다. 텍스트 전용 모델은 prebuilt-read입니다."
+    c: "prebuilt-table은 Document Intelligence 모델 ID가 아닙니다."
+    d: "prebuilt-forms는 Document Intelligence 모델 ID가 아닙니다."

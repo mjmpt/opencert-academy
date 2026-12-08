@@ -1,0 +1,16 @@
+id: ai103-q-0021
+exam: ai-103
+lang: ko
+scenario: "한 팀이 애플리케이션 설정에 API 키를 저장하고 있으며 이를 제거하려고 합니다."
+question: "Foundry SDK 샘플에서 키를 대체하는 자격 증명 방식은 무엇입니까?"
+options:
+  - { id: a, text: "공유 암호" }
+  - { id: b, text: "하드 코딩된 토큰" }
+  - { id: c, text: "Microsoft Entra ID와 함께 사용하는 DefaultAzureCredential" }
+  - { id: d, text: "익명 연결" }
+explanation:
+  correct: "SDK 샘플은 Microsoft Entra ID 또는 관리 ID로 로그인하는 DefaultAzureCredential을 사용합니다."
+  wrong:
+    a: "암호는 키와 같은 비밀입니다."
+    b: "하드 코딩된 토큰은 코드에 포함된 비밀입니다."
+    d: "Foundry는 익명 호출을 허용하지 않습니다."

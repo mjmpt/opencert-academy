@@ -1,0 +1,38 @@
+id: cpe-q-0074
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-4.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You hold a pointer to a Rectangle structure that contains a nested Point structure named origin."
+question: "Fill in the blank to print the x coordinate of the nested origin member through the pointer ptr:\n\n```cpp\nstruct Point {\n    int x;\n    int y;\n};\n\nstruct Rectangle {\n    Point origin;\n    int width;\n};\n\nRectangle rect{{12, 20}, 50};\nRectangle* ptr = &rect;\nstd::cout << ptr->____ << \"\\n\";\n```"
+options:
+  - { id: a, text: "origin.x" }
+  - { id: b, text: "origin->x" }
+  - { id: c, text: "Point.x" }
+  - { id: d, text: "*origin.x" }
+answer:
+  - a
+explanation:
+  correct: "ptr is a pointer to Rectangle, so ptr->origin accesses the nested Point value. Because origin is a value rather than a pointer, you use the dot operator (.x) to reach x."
+  wrong:
+    b: "origin is a Point value, not a pointer, so origin->x fails to compile."
+    c: "Point is the type name, not the member name; the member is origin."
+    d: "origin is not a pointer, so dereferencing it with * is invalid."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
+    title: "struct (C++) | Microsoft Learn"
+    checked: 2026-12-08
+    expect:
+      - struct
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

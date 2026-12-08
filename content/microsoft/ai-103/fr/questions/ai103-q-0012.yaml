@@ -1,0 +1,17 @@
+id: ai103-q-0012
+exam: ai-103
+lang: fr
+scenario: "Un portail de support appelle des agents publiés au nom des employés. L'identité appelante doit pouvoir utiliser les agents, mais ne pas pouvoir les créer ni les modifier."
+question: "Quel rôle est prévu pour cela ?"
+options:
+  - { id: a, text: "Foundry Project Manager" }
+  - { id: b, text: "Foundry Account Owner" }
+  - { id: c, text: "Foundry Agent Consumer" }
+  - { id: d, text: "Foundry Owner" }
+answer: [c]
+explanation:
+  correct: "Foundry Agent Consumer permet à une identité d'appeler des agents sans les construire ni les administrer."
+  wrong:
+    a: "Ce rôle peut gérer les projets et les connexions, ce qui dépasse l'appel aux agents."
+    b: "Ce rôle administre le compte."
+    d: "Ce rôle accorde un contrôle étendu."

@@ -1,0 +1,17 @@
+id: ai103-q-0035
+exam: ai-103
+lang: it
+scenario: "Un progetto chiama ancora una distribuzione dall-e-3 e le richieste falliscono."
+question: "Qual è il motivo e qual è la correzione?"
+options:
+  - { id: a, text: "DALL-E 3 ora richiede una maschera" }
+  - { id: b, text: "Le immagini devono essere più piccole di 50 pixel" }
+  - { id: c, text: "dall-e-3 è stato ritirato, quindi usi una distribuzione gpt-image" }
+  - { id: d, text: "La Responses API non può creare immagini" }
+answer: [c]
+explanation:
+  correct: "dall-e-3 è stato ritirato, e la generazione di immagini usa i modelli gpt-image."
+  wrong:
+    a: "Una maschera serve per la modifica, non riguarda il ritiro del modello."
+    b: "Non è la causa."
+    d: "Non è la causa."

@@ -1,0 +1,16 @@
+id: ai103-q-0033
+exam: ai-103
+lang: es
+scenario: "Un modelo de razonamiento se usa para consultas simples y cuesta demasiado porque piensa extensamente."
+question: "Reduzca el parámetro ____ para disminuir cuánto piensa el modelo."
+options:
+  - { id: a, text: "temperature" }
+  - { id: b, text: "top_p" }
+  - { id: c, text: "reasoning_effort" }
+  - { id: d, text: "max_tokens" }
+explanation:
+  correct: "reasoning_effort controla cuánto piensa un modelo de razonamiento. Valores más bajos reducen tokens de razonamiento, costo y latencia."
+  wrong:
+    a: "temperature cambia la aleatoriedad, no cuánto tiempo piensa un modelo de razonamiento."
+    b: "top_p cambia el muestreo de tokens, no la cantidad de razonamiento."
+    d: "max_tokens limita la longitud de salida. No indica al modelo razonar menos."

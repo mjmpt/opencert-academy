@@ -1,0 +1,17 @@
+id: ai103-q-0036
+exam: ai-103
+lang: it
+scenario: "Un progettista vuole cambiare solo il cielo in una foto."
+question: "Come si indica l'area da cambiare quando si chiama l'operazione di modifica?"
+options:
+  - { id: a, text: "Fornendo una maschera PNG con pixel trasparenti dove deve avvenire la modifica" }
+  - { id: b, text: "Fornendo un JPEG con un riquadro rosso" }
+  - { id: c, text: "Descrivendo l'area solo nel prompt" }
+  - { id: d, text: "Eliminando prima il cielo dal file" }
+answer: [a]
+explanation:
+  correct: "Una maschera PNG con pixel trasparenti indica l'area che il modello può modificare in una modifica di immagine."
+  wrong:
+    b: "La maschera deve essere un PNG."
+    c: "Una maschera definisce l'area con precisione."
+    d: "Non è il metodo documentato."

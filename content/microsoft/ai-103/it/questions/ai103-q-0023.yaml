@@ -1,0 +1,17 @@
+id: ai103-q-0023
+exam: ai-103
+lang: it
+scenario: "Un servizio deve ricevere sempre dal modello un oggetto con campi fissi, con valori enum e senza testo aggiuntivo."
+question: "Quale approccio è adatto?"
+options:
+  - { id: a, text: "Structured outputs con responses.parse e una classe text_format" }
+  - { id: b, text: "Un messaggio di sistema più lungo che chiede JSON" }
+  - { id: c, text: "Abbassare la temperature a 0" }
+  - { id: d, text: "Analizzare la risposta con un'espressione regolare" }
+answer: [a]
+explanation:
+  correct: "Gli structured outputs fanno seguire al modello il suo schema, e responses.parse restituisce un oggetto tipizzato."
+  wrong:
+    b: "Una richiesta nel prompt non garantisce uno schema."
+    c: "Una temperature bassa non impone uno schema."
+    d: "È un approccio fragile."

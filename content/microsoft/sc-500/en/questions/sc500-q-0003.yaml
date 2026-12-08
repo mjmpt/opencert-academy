@@ -1,0 +1,44 @@
+id: sc500-q-0003
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are deploying a pool of five Azure Virtual Machine Scale Set instances that all need identical Storage Blob Data Reader permissions on a single storage account, and you want to pre-provision the RBAC assignment before deploying the VMs.
+question: Which identity type should you use?
+options:
+- id: a
+  text: System-assigned managed identity on each VM
+- id: b
+  text: User-assigned managed identity shared across the instances
+- id: c
+  text: App registration with a shared client secret
+- id: d
+  text: Personal Microsoft Entra user account
+answer:
+- b
+explanation:
+  correct: A user-assigned managed identity is a standalone Azure resource with an independent lifecycle, allowing RBAC pre-provisioning and sharing across multiple compute resources.
+  wrong:
+    a: System-assigned managed identities are 1-to-1 with a single resource and cannot be created or assigned RBAC before the compute resource exists.
+    c: Client secrets introduce credential storage and rotation risk that managed identities eliminate.
+    d: User accounts should not be used for non-interactive server-to-server workloads.
+sources:
+- url: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+  title: "Managed identities for Azure resources: Managed identities for Azure resources"
+  checked: '2026-12-08'
+  expect:
+  - managed identities
+  - system-assigned
+  - user-assigned
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

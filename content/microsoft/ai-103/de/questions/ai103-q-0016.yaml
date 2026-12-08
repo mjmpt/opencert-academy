@@ -1,0 +1,17 @@
+id: ai103-q-0016
+exam: ai-103
+lang: de
+scenario: "Ein Assistent liest Webseiten und E-Mails, die Anweisungen verbergen können, um ihn zu übernehmen."
+question: "Was ist der Standardzustand der Erkennung von Dokumentangriffen in Prompt Shields?"
+options:
+  - { id: a, text: "Für jede Bereitstellung eingeschaltet" }
+  - { id: b, text: "Immer eingeschaltet und nicht änderbar" }
+  - { id: c, text: "Ausgeschaltet, bis Sie sie aktivieren" }
+  - { id: d, text: "Aus Foundry entfernt" }
+answer: [c]
+explanation:
+  correct: "Die Erkennung von Prompt-Angriffen durch Nutzer ist standardmäßig eingeschaltet. Die Erkennung von Dokumentangriffen ist standardmäßig ausgeschaltet und muss aktiviert werden."
+  wrong:
+    a: "Standardmäßig eingeschaltet ist die Erkennung von Prompt-Angriffen durch Nutzer, nicht die von Dokumentangriffen."
+    b: "Sie wird nicht erzwungen eingeschaltet."
+    d: "Es ist weiterhin eine dokumentierte Kontrolle."

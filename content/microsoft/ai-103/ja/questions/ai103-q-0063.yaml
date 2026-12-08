@@ -1,0 +1,16 @@
+id: ai103-q-0063
+exam: ai-103
+lang: ja
+scenario: "Text Split スキルがドキュメントをページに分割します。各ページは前のページの最後の 200 文字から始まる必要があります。"
+question: "スキルでパラメーター ____ を 200 に設定します。"
+options:
+  - { id: a, text: "pageOverlapLength" }
+  - { id: b, text: "maximumPageLength" }
+  - { id: c, text: "maximumPagesToTake" }
+  - { id: d, text: "textSplitMode" }
+explanation:
+  correct: "pageOverlapLength は、前のページの末尾からどの程度のテキストを次のページの先頭に含めるかを設定します。maximumPageLength はページサイズを設定します。"
+  wrong:
+    b: "maximumPageLength はオーバーラップではなくページサイズを設定します。"
+    c: "maximumPagesToTake は返されるページ数を制限します。"
+    d: "textSplitMode はページ単位か文単位かを選択するものであり、オーバーラップは設定しません。"

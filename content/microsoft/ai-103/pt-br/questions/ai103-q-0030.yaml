@@ -1,0 +1,16 @@
+id: ai103-q-0030
+exam: ai-103
+lang: pt-br
+scenario: "Um modelo de raciocínio retorna uma resposta visível vazia, e a resposta termina porque atingiu o limite de tokens."
+question: "Qual é a causa provável?"
+options:
+  - { id: a, text: "Tokens de raciocínio não contam para o limite" }
+  - { id: b, text: "O limite cobre tokens de raciocínio e tokens visíveis juntos, e era pequeno demais" }
+  - { id: c, text: "A temperatura foi definida acima de 1" }
+  - { id: d, text: "A mensagem de sistema era curta demais" }
+explanation:
+  correct: "max_output_tokens inclui tokens de raciocínio. Se for pequeno demais, a resposta pode ser cortada antes de aparecer."
+  wrong:
+    a: "Eles contam sim."
+    c: "Temperatura não causa isso."
+    d: "O tamanho da mensagem não é a causa."

@@ -1,0 +1,16 @@
+id: ai103-q-0010
+exam: ai-103
+lang: es
+scenario: "Dos equipos comparten una suscripción y ambos implementan el mismo modelo en la misma región. La implementación de un equipo usa la mayor parte de la capacidad disponible."
+question: "¿Cómo se organiza la cuota?"
+options:
+  - { id: a, text: "Cada implementación tiene una cuota ilimitada" }
+  - { id: b, text: "La cuota se establece por cuenta de usuario" }
+  - { id: c, text: "La cuota se establece solo por grupo de recursos" }
+  - { id: d, text: "La cuota es un grupo por suscripción, modelo y región, y las implementaciones toman una parte" }
+explanation:
+  correct: "La cuota de tokens por minuto es un grupo para cada suscripción, modelo y región. Cada implementación toma una parte de él."
+  wrong:
+    a: "La cuota es limitada."
+    b: "La cuota no es por usuario."
+    c: "No se establece por grupo de recursos."

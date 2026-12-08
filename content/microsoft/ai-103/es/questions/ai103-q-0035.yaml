@@ -1,0 +1,16 @@
+id: ai103-q-0035
+exam: ai-103
+lang: es
+scenario: "Un proyecto todavía llama a una implementación dall-e-3, y las solicitudes fallan."
+question: "¿Cuál es la razón y la solución?"
+options:
+  - { id: a, text: "DALL-E 3 ahora necesita una máscara" }
+  - { id: b, text: "Las imágenes deben ser menores de 50 píxeles" }
+  - { id: c, text: "dall-e-3 está retirado, así que use una implementación gpt-image" }
+  - { id: d, text: "Responses API no puede crear imágenes" }
+explanation:
+  correct: "dall-e-3 fue retirado, y la generación de imágenes usa modelos gpt-image."
+  wrong:
+    a: "Una máscara es para edición, no por el retiro."
+    b: "Esta no es la causa."
+    d: "Esta no es la causa."

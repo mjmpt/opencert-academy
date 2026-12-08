@@ -1,0 +1,17 @@
+id: ai103-q-0050
+exam: ai-103
+lang: it
+scenario: "Un'app di chat deve oscurare i dati personali di ogni messaggio prima che venga registrato, all'interno della richiesta. Un job notturno separato oscura i file PDF memorizzati."
+question: "Quali funzioni PII corrispondono?"
+options:
+  - { id: a, text: "Document PII per i messaggi, Text PII per i PDF" }
+  - { id: b, text: "Text PII per i messaggi, Document PII per i PDF" }
+  - { id: c, text: "Conversation PII per entrambi" }
+  - { id: d, text: "Text PII per entrambi" }
+answer: [b]
+explanation:
+  correct: "Text PII restituisce risultati sincroni per le stringhe. Document PII gestisce in modo asincrono i file PDF, DOCX e TXT dallo storage."
+  wrong:
+    a: "L'abbinamento è invertito."
+    c: "Conversation PII è per conversazioni e trascrizioni."
+    d: "Text PII gestisce stringhe, non file nativi."

@@ -1,0 +1,17 @@
+id: ai103-q-0026
+exam: ai-103
+lang: fr
+scenario: "Un agent d'achat utilise un magasin de mémoire. Les préférences d'un utilisateur ne doivent jamais apparaître pour un autre utilisateur."
+question: "Qu'est-ce qui isole la mémoire par utilisateur ?"
+options:
+  - { id: a, text: "Le nom du déploiement du modèle" }
+  - { id: b, text: "La valeur de périmètre (scope) des appels au magasin de mémoire" }
+  - { id: c, text: "Le numéro de version de l'agent" }
+  - { id: d, text: "Le réglage de température" }
+answer: [b]
+explanation:
+  correct: "La mémoire est isolée par périmètre, par exemple un identifiant d'utilisateur, si bien que la mémoire d'un utilisateur n'est pas renvoyée à un autre."
+  wrong:
+    a: "Le nom du déploiement n'isole pas la mémoire."
+    c: "Les versions n'isolent pas les utilisateurs."
+    d: "La température n'influe que sur le caractère aléatoire."

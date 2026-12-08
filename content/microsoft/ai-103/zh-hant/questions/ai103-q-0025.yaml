@@ -1,0 +1,17 @@
+id: ai103-q-0025
+exam: ai-103
+lang: zh-hant
+scenario: "一個人資代理必須搜尋一組龐大、有權限控管、且每天更新的政策文件。"
+question: "哪一種檢索工具較為合適？"
+options:
+  - { id: a, text: "向量存放區中的一個上傳檔案" }
+  - { id: b, text: "程式碼解譯器" }
+  - { id: c, text: "Azure AI Search 工具（Foundry IQ）" }
+  - { id: d, text: "記憶存放區" }
+answer: [c]
+explanation:
+  correct: "檔案搜尋適用於少量的檔案。Azure AI Search 適用於龐大、有權限控管且經常更新的內容。"
+  wrong:
+    a: "這適用於少量的檔案。"
+    b: "它負責執行程式碼，並不是檢索索引。"
+    d: "記憶保存的是使用者脈絡，不是文件索引。"

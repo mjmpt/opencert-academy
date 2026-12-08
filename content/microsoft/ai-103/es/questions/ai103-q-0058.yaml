@@ -1,0 +1,16 @@
+id: ai103-q-0058
+exam: ai-103
+lang: es
+scenario: "Una conferencia necesita traducción de voz a voz donde los hablantes cambian de idioma y el idioma de entrada no se conoce de antemano."
+question: "¿Qué función encaja?"
+options:
+  - { id: a, text: "Traducción de voz estándar con un idioma de origen fijo" }
+  - { id: b, text: "Transcripción por lotes" }
+  - { id: c, text: "Live Interpreter" }
+  - { id: d, text: "Solo texto a voz" }
+explanation:
+  correct: "Live Interpreter identifica el idioma hablado de forma continua y admite el cambio de idioma en una sola sesión."
+  wrong:
+    a: "Se debe establecer el idioma de origen."
+    b: "Es asíncrona y no es interpretación."
+    d: "No traduce."

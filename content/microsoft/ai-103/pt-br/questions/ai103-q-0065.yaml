@@ -1,0 +1,16 @@
+id: ai103-q-0065
+exam: ai-103
+lang: pt-br
+scenario: "Uma base de conhecimento está definida para esforço de recuperação minimal."
+question: "O que acontece durante o planejamento de consulta?"
+options:
+  - { id: a, text: "Um modelo planeja cinco subconsultas" }
+  - { id: b, text: "A solicitação é rejeitada" }
+  - { id: c, text: "Apenas uma fonte é escolhida aleatoriamente" }
+  - { id: d, text: "O planejamento baseado em modelo é ignorado e todas as fontes candidatas são pesquisadas" }
+explanation:
+  correct: "Em esforço minimal, o planejamento baseado em modelo é ignorado e todas as fontes candidatas são pesquisadas. Defina o esforço explicitamente."
+  wrong:
+    a: "O planejamento baseado em modelo é usado em esforço low e medium."
+    b: "Ela não é rejeitada."
+    c: "Fontes candidatas são pesquisadas."

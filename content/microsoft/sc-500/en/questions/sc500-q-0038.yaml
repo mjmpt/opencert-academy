@@ -1,0 +1,43 @@
+id: sc500-q-0038
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You want to deploy a single Azure Bastion instance in a hub VNet to provide RDP and SSH access to VMs in three peered spoke VNets, plus support native CLI tunneling and IP-based connections to on-premises servers.
+question: Which minimum Azure Bastion SKU is required?
+options:
+- id: a
+  text: Standard
+- id: b
+  text: Developer
+- id: c
+  text: Basic
+- id: d
+  text: Free
+answer:
+- a
+explanation:
+  correct: Azure Bastion Standard (or Premium) is required for VNet peering support, native client tunneling, and IP-based connections.
+  wrong:
+    b: Developer SKU connects to a single VM in the portal without VNet peering or native client support.
+    c: Basic SKU supports browser-based access within a single VNet only (no peering, no native client, no IP-based connect).
+    d: There is no Free SKU for Azure Bastion.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  title: What is Azure Bastion?
+  checked: '2026-12-08'
+  expect:
+  - Azure Bastion
+  - RDP
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

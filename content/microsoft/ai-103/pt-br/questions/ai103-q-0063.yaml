@@ -1,0 +1,16 @@
+id: ai103-q-0063
+exam: ai-103
+lang: pt-br
+scenario: "Uma habilidade Text Split divide documentos em páginas. Cada página deve começar com os últimos 200 caracteres da página anterior."
+question: "Defina o parâmetro ____ como 200 na habilidade."
+options:
+  - { id: a, text: "pageOverlapLength" }
+  - { id: b, text: "maximumPageLength" }
+  - { id: c, text: "maximumPagesToTake" }
+  - { id: d, text: "textSplitMode" }
+explanation:
+  correct: "pageOverlapLength define quanto texto do final da página anterior inicia a próxima página. maximumPageLength define o tamanho da página."
+  wrong:
+    b: "maximumPageLength define o tamanho da página, não a sobreposição."
+    c: "maximumPagesToTake limita quantas páginas são retornadas."
+    d: "textSplitMode escolhe páginas ou frases. Ele não define sobreposição."

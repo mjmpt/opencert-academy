@@ -1,0 +1,17 @@
+id: ai103-q-0013
+exam: ai-103
+lang: zh-hans
+scenario: "一位工程师想在 Log Analytics 中使用 KQL 查询 Azure AI Search 的请求日志，但没有任何日志出现。"
+question: "需要在搜索服务上配置什么？"
+options:
+  - { id: a, text: "语义配置" }
+  - { id: b, text: "将日志发送到 Log Analytics 的诊断设置" }
+  - { id: c, text: "第二个索引器" }
+  - { id: d, text: "向量配置文件" }
+answer: [b]
+explanation:
+  correct: "只有通过诊断设置把资源日志发送到 Log Analytics 工作区等目标，才会保留这些日志。"
+  wrong:
+    a: "语义配置改变的是排序，而不是日志记录。"
+    c: "索引器不会生成资源日志。"
+    d: "向量配置文件用于配置向量搜索，与日志记录无关。"

@@ -1,0 +1,16 @@
+id: ai103-q-0059
+exam: ai-103
+lang: pt-br
+scenario: "Uma consulta de pesquisa inclui tanto uma consulta de texto quanto uma consulta vetorial."
+question: "Como os dois conjuntos de resultados são combinados?"
+options:
+  - { id: a, text: "Reciprocal Rank Fusion (RRF)" }
+  - { id: b, text: "Apenas os resultados de texto são mantidos" }
+  - { id: c, text: "Uma mesclagem aleatória" }
+  - { id: d, text: "Os resultados vetoriais são descartados após a ordenação" }
+explanation:
+  correct: "A pesquisa híbrida executa consultas de texto completo e vetoriais em paralelo e as mescla com Reciprocal Rank Fusion."
+  wrong:
+    b: "Ambos os conjuntos de resultados são mesclados."
+    c: "A mesclagem não é aleatória."
+    d: "Eles fazem parte da classificação mesclada."

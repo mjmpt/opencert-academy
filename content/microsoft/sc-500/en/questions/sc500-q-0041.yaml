@@ -1,0 +1,43 @@
+id: sc500-q-0041
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You enabled Microsoft Entra ID with Azure RBAC on an AKS cluster, but auditors note that users with the Cluster Admin Azure role can still download static local kubeconfig certificates and bypass Conditional Access.
+question: Which AKS setting fixes this?
+options:
+- id: a
+  text: Disable local accounts (--disable-local-accounts)
+- id: b
+  text: Enable ACR admin user
+- id: c
+  text: Deploy a Basic Load Balancer
+- id: d
+  text: Remove Kubernetes NetworkPolicy objects
+answer:
+- a
+explanation:
+  correct: Setting `--disable-local-accounts` disables local Kubernetes clusterAdmin/clusterUser certificates so all API server access must authenticate through Microsoft Entra ID.
+  wrong:
+    b: Enabling the ACR admin user weakens container registry security and does not affect AKS kubeconfig access.
+    c: Load Balancer SKU does not disable local Kubernetes accounts.
+    d: Removing NetworkPolicy objects reduces pod network isolation and does not affect API server auth.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/aks/concepts-security
+  title: "Concepts: Security in Azure Kubernetes Services (AKS): Azure Kubernetes Service"
+  checked: '2026-12-08'
+  expect:
+  - Azure Kubernetes Service
+  - AKS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

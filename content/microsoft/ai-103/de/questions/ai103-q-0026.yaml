@@ -1,0 +1,17 @@
+id: ai103-q-0026
+exam: ai-103
+lang: de
+scenario: "Ein Einkaufsagent nutzt einen Memory Store. Die Präferenzen einer Nutzerin oder eines Nutzers dürfen niemals bei einer anderen Person erscheinen."
+question: "Was isoliert den Speicher je Nutzer?"
+options:
+  - { id: a, text: "Der Name der Modellbereitstellung" }
+  - { id: b, text: "Der Wert scope bei den Aufrufen des Memory Store" }
+  - { id: c, text: "Die Nummer der Agentenversion" }
+  - { id: d, text: "Die Einstellung temperature" }
+answer: [b]
+explanation:
+  correct: "Der Speicher wird über den Scope isoliert, etwa eine Nutzer-ID, sodass die Erinnerungen einer Person nicht für eine andere zurückgegeben werden."
+  wrong:
+    a: "Der Name der Bereitstellung isoliert den Speicher nicht."
+    c: "Versionen isolieren keine Nutzer."
+    d: "Die Temperatur beeinflusst nur die Zufälligkeit."

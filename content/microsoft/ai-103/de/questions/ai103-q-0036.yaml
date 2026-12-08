@@ -1,0 +1,17 @@
+id: ai103-q-0036
+exam: ai-103
+lang: de
+scenario: "Eine Designerin möchte auf einem Foto nur den Himmel ändern."
+question: "Wie markieren Sie den zu ändernden Bereich, wenn Sie die Bearbeitungsoperation aufrufen?"
+options:
+  - { id: a, text: "Mit einer PNG-Maske, deren transparente Pixel die Stellen markieren, an denen bearbeitet werden soll" }
+  - { id: b, text: "Mit einer JPEG-Datei mit einem roten Rahmen" }
+  - { id: c, text: "Indem Sie den Bereich nur im Prompt beschreiben" }
+  - { id: d, text: "Indem Sie den Himmel vorher aus der Datei löschen" }
+answer: [a]
+explanation:
+  correct: "Eine PNG-Maske mit transparenten Pixeln markiert den Bereich, den das Modell bei einer Bildbearbeitung ändern darf."
+  wrong:
+    b: "Die Maske muss ein PNG sein."
+    c: "Eine Maske legt den Bereich genau fest."
+    d: "Das ist nicht die dokumentierte Methode."

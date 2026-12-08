@@ -1,0 +1,17 @@
+id: ai103-q-0053
+exam: ai-103
+lang: zh-hans
+scenario: "一个 Python 应用从默认麦克风转录一段最长 30 秒的语音。"
+question: "调用 recognizer.____().get() 来识别单句语音。"
+options:
+  - { id: a, text: "recognize_continuous_async" }
+  - { id: b, text: "recognize_once_async" }
+  - { id: c, text: "start_listening" }
+  - { id: d, text: "transcribe_file" }
+answer: [b]
+explanation:
+  correct: "recognize_once_async 转录一段最长 30 秒的语音，或直到静音为止。连续识别则用于处理更长的音频。"
+  wrong:
+    a: "连续识别用于更长的音频，而不是单句语音。"
+    c: "start_listening 不是语音 SDK 中的识别器方法。"
+    d: "transcribe_file 不是语音 SDK 中的识别器方法。"

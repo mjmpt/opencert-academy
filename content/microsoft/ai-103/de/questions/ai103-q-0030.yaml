@@ -1,0 +1,17 @@
+id: ai103-q-0030
+exam: ai-103
+lang: de
+scenario: "Ein Reasoning-Modell liefert eine leere sichtbare Antwort, und die Antwort endet, weil das Token-Limit erreicht wurde."
+question: "Was ist die wahrscheinliche Ursache?"
+options:
+  - { id: a, text: "Reasoning-Tokens zählen nicht auf das Limit" }
+  - { id: b, text: "Das Limit umfasst Reasoning-Tokens und sichtbare Tokens zusammen, und es war zu klein" }
+  - { id: c, text: "Die Temperatur war über 1 gesetzt" }
+  - { id: d, text: "Die System-Nachricht war zu kurz" }
+answer: [b]
+explanation:
+  correct: "max_output_tokens umfasst Reasoning-Tokens. Ist das Limit zu klein, kann die Antwort abgeschnitten werden, bevor sie erscheint."
+  wrong:
+    a: "Sie zählen doch auf das Limit."
+    c: "Die Temperatur verursacht das nicht."
+    d: "Die Länge der Nachricht ist nicht die Ursache."

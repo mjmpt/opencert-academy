@@ -1,0 +1,16 @@
+id: ai103-q-0002
+exam: ai-103
+lang: es
+scenario: "Un equipo financiero compara dos formas de ejecutar un modelo abierto del catálogo. Una factura por tokens usados, la otra factura por las horas que una máquina virtual está en ejecución."
+question: "¿Qué emparejamiento es correcto?"
+options:
+  - { id: a, text: "El cómputo administrado factura por tokens, sin servidor factura por horas de VM" }
+  - { id: b, text: "Sin servidor factura por tokens, el cómputo administrado factura por horas de VM" }
+  - { id: c, text: "Ambas facturan solo por el almacenamiento usado" }
+  - { id: d, text: "Ambas facturan una tarifa mensual fija" }
+explanation:
+  correct: "Las implementaciones sin servidor facturan por tokens. Las implementaciones de cómputo administrado se ejecutan en máquinas virtuales y facturan por horas de VM."
+  wrong:
+    a: "El emparejamiento está invertido."
+    c: "Ninguna opción factura solo por almacenamiento."
+    d: "Ninguna usa una tarifa mensual fija según se describe en la descripción general."

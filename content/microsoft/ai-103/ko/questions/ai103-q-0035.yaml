@@ -1,0 +1,16 @@
+id: ai103-q-0035
+exam: ai-103
+lang: ko
+scenario: "프로젝트가 여전히 dall-e-3 배포를 호출하고 있으며 요청이 실패합니다."
+question: "원인과 해결 방법은 무엇입니까?"
+options:
+  - { id: a, text: "DALL-E 3에는 이제 마스크가 필요합니다" }
+  - { id: b, text: "이미지는 50픽셀보다 작아야 합니다" }
+  - { id: c, text: "dall-e-3은 사용 중지되었으므로 gpt-image 배포를 사용하십시오" }
+  - { id: d, text: "Responses API는 이미지를 생성할 수 없습니다" }
+explanation:
+  correct: "dall-e-3은 사용 중지되었으며, 이미지 생성에는 gpt-image 모델을 사용합니다."
+  wrong:
+    a: "마스크는 편집을 위한 것이며 사용 중지와는 관련이 없습니다."
+    b: "원인이 아닙니다."
+    d: "원인이 아닙니다."

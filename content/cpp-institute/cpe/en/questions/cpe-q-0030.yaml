@@ -1,0 +1,40 @@
+id: cpe-q-0030
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  You are writing an exit-controlled retry loop that prompts a user for input at least once before checking whether the input is valid.
+question: >
+  Complete the C++ keyword that begins an exit-controlled loop:
+  ____ {
+      std::cin >> choice;
+  } while (choice < 1 || choice > 3);
+options:
+  - { id: a, text: "do" }
+  - { id: b, text: "repeat" }
+  - { id: c, text: "loop" }
+  - { id: d, text: "for" }
+answer: [a]
+explanation:
+  correct: >
+    In C++, the do keyword starts a do-while loop, which executes the body before evaluating the while condition at the bottom.
+  wrong:
+    b: repeat is used in languages like Pascal, not C++.
+    c: loop is not a C++ keyword.
+    d: for is an entry-controlled loop, not paired with a trailing while condition.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/do-while-statement-cpp
+    title: "do-while Statement (C++)"
+    checked: 2026-12-08
+    expect: ["do"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

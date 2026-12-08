@@ -1,0 +1,17 @@
+id: ai103-q-0028
+exam: ai-103
+lang: zh-hans
+scenario: "一个工具可以发起退款。每次调用都必须先由人员批准，然后才能运行。"
+question: "Agent Framework 文档中，哪个审批模式设置适用于此？"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+answer: [a]
+explanation:
+  correct: "将 approval_mode 设为 always_require，会使调用暂停，直到有人做出回应。"
+  wrong:
+    b: "这会在没有暂停的情况下运行工具。"
+    c: "这不是文档中记载的暂停设置。"
+    d: "记录日志并不会暂停工具。"

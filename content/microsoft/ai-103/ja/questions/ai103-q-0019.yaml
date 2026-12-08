@@ -1,0 +1,16 @@
+id: ai103-q-0019
+exam: ai-103
+lang: ja
+scenario: "リリース前に、チームは自動化された攻撃戦略を使用してエージェントの有害な動作を調査したいと考えています。"
+question: "どのツールが適していますか。"
+options:
+  - { id: a, text: "Model router" }
+  - { id: b, text: "AI Red Teaming Agent" }
+  - { id: c, text: "スピルオーバー" }
+  - { id: d, text: "プロンプト キャッシュ" }
+explanation:
+  correct: "AI Red Teaming Agent は、モデルまたはエージェントに対して自動化された攻撃を実行し、その成功頻度を報告します。"
+  wrong:
+    a: "Model router はモデルを選択するものであり、攻撃を実行するわけではありません。"
+    c: "スピルオーバーは超過トラフィックを処理します。"
+    d: "プロンプト キャッシュは繰り返されるプロンプトのコストを削減します。"

@@ -1,0 +1,38 @@
+id: cpe-q-0084
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "You parse an integer from a string, increment it, convert it back to a string, and compare two strings using compare()."
+question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string raw = \"41\";\n    int n = std::stoi(raw) + 1;\n    std::string updated = std::to_string(n);\n    std::cout << updated << \" \" << (updated.compare(\"42\") == 0) << \"\\n\";\n    return 0;\n}\n```"
+options:
+  - { id: a, text: "42 1" }
+  - { id: b, text: "42 0" }
+  - { id: c, text: "411 0" }
+  - { id: d, text: "42 true" }
+answer:
+  - a
+explanation:
+  correct: "std::stoi(\"41\") returns 41; adding 1 gives 42. std::to_string(42) returns \"42\". Calling updated.compare(\"42\") returns 0 because the strings are equal, so (updated.compare(\"42\") == 0) evaluates to true, which prints as 1 without std::boolalpha."
+  wrong:
+    b: "updated.compare(\"42\") returns 0, and comparing that 0 to 0 yields true (1)."
+    c: "n is an int (41 + 1 = 42), not a string concatenation."
+    d: "Without std::boolalpha, std::cout prints boolean true as 1, not true."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/standard-library/string
+    title: "<string> | Microsoft Learn"
+    checked: 2026-12-08
+    expect:
+      - string
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

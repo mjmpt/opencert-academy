@@ -1,0 +1,17 @@
+id: ai103-q-0043
+exam: ai-103
+lang: zh-hans
+scenario: "一个团队希望用 Content Understanding 的 pro 模式比较一张发票、一份采购订单和一份合同，之后还想分析视频。"
+question: "下列哪种说法正确？"
+options:
+  - { id: a, text: "pro 模式已对所有内容类型正式发布" }
+  - { id: b, text: "pro 模式只支持一个输入文件" }
+  - { id: c, text: "pro 模式不再需要模型部署" }
+  - { id: d, text: "pro 模式是仅限文档的预览功能，增加了推理、多输入和外部知识库" }
+answer: [d]
+explanation:
+  correct: "pro 模式是仅限文档输入的预览功能。它增加了推理、多个输入文档和外部知识库。"
+  wrong:
+    a: "它目前仍是预览功能。"
+    b: "pro 模式增加了对多个输入的支持。"
+    c: "分析器仍然会使用您资源中的模型。"

@@ -1,0 +1,42 @@
+id: sc500-q-0042
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your team uses Azure Logic Apps (Consumption) to process customer onboarding workflows that include API keys and personal data. Auditors report that anyone with Logic App Operator RBAC access can read those secrets in plain text inside the Run History.
+question: Which Logic Apps feature hides sensitive payloads in Run History?
+options:
+- id: a
+  text: Enable Secure Inputs and Secure Outputs on the sensitive workflow actions
+- id: b
+  text: Enable Azure Backup soft delete
+- id: c
+  text: Switch the Logic App to use HTTP instead of HTTPS
+- id: d
+  text: Assign Logic App Contributor to all operators
+answer:
+- a
+explanation:
+  correct: Enabling Secure Inputs and Secure Outputs on Logic Apps actions obfuscates sensitive data in Run History logs so operators cannot read secrets or PII.
+  wrong:
+    b: Azure Backup soft delete does not mask Logic Apps Run History.
+    c: Using HTTP weakens transport security and does not mask Run History.
+    d: Assigning Contributor grants even broader permissions rather than hiding sensitive run payloads.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-securing-a-logic-app
+  title: "Secure Access and Data in Workflows: Azure Logic Apps"
+  checked: '2026-12-08'
+  expect:
+  - Logic Apps
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

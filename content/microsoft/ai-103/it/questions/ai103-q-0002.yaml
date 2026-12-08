@@ -1,0 +1,17 @@
+id: ai103-q-0002
+exam: ai-103
+lang: it
+scenario: "Un team finanziario confronta due modi per eseguire un modello aperto del catalogo. Uno fattura in base ai token usati, l'altro in base alle ore di esecuzione di una macchina virtuale."
+question: "Quale abbinamento è corretto?"
+options:
+  - { id: a, text: "Managed compute fattura in base ai token, serverless in base alle ore di VM" }
+  - { id: b, text: "Serverless fattura in base ai token, managed compute in base alle ore di VM" }
+  - { id: c, text: "Entrambi fatturano solo in base allo storage usato" }
+  - { id: d, text: "Entrambi fatturano un canone mensile fisso" }
+answer: [b]
+explanation:
+  correct: "Le distribuzioni serverless fatturano in base ai token. Le distribuzioni managed compute girano su macchine virtuali e fatturano in base alle ore di VM."
+  wrong:
+    a: "L'abbinamento è invertito."
+    c: "Nessuna delle due opzioni fattura solo in base allo storage."
+    d: "Nessuna delle due usa un canone mensile fisso, come descritto nella panoramica."

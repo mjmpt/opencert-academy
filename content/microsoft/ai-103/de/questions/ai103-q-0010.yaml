@@ -1,0 +1,17 @@
+id: ai103-q-0010
+exam: ai-103
+lang: de
+scenario: "Zwei Teams teilen sich ein Abonnement und stellen dasselbe Modell in derselben Region bereit. Die Bereitstellung eines Teams belegt den größten Teil der verfügbaren Kapazität."
+question: "Wie ist das Kontingent organisiert?"
+options:
+  - { id: a, text: "Jede Bereitstellung hat ein unbegrenztes Kontingent" }
+  - { id: b, text: "Das Kontingent wird je Benutzerkonto festgelegt" }
+  - { id: c, text: "Das Kontingent wird nur je Ressourcengruppe festgelegt" }
+  - { id: d, text: "Das Kontingent ist ein Pool je Abonnement, Modell und Region, und Bereitstellungen belegen einen Anteil" }
+answer: [d]
+explanation:
+  correct: "Das Kontingent an Tokens pro Minute ist ein Pool für jedes Abonnement, Modell und jede Region. Jede Bereitstellung belegt einen Anteil davon."
+  wrong:
+    a: "Das Kontingent ist begrenzt."
+    b: "Das Kontingent gilt nicht pro Benutzer."
+    c: "Es wird nicht je Ressourcengruppe festgelegt."

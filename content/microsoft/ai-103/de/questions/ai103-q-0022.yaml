@@ -1,0 +1,17 @@
+id: ai103-q-0022
+exam: ai-103
+lang: de
+scenario: "Ein Modell gibt einen Tool-Aufruf mit dem Namen get_order_status und einer Bestellnummer zurück."
+question: "Was passiert im Function Calling als Nächstes?"
+options:
+  - { id: a, text: "Das Modell führt die Funktion selbst aus" }
+  - { id: b, text: "Der Dienst führt die Funktion in Foundry aus" }
+  - { id: c, text: "Der Aufruf wird bis zum nächsten Prompt ignoriert" }
+  - { id: d, text: "Ihr Code führt die Funktion aus und gibt das Ergebnis mit der Tool-Call-ID zurück" }
+answer: [d]
+explanation:
+  correct: "Das Modell fordert nur den Aufruf an. Ihre Anwendung führt die Funktion aus und sendet die Ausgabe mit der passenden tool_call_id zurück."
+  wrong:
+    a: "Das Modell führt niemals Ihren Code aus."
+    b: "Foundry führt Ihre eigene Funktion nicht aus."
+    c: "Der Aufruf muss bearbeitet werden."

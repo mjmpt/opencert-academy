@@ -1,0 +1,16 @@
+id: ai103-q-0038
+exam: ai-103
+lang: ko
+scenario: "Python 앱이 마스크를 사용하여 기존 이미지를 편집합니다."
+question: "지정된 이미지를 수정하려면 client.images.____을 호출하십시오."
+options:
+  - { id: a, text: "generate" }
+  - { id: b, text: "edit" }
+  - { id: c, text: "variation" }
+  - { id: d, text: "mask" }
+explanation:
+  correct: "images.generate는 새 이미지를 생성하고, images.edit는 선택적 마스크와 함께 제공된 이미지를 수정합니다."
+  wrong:
+    a: "images.generate는 프롬프트에서 새 이미지를 생성합니다. 지정된 이미지를 수정하지 않습니다."
+    c: "variation은 마스크를 사용하여 이미지를 편집하는 호출이 아닙니다."
+    d: "마스크는 메서드가 아니라 edit 호출의 매개 변수입니다."

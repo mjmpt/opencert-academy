@@ -1,0 +1,16 @@
+id: ai103-q-0064
+exam: ai-103
+lang: ja
+scenario: "エージェントが MCP を介して Foundry IQ ナレッジベースに接続します。"
+question: "ナレッジベースが Foundry Agent Service 向けに公開するツールはどれですか？"
+options:
+  - { id: a, text: "search_documents" }
+  - { id: b, text: "kb_query" }
+  - { id: c, text: "knowledge_base_retrieve" }
+  - { id: d, text: "index_lookup" }
+explanation:
+  correct: "knowledge_base_retrieve は、現在 Foundry Agent Service での使用がサポートされている唯一のナレッジベースツールです。"
+  wrong:
+    a: "これはドキュメントに記載されているツールではありません。"
+    b: "これはドキュメントに記載されているツールではありません。"
+    d: "これはドキュメントに記載されているツールではありません。"

@@ -1,0 +1,38 @@
+id: cpe-q-0075
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-4.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "You have a structure Node { int key; };, an instance Node n{42};, and a pointer Node* p = &n;."
+question: "Which TWO expressions validly read the key member of n?"
+options:
+  - { id: a, text: "p->key" }
+  - { id: b, text: "(*p).key" }
+  - { id: c, text: "*p.key" }
+  - { id: d, text: "n->key" }
+answer:
+  - a
+  - b
+explanation:
+  correct: "Both p->key and (*p).key dereference the pointer p and access the key member of the Node object."
+  wrong:
+    c: "Because the dot operator (.) has higher precedence than *, *p.key is parsed as *(p.key), which fails to compile because p is a pointer."
+    d: "n is a Node object, not a pointer, so the arrow operator (->) cannot be applied to n."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
+    title: "struct (C++) | Microsoft Learn"
+    checked: 2026-12-08
+    expect:
+      - struct
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

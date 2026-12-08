@@ -1,0 +1,17 @@
+id: ai103-q-0019
+exam: ai-103
+lang: de
+scenario: "Vor dem Start möchte ein Team seinen Agenten mit automatisierten Angriffsstrategien auf schädliches Verhalten prüfen."
+question: "Welches Werkzeug passt?"
+options:
+  - { id: a, text: "Model Router" }
+  - { id: b, text: "AI Red Teaming Agent" }
+  - { id: c, text: "Spillover" }
+  - { id: d, text: "Prompt Caching" }
+answer: [b]
+explanation:
+  correct: "Der AI Red Teaming Agent führt automatisierte Angriffe gegen ein Modell oder einen Agenten aus und meldet, wie oft sie erfolgreich sind."
+  wrong:
+    a: "Der Model Router wählt Modelle aus und führt keine Angriffe aus."
+    c: "Spillover behandelt überlaufenden Verkehr."
+    d: "Prompt Caching senkt die Kosten wiederholter Prompts."

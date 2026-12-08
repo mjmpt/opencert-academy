@@ -1,0 +1,38 @@
+id: cpe-q-0083
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-4.5
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You are searching for a character in a std::string using find() and want to handle the case where the character is absent."
+question: "Fill in the blank with the constant returned by std::string::find() when no match is found:\n\n```cpp\nstd::size_t pos = line.find(':');\nif (pos == std::string::____) {\n    std::cout << \"Separator not found\\n\";\n}\n```"
+options:
+  - { id: a, text: "npos" }
+  - { id: b, text: "not_found" }
+  - { id: c, text: "end" }
+  - { id: d, text: "null" }
+answer:
+  - a
+explanation:
+  correct: "std::string::find() returns std::string::npos when the target character or substring is not present."
+  wrong:
+    b: "not_found is not a member constant of std::string."
+    c: "end() is a member function returning an iterator past the last character, not the return value of find()."
+    d: "null is not a C++ standard library constant on std::string."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/standard-library/basic-string-class
+    title: "basic_string class | Microsoft Learn"
+    checked: 2026-12-08
+    expect:
+      - basic_string
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

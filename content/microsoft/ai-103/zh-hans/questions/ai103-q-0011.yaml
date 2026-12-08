@@ -1,0 +1,17 @@
+id: ai103-q-0011
+exam: ai-103
+lang: zh-hans
+scenario: "一个预置部署可以承载稳定的负载，但有时会遇到超出其容量的短时突发流量。您希望由按量付费部署来承接超出的部分。"
+question: "应配置哪个属性？"
+options:
+  - { id: a, text: "spilloverDeploymentName" }
+  - { id: b, text: "retryDeploymentName" }
+  - { id: c, text: "failoverRegion" }
+  - { id: d, text: "quotaPoolId" }
+answer: [a]
+explanation:
+  correct: "溢出功能会把预置部署的超出流量发送到 spilloverDeploymentName 中指定的部署。"
+  wrong:
+    b: "溢出没有这样的属性。"
+    c: "这不是文档中记载的溢出设置。"
+    d: "这不是文档中记载的溢出设置。"

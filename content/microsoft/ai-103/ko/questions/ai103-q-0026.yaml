@@ -1,0 +1,16 @@
+id: ai103-q-0026
+exam: ai-103
+lang: ko
+scenario: "쇼핑 에이전트가 메모리 저장소를 사용합니다. 한 사용자의 기본 설정이 다른 사용자에게 나타나서는 안 됩니다."
+question: "사용자별로 메모리를 격리하는 것은 무엇입니까?"
+options:
+  - { id: a, text: "모델 배포 이름" }
+  - { id: b, text: "메모리 저장소 호출의 scope 값" }
+  - { id: c, text: "에이전트 버전 번호" }
+  - { id: d, text: "temperature 설정" }
+explanation:
+  correct: "메모리는 예를 들어 사용자 ID와 같은 scope에 의해 격리되므로 한 사용자의 메모리가 다른 사용자에게 반환되지 않습니다."
+  wrong:
+    a: "배포 이름은 메모리를 격리하지 않습니다."
+    c: "버전은 사용자를 격리하지 않습니다."
+    d: "temperature는 무작위성에만 영향을 미칩니다."

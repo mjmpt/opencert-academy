@@ -1,0 +1,17 @@
+id: ai103-q-0050
+exam: ai-103
+lang: zh-hant
+scenario: "一個聊天應用程式必須在要求過程中，於每則訊息被記錄之前遮罩其中的個人資料。另外，一個每晚執行的工作會遮罩已儲存的 PDF 檔案。"
+question: "哪一組 PII 功能符合需求？"
+options:
+  - { id: a, text: "訊息使用文件 PII，PDF 使用文字 PII" }
+  - { id: b, text: "訊息使用文字 PII，PDF 使用文件 PII" }
+  - { id: c, text: "兩者都使用對話 PII" }
+  - { id: d, text: "兩者都使用文字 PII" }
+answer: [b]
+explanation:
+  correct: "文字 PII 會對字串同步回傳結果。文件 PII 則從儲存空間以非同步方式處理 PDF、DOCX 與 TXT 檔案。"
+  wrong:
+    a: "這組配對顛倒了。"
+    c: "對話 PII 是用於對話與逐字稿的。"
+    d: "文字 PII 處理的是字串，而不是原生檔案。"

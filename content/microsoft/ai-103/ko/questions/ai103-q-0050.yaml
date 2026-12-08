@@ -1,0 +1,16 @@
+id: ai103-q-0050
+exam: ai-103
+lang: ko
+scenario: "채팅 앱은 요청 내에서 로깅하기 전에 각 메시지의 개인 데이터를 수정해야 합니다. 별도의 야간 작업은 저장된 PDF 파일을 수정합니다."
+question: "어느 PII 기능이 일치합니까?"
+options:
+  - { id: a, text: "메시지에는 Document PII, PDF에는 Text PII" }
+  - { id: b, text: "메시지에는 Text PII, PDF에는 Document PII" }
+  - { id: c, text: "둘 다 Conversation PII" }
+  - { id: d, text: "둘 다 Text PII" }
+explanation:
+  correct: "Text PII는 문자열에 대해 동기 결과를 반환합니다. Document PII는 스토리지의 PDF, DOCX 및 TXT 파일을 비동기식으로 처리합니다."
+  wrong:
+    a: "짝이 반대로 되어 있습니다."
+    c: "대화 및 대본용입니다."
+    d: "Text PII는 네이티브 파일이 아니라 문자열을 처리합니다."

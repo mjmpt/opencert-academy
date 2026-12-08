@@ -1,0 +1,16 @@
+id: ai103-q-0018
+exam: ai-103
+lang: pt-br
+scenario: "Um agente se conecta a um servidor MCP remoto que oferece ferramentas de leitura e exclusão. O agente precisa apenas da ferramenta de leitura, e exclusões exigem aprovação de uma pessoa se forem usadas."
+question: "Quais configurações reduzem o risco?"
+options:
+  - { id: a, text: "Limitar allowed_tools à ferramenta de leitura e definir require_approval para chamadas arriscadas" }
+  - { id: b, text: "Permitir todas as ferramentas e confiar na mensagem de sistema" }
+  - { id: c, text: "Dar ao agente uma chave com acesso total" }
+  - { id: d, text: "Desabilitar o rastreamento" }
+explanation:
+  correct: "allowed_tools limita quais ferramentas o agente pode chamar, e require_approval faz chamadas aguardarem uma decisão."
+  wrong:
+    b: "Uma mensagem de sistema não é um controle imposto."
+    c: "Isso aumenta o risco."
+    d: "O rastreamento apoia a auditoria e não reduz o risco."

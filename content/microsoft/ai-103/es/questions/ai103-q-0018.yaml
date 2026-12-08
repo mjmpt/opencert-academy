@@ -1,0 +1,16 @@
+id: ai103-q-0018
+exam: ai-103
+lang: es
+scenario: "Un agente se conecta a un servidor MCP remoto que ofrece herramientas de lectura y eliminación. El agente solo necesita la herramienta de lectura, y las eliminaciones necesitan aprobación de una persona si alguna vez se usan."
+question: "¿Qué configuraciones reducen el riesgo?"
+options:
+  - { id: a, text: "Limitar allowed_tools a la herramienta de lectura y establecer require_approval para llamadas riesgosas" }
+  - { id: b, text: "Permitir todas las herramientas y confiar en el mensaje del sistema" }
+  - { id: c, text: "Dar al agente una clave con acceso total" }
+  - { id: d, text: "Deshabilitar el seguimiento" }
+explanation:
+  correct: "allowed_tools limita qué herramientas puede llamar el agente, y require_approval hace que las llamadas esperen una decisión."
+  wrong:
+    b: "Un mensaje del sistema no es un control aplicado."
+    c: "Esto aumenta el riesgo."
+    d: "El seguimiento apoya la auditoría y no reduce el riesgo."

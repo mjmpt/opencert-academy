@@ -1,0 +1,16 @@
+id: ai103-q-0011
+exam: ai-103
+lang: es
+scenario: "Una implementación aprovisionada atiende carga estable, pero a veces recibe ráfagas cortas por encima de su capacidad. Quiere que el excedente sea atendido por una implementación de pago por uso."
+question: "¿Qué propiedad configura?"
+options:
+  - { id: a, text: "spilloverDeploymentName" }
+  - { id: b, text: "retryDeploymentName" }
+  - { id: c, text: "failoverRegion" }
+  - { id: d, text: "quotaPoolId" }
+explanation:
+  correct: "Spillover envía el tráfico excedente de una implementación aprovisionada a una implementación nombrada en spilloverDeploymentName."
+  wrong:
+    b: "No existe esa propiedad para excedentes."
+    c: "Esta no es la configuración de excedentes documentada."
+    d: "Esta no es la configuración de excedentes documentada."

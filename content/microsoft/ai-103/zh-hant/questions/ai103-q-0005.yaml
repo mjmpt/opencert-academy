@@ -1,0 +1,17 @@
+id: ai103-q-0005
+exam: ai-103
+lang: zh-hant
+scenario: "一家受監管的公司必須把提示的處理保留在指定的資料區域內，例如歐盟。"
+question: "哪一種部署類型符合需求？"
+options:
+  - { id: a, text: "DataZoneStandard" }
+  - { id: b, text: "GlobalStandard" }
+  - { id: c, text: "GlobalBatch" }
+  - { id: d, text: "GlobalProvisionedManaged" }
+answer: [a]
+explanation:
+  correct: "Data Zone 部署類型會把處理保留在該區域內。Global 類型則可在任何地方處理。"
+  wrong:
+    b: "Global 部署類型可以在任何支援的地點處理提示。"
+    c: "Global batch 部署用於延後執行的工作，可以在任何地點處理。"
+    d: "Global provisioned 部署會保留吞吐量，但並不限於資料區域。"

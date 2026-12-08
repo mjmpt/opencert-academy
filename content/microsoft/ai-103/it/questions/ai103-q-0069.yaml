@@ -1,0 +1,17 @@
+id: ai103-q-0069
+exam: ai-103
+lang: it
+scenario: "Una pipeline di estrazione invia ogni valore a delle persone, il che è lento. I responsabili vogliono che vengano verificati solo i valori incerti."
+question: "Cosa sostiene questo progetto?"
+options:
+  - { id: a, text: "Scegliere a caso i valori da verificare" }
+  - { id: b, text: "Eliminare il passaggio di verifica" }
+  - { id: c, text: "Verificare solo la prima pagina" }
+  - { id: d, text: "Usare la confidenza e il grounding delle fonti per inviare i valori a bassa confidenza a un revisore" }
+answer: [d]
+explanation:
+  correct: "Content Understanding fornisce un punteggio di confidenza e un'estrazione con grounding, quindi il revisore vede da dove proviene un valore."
+  wrong:
+    a: "Così si ignora il rischio."
+    b: "È rischioso per decisioni costose."
+    c: "Così si ignorano le altre pagine."

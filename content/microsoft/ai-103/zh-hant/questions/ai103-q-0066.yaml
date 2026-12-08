@@ -1,0 +1,17 @@
+id: ai103-q-0066
+exam: ai-103
+lang: zh-hant
+scenario: "一個團隊需要從掃描的表單中取得文字、表格與勾選框，並以 Markdown 輸出以供切分。"
+question: "哪一個 Document Intelligence 模型符合需求？"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "自訂圖片生成器" }
+  - { id: d, text: "語言偵測" }
+answer: [b]
+explanation:
+  correct: "版面模型會擷取文字、表格、選取標記與結構，並可輸出 Markdown。"
+  wrong:
+    a: "Read 只回傳文字，不包含表格與勾選框的結構。"
+    c: "這不是文件擷取模型。"
+    d: "它只偵測語言。"

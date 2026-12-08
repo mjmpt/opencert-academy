@@ -1,0 +1,17 @@
+id: ai103-q-0027
+exam: ai-103
+lang: zh-hant
+scenario: "一條管線需要一個代理起草文字、第二個代理審查，第三個代理排版，而且順序永遠固定。"
+question: "哪一種編排模式符合需求？"
+options:
+  - { id: a, text: "並行" }
+  - { id: b, text: "群組聊天" }
+  - { id: c, text: "交接" }
+  - { id: d, text: "循序" }
+answer: [d]
+explanation:
+  correct: "循序編排會依固定順序，把工作從一個代理傳遞給下一個代理。"
+  wrong:
+    a: "並行會讓代理平行執行。"
+    b: "群組聊天讓代理在共享的對話中討論。"
+    c: "交接會依對話內容轉移控制權。"

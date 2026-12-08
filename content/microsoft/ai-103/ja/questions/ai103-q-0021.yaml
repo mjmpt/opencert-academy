@@ -1,0 +1,16 @@
+id: ai103-q-0021
+exam: ai-103
+lang: ja
+scenario: "チームはアプリケーション設定に API キーを保存しており、それを削除したいと考えています。"
+question: "Foundry SDK サンプルでは、キーの代わりにどの資格情報アプローチが使用されていますか。"
+options:
+  - { id: a, text: "共有パスワード" }
+  - { id: b, text: "ハードコーディングされたトークン" }
+  - { id: c, text: "Microsoft Entra ID を使用した DefaultAzureCredential" }
+  - { id: d, text: "匿名接続" }
+explanation:
+  correct: "SDK サンプルでは DefaultAzureCredential を使用しており、Microsoft Entra ID またはマネージド ID でサインインします。"
+  wrong:
+    a: "パスワードはキーと同様にシークレットです。"
+    b: "ハードコーディングされたトークンはコード内のシークレットです。"
+    d: "Foundry では匿名呼び出しは許可されていません。"

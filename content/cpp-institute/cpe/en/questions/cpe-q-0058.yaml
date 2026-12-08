@@ -1,0 +1,43 @@
+id: cpe-q-0058
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  Consider the following declaration inside `main()`:
+  ```cpp
+  int* p1, p2;
+  ```
+question: What are the exact C++ types of `p1` and `p2`?
+options:
+  - { id: a, text: "`p1` has type `int*`, and `p2` has type `int`." }
+  - { id: b, text: "Both `p1` and `p2` have type `int*`." }
+  - { id: c, text: "`p1` has type `int`, and `p2` has type `int*`." }
+  - { id: d, text: "The statement fails to compile because `*` cannot appear next to `int`." }
+answer:
+  - a
+explanation:
+  correct: "In C++ declaration syntax, `*` binds to the individual variable declarator (`p1`), not to the base type (`int`). Therefore, `p1` is `int*` and `p2` is a plain `int`."
+  wrong:
+    b: "To declare two pointers on one line, `*` must be repeated before each name: `int *p1, *p2;`."
+    c: "The `*` precedes `p1`, so `p1` is the pointer and `p2` is the plain integer."
+    d: "Whitespace around `*` is optional in C++, so `int* p1, p2;` is valid syntax."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: Microsoft Learn Pointers (C++) reference
+    checked: 2026-12-08
+    expect:
+      - Pointers
+      - pointer
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

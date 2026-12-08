@@ -1,0 +1,42 @@
+id: sc500-q-0033
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An autonomous AI agent authenticated with Microsoft Entra Agent ID is suspected of being manipulated via indirect prompt injection. You need to see every Microsoft Graph permission, Azure RBAC role, and sensitive data store the agent can reach.
+question: Where should you analyze the agent identity's blast radius?
+options:
+- id: a
+  text: Microsoft Defender XDR Exposure Management / Attack Surface Map
+- id: b
+  text: Azure Key Vault soft-delete blade
+- id: c
+  text: Azure Storage Firewall bypass settings
+- id: d
+  text: Microsoft 365 admin center billing page
+answer:
+- a
+explanation:
+  correct: Microsoft Defender XDR integrates with Microsoft Entra Agent ID in Exposure Management to visualize blast radius, sponsors, permissions, and multi-hop attack paths.
+  wrong:
+    b: Key Vault soft delete shows deleted vault objects, not agent identity attack paths.
+    c: Storage firewall settings do not map Entra Agent ID permissions or Graph scopes.
+    d: The billing page shows licenses, not security blast radius.
+sources:
+- url: https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id
+  title: "What are agent identities?: Microsoft Entra Agent ID"
+  checked: '2026-12-08'
+  expect:
+  - Agent ID
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

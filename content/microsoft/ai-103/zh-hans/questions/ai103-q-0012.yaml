@@ -1,0 +1,17 @@
+id: ai103-q-0012
+exam: ai-103
+lang: zh-hans
+scenario: "一个支持门户代表员工调用已发布的代理。调用身份必须能够使用代理，但不能创建或修改代理。"
+question: "哪个角色适合这一需求？"
+options:
+  - { id: a, text: "Foundry Project Manager" }
+  - { id: b, text: "Foundry Account Owner" }
+  - { id: c, text: "Foundry Agent Consumer" }
+  - { id: d, text: "Foundry Owner" }
+answer: [c]
+explanation:
+  correct: "Foundry Agent Consumer 允许身份调用代理，而无需构建或管理代理。"
+  wrong:
+    a: "该角色可以管理项目和连接，权限超出了调用代理的需要。"
+    b: "该角色管理帐户本身。"
+    d: "该角色授予广泛的控制权。"

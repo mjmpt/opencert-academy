@@ -1,0 +1,17 @@
+id: ai103-q-0035
+exam: ai-103
+lang: fr
+scenario: "Un projet appelle encore un déploiement dall-e-3, et les requêtes échouent."
+question: "Quelle est la raison et quelle est la correction ?"
+options:
+  - { id: a, text: "DALL-E 3 exige désormais un masque" }
+  - { id: b, text: "Les images doivent faire moins de 50 pixels" }
+  - { id: c, text: "dall-e-3 est retiré : utilisez un déploiement gpt-image" }
+  - { id: d, text: "L'API Responses ne peut pas créer d'images" }
+answer: [c]
+explanation:
+  correct: "dall-e-3 a été retiré, et la génération d'images utilise les modèles gpt-image."
+  wrong:
+    a: "Un masque sert à la modification, et non au retrait du modèle."
+    b: "Ce n'est pas la cause."
+    d: "Ce n'est pas la cause."

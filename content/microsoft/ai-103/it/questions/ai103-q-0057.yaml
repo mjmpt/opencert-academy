@@ -1,0 +1,17 @@
+id: ai103-q-0057
+exam: ai-103
+lang: it
+scenario: "Un agente vocale sente le proprie risposte parlate e risponde a sé stesso."
+question: "Quale funzionalità di Voice Live risolve questo problema?"
+options:
+  - { id: a, text: "Una phrase list" }
+  - { id: b, text: "Cancellazione dell'eco, configurata in session.update" }
+  - { id: c, text: "Un modello di completamento più grande" }
+  - { id: d, text: "Output con avatar" }
+answer: [b]
+explanation:
+  correct: "La cancellazione dell'eco impedisce all'agente di riprendere il proprio output. Si configura separatamente dalla soppressione del rumore."
+  wrong:
+    a: "Una phrase list migliora il riconoscimento del vocabolario."
+    c: "La dimensione del modello non ferma l'eco."
+    d: "Un avatar aggiunge elementi visivi."

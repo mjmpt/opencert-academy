@@ -1,0 +1,17 @@
+id: ai103-q-0009
+exam: ai-103
+lang: it
+scenario: "Un client chiama una distribuzione e riceve HTTP 429 durante un picco di traffico."
+question: "La risposta 429 contiene l'intestazione ____, che indica al client quanto deve attendere prima di riprovare."
+options:
+  - { id: a, text: "x-ratelimit-reset" }
+  - { id: b, text: "retry-after-ms" }
+  - { id: c, text: "wait-time" }
+  - { id: d, text: "timeout-ms" }
+answer: [b]
+explanation:
+  correct: "Una risposta 429 include l'intestazione retry-after-ms. Il client deve attendere quel tempo, reindirizzare la richiesta o ridurre il carico."
+  wrong:
+    a: "La guida alle distribuzioni per il 429 indica retry-after-ms, non questa intestazione."
+    c: "wait-time non è un'intestazione restituita dal servizio."
+    d: "timeout-ms non è un'intestazione restituita dal servizio."

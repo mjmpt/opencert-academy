@@ -1,0 +1,17 @@
+id: ai103-q-0001
+exam: ai-103
+lang: it
+scenario: "Un team vuole un'unica distribuzione che invii i prompt semplici a un modello piccolo e quelli complessi a un modello più grande, senza scrivere codice di instradamento."
+question: "Quale funzionalità di Foundry fa questo?"
+options:
+  - { id: a, text: "Fine-tuning" }
+  - { id: b, text: "Un filtro dei contenuti" }
+  - { id: c, text: "Model router" }
+  - { id: d, text: "Una distribuzione provisioned" }
+answer: [c]
+explanation:
+  correct: "Model router è una distribuzione che seleziona il modello sottostante per ogni prompt. Balanced è la sua modalità predefinita."
+  wrong:
+    a: "Il fine-tuning modifica un modello con i dati dell'utente. Non sceglie un modello per ogni prompt."
+    b: "Un filtro dei contenuti controlla i contenuti dannosi. Non seleziona modelli."
+    d: "Una distribuzione provisioned riserva throughput per un solo modello."

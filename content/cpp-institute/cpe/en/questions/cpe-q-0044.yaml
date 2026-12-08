@@ -1,0 +1,41 @@
+id: cpe-q-0044
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.6]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  You are writing a logging helper that does not send any value back to the caller and uses an early exit when input is negative.
+question: >
+  Complete the C++ return type keyword for a function that returns no value:
+  ____ logIfPositive(int x) {
+      if (x <= 0) { return; }
+      std::cout << x << "\n";
+  }
+options:
+  - { id: a, text: "void" }
+  - { id: b, text: "null" }
+  - { id: c, text: "none" }
+  - { id: d, text: "empty" }
+answer: [a]
+explanation:
+  correct: >
+    The void keyword specifies that a function does not return a value, allowing a bare return; statement for early exit.
+  wrong:
+    b: null is not a C++ return type keyword.
+    c: none is not a C++ keyword.
+    d: empty is not a C++ keyword.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/return-statement-cpp
+    title: "return Statement (C++)"
+    checked: 2026-12-08
+    expect: ["return", "void"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

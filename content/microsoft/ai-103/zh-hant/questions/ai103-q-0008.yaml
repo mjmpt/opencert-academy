@@ -1,0 +1,17 @@
+id: ai103-q-0008
+exam: ai-103
+lang: zh-hant
+scenario: "一個 GitHub Actions 工作流程會把託管代理部署到 Azure。團隊不希望在儲存庫中保存長期有效的祕密。"
+question: "工作流程應該使用哪一種登入方式？"
+options:
+  - { id: a, text: "共用帳戶的密碼" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "儲存體帳戶金鑰" }
+  - { id: d, text: "提交到儲存庫中的 API 金鑰" }
+answer: [b]
+explanation:
+  correct: "CI/CD 範本使用 OpenID Connect，讓工作流程能在不儲存祕密的情況下登入 Azure。"
+  wrong:
+    a: "共用密碼是一種祕密，不建議使用。"
+    c: "金鑰是長期有效的祕密。"
+    d: "把金鑰提交到儲存庫會讓它外洩。"

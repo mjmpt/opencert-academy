@@ -1,0 +1,17 @@
+id: ai103-q-0066
+exam: ai-103
+lang: fr
+scenario: "Une équipe a besoin du texte, des tableaux et des cases à cocher de formulaires numérisés, avec une sortie en Markdown pour le découpage en segments."
+question: "Quel modèle Document Intelligence convient ?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "Un générateur d'images personnalisé" }
+  - { id: d, text: "La détection de langue" }
+answer: [b]
+explanation:
+  correct: "Le modèle layout extrait le texte, les tableaux, les cases à cocher et la structure, et il peut produire une sortie en Markdown."
+  wrong:
+    a: "Read renvoie le texte, mais pas la structure des tableaux et des cases à cocher."
+    c: "Ce n'est pas un modèle d'extraction de documents."
+    d: "Il détecte seulement la langue."

@@ -1,0 +1,16 @@
+id: ai103-q-0063
+exam: ai-103
+lang: ko
+scenario: "텍스트 분할 기술은 문서를 페이지로 분할합니다. 각 페이지는 이전 페이지의 마지막 200자로 시작해야 합니다."
+question: "기술에서 ____ 매개 변수를 200으로 설정하십시오."
+options:
+  - { id: a, text: "pageOverlapLength" }
+  - { id: b, text: "maximumPageLength" }
+  - { id: c, text: "maximumPagesToTake" }
+  - { id: d, text: "textSplitMode" }
+explanation:
+  correct: "pageOverlapLength는 이전 페이지 끝에서 다음 페이지를 시작할 텍스트 양을 설정합니다. maximumPageLength는 페이지 크기를 설정합니다."
+  wrong:
+    b: "maximumPageLength는 겹치는 부분이 아니라 페이지 크기를 설정합니다."
+    c: "maximumPagesToTake는 반환되는 페이지 수를 제한합니다."
+    d: "textSplitMode는 페이지 또는 문장을 선택합니다. 겹치는 길이를 설정하지 않습니다."

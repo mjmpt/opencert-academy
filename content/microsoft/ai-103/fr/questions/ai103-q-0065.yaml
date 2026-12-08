@@ -1,0 +1,17 @@
+id: ai103-q-0065
+exam: ai-103
+lang: fr
+scenario: "Une base de connaissances est réglée sur un effort de récupération minimal."
+question: "Que se passe-t-il pendant la planification de la requête ?"
+options:
+  - { id: a, text: "Un modèle planifie cinq sous-requêtes" }
+  - { id: b, text: "La requête est rejetée" }
+  - { id: c, text: "Une seule source est choisie au hasard" }
+  - { id: d, text: "La planification par modèle est ignorée et toutes les sources candidates sont interrogées" }
+answer: [d]
+explanation:
+  correct: "Avec un effort minimal, la planification par modèle est contournée et toutes les sources candidates sont interrogées. Réglez l'effort explicitement."
+  wrong:
+    a: "La planification par modèle est utilisée avec un effort faible et moyen."
+    b: "La requête n'est pas rejetée."
+    c: "Toutes les sources candidates sont interrogées, et non une seule."

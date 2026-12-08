@@ -1,0 +1,43 @@
+id: sc500-q-0050
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You are enabling Microsoft Defender CSPM at the subscription level using Azure CLI.
+question: 'Complete the Azure CLI command with the Defender CSPM pricing plan name: az security pricing create --name ____ --tier Standard'
+options:
+- id: a
+  text: CloudPosture
+- id: b
+  text: DefenderCSPM
+- id: c
+  text: VirtualMachines
+- id: d
+  text: SecurityScore
+answer:
+- a
+explanation:
+  correct: In Azure CLI and the Defender for Cloud pricing API, Microsoft Defender CSPM is named `CloudPosture`.
+  wrong:
+    b: '`DefenderCSPM` is not the ARM pricing resource name; the API uses `CloudPosture`.'
+    c: '`VirtualMachines` is the pricing plan name for Defender for Servers.'
+    d: '`SecurityScore` is not a valid `az security pricing` plan name.'
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management
+  title: "What is Cloud Security Posture Management (CSPM): Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - Defender CSPM
+  - attack path
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

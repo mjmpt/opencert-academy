@@ -1,0 +1,17 @@
+id: ai103-q-0062
+exam: ai-103
+lang: it
+scenario: "Un team ha bisogno che gli aggiornamenti dell'indice da un database avvengano più spesso di ogni pochi minuti."
+question: "Cosa dice la documentazione degli indexer sulle pianificazioni?"
+options:
+  - { id: a, text: "Gli indexer possono essere eseguiti ogni secondo" }
+  - { id: b, text: "Gli indexer possono essere eseguiti ogni cinque minuti, e aggiornamenti più frequenti richiedono un modello push" }
+  - { id: c, text: "Gli indexer non possono essere pianificati" }
+  - { id: d, text: "Gli indexer vengono eseguiti una sola volta" }
+answer: [b]
+explanation:
+  correct: "Le esecuzioni pianificate di un indexer possono avvenire ogni cinque minuti. Aggiornamenti più frequenti richiedono un modello push."
+  wrong:
+    a: "La pianificazione più breve è di cinque minuti."
+    c: "Gli indexer possono essere pianificati."
+    d: "Possono essere eseguiti più volte."

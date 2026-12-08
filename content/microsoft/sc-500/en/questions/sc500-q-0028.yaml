@@ -1,0 +1,43 @@
+id: sc500-q-0028
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You want to prevent a compromised Azure VM from exfiltrating data to an attacker's Azure Storage account in the same Azure region, while still allowing it to reach your corporate storage account privately.
+question: Which network control should you deploy?
+options:
+- id: a
+  text: An Azure Private Endpoint targeting your specific corporate storage account
+- id: b
+  text: A VNet Service Endpoint for Microsoft.Storage
+- id: c
+  text: An Application Security Group on the storage account
+- id: d
+  text: Azure Bastion Standard SKU
+answer:
+- a
+explanation:
+  correct: A Private Endpoint maps to a single specific resource ID and pairs with NSGs/DNS to prevent exfiltration to other storage accounts in the region, unlike Service Endpoints.
+  wrong:
+    b: VNet Service Endpoints allow traffic to any storage account in the Azure region, including an attacker's account.
+    c: Application Security Groups group VM NICs, not PaaS storage accounts.
+    d: Azure Bastion brokers RDP/SSH management sessions, not Storage data-plane exfiltration.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: "What is a private endpoint?: Azure Private Link"
+  checked: '2026-12-08'
+  expect:
+  - private endpoint
+  - Private Link
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

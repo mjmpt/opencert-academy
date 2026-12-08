@@ -1,0 +1,43 @@
+id: sc500-q-0012
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You want to prevent any administrator, including subscription Owners, from accidentally deleting a production Recovery Services vault while still allowing daily backup jobs and policy updates.
+question: Which resource lock and Azure Backup feature should you configure?
+options:
+- id: a
+  text: A CanNotDelete resource lock on the vault, plus locked Immutability and Multi-user authorization (MUA) with an isolated Resource Guard
+- id: b
+  text: A ReadOnly resource lock on the vault without MUA
+- id: c
+  text: An Audit Azure Policy definition without any resource lock
+- id: d
+  text: Contributor RBAC role assigned to all backup operators
+answer:
+- a
+explanation:
+  correct: CanNotDelete blocks deletion while permitting operational writes, and locked Immutability plus MUA with an isolated Resource Guard protects backups from insider/ransomware tampering.
+  wrong:
+    b: A ReadOnly lock blocks control-plane writes needed by Recovery Services vault operations.
+    c: Audit policies do not block deletions.
+    d: Contributor role assignment does not prevent an Owner from deleting the vault.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources
+  title: "Lock your Azure resources to protect your infrastructure: Azure Resource Manager"
+  checked: '2026-12-08'
+  expect:
+  - CanNotDelete
+  - ReadOnly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

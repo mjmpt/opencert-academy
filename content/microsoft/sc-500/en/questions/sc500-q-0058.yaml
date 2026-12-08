@@ -1,0 +1,43 @@
+id: sc500-q-0058
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You enabled the Microsoft Sentinel plugin in Security Copilot, but prompts querying your Sentinel workspace fail to locate incidents or tables.
+question: What configuration step is required for the Microsoft Sentinel plugin?
+options:
+- id: a
+  text: Configure the Sentinel plugin settings with your Azure Subscription ID, Resource Group, and Sentinel Workspace name
+- id: b
+  text: Provision a separate AWS CloudFormation StackSet
+- id: c
+  text: Enable Always Encrypted on the Sentinel workspace
+- id: d
+  text: Convert all Sentinel tables to `_CL` custom tables
+answer:
+- a
+explanation:
+  correct: The Microsoft Sentinel plugin in Security Copilot requires explicit configuration of Subscription ID, Resource Group, and Workspace name before it can query your workspace.
+  wrong:
+    b: AWS CloudFormation is used for Defender for Cloud AWS onboarding, not the Sentinel plugin.
+    c: Always Encrypted is an Azure SQL feature, not a Log Analytics workspace setting.
+    d: Standard Sentinel tables do not need to be converted to `_CL`.
+sources:
+- url: https://learn.microsoft.com/en-us/copilot/security/manage-plugins
+  title: Manage plugins in Microsoft Security Copilot
+  checked: '2026-12-08'
+  expect:
+  - plugins
+  - Security Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

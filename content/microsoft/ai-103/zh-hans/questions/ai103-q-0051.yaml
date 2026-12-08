@@ -1,0 +1,17 @@
+id: ai103-q-0051
+exam: ai-103
+lang: zh-hans
+scenario: "一个本地化团队迁移到 Translator API 版本 2026-06-06。"
+question: "在新的请求架构中，待翻译项目的数组名称为 ____。"
+options:
+  - { id: a, text: "texts" }
+  - { id: b, text: "items" }
+  - { id: c, text: "values" }
+  - { id: d, text: "inputs" }
+answer: [d]
+explanation:
+  correct: "2026-06-06 版使用 inputs 作为请求数组，使用 value 作为响应数组。"
+  wrong:
+    a: "texts 不是 2026-06-06 架构中的字段名。"
+    b: "items 不是 2026-06-06 架构中的字段名。"
+    c: "value 是响应数组，而 values 并不是请求字段。"

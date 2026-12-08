@@ -1,0 +1,16 @@
+id: ai103-q-0044
+exam: ai-103
+lang: ja
+scenario: "モデレーションサービスが Content Safety 画像分析 API を呼び出します。"
+question: "画像の結果として返される可能性がある重大度の値はどれですか？"
+options:
+  - { id: a, text: "0 から 10 まで 1 刻み" }
+  - { id: b, text: "0、2、4、または 6" }
+  - { id: c, text: "安全または安全でないのみ" }
+  - { id: d, text: "1 から 5" }
+explanation:
+  correct: "画像モデレーション API は FourSeverityLevels 出力のみをサポートしているため、値は 0、2、4、および 6 になります。"
+  wrong:
+    a: "画像 API はこのスケールを使用しません。"
+    c: "API は 4 つの重大度レベルを返します。"
+    d: "画像 API はこのスケールを使用しません。"

@@ -1,0 +1,16 @@
+id: ai103-q-0023
+exam: ai-103
+lang: ja
+scenario: "サービスは、モデルから余分なテキストを含まない、列挙値と固定フィールドを持つオブジェクトを常に取得する必要があります。"
+question: "どのアプローチが適していますか。"
+options:
+  - { id: a, text: "responses.parse と text_format クラスを使用した構造化出力" }
+  - { id: b, text: "JSON を要求するより長いシステム メッセージ" }
+  - { id: c, text: "temperature を 0 に下げる" }
+  - { id: d, text: "正規表現で回答を解析する" }
+explanation:
+  correct: "構造化出力を使用するとモデルがスキーマに従うようになり、responses.parse が型指定されたオブジェクトを返します。"
+  wrong:
+    b: "プロンプトでの要求はスキーマを保証しません。"
+    c: "低い temperature はスキーマを強制しません。"
+    d: "この方法は脆弱です。"

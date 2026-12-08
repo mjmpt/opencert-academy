@@ -1,0 +1,17 @@
+id: ai103-q-0051
+exam: ai-103
+lang: it
+scenario: "Un team di localizzazione passa alla Translator API versione 2026-06-06."
+question: "Nel nuovo schema della richiesta, l'array degli elementi da tradurre si chiama ____."
+options:
+  - { id: a, text: "texts" }
+  - { id: b, text: "items" }
+  - { id: c, text: "values" }
+  - { id: d, text: "inputs" }
+answer: [d]
+explanation:
+  correct: "La versione 2026-06-06 usa inputs per l'array della richiesta e value per l'array della risposta."
+  wrong:
+    a: "texts non è il nome del campo nello schema 2026-06-06."
+    b: "items non è il nome del campo nello schema 2026-06-06."
+    c: "value è l'array della risposta, e values non è un campo della richiesta."

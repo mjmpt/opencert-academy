@@ -1,0 +1,16 @@
+id: ai103-q-0009
+exam: ai-103
+lang: pt-br
+scenario: "Um cliente chama uma implantação e recebe HTTP 429 durante uma rajada de tráfego."
+question: "A resposta 429 traz o cabeçalho ____, que informa ao cliente quanto tempo esperar antes de tentar novamente."
+options:
+  - { id: a, text: "x-ratelimit-reset" }
+  - { id: b, text: "retry-after-ms" }
+  - { id: c, text: "wait-time" }
+  - { id: d, text: "timeout-ms" }
+explanation:
+  correct: "Uma resposta 429 inclui o cabeçalho retry-after-ms. Clientes devem esperar esse tempo, redirecionar ou reduzir a carga."
+  wrong:
+    a: "A orientação de 429 para implantações cita retry-after-ms, não este cabeçalho."
+    c: "wait-time não é um cabeçalho retornado pelo serviço."
+    d: "timeout-ms não é um cabeçalho retornado pelo serviço."

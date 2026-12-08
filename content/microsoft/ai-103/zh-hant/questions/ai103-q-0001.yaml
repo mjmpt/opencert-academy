@@ -1,0 +1,17 @@
+id: ai103-q-0001
+exam: ai-103
+lang: zh-hant
+scenario: "某團隊希望有一個部署，能把簡單的提示交給小型模型處理，困難的提示交給較大的模型處理，而且不需要撰寫路由程式碼。"
+question: "哪一項 Foundry 功能能做到這件事？"
+options:
+  - { id: a, text: "微調" }
+  - { id: b, text: "內容篩選器" }
+  - { id: c, text: "Model router" }
+  - { id: d, text: "佈建部署" }
+answer: [c]
+explanation:
+  correct: "Model router 是一種會為每個提示挑選底層模型的部署。預設模式為 Balanced。"
+  wrong:
+    a: "微調會用您的資料改變模型，它不會為每個提示挑選模型。"
+    b: "內容篩選器用來攔截有害內容，它不會挑選模型。"
+    d: "佈建部署只為單一模型保留吞吐量。"

@@ -1,0 +1,17 @@
+id: ai103-q-0002
+exam: ai-103
+lang: zh-hant
+scenario: "某財務團隊比較兩種執行 Model Catalog 中開放模型的方式。一種依使用的 token 計費，另一種依虛擬機器執行的小時數計費。"
+question: "哪一種配對是正確的？"
+options:
+  - { id: a, text: "Managed compute 依 token 計費，serverless 依 VM 小時計費" }
+  - { id: b, text: "Serverless 依 token 計費，managed compute 依 VM 小時計費" }
+  - { id: c, text: "兩者都只依使用的儲存空間計費" }
+  - { id: d, text: "兩者都依固定的月費計費" }
+answer: [b]
+explanation:
+  correct: "Serverless 部署依 token 計費。Managed compute 部署在虛擬機器上執行，並依 VM 小時計費。"
+  wrong:
+    a: "這個配對顛倒了。"
+    c: "兩者都不是只依儲存空間計費。"
+    d: "兩者都不是概覽中所描述的固定月費。"

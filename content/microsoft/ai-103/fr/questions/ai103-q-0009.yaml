@@ -1,0 +1,18 @@
+id: ai103-q-0009
+exam: ai-103
+lang: fr
+fold_case: true
+scenario: "Un client appelle un déploiement et reçoit une réponse HTTP 429 lors d'une rafale de trafic."
+question: "La réponse 429 contient l'en-tête ____, qui indique au client combien de temps attendre avant de réessayer."
+options:
+  - { id: a, text: "x-ratelimit-reset" }
+  - { id: b, text: "retry-after-ms" }
+  - { id: c, text: "wait-time" }
+  - { id: d, text: "timeout-ms" }
+answer: [b]
+explanation:
+  correct: "Une réponse 429 contient l'en-tête retry-after-ms. Le client doit attendre ce délai, rediriger la requête ou réduire la charge."
+  wrong:
+    a: "x-ratelimit-reset n'est pas l'en-tête renvoyé avec une réponse 429 de Foundry. L'en-tête d'attente est retry-after-ms."
+    c: "wait-time n'est pas un en-tête renvoyé par le service."
+    d: "timeout-ms n'est pas un en-tête renvoyé par le service."

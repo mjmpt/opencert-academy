@@ -1,0 +1,17 @@
+id: ai103-q-0051
+exam: ai-103
+lang: de
+scenario: "Ein Lokalisierungsteam stellt auf die Translator-API in Version 2026-06-06 um."
+question: "Im neuen Anfrageschema heißt das Array mit den zu übersetzenden Elementen ____."
+options:
+  - { id: a, text: "texts" }
+  - { id: b, text: "items" }
+  - { id: c, text: "values" }
+  - { id: d, text: "inputs" }
+answer: [d]
+explanation:
+  correct: "Version 2026-06-06 verwendet inputs für das Anfrage-Array und value für das Antwort-Array."
+  wrong:
+    a: "texts ist im Schema 2026-06-06 nicht der Feldname."
+    b: "items ist im Schema 2026-06-06 nicht der Feldname."
+    c: "value ist das Antwort-Array, und values ist kein Anfragefeld."

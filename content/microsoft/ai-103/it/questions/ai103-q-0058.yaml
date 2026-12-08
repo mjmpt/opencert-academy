@@ -1,0 +1,17 @@
+id: ai103-q-0058
+exam: ai-103
+lang: it
+scenario: "Una conferenza ha bisogno di una traduzione da voce a voce in cui i relatori cambiano lingua e la lingua di input non è nota in anticipo."
+question: "Quale funzionalità è adatta?"
+options:
+  - { id: a, text: "Traduzione vocale standard con una lingua di origine fissa" }
+  - { id: b, text: "Trascrizione batch" }
+  - { id: c, text: "Live Interpreter" }
+  - { id: d, text: "Solo text to speech" }
+answer: [c]
+explanation:
+  correct: "Live Interpreter riconosce in modo continuo la lingua parlata e supporta il cambio di lingua in una sola sessione."
+  wrong:
+    a: "La lingua di origine va impostata in anticipo."
+    b: "La trascrizione batch è asincrona e non è interpretazione."
+    d: "Il text to speech non traduce."

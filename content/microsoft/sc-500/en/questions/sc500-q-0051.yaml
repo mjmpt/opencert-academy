@@ -1,0 +1,43 @@
+id: sc500-q-0051
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are onboarding Tier 1 SOC analysts to Microsoft Sentinel. They must triage, assign, comment on, and close incidents, but must not be able to create or modify analytics rules or data connectors.
+question: Which built-in Sentinel RBAC role should you assign?
+options:
+- id: a
+  text: Microsoft Sentinel Responder
+- id: b
+  text: Microsoft Sentinel Contributor
+- id: c
+  text: Microsoft Sentinel Reader
+- id: d
+  text: Microsoft Sentinel Automation Contributor
+answer:
+- a
+explanation:
+  correct: Microsoft Sentinel Responder allows analysts to view data and manage incidents (assign, triage, close) without permission to create or edit analytics rules.
+  wrong:
+    b: Sentinel Contributor also allows creating and editing analytics rules and workbooks, violating least privilege.
+    c: Sentinel Reader is read-only and cannot assign, update, or close incidents.
+    d: Sentinel Automation Contributor is used by Sentinel's service principal to run playbooks from automation rules, not for human analysts.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/sentinel/roles
+  title: Roles and permissions in the Microsoft Sentinel platform
+  checked: '2026-12-08'
+  expect:
+  - Microsoft Sentinel
+  - Sentinel Responder
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: ai103-q-0016
+exam: ai-103
+lang: ko
+scenario: "도우미가 에이전트를 하이재킹하기 위한 지침이 숨겨져 있을 수 있는 웹 페이지와 이메일을 읽습니다."
+question: "Prompt Shields에서 문서 공격 탐지(document attack detection)의 기본 상태는 무엇입니까?"
+options:
+  - { id: a, text: "모든 배포에서 켜져 있음" }
+  - { id: b, text: "항상 켜져 있으며 변경할 수 없음" }
+  - { id: c, text: "사용자가 활성화하기 전까지 꺼져 있음" }
+  - { id: d, text: "Foundry에서 제거됨" }
+explanation:
+  correct: "사용자 프롬프트 공격 탐지는 기본적으로 켜져 있습니다. 문서 공격 탐지는 기본적으로 꺼져 있으므로 활성화해야 합니다."
+  wrong:
+    a: "문서 공격 탐지가 아니라 사용자 프롬프트 공격 탐지가 기본적으로 켜져 있습니다."
+    b: "강제로 켜져 있지 않습니다."
+    d: "여전히 문서화된 제어 기능입니다."

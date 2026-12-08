@@ -1,0 +1,43 @@
+id: sc500-q-0034
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You are placing Azure API Management (APIM) in front of Microsoft Foundry as an AI Gateway. You need to stop a single client application from exhausting your backend token-per-minute (TPM) quota and authenticate APIM to Foundry without static API keys.
+question: Which two APIM policies should you configure in the inbound section?
+options:
+- id: a
+  text: llm-token-limit and authentication-managed-identity
+- id: b
+  text: cors and cache-lookup only
+- id: c
+  text: rate-limit by HTTP request count only and Basic auth header
+- id: d
+  text: mock-response and set-backend-service only
+answer:
+- a
+explanation:
+  correct: '`llm-token-limit` enforces token-based rate limiting per caller, and `authentication-managed-identity` authenticates APIM to Microsoft Foundry without static API keys.'
+  wrong:
+    b: CORS and caching do not enforce token rate limits or authenticate APIM to Foundry.
+    c: HTTP request-count limits ignore prompt token size, and Basic auth uses static credentials.
+    d: mock-response returns static payloads rather than securing live Foundry calls.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
+  title: AI gateway capabilities in Azure API Management
+  checked: '2026-12-08'
+  expect:
+  - API Management
+  - AI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

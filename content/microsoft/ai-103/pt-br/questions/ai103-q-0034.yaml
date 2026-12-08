@@ -1,0 +1,16 @@
+id: ai103-q-0034
+exam: ai-103
+lang: pt-br
+scenario: "Uma chamada leva 40 segundos. Seu prompt é curto, mas gera uma resposta muito longa."
+question: "O que a relação de latência TTLT = TTFT + TBT x tokens gerados indica verificar primeiro?"
+options:
+  - { id: a, text: "Apenas o tamanho do prompt" }
+  - { id: b, text: "O número de tokens de saída gerados" }
+  - { id: c, text: "O nome da implantação" }
+  - { id: d, text: "A cor da resposta" }
+explanation:
+  correct: "O tamanho da saída domina o tempo total porque cada token gerado adiciona tempo entre tokens."
+  wrong:
+    a: "Tokens de prompt custam bem menos que tokens gerados."
+    c: "O nome não tem efeito na latência."
+    d: "Isso não é um fator de latência."

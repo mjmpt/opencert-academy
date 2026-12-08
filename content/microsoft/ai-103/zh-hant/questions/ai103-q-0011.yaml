@@ -1,0 +1,17 @@
+id: ai103-q-0011
+exam: ai-103
+lang: zh-hant
+scenario: "一個佈建部署能處理穩定的負載，但偶爾會遇到超過其容量的短暫突發流量。您希望超出的部分由隨用隨付的部署來處理。"
+question: "您要設定哪一個屬性？"
+options:
+  - { id: a, text: "spilloverDeploymentName" }
+  - { id: b, text: "retryDeploymentName" }
+  - { id: c, text: "failoverRegion" }
+  - { id: d, text: "quotaPoolId" }
+answer: [a]
+explanation:
+  correct: "溢出會把佈建部署的超額流量，送到 spilloverDeploymentName 所指定的部署。"
+  wrong:
+    b: "溢出沒有這樣的屬性。"
+    c: "這不是文件中記載的溢出設定。"
+    d: "這不是文件中記載的溢出設定。"

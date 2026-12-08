@@ -1,0 +1,43 @@
+id: sc500-q-0019
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Your organization prohibits static storage account access keys and requires all applications to authenticate to Blob Storage using Microsoft Entra ID.
+question: Which storage account property disables both Shared Key authorization and key-signed SAS tokens?
+options:
+- id: a
+  text: allowSharedKeyAccess set to false
+- id: b
+  text: allowBlobPublicAccess set to false
+- id: c
+  text: supportsHttpsTrafficOnly set to true
+- id: d
+  text: requireInfrastructureEncryption set to true
+answer:
+- a
+explanation:
+  correct: Setting `allowSharedKeyAccess` to `false` rejects all requests authorized with Shared Key or key-signed Account/Service SAS tokens, enforcing Microsoft Entra ID.
+  wrong:
+    b: allowBlobPublicAccess only disables anonymous public access, not Shared Key or SAS tokens.
+    c: supportsHttpsTrafficOnly enforces HTTPS transport, not Entra ID authentication.
+    d: requireInfrastructureEncryption enables double encryption at rest.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview
+  title: "Grant limited access to data with shared access signatures (SAS): Azure Storage"
+  checked: '2026-12-08'
+  expect:
+  - shared access signature
+  - stored access policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

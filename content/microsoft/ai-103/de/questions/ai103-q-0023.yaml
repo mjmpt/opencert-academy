@@ -1,0 +1,17 @@
+id: ai103-q-0023
+exam: ai-103
+lang: de
+scenario: "Ein Dienst muss vom Modell immer ein Objekt mit festen Feldern erhalten, mit Enum-Werten und ohne zusätzlichen Text."
+question: "Welcher Ansatz passt?"
+options:
+  - { id: a, text: "Strukturierte Ausgaben mit responses.parse und einer text_format-Klasse" }
+  - { id: b, text: "Eine längere System-Nachricht, die JSON verlangt" }
+  - { id: c, text: "Die Temperatur auf 0 senken" }
+  - { id: d, text: "Die Antwort mit einem regulären Ausdruck parsen" }
+answer: [a]
+explanation:
+  correct: "Strukturierte Ausgaben zwingen das Modell, Ihrem Schema zu folgen, und responses.parse liefert ein typisiertes Objekt."
+  wrong:
+    b: "Eine Anweisung im Prompt garantiert kein Schema."
+    c: "Eine niedrige Temperatur erzwingt kein Schema."
+    d: "Das ist fehleranfällig."

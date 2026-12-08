@@ -1,0 +1,16 @@
+id: ai103-q-0014
+exam: ai-103
+lang: pt-br
+scenario: "Uma empresa não quer acesso público de entrada ao seu recurso do Foundry e quer que o tráfego de saída dos agentes permaneça em uma rede privada."
+question: "Qual combinação se encaixa?"
+options:
+  - { id: a, text: "Desabilitar acesso à rede pública com pontos de extremidade privados para entrada e usar injeção de VNet para saída" }
+  - { id: b, text: "Usar pontos de extremidade privados apenas para saída" }
+  - { id: c, text: "Usar chaves de API apenas com uma regra de firewall" }
+  - { id: d, text: "Usar injeção de VNet apenas para entrada" }
+explanation:
+  correct: "A flag de acesso à rede pública e pontos de extremidade privados controlam o acesso de entrada. A injeção de VNet controla o acesso de saída."
+  wrong:
+    b: "Pontos de extremidade privados controlam o acesso de entrada ao recurso."
+    c: "Chaves não fornecem isolamento de rede."
+    d: "A injeção de VNet controla o tráfego de saída da computação do agente."

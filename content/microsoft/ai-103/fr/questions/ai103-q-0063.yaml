@@ -1,0 +1,17 @@
+id: ai103-q-0063
+exam: ai-103
+lang: fr
+scenario: "Une compétence Text Split découpe les documents en pages. Chaque page doit commencer par les 200 derniers caractères de la page précédente."
+question: "Définissez le paramètre ____ à 200 dans la compétence."
+options:
+  - { id: a, text: "pageOverlapLength" }
+  - { id: b, text: "maximumPageLength" }
+  - { id: c, text: "maximumPagesToTake" }
+  - { id: d, text: "textSplitMode" }
+answer: [a]
+explanation:
+  correct: "pageOverlapLength définit la quantité de texte, prise à la fin de la page précédente, qui ouvre la page suivante. maximumPageLength définit la taille des pages."
+  wrong:
+    b: "maximumPageLength définit la taille des pages, et non le chevauchement."
+    c: "maximumPagesToTake limite le nombre de pages renvoyées."
+    d: "textSplitMode choisit un découpage par pages ou par phrases. Il ne définit aucun chevauchement."

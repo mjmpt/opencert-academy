@@ -24,6 +24,7 @@ sources:
   Python Institute (OpenEDG): https://pythoninstitute.org/pcep
   JS Institute (OpenEDG): https://jsinstitute.org/jse-certification
   Oracle: https://dev.java/learn/java-cert-overview/
+  C++ Institute (OpenEDG): https://cppinstitute.org/cpe
 
 # Domains: cloud, networking, security, ai, development.
 roles:
@@ -59,6 +60,7 @@ certs:
   - { id: ms-sc100, vendor: Microsoft, code: SC-100, name: "Cybersecurity Architect Expert", level: 4, domains: [security], url: "https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/" }
   - { id: ms-ai901, vendor: Microsoft, code: AI-901, name: "Azure AI Fundamentals", level: 1, domains: [ai], exam: ai-901, next: [ms-ai103], url: "https://learn.microsoft.com/en-us/credentials/browse/" }
   - { id: ms-ai103, short: "AI Apps and Agents Developer", vendor: Microsoft, code: AI-103, name: "Azure AI Apps and Agents Developer Associate", level: 2, domains: [ai, development], exam: ai-103, url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/" }
+  - { id: ms-sc500, short: "Cloud & AI Security Eng.", vendor: Microsoft, code: SC-500, name: "Cloud and AI Security Engineer Associate", level: 2, domains: [security, ai], exam: sc-500, next: [ms-sc100], url: "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" }
 
   # AWS (foundational, associate, professional, specialty)
   - { id: aws-clf, vendor: AWS, code: CLF-C02, name: "Cloud Practitioner", level: 1, domains: [cloud], exam: clf-c02, next: [aws-saa, aws-cloudops, aws-dev], url: "https://aws.amazon.com/certification/certified-cloud-practitioner/" }
@@ -132,3 +134,4 @@ certs:
   - { id: py-pcep, vendor: "Python Institute (OpenEDG)", code: PCEP-30-03, name: "PCEP: Certified Entry-Level Python Programmer", level: 1, domains: [development], exam: pcep, url: "https://pythoninstitute.org/pcep" }
   - { id: js-jse, vendor: "JS Institute (OpenEDG)", code: JSE-40-01, name: "JSE: Certified Entry-Level JavaScript Programmer", level: 1, domains: [development], exam: jse, url: "https://jsinstitute.org/jse-certification" }
   - { id: ora-java, vendor: Oracle, code: 1Z0-811, name: "Java Foundations", level: 1, domains: [development], exam: oracle-1z0-811, url: "https://mylearn.oracle.com/ou/exam/java-foundations-1z0-811/117252/110680/170389" }
+  - { id: cpp-cpe, vendor: "C++ Institute (OpenEDG)", code: CPE-20-01, name: "CPE: C++ Certified Entry-Level Programmer", level: 1, domains: [development], exam: cpe, url: "https://cppinstitute.org/cpe" }

@@ -1,0 +1,42 @@
+id: sc500-q-0060
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are deploying compute capacity in Azure to power a new Microsoft Security Copilot workspace.
+question: Microsoft Security Copilot capacity is provisioned and billed in units called ____.
+options:
+- id: a
+  text: Security Compute Units
+- id: b
+  text: Database Transaction Units
+- id: c
+  text: Provisioned Throughput Units
+- id: d
+  text: Virtual Machine Core Units
+answer:
+- a
+explanation:
+  correct: Microsoft Security Copilot capacity is provisioned and billed using Security Compute Units (SCUs) via `Microsoft.SecurityCopilot/capacities`.
+  wrong:
+    b: Database Transaction Units (DTUs) are an Azure SQL Database performance metric.
+    c: Provisioned Throughput Units (PTUs) are used for Azure OpenAI / Microsoft Foundry model deployments, not Security Copilot.
+    d: Virtual Machine Core Units is not the Security Copilot capacity unit.
+sources:
+- url: https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot
+  title: What is Microsoft Security Copilot?
+  checked: '2026-12-08'
+  expect:
+  - Security Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

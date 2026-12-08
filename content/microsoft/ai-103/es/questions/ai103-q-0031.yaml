@@ -1,0 +1,16 @@
+id: ai103-q-0031
+exam: ai-103
+lang: es
+scenario: "Muchas solicitudes comparten un conjunto largo de reglas y ejemplos, seguido por un contrato distinto cada vez. Quiere aciertos de caché."
+question: "¿Cómo debe estructurar el prompt?"
+options:
+  - { id: a, text: "Poner el contenido estático idéntico primero y el contenido variable al final, con un prefijo de al menos 1,024 tokens" }
+  - { id: b, text: "Poner el contenido variable primero" }
+  - { id: c, text: "Mezclar los ejemplos en cada llamada" }
+  - { id: d, text: "Mantener el prefijo por debajo de 100 tokens" }
+explanation:
+  correct: "El almacenamiento en caché de prompts reutiliza un prefijo idéntico de al menos 1,024 tokens, por lo que el contenido estático debe ir primero."
+  wrong:
+    b: "Un prefijo variable impide la reutilización."
+    c: "Cambiar el prefijo rompe el caché."
+    d: "El prefijo debe tener al menos 1,024 tokens para poder almacenarse en caché."

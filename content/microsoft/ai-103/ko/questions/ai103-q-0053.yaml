@@ -1,0 +1,16 @@
+id: ai103-q-0053
+exam: ai-103
+lang: ko
+scenario: "Python 앱이 기본 마이크에서 최대 30초의 단일 음성 발화를 전사합니다."
+question: "단일 발화를 인식하려면 recognizer.____().get()을 호출하십시오."
+options:
+  - { id: a, text: "recognize_continuous_async" }
+  - { id: b, text: "recognize_once_async" }
+  - { id: c, text: "start_listening" }
+  - { id: d, text: "transcribe_file" }
+explanation:
+  correct: "recognize_once_async는 최대 30초까지 또는 침묵이 흐를 때까지 하나의 발화를 전사합니다. 연속 인식은 더 긴 오디오를 처리합니다."
+  wrong:
+    a: "연속 인식은 단일 발화가 아니라 더 긴 오디오용입니다."
+    c: "start_listening은 Speech SDK의 인식기 메서드가 아닙니다."
+    d: "transcribe_file은 Speech SDK의 인식기 메서드가 아닙니다."

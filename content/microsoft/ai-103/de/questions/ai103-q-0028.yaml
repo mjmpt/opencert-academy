@@ -1,0 +1,17 @@
+id: ai103-q-0028
+exam: ai-103
+lang: de
+scenario: "Ein Tool kann Erstattungen auslösen. Eine Person muss jeden Aufruf genehmigen, bevor er läuft."
+question: "Welche Genehmigungseinstellung dokumentiert das Agent Framework dafür?"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+answer: [a]
+explanation:
+  correct: "Wenn approval_mode auf always_require gesetzt ist, wird der Aufruf angehalten, bis eine Person antwortet."
+  wrong:
+    b: "Das führt das Tool ohne Pause aus."
+    c: "Das ist nicht die dokumentierte Einstellung zum Anhalten."
+    d: "Protokollieren hält das Tool nicht an."

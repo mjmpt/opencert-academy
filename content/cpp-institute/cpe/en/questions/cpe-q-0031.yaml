@@ -1,0 +1,48 @@
+id: cpe-q-0031
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  Consider the following nested loop:
+  ```cpp
+  int count = 0;
+  for (int i = 0; i < 3; ++i) {
+      for (int j = 0; j < 4; ++j) {
+          if (j == 2) {
+              break;
+          }
+          ++count;
+      }
+  }
+  ```
+question: >
+  What is the final value of count?
+options:
+  - { id: a, text: "2" }
+  - { id: b, text: "6" }
+  - { id: c, text: "9" }
+  - { id: d, text: "12" }
+answer: [b]
+explanation:
+  correct: >
+    break exits only the innermost enclosing loop. For each of the 3 outer iterations (i = 0, 1, 2), the inner loop increments count for j = 0 and j = 1, then breaks when j == 2. Thus count increases by 2 per outer iteration, totaling 6.
+  wrong:
+    a: break exits only the inner j loop, not the outer i loop, so the inner loop still runs for i = 1 and i = 2.
+    c: The inner loop stops at j == 2 (2 increments per outer iteration), not 3 increments per outer iteration.
+    d: Without break, 3 * 4 would be 12, but break cuts each inner loop short after 2 increments.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/break-statement-cpp
+    title: "break Statement (C++)"
+    checked: 2026-12-08
+    expect: ["break"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

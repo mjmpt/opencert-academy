@@ -1,0 +1,17 @@
+id: ai103-q-0010
+exam: ai-103
+lang: it
+scenario: "Due team condividono una sottoscrizione e distribuiscono lo stesso modello nella stessa regione. La distribuzione di un team usa gran parte della capacità disponibile."
+question: "Come è organizzata la quota?"
+options:
+  - { id: a, text: "Ogni distribuzione ha una quota illimitata" }
+  - { id: b, text: "La quota è impostata per account utente" }
+  - { id: c, text: "La quota è impostata solo per gruppo di risorse" }
+  - { id: d, text: "La quota è un pool per sottoscrizione, modello e regione, e le distribuzioni ne prendono una parte" }
+answer: [d]
+explanation:
+  correct: "La quota di token al minuto è un pool per ogni sottoscrizione, modello e regione. Ogni distribuzione ne prende una parte."
+  wrong:
+    a: "La quota è limitata."
+    b: "La quota non è per utente."
+    c: "Non è impostata per gruppo di risorse."

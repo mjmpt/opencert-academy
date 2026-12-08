@@ -1,0 +1,16 @@
+id: ai103-q-0039
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe de marketing gostou de um vídeo gerado, mas quer alterar uma parte dele."
+question: "Qual recurso altera parte de um vídeo gerado sem recomeçar?"
+options:
+  - { id: a, text: "Spillover" }
+  - { id: b, text: "Prompt caching" }
+  - { id: c, text: "Remix" }
+  - { id: d, text: "Model router" }
+explanation:
+  correct: "Remix permite alterar parte de um vídeo gerado sem gerá-lo novamente do zero."
+  wrong:
+    a: "Spillover lida com tráfego excedente."
+    b: "Prompt caching reduz custos."
+    d: "Model router seleciona modelos."

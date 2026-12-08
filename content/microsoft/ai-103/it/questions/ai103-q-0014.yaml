@@ -1,0 +1,17 @@
+id: ai103-q-0014
+exam: ai-103
+lang: it
+scenario: "Un'azienda non vuole alcun accesso pubblico in ingresso alla propria risorsa Foundry e vuole che il traffico in uscita dagli agenti resti su una rete privata."
+question: "Quale combinazione è adatta?"
+options:
+  - { id: a, text: "Disabilitare l'accesso di rete pubblico con endpoint privati per l'ingresso e usare la VNet injection per l'uscita" }
+  - { id: b, text: "Usare endpoint privati solo per l'uscita" }
+  - { id: c, text: "Usare chiavi API con una sola regola del firewall" }
+  - { id: d, text: "Usare la VNet injection solo per l'ingresso" }
+answer: [a]
+explanation:
+  correct: "Il flag di accesso di rete pubblico e gli endpoint privati controllano l'accesso in ingresso. La VNet injection controlla l'accesso in uscita."
+  wrong:
+    b: "Gli endpoint privati controllano l'accesso in ingresso alla risorsa."
+    c: "Le chiavi non offrono isolamento di rete."
+    d: "La VNet injection controlla il traffico in uscita dal compute degli agenti."

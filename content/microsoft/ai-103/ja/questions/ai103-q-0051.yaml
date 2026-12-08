@@ -1,0 +1,16 @@
+id: ai103-q-0051
+exam: ai-103
+lang: ja
+scenario: "ローカリゼーションチームが Translator API バージョン 2026-06-06 に移行します。"
+question: "新しいリクエストスキーマでは、翻訳対象項目の配列の名前は ____ です。"
+options:
+  - { id: a, text: "texts" }
+  - { id: b, text: "items" }
+  - { id: c, text: "values" }
+  - { id: d, text: "inputs" }
+explanation:
+  correct: "バージョン 2026-06-06 では、リクエスト配列に inputs、レスポンス配列に value を使用します。"
+  wrong:
+    a: "texts は 2026-06-06 スキーマのフィールド名ではありません。"
+    b: "items は 2026-06-06 スキーマのフィールド名ではありません。"
+    c: "value はレスポンス配列であり、values はリクエストフィールドではありません。"

@@ -1,0 +1,17 @@
+id: ai103-q-0021
+exam: ai-103
+lang: zh-hans
+scenario: "一个团队在应用设置中保存了 API 密钥，现在希望将其移除。"
+question: "在 Foundry SDK 示例中，哪种凭据方式取代了密钥？"
+options:
+  - { id: a, text: "共享密码" }
+  - { id: b, text: "硬编码的令牌" }
+  - { id: c, text: "使用 Microsoft Entra ID 的 DefaultAzureCredential" }
+  - { id: d, text: "匿名连接" }
+answer: [c]
+explanation:
+  correct: "SDK 示例使用 DefaultAzureCredential，它通过 Microsoft Entra ID 或托管标识进行登录。"
+  wrong:
+    a: "密码和密钥一样属于机密。"
+    b: "硬编码的令牌是代码中的机密。"
+    d: "Foundry 不允许匿名调用。"

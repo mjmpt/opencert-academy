@@ -1,0 +1,17 @@
+id: ai103-q-0036
+exam: ai-103
+lang: fr
+scenario: "Un graphiste veut ne modifier que le ciel d'une photo."
+question: "Comment marquer la zone à modifier lorsque vous appelez l'opération de modification ?"
+options:
+  - { id: a, text: "Fournir un masque PNG avec des pixels transparents là où la modification doit avoir lieu" }
+  - { id: b, text: "Fournir un JPEG avec un cadre rouge" }
+  - { id: c, text: "Décrire la zone uniquement dans l'invite" }
+  - { id: d, text: "Supprimer d'abord le ciel du fichier" }
+answer: [a]
+explanation:
+  correct: "Un masque PNG aux pixels transparents marque la zone que le modèle peut modifier dans une modification d'image."
+  wrong:
+    b: "Le masque doit être un PNG."
+    c: "Un masque définit la zone avec précision."
+    d: "Ce n'est pas la méthode documentée."

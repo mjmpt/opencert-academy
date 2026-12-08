@@ -1,0 +1,16 @@
+id: ai103-q-0053
+exam: ai-103
+lang: es
+scenario: "Una aplicación de Python transcribe una expresión hablada de hasta 30 segundos desde el micrófono predeterminado."
+question: "Llame a recognizer.____().get() para reconocer una sola expresión."
+options:
+  - { id: a, text: "recognize_continuous_async" }
+  - { id: b, text: "recognize_once_async" }
+  - { id: c, text: "start_listening" }
+  - { id: d, text: "transcribe_file" }
+explanation:
+  correct: "recognize_once_async transcribe una expresión de hasta 30 segundos o hasta el silencio. El reconocimiento continuo maneja audio más largo."
+  wrong:
+    a: "El reconocimiento continuo es para audio más largo, no para una sola expresión."
+    c: "start_listening no es un método de recognizer en el SDK de Speech."
+    d: "transcribe_file no es un método de recognizer en el SDK de Speech."

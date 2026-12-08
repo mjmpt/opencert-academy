@@ -1,0 +1,16 @@
+id: ai103-q-0034
+exam: ai-103
+lang: es
+scenario: "Una llamada tarda 40 segundos. Su prompt es corto, pero genera una respuesta muy larga."
+question: "¿Qué indica verificar primero la relación de latencia TTLT = TTFT + TBT x tokens generados?"
+options:
+  - { id: a, text: "Solo el tamaño del prompt" }
+  - { id: b, text: "El número de tokens de salida generados" }
+  - { id: c, text: "El nombre de la implementación" }
+  - { id: d, text: "El color de la respuesta" }
+explanation:
+  correct: "La longitud de salida domina el tiempo total porque cada token generado agrega tiempo entre tokens."
+  wrong:
+    a: "Los tokens de prompt cuestan mucho menos que los tokens generados."
+    c: "El nombre no tiene efecto en la latencia."
+    d: "Esto no es un factor de latencia."

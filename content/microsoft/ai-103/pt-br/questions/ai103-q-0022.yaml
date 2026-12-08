@@ -1,0 +1,16 @@
+id: ai103-q-0022
+exam: ai-103
+lang: pt-br
+scenario: "Um modelo retorna uma chamada de ferramenta chamada get_order_status com um ID de pedido."
+question: "O que acontece em seguida na chamada de funções?"
+options:
+  - { id: a, text: "O modelo executa a função por conta própria" }
+  - { id: b, text: "O serviço executa a função no Foundry" }
+  - { id: c, text: "A chamada é ignorada até o próximo prompt" }
+  - { id: d, text: "Seu código executa a função e retorna o resultado usando o ID da chamada de ferramenta" }
+explanation:
+  correct: "O modelo apenas solicita a chamada. Seu aplicativo executa a função e envia a saída de volta com o tool_call_id correspondente."
+  wrong:
+    a: "O modelo nunca executa o seu código."
+    b: "O Foundry não executa sua função personalizada."
+    c: "A chamada precisa ser tratada."

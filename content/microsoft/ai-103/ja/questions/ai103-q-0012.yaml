@@ -1,0 +1,16 @@
+id: ai103-q-0012
+exam: ai-103
+lang: ja
+scenario: "サポート ポータルが従業員に代わって公開済みエージェントを呼び出します。呼び出し元の ID はエージェントを使用できる必要がありますが、作成や変更はできないようにする必要があります。"
+question: "この目的に適したロールはどれですか。"
+options:
+  - { id: a, text: "Foundry Project Manager" }
+  - { id: b, text: "Foundry Account Owner" }
+  - { id: c, text: "Foundry Agent Consumer" }
+  - { id: d, text: "Foundry Owner" }
+explanation:
+  correct: "Foundry Agent Consumer は、エージェントを構築または管理することなく呼び出す権限を ID に付与します。"
+  wrong:
+    a: "このロールはプロジェクトや接続を管理できるため、エージェントの呼び出し以上の権限があります。"
+    b: "このロールはアカウントを管理します。"
+    d: "このロールは広範な制御権限を付与します。"

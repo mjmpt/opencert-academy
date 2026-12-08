@@ -1,0 +1,43 @@
+id: sc500-q-0049
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You want to assign remediation owners and 14-day SLAs to High-severity recommendations in Defender for Cloud, with automatic overdue notifications sent to managers.
+question: Which Defender for Cloud feature should you configure?
+options:
+- id: a
+  text: Governance rules
+- id: b
+  text: JIT VM access policies
+- id: c
+  text: Adaptive network hardening
+- id: d
+  text: Azure Bastion shareable links
+answer:
+- a
+explanation:
+  correct: Governance rules in Defender for Cloud assign recommendation owners, set remediation timeframes (SLAs), and send email notifications to owners and managers.
+  wrong:
+    b: JIT VM access controls temporary RDP/SSH port openings.
+    c: Adaptive network hardening suggests NSG rules based on traffic baselines.
+    d: Bastion shareable links provide browser access to VMs.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+  title: "Microsoft Defender for Cloud Overview: Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - Defender for Cloud
+  - CSPM
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

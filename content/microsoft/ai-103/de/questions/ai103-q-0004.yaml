@@ -1,0 +1,17 @@
+id: ai103-q-0004
+exam: ai-103
+lang: de
+scenario: "Ein Unternehmen muss täglich Felder aus Tausenden Rechnungen lesen. Das Layout ist üblich, und die Felder sind fest vorgegeben."
+question: "Was sollten Sie zuerst wählen?"
+options:
+  - { id: a, text: "Ein neues Foundation Model trainieren" }
+  - { id: b, text: "Einen Multi-Agenten-Workflow aufbauen" }
+  - { id: c, text: "Ein Chat-Modell auf Rechnungstext feinabstimmen" }
+  - { id: d, text: "Ein vorgefertigtes Foundry Tool für Dokumente" }
+answer: [d]
+explanation:
+  correct: "Wenn die Aufgabe üblich und fest vorgegeben ist, ist ein vorgefertigtes Foundry Tool einfacher, günstiger und besser vorhersagbar als ein allgemeines Modell."
+  wrong:
+    a: "Das ist für eine übliche, feste Aufgabe langsam und teuer."
+    b: "Die Orchestrierung bringt eine Komplexität mit, die die Aufgabe nicht braucht."
+    c: "Die Feinabstimmung ist nicht die erste Wahl, wenn ein vorgefertigtes Tool existiert."

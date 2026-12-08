@@ -1,0 +1,17 @@
+id: ai103-q-0032
+exam: ai-103
+lang: zh-hans
+scenario: "一位开发人员在同一个实验中同时修改了 temperature 和 top_p，无法判断哪一个起了作用。"
+question: "推荐的做法是什么？"
+options:
+  - { id: a, text: "两者都修改，然后进行比较" }
+  - { id: b, text: "始终把两者都设为 1" }
+  - { id: c, text: "删除系统消息" }
+  - { id: d, text: "每次只修改一个采样参数" }
+answer: [d]
+explanation:
+  correct: "每次只修改 temperature 或 top_p 之一，这样才能看出各自的作用。"
+  wrong:
+    a: "您无法区分它们各自的效果。"
+    b: "这并不是推荐做法。"
+    c: "这与问题无关。"

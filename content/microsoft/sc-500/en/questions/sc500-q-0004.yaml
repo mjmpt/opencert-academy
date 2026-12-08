@@ -1,0 +1,43 @@
+id: sc500-q-0004
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: You need to deploy a new Conditional Access policy requiring compliant devices for all Azure Management access, while ensuring you do not accidentally lock out administrators or break automation scripts.
+question: What should you do before switching the policy to On?
+options:
+- id: a
+  text: Enable the policy in Report-only mode, exclude your emergency access accounts, and inspect the Sign-in logs
+- id: b
+  text: Disable all existing Conditional Access policies first so they do not conflict
+- id: c
+  text: Enable legacy per-user MFA for all users as a fallback
+- id: d
+  text: Delete the Global Administrator role assignments for all users
+answer:
+- a
+explanation:
+  correct: Report-only mode evaluates and logs policy impact in Sign-in logs without blocking users, and excluding break-glass emergency access accounts prevents tenant lockout.
+  wrong:
+    b: Disabling existing policies weakens tenant security and does not test the new policy safely.
+    c: Legacy per-user MFA does not test device compliance or replace Conditional Access validation.
+    d: Removing Global Administrator assignments does not test policy impact and can cause administrative lockout.
+sources:
+- url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+  title: 'Microsoft Entra Conditional Access: Zero Trust Policy Engine: Microsoft Entra ID'
+  checked: '2026-12-08'
+  expect:
+  - Conditional Access
+  - signal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

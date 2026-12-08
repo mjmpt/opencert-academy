@@ -1,0 +1,16 @@
+id: ai103-q-0011
+exam: ai-103
+lang: pt-br
+scenario: "Uma implantação provisionada atende carga estável, mas às vezes recebe rajadas curtas acima de sua capacidade. Você quer que o excedente seja atendido por uma implantação paga conforme o uso."
+question: "Qual propriedade você configura?"
+options:
+  - { id: a, text: "spilloverDeploymentName" }
+  - { id: b, text: "retryDeploymentName" }
+  - { id: c, text: "failoverRegion" }
+  - { id: d, text: "quotaPoolId" }
+explanation:
+  correct: "O spillover envia o tráfego excedente de uma implantação provisionada para uma implantação nomeada em spilloverDeploymentName."
+  wrong:
+    b: "Não existe tal propriedade para excedente."
+    c: "Esta não é a configuração de excedente documentada."
+    d: "Esta não é a configuração de excedente documentada."

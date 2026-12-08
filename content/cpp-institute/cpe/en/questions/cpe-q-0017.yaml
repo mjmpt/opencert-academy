@@ -1,0 +1,31 @@
+id: cpe-q-0017
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A programmer writes: int d = 1 << 2 + 1; without extra parentheses."
+question: "What value is stored in d according to C++ operator precedence?"
+options:
+  - { id: a, text: "5" }
+  - { id: b, text: "8" }
+  - { id: c, text: "4" }
+  - { id: d, text: "6" }
+answer: [b]
+explanation:
+  correct: "Additive + has higher precedence than bitwise shift <<, so 1 << (2 + 1) = 1 << 3 = 8."
+  wrong:
+    a: "5 would be (1 << 2) + 1, which requires explicit parentheses because << binds looser than +."
+    c: "4 is 1 << 2, ignoring + 1."
+    d: "6 is neither (1 << 2) + 1 nor 1 << (2 + 1)."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
+    title: "C++ built-in operators, precedence, and associativity (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["precedence", "associativity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

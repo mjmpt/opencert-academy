@@ -1,0 +1,16 @@
+id: ai103-q-0011
+exam: ai-103
+lang: ko
+scenario: "프로비전된 배포가 안정적인 부하를 처리하지만 때때로 용량을 초과하는 짧은 트래픽 급증을 수신합니다. 초과 트래픽을 종량제(pay-as-you-go) 배포에서 처리하려고 합니다."
+question: "어떤 속성을 구성해야 합니까?"
+options:
+  - { id: a, text: "spilloverDeploymentName" }
+  - { id: b, text: "retryDeploymentName" }
+  - { id: c, text: "failoverRegion" }
+  - { id: d, text: "quotaPoolId" }
+explanation:
+  correct: "Spillover는 프로비전된 배포의 초과 트래픽을 spilloverDeploymentName에 지정된 배포로 보냅니다."
+  wrong:
+    b: "초과 트래픽을 위한 그러한 속성은 없습니다."
+    c: "문서화된 초과 트래픽 설정이 아닙니다."
+    d: "문서화된 초과 트래픽 설정이 아닙니다."

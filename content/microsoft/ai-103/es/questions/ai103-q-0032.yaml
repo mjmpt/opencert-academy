@@ -1,0 +1,16 @@
+id: ai103-q-0032
+exam: ai-103
+lang: es
+scenario: "Un desarrollador cambia temperature y top_p en el mismo experimento y no puede saber cuál ayudó."
+question: "¿Cuál es la práctica recomendada?"
+options:
+  - { id: a, text: "Cambiar ambos y comparar" }
+  - { id: b, text: "Establecer siempre ambos en 1" }
+  - { id: c, text: "Eliminar el mensaje del sistema" }
+  - { id: d, text: "Cambiar un parámetro de muestreo a la vez" }
+explanation:
+  correct: "Cambie uno entre temperature o top_p a la vez para poder ver qué hace cada uno."
+  wrong:
+    a: "No puede separar sus efectos."
+    b: "Esta no es una recomendación."
+    c: "Esto no guarda relación."

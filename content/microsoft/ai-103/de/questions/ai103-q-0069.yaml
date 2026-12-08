@@ -1,0 +1,17 @@
+id: ai103-q-0069
+exam: ai-103
+lang: de
+scenario: "Eine Extraktionspipeline schickt jeden Wert an Menschen, was langsam ist. Die Führungskräfte wollen nur unsichere Werte prüfen lassen."
+question: "Was unterstützt diesen Entwurf?"
+options:
+  - { id: a, text: "Zufällig Werte zur Prüfung auswählen" }
+  - { id: b, text: "Den Prüfschritt entfernen" }
+  - { id: c, text: "Nur die erste Seite prüfen" }
+  - { id: d, text: "Konfidenzwerte und Quellenbelegung nutzen, um Werte mit niedriger Konfidenz an eine prüfende Person zu leiten" }
+answer: [d]
+explanation:
+  correct: "Content Understanding liefert Konfidenzbewertungen und belegte Extraktion, sodass Prüfende sehen, woher ein Wert stammt."
+  wrong:
+    a: "Das ignoriert das Risiko."
+    b: "Das ist bei kostspieligen Entscheidungen unsicher."
+    c: "Das ignoriert die übrigen Seiten."

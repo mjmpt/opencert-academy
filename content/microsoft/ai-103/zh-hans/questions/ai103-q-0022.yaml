@@ -1,0 +1,17 @@
+id: ai103-q-0022
+exam: ai-103
+lang: zh-hans
+scenario: "模型返回了一个名为 get_order_status 的工具调用，并附带一个订单 ID。"
+question: "在函数调用中，接下来会发生什么？"
+options:
+  - { id: a, text: "模型自行运行该函数" }
+  - { id: b, text: "服务在 Foundry 中运行该函数" }
+  - { id: c, text: "该调用会被忽略，直到下一条提示词" }
+  - { id: d, text: "您的代码运行该函数，并使用工具调用 ID 返回结果" }
+answer: [d]
+explanation:
+  correct: "模型只是请求调用。您的应用运行函数，并通过匹配的 tool_call_id 把输出回传。"
+  wrong:
+    a: "模型从不运行您的代码。"
+    b: "Foundry 不会运行您的自定义函数。"
+    c: "这个调用必须被处理。"

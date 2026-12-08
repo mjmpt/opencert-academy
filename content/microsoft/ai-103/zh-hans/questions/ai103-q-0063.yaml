@@ -1,0 +1,17 @@
+id: ai103-q-0063
+exam: ai-103
+lang: zh-hans
+scenario: "文本拆分技能把文档拆分为页。每一页都必须以前一页末尾的最后 200 个字符开头。"
+question: "在技能中把参数 ____ 设为 200。"
+options:
+  - { id: a, text: "pageOverlapLength" }
+  - { id: b, text: "maximumPageLength" }
+  - { id: c, text: "maximumPagesToTake" }
+  - { id: d, text: "textSplitMode" }
+answer: [a]
+explanation:
+  correct: "pageOverlapLength 设置下一页开头包含前一页末尾多少文字。maximumPageLength 设置页面大小。"
+  wrong:
+    b: "maximumPageLength 设置页面大小，而不是重叠长度。"
+    c: "maximumPagesToTake 用于限制返回的页数。"
+    d: "textSplitMode 用于选择按页还是按句子拆分，它不设置重叠长度。"

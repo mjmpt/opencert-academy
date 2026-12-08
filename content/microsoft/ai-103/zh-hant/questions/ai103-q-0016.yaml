@@ -1,0 +1,17 @@
+id: ai103-q-0016
+exam: ai-103
+lang: zh-hant
+scenario: "一個助理會讀取網頁與電子郵件，而其中可能藏有意圖劫持它的指示。"
+question: "Prompt Shields 中文件攻擊偵測的預設狀態是什麼？"
+options:
+  - { id: a, text: "每個部署都預設開啟" }
+  - { id: b, text: "永遠開啟，無法變更" }
+  - { id: c, text: "預設關閉，直到您啟用它" }
+  - { id: d, text: "已從 Foundry 移除" }
+answer: [c]
+explanation:
+  correct: "使用者提示攻擊偵測預設為開啟。文件攻擊偵測預設為關閉，必須手動啟用。"
+  wrong:
+    a: "預設開啟的是使用者提示攻擊偵測，而不是文件攻擊偵測。"
+    b: "它並不是被強制開啟的。"
+    d: "它仍然是文件記載的控制項。"

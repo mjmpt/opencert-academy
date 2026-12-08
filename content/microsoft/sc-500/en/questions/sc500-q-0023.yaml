@@ -1,0 +1,43 @@
+id: sc500-q-0023
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your environment runs Azure Database for PostgreSQL Flexible Server and Azure Cosmos DB alongside Azure SQL Database. You want threat detection alerts for brute-force logins and anomalous data access on PostgreSQL and Cosmos DB.
+question: Which Defender for Cloud pricing plans must you enable?
+options:
+- id: a
+  text: OpenSourceRelationalDatabases and CosmosDbs in addition to SqlServers
+- id: b
+  text: SqlServers only, because it covers all Azure database engines
+- id: c
+  text: StorageAccounts, because PostgreSQL and Cosmos DB store files on Azure Storage
+- id: d
+  text: CloudPosture only
+answer:
+- a
+explanation:
+  correct: 'Defender for Databases is split into engine-specific subplans: SqlServers, SqlServerVirtualMachines, OpenSourceRelationalDatabases (PostgreSQL/MySQL/MariaDB), and CosmosDbs.'
+  wrong:
+    b: SqlServers only covers Azure SQL Database, Managed Instance, and Synapse SQL pools.
+    c: StorageAccounts protects Blob, Files, and ADLS Gen2, not PostgreSQL or Cosmos DB database telemetry.
+    d: CloudPosture (Defender CSPM) provides posture management, not runtime database threat alerts.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-databases-introduction
+  title: "Overview of Defender for Open-Source Relational Databases: Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - Defender for Databases
+  - SQL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

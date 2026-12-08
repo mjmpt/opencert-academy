@@ -1,0 +1,17 @@
+id: ai103-q-0012
+exam: ai-103
+lang: de
+scenario: "Ein Support-Portal ruft veröffentlichte Agenten im Auftrag von Mitarbeitenden auf. Die aufrufende Identität soll Agenten nutzen, aber weder anlegen noch ändern können."
+question: "Welche Rolle ist dafür vorgesehen?"
+options:
+  - { id: a, text: "Foundry Project Manager" }
+  - { id: b, text: "Foundry Account Owner" }
+  - { id: c, text: "Foundry Agent Consumer" }
+  - { id: d, text: "Foundry Owner" }
+answer: [c]
+explanation:
+  correct: "Foundry Agent Consumer erlaubt einer Identität, Agenten aufzurufen, ohne sie bauen oder verwalten zu müssen."
+  wrong:
+    a: "Diese Rolle kann Projekte und Verbindungen verwalten, das geht über den Aufruf von Agenten hinaus."
+    b: "Diese Rolle verwaltet das Konto."
+    d: "Diese Rolle gewährt umfassende Kontrolle."

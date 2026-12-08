@@ -1,0 +1,16 @@
+id: ai103-q-0002
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe financeira compara duas formas de executar um modelo aberto do catálogo. Uma cobra por tokens usados, a outra cobra pelas horas em que uma máquina virtual fica em execução."
+question: "Qual associação está correta?"
+options:
+  - { id: a, text: "Computação gerenciada cobra por tokens, serverless cobra por horas de VM" }
+  - { id: b, text: "Serverless cobra por tokens, computação gerenciada cobra por horas de VM" }
+  - { id: c, text: "Ambas cobram apenas pelo armazenamento usado" }
+  - { id: d, text: "Ambas cobram uma taxa mensal fixa" }
+explanation:
+  correct: "Implantações serverless cobram por tokens. Implantações em computação gerenciada rodam em máquinas virtuais e cobram por horas de VM."
+  wrong:
+    a: "A associação está invertida."
+    c: "Nenhuma das opções cobra apenas por armazenamento."
+    d: "Nenhuma usa uma taxa mensal fixa conforme descrito na visão geral."

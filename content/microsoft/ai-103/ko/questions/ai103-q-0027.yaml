@@ -1,0 +1,16 @@
+id: ai103-q-0027
+exam: ai-103
+lang: ko
+scenario: "파이프라인에서 한 에이전트가 텍스트 초안을 작성하고, 두 번째 에이전트가 검토하며, 세 번째 에이전트가 서식을 지정해야 하며 항상 이 순서대로 실행되어야 합니다."
+question: "어떤 오케스트레이션 패턴이 적합합니까?"
+options:
+  - { id: a, text: "Concurrent" }
+  - { id: b, text: "Group chat" }
+  - { id: c, text: "Handoff" }
+  - { id: d, text: "Sequential" }
+explanation:
+  correct: "Sequential 오케스트레이션은 고정된 순서로 한 에이전트에서 다음 에이전트로 작업을 전달합니다."
+  wrong:
+    a: "Concurrent는 에이전트를 병렬로 실행합니다."
+    b: "Group chat은 에이전트들이 공유 대화에서 논의하도록 합니다."
+    c: "Handoff는 대화에 따라 제어권을 이전합니다."

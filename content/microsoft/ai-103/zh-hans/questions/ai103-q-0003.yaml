@@ -1,0 +1,16 @@
+id: ai103-q-0003
+exam: ai-103
+lang: zh-hans
+scenario: "您正在审查一个模型路由器部署的路由模式。"
+question: "选出属于路由模式的两项。"
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Random" }
+  - { id: d, text: "Offline" }
+answer: [a, b]
+explanation:
+  correct: "模型路由器的模式包括 Balanced、Quality 和 Cost。Balanced 为默认模式。"
+  wrong:
+    c: "Random 不是路由模式。"
+    d: "Offline 不是路由模式。"

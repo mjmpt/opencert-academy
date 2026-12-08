@@ -1,0 +1,16 @@
+id: ai103-q-0056
+exam: ai-103
+lang: es
+scenario: "Un equipo tiene un modelo de custom speech que usará solo para transcripción por lotes."
+question: "¿Qué es cierto sobre el alojamiento?"
+options:
+  - { id: a, text: "Siempre se requiere un punto de conexión alojado" }
+  - { id: b, text: "El modelo no puede usarse para transcripción por lotes" }
+  - { id: c, text: "El entrenamiento es gratuito para cada modelo" }
+  - { id: d, text: "No se requiere un punto de conexión de implementación alojado, lo que puede ahorrar recursos" }
+explanation:
+  correct: "Salvo para transcripción por lotes, un modelo de custom speech debe implementarse en un punto de conexión personalizado. La transcripción por lotes puede usarlo sin uno."
+  wrong:
+    a: "No se requiere un punto de conexión alojado para transcripción por lotes."
+    b: "Sí puede."
+    c: "El entrenamiento puede cobrarse para modelos base más recientes."

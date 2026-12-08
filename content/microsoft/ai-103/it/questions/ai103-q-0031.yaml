@@ -1,0 +1,17 @@
+id: ai103-q-0031
+exam: ai-103
+lang: it
+scenario: "Molte richieste condividono un lungo insieme di regole ed esempi, seguito ogni volta da un contratto diverso. Si vogliono ottenere cache hit."
+question: "Come va strutturato il prompt?"
+options:
+  - { id: a, text: "Mettere per primo il contenuto statico identico e per ultimo quello variabile, con un prefisso di almeno 1.024 token" }
+  - { id: b, text: "Mettere per primo il contenuto variabile" }
+  - { id: c, text: "Mescolare gli esempi a ogni chiamata" }
+  - { id: d, text: "Mantenere il prefisso sotto i 100 token" }
+answer: [a]
+explanation:
+  correct: "Il prompt caching riutilizza un prefisso identico di almeno 1.024 token, quindi il contenuto statico deve venire per primo."
+  wrong:
+    b: "Un prefisso variabile impedisce il riutilizzo."
+    c: "Cambiare il prefisso interrompe la cache."
+    d: "Il prefisso deve avere almeno 1.024 token per poter essere messo in cache."

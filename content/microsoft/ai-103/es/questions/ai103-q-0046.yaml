@@ -1,0 +1,15 @@
+id: ai103-q-0046
+exam: ai-103
+lang: es
+scenario: "Una empresa publica carteles generados por IA y quiere que espectadores y socios verifiquen su origen."
+question: "Seleccione las DOS tecnologías que Microsoft usa para marcar contenido generado por IA en Foundry."
+options:
+  - { id: a, text: "Content Credentials (C2PA)" }
+  - { id: b, text: "Una puntuación pública en cada imagen" }
+  - { id: c, text: "Marcas de agua invisibles" }
+  - { id: d, text: "Un prompt oculto en el nombre del archivo" }
+explanation:
+  correct: "Foundry usa Content Credentials basadas en C2PA, que son metadatos firmados, y marcas de agua invisibles."
+  wrong:
+    b: "Esta no es una tecnología de procedencia."
+    d: "Esta no es una tecnología de procedencia."

@@ -1,0 +1,17 @@
+id: ai103-q-0034
+exam: ai-103
+lang: fr
+scenario: "Un appel prend 40 secondes. Son invite est courte, mais il génère une réponse très longue."
+question: "Que vous indique la relation de latence TTLT = TTFT + TBT x jetons générés à vérifier en premier ?"
+options:
+  - { id: a, text: "La taille de l'invite seulement" }
+  - { id: b, text: "Le nombre de jetons de sortie générés" }
+  - { id: c, text: "Le nom du déploiement" }
+  - { id: d, text: "La couleur de la réponse" }
+answer: [b]
+explanation:
+  correct: "La longueur de la sortie domine le temps total, car chaque jeton généré ajoute un temps entre les jetons."
+  wrong:
+    a: "Les jetons d'invite coûtent bien moins cher que les jetons générés."
+    c: "Le nom n'a aucun effet sur la latence."
+    d: "Ce n'est pas un facteur de latence."

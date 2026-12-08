@@ -1,0 +1,15 @@
+id: ai103-q-0003
+exam: ai-103
+lang: pt-br
+scenario: "Você está revisando os modos de roteamento de uma implantação do model router."
+question: "Selecione os DOIS itens que são modos de roteamento."
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Random" }
+  - { id: d, text: "Offline" }
+explanation:
+  correct: "Os modos do model router são Balanced, Quality e Cost. Balanced é o padrão."
+  wrong:
+    c: "Random não é um modo de roteamento."
+    d: "Offline não é um modo de roteamento."

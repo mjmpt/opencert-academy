@@ -1,0 +1,16 @@
+id: ai103-q-0068
+exam: ai-103
+lang: ko
+scenario: "개발자가 계약용 사용자 지정 Content Understanding 분석기를 정의합니다."
+question: "분석기 정의에 대해 올바른 설명은 무엇입니까?"
+options:
+  - { id: a, text: "baseAnalyzerId는 항상 prebuilt-video여야 합니다" }
+  - { id: b, text: "models 속성은 배포 이름을 사용합니다" }
+  - { id: c, text: "baseAnalyzerId는 prebuilt-document일 수 있으며 fieldSchema는 추출할 필드를 나열합니다" }
+  - { id: d, text: "사용자 지정 분석기에서는 fieldSchema가 허용되지 않습니다" }
+explanation:
+  correct: "문서 분석기는 prebuilt-document에서 상속됩니다. models 속성은 배포 이름이 아니라 모델 이름을 사용합니다."
+  wrong:
+    a: "문서 분석기는 prebuilt-document를 사용합니다."
+    b: "Foundry 모델 이름을 사용합니다."
+    d: "추출된 필드를 정의합니다."

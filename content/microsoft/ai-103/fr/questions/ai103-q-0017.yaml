@@ -1,0 +1,17 @@
+id: ai103-q-0017
+exam: ai-103
+lang: fr
+scenario: "Un déploiement de modèle utilise un garde-fou strict. Un agent construit sur ce déploiement a son propre garde-fou, moins strict."
+question: "Quel garde-fou s'applique à l'agent ?"
+options:
+  - { id: a, text: "Le plus strict des deux" }
+  - { id: b, text: "Les deux, appliqués l'un après l'autre" }
+  - { id: c, text: "Le garde-fou du modèle uniquement" }
+  - { id: d, text: "Uniquement le garde-fou de l'agent, qui remplace entièrement celui du modèle" }
+answer: [d]
+explanation:
+  correct: "Le garde-fou d'un agent remplace celui de son modèle pour cet agent. Il faut donc le revoir avec soin."
+  wrong:
+    a: "La documentation ne décrit pas de fusion selon la sévérité."
+    b: "Ils ne se cumulent pas."
+    c: "Le garde-fou de l'agent est prioritaire pour l'agent."

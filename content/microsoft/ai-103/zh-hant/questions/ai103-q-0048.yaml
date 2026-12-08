@@ -1,0 +1,17 @@
+id: ai103-q-0048
+exam: ai-103
+lang: zh-hant
+scenario: "一個團隊計畫建立新專案，並使用 Azure Language 的情感分析。"
+question: "文件怎麼說？"
+options:
+  - { id: a, text: "情感分析將於 2029 年 3 月 31 日從 Azure Language 淘汰，因此新專案應使用 Foundry 模型" }
+  - { id: b, text: "情感分析建議用於所有新的開發" }
+  - { id: c, text: "情感分析已移到 Content Safety" }
+  - { id: d, text: "情感分析將於 2026 年淘汰" }
+answer: [a]
+explanation:
+  correct: "情感分析、意見探勘與摘要將於 2029 年 3 月 31 日從 Azure Language 淘汰。"
+  wrong:
+    b: "它已排定淘汰。"
+    c: "它並沒有被移動。"
+    d: "淘汰日期是 2029 年 3 月 31 日。"

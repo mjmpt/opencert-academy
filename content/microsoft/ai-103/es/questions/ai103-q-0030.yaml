@@ -1,0 +1,16 @@
+id: ai103-q-0030
+exam: ai-103
+lang: es
+scenario: "Un modelo de razonamiento devuelve una respuesta visible vacía, y la respuesta termina porque alcanzó el límite de tokens."
+question: "¿Cuál es la causa probable?"
+options:
+  - { id: a, text: "Los tokens de razonamiento no cuentan para el límite" }
+  - { id: b, text: "El límite cubre tokens de razonamiento y tokens visibles juntos, y era demasiado pequeño" }
+  - { id: c, text: "La temperatura se estableció por encima de 1" }
+  - { id: d, text: "El mensaje del sistema era demasiado corto" }
+explanation:
+  correct: "max_output_tokens incluye tokens de razonamiento. Si es demasiado pequeño, la respuesta puede cortarse antes de aparecer."
+  wrong:
+    a: "Sí cuentan."
+    c: "La temperatura no causa esto."
+    d: "La longitud del mensaje no es la causa."

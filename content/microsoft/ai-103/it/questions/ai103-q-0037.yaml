@@ -1,0 +1,17 @@
+id: ai103-q-0037
+exam: ai-103
+lang: it
+scenario: "Un'app avvia un job video di Sora 2 e vuole il file finito."
+question: "Come si ottiene il risultato?"
+options:
+  - { id: a, text: "La richiesta restituisce subito il video" }
+  - { id: b, text: "Un webhook è l'unica opzione" }
+  - { id: c, text: "Chiamando l'API delle immagini" }
+  - { id: d, text: "Interrogando il job finché non riesce, poi scaricando il contenuto" }
+answer: [d]
+explanation:
+  correct: "La generazione video è un job asincrono. Si interroga lo stato finché non è succeeded, failed o cancelled, poi si scarica il video."
+  wrong:
+    a: "La generazione video è asincrona."
+    b: "Il flusso documentato prevede di interrogare il job."
+    c: "Questa API serve per le immagini."

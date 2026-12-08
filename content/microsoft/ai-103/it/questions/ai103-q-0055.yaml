@@ -1,0 +1,17 @@
+id: ai103-q-0055
+exam: ai-103
+lang: it
+scenario: "Gli infermieri dettano nomi di farmaci che il modello di base spesso sbaglia. Il team vuole un miglioramento rapido senza addestramento."
+question: "Cosa dovrebbero provare per primo?"
+options:
+  - { id: a, text: "Una phrase list" }
+  - { id: b, text: "Una voce personalizzata" }
+  - { id: c, text: "Trascrizione batch" }
+  - { id: d, text: "Un file audio più grande" }
+answer: [a]
+explanation:
+  correct: "Una phrase list fornisce al modello le parole probabili e non richiede addestramento. Il custom speech è il passo successivo se il tasso di errore resta alto."
+  wrong:
+    b: "Una voce personalizzata serve per la voce in uscita."
+    c: "La trascrizione batch non migliora da sola il riconoscimento."
+    d: "La dimensione del file non corregge gli errori di vocabolario."

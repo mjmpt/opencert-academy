@@ -1,0 +1,17 @@
+id: ai103-q-0041
+exam: ai-103
+lang: it
+scenario: "Un team vuole estrarre i campi da scontrini digitalizzati e prova un analizzatore di immagini in Content Understanding. Il compito principale è leggere il testo."
+question: "Cosa consiglia la documentazione?"
+options:
+  - { id: a, text: "Usare invece uno schema di estrazione dei campi da documenti" }
+  - { id: b, text: "Usare un analizzatore video" }
+  - { id: c, text: "Usare la modalità pro per le immagini" }
+  - { id: d, text: "Usare la generazione di immagini" }
+answer: [a]
+explanation:
+  correct: "Gli analizzatori di immagini non sono ottimizzati per un lavoro incentrato sul testo. Uno schema di estrazione dei campi da documenti è adatto a questo obiettivo."
+  wrong:
+    b: "Un analizzatore video serve per i video."
+    c: "La modalità pro è limitata ai documenti."
+    d: "Questa opzione crea immagini e non legge il testo."

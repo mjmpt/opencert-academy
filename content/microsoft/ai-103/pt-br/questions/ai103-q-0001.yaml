@@ -1,0 +1,16 @@
+id: ai103-q-0001
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe quer uma implantação que envie prompts fáceis para um modelo pequeno e prompts difíceis para um modelo maior, sem escrever código de roteamento."
+question: "Qual recurso do Foundry faz isso?"
+options:
+  - { id: a, text: "Fine-tuning" }
+  - { id: b, text: "Um filtro de conteúdo" }
+  - { id: c, text: "Model router" }
+  - { id: d, text: "Uma implantação provisionada" }
+explanation:
+  correct: "O model router é uma implantação que seleciona um modelo subjacente para cada prompt. Balanced é o seu modo padrão."
+  wrong:
+    a: "O fine-tuning altera um modelo com seus dados. Ele não escolhe um modelo por prompt."
+    b: "Um filtro de conteúdo verifica conteúdo prejudicial. Ele não seleciona modelos."
+    d: "Uma implantação provisionada reserva taxa de transferência para um modelo."

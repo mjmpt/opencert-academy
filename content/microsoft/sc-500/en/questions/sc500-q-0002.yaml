@@ -1,0 +1,43 @@
+id: sc500-q-0002
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance user clicks Accept on an unverified third-party OAuth app prompt, granting it delegated Mail.Read permissions in your tenant. You need to revoke the app's access immediately in your tenant.
+question: Which object should you disable and which grants should you remove in Microsoft Entra ID?
+options:
+- id: a
+  text: Disable the enterprise application (service principal) and remove its oauth2PermissionGrants
+- id: b
+  text: Delete the vendor's global app registration from their home tenant
+- id: c
+  text: Reset the finance user's password without touching the enterprise application
+- id: d
+  text: Remove the user's Conditional Access policy exclusions
+answer:
+- a
+explanation:
+  correct: In a customer tenant, the enterprise application (service principal) holds the local security instance and granted OAuth permissions (oauth2PermissionGrants). Disabling it and removing the grants revokes access.
+  wrong:
+    b: You cannot delete a multi-tenant vendor's application object (app registration) in their home tenant.
+    c: Resetting the user's password does not automatically revoke already-issued OAuth refresh tokens held by the service principal.
+    d: Conditional Access exclusions do not remove an existing OAuth permission grant.
+sources:
+- url: https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals
+  title: "Apps & service principals in Microsoft Entra ID: Microsoft identity platform"
+  checked: '2026-12-08'
+  expect:
+  - application object
+  - service principal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

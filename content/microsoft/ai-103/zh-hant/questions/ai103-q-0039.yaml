@@ -1,0 +1,17 @@
+id: ai103-q-0039
+exam: ai-103
+lang: zh-hant
+scenario: "行銷團隊喜歡某支生成的影片，但想更改其中一部分。"
+question: "哪一項功能能在不重新開始的情況下，更改生成影片的一部分？"
+options:
+  - { id: a, text: "溢出" }
+  - { id: b, text: "提示快取" }
+  - { id: c, text: "重新混剪（Remix）" }
+  - { id: d, text: "Model router" }
+answer: [c]
+explanation:
+  correct: "重新混剪讓您更改生成影片的一部分，而不必從頭重新生成。"
+  wrong:
+    a: "溢出負責處理超額的流量。"
+    b: "提示快取用來降低成本。"
+    d: "Model router 負責挑選模型。"

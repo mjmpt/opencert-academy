@@ -1,0 +1,17 @@
+id: ai103-q-0057
+exam: ai-103
+lang: zh-hant
+scenario: "一個語音代理聽到了自己說出的回覆，並對它做出反應。"
+question: "哪一項 Voice Live 功能能解決這個問題？"
+options:
+  - { id: a, text: "片語清單" }
+  - { id: b, text: "回聲消除，在 session.update 中設定" }
+  - { id: c, text: "更大的補全模型" }
+  - { id: d, text: "虛擬形象輸出" }
+answer: [b]
+explanation:
+  correct: "回聲消除可防止代理接收到自己的輸出。它與雜訊抑制是分開設定的。"
+  wrong:
+    a: "片語清單改善的是詞彙辨識。"
+    c: "模型大小無法阻止回聲。"
+    d: "虛擬形象只增加畫面。"

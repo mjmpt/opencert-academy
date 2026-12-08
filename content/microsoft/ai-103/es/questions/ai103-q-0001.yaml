@@ -1,0 +1,16 @@
+id: ai103-q-0001
+exam: ai-103
+lang: es
+scenario: "Un equipo quiere una implementación que envíe prompts fáciles a un modelo pequeño y prompts difíciles a uno más grande, sin escribir código de enrutamiento."
+question: "¿Qué función de Foundry hace esto?"
+options:
+  - { id: a, text: "Fine-tuning" }
+  - { id: b, text: "Un filtro de contenido" }
+  - { id: c, text: "Model router" }
+  - { id: d, text: "Una implementación aprovisionada" }
+explanation:
+  correct: "El model router es una implementación que selecciona un modelo subyacente para cada prompt. Balanced es su modo predeterminado."
+  wrong:
+    a: "El fine-tuning modifica un modelo con sus datos. No elige un modelo por prompt."
+    b: "Un filtro de contenido analiza contenido dañino. No selecciona modelos."
+    d: "Una implementación aprovisionada reserva rendimiento para un modelo."

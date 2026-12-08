@@ -1,0 +1,38 @@
+id: cpe-q-0079
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-4.4
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "You are reading a user's full name (which may contain spaces) from std::cin into a std::string variable."
+question: "Fill in the blank to read an entire line, including spaces, up to the newline character:\n\n```cpp\nstd::string fullName;\nstd::____(std::cin, fullName);\n```"
+options:
+  - { id: a, text: "getline" }
+  - { id: b, text: "readline" }
+  - { id: c, text: "get" }
+  - { id: d, text: "read" }
+answer:
+  - a
+explanation:
+  correct: "std::getline(std::cin, fullName) from <string> reads characters including spaces until a newline is encountered, discarding the newline."
+  wrong:
+    b: "std::readline does not exist in the C++ standard library."
+    c: "std::cin.get is a member function on the stream (not std::get) and does not take std::cin as its first argument."
+    d: "std::read does not exist in the C++ standard library for reading into a std::string."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/standard-library/string
+    title: "<string> | Microsoft Learn"
+    checked: 2026-12-08
+    expect:
+      - string
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

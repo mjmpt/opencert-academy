@@ -1,0 +1,31 @@
+id: cpe-q-0009
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A command-line tool includes <cstdlib> and needs to return the standard portable macro indicating an error exit status from main()."
+question: "Complete the return statement: return ____;"
+options:
+  - { id: a, text: "EXIT_FAILURE" }
+  - { id: b, text: "EXIT_SUCCESS" }
+  - { id: c, text: "exit_failure" }
+  - { id: d, text: "NULL" }
+answer: [a]
+explanation:
+  correct: "EXIT_FAILURE is the uppercase macro defined in <cstdlib> that represents a non-zero failure exit status."
+  wrong:
+    b: "EXIT_SUCCESS indicates successful execution (0), not an error."
+    c: "C++ macros are case-sensitive; exit_failure is not defined in <cstdlib>."
+    d: "NULL is a null pointer constant, not an exit status macro."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
+    title: "main function and command-line arguments (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["main", "argc", "argv"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,43 @@
+id: cpe-q-0045
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  Look at the following function and call:
+  ```cpp
+  int truncateSum(double a, double b) {
+      return a + b;
+  }
+  int result = truncateSum(2.6, 3.8);
+  ```
+question: >
+  What value is stored in result?
+options:
+  - { id: a, text: "6" }
+  - { id: b, text: "7" }
+  - { id: c, text: "6.4" }
+  - { id: d, text: "5" }
+answer: [a]
+explanation:
+  correct: >
+    a + b evaluates to 6.4 (double). Because truncateSum returns int, 6.4 is implicitly converted to int by truncating the fractional part, returning 6.
+  wrong:
+    b: Implicit conversion from double to int truncates toward zero rather than rounding to nearest.
+    c: result has type int, and truncateSum returns int, so .4 is discarded.
+    d: Addition happens in double (2.6 + 3.8 = 6.4) before the return conversion to int, not before adding.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/return-statement-cpp
+    title: "return Statement (C++)"
+    checked: 2026-12-08
+    expect: ["return", "void"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

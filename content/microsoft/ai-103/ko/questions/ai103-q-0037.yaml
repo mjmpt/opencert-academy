@@ -1,0 +1,16 @@
+id: ai103-q-0037
+exam: ai-103
+lang: ko
+scenario: "앱이 Sora 2 비디오 작업을 시작하고 완성된 파일을 가져오려고 합니다."
+question: "결과를 어떻게 가져옵니까?"
+options:
+  - { id: a, text: "요청이 즉시 비디오를 반환합니다" }
+  - { id: b, text: "웹훅이 유일한 옵션입니다" }
+  - { id: c, text: "이미지 API를 호출합니다" }
+  - { id: d, text: "성공할 때까지 작업을 폴링한 다음 콘텐츠를 다운로드합니다" }
+explanation:
+  correct: "비디오 생성은 비동기 작업입니다. succeeded, failed 또는 cancelled 상태를 폴링한 다음 비디오를 다운로드하십시오."
+  wrong:
+    a: "비디오 생성은 비동기식으로 작동합니다."
+    b: "문서화된 흐름은 작업을 폴링하는 것입니다."
+    c: "이것은 이미지용입니다."

@@ -1,0 +1,16 @@
+id: ai103-q-0046
+exam: ai-103
+lang: zh-hans
+scenario: "一家公司发布 AI 生成的海报，并希望观看者和合作伙伴能够验证其来源。"
+question: "选出微软在 Foundry 中用于标记 AI 生成内容的两项技术。"
+options:
+  - { id: a, text: "内容凭据（C2PA）" }
+  - { id: b, text: "每张图像上的公开评分" }
+  - { id: c, text: "不可见水印" }
+  - { id: d, text: "文件名中隐藏的提示词" }
+answer: [a, c]
+explanation:
+  correct: "Foundry 使用基于 C2PA 的内容凭据（即经过签名的元数据）以及不可见水印。"
+  wrong:
+    b: "这不是来源追溯技术。"
+    d: "这不是来源追溯技术。"

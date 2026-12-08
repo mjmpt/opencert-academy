@@ -1,0 +1,16 @@
+id: ai103-q-0041
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe quer campos de recibos digitalizados e tenta um analisador de imagem no Content Understanding. A tarefa principal é ler texto."
+question: "O que a documentação orienta?"
+options:
+  - { id: a, text: "Usar um esquema de extração de campos de documento" }
+  - { id: b, text: "Usar um analisador de vídeo" }
+  - { id: c, text: "Usar o modo pro para imagens" }
+  - { id: d, text: "Usar geração de imagens" }
+explanation:
+  correct: "Analisadores de imagem não são otimizados para trabalho centrado em texto. Um esquema de extração de campos de documento atende a esse objetivo."
+  wrong:
+    b: "Um analisador de vídeo é para vídeo."
+    c: "O modo pro é limitado a documentos."
+    d: "Isso cria imagens e não lê texto."

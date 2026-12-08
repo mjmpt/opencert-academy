@@ -1,0 +1,51 @@
+id: cpe-q-0067
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.6
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: |
+  A function allocates a dynamic array on the heap and must release it cleanly before returning:
+  ```cpp
+  int* buf = new int[count];
+  // ... use buf ...
+  ____ buf;
+  buf = nullptr;
+  ```
+question: Fill in the blank with the C++ operator that frees an array allocated with `new[]`.
+options:
+  - { id: a, text: "delete[]" }
+  - { id: b, text: "delete" }
+  - { id: c, text: "free" }
+  - { id: d, text: "remove[]" }
+answer:
+  - a
+explanation:
+  correct: "Memory allocated with `new[]` must be released with `delete[]` so that the array allocator and element destructors are handled properly."
+  wrong:
+    b: "Using plain `delete` on an array allocated with `new[]` causes undefined behavior."
+    c: "`free` is the C library function paired with `malloc`, never with C++ `new[]`."
+    d: "`remove[]` is not a C++ deallocation operator."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/new-and-delete-operators
+    title: Microsoft Learn new and delete operators reference
+    checked: 2026-12-08
+    expect:
+      - new
+      - delete
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/delete-operator-cpp
+    title: Microsoft Learn delete Operator (C++) reference
+    checked: 2026-12-08
+    expect:
+      - delete
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

@@ -1,0 +1,14 @@
+id: ai103-q-0042
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe analisa vídeos de treinamento com o analisador pré-construído de pesquisa em vídeo."
+question: "Selecione as TRÊS partes que a saída inclui."
+options:
+  - { id: a, text: "Uma transcrição no formato WEBVTT" }
+  - { id: b, text: "Quadros-chave" }
+  - { id: c, text: "Um modelo personalizado treinado" }
+  - { id: d, text: "Segmentação automática de cenas" }
+explanation:
+  correct: "A saída de prebuilt-videoSearch inclui transcrição WEBVTT, quadros-chave, descrições de segmentos e segmentação automática de cenas."
+  wrong:
+    c: "O analisador não retorna um modelo treinado."

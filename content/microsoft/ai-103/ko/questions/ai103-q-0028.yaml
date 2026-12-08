@@ -1,0 +1,16 @@
+id: ai103-q-0028
+exam: ai-103
+lang: ko
+scenario: "도구가 환불을 처리할 수 있습니다. 각 호출이 실행되기 전에 사람이 승인해야 합니다."
+question: "Agent Framework에서 이를 위해 문서화된 승인 모드 설정은 무엇입니까?"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+explanation:
+  correct: "approval_mode를 always_require로 설정하면 사람이 응답할 때까지 호출이 일시 중지됩니다."
+  wrong:
+    b: "이는 일시 중지 없이 도구를 실행합니다."
+    c: "일시 중지를 위해 문서화된 설정이 아닙니다."
+    d: "로깅은 도구를 일시 중지하지 않습니다."

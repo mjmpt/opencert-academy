@@ -1,0 +1,51 @@
+id: cpe-q-0061
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: |
+  Trace the following C++ snippet:
+  ```cpp
+  int limit = 10;
+  int* ptr = &limit;
+  *ptr = 25;
+  std::cout << limit << '\n';
+  ```
+question: What value is printed to standard output?
+options:
+  - { id: a, text: "`25`" }
+  - { id: b, text: "`10`" }
+  - { id: c, text: "The memory address of `limit`" }
+  - { id: d, text: "A compile error occurs because `limit` is not modified directly." }
+answer:
+  - a
+explanation:
+  correct: "`&limit` takes the address of `limit` and stores it in `ptr`. Dereferencing with `*ptr = 25;` writes `25` into `limit`, so `limit` becomes `25`."
+  wrong:
+    b: "`*ptr = 25;` mutates the object pointed to by `ptr`, which is `limit`."
+    c: "`std::cout << limit` prints the integer value stored in `limit`, not the address held in `ptr`."
+    d: "Modifying a non-const variable through a `T*` pointer is completely valid in C++."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/indirection-operator-star
+    title: Microsoft Learn Indirection Operator (*) reference
+    checked: 2026-12-08
+    expect:
+      - Indirection
+      - pointer
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/address-of-operator-amp
+    title: Microsoft Learn Address-of Operator (&) reference
+    checked: 2026-12-08
+    expect:
+      - Address-of
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

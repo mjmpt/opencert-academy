@@ -1,0 +1,17 @@
+id: ai103-q-0028
+exam: ai-103
+lang: fr
+scenario: "Un outil peut émettre des remboursements. Une personne doit approuver chaque appel avant son exécution."
+question: "Quel réglage de mode d'approbation Agent Framework documente-t-il pour cela ?"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+answer: [a]
+explanation:
+  correct: "Régler approval_mode sur always_require met l'appel en pause jusqu'à la réponse d'une personne."
+  wrong:
+    b: "Cela exécute l'outil sans pause."
+    c: "Ce n'est pas le réglage documenté pour mettre en pause."
+    d: "La journalisation ne met pas l'outil en pause."

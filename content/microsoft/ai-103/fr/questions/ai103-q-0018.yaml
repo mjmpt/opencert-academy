@@ -1,0 +1,17 @@
+id: ai103-q-0018
+exam: ai-103
+lang: fr
+scenario: "Un agent se connecte à un serveur MCP distant qui propose des outils de lecture et de suppression. L'agent n'a besoin que de l'outil de lecture, et les suppressions exigent l'approbation d'une personne si elles sont utilisées."
+question: "Quels réglages réduisent le risque ?"
+options:
+  - { id: a, text: "Limiter allowed_tools à l'outil de lecture et définir require_approval pour les appels risqués" }
+  - { id: b, text: "Autoriser tous les outils et s'appuyer sur le message système" }
+  - { id: c, text: "Donner à l'agent une clé à accès complet" }
+  - { id: d, text: "Désactiver le traçage" }
+answer: [a]
+explanation:
+  correct: "allowed_tools limite les outils que l'agent peut appeler, et require_approval fait attendre les appels jusqu'à une décision."
+  wrong:
+    b: "Un message système n'est pas un contrôle imposé."
+    c: "Cela augmente le risque."
+    d: "Le traçage sert à l'audit et ne réduit pas le risque."

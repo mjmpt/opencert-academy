@@ -1,0 +1,17 @@
+id: ai103-q-0025
+exam: ai-103
+lang: it
+scenario: "Un agente HR deve cercare in un insieme ampio di documenti di policy con permessi, aggiornato ogni giorno."
+question: "Quale strumento di recupero è la scelta migliore?"
+options:
+  - { id: a, text: "Un singolo file caricato in un vector store" }
+  - { id: b, text: "Il code interpreter" }
+  - { id: c, text: "Lo strumento Azure AI Search (Foundry IQ)" }
+  - { id: d, text: "Un memory store" }
+answer: [c]
+explanation:
+  correct: "La file search è adatta a insiemi ridotti di file. Azure AI Search è adatto a contenuti ampi, con permessi e aggiornati di frequente."
+  wrong:
+    a: "Questa soluzione è adatta a un piccolo insieme di file."
+    b: "Esegue codice e non è un indice di recupero."
+    d: "La memoria conserva il contesto dell'utente e non è un indice di documenti."

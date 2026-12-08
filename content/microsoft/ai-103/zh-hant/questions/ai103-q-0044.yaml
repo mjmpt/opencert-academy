@@ -1,0 +1,17 @@
+id: ai103-q-0044
+exam: ai-103
+lang: zh-hant
+scenario: "一個審核服務會呼叫 Content Safety 的圖片分析 API。"
+question: "圖片結果可以回傳哪些嚴重度值？"
+options:
+  - { id: a, text: "0 到 10，每次增加 1" }
+  - { id: b, text: "0、2、4 或 6" }
+  - { id: c, text: "只有安全或不安全" }
+  - { id: d, text: "1 到 5" }
+answer: [b]
+explanation:
+  correct: "圖片審核 API 只支援 FourSeverityLevels 輸出，因此數值為 0、2、4 與 6。"
+  wrong:
+    a: "圖片 API 不使用這個量表。"
+    c: "這個 API 回傳的是四個嚴重度等級。"
+    d: "圖片 API 不使用這個量表。"

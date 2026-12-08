@@ -1,0 +1,16 @@
+id: ai103-q-0070
+exam: ai-103
+lang: es
+scenario: "Una llamada de Python analiza un documento con begin_analyze_document y un ID de modelo."
+question: "El ID de modelo que extrae texto, tablas y marcas de selección es ____."
+options:
+  - { id: a, text: "prebuilt-layout" }
+  - { id: b, text: "prebuilt-text" }
+  - { id: c, text: "prebuilt-table" }
+  - { id: d, text: "prebuilt-forms" }
+explanation:
+  correct: "prebuilt-layout es el ID del modelo de diseño de Document Intelligence."
+  wrong:
+    b: "prebuilt-text no es un ID de modelo de Document Intelligence. El modelo de solo texto es prebuilt-read."
+    c: "prebuilt-table no es un ID de modelo de Document Intelligence."
+    d: "prebuilt-forms no es un ID de modelo de Document Intelligence."

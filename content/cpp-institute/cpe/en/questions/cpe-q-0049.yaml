@@ -1,0 +1,41 @@
+id: cpe-q-0049
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.8]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  You are writing a recursive function to compute the sum of integers from 1 to n, where n >= 0.
+question: >
+  Complete the recursive step expression in the blank so the function progresses toward the base case (n <= 0):
+  int sumTo(int n) {
+      if (n <= 0) { return 0; }
+      return n + sumTo(____);
+  }
+options:
+  - { id: a, text: "n-1" }
+  - { id: b, text: "n--" }
+  - { id: c, text: "n + 1" }
+  - { id: d, text: "n" }
+answer: [a]
+explanation:
+  correct: >
+    Passing n-1 reduces the argument by 1 on each call so recursion reaches the base case n <= 0 and unwinds cleanly.
+  wrong:
+    b: Post-decrement (n--) passes the un-decremented value of n into the recursive call, causing infinite recursion and a stack overflow.
+    c: n + 1 moves away from the base case n <= 0, causing infinite recursion.
+    d: Passing n unchanged never reaches the base case.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (C++)"
+    checked: 2026-12-08
+    expect: ["Functions", "return"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

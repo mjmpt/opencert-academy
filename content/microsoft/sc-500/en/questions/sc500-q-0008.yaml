@@ -1,0 +1,43 @@
+id: sc500-q-0008
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Microsoft Defender for Cloud flags a high-severity alert indicating that a Key Vault secret was enumerated from a Tor exit node using a service principal.
+question: Which Defender for Cloud plan generated this alert, and what action does it take?
+options:
+- id: a
+  text: Defender for Key Vault; it generates an alert for anomalous access and requires firewall/RBAC or automation to block future calls
+- id: b
+  text: Defender for Key Vault; it automatically deletes the calling service principal inline
+- id: c
+  text: Defender CSPM; it blocks the Tor IP address at the Azure backbone before the request reaches Key Vault
+- id: d
+  text: Defender for Resource Manager; it rotates all secrets in the vault automatically
+answer:
+- a
+explanation:
+  correct: Defender for Key Vault detects anomalous access (such as Tor exit nodes or unusual volume) and raises alerts; it does not block requests inline or delete principals automatically.
+  wrong:
+    b: Defender for Key Vault is detective, not inline blocking or auto-deleting.
+    c: Defender CSPM assesses posture and scans for exposed secrets; it does not act as a runtime network firewall.
+    d: Defender for Resource Manager monitors ARM control-plane operations, not Key Vault secret enumeration, and does not rotate secrets.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-key-vault-introduction
+  title: "Microsoft Defender for Key Vault: the benefits and features: Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - Defender for Key Vault
+  - anomalous
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,17 @@
+id: ai103-q-0047
+exam: ai-103
+lang: it
+scenario: "I caricamenti falliscono quando un'immagine viene inviata all'API Analyze image."
+question: "Quale limite di input si applica?"
+options:
+  - { id: a, text: "Al massimo 100 x 100 pixel" }
+  - { id: b, text: "Al massimo 10 MB senza limite di pixel" }
+  - { id: c, text: "Sono consentiti solo URL blob" }
+  - { id: d, text: "Al massimo 7.200 x 7.200 pixel e 4 MB, e almeno 50 x 50 pixel" }
+answer: [d]
+explanation:
+  correct: "La guida rapida indica un massimo di 7.200 x 7.200 pixel e 4 MB, e un minimo di 50 x 50 pixel."
+  wrong:
+    a: "Questo limite è molto più piccolo."
+    b: "Il limite è di 4 MB."
+    c: "Si può usare contenuto Base64 oppure un URL blob."

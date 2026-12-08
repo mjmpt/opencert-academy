@@ -1,0 +1,17 @@
+id: ai103-q-0036
+exam: ai-103
+lang: zh-hans
+scenario: "一位设计师只想修改照片中的天空。"
+question: "调用编辑操作时，如何标记需要修改的区域？"
+options:
+  - { id: a, text: "提供一个 PNG 蒙版，在需要编辑的位置使用透明像素" }
+  - { id: b, text: "提供一张带红框的 JPEG" }
+  - { id: c, text: "只在提示词中描述该区域" }
+  - { id: d, text: "先把文件中的天空删除" }
+answer: [a]
+explanation:
+  correct: "带透明像素的 PNG 蒙版标明了图像编辑中模型可以修改的区域。"
+  wrong:
+    b: "蒙版必须是 PNG。"
+    c: "蒙版能够精确地定义区域。"
+    d: "这并不是文档中记载的方法。"

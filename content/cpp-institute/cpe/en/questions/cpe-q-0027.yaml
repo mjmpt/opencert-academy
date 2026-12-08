@@ -1,0 +1,38 @@
+id: cpe-q-0027
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-2.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  You want to test whether variable status is non-zero and, if not, fall back to a secondary branch.
+question: >
+  Complete the C++ keyword in the blank to chain a fallback branch after an if statement:
+  if (status == 1) { /* ... */ } ____ { /* fallback */ }
+options:
+  - { id: a, text: "else" }
+  - { id: b, text: "elif" }
+  - { id: c, text: "otherwise" }
+  - { id: d, text: "default" }
+answer: [a]
+explanation:
+  correct: >
+    In C++, the keyword else introduces the fallback branch executed when the preceding if condition evaluates to false.
+  wrong:
+    b: elif is a Python keyword, not a C++ keyword (C++ uses else if).
+    c: otherwise is not a keyword in C++.
+    d: default is used inside switch statements, not if-else chains.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/if-else-statement-cpp
+    title: "if-else Statement (C++)"
+    checked: 2026-12-08
+    expect: ["if-else", "condition"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

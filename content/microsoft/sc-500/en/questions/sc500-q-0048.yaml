@@ -1,0 +1,43 @@
+id: sc500-q-0048
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A red team discovers an unpatched Jenkins server and a dangling CNAME record pointing to a deleted Azure App Service on a domain your marketing team registered years ago and forgot about.
+question: Which Microsoft security service is designed to discover these unknown external assets from the outside in?
+options:
+- id: a
+  text: Microsoft Defender External Attack Surface Management (Defender EASM)
+- id: b
+  text: Azure Policy DeployIfNotExists
+- id: c
+  text: Microsoft Defender for Key Vault
+- id: d
+  text: Azure SQL Vulnerability Assessment
+answer:
+- a
+explanation:
+  correct: Defender EASM crawls the public internet from known seeds (domains, IPs, ASNs) to discover shadow IT, forgotten domains, dangling DNS, and exposed vulnerabilities from an attacker's outside-in perspective.
+  wrong:
+    b: Azure Policy only evaluates known resources inside your connected Azure management groups and subscriptions.
+    c: Defender for Key Vault monitors Key Vault access telemetry.
+    d: SQL Vulnerability Assessment scans known Azure SQL databases.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview
+  title: Defender EASM Overview
+  checked: '2026-12-08'
+  expect:
+  - External Attack Surface Management
+  - EASM
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

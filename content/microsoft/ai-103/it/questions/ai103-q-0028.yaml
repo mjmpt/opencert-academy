@@ -1,0 +1,17 @@
+id: ai103-q-0028
+exam: ai-103
+lang: it
+scenario: "Uno strumento può emettere rimborsi. Una persona deve approvare ogni chiamata prima che venga eseguita."
+question: "Quale impostazione della modalità di approvazione documenta Agent Framework per questo scopo?"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+answer: [a]
+explanation:
+  correct: "Impostare approval_mode su always_require sospende la chiamata finché una persona non risponde."
+  wrong:
+    b: "Questa impostazione esegue lo strumento senza pause."
+    c: "Questa non è l'impostazione documentata per sospendere la chiamata."
+    d: "Il logging non sospende lo strumento."

@@ -1,0 +1,15 @@
+id: ai103-q-0003
+exam: ai-103
+lang: ja
+scenario: "Model router デプロイのルーティング モードを確認しています。"
+question: "ルーティング モードに該当する 2 つの項目を選択してください。"
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Random" }
+  - { id: d, text: "Offline" }
+explanation:
+  correct: "Model router のモードは Balanced、Quality、Cost です。Balanced が既定です。"
+  wrong:
+    c: "Random はルーティング モードではありません。"
+    d: "Offline はルーティング モードではありません。"

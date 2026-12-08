@@ -1,0 +1,42 @@
+id: sc500-q-0013
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your development team wants to catch insecure Terraform and Bicep configurations (such as public storage or open SSH) during GitHub pull requests before anything is deployed to Azure.
+question: Which Defender for Cloud capability should you configure?
+options:
+- id: a
+  text: Defender for Cloud DevOps Security with Microsoft Security DevOps (MSDO) IaC scanning in the CI/CD pipeline
+- id: b
+  text: Azure Network Watcher IP flow verify
+- id: c
+  text: Microsoft Defender for Resource Manager
+- id: d
+  text: Azure Backup soft delete
+answer:
+- a
+explanation:
+  correct: Defender for Cloud DevOps Security integrates MSDO into GitHub/Azure DevOps pipelines to scan IaC templates (Terraform, Bicep, ARM) and annotate pull requests before deployment.
+  wrong:
+    b: IP flow verify tests live VM NIC traffic after deployment, not IaC code.
+    c: Defender for Resource Manager monitors live ARM API calls, not pre-deployment GitHub pull requests.
+    d: Azure Backup soft delete protects backup recovery points, not IaC pipelines.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction
+  title: "Microsoft Defender for Cloud DevOps Security Benefits: Microsoft Defender for Cloud"
+  checked: '2026-12-08'
+  expect:
+  - Defender for Cloud
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

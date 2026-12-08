@@ -1,0 +1,17 @@
+id: ai103-q-0051
+exam: ai-103
+lang: zh-hant
+scenario: "在地化團隊正在遷移到 Translator API 版本 2026-06-06。"
+question: "在新的請求結構描述中，要翻譯的項目陣列名稱是 ____。"
+options:
+  - { id: a, text: "texts" }
+  - { id: b, text: "items" }
+  - { id: c, text: "values" }
+  - { id: d, text: "inputs" }
+answer: [d]
+explanation:
+  correct: "2026-06-06 版本使用 inputs 作為請求陣列，使用 value 作為回應陣列。"
+  wrong:
+    a: "texts 不是 2026-06-06 結構描述中的欄位名稱。"
+    b: "items 不是 2026-06-06 結構描述中的欄位名稱。"
+    c: "value 是回應陣列，而 values 並不是請求欄位。"

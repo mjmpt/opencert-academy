@@ -1,0 +1,42 @@
+id: sc500-q-0027
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A VM in a VNet cannot reach an external API on TCP 8443. Both a subnet NSG and a NIC NSG are attached, and you want to verify immediately which exact rule is dropping the outbound packet.
+question: Which Azure Network Watcher tool should you run?
+options:
+- id: a
+  text: IP flow verify
+- id: b
+  text: Connection monitor
+- id: c
+  text: Packet capture
+- id: d
+  text: VPN troubleshoot
+answer:
+- a
+explanation:
+  correct: IP flow verify evaluates a specific 5-tuple against the VM NIC and reports Allowed or Denied along with the exact winning NSG or AVNM rule name.
+  wrong:
+    b: Connection monitor tracks end-to-end latency and reachability over time rather than naming the exact blocking NSG rule.
+    c: Packet capture records raw traffic on the VM NIC, which does not show which NSG rule dropped an outbound packet.
+    d: VPN troubleshoot diagnoses VPN gateways and connections, not VM NSG rules.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  title: What is Azure Network Watcher?
+  checked: '2026-12-08'
+  expect:
+  - Network Watcher
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

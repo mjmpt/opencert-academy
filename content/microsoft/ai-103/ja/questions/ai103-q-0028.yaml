@@ -1,0 +1,16 @@
+id: ai103-q-0028
+exam: ai-103
+lang: ja
+scenario: "あるツールは返金処理を実行できます。実行前に毎回人が呼び出しを承認する必要があります。"
+question: "Agent Framework では、このためにどの承認モード設定がドキュメントに記載されていますか。"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+explanation:
+  correct: "approval_mode を always_require に設定すると、人が応答するまで呼び出しが一時停止されます。"
+  wrong:
+    b: "これは一時停止せずにツールを実行します。"
+    c: "これは一時停止のためのドキュメントに記載された設定ではありません。"
+    d: "ログ記録ではツールは一時停止されません。"

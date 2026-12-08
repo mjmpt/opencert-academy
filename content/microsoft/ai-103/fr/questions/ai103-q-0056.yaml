@@ -1,0 +1,17 @@
+id: ai103-q-0056
+exam: ai-103
+lang: fr
+scenario: "Une équipe dispose d'un modèle de parole personnalisé qu'elle utilisera uniquement pour la transcription par lots."
+question: "Qu'est-il vrai concernant l'hébergement ?"
+options:
+  - { id: a, text: "Un point de terminaison hébergé est toujours requis" }
+  - { id: b, text: "Le modèle ne peut pas servir à la transcription par lots" }
+  - { id: c, text: "L'entraînement est gratuit pour tous les modèles" }
+  - { id: d, text: "Un point de terminaison de déploiement hébergé n'est pas requis, ce qui peut économiser des ressources" }
+answer: [d]
+explanation:
+  correct: "Sauf pour la transcription par lots, un modèle de parole personnalisé doit être déployé sur un point de terminaison personnalisé. La transcription par lots peut l'utiliser sans point de terminaison."
+  wrong:
+    a: "Un point de terminaison hébergé n'est pas requis pour la transcription par lots."
+    b: "Il peut servir."
+    c: "L'entraînement peut être facturé pour les modèles de base plus récents."

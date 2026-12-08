@@ -1,0 +1,17 @@
+id: ai103-q-0069
+exam: ai-103
+lang: zh-hant
+scenario: "擷取管線把每個值都送給人員檢查，速度很慢。主管希望只審查不確定的值。"
+question: "什麼能支撐這項設計？"
+options:
+  - { id: a, text: "隨機挑選一些值來審查" }
+  - { id: b, text: "移除審查步驟" }
+  - { id: c, text: "只審查第一頁" }
+  - { id: d, text: "利用信心值與來源基礎，把低信心的值送交審查人員" }
+answer: [d]
+explanation:
+  correct: "Content Understanding 提供信心評分與有基礎的擷取，讓審查人員看見每個值的來源。"
+  wrong:
+    a: "這忽略了風險。"
+    b: "對於代價高昂的決策，這並不安全。"
+    c: "這忽略了其他頁面。"

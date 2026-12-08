@@ -1,0 +1,16 @@
+id: ai103-q-0053
+exam: ai-103
+lang: ja
+scenario: "Python アプリが既定のマイクから最大 30 秒の 1 つの発話を文字起こしします。"
+question: "単一の発話を認識するには recognizer.____().get() を呼び出します。"
+options:
+  - { id: a, text: "recognize_continuous_async" }
+  - { id: b, text: "recognize_once_async" }
+  - { id: c, text: "start_listening" }
+  - { id: d, text: "transcribe_file" }
+explanation:
+  correct: "recognize_once_async は最大 30 秒または無音になるまでの 1 つの発話を文字起こしします。連続認識はより長い音声を処理します。"
+  wrong:
+    a: "連続認識はより長い音声向けであり、単一の発話向けではありません。"
+    c: "start_listening は Speech SDK の recognizer メソッドではありません。"
+    d: "transcribe_file は Speech SDK の recognizer メソッドではありません。"

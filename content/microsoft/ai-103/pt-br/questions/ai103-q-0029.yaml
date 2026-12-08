@@ -1,0 +1,16 @@
+id: ai103-q-0029
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe planeja cinco agentes especialistas para um bot simples de perguntas frequentes."
+question: "O que a orientação recomenda?"
+options:
+  - { id: a, text: "Sempre usar cinco agentes para clareza" }
+  - { id: b, text: "Usar um agente separado para cada frase" }
+  - { id: c, text: "Preferir um agente com as ferramentas certas e dividir apenas por motivos claros" }
+  - { id: d, text: "Evitar ferramentas e contar apenas com o modelo" }
+explanation:
+  correct: "Um único agente com ferramentas é mais simples de construir, testar e rastrear. Divida apenas quando papéis, permissões ou escala exigirem."
+  wrong:
+    a: "Mais agentes adicionam custo e pontos de falha."
+    b: "Isso é excessivo."
+    d: "Ferramentas são como agentes agem e recuperam dados."

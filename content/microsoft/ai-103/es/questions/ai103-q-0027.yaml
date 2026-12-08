@@ -1,0 +1,16 @@
+id: ai103-q-0027
+exam: ai-103
+lang: es
+scenario: "Una canalización necesita un agente para redactar texto, un segundo agente para revisarlo y un tercero para darle formato, siempre en ese orden."
+question: "¿Qué patrón de orquestación encaja?"
+options:
+  - { id: a, text: "Concurrent" }
+  - { id: b, text: "Group chat" }
+  - { id: c, text: "Handoff" }
+  - { id: d, text: "Sequential" }
+explanation:
+  correct: "La orquestación Sequential pasa el trabajo de un agente al siguiente en un orden fijo."
+  wrong:
+    a: "Concurrent ejecuta agentes en paralelo."
+    b: "Group chat hace que los agentes debatan en una conversación compartida."
+    c: "Handoff transfiere el control según la conversación."

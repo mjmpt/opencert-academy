@@ -1,0 +1,17 @@
+id: ai103-q-0029
+exam: ai-103
+lang: de
+scenario: "Ein Team plant fünf spezialisierte Agenten für einen einfachen FAQ-Bot."
+question: "Was empfiehlt die Anleitung?"
+options:
+  - { id: a, text: "Immer fünf Agenten verwenden, der Klarheit wegen" }
+  - { id: b, text: "Für jeden Satz einen eigenen Agenten verwenden" }
+  - { id: c, text: "Einen Agenten mit den passenden Tools bevorzugen und nur aus klaren Gründen aufteilen" }
+  - { id: d, text: "Tools vermeiden und sich allein auf das Modell verlassen" }
+answer: [c]
+explanation:
+  correct: "Ein einzelner Agent mit Tools ist einfacher zu bauen, zu testen und nachzuverfolgen. Teilen Sie nur auf, wenn Rollen, Berechtigungen oder Umfang es erfordern."
+  wrong:
+    a: "Mehr Agenten erhöhen Kosten und Fehlerquellen."
+    b: "Das ist übertrieben."
+    d: "Tools sind die Art, wie Agenten handeln und Daten abrufen."

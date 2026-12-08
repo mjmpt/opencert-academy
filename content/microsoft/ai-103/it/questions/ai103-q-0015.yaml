@@ -1,0 +1,16 @@
+id: ai103-q-0015
+exam: ai-103
+lang: it
+scenario: "Un team aggiunge un guardrail per un agente che chiama strumenti."
+question: "Selezioni i DUE punti di intervento che si applicano agli agenti ma non a una semplice chiamata al modello."
+options:
+  - { id: a, text: "Input dell'utente" }
+  - { id: b, text: "Chiamata dello strumento" }
+  - { id: c, text: "Output" }
+  - { id: d, text: "Risposta dello strumento" }
+answer: [b, d]
+explanation:
+  correct: "Le chiamate al modello usano input e output. Gli agenti aggiungono i punti di intervento della chiamata dello strumento e della risposta dello strumento."
+  wrong:
+    a: "Questo punto si applica anche alle chiamate al modello."
+    c: "Questo punto si applica anche alle chiamate al modello."

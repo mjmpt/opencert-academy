@@ -1,0 +1,17 @@
+id: ai103-q-0065
+exam: ai-103
+lang: zh-hant
+scenario: "知識庫的檢索力度設為 minimal。"
+question: "在查詢規劃階段會發生什麼事？"
+options:
+  - { id: a, text: "模型會規劃五個子查詢" }
+  - { id: b, text: "請求會被拒絕" }
+  - { id: c, text: "隨機只選一個來源" }
+  - { id: d, text: "略過以模型為基礎的規劃，並搜尋所有候選來源" }
+answer: [d]
+explanation:
+  correct: "在 minimal 力度下，會略過以模型為基礎的規劃，並搜尋所有候選來源。請明確設定力度。"
+  wrong:
+    a: "低與中等力度會使用以模型為基礎的規劃。"
+    b: "請求不會被拒絕。"
+    c: "會搜尋候選來源。"

@@ -1,0 +1,31 @@
+id: cpe-q-0013
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A program uses unsigned int flags = 0b0101; (decimal 5) and mask = 0b0011; (decimal 3)."
+question: "What is the decimal value of (flags & mask) and (flags ^ mask)?"
+options:
+  - { id: a, text: "flags & mask is 1, flags ^ mask is 6" }
+  - { id: b, text: "flags & mask is 1, flags ^ mask is 7" }
+  - { id: c, text: "flags & mask is 7, flags ^ mask is 6" }
+  - { id: d, text: "flags & mask is 1, flags ^ mask is 2" }
+answer: [a]
+explanation:
+  correct: "0101 & 0011 = 0001 (1), and 0101 ^ 0011 = 0110 (6)."
+  wrong:
+    b: "0101 ^ 0011 is 0110 (6), whereas 7 (0111) is the result of bitwise OR (flags | mask)."
+    c: "flags & mask is 1, not 7."
+    d: "0101 ^ 0011 sets bit 2 and bit 1, giving 0110 (6), not 2."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/bitwise-and-operator-amp
+    title: "Bitwise AND operator: & (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["Bitwise AND"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

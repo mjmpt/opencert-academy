@@ -1,0 +1,17 @@
+id: ai103-q-0011
+exam: ai-103
+lang: fr
+scenario: "Un déploiement provisionné absorbe une charge stable, mais reçoit parfois de courtes rafales au-delà de sa capacité. Vous voulez que l'excédent soit servi par un déploiement à la consommation."
+question: "Quelle propriété configurez-vous ?"
+options:
+  - { id: a, text: "spilloverDeploymentName" }
+  - { id: b, text: "retryDeploymentName" }
+  - { id: c, text: "failoverRegion" }
+  - { id: d, text: "quotaPoolId" }
+answer: [a]
+explanation:
+  correct: "Le débordement envoie le trafic excédentaire d'un déploiement provisionné vers le déploiement nommé dans spilloverDeploymentName."
+  wrong:
+    b: "Il n'existe pas de propriété de ce nom pour le débordement."
+    c: "Ce n'est pas le réglage de débordement documenté."
+    d: "Ce n'est pas le réglage de débordement documenté."

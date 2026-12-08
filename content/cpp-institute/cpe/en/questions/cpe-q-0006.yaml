@@ -1,0 +1,31 @@
+id: cpe-q-0006
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A programmer wants to initialize a char variable with the letter A."
+question: "Which declaration is valid in C++?"
+options:
+  - { id: a, text: "char grade = \"A\";" }
+  - { id: b, text: "char grade = 'A';" }
+  - { id: c, text: "void grade = 'A';" }
+  - { id: d, text: "char grade = true;" }
+answer: [b]
+explanation:
+  correct: "Single quotes 'A' create a char literal, which initializes a char variable directly."
+  wrong:
+    a: "\"A\" in double quotes is a string literal (const char[2]), which cannot initialize a single char."
+    c: "You cannot declare a variable of type void."
+    d: "true is a bool literal (value 1), not the letter 'A'."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
+    title: "Built-in types (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["Built-in types", "int", "double", "bool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

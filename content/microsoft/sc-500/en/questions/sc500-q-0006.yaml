@@ -1,0 +1,43 @@
+id: sc500-q-0006
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application needs read access to only one specific secret named DbPassword inside an Azure Key Vault that also holds 40 other sensitive secrets.
+question: Which Key Vault permission model and role should you configure?
+options:
+- id: a
+  text: Vault access policy with Get and List secret permissions
+- id: b
+  text: Azure RBAC authorization with Key Vault Secrets User assigned at the individual secret scope
+- id: c
+  text: Azure RBAC Contributor assigned at the Key Vault resource scope
+- id: d
+  text: Management-plane Reader role at the resource group scope
+answer:
+- b
+explanation:
+  correct: Azure RBAC supports per-object scoping, allowing you to assign `Key Vault Secrets User` on the single secret's resource ID.
+  wrong:
+    a: Vault access policies apply to the entire vault and cannot restrict access to a single secret.
+    c: Contributor is a management-plane role and does not grant data-plane permission to read secret values.
+    d: Reader is a management-plane role that lets a principal view vault properties, not read secret values.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide
+  title: Grant permission to applications to access an Azure key vault using Azure RBAC
+  checked: '2026-12-08'
+  expect:
+  - Azure RBAC
+  - Key Vault
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

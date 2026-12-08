@@ -1,0 +1,31 @@
+id: cpe-q-0005
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids: [cpe-1.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A C++ program needs to store a single-precision floating-point literal without creating a double."
+question: "Complete the declaration so the literal itself has type float: float ratio = 0.75____;"
+options:
+  - { id: a, text: "f" }
+  - { id: b, text: "d" }
+  - { id: c, text: "l" }
+  - { id: d, text: "u" }
+answer: [a]
+explanation:
+  correct: "Appending the f (or F) suffix to a floating-point literal gives it type float instead of double."
+  wrong:
+    b: "d is not a valid C++ floating-point literal suffix."
+    c: "l (or L) gives a floating-point literal the type long double, not float."
+    d: "u is an unsigned suffix for integer literals, not floating-point literals."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
+    title: "Built-in types (Microsoft Learn C++)"
+    checked: 2026-12-08
+    expect: ["Built-in types", "int", "double", "bool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

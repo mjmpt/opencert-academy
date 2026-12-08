@@ -1,0 +1,17 @@
+id: ai103-q-0022
+exam: ai-103
+lang: zh-hant
+scenario: "模型回傳一個名為 get_order_status 的工具呼叫，並附帶一個訂單 ID。"
+question: "在函式呼叫中，接下來會發生什麼事？"
+options:
+  - { id: a, text: "模型自行執行該函式" }
+  - { id: b, text: "服務在 Foundry 中執行該函式" }
+  - { id: c, text: "在下一次提示之前，這個呼叫都會被忽略" }
+  - { id: d, text: "您的程式碼執行該函式，並使用工具呼叫 ID 回傳結果" }
+answer: [d]
+explanation:
+  correct: "模型只會要求進行這次呼叫。您的應用程式執行函式，並以相符的 tool_call_id 把輸出送回。"
+  wrong:
+    a: "模型從不執行您的程式碼。"
+    b: "Foundry 不會執行您自訂的函式。"
+    c: "這次呼叫必須被處理。"

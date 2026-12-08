@@ -1,0 +1,42 @@
+id: sc500-q-0031
+exam: sc-500
+exam_version: study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated
+objective_ids:
+- sc500-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a Microsoft 365 Copilot pilot, an employee asks Copilot about executive compensation and receives a summary from a SharePoint site shared with Everyone except external users (EEEU). You want a long-term fix that still lets authorized executives use Copilot on that site.
+question: What should you configure?
+options:
+- id: a
+  text: Use SharePoint Data Access Governance (DAG) reports to identify oversharing and apply Restricted Access Control (RAC) to lock the site to the executive security group
+- id: b
+  text: Disable Microsoft 365 Copilot licenses for all executives
+- id: c
+  text: Enable Restricted SharePoint Search (RSS) permanently as the sole permission control
+- id: d
+  text: Remove all sensitivity labels from the SharePoint site
+answer:
+- a
+explanation:
+  correct: DAG reports locate overshared sites, and Restricted Access Control (RAC) restricts site access to an explicit security group, fixing the root permission problem.
+  wrong:
+    b: Removing licenses blocks authorized executives from using Copilot without fixing the underlying overshared site.
+    c: RSS only hides sites from Copilot's tenant-wide search index temporarily and does not remove direct SharePoint access.
+    d: Removing sensitivity labels weakens data protection rather than fixing site permissions.
+sources:
+- url: https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports
+  title: "Data access governance reports for SharePoint sites: SharePoint in Microsoft 365"
+  checked: '2026-12-08'
+  expect:
+  - SharePoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

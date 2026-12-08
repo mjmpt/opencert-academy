@@ -1,0 +1,17 @@
+id: ai103-q-0067
+exam: ai-103
+lang: zh-hant
+scenario: "一個紀錄團隊希望把掃描的 PDF 轉換為嵌入文字、可以搜尋的 PDF。"
+question: "哪一個模型支援可搜尋 PDF 功能？"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "prebuilt-invoice" }
+  - { id: d, text: "prebuilt-receipt" }
+answer: [a]
+explanation:
+  correct: "只有 Read OCR 模型 prebuilt-read 支援可搜尋 PDF 功能。"
+  wrong:
+    b: "只有 Read 模型支援此功能。"
+    c: "只有 Read 模型支援此功能。"
+    d: "只有 Read 模型支援此功能。"

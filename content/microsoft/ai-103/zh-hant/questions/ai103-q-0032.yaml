@@ -1,0 +1,17 @@
+id: ai103-q-0032
+exam: ai-103
+lang: zh-hant
+scenario: "一位開發人員在同一次實驗中同時調整 temperature 與 top_p，結果無法判斷是哪一個產生了效果。"
+question: "建議的做法是什麼？"
+options:
+  - { id: a, text: "兩者同時改變，然後比較結果" }
+  - { id: b, text: "永遠把兩者都設為 1" }
+  - { id: c, text: "移除 system 訊息" }
+  - { id: d, text: "一次只改變一個取樣參數" }
+answer: [d]
+explanation:
+  correct: "一次只調整 temperature 或 top_p 其中之一，才能看出每個參數各自的效果。"
+  wrong:
+    a: "您無法分開它們各自的效果。"
+    b: "這不是建議的做法。"
+    c: "這與問題無關。"

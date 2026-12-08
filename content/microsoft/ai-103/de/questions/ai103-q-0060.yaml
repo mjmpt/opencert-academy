@@ -1,0 +1,16 @@
+id: ai103-q-0060
+exam: ai-103
+lang: de
+scenario: "Ein Team aktiviert den semantischen Ranker bei einer hybriden Abfrage."
+question: "Wählen Sie die ZWEI Funktionen aus, die der semantische Ranker bietet."
+options:
+  - { id: a, text: "Erstellung von Embeddings für jedes Dokument" }
+  - { id: b, text: "L2-Neuordnung der Ergebnisse" }
+  - { id: c, text: "Semantische Beschriftungen und Hervorhebungen" }
+  - { id: d, text: "Ersetzen des Indexes durch eine Datenbank" }
+answer: [b, c]
+explanation:
+  correct: "Der semantische Ranker ordnet die Ergebnisse mit Sprachmodellen neu und liefert Beschriftungen und Antworten. Er ist eine Premium-Funktion, die nach Nutzung abgerechnet wird."
+  wrong:
+    a: "Embeddings erzeugt ein Embedding-Modell oder ein Skill."
+    d: "Er ersetzt den Index nicht."

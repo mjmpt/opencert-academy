@@ -1,0 +1,17 @@
+id: ai103-q-0067
+exam: ai-103
+lang: it
+scenario: "Un team di archivio vuole che i PDF scansionati diventino PDF ricercabili con testo incorporato."
+question: "Quale modello supporta la funzionalità di PDF ricercabile?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "prebuilt-invoice" }
+  - { id: d, text: "prebuilt-receipt" }
+answer: [a]
+explanation:
+  correct: "Solo il modello OCR Read, prebuilt-read, supporta la funzionalità di PDF ricercabile."
+  wrong:
+    b: "Solo il modello Read supporta questa funzionalità."
+    c: "Solo il modello Read supporta questa funzionalità."
+    d: "Solo il modello Read supporta questa funzionalità."

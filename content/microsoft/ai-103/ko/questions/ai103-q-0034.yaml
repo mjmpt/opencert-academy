@@ -1,0 +1,16 @@
+id: ai103-q-0034
+exam: ai-103
+lang: ko
+scenario: "호출에 40초가 걸립니다. 프롬프트는 짧지만 매우 긴 답변을 생성합니다."
+question: "지연 시간 관계식 TTLT = TTFT + TBT x tokens generated는 무엇을 가장 먼저 확인하라고 알려줍니까?"
+options:
+  - { id: a, text: "프롬프트 크기만 확인" }
+  - { id: b, text: "생성된 출력 토큰 수" }
+  - { id: c, text: "배포 이름" }
+  - { id: d, text: "응답의 색상" }
+explanation:
+  correct: "생성된 각 토큰이 토큰 간 시간을 추가하므로 출력 길이가 전체 시간을 지배합니다."
+  wrong:
+    a: "프롬프트 토큰은 생성된 토큰보다 훨씬 적은 시간이 걸립니다."
+    c: "이름은 지연 시간에 영향을 미치지 않습니다."
+    d: "지연 시간 요인이 아닙니다."

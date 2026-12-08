@@ -1,0 +1,16 @@
+id: ai103-q-0066
+exam: ai-103
+lang: pt-br
+scenario: "Uma equipe precisa de texto, tabelas e caixas de seleção de formulários digitalizados, com saída Markdown para divisão em blocos."
+question: "Qual modelo do Document Intelligence se encaixa?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "Um gerador de imagens personalizado" }
+  - { id: d, text: "Detecção de idioma" }
+explanation:
+  correct: "O modelo layout extrai texto, tabelas, marcas de seleção e estrutura, e pode gerar saída Markdown."
+  wrong:
+    a: "Read retorna texto e não a estrutura de tabelas e caixas de seleção."
+    c: "Esse não é um modelo de extração de documentos."
+    d: "Ele detecta apenas idioma."

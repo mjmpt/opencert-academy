@@ -1,0 +1,17 @@
+id: ai103-q-0034
+exam: ai-103
+lang: zh-hans
+scenario: "一次调用耗时 40 秒。它的提示词很短，但生成了一个非常长的回答。"
+question: "延迟关系式 TTLT = TTFT + TBT x 生成的令牌数 告诉您，首先应检查什么？"
+options:
+  - { id: a, text: "仅仅是提示词的大小" }
+  - { id: b, text: "生成的输出令牌数" }
+  - { id: c, text: "部署的名称" }
+  - { id: d, text: "回答的颜色" }
+answer: [b]
+explanation:
+  correct: "输出长度决定了总时间，因为每生成一个令牌都会增加令牌之间的等待时间。"
+  wrong:
+    a: "提示词令牌的成本远低于生成的令牌。"
+    c: "名称不会影响延迟。"
+    d: "这不是影响延迟的因素。"

@@ -1,0 +1,16 @@
+id: ai103-q-0033
+exam: ai-103
+lang: ja
+scenario: "推論モデルが単純な検索に使用されており、長時間思考するためコストが高くなりすぎています。"
+question: "モデルが思考する量を減らすには、パラメーター ____ を下げます。"
+options:
+  - { id: a, text: "temperature" }
+  - { id: b, text: "top_p" }
+  - { id: c, text: "reasoning_effort" }
+  - { id: d, text: "max_tokens" }
+explanation:
+  correct: "reasoning_effort は推論モデルがどれだけ思考するかを制御します。値を下げると、推論トークン、コスト、レイテンシが削減されます。"
+  wrong:
+    a: "temperature はランダム性を変更するものであり、推論モデルが思考する時間を変更するものではありません。"
+    b: "top_p はトークンのサンプリングを変更するものであり、推論の量を変更するものではありません。"
+    d: "max_tokens は出力長の上限を設定するものであり、モデルの推論量を減らすよう指示するものではありません。"

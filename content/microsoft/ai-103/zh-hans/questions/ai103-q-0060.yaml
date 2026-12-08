@@ -1,0 +1,16 @@
+id: ai103-q-0060
+exam: ai-103
+lang: zh-hans
+scenario: "一个团队在混合查询上启用了语义排序器。"
+question: "选出语义排序器提供的两项能力。"
+options:
+  - { id: a, text: "为每个文档创建嵌入" }
+  - { id: b, text: "对结果进行 L2 重新排序" }
+  - { id: c, text: "语义标题和高亮" }
+  - { id: d, text: "用数据库替换索引" }
+answer: [b, c]
+explanation:
+  correct: "语义排序器使用语言模型对结果重新排序，并返回标题和答案。它是按用量计费的高级功能。"
+  wrong:
+    a: "嵌入由嵌入模型或技能完成。"
+    d: "它不会替换索引。"

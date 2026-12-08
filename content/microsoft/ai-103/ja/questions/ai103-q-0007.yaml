@@ -1,0 +1,16 @@
+id: ai103-q-0007
+exam: ai-103
+lang: ja
+scenario: "スクリプトでプロンプト エージェントを公開し、各変更を新しいバージョンとして保存したいと考えています。"
+question: "Python SDK では、エージェントの新しいバージョンを作成するために project_client.agents.____ を呼び出します。"
+options:
+  - { id: a, text: "create_agent" }
+  - { id: b, text: "publish_version" }
+  - { id: c, text: "deploy" }
+  - { id: d, text: "create_version" }
+explanation:
+  correct: "プロンプト エージェントのバージョン管理用にドキュメントに記載されているメソッドは create_version で、エージェント名と定義を受け取ります。"
+  wrong:
+    a: "create_agent は、クイックスタートで新しいエージェント バージョンを保存するために使用するメソッドではありません。"
+    b: "SDK の project_client.agents には publish_version メソッドはありません。"
+    c: "deploy は project_client.agents のメソッドではありません。"

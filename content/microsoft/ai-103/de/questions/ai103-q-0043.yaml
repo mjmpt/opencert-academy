@@ -1,0 +1,17 @@
+id: ai103-q-0043
+exam: ai-103
+lang: de
+scenario: "Ein Team möchte den Pro-Modus von Content Understanding nutzen, um eine Rechnung, eine Bestellung und einen Vertrag zu vergleichen, und später Videos analysieren."
+question: "Welche Aussage ist richtig?"
+options:
+  - { id: a, text: "Der Pro-Modus ist für alle Inhaltstypen allgemein verfügbar" }
+  - { id: b, text: "Der Pro-Modus unterstützt nur eine Eingabedatei" }
+  - { id: c, text: "Der Pro-Modus macht Modellbereitstellungen überflüssig" }
+  - { id: d, text: "Der Pro-Modus ist eine Vorschau, die auf Dokumente beschränkt ist und Schlussfolgerung, mehrere Eingaben sowie eine externe Wissensbasis ergänzt" }
+answer: [d]
+explanation:
+  correct: "Der Pro-Modus ist eine Vorschau für Dokumenteingaben. Er ergänzt Schlussfolgerung, mehrere Eingabedokumente und eine externe Wissensbasis."
+  wrong:
+    a: "Er ist eine Vorschau."
+    b: "Der Pro-Modus ergänzt Unterstützung für mehrere Eingaben."
+    c: "Analysatoren verwenden in Ihrer Ressource weiterhin Modelle."

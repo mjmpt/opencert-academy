@@ -1,0 +1,38 @@
+id: cpe-q-0070
+exam: cpe
+exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+objective_ids:
+  - cpe-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "You are reviewing a header file that defines a plain data record using the struct keyword without any access specifiers."
+question: "What is the default access level for members declared inside a C++ struct when no access specifier is written?"
+options:
+  - { id: a, text: "public" }
+  - { id: b, text: "private" }
+  - { id: c, text: "protected" }
+  - { id: d, text: "internal" }
+answer:
+  - a
+explanation:
+  correct: "In C++, members of a struct are public by default unless an explicit private: or protected: access specifier is given."
+  wrong:
+    b: "private is the default access level for a class, not a struct."
+    c: "protected is never the default access level for either struct or class; it must be specified explicitly."
+    d: "internal is not a C++ access specifier."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
+    title: "struct (C++) | Microsoft Learn"
+    checked: 2026-12-08
+    expect:
+      - struct
+review:
+  expert:
+    by: ""
+    date: ""
+  second:
+    by: ""
+    date: ""
+status: draft

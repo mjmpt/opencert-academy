@@ -1,0 +1,15 @@
+id: ai103-q-0015
+exam: ai-103
+lang: ko
+scenario: "한 팀이 도구를 호출하는 에이전트에 가드레일을 추가합니다."
+question: "일반 모델 호출에는 적용되지 않지만 에이전트에는 적용되는 두 가지 개입 지점(intervention points)을 선택하십시오."
+options:
+  - { id: a, text: "User input" }
+  - { id: b, text: "Tool call" }
+  - { id: c, text: "Output" }
+  - { id: d, text: "Tool response" }
+explanation:
+  correct: "모델 호출은 User input과 Output을 사용합니다. 에이전트는 Tool call과 Tool response 개입 지점을 추가합니다."
+  wrong:
+    a: "이 지점은 모델 호출에도 적용됩니다."
+    c: "이 지점은 모델 호출에도 적용됩니다."
