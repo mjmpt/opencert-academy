@@ -65,34 +65,8 @@ jobs:
           path: app/dist/desktop/OpenCertAcademy-*
           if-no-files-found: error
 
-  build-macos:
-    needs: prepare
-    runs-on: macos-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          persist-credentials: false
-      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
-        with:
-          go-version: "1.27.4"
-          cache-dependency-path: app/go.sum
-      - name: Build macOS universal disk image
-        env:
-          VERSION: ${{ needs.prepare.outputs.version }}
-          TARGETS: "darwin/arm64 darwin/amd64"
-          KEEP_STAGE: "1"
-        run: |
-          sh app/deploy/desktop.sh
-          sh app/deploy/installers.sh dmg
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d27597364c9af683 # v7.0.2
-        with:
-          name: desktop-macos-dmg
-          path: app/dist/desktop/OpenCertAcademy-*.dmg
-          if-no-files-found: error
-
   publish:
-    needs: [prepare, build-linux, build-macos]
+    needs: [prepare, build-linux]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -100,8 +74,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          name: desktop-linux-windows
           path: release-assets
-          merge-multiple: true
       - name: Generate SHA256SUMS and publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -117,9 +91,9 @@ jobs:
 
           ### Installers
           - **Windows**: \`OpenCertAcademy-$VERSION-windows-x64-setup.exe\` or \`windows-arm64-setup.exe\` (per-user install, no admin prompt)
-          - **macOS**: \`OpenCertAcademy-$VERSION-macos-universal.dmg\` (Apple silicon and Intel)
           - **Debian / Ubuntu**: \`OpenCertAcademy-$VERSION-linux-x64.deb\` or \`linux-arm64.deb\`
           - **Fedora / RHEL / openSUSE**: \`OpenCertAcademy-$VERSION-linux-x64.rpm\` or \`linux-arm64.rpm\`
+          - **macOS**: \`OpenCertAcademy-$VERSION-macos-universal.dmg\` (attached when the macOS build finishes)
 
           ### Portable archives
           - **Windows**: \`OpenCertAcademy-$VERSION-windows-x64.zip\`, \`windows-arm64.zip\` (unpack and double-click \`OpenCertAcademy.exe\`)
@@ -135,3 +109,35 @@ jobs:
             --notes-file ../release-notes.md \
             --latest \
             OpenCertAcademy-* SHA256SUMS
+
+  build-macos:
+    needs: [prepare, publish]
+    runs-on: macos-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: "1.27.4"
+          cache-dependency-path: app/go.sum
+      - name: Build and attach macOS universal disk image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          TARGETS: "darwin/arm64 darwin/amd64"
+          KEEP_STAGE: "1"
+        run: |
+          set -euo pipefail
+          sh app/deploy/desktop.sh
+          sh app/deploy/installers.sh dmg
+          cd app/dist/desktop
+          dmg="OpenCertAcademy-$VERSION-macos-universal.dmg"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS --output SHA256SUMS.prev
+          shasum -a 256 "$dmg" >>SHA256SUMS.prev
+          LC_ALL=C sort -k2 SHA256SUMS.prev >SHA256SUMS
+          gh release upload "$TAG" "$dmg" SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
