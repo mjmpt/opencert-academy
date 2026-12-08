@@ -267,7 +267,13 @@ img, svg { max-width: 100%; }
 .nav-search { display: inline-flex; align-items: center; gap: .35em; }
 .nav-search .i { width: 18px; height: 18px; }
 .nav-search-l { display: none; }
-@media (max-width: 900px) { .nav-search-l { display: inline; } }
+.nav-donate { display: inline-flex; align-items: center; gap: .38em; border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line-2)); background: var(--accent-soft); color: var(--ink) !important; }
+.nav-donate .i { width: 17px; height: 17px; color: var(--accent); flex: none; }
+.nav-donate:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)) !important; color: var(--ink) !important; }
+@media (max-width: 900px) {
+  .nav-search-l { display: inline; }
+  .nav-donate { border: 0; border-bottom: 1px solid var(--line); background: transparent; border-radius: 0; }
+}
 
 /* ---------- buttons, forms, notices ---------- */
 [dir="rtl"] { --sx: -1; }
@@ -1258,3 +1264,16 @@ form.quiz > .qbar { position: sticky; top: 63px; z-index: 30; background: var(--
 .code-copy { position: absolute; top: 8px; right: 8px; font-family: var(--mono); font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--surface); border: 1px solid var(--line-2); border-radius: 6px; padding: .28em .65em; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
 .code-copy:hover, .code-copy:focus-visible { color: var(--brand); border-color: var(--brand); }
 .code-copy.copied { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+
+/* ---------- support / donate page ---------- */
+.support-page { padding-block: 1.5rem 2.5rem; }
+.support-card { background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-lg); box-shadow: var(--shadow-md); padding: clamp(1.5rem, 4vw, 2.5rem); }
+.support-eyebrow { display: inline-flex; align-items: center; gap: .45em; margin: 0 0 .85em; font-family: var(--mono); font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.support-eyebrow .i { width: 16px; height: 16px; flex: none; }
+.support-card h1 { margin: 0 0 .55em; }
+.support-card .lead { font-size: 1.06rem; line-height: 1.6; color: var(--ink); margin: 0 0 1em; }
+.support-card > p { color: var(--ink-2); line-height: 1.68; margin: 0 0 1em; }
+.support-actions { margin: 1.5rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.donate-btn .i { width: 1.15em; height: 1.15em; }
+.support-note { display: flex; align-items: flex-start; gap: .5em; margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); line-height: 1.55; }
+.support-note .i { width: 15px; height: 15px; margin-top: .22em; flex: none; color: var(--muted); }

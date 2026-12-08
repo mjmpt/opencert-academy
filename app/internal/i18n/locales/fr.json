@@ -657,5 +657,12 @@
   "static.loading": "Chargement des questions.",
   "static.load_fail": "Impossible de charger les questions. Vérifiez votre connexion et rechargez la page.",
   "static.no_attempt": "Cet examen blanc n'est plus conservé dans ce navigateur.",
-  "static.noscript": "Cette page nécessite JavaScript."
+  "static.noscript": "Cette page nécessite JavaScript.",
+  "nav.donate": "Faire un don",
+  "donate.eyebrow": "Projet indépendant",
+  "donate.title": "Soutenir OpenCert Academy",
+  "donate.lead": "OpenCert Academy est conçu, soutenu et maintenu par une seule personne. Chaque leçon, examen blanc et parcours est gratuit, sans publicité, sans accès payant et sans traceur.",
+  "donate.body": "Garder les cours précis, à jour et accessibles gratuitement demande un travail régulier ainsi que des frais de domaine et d'hébergement. Si ce projet vous a aidé à préparer une certification, offrir un café est très apprécié.",
+  "donate.cta": "Offrir un café via PayPal",
+  "donate.note": "Les dons sont des contributions volontaires traitées directement sur PayPal (www.paypal.com). OpenCert Academy ne traite ni ne stocke vos informations de paiement, et tous les cours restent gratuits."
 }

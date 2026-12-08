@@ -657,5 +657,12 @@
   "static.loading": "問題を読み込んでいます。",
   "static.load_fail": "問題を読み込めませんでした。接続を確認してページを再読み込みしてください。",
   "static.no_attempt": "この模擬試験はこのブラウザーにもう保存されていません。",
-  "static.noscript": "このページには JavaScript が必要です。"
+  "static.noscript": "このページには JavaScript が必要です。",
+  "nav.donate": "寄付",
+  "donate.eyebrow": "個人運営プロジェクト",
+  "donate.title": "OpenCert Academy を支援する",
+  "donate.lead": "OpenCert Academy は一人で開発・保守・運営している独立プロジェクトです。すべてのレッスン、模擬試験、学習パスは無料で、広告もペイウォールもトラッカーもありません。",
+  "donate.body": "教材を正確かつ最新に保ち無料で公開し続けるには、継続的な作業とドメインやホスティングの費用がかかります。資格取得の学習に役立ったと感じていただけたら、コーヒー一杯分のご支援をいただけると嬉しいです。",
+  "donate.cta": "PayPal でコーヒーを贈る",
+  "donate.note": "寄付は任意の支援であり、PayPal (www.paypal.com) 上で直接処理されます。OpenCert Academy がお支払い情報を受け取ったり保存したりすることはありません。すべてのコースは引き続き無料で利用できます。"
 }

@@ -657,5 +657,12 @@
   "static.loading": "Carregando as questões.",
   "static.load_fail": "Não foi possível carregar as questões. Verifique sua conexão e recarregue a página.",
   "static.no_attempt": "Este simulado não está mais guardado neste navegador.",
-  "static.noscript": "Esta página precisa de JavaScript."
+  "static.noscript": "Esta página precisa de JavaScript.",
+  "nav.donate": "Doar",
+  "donate.eyebrow": "Projeto independente",
+  "donate.title": "Apoie a OpenCert Academy",
+  "donate.lead": "A OpenCert Academy é construída, mantida e apoiada por apenas uma pessoa. Todas as aulas, simulados e trilhas de estudo são gratuitos, sem anúncios, sem barreiras pagas e sem rastreadores.",
+  "donate.body": "Manter os cursos precisos, atualizados e abertos a todos exige trabalho contínuo e custos de domínio e hospedagem. Se este projeto ajudou você a se preparar para uma certificação, pagar um café será muito bem-vindo.",
+  "donate.cta": "Pagar um café com PayPal",
+  "donate.note": "As doações são contribuições voluntárias processadas diretamente no PayPal (www.paypal.com). A OpenCert Academy nunca acessa nem armazena seus dados de pagamento, e todos os cursos continuam gratuitos."
 }

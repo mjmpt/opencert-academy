@@ -657,5 +657,12 @@
   "static.loading": "Die Fragen werden geladen.",
   "static.load_fail": "Die Fragen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und laden Sie die Seite neu.",
   "static.no_attempt": "Diese Übungsprüfung ist in diesem Browser nicht mehr gespeichert.",
-  "static.noscript": "Diese Seite braucht JavaScript."
+  "static.noscript": "Diese Seite braucht JavaScript.",
+  "nav.donate": "Spenden",
+  "donate.eyebrow": "Unabhängiges Projekt",
+  "donate.title": "OpenCert Academy unterstützen",
+  "donate.lead": "OpenCert Academy wird von einer einzigen Person entwickelt, betreut und gepflegt. Jede Lektion, jede Übungsprüfung und jeder Lernpfad ist kostenlos, ohne Werbung, ohne Bezahlschranke und ohne Tracker.",
+  "donate.body": "Die Kurse aktuell, präzise und frei zugänglich zu halten, erfordert laufende Arbeit sowie Kosten für Domain und Hosting. Wenn dieses Projekt Ihnen bei der Prüfungsvorbereitung geholfen hat, ist ein Kaffee sehr willkommen.",
+  "donate.cta": "Einen Kaffee über PayPal spenden",
+  "donate.note": "Spenden sind freiwillige Zuwendungen und werden direkt über PayPal (www.paypal.com) abgewickelt. OpenCert Academy verarbeitet oder speichert keine Zahlungsdaten, und alle Kurse bleiben für alle kostenlos."
 }

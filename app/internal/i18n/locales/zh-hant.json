@@ -657,5 +657,12 @@
   "static.loading": "正在載入題目。",
   "static.load_fail": "無法載入題目。請檢查網路連線並重新載入頁面。",
   "static.no_attempt": "此模擬考試已不再保存在這個瀏覽器中。",
-  "static.noscript": "此頁面需要 JavaScript。"
+  "static.noscript": "此頁面需要 JavaScript。",
+  "nav.donate": "捐贈",
+  "donate.eyebrow": "獨立專案",
+  "donate.title": "支持 OpenCert Academy",
+  "donate.lead": "OpenCert Academy 由個人獨立開發、支援與維護。所有課程、模擬測驗與學習路徑皆免費開放，沒有廣告、沒有付費牆，也沒有追蹤器。",
+  "donate.body": "維持課程準確、持續更新並免費提供需要長期投入，以及網域與託管等日常開銷。如果這個專案協助了您的認證備考，請作者喝一杯咖啡將非常感謝。",
+  "donate.cta": "透過 PayPal 請喝一杯咖啡",
+  "donate.note": "捐贈屬於自願贈與，直接在 PayPal (www.paypal.com) 上完成處理。OpenCert Academy 不會接觸或儲存您的付款資訊，所有課程始終對所有人免費。"
 }
