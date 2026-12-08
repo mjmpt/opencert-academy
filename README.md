@@ -97,7 +97,7 @@ Each English lesson follows one depth standard (`docs/content-depth.md`): a real
 - **One question per screen** with keyboard controls, and answers kept if the tab closes.
 - **Progress tracking**: lessons done, a "pick up where you left off" link, simulation history with domain scores, a backup file (browser) or data export (desktop app).
 - **Certification paths** by level and role, with adjacent skills.
-- **Technical Press editorial design**: light (warm archival paper) and dark (warm obsidian) themes, instant catalog filtering with `/` search shortcut, one-click copy on lesson code blocks, mobile layout, and full right-to-left support.
+- **Cobalt Studio interface**: product-first course catalog with live search (`/` shortcut) and vendor filter tabs, light and dark themes, one-click copy on lesson code blocks, mobile layout, and full right-to-left support.
 
 ![Lesson page](docs/screenshots/lesson.png)
 ![Course page](docs/screenshots/course.png)

@@ -532,8 +532,8 @@ func (s *Server) manifest(base string) []byte {
 		"start_url":        base + "/",
 		"scope":            base + "/",
 		"display":          "standalone",
-		"background_color": "#F4EFE6",
-		"theme_color":      "#141210",
+		"background_color": "#FFFFFF",
+		"theme_color":      "#1D4ED8",
 		"icons": []map[string]string{
 			{"src": base + "/static/icon.svg", "sizes": "any", "type": "image/svg+xml"},
 			{"src": base + "/static/icon-192.png", "sizes": "192x192", "type": "image/png"},
