@@ -6,12 +6,15 @@
 #
 #   sh app/deploy/desktop.sh            all targets
 #   VERSION=1.0.0 sh app/deploy/desktop.sh
+#   KEEP_STAGE=1 sh app/deploy/desktop.sh   keep the unpacked trees for installers.sh
 #
-# Output: app/dist/desktop/OpenCertAcademy-<version>-<os>-<cpu>.zip|.tar.gz
-# and SHA256SUMS. Windows gets a .zip; macOS and Linux get .tar.gz, which keeps
-# the executable bit.
+# Output: app/dist/desktop/OpenCertAcademy-<version>-<os>-<cpu>.zip|.tar.gz,
+# SHA256SUMS and VERSION. Windows gets a .zip; macOS and Linux get .tar.gz,
+# which keeps the executable bit. installers.sh turns the kept trees into
+# setup programs and packages.
 set -eu
 export PATH=/usr/local/go/bin:$PATH
+command -v go >/dev/null || { echo "Go not found (install Go 1.27 or newer)" >&2; exit 1; }
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 VERSION=${VERSION:-$(date -u +%Y.%m.%d)}
@@ -20,6 +23,7 @@ TARGETS=${TARGETS:-"windows/amd64 windows/arm64 darwin/arm64 darwin/amd64 linux/
 
 rm -rf "$OUT"
 mkdir -p "$OUT/stage"
+echo "$VERSION" >"$OUT/VERSION"
 
 for target in $TARGETS; do
 	os=${target%/*}
@@ -71,7 +75,7 @@ for target in $TARGETS; do
 	esac
 done
 
-rm -rf "$OUT/stage"
+[ "${KEEP_STAGE:-}" = 1 ] || rm -rf "$OUT/stage"
 cd "$OUT"
 if command -v sha256sum >/dev/null; then
 	sha256sum OpenCertAcademy-* >SHA256SUMS
