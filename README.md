@@ -81,13 +81,13 @@ To build a program you can keep and start without Go: `go build -o oca ./cmd/oca
 
 | | |
 |---|---|
-| Courses | 24 certifications from 8 vendors |
-| Lessons | 4,168 (768 in English, the rest translations) |
-| Practice questions | 13,092 |
+| Courses | 32 certifications from 13 vendor catalogs (and growing) |
+| Lessons | 5,146+ (English courses plus vendor-language translations) |
+| Practice questions | 15,610+ |
 | Course languages | 13: English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish |
 | Interface languages | 16, including right-to-left Arabic and Urdu |
 
-Courses: AZ-900, AZ-104, AZ-305, AI-901, SC-900, SC-200 (Microsoft); CLF-C02, AIF-C01, SAA-C03, DVA-C02 (AWS); Cloud Digital Leader, Associate Cloud Engineer, Professional Cloud Architect (Google Cloud); CCNA, CyberOps Associate (Cisco); A+, Network+, Security+, CySA+ (CompTIA); CC, CISSP, CCSP (ISC2); JNCIA-Junos (Juniper); HPE6-A85 (HPE Aruba Networking).
+Courses: AZ-900, AZ-104, AZ-305, AI-901, AI-103, SC-900, SC-200, SC-500 (Microsoft); CLF-C02, AIF-C01, SAA-C03, DVA-C02, AIP-C01 (AWS); Cloud Digital Leader, Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect (Google Cloud); CCNA, CyberOps Associate (Cisco); A+, Network+, Security+, CySA+ (CompTIA); CC, CISSP, CCSP (ISC2); JNCIA-Junos (Juniper); HPE6-A85 (HPE Aruba Networking); 1Z0-811 Java Foundations (Oracle); PCEP (Python Institute); JSE (JS Institute); CPE (C++ Institute).
 
 Each English lesson follows one depth standard (`docs/content-depth.md`): a real admin scenario, the concepts, how it works in practice, common traps, the exam focus and a summary, at 1,100 words or more. A checkpoint quiz follows every three lessons.
 
@@ -97,7 +97,7 @@ Each English lesson follows one depth standard (`docs/content-depth.md`): a real
 - **One question per screen** with keyboard controls, and answers kept if the tab closes.
 - **Progress tracking**: lessons done, a "pick up where you left off" link, simulation history with domain scores, a backup file (browser) or data export (desktop app).
 - **Certification paths** by level and role, with adjacent skills.
-- **Light and dark themes**, mobile layout, full right-to-left support.
+- **Technical Press editorial design**: light (warm archival paper) and dark (warm obsidian) themes, instant catalog filtering with `/` search shortcut, one-click copy on lesson code blocks, mobile layout, and full right-to-left support.
 
 ![Lesson page](docs/screenshots/lesson.png)
 ![Course page](docs/screenshots/course.png)
@@ -117,7 +117,7 @@ Reviewers and native speakers are very welcome: see [CONTRIBUTING.md](CONTRIBUTI
 ## How it is built
 
 - **Go**, one binary, server-rendered HTML, no client framework. SQLite (pure Go driver, no cgo), so one build script produces every desktop package.
-- **Browser edition**: `oca static` renders every page through the same templates into plain files, with the question banks as JSON, a service worker for offline use and a small script (`static.js`) that keeps progress in the browser. The `pages` workflow builds it and publishes it to GitHub Pages; it is started by hand.
+- **Browser edition**: `oca static` renders every page through the same templates into plain files, with the question banks as JSON, a service worker for offline use and a small script (`static.js`) that keeps progress in the browser. The `pages` workflow builds it and publishes it to GitHub Pages on push to `main`.
 - Strict security headers (CSP without `unsafe-inline`), CSRF tokens, rate limits, parameterized SQL only.
 - `app/scan.sh` runs gofmt, vet, all tests, the style lint, the content rules, govulncheck and gosec. CI runs the same script.
 - Content lives as Markdown and YAML under `content/<vendor>/<exam>/<lang>/`, exam facts under `data/`. Exam facts (languages, question counts, time limits, passing scores) are recorded only after they are checked on the vendor's own page, with the URL and the date.
@@ -128,7 +128,7 @@ Run it from source (Linux, macOS or WSL, Go 1.27):
 ```
 cd app
 go run ./cmd/oca local          # offline edition, opens http://127.0.0.1:8642/
-go run ./cmd/oca static -out ../_site -base /opencert-academy   # browser edition
+go run ./cmd/oca static -out ../_site -base ""   # browser edition
 go run ./cmd/oca check          # content rules
 sh scan.sh                      # full check, same as CI
 sh deploy/desktop.sh            # build the six desktop packages into app/dist/desktop/
