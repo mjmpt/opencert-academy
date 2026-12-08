@@ -1,0 +1,43 @@
+id: pcap-q-0125
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A counter must increase each time it is called. The first version of the code is below, and it fails.
+  def make_counter():
+      count = 0
+      def step():
+          count += 1
+          return count
+      return step
+  counter = make_counter()
+question: "Which single change lets counter() return 1 the first time it is called?"
+options:
+  - { id: a, text: "Add nonlocal count before count += 1" }
+  - { id: b, text: "Replace count += 1 with count = 0" }
+  - { id: c, text: "Add global count before count += 1" }
+  - { id: d, text: "Delete the return count line" }
+answer: [a]
+explanation:
+  correct: "The nonlocal statement lets step rebind the count name from the enclosing function. The first call then makes count 1 and returns it."
+  wrong:
+    b: "count = 0 sets the value to 0 on every call, so the function returns 0."
+    c: "global refers to the module scope. count is not a module-level name, so this does not reach the enclosing count."
+    d: "Without the return statement, the function returns None."
+sources:
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "Simple statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["If a name is not bound in any nonlocal scope"]
+  - url: https://docs.python.org/3/glossary.html
+    title: "Glossary (Python documentation)"
+    checked: 2026-12-08
+    expect: ["May be explicitly defined with the nonlocal keyword to allow write access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

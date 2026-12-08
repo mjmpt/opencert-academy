@@ -1,0 +1,31 @@
+id: mist-q-0008
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regional engineer holds the Network Admin role restricted to a specific site group. During a rollout, the engineer tries to claim a new AP into the organization and open a support ticket from the Mist dashboard."
+question: "What is the outcome of those two attempts?"
+options:
+  - { id: a, text: "Both attempts fail because a Network Admin scoped to a site group cannot claim APs or access support tickets from the GUI" }
+  - { id: b, text: "Claiming the AP succeeds, while opening a support ticket requires Super User approval" }
+  - { id: c, text: "Opening a support ticket succeeds, while claiming the AP requires switching to the Mist AI mobile app" }
+  - { id: d, text: "Both attempts succeed as long as two-factor authentication is enabled on the engineer's account" }
+answer: [a]
+explanation:
+  correct: "A Network Admin scoped to a site group or specific sites has read/write access to allowed sites only; they cannot configure organization-level features, claim APs, or access support tickets from the GUI."
+  wrong:
+    b: "Only Super Users (and Installers for AP claiming) can claim APs; site-group Network Admins cannot claim APs."
+    c: "Opening or updating support tickets from the GUI is available to Network Admins with All Sites access (and Super Users), not site-group Network Admins."
+    d: "Two-factor authentication strengthens login security but does not expand RBAC permissions."
+sources:
+  - url: https://www.mist.com/documentation/administrator-roles/
+    title: "Administrator Roles, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["site group or specific sites access", "no access to support tickets from the gui"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

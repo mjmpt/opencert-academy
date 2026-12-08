@@ -1,0 +1,31 @@
+id: pcap-q-0084
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A design document describes a class that takes all its behavior from a single parent class."
+question: "A class that inherits from one base class is called a ____ class."
+options:
+  - { id: a, text: "derived" }
+  - { id: b, text: "static" }
+  - { id: c, text: "abstract" }
+  - { id: d, text: "private" }
+answer: [a]
+explanation:
+  correct: "The tutorial names a class that inherits from a base class a derived class, written as DerivedClassName(BaseClassName)."
+  wrong:
+    b: "The tutorial does not use static for inheritance. A class that inherits from a base is a derived class."
+    c: "The tutorial does not use abstract for inheritance. The page names the inheriting class a derived class."
+    d: "private refers to names with leading underscores, as the private variables section describes. It does not name an inheriting class."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["The syntax for a derived class definition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

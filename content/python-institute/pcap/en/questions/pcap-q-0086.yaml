@@ -1,0 +1,31 @@
+id: pcap-q-0086
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team defines class Logger(FileWriter, ConsoleWriter). Both base classes have a method named write."
+question: "Which base class is searched first when Logger().write() is looked up?"
+options:
+  - { id: a, text: "FileWriter" }
+  - { id: b, text: "ConsoleWriter" }
+  - { id: c, text: "object" }
+  - { id: d, text: "Both are searched at the same time" }
+answer: [a]
+explanation:
+  correct: "The search for inherited attributes goes depth-first and left-to-right, so FileWriter, the first listed base, is searched first."
+  wrong:
+    b: "ConsoleWriter is listed second, so it is searched after FileWriter in the left-to-right order."
+    c: "object is the ultimate base. It is searched after the listed bases, not first."
+    d: "The lookup does not search bases at the same time. It goes one base at a time, left to right."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["depth-first, left-to-right"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

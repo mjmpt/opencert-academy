@@ -1,0 +1,42 @@
+id: pcap-q-0126
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer keeps a running total inside a closure. The inner function must write to the total of its enclosing function."
+question: |
+  def make_total():
+      total = 0
+      def add(n):
+          ____ total
+          total += n
+          return total
+      return add
+options:
+  - { id: a, text: "nonlocal" }
+  - { id: b, text: "global" }
+  - { id: c, text: "static" }
+  - { id: d, text: "extern" }
+answer: [a]
+explanation:
+  correct: "The nonlocal statement allows write access to a name bound in an enclosing scope. Here that name is total in make_total."
+  wrong:
+    b: "global refers to the module scope. total is bound in make_total, so global would not reach it."
+    c: "Python has no static keyword for this. The glossary shows nonlocal as the way to allow write access to an enclosing name."
+    d: "Python has no extern keyword for this. The glossary shows nonlocal as the way to allow write access to an enclosing name."
+sources:
+  - url: https://docs.python.org/3/glossary.html
+    title: "Glossary (Python documentation)"
+    checked: 2026-12-08
+    expect: ["May be explicitly defined with the nonlocal keyword to allow write access"]
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "Simple statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["If a name is not bound in any nonlocal scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

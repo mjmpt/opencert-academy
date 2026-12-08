@@ -1,0 +1,30 @@
+id: mist-q-0010
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise identity team configures SAML 2.0 Single Sign-On (SSO) between Okta and Juniper Mist for administrator logins."
+question: "Which two statements accurately describe Mist SAML 2.0 administrator SSO? (Choose two.)"
+options:
+  - { id: a, text: "A Mist organization supports only one SAML SSO configuration at a time" }
+  - { id: b, text: "The SAML assertion must include NameID and Role attributes with exact capitalization unless a default_role is set via API" }
+  - { id: c, text: "SSO administrators should use user-based API tokens rather than Org API tokens for automation scripts" }
+  - { id: d, text: "The very first login for a new SSO user must be IdP-initiated, and keeping a local Super User account is recommended as a fallback" }
+answer: [b, d]
+explanation:
+  correct: "Mist requires NameID and Role attributes (case-sensitive) in the SAML assertion unless default_role is configured via API, and the user's very first login must be IdP-initiated while retaining a local Super User account avoids lockouts if SSO fails."
+  wrong:
+    a: "Mist supports multiple SSO configurations within a single organization (such as dev and production)."
+    c: "SSO users do not support user-based API tokens; they use Org API tokens or local service accounts."
+sources:
+  - url: https://www.mist.com/documentation/mist-sso-faq/
+    title: "Mist SSO FAQ, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["very first login for a sso user to mist must be idp initiated", "keep a local user as super user"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

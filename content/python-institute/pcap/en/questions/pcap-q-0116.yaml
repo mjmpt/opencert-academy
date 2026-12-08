@@ -1,0 +1,35 @@
+id: pcap-q-0116
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A report sorts a list of names by length. The developer wants a short function that returns the length of a name, without a def statement."
+question: "Which expression creates that function?"
+options:
+  - { id: a, text: "lambda s: s.length" }
+  - { id: b, text: "lambda: len(s)" }
+  - { id: c, text: "lambda s len(s)" }
+  - { id: d, text: "lambda s: len(s)" }
+answer: [d]
+explanation:
+  correct: "A lambda takes a parameter list, a colon, and one expression. len(s) returns the length of the parameter s."
+  wrong:
+    a: "Strings have no length attribute. len is a built-in function that takes the string as an argument."
+    b: "The lambda has no parameter named s, so s is not defined inside the function body."
+    c: "A lambda needs a colon after the parameter list. Without it, the code is not valid syntax."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Lambda Expressions", "syntactically restricted to a single expression"]
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["cannot contain statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

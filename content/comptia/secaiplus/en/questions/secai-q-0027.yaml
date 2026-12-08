@@ -1,0 +1,31 @@
+id: secai-q-0027
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization indexes Finance and HR documents in Azure AI Search (Foundry IQ) for a company-wide RAG chatbot. An engineer asks whether Finance policies could be surfaced when a sales representative queries the bot."
+question: "Which access control mechanism ensures users only retrieve RAG chunks they are authorized to read?"
+options:
+  - { id: a, text: "Instructing the LLM in the system prompt to verify the employee's department title" }
+  - { id: b, text: "Applying a shared anonymous API key to all search queries" }
+  - { id: c, text: "Document-level security trimming using Microsoft Entra ID permission metadata or query-time access filters" }
+  - { id: d, text: "Caching every Finance answer globally to reduce vector search latency" }
+answer: [c]
+explanation:
+  correct: "Foundry IQ (Azure AI Search) enforces document-level security trimming and knowledge source access controls using Microsoft Entra ID permission metadata or query-time filters so users only retrieve authorized content."
+  wrong:
+    a: "Delegating authorization checks to an LLM system prompt is non-deterministic and vulnerable to prompt injection."
+    b: "A shared anonymous key bypasses user identity context and exposes restricted documents to everyone."
+    d: "Global answer caching across users with different permissions risks severe cross-user data leakage."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview
+    title: "Retrieval-augmented generation (RAG) in Foundry IQ"
+    checked: 2026-12-08
+    expect: ["Document-level security trimming", "authorized content"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

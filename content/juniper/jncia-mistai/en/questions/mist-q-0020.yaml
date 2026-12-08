@@ -1,0 +1,31 @@
+id: mist-q-0020
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Super User logs into the Mist dashboard and sees a warning banner stating that one or more subscriptions have exceeded their entitled usage. Under Organization > Subscriptions, Wi-Fi Management shows status Exceeded."
+question: "What caused the subscription status to change to Exceeded?"
+options:
+  - { id: a, text: "The number of APs on sites with that feature enabled exceeds the number of active entitled subscriptions in the org" }
+  - { id: b, text: "The organization's 90-day free trial expired before an activation code was entered" }
+  - { id: c, text: "Subscriptions were bound to specific AP MAC addresses that were later RMA-replaced" }
+  - { id: d, text: "API calls from the organization exceeded 5,000 requests in a single hour" }
+answer: [a]
+explanation:
+  correct: "Subscriptions are applied at the site level (not tied to hardware); Exceeded means the usage count of APs on sites with that feature enabled is greater than the organization's active entitled subscription count."
+  wrong:
+    b: "Expired trials or expired paid subscriptions show as Expired or Inactive, not Exceeded."
+    c: "Mist subscriptions are applied at the site level and are not tied to specific hardware serials or MACs."
+    d: "API rate limits (5,000 calls/hour) do not affect subscription entitlement status."
+sources:
+  - url: https://www.mist.com/documentation/subscriptions-and-activations/
+    title: "Subscriptions and Activations, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["exceeded", "entitled", "site level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

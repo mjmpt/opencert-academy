@@ -1,0 +1,31 @@
+id: soa-q-0040
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An RDS DB instance keeps automated backups for seven days. The compliance team now needs point-in-time recovery for 30 days. The change must not affect the running database."
+question: "What should the engineer change?"
+options:
+  - { id: a, text: "The backup retention period, set to 30 days" }
+  - { id: b, text: "The instance class, set to a larger size" }
+  - { id: c, text: "The storage type, set to a faster volume" }
+  - { id: d, text: "The parameter group, set to a new engine version" }
+answer: [a]
+explanation:
+  correct: "Automated backups and point-in-time recovery follow the backup retention period. Setting it to 30 days keeps recovery points for that long."
+  wrong:
+    b: "The instance class sets compute and memory. It does not control how long backups are kept."
+    c: "The storage type sets disk performance. It does not change the backup retention."
+    d: "The parameter group holds engine settings. It is not the retention setting for backups."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html
+    title: "Introduction to backups"
+    checked: 2026-12-08
+    expect: ["backup retention period"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

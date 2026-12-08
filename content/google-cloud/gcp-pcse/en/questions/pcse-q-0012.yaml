@@ -1,0 +1,35 @@
+id: pcse-q-0012
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Engineers must only access production Google Cloud resources and the Google Cloud console from corporate-managed laptops that meet endpoint encryption and OS patch requirements, even when their identity credentials are valid."
+question: "Which solution enforces device posture checks during authentication and access?"
+options:
+  - { id: a, text: "Access Context Manager access levels with Chrome Enterprise Premium (Context-Aware Access)" }
+  - { id: b, text: "VPC firewall ingress rules filtering by MAC address" }
+  - { id: c, text: "Cloud DNS forwarding zones" }
+  - { id: d, text: "Google Cloud Directory Sync exclusion filters" }
+answer: [a]
+explanation:
+  correct: "Access Context Manager access levels paired with Chrome Enterprise Premium (Context-Aware Access) evaluate device attributes, IP ranges, and security posture before allowing access to Google Cloud resources."
+  wrong:
+    b: "VPC firewall rules operate at Layer 3/4 inside a VPC and cannot inspect endpoint OS patch or disk encryption posture over the internet."
+    c: "Cloud DNS forwarding zones control DNS resolution routing, not endpoint device trust."
+    d: "GCDS filters decide which users or groups sync from LDAP, not whether a laptop is corporate-managed."
+sources:
+  - url: https://cloud.google.com/access-context-manager/docs/overview
+    title: "Access Context Manager Overview"
+    checked: 2026-12-08
+    expect: ["Access Context Manager", "access level"]
+  - url: https://cloud.google.com/context-aware-access/docs/overview
+    title: "Chrome Enterprise Premium overview"
+    checked: 2026-12-08
+    expect: ["Chrome Enterprise Premium"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

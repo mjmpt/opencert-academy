@@ -1,0 +1,33 @@
+id: pcap-q-0108
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A developer needs the main diagonal of a 3 by 3 grid.
+  grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+question: "Which expression returns [1, 5, 9]?"
+options:
+  - { id: a, text: "[grid[i][i] for i in range(3)]" }
+  - { id: b, text: "[row[0] for row in grid]" }
+  - { id: c, text: "[grid[0][i] for i in range(3)]" }
+  - { id: d, text: "[[grid[i][j] for j in range(3)] for i in range(3)]" }
+answer: [a]
+explanation:
+  correct: "Each item reads row i and column i, which is a cell on the diagonal. The result is [1, 5, 9]."
+  wrong:
+    b: "row[0] reads the first column, which gives [1, 4, 7]."
+    c: "grid[0][i] reads the first row, which gives [1, 2, 3]."
+    d: "This builds the whole grid again as a list of lists, not the diagonal."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Nested List Comprehensions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

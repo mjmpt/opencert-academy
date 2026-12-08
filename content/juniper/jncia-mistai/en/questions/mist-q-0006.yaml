@@ -1,0 +1,31 @@
+id: mist-q-0006
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An upstream firewall change temporarily drops outbound HTTPS traffic from a branch office. An administrator asks how quickly the Mist cloud marks an AP as disconnected and how the AP confirms cloud recovery once the rule is fixed."
+question: "Which mechanism detects cloud unreachability and restoration for a Mist AP?"
+options:
+  - { id: a, text: "The AP sends ICMP heartbeats every 30 seconds, is marked disconnected after 5 minutes, and probes manage.mist.com" }
+  - { id: b, text: "The AP sends ap-stats every 2 seconds, is marked disconnected after 90 seconds without stats, and probes ep-terminator.mistsys.net to confirm restoration" }
+  - { id: c, text: "The cloud polls the AP every 10 seconds over TCP 2200 and marks it disconnected after 3 missed polls" }
+  - { id: d, text: "The AP sends keepalives every 60 seconds and requires a manual reboot to rejoin the cloud" }
+answer: [b]
+explanation:
+  correct: "A Mist AP sends ap-stats to the cloud every 2 seconds; if the cloud receives no stats for 90 seconds it marks the AP disconnected, and the AP probes ep-terminator.mistsys.net to detect when cloud connectivity returns."
+  wrong:
+    a: "APs use ap-stats every 2 seconds (not ICMP) and reconnect via ep-terminator.mistsys.net, not manage.mist.com."
+    c: "TCP 2200 (oc-term.mistsys.net) is used by EX switches and SRX gateways, not Mist APs."
+    d: "APs automatically reconnect to ep-terminator.mistsys.net without requiring a manual reboot."
+sources:
+  - url: https://www.mist.com/documentation/ap-connectivity-to-the-mist-cloud/
+    title: "AP Connectivity to the Mist Cloud, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["every 2 seconds", "90 sec", "ep-terminator.mistsys.net"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

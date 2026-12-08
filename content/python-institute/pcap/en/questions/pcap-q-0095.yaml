@@ -1,0 +1,44 @@
+id: pcap-q-0095
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class Point:
+    def __init__(self, x, y=0):
+        self.x = x
+        self.y = y
+
+p = Point(3)
+print(p.x, p.y)
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "3 0" }
+  - { id: b, text: "3 3" }
+  - { id: c, text: "An error, because y has no argument" }
+  - { id: d, text: "None 0" }
+answer: [a]
+explanation:
+  correct: "y has the default value 0, so the call with one argument is valid. x is 3 and y is 0."
+  wrong:
+    b: "y is not copied from x. It takes its own default value, 0, when no argument is given."
+    c: "A parameter with a default value does not need an argument. The default is used."
+    d: "The argument 3 is bound to x, so x is 3, not None."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "4. More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["The default values are evaluated at the point of function definition"]
+  - url: https://docs.python.org/3/reference/datamodel.html
+    title: "Data model (Python reference)"
+    checked: 2026-12-08
+    expect: ["Called after the instance has been created"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

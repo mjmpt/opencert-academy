@@ -1,0 +1,31 @@
+id: mist-q-0038
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization adopts Juniper Mist Routing Assurance for AIOps observability of its enterprise core routing infrastructure and wants administrators to access it directly from the Mist portal."
+question: "How is Routing Assurance integrated with a Mist organization, and where does it appear in the UI?"
+options:
+  - { id: a, text: "Configure the Routing Assurance organization ID and API token under Organization > Settings; a Core Routers option appears under the WAN Edges menu for org-level admins" }
+  - { id: b, text: "Claim core routers with Mist AP activation codes under Organization > Inventory > Claim APs" }
+  - { id: c, text: "Enable Routing Assurance per site under Wireless > WLAN Templates" }
+  - { id: d, text: "Link a Juniper support account under My Account, which enables Routing Assurance under Organization > Audit Logs" }
+answer: [a]
+explanation:
+  correct: "You integrate Routing Assurance via the Routing Assurance Integration tile on Organization > Settings using the Routing Assurance org ID and API token (one-to-one mapping), which adds a Core Routers menu option under WAN Edges for org-level admins."
+  wrong:
+    b: "Routing Assurance integration uses an org ID and API token rather than AP claim codes."
+    c: "WLAN Templates configure wireless SSIDs, not core routing observability."
+    d: "Linking a Juniper support account populates Installed Base hardware/contract/SIRT/PBN details, not Routing Assurance."
+sources:
+  - url: https://www.mist.com/documentation/november-7th-2024-updates/
+    title: "November 7th 2024 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["routing assurance integration", "core routers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

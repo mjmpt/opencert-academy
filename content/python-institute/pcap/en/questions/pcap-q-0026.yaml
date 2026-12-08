@@ -1,0 +1,35 @@
+id: pcap-q-0026
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer closes a file in a try statement, and the file must be closed even when an error occurs."
+question: "The clause that runs whether or not an exception was raised is named ____."
+options:
+  - { id: a, text: "else" }
+  - { id: b, text: "except" }
+  - { id: c, text: "finally" }
+  - { id: d, text: "always" }
+answer: [c]
+explanation:
+  correct: "The finally clause holds clean-up code. It always runs, even when the try block returns or an exception is not handled."
+  wrong:
+    a: "else runs only when the try block raised no exception."
+    b: "except runs only for the exceptions it names."
+    d: "always is not a Python keyword."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "8. Errors and Exceptions (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["finally clause"]
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "7. Compound statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["always executes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcse-q-0028
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A central security team wants mandatory egress and ingress firewall rules enforced across every VPC in the Production folder before project-level VPC firewall rules are evaluated, while allowing application teams to manage non-conflicting project rules."
+question: "Which Cloud Next Generation Firewall feature meets this requirement?"
+options:
+  - { id: a, text: "Network tags shared across unrelated projects" }
+  - { id: b, text: "Cloud Armor edge security policies attached to subnets" }
+  - { id: c, text: "A hierarchical firewall policy associated with the Production folder" }
+  - { id: d, text: "A VPC Service Controls ingress rule on the folder" }
+answer: [c]
+explanation:
+  correct: "Hierarchical firewall policies are applied at the organization or folder level and evaluated before project-level VPC firewall rules, with optional pass-through actions that delegate remaining traffic decisions to lower-level policies."
+  wrong:
+    a: "Network tags apply only within a single VPC and cannot enforce mandatory rules across multiple projects."
+    b: "Cloud Armor security policies protect load balancer backends and Cloud CDN edge traffic, not subnet-level VPC routing."
+    d: "VPC Service Controls governs access to Google Cloud APIs rather than VPC packet-level firewall evaluation."
+sources:
+  - url: https://cloud.google.com/firewall/docs/firewall-policies-overview
+    title: "Firewall policies and rules"
+    checked: 2026-12-08
+    expect: ["Cloud NGFW", "hierarchical firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcse-q-0038
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank operates 100 Gbps Dedicated Interconnect links between its primary data center and Google's edge routers. Compliance requires link-layer encryption across the physical fiber span between the on-premises router and Google's edge without the throughput penalty of IPsec encapsulation."
+question: "Which capability provides IEEE 802.1AE link-layer encryption on Dedicated Interconnect?"
+options:
+  - { id: a, text: "MACsec for Cloud Interconnect" }
+  - { id: b, text: "Cloud Armor security policies" }
+  - { id: c, text: "VPC Network Peering" }
+  - { id: d, text: "Private Google Access" }
+answer: [a]
+explanation:
+  correct: "MACsec for Cloud Interconnect uses IEEE 802.1AE Media Access Control Security to encrypt traffic directly on the physical link between your on-premises router and Google's edge routers at line rate."
+  wrong:
+    b: "Cloud Armor provides Layer 7 HTTP filtering at load balancers, not Layer 2 link encryption."
+    c: "VPC Network Peering connects two VPC networks internally and does not encrypt physical Interconnect fiber links."
+    d: "Private Google Access enables internal-only VMs to reach Google APIs and does not encrypt Interconnect links."
+sources:
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview
+    title: "MACsec for Cloud Interconnect overview"
+    checked: 2026-12-08
+    expect: ["MACsec for Cloud Interconnect", "802.1AE"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

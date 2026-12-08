@@ -1,0 +1,34 @@
+id: pcap-q-0142
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.1.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer writes a test for an add function. The test must compare the result with the expected value."
+question: |
+  class TestAdd(unittest.TestCase):
+      def test_add(self):
+          self.____(add(2, 3), 5)
+options:
+  - { id: a, text: "assertTrue" }
+  - { id: b, text: "assertRaises" }
+  - { id: c, text: "assertEqual" }
+  - { id: d, text: "test_add" }
+answer: [c]
+explanation:
+  correct: "assertEqual checks that the two values are equal. The page says the crux of each test is a call to assertEqual()."
+  wrong:
+    a: "assertTrue checks one value for truth. It does not compare two values."
+    b: "assertRaises checks that a call raises an exception. Here the call returns a value."
+    d: "test_add is the name of the test method itself. It is not an assertion, so it cannot compare the result."
+sources:
+  - url: https://docs.python.org/3/library/unittest.html
+    title: "unittest (Python documentation)"
+    checked: 2026-12-08
+    expect: ["The crux of each test is a call to assertEqual()", "assertRaises() to verify that a specific exception gets raised"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

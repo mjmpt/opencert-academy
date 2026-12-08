@@ -1,0 +1,16 @@
+id: pcse-q-0069
+exam: gcp-pcse
+lang: ja
+scenario: "年次PCI-DSS評価を受けているeコマース企業は、基盤となるクラウドインフラを網羅したGoogle Cloudの最新のサードパーティ準拠証明（AoC）およびSOC 2監査レポートを外部監査人に提出しなければなりません。"
+question: "認可された管理者はGoogle Cloudのサードパーティコンプライアンスレポートをどこからダウンロードできますか。"
+options:
+  - { id: a, text: "Security Health Analytics検出結果エクスポート" }
+  - { id: b, text: "Cloud Audit Logsデータアクセスストリーム" }
+  - { id: c, text: "Certificate Authority Service" }
+  - { id: d, text: "Compliance Reports Manager" }
+explanation:
+  correct: "Google CloudコンソールのCompliance Reports Managerでは、PCI-DSSやSOCレポートなどのGoogle Cloudの独立したサードパーティ監査レポート、認証、および証明へのセルフサービスアクセスが顧客に提供されます。"
+  wrong:
+    a: "Security Health AnalyticsはGoogleのサードパーティインフラ監査レポートではなく、顧客リソースの設定ミスを報告します。"
+    b: "Cloud Audit LogsはサードパーティのSOCやPCI-DSSレポートをホストするのではなく、顧客のAPIアクティビティを記録します。"
+    c: "Certificate Authority Serviceはコンプライアンス証明ではなく、プライベートX.509認証局を管理します。"

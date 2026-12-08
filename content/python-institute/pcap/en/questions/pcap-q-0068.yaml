@@ -1,0 +1,41 @@
+id: pcap-q-0068
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer runs this code:
+```
+class Base:
+    __secret = 1
+
+class Child(Base):
+    def get(self):
+        return self.__secret
+
+print(Child().get())
+```"
+question: "What happens when the program runs?"
+options:
+  - { id: a, text: "It prints 1" }
+  - { id: b, text: "It raises AttributeError" }
+  - { id: c, text: "It prints None" }
+  - { id: d, text: "It raises TypeError" }
+answer: [b]
+explanation:
+  correct: "Inside Child, __secret is replaced with _Child__secret, because the replacement uses the current class name. No attribute with that name exists, so AttributeError is raised."
+  wrong:
+    a: "The name is not replaced with _Base__secret inside Child. The page says the current class name is used."
+    c: "No default value is returned for a missing attribute. The lookup fails with an error."
+    d: "The failing lookup is an attribute problem, not a type problem."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["is textually replaced with"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

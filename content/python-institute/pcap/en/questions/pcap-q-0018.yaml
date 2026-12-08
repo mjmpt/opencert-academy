@@ -1,0 +1,31 @@
+id: pcap-q-0018
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A student runs the command python -m venv tutorial-env in an empty folder."
+question: "What does the command do?"
+options:
+  - { id: a, text: "It installs a package named tutorial-env from PyPI." }
+  - { id: b, text: "It starts an interactive Python session with tutorial-env loaded." }
+  - { id: c, text: "It creates a tutorial-env directory with a copy of the Python interpreter and supporting files." }
+  - { id: d, text: "It deletes the environment tutorial-env if it already exists." }
+answer: [c]
+explanation:
+  correct: "venv creates the directory and fills it with a copy of the interpreter and support files, which is the environment."
+  wrong:
+    a: "venv does not install packages from PyPI."
+    b: "venv does not start an interpreter session."
+    d: "venv creates the directory if it is missing. It does not delete an existing environment."
+sources:
+  - url: https://docs.python.org/3/tutorial/venv.html
+    title: "12. Virtual Environments and Packages (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["containing a copy of the Python interpreter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

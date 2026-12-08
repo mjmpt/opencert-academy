@@ -1,0 +1,31 @@
+id: pcse-q-0009
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A release engineer needs to run a one-time Terraform plan using a deployment service account's permissions from their workstation. Security forbids issuing a service account key file and requires short-lived credentials with audit attribution."
+question: "Which IAM configuration allows the engineer to act as the deployment service account securely?"
+options:
+  - { id: a, text: "Grant the engineer roles/iam.serviceAccountTokenCreator on the deployment service account and use service account impersonation" }
+  - { id: b, text: "Grant the engineer roles/iam.serviceAccountKeyAdmin so they can download and delete a key daily" }
+  - { id: c, text: "Grant the engineer roles/editor on the entire project permanently" }
+  - { id: d, text: "Attach the deployment service account to a shared bastion VM and share SSH credentials" }
+answer: [a]
+explanation:
+  correct: "Granting roles/iam.serviceAccountTokenCreator allows an authorized principal to impersonate the target service account and obtain short-lived tokens without creating or storing private key files."
+  wrong:
+    b: "Service Account Key Admin allows creating long-lived private keys, which conflicts with the no-key requirement."
+    c: "Granting permanent project Editor violates least privilege and bypasses temporary impersonation controls."
+    d: "Shared SSH bastion access removes individual accountability and still avoids proper IAM impersonation."
+sources:
+  - url: https://cloud.google.com/iam/docs/service-account-impersonation
+    title: "Service account impersonation"
+    checked: 2026-12-08
+    expect: ["Service Account Token Creator", "roles/iam.serviceAccountTokenCreator", "short-lived"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

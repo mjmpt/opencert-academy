@@ -1,0 +1,16 @@
+id: pcse-q-0037
+exam: gcp-pcse
+lang: ja
+scenario: "医療関連企業が、VPC内のVMおよびCloud Interconnect経由のオンプレミスサーバーから、VPC Service Controlsとの互換性を維持しつつ、共有の仮想IP範囲ではなくVPC内の専用内部IPアドレスを通じてGoogle Cloud APIに到達できるようにしたいと考えています。"
+question: "ネットワークセキュリティエンジニアは何をデプロイすべきですか。"
+options:
+  - { id: a, text: "パブリックDNSを備えた外部Application Load Balancer" }
+  - { id: b, text: "すべてのサブネットにおけるCloud NATゲートウェイ" }
+  - { id: c, text: "Google API向けのPrivate Service Connectエンドポイント" }
+  - { id: d, text: "外部IP上でSquidプロキシを実行する踏み台ホスト" }
+explanation:
+  correct: "Private Service Connectを使用すると、VPC内にGoogle API（VPC Service Controls向けのvpc-scバンドルを含む）へアクセスするための内部IPエンドポイントを作成でき、VPCワークロードや接続されたオンプレミスネットワークからプライベートにアクセスできます。"
+  wrong:
+    a: "外部ロードバランサーはプライベートVPCエンドポイントではなく、パブリックIPアドレス経由でトラフィックを公開します。"
+    b: "Cloud NATはプライベートトラフィックを外部インターネットIPへ変換するものであり、Google API向けのプライベートエンドポイントは提供しません。"
+    d: "パブリックな踏み台プロキシはネイティブのプライベート接続ではなく、外部アドレスが割り当てられたホスト経由でトラフィックをルーティングします。"

@@ -1,0 +1,31 @@
+id: secai-q-0012
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data scientist downloads an open-access pre-trained language model and a third-party LoRA adapter from a public model hub to test locally in a corporate environment with sensitive source code."
+question: "What supply-chain risk arises during the model acquisition and loading stage?"
+options:
+  - { id: a, text: "Public model hubs automatically enforce enterprise RBAC over local workstations" }
+  - { id: b, text: "LoRA adapters strip all existing system prompts before the model starts" }
+  - { id: c, text: "Tampered model artifacts or serialized files can execute malicious code on load or embed hidden backdoors" }
+  - { id: d, text: "Open-access weights prevent the local workstation from making outbound DNS queries" }
+answer: [c]
+explanation:
+  correct: "Third-party pre-trained models and LoRA adapters are opaque binary artifacts that can contain embedded backdoors, biases, or malicious serialized payloads that execute code when loaded."
+  wrong:
+    a: "Public repositories do not enforce your organization's endpoint RBAC or security policies."
+    b: "LoRA adapters modify model layer weights; they do not sanitize or remove application system prompts."
+    d: "Model weights do not restrict host networking; malicious code inside an artifact could initiate outbound connections."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm032025-supply-chain/
+    title: "OWASP LLM03:2025 Supply Chain"
+    checked: 2026-12-08
+    expect: ["Supply Chain", "Vulnerable Pre-Trained Model", "LoRA"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

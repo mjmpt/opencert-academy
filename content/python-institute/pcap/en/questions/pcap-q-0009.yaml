@@ -1,0 +1,39 @@
+id: pcap-q-0009
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  # tools.py
+  def run():
+      return "running"
+  if __name__ == "__main__":
+      print(run())
+
+  # another file
+  import tools
+question: "What does the import statement in the other file print?"
+options:
+  - { id: a, text: "running" }
+  - { id: b, text: "__main__" }
+  - { id: c, text: "An error, because a module cannot contain an if statement." }
+  - { id: d, text: "Nothing." }
+answer: [d]
+explanation:
+  correct: "The guarded block runs only when the file is run as the main program. On import, __name__ is 'tools', so the block is skipped."
+  wrong:
+    a: "run() is called only inside the guarded block, and that block is skipped on import."
+    b: "On import, __name__ holds the module name 'tools', not '__main__'."
+    c: "A module can contain if statements, as any Python code can."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["__main__"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

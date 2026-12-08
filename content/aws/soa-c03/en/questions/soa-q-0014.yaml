@@ -1,0 +1,31 @@
+id: soa-q-0014
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Operations wants an alarm that fires when at least one target in an Application Load Balancer target group is unhealthy, even for a short time."
+question: "Which metric and statistic should the alarm use?"
+options:
+  - { id: a, text: "RequestCount with the Sum statistic" }
+  - { id: b, text: "UnhealthyHostCount with the Maximum statistic, alarm when the value is above 0" }
+  - { id: c, text: "TargetResponseTime with the p99 statistic" }
+  - { id: d, text: "HTTPCode_ELB_5XX_Count with the Sum statistic" }
+answer: [b]
+explanation:
+  correct: "UnhealthyHostCount reports the number of unhealthy targets in the target group. A Maximum above 0 in a period means at least one target was unhealthy."
+  wrong:
+    a: "RequestCount counts requests. It does not show target health."
+    c: "TargetResponseTime shows latency of responses. A slow target is not the same as an unhealthy target."
+    d: "HTTPCode_ELB_5XX_Count counts 5XX errors. It does not count unhealthy targets."
+sources:
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups"
+    checked: 2026-12-08
+    expect: ["UnhealthyHostCount"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

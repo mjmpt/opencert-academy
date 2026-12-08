@@ -1,0 +1,33 @@
+id: pcap-q-0102
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.1.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer collects the length of each word that has more than three letters."
+question: |
+  words = ['ant', 'python', 'exam', 'code']
+  lengths = [____ for w in words if len(w) > 3]
+options:
+  - { id: a, text: "len(w)" }
+  - { id: b, text: "w" }
+  - { id: c, text: "w.upper()" }
+  - { id: d, text: "words" }
+answer: [a]
+explanation:
+  correct: "The expression before the for clause runs once for each kept word. len(w) gives the length of each word. The if clause removes 'ant', which has three letters."
+  wrong:
+    b: "w is the word itself, not its length."
+    c: "w.upper() returns the word in capital letters, not its length."
+    d: "words is the whole list, not one word from it."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["A list comprehension consists of brackets containing an expression followed by a for clause"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

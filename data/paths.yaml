@@ -66,7 +66,7 @@ certs:
   - { id: aws-clf, vendor: AWS, code: CLF-C02, name: "Cloud Practitioner", level: 1, domains: [cloud], exam: clf-c02, next: [aws-saa, aws-cloudops, aws-dev], url: "https://aws.amazon.com/certification/certified-cloud-practitioner/" }
   - { id: aws-aif, vendor: AWS, code: AIF-C01, name: "AI Practitioner", level: 1, domains: [ai], exam: aif-c01, next: [aws-mla, aws-dea], url: "https://aws.amazon.com/certification/certified-ai-practitioner/" }
   - { id: aws-saa, vendor: AWS, code: SAA-C03, name: "Solutions Architect Associate", level: 2, domains: [cloud], exam: saa-c03, next: [aws-sap, aws-scs, aws-ans], url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/" }
-  - { id: aws-cloudops, short: "CloudOps Engineer", vendor: AWS, name: "CloudOps Engineer Associate", level: 2, domains: [cloud], next: [aws-dop], url: "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/" }
+  - { id: aws-cloudops, short: "CloudOps Engineer", vendor: AWS, code: SOA-C03, name: "CloudOps Engineer Associate", level: 2, domains: [cloud], exam: soa-c03, next: [aws-dop], url: "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/" }
   - { id: aws-dev, short: "Developer", vendor: AWS, code: DVA-C02, name: "Developer Associate", level: 2, domains: [cloud], exam: dva-c02, next: [aws-dop], url: "https://aws.amazon.com/certification/certified-developer-associate/" }
   - { id: aws-dea, short: "Data Engineer", vendor: AWS, name: "Data Engineer Associate", level: 2, domains: [ai], url: "https://aws.amazon.com/certification/certified-data-engineer-associate/" }
   - { id: aws-mla, short: "ML Engineer", vendor: AWS, name: "Machine Learning Engineer Associate", level: 2, domains: [ai], next: [aws-genai], url: "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/" }
@@ -83,7 +83,7 @@ certs:
   - { id: g-data, short: "Data Practitioner", vendor: Google Cloud, name: "Associate Data Practitioner", level: 2, domains: [ai], next: [g-de, g-mle], url: "https://cloud.google.com/learn/certification" }
   - { id: g-arch, short: "Cloud Architect", vendor: Google Cloud, name: "Professional Cloud Architect", level: 3, domains: [cloud], exam: gcp-pca, url: "https://cloud.google.com/learn/certification" }
   - { id: g-devops, short: "Cloud DevOps Engineer", vendor: Google Cloud, name: "Professional Cloud DevOps Engineer", level: 3, domains: [cloud], url: "https://cloud.google.com/learn/certification" }
-  - { id: g-sec, short: "Cloud Security Engineer", vendor: Google Cloud, name: "Professional Cloud Security Engineer", level: 3, domains: [security, cloud], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-sec, short: "Cloud Security Engineer", vendor: Google Cloud, name: "Professional Cloud Security Engineer", level: 3, domains: [security, cloud], exam: gcp-pcse, url: "https://cloud.google.com/learn/certification" }
   - { id: g-secops, short: "Security Operations Eng.", vendor: Google Cloud, name: "Professional Security Operations Engineer", level: 3, domains: [security], url: "https://cloud.google.com/learn/certification" }
   - { id: g-net, short: "Cloud Network Engineer", vendor: Google Cloud, name: "Professional Cloud Network Engineer", level: 3, domains: [networking, cloud], url: "https://cloud.google.com/learn/certification" }
   - { id: g-de, short: "Data Engineer", vendor: Google Cloud, name: "Professional Data Engineer", level: 3, domains: [ai], url: "https://cloud.google.com/learn/certification" }
@@ -107,6 +107,7 @@ certs:
   - { id: ct-cysa, vendor: CompTIA, name: "CySA+", level: 3, domains: [security], exam: cysa, next: [ct-secx], url: "https://www.comptia.org/en-us/certifications/" }
   - { id: ct-pentest, vendor: CompTIA, name: "PenTest+", level: 3, domains: [security], next: [ct-secx], url: "https://www.comptia.org/en-us/certifications/pentest/" }
   - { id: ct-secx, vendor: CompTIA, name: "SecurityX", level: 4, domains: [security], url: "https://www.comptia.org/en-us/certifications/securityx/" }
+  - { id: ct-secai, vendor: CompTIA, code: CY0-001, name: "SecAI+", level: 3, domains: [security, ai], exam: secaiplus, url: "https://www.comptia.org/en-us/certifications/secai/" }
 
   # ISC2
   - { id: isc2-cc, vendor: ISC2, code: CC, name: "Certified in Cybersecurity", level: 1, domains: [security], exam: isc2-cc, next: [isc2-sscp], url: "https://www.isc2.org/certifications" }
@@ -118,6 +119,7 @@ certs:
 
   # Juniper (associate, specialist, professional, expert)
   - { id: j-jncia, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIA-Junos, name: "Junos, Associate", level: 1, domains: [networking], exam: jncia-junos, next: [j-jncis], url: "https://www.juniper.net/us/en/training/certification/tracks/junos.html" }
+  - { id: j-jncia-mistai, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIA-MistAI, name: "Mist AI, Associate", level: 1, domains: [networking, ai], exam: jncia-mistai, url: "https://networking-training.hpe.com/content/user_activity_info.aspx?id=14358" }
   - { id: j-jncis, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIS-ENT, name: "Enterprise Routing and Switching, Specialist", level: 2, domains: [networking], next: [j-jncip], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
   - { id: j-jncip, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIP-ENT, name: "Enterprise Routing and Switching, Professional", level: 3, domains: [networking], next: [j-jncie], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
   - { id: j-jncie, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIE-ENT, name: "Enterprise Routing and Switching, Expert", level: 4, domains: [networking], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
@@ -131,7 +133,8 @@ certs:
   - { id: h-acx-ns, short: "ACX Network Security", vendor: HPE Aruba Networking, name: "Certified Expert, Network Security", level: 4, domains: [security, networking], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACX-NS" }
 
   # Programming languages (OpenEDG institutes and Oracle: entry, associate, professional)
-  - { id: py-pcep, vendor: "Python Institute (OpenEDG)", code: PCEP-30-03, name: "PCEP: Certified Entry-Level Python Programmer", level: 1, domains: [development], exam: pcep, url: "https://pythoninstitute.org/pcep" }
+  - { id: py-pcep, vendor: "Python Institute (OpenEDG)", code: PCEP-30-03, name: "PCEP: Certified Entry-Level Python Programmer", level: 1, domains: [development], exam: pcep, next: [py-pcap], url: "https://pythoninstitute.org/pcep" }
+  - { id: py-pcap, vendor: "Python Institute (OpenEDG)", code: PCAP-31-04, name: "PCAP: Certified Associate Python Programmer", level: 2, domains: [development], exam: pcap, url: "https://pythoninstitute.org/pcap" }
   - { id: js-jse, vendor: "JS Institute (OpenEDG)", code: JSE-40-01, name: "JSE: Certified Entry-Level JavaScript Programmer", level: 1, domains: [development], exam: jse, url: "https://jsinstitute.org/jse-certification" }
   - { id: ora-java, vendor: Oracle, code: 1Z0-811, name: "Java Foundations", level: 1, domains: [development], exam: oracle-1z0-811, url: "https://mylearn.oracle.com/ou/exam/java-foundations-1z0-811/117252/110680/170389" }
   - { id: cpp-cpe, vendor: "C++ Institute (OpenEDG)", code: CPE-20-01, name: "CPE: C++ Certified Entry-Level Programmer", level: 1, domains: [development], exam: cpe, url: "https://cppinstitute.org/cpe" }

@@ -1,0 +1,31 @@
+id: secai-q-0009
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A healthcare analytics firm plans to incorporate patient records into a generative AI system. Legal counsel notes that patients frequently exercise deletion requests requiring complete removal of their personal records."
+question: "Why should the team supply patient context via RAG rather than fine-tuning those records into model weights?"
+options:
+  - { id: a, text: "Fine-tuning automatically encrypts every patient record with a separate per-patient KMS key" }
+  - { id: b, text: "RAG disables model inference logging so deletion requests never need to be tracked" }
+  - { id: c, text: "Fine-tuned weights delete individual training records automatically after 30 days" }
+  - { id: d, text: "Removing specific training data from model weights requires deleting it from the dataset and retraining a new model version" }
+answer: [d]
+explanation:
+  correct: "Once personal data is baked into model weights during training or fine-tuning, removing a single individual's data effectively requires removing it from the training set and retraining the model, whereas RAG data can be updated or deleted externally."
+  wrong:
+    a: "Fine-tuning adjusts numerical weights across the network and does not create per-record KMS encryption."
+    b: "RAG still requires auditing and access governance; its advantage here is decoupled external data storage."
+    c: "Model weights do not automatically expire or unlearn specific training examples after 30 days."
+sources:
+  - url: https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/
+    title: "AWS Generative AI Security Scoping Matrix"
+    checked: 2026-12-08
+    expect: ["delete the data from the training set", "Retrieval-Augmented Generation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

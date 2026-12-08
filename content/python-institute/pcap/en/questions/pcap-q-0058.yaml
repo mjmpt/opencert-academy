@@ -1,0 +1,31 @@
+id: pcap-q-0058
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.1.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A design review describes the purpose of a class in one sentence."
+question: "Classes provide a means of bundling data and ____ together."
+options:
+  - { id: a, text: "exceptions" }
+  - { id: b, text: "modules" }
+  - { id: c, text: "functionality" }
+  - { id: d, text: "threads" }
+answer: [c]
+explanation:
+  correct: "The tutorial says classes bundle data and functionality together."
+  wrong:
+    a: "The tutorial's sentence names functionality, not exceptions, as the second thing bundled with data."
+    b: "The tutorial's sentence names functionality, not modules, as the second thing bundled with data."
+    d: "The tutorial's sentence names functionality, not threads, as the second thing bundled with data."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Classes provide a means of bundling data and functionality together"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcse-q-0008
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Multiple microservices run in the same Google Kubernetes Engine (GKE) cluster. One payments pod needs read-only access to a Cloud Storage bucket, while other pods on the same nodes must not inherit that bucket access or use exported service account keys."
+question: "Which mechanism provides per-pod Google Cloud identity without static keys?"
+options:
+  - { id: a, text: "Assigning the bucket role to the GKE node service account" }
+  - { id: b, text: "Mounting a service account JSON key as a Kubernetes Secret" }
+  - { id: c, text: "Enabling Pod Security Admission in restricted mode" }
+  - { id: d, text: "Enabling Workload Identity Federation for GKE and binding the Kubernetes service account to a dedicated IAM service account" }
+answer: [d]
+explanation:
+  correct: "Workload Identity Federation for GKE maps a Kubernetes service account to an IAM service account so individual pods obtain short-lived credentials scoped only to that workload, without sharing node permissions or mounting key files."
+  wrong:
+    a: "Granting permissions to the node service account exposes the bucket to every pod scheduled on that node."
+    b: "Mounting static JSON keys as Kubernetes Secrets introduces long-lived credential management and leakage risk."
+    c: "Pod Security Admission restricts pod Linux privileges, not Google Cloud IAM permissions."
+sources:
+  - url: https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity
+    title: "Authenticate to Google Cloud APIs from GKE workloads"
+    checked: 2026-12-08
+    expect: ["Workload Identity Federation for GKE"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

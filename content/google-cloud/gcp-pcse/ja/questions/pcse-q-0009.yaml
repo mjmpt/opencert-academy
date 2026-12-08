@@ -1,0 +1,16 @@
+id: pcse-q-0009
+exam: gcp-pcse
+lang: ja
+scenario: "リリースエンジニアが、自身のワークステーションからデプロイ用サービスアカウントの権限を使って1回限りのTerraform planを実行する必要があります。セキュリティポリシーではサービスアカウントキーファイルの発行を禁止しており、監査証跡を伴う短期間の認証情報が求められています。"
+question: "エンジニアがデプロイ用サービスアカウントとして安全に操作できるようにするIAM構成はどれですか。"
+options:
+  - { id: a, text: "デプロイ用サービスアカウント上でエンジニアにroles/iam.serviceAccountTokenCreatorを付与し、サービスアカウントの借用（impersonation）を使用する" }
+  - { id: b, text: "毎日キーをダウンロードして削除できるようにエンジニアにroles/iam.serviceAccountKeyAdminを付与する" }
+  - { id: c, text: "プロジェクト全体に対してエンジニアにroles/editorを恒久的に付与する" }
+  - { id: d, text: "共有の踏み台VMにデプロイ用サービスアカウントをアタッチし、SSH認証情報を共有する" }
+explanation:
+  correct: "roles/iam.serviceAccountTokenCreatorを付与すると、認可されたプリンシパルが対象のサービスアカウントを借用し、秘密鍵ファイルを作成または保存せずに短期間のトークンを取得できます。"
+  wrong:
+    b: "Service Account Key Adminは長期的な秘密鍵の作成を許可するため、キーを使用しないという要件に反します。"
+    c: "恒久的なプロジェクトEditorの付与は最小権限に違反し、一時的な借用制御をバイパスします。"
+    d: "共有SSH踏み台へのアクセスは個人の説明責任を損ない、適切なIAM借用を回避することになります。"

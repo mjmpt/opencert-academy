@@ -1,0 +1,31 @@
+id: pcap-q-0078
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A reviewer wants to see the direct parent classes of class Child(Base, Mixin) from the code."
+question: "Which class attribute holds the tuple of base classes?"
+options:
+  - { id: a, text: "__bases__" }
+  - { id: b, text: "__mro__" }
+  - { id: c, text: "__name__" }
+  - { id: d, text: "__class__" }
+answer: [a]
+explanation:
+  correct: "The bases tuple contains the base classes and becomes the __bases__ attribute."
+  wrong:
+    b: "__mro__ holds the full method resolution order, not only the direct base classes."
+    c: "__name__ holds the name of the function or class. It does not hold the base classes."
+    d: "__class__ refers to the class of an object. It does not list base classes."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["the base classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

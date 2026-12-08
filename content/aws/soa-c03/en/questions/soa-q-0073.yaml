@@ -1,0 +1,31 @@
+id: soa-q-0073
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The company wants the bare domain example.com, with no www, to point to an Application Load Balancer. The team tries a CNAME record at the zone apex and Route 53 does not accept it."
+question: "Which record type should the team use for the zone apex?"
+options:
+  - { id: a, text: "A second CNAME record with a lower TTL" }
+  - { id: b, text: "An alias record of type A that points to the load balancer" }
+  - { id: c, text: "An MX record that points to the load balancer" }
+  - { id: d, text: "A TXT record with the load balancer DNS name" }
+answer: [b]
+explanation:
+  correct: "An alias record can point the zone apex to an AWS resource such as an Application Load Balancer. A standard CNAME cannot be used at the zone apex."
+  wrong:
+    a: "Standard DNS does not allow a CNAME at the zone apex, so a second CNAME or a lower TTL does not help."
+    c: "An MX record defines mail servers. It does not send web traffic to the load balancer."
+    d: "A TXT record holds text data, such as verification values. It does not route traffic."
+sources:
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html
+    title: "Choosing between alias and non-alias records"
+    checked: 2026-12-08
+    expect: ["Choosing between alias and non-alias records"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

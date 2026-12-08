@@ -1,0 +1,31 @@
+id: pcse-q-0021
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company operates Production, Staging, and Sandbox workloads across three product lines. The security architect wants to delegate Sandbox administration to product teams while enforcing stricter organization policies and IAM boundaries on all Production projects."
+question: "How should the security architect structure the Google Cloud resource hierarchy?"
+options:
+  - { id: a, text: "Group projects under environment folders (Production, Staging, Sandbox) beneath the organization node" }
+  - { id: b, text: "Place all Production and Sandbox resources inside a single project separated by labels" }
+  - { id: c, text: "Create three separate Google Cloud organizations without folders" }
+  - { id: d, text: "Use Compute Engine instance metadata to separate Production and Sandbox IAM policies" }
+answer: [a]
+explanation:
+  correct: "Folders in the Google Cloud resource hierarchy allow you to group projects by environment or department so IAM roles and environment-specific organization policies inherit down cleanly."
+  wrong:
+    b: "Labels do not create IAM or organization policy isolation boundaries inside one project."
+    c: "Splitting into separate organizations fragments centralized identity, billing, and organization-wide governance unnecessarily."
+    d: "Compute Engine instance metadata does not govern project-level IAM or organization policies."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/creating-managing-folders
+    title: "Create folders"
+    checked: 2026-12-08
+    expect: ["folders", "resource hierarchy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

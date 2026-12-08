@@ -1,0 +1,31 @@
+id: mist-q-0069
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SecOps engineer wants Mist to stream real-time administrator configuration changes (audits) and AP status changes (device-events) across the entire organization into an external SIEM without polling REST endpoints."
+question: "How are organization-level webhooks configured in Mist, and what topics do they support?"
+options:
+  - { id: a, text: "Configure them in the Mist UI under Organization > Site Configurations using the location topic" }
+  - { id: b, text: "Organization-level webhooks are limited to user location coordinates and must use WebSockets" }
+  - { id: c, text: "Audit and device-event webhooks work only at the site level and cannot be scoped to the org" }
+  - { id: d, text: "Configure org-level webhooks via the Mist API (supporting topics such as audits and device-events), whereas the site-level UI displays location topics" }
+answer: [d]
+explanation:
+  correct: "Webhooks push real-time events in a pub-sub model; org-level webhooks are configured via API and support audits and device-events (plus alarms), whereas the site-level UI exposes location-related topics (with audits/device-events also configurable at site level via API)."
+  wrong:
+    a: "Organization > Site Configurations configures site-level webhooks, and the UI displays location topics there."
+    b: "Org-level webhooks support audits and device-events over HTTP POST, not location coordinates."
+    c: "Mist supports org-level webhooks specifically for audits and device-events via the org webhooks API."
+sources:
+  - url: https://www.mist.com/documentation/webhooks/
+    title: "Setting up Webhooks in Mist, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["org level webhooks are limited to just the audit and device-events"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

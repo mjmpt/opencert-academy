@@ -1,0 +1,36 @@
+id: pcap-q-0032
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  data = {"a": [1, 2]}
+  try:
+      print(data["a"][5])
+  except LookupError as err:
+      print(type(err).__name__)
+question: "What is printed?"
+options:
+  - { id: a, text: "LookupError" }
+  - { id: b, text: "KeyError" }
+  - { id: c, text: "IndexError" }
+  - { id: d, text: "ValueError" }
+answer: [c]
+explanation:
+  correct: "Index 5 is out of range for the list, which raises IndexError. The LookupError clause catches it, and type(err).__name__ shows the actual class."
+  wrong:
+    a: "type(err).__name__ shows the class of the exception that was raised, not the class named in the except clause."
+    b: "The key 'a' exists, so no KeyError is raised. The error comes from the list index."
+    d: "ValueError is not raised for an out-of-range list index."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Raised when a sequence subscript is out of range"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: secai-q-0017
+exam: secaiplus
+lang: ja
+scenario: "脅威モデリングチームは、攻撃者がホワイトボックスまたはブラックボックスのどちらのモデルアクセス権を持っているか、また攻撃が可用性、完全性、プライバシーのどれを標的にしているかを分類するための、ベンダー中立なタクソノミを必要としています。"
+question: "敵対的機械学習のためのこの構造化されたタクソノミを提供しているリソースはどれですか。"
+options:
+  - { id: a, text: "Payment Card Industry Data Security Standard (PCI DSS) のネットワークセグメンテーションルール" }
+  - { id: b, text: "HTTP/2 ヘッダー圧縮仕様" }
+  - { id: c, text: "DNS Security Extensions (DNSSEC) の署名ガイドライン" }
+  - { id: d, text: "NIST AI 100-2 E2025: Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations" }
+explanation:
+  correct: "NIST AI 100-2 E2025 は、ML 手法、ライフサイクル段階、および攻撃者の目標、目的、能力、知識を網羅する概念階層を定義しています。"
+  wrong:
+    a: "PCI DSS は決済カード環境を規定するものであり、敵対的 ML の攻撃タクソノミを提供しません。"
+    b: "HTTP/2 仕様は ML の脅威モデリングではなく Web 転送の効率化を扱います。"
+    c: "DNSSEC は DNS レコードの真正性を保護するものであり、AI 攻撃者の知識や目標を分類しません。"

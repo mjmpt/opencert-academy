@@ -1,0 +1,31 @@
+id: soa-q-0041
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A CloudFormation stack created a security group. Yesterday an engineer added an inbound rule in the console to fix a ticket. The team wants to see which stack resources no longer match the template."
+question: "Which CloudFormation feature shows this?"
+options:
+  - { id: a, text: "Termination protection" }
+  - { id: b, text: "Stack deletion with a rollback" }
+  - { id: c, text: "Drift detection on the stack" }
+  - { id: d, text: "A stack policy that blocks all updates" }
+answer: [c]
+explanation:
+  correct: "Drift detection compares the stack's resources with the template and reports unmanaged changes, such as the rule added in the console."
+  wrong:
+    a: "Termination protection prevents the stack from being deleted. It does not compare resources with the template."
+    b: "Deleting the stack removes the resources. It does not report what changed."
+    d: "A stack policy controls which updates are allowed. It does not report existing drift."
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+    title: "Detect unmanaged configuration changes to stacks and resources with drift detection"
+    checked: 2026-12-08
+    expect: ["drift detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

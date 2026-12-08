@@ -1,0 +1,50 @@
+id: pcap-q-0088
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer studies a diamond hierarchy where each class calls super():
+```
+class A:
+    def hi(self):
+        return ['A']
+
+class B(A):
+    def hi(self):
+        return ['B'] + super().hi()
+
+class C(A):
+    def hi(self):
+        return ['C'] + super().hi()
+
+class D(B, C):
+    def hi(self):
+        return ['D'] + super().hi()
+
+print(D().hi())
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "['D', 'B', 'C', 'A']" }
+  - { id: b, text: "['D', 'B', 'A']" }
+  - { id: c, text: "['D', 'C', 'B', 'A']" }
+  - { id: d, text: "['D', 'B', 'C', 'A', 'A']" }
+answer: [a]
+explanation:
+  correct: "The method resolution order of D is D, B, C, A. Each super() call goes to the next class in that order, so C runs after B."
+  wrong:
+    b: "super() in B does not jump to A. The method resolution order changes to support cooperative calls, so C runs next."
+    c: "B is listed before C in D(B, C), so B runs before C."
+    d: "A runs once. The order contains each class once, so A is not repeated."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["changes dynamically to support cooperative calls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

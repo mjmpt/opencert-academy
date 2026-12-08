@@ -1,0 +1,35 @@
+id: pcap-q-0012
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A project folder holds main.py and a file named random.py.
+  main.py contains:
+  import random
+  print(random.randint(1, 6))
+question: "What happens when main.py runs?"
+options:
+  - { id: a, text: "The standard library random module is always used, because local files never shadow it." }
+  - { id: b, text: "The program stops with ImportError, because the name random is reserved." }
+  - { id: c, text: "The local random.py is imported, because the script directory is searched before the standard library." }
+  - { id: d, text: "The built-in random module is used, so the local file is ignored." }
+answer: [c]
+explanation:
+  correct: "The script directory comes first in sys.path, so the local random.py is found before the library module and shadows it."
+  wrong:
+    a: "A local file can shadow a library module when its directory comes earlier in sys.path."
+    b: "A name clash does not raise ImportError by itself. The local module is loaded."
+    d: "random is not a built-in module. It is loaded from a file, so the search order decides which file is used."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["sys.path is initialized from these locations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: secai-q-0004
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A mail gateway team needs to detect subtle social-engineering phrasing and urgency cues inside incoming email bodies, while a separate fraud team needs to detect forged driver license photos submitted during account recovery."
+question: "Which AI disciplines align with the mail gateway and fraud team requirements?"
+options:
+  - { id: a, text: "Natural language processing (NLP) for email body analysis, and computer vision for identity document image inspection" }
+  - { id: b, text: "Computer vision for email body analysis, and time-series forecasting for identity document inspection" }
+  - { id: c, text: "Regression modeling for email body analysis, and reinforcement learning for identity document inspection" }
+  - { id: d, text: "Time-series forecasting for email body analysis, and natural language processing (NLP) for raw pixel tampering" }
+answer: [a]
+explanation:
+  correct: "NLP specializes in analyzing and understanding human language text in emails, while computer vision interprets visual features in images such as identity documents."
+  wrong:
+    b: "Reverses the modalities; computer vision targets images rather than prose, and time-series forecasting predicts numeric sequences."
+    c: "Regression predicts continuous numeric values and does not parse persuasive text semantics."
+    d: "Time-series models analyze sequential timestamps rather than linguistic intent, and NLP does not inspect visual pixel artifacts."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AWS Certified AI Practitioner Domain 1: Fundamentals of AI and ML"
+    checked: 2026-12-08
+    expect: ["computer vision", "natural language processing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

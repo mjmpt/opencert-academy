@@ -1,0 +1,31 @@
+id: pcse-q-0022
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "European data residency rules require that all new Cloud Storage buckets, Compute Engine VMs, and BigQuery datasets created in any project under the EMEA folder be deployed only in European Google Cloud regions, even by project Owners."
+question: "Which organization policy constraint should be enforced on the EMEA folder?"
+options:
+  - { id: a, text: "constraints/iam.allowedPolicyMemberDomains" }
+  - { id: b, text: "constraints/compute.vmExternalIpAccess" }
+  - { id: c, text: "constraints/gcp.resourceLocations" }
+  - { id: d, text: "constraints/storage.uniformBucketLevelAccess" }
+answer: [c]
+explanation:
+  correct: "The constraints/gcp.resourceLocations organization policy list constraint restricts the physical Google Cloud locations (regions or multi-regions) where new resources can be created under that folder."
+  wrong:
+    a: "iam.allowedPolicyMemberDomains restricts which Cloud Identity/Workspace domains can be granted IAM roles, not resource regions."
+    b: "compute.vmExternalIpAccess restricts which VMs can have external IP addresses."
+    d: "storage.uniformBucketLevelAccess enforces uniform bucket-level IAM access rather than regional residency."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/org-policy-constraints
+    title: "Organization policy constraints"
+    checked: 2026-12-08
+    expect: ["gcp.resourceLocations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

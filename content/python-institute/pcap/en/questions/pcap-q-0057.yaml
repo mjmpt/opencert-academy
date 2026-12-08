@@ -1,0 +1,31 @@
+id: pcap-q-0057
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team puts a bank account balance and the deposit logic in one class, so the two always stay together."
+question: "Which object-oriented principle does this design express?"
+options:
+  - { id: a, text: "Bundling data and functionality together" }
+  - { id: b, text: "Running each method in a separate process" }
+  - { id: c, text: "Sharing one global variable across modules" }
+  - { id: d, text: "Compiling the class ahead of time" }
+answer: [a]
+explanation:
+  correct: "The tutorial states that classes provide a means of bundling data and functionality together."
+  wrong:
+    b: "The class tutorial describes bundling data and functionality in one class. It does not describe processes."
+    c: "The design keeps data inside the class. The tutorial's point is bundling, not sharing a global variable."
+    d: "The tutorial does not describe ahead-of-time compilation of a class. Its point is bundling data and functionality."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Classes provide a means of bundling data and functionality together"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

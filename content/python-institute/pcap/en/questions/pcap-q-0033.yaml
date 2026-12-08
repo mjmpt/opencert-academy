@@ -1,0 +1,37 @@
+id: pcap-q-0033
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  def load(path):
+      try:
+          return open(path).read()
+      except OSError:
+          print("cannot read", path)
+          raise
+question: "A caller passes a missing file name. What reaches the caller?"
+options:
+  - { id: a, text: "The same OSError, after the message is printed." }
+  - { id: b, text: "None, because the except clause handled the error." }
+  - { id: c, text: "A RuntimeError, because a bare raise converts the exception." }
+  - { id: d, text: "A SyntaxError, because a bare raise is not allowed in an except clause." }
+answer: [a]
+explanation:
+  correct: "A raise with no expression re-raises the exception that is being handled, so the caller receives the same OSError."
+  wrong:
+    b: "Printing a message does not stop the error. The function does not return a value in this case."
+    c: "A bare raise does not change the exception type."
+    d: "A bare raise is valid inside an except clause. It is the usual way to re-raise."
+sources:
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "7. Simple statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["re-raises the exception that is currently being handled"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

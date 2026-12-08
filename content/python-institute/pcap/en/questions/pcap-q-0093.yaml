@@ -1,0 +1,47 @@
+id: pcap-q-0093
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class Animal:
+    def sound(self):
+        return '...'
+
+class Cat(Animal):
+    def sound(self):
+        return 'meow'
+
+class Dog(Animal):
+    def sound(self):
+        return 'woof'
+
+pets = [Cat(), Dog(), Animal()]
+print([p.sound() for p in pets if isinstance(p, Cat) or isinstance(p, Dog)])
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "['meow', 'woof']" }
+  - { id: b, text: "['meow', 'woof', '...']" }
+  - { id: c, text: "['...']" }
+  - { id: d, text: "['meow']" }
+answer: [a]
+explanation:
+  correct: "The filter keeps Cat and Dog objects, because each passes isinstance(). The Animal object fails both checks and is left out."
+  wrong:
+    b: "The Animal object is not an instance of Cat or Dog, so isinstance() returns False and it is filtered out."
+    c: "Cat and Dog objects pass the isinstance() check, so they are kept. Only the Animal object is left out."
+    d: "The Dog object is an instance of Dog, so isinstance(p, Dog) is True and its sound is kept."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["check an instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

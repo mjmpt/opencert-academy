@@ -1,0 +1,31 @@
+id: mist-q-0013
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A network engineer is preparing firewall rules at a new branch office before connecting Mist APs on the Global 01 cloud instance. Outbound internet traffic is denied by default."
+question: "Which outbound ports and protocols must be permitted for Mist APs to obtain an IP, resolve cloud hostnames, synchronize time, and connect to the Mist cloud?"
+options:
+  - { id: a, text: "TCP 443 to Mist cloud endpoints, UDP 53 (DNS), UDP 67/68 (initial DHCP), and UDP 123 (NTP suggested)" }
+  - { id: b, text: "TCP 2200 to ep-terminator.mistsys.net and TCP 2083 to redirect.mist.com" }
+  - { id: c, text: "UDP 443 to manage.mist.com and TCP 1812/1813 to portal.mist.com" }
+  - { id: d, text: "TCP 80 only to redirect.juniper.net and UDP 161 to api.mist.com" }
+answer: [a]
+explanation:
+  correct: "Mist APs require outbound TCP 443 to Mist cloud endpoints (such as ep-terminator.mistsys.net, portal.mist.com, redirect.mist.com), UDP 53 for DNS, UDP 67/68 for initial DHCP, and UDP 123 for NTP (suggested)."
+  wrong:
+    b: "TCP 2200 is for EX switches and SRX gateways (oc-term), and TCP 2083 is for Access Assurance RadSec."
+    c: "AP cloud management requires TCP 443 (UDP 443 is optional) and does not use legacy UDP RADIUS ports 1812/1813 to portal.mist.com."
+    d: "TCP 80 is optional and SNMP (UDP 161) is not used for AP-to-cloud connectivity."
+sources:
+  - url: https://www.mist.com/documentation/ports-enable-firewall/
+    title: "Ports to enable on your firewall, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["443/tcp to our cloud is required", "dns (53/udp)", "dhcp (67&68/udp)", "ntp (123/udp)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

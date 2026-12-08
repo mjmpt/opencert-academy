@@ -1,0 +1,31 @@
+id: soa-q-0079
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An application server cannot reach a database server in another subnet on port 5432. The on-call engineer wants to know whether the configuration allows the path, without sending any test traffic."
+question: "Which tool should the engineer use first?"
+options:
+  - { id: a, text: "A packet capture on the database server" }
+  - { id: b, text: "Reachability Analyzer" }
+  - { id: c, text: "A load test from the application server" }
+  - { id: d, text: "A restart of both instances" }
+answer: [b]
+explanation:
+  correct: "Reachability Analyzer is a configuration analysis tool. It checks the path between a source and a destination and reports which component blocks the path, without sending traffic."
+  wrong:
+    a: "A packet capture needs traffic and access to the instance. The question asks for a configuration check first."
+    c: "A load test sends traffic. It does not show which route, rule, or ACL blocks the path."
+    d: "A restart does not change the route tables, security groups, or network ACLs that block the path."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html
+    title: "What is Reachability Analyzer?"
+    checked: 2026-12-08
+    expect: ["Reachability Analyzer is a configuration analysis tool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

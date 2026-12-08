@@ -1,0 +1,43 @@
+id: pcap-q-0075
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class P:
+    def __init__(self):
+        self.a = 1
+
+p = P()
+print(vars(p))
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "{'a': 1}" }
+  - { id: b, text: "{}" }
+  - { id: c, text: "['a']" }
+  - { id: d, text: "TypeError" }
+answer: [a]
+explanation:
+  correct: "vars() returns the __dict__ attribute of the instance. __init__ set a on the instance, so the mapping holds 'a': 1."
+  wrong:
+    b: "The mapping is not empty. self.a was set on the instance, and that name is stored in its __dict__."
+    c: "vars() returns a mapping of names to values, not a list of names."
+    d: "vars() accepts any object with a __dict__ attribute. An instance of P has one, so no error is raised."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["for a module, class, instance"]
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["mapping from names to objects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

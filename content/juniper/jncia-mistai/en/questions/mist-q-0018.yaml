@@ -1,0 +1,31 @@
+id: mist-q-0018
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network architect creates organization-level labels and a WxLAN policy inside a WLAN template, and also creates site-level labels and a site network policy at a branch office."
+question: "When a wireless user connects to an SSID pushed by that WLAN template, in what order are the WxLAN policies evaluated?"
+options:
+  - { id: a, text: "Site-level policies always override organization-level policies whenever both exist" }
+  - { id: b, text: "Mist merges org labels and site labels into a single alphabetical rule table" }
+  - { id: c, text: "Organization-level template policies are evaluated first, and site-level policies take effect only if no org-level policy condition matches" }
+  - { id: d, text: "Site-level policies apply only to 2.4 GHz clients, while org-level policies apply to 5 GHz and 6 GHz clients" }
+answer: [c]
+explanation:
+  correct: "Organization-level policies configured in a config template take precedence over site-level policies; site-level policies are evaluated only if none of the organization-level policy conditions match the client."
+  wrong:
+    a: "Organization-level policies take precedence over site-level policies, not the reverse."
+    b: "Org labels are referenced only in org templates and site labels only at that site; policies are evaluated sequentially (org then site)."
+    d: "WxLAN policies are independent of radio frequency bands."
+sources:
+  - url: https://www.mist.com/documentation/organization-labels-vs-site-labels/
+    title: "Organization Labels vs Site Labels, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["organization level policies take precedence over site level policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

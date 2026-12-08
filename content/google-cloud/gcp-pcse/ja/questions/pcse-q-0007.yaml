@@ -1,0 +1,16 @@
+id: pcse-q-0007
+exam: gcp-pcse
+lang: ja
+scenario: "GitHub Actions上で実行されているCI/CDパイプラインが、コンテナイメージをビルドしてCloud Runにデプロイしています。セキュリティポリシーにより、エクスポートされたGoogle CloudサービスアカウントのJSONキーをGitHubリポジトリシークレットに保存することは禁止されています。"
+question: "パイプラインはどのようにGoogle Cloudに認証すべきですか。"
+options:
+  - { id: a, text: "暗号化したサービスアカウントのJSONキーをGitリポジトリ内に保存する" }
+  - { id: b, text: "GitHub OIDCトークンを短期間のGoogle Cloud認証情報と交換するようにWorkload Identity Federationを構成する" }
+  - { id: c, text: "ワークフローランナー内で人間の開発者のユーザーアカウント認証情報を使用する" }
+  - { id: d, text: "Compute EngineデフォルトサービスアカウントをGitHubランナーに直接アタッチする" }
+explanation:
+  correct: "Workload Identity Federationを使用すると、GitHub Actionsなどの外部CI/CDパイプラインが、静的なサービスアカウントキーを作成または保存することなくOIDC IDトークンを短期間のGoogle Cloudアクセストークンと交換できます。"
+  wrong:
+    a: "サービスアカウントキーをGitリポジトリにコミットすると、長期キーの露出リスクが依然として残ります。"
+    c: "CI/CDパイプラインに人間の認証情報を埋め込むと、説明責任が損なわれ、MFAがバイパスされ、自動化のベストプラクティスに反します。"
+    d: "GitHubホスト型ランナーはGoogle Cloud外で動作するため、Compute Engineメタデータサービスアカウントを直接アタッチできません。"

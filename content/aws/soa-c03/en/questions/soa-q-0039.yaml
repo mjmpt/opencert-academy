@@ -1,0 +1,31 @@
+id: soa-q-0039
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company stores its compliance archive in an S3 bucket in one Region. A regional outage would make the archive unavailable. The company wants an automatic copy of every new object in a second Region."
+question: "Which S3 feature meets this requirement?"
+options:
+  - { id: a, text: "S3 Lifecycle rules that move objects to the Glacier storage class" }
+  - { id: b, text: "Same-Region Replication to a second bucket in the same Region" }
+  - { id: c, text: "Cross-Region Replication to a bucket in the second Region" }
+  - { id: d, text: "A bucket policy that allows the second Region to read the objects" }
+answer: [c]
+explanation:
+  correct: "Cross-Region Replication copies new objects automatically to a bucket in another Region. The copy survives a regional outage in the source Region."
+  wrong:
+    a: "Lifecycle rules change storage class or expire objects within a bucket. They do not copy objects to another Region."
+    b: "Same-Region Replication keeps the copy in the same Region, so it does not protect against a regional outage."
+    d: "A bucket policy controls access. It does not create a second copy of the objects."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+    title: "Replicating objects within and across Regions"
+    checked: 2026-12-08
+    expect: ["Cross-Region Replication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

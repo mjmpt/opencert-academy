@@ -1,0 +1,39 @@
+id: pcap-q-0025
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: |
+  try:
+      n = int("42")
+  except ValueError:
+      print("bad")
+  else:
+      print("ok")
+  finally:
+      print("done")
+question: "What is printed?"
+options:
+  - { id: a, text: "bad, then done" }
+  - { id: b, text: "ok, then done" }
+  - { id: c, text: "done only" }
+  - { id: d, text: "ok only" }
+answer: [b]
+explanation:
+  correct: "int('42') succeeds, so the else clause runs. The finally clause runs in every case, so done is printed last."
+  wrong:
+    a: "The except clause runs only when a ValueError is raised, and none is raised here."
+    c: "The else clause runs when the try clause raised no exception, so ok is printed."
+    d: "The finally clause always runs, so done is printed too."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "8. Errors and Exceptions (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["optional else clause"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

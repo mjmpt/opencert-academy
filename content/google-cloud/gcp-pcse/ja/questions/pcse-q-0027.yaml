@@ -1,0 +1,16 @@
+id: pcse-q-0027
+exam: gcp-pcse
+lang: ja
+scenario: "社内HRポータルが外部IPアドレスのないCompute Engine VM上で稼働しています。リモート従業員は、企業VPNをインストールまたは管理することなく、検証済みのユーザーIDとデバイスコンテキストに基づいてインターネットからHTTPS経由でこのポータルにアクセスできなければなりません。"
+question: "セキュリティエンジニアはどのアーキテクチャを実装すべきですか。"
+options:
+  - { id: a, text: "Identity-Aware Proxy（IAP）で保護されたApplication Load Balancer経由でアプリケーションを公開する" }
+  - { id: b, text: "VMにエフェメラル外部IPアドレスを割り当て、0.0.0.0/0からのTCP 443を許可する" }
+  - { id: c, text: "受信接続向けにHRポータルVMの前面にCloud NATをデプロイする" }
+  - { id: d, text: "従業員の自宅ルーターとVPCの間でVPCネットワークピアリングを使用する" }
+explanation:
+  correct: "Identity-Aware Proxy（IAP）はCloud Load Balancingの背後にあるHTTPSアプリケーションの前面に配置され、VPNやVMのパブリックIPを必要とせずにユーザーを認証し、IDおよびコンテキスト認識型の認可を適用します。"
+  wrong:
+    b: "外部IPを割り当てて0.0.0.0/0を開放すると、VMが未認証のインターネットトラフィックに直接さらされます。"
+    c: "Cloud NATはプライベートVM向けにインターネットへの送信アクセスを提供するものであり、非要求の受信接続は受け付けられません。"
+    d: "VPCネットワークピアリングはGoogle Cloud VPCネットワーク同士を接続するものであり、インターネット経由でリモート従業員のノートPCを接続するものではありません。"

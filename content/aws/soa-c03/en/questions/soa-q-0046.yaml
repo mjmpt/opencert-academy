@@ -1,0 +1,31 @@
+id: soa-q-0046
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team keeps its inventory of resource configurations in AWS Config and wants a record of configuration changes for each resource over time, for an audit."
+question: "Which service provides this configuration history?"
+options:
+  - { id: a, text: "AWS CloudTrail, which records API calls only" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "Amazon CloudWatch Logs, which stores application logs" }
+  - { id: d, text: "AWS Health, which shows service events" }
+answer: [b]
+explanation:
+  correct: "AWS Config gives a detailed view of the configuration of AWS resources and records how those configurations change over time."
+  wrong:
+    a: "CloudTrail records API activity. It does not give the configuration state of each resource over time."
+    c: "CloudWatch Logs stores log events from applications. It is not a configuration history."
+    d: "AWS Health reports events that affect the account. It does not record resource configurations."
+sources:
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+    title: "What Is AWS Config?"
+    checked: 2026-12-08
+    expect: ["AWS Config provides a detailed view of the configuration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

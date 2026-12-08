@@ -1,0 +1,31 @@
+id: pcap-q-0128
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script writes a monthly report. It must fail if the report file already exists, so that an old report is never overwritten."
+question: "Which call meets that rule?"
+options:
+  - { id: a, text: "open('report.txt', 'x')" }
+  - { id: b, text: "open('report.txt', 'w')" }
+  - { id: c, text: "open('report.txt', 'a')" }
+  - { id: d, text: "open('report.txt')" }
+answer: [a]
+explanation:
+  correct: "The 'x' mode is for exclusive creation. The open call fails if the file already exists."
+  wrong:
+    b: "The 'w' mode writes and truncates the file if it already exists, so the old report is overwritten."
+    c: "The 'a' mode opens the file for appending, so the old content stays and new text is added to it."
+    d: "The default mode is 'r', which opens the file for reading. The script could not write the report."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["'x' for exclusive creation, and 'a' for appending", "It defaults to 'r' which means open for reading in text mode", "truncating the file if it already"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

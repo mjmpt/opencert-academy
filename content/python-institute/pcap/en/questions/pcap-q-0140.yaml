@@ -1,0 +1,38 @@
+id: pcap-q-0140
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  Two tests share one list. The first test adds an item, and the second test fails because the list is not empty.
+  class TestQueue(unittest.TestCase):
+      def test_add(self):
+          self.queue.append('job')
+          self.assertEqual(len(self.queue), 1)
+      def test_empty(self):
+          self.assertEqual(len(self.queue), 0)
+question: "Which method should prepare a new queue before each test, so that each test starts from the same state?"
+options:
+  - { id: a, text: "tearDown" }
+  - { id: b, text: "assertEqual" }
+  - { id: c, text: "setUp" }
+  - { id: d, text: "assertTrue" }
+answer: [c]
+explanation:
+  correct: "The setUp method runs before each test method. It is the place to create the queue, so each test is isolated from the others."
+  wrong:
+    a: "tearDown runs after each test. It cleans up, but it does not prepare the queue before a test."
+    b: "assertEqual checks that two values are equal inside a test. It does not run before a test."
+    d: "assertTrue checks that a value is true. It does not prepare any data."
+sources:
+  - url: https://docs.python.org/3/library/unittest.html
+    title: "unittest (Python documentation)"
+    checked: 2026-12-08
+    expect: ["The setUp() and tearDown() methods allow you to define instructions that will be executed before and after each test method", "The crux of each test is a call to assertEqual()"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: soa-q-0011
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An EC2 instance fails its system status check, but its instance status check passes. The operator sees the StatusCheckFailed_System metric go to 1."
+question: "What does this result point to?"
+options:
+  - { id: a, text: "A problem inside the guest operating system, such as a kernel panic" }
+  - { id: b, text: "A problem with the underlying AWS host, which AWS repairs or the instance recovers from" }
+  - { id: c, text: "A security group rule that blocks inbound traffic" }
+  - { id: d, text: "A full root volume inside the instance" }
+answer: [b]
+explanation:
+  correct: "System status checks monitor the AWS systems on which the instance runs. A failure there points to the host layer, and automatic recovery can move the instance off the failed hardware."
+  wrong:
+    a: "A guest OS problem usually fails the instance status check. This result shows the instance check passed."
+    c: "Security groups do not affect EC2 status checks."
+    d: "A full root volume is a guest issue. It does not make the system status check fail while the instance check passes."
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+    title: "Status checks for Amazon EC2 instances"
+    checked: 2026-12-08
+    expect: ["System status checks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

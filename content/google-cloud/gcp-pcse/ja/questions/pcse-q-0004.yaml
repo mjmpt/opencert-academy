@@ -1,0 +1,16 @@
+id: pcse-q-0004
+exam: gcp-pcse
+lang: ja
+scenario: "パートナー組織のアナリストが、既存の企業Microsoft Entra IDアカウントを使用して特定のBigQueryデータセットおよびGoogle Cloudコンソールにアクセスする必要があります。セキュリティチームは、これら外部ユーザーのためにCloud IdentityユーザーアカウントをプロビジョニングしたりGoogle Workspaceライセンスを割り当てたりしたくありません。"
+question: "セキュリティチームはどの機能を構成すべきですか。"
+options:
+  - { id: a, text: "Workforce Identity Federation" }
+  - { id: b, text: "Google Cloud Directory Sync" }
+  - { id: c, text: "Workload Identity Federation" }
+  - { id: d, text: "Cloud Identity Premiumの自動プロビジョニング" }
+explanation:
+  correct: "Workforce Identity Federationを使用すると、従業員、パートナー、業務委託者はCloud Identityアカウントを作成することなく、SSOを使用して外部IdP経由で認証し、Google Cloudリソースにアクセスできます。"
+  wrong:
+    b: "GCDSはCloud Identityアカウントなしでフェデレーションするのではなく、Cloud Identity内にユーザーアカウントをプロビジョニングして同期します。"
+    c: "Workload Identity Federationは人間以外のアプリケーションやコンピュートワークロード向けに設計されており、対話型の人間のワークフォースユーザー向けではありません。"
+    d: "自動プロビジョニングはCloud Identityユーザーオブジェクトの作成を避けるのではなく、作成および管理します。"

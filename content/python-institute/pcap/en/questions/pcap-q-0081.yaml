@@ -1,0 +1,37 @@
+id: pcap-q-0081
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer runs this code:
+```
+class A:
+    pass
+
+print(A.__bases__)
+```"
+question: "What does the print call show?"
+options:
+  - { id: a, text: "()" }
+  - { id: b, text: "(object,)" }
+  - { id: c, text: "None" }
+  - { id: d, text: "(A,)" }
+answer: [b]
+explanation:
+  correct: "A class that names no base gets object, the ultimate base class of all other classes, as its base. __bases__ is the one-item tuple (object,)."
+  wrong:
+    a: "An empty bases tuple is not kept. The object class is the base that Python adds when the list is empty."
+    c: "__bases__ is a tuple attribute, not None."
+    d: "A class is not its own base. The base is object."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["ultimate base class of all other classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

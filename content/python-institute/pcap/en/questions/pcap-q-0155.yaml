@@ -1,0 +1,31 @@
+id: pcap-q-0155
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI assistant suggests renaming variables and refactoring a function. Before accepting the change, the developer wants a list of the names that are in scope inside the function."
+question: "Which built-in call, made with no arguments inside the function, gives that list?"
+options:
+  - { id: a, text: "len()" }
+  - { id: b, text: "list()" }
+  - { id: c, text: "sorted()" }
+  - { id: d, text: "dir()" }
+answer: [d]
+explanation:
+  correct: "The functions page says that dir() without arguments returns the list of names in the current local scope."
+  wrong:
+    a: "len returns the length of an object. It does not list names."
+    b: "The page describes dir() for listing names in scope. list() is not described that way."
+    c: "sorted returns a sorted list of the items it is given. It does not list the names in scope."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Without arguments, return the list of names in the current local scope", "Return the length"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

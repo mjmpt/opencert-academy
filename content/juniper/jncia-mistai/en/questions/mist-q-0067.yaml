@@ -1,0 +1,31 @@
+id: mist-q-0067
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An integration service polls the Mist REST API every minute and begins receiving HTTP 429 errors, while a separate script testing login automation gets throttled almost immediately after bad credentials."
+question: "What are Mist's documented API rate limits for general endpoints versus /api/v1/login?"
+options:
+  - { id: a, text: "5,000 API calls per hour (reset at the hourly boundary) for general endpoints, while /api/v1/login rate-limits much sooner after 3 failed login attempts" }
+  - { id: b, text: "500 API calls per minute across all endpoints with a 24-hour lockout on /api/v1/login" }
+  - { id: c, text: "Unlimited API calls for Super Users and 1,000 calls per day for Network Admins" }
+  - { id: d, text: "10,000 API calls per hour per IP address with no special throttling on /api/v1/login" }
+answer: [a]
+explanation:
+  correct: "Mist enforces a standard rate limit of 5,000 API calls per hour (resetting at the hourly boundary), whereas /api/v1/login is rate-limited much sooner after 3 login failures to prevent brute-force attacks."
+  wrong:
+    b: "The documented rate limit is 5,000 calls per hour, not 500 per minute."
+    c: "The 5,000 calls per hour rate limit applies across Mist API tokens rather than being unlimited for Super Users."
+    d: "The general limit is 5,000 calls per hour, and /api/v1/login has stricter brute-force protection after 3 failures."
+sources:
+  - url: https://www.mist.com/documentation/mist-api-introduction/
+    title: "Mist API Introduction, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["5000 api calls per hour", "3 login failures"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

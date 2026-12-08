@@ -1,0 +1,31 @@
+id: secai-q-0052
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Developers using an AI coding assistant install a Python dependency suggested in an LLM code snippet without checking the package registry. A threat actor had registered that exact nonexistent package name the prior week with a credential-stealing install script."
+question: "Which AI-enabled attack vector exploited the LLM's behavior?"
+options:
+  - { id: a, text: "Cross-tenant vector database embedding inversion" }
+  - { id: b, text: "Distributed Denial of Wallet against GPU inference clusters" }
+  - { id: c, text: "Hardware side-channel cache timing on local laptops" }
+  - { id: d, text: "Package hallucination exploitation, where attackers publish malicious packages under nonexistent names frequently fabricated by LLMs" }
+answer: [d]
+explanation:
+  correct: "OWASP LLM09 documents how attackers probe coding assistants to identify commonly hallucinated package names and publish malicious packages under those names so developers install compromised code."
+  wrong:
+    a: "Embedding inversion recovers text from vector stores rather than exploiting fabricated package names."
+    b: "Denial of Wallet targets inference billing rather than software dependency repositories."
+    c: "Side-channel hardware timing attacks target processor memory rather than package registry trust."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm092025-misinformation/
+    title: "OWASP LLM09:2025 Misinformation"
+    checked: 2026-12-08
+    expect: ["hallucinated package names", "malicious packages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: mist-q-0026
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A university deploys AP43 access points across a high-density lecture complex where 2.4 GHz co-channel interference is high and most student laptops operate in 5 GHz."
+question: "How do Mist RRM Auto Cancellation and Auto Conversion differ in how they optimize spectrum?"
+options:
+  - { id: a, text: "Auto Cancellation automatically disables excess 2.4 GHz radios, whereas Auto Conversion switches dual-band radios to 5 GHz operation" }
+  - { id: b, text: "Auto Cancellation shuts down 5 GHz radios during off-hours, whereas Auto Conversion forces clients onto 2.4 GHz" }
+  - { id: c, text: "Auto Cancellation converts 2.4 GHz radios to BLE sensors, whereas Auto Conversion disables 6 GHz channels" }
+  - { id: d, text: "Auto Cancellation requires manual per-AP selection, whereas Auto Conversion disables neighbor APs permanently" }
+answer: [a]
+explanation:
+  correct: "With RRM Auto Cancellation, Mist automatically disables 2.4 GHz radios on select APs to reduce co-channel interference; with Auto Conversion, Mist converts dual-band radios (on supported APs such as AP43, AP45, and AP63) to 5 GHz operation (Dual 5 GHz mode)."
+  wrong:
+    b: "Auto Cancellation disables 2.4 GHz (not 5 GHz) radios, and Auto Conversion moves radios into 5 GHz (not 2.4 GHz)."
+    c: "Neither feature converts Wi-Fi radios into BLE sensors or disables 6 GHz."
+    d: "Both are automated RRM decisions rather than permanent manual shutdowns."
+sources:
+  - url: https://www.mist.com/documentation/rrm-auto-cancellation-auto-conversion-and-dual-5-ghz/
+    title: "RRM: Auto Cancellation, Auto Conversion, and Dual 5 GHz, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["auto cancellation", "auto conversion"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

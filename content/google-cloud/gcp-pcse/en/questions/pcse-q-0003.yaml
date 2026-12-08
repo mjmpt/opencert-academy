@@ -1,0 +1,30 @@
+id: pcse-q-0003
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An internal security audit finds that three senior engineers use Cloud Identity super administrator accounts for daily Terraform deployments and share one mobile phone for account recovery."
+question: "Which two changes align with Google Cloud super administrator account best practices?"
+options:
+  - { id: a, text: "Use separate non-super-admin accounts with least-privilege IAM roles for routine daily work" }
+  - { id: b, text: "Grant all three accounts the Organization Administrator IAM role as well" }
+  - { id: c, text: "Use SMS text messages as the sole 2-Step Verification method for super administrators" }
+  - { id: d, text: "Require individual hardware security keys and avoid shared accounts or shared recovery methods" }
+answer: [a, d]
+explanation:
+  correct: "Google Cloud best practices recommend restricting super administrator accounts to emergency or high-privilege administrative tasks, using separate accounts for daily tasks, and securing each super admin account with individual hardware security keys rather than shared recovery methods."
+  wrong:
+    b: "Adding Organization Administrator permissions to super admin accounts increases blast radius instead of enforcing separation of privileges."
+    c: "SMS-based verification is vulnerable to SIM swapping and phishing compared to FIDO security keys."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/super-admin-best-practices
+    title: "Super administrator account best practices"
+    checked: 2026-12-08
+    expect: ["super admin", "security key", "daily"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

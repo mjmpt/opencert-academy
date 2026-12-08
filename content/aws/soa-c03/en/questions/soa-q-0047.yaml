@@ -1,0 +1,31 @@
+id: soa-q-0047
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team wants new EC2 instances to start with the same AMI, instance type, and security group settings every time, so the group can scale without manual steps. The settings should be versioned."
+question: "Which resource should the team use to hold these settings?"
+options:
+  - { id: a, text: "A launch template" }
+  - { id: b, text: "A manually built instance that is cloned each time" }
+  - { id: c, text: "A Run Command document that starts each instance" }
+  - { id: d, text: "An S3 lifecycle rule" }
+answer: [a]
+explanation:
+  correct: "A launch template stores the launch settings for instances, such as the AMI and instance type, and it supports versions. Auto Scaling groups use it to launch consistent instances."
+  wrong:
+    b: "A cloned instance is manual and drifts over time. It is not a versioned launch definition."
+    c: "Run Command runs commands on running instances. It does not define how new instances launch."
+    d: "An S3 lifecycle rule manages objects in S3. It does not hold EC2 launch settings."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html
+    title: "Auto Scaling launch templates"
+    checked: 2026-12-08
+    expect: ["launch template"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

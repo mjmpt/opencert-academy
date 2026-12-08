@@ -1,0 +1,31 @@
+id: mist-q-0037
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A network engineer configures a hub-and-spoke SD-WAN deployment using SRX gateways managed by Mist WAN Assurance, selecting specific branch LAN subnets to be advertised across the overlay."
+question: "How does Mist automate tunnel authentication, overlay routing, and link failover between the SRX hubs and spokes?"
+options:
+  - { id: a, text: "Mist acts as a certificate authority to authenticate IPsec tunnels, configures iBGP to advertise selected LAN segments over the overlay, and uses probes for automatic link failover" }
+  - { id: b, text: "Mist relies on manual pre-shared keys per tunnel and OSPF area 0 over GRE for all spoke LAN subnets" }
+  - { id: c, text: "Mist requires an external RADIUS server to issue IPsec certificates and disables dynamic routing" }
+  - { id: d, text: "Mist pushes static default routes only and requires manual failover from the WAN Edge utilities menu" }
+answer: [a]
+explanation:
+  correct: "In SRX hub-and-spoke WAN Assurance deployments, Mist acts as a certificate authority issuing certificates to authenticate IPsec tunnels, configures iBGP to announce LAN segments marked for overlay advertisement, and configures probes for automatic failover."
+  wrong:
+    b: "Mist uses Mist-issued certificates for hub-and-spoke IPsec and iBGP for overlay segment advertisement."
+    c: "Mist acts as the CA itself without requiring an external RADIUS server for overlay tunnel certs."
+    d: "Probes detect link failures and reroute traffic automatically without manual intervention."
+sources:
+  - url: https://www.mist.com/documentation/ai-driven-sd-wan-srx/
+    title: "AI-Driven SD-WAN SRX: VIDEO, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["mist is a certificate authority", "ibgp", "automatic failover"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

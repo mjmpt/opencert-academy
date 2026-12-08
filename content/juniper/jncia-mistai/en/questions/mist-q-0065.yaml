@@ -1,0 +1,35 @@
+id: mist-q-0065
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A hospital deploys third-party BLE asset tags on wheelchairs and considers lowering the vBLE beacon transmit power on just three APs along one corridor where location estimates look noisy."
+question: "What does Mist recommend for BLE asset tag settings and vBLE AP power adjustments?"
+options:
+  - { id: a, text: "Set tags to 10 ms intervals at +10 dBm and lower vBLE power individually on noisy corridor APs" }
+  - { id: b, text: "Set tags to 5-second intervals at -20 dBm and disable Engagement on adjacent floors" }
+  - { id: c, text: "Leave tags at factory defaults and adjust per-AP BLE power asymmetrically per room" }
+  - { id: d, text: "Configure tags for >100 ms chirp intervals at 0 dBm, and avoid changing individual AP vBLE power (if power adjustment is needed, batch-edit all APs together)" }
+answer: [d]
+explanation:
+  correct: "Mist recommends setting BLE asset tags to >100 ms interval rates and 0 dBm power, and changing BLE/vBLE power only on rare occasions across all APs at once via batch edit (Access Points > bulk select > More > Batch Edit > Set Beacon Power)."
+  wrong:
+    a: "Changing BLE/vBLE power on only a few individual APs degrades location consistency; Mist strongly recommends adjusting all APs together if needed."
+    b: "Mist specifically recommends >100 ms and 0 dBm for tags rather than 5-second intervals at -20 dBm."
+    c: "Per-room asymmetric BLE power tuning is discouraged in Mist location deployments."
+sources:
+  - url: https://www.mist.com/documentation/asset-tracking/
+    title: "Asset Tracking, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["100 ms interval rates", "0 dbm"]
+  - url: https://www.mist.com/documentation/ble-and-vble-power-settings/
+    title: "BLE and VBLE power settings, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["all aps at once"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

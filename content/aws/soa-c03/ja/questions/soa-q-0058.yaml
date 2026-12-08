@@ -1,0 +1,16 @@
+id: soa-q-0058
+exam: soa-c03
+lang: ja
+scenario: "03:00 に、本番の S3 バケットポリシーが削除されました。セキュリティ責任者は、どの IAM の ID が、どのソースから変更したのかを尋ねています。"
+question: "どの AWS サービスがこの質問に答えますか。"
+options:
+  - { id: a, text: "バケットのリクエストメトリクスを表示する Amazon CloudWatch ダッシュボード" }
+  - { id: b, text: "セキュリティのチェックを一覧表示する AWS Trusted Advisor" }
+  - { id: c, text: "呼び出し元の ID を含めて API 呼び出しを記録する AWS CloudTrail" }
+  - { id: d, text: "バケットの現在の構成だけを表示する AWS Config" }
+explanation:
+  correct: "CloudTrail は、呼び出しを行った ID、時刻、ソースを含む API のアクティビティを記録します。バケットポリシーの変更のイベントは、誰がそれを削除したかを示します。"
+  wrong:
+    a: "CloudWatch のダッシュボードはメトリクスを表示します。誰が API 呼び出しを行ったかは記録しません。"
+    b: "Trusted Advisor はチェックの結果を提供します。個々の API 呼び出しは記録しません。"
+    d: "AWS Config は構成の履歴を記録しますが、この質問は呼び出し元の ID を求めています。それを記録するのは CloudTrail です。"

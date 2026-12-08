@@ -1,0 +1,35 @@
+id: pcap-q-0040
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payment module must signal declined cards to the application. The team wants the error to be handled like other application errors."
+question: "Which design fits this need?"
+options:
+  - { id: a, text: "Derive PaymentError from BaseException, so that no generic handler catches it." }
+  - { id: b, text: "Derive PaymentError from SystemExit, so that the program ends when it is raised." }
+  - { id: c, text: "Derive PaymentError from Exception, and name it with the suffix Error." }
+  - { id: d, text: "Define PaymentError with no base class, and rely on object for raising." }
+answer: [c]
+explanation:
+  correct: "Deriving from Exception lets except Exception clauses handle the error, and the Error suffix follows the usual naming of exceptions."
+  wrong:
+    a: "BaseException is the root for system-level signals. An except Exception clause would miss this error."
+    b: "SystemExit ends the program. A declined card should be handled, not exit the program."
+    d: "A class must derive from BaseException to be raised. object is not an exception class."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "8. Errors and Exceptions (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["names that end in"]
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["All user-defined exceptions should also be derived from this class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

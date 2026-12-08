@@ -1,0 +1,31 @@
+id: pcse-q-0016
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A junior data analyst needs read-only access to objects inside a single staging Cloud Storage bucket within a shared analytics project. The project holds five other buckets containing restricted financial records."
+question: "How should the administrator assign IAM permissions to satisfy least privilege?"
+options:
+  - { id: a, text: "Grant roles/storage.objectAdmin on the project" }
+  - { id: b, text: "Grant roles/viewer on the project" }
+  - { id: c, text: "Grant roles/storage.objectViewer directly on the staging bucket resource" }
+  - { id: d, text: "Grant roles/storage.admin on the parent folder" }
+answer: [c]
+explanation:
+  correct: "Granting roles/storage.objectViewer directly on the staging bucket scopes read-only access to that single bucket and prevents the analyst from reading the five financial buckets."
+  wrong:
+    a: "Project-level objectAdmin grants read and write access across every bucket in the project."
+    b: "Project-level Viewer grants read access across all buckets and most other resources in the project."
+    d: "Folder-level Storage Admin grants full administrative control over all buckets in every project inside the folder."
+sources:
+  - url: https://cloud.google.com/iam/docs/overview
+    title: "IAM overview"
+    checked: 2026-12-08
+    expect: ["IAM", "fine-grained"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

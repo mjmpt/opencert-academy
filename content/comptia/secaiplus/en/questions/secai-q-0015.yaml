@@ -1,0 +1,35 @@
+id: secai-q-0015
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization retires an older AI triage model and replaces it with a newer version. Auditors ask for an immutable governance record of the retired model's intended uses and assurances that old user prompts are purged on schedule."
+question: "Which combination of lifecycle governance mechanisms satisfies both audit requirements?"
+options:
+  - { id: a, text: "Deleting all model documentation at retirement and disabling Cloud Logging" }
+  - { id: b, text: "Maintaining versioned Model Cards for governance history and applying Data Lifecycle Management retention policies to AI prompts" }
+  - { id: c, text: "Storing old user prompts inside the new model's system prompt" }
+  - { id: d, text: "Granting public read access to the training bucket so external auditors can browse raw prompts" }
+answer: [b]
+explanation:
+  correct: "SageMaker Model Cards preserve an immutable versioned record of model purpose, risks, and evaluations across the lifecycle, while Purview Data Lifecycle Management retention policies govern automatic retention and deletion of AI prompts and responses."
+  wrong:
+    a: "Deleting documentation destroys audit evidence needed to verify historical model decisions."
+    c: "Placing historical prompts inside a system prompt risks severe privacy leakage and prompt injection."
+    d: "Exposing raw training buckets publicly violates confidentiality and privacy requirements."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+    title: "Amazon SageMaker Model Cards"
+    checked: 2026-12-08
+    expect: ["Amazon SageMaker Model Cards", "immutable record"]
+  - url: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview
+    title: "Microsoft Purview data security and compliance protections for generative AI apps"
+    checked: 2026-12-08
+    expect: ["Data Lifecycle Management", "retention policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

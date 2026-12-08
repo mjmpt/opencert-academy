@@ -1,0 +1,31 @@
+id: soa-q-0032
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A failover design needs a Route 53 health check for an application that only has a private IP address inside a VPC. Route 53 health checkers on the public internet cannot reach that address directly."
+question: "Which approach lets Route 53 evaluate this resource?"
+options:
+  - { id: a, text: "A health check that is based on the status of a CloudWatch alarm watching the private resource" }
+  - { id: b, text: "A health check of the private IP address from the public internet, with a longer timeout" }
+  - { id: c, text: "No health check, with a TTL of one second on the record" }
+  - { id: d, text: "A geolocation record that sends all users to the private IP" }
+answer: [a]
+explanation:
+  correct: "Route 53 can base a health check on the status of a CloudWatch alarm. The alarm watches the private resource from inside the VPC, and Route 53 reads the alarm state."
+  wrong:
+    b: "A longer timeout does not let public health checkers reach a private address."
+    c: "Without a health check, Route 53 keeps returning the record when the resource fails. A short TTL does not change that."
+    d: "Geolocation routing picks a record by user location. It does not check whether the resource is healthy."
+sources:
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+    title: "Creating Amazon Route 53 health checks"
+    checked: 2026-12-08
+    expect: ["CloudWatch alarm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

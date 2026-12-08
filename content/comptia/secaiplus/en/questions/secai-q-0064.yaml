@@ -1,0 +1,31 @@
+id: secai-q-0064
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An internal audit requires a standardized governance artifact for every production model that documents intended use cases, prohibited scenarios, risk rating (low, medium, or high), and evaluation metrics before production sign-off."
+question: "Which governance artifact directly standardizes this documentation?"
+options:
+  - { id: a, text: "A VPC Flow Log export of inference container traffic" }
+  - { id: b, text: "An anonymous public API key stored in source control" }
+  - { id: c, text: "An immutable Model Card integrated with a model registry" }
+  - { id: d, text: "A client-side browser Content Security Policy header" }
+answer: [c]
+explanation:
+  correct: "Model Cards (such as Amazon SageMaker Model Cards integrated with Model Registry) provide structured governance documentation covering intended uses, non-recommended scenarios, risk ratings, training details, and evaluation reports."
+  wrong:
+    a: "Flow logs record IP traffic metadata, not intended use cases or model risk ratings."
+    b: "Hardcoded API keys are a security vulnerability, not a governance artifact."
+    d: "CSP headers govern browser script/resource loading rather than model lifecycle governance."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+    title: "Amazon SageMaker Model Cards"
+    checked: 2026-12-08
+    expect: ["intended uses of a model", "risk rating"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

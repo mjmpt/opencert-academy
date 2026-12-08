@@ -1,0 +1,31 @@
+id: soa-q-0064
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A database credential was copied into a support ticket last year. The security team asks why the password should still be rotated on a schedule even though no breach has been confirmed."
+question: "What is the main reason for scheduled rotation?"
+options:
+  - { id: a, text: "It makes the database faster, because each new password has a fresh cache." }
+  - { id: b, text: "It limits how long a leaked credential stays useful." }
+  - { id: c, text: "It removes the need for IAM roles in the application." }
+  - { id: d, text: "It encrypts the data at rest in the database." }
+answer: [b]
+explanation:
+  correct: "Rotation is the process of periodically updating a secret. A regular change limits how long a copied credential can be used."
+  wrong:
+    a: "Rotation does not change database performance. Its purpose is to limit credential exposure."
+    c: "Rotation does not replace IAM roles. It changes a secret on a schedule."
+    d: "Encryption at rest is a separate control. Rotating a password does not encrypt data."
+sources:
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+    title: "Rotate AWS Secrets Manager secrets"
+    checked: 2026-12-08
+    expect: ["Rotation is the process of periodically updating"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

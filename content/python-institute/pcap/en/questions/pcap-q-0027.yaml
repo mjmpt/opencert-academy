@@ -1,0 +1,36 @@
+id: pcap-q-0027
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  def read():
+      try:
+          return "data"
+      finally:
+          print("closed")
+question: "What does calling read() do?"
+options:
+  - { id: a, text: "It prints closed, then returns data." }
+  - { id: b, text: "It returns data without printing, because return leaves the function first." }
+  - { id: c, text: "It raises SyntaxError, because return is not allowed in a try block." }
+  - { id: d, text: "It prints closed and returns None." }
+answer: [a]
+explanation:
+  correct: "The return value is set, then the finally clause runs on the way out. closed is printed and data is returned."
+  wrong:
+    b: "The finally clause still runs when a return statement leaves the try suite."
+    c: "return is allowed inside a try block."
+    d: "The return value is kept. The finally clause does not replace it with None."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "7. Compound statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["on the way out"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

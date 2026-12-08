@@ -1,0 +1,37 @@
+id: pcap-q-0062
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs this code:
+```
+class Account:
+    pass
+x = Account()
+y = x
+```"
+question: "How many instance objects of Account exist after these lines run?"
+options:
+  - { id: a, text: "1" }
+  - { id: b, text: "2" }
+  - { id: c, text: "0" }
+  - { id: d, text: "It depends on the value of the class attribute" }
+answer: [a]
+explanation:
+  correct: "Account() creates one instance. y is another name for the same object, not a copy."
+  wrong:
+    b: "y does not create a second instance. The identity test says x and y refer to the same object."
+    c: "The call Account() creates an instance, and x refers to it. No instance is removed by an assignment."
+    d: "No class attribute is used here. The count comes from the single call to Account()."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["are the same object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

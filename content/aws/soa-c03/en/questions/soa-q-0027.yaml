@@ -1,0 +1,31 @@
+id: soa-q-0027
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A DynamoDB table in provisioned mode has auto scaling for write capacity with a target utilization of 70 percent. Writes run at about 90 percent of the provisioned write capacity for several minutes. The policy stays within the maximum you set."
+question: "What does the scaling policy do?"
+options:
+  - { id: a, text: "It raises provisioned write capacity toward the level that brings utilization near 70 percent, within the maximum." }
+  - { id: b, text: "It switches the table to on-demand mode." }
+  - { id: c, text: "It lowers the target utilization so writes complete faster." }
+  - { id: d, text: "It does nothing until an operator approves the change." }
+answer: [a]
+explanation:
+  correct: "The scaling policy aims to keep consumed capacity near the target utilization. When usage stays above the target, it raises provisioned capacity, but never above the maximum set for the table."
+  wrong:
+    b: "Auto scaling changes provisioned capacity. It does not switch the table to a different capacity mode."
+    c: "The target utilization is a goal for the scaling policy. The policy does not change it to speed up writes."
+    d: "Auto scaling acts on its own within the limits. It does not wait for approval in this setup."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html
+    title: "Managing throughput capacity automatically with DynamoDB auto scaling"
+    checked: 2026-12-08
+    expect: ["target utilization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

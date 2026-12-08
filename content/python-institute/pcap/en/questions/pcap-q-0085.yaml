@@ -1,0 +1,41 @@
+id: pcap-q-0085
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class A:
+    kind = 'base'
+
+class B(A):
+    pass
+
+B.kind = 'child'
+print(A.kind, B.kind)
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "base child" }
+  - { id: b, text: "child child" }
+  - { id: c, text: "base base" }
+  - { id: d, text: "AttributeError" }
+answer: [a]
+explanation:
+  correct: "Assigning B.kind creates a name in B's own namespace. A keeps its own kind, so the output is base child."
+  wrong:
+    b: "Assigning B.kind does not change A. A has its own namespace that maps kind to 'base'."
+    c: "B.kind now has its own value in B's namespace, which hides the inherited one. B.kind is 'child'."
+    d: "B inherits from A, and the assignment on B creates the name. No attribute is missing."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["mapping from names to objects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pcse-q-0064
+exam: gcp-pcse
+lang: ja
+scenario: "セキュリティ運用チームは、開いたままのファイアウォールポートやパブリックバケットなどの設定ミスを検出し、暗号通貨マイニングや異常なIAM権限の悪用などのアクティブな脅威を検出する、組織全体で一元化された単一のサービスを求めています。"
+question: "設定ミスの検出結果とほぼリアルタイムのクラウド脅威検出の両方を提供するGoogle Cloudサービスはどれですか。"
+options:
+  - { id: a, text: "Cloud Deployment Manager" }
+  - { id: b, text: "Google Cloud Directory Sync" }
+  - { id: c, text: "Cloud DNS" }
+  - { id: d, text: "Security Command Center（Security Health AnalyticsおよびEvent Threat Detection）" }
+explanation:
+  correct: "Security Command Centerは、ポスチャの設定ミスを検出するSecurity Health Analyticsと、Google Cloudプロジェクト全体でアクティブな脅威を特定するEvent Threat Detectionを統合しています。"
+  wrong:
+    a: "Deployment Managerはセキュリティポスチャおよび脅威検出プラットフォームではなく、インフラデプロイツールです。"
+    b: "GCDSはクラウドのポスチャや脅威を監視するのではなく、ディレクトリIDを同期します。"
+    c: "Cloud DNSはDNS名前解決を管理するものであり、クラウドの設定ミスや暗号通貨マイニングは検出しません。"

@@ -1,0 +1,16 @@
+id: pcse-q-0044
+exam: gcp-pcse
+lang: ja
+scenario: "BigQueryテーブルには、部署、給与、国民ID列を含む従業員の報酬データが格納されています。ビジネスアナリストはそのテーブルの部署と給与列をクエリする必要がありますが、国民ID列をクエリできるのはHRコンプライアンス担当者のみに制限されなければなりません。"
+question: "クエリ時に列レベルの制限を強制するBigQueryの機能はどれですか。"
+options:
+  - { id: a, text: "プロジェクト全体のBigQuery管理者権限を付与した承認済みビュー" }
+  - { id: b, text: "Cloud Storageの均一なバケットレベルアクセス" }
+  - { id: c, text: "VPC Service Controlsの上り（内向き）ルール" }
+  - { id: d, text: "Data CatalogポリシータグとFine-Grained Readerロールを使用したBigQuery列レベルアクセス制御" }
+explanation:
+  correct: "BigQuery列レベルアクセス制御は、機密列にData Catalogポリシータグをアタッチし、クエリ時にFine-Grained Reader権限を検証することで、非制限列のクエリを許可しつつ国民IDへのアクセスを制限します。"
+  wrong:
+    a: "プロジェクト全体のBigQuery Adminを付与すると、アナリストにすべてのテーブルと列へのフルアクセスが与えられてしまいます。"
+    b: "均一なバケットレベルアクセスはBigQueryテーブルの列ではなく、Cloud Storageバケットに適用されます。"
+    c: "VPC Service Controlsは列単位のSQL可視性ではなく、境界横断のAPI呼び出しを制限します。"

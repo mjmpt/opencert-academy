@@ -1,0 +1,30 @@
+id: soa-q-0069
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A private subnet hosts an application that calls Amazon S3 and an internal API that runs as a service in another account. The team wants the traffic to stay on the AWS network without an internet gateway."
+question: "Choose TWO correct statements about VPC endpoints. The answer lists both ids."
+options:
+  - { id: a, text: "Gateway endpoints use AWS PrivateLink, so they have an elastic network interface in each subnet." }
+  - { id: b, text: "A gateway endpoint for Amazon S3 is added as a target in the route table of the subnet." }
+  - { id: c, text: "Interface endpoints use AWS PrivateLink and give private IP addresses inside the subnet." }
+  - { id: d, text: "Gateway endpoints are billed per hour for each subnet." }
+answer: [b, c]
+explanation:
+  correct: "A gateway endpoint for S3 or DynamoDB is a route table target. Interface endpoints use AWS PrivateLink and create network interfaces with private IP addresses in your subnets."
+  wrong:
+    a: "Gateway endpoints do not use AWS PrivateLink. Interface endpoints do."
+    d: "Gateway endpoints are not billed per hour in this scenario. The team pays for the interface endpoints, not the gateway type."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints.html
+    title: "AWS PrivateLink concepts"
+    checked: 2026-12-08
+    expect: ["Gateway endpoints do not use AWS PrivateLink"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

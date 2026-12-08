@@ -1,0 +1,16 @@
+id: secai-q-0026
+exam: secaiplus
+lang: ja
+scenario: "アプリケーションチームは、開発者が API キーのコピー、新しいモデルデプロイの作成、またはファインチューニング用データセットのアップロードを行えないようにしたうえで、Microsoft Entra ID を使用して既存の Azure OpenAI リソースの推論 API を呼び出す権限を付与する必要があります。"
+question: "この最小権限の要件を満たす Azure RBAC ロールはどれですか。"
+options:
+  - { id: a, text: "Cognitive Services Contributor" }
+  - { id: b, text: "Cognitive Services OpenAI User" }
+  - { id: c, text: "Cognitive Services OpenAI Contributor" }
+  - { id: d, text: "Subscription Owner" }
+explanation:
+  correct: "Cognitive Services OpenAI User は、リソースの閲覧、プレイグラウンドの操作、および Microsoft Entra ID による推論 API 呼び出しを許可しつつ、キーへのアクセス、新規デプロイ、およびファインチューニングのアップロードをブロックします。"
+  wrong:
+    a: "Cognitive Services Contributor はリソースの作成、キーの閲覧や再生成、デプロイの作成を許可する一方で、実際には Entra ID 推論の DataActions を持っていません。"
+    c: "Cognitive Services OpenAI Contributor はファインチューニング用データセットのアップロードやデプロイの作成・編集を許可します。"
+    d: "Subscription Owner はサブスクリプション全体にわたる無制限の管理アクセスを付与します。"

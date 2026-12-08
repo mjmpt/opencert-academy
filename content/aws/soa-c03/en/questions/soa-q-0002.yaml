@@ -1,0 +1,31 @@
+id: soa-q-0002
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A batch job publishes a custom metric every five minutes. The job does not run overnight, so the alarm has no data during those hours. The on-call engineer does not want a false alarm for the quiet period."
+question: "Which alarm setting controls how the alarm handles periods with no data?"
+options:
+  - { id: a, text: "Period" }
+  - { id: b, text: "Missing data treatment" }
+  - { id: c, text: "Namespace" }
+  - { id: d, text: "Dimensions" }
+answer: [b]
+explanation:
+  correct: "Missing data treatment tells CloudWatch how to evaluate the alarm when no data points arrive, so the alarm does not change state for a quiet job."
+  wrong:
+    a: "Period sets the length of each aggregated datapoint. It does not decide what happens when data is missing."
+    c: "Namespace groups metrics by service or application. It does not change how an alarm evaluates data."
+    d: "Dimensions filter which metric series the alarm watches. They do not set the missing data rule."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+    title: "Using Amazon CloudWatch alarms"
+    checked: 2026-12-08
+    expect: ["missing data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pcap-q-0047
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sorting routine compares two user-supplied labels with the < operator. The labels are 'apple' and 'Banana'."
+question: "What does the expression 'apple' < 'Banana' evaluate to?"
+options:
+  - { id: a, text: "True" }
+  - { id: b, text: "False" }
+  - { id: c, text: "'Banana'" }
+  - { id: d, text: "An error, because the strings have different case" }
+answer: [b]
+explanation:
+  correct: "Strings are compared lexicographically by the numeric value of their characters. 'B' has a lower value than 'a', so 'apple' is greater and the result is False."
+  wrong:
+    a: "The uppercase 'B' has a lower numeric value than lowercase 'a', so 'apple' does not sort first."
+    c: "The < operator returns a bool. It does not return one of its operands."
+    d: "The comparison is valid for any two strings. Case does not raise an error."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["compare lexicographically"]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["with the specified Unicode code point"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

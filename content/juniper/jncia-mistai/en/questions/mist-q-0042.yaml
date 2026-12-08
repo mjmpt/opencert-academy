@@ -1,0 +1,30 @@
+id: mist-q-0042
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Access Assurance deployment must authenticate corporate laptops via EAP-TLS certificates, contractors via credential-based EAP-TTLS/PAP against an Identity Provider, and headless IoT sensors that lack 802.1X supplicants."
+question: "Which two statements accurately describe the Access Assurance configuration requirements? (Choose two.)"
+options:
+  - { id: a, text: "Configuring an Identity Provider under Organization > Access is mandatory for credential-based EAP-TTLS/PAP and optional for EAP-TLS (used to add identity/group context)" }
+  - { id: b, text: "Client root and intermediate CA certificates do not need to be imported into Mist for EAP-TLS" }
+  - { id: c, text: "Non-802.1X wireless IoT devices must use wired MAB instead of Multi-PSK" }
+  - { id: d, text: "Non-802.1X devices can onboard using Multi-PSK on wireless WLANs and MAC Authentication Bypass (MAB) via client lists on wired ports" }
+answer: [a, d]
+explanation:
+  correct: "Identity providers are mandatory for EAP-TTLS/PAP password authentication and optional for EAP-TLS authorization context, while non-802.1X devices use Multi-PSK on wireless and MAB on wired ports."
+  wrong:
+    b: "For EAP-TLS to work, trusted root and intermediate/issuing CA certificates must be imported under Organization > Access > Certificates."
+    c: "Wireless non-802.1X devices use Multi-PSK, whereas wired non-802.1X devices use MAB."
+sources:
+  - url: https://www.mist.com/documentation/access-assurance-getting-started-guide/
+    title: "Access Assurance Getting Started Guide, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["mandatory in case of eap-ttls", "multi-psk option"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

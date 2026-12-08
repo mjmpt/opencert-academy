@@ -1,0 +1,31 @@
+id: secai-q-0026
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An application team needs to grant developers permission to call inference APIs on an existing Azure OpenAI resource using Microsoft Entra ID, without allowing them to copy API keys, create new model deployments, or upload fine-tuning datasets."
+question: "Which Azure RBAC role satisfies this least-privilege requirement?"
+options:
+  - { id: a, text: "Cognitive Services Contributor" }
+  - { id: b, text: "Cognitive Services OpenAI User" }
+  - { id: c, text: "Cognitive Services OpenAI Contributor" }
+  - { id: d, text: "Subscription Owner" }
+answer: [b]
+explanation:
+  correct: "Cognitive Services OpenAI User permits viewing the resource, using playground experiences, and making Microsoft Entra ID inference API calls while blocking key access, new deployments, and fine-tuning uploads."
+  wrong:
+    a: "Cognitive Services Contributor allows creating resources, viewing/regenerating keys, and creating deployments, and actually lacks Entra ID inference DataActions."
+    c: "Cognitive Services OpenAI Contributor permits uploading fine-tuning datasets and creating or editing deployments."
+    d: "Subscription Owner grants unrestricted management access across the entire subscription."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/role-based-access-control
+    title: "Role-based access control for Azure OpenAI"
+    checked: 2026-12-08
+    expect: ["Cognitive Services OpenAI User", "Make inference API calls with Microsoft Entra ID"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

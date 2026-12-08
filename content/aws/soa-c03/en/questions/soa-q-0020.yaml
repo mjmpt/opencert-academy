@@ -1,0 +1,31 @@
+id: soa-q-0020
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The primary RDS instance for an application fails in a way that will take hours to repair. The team has a read replica of the primary. They need a writable database quickly."
+question: "What should the team do with the read replica?"
+options:
+  - { id: a, text: "Promote it to a standalone DB instance." }
+  - { id: b, text: "Convert it to a Multi-AZ standby of the failed primary." }
+  - { id: c, text: "Delete it, because replicas cannot be used for recovery." }
+  - { id: d, text: "Use point-in-time recovery to copy the replica into the primary." }
+answer: [a]
+explanation:
+  correct: "Promoting a read replica makes it a standalone DB instance that accepts writes. The application can then point to the new instance."
+  wrong:
+    b: "A Multi-AZ standby is a separate deployment option. A replica cannot be turned into the standby of a failed primary."
+    c: "A replica is a recovery option for the team. Deleting it removes that option."
+    d: "Point-in-time recovery restores a DB instance from backups to an earlier time. It does not copy a replica into the primary."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+    title: "Working with DB instance read replicas"
+    checked: 2026-12-08
+    expect: ["Promoting a read replica to be a standalone DB instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

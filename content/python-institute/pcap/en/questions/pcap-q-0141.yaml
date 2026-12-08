@@ -1,0 +1,34 @@
+id: pcap-q-0141
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A test checks that parse_port('abc') rejects bad input. The developer writes:
+  def test_bad_port(self):
+      self.assertRaises(ValueError, parse_port, 'abc')
+question: "What must happen for this test to pass?"
+options:
+  - { id: a, text: "parse_port must return ValueError as its value" }
+  - { id: b, text: "parse_port must return the string 'abc'" }
+  - { id: c, text: "parse_port must raise ValueError when it is called with 'abc'" }
+  - { id: d, text: "The test always fails, because assertRaises needs a with block" }
+answer: [c]
+explanation:
+  correct: "assertRaises passes when the callable raises the named exception. Here it calls parse_port('abc') and checks for ValueError."
+  wrong:
+    a: "A return value is not an exception. assertRaises checks that the call raises ValueError."
+    b: "assertRaises does not compare the return value. It checks which exception is raised."
+    d: "The page describes assertRaises as a check that a specific exception gets raised. A with block is one way to use it, not the only way."
+sources:
+  - url: https://docs.python.org/3/library/unittest.html
+    title: "unittest (Python documentation)"
+    checked: 2026-12-08
+    expect: ["assertRaises() to verify that a specific exception gets raised", "A test case is created by subclassing unittest.TestCase"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

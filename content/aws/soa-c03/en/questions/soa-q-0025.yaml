@@ -1,0 +1,31 @@
+id: soa-q-0025
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A target tracking policy keeps CPU near 50 percent for a group. An engineer wants a lower scale-out threshold, so they open the CloudWatch alarm that the policy uses and edit its threshold by hand."
+question: "What is the best action?"
+options:
+  - { id: a, text: "Edit the threshold in the alarm, because the alarm is independent of the policy." }
+  - { id: b, text: "Change the target value of the target tracking policy and leave the alarms alone." }
+  - { id: c, text: "Delete the alarm and create a new one with the same name." }
+  - { id: d, text: "Turn off the Auto Scaling group and edit the alarm while it is off." }
+answer: [b]
+explanation:
+  correct: "Auto Scaling creates and manages the CloudWatch alarms for a target tracking policy. The documentation says not to edit, create, or delete those alarms. The target value is the setting to change."
+  wrong:
+    a: "The alarm belongs to the policy. A manual edit can conflict with the way Auto Scaling manages it."
+    c: "Deleting or recreating the alarm is also a manual change to a managed alarm. It can break the policy."
+    d: "Stopping the group does not make the managed alarm safe to edit."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+    title: "Target tracking scaling policies for Amazon EC2 Auto Scaling"
+    checked: 2026-12-08
+    expect: ["Do not create, edit, or delete the CloudWatch alarms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: secai-q-0036
+exam: secaiplus
+lang: ja
+scenario: "セキュリティ監査の結果、ある AWS チームは Amazon Bedrock Converse API 呼び出しにおけるプロンプト入力、モデル出力、およびトークン数が CloudWatch Logs や Amazon S3 に一切記録されていないことを発見しました。"
+question: "これらの呼び出し詳細が欠落していた理由と、チームが構成すべき内容は何ですか。"
+options:
+  - { id: a, text: "モデル呼び出しログ記録 (model invocation logging) はデフォルトで無効になっているため、CloudWatch Logs または同一リージョンの S3 送信先を指定して明示的に有効にする必要がある" }
+  - { id: b, text: "Amazon Bedrock は画像生成のみをログに記録し、テキストのトークン数は一切記録しない" }
+  - { id: c, text: "Bedrock はすべての呼び出しペイロードをモデルプロバイダーが所有する外部のサードパーティバケットに自動送信する" }
+  - { id: d, text: "呼び出しログ記録は、暗号化されていない HTTP エンドポイント経由で呼び出しが送信された場合にのみ機能する" }
+explanation:
+  correct: "Amazon Bedrock のモデル呼び出しログ記録はデフォルトで無効です。これを有効にすると、完全なリクエストデータ、応答データ、トークン数、および呼び出し元 IAM ID の ARN を、同じアカウントおよびリージョン内の CloudWatch Logs や S3 バケットに記録できます。"
+  wrong:
+    b: "呼び出しログ記録は Text、Image、Embedding、Video の各モダリティをサポートし、入力および出力トークン数を記録します。"
+    c: "モデルプロバイダーは Bedrock のログにアクセスできず、送信先は顧客自身のアカウントおよびリージョン内にある必要があります。"
+    d: "Bedrock API には HTTPS/TLS が必要であり、呼び出しログ記録は bedrock-runtime API 呼び出しをキャプチャします。"

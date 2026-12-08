@@ -1,0 +1,16 @@
+id: pcse-q-0026
+exam: gcp-pcse
+lang: ja
+scenario: "グローバル外部Application Load Balancerを前面に配置した公開の小売APIに対して、回転するクライアントIPアドレスからSQLインジェクションのペイロードおよび自動化されたクレデンシャルスタッフィングのリクエストバーストが繰り返し発生しています。"
+question: "ロードバランサーのバックエンドサービスにアタッチすべきGoogle Cloudの制御はどれですか。"
+options:
+  - { id: a, text: "静的外部IPを割り当てたCloud NAT" }
+  - { id: b, text: "事前構成済みのWAFルールとレート制限ルールを備えたGoogle Cloud Armorセキュリティポリシー" }
+  - { id: c, text: "ドライランモードのVPC Service Controls境界" }
+  - { id: d, text: "100%サンプリングのVPC Flow Logs" }
+explanation:
+  correct: "Google Cloud Armorセキュリティポリシーは、外部Application Load Balancerのエッジでレイヤー7トラフィックを検査し、事前構成済みのWAFルール（SQLi検出など）や悪意あるクライアントをスロットリングするレート制限ルールを提供します。"
+  wrong:
+    a: "Cloud NATはプライベートVMからのインターネット向け送信トラフィックを変換するものであり、受信HTTPリクエストは検査しません。"
+    c: "VPC Service Controlsは公開HTTP Webトラフィックをフィルタリングするのではなく、Google Cloud APIをデータ持ち出しから保護します。"
+    d: "VPC Flow Logsは診断用にネットワークメタデータを記録するものであり、悪意のあるレイヤー7ペイロードをブロックしません。"

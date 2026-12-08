@@ -1,0 +1,45 @@
+id: pcap-q-0091
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+class Shape:
+    pass
+
+class Circle(Shape):
+    pass
+
+c = Circle()
+print(type(c) is Shape, isinstance(c, Shape))
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "True True" }
+  - { id: b, text: "False True" }
+  - { id: c, text: "True False" }
+  - { id: d, text: "False False" }
+answer: [b]
+explanation:
+  correct: "type(c) is the class Circle, not Shape, so the first result is False. isinstance() accepts subclasses, so the second result is True."
+  wrong:
+    a: "type(c) returns Circle, which is a different object from Shape. The first result is False."
+    c: "type() returns the exact type. The identity check against Shape fails, and isinstance() is the check that returns True here."
+    d: "isinstance(c, Shape) is True because Circle derives from Shape, and the tutorial says isinstance() checks an instance's type."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["check an instance"]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["one argument, return the type"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

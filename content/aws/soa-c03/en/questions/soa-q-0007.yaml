@@ -1,0 +1,31 @@
+id: soa-q-0007
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A latency metric is noisy. The team wants the alarm to fire only when three of the last five one-minute periods breach the threshold, so a single spike does not page anyone."
+question: "Which alarm setting implements this rule?"
+options:
+  - { id: a, text: "Period set to five minutes" }
+  - { id: b, text: "Datapoints to alarm set to 3 out of 5 evaluation periods" }
+  - { id: c, text: "Statistic set to Maximum" }
+  - { id: d, text: "Unit set to Milliseconds" }
+answer: [b]
+explanation:
+  correct: "Datapoints to alarm, written as M out of N, sets how many breaching periods out of the evaluation periods the alarm needs before it goes into ALARM."
+  wrong:
+    a: "Period sets the length of each datapoint. A five-minute period changes the window, not the count of breaching periods."
+    c: "Statistic chooses how data in each period is aggregated. Maximum still fires on a single spike."
+    d: "Unit labels the measurement. It does not set how many periods must breach."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html
+    title: "Metrics concepts"
+    checked: 2026-12-08
+    expect: ["evaluation periods"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

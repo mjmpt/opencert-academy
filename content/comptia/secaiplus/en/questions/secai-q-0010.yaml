@@ -1,0 +1,31 @@
+id: secai-q-0010
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An ML platform team pulls datasets from three external data brokers to fine-tune a fraud-scoring model. A sudden accuracy drop occurs after an unannounced upstream schema and label change."
+question: "Which data governance practice detects unauthorized modifications and tracks dataset origins across development stages?"
+options:
+  - { id: a, text: "Disabling version control on object storage buckets to reduce storage overhead" }
+  - { id: b, text: "Maintaining data version control (DVC) and tracking data origins through an ML Bill of Materials (ML-BOM)" }
+  - { id: c, text: "Setting model inference temperature to zero in production" }
+  - { id: d, text: "Allowing unauthenticated public read access so external vendors can verify labels" }
+answer: [b]
+explanation:
+  correct: "Tracking data origins with artifacts such as an ML-BOM or CycloneDX and using data version control (DVC) establishes provenance and detects unexpected or malicious dataset changes."
+  wrong:
+    a: "Disabling versioning eliminates the audit trail needed to identify when or how training data changed."
+    c: "Temperature controls decoding randomness at inference time and has no effect on training data integrity."
+    d: "Public access increases exposure and tampering risk rather than verifying dataset provenance."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/
+    title: "OWASP LLM04:2025 Data and Model Poisoning"
+    checked: 2026-12-08
+    expect: ["Data poisoning", "Track data origins"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

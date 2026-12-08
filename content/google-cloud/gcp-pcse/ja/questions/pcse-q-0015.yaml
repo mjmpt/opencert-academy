@@ -1,0 +1,15 @@
+id: pcse-q-0015
+exam: gcp-pcse
+lang: ja
+scenario: "ハイブリッドアーキテクチャにおいて、ローカルのKubernetesクラスターで稼働するオンプレミスのバッチアプリケーションと、外部ベンダーのサポートアナリスト（外部OIDC IdPで認証）の両方が、静的サービスアカウントキーやCloud Identityユーザーアカウントを作成せずにGoogle Cloudリソースへアクセスする必要があります。"
+question: "これらの要件を満たす2つのフェデレーション機構はどれですか。"
+options:
+  - { id: a, text: "バッチアプリケーション向けのGoogle Cloud Directory Sync" }
+  - { id: b, text: "オンプレミスのバッチアプリケーション向けのWorkload Identity Federation" }
+  - { id: c, text: "ベンダーアナリストに配布するエクスポート済みサービスアカウントJSONキー" }
+  - { id: d, text: "外部ベンダーアナリスト向けのWorkforce Identity Federation" }
+explanation:
+  correct: "Workload Identity Federationは人間以外の外部ワークロードが静的キーなしでフェデレーショントークンを短期間のGoogle Cloud認証情報と交換できるようにし、Workforce Identity FederationはCloud Identityアカウントなしで外部IdP経由で外部の人間のユーザーを認証します。"
+  wrong:
+    a: "GCDSは人間のユーザーとグループをCloud Identityに同期するものであり、オンプレミスのワークロードは認証しません。"
+    c: "静的なサービスアカウントキーの配布はセキュリティのベストプラクティスおよびキー不要の要件の両方に違反します。"

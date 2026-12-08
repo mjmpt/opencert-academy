@@ -1,0 +1,31 @@
+id: soa-q-0003
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Three alarms watch one service: high CPU, high disk use, and high latency. The team gets a page for each alarm, which creates noise. They want one page only when high latency and high CPU are both in the ALARM state."
+question: "Which alarm type should the team create?"
+options:
+  - { id: a, text: "A metric math expression that averages the three alarm metrics" }
+  - { id: b, text: "Three separate notification subscriptions, one for each alarm" }
+  - { id: c, text: "A metric alarm on CPUUtilization with a period of one day" }
+  - { id: d, text: "A composite alarm whose rule requires the latency alarm and the CPU alarm to be in ALARM state" }
+answer: [d]
+explanation:
+  correct: "A composite alarm uses a rule expression over the states of other alarms. It goes into ALARM only when the conditions of the rule are met, which reduces alarm noise."
+  wrong:
+    a: "Metric math combines metric data. It does not combine alarm states into one notification rule."
+    b: "Separate subscriptions send one message per alarm. That is the noise the team wants to remove."
+    c: "A one-day period changes how the metric is aggregated. It does not combine two alarm conditions."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+    title: "Using Amazon CloudWatch alarms"
+    checked: 2026-12-08
+    expect: ["composite alarm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

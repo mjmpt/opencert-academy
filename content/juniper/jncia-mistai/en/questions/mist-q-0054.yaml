@@ -1,0 +1,31 @@
+id: mist-q-0054
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise network manager wants to review high-impact Marvis Actions across the entire organization first, and then see which specific branch offices have unresolved actions plotted geographically."
+question: "How does the Marvis Actions page support both organization-level and site-level views?"
+options:
+  - { id: a, text: "By default, the landing page displays actions across the entire organization by category, while the Sites tab shows actions per site on a map view" }
+  - { id: b, text: "By default, it shows only one site at a time and requires an API call to aggregate across the org" }
+  - { id: c, text: "Org-level actions cover only switches, while site-level actions cover only APs" }
+  - { id: d, text: "Site-level actions appear only inside Premium Analytics rather than under Marvis" }
+answer: [a]
+explanation:
+  correct: "By default, the Marvis Actions landing page displays actions across the entire organization (grouped by categories such as Switch, AP, Authentication), while selecting the Sites tab shows per-site actions on a Google Maps view."
+  wrong:
+    b: "The default landing view is organization-wide without needing an API script."
+    c: "Both org-level and site-level views span wireless, wired, authentication, and WAN categories."
+    d: "Both org-wide and per-site views are built directly into the Marvis Actions page."
+sources:
+  - url: https://www.mist.com/documentation/what-is-marvis-actions/
+    title: "What is Marvis Actions?, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["across the organization", "sites tab"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

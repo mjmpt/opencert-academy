@@ -1,0 +1,31 @@
+id: pcse-q-0049
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A code review discovers database passwords and third-party API tokens stored as plaintext environment variables inside Terraform definitions. Security requires centralized versioning, IAM-controlled retrieval, and audit logging for those credentials."
+question: "Which Google Cloud service should store these credentials?"
+options:
+  - { id: a, text: "Compute Engine instance custom metadata" }
+  - { id: b, text: "Cloud Storage public bucket with lifecycle rules" }
+  - { id: c, text: "Cloud Logging log buckets" }
+  - { id: d, text: "Secret Manager" }
+answer: [d]
+explanation:
+  correct: "Secret Manager centrally stores API keys, passwords, and certificates with secret versions, fine-grained IAM access control, and Cloud Audit Logs integration."
+  wrong:
+    a: "Compute Engine instance metadata is visible to processes and users with VM metadata read access and lacks secret versioning."
+    b: "Cloud Storage buckets do not provide dedicated secret version lifecycle or secret-access semantics."
+    c: "Cloud Logging stores log records rather than acting as a credential vault."
+sources:
+  - url: https://cloud.google.com/secret-manager/docs/overview
+    title: "Secret Manager overview"
+    checked: 2026-12-08
+    expect: ["Secret Manager", "version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

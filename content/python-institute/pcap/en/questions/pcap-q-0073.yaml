@@ -1,0 +1,31 @@
+id: pcap-q-0073
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.3.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team lead asks the new developers to follow the usual naming convention for the first parameter of an instance method."
+question: "The usual name for the first parameter of an instance method is ____."
+options:
+  - { id: a, text: "this" }
+  - { id: b, text: "self" }
+  - { id: c, text: "cls" }
+  - { id: d, text: "me" }
+answer: [b]
+explanation:
+  correct: "The tutorial says that the first argument of a method is often called self."
+  wrong:
+    a: "The tutorial uses self for this role. this is not the name the page gives."
+    c: "The tutorial does not use cls for instance methods. The first argument of an instance method is the instance, called self."
+    d: "The tutorial uses self for this role. me is not the name the page gives."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Often, the first argument of a method is called"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

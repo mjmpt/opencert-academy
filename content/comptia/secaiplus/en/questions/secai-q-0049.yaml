@@ -1,0 +1,31 @@
+id: secai-q-0049
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security engineer inherits hundreds of Amazon S3 buckets with unknown contents and must quickly identify where exposed PII, financial records, and credentials reside without writing custom regex scanners for every bucket."
+question: "How does Amazon Macie use AI/ML to facilitate this security task?"
+options:
+  - { id: a, text: "It automatically deletes every S3 object larger than 1 MB" }
+  - { id: b, text: "It applies machine learning and pattern matching via automated sensitive data discovery to sample and classify S3 data" }
+  - { id: c, text: "It replaces IAM bucket policies with public read permissions" }
+  - { id: d, text: "It converts all S3 files into vector embeddings for public chatbots" }
+answer: [b]
+explanation:
+  correct: "Amazon Macie uses machine learning and pattern matching in automated sensitive data discovery to sample representative S3 objects, classify PII and credentials, and report security posture findings."
+  wrong:
+    a: "Macie discovers and reports sensitive data risks rather than deleting S3 objects."
+    c: "Macie monitors for and flags unintended public access rather than granting it."
+    d: "Macie inspects objects for sensitive data findings rather than exporting them as chatbot embeddings."
+sources:
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-08
+    expect: ["machine learning and pattern matching", "Automated sensitive data discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

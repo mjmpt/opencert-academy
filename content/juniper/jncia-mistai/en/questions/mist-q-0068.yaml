@@ -1,0 +1,30 @@
+id: mist-q-0068
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A DevOps engineer leaves the company, breaking a CI/CD pipeline that used that engineer's User API token. The replacement engineer decides to migrate automation scripts to Org API tokens."
+question: "Which two advantages do Org API tokens provide compared to User API tokens? (Choose two.)"
+options:
+  - { id: a, text: "A single Org API token can authenticate across every organization in an MSP portfolio" }
+  - { id: b, text: "User API tokens remain active even after the user's account is removed from the org" }
+  - { id: c, text: "An Org API token persists under the organization (independent of any user's access) and can be scoped with specific org privileges" }
+  - { id: d, text: "Rate limiting is tracked per individual Org API token, so one token hitting 5,000 calls/hour does not exhaust another Org API token or GUI login" }
+answer: [c, d]
+explanation:
+  correct: "Org API tokens persist under the organization independent of individual user accounts, support scoped privileges for that single org, and are rate-limited per individual token so one token hitting 5,000 calls/hour does not impact other tokens or user GUI logins."
+  wrong:
+    a: "An Org API token can only be used for that specific organization (whereas User tokens span any MSP/org the user can access)."
+    b: "User API tokens depend directly on the user's access to the org and share the user's rate limit."
+sources:
+  - url: https://www.mist.com/documentation/org-api-token/
+    title: "Org API Token, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["not bound to any specific user", "rate limiting is done by the individual token"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

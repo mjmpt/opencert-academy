@@ -1,0 +1,31 @@
+id: soa-q-0009
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After a deploy, every target in an Application Load Balancer target group shows as unhealthy. The application listens on port 8080 and serves a working /health page. The target group health check uses port 80 and path /."
+question: "What should the engineer change?"
+options:
+  - { id: a, text: "Turn off health checks so the load balancer sends traffic to every target." }
+  - { id: b, text: "Add more targets to the target group." }
+  - { id: c, text: "Set the health check port and path to match the working endpoint on port 8080." }
+  - { id: d, text: "Change the listener to HTTP on port 80." }
+answer: [c]
+explanation:
+  correct: "Target health checks run against the port and path set on the target group. They must match an endpoint that returns a healthy response."
+  wrong:
+    a: "Turning off health checks does not fix the problem. It removes the signal that tells the load balancer which targets are healthy."
+    b: "More targets do not fix a probe that checks the wrong port. The new targets fail the same way."
+    d: "The listener port handles client traffic. It does not set the health check port or path."
+sources:
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups"
+    checked: 2026-12-08
+    expect: ["UnhealthyThresholdCount"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

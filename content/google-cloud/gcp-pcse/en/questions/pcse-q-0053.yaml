@@ -1,0 +1,31 @@
+id: pcse-q-0053
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An investment firm trains custom models on proprietary market datasets in Vertex AI. Security must prevent a compromised training job or notebook from exporting model artifacts or training datasets to an external Cloud Storage bucket outside the organization."
+question: "Which control prevents training data and model artifacts from leaving the authorized Google Cloud boundary?"
+options:
+  - { id: a, text: "Attach a Cloud Armor WAF policy to the Vertex AI project" }
+  - { id: b, text: "Place the Vertex AI project inside a VPC Service Controls perimeter" }
+  - { id: c, text: "Enable DNSSEC on internal Cloud DNS private zones" }
+  - { id: d, text: "Use Cloud NAT for all training worker nodes" }
+answer: [b]
+explanation:
+  correct: "VPC Service Controls creates a service perimeter around Gemini platform / Vertex AI resources so training data, custom models, and predictions cannot be exfiltrated outside the perimeter."
+  wrong:
+    a: "Cloud Armor operates on external HTTP(S) Load Balancers and does not protect Vertex AI API calls."
+    c: "DNSSEC signs DNS zones and does not restrict API-level exfiltration from Vertex AI."
+    d: "Cloud NAT enables outbound internet connectivity rather than restricting AI artifact exfiltration."
+sources:
+  - url: https://cloud.google.com/vertex-ai/docs/general/vpc-service-controls
+    title: "VPC Service Controls with Gemini platform"
+    checked: 2026-12-08
+    expect: ["VPC Service Controls", "Gemini platform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

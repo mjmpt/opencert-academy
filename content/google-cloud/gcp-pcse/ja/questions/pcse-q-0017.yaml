@@ -1,0 +1,16 @@
+id: pcse-q-0017
+exam: gcp-pcse
+lang: ja
+scenario: "運用シフトチームは、予定されたメンテナンスウィンドウ中にCompute Engineインスタンスを起動および停止できる必要がありますが、セキュリティポリシーによりインスタンスの作成、削除、またはインスタンスメタデータやディスクの変更は禁止されています。この正確な境界に一致する事前定義IAMロールはありません。"
+question: "セキュリティエンジニアは何を構成すべきですか。"
+options:
+  - { id: a, text: "compute.instances.startおよびcompute.instances.stop権限のみを含むカスタムIAMロールを作成する" }
+  - { id: b, text: "組織ポリシーと併せてroles/compute.instanceAdmin.v1を割り当てる" }
+  - { id: c, text: "各インスタンス個別にroles/compute.adminを割り当てる" }
+  - { id: d, text: "特権管理者権限を持つCloud Identityグループを作成する" }
+explanation:
+  correct: "事前定義ロールが必要以上に広範な権限を付与する場合、カスタムIAMロールを使用することで、compute.instances.startとcompute.instances.stopなど必要な正確な権限だけをまとめることができます。"
+  wrong:
+    b: "Compute Instance Adminにはインスタンスの作成、削除、再構成を行う権限が含まれています。"
+    c: "Compute AdminはすべてのCompute Engineネットワーキング、ディスク、インスタンスに対する完全な制御権を付与します。"
+    d: "Cloud Identity特権管理者ロールは組織のIDディレクトリを管理するものであり、きめ細かいCompute Engine VM権限は管理しません。"

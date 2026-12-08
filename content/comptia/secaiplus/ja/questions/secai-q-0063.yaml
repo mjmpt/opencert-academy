@@ -1,0 +1,15 @@
+id: secai-q-0063
+exam: secaiplus
+lang: ja
+scenario: "ある企業は、社内チームと外部 AI ベンダー間のガバナンス責任を定義するために Cloud Security Alliance AI Controls Matrix (AICM) を使用しています。"
+question: "CSA AICM の実装および監査ガイドラインで定義されている 2 つの異なるサプライチェーン役割を選択してください。"
+options:
+  - { id: a, text: "Model Provider (MP): 基盤 AI モデルまたはファインチューニング済み AI モデルを開発、学習、配布する" }
+  - { id: b, text: "Unauthenticated Shadow User (USU): 企業の ID 制御を迂回する" }
+  - { id: c, text: "AI Customer (AIC): AI サービスまたはプラットフォームを利用し、自組織内で制御を強制する" }
+  - { id: d, text: "Single-Vendor Liability Waiver (SVLW): 顧客のすべてのコンプライアンス義務をオープンソース作成者に移転する" }
+explanation:
+  correct: "CSA AICM は AI スタック全体にわたって 5 つの役割を定義しています。Model Provider (MP)、Orchestrated Service Provider (OSP)、Application Provider (AP)、AI Customer (AIC)、および Cloud Service Provider (CSP) です。"
+  wrong:
+    b: "シャドウ AI の利用はガバナンスすべきリスクであり、公式の AICM ガバナンス役割ではありません。"
+    d: "顧客は社内ガバナンス、データ分類、および利用制御に対する責任を引き続き保持します。"

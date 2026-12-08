@@ -1,0 +1,37 @@
+id: pcap-q-0118
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A developer wants a lambda that checks a number and returns True when it is positive. The code is:
+  check = lambda n: if n > 0: return True
+question: "Why does this code fail?"
+options:
+  - { id: a, text: "lambda names must start with a capital letter" }
+  - { id: b, text: "A lambda body holds only one expression, and an if statement is not an expression" }
+  - { id: c, text: "A lambda cannot take a parameter" }
+  - { id: d, text: "A lambda must return a tuple" }
+answer: [b]
+explanation:
+  correct: "The page says a lambda is restricted to a single expression and cannot contain statements. An if statement and a return statement are statements, so the code is invalid."
+  wrong:
+    a: "The page sets no capital letter rule for lambda names. This code fails for another reason."
+    c: "A lambda takes a parameter list, and n is a valid parameter here."
+    d: "A lambda returns the value of its one expression. It does not need a tuple."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["syntactically restricted to a single expression"]
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["cannot contain statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

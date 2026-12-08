@@ -1,0 +1,16 @@
+id: soa-q-0078
+exam: soa-c03
+lang: ja
+scenario: "Application Load Balancer は、公開ドメインの HTTPS サイトを配信しています。チームは、自動的に更新される公開 TLS 証明書を求めています。期限切れの前に、誰かが手作業で差し替える必要がないようにしたいと考えています。"
+question: "証明書を発行すべき AWS サービスはどれですか。"
+options:
+  - { id: a, text: "AWS Certificate Manager (ACM)" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS Key Management Service (AWS KMS)" }
+  - { id: d, text: "手作業のファイルによる AWS IAM のサーバー証明書のアップロード" }
+explanation:
+  correct: "AWS Certificate Manager は、公開証明書の作成、保管、更新を行います。ACM が発行した証明書は、手作業で更新しなくてもロードバランサーに関連付けられます。"
+  wrong:
+    b: "Secrets Manager はシークレットを保存してローテーションします。公開 TLS 証明書を発行するものではありません。"
+    c: "KMS は暗号化キーを管理します。ドメインの TLS 証明書を発行するものではありません。"
+    d: "手動でアップロードした証明書は、手作業で更新してアップロードし直す必要があります。この要件を満たしません。"

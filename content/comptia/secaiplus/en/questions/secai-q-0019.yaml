@@ -1,0 +1,35 @@
+id: secai-q-0019
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "While documenting an LLM web-summarization threat scenario in MITRE ATLAS, a defender notes that malicious commands are hidden inside an external webpage rather than typed directly by the end user."
+question: "Which MITRE ATLAS technique specifically classifies this attack path?"
+options:
+  - { id: a, text: "AML.T0051.000: LLM Prompt Injection: Direct" }
+  - { id: b, text: "AML.T0029: Denial of ML Service" }
+  - { id: c, text: "AML.T0051.001: LLM Prompt Injection: Indirect" }
+  - { id: d, text: "AML.T0034: Cost Harvesting" }
+answer: [c]
+explanation:
+  correct: "MITRE ATLAS technique AML.T0051.001 captures Indirect LLM Prompt Injection, where adversarial instructions are embedded in external data sources such as webpages or files retrieved by the model."
+  wrong:
+    a: "AML.T0051.000 represents direct prompt injection submitted straight by the user prompt."
+    b: "AML.T0029 covers service availability exhaustion rather than hijacking model instructions via retrieved content."
+    d: "AML.T0034 covers exhausting provider or customer billing quotas rather than indirect instruction injection."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    title: "OWASP LLM01:2025 Prompt Injection"
+    checked: 2026-12-08
+    expect: ["AML.T0051.001", "Indirect Prompt Injections"]
+  - url: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+    title: "OWASP LLM10:2025 Unbounded Consumption"
+    checked: 2026-12-08
+    expect: ["AML.T0029", "AML.T0034"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

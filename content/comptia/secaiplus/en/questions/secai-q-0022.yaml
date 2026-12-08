@@ -1,0 +1,30 @@
+id: secai-q-0022
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web portal uses an LLM to translate natural-language questions into SQL queries and to generate Markdown summaries rendered in users' browsers. Security testing finds both SQL injection and stored XSS risks."
+question: "Which two controls directly mitigate this Improper Output Handling vulnerability? (Choose two.)"
+options:
+  - { id: a, text: "Use parameterized queries or prepared statements for all database operations involving LLM output" }
+  - { id: b, text: "Increase the model's context window size so SQL statements fit on a single line" }
+  - { id: c, text: "Apply context-aware output encoding and enforce a strict Content Security Policy (CSP) for browser-rendered output" }
+  - { id: d, text: "Pass generated JavaScript directly to browser eval execution without escaping" }
+answer: [a, c]
+explanation:
+  correct: "OWASP LLM05 recommends treating model output as untrusted input by using parameterized queries or prepared statements for database calls, applying context-aware output encoding, and enforcing strict Content Security Policies."
+  wrong:
+    b: "Context window length has no effect on SQL injection or XSS sanitization."
+    d: "Passing LLM output to eval enables arbitrary code execution and XSS."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/
+    title: "OWASP LLM05:2025 Improper Output Handling"
+    checked: 2026-12-08
+    expect: ["Improper Output Handling", "parameterized queries", "Content Security Policies (CSP)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

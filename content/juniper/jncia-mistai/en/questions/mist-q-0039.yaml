@@ -1,0 +1,34 @@
+id: mist-q-0039
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A senior engineer needs to replace a failed primary member (fpc0) in a newly onboarded EX Virtual Chassis without dropping Mist cloud management, and also verify OSPF neighbor adjacencies on an SRX WAN Edge device from the Mist portal."
+question: "Which two Mist Wired and WAN Assurance features assist with these tasks? (Choose two.)"
+options:
+  - { id: a, text: "Newly onboarded Virtual Chassis stacks receive a cloud-assigned Virtual MAC device ID (starting with 0200), allowing fpc0 replacement or renumbering without disrupting cloud connectivity" }
+  - { id: b, text: "Virtual Chassis device IDs are permanently locked to the physical MAC address of fpc0 and require releasing the whole stack during replacement" }
+  - { id: c, text: "The Utilities menu on the WAN Edge details page includes OSPF testing tools such as show summary, show interfaces, show neighbors, show database, and show routes" }
+  - { id: d, text: "OSPF verification on Mist-managed WAN Edge devices is available only via an external SSH client" }
+answer: [a, c]
+explanation:
+  correct: "Newly onboarded Virtual Chassis deployments use a cloud-assigned Virtual MAC (prefix 0200) rather than fpc0's physical MAC so members including fpc0 can be replaced without disrupting connectivity, and WAN Edge Utilities provides built-in OSPF testing tools."
+  wrong:
+    b: "Virtual MAC addressing specifically removes the dependency on fpc0's physical MAC address."
+    d: "Mist provides OSPF testing tools directly in the WAN Edge details Utilities menu."
+sources:
+  - url: https://www.mist.com/documentation/april-14th-2025-updates/
+    title: "April 14th 2025 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["virtual mac address", "0200"]
+  - url: https://www.mist.com/documentation/february-27th-2025-updates/
+    title: "February 27th 2025 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["ospf testing tools", "show neighbors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

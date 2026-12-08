@@ -1,0 +1,39 @@
+id: pcap-q-0098
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer reads this code:
+```
+def add(item, bucket=[]):
+    bucket.append(item)
+    return bucket
+
+add(1)
+print(add(2))
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "[1, 2]" }
+  - { id: b, text: "[2]" }
+  - { id: c, text: "[]" }
+  - { id: d, text: "TypeError" }
+answer: [a]
+explanation:
+  correct: "The default list is evaluated once, at function definition. Both calls append to that same list, so the second call returns [1, 2]."
+  wrong:
+    b: "The default is not a new empty list on each call. The first append stays in the shared list."
+    c: "The call appends item to the list, so the list is not empty when it is returned."
+    d: "bucket is optional, and the call passes item only. No type error is raised."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "4. More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["The default values are evaluated at the point of function definition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

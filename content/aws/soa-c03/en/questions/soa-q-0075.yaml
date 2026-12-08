@@ -1,0 +1,31 @@
+id: soa-q-0075
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Servers in the on-premises data center must resolve names in a private hosted zone that is associated with a VPC. The data center DNS servers cannot reach Route 53 private records today."
+question: "Which Route 53 Resolver component lets the data center send DNS queries into the VPC?"
+options:
+  - { id: a, text: "An inbound Resolver endpoint" }
+  - { id: b, text: "A public hosted zone with the same name" }
+  - { id: c, text: "An outbound Resolver endpoint with no forwarding rules" }
+  - { id: d, text: "A health check on the private hosted zone" }
+answer: [a]
+explanation:
+  correct: "Inbound Resolver endpoints allow DNS queries to the VPC from the on-premises network. The data center DNS can then resolve records in the private hosted zone."
+  wrong:
+    b: "A public hosted zone is visible on the internet. It does not give the private zone to the data center."
+    c: "An outbound endpoint sends queries from the VPC to the data center. The problem is the other direction."
+    d: "A health check tests whether an endpoint is up. It does not answer DNS queries."
+sources:
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html
+    title: "What is Route 53 VPC Resolver?"
+    checked: 2026-12-08
+    expect: ["Inbound Resolver endpoints allow DNS queries to your VPC"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

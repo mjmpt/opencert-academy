@@ -1,0 +1,35 @@
+id: pcap-q-0090
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A polymorphic payment routine must accept any object that is a CardPayment or a subclass of it. It must reject other objects."
+question: "Which check fits this need?"
+options:
+  - { id: a, text: "isinstance(obj, CardPayment)" }
+  - { id: b, text: "type(obj) == CardPayment" }
+  - { id: c, text: "obj is CardPayment" }
+  - { id: d, text: "issubclass(obj, CardPayment)" }
+answer: [a]
+explanation:
+  correct: "isinstance() checks whether an object is an instance of a class, and the tutorial notes that its result covers subclasses."
+  wrong:
+    b: "type() returns the type of an object. Comparing it with == does not accept subclass instances."
+    c: "is tests identity, whether two names refer to the same object. It does not test whether obj is an instance of CardPayment or a subclass."
+    d: "issubclass() takes classes as its arguments, not instances. It checks class inheritance."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["check an instance"]
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["are the same object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

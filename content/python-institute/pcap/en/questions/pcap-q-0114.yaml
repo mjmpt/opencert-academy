@@ -1,0 +1,40 @@
+id: pcap-q-0114
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.2.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer writes a search over a list of open ports. The message 'closed' must print only when no port is 443."
+question: |
+  for port in open_ports:
+      if port == 443:
+          break
+  ____:
+      print('closed')
+options:
+  - { id: a, text: "else" }
+  - { id: b, text: "elif" }
+  - { id: c, text: "finally" }
+  - { id: d, text: "except" }
+answer: [a]
+explanation:
+  correct: "The else clause on a loop runs only when the loop ends without a break. That matches a message that should print when no port is 443."
+  wrong:
+    b: "elif continues an if statement. It does not attach to a loop."
+    c: "The finally clause belongs to a try statement, not to a for loop."
+    d: "The except clause belongs to a try statement, not to a for loop."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["else Clauses on Loops"]
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["The try statement", "finally clause"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

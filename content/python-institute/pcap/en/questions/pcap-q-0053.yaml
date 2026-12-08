@@ -1,0 +1,39 @@
+id: pcap-q-0053
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A log parser runs this code on the line 'banana split':
+```
+pos = 'banana'.find('an')
+print(pos)
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "1" }
+  - { id: b, text: "3" }
+  - { id: c, text: "2" }
+  - { id: d, text: "-1" }
+answer: [a]
+explanation:
+  correct: "find() returns the lowest index where the substring is found. 'an' first starts at index 1."
+  wrong:
+    b: "'an' also starts at index 3, but find() returns the lowest index, not a later match."
+    c: "Index 2 does not start the substring 'an' in 'banana'. find() returns the lowest matching index."
+    d: "find() returns -1 only when the substring is not found. 'an' is present in 'banana'."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["the lowest index"]
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["not found"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

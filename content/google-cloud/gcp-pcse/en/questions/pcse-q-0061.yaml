@@ -1,0 +1,31 @@
+id: pcse-q-0061
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Compliance auditors ask for proof of every time an analyst reads rows from BigQuery tables or downloads objects from a sensitive Cloud Storage bucket. Currently, Cloud Audit Logs only capture IAM changes and bucket creation events."
+question: "Which Cloud Audit Logs configuration must the security engineer enable?"
+options:
+  - { id: a, text: "Admin Activity audit logs for Cloud Storage and BigQuery" }
+  - { id: b, text: "System Event audit logs at the organization node" }
+  - { id: c, text: "Data Access audit logs (Data Read and Data Write) for BigQuery and Cloud Storage" }
+  - { id: d, text: "VPC Flow Logs on the BigQuery subnet" }
+answer: [c]
+explanation:
+  correct: "Admin Activity logs are enabled by default and cover configuration changes, whereas Data Access audit logs must be explicitly enabled to record user-driven reads and writes of data in services such as BigQuery and Cloud Storage."
+  wrong:
+    a: "Admin Activity audit logs are already enabled by default and do not record object downloads or query reads."
+    b: "System Event audit logs capture Google-initiated maintenance events rather than user data reads."
+    d: "VPC Flow Logs records VPC VM network packets and does not log BigQuery row reads or Cloud Storage object downloads."
+sources:
+  - url: https://cloud.google.com/logging/docs/audit
+    title: "Cloud Audit Logs overview"
+    checked: 2026-12-08
+    expect: ["Admin Activity", "Data Access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,34 @@
+id: mist-q-0062
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-6.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A medical center plans to deploy both mobile app turn-by-turn wayfinding for patients and real-time asset tracking for infusion pumps wearing third-party BLE tags."
+question: "Which two facts apply to Mist BLE Engagement and Asset Visibility services? (Choose two.)"
+options:
+  - { id: a, text: "User Engagement and Asset Visibility require separate subscriptions" }
+  - { id: b, text: "A single Wi-Fi Assurance subscription automatically includes both Engagement and Asset Visibility" }
+  - { id: c, text: "Standard smartphones automatically broadcast BLE asset tag beacons whenever Bluetooth is turned on in OS settings" }
+  - { id: d, text: "When both Engagement and Asset Visibility are enabled, the AP vBLE array operates as a part-time transmitter and part-time listener (whereas Listen Mode is suited for asset-only deployments)" }
+answer: [a, d]
+explanation:
+  correct: "Mist offers one subscription for Engagement and another for Asset Visibility; when both are enabled, the AP vBLE array alternates between transmitting (for wayfinding) and listening (for BLE tags), while Listen Mode is recommended when asset visibility is the primary use case."
+  wrong:
+    b: "Engagement and Asset Visibility are separate BLE subscriptions, not bundled into Wi-Fi Assurance."
+    c: "Phones do not automatically advertise as beacons just by enabling Bluetooth; a third-party app is required if a phone must act as a beacon."
+sources:
+  - url: https://www.mist.com/documentation/enable-bluetooth-services-per-site/
+    title: "Enable Bluetooth Services (per Site), Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["one subscription for engagement and another for asset visibility"]
+  - url: https://www.mist.com/documentation/asset-tracking/
+    title: "Asset Tracking, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["part-time listener and a part-time transmitter", "listen mode"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

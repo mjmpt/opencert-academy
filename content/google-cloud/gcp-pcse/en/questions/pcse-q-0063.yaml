@@ -1,0 +1,35 @@
+id: pcse-q-0063
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network security team needs signature-based deep packet inspection of full packet payloads entering and leaving Compute Engine workloads to detect malware command-and-control traffic and lateral exploits without installing agents inside guest VMs."
+question: "Which combination of Google Cloud services provides agentless out-of-band payload inspection?"
+options:
+  - { id: a, text: "Cloud Audit Logs routed to BigQuery" }
+  - { id: b, text: "Cloud IDS paired with Packet Mirroring" }
+  - { id: c, text: "Cloud Armor Adaptive Protection on Cloud NAT" }
+  - { id: d, text: "IAM Recommender with Access Transparency" }
+answer: [b]
+explanation:
+  correct: "Packet Mirroring clones full network packet traffic from specified VMs or subnets, and Cloud IDS inspects that mirrored traffic out of band for threats, malware, and spyware without guest OS agents."
+  wrong:
+    a: "Cloud Audit Logs records control-plane and data-access API calls rather than raw network packet payloads."
+    c: "Cloud Armor Adaptive Protection mitigates Layer 7 DDoS on load balancers rather than inspecting internal VPC packet payloads on Cloud NAT."
+    d: "IAM Recommender and Access Transparency cover IAM permissions and Google personnel access, not VPC packet inspection."
+sources:
+  - url: https://cloud.google.com/vpc/docs/packet-mirroring
+    title: "Packet Mirroring"
+    checked: 2026-12-08
+    expect: ["Packet Mirroring"]
+  - url: https://cloud.google.com/intrusion-detection-system/docs/overview
+    title: "Cloud IDS overview"
+    checked: 2026-12-08
+    expect: ["Cloud IDS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

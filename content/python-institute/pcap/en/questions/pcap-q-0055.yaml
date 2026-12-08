@@ -1,0 +1,31 @@
+id: pcap-q-0055
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sorting function compares two product names with the < operator to place them in a list."
+question: "What does 'apple' < 'banana' evaluate to?"
+options:
+  - { id: a, text: "True" }
+  - { id: b, text: "False" }
+  - { id: c, text: "'banana'" }
+  - { id: d, text: "A TypeError" }
+answer: [a]
+explanation:
+  correct: "Strings compare lexicographically, character by character. 'a' comes before 'b', so 'apple' is less than 'banana'."
+  wrong:
+    b: "'apple' sorts first because its first character 'a' is lower than 'b'. The result is True."
+    c: "The < operator returns a bool. It does not return one of its operands."
+    d: "Two strings can be compared with <. No error is raised here."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["compare lexicographically"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

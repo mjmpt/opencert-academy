@@ -1,0 +1,31 @@
+id: pcse-q-0004
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A partner organization's analysts need access to specific BigQuery datasets and the Google Cloud console using their existing corporate Microsoft Entra ID accounts. The security team does not want to provision Cloud Identity user accounts or assign Google Workspace licenses for these external users."
+question: "Which feature should the security team configure?"
+options:
+  - { id: a, text: "Workforce Identity Federation" }
+  - { id: b, text: "Google Cloud Directory Sync" }
+  - { id: c, text: "Workload Identity Federation" }
+  - { id: d, text: "Cloud Identity Premium automated provisioning" }
+answer: [a]
+explanation:
+  correct: "Workforce Identity Federation enables employees, partners, and contractors to authenticate via an external IdP using SSO and access Google Cloud resources without creating Cloud Identity accounts."
+  wrong:
+    b: "GCDS provisions and syncs user accounts inside Cloud Identity rather than federating without Cloud Identity accounts."
+    c: "Workload Identity Federation is designed for non-human applications and compute workloads, not interactive human workforce users."
+    d: "Automated provisioning creates and manages Cloud Identity user objects rather than avoiding them."
+sources:
+  - url: https://cloud.google.com/iam/docs/workforce-identity-federation
+    title: "Workforce Identity Federation"
+    checked: 2026-12-08
+    expect: ["Workforce Identity Federation", "external IdP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pcap-q-0101
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script reads a list of integers. The developer needs a new list that holds only the even numbers, unchanged."
+question: "Which list comprehension builds that list?"
+options:
+  - { id: a, text: "[n for n in numbers if n % 2 == 1]" }
+  - { id: b, text: "[n for n in numbers]" }
+  - { id: c, text: "[n for n in numbers if n % 2 == 0]" }
+  - { id: d, text: "(n for n in numbers if n % 2 == 0)" }
+answer: [c]
+explanation:
+  correct: "The if clause keeps only the items where n % 2 == 0 is true. The square brackets make a list comprehension, which returns a new list."
+  wrong:
+    a: "The condition keeps odd numbers, not even numbers."
+    b: "There is no if clause, so every number is kept."
+    d: "Parentheses make a generator expression, not a list comprehension."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["A list comprehension consists of brackets containing an expression followed by a for clause"]
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["Filtering in comprehensions", "A similar syntax is instead used for generator expressions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

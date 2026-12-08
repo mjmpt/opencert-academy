@@ -1,0 +1,31 @@
+id: soa-q-0013
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bad configuration push makes every target in an Application Load Balancer target group fail its health checks. The on-call engineer asks whether the load balancer stops sending requests to these targets."
+question: "What does the load balancer do in this case?"
+options:
+  - { id: a, text: "It returns HTTP 503 for every request until one target becomes healthy." }
+  - { id: b, text: "It routes requests to all of the targets, regardless of their health status." }
+  - { id: c, text: "It sends all requests to the first target that was registered." }
+  - { id: d, text: "It removes the target group from the listener." }
+answer: [b]
+explanation:
+  correct: "If a target group contains only unhealthy targets, the load balancer routes requests to all of them, regardless of health status. The team must fix the targets or the health check."
+  wrong:
+    a: "The load balancer does not stop routing when every target is unhealthy. A fixed 503 is not the documented behavior for this case."
+    c: "Routing does not pick the first registered target in this case. It routes to the targets in the group."
+    d: "The health result does not change the listener or the target group configuration."
+sources:
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups"
+    checked: 2026-12-08
+    expect: ["regardless of their health status"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

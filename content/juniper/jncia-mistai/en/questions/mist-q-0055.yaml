@@ -1,0 +1,31 @@
+id: mist-q-0055
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Twelve APs across two regional offices go offline simultaneously. Checking Marvis Actions, the operator sees an ISP Offline action rather than local switch or AP hardware failure alerts."
+question: "What does the ISP Offline Marvis Action tell the operator?"
+options:
+  - { id: a, text: "The APs failed local PoE negotiation on their access switches" }
+  - { id: b, text: "The APs are running an expired Wi-Fi Assurance subscription" }
+  - { id: c, text: "The APs detected an internal L2 loop caused by duplicate WLAN forwarding" }
+  - { id: d, text: "The APs are offline due to upstream ISP issues (such as a regional outage, routing, or DNS issue), and Marvis identifies the impacted sites and ISPs" }
+answer: [d]
+explanation:
+  correct: "The ISP Offline Marvis Action detects APs that are offline because of ISP-related issues (regional outages, routing issues, DNS issues, or misconfigured network settings), determines whether the impact is single-site or multi-site, and pinpoints the affected ISPs."
+  wrong:
+    a: "Switch PoE or connectivity issues are surfaced as switch/AP power or Switch Offline actions, not ISP Offline."
+    b: "Expired subscriptions do not drop APs offline."
+    c: "Duplicate WLAN forwarding loops trigger the AP Loop Detected Marvis Action."
+sources:
+  - url: https://www.mist.com/documentation/february-27th-2025-updates/
+    title: "February 27th 2025 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["isp offline", "pinpoint the isps"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

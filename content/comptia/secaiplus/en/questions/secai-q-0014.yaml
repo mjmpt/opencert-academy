@@ -1,0 +1,31 @@
+id: secai-q-0014
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Six months after deploying a credit-risk ML model into production, approval accuracy degrades noticeably even though no code or model weights were changed."
+question: "Which operational life-cycle control identifies this degradation and triggers corrective retraining?"
+options:
+  - { id: a, text: "Static code linting of the training notebook repository" }
+  - { id: b, text: "One-time pre-deployment unit testing of the serialization library" }
+  - { id: c, text: "Encrypting the inference API endpoint with a 2048-bit TLS certificate" }
+  - { id: d, text: "Continuous production monitoring of data quality and model quality against a training baseline to detect drift" }
+answer: [d]
+explanation:
+  correct: "Continuous MLOps monitoring compares live inference inputs and outputs against a baseline to detect data quality drift, model quality drift, and bias drift in production."
+  wrong:
+    a: "Static linting inspects source syntax and cannot detect shifts in real-world production distributions."
+    b: "Pre-deployment unit tests verify initial behavior before traffic patterns evolve."
+    c: "TLS certificates protect traffic confidentiality and have no visibility into statistical model drift."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+    title: "Amazon SageMaker Model Monitor"
+    checked: 2026-12-08
+    expect: ["Data quality", "Model quality", "drift"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

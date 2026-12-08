@@ -1,0 +1,31 @@
+id: secai-q-0047
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AWS security team sees isolated low-severity events across IAM, EC2, and S3 over several days that do not appear critical individually, and wants AI-assisted correlation and investigation summaries."
+question: "Which Amazon GuardDuty capabilities combine multi-stage events and generate structured investigation context?"
+options:
+  - { id: a, text: "Amazon S3 lifecycle expiration rules and Static Website Hosting" }
+  - { id: b, text: "AWS PrivateLink DNS forwarding without CloudTrail enabled" }
+  - { id: c, text: "Amazon SageMaker Model Cards risk rating fields" }
+  - { id: d, text: "GuardDuty Extended Threat Detection for attack sequences and GuardDuty Investigation for AI-powered finding summaries and MITRE ATT&CK classification" }
+answer: [d]
+explanation:
+  correct: "GuardDuty Extended Threat Detection correlates multi-stage events across data sources and time into attack sequence findings, while GuardDuty Investigation provides AI-powered summaries, risk assessment, and MITRE ATT&CK classification."
+  wrong:
+    a: "S3 lifecycle rules archive or expire objects and do not correlate multi-stage attacks."
+    b: "PrivateLink routes private traffic and does not perform threat investigation."
+    c: "SageMaker Model Cards document ML governance metadata rather than AWS account threat sequences."
+sources:
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty?"
+    checked: 2026-12-08
+    expect: ["Extended Threat Detection", "attack sequence", "AI-powered security analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

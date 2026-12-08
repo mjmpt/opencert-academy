@@ -1,0 +1,31 @@
+id: pcap-q-0069
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.2.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A class Foo defines __bar = 1. A tester needs to read the value from outside the class, because the original name no longer works there."
+question: "The name to use outside the class is Foo.____."
+options:
+  - { id: a, text: "_Foo__bar" }
+  - { id: b, text: "__bar" }
+  - { id: c, text: "_bar" }
+  - { id: d, text: "Foo__bar" }
+answer: [a]
+explanation:
+  correct: "__bar inside Foo is textually replaced with _Foo__bar, so outside code reads Foo._Foo__bar."
+  wrong:
+    b: "The original name __bar is replaced, so it is not the stored name."
+    c: "The replacement form is _classname__spam. The result is not _bar."
+    d: "The replacement form starts with one underscore before the class name. The result is _Foo__bar, not Foo__bar."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["is textually replaced with"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

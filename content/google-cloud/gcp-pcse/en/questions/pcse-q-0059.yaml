@@ -1,0 +1,30 @@
+id: pcse-q-0059
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security team is hardening Compute Engine base images to defend against boot-level rootkits and verify that VM bootloaders and kernels have not been tampered with between restarts."
+question: "Which two Shielded VM controls work together to prevent unauthorized boot software and verify runtime boot integrity?"
+options:
+  - { id: a, text: "Secure Boot to verify digital signatures of boot components before execution" }
+  - { id: b, text: "Cloud NAT to hide VM external IP addresses during boot" }
+  - { id: c, text: "vTPM and integrity monitoring to measure boot events against a cryptographic baseline" }
+  - { id: d, text: "DNSSEC on external domains queried by the VM" }
+answer: [a, c]
+explanation:
+  correct: "Shielded VMs combine Secure Boot (verifying signatures of UEFI firmware, drivers, and kernels) with a virtual TPM (vTPM) and integrity monitoring that compare boot measurements against a baseline to detect tampering."
+  wrong:
+    b: "Cloud NAT manages outbound IP translation and cannot validate bootloader or kernel signatures."
+    d: "DNSSEC authenticates DNS lookup responses and does not protect VM boot integrity."
+sources:
+  - url: https://cloud.google.com/compute/shielded-vm/docs/shielded-vm
+    title: "Shielded VM overview"
+    checked: 2026-12-08
+    expect: ["Shielded VM", "Secure Boot", "vTPM", "integrity monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

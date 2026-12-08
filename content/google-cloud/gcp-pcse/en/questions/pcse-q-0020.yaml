@@ -1,0 +1,34 @@
+id: pcse-q-0020
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An audit flags 40 engineers who hold standing project Editor roles on production projects even though they rarely need administrative write access and only perform occasional emergency troubleshooting."
+question: "Which two Google Cloud IAM capabilities help eliminate standing privilege and right-size existing role bindings?"
+options:
+  - { id: a, text: "Cloud Identity Google Cloud Directory Sync" }
+  - { id: b, text: "Privileged Access Manager (PAM) entitlements for approval-gated, just-in-time temporary elevation" }
+  - { id: c, text: "IAM recommender role recommendations to identify and remove excess unused permissions" }
+  - { id: d, text: "VPC Flow Logs for tracking API permission usage" }
+answer: [b, c]
+explanation:
+  correct: "Privileged Access Manager (PAM) replaces standing high-privilege access with time-bound, approval-gated just-in-time grants, while IAM recommender analyzes historical usage to replace overly broad roles with least-privilege alternatives."
+  wrong:
+    a: "GCDS synchronizes directory accounts and groups rather than managing just-in-time IAM elevation or excess permission analysis."
+    d: "VPC Flow Logs record network traffic metadata rather than IAM permission usage."
+sources:
+  - url: https://cloud.google.com/iam/docs/pam-overview
+    title: "Privileged Access Manager overview"
+    checked: 2026-12-08
+    expect: ["Privileged Access Manager", "just-in-time"]
+  - url: https://cloud.google.com/iam/docs/recommender-overview
+    title: "Overview of role recommendations"
+    checked: 2026-12-08
+    expect: ["IAM recommender", "excess permissions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

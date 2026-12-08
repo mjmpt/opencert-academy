@@ -1,0 +1,34 @@
+id: pcap-q-0011
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  The project has app/main.py and app/helpers.py.
+  From the project root, a developer runs: python app/main.py
+  The file main.py contains: import helpers
+question: "Why does the import work?"
+options:
+  - { id: a, text: "Python places the directory of the script, app, first in sys.path." }
+  - { id: b, text: "helpers must be installed with pip before the script runs." }
+  - { id: c, text: "Python always searches the current working directory first, which is the project root." }
+  - { id: d, text: "helpers must be compiled to a .pyc file in the root folder." }
+answer: [a]
+explanation:
+  correct: "The directory that contains the input script is placed first in sys.path, so helpers.py is found there."
+  wrong:
+    b: "A module in the same project folder needs no installation."
+    c: "The current directory is searched first only when no script file is given."
+    d: "Python imports the .py source file. A .pyc file is only a compiled cache."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["The directory containing the input script"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

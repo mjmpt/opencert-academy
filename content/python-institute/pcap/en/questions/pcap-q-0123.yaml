@@ -1,0 +1,39 @@
+id: pcap-q-0123
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A developer stores the result of map and then reads it twice.
+  doubled = map(lambda x: x * 2, [1, 2, 3])
+  print(list(doubled))
+  print(list(doubled))
+question: "What does the second print show?"
+options:
+  - { id: a, text: "[2, 4, 6]" }
+  - { id: b, text: "[]" }
+  - { id: c, text: "[1, 2, 3]" }
+  - { id: d, text: "A TypeError" }
+answer: [b]
+explanation:
+  correct: "map returns an iterator. The first list() call uses up its values, and an exhausted iterator has no more values, so the second list() is empty."
+  wrong:
+    a: "The first list() already consumed the iterator, so the values are not available a second time."
+    c: "The original list is not stored in doubled. The iterator only yields doubled values."
+    d: "list() does not raise an error here. The iterator is simply exhausted."
+sources:
+  - url: https://docs.python.org/3/glossary.html
+    title: "Glossary (Python documentation)"
+    checked: 2026-12-08
+    expect: ["An iterator that has produced all of its values is said to be exhausted"]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Return an iterator that applies function to every item of iterable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

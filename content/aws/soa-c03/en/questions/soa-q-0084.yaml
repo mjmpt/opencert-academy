@@ -1,0 +1,31 @@
+id: soa-q-0084
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Connections to an application in one Region started to fail at the same time for several services. The team wants to know whether AWS has a known event affecting resources in its account before they change any network settings."
+question: "Which service should the team check first?"
+options:
+  - { id: a, text: "AWS CloudFormation, which shows stack events" }
+  - { id: b, text: "AWS Trusted Advisor, which runs best-practice checks" }
+  - { id: c, text: "AWS Health, which shows events that affect the account's resources" }
+  - { id: d, text: "AWS Budgets, which shows cost alerts" }
+answer: [c]
+explanation:
+  correct: "AWS Health provides information about events that can affect your AWS resources. Checking it first shows whether the failures match an AWS-side event before changes are made."
+  wrong:
+    a: "CloudFormation stack events show changes made by stacks. They do not report AWS-side service events."
+    b: "Trusted Advisor runs best-practice checks. It does not report live service events."
+    d: "Budgets shows cost and usage. It does not show service events."
+sources:
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: "What is AWS Health?"
+    checked: 2026-12-08
+    expect: ["What is AWS Health?"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pcap-q-0048
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A search feature must treat 'Ann' and 'ANN' as the same user name when it compares them."
+question: "The str method that returns a case-insensitive form for this comparison is ____."
+options:
+  - { id: a, text: "isupper()" }
+  - { id: b, text: "casefold()" }
+  - { id: c, text: "isalpha()" }
+  - { id: d, text: "upper()" }
+answer: [b]
+explanation:
+  correct: "casefold() converts a string to a case-insensitive form for comparison, as described in the Unicode HOWTO."
+  wrong:
+    a: "isupper() only tests whether cased characters are uppercase. It returns True or False."
+    c: "isalpha() tests whether all characters are alphabetic. It does not compare case-insensitively."
+    d: "upper() returns the string in uppercase. The page names casefold() as the tool for case-insensitive comparison."
+sources:
+  - url: https://docs.python.org/3/howto/unicode.html
+    title: "Unicode HOWTO (Python documentation)"
+    checked: 2026-12-08
+    expect: ["case-insensitive comparison"]
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["alphabetic and there is"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,41 @@
+id: pcap-q-0046
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-3.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A batch job runs this code:
+```
+s = 'cat'
+t = s
+s += 's'
+print(s, t)
+```"
+question: "What does the program print?"
+options:
+  - { id: a, text: "cats cats" }
+  - { id: b, text: "cats cat" }
+  - { id: c, text: "cat cat" }
+  - { id: d, text: "A TypeError is raised" }
+answer: [b]
+explanation:
+  correct: "The += operator builds a new string and binds it to s. t still refers to the original 'cat' object."
+  wrong:
+    a: "t keeps the original object. Concatenating immutable sequences results in a new object, so t does not change."
+    c: "s is rebound to a new object that holds 'cats', so s changes. The page says concatenation creates a new object."
+    d: "Concatenating two strings is allowed. The result of concatenating immutable sequences is a new object, not an error."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Concatenating immutable sequences always results in a new object"]
+  - url: https://docs.python.org/3/reference/datamodel.html
+    title: "Data model (Python reference)"
+    checked: 2026-12-08
+    expect: ["are immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

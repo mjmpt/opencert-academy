@@ -1,0 +1,31 @@
+id: pcap-q-0037
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team creates a custom error for its invoice module and wants generic handlers in the application to catch it."
+question: "Which base class should the custom exception inherit from?"
+options:
+  - { id: a, text: "BaseException" }
+  - { id: b, text: "Exception" }
+  - { id: c, text: "object" }
+  - { id: d, text: "SystemExit" }
+answer: [b]
+explanation:
+  correct: "User-defined exceptions should derive from Exception, so that except Exception clauses catch them."
+  wrong:
+    a: "BaseException is the root of all exceptions. Code that catches Exception would miss a subclass of it directly."
+    c: "object is not an exception class. raise rejects it with TypeError."
+    d: "SystemExit is reserved for ending the program. It is not a base for application errors."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["All user-defined exceptions should also be derived from this class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: mist-q-0076
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator opens the AP firmware upgrade dropdown and sees three tagged releases: Production, RC2, and RC1."
+question: "How do Mist's AP firmware tags differ in stability and feature coverage?"
+options:
+  - { id: a, text: "RC1 is the oldest frozen release; Production receives new features first" }
+  - { id: b, text: "Production is the most stable with limited new feature support; RC2 is feature-complete with critical bug fixes; RC1 is an active branch with the newest features and fixes" }
+  - { id: c, text: "Untagged firmware is recommended for production hospital campuses" }
+  - { id: d, text: "RC2 cannot include fixes from earlier firmware versions" }
+answer: [b]
+explanation:
+  correct: "Production firmware is the most tested and stable (receiving security fixes only, with limited feature support), RC2 is feature-complete with critical bug fixes, and RC1 is the active branch with the newest features and fixes (Mist typically recommends RC1 for newest functionality and fixes)."
+  wrong:
+    a: "RC1 is the newer active development branch, whereas Production is the conservative, stability-focused branch."
+    c: "Untagged versions are for demos or proof-of-concept testing, not recommended for general production stability."
+    d: "Higher firmware versions include all fixes and features from previous firmware releases."
+sources:
+  - url: https://www.mist.com/documentation/different-ap-firmware-tags-mean/
+    title: "What do the different AP firmware tags mean?, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["production firmware", "rc2", "rc1"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

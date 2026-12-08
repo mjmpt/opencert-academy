@@ -1,0 +1,31 @@
+id: pcap-q-0063
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A game class stores the number of sides of each die. Every die must keep its own value. Another value must be the same for all dice."
+question: "Which design matches these needs?"
+options:
+  - { id: a, text: "Set sides in __init__ with self.sides, and set kind = 'die' in the class body" }
+  - { id: b, text: "Set sides and kind both in the class body" }
+  - { id: c, text: "Set sides and kind both inside __init__ with self" }
+  - { id: d, text: "Set sides with self.sides in __init__, and never set kind" }
+answer: [a]
+explanation:
+  correct: "Instance variables hold data unique to each instance. Class variables hold values shared by all instances, such as kind."
+  wrong:
+    b: "A value set in the class body is shared by all instances. Each die would then share the same sides value."
+    c: "Values set on self inside __init__ are unique to each instance. kind would not be shared by all dice."
+    d: "The design leaves out the shared value. The tutorial separates shared class variables from unique instance variables."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["unique to each instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

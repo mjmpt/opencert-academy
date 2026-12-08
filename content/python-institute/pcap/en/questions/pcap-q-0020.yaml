@@ -1,0 +1,38 @@
+id: pcap-q-0020
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  # pyproject.toml
+  [project]
+  name = "invoice-tool"
+  requires-python = ">= 3.12"
+  dependencies = [
+      "requests",
+  ]
+question: "What does the dependencies list tell the installer?"
+options:
+  - { id: a, text: "The build backend that creates the wheel." }
+  - { id: b, text: "The packages to install together with this project." }
+  - { id: c, text: "The names of the test tools that CI should run." }
+  - { id: d, text: "The Python version that the code must run on." }
+answer: [b]
+explanation:
+  correct: "The dependencies key lists the packages that the installer installs along with the project."
+  wrong:
+    a: "The build backend is declared in the [build-system] table, not in dependencies."
+    c: "Test tools are not runtime dependencies, and this key does not run tests."
+    d: "The Python version is set by requires-python, not by dependencies."
+sources:
+  - url: https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+    title: "Writing your pyproject.toml (Python Packaging User Guide)"
+    checked: 2026-12-08
+    expect: ["dependencies = ["]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

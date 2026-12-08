@@ -1,0 +1,31 @@
+id: secai-q-0001
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security operations team is building two detection models. The first model must classify incoming email attachments as malicious or benign using 500,000 previously tagged samples. The second model must group unlabeled firewall flow records to surface unusual lateral movement patterns."
+question: "Which pairing of machine learning approaches matches these two tasks?"
+options:
+  - { id: a, text: "Unsupervised learning for the tagged attachments, and supervised learning for the unlabeled flow records" }
+  - { id: b, text: "Supervised learning for the tagged attachments, and unsupervised learning for the unlabeled flow records" }
+  - { id: c, text: "Reinforcement learning for the tagged attachments, and supervised learning for the unlabeled flow records" }
+  - { id: d, text: "Supervised learning for both tasks, using synthetic labels generated at inference time" }
+answer: [b]
+explanation:
+  correct: "Supervised learning trains classification models on labeled datasets such as tagged malicious and benign samples, while unsupervised learning discovers groupings and anomalies in unlabeled telemetry."
+  wrong:
+    a: "Reverses the two paradigms; labeled classification requires supervised learning, while clustering unlabeled traffic uses unsupervised learning."
+    c: "Reinforcement learning optimizes sequential actions through environment rewards rather than static binary classification of tagged files."
+    d: "Supervised models require pre-existing labeled training examples rather than generating labels on unlabeled flows at inference time."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AWS Certified AI Practitioner Domain 1: Fundamentals of AI and ML"
+    checked: 2026-12-08
+    expect: ["supervised learning", "unsupervised learning", "labeled"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

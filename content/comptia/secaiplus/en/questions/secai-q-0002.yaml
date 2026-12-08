@@ -1,0 +1,31 @@
+id: secai-q-0002
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise SOC wants an LLM assistant to answer analyst questions using internal incident runbooks and daily-updated CVE advisories. Re-training or fine-tuning the foundation model every time a new advisory arrives is too slow and expensive."
+question: "Which AI technique best grounds the assistant's answers in current internal documents without retraining the model?"
+options:
+  - { id: a, text: "Unsupervised k-means clustering across raw syslog archives" }
+  - { id: b, text: "Reinforcement learning from human feedback on each daily advisory" }
+  - { id: c, text: "Retrieval-augmented generation (RAG) querying an indexed knowledge store at inference time" }
+  - { id: d, text: "Training a new custom foundation model from scratch each week" }
+answer: [c]
+explanation:
+  correct: "Retrieval-augmented generation (RAG) retrieves relevant, up-to-date chunks from an external knowledge store at query time and supplies them to the LLM to ground its response."
+  wrong:
+    a: "Clustering groups similar log records but does not feed authoritative advisory text into an LLM prompt."
+    b: "RLHF adjusts model alignment weights during training and is unsuitable for ingesting daily CVE updates."
+    d: "Pre-training a foundation model from scratch is prohibitively slow and costly for frequent document updates."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview
+    title: "Retrieval-augmented generation (RAG) in Foundry IQ"
+    checked: 2026-12-08
+    expect: ["Retrieval-augmented generation (RAG)", "grounding responses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

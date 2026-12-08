@@ -1,0 +1,31 @@
+id: soa-q-0070
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company has 60 VPCs in three Regions. Full-mesh VPC peering would need hundreds of connections. The network team wants one hub where each VPC attaches once and routes are managed centrally."
+question: "Which AWS service fits this design?"
+options:
+  - { id: a, text: "A full mesh of VPC peering connections" }
+  - { id: b, text: "AWS Transit Gateway" }
+  - { id: c, text: "A NAT gateway in every VPC" }
+  - { id: d, text: "A Route 53 private hosted zone for each VPC" }
+answer: [b]
+explanation:
+  correct: "AWS Transit Gateway is a hub that VPCs and other networks attach to. It uses route tables to control routing, so each VPC connects once instead of through many peering links."
+  wrong:
+    a: "A full mesh needs many peering connections and routes. It does not scale well and is hard to manage centrally."
+    c: "A NAT gateway gives outbound internet access. It does not connect VPCs to each other."
+    d: "A private hosted zone resolves DNS names inside VPCs. It does not route IP traffic between VPCs."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html
+    title: "What is AWS Transit Gateway for Amazon VPC?"
+    checked: 2026-12-08
+    expect: ["What is AWS Transit Gateway for Amazon VPC?"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

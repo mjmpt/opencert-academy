@@ -1,0 +1,31 @@
+id: soa-q-0017
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fleet of m5.2xlarge instances averages 8 percent CPU. The workload is stable, and the team wants recommendations on the right instance size before it changes anything."
+question: "Which AWS service should the team use to get right-sizing recommendations based on utilization?"
+options:
+  - { id: a, text: "Savings Plans purchased for the current instance size" }
+  - { id: b, text: "AWS Compute Optimizer" }
+  - { id: c, text: "Termination protection on each instance" }
+  - { id: d, text: "A higher maximum size in the Auto Scaling group" }
+answer: [b]
+explanation:
+  correct: "AWS Compute Optimizer analyzes utilization data for compute resources and recommends resource types that fit the workload."
+  wrong:
+    a: "Savings Plans lower the price of usage. They keep the current size, so the waste stays."
+    c: "Termination protection blocks deletion. It does not change the size of an instance."
+    d: "A higher maximum adds capacity. It does not reduce waste from oversized instances."
+sources:
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+    title: "What is AWS Compute Optimizer?"
+    checked: 2026-12-08
+    expect: ["Compute Optimizer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

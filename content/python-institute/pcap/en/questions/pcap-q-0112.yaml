@@ -1,0 +1,40 @@
+id: pcap-q-0112
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  A reviewer reads this block for a plotting tool.
+  point = (3, 0)
+  match point:
+      case (0, 0):
+          print('origin')
+      case (x, 0) if x > 0:
+          print('on x axis')
+      case (x, y):
+          print('elsewhere')
+question: "Which line does the program print?"
+options:
+  - { id: a, text: "origin" }
+  - { id: b, text: "on x axis" }
+  - { id: c, text: "elsewhere" }
+  - { id: d, text: "Nothing, because the first case fails" }
+answer: [b]
+explanation:
+  correct: "The first case fails, because 3 is not 0. The second case matches with x bound to 3, and its guard x > 0 is true, so that block runs and the search stops."
+  wrong:
+    a: "The first case needs the first item to equal 0, and point holds 3."
+    c: "Cases are tried in order, and the second case matches first. Once a case block is selected, the later cases are not checked."
+    d: "The second case matches, and its guard x > 0 is true, so a line is printed."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python reference)"
+    checked: 2026-12-08
+    expect: ["Guard evaluation must stop once a case block is selected", "block, one at a time, skipping case blocks whose pattern(s) don"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

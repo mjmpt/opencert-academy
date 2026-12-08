@@ -1,0 +1,34 @@
+id: secai-q-0075
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A federal contractor is updating its internal SDLC and AI procurement policies to align generative AI deployments with US federal trustworthy AI standards and secure software development guidelines."
+question: "Which two NIST publications specifically extend the AI RMF and SSDF for generative AI compliance? (Choose two.)"
+options:
+  - { id: a, text: "NIST SP 800-153 wireless LAN security guidelines" }
+  - { id: b, text: "NIST AI 600-1, the Generative Artificial Intelligence Profile companion to AI RMF 1.0" }
+  - { id: c, text: "NIST SP 800-218A, the SSDF Community Profile for Generative AI and Dual-Use Foundation Models" }
+  - { id: d, text: "NIST SP 800-34 contingency planning guide for federal information systems" }
+answer: [b, c]
+explanation:
+  correct: "NIST AI 600-1 is the Generative Artificial Intelligence Profile companion to AI RMF 1.0, and NIST SP 800-218A extends the Secure Software Development Framework (SSDF) specifically for generative AI and dual-use foundation models."
+  wrong:
+    a: "SP 800-153 addresses wireless LAN security rather than generative AI risk management."
+    d: "SP 800-34 covers general IT contingency planning rather than generative AI SDLC practices."
+sources:
+  - url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+    title: "NIST AI 600-1: Generative Artificial Intelligence Profile"
+    checked: 2026-12-08
+    expect: ["Generative Artificial Intelligence Profile", "600-1"]
+  - url: https://csrc.nist.gov/pubs/sp/800/218/a/final
+    title: "NIST SP 800-218A: SSDF Community Profile for Generative AI"
+    checked: 2026-12-08
+    expect: ["Generative AI", "SSDF Community Profile"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

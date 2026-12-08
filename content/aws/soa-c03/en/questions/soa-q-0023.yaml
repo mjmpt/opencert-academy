@@ -1,0 +1,31 @@
+id: soa-q-0023
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A simple scaling policy adds two instances when CPU is above 70 percent. The group added two instances three minutes ago. CPU is still above 70 percent, the alarm fires again, and the group does not add instances yet."
+question: "What explains the behavior?"
+options:
+  - { id: a, text: "The cooldown period from the earlier scaling activity is still in effect, so the policy waits." }
+  - { id: b, text: "The alarm is broken and must be deleted and recreated." }
+  - { id: c, text: "The group has reached its maximum size." }
+  - { id: d, text: "A scale-in policy is blocking all scale-out activity." }
+answer: [a]
+explanation:
+  correct: "Simple scaling waits for the cooldown period to end between scaling activities. The policy is working as designed."
+  wrong:
+    b: "The alarm is working. The policy is waiting for the cooldown period to end."
+    c: "The scenario does not say the group reached its maximum. The cooldown explains the wait."
+    d: "A scale-in policy does not block a scale-out policy in this case. The cooldown is the reason."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html
+    title: "Dynamic scaling for Amazon EC2 Auto Scaling"
+    checked: 2026-12-08
+    expect: ["cooldown period"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

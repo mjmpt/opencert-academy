@@ -1,0 +1,34 @@
+id: pcap-q-0146
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.1.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer wants to pause a function and inspect its values in the debugger, using the built-in way that Python 3.7 and later provide."
+question: |
+  def area(width, height):
+      ____()
+      return width * height
+options:
+  - { id: a, text: "breakpoint" }
+  - { id: b, text: "debug" }
+  - { id: c, text: "pause" }
+  - { id: d, text: "trace" }
+answer: [a]
+explanation:
+  correct: "breakpoint() is the built-in call the pdb page recommends. It breaks into the debugger at the line where it is called."
+  wrong:
+    b: "The pdb page shows breakpoint() and import pdb; pdb.set_trace() as the ways to break in. debug is not one of them."
+    c: "The pdb page shows breakpoint() and import pdb; pdb.set_trace() as the ways to break in. pause is not one of them."
+    d: "The pdb page shows breakpoint() and import pdb; pdb.set_trace() as the ways to break in. trace is not one of them."
+sources:
+  - url: https://docs.python.org/3/library/pdb.html
+    title: "pdb (Python documentation)"
+    checked: 2026-12-08
+    expect: ["The typical usage to break into the debugger is to insert", "Changed in version 3.7"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

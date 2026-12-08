@@ -1,0 +1,30 @@
+id: soa-q-0050
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A change board wants kernel patches on production instances to run only on Sunday between 02:00 and 04:00. The team asks how Systems Manager can enforce that window."
+question: "Choose TWO correct statements about Systems Manager Maintenance Windows. The answer lists both ids."
+options:
+  - { id: a, text: "Maintenance Windows run tasks continuously, so the schedule is not needed." }
+  - { id: b, text: "Maintenance Windows helps you define a schedule for when potentially disruptive tasks run." }
+  - { id: c, text: "Maintenance Windows replace Patch Manager patch baselines." }
+  - { id: d, text: "A window runs its registered tasks only during the schedule the team sets, so changes stay inside the approved time." }
+answer: [b, d]
+explanation:
+  correct: "Maintenance Windows defines a schedule for potentially disruptive actions. Tasks registered to the window run only during the scheduled time, which keeps changes in the approved period."
+  wrong:
+    a: "Maintenance Windows exist to define a schedule. Running all the time would defeat the change board's rule."
+    c: "Patch Manager uses patch baselines to decide which patches apply. Maintenance Windows decide when the work runs. The two work together."
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows.html
+    title: "AWS Systems Manager Maintenance Windows"
+    checked: 2026-12-08
+    expect: ["helps you define a schedule"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

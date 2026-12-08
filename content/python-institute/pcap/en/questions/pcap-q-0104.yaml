@@ -1,0 +1,37 @@
+id: pcap-q-0104
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  A service writes one entry per request. The developer needs the sizes of the successful entries only, as a list.
+  entries = [('ok', 10), ('fail', 0), ('ok', 7)]
+question: "Which expression returns [10, 7]?"
+options:
+  - { id: a, text: "[size for status, size in entries]" }
+  - { id: b, text: "[entry[1] for entry in entries if entry[0] == 'fail']" }
+  - { id: c, text: "[status for status, size in entries if size > 5]" }
+  - { id: d, text: "[size for status, size in entries if status == 'ok']" }
+answer: [d]
+explanation:
+  correct: "The for clause unpacks each pair into status and size. The if clause keeps only the 'ok' entries, and the expression returns size."
+  wrong:
+    a: "There is no if clause, so every size is kept, including 0."
+    b: "This keeps the 'fail' entry, so the result is [0]."
+    c: "The expression returns status strings, not sizes."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Unpacking in Lists and List Comprehensions"]
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["Filtering in comprehensions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: mist-q-0074
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security administrator wants to review a support ticket closed 6 months ago and also prevent Juniper Mist support engineers from accessing the company's organization unless explicitly re-authorized."
+question: "How long are closed tickets visible in the UI, and where can the admin block Mist support access?"
+options:
+  - { id: a, text: "Closed tickets stay in the UI for 30 days; support access is blocked under My Account > 2FA" }
+  - { id: b, text: "Closed tickets stay in the UI for 1 year; support access is blocked under Monitor > Alerts" }
+  - { id: c, text: "Closed tickets remain visible in ? > Support Tickets for up to 120 days before archiving (open a ticket to request archived ones); support access is disabled under Organization > Settings > Support Access" }
+  - { id: d, text: "Closed tickets are never archived; support access cannot be disabled for Super Users" }
+answer: [c]
+explanation:
+  correct: "All support tickets (including closed ones) remain visible under ? > Support Tickets for up to 120 days before archiving, and organizations can uncheck Support Access under Organization > Settings as a security best practice."
+  wrong:
+    a: "The UI retention window before archiving is 120 days (not 30), and Support Access is an org-level setting under Organization > Settings."
+    b: "Tickets older than 120 days are archived even though the date filter allows choosing up to a year."
+    d: "Tickets older than 120 days are archived, and Mist explicitly documents blocking support access under Organization > Settings."
+sources:
+  - url: https://www.mist.com/documentation/historical-support-tickets/
+    title: "Historical Support Tickets, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["120 days", "archived"]
+  - url: https://www.mist.com/documentation/block-juniper-mist-support-access-for-your-organization/
+    title: "Block Juniper Mist support access for your organization, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["support access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcap-q-0082
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team needs a class Dog that reuses everything in the existing class Animal and adds one method."
+question: "Which statement creates Dog as a derived class of Animal?"
+options:
+  - { id: a, text: "class Dog(Animal):" }
+  - { id: b, text: "class Dog[Animal]:" }
+  - { id: c, text: "class Animal(Dog):" }
+  - { id: d, text: "Dog = Animal" }
+answer: [a]
+explanation:
+  correct: "The tutorial writes a derived class as class DerivedClassName(BaseClassName), with the base class in parentheses."
+  wrong:
+    b: "The tutorial writes the base class in parentheses after the class name. Square brackets are not used."
+    c: "This puts Dog as the base class of Animal, the reverse of the request."
+    d: "An assignment makes a second name for the same class. It does not create a derived class."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["The syntax for a derived class definition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pcse-q-0013
+exam: gcp-pcse
+lang: ja
+scenario: "ある企業は、Workforce Identity Federationプールを通じて外部の業務委託者を認証しています。管理者は、フェデレーションされたアサーションに特定のグループ属性が含まれるすべての業務委託者に対し、Cloud Storageバケット上のIAMロールを付与する必要があります。"
+question: "管理者は許可ポリシーでどのIAMプリンシパル識別子形式を指定すべきですか。"
+options:
+  - { id: a, text: "user:contractor-group@example.com" }
+  - { id: b, text: "serviceAccount:workforce-pool@gserviceaccount.com" }
+  - { id: c, text: "principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/group/GROUP_ID" }
+  - { id: d, text: "domain:workforcePools/POOL_ID" }
+explanation:
+  correct: "IAM許可ポリシーにおけるWorkforce Identity Federationのグループメンバーシップでは、principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/group/GROUP_ID識別子形式を使用します。"
+  wrong:
+    a: "user:プレフィックスは個々のGoogleまたはCloud Identityアカウントを指し、フェデレーションされたワークフォースグループは指しません。"
+    b: "サービスアカウントプリンシパルは、フェデレーションされた人間のワークフォースグループではなくワークロードIDを表します。"
+    d: "domain:プレフィックスはCloud IdentityまたはGoogle Workspaceドメインにのみ適用されます。"

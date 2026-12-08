@@ -1,0 +1,31 @@
+id: pcap-q-0014
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.2.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The package sound has a subpackage named effects, and effects contains a module named echo. The developer wants to use echo without the package prefix."
+question: "To load the submodule so that it can be used by its short name, write: from sound.effects import ____"
+options:
+  - { id: a, text: "effects" }
+  - { id: b, text: "echo" }
+  - { id: c, text: "sound" }
+  - { id: d, text: "echofilter" }
+answer: [b]
+explanation:
+  correct: "echo is the submodule. The import loads it and makes the name echo available."
+  wrong:
+    a: "effects is the subpackage named in the from part. The import needs the submodule name."
+    c: "sound is the top-level package. It is not a submodule of sound.effects."
+    d: "echofilter is a function inside echo, not a module."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["from sound.effects import echo"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

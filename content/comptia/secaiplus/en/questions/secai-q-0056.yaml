@@ -1,0 +1,35 @@
+id: secai-q-0056
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A SOC team receives hundreds of repetitive alerts each week. Analysts want low-noise alerts automatically tagged, assigned to an owner, and forwarded to ServiceNow to open an incident ticket without manual intervention."
+question: "Which Microsoft Sentinel SOAR capability automates this workflow?"
+options:
+  - { id: a, text: "Manual CSV export from the Azure portal once per month" }
+  - { id: b, text: "Disabling analytics rules so fewer incidents are created" }
+  - { id: c, text: "Sentinel automation rules combined with Logic Apps playbooks for incident triage and ticketing orchestration" }
+  - { id: d, text: "Turning off ASIM data normalization across data connectors" }
+answer: [c]
+explanation:
+  correct: "Microsoft Sentinel implements SOAR using automation rules to centrally triage, tag, assign, and suppress incidents, and Azure Logic Apps playbooks to orchestrate automated remediation and external ticketing."
+  wrong:
+    a: "Manual monthly CSV exports do not automate real-time incident handling."
+    b: "Disabling detection rules drops visibility instead of automating triage."
+    d: "Disabling normalization breaks cross-source correlation rather than orchestrating responses."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules
+    title: "Automate incident handling in Microsoft Sentinel"
+    checked: 2026-12-08
+    expect: ["Security Orchestration, Automation and Response (SOAR)", "automation rules"]
+  - url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+    title: "NIST Glossary: SOAR"
+    checked: 2026-12-08
+    expect: ["SOAR"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

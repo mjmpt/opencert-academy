@@ -1,0 +1,31 @@
+id: mist-q-0047
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Mobile users in a warehouse report slow transfers even though their handheld scanners display strong Wi-Fi signal bars. Checking the wireless Coverage SLE dashboard, the administrator sees Asymmetry Uplink at 29% and Asymmetry Downlink at 0%."
+question: "What does the Asymmetry Uplink classifier indicate?"
+options:
+  - { id: a, text: "The switch uplink port is experiencing 29% packet drops toward the WAN router" }
+  - { id: b, text: "The AP's transmit power is too low for the handheld scanners to hear downlink beacons" }
+  - { id: c, text: "There is a power mismatch where clients hear the high-power AP well, but the AP hears a weak uplink signal from the lower-power clients" }
+  - { id: d, text: "29% of clients are stuck on 2.4 GHz while 71% use 5 GHz" }
+answer: [c]
+explanation:
+  correct: "Asymmetry Uplink tracks user minutes of bad coverage where the AP hears a weak uplink signal from clients due to a transmit power mismatch (AP transmit power set higher than what low-power clients can return)."
+  wrong:
+    a: "Wired switch uplink congestion is measured under Wired Throughput SLE, not Wireless Coverage Asymmetry Uplink."
+    b: "Clients hearing a weak signal from the AP is measured by Asymmetry Downlink, which is 0% here."
+    d: "Band distribution is not what Asymmetry Uplink measures."
+sources:
+  - url: https://www.mist.com/documentation/service-level-expectations-sle/
+    title: "Service Level Expectations (SLE), Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["asymmetry uplink", "hears a weak signal from the clients"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

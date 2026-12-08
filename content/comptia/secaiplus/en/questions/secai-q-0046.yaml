@@ -1,0 +1,30 @@
+id: secai-q-0046
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.1]
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Tier-1 SOC analyst receives a multi-page alert queue involving an obfuscated PowerShell script and needs to investigate threats quickly without deep KQL syntax fluency."
+question: "Which two Microsoft Security Copilot capabilities facilitate this analyst's workflow? (Choose two.)"
+options:
+  - { id: a, text: "Translating natural-language prompts into KQL queries and assisting with reverse engineering or analyzing suspicious scripts" }
+  - { id: b, text: "Automatically disabling all firewall rules on infected hosts without analyst visibility" }
+  - { id: c, text: "Triaging complex security alerts into actionable summaries with step-by-step remediation guidance" }
+  - { id: d, text: "Replacing Microsoft Sentinel log ingestion so raw telemetry no longer needs to be stored" }
+answer: [a, c]
+explanation:
+  correct: "Microsoft Security Copilot translates natural language into KQL queries, helps analyze suspicious scripts, and triages complex security alerts into actionable summaries with remediation steps."
+  wrong:
+    b: "Security Copilot is an assistive tool where analysts review responses rather than blindly dropping firewalls."
+    d: "Security Copilot integrates with Sentinel and Defender XDR data sources; it does not replace SIEM telemetry storage."
+sources:
+  - url: https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot
+    title: "What is Microsoft Security Copilot?"
+    checked: 2026-12-08
+    expect: ["Build KQL queries", "triage complex security alerts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

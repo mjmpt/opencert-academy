@@ -1,0 +1,35 @@
+id: pcap-q-0074
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A student wants to list the names defined in the current scope while debugging a script."
+question: "Which built-in function returns that list of names when it is called without arguments?"
+options:
+  - { id: a, text: "vars()" }
+  - { id: b, text: "dir()" }
+  - { id: c, text: "type()" }
+  - { id: d, text: "isinstance()" }
+answer: [b]
+explanation:
+  correct: "Without arguments, dir() returns the list of names in the current local scope."
+  wrong:
+    a: "vars() returns the __dict__ attribute of an object. It does not return a list of names in the local scope when called without arguments."
+    c: "type() with one argument returns the type of an object. It does not list names."
+    d: "isinstance() checks whether an object is an instance of a class. It does not list names."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["return the list of names in the current local scope"]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["one argument, return the type"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

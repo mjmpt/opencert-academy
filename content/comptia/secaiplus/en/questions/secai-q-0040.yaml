@@ -1,0 +1,31 @@
+id: secai-q-0040
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A financial firm operates a deployed ML model in production and must continuously verify that demographic fairness and input feature importance have not shifted since training."
+question: "Which monitoring types specifically track changes in fairness and feature importance over time in Amazon SageMaker Model Monitor?"
+options:
+  - { id: a, text: "VPC Flow Log packet capture and BGP prefix monitoring" }
+  - { id: b, text: "Bias drift for models in production and Feature attribution drift compared against a training baseline" }
+  - { id: c, text: "TLS certificate expiration monitoring and S3 lifecycle archiving" }
+  - { id: d, text: "API Gateway key rotation tracking" }
+answer: [b]
+explanation:
+  correct: "SageMaker Model Monitor supports four monitoring types against a baseline: data quality, model quality, bias drift for models in production, and feature attribution drift for models in production."
+  wrong:
+    a: "Network flow logs do not measure ML feature importance or demographic prediction bias."
+    c: "Certificate and storage lifecycle checks monitor infrastructure rather than model behavior."
+    d: "Key rotation tracking covers credential hygiene rather than inference statistical drift."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+    title: "Amazon SageMaker Model Monitor"
+    checked: 2026-12-08
+    expect: ["Bias drift", "Feature attribution drift", "baseline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

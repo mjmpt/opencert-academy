@@ -1,0 +1,31 @@
+id: pcse-q-0005
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company hires and offboards hundreds of seasonal workers every month. The identity team needs to automate creating, updating, and suspending Cloud Identity user accounts and groups directly from its provisioning pipeline."
+question: "Which Cloud Identity capability supports programmatic user and group lifecycle management?"
+options:
+  - { id: a, text: "Cloud Resource Manager Tags API" }
+  - { id: b, text: "Identity-Aware Proxy policy bindings" }
+  - { id: c, text: "VPC Service Controls access levels" }
+  - { id: d, text: "Cloud Identity API and Admin SDK Directory API" }
+answer: [d]
+explanation:
+  correct: "The Cloud Identity API (alongside the Admin SDK Directory API) provides programmatic endpoints for provisioning, updating, and managing user accounts and groups in Cloud Identity."
+  wrong:
+    a: "Resource Manager Tags classify Google Cloud infrastructure resources for conditional policies, not user accounts."
+    b: "Identity-Aware Proxy enforces access control on HTTPS applications and VMs, not identity lifecycle provisioning."
+    c: "VPC Service Controls defines service perimeters around Google Cloud APIs rather than managing user directories."
+sources:
+  - url: https://support.google.com/cloudidentity/answer/7319251
+    title: "Cloud Identity documentation"
+    checked: 2026-12-08
+    expect: ["Cloud Identity API", "provisioning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

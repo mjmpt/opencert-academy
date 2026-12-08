@@ -1,0 +1,31 @@
+id: secai-q-0065
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A critical infrastructure operator deploys an AI system and wants to establish governance protocols for voluntarily sharing AI-related cybersecurity incidents and vulnerabilities with government and industry partners."
+question: "Which resource guides organizations on voluntary AI cybersecurity information sharing?"
+options:
+  - { id: a, text: "CISA SI Cybersecurity Collaboration Playbook through the Joint Cyber Defense Collaborative (JCDC)" }
+  - { id: b, text: "OWASP Machine Learning Security Top 10 charter wiki" }
+  - { id: c, text: "Azure OpenAI Cognitive Services Usages Reader role definition" }
+  - { id: d, text: "Google Cloud Private Service Connect IP reservation guide" }
+answer: [a]
+explanation:
+  correct: "CISA's Collaboration Playbook guides AI providers, developers, and adopters on voluntarily sharing AI-related cybersecurity incidents and vulnerabilities with CISA and partners via the Joint Cyber Defense Collaborative (JCDC)."
+  wrong:
+    b: "The OWASP ML Top 10 charter defines an open-source technical taxonomy rather than JCDC incident information-sharing protocols."
+    c: "That Azure RBAC role only grants read access to subscription quota usage."
+    d: "Private Service Connect guides cover VPC network endpoints rather than external incident collaboration."
+sources:
+  - url: https://www.cisa.gov/resources-tools/resources/ai-cybersecurity-collaboration-playbook
+    title: "CISA AI/SI Cybersecurity Collaboration Playbook"
+    checked: 2026-12-08
+    expect: ["Joint Cyber Defense Collaborative", "voluntarily share information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

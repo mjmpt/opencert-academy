@@ -1,0 +1,31 @@
+id: pcap-q-0002
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.1.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer wants to refer to the statistics module by the shorter local name stats."
+question: "To import the module under a different local name, use the keyword ____ in the import statement."
+options:
+  - { id: a, text: "as" }
+  - { id: b, text: "alias" }
+  - { id: c, text: "named" }
+  - { id: d, text: "rename" }
+answer: [a]
+explanation:
+  correct: "The keyword as binds the imported module to a new local name, for example import statistics as stats."
+  wrong:
+    b: "alias is not a Python keyword, so the import statement raises SyntaxError."
+    c: "named is not a keyword in import statements."
+    d: "rename is not a keyword in Python."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["import fibo as fib"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcse-q-0068
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A healthcare compliance officer requires more than visibility after support access occurs: customer security administrators must explicitly review and cryptographically approve each request before Google personnel can access customer data during a support case."
+question: "Which Google Cloud service enforces explicit customer approval prior to Google support access?"
+options:
+  - { id: a, text: "Privileged Access Manager" }
+  - { id: b, text: "Access Context Manager" }
+  - { id: c, text: "Access Approval" }
+  - { id: d, text: "Service account impersonation" }
+answer: [c]
+explanation:
+  correct: "Access Approval requires Google personnel to request explicit customer authorization before accessing Customer Data, and cryptographically verifies that approval alongside Access Transparency logging."
+  wrong:
+    a: "Privileged Access Manager governs just-in-time elevation for the customer's own IAM principals, not Google support personnel."
+    b: "Access Context Manager defines context attributes for customer users and service perimeters rather than approving Google personnel access."
+    d: "Service account impersonation lets customer principals assume service accounts, not approve provider support requests."
+sources:
+  - url: https://cloud.google.com/cloud-provider-access-management/access-approval/docs/overview
+    title: "Overview of Access Approval"
+    checked: 2026-12-08
+    expect: ["Access Approval", "Google personnel"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

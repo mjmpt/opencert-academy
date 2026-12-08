@@ -1,0 +1,31 @@
+id: soa-q-0053
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A production change must be run by an automation document, but the change manager must approve the run before any step changes a resource. The approval must be recorded."
+question: "Which Systems Manager approach meets this requirement?"
+options:
+  - { id: a, text: "Run the document with Run Command and ask the manager by chat first" }
+  - { id: b, text: "Run an Automation document that requires approval before it starts" }
+  - { id: c, text: "Give the operator a shared administrator password" }
+  - { id: d, text: "Turn off the Automation logs to speed up the run" }
+answer: [b]
+explanation:
+  correct: "Systems Manager Automation can run an automation that requires approvals. The run waits for the approver, and the approval is part of the record."
+  wrong:
+    a: "A chat message is not a recorded approval in the automation. Run Command also does not enforce the approval step."
+    c: "A shared password removes accountability. It does not add an approval step."
+    d: "Turning off logs removes the evidence of who approved and what ran."
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+    title: "AWS Systems Manager Automation"
+    checked: 2026-12-08
+    expect: ["Run an automation that requires approvals"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

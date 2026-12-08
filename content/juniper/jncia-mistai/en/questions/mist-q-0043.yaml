@@ -1,0 +1,31 @@
+id: mist-q-0043
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch port profile in a Mist Switch Template has `Mist Auth` selected as the authentication server and enables both 802.1X (`dot1x`) and MAC authentication (`mac auth`). An IP camera that does not support 802.1X is plugged into the port."
+question: "How do the switch and Mist Access Assurance process this connection?"
+options:
+  - { id: a, text: "The switch immediately drops the port until an admin manually creates a static VLAN override" }
+  - { id: b, text: "The switch bypasses Access Assurance and places the camera into the native management VLAN" }
+  - { id: c, text: "The switch port fails over from 802.1X to MAC authentication, matches the camera against Access Assurance Auth Policies, and assigns the policy's VLAN or role" }
+  - { id: d, text: "Access Assurance issues an EAP-TLS certificate to the camera over LLDP" }
+answer: [c]
+explanation:
+  correct: "When a switch port profile enables both 802.1X and MAC authentication with Mist Auth, a non-802.1X device fails over to MAC Authentication Bypass (MAB), is evaluated against the Access Assurance Auth Policies (using client list MAC/OUI labels), and receives its assigned VLAN, GBP tag, or role."
+  wrong:
+    a: "MAB failover happens automatically without requiring manual per-port VLAN overrides."
+    b: "The port checks Access Assurance rather than bypassing NAC into the management VLAN."
+    d: "LLDP does not issue EAP-TLS client certificates."
+sources:
+  - url: https://www.mist.com/documentation/wired-authentication-using-mist-access-assurance/
+    title: "Wired Authentication using Mist Access Assurance, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["failover to mac authentication", "exact same policy engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

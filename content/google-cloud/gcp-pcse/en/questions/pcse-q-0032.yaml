@@ -1,0 +1,31 @@
+id: pcse-q-0032
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security team worries that if an attacker steals a service account credential or compromises a Compute Engine VM with broad storage permissions, they could copy sensitive BigQuery or Cloud Storage data out to a personal external Google Cloud project."
+question: "Which boundary control mitigates data exfiltration from Google-managed APIs?"
+options:
+  - { id: a, text: "Configure a VPC Service Controls service perimeter around the projects and protected APIs" }
+  - { id: b, text: "Enable uniform bucket-level access on Cloud Storage buckets" }
+  - { id: c, text: "Enable VPC Flow Logs on all subnets" }
+  - { id: d, text: "Configure a Google Cloud Armor rate-limiting policy" }
+answer: [a]
+explanation:
+  correct: "VPC Service Controls creates a context-aware service perimeter around Google Cloud APIs (such as Cloud Storage and BigQuery) that blocks API requests originating outside the authorized perimeter or targeting unauthorized external projects, even with valid IAM credentials."
+  wrong:
+    b: "Uniform bucket-level access disables object ACLs in favor of IAM policies, which still allow access if credentials are stolen."
+    c: "VPC Flow Logs monitors VPC packet flows and does not block API-level data exfiltration."
+    d: "Cloud Armor protects HTTP(S) Load Balancers and Cloud CDN endpoints, not internal Google Cloud API exfiltration."
+sources:
+  - url: https://cloud.google.com/vpc-service-controls/docs/overview
+    title: "Overview of VPC Service Controls"
+    checked: 2026-12-08
+    expect: ["VPC Service Controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

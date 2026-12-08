@@ -1,0 +1,31 @@
+id: pcap-q-0159
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI tool writes a parser that calls ast.literal_eval on each line of a settings file. A reviewer asks which input the parser will reject."
+question: "Which input does literal_eval reject?"
+options:
+  - { id: a, text: "[1, 2, 3]" }
+  - { id: b, text: "2 + 3" }
+  - { id: c, text: "{'a': 1}" }
+  - { id: d, text: "None" }
+answer: [b]
+explanation:
+  correct: "The ast page says literal_eval is not capable of evaluating arbitrarily complex expressions, for example ones involving operators. The expression 2 + 3 is not a plain literal, so it is rejected."
+  wrong:
+    a: "A list is one of the Python literal structures that the page lists, so literal_eval accepts it."
+    c: "A dictionary is one of the Python literal structures that the page lists, so literal_eval accepts it."
+    d: "None is one of the literals the page lists, so literal_eval accepts it."
+sources:
+  - url: https://docs.python.org/3/library/ast.html
+    title: "ast (Python documentation)"
+    checked: 2026-12-08
+    expect: ["It is not capable of evaluating arbitrarily complex expressions", "Python literal structures: strings, bytes, numbers, tuples, lists, dicts, sets, booleans, None and Ellipsis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

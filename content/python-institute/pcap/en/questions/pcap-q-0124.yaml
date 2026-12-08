@@ -1,0 +1,37 @@
+id: pcap-q-0124
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: |
+  A developer builds a helper that multiplies numbers by a fixed factor.
+  def make_multiplier(factor):
+      def multiply(x):
+          return x * factor
+      return multiply
+  double = make_multiplier(2)
+question: "What does double(5) return?"
+options:
+  - { id: a, text: "5" }
+  - { id: b, text: "2" }
+  - { id: c, text: "7" }
+  - { id: d, text: "10" }
+answer: [d]
+explanation:
+  correct: "The inner function reads factor from the enclosing scope, which is 2, and multiplies it by x, which is 5. The result is 10."
+  wrong:
+    a: "The inner function multiplies x by factor, so it does not return x unchanged."
+    b: "This is the factor, not the product of the factor and x."
+    c: "The inner function uses multiplication, so the answer is not a sum."
+sources:
+  - url: https://docs.python.org/3/glossary.html
+    title: "Glossary (Python documentation)"
+    checked: 2026-12-08
+    expect: ["closure variable", "A free variable referenced from a nested scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

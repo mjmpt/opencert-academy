@@ -1,0 +1,35 @@
+id: pcap-q-0154
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An AI assistant drafts a helper function for a project. The developer has not read the draft yet."
+question: "Which step should come first before the drafted code is used?"
+options:
+  - { id: a, text: "Merge it into the main branch, because the assistant wrote it" }
+  - { id: b, text: "Read it, run unit tests against it, and approve it before use" }
+  - { id: c, text: "Trust it, because the explanation sounds confident" }
+  - { id: d, text: "Delete the failing tests so the draft passes" }
+answer: [b]
+explanation:
+  correct: "The syllabus asks for a human-in-the-loop approach: reviewing, validating and approving AI-generated outputs before use. Unit tests are one way to validate the code."
+  wrong:
+    a: "Merging before review skips the review and approval the syllabus asks for."
+    c: "A confident explanation is not validation. The syllabus asks for review and approval before use."
+    d: "Deleting tests removes the check. Validation means running tests that check the behavior."
+sources:
+  - url: https://pythoninstitute.org/pcap-exam-syllabus
+    title: "PCAP exam syllabus (Python Institute)"
+    checked: 2026-12-08
+    expect: ["Apply a human-in-the-loop (HITL) approach by reviewing, validating, and approving AI-generated outputs before use."]
+  - url: https://docs.python.org/3/library/unittest.html
+    title: "unittest (Python documentation)"
+    checked: 2026-12-08
+    expect: ["A test case is created by subclassing unittest.TestCase"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

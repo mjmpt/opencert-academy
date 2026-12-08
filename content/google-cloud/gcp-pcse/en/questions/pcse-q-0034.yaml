@@ -1,0 +1,31 @@
+id: pcse-q-0034
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Dataflow service account inside VPC Service Controls perimeter A must read a specific Cloud Storage bucket located in VPC Service Controls perimeter B. Security policy forbids merging perimeter A and perimeter B into a single perimeter."
+question: "Which configuration allows only this authorized cross-perimeter read?"
+options:
+  - { id: a, text: "Disable VPC Service Controls on the Cloud Storage API in perimeter B" }
+  - { id: b, text: "Attach a VPC firewall egress rule allowing port 443 in perimeter A" }
+  - { id: c, text: "Move the bucket to a project outside both perimeters" }
+  - { id: d, text: "Configure an egress rule on perimeter A and a matching ingress rule on perimeter B scoped to the Dataflow service account and target resource" }
+answer: [d]
+explanation:
+  correct: "VPC Service Controls ingress and egress rules provide directional, fine-grained exceptions scoped by identity, source, and target resource across separate perimeters without merging them."
+  wrong:
+    a: "Removing Cloud Storage from perimeter B exposes every bucket in perimeter B to external exfiltration."
+    b: "VPC firewall rules control packet flow at the network layer and do not override VPC Service Controls API boundary checks."
+    c: "Moving the sensitive bucket outside any perimeter removes service perimeter protection from the data."
+sources:
+  - url: https://cloud.google.com/vpc-service-controls/docs/ingress-egress-rules
+    title: "Ingress and egress rules"
+    checked: 2026-12-08
+    expect: ["ingress and egress rules"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

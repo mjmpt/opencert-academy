@@ -1,0 +1,31 @@
+id: soa-q-0051
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "When an Auto Scaling group scales in, each instance must upload its application logs to S3 before it is terminated. The group should not terminate the instance until the upload finishes."
+question: "Which feature meets this requirement?"
+options:
+  - { id: a, text: "Scale-in protection on every instance" }
+  - { id: b, text: "Termination protection on the EC2 instance" }
+  - { id: c, text: "A scheduled action that runs at 02:00" }
+  - { id: d, text: "A termination lifecycle hook that keeps the instance in a wait state until the upload finishes and the team completes the lifecycle action" }
+answer: [d]
+explanation:
+  correct: "A lifecycle hook moves the instance into a wait state during termination. The instance stays there until the custom action finishes and the lifecycle action is completed, or the hook times out."
+  wrong:
+    a: "Scale-in protection stops the group from choosing the instance. It does not run the log upload before termination."
+    b: "EC2 termination protection applies to direct termination. It does not hold an instance for a custom action in a scale-in."
+    c: "A scheduled action changes capacity at a set time. It does not pause one instance for a custom action."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/adding-lifecycle-hooks.html
+    title: "Add lifecycle hooks to your Auto Scaling group"
+    checked: 2026-12-08
+    expect: ["wait state"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

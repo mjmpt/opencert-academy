@@ -1,0 +1,31 @@
+id: mist-q-0023
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise configures an 802.1X WLAN on Mist APs to authenticate users against an external cloud-hosted RADIUS server over the public internet using RadSec."
+question: "How does Mist handle RadSec transport and certificates when connecting to an external RADIUS server?"
+options:
+  - { id: a, text: "RadSec uses UDP 1812 inside an L2TP tunnel and requires manually installing a separate client certificate on each AP" }
+  - { id: b, text: "RadSec transfers RADIUS over TCP and TLS; you import Mist's per-org CA certificate into the RADIUS server and import the RADIUS server certificate into Mist" }
+  - { id: c, text: "RadSec disables mutual authentication and relies only on a shared secret configured in the WLAN template" }
+  - { id: d, text: "RadSec ignores the WLAN configuration and forces all authentication through Mist Edge" }
+answer: [b]
+explanation:
+  correct: "RadSec transfers RADIUS over TCP and TLS. Mist automatically generates a per-org CA certificate and per-AP certificates; for an external RADIUS server, you import the Mist per-org CA cert into the RADIUS server and import the RADIUS server cert into Mist Org Settings."
+  wrong:
+    a: "RadSec uses TCP and TLS (not UDP 1812/L2TP), and Mist automatically generates per-AP certificates."
+    c: "RadSec uses mutual TLS certificate authentication rather than relying solely on a UDP shared secret."
+    d: "Mist APs support RadSec natively without requiring Mist Edge."
+sources:
+  - url: https://www.mist.com/documentation/radsec/
+    title: "RadSec, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["tcp and tls", "per organization ca certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcse-q-0056
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform security team wants to ensure that production GKE clusters only deploy container images built by an authorized Cloud Build pipeline and cryptographically signed by a security attestor after passing vulnerability checks."
+question: "Which Google Cloud service enforces cryptographic image signature checks at deploy time?"
+options:
+  - { id: a, text: "Cloud NAT" }
+  - { id: b, text: "Binary Authorization" }
+  - { id: c, text: "Secret Manager" }
+  - { id: d, text: "Cloud Identity Directory Sync" }
+answer: [b]
+explanation:
+  correct: "Binary Authorization enforces software supply-chain policies at deployment time, verifying cryptographic attestor signatures before allowing container images to run on GKE or Cloud Run."
+  wrong:
+    a: "Cloud NAT handles outbound IP translation and does not verify container image signatures."
+    c: "Secret Manager stores application credentials rather than enforcing Kubernetes admission attestations."
+    d: "GCDS syncs directory users and groups rather than validating container deployments."
+sources:
+  - url: https://cloud.google.com/binary-authorization/docs/overview
+    title: "Binary Authorization overview"
+    checked: 2026-12-08
+    expect: ["Binary Authorization", "attestor", "deploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,34 @@
+id: secai-q-0003
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an architecture review of AI-driven security controls, an engineer compares deep learning, reinforcement learning, and traditional rule-based SIEM correlation."
+question: "Which two statements accurately contrast these techniques in cybersecurity? (Choose two.)"
+options:
+  - { id: a, text: "Deep learning uses multi-layer neural networks to learn complex feature representations directly from raw data such as binaries or network payloads" }
+  - { id: b, text: "Traditional static signatures automatically generalize to novel polymorphic malware without rule updates" }
+  - { id: c, text: "Deep learning models require less training data and compute than simple threshold rules" }
+  - { id: d, text: "Reinforcement learning trains an agent through trial-and-error rewards, making it suited to adaptive defense policies" }
+answer: [a, d]
+explanation:
+  correct: "Deep learning relies on multi-layer neural networks to extract complex patterns from high-dimensional inputs, whereas reinforcement learning optimizes sequential decision policies via reward signals."
+  wrong:
+    b: "Static signatures match known indicators and fail against unseen polymorphic variants unless updated."
+    c: "Deep learning typically demands large datasets and substantial compute compared to deterministic threshold rules."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AWS Certified AI Practitioner Domain 1: Fundamentals of AI and ML"
+    checked: 2026-12-08
+    expect: ["deep learning", "neural networks", "reinforcement learning"]
+  - url: https://www.comptia.org/en-us/certifications/secai/
+    title: "CompTIA SecAI+ V1 Certification Overview"
+    checked: 2026-12-08
+    expect: ["deep learning", "natural language processing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

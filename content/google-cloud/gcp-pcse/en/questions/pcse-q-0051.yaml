@@ -1,0 +1,31 @@
+id: pcse-q-0051
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineering team deploys a customer-facing generative AI assistant powered by large language models. Security testing reveals risks of prompt injection, jailbreak attempts, and accidental sensitive data disclosure in model prompts and responses."
+question: "Which Google Cloud service screens LLM prompts and responses to enforce runtime guardrails?"
+options:
+  - { id: a, text: "Binary Authorization" }
+  - { id: b, text: "Cloud Armor rate-limiting rules" }
+  - { id: c, text: "Model Armor" }
+  - { id: d, text: "Cloud IDS" }
+answer: [c]
+explanation:
+  correct: "Model Armor proactively screens LLM prompts and responses to defend against prompt injection, jailbreaking, unsafe content, and sensitive data leakage."
+  wrong:
+    a: "Binary Authorization verifies container image attestations before deployment rather than inspecting LLM prompts."
+    b: "Cloud Armor rate-limiting restricts request rates per IP or header and does not analyze natural-language prompt injection semantics."
+    d: "Cloud IDS inspects VPC network packets for traditional network intrusions rather than semantic LLM prompt risks."
+sources:
+  - url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+    title: "Model Armor overview"
+    checked: 2026-12-08
+    expect: ["Model Armor", "prompt injection", "jailbreak"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

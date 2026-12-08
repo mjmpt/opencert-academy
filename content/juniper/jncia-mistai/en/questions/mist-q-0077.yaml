@@ -1,0 +1,31 @@
+id: mist-q-0077
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "At 2:00 PM, an administrator edits a site's scheduled AP auto-upgrade settings to target 2:30 PM that afternoon and selects an older firmware version (0.12) than what the APs currently run (0.14). At 2:45 PM, none of the APs have upgraded or downgraded."
+question: "Which two restrictions prevented the scheduled AP auto-upgrade from running?"
+options:
+  - { id: a, text: "Auto-upgrade cannot run on weekdays and requires manual per-AP confirmation" }
+  - { id: b, text: "Auto-upgrade requires disabling AP Config Persistence and deleting the RF template" }
+  - { id: c, text: "Scheduled auto-upgrade does not support downgrading to a lower firmware version, and upgrades must be scheduled at least 1 hour in advance" }
+  - { id: d, text: "Scheduled auto-upgrade applies only to Production tags and ignores sites with more than 5 APs" }
+answer: [c]
+explanation:
+  correct: "Mist scheduled auto-upgrades only upgrade to a newer version (downgrades are only supported via manual Upgrade APs on the Access Points page) and must be scheduled at least 1 hour in advance."
+  wrong:
+    a: "Auto-upgrades can be scheduled daily or weekly without per-AP manual confirmation."
+    b: "Neither AP Config Persistence nor RF templates block scheduled firmware upgrades."
+    d: "Site auto-upgrades support production, beta, or custom firmware models across any site size."
+sources:
+  - url: https://www.mist.com/documentation/ap-upgrades/
+    title: "AP Upgrades, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["do not support downgrading", "at least one hour in advance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

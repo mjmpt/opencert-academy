@@ -1,0 +1,15 @@
+id: secai-q-0058
+exam: secaiplus
+lang: ja
+scenario: "エンジニアリングチームは、複数の基盤モデルとツール呼び出しエージェントへトラフィックをルーティングする企業向け生成 AI ゲートウェイ全体で、ランタイムポリシーの強制を自動化しています。"
+question: "アプリケーションのプロンプト文字列内にポリシーロジックを埋め込むことなくインラインで動作する、2 つの自動セキュリティメカニズムを選択してください。"
+options:
+  - { id: a, text: "ポリシー違反のプロンプトと応答を Policy Enforcement Point が自動的に停止するよう、Google Model Armor を Inspect and block モードで構成する" }
+  - { id: b, text: "GDPR と PCI のルールを強制するよう、システムメッセージ内で LLM に丁寧にお願いする" }
+  - { id: c, text: "レイテンシを下げるため、ゲートウェイからすべてのレート制限と認証チェックを削除する" }
+  - { id: d, text: "一元化された自動検証チェックポイントとして、ApplyGuardrail API 経由で Amazon Bedrock Guardrails を呼び出す" }
+explanation:
+  correct: "Model Armor の Inspect and block モードと Bedrock の ApplyGuardrail API はいずれも、アプリケーションコードから独立して、安全性、PII、およびプロンプトインジェクションのルールに対する外部の一元化された自動ランタイム強制を提供します。"
+  wrong:
+    b: "プロンプトレベルの指示はプロンプトインジェクションによって回避される可能性があり、信頼できる強制制御ではありません。"
+    c: "認証とレート制限を削除すると、不正アクセスや Denial of Wallet への露出が増加します。"

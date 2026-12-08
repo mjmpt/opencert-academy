@@ -1,0 +1,31 @@
+id: pcap-q-0022
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer raises an exception with a message and then reads the exception object in an except clause."
+question: "The attribute that holds the arguments given to an exception is named ____."
+options:
+  - { id: a, text: "message" }
+  - { id: b, text: "value" }
+  - { id: c, text: "args" }
+  - { id: d, text: "text" }
+answer: [c]
+explanation:
+  correct: "args is a tuple that holds the arguments passed when the exception object was created."
+  wrong:
+    a: "Python 3 exceptions do not have a message attribute. The text is in args."
+    b: "value exists only on some exception types, such as StopIteration. It is not a general attribute."
+    d: "text is not a standard attribute of exception objects."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["args"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

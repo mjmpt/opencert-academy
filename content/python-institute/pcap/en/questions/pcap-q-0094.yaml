@@ -1,0 +1,35 @@
+id: pcap-q-0094
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer calls Dog('Rex') to create an instance. A reviewer asks which method sets up the new object's data after it exists."
+question: "Which method runs after the instance has been created, to initialize it?"
+options:
+  - { id: a, text: "__new__" }
+  - { id: b, text: "__init__" }
+  - { id: c, text: "__dict__" }
+  - { id: d, text: "The class body" }
+answer: [b]
+explanation:
+  correct: "__init__ is called after the instance has been created by __new__, and before the instance is returned to the caller."
+  wrong:
+    a: "__new__ creates the instance. __init__ is called after it, to initialize it."
+    c: "__dict__ is the mapping of attributes on an object. It is not a method that runs during creation."
+    d: "The class body runs when the class is defined. It does not run for each new instance."
+sources:
+  - url: https://docs.python.org/3/reference/datamodel.html
+    title: "Data model (Python reference)"
+    checked: 2026-12-08
+    expect: ["Called after the instance has been created"]
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Creating a new class creates a new type of object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

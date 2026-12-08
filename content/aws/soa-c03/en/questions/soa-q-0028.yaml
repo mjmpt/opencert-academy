@@ -1,0 +1,31 @@
+id: soa-q-0028
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A production MySQL database must keep running with automatic failover if the primary DB instance fails. The team does not want to restore from a snapshot during an incident."
+question: "Which RDS deployment option meets this requirement?"
+options:
+  - { id: a, text: "A single DB instance with a larger instance class" }
+  - { id: b, text: "A weekly manual snapshot" }
+  - { id: c, text: "A Multi-AZ DB instance deployment" }
+  - { id: d, text: "A read replica that the team promotes by hand during an incident" }
+answer: [c]
+explanation:
+  correct: "A Multi-AZ DB instance deployment has a standby DB instance. RDS fails over to the standby when the primary fails, so the team does not restore from a snapshot."
+  wrong:
+    a: "A larger instance class adds capacity. It does not provide a standby for failover."
+    b: "A snapshot is a backup. Restoring from it takes time and loses data written after the snapshot."
+    d: "A promoted read replica needs manual steps during the incident. It is not automatic failover."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+    title: "Configuring and managing a Multi-AZ deployment for Amazon RDS"
+    checked: 2026-12-08
+    expect: ["Multi-AZ DB instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

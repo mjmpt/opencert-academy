@@ -1,0 +1,31 @@
+id: secai-q-0039
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a forensic investigation, an analyst must trace which employee submitted a prompt to Microsoft 365 Copilot, which sensitivity-labeled SharePoint files were accessed during that interaction, and whether any risky AI usage signals fired."
+question: "Where are these AI interaction audit records and signals consolidated?"
+options:
+  - { id: a, text: "Local browser cookies stored only on the user's unmanaged phone" }
+  - { id: b, text: "Azure DNS query logs" }
+  - { id: c, text: "Public model provider release notes" }
+  - { id: d, text: "Microsoft Purview unified audit log and DSPM for AI activity explorer, with risky AI signals integrated into Defender XDR" }
+answer: [d]
+explanation:
+  correct: "Microsoft Purview records AI prompts, responses, accessed Microsoft 365 file references, and sensitivity labels in the unified audit log, surfaces them in DSPM for AI activity explorer, and feeds Insider Risk Management AI signals into Defender XDR."
+  wrong:
+    a: "Browser cookies do not capture tenant-wide SharePoint file references or sensitivity labels."
+    b: "DNS logs record domain lookups rather than prompt contents or accessed file labels."
+    c: "Provider release notes contain product updates, not tenant forensic logs."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview
+    title: "Microsoft Purview data security and compliance protections for generative AI apps"
+    checked: 2026-12-08
+    expect: ["unified audit log", "activity explorer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

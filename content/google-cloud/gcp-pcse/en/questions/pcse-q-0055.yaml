@@ -1,0 +1,34 @@
+id: pcse-q-0055
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-3.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company plans to fine-tune a foundation model on Vertex AI using historical customer support transcripts that contain payment card numbers and customer phone numbers, while complying with a policy requiring customer-managed key control over all ML datasets and trained models."
+question: "Which two security controls should the team apply?"
+options:
+  - { id: a, text: "Use Sensitive Data Protection de-identification to mask or redact PII from transcripts before model tuning" }
+  - { id: b, text: "Store raw unredacted transcripts in a public Cloud Storage bucket for tuning" }
+  - { id: c, text: "Use Google default encryption only so Cloud KMS permissions are unnecessary" }
+  - { id: d, text: "Configure customer-managed encryption keys (CMEK) in Cloud KMS for the Gemini platform / Vertex AI resources" }
+answer: [a, d]
+explanation:
+  correct: "De-identifying sensitive PII with Sensitive Data Protection prevents sensitive customer data from being memorized during fine-tuning, and configuring CMEK in Cloud KMS gives the customer direct control over encryption key rotation and revocation for AI resources."
+  wrong:
+    b: "Placing raw transcripts in a public bucket exposes sensitive PII to unauthorized external users."
+    c: "Default encryption relies on Google-owned keys and does not satisfy the customer-managed key control requirement."
+sources:
+  - url: https://cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data
+    title: "De-identifying sensitive data"
+    checked: 2026-12-08
+    expect: ["De-identification", "Sensitive Data Protection"]
+  - url: https://cloud.google.com/vertex-ai/docs/general/cmek
+    title: "CMEK for Gemini platform"
+    checked: 2026-12-08
+    expect: ["customer-managed encryption keys", "Gemini platform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

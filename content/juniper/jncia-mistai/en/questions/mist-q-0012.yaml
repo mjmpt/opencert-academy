@@ -1,0 +1,30 @@
+id: mist-q-0012
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization is retiring a legacy SAML SSO configuration in Mist after deploying a new production IdP, and an automation engineer asks how deleting the old SSO affects user accounts and API automation."
+question: "Which two behaviors apply to Mist user accounts and SAML SSO? (Choose two.)"
+options:
+  - { id: a, text: "Deleting an SSO configuration in Mist automatically deletes all Mist user accounts associated with that SSO" }
+  - { id: b, text: "A single Mist user account can authenticate with both a local Mist password and SAML SSO interchangeably" }
+  - { id: c, text: "SAML SSO administrators can use Org API tokens created by a Super User for API automation" }
+  - { id: d, text: "Super Users must manually pre-create each SSO user account inside Organization > Administrators before login" }
+answer: [a, c]
+explanation:
+  correct: "Deleting an SSO configuration automatically deletes all user accounts associated with that SSO, and SSO administrators can use Org API tokens (created by Super Users) for API automation."
+  wrong:
+    b: "A Mist user account can be only one type: local, SSO, or OAuth2."
+    d: "SSO user access is granted on demand by the IdP without manual pre-provisioning in Mist."
+sources:
+  - url: https://www.mist.com/documentation/mist-sso-faq/
+    title: "Mist SSO FAQ, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["automatically delete all the user accounts", "able to use org api tokens"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

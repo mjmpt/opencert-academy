@@ -1,0 +1,31 @@
+id: mist-q-0027
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator enables RRM Auto Cancellation and Auto Conversion on a carpeted enterprise floor using AP43s and wants to ensure 2.4 GHz coverage is not completely lost and understand which 5 GHz channels Dual 5 GHz mode uses."
+question: "Which safety limit and channel split apply to RRM Auto Cancellation/Conversion and Dual 5 GHz mode?"
+options:
+  - { id: a, text: "RRM can disable up to 90% of 2.4 GHz radios, and both 5 GHz radios share channels 36 to 165" }
+  - { id: b, text: "RRM disables at least 75% of 2.4 GHz radios, and Dual 5 GHz mode forces 80 MHz channel widths" }
+  - { id: c, text: "RRM will not disable more than 50% of 2.4 GHz radios in a site, and Dual 5 GHz mode locks the two radios to channels 36-64 and channels 100-165" }
+  - { id: d, text: "RRM disables 2.4 GHz only when client count hits zero, and Dual 5 GHz mode uses channels 1-11 and 149-165" }
+answer: [c]
+explanation:
+  correct: "Auto Cancellation and Auto Conversion will not disable more than 50% of 2.4 GHz radios in a site (typically 20% to 40%), and in Dual 5 GHz mode on AP43/AP63 the 5 GHz radio uses channels 36-64 while the converted dual-band radio uses channels 100-165 (20 MHz width recommended)."
+  wrong:
+    a: "RRM caps 2.4 GHz disabling/conversion at 50% of radios in a site, and Dual 5 GHz splits channels into 36-64 and 100-165."
+    b: "Mist recommends 20 MHz channel widths (not 80 MHz) in Dual 5 GHz mode to maximize 5 GHz capacity while minimizing co-channel interference."
+    d: "Channels 1-11 are 2.4 GHz channels, not 5 GHz Dual 5 GHz channels."
+sources:
+  - url: https://www.mist.com/documentation/rrm-auto-cancellation-auto-conversion-and-dual-5-ghz/
+    title: "RRM: Auto Cancellation, Auto Conversion, and Dual 5 GHz, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["more than 50%", "channels 100-165", "channels 36-64"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

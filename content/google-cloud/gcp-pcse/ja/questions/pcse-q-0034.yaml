@@ -1,0 +1,16 @@
+id: pcse-q-0034
+exam: gcp-pcse
+lang: ja
+scenario: "VPC Service Controls境界A内のDataflowサービスアカウントが、VPC Service Controls境界Bにある特定のCloud Storageバケットを読み取る必要があります。セキュリティポリシーにより、境界Aと境界Bを単一の境界に統合することは禁止されています。"
+question: "この認可された境界横断の読み取りのみを許可する構成はどれですか。"
+options:
+  - { id: a, text: "境界BのCloud Storage APIに対するVPC Service Controlsを無効化する" }
+  - { id: b, text: "境界Aでポート443を許可するVPCファイアウォール下り（外向き）ルールをアタッチする" }
+  - { id: c, text: "バケットを両方の境界外のプロジェクトに移動する" }
+  - { id: d, text: "Dataflowサービスアカウントと対象リソースにスコープを絞った下り（外向き）ルールを境界Aに構成し、一致する上り（内向き）ルールを境界Bに構成する" }
+explanation:
+  correct: "VPC Service Controlsの上り（内向き）および下り（外向き）ルールは、境界を統合することなく、ID、送信元、対象リソースによってスコープを絞った方向性のあるきめ細かい例外を異なる境界間で提供します。"
+  wrong:
+    a: "境界BからCloud Storageを除外すると、境界B内のすべてのバケットが外部への持ち出しリスクにさらされます。"
+    b: "VPCファイアウォールルールはネットワーク層のパケットフローを制御するものであり、VPC Service ControlsのAPI境界チェックを上書きしません。"
+    c: "機密バケットを境界外へ移動すると、データからサービス境界による保護が失われます。"

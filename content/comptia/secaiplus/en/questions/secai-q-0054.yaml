@@ -1,0 +1,31 @@
+id: secai-q-0054
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise LLM chatbot blocks obvious plain-English jailbreak phrases via string filters. Attackers switch to submitting Base64-encoded instructions and uploading images containing hidden text prompts alongside harmless questions."
+question: "How do these techniques enhance the attacker's prompt injection vector?"
+options:
+  - { id: a, text: "They force the LLM to decrypt customer KMS keys inside the image metadata" }
+  - { id: b, text: "They convert supervised classification into reinforcement learning" }
+  - { id: c, text: "Multimodal injection and encoding obfuscation evade text-only keyword filters and exploit cross-modal model processing" }
+  - { id: d, text: "They reduce inference token consumption to zero while bypassing TLS" }
+answer: [c]
+explanation:
+  correct: "OWASP LLM01 highlights both multimodal prompt injection (hiding malicious instructions in images alongside benign text) and multilingual or encoded attacks (such as Base64 or emojis) that evade simple text filters."
+  wrong:
+    a: "Image prompts do not directly decrypt KMS cryptographic keys."
+    b: "Prompt obfuscation alters inference behavior rather than changing the model's training paradigm."
+    d: "Images and encoded text consume more tokens, not zero, and still traverse standard TLS connections."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    title: "OWASP LLM01:2025 Prompt Injection"
+    checked: 2026-12-08
+    expect: ["Multimodal Injection", "Base64 or emojis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

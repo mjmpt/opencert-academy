@@ -1,0 +1,31 @@
+id: secai-q-0011
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product team plans to build a generative AI coding assistant and asks security to review the system only during the final week before launch."
+question: "Why does NIST SP 800-218A recommend integrating security practices throughout the entire AI development life cycle instead?"
+options:
+  - { id: a, text: "Risks introduced during data collection, model selection, and training carry forward into deployed AI systems and cannot be fully fixed at release" }
+  - { id: b, text: "Pre-release penetration testing is prohibited for generative AI workloads" }
+  - { id: c, text: "Network firewalls installed after deployment automatically sanitize poisoned model weights" }
+  - { id: d, text: "Foundation models only process untrusted inputs during the final week before launch" }
+answer: [a]
+explanation:
+  correct: "NIST SP 800-218A augments the Secure Software Development Framework (SSDF) across the full life cycle because supply-chain flaws, poisoned training data, and design weaknesses created early persist into production."
+  wrong:
+    b: "Adversarial testing and red teaming before release are encouraged, not prohibited, alongside early lifecycle controls."
+    c: "Network firewalls inspect traffic and cannot repair backdoors or biases embedded inside model parameters."
+    d: "Untrusted data can affect every stage from training data ingestion through live inference."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/a/final
+    title: "NIST SP 800-218A: Secure Software Development Practices for Generative AI"
+    checked: 2026-12-08
+    expect: ["Secure Software Development Framework", "AI model development throughout the software development life cycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

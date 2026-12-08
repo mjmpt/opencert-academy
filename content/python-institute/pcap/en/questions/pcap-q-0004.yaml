@@ -1,0 +1,31 @@
+id: pcap-q-0004
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The file config.py contains print('loading config'). The file main.py imports config, and the file helpers.py also imports config. Both are run in the same process."
+question: "Why does 'loading config' appear only once?"
+options:
+  - { id: a, text: "Python prints each import, but the print call runs only for the first import." }
+  - { id: b, text: "The second import copies the file without running it." }
+  - { id: c, text: "The from form of import skips the cache, so helpers.py loads the file again." }
+  - { id: d, text: "Python keeps the loaded module in sys.modules, so later imports reuse it." }
+answer: [d]
+explanation:
+  correct: "After the first import, the module object is stored in sys.modules. Later import statements find it there and do not run the file again."
+  wrong:
+    a: "Python does not filter print calls. The module body runs once because the module is cached."
+    b: "Python does not copy the file. Later imports reuse the cached module object."
+    c: "Both forms of import use the same cache in sys.modules."
+sources:
+  - url: https://docs.python.org/3/reference/import.html
+    title: "5. The import system (Python reference)"
+    checked: 2026-12-08
+    expect: ["sys.modules"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

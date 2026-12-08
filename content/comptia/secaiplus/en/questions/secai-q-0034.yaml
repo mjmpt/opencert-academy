@@ -1,0 +1,31 @@
+id: secai-q-0034
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A government research lab wants to share sensitive citizen datasets with an external AI vendor for model training. Simple name redaction failed re-identification testing because attackers linked age, ZIP code, and occupation quasi-identifiers."
+question: "Which NIST SP 800-188 approach provides stronger protection against re-identification while preserving analytical utility?"
+options:
+  - { id: a, text: "Transforming quasi-identifiers (such as k-anonymity), applying differential privacy, or generating privacy-preserving synthetic data reviewed by a Disclosure Review Board" }
+  - { id: b, text: "Masking only the first name column while leaving full birthdates and 9-digit ZIP codes unchanged" }
+  - { id: c, text: "Hashing direct identifiers with an unsalted MD5 digest and publishing the table publicly" }
+  - { id: d, text: "Renaming column headers from 'SSN' to 'field_1' before uploading the dataset" }
+answer: [a]
+explanation:
+  correct: "NIST SP 800-188 notes that simple masking is often insufficient and recommends transforming quasi-identifiers, applying k-anonymity or differential privacy, generating synthetic data, and conducting re-identification studies under a Disclosure Review Board."
+  wrong:
+    b: "Leaving exact birthdates and ZIP codes exposes quasi-identifiers that enable linkage attacks."
+    c: "Unsalted MD5 hashes of bounded identifiers like SSNs can be reversed rapidly via brute force or lookup tables."
+    d: "Renaming column headers is security through obscurity and leaves all underlying values intact."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/188/final
+    title: "NIST SP 800-188: De-Identifying Government Datasets"
+    checked: 2026-12-08
+    expect: ["de-identification", "differential privacy", "synthetic data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

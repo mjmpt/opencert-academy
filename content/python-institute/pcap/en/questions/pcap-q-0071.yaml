@@ -1,0 +1,31 @@
+id: pcap-q-0071
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer defines def greet(self) in a class Person and then runs p = Person() followed by p.greet()."
+question: "What is passed as the first argument to greet when p.greet() is called?"
+options:
+  - { id: a, text: "The instance p" }
+  - { id: b, text: "The class Person" }
+  - { id: c, text: "None" }
+  - { id: d, text: "The string 'greet'" }
+answer: [a]
+explanation:
+  correct: "The first argument of a method is the instance it is called on. The tutorial calls this argument self."
+  wrong:
+    b: "The first argument of an instance method is the instance, not the class. The class is the type of the instance."
+    c: "No argument is missing. The call binds the instance to the first parameter."
+    d: "The name of the method is not passed as an argument. The first argument is the instance."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Often, the first argument of a method is called"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

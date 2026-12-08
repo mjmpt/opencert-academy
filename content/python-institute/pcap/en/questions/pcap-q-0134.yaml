@@ -1,0 +1,31 @@
+id: pcap-q-0134
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A nightly job opens reports/june.txt. On some nights the file is missing, and the job crashes. The team wants the job to report the problem and continue."
+question: "Which handler meets that goal?"
+options:
+  - { id: a, text: "except FileNotFoundError as err: print('missing file', err)" }
+  - { id: b, text: "except UnicodeDecodeError: pass" }
+  - { id: c, text: "except KeyError: pass" }
+  - { id: d, text: "Open the file with mode 'x' before reading it" }
+answer: [a]
+explanation:
+  correct: "FileNotFoundError is raised when a requested file does not exist. Catching it lets the job report the problem and keep running."
+  wrong:
+    b: "UnicodeDecodeError is raised when a decoding error occurs. A missing file does not raise it."
+    c: "KeyError is raised for a missing mapping key, not for a missing file."
+    d: "Mode 'x' creates a new file and fails only if it already exists. It does not read the missing report."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["exception FileNotFoundError", "Raised when a Unicode-related", "Raised when a mapping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

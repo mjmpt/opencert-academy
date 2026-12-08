@@ -1,0 +1,15 @@
+id: secai-q-0075
+exam: secaiplus
+lang: ja
+scenario: "連邦政府の契約業者が、生成 AI のデプロイを米国の連邦政府の信頼できる AI 基準およびセキュアソフトウェア開発ガイドラインに適合させるため、社内の SDLC および AI 調達ポリシーを更新しています。"
+question: "生成 AI のコンプライアンス向けに AI RMF と SSDF を具体的に拡張している 2 つの NIST 刊行物を選択してください。"
+options:
+  - { id: a, text: "NIST SP 800-153 無線 LAN セキュリティガイドライン" }
+  - { id: b, text: "NIST AI 600-1 (AI RMF 1.0 を補完する Generative Artificial Intelligence Profile)" }
+  - { id: c, text: "NIST SP 800-218A (生成 AI およびデュアルユース基盤モデル向けの SSDF Community Profile)" }
+  - { id: d, text: "NIST SP 800-34 連邦情報システム向けコンティンジェンシープランニングガイド" }
+explanation:
+  correct: "NIST AI 600-1 は AI RMF 1.0 を補完する Generative Artificial Intelligence Profile であり、NIST SP 800-218A は生成 AI およびデュアルユース基盤モデル向けにセキュアソフトウェア開発フレームワーク (SSDF) を拡張しています。"
+  wrong:
+    a: "SP 800-153 は生成 AI のリスク管理ではなく、無線 LAN のセキュリティを扱います。"
+    d: "SP 800-34 は生成 AI の SDLC プラクティスではなく、一般的な IT コンティンジェンシープランニングを扱います。"

@@ -1,0 +1,30 @@
+id: secai-q-0048
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A threat-hunting team uses Microsoft Sentinel to uncover stealthy attacker behavior that signature rules missed."
+question: "Which two AI or machine learning capabilities in Microsoft Sentinel support this work? (Choose two.)"
+options:
+  - { id: a, text: "Built-in analytics rules that map network behavior and detect anomalies across resources by correlating low-fidelity alerts" }
+  - { id: b, text: "Disabling data normalization so each vendor log uses incompatible field names" }
+  - { id: c, text: "Jupyter notebooks in Azure Machine Learning workspaces providing Python ML libraries for advanced hunting analytics" }
+  - { id: d, text: "Storing plaintext admin passwords inside hunting watchlists for faster entity joins" }
+answer: [a, c]
+explanation:
+  correct: "Microsoft Sentinel combines behavioral anomaly analytics to group low-fidelity signals into incidents with Jupyter notebooks in Azure ML workspaces for custom Python machine learning hunting."
+  wrong:
+    b: "Sentinel uses ASIM data normalization specifically to unify varied schemas rather than disabling normalization."
+    d: "Watchlists track high-value assets or service accounts, never plaintext passwords."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/overview
+    title: "What is Microsoft Sentinel SIEM?"
+    checked: 2026-12-08
+    expect: ["anomalies across your resources", "Jupyter notebooks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

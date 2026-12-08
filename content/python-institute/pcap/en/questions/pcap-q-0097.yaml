@@ -1,0 +1,35 @@
+id: pcap-q-0097
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer subclasses int to store a value with a fixed number of decimals. The team asks why __new__ is overridden instead of __init__."
+question: "Why does the Python reference say __new__ is useful for subclasses of int?"
+options:
+  - { id: a, text: "It customizes how the immutable value is created." }
+  - { id: b, text: "It changes the value of an int after it is created." }
+  - { id: c, text: "It skips the class body when the class is defined." }
+  - { id: d, text: "It removes the need for an __init__ method." }
+answer: [a]
+explanation:
+  correct: "__new__ is intended mainly to allow subclasses of immutable types, such as int, to customize instance creation."
+  wrong:
+    b: "int values are immutable. __new__ customizes creation, and the value is fixed once the instance exists."
+    c: "The class body runs when the class is defined. The reference does not say __new__ skips it."
+    d: "__init__ is called after the instance has been created by __new__. Overriding __new__ does not remove it."
+sources:
+  - url: https://docs.python.org/3/reference/datamodel.html
+    title: "Data model (Python reference)"
+    checked: 2026-12-08
+    expect: ["to customize instance creation"]
+  - url: https://docs.python.org/3/reference/datamodel.html
+    title: "Data model (Python reference)"
+    checked: 2026-12-08
+    expect: ["are immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

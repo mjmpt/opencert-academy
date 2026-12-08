@@ -1,0 +1,16 @@
+id: secai-q-0035
+exam: secaiplus
+lang: ja
+scenario: "セキュリティポリシーにより、すべてのカスタム Bedrock ファインチューニングジョブ、Bedrock Agents、およびナレッジベース取り込みジョブに対する顧客管理 KMS 暗号化と、暗号化された API 通信が義務付けられています。"
+question: "Amazon Bedrock がこれらの暗号化制御をどのように実装しているかを正しく説明している記述はどれですか。"
+options:
+  - { id: a, text: "Amazon Bedrock は内部では暗号化されていない HTTP で通信し、S3 バケットのみを暗号化する" }
+  - { id: b, text: "ネットワーク間の転送中データは TLS 1.2 暗号化をサポートし、モデルカスタマイズジョブ、エージェント、およびナレッジベース取り込みジョブにカスタム KMS キーを指定できる" }
+  - { id: c, text: "顧客の KMS キーは転送中の API リクエストを暗号化できるが、保存時のカスタムモデルはハードコードされた共有キーのみを使用する" }
+  - { id: d, text: "KMS 暗号化は S3 バケットでのみサポートされており、Bedrock Agents や評価ジョブには適用できない" }
+explanation:
+  correct: "Amazon Bedrock は転送中データに TLS 1.2 をサポートしており、カスタマイズジョブ、エージェント、データソース、および評価ジョブ全体で顧客の KMS キー (customModelKmsKeyId、customerEncryptionKeyArn、kmsKeyArn など) を指定できます。"
+  wrong:
+    a: "すべてのネットワーク間トラフィックは TLS 1.2 をサポートし、API およびコンソールのリクエストは SSL/TLS を使用します。"
+    c: "Bedrock は保存時のカスタムモデルやジョブに対する顧客管理 KMS キーを明示的にサポートしています。"
+    d: "Bedrock は Agents、取り込みジョブ、OpenSearch ベクトルストア、および評価ジョブに対する KMS キー ARN をサポートしています。"

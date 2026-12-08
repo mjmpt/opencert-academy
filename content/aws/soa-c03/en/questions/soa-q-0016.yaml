@@ -1,0 +1,31 @@
+id: soa-q-0016
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team deploys a small transactional database on EC2. It needs low latency for random reads and writes on a 200 GiB data volume. The team wants a sensible default volume type and does not need extreme IOPS."
+question: "Which EBS volume type is the best default choice?"
+options:
+  - { id: a, text: "st1, a Throughput Optimized HDD" }
+  - { id: b, text: "sc1, a Cold HDD" }
+  - { id: c, text: "gp3, a General Purpose SSD" }
+  - { id: d, text: "io2, a Provisioned IOPS SSD" }
+answer: [c]
+explanation:
+  correct: "gp3 is a General Purpose SSD. It fits many transactional workloads, and the team can set IOPS and throughput separately from the volume size."
+  wrong:
+    a: "st1 is a Throughput Optimized HDD for large, sequential workloads. It is weak for small random reads and writes."
+    b: "sc1 is a Cold HDD for infrequently accessed data. It is the wrong choice for a live database."
+    d: "io2 is for demanding, I/O-heavy workloads. It costs more than the team needs for this database."
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-08
+    expect: ["gp3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

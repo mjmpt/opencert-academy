@@ -1,0 +1,16 @@
+id: secai-q-0071
+exam: secaiplus
+lang: ja
+scenario: "ある多国籍組織は米国と欧州の両方で AI システムを運用しており、すべての監査ごとに別々の管理策スプレッドシートを作り直すことなく、ISO/IEC 42001、ISO 27001、EU AI Act、および NIST AI 600-1 への準拠を示す必要があります。"
+question: "これらすべての規格にわたってクラウド AI の管理策をマッピングする構築済みのクロスウォーク (対応表) を提供しているコンプライアンスリソースはどれですか。"
+options:
+  - { id: a, text: "MITRE ATT&CK T1566 フィッシングのサブテクニック定義" }
+  - { id: b, text: "Amazon Bedrock Converse API の JSON スキーマ" }
+  - { id: c, text: "Cloud Security Alliance AI Controls Matrix (AICM)" }
+  - { id: d, text: "Azure AI Content Safety の Spotlighting base-64 トグル" }
+explanation:
+  correct: "CSA AI Controls Matrix (AICM) には、AI-CAIQ 評価質問票とあわせて、ISO 42001:2023、ISO 27001、NIST AI RMF 1.0、NIST AI 600-1、BSI AIC4、および EU AI Act への組み込みマッピングが含まれています。"
+  wrong:
+    a: "MITRE ATT&CK は、規制コンプライアンスのマッピングではなく攻撃者の戦術と技術を分類したものです。"
+    b: "Converse API スキーマは推論メッセージの形式を定義するものであり、国際規格の対応表ではありません。"
+    d: "Spotlighting はプロンプトインジェクション緩和制御であり、複数規格のコンプライアンス対応フレームワークではありません。"

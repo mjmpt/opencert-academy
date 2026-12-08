@@ -1,0 +1,31 @@
+id: pcap-q-0064
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-4.2.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer sets self.color inside __init__, so every object of the class gets its own color value."
+question: "A variable set on self inside a method is called an ____ variable."
+options:
+  - { id: a, text: "instance" }
+  - { id: b, text: "class" }
+  - { id: c, text: "shared" }
+  - { id: d, text: "private" }
+answer: [a]
+explanation:
+  correct: "The tutorial calls variables for data unique to each instance instance variables."
+  wrong:
+    b: "Class variables are for attributes shared by all instances. self.color is unique to each object."
+    c: "The tutorial uses shared for class variables, not for data set on self."
+    d: "The tutorial's private variables section covers name mangling, not the kind of variable set on self."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "9. Classes (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["unique to each instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

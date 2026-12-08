@@ -1,0 +1,16 @@
+id: pcse-q-0058
+exam: gcp-pcse
+lang: ja
+scenario: "運用チームは複数のプロジェクトにわたる350台のLinuxおよびWindows Compute Engine VMを管理しており、自動化されたOSパッチスケジュール設定、インストール済みパッケージのインベントリ追跡、および望ましいOS構成の強制を必要としています。"
+question: "チームはどのCompute Engineスイートを有効にすべきですか。"
+options:
+  - { id: a, text: "Cloud IDS" }
+  - { id: b, text: "Identity-Aware Proxy" }
+  - { id: c, text: "VM Manager" }
+  - { id: d, text: "Certificate Authority Service" }
+explanation:
+  correct: "VM Managerは、LinuxおよびWindows Compute Engine VMのフリート全体にわたってOSパッチ管理、OSインベントリ管理、およびOSポリシー構成を提供します。"
+  wrong:
+    a: "Cloud IDSはOSパッチやインベントリ管理ではなく、ネットワーク侵入検知を提供します。"
+    b: "Identity-Aware ProxyはゲストOSのパッチ適用ではなく、HTTPSおよびSSH/RDPアクセスを制御します。"
+    d: "Certificate Authority ServiceはOS構成ではなく、プライベートPKI証明書を管理します。"

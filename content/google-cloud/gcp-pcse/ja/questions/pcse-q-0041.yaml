@@ -1,0 +1,16 @@
+id: pcse-q-0041
+exam: gcp-pcse
+lang: ja
+scenario: "データガバナンスチームは、チームが新しいデータセットを作成するたびに単発の検査ジョブを手動で作成することなく、数百のプロジェクトにわたるどのBigQueryテーブルとCloud Storageバケットに高リスクのPIIや決済カード番号が含まれているかを継続的に可視化する必要があります。"
+question: "組織全体の継続的な分類を提供するSensitive Data Protectionの機能はどれですか。"
+options:
+  - { id: a, text: "gcloud経由でオンデマンド実行する手動検査トリガー" }
+  - { id: b, text: "Cloud KMSの自動鍵ローテーション" }
+  - { id: c, text: "データプロファイルを生成するSensitive Data Protectionディスカバリーサービス" }
+  - { id: d, text: "VPC Flow Logsサンプリング" }
+explanation:
+  correct: "Sensitive Data Protectionディスカバリーサービス（データプロファイラー）は、プロジェクト、フォルダ、または組織全体のデータストアを継続的に監視し、機密性とリスクを分類するデータプロファイルを生成します。"
+  wrong:
+    a: "オンデマンドの手動スキャンでは、手動でスケジュール・維持しない限り新しく作成されたデータセットを見逃します。"
+    b: "Cloud KMSの鍵ローテーションは暗号鍵を更新するものであり、保存されたデータの検査や分類は行いません。"
+    d: "VPC Flow LogsはBigQueryやCloud Storage内のデータ内容ではなく、ネットワークパケットのメタデータを検査します。"

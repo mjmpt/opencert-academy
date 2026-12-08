@@ -1,0 +1,34 @@
+id: pcap-q-0156
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.3.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI assistant completes a function for a team. Before the developer reviews the draft, the developer checks which names are visible in the function."
+question: |
+  def draft_report(rows):
+      visible = ____()
+      return len(rows)
+options:
+  - { id: a, text: "dir" }
+  - { id: b, text: "list" }
+  - { id: c, text: "names" }
+  - { id: d, text: "scope" }
+answer: [a]
+explanation:
+  correct: "dir() without arguments returns the list of names in the current local scope, so it shows the names the draft can see."
+  wrong:
+    b: "The built-ins page describes dir() for listing names in scope. list() is not described that way."
+    c: "names is not a built-in function on the built-ins page."
+    d: "scope is not a built-in function on the built-ins page."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Without arguments, return the list of names in the current local scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

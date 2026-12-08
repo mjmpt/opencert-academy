@@ -1,0 +1,34 @@
+id: pcse-q-0030
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-2.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A public financial portal hosted on Google Cloud must automatically detect and generate mitigation signatures against sudden Layer 7 HTTP flood DDoS attacks, and ensure external DNS resolvers can cryptographically verify that its DNS records have not been spoofed."
+question: "Which two perimeter controls should the security engineer enable?"
+options:
+  - { id: a, text: "Private Google Access on all frontend subnets" }
+  - { id: b, text: "Google Cloud Armor Adaptive Protection on the security policy" }
+  - { id: c, text: "VPC Flow Logs aggregation at 5-second intervals" }
+  - { id: d, text: "DNSSEC on the Cloud DNS managed public zone" }
+answer: [b, d]
+explanation:
+  correct: "Cloud Armor Adaptive Protection uses machine-learning models to detect anomalous Layer 7 DDoS traffic and generate suggested mitigation signatures, while DNSSEC signs Cloud DNS public zone records to prevent DNS spoofing and cache poisoning."
+  wrong:
+    a: "Private Google Access lets VMs without external IPs reach Google APIs and provides neither L7 DDoS defense nor DNS authentication."
+    c: "VPC Flow Logs provides flow telemetry inside the VPC rather than automated L7 DDoS protection or DNS record signing."
+sources:
+  - url: https://cloud.google.com/armor/docs/adaptive-protection-overview
+    title: "Adaptive Protection overview"
+    checked: 2026-12-08
+    expect: ["Adaptive Protection", "DDoS"]
+  - url: https://cloud.google.com/dns/docs/dnssec
+    title: "DNS Security Extensions (DNSSEC) overview"
+    checked: 2026-12-08
+    expect: ["DNSSEC", "spoofing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

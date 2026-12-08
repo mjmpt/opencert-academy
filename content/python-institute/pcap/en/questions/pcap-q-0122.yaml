@@ -1,0 +1,33 @@
+id: pcap-q-0122
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer keeps only the even numbers from a list, using a test function."
+question: |
+  numbers = [1, 2, 3, 4]
+  evens = list(____(lambda n: n % 2 == 0, numbers))
+options:
+  - { id: a, text: "filter" }
+  - { id: b, text: "map" }
+  - { id: c, text: "reduce" }
+  - { id: d, text: "select" }
+answer: [a]
+explanation:
+  correct: "filter returns an iterator of the items for which the function is true. list collects them, so the result is [2, 4]."
+  wrong:
+    b: "map applies the function to every item and yields every result. It does not drop the items that fail the test."
+    c: "reduce is not one of the built-in functions listed on the page."
+    d: "select is not one of the built-in functions listed on the page."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Construct an iterator from those elements of iterable for which function is true", "Return an iterator that applies function to every item of iterable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

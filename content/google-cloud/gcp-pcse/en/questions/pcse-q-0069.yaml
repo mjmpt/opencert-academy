@@ -1,0 +1,31 @@
+id: pcse-q-0069
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An e-commerce company undergoing its annual PCI-DSS assessment must provide external auditors with Google Cloud's latest third-party Attestation of Compliance (AoC) and SOC 2 audit reports covering underlying cloud infrastructure."
+question: "Where can an authorized administrator download Google Cloud's third-party compliance reports?"
+options:
+  - { id: a, text: "Security Health Analytics findings export" }
+  - { id: b, text: "Cloud Audit Logs Data Access stream" }
+  - { id: c, text: "Certificate Authority Service" }
+  - { id: d, text: "Compliance Reports Manager" }
+answer: [d]
+explanation:
+  correct: "Compliance Reports Manager in the Google Cloud console gives customers self-service access to Google Cloud's independent third-party audit reports, certifications, and attestations such as PCI-DSS and SOC reports."
+  wrong:
+    a: "Security Health Analytics reports customer resource misconfigurations, not Google's third-party infrastructure audit reports."
+    b: "Cloud Audit Logs records customer API activity rather than hosting third-party SOC or PCI-DSS reports."
+    c: "Certificate Authority Service manages private X.509 certificate authorities rather than compliance attestations."
+sources:
+  - url: https://cloud.google.com/security/compliance
+    title: "Cloud compliance and regulations resources"
+    checked: 2026-12-08
+    expect: ["Compliance Reports Manager", "PCI", "SOC"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

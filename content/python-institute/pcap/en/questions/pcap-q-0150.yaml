@@ -1,0 +1,30 @@
+id: pcap-q-0150
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team of five developers changes one project in a shared repository. The lead asks which two habits keep their work coordinated."
+question: "Which TWO habits coordinate the work? Select two answers."
+options:
+  - { id: a, text: "Merge the main branch into your branch and resolve conflicts on your own machine before you open the pull request" }
+  - { id: b, text: "Commit straight to the main branch, so that everyone sees the change at once" }
+  - { id: c, text: "Edit one shared local copy of the files, so that nobody has to merge" }
+  - { id: d, text: "Push your branch to your fork and open a pull request against the official repository" }
+answer: [a, d]
+explanation:
+  correct: "The pull-request page says to merge the main branch while resolving conflicts locally. It also says to push a branch to your fork and create a pull request against the official repository."
+  wrong:
+    b: "The page describes a branch in your own fork and a pull request for review. It does not describe committing straight to the main branch."
+    c: "The page describes a separate branch and fork for each change. It does not describe one shared local copy."
+sources:
+  - url: https://devguide.python.org/getting-started/pull-request-lifecycle/
+    title: "Pull request lifecycle (Python Developer's Guide)"
+    checked: 2026-12-08
+    expect: ["create a pull request against the official CPython repository", "Merge the changes from the main branch while resolving the conflicts locally"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

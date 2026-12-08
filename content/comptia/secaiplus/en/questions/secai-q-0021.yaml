@@ -1,0 +1,31 @@
+id: secai-q-0021
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A RAG assistant built on Microsoft Foundry processes third-party PDFs and emails uploaded by customers. Security requirements mandate scanning retrieved document content for hidden hijacking instructions in addition to user prompt jailbreaks."
+question: "Which Azure AI Content Safety configuration meets this requirement?"
+options:
+  - { id: a, text: "Disable Prompt Shields completely and rely only on system prompt wording" }
+  - { id: b, text: "Send the trusted system prompt inside the userPrompt field to train the filter" }
+  - { id: c, text: "Enable Prompt Shields for both user prompt attacks and document attacks, and pass external content in the documents field" }
+  - { id: d, text: "Rely solely on user prompt attack detection because document attack detection is always enabled by default" }
+answer: [c]
+explanation:
+  correct: "In Foundry and Azure AI Content Safety, user prompt attack detection is on by default while document attack detection must be enabled explicitly, with untrusted third-party content passed in the documents field and system prompts kept separate."
+  wrong:
+    a: "System prompt instructions alone can be bypassed by adversarial inputs and do not replace external guardrail filtering."
+    b: "Microsoft explicitly warns against sending system prompts to Prompt Shields because rule examples in system prompts trigger false positives."
+    d: "Document attack detection in Foundry is off by default and must be turned on in guardrail configuration."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection
+    title: "Prompt Shields in Azure AI Content Safety"
+    checked: 2026-12-08
+    expect: ["Prompt Shields", "Document attacks", "off by default"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

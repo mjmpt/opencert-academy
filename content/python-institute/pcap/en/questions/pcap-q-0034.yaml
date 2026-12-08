@@ -1,0 +1,38 @@
+id: pcap-q-0034
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: |
+  try:
+      int("x")
+  except ValueError as exc:
+      raise RuntimeError("config failed") from exc
+question: "Which two statements about this raise statement are true?"
+options:
+  - { id: a, text: "The new exception's __cause__ is set to the original exception." }
+  - { id: b, text: "The original exception object is discarded and cannot be inspected." }
+  - { id: c, text: "The from clause says the new exception is a direct consequence of the original." }
+  - { id: d, text: "The new exception is caught by the same try block." }
+answer: [a, c]
+explanation:
+  correct: "The from clause sets __cause__ on the new exception to the original, which records that the new error is a direct consequence of it."
+  wrong:
+    b: "The original exception is kept as the cause and can still be inspected."
+    d: "The raise happens inside the except clause. The same try statement does not handle exceptions raised by its own handler."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["__cause__"]
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "8. Errors and Exceptions (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["direct consequence of another"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

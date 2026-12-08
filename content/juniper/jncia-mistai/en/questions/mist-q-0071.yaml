@@ -1,0 +1,35 @@
+id: mist-q-0071
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer builds a real-time monitoring console using Mist WebSocket streams on Global 01 and also deploys a mobile app with the Mist SDK for live indoor location. A strict outbound firewall currently allows only api.mist.com."
+question: "Which host must be permitted for the Admin WebSocket API on Global 01, and how frequently does the Mist SDK send location updates once its WebSocket connects?"
+options:
+  - { id: a, text: "Allow oc-term.mistsys.net on TCP 2200; the SDK sends updates every 60 seconds" }
+  - { id: b, text: "Allow portal.mist.com on TCP 80; the SDK sends updates only on floor changes" }
+  - { id: c, text: "Allow api-ws.mist.com on TCP 443 for Admin WebSocket API access; once connected (didConnect), the Mist SDK sends location data every second" }
+  - { id: d, text: "Allow radsec.nac.mist.com on TCP 2083; the SDK polls REST endpoints every 5 minutes" }
+answer: [c]
+explanation:
+  correct: "On Global 01, outbound TCP 443 to api-ws.mist.com is required for Admin WebSocket API access; in the Mist SDK, once the WebSocket connection is established (didConnect callback), the SDK streams location data every second to the cloud."
+  wrong:
+    a: "oc-term.mistsys.net (TCP 2200) is for EX switch and SRX gateway outbound SSH management, not Admin WebSockets."
+    b: "portal.mist.com is for the guest Wi-Fi captive portal, not WebSockets."
+    d: "radsec.nac.mist.com (TCP 2083) is for Access Assurance RadSec, and the SDK uses a persistent WebSocket rather than 5-minute REST polling."
+sources:
+  - url: https://www.mist.com/documentation/ports-enable-firewall/
+    title: "Ports to enable on your firewall, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["api-ws.mist.com", "websocket api access"]
+  - url: https://www.mist.com/documentation/mist-sdk-faq/
+    title: "Mist SDK FAQ, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["didconnect", "every second"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

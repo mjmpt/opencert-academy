@@ -1,0 +1,15 @@
+id: secai-q-0033
+exam: secaiplus
+lang: ja
+scenario: "ヘルスケア AI チームは Google Cloud Gemini platform 上でカスタムモデルを学習させており、暗号化キーのローテーションと失効を完全に制御しながら、学習データセットとモデル成果物がプロジェクト境界の外に出ないようにする必要があります。"
+question: "これらの保護を強制する 2 つの Google Cloud の制御を選択してください。"
+options:
+  - { id: a, text: "ネットワーク境界の外に 1-click のパブリック Model Garden エンドポイントをデプロイする" }
+  - { id: b, text: "データの持ち出しを防ぐため、プロジェクトを VPC Service Controls (VPC-SC) 境界で囲む" }
+  - { id: c, text: "ストレージメタデータの露出を減らすため、Cloud Logging の監査証跡を無効にする" }
+  - { id: d, text: "学習ジョブと成果物に対して Cloud KMS で顧客管理の暗号鍵 (CMEK) を構成する" }
+explanation:
+  correct: "VPC Service Controls は学習データとモデルの持ち出しを防ぐサービス境界を作成し、Cloud KMS の CMEK はキーのローテーション、使用権限、および失効に対する制御を顧客に提供します。"
+  wrong:
+    a: "パブリックの 1-click エンドポイントはサービスを外部に公開するため、VPC-SC 境界内ではサポートされていません。"
+    c: "監査ログを無効にすると、データの持ち出しを防ぐことなくデータやキーへのアクセス可視性が失われます。"

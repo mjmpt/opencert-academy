@@ -1,0 +1,16 @@
+id: pcse-q-0012
+exam: gcp-pcse
+lang: ja
+scenario: "エンジニアのID認証情報が有効な場合でも、エンドポイント暗号化とOSパッチ要件を満たす会社管理のノートPCからのみ、本番Google CloudリソースおよびGoogle Cloudコンソールにアクセスできるようにする必要があります。"
+question: "認証およびアクセス時にデバイスポスチャチェックを強制するソリューションはどれですか。"
+options:
+  - { id: a, text: "Chrome Enterprise Premium（Context-Aware Access）を伴うAccess Context Managerのアクセスレベル" }
+  - { id: b, text: "MACアドレスでフィルタリングするVPCファイアウォールの上り（内向き）ルール" }
+  - { id: c, text: "Cloud DNS転送ゾーン" }
+  - { id: d, text: "Google Cloud Directory Syncの除外フィルター" }
+explanation:
+  correct: "Access Context ManagerのアクセスレベルとChrome Enterprise Premium（Context-Aware Access）を組み合わせることで、Google Cloudリソースへのアクセスを許可する前にデバイス属性、IP範囲、セキュリティ態勢を評価できます。"
+  wrong:
+    b: "VPCファイアウォールルールはVPC内のレイヤー3/4で動作するため、インターネット越しにエンドポイントのOSパッチやディスク暗号化の状態を検査できません。"
+    c: "Cloud DNS転送ゾーンはDNS名前解決のルーティングを制御するものであり、エンドポイントデバイスの信頼性は評価しません。"
+    d: "GCDSフィルターはLDAPからどのユーザーやグループを同期するかを決定するものであり、ノートPCが会社管理下にあるかどうかは判定しません。"

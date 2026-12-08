@@ -1,0 +1,30 @@
+id: secai-q-0018
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise uses the AWS Generative AI Security Scoping Matrix to classify five upcoming AI projects before conducting threat modeling."
+question: "Which two statements accurately reflect how the Scoping Matrix guides threat modeling across scopes? (Choose two.)"
+options:
+  - { id: a, text: "Scope 3 covers custom applications integrating third-party pre-trained foundation models via APIs, such as RAG chatbots" }
+  - { id: b, text: "Scope 1 consumer apps give the customer full ownership of model weights and training pipelines" }
+  - { id: c, text: "Prompt injection threat modeling is only needed in Scope 5 self-trained models" }
+  - { id: d, text: "Threat modeling in Scopes 3 through 5 must address both AI safety and data security risks such as prompt injection" }
+answer: [a, d]
+explanation:
+  correct: "The Scoping Matrix defines Scope 3 as custom applications built on third-party pre-trained models (such as RAG over Bedrock APIs) and requires threat modeling for unique LLM risks like prompt injection across Scopes 3, 4, and 5."
+  wrong:
+    b: "In Scope 1 (consumer apps), the organization has the least ownership and cannot view or modify training data or weights."
+    c: "Prompt injection applies wherever untrusted text reaches an LLM, including Scope 3 and Scope 4 applications."
+sources:
+  - url: https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/
+    title: "AWS Generative AI Security Scoping Matrix"
+    checked: 2026-12-08
+    expect: ["Scope 3: Pre-trained models", "threat modeling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

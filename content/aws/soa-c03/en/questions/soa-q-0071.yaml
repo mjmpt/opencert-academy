@@ -1,0 +1,31 @@
+id: soa-q-0071
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team allows inbound HTTPS to an application server with a security group. A reviewer asks whether the return traffic for those connections also needs an outbound rule in the same security group."
+question: "What is the correct answer?"
+options:
+  - { id: a, text: "Yes, every response needs its own outbound rule in the security group." }
+  - { id: b, text: "No, security groups are stateful, so return traffic for an allowed connection is allowed." }
+  - { id: c, text: "Yes, but only if the network ACL also allows the return traffic." }
+  - { id: d, text: "No, because security groups do not filter traffic at all." }
+answer: [b]
+explanation:
+  correct: "Security groups are stateful. When an inbound connection is allowed, the response traffic for that connection is allowed too."
+  wrong:
+    a: "This is the stateless behavior of a network ACL, not a security group."
+    c: "The network ACL is a separate control, but the security group's stateful behavior does not depend on it for the response."
+    d: "Security groups filter traffic based on their rules. They do filter inbound and outbound traffic."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network access control lists"
+    checked: 2026-12-08
+    expect: ["are stateful"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

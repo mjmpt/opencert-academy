@@ -1,0 +1,30 @@
+id: secai-q-0063
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise uses the Cloud Security Alliance AI Controls Matrix (AICM) to define governance responsibilities across internal teams and external AI vendors."
+question: "Which two distinct supply-chain roles are defined in CSA AICM implementation and auditing guidelines? (Choose two.)"
+options:
+  - { id: a, text: "Model Provider (MP), which develops, trains, and distributes foundational or fine-tuned AI models" }
+  - { id: b, text: "Unauthenticated Shadow User (USU), which bypasses enterprise identity controls" }
+  - { id: c, text: "AI Customer (AIC), which consumes AI services or platforms and enforces controls within its organization" }
+  - { id: d, text: "Single-Vendor Liability Waiver (SVLW), which transfers all customer compliance duties to open-source authors" }
+answer: [a, c]
+explanation:
+  correct: "CSA AICM defines five roles across the AI stack: Model Provider (MP), Orchestrated Service Provider (OSP), Application Provider (AP), AI Customer (AIC), and Cloud Service Provider (CSP)."
+  wrong:
+    b: "Shadow AI usage is a risk to govern, not an official AICM governance role."
+    d: "Customers retain responsibility for internal governance, data classification, and usage controls."
+sources:
+  - url: https://cloudsecurityalliance.org/artifacts/ai-controls-matrix
+    title: "CSA AI Controls Matrix (AICM)"
+    checked: 2026-12-08
+    expect: ["Model Provider (MP)", "AI Customer (AIC)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

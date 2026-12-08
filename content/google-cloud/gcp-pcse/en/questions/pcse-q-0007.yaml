@@ -1,0 +1,31 @@
+id: pcse-q-0007
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CI/CD pipeline running on GitHub Actions builds container images and deploys them to Cloud Run. Security policy forbids storing exported Google Cloud service account JSON keys in GitHub repository secrets."
+question: "How should the pipeline authenticate to Google Cloud?"
+options:
+  - { id: a, text: "Store an encrypted service account JSON key inside the Git repository" }
+  - { id: b, text: "Configure Workload Identity Federation to exchange GitHub OIDC tokens for short-lived Google Cloud credentials" }
+  - { id: c, text: "Use a human developer's user account credentials inside the workflow runner" }
+  - { id: d, text: "Attach the Compute Engine default service account directly to the GitHub runner" }
+answer: [b]
+explanation:
+  correct: "Workload Identity Federation lets external CI/CD pipelines such as GitHub Actions exchange OIDC identity tokens for short-lived Google Cloud access tokens without creating or storing static service account keys."
+  wrong:
+    a: "Checking service account keys into Git repositories still creates long-lived key exposure risk."
+    c: "Embedding human credentials in CI/CD pipelines breaks accountability, bypasses MFA, and violates automation best practices."
+    d: "GitHub-hosted runners run outside Google Cloud and cannot directly attach a Compute Engine metadata service account."
+sources:
+  - url: https://cloud.google.com/iam/docs/workload-identity-federation
+    title: "Workload Identity Federation"
+    checked: 2026-12-08
+    expect: ["Workload Identity Federation", "service account keys"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,33 @@
+id: pcap-q-0117
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.3.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer sorts a list of (name, score) pairs by score. The key argument needs a short inline function."
+question: |
+  pairs = [('ann', 7), ('bob', 3), ('cy', 9)]
+  ranked = sorted(pairs, key=____ p: p[1])
+options:
+  - { id: a, text: "lambda" }
+  - { id: b, text: "def" }
+  - { id: c, text: "fn" }
+  - { id: d, text: "func" }
+answer: [a]
+explanation:
+  correct: "The lambda keyword creates a function object from one expression, so it fits inside the sorted call."
+  wrong:
+    b: "def is a statement that creates a named function. The page shows lambda as a single-expression form, not as def."
+    c: "fn is not a keyword in Python. The keyword that creates this function object is lambda."
+    d: "func is not a keyword in Python. The keyword that creates this function object is lambda."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python reference)"
+    checked: 2026-12-08
+    expect: ["Lambda expressions (sometimes called lambda forms) are used to create anonymous", "cannot contain statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

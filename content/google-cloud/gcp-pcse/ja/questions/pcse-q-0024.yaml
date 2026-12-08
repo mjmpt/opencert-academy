@@ -1,0 +1,16 @@
+id: pcse-q-0024
+exam: gcp-pcse
+lang: ja
+scenario: "プロジェクトは事業部門別（Finance、Retail、Healthcare）のフォルダに整理されています。セキュリティチームは、フォルダツリーを再編成することなく、組織ノード上のIAMバインディングによってstagingとして分類されたプロジェクトにのみデプロイ権限を付与したいと考えています。"
+question: "フォルダをまたいだ条件付きポリシーの適用を可能にするResource Managerの機能はどれですか。"
+options:
+  - { id: a, text: "Compute Engineネットワークタグ" }
+  - { id: b, text: "Cloud Storageオブジェクトメタデータラベル" }
+  - { id: c, text: "フォルダレベルのIAM拒否例外" }
+  - { id: d, text: "IAM Conditionで参照されるResource Manager Tags" }
+explanation:
+  correct: "Resource Manager Tagsは組織、フォルダ、プロジェクト、リソースにアタッチできるガバナンスされたキーと値のペアであり、フォルダツリーから独立してIAM Conditionsや組織ポリシーから参照できます。"
+  wrong:
+    a: "Compute Engineネットワークタグは非IAMの文字列であり、VPCファイアウォールとルートのターゲット指定にのみ使用されます。"
+    b: "Cloud Storageメタデータラベルはプロジェクト上のフォルダ横断的なIAMバインディングを制御しません。"
+    c: "拒否例外は特定のプリンシパルを拒否ルールから除外するものであり、環境分類に基づいてプロジェクトを管理するものではありません。"

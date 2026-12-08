@@ -1,0 +1,34 @@
+id: secai-q-0073
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legal and compliance review examines a global product team's plan to deploy generative AI across EU and US customers using open-source training datasets and cloud-hosted safety filters."
+question: "Which two compliance obligations must the team enforce in architecture and procurement? (Choose two.)"
+options:
+  - { id: a, text: "Route all European user prompts through unconfigured US-only processing endpoints regardless of residency rules" }
+  - { id: b, text: "Enforce regional data residency controls (such as US or EU boundaries) on AI processing and safety screening" }
+  - { id: c, text: "Ignore open-source dataset license restrictions whenever models are used internally for commercial products" }
+  - { id: d, text: "Inventory software, model, and dataset licenses via a Bill of Materials (BOM) and audit terms against commercialization restrictions" }
+answer: [b, d]
+explanation:
+  correct: "Compliance requires enforcing regional data residency boundaries (such as Model Armor regional US/EU processing) and maintaining an audited Bill of Materials covering dataset and model licensing restrictions under OWASP LLM03."
+  wrong:
+    a: "Cross-border transfers without residency controls can violate EU data protection laws and customer contracts."
+    c: "Dataset licenses often restrict commercial use or distribution, creating legal liability if ignored."
+sources:
+  - url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+    title: "Model Armor overview"
+    checked: 2026-12-08
+    expect: ["Regional data residency", "US or EU"]
+  - url: https://genai.owasp.org/llmrisk/llm032025-supply-chain/
+    title: "OWASP LLM03:2025 Supply Chain"
+    checked: 2026-12-08
+    expect: ["Licensing Risks", "dataset licenses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

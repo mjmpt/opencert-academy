@@ -1,0 +1,31 @@
+id: mist-q-0014
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A subsidiary transfers 15 used Mist APs to a parent company's IT team. The parent admin unassigns nothing locally because the APs arrive factory reset, enters their claim codes in Organization > Inventory > Claim APs, and sees the error 'AP belongs to another org.'"
+question: "Why does this error appear and how must the team resolve it?"
+options:
+  - { id: a, text: "Pressing the hardware reset button on each AP for 10 seconds clears its organization ownership automatically" }
+  - { id: b, text: "The APs must first be assigned to a site in the parent org before entering their claim codes" }
+  - { id: c, text: "The APs are still claimed by the subsidiary's organization and must be released from that org's Inventory page before they can be claimed elsewhere" }
+  - { id: d, text: "The parent admin must upgrade the AP firmware via local TFTP before claiming them" }
+answer: [c]
+explanation:
+  correct: "Claimed APs remain bound to their organization even if unassigned from a site or reset. The previous organization must release the APs from Organization > Inventory (or Mist Support must verify ownership and release them)."
+  wrong:
+    a: "A factory reset does not unclaim an AP from its cloud organization."
+    b: "An AP must be claimed into an organization before it can be assigned to a site."
+    d: "Firmware updates do not change organization ownership."
+sources:
+  - url: https://www.mist.com/documentation/claiming-aps/
+    title: "Claiming APs, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["ap belongs to another org", "release this ap from your previous organization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

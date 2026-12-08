@@ -1,0 +1,31 @@
+id: soa-q-0022
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A batch worker group should add more instances when queue depth is slightly high, and add many more when it is very high. The team wants the response to depend on how far the metric is past the alarm threshold."
+question: "Which scaling policy type fits this requirement?"
+options:
+  - { id: a, text: "Target tracking scaling" }
+  - { id: b, text: "Step scaling" }
+  - { id: c, text: "Scheduled scaling" }
+  - { id: d, text: "A lifecycle hook" }
+answer: [b]
+explanation:
+  correct: "Step scaling changes capacity by different amounts based on how far the metric is beyond the alarm threshold."
+  wrong:
+    a: "Target tracking keeps a metric near one target value. It does not use a set of steps tied to alarm breach size."
+    c: "Scheduled scaling acts at set times. It does not respond to the queue depth."
+    d: "A lifecycle hook pauses an instance during launch or termination. It does not change group capacity by itself."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html
+    title: "Dynamic scaling for Amazon EC2 Auto Scaling"
+    checked: 2026-12-08
+    expect: ["Step scaling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

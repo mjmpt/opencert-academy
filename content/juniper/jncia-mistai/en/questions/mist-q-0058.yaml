@@ -1,0 +1,35 @@
+id: mist-q-0058
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Right after modifying an upstream firewall rule, an administrator wants to run Marvis Minis immediately on one branch site instead of waiting for the next hourly scheduled test, and then inspect any application reachability failures."
+question: "Where does the administrator trigger the on-demand test and view application reachability failures?"
+options:
+  - { id: a, text: "Trigger under Network > Packet Captures and view results under Monitor > Audit Logs" }
+  - { id: b, text: "Trigger under Organization > Inventory and view results under Clients > NAC Clients" }
+  - { id: c, text: "Trigger an on-demand test from Marvis > Marvis Minis (Sites tab, tracked in Runs tab), and view failures under Marvis > Marvis Actions > Datacenter/Application > Reachability Failures" }
+  - { id: d, text: "Trigger from the switch CLI using show marvis minis and view results in AP Insights" }
+answer: [c]
+explanation:
+  correct: "Admins can run on-demand tests at any time from Marvis > Marvis Minis (selecting the site on the Sites tab and reviewing results on the Runs tab), while application reachability failures appear under Marvis > Marvis Actions > Datacenter/Application > Reachability Failures."
+  wrong:
+    a: "Packet Captures and Audit Logs do not trigger or summarize Marvis Minis synthetic runs."
+    b: "Inventory and NAC Clients are unrelated to Marvis Minis test execution."
+    d: "Marvis Minis is triggered from the Mist UI under Marvis > Marvis Minis, not switch CLI."
+sources:
+  - url: https://www.mist.com/documentation/march-18th-2024-updates/
+    title: "March 18th 2024 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["marvis > marvis minis", "on-demand tests"]
+  - url: https://www.mist.com/documentation/may-29th-2025-updates/
+    title: "May 29th 2025 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["reachability failures", "datacenter/application"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

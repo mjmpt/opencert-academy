@@ -1,0 +1,31 @@
+id: pcap-q-0029
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-2.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A calculator module runs 1 / 0 inside a try block."
+question: "Which except clause does NOT catch the ZeroDivisionError?"
+options:
+  - { id: a, text: "except ArithmeticError" }
+  - { id: b, text: "except LookupError" }
+  - { id: c, text: "except Exception" }
+  - { id: d, text: "except BaseException" }
+answer: [b]
+explanation:
+  correct: "ZeroDivisionError derives from ArithmeticError. It is not a LookupError, so that clause does not match it."
+  wrong:
+    a: "ZeroDivisionError is an ArithmeticError, so this clause catches it."
+    c: "Exception is a base of ArithmeticError, so this clause catches it."
+    d: "BaseException is the root of all exceptions, so this clause catches it too."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["ZeroDivisionError", "ArithmeticError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

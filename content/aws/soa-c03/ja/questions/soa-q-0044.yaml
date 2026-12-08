@@ -1,0 +1,15 @@
+id: soa-q-0044
+exam: soa-c03
+lang: ja
+scenario: "チームは、40 台の EC2 インスタンスの群に、AWS CodeDeploy で新しいリビジョンをデプロイします。同時に更新されるインスタンスの数を制限したいと考えており、変更する前に、既定の動作を説明してほしいと考えています。"
+question: "CodeDeploy のデプロイ設定に関する正しい記述を 2 つ選んでください。解答には両方の ID を記載します。"
+options:
+  - { id: a, text: "CodeDeployDefault.OneAtATime は一度に 1 台のインスタンスにデプロイし、デプロイ設定を指定しない場合に CodeDeploy がこれを使う。" }
+  - { id: b, text: "CodeDeployDefault.AllAtOnce は、デプロイ設定を指定しない場合に使われる。" }
+  - { id: c, text: "デプロイ設定は、同時に何台のインスタンスがリビジョンを受け取るかを設定する。" }
+  - { id: d, text: "デプロイ設定は Lambda のデプロイにのみ適用される。" }
+explanation:
+  correct: "OneAtATime の設定は、一度に 1 台のインスタンスを更新します。デプロイ設定とは、一緒に更新されるインスタンスの数を制御する設定です。"
+  wrong:
+    b: "AllAtOnce は、すべてのインスタンスを一緒に更新します。設定を指定しない場合に CodeDeploy が使う設定ではありません。"
+    d: "デプロイ設定は Lambda に限られません。この設定は、CodeDeploy がサポートするデプロイの種類に適用されます。"

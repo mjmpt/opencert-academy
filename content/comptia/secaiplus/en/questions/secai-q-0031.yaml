@@ -1,0 +1,31 @@
+id: secai-q-0031
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Employees on managed Windows endpoints have started pasting customer credit card numbers into public consumer AI websites, and internal Copilot users must only see encrypted SharePoint files if they hold explicit extraction permissions."
+question: "Which pair of Microsoft Purview controls addresses both data security needs?"
+options:
+  - { id: a, text: "Disabling browser TLS inspection and removing all file sensitivity labels" }
+  - { id: b, text: "Allowing anonymous guest links on SharePoint sites containing credit card records" }
+  - { id: c, text: "Endpoint DLP policies to warn or block pasting sensitive data into third-party AI sites, plus sensitivity labels requiring VIEW and EXTRACT usage rights" }
+  - { id: d, text: "Turning off Windows endpoint telemetry so user clipboard actions are never inspected" }
+answer: [c]
+explanation:
+  correct: "Microsoft Purview Endpoint DLP warns or blocks users from sharing sensitive items with third-party generative AI websites, while sensitivity label encryption ensures AI apps only return data when the user holds both VIEW and EXTRACT usage rights."
+  wrong:
+    a: "Removing sensitivity labels weakens content protection and allows broader surfacing by AI apps."
+    b: "Anonymous guest links increase oversharing risk instead of enforcing access rights."
+    d: "Disabling endpoint monitoring prevents DLP from detecting or blocking sensitive pastes."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview
+    title: "Microsoft Purview data security and compliance protections for generative AI apps"
+    checked: 2026-12-08
+    expect: ["Endpoint data loss prevention (DLP)", "EXTRACT usage right"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

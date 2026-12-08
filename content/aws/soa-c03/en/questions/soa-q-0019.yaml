@@ -1,0 +1,31 @@
+id: soa-q-0019
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A database runs on a 300 GiB gp2 volume. Users report slow queries during peak hours. The team wants more random I/O performance and wants to stop paying for extra size just to get more IOPS."
+question: "Which change best meets this goal?"
+options:
+  - { id: a, text: "Move the data to st1, which gives more random IOPS per GiB." }
+  - { id: b, text: "Add network interfaces to the instance to raise disk throughput." }
+  - { id: c, text: "Stop the nightly backups so the disk has more capacity for queries." }
+  - { id: d, text: "Modify the volume to gp3 and set the IOPS and throughput the workload needs." }
+answer: [d]
+explanation:
+  correct: "gp3 lets the team set IOPS and throughput apart from the volume size. The team can tune performance without buying a larger disk."
+  wrong:
+    a: "st1 is a Throughput Optimized HDD for large, sequential workloads. It is weak for small random I/O."
+    b: "Network interfaces carry network traffic. They do not change how fast the EBS volume reads and writes."
+    c: "Stopping backups does not raise disk performance. It only removes recovery points."
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-08
+    expect: ["gp3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

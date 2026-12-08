@@ -1,0 +1,32 @@
+id: pcap-q-0130
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-5.4.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A trainee reads the Python docs to learn the three kinds of I/O before writing a file handler."
+question: |
+  The standard module that describes text I/O, binary I/O and raw I/O is named ____.
+options:
+  - { id: a, text: "io" }
+  - { id: b, text: "os" }
+  - { id: c, text: "sys" }
+  - { id: d, text: "pathlib" }
+answer: [a]
+explanation:
+  correct: "The io module provides Python's main facilities for dealing with various types of I/O. Its overview names text I/O, binary I/O and raw I/O."
+  wrong:
+    b: "The io page describes the three I/O types. It does not name os for them."
+    c: "sys holds the interpreter streams such as stdin and stdout. The three I/O types are described in io."
+    d: "pathlib works with file system paths. The three I/O types are described in io."
+sources:
+  - url: https://docs.python.org/3/library/io.html
+    title: "io (Python documentation)"
+    checked: 2026-12-08
+    expect: ["There are three main types of I/O"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

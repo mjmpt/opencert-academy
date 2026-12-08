@@ -1,0 +1,16 @@
+id: secai-q-0032
+exam: secaiplus
+lang: ja
+scenario: "Amazon S3 に保存された数テラバイトの生ログを使ってモデルファインチューニングジョブを開始する前に、セキュリティエンジニアはバケット全体に隠れている PII、金融口座番号、または API 認証情報を特定して一覧化する必要があります。"
+question: "このタスクにおいて、機密データの自動検出と S3 バケットのアクセス評価を行う AWS サービスはどれですか。"
+options:
+  - { id: a, text: "Amazon CloudWatch Logs Insights" }
+  - { id: b, text: "AWS PrivateLink インターフェースエンドポイント" }
+  - { id: c, text: "Amazon SageMaker Clarify" }
+  - { id: d, text: "マネージドデータ識別子およびカスタムデータ識別子を使用する Amazon Macie" }
+explanation:
+  correct: "Amazon Macie はマネージドデータ識別子およびカスタムデータ識別子を通じて機械学習とパターンマッチングを使用し、S3 オブジェクト内の PII、金融データ、認証情報を検出するとともに、S3 バケットのパブリックアクセスやポリシー上のリスクを監視します。"
+  wrong:
+    a: "CloudWatch Logs Insights はログストリームにクエリを実行するサービスであり、S3 オブジェクトのインベントリを自動スキャンして PII を探すものではありません。"
+    b: "AWS PrivateLink はプライベート VPC ネットワーク接続を提供するものであり、S3 の機密データ分類は行いません。"
+    c: "SageMaker Clarify はモデルのバイアスと説明可能性を評価するものであり、S3 バケット内の PII を検出するものではありません。"

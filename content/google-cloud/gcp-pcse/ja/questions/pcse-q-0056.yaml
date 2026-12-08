@@ -1,0 +1,16 @@
+id: pcse-q-0056
+exam: gcp-pcse
+lang: ja
+scenario: "プラットフォームセキュリティチームは、本番GKEクラスターが認可されたCloud Buildパイプラインによってビルドされ、脆弱性チェックに合格した後にセキュリティ証明者（attestor）によって暗号署名されたコンテナイメージのみをデプロイするようにしたいと考えています。"
+question: "デプロイ時に暗号イメージ署名チェックを強制するGoogle Cloudサービスはどれですか。"
+options:
+  - { id: a, text: "Cloud NAT" }
+  - { id: b, text: "Binary Authorization" }
+  - { id: c, text: "Secret Manager" }
+  - { id: d, text: "Cloud Identity Directory Sync" }
+explanation:
+  correct: "Binary Authorizationはデプロイ時にソフトウェアサプライチェーンポリシーを適用し、コンテナイメージがGKEやCloud Run上で実行される前に暗号証明者の署名を検証します。"
+  wrong:
+    a: "Cloud NATは送信IP変換を処理するものであり、コンテナイメージの署名は検証しません。"
+    c: "Secret Managerはアプリケーションの認証情報を保存するものであり、Kubernetesアドミッションの証明は強制しません。"
+    d: "GCDSはディレクトリのユーザーとグループを同期するものであり、コンテナデプロイの検証は行いません。"

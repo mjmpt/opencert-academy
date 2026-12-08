@@ -1,0 +1,34 @@
+id: mist-q-0072
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-7.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise with 1,500 APs maintains legacy scripts calling GET /api/v1/orgs/:org_id/inventory without pagination parameters and a site webhook subscribed to the asset-raw topic."
+question: "Which two platform updates must the developer address in this integration? (Choose two.)"
+options:
+  - { id: a, text: "The inventory endpoint transitions to paginated responses (controlled via limit/page or X-Page-Limit/X-Page-Page), so scripts with large inventories must handle pagination" }
+  - { id: b, text: "The asset-raw webhook topic is deprecated in favor of asset-raw-rssi (and ble-asset-rssi in the UI) to separate BLE assets from Wi-Fi devices" }
+  - { id: c, text: "PUT requests now behave identically to POST and erase all omitted JSON keys" }
+  - { id: d, text: "Org API tokens no longer authenticate webhook creation requests" }
+answer: [a, b]
+explanation:
+  correct: "Mist is transitioning GET /api/v1/orgs/:org_id/inventory (and device stats) from unpaginated to paginated responses (using limit/page or X-Page-Limit/X-Page-Page), and deprecating asset-raw in favor of asset-raw-rssi / ble-asset-rssi so BLE assets are isolated from Wi-Fi devices."
+  wrong:
+    c: "PUT continues to modify only specified fields and leaves omitted fields intact."
+    d: "Org API tokens remain supported for managing org and site configurations including webhooks."
+sources:
+  - url: https://www.mist.com/documentation/paged-ap-inventory-api/
+    title: "Paged AP Inventory [API], Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["x-page-limit"]
+  - url: https://www.mist.com/documentation/may-29th-2025-updates/
+    title: "May 29th 2025 Updates | Mist | Documentation | Juniper Networks"
+    checked: 2026-12-08
+    expect: ["asset-raw-rssi", "paginated responses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

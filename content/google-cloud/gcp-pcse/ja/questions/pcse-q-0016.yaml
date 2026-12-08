@@ -1,0 +1,16 @@
+id: pcse-q-0016
+exam: gcp-pcse
+lang: ja
+scenario: "ジュニアデータアナリストが、共有分析プロジェクト内の単一のステージング用Cloud Storageバケット内のオブジェクトに対する読み取り専用アクセスを必要としています。このプロジェクトには、機密の財務記録を含む他の5つのバケットが存在します。"
+question: "管理者は最小権限を満たすためにどのようにIAM権限を割り当てるべきですか。"
+options:
+  - { id: a, text: "プロジェクトにroles/storage.objectAdminを付与する" }
+  - { id: b, text: "プロジェクトにroles/viewerを付与する" }
+  - { id: c, text: "ステージングバケットリソースに直接roles/storage.objectViewerを付与する" }
+  - { id: d, text: "親フォルダにroles/storage.adminを付与する" }
+explanation:
+  correct: "ステージングバケットに直接roles/storage.objectViewerを付与することで、読み取り専用アクセスがその単一のバケットのみに限定され、アナリストが5つの財務バケットを読み取るのを防げます。"
+  wrong:
+    a: "プロジェクトレベルのobjectAdminは、プロジェクト内のすべてのバケットに対する読み取りおよび書き込みアクセスを付与してしまいます。"
+    b: "プロジェクトレベルのViewerは、プロジェクト内のすべてのバケットおよびその他のほとんどのソースへの読み取りアクセスを付与してしまいます。"
+    d: "フォルダレベルのStorage Adminは、そのフォルダ内の全プロジェクトの全バケットに対する完全な管理権限を付与してしまいます。"

@@ -1,0 +1,31 @@
+id: secai-q-0044
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Audit logs from an internal RAG application reveal that a contractor's query retrieved executive compensation chunks embedded from a restricted HR folder stored in the same shared vector index."
+question: "Which compensating control fixes this vector store vulnerability?"
+options:
+  - { id: a, text: "Instruct users in training slides not to ask HR-related questions" }
+  - { id: b, text: "Switch the vector similarity metric from cosine distance to Euclidean distance" }
+  - { id: c, text: "Disable retrieval logging so unauthorized chunks are not recorded" }
+  - { id: d, text: "Implement permission-aware vector stores with logical and access partitioning enforced at retrieval time" }
+answer: [d]
+explanation:
+  correct: "OWASP LLM08 mitigates cross-context information leaks by implementing permission-aware vector and embedding stores with strict logical and access partitioning per user group."
+  wrong:
+    a: "Policy slides alone cannot prevent accidental or deliberate retrieval of unpartitioned embeddings."
+    b: "Changing mathematical distance metrics does not enforce authorization boundaries."
+    c: "Disabling logs blinds forensic monitoring without fixing unauthorized retrieval."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/
+    title: "OWASP LLM08:2025 Vector and Embedding Weaknesses"
+    checked: 2026-12-08
+    expect: ["permission-aware vector", "logical and access partitioning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

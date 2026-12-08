@@ -1,0 +1,31 @@
+id: soa-q-0060
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application role has kms:Decrypt in its IAM policy for a customer managed KMS key. Decrypt calls still fail with AccessDenied. The key policy was not changed when the role was created."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "IAM policies never apply to KMS keys." }
+  - { id: b, text: "The key policy does not allow the role, so the key policy must grant access too." }
+  - { id: c, text: "KMS keys can be used only from the account that created the role." }
+  - { id: d, text: "The application must call Encrypt before it can call Decrypt." }
+answer: [b]
+explanation:
+  correct: "A key policy is a resource policy for a KMS key. For a customer managed key, the key policy has to allow the principal, either directly or by letting the account use IAM policies."
+  wrong:
+    a: "IAM policies can apply to KMS keys, but the key policy also controls access. The key policy has to allow it."
+    c: "Keys can be shared across accounts with key policy statements. The problem here is the missing key policy grant."
+    d: "Decrypt does not need a prior Encrypt call. The problem is access, not order of calls."
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+    title: "Key policies in AWS KMS"
+    checked: 2026-12-08
+    expect: ["A key policy is a resource policy for an AWS KMS key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

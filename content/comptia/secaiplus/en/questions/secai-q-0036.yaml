@@ -1,0 +1,31 @@
+id: secai-q-0036
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Following a security audit, an AWS team discovers that zero prompt inputs, model outputs, or token counts from their Amazon Bedrock Converse API calls are being recorded in CloudWatch Logs or Amazon S3."
+question: "Why were these invocation details missing, and what must the team configure?"
+options:
+  - { id: a, text: "Model invocation logging is disabled by default and must be explicitly enabled with a CloudWatch Logs or same-Region S3 destination" }
+  - { id: b, text: "Amazon Bedrock only logs image generations and never captures text token counts" }
+  - { id: c, text: "Bedrock automatically sends all invocation payloads to an external third-party bucket owned by the model provider" }
+  - { id: d, text: "Invocation logging works only when calls are sent over unencrypted HTTP endpoints" }
+answer: [a]
+explanation:
+  correct: "Amazon Bedrock model invocation logging is disabled by default; enabling it lets you capture full request data, response data, token counts, and caller IAM identity ARNs to CloudWatch Logs and/or an S3 bucket in the same account and Region."
+  wrong:
+    b: "Invocation logging supports Text, Image, Embedding, and Video modalities and records input and output token counts."
+    c: "Model providers do not have access to Bedrock logs, and destinations must be in the customer's own account and Region."
+    d: "Bedrock APIs require HTTPS/TLS; invocation logging captures bedrock-runtime API calls."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+    title: "Monitor model invocation using CloudWatch Logs and Amazon S3"
+    checked: 2026-12-08
+    expect: ["model invocation logging", "disabled by default"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

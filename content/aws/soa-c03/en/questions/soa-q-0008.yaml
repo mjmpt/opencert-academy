@@ -1,0 +1,31 @@
+id: soa-q-0008
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A single EC2 instance runs a licensed application with a fixed private IP address. The instance fails its system status check after a problem on the underlying host. The team wants it back on healthy hardware with the same instance ID and private IP, and no manual steps."
+question: "Which configuration meets this requirement?"
+options:
+  - { id: a, text: "An alarm on the system status check that uses the EC2 recover action" }
+  - { id: b, text: "A Lambda function that launches a replacement instance from an AMI when the check fails" }
+  - { id: c, text: "An Auto Scaling group with a minimum size of one" }
+  - { id: d, text: "A scheduled reboot of the instance every hour" }
+answer: [a]
+explanation:
+  correct: "Automatic instance recovery uses a CloudWatch alarm on the system status check. The recover action moves the instance to healthy hardware and keeps its instance ID and private IP address."
+  wrong:
+    b: "A custom function works, but the team must build and test it. The replacement has a new instance ID."
+    c: "A group launches a new instance with a new instance ID when the old one is replaced. The EBS volumes are not moved for it."
+    d: "A reboot does not move the instance off failing host hardware."
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html
+    title: "Automatic instance recovery"
+    checked: 2026-12-08
+    expect: ["Automatic instance recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

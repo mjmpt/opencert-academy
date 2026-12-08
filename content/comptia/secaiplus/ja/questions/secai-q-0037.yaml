@@ -1,0 +1,16 @@
+id: secai-q-0037
+exam: secaiplus
+lang: ja
+scenario: "あるチームは、トラフィックの多いカスタマーサポートアプリのプロンプトをスクリーニングするために Google Cloud Model Armor を導入する予定です。ライブの顧客メッセージを実際にブロックする前に、誤検知率を測定し、Cloud Logging でトリガーされたフィルターを監査したいと考えています。"
+question: "この段階的な監査ロールアウトをサポートする Model Armor の構成はどれですか。"
+options:
+  - { id: a, text: "初日から LOW_AND_ABOVE しきい値を使用して、強制モードを Inspect and block に設定する" }
+  - { id: b, text: "Cloud Logging を無効にし、モデルの拒否メッセージに頼って Model Armor のトリガー数を数える" }
+  - { id: c, text: "Cloud Logging を有効にした Inspect only モードでテンプレートを構成し、SanitizeOperationLogEntry レコードを監視する" }
+  - { id: d, text: "ペイロードがメモリ内に永続化されるよう、Cloud Logging なしでステートレスログ記録を有効にする" }
+explanation:
+  correct: "Cloud Logging を有効にして Model Armor を Inspect only モードで構成すると、トラフィックを中断することなくポリシー違反に対する SanitizeOperationLogEntry イベントが記録されるため、チームは Inspect and block を有効にする前にしきい値を調整できます。"
+  wrong:
+    a: "調整前にアクティブブロックモードで LOW_AND_ABOVE を使用すると、高い誤検知率を引き起こすリスクがあります。"
+    b: "モデルの拒否は Model Armor ではなくモデル自体から発生するものであり、Cloud Logging なしでは Inspect only から洞察を得られません。"
+    d: "Model Armor はステートレスであり、Cloud Logging が構成されていない限り、分析されたデータを即座に破棄します。"

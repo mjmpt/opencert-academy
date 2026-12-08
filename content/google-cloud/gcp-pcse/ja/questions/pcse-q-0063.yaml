@@ -1,0 +1,16 @@
+id: pcse-q-0063
+exam: gcp-pcse
+lang: ja
+scenario: "ネットワークセキュリティチームは、ゲストVM内にエージェントをインストールすることなく、マルウェアのコマンド＆コントロールトラフィックや横展開エクスプロイトを検出するために、Compute Engineワークロードに出入りするフルパケットペイロードのシグネチャベースディープパケットインスペクションを必要としています。"
+question: "エージェントレスの帯域外ペイロード検査を提供するGoogle Cloudサービスの組み合わせはどれですか。"
+options:
+  - { id: a, text: "BigQueryにルーティングされたCloud Audit Logs" }
+  - { id: b, text: "パケットミラーリングと組み合わせたCloud IDS" }
+  - { id: c, text: "Cloud NAT上のCloud Armor Adaptive Protection" }
+  - { id: d, text: "Access Transparencyを伴うIAM Recommender" }
+explanation:
+  correct: "パケットミラーリングは指定されたVMまたはサブネットから完全なネットワークパケットトラフィックを複製し、Cloud IDSはそのミラーリングされたトラフィックをゲストOSエージェントなしで帯域外で検査し、脅威、マルウェア、スパイウェアを検出します。"
+  wrong:
+    a: "Cloud Audit Logsは生のネットワークパケットペイロードではなく、コントロールプレーンおよびデータアクセスAPI呼び出しを記録します。"
+    c: "Cloud Armor Adaptive ProtectionはCloud NAT上の内部VPCパケットペイロードを検査するのではなく、ロードバランサー上でレイヤー7 DDoSを軽減します。"
+    d: "IAM RecommenderとAccess TransparencyはVPCパケット検査ではなく、IAM権限とGoogle担当者のアクセスを対象としています。"

@@ -1,0 +1,31 @@
+id: soa-q-0048
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An operator must check the disk usage on 200 managed EC2 instances right now. Opening SSH to each instance is not allowed by the security team."
+question: "Which Systems Manager capability should the operator use?"
+options:
+  - { id: a, text: "Run Command" }
+  - { id: b, text: "Parameter Store" }
+  - { id: c, text: "Patch Manager" }
+  - { id: d, text: "A lifecycle hook" }
+answer: [a]
+explanation:
+  correct: "Run Command runs a command on many managed instances at once and returns the output. It does not need inbound SSH access."
+  wrong:
+    b: "Parameter Store stores configuration values and secrets. It does not run commands on instances."
+    c: "Patch Manager manages patch baselines and patching. It is not a general command tool."
+    d: "A lifecycle hook pauses an instance during launch or termination in an Auto Scaling group. It does not run commands."
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html
+    title: "AWS Systems Manager Run Command"
+    checked: 2026-12-08
+    expect: ["Run Command"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

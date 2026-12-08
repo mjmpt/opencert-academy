@@ -1,0 +1,35 @@
+id: mist-q-0040
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An enterprise replaces on-premises NAC appliances with Mist Access Assurance to authenticate both wireless clients on Mist APs and wired clients on Juniper EX switches."
+question: "How do Mist APs and EX switches communicate with Mist Access Assurance, and how are events surfaced in Mist?"
+options:
+  - { id: a, text: "Devices send unencrypted UDP 1812 RADIUS packets directly to manage.mist.com" }
+  - { id: b, text: "Devices forward all user traffic through an L2TP tunnel to the Mist cloud for packet inspection" }
+  - { id: c, text: "Devices wrap authentication requests into a TLS-encrypted RadSec tunnel (TCP 2083) to the Access Assurance cloud, which sends session metadata and events back to the Mist cloud" }
+  - { id: d, text: "Devices cache all Active Directory passwords locally on the EX switches" }
+answer: [c]
+explanation:
+  correct: "Mist-managed APs and EX switches wrap authentication requests in a TLS-encrypted RadSec tunnel (outbound TCP 2083) to the microservices-based Access Assurance authentication cloud, which sends visibility metadata, session info, and events back to the Mist cloud."
+  wrong:
+    a: "Mist-managed devices use TLS-encrypted RadSec over TCP 2083, not cleartext UDP 1812."
+    b: "Only authentication requests and session metadata traverse RadSec/cloud; user data traffic stays local."
+    d: "Directory credentials remain in the Identity Provider (such as Okta or Azure AD), not cached on switches."
+sources:
+  - url: https://www.mist.com/documentation/introduction-to-mist-access-assurance-part-1/
+    title: "Introduction to Mist Access Assurance part 1, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["radsec tunnel", "visibility metadata"]
+  - url: https://www.mist.com/documentation/ports-enable-firewall/
+    title: "Ports to enable on your firewall, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["radsec.nac.mist.com", "2083"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

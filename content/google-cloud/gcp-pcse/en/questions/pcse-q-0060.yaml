@@ -1,0 +1,30 @@
+id: pcse-q-0060
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-4.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A platform team wants to define organization policies and Security Health Analytics detector configurations declaratively in Git and automatically receive alerts whenever an administrator manually modifies a control in the Google Cloud console."
+question: "Which two capabilities in Security Command Center support preventive policy-as-code and drift detection?"
+options:
+  - { id: a, text: "Manually exporting Cloud Logging sinks to CSV weekly" }
+  - { id: b, text: "Deploying a Security Command Center security posture (posture template) via Terraform or YAML" }
+  - { id: c, text: "Monitoring security posture drift findings generated when live controls diverge from the deployed posture" }
+  - { id: d, text: "Disabling organization policy inheritance on all folders" }
+answer: [b, c]
+explanation:
+  correct: "Security Command Center security posture lets teams define organization policies and detectors as declarative postures (deployable via Terraform/YAML) and continuously generates drift findings if live settings diverge."
+  wrong:
+    a: "Manual CSV exports are reactive and do not enforce declarative preventive postures."
+    d: "Disabling policy inheritance breaks centralized governance rather than preventing configuration drift."
+sources:
+  - url: https://cloud.google.com/security-command-center/docs/security-posture-overview
+    title: "Security posture overview"
+    checked: 2026-12-08
+    expect: ["security posture", "drift"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: soa-q-0055
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A compliance policy says every EBS volume in the account must be encrypted. The team wants a continuous check that reports any volume that breaks the rule, with the resource's configuration recorded."
+question: "Which approach meets this requirement?"
+options:
+  - { id: a, text: "An AWS Config rule that evaluates EBS volume configurations" }
+  - { id: b, text: "A CloudTrail trail that records each CreateVolume call" }
+  - { id: c, text: "A Trusted Advisor check that the team runs once a quarter" }
+  - { id: d, text: "A CloudWatch alarm on the volume's read throughput" }
+answer: [a]
+explanation:
+  correct: "AWS Config rules evaluate resource configurations against a rule and report compliance. They record the configuration, so noncompliant volumes are flagged continuously."
+  wrong:
+    b: "CloudTrail records API calls, such as who created a volume. It does not judge whether the volume is encrypted."
+    c: "A quarterly manual check is not continuous, and it is not the Config rule evaluation the policy needs."
+    d: "Read throughput is a performance metric. It says nothing about encryption."
+sources:
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html
+    title: "Evaluating Resources with AWS Config Rules"
+    checked: 2026-12-08
+    expect: ["Evaluating Resources with AWS Config Rules"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

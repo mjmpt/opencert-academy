@@ -1,0 +1,31 @@
+id: secai-q-0069
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A startup integrates a third-party SaaS LLM API without reviewing the vendor's updated privacy terms. Months later, the vendor's updated Terms and Conditions change to opt customers in by default to using prompt data for model training."
+question: "Which supply-chain risk does this expose the startup to?"
+options:
+  - { id: a, text: "Increased GPU clock speed on the startup's local developer laptops" }
+  - { id: b, text: "Automatic removal of all PII from the startup's internal SQL databases" }
+  - { id: c, text: "Unclear T&Cs and data privacy policies causing sensitive customer prompts to be absorbed into vendor training and potentially exposed later" }
+  - { id: d, text: "Inability to use HTTPS when calling the vendor's REST endpoint" }
+answer: [c]
+explanation:
+  correct: "OWASP LLM03 flags unclear Terms and Conditions and data privacy policies as a top supply-chain risk because model operators may retain and train on application prompts unless explicit opt-out or contractual protections exist."
+  wrong:
+    a: "Vendor API terms have no effect on local client hardware clock speeds."
+    b: "Model training retention copies data outward rather than purging local databases."
+    d: "Contractual data usage changes do not alter TLS transport capabilities."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm032025-supply-chain/
+    title: "OWASP LLM03:2025 Supply Chain"
+    checked: 2026-12-08
+    expect: ["Unclear T&Cs and Data Privacy Policies", "sensitive data being used for model training"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

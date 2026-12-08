@@ -1,0 +1,31 @@
+id: pcse-q-0013
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company authenticates external contractors through a Workforce Identity Federation pool. An administrator needs to grant an IAM role on a Cloud Storage bucket to every contractor whose federated assertion includes a specific group attribute."
+question: "Which IAM principal identifier format should the administrator specify in the allow policy?"
+options:
+  - { id: a, text: "user:contractor-group@example.com" }
+  - { id: b, text: "serviceAccount:workforce-pool@gserviceaccount.com" }
+  - { id: c, text: "principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/group/GROUP_ID" }
+  - { id: d, text: "domain:workforcePools/POOL_ID" }
+answer: [c]
+explanation:
+  correct: "Workforce Identity Federation group memberships in IAM allow policies use the principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/group/GROUP_ID identifier format."
+  wrong:
+    a: "The user: prefix refers to individual Google or Cloud Identity accounts, not federated workforce groups."
+    b: "Service account principals represent workload identities rather than federated human workforce groups."
+    d: "The domain: prefix applies only to Cloud Identity or Google Workspace domains."
+sources:
+  - url: https://cloud.google.com/iam/docs/principal-identifiers
+    title: "Principal identifiers"
+    checked: 2026-12-08
+    expect: ["principalSet://iam.googleapis.com/locations/global/workforcePools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

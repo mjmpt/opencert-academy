@@ -1,0 +1,34 @@
+id: pcap-q-0008
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  import json
+  import sys
+  print("json" in sys.modules)
+question: "What is printed?"
+options:
+  - { id: a, text: "False" }
+  - { id: b, text: "NameError: name 'sys' is not defined" }
+  - { id: c, text: "True" }
+  - { id: d, text: "'json'" }
+answer: [c]
+explanation:
+  correct: "After the import, json is a key in sys.modules. The in test returns True."
+  wrong:
+    a: "json was imported, so its name is already in the module cache."
+    b: "sys is imported on the second line, before it is used."
+    d: "The in operator returns a boolean, not the key that was tested."
+sources:
+  - url: https://docs.python.org/3/reference/import.html
+    title: "5. The import system (Python reference)"
+    checked: 2026-12-08
+    expect: ["sys.modules"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

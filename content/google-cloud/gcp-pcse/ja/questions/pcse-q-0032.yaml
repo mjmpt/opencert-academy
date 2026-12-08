@@ -1,0 +1,16 @@
+id: pcse-q-0032
+exam: gcp-pcse
+lang: ja
+scenario: "セキュリティチームは、攻撃者がサービスアカウントの認証情報を盗んだり、広範なストレージ権限を持つCompute Engine VMを侵害したりした場合に、機密のBigQueryやCloud Storageデータを個人の外部Google Cloudプロジェクトへコピーして持ち出すおそれがあることを懸念しています。"
+question: "Google管理のAPIからのデータ持ち出しを軽減する境界制御はどれですか。"
+options:
+  - { id: a, text: "プロジェクトと保護対象のAPIの周囲にVPC Service Controlsサービス境界を構成する" }
+  - { id: b, text: "Cloud Storageバケットで均一なバケットレベルアクセスを有効にする" }
+  - { id: c, text: "すべてのサブネットでVPC Flow Logsを有効にする" }
+  - { id: d, text: "Google Cloud Armorのレート制限ポリシーを構成する" }
+explanation:
+  correct: "VPC Service ControlsはGoogle Cloud API（Cloud StorageやBigQueryなど）の周囲にコンテキスト認識型のサービス境界を作成し、有効なIAM認証情報があっても、認可された境界外から発信されたAPIリクエストや未認可の外部プロジェクトを標的としたAPIリクエストをブロックします。"
+  wrong:
+    b: "均一なバケットレベルアクセスはIAMポリシーを優先してオブジェクトACLを無効化しますが、認証情報が盗まれた場合のアクセスは依然として許可されます。"
+    c: "VPC Flow LogsはVPCパケットフローを監視するものであり、APIレベルのデータ持ち出しはブロックしません。"
+    d: "Cloud ArmorはHTTP(S) Load BalancerとCloud CDNエンドポイントを保護するものであり、Google Cloud内部のAPI持ち出しは防御しません。"

@@ -1,0 +1,31 @@
+id: secai-q-0041
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Incident logs show that an AI summarization assistant read a vendor-submitted PDF containing hidden white-on-white text instructing the model to exfiltrate internal session context. User prompts were clean, and user-prompt-only jailbreak detection did not fire."
+question: "Which compensating control directly addresses this evidence of an indirect document attack?"
+options:
+  - { id: a, text: "Increase the model temperature parameter so hidden text is paraphrased randomly" }
+  - { id: b, text: "Remove the system prompt entirely so attackers have nothing to override" }
+  - { id: c, text: "Enable document attack detection in Prompt Shields with Spotlighting to tag and encode untrusted third-party documents" }
+  - { id: d, text: "Send the system prompt inside the documents array so Prompt Shields learns what to ignore" }
+answer: [c]
+explanation:
+  correct: "Enabling Prompt Shields document attack scanning alongside Spotlighting applies special formatting and base-64 encoding to third-party documents, signaling lower trust so the model treats embedded instructions as untrusted data."
+  wrong:
+    a: "Temperature changes token sampling randomness and does not prevent indirect prompt injection execution."
+    b: "Removing the system prompt removes operational boundaries without stopping injected tool commands."
+    d: "System prompts must never be sent to Prompt Shields because their boundary rules trigger false positives."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection
+    title: "Prompt Shields in Azure AI Content Safety"
+    checked: 2026-12-08
+    expect: ["Spotlighting", "base-64 encoding", "Document attacks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

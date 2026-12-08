@@ -1,0 +1,16 @@
+id: pcse-q-0036
+exam: gcp-pcse
+lang: ja
+scenario: "プライベートサブネット内のCompute Engineインスタンスには内部RFC 1918 IPアドレスのみがあり、外部IPがありません。これらのインスタンスは、パブリックインターネットを経由せずにCloud Storageからソフトウェアアーティファクトを取得し、Cloud Loggingへテレメトリを送信する必要があります。"
+question: "これらの内部専用VMがGoogleのAPIとサービスに到達できるようにするサブネット設定はどれですか。"
+options:
+  - { id: a, text: "Cloud Armor Adaptive Protection" }
+  - { id: b, text: "限定公開のGoogleアクセス" }
+  - { id: c, text: "DNSSECゾーン署名" }
+  - { id: d, text: "VPC Flow Logs" }
+explanation:
+  correct: "VPCサブネットで限定公開のGoogleアクセスを有効にすると、内部IPアドレスのみを持つVMがGoogleの内部ネットワーク経由でGoogleのAPIとサービスに到達できるようになります。"
+  wrong:
+    a: "Cloud Armorは外部ロードバランサーのバックエンドをL7攻撃から保護するものであり、VMトラフィックをGoogle APIにルーティングしません。"
+    c: "DNSSECはDNS応答を認証するものであり、Google APIへのプライベートルーティングは有効にしません。"
+    d: "VPC Flow Logsは接続性を提供するのではなく、ネットワークフローのテレメトリを取得します。"

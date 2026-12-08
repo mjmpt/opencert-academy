@@ -1,0 +1,35 @@
+id: pcap-q-0148
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer runs git merge upstream/main on a feature branch and sees CONFLICT in a shared module. The merge has stopped."
+question: "What should the developer do next?"
+options:
+  - { id: a, text: "Run a force push to overwrite the remote branch" }
+  - { id: b, text: "Resolve the conflicting files, commit the merge, and push the branch" }
+  - { id: c, text: "Ignore the message, because a CONFLICT line means the merge succeeded" }
+  - { id: d, text: "Run git rebase main and skip the conflicted file" }
+answer: [b]
+explanation:
+  correct: "The boot camp page says CONFLICT means the developer must resolve the conflict. The pull-request page says to merge the main branch and resolve the conflicts locally, then push the branch."
+  wrong:
+    a: "The page describes resolving the conflict and pushing the branch. It does not describe overwriting the remote branch."
+    c: "The page lists CONFLICT and Automatic merge failed as messages that need conflict resolution. They do not mean success."
+    d: "The page says that after a rebase, merge conflicts need to be resolved. Skipping the file does not resolve it."
+sources:
+  - url: https://devguide.python.org/getting-started/git-boot-camp/
+    title: "Git boot camp (Python Developer's Guide)"
+    checked: 2026-12-08
+    expect: ["CONFLICT", "git rebase main"]
+  - url: https://devguide.python.org/getting-started/pull-request-lifecycle/
+    title: "Pull request lifecycle (Python Developer's Guide)"
+    checked: 2026-12-08
+    expect: ["Resolving merge conflicts", "Merge the changes from the main branch while resolving the conflicts locally"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

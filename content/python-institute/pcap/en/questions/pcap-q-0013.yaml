@@ -1,0 +1,37 @@
+id: pcap-q-0013
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: |
+  shop/
+      __init__.py
+      orders.py
+      payments/
+          __init__.py
+          card.py
+question: "Which file in a directory makes Python treat the directory as a regular package?"
+options:
+  - { id: a, text: "main.py" }
+  - { id: b, text: "setup.cfg" }
+  - { id: c, text: "card.py" }
+  - { id: d, text: "__init__.py" }
+answer: [d]
+explanation:
+  correct: "A regular package is a directory that contains an __init__.py file. The file can be empty."
+  wrong:
+    a: "main.py is a program file. It does not mark a package."
+    b: "setup.cfg configures packaging tools. It does not change how imports work."
+    c: "card.py is a module inside the payments package. A module file does not mark its own folder as a package."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["required to make Python treat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

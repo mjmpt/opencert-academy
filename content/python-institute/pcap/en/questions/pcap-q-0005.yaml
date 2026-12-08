@@ -1,0 +1,31 @@
+id: pcap-q-0005
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-1.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer starts a program with python app/main.py. The file main.py imports a module named utils that sits in the app folder."
+question: "Which location does Python place first in sys.path?"
+options:
+  - { id: a, text: "The directory that contains app/main.py." }
+  - { id: b, text: "The current working directory, even when a script file is named." }
+  - { id: c, text: "The entries of PYTHONPATH, which always come first." }
+  - { id: d, text: "The standard library directory of the installation." }
+answer: [a]
+explanation:
+  correct: "When a script is given, sys.path starts with the directory that contains the script."
+  wrong:
+    b: "The current working directory is used first only when no script file is given."
+    c: "PYTHONPATH entries come after the script directory in sys.path."
+    d: "Installation defaults are added after the script directory and PYTHONPATH."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "6. Modules (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["sys.path is initialized from these locations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

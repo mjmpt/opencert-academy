@@ -1,0 +1,31 @@
+id: pcse-q-0017
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations shift team must be able to start and stop Compute Engine instances during scheduled maintenance windows, but security policy prohibits them from creating, deleting, or modifying instance metadata or disks. No predefined IAM role matches this exact boundary."
+question: "What should the security engineer configure?"
+options:
+  - { id: a, text: "Create a custom IAM role containing only compute.instances.start and compute.instances.stop permissions" }
+  - { id: b, text: "Assign roles/compute.instanceAdmin.v1 with an organization policy" }
+  - { id: c, text: "Assign roles/compute.admin on each instance individually" }
+  - { id: d, text: "Create a Cloud Identity group with super administrator privileges" }
+answer: [a]
+explanation:
+  correct: "When predefined roles grant broader permissions than needed, a custom IAM role lets you bundle only the exact permissions required, such as compute.instances.start and compute.instances.stop."
+  wrong:
+    b: "Compute Instance Admin includes permissions to create, delete, and reconfigure instances."
+    c: "Compute Admin grants full control over all Compute Engine networking, disks, and instances."
+    d: "Cloud Identity super administrator roles manage the organization identity directory, not granular Compute Engine VM permissions."
+sources:
+  - url: https://cloud.google.com/iam/docs/creating-custom-roles
+    title: "Create and manage custom roles"
+    checked: 2026-12-08
+    expect: ["custom roles", "permissions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

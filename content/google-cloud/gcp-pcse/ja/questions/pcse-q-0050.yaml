@@ -1,0 +1,15 @@
+id: pcse-q-0050
+exam: gcp-pcse
+lang: ja
+scenario: "セキュリティアーキテクトが、今後の規制当局によるレビューのためにGoogle Cloudの保存時暗号化機能とハードウェアセキュリティモジュールオプションを文書化しています。"
+question: "Google Cloudにおける保存時暗号化およびCloud KMS鍵ストレージを正確に説明している2つの記述はどれですか。"
+options:
+  - { id: a, text: "Google Cloudは顧客による設定なしで、デフォルトでAES-256を使用して顧客コンテンツを保存時に暗号化する" }
+  - { id: b, text: "Cloud StorageおよびBigQueryに保存された顧客データは、CMEKを手動で有効にしない限り暗号化されないままになる" }
+  - { id: c, text: "Cloud HSMはFIPS 140-2 Level 3認定のハードウェアセキュリティモジュール内で暗号鍵をホストし暗号操作を実行する" }
+  - { id: d, text: "Cloud HSMでは顧客が自社のデータセンター内に物理HSMアプライアンスをラック搭載して保守する必要がある" }
+explanation:
+  correct: "Google CloudはデフォルトでAES-256を使用してすべての顧客コンテンツを保存時に暗号化し、Cloud HSMはCloud KMS内でFIPS 140-2 Level 3認定HSMのマネージドクラスターを提供します。"
+  wrong:
+    b: "Google CloudサービスはCMEKが構成されていない場合でも、デフォルトでデータを保存時に暗号化します。"
+    d: "Cloud HSMはGoogleが管理するクラウドサービスであり、顧客が物理HSMアプライアンスを保守することはありません。"

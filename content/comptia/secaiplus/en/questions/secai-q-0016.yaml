@@ -1,0 +1,31 @@
+id: secai-q-0016
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During threat modeling, an analyst reviews an email-summarization assistant that connects to the corporate mail server using a service account with read, send, and delete permissions across all mailboxes."
+question: "Which OWASP Top 10 for LLM Applications risk category describes the root issue with the assistant's overly broad tool permissions?"
+options:
+  - { id: a, text: "LLM09: Misinformation" }
+  - { id: b, text: "LLM06: Excessive Agency" }
+  - { id: c, text: "LLM10: Unbounded Consumption" }
+  - { id: d, text: "LLM07: System Prompt Leakage" }
+answer: [b]
+explanation:
+  correct: "OWASP LLM06 (Excessive Agency) covers risks caused by excessive functionality, excessive permissions, or excessive autonomy granted to an LLM's extensions or downstream connectors."
+  wrong:
+    a: "Misinformation covers hallucinated or factually wrong claims rather than overly privileged tool accounts."
+    c: "Unbounded Consumption covers resource exhaustion, denial of wallet, and API extraction."
+    d: "System Prompt Leakage concerns sensitive instructions or secrets exposed from system prompts."
+sources:
+  - url: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+    title: "OWASP LLM06:2025 Excessive Agency"
+    checked: 2026-12-08
+    expect: ["Excessive Agency", "excessive permissions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

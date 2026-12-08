@@ -1,0 +1,31 @@
+id: mist-q-0009
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations manager wants tier-1 support staff to view site dashboards, locate and reboot an AP, reauthorize a Wi-Fi client, and run a manual packet capture, without being able to alter WLAN configurations or organization settings."
+question: "Which Mist administrator role should the manager assign?"
+options:
+  - { id: a, text: "Super Observer" }
+  - { id: b, text: "Observer" }
+  - { id: c, text: "Helpdesk" }
+  - { id: d, text: "Network Admin (Specific Sites)" }
+answer: [c]
+explanation:
+  correct: "The Helpdesk role grants read-only access to allowed sites along with operational actions including locating, upgrading, or rebooting a single AP, reconnecting or reauthorizing a Wi-Fi client, running RF recordings, and starting manual packet captures."
+  wrong:
+    a: "Super Observer has monitor-only access across sites and organization pages without write troubleshooting actions."
+    b: "Observer is strictly read-only and cannot reboot APs, reauthorize clients, or run manual packet captures."
+    d: "Network Admin (Specific Sites) allows modifying site-level WLAN and network configurations, which exceeds the requirement."
+sources:
+  - url: https://www.mist.com/documentation/administrator-roles/
+    title: "Administrator Roles, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["helpdesk", "start/stop manual pcap"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

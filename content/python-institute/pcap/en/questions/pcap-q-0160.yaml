@@ -1,0 +1,35 @@
+id: pcap-q-0160
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An AI assistant suggests a helper that calls dir() inside a function to read the names in scope. The team wants to use it in a release next week."
+question: "What is the best way to validate the suggestion before release?"
+options:
+  - { id: a, text: "Trust it, because dir() is a built-in function" }
+  - { id: b, text: "Use only the sample output that the same assistant produced" }
+  - { id: c, text: "Skip review, because AI-generated code does not need a human check" }
+  - { id: d, text: "Review the code, run unit tests on it, and compare the output with the documented dir() behavior" }
+answer: [d]
+explanation:
+  correct: "The syllabus asks for a human-in-the-loop approach: reviewing and validating AI-generated outputs before use. Unit tests and the documented behavior of dir() give that validation."
+  wrong:
+    a: "Being a built-in does not prove the helper is correct in this code. The syllabus asks for validation before use."
+    b: "A sample from the same assistant is not an independent check. Unit tests check the behavior against expected results."
+    c: "The syllabus asks for review and approval of AI-generated outputs before use, so skipping review is not acceptable."
+sources:
+  - url: https://pythoninstitute.org/pcap-exam-syllabus
+    title: "PCAP exam syllabus (Python Institute)"
+    checked: 2026-12-08
+    expect: ["Apply a human-in-the-loop (HITL) approach by reviewing, validating, and approving AI-generated outputs before use."]
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python documentation)"
+    checked: 2026-12-08
+    expect: ["Without arguments, return the list of names in the current local scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

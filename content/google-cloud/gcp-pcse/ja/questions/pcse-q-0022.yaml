@@ -1,0 +1,16 @@
+id: pcse-q-0022
+exam: gcp-pcse
+lang: ja
+scenario: "欧州のデータレジデンシールールにより、EMEAフォルダ配下のいずれかのプロジェクトで新規作成されるすべてのCloud Storageバケット、Compute Engine VM、BigQueryデータセットは、プロジェクトオーナーによる作成であっても欧州のGoogle Cloudリージョンのみにデプロイされなければなりません。"
+question: "EMEAフォルダにどの組織ポリシー制約を適用すべきですか。"
+options:
+  - { id: a, text: "constraints/iam.allowedPolicyMemberDomains" }
+  - { id: b, text: "constraints/compute.vmExternalIpAccess" }
+  - { id: c, text: "constraints/gcp.resourceLocations" }
+  - { id: d, text: "constraints/storage.uniformBucketLevelAccess" }
+explanation:
+  correct: "constraints/gcp.resourceLocations組織ポリシーのリスト制約は、そのフォルダ配下で新しいリソースを作成できる物理的なGoogle Cloudロケーション（リージョンまたはマルチリージョン）を制限します。"
+  wrong:
+    a: "iam.allowedPolicyMemberDomainsはIAMロールを付与できるCloud Identity/Workspaceドメインを制限するものであり、リソースリージョンは制限しません。"
+    b: "compute.vmExternalIpAccessは外部IPアドレスを持てるVMを制限します。"
+    d: "storage.uniformBucketLevelAccessはリージョンレジデンシーではなく、均一なバケットレベルIAMアクセスを強制します。"

@@ -1,0 +1,31 @@
+id: soa-q-0058
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "At 03:00 a production S3 bucket policy was removed. The security lead asks which IAM identity made the change and from which source."
+question: "Which AWS service answers this question?"
+options:
+  - { id: a, text: "Amazon CloudWatch dashboards, which show bucket request metrics" }
+  - { id: b, text: "AWS Trusted Advisor, which lists security checks" }
+  - { id: c, text: "AWS CloudTrail, which records API calls with the caller identity" }
+  - { id: d, text: "AWS Config, which only shows the current configuration of the bucket" }
+answer: [c]
+explanation:
+  correct: "CloudTrail records API activity, including the identity that made the call, the time, and the source. The event for the bucket policy change shows who removed it."
+  wrong:
+    a: "CloudWatch dashboards show metrics. They do not record who made an API call."
+    b: "Trusted Advisor gives check results. It does not record individual API calls."
+    d: "AWS Config records configuration history, but the question asks for the identity of the caller. CloudTrail records that."
+sources:
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: "What Is AWS CloudTrail?"
+    checked: 2026-12-08
+    expect: ["What Is AWS CloudTrail?"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: soa-q-0076
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A paid training video is served through CloudFront. Only paying customers should watch it, and each link must stop working one hour after it is issued."
+question: "Which CloudFront feature meets this requirement?"
+options:
+  - { id: a, text: "Geo restriction that allows only paying countries" }
+  - { id: b, text: "A longer TTL on the cache behavior" }
+  - { id: c, text: "A public S3 bucket with a hard-to-guess file name" }
+  - { id: d, text: "Signed URLs with an expiration time" }
+answer: [d]
+explanation:
+  correct: "Signed URLs grant access to a file for a limited time, and CloudFront stops accepting them after the expiration. The application issues them only to paying customers."
+  wrong:
+    a: "Geo restriction works by country. It does not limit access to paying customers or expire a link."
+    b: "A TTL controls how long content stays in the cache. It does not control who can access the video."
+    c: "A hidden file name is not an access control. Anyone with the link can use it."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html
+    title: "Use signed URLs"
+    checked: 2026-12-08
+    expect: ["Use signed URLs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

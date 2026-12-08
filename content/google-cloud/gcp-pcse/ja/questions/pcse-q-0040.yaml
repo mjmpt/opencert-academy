@@ -1,0 +1,15 @@
+id: pcse-q-0040
+exam: gcp-pcse
+lang: ja
+scenario: "ある企業は、本社とGoogle Cloudの間に99.99%の可用性SLAを備えた暗号化IPsecトンネルを必要としており、さらにCIDR重複の競合なしに別組織のVPCでホストされているパートナーのSaaSデータベースをプライベートに利用する必要があります。"
+question: "これらの要件を満たす2つのネットワーキングサービスはどれですか。"
+options:
+  - { id: a, text: "暗号化されたハイブリッドトンネル向けにデュアルインターフェースと動的BGPルーティングで構成されたHA VPN" }
+  - { id: b, text: "99.99% SLAトンネル向けの単一静的ルートを備えたClassic VPN" }
+  - { id: c, text: "CIDRが重複するコンシューマーVPCとSaaSプロデューサーVPC間のVPCネットワークピアリング" }
+  - { id: d, text: "パートナーが公開したマネージドサービスをプライベートに利用するためのPrivate Service Connect" }
+explanation:
+  correct: "HA VPNは2つのゲートウェイインターフェースとBGPを使用して暗号化IPsecトンネル上で99.99%の可用性SLAを提供し、Private Service Connectはピアリングや重複CIDRの問題なしに別々のVPC間でプライベートなサービス利用を可能にします。"
+  wrong:
+    b: "Classic VPNはデュアルインターフェースのHA VPNが提供する99.99% SLAを提供しません。"
+    c: "2つのVPCネットワークのIP CIDR範囲が重複している場合、VPCネットワークピアリングは失敗します。"

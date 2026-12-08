@@ -1,0 +1,31 @@
+id: mist-q-0056
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A helpdesk engineer opens Marvis Query Language (MQL) to quickly identify which wireless clients have experienced the highest count of authorization failures."
+question: "Which MQL query matches Mist's documented syntax for ranking those clients?"
+options:
+  - { id: a, text: "rank clients by clienteventcount with eventtype authorization-failure" }
+  - { id: b, text: "select * from clients where auth = fail order by desc" }
+  - { id: c, text: "find top_clients(authorization_failure) scope=org" }
+  - { id: d, text: "show clients authorization-failure count top 10" }
+answer: [a]
+explanation:
+  correct: "In Marvis Query Language (MQL), 'rank clients by clienteventcount with eventtype authorization-failure' ranks the worst-performing clients experiencing authorization failures."
+  wrong:
+    b: "MQL uses natural structured phrases like rank/list/troubleshoot/count, not SQL syntax."
+    c: "MQL does not use function-call syntax like find top_clients(...)."
+    d: "MQL does not use Junos CLI 'show' syntax."
+sources:
+  - url: https://www.mist.com/documentation/useful-marvis-queries/
+    title: "Other useful Marvis queries, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["rank clients by clienteventcount with eventtype authorization-failure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

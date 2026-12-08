@@ -1,0 +1,35 @@
+id: pcap-q-0145
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script raises an error on line 12, a division by zero. The developer wants to see the variable values at the moment the error happens."
+question: "Which step gives the clearest view of the state at the failing line?"
+options:
+  - { id: a, text: "Add a print call after the last line of the file" }
+  - { id: b, text: "Add breakpoint() before line 12 and run the program" }
+  - { id: c, text: "Rename the function so the error disappears" }
+  - { id: d, text: "Ignore the error and run the next file" }
+answer: [b]
+explanation:
+  correct: "breakpoint() pauses the program before line 12, so the developer can inspect the variables and step through the code. The page says that is the usual way to break into the debugger."
+  wrong:
+    a: "The page says exceptions result in error messages, so the program stops before the last line runs. The print never runs."
+    c: "A new name does not change the values that cause the division by zero, so the cause remains."
+    d: "Most exceptions are not handled by programs, so ignoring the error hides the state that caused it."
+sources:
+  - url: https://docs.python.org/3/library/pdb.html
+    title: "pdb (Python documentation)"
+    checked: 2026-12-08
+    expect: ["The typical usage to break into the debugger is to insert"]
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "Errors and Exceptions (Python tutorial)"
+    checked: 2026-12-08
+    expect: ["Errors detected during execution are called exceptions", "Most exceptions are not handled by programs, however, and result in error messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

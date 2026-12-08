@@ -1,0 +1,31 @@
+id: soa-q-0033
+exam: soa-c03
+exam_version: "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)"
+objective_ids: [soa-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team uses an RDS read replica for reports. The replica copies changes from the primary. A manager asks whether the replica can take over writes automatically if the primary fails."
+question: "What is the correct answer?"
+options:
+  - { id: a, text: "Yes, RDS promotes a read replica automatically whenever the primary fails." }
+  - { id: b, text: "No, the team must promote the replica manually, and changes may lag because replication is asynchronous." }
+  - { id: c, text: "Yes, because a read replica is always a synchronous copy of the primary." }
+  - { id: d, text: "No, a read replica can never be promoted." }
+answer: [b]
+explanation:
+  correct: "RDS copies changes from the primary to a read replica asynchronously, so the replica can lag. Promoting a replica to a standalone DB instance is a manual step."
+  wrong:
+    a: "RDS does not promote a read replica automatically in this setup. Automatic failover belongs to the Multi-AZ deployment."
+    c: "Replication to a read replica is asynchronous, not synchronous."
+    d: "A read replica can be promoted to a standalone DB instance."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+    title: "Working with DB instance read replicas"
+    checked: 2026-12-08
+    expect: ["asynchronously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

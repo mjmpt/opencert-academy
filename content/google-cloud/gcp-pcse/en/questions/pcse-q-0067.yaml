@@ -1,0 +1,31 @@
+id: pcse-q-0067
+exam: gcp-pcse
+exam_version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
+objective_ids: [pcse-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A European bank's regulator requires an auditable record every time Google Cloud support or engineering personnel access customer data during troubleshooting, including the justification and ticket reference."
+question: "Which Google Cloud service generates these near real-time logs?"
+options:
+  - { id: a, text: "Access Transparency" }
+  - { id: b, text: "VPC Flow Logs" }
+  - { id: c, text: "IAM Recommender" }
+  - { id: d, text: "Cloud Armor" }
+answer: [a]
+explanation:
+  correct: "Access Transparency produces detailed logs whenever Google personnel access Customer Data, recording the reason, time, and affected resource for compliance auditing."
+  wrong:
+    b: "VPC Flow Logs captures VM network traffic flows, not Google personnel administrative support access."
+    c: "IAM Recommender identifies unused customer IAM roles rather than auditing Google personnel access."
+    d: "Cloud Armor filters inbound load balancer traffic and does not generate provider support access logs."
+sources:
+  - url: https://cloud.google.com/cloud-provider-access-management/access-transparency/docs/overview
+    title: "Overview of Access Transparency"
+    checked: 2026-12-08
+    expect: ["Access Transparency", "Google personnel"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

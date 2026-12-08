@@ -1,0 +1,31 @@
+id: mist-q-0063
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "While inspecting the Location Machine Learning dashboard, an engineer sees one AP tile colored red with a variance greater than 5, and notices that users standing directly underneath high-ceiling APs show slightly lower beam directionality."
+question: "What explains both the red tile and the behavior directly underneath the AP?"
+options:
+  - { id: a, text: "A red tile means the AP's BLE radio hardware failed; 8 directional beams point straight down at 0 degrees" }
+  - { id: b, text: "A red tile means the site needs a manual Ekahau survey; beams perform best at 90 degrees horizontal" }
+  - { id: c, text: "A variance over 5 (red) indicates the AP's learned path loss formula differs sharply from the site median (e.g., odd placement), and beams have best directionality around 45 degrees with a null radius directly underneath at 0 degrees" }
+  - { id: d, text: "A red tile means vBLE Engagement is disabled; the null radius occurs only on 6 GHz Wi-Fi radios" }
+answer: [c]
+explanation:
+  correct: "In Location Machine Learning, a variance of 5 or more displays red to alert admins that the AP's learned PLE/intercept differs significantly from the site median (often due to unusual placement), and Mist's 8 directional BLE beams provide best directionality near 45 degrees while directly beneath the AP at 0 degrees acts as a null radius."
+  wrong:
+    a: "Directly under the AP at 0 degrees is the null radius, not peak directionality, and red indicates PLF variance rather than automatic hardware failure."
+    b: "Best directionality is around 45 degrees with the LED facing down."
+    d: "The Location Machine Learning tile and null radius pertain to vBLE location, not 6 GHz Wi-Fi."
+sources:
+  - url: https://www.mist.com/documentation/location-how-it-works/
+    title: "Location: how it works, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["45 degree angle", "null radius", "more than five it will be red"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

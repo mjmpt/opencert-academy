@@ -1,0 +1,31 @@
+id: mist-q-0001
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An enterprise IT director is evaluating a migration from legacy on-premises wireless controllers to Juniper Mist because controller software upgrades currently require scheduled maintenance outages."
+question: "How does the Juniper Mist cloud-native microservices architecture avoid downtime during feature releases and security patching?"
+options:
+  - { id: a, text: "It defers all platform updates until every AP in an organization enters a local maintenance window" }
+  - { id: b, text: "It runs a single monolithic virtual controller image per region that reboots during off-peak hours" }
+  - { id: c, text: "Each feature and component runs in its own pool of microservices, allowing periodic automatic updates without network downtime" }
+  - { id: d, text: "It stores all control-plane services locally on EX switches so cloud updates never touch AP traffic" }
+answer: [c]
+explanation:
+  correct: "In Juniper Mist's microservices cloud architecture, each feature and component runs in its own pool of microservices, enabling biweekly feature updates and security patches without downtime."
+  wrong:
+    a: "Mist updates cloud microservices automatically on the cloud side rather than waiting for AP maintenance windows."
+    b: "Mist uses distributed microservices rather than a monolithic controller image."
+    d: "Mist control-plane and analytics services run in the Mist cloud, not on EX switches."
+sources:
+  - url: https://www.mist.com/documentation/introduction-to-mist-access-assurance-part-1/
+    title: "Introduction to Mist Access Assurance part 1, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["microservices", "without any downtime"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

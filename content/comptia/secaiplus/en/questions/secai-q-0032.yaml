@@ -1,0 +1,31 @@
+id: secai-q-0032
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before launching a model fine-tuning job on terabytes of raw logs stored in Amazon S3, a security engineer must locate and inventory any hidden PII, financial account numbers, or API credentials across the buckets."
+question: "Which AWS service automates sensitive data discovery and S3 bucket access evaluation for this task?"
+options:
+  - { id: a, text: "Amazon CloudWatch Logs Insights" }
+  - { id: b, text: "AWS PrivateLink interface endpoints" }
+  - { id: c, text: "Amazon SageMaker Clarify" }
+  - { id: d, text: "Amazon Macie using managed data identifiers and custom data identifiers" }
+answer: [d]
+explanation:
+  correct: "Amazon Macie uses machine learning and pattern matching via managed and custom data identifiers to discover PII, financial data, and credentials in S3 objects and monitors S3 buckets for public access or policy risks."
+  wrong:
+    a: "CloudWatch Logs Insights queries log streams rather than automatically scanning S3 object inventories for PII."
+    b: "AWS PrivateLink provides private VPC network connectivity rather than S3 sensitive data classification."
+    c: "SageMaker Clarify evaluates model bias and explainability rather than discovering PII inside S3 buckets."
+sources:
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-08
+    expect: ["Amazon Macie", "managed data identifiers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

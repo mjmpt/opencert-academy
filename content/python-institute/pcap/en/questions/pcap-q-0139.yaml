@@ -1,0 +1,31 @@
+id: pcap-q-0139
+exam: pcap
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+objective_ids: [pcap-6.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer adds unit tests for a function that adds two numbers. The tests must use the standard library, not a third-party package."
+question: "Which class must the test class inherit from?"
+options:
+  - { id: a, text: "object" }
+  - { id: b, text: "unittest.TestCase" }
+  - { id: c, text: "unittest.TestSuite" }
+  - { id: d, text: "unittest.main" }
+answer: [b]
+explanation:
+  correct: "The unittest page says a test case is created by subclassing unittest.TestCase. Each test is a method whose name starts with test."
+  wrong:
+    a: "object is the root of all classes. The unittest page names unittest.TestCase as the base for a test case."
+    c: "TestSuite groups tests together. The page says a test case is created by subclassing TestCase."
+    d: "unittest.main() runs the tests. It is not a base class."
+sources:
+  - url: https://docs.python.org/3/library/unittest.html
+    title: "unittest (Python documentation)"
+    checked: 2026-12-08
+    expect: ["A test case is created by subclassing unittest.TestCase", "methods whose names start with the letters test", "TestSuite"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

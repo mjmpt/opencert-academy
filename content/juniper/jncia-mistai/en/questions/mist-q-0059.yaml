@@ -1,0 +1,31 @@
+id: mist-q-0059
+exam: jncia-mistai
+exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
+objective_ids: [mist-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A logistics warehouse deploys hundreds of Zebra TC52 handheld scanners running the Marvis client app. Several scanners experience drops, and the engineer suspects a subset has mismatched radio firmware."
+question: "How does the Marvis Clients View Tree View help isolate those devices?"
+options:
+  - { id: a, text: "It automatically downgrades radio firmware on Android scanners over BLE" }
+  - { id: b, text: "It blocks non-conforming devices from authenticating to Access Assurance" }
+  - { id: c, text: "It captures raw 802.11 frames from the scanner's cellular modem" }
+  - { id: d, text: "It groups Marvis clients by manufacturer, device type, OS, radio hardware, and firmware version, flagging Outliers that do not conform to peers of the same model" }
+answer: [d]
+explanation:
+  correct: "The Marvis Clients View Tree View classifies devices running the Marvis client app by manufacturer, device type, OS, radio hardware, and firmware version, highlighting Outliers whose properties (such as radio firmware) differ from similar devices."
+  wrong:
+    a: "Marvis Clients View provides visibility and outlier detection; it does not push client OS/radio firmware over BLE."
+    b: "Flagging outliers in Marvis Clients View does not automatically block NAC authentication."
+    c: "Packet captures run on APs and switches, not from a client cellular modem."
+sources:
+  - url: https://www.mist.com/documentation/marvis-clients-view/
+    title: "Marvis Clients View, Juniper Mist Documentation"
+    checked: 2026-12-08
+    expect: ["outliers", "radio hardware and firmware version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

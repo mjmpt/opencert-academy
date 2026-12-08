@@ -1,0 +1,31 @@
+id: secai-q-0029
+exam: secaiplus
+exam_version: "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026"
+objective_ids: [secai-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regulated financial workload running in an AWS VPC must invoke Amazon Bedrock models without traversing the public internet, and security admins must restrict which AWS accounts and Bedrock actions can use that network path."
+question: "Which configuration meets both the private connectivity and access restriction requirements?"
+options:
+  - { id: a, text: "Route traffic through an internet gateway and rely solely on client-side TLS SNI inspection" }
+  - { id: b, text: "Disable IAM evaluation on the subnet so any EC2 instance can invoke custom models" }
+  - { id: c, text: "Assign public Elastic IP addresses to inference clients and allow 0.0.0.0/0 egress" }
+  - { id: d, text: "Deploy an AWS PrivateLink interface VPC endpoint for bedrock-runtime and attach a custom VPC endpoint policy" }
+answer: [d]
+explanation:
+  correct: "An AWS PrivateLink interface VPC endpoint keeps Amazon Bedrock traffic off the public internet, and attaching a custom endpoint policy restricts which principals, actions, and resources can be accessed through that endpoint."
+  wrong:
+    a: "Routing through an internet gateway exposes traffic to public internet paths."
+    b: "Disabling or loosening IAM controls violates least privilege and exposes Bedrock resources."
+    c: "Public Elastic IPs and open egress do not provide private VPC connectivity or endpoint-level policy enforcement."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+    title: "Use interface VPC endpoints (AWS PrivateLink) for Amazon Bedrock"
+    checked: 2026-12-08
+    expect: ["AWS PrivateLink", "endpoint policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
