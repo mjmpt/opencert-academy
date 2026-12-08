@@ -1,0 +1,16 @@
+id: sc500-q-0007
+exam: sc-500
+lang: pt-br
+scenario: "Você está configurando um Azure Key Vault para armazenar chaves gerenciadas pelo cliente (CMKs) para o Armazenamento do Azure e a Transparent Data Encryption do Azure SQL."
+question: "Quais duas configurações de proteção contra exclusão devem estar habilitadas no Key Vault?"
+options:
+  - { id: a, text: "Exclusão temporária e proteção contra limpeza" }
+  - { id: b, text: "Bloqueio ReadOnly e registro em log de diagnóstico" }
+  - { id: c, text: "Política de acesso ao cofre e SKU Standard" }
+  - { id: d, text: "Exceção de firewall e rotação automática de certificados" }
+explanation:
+  correct: "Tanto a exclusão temporária quanto a proteção contra limpeza são obrigatórias em qualquer Key Vault que armazene chaves gerenciadas pelo cliente, para que uma exclusão comprometida ou acidental não destrua permanentemente os dados criptografados."
+  wrong:
+    b: "Bloqueios de recursos e registros em log são bons controles de governança, mas não satisfazem o requisito de CMK da plataforma para proteção contra limpeza."
+    c: "O modelo de acesso e o SKU não protegem contra a limpeza permanente de chaves."
+    d: "A exceção de firewall e a rotação automática não impedem a exclusão permanente de chaves."

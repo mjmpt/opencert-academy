@@ -1,0 +1,16 @@
+id: sc500-q-0057
+exam: sc-500
+lang: zh-hant
+scenario: "您希望 SOC 工程師能執行 Security Copilot 提示詞、建置與共用提示詞手冊並使用核准的外掛程式，但不讓他們變更工作區資料落地設定或上傳自訂外掛程式。"
+question: "您應該設定哪一個 Security Copilot 角色與擁有者設定？"
+options:
+  - { id: a, text: "指派 Copilot Contributor 給工程師，並將自訂外掛程式管理限制為僅限擁有者（Owners only）" }
+  - { id: b, text: "將 Copilot Owner 指派給所有 SOC 工程師" }
+  - { id: c, text: "將 Microsoft Sentinel Automation Contributor 指派給工程師" }
+  - { id: d, text: "停用工作區中的所有 Microsoft 外掛程式" }
+explanation:
+  correct: "Copilot Contributor 可讓分析師執行提示詞與提示詞手冊，同時將自訂外掛程式管理限制為僅限 Copilot Owner，以防止未經授權的外掛程式上傳。"
+  wrong:
+    b: "Copilot Owner 會授與對工作區設定與角色指派的完整控制權。"
+    c: "Sentinel Automation Contributor 是 Sentinel 服務主體角色，而非 Security Copilot 角色。"
+    d: "停用 Microsoft 外掛程式會使分析師無法查詢 Sentinel 與 Defender XDR。"

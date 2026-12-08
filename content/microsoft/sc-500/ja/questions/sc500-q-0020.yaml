@@ -1,0 +1,16 @@
+id: sc500-q-0020
+exam: sc-500
+lang: ja
+scenario: "信頼された Microsoft サービスを許可しつつ、ファイアウォールが既定ですべてのネットワークをブロックするように、Azure CLI 経由で Azure Storage アカウントを更新しています。"
+question: "次の Azure CLI コマンドを完成させてください: az storage account update -n stprod01 -g rg-data --default-action ____ --bypass AzureServices"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Block" }
+  - { id: c, text: "Reject" }
+  - { id: d, text: "Private" }
+explanation:
+  correct: "`--default-action` パラメーターは `Allow` または `Deny` を受け付けます。`Deny` は明示的に許可された VNet、IP、および `--bypass AzureServices` 以外のすべてのネットワークをブロックします。"
+  wrong:
+    b: "`Block` は `az storage account update` の `--default-action` に有効な値ではありません。"
+    c: "`Reject` は `--default-action` に有効な値ではありません。"
+    d: "`Private` は `--default-action` に有効な値ではありません。"

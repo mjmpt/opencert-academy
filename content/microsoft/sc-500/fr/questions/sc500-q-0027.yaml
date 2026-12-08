@@ -1,0 +1,16 @@
+id: sc500-q-0027
+exam: sc-500
+lang: fr
+scenario: "Une VM dans un VNet ne parvient pas à joindre une API externe sur le port TCP 8443. Un NSG de sous-réseau et un NSG de carte réseau sont tous deux attachés, et vous voulez vérifier immédiatement quelle règle exacte rejette le paquet sortant."
+question: "Quel outil Azure Network Watcher devez-vous exécuter ?"
+options:
+  - { id: a, text: "IP flow verify" }
+  - { id: b, text: "Connection monitor" }
+  - { id: c, text: "Packet capture" }
+  - { id: d, text: "VPN troubleshoot" }
+explanation:
+  correct: "IP flow verify évalue un 5-tuple spécifique sur la carte réseau de la VM et indique Allowed ou Denied ainsi que le nom exact de la règle NSG ou AVNM gagnante."
+  wrong:
+    b: "Connection monitor suit la latence et l'accessibilité de bout en bout dans le temps plutôt que de nommer la règle NSG bloquante exacte."
+    c: "Packet capture enregistre le trafic brut sur la carte réseau de la VM, ce qui n'indique pas quelle règle NSG a rejeté un paquet sortant."
+    d: "VPN troubleshoot diagnostique les passerelles et connexions VPN, pas les règles NSG de VM."

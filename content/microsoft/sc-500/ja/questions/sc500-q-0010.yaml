@@ -1,0 +1,16 @@
+id: sc500-q-0010
+exam: sc-500
+lang: ja
+scenario: "Azure CLI を介して新しい Azure Key Vault をデプロイしており、RBAC 認可と取り消し不可能な削除保護が有効になっていることを確実にする必要があります。"
+question: "次の Azure CLI コマンドを完成させてください: az keyvault create -n kv-prod -g rg-sec --enable-rbac-authorization true --enable-____-protection true"
+options:
+  - { id: a, text: "purge" }
+  - { id: b, text: "soft" }
+  - { id: c, text: "lock" }
+  - { id: d, text: "vault" }
+explanation:
+  correct: "フラグ `--enable-purge-protection true` により消去保護が有効になり、保持期間が切れるまで論理的に削除されたコンテナーやキーを完全に消去できなくなります。"
+  wrong:
+    b: "論理的な削除は既定で有効であり、`--enable-soft-protection` ではなく `--enable-soft-delete` を使用します。"
+    c: "`az keyvault create` に `--enable-lock-protection` パラメーターはありません。"
+    d: "`az keyvault create` に `--enable-vault-protection` パラメーターはありません。"

@@ -1,0 +1,16 @@
+id: sc500-q-0030
+exam: sc-500
+lang: ja
+scenario: "Azure CLI を使用して、VM ネットワーク インターフェイスに適用されている AVNM セキュリティ管理者ルール、サブネット NSG ルール、および NIC NSG ルールの結合リストを表示したいと考えています。"
+question: "次の Azure CLI コマンドを完成させてください: az network nic ____ --resource-group rg-app --name vm-web-nic"
+options:
+  - { id: a, text: "list-effective-nsg" }
+  - { id: b, text: "show-effective-route-table" }
+  - { id: c, text: "test-ip-flow" }
+  - { id: d, text: "nsg-show" }
+explanation:
+  correct: "`az network nic list-effective-nsg` は、ネットワーク インターフェイス上で評価されるすべての有効なセキュリティ ルールを返します。"
+  wrong:
+    b: "`show-effective-route-table` は有効な UDR/BGP ルートを表示するものであり、セキュリティ ルールではありません。"
+    c: "`test-ip-flow` は `az network nic` ではなく `az network watcher` の配下にあります。"
+    d: "`nsg-show` は有効な `az network nic` サブコマンドではありません。"

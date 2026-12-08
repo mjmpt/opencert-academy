@@ -1,0 +1,16 @@
+id: sc500-q-0001
+exam: sc-500
+lang: zh-hant
+scenario: "您的安全團隊必須以 Just-in-Time 存取取代常駐的 Global Administrator 指派，並要求管理員每次啟用該角色時都必須使用硬體式抗網路釣魚 MFA。"
+question: "哪一組 Microsoft Entra ID 功能組合可以同時滿足這兩項需求？"
+options:
+  - { id: a, text: "處於已強制執行（Enforced）狀態的舊版個別使用者 MFA 與永久作用中角色指派" }
+  - { id: b, text: "連結至要求 Phishing-resistant MFA 之條件式存取驗證內容的 PIM 合格角色指派" }
+  - { id: c, text: "Microsoft Authenticator 數字比對搭配永久作用中角色指派" }
+  - { id: d, text: "自助式密碼重設（SSPR）結合簡訊一次性密碼" }
+explanation:
+  correct: "PIM 合格指派可移除常駐特權，而連結具備 Phishing-resistant MFA（FIDO2、Windows Hello 企業版或 CBA）的條件式存取驗證內容，則會在啟用時強制執行強式進階驗證。"
+  wrong:
+    a: "永久作用中指派會讓常駐特權全天候保持啟用狀態，且舊版個別使用者 MFA 不具備抗網路釣魚能力。"
+    c: "數字比對可阻擋 MFA 疲勞攻擊但無法防範 AiTM 網路釣魚代理，且永久指派未提供 Just-in-Time 權限提升。"
+    d: "SSPR 無法治理特權角色啟用，且簡訊容易遭受 SIM 卡劫持與攔截攻擊。"

@@ -1,0 +1,16 @@
+id: sc500-q-0049
+exam: sc-500
+lang: ko
+scenario: "관리자에게 기한 초과 알림을 자동으로 전송하면서 Defender for Cloud의 심각도 높음 권장 사항에 수정 소유자와 14일 SLA를 할당하려고 합니다."
+question: "어떤 Defender for Cloud 기능을 구성해야 합니까?"
+options:
+  - { id: a, text: "거버넌스 규칙(Governance rules)" }
+  - { id: b, text: "JIT VM 액세스 정책" }
+  - { id: c, text: "적응형 네트워크 강화" }
+  - { id: d, text: "Azure Bastion 공유 가능한 링크" }
+explanation:
+  correct: "Defender for Cloud의 거버넌스 규칙은 권장 사항 소유자를 할당하고 수정 기간(SLA)을 설정하며 소유자와 관리자에게 이메일 알림을 보냅니다."
+  wrong:
+    b: "JIT VM 액세스는 임시 RDP/SSH 포트 개방을 제어합니다."
+    c: "적응형 네트워크 강화는 트래픽 기준에 따라 NSG 규칙을 제안합니다."
+    d: "Bastion 공유 가능한 링크는 VM에 대한 브라우저 액세스를 제공합니다."

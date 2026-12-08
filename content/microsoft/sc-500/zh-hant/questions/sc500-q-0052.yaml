@@ -1,0 +1,16 @@
+id: sc500-q-0052
+exam: sc-500
+lang: zh-hant
+scenario: "您需要使用目前建議的架構，將來自內部部署 Palo Alto 防火牆的通用事件格式（CEF）記錄內嵌至 Microsoft Sentinel。"
+question: "您必須部署哪些元件？"
+options:
+  - { id: a, text: "執行 rsyslog/syslog-ng 並搭配 Azure Monitor Agent（AMA）與資料收集規則（DCR）的 Linux 記錄轉寄站 VM，寫入 CommonSecurityLog" }
+  - { id: b, text: "直接安裝在防火牆上的舊版 Log Analytics（MMA）代理程式" }
+  - { id: c, text: "指向防火牆的 Azure Bastion Standard" }
+  - { id: d, text: "Key Vault Event Grid 訂閱" }
+explanation:
+  correct: "CEF via AMA 使用執行 rsyslog 或 syslog-ng 加上 Azure Monitor Agent 與資料收集規則的 Linux 記錄轉寄站，將 CEF 事件內嵌至 `CommonSecurityLog`。"
+  wrong:
+    b: "舊版 MMA 代理程式已淘汰，且防火牆無法直接安裝該代理程式。"
+    c: "Azure Bastion 不會轉寄 CEF syslog 遙測。"
+    d: "Key Vault Event Grid 不會內嵌防火牆 CEF 記錄。"

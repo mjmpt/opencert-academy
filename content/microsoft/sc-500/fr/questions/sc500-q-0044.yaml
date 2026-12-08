@@ -1,0 +1,16 @@
+id: sc500-q-0044
+exam: sc-500
+lang: fr
+scenario: "Vous configurez un Azure Container Registry (ACR) qui doit être isolé derrière un Azure Private Endpoint et chiffrer les images stockées avec une clé gérée par le client dans Azure Key Vault."
+question: "Quel SKU ACR est requis ?"
+options:
+  - { id: a, text: "Premium" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Developer" }
+explanation:
+  correct: "Private Link (Private Endpoints), les règles de pare-feu et les clés gérées par le client (CMK) requièrent le SKU ACR Premium."
+  wrong:
+    b: "ACR Standard ne prend en charge ni les Private Endpoints ni les CMK."
+    c: "ACR Basic ne prend en charge ni les Private Endpoints ni les CMK."
+    d: "ACR ne possède pas de SKU Developer."

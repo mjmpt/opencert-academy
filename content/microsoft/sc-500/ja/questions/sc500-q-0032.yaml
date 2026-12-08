@@ -1,0 +1,16 @@
+id: sc500-q-0032
+exam: sc-500
+lang: ja
+scenario: "セキュリティ チームは、従業員が未承認のサードパーティ生成 AI Web サイトに独自のソース コードを貼り付けるのを防ぎ、同時に Microsoft 365 Copilot が Highly Confidential とラベル付けされたファイルを要約するのを防ぐ必要があります。"
+question: "両方のシナリオに対して統合された評価とワンクリック DLP ポリシーを提供する Microsoft Purview 機能はどれですか？"
+options:
+  - { id: a, text: "Microsoft Purview Data Security Posture Management (DSPM) for AI" }
+  - { id: b, text: "Azure Bastion セッション記録" }
+  - { id: c, text: "Azure Network Watcher NSG フロー ログ" }
+  - { id: d, text: "Microsoft Defender EASM" }
+explanation:
+  correct: "Microsoft Purview DSPM for AI は、週次の過剰共有評価、AI インタラクション ログ記録、Microsoft 365 Copilot 向け DLP、およびサードパーティ AI Web サイト向けの Endpoint DLP を提供します。"
+  wrong:
+    b: "Azure Bastion は VM の RDP/SSH セッションを記録するものであり、AI プロンプトや Copilot DLP ではありません。"
+    c: "NSG フロー ログはレイヤー 4 ネットワーク フローを記録するものであり、秘密度ラベルや AI ブラウザー アップロードではありません。"
+    d: "Defender EASM はパブリック インターネットに公開された資産を発見するものであり、内部の Purview DLP ポリシーではありません。"

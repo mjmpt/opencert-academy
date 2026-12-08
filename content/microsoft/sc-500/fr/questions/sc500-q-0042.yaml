@@ -1,0 +1,16 @@
+id: sc500-q-0042
+exam: sc-500
+lang: fr
+scenario: "Votre équipe utilise Azure Logic Apps (Consumption) pour traiter des flux d'intégration client incluant des clés API et des données personnelles. Les auditeurs signalent que toute personne disposant de l'accès RBAC Logic App Operator peut lire ces secrets en texte clair dans le Run History."
+question: "Quelle fonctionnalité Logic Apps masque les charges utiles sensibles dans le Run History ?"
+options:
+  - { id: a, text: "Activer Secure Inputs et Secure Outputs sur les actions sensibles du flux de travail" }
+  - { id: b, text: "Activer la suppression réversible Azure Backup" }
+  - { id: c, text: "Basculer la Logic App vers HTTP au lieu de HTTPS" }
+  - { id: d, text: "Attribuer Logic App Contributor à tous les opérateurs" }
+explanation:
+  correct: "L'activation de Secure Inputs et Secure Outputs sur les actions Logic Apps obfusque les données sensibles dans les journaux Run History afin que les opérateurs ne puissent pas lire les secrets ou les données personnelles."
+  wrong:
+    b: "La suppression réversible Azure Backup ne masque pas le Run History des Logic Apps."
+    c: "Utiliser HTTP affaiblit la sécurité du transport et ne masque pas le Run History."
+    d: "Attribuer Contributor accorde des autorisations encore plus larges plutôt que de masquer les charges utiles sensibles d'exécution."

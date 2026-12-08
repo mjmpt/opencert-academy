@@ -1,0 +1,16 @@
+id: sc500-q-0031
+exam: sc-500
+lang: de
+scenario: "Während eines Microsoft 365 Copilot-Pilotprojekts fragt ein Mitarbeitender Copilot nach Vorstandsvergütungen und erhält eine Zusammenfassung von einer SharePoint-Website, die für Jeder außer externen Benutzern (EEEU) freigegeben ist. Sie möchten eine langfristige Lösung, die autorisierten Führungskräften weiterhin erlaubt, Copilot auf dieser Website zu nutzen."
+question: "Was sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "SharePoint Data Access Governance (DAG)-Berichte verwenden, um Überfreigaben zu erkennen, und Restricted Access Control (RAC) anwenden, um die Website auf die Sicherheitsgruppe der Führungskräfte zu beschränken" }
+  - { id: b, text: "Microsoft 365 Copilot-Lizenzen für alle Führungskräfte deaktivieren" }
+  - { id: c, text: "Eingeschränkte SharePoint-Suche (RSS) dauerhaft als alleinige Berechtigungssteuerung aktivieren" }
+  - { id: d, text: "Alle Vertraulichkeitsbezeichnungen von der SharePoint-Website entfernen" }
+explanation:
+  correct: "DAG-Berichte spüren zu offen geteilte Websites auf, und Restricted Access Control (RAC) beschränkt den Websitezugriff auf eine explizite Sicherheitsgruppe, wodurch die eigentliche Berechtigungsursache behoben wird."
+  wrong:
+    b: "Das Entfernen von Lizenzen hindert autorisierte Führungskräfte an der Nutzung von Copilot, ohne die zugrunde liegende überfreigebene Website zu beheben."
+    c: "RSS blendet Websites nur vorübergehend aus dem mandantenweiten Suchindex von Copilot aus und entfernt keinen direkten SharePoint-Zugriff."
+    d: "Das Entfernen von Vertraulichkeitsbezeichnungen schwächt den Datenschutz, statt Websiteberechtigungen zu korrigieren."

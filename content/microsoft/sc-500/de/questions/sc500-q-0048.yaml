@@ -1,0 +1,16 @@
+id: sc500-q-0048
+exam: sc-500
+lang: de
+scenario: "Ein Red-Team entdeckt einen ungepatchten Jenkins-Server und einen verwaisten CNAME-Eintrag, der auf einen gelöschten Azure App Service auf einer Domäne verweist, die Ihr Marketingteam vor Jahren registriert und vergessen hat."
+question: "Welcher Microsoft-Sicherheitsdienst ist darauf ausgelegt, diese unbekannten externen Assets von außen nach innen zu entdecken?"
+options:
+  - { id: a, text: "Microsoft Defender External Attack Surface Management (Defender EASM)" }
+  - { id: b, text: "Azure Policy DeployIfNotExists" }
+  - { id: c, text: "Microsoft Defender for Key Vault" }
+  - { id: d, text: "Azure SQL-Sicherheitsrisikobewertung" }
+explanation:
+  correct: "Defender EASM durchsucht das öffentliche Internet ausgehend von bekannten Ausgangspunkten (Domänen, IPs, ASNs), um Schatten-IT, vergessene Domänen, Dangling DNS und offene Schwachstellen aus der Außenperspektive eines Angreifers zu entdecken."
+  wrong:
+    b: "Azure Policy bewertet nur bekannte Ressourcen innerhalb Ihrer angebundenen Azure-Verwaltungsgruppen und -Abonnements."
+    c: "Defender for Key Vault überwacht Zugriffstelemetrie von Key Vault."
+    d: "Die SQL-Sicherheitsrisikobewertung scannt bekannte Azure SQL-Datenbanken."

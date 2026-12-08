@@ -1,0 +1,16 @@
+id: sc500-q-0039
+exam: sc-500
+lang: zh-hant
+scenario: "由於核心認證限制，數部正式環境 Linux VM 無法執行客體安全代理程式，但您的安全團隊仍必須偵測其磁碟上的作業系統/套件 CVE 與潛伏惡意軟體。"
+question: "哪一項 Defender for Cloud 功能可提供此能力？"
+options:
+  - { id: a, text: "Defender for Servers Plan 2 中的無代理程式 VM 掃描" }
+  - { id: b, text: "Just-in-time（JIT）VM 存取" }
+  - { id: c, text: "Microsoft Defender for Servers Plan 1" }
+  - { id: d, text: "Azure Bastion 工作階段錄製" }
+explanation:
+  correct: "Defender for Servers Plan 2 包含無代理程式 VM 掃描，可在不安裝任何客體代理程式的情況下分析頻外磁碟快照中的 CVE 與惡意軟體。"
+  wrong:
+    b: "JIT VM 存取控制的是 RDP/SSH 的輸入 NSG 規則，不會掃描磁碟中的 CVE 或惡意軟體。"
+    c: "Plan 1 依賴 MDE 客體代理程式，不包含無代理程式掃描。"
+    d: "Azure Bastion 工作階段錄製擷取的是 RDP/SSH 視訊，而非磁碟 CVE 或惡意軟體。"

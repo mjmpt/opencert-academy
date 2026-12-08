@@ -1,0 +1,16 @@
+id: sc500-q-0055
+exam: sc-500
+lang: zh-hant
+scenario: "您正在 Microsoft Sentinel Log Analytics 工作區中建立一個自訂記錄資料表，以透過 Logs Ingestion API 儲存來自內部付款服務的 JSON 稽核記錄。"
+question: "請以有效的自訂資料表名稱尾碼完成 Azure CLI 命令：az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____"
+options:
+  - { id: a, text: "_CL" }
+  - { id: b, text: "_LOG" }
+  - { id: c, text: "_AZ" }
+  - { id: d, text: "_JSON" }
+explanation:
+  correct: "Azure Monitor Log Analytics / Microsoft Sentinel 中的自訂記錄資料表必須以 `_CL` 尾碼結尾。"
+  wrong:
+    b: "`_LOG` 並非 Log Analytics 中要求的自訂資料表尾碼。"
+    c: "`_AZ` 並非有效的自訂資料表尾碼。"
+    d: "`_JSON` 並非要求的自訂資料表尾碼。"

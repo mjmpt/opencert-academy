@@ -1,0 +1,16 @@
+id: sc500-q-0011
+exam: sc-500
+lang: pt-br
+scenario: "Você atribui uma política Modify do Azure Policy no escopo da assinatura para habilitar somente HTTPS em todas as contas de Armazenamento. Novas contas de armazenamento são atualizadas automaticamente, mas 18 contas existentes ainda aparecem como Não conformes."
+question: "O que você deve fazer para colocar as 18 contas de armazenamento existentes em conformidade?"
+options:
+  - { id: a, text: "Criar uma tarefa de correção para a atribuição de política usando sua identidade gerenciada" }
+  - { id: b, text: "Alterar o efeito da política de Modify para Audit" }
+  - { id: c, text: "Aplicar um bloqueio de recurso ReadOnly à assinatura" }
+  - { id: d, text: "Atribuir a função User Access Administrator a todos os proprietários de armazenamento" }
+explanation:
+  correct: "As políticas Modify e DeployIfNotExists aplicam-se automaticamente a recursos novos ou atualizados, enquanto recursos existentes não conformes exigem uma tarefa de correção."
+  wrong:
+    b: "Audit apenas registra a não conformidade; ele nunca modifica recursos existentes."
+    c: "Um bloqueio ReadOnly bloqueia modificações, impedindo a correção."
+    d: "Atribuir User Access Administrator não dispara a correção do Azure Policy."

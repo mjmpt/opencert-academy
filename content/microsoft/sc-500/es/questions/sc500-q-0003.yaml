@@ -1,0 +1,16 @@
+id: sc500-q-0003
+exam: sc-500
+lang: es
+scenario: "Está implementando un grupo de cinco instancias de Azure Virtual Machine Scale Set que necesitan permisos idénticos de Storage Blob Data Reader en una sola cuenta de almacenamiento, y desea aprovisionar previamente la asignación RBAC antes de implementar las VM."
+question: "¿Qué tipo de identidad debe utilizar?"
+options:
+  - { id: a, text: "Identidad administrada asignada por el sistema en cada VM" }
+  - { id: b, text: "Identidad administrada asignada por el usuario compartida entre las instancias" }
+  - { id: c, text: "Registro de aplicación con un secreto de cliente compartido" }
+  - { id: d, text: "Cuenta de usuario personal de Microsoft Entra" }
+explanation:
+  correct: "Una identidad administrada asignada por el usuario es un recurso independiente de Azure con un ciclo de vida propio, lo que permite aprovisionar previamente RBAC y compartirla entre varios recursos de cómputo."
+  wrong:
+    a: "Las identidades administradas asignadas por el sistema tienen una relación 1 a 1 con un único recurso y no pueden crearse ni recibir asignaciones RBAC antes de que exista el recurso de cómputo."
+    c: "Los secretos de cliente introducen riesgos de almacenamiento y rotación de credenciales que las identidades administradas eliminan."
+    d: "Las cuentas de usuario no deben utilizarse para cargas de trabajo no interactivas de servidor a servidor."

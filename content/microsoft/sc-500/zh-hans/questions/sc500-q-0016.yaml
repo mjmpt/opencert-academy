@@ -1,0 +1,16 @@
+id: sc500-q-0016
+exam: sc-500
+lang: zh-hans
+scenario: "一个合作伙伴应用程序目前使用服务 SAS 令牌向 Azure Blob 容器进行身份验证。一次安全审计要求能够在不轮换存储账户密钥的情况下，在发生泄漏时立即撤销该 SAS。"
+question: "您应如何配置？"
+options:
+  - { id: a, text: "将该服务 SAS 绑定到容器上的存储访问策略（或改用用户委派 SAS）" }
+  - { id: b, text: "生成一个 1 年有效期的账户 SAS" }
+  - { id: c, text: "在存储账户上启用基础结构加密" }
+  - { id: d, text: "将 --allow-blob-public-access 设置为 true" }
+explanation:
+  correct: "将服务 SAS 绑定到存储访问策略允许通过删除或修改策略立即撤销，无需轮换账户密钥；用户委派 SAS 也可以通过 Entra ID 撤销。"
+  wrong:
+    b: "临时账户 SAS 无法在不轮换存储账户密钥的情况下单独撤销。"
+    c: "基础结构加密提供静态双重加密，而非 SAS 撤销功能。"
+    d: "启用公共 Blob 访问会移除身份验证，而不是改进 SAS 撤销。"

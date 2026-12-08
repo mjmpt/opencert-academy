@@ -1,0 +1,16 @@
+id: sc500-q-0008
+exam: sc-500
+lang: es
+scenario: "Microsoft Defender for Cloud marca una alerta de gravedad alta que indica que un secreto de Key Vault fue enumerado desde un nodo de salida de Tor usando una entidad de servicio."
+question: "¿Qué plan de Defender for Cloud generó esta alerta y qué acción realiza?"
+options:
+  - { id: a, text: "Defender for Key Vault; genera una alerta por acceso anómalo y requiere firewall/RBAC o automatización para bloquear llamadas futuras" }
+  - { id: b, text: "Defender for Key Vault; elimina automáticamente en línea la entidad de servicio que realiza la llamada" }
+  - { id: c, text: "Defender CSPM; bloquea la dirección IP de Tor en la red troncal de Azure antes de que la solicitud llegue a Key Vault" }
+  - { id: d, text: "Defender for Resource Manager; rota automáticamente todos los secretos del almacén" }
+explanation:
+  correct: "Defender for Key Vault detecta accesos anómalos (como nodos de salida de Tor o volumen inusual) y genera alertas; no bloquea solicitudes en línea ni elimina entidades automáticamente."
+  wrong:
+    b: "Defender for Key Vault es de detección, no realiza bloqueo en línea ni eliminación automática."
+    c: "Defender CSPM evalúa la postura y analiza secretos expuestos; no actúa como firewall de red en tiempo de ejecución."
+    d: "Defender for Resource Manager supervisa operaciones del plano de control de ARM, no la enumeración de secretos de Key Vault, y tampoco rota secretos."

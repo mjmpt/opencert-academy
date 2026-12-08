@@ -1,0 +1,16 @@
+id: sc500-q-0042
+exam: sc-500
+lang: zh-hans
+scenario: "您的团队使用 Azure Logic Apps（消耗型）处理包含 API 密钥和个人数据的客户接入工作流。审计人员报告称，任何拥有 Logic App Operator RBAC 访问权限的人都可以在运行历史记录中以明文形式读取这些机密。"
+question: "哪项 Logic Apps 功能可以在运行历史记录中隐藏敏感负载？"
+options:
+  - { id: a, text: "在敏感工作流操作上启用安全输入 (Secure Inputs) 和安全输出 (Secure Outputs)" }
+  - { id: b, text: "启用 Azure 备份软删除" }
+  - { id: c, text: "将逻辑应用切换为使用 HTTP 而非 HTTPS" }
+  - { id: d, text: "向所有操作员分配 Logic App Contributor" }
+explanation:
+  correct: "在逻辑应用操作上启用安全输入和安全输出会混淆运行历史记录日志中的敏感数据，使操作员无法读取机密或 PII。"
+  wrong:
+    b: "Azure 备份软删除不会掩码逻辑应用运行历史记录。"
+    c: "使用 HTTP 会削弱传输安全性，且不会掩码运行历史记录。"
+    d: "分配 Contributor 会授予更宽泛的权限，而不是隐藏敏感运行负载。"

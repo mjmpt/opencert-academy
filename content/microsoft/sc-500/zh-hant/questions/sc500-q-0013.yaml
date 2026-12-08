@@ -1,0 +1,16 @@
+id: sc500-q-0013
+exam: sc-500
+lang: zh-hant
+scenario: "您的開發團隊希望在任何資源部署至 Azure 之前，於 GitHub 提取要求期間攔截不安全的 Terraform 與 Bicep 組態（例如公用儲存體或開放 SSH）。"
+question: "您應該設定哪一項 Defender for Cloud 功能？"
+options:
+  - { id: a, text: "Defender for Cloud DevOps Security，在 CI/CD 管線中搭配 Microsoft Security DevOps（MSDO）IaC 掃描" }
+  - { id: b, text: "Azure Network Watcher IP 流程驗證" }
+  - { id: c, text: "Microsoft Defender for Resource Manager" }
+  - { id: d, text: "Azure Backup 虛刪除" }
+explanation:
+  correct: "Defender for Cloud DevOps Security 將 MSDO 整合至 GitHub/Azure DevOps 管線，在部署前掃描 IaC 範本（Terraform、Bicep、ARM）並於提取要求上加上註解。"
+  wrong:
+    b: "IP 流程驗證是在部署後測試即時 VM NIC 流量，而非 IaC 程式碼。"
+    c: "Defender for Resource Manager 監控的是即時 ARM API 呼叫，而非部署前的 GitHub 提取要求。"
+    d: "Azure Backup 虛刪除保護的是備份復原點，而非 IaC 管線。"

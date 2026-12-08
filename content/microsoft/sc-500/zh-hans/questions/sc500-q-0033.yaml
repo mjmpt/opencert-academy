@@ -1,0 +1,16 @@
+id: sc500-q-0033
+exam: sc-500
+lang: zh-hans
+scenario: "一个使用 Microsoft Entra Agent ID 进行身份验证的自主 AI 代理疑似通过间接提示注入遭到操纵。您需要查看该代理能够触及的所有 Microsoft Graph 权限、Azure RBAC 角色和敏感数据存储。"
+question: "您应在何处分析该代理身份的爆炸半径？"
+options:
+  - { id: a, text: "Microsoft Defender XDR 暴露面管理 / 攻击面映射图" }
+  - { id: b, text: "Azure Key Vault 软删除边栏选项卡" }
+  - { id: c, text: "Azure 存储防火墙绕过设置" }
+  - { id: d, text: "Microsoft 365 管理中心计费页面" }
+explanation:
+  correct: "Microsoft Defender XDR 与暴露面管理中的 Microsoft Entra Agent ID 集成，用于可视化爆炸半径、发起人、权限以及多跳攻击路径。"
+  wrong:
+    b: "Key Vault 软删除显示已删除的保管库对象，而非代理身份攻击路径。"
+    c: "存储防火墙设置不会映射 Entra Agent ID 权限或 Graph 作用域。"
+    d: "计费页面显示许可证，而非安全爆炸半径。"

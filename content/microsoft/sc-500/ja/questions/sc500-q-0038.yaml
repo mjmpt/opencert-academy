@@ -1,0 +1,16 @@
+id: sc500-q-0038
+exam: sc-500
+lang: ja
+scenario: "ハブ VNet に単一の Azure Bastion インスタンスをデプロイし、ピアリングされた 3 つのスポーク VNet 内の VM への RDP および SSH アクセスを提供するとともに、ネイティブ CLI トンネリングとオンプレミス サーバーへの IP ベースの接続をサポートしたいと考えています。"
+question: "最低限必要な Azure Bastion SKU はどれですか？"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Developer" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Free" }
+explanation:
+  correct: "VNet ピアリングのサポート、ネイティブ クライアント トンネリング、および IP ベースの接続には Azure Bastion Standard (または Premium) が必要です。"
+  wrong:
+    b: "Developer SKU は VNet ピアリングやネイティブ クライアント サポートなしでポータル内の単一 VM に接続します。"
+    c: "Basic SKU は単一の VNet 内でのブラウザー ベースのアクセスのみをサポートします (ピアリング不可、ネイティブ クライアント不可、IP ベース接続不可)。"
+    d: "Azure Bastion に Free SKU はありません。"

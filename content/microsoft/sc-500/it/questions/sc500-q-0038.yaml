@@ -1,0 +1,16 @@
+id: sc500-q-0038
+exam: sc-500
+lang: it
+scenario: "Desidera distribuire una singola istanza di Azure Bastion in una VNet hub per fornire accesso RDP e SSH alle VM in tre VNet spoke in peering, oltre a supportare il tunneling da client CLI nativo e connessioni basate su IP verso server locali."
+question: "Quale SKU minimo di Azure Bastion è necessario?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Developer" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Free" }
+explanation:
+  correct: "Azure Bastion Standard (o Premium) è necessario per il supporto del peering VNet, il tunneling da client nativo e le connessioni basate su IP."
+  wrong:
+    b: "Lo SKU Developer si connette a una singola VM nel portale senza peering VNet o supporto per client nativo."
+    c: "Lo SKU Basic supporta l'accesso basato su browser solo all'interno di una singola VNet (nessun peering, nessun client nativo, nessuna connessione basata su IP)."
+    d: "Non esiste uno SKU Free per Azure Bastion."

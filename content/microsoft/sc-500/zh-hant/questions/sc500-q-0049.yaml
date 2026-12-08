@@ -1,0 +1,16 @@
+id: sc500-q-0049
+exam: sc-500
+lang: zh-hant
+scenario: "您希望在 Defender for Cloud 中為高嚴重性建議指派補救擁有者與 14 天 SLA，並在逾期時自動傳送通知給管理員。"
+question: "您應該設定哪一項 Defender for Cloud 功能？"
+options:
+  - { id: a, text: "治理規則（Governance rules）" }
+  - { id: b, text: "JIT VM 存取原則" }
+  - { id: c, text: "自適性網路強化" }
+  - { id: d, text: "Azure Bastion 可共用連結" }
+explanation:
+  correct: "Defender for Cloud 中的治理規則可指派建議擁有者、設定補救時間表（SLA），並向擁有者與管理員傳送電子郵件通知。"
+  wrong:
+    b: "JIT VM 存取控制的是暫時性的 RDP/SSH 連接埠開啟。"
+    c: "自適性網路強化根據流量基準線建議 NSG 規則。"
+    d: "Bastion 可共用連結提供對 VM 的瀏覽器存取。"

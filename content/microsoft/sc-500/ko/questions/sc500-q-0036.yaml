@@ -1,0 +1,16 @@
+id: sc500-q-0036
+exam: sc-500
+lang: ko
+scenario: "규정 준수 팀은 게스트 OS CPU를 소비하지 않고 Azure VM의 OS 디스크, 데이터 디스크, 임시 디스크 및 디스크 캐시가 모두 고객 관리형 키(CMK)로 암호화되도록 요구합니다."
+question: "어떤 디스크 암호화 옵션을 구성해야 합니까?"
+options:
+  - { id: a, text: "Disk Encryption Set을 사용한 호스트에서 암호화(Encryption at host)" }
+  - { id: b, text: "기본 서버 측 암호화(SSE)만 사용" }
+  - { id: c, text: "Azure Disk Encryption(BitLocker / DM-Crypt)" }
+  - { id: d, text: "암호화 없는 표준 보안 유형" }
+explanation:
+  correct: "호스트에서 암호화는 게스트 CPU 오버헤드 없이 Disk Encryption Set(CMK)을 사용하여 VM 호스트 수준에서 OS, 데이터, 임시 디스크 및 디스크 캐시를 암호화합니다."
+  wrong:
+    b: "기본 SSE는 임시 디스크나 VM 호스트 캐시를 CMK로 암호화하지 않습니다."
+    c: "Azure Disk Encryption은 게스트 OS 내부에서 BitLocker/DM-Crypt를 실행하므로 게스트 CPU를 소비합니다."
+    d: "표준 보안 유형만으로는 임시 디스크나 캐시를 CMK로 암호화하지 않습니다."

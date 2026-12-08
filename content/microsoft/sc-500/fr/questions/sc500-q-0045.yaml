@@ -1,0 +1,16 @@
+id: sc500-q-0045
+exam: sc-500
+lang: fr
+scenario: "Vous rédigez une stratégie XML entrante Azure API Management pour vérifier les jetons porteurs OAuth émis par Microsoft Entra ID avant de transmettre les requêtes à une API backend."
+question: "Complétez le nom de l'élément de stratégie APIM : <____ tenant-id=\"<tenant-id>\"><audiences><audience>api://orders</audience></audiences></____>"
+options:
+  - { id: a, text: "validate-azure-ad-token" }
+  - { id: b, text: "rate-limit-by-key" }
+  - { id: c, text: "ip-filter" }
+  - { id: d, text: "cors" }
+explanation:
+  correct: "`validate-azure-ad-token` (ou `validate-jwt`) valide les jetons porteurs OAuth 2.0 Microsoft Entra ID, les audiences et les revendications requises dans APIM."
+  wrong:
+    b: "`rate-limit-by-key` limite le nombre de requêtes plutôt que de valider les signatures et revendications JWT."
+    c: "`ip-filter` restreint les adresses IP clientes plutôt que de valider les jetons OAuth."
+    d: "`cors` configure les en-têtes Cross-Origin Resource Sharing, pas la validation JWT."

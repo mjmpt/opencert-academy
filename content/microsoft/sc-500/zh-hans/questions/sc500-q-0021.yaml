@@ -1,0 +1,16 @@
+id: sc500-q-0021
+exam: sc-500
+lang: zh-hans
+scenario: "一位医疗保健合规官要求，拥有 sysadmin 或 db_owner 特权的数据库管理员无法在 Azure SQL 数据库中查看明文患者社会安全号 (SSN)。"
+question: "哪项 Azure SQL 安全功能满足此要求？"
+options:
+  - { id: a, text: "Always Encrypted" }
+  - { id: b, text: "带客户管理密钥的透明数据加密 (TDE)" }
+  - { id: c, text: "动态数据掩码 (DDM)" }
+  - { id: d, text: "Azure SQL 审计" }
+explanation:
+  correct: "Always Encrypted 在数据到达 SQL Server 之前在客户端对敏感列进行加密，因此 DBA 和数据库引擎永远看不到明文。"
+  wrong:
+    b: "TDE 静态加密物理文件和备份，但查询数据库的 DBA 仍然能看到明文。"
+    c: "动态数据掩码是一种表示层掩码，不会阻止特权用户 (db_owner/sysadmin) 查看未掩码的数据。"
+    d: "审计记录查询以用于合规，它不会加密或向 DBA 隐藏列值。"

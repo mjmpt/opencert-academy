@@ -1,0 +1,16 @@
+id: sc500-q-0019
+exam: sc-500
+lang: ja
+scenario: "組織では静的なストレージ アカウント アクセス キーの使用を禁止しており、すべてのアプリケーションが Microsoft Entra ID を使用して Blob Storage に認証することを要求しています。"
+question: "共有キー認可とキー署名 SAS トークンの両方を無効化するストレージ アカウント プロパティはどれですか？"
+options:
+  - { id: a, text: "allowSharedKeyAccess を false に設定する" }
+  - { id: b, text: "allowBlobPublicAccess を false に設定する" }
+  - { id: c, text: "supportsHttpsTrafficOnly を true に設定する" }
+  - { id: d, text: "requireInfrastructureEncryption を true に設定する" }
+explanation:
+  correct: "`allowSharedKeyAccess` を `false` に設定すると、共有キーまたはキー署名アカウント/サービス SAS トークンで認可されたすべての要求が拒否され、Microsoft Entra ID が強制されます。"
+  wrong:
+    b: "`allowBlobPublicAccess` は匿名のパブリック アクセスのみを無効化し、共有キーや SAS トークンは無効化しません。"
+    c: "`supportsHttpsTrafficOnly` は HTTPS トランスポートを強制するものであり、Entra ID 認証ではありません。"
+    d: "`requireInfrastructureEncryption` は保存時の二重暗号化を有効にします。"

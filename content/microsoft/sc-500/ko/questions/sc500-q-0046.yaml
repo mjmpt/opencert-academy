@@ -1,0 +1,16 @@
+id: sc500-q-0046
+exam: sc-500
+lang: ko
+scenario: "SOC에서 취약성과 민감한 데이터가 있는 스토리지 계정에 도달할 수 있는 관리 ID를 보유한 인터넷 노출 VM을 식별하여 Defender for Cloud 권장 사항의 우선 순위를 지정하려고 합니다."
+question: "어떤 Defender for Cloud 기능이 이 컨텍스트 기반 그래프 분석을 제공합니까?"
+options:
+  - { id: a, text: "Microsoft Defender CSPM 공격 경로 분석 및 Cloud Security Explorer" }
+  - { id: b, text: "기본 CSPM 보안 점수만 사용" }
+  - { id: c, text: "Azure Network Watcher 패킷 캡처" }
+  - { id: d, text: "Microsoft Sentinel 데이터 수집 규칙" }
+explanation:
+  correct: "Microsoft Defender CSPM은 클라우드 보안 그래프를 구축하여 악용 가능한 공격 경로를 표시하고 엔지니어가 Cloud Security Explorer에서 그래프 쿼리를 실행할 수 있도록 합니다."
+  wrong:
+    b: "기본 CSPM은 공격 경로 분석이나 Cloud Security Explorer 없이 평면 권장 사항 목록과 보안 점수만 제공합니다."
+    c: "패킷 캡처는 클라우드 IAM 및 데이터 공격 경로가 아니라 VM 네트워크 패킷을 검사합니다."
+    d: "Sentinel DCR은 클라우드 태세 공격 경로를 계산하는 대신 수집된 로그를 필터링합니다."

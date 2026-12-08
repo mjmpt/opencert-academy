@@ -1,0 +1,16 @@
+id: sc500-q-0037
+exam: sc-500
+lang: de
+scenario: "Sie stellen eine Azure-VM der Generation 2 mit Trusted Launch (aktiviertes Secure Boot und vTPM) bereit und möchten, dass Microsoft Defender for Cloud die Startintegrität überprüft und bei Abweichungen warnt."
+question: "Welche VM-Erweiterung muss auf der VM installiert sein?"
+options:
+  - { id: a, text: "GuestAttestation" }
+  - { id: b, text: "AzureMonitorLinuxAgent" }
+  - { id: c, text: "CustomScriptExtension" }
+  - { id: d, text: "AzureBackupWindows" }
+explanation:
+  correct: "Die Erweiterung GuestAttestation liest vTPM-PCR-Messwerte aus und meldet den Attestierungsstatus der Startintegrität an Microsoft Defender for Cloud."
+  wrong:
+    b: "AzureMonitorLinuxAgent sammelt Protokolle/Metriken für Azure Monitor und Sentinel, keine vTPM-Startattestierung."
+    c: "CustomScriptExtension führt beliebige Skripte aus, keine Startintegritätsattestierung."
+    d: "AzureBackupWindows übernimmt VM-Sicherungen, keine Trusted Launch-Attestierung."

@@ -1,0 +1,16 @@
+id: sc500-q-0011
+exam: sc-500
+lang: zh-hant
+scenario: "您在訂用帳戶範圍指派了一個 Modify Azure Policy，以在所有儲存體帳戶上啟用僅限 HTTPS。新的儲存體帳戶會自動更新，但 18 個現有儲存體帳戶仍顯示為「不相容（Non-compliant）」。"
+question: "您必須採取什麼行動，才能讓這 18 個現有儲存體帳戶符合合規性？"
+options:
+  - { id: a, text: "使用原則指派的受控識別為該原則指派建立補救工作（remediation task）" }
+  - { id: b, text: "將原則效果從 Modify 變更為 Audit" }
+  - { id: c, text: "對該訂用帳戶套用 ReadOnly 資源鎖定" }
+  - { id: d, text: "將 User Access Administrator 角色指派給所有儲存體擁有者" }
+explanation:
+  correct: "Modify 與 DeployIfNotExists 原則會自動套用至新建或更新的資源，而現有的不合規資源則需要透過補救工作來進行修正。"
+  wrong:
+    b: "Audit 只會記錄不合規狀況，絕不會修改現有資源。"
+    c: "ReadOnly 鎖定會封鎖修改作業，進而阻止補救執行。"
+    d: "指派 User Access Administrator 並不會觸發 Azure Policy 補救。"

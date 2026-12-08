@@ -1,0 +1,16 @@
+id: sc500-q-0022
+exam: sc-500
+lang: ko
+scenario: "Azure SQL Database 논리 서버에서 SQL 취약성 평가를 사용하도록 설정하고 있으며 스캔 보고서용 전용 Azure Storage 계정을 프로비저닝하거나 관리하지 않고 매주 스캔을 실행하고자 합니다."
+question: "어떤 구성 모드를 선택해야 합니까?"
+options:
+  - { id: a, text: "빠른 구성(Express configuration)" }
+  - { id: b, text: "클래식 구성(Classic configuration)" }
+  - { id: c, text: "수동 PowerShell 기준 모드" }
+  - { id: d, text: "Event Hubs 스트리밍 모드" }
+explanation:
+  correct: "빠른 구성은 SQL 취약성 평가의 권장 모드이며 고객 스토리지 계정 없이 스캔 결과를 내부적으로 저장합니다."
+  wrong:
+    b: "클래식 구성은 JSON 스캔 보고서를 저장하기 위해 전용 Azure Storage 계정을 구성해야 합니다."
+    c: "PowerShell 기준 모드는 VA 스토리지 구성 옵션이 아닙니다."
+    d: "Event Hubs는 SQL 취약성 평가 구성 모드가 아니라 감사 대상입니다."

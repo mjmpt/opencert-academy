@@ -1,0 +1,16 @@
+id: sc500-q-0024
+exam: sc-500
+lang: zh-hant
+scenario: "您的 SOC 希望針對在 Azure SQL Database 上執行的所有結構描述變更、失敗登入與查詢，執行即時 KQL 搜捕查詢與 Sentinel 分析規則。"
+question: "您應該啟用哪一個 Azure SQL 稽核目的地？"
+options:
+  - { id: a, text: "Log Analytics 工作區" }
+  - { id: b, text: "僅 Azure Blob 儲存體不可變容器" }
+  - { id: c, text: "Azure Key Vault AuditEvent" }
+  - { id: d, text: "本機 VM Windows 事件記錄" }
+explanation:
+  correct: "將 Azure SQL 稽核記錄傳送至 Log Analytics 工作區，可讓它們立即在 KQL 與 Microsoft Sentinel 中受查詢。"
+  wrong:
+    b: "Azure 儲存體最適合低成本封存，而非即時 KQL 搜捕或 Sentinel 分析規則。"
+    c: "Key Vault AuditEvent 記錄的是保存庫機密/金鑰作業，而非 SQL 資料庫查詢。"
+    d: "Azure SQL Database 是一項 PaaS 服務，沒有可供存取的 VM Windows 事件記錄。"

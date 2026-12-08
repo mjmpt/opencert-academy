@@ -1,0 +1,16 @@
+id: sc500-q-0057
+exam: sc-500
+lang: ko
+scenario: "SOC 엔지니어가 작업 영역 데이터 상주 설정을 변경하거나 사용자 지정 플러그인을 업로드하지 못하게 하면서 Security Copilot 프롬프트를 실행하고, 프롬프트북을 빌드 및 공유하며, 승인된 플러그인을 사용할 수 있도록 하려고 합니다."
+question: "어떤 Security Copilot 역할과 Owner 설정을 구성해야 합니까?"
+options:
+  - { id: a, text: "엔지니어에게 Copilot Contributor를 할당하고 사용자 지정 플러그인 관리를 Owners only로 제한합니다." }
+  - { id: b, text: "모든 SOC 엔지니어에게 Copilot Owner를 할당합니다." }
+  - { id: c, text: "엔지니어에게 Microsoft Sentinel Automation Contributor를 할당합니다." }
+  - { id: d, text: "작업 영역의 모든 Microsoft 플러그인을 비활성화합니다." }
+explanation:
+  correct: "Copilot Contributor는 분석가가 프롬프트와 프롬프트북을 실행할 수 있도록 하며, 사용자 지정 플러그인 관리를 Copilot Owners로 제한하면 무단 플러그인 업로드를 방지할 수 있습니다."
+  wrong:
+    b: "Copilot Owner는 작업 영역 설정과 역할 할당에 대한 전체 제어 권한을 부여합니다."
+    c: "Sentinel Automation Contributor는 Security Copilot 역할이 아니라 Sentinel 서비스 주체 역할입니다."
+    d: "Microsoft 플러그인을 비활성화하면 분석가가 Sentinel과 Defender XDR을 쿼리하지 못하게 됩니다."

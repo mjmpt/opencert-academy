@@ -1,0 +1,16 @@
+id: sc500-q-0056
+exam: sc-500
+lang: zh-hans
+scenario: "一名一级分析人员在 Microsoft Security Copilot 中被分配了 Copilot Contributor 角色，但在要求 Security Copilot 总结 Microsoft Sentinel 事件时收到授权错误。"
+question: "为什么该请求失败？"
+options:
+  - { id: a, text: "Security Copilot 使用代表 (OBO) 授权，且该分析人员在 Sentinel 工作区上缺乏 Microsoft Sentinel Reader/Responder RBAC 权限" }
+  - { id: b, text: "只有 Copilot Owners 才能总结 Sentinel 事件" }
+  - { id: c, text: "Security Copilot 要求每个分析人员账户都拥有 Global Administrator" }
+  - { id: d, text: "该分析人员需要对 SCU 容量资源拥有 Azure 订阅 Owner 权限" }
+explanation:
+  correct: "Security Copilot 强制执行代表 (OBO) 授权；分析人员必须在底层产品中持有必需的 RBAC 角色（例如 Sentinel Reader/Responder）才能访问其数据。"
+  wrong:
+    b: "如果 Copilot Contributors 拥有 Sentinel RBAC 权限且启用了 Sentinel 插件，就可以调查 Sentinel 事件。"
+    c: "使用 Security Copilot 的分析人员不需要 Global Administrator。"
+    d: "SCU 容量上的 Azure RBAC 治理容量置备/缩放，而非运行提示词。"

@@ -1,0 +1,16 @@
+id: sc500-q-0024
+exam: sc-500
+lang: zh-hans
+scenario: "您的 SOC 希望对针对 Azure SQL 数据库执行的所有架构更改、失败登录和查询运行实时 KQL 狩猎查询和 Sentinel 分析规则。"
+question: "您应启用哪个 Azure SQL 审计目标？"
+options:
+  - { id: a, text: "Log Analytics 工作区" }
+  - { id: b, text: "仅 Azure Blob 存储不可变容器" }
+  - { id: c, text: "Azure Key Vault AuditEvent" }
+  - { id: d, text: "本地 VM Windows 事件日志" }
+explanation:
+  correct: "将 Azure SQL 审计日志发送到 Log Analytics 工作区使其可以立即在 KQL 和 Microsoft Sentinel 中进行查询。"
+  wrong:
+    b: "Azure 存储最适合低成本归档，而不适合实时 KQL 狩猎或 Sentinel 分析规则。"
+    c: "Key Vault AuditEvent 记录保管库机密/密钥操作，而非 SQL 数据库查询。"
+    d: "Azure SQL 数据库是 PaaS 服务，没有可访问的 VM Windows 事件日志。"

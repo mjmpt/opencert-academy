@@ -1,0 +1,16 @@
+id: sc500-q-0017
+exam: sc-500
+lang: it
+scenario: "Ha impostato l'azione predefinita del firewall di un account Azure Storage su Deny e ha aggiunto l'indirizzo IP pubblico della Sua VM Azure all'elenco degli IP consentiti. Tuttavia, gli script eseguiti su quella VM nella stessa area Azure ricevono ancora 403 AuthorizationFailure."
+question: "Perché la connessione fallisce e come si risolve?"
+options:
+  - { id: a, text: "Il traffico delle VM Azure nella stessa area utilizza IP interni di Azure; aggiunga la regola della subnet VNet della VM (endpoint di servizio) oppure utilizzi un Private Endpoint" }
+  - { id: b, text: "I firewall di Storage bloccano solo gli indirizzi IPv6, quindi occorre disabilitare IPv6 sulla VM" }
+  - { id: c, text: "È necessario abilitare l'accesso Shared Key sull'account di archiviazione" }
+  - { id: d, text: "È necessario impostare la versione TLS minima su 1.0" }
+explanation:
+  correct: "Il traffico dalle VM nella stessa area Azure verso Azure Storage viaggia su indirizzi IP interni di Azure, aggirando gli elenchi di IP pubblici consentiti. Utilizzi una regola di subnet VNet o un Private Endpoint."
+  wrong:
+    b: "Le regole IP del firewall di Storage valutano IPv4; il problema è l'instradamento interno Azure, non IPv6."
+    c: "L'accesso Shared Key non aggira le regole del firewall di rete."
+    d: "Abbassare TLS a 1.0 indebolisce la sicurezza e non risolve l'instradamento del firewall."

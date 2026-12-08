@@ -1,0 +1,16 @@
+id: sc500-q-0046
+exam: sc-500
+lang: es
+scenario: "Su SOC desea priorizar las recomendaciones de Defender for Cloud identificando qué VM expuestas a Internet contienen vulnerabilidades e identidades administradas que podrían alcanzar cuentas de almacenamiento con datos confidenciales."
+question: "¿Qué capacidad de Defender for Cloud proporciona este análisis contextual en grafo?"
+options:
+  - { id: a, text: "Análisis de rutas de ataque de Microsoft Defender CSPM y Cloud Security Explorer" }
+  - { id: b, text: "Solo Puntuación segura de Foundational CSPM" }
+  - { id: c, text: "Captura de paquetes de Azure Network Watcher" }
+  - { id: d, text: "Reglas de recopilación de datos de Microsoft Sentinel" }
+explanation:
+  correct: "Microsoft Defender CSPM construye Cloud Security Graph para mostrar rutas de ataque explotables y permitir a los ingenieros ejecutar consultas en grafo en Cloud Security Explorer."
+  wrong:
+    b: "Foundational CSPM proporciona una lista plana de recomendaciones y Puntuación segura sin análisis de rutas de ataque ni Cloud Security Explorer."
+    c: "La captura de paquetes inspecciona paquetes de red de VM, no rutas de ataque de IAM y datos en la nube."
+    d: "Las DCR de Sentinel filtran registros ingeridos en lugar de calcular rutas de ataque de postura en la nube."

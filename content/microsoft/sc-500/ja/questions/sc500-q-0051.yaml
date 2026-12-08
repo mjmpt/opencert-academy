@@ -1,0 +1,16 @@
+id: sc500-q-0051
+exam: sc-500
+lang: ja
+scenario: "Tier 1 SOC アナリストを Microsoft Sentinel にオンボーディングしています。アナリストはインシデントのトリアージ、割り当て、コメント追加、および終了を行う必要がありますが、分析ルールやデータ コネクタの作成や変更はできないようにする必要があります。"
+question: "どの組み込み Sentinel RBAC ロールを割り当てる必要がありますか？"
+options:
+  - { id: a, text: "Microsoft Sentinel Responder" }
+  - { id: b, text: "Microsoft Sentinel Contributor" }
+  - { id: c, text: "Microsoft Sentinel Reader" }
+  - { id: d, text: "Microsoft Sentinel Automation Contributor" }
+explanation:
+  correct: "Microsoft Sentinel Responder では、アナリストが分析ルールを作成または編集する権限を持たずに、データを表示し、インシデントを管理 (割り当て、トリアージ、終了) できます。"
+  wrong:
+    b: "Sentinel Contributor は分析ルールやブックの作成および編集も許可するため、最小特権に違反します。"
+    c: "Sentinel Reader は読み取り専用であり、インシデントの割り当て、更新、または終了ができません。"
+    d: "Sentinel Automation Contributor は自動化ルールからプレイブックを実行するために Sentinel のサービス プリンシパルが使用するものであり、人間のアナリスト向けではありません。"

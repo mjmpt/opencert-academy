@@ -1,0 +1,16 @@
+id: sc500-q-0051
+exam: sc-500
+lang: fr
+scenario: "Vous intégrez des analystes SOC de niveau 1 à Microsoft Sentinel. Ils doivent trier, attribuer, commenter et fermer les incidents, mais ne doivent pas pouvoir créer ou modifier les règles d'analyse ni les connecteurs de données."
+question: "Quel rôle RBAC intégré de Sentinel devez-vous attribuer ?"
+options:
+  - { id: a, text: "Microsoft Sentinel Responder" }
+  - { id: b, text: "Microsoft Sentinel Contributor" }
+  - { id: c, text: "Microsoft Sentinel Reader" }
+  - { id: d, text: "Microsoft Sentinel Automation Contributor" }
+explanation:
+  correct: "Microsoft Sentinel Responder permet aux analystes de consulter les données et de gérer les incidents (attribuer, trier, fermer) sans autorisation pour créer ou modifier des règles d'analyse."
+  wrong:
+    b: "Sentinel Contributor permet également de créer et modifier des règles d'analyse et des classeurs, enfreignant le moindre privilège."
+    c: "Sentinel Reader est en lecture seule et ne peut ni attribuer, ni mettre à jour, ni fermer d'incidents."
+    d: "Sentinel Automation Contributor est utilisé par le principal de service de Sentinel pour exécuter des playbooks depuis les règles d'automatisation, pas pour les analystes humains."

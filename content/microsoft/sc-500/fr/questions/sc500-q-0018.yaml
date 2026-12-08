@@ -1,0 +1,16 @@
+id: sc500-q-0018
+exam: sc-500
+lang: fr
+scenario: "Les clients téléversent des PDF dans un conteneur Azure Blob. Vous avez activé Microsoft Defender for Storage On-upload malware scanning, et vous devez empêcher les applications de back-office de lire tout blob qui n'a pas passé l'analyse avec succès."
+question: "Quels deux mécanismes appliquent cela automatiquement ?"
+options:
+  - { id: a, text: "Abonner une Azure Function aux événements Event Grid MalwareScanningResult pour mettre en quarantaine les blobs malveillants, et appliquer une condition ABAC Azure RBAC vérifiant la balise d'index de blob Malware Scanning scan result" }
+  - { id: b, text: "Activer la suppression réversible sur le compte de stockage et attendre 14 jours avant de lire" }
+  - { id: c, text: "Compter sur Defender for Storage pour supprimer automatiquement les blobs malveillants lors du téléversement" }
+  - { id: d, text: "Désactiver les points de terminaison privés sur le compte de stockage" }
+explanation:
+  correct: "Defender for Storage écrit le verdict d'analyse dans les balises d'index de blob et émet des événements Event Grid plutôt que de supprimer automatiquement les blobs ; combiner la quarantaine Event Grid avec une condition ABAC bloque les lectures jusqu'à validation."
+  wrong:
+    b: "La suppression réversible conserve les blobs supprimés ; elle n'empêche pas la lecture des blobs infectés."
+    c: "Defender for Storage signale les verdicts et ne supprime pas automatiquement les blobs."
+    d: "Désactiver les points de terminaison privés affaiblit la sécurité réseau et ne filtre pas les programmes malveillants."

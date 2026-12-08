@@ -1,0 +1,16 @@
+id: sc500-q-0007
+exam: sc-500
+lang: es
+scenario: "Está configurando un Azure Key Vault para almacenar claves administradas por el cliente (CMK) para Azure Storage y Transparent Data Encryption de Azure SQL."
+question: "¿Qué dos opciones de protección contra eliminación deben estar habilitadas en el Key Vault?"
+options:
+  - { id: a, text: "Eliminación temporal y protección contra purga" }
+  - { id: b, text: "Bloqueo ReadOnly y registro de diagnóstico" }
+  - { id: c, text: "Directiva de acceso del almacén y SKU Standard" }
+  - { id: d, text: "Omisión del firewall y rotación automática de certificados" }
+explanation:
+  correct: "Tanto la eliminación temporal como la protección contra purga son obligatorias en cualquier Key Vault que almacene claves administradas por el cliente para que una eliminación accidental o malintencionada no pueda destruir permanentemente los datos cifrados."
+  wrong:
+    b: "Los bloqueos de recursos y el registro son buenos controles de gobernanza, pero no satisfacen el requisito de plataforma de CMK de protección contra purga."
+    c: "El modelo de acceso y la SKU no protegen contra la purga permanente de claves."
+    d: "La omisión del firewall y la rotación automática no impiden la eliminación permanente de claves."

@@ -1,0 +1,16 @@
+id: sc500-q-0019
+exam: sc-500
+lang: zh-hant
+scenario: "貴組織禁止使用靜態儲存體帳戶存取金鑰，並要求所有應用程式皆使用 Microsoft Entra ID 向 Blob 儲存體進行驗證。"
+question: "哪一個儲存體帳戶屬性會同時停用共用金鑰授權與金鑰簽署的 SAS 權杖？"
+options:
+  - { id: a, text: "將 allowSharedKeyAccess 設為 false" }
+  - { id: b, text: "將 allowBlobPublicAccess 設為 false" }
+  - { id: c, text: "將 supportsHttpsTrafficOnly 設為 true" }
+  - { id: d, text: "將 requireInfrastructureEncryption 設為 true" }
+explanation:
+  correct: "將 `allowSharedKeyAccess` 設為 `false` 會拒絕所有使用共用金鑰或金鑰簽署之帳戶/服務 SAS 權杖進行授權的要求，進而強制使用 Microsoft Entra ID。"
+  wrong:
+    b: "allowBlobPublicAccess 僅停用匿名公用存取，不會停用共用金鑰或 SAS 權杖。"
+    c: "supportsHttpsTrafficOnly 強制執行 HTTPS 傳輸，而非 Entra ID 驗證。"
+    d: "requireInfrastructureEncryption 用於啟用待用雙重加密。"

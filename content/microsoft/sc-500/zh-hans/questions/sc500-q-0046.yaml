@@ -1,0 +1,16 @@
+id: sc500-q-0046
+exam: sc-500
+lang: zh-hans
+scenario: "您的 SOC 希望通过识别哪些暴露于 Internet 的 VM 存在漏洞且持有能够访问包含敏感数据的存储账户的托管标识，来排列 Defender for Cloud 建议的优先级。"
+question: "Defender for Cloud 的哪项功能提供这种上下文图分析？"
+options:
+  - { id: a, text: "Microsoft Defender CSPM 攻击路径分析与 Cloud Security Explorer" }
+  - { id: b, text: "仅基础 CSPM 安全分数" }
+  - { id: c, text: "Azure Network Watcher 数据包捕获" }
+  - { id: d, text: "Microsoft Sentinel 数据收集规则" }
+explanation:
+  correct: "Microsoft Defender CSPM 构建云安全图，用于揭示可利用的攻击路径，并支持工程师在 Cloud Security Explorer 中运行图查询。"
+  wrong:
+    b: "基础 CSPM 提供扁平建议列表和安全分数，不包含攻击路径分析或 Cloud Security Explorer。"
+    c: "数据包捕获检查 VM 网络数据包，而非云 IAM 和数据攻击路径。"
+    d: "Sentinel DCR 过滤引入的日志，而不是计算云态势攻击路径。"

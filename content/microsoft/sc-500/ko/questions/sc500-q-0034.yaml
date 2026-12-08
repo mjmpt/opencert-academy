@@ -1,0 +1,16 @@
+id: sc500-q-0034
+exam: sc-500
+lang: ko
+scenario: "Azure API Management(APIM)를 AI Gateway로 Microsoft Foundry 앞에 배치하고 있습니다. 단일 클라이언트 애플리케이션이 백엔드 분당 토큰 수(TPM) 할당량을 소진하지 못하도록 차단하고 정적 API 키 없이 APIM이 Foundry에 인증하도록 해야 합니다."
+question: "inbound 섹션에서 어떤 두 가지 APIM 정책을 구성해야 합니까?"
+options:
+  - { id: a, text: "llm-token-limit 및 authentication-managed-identity" }
+  - { id: b, text: "cors 및 cache-lookup만 구성" }
+  - { id: c, text: "HTTP 요청 수 기준 rate-limit만 구성 및 Basic 인증 헤더" }
+  - { id: d, text: "mock-response 및 set-backend-service만 구성" }
+explanation:
+  correct: "`llm-token-limit`은 호출자별 토큰 기반 속도 제한을 적용하고, `authentication-managed-identity`는 정적 API 키 없이 APIM을 Microsoft Foundry에 인증합니다."
+  wrong:
+    b: "CORS와 캐싱은 토큰 속도 제한을 적용하거나 APIM을 Foundry에 인증하지 않습니다."
+    c: "HTTP 요청 수 제한은 프롬프트 토큰 크기를 무시하며 Basic 인증은 정적 자격 증명을 사용합니다."
+    d: "mock-response는 라이브 Foundry 호출을 보호하는 대신 정적 페이로드를 반환합니다."

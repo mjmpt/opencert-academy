@@ -1,0 +1,16 @@
+id: sc500-q-0014
+exam: sc-500
+lang: de
+scenario: "Sie müssen einem Junior-Team die Berechtigung delegieren, Anmeldeinformationen einer einzelnen bestimmten Microsoft Entra-Anwendungsregistrierung zu aktualisieren, ohne andere App-Registrierungen im Mandanten ändern zu können."
+question: "Was sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Eine benutzerdefinierte Microsoft Entra-Rolle mit microsoft.directory/applications/credentials/update erstellen und eingegrenzt auf genau diese Anwendungsregistrierung zuweisen" }
+  - { id: b, text: "Die integrierte Rolle Application Administrator auf Mandantenebene zuweisen" }
+  - { id: c, text: "Eine benutzerdefinierte Azure RBAC-Rolle mit Microsoft.Compute/*-Aktionen erstellen" }
+  - { id: d, text: "Die Azure-Ressourcengruppenrolle Contributor zuweisen" }
+explanation:
+  correct: "Benutzerdefinierte Microsoft Entra-Rollen unterstützen feingranulare `microsoft.directory/*`-Berechtigungen und können auf eine einzelne Anwendungsregistrierung oder Administrative Unit eingegrenzt werden."
+  wrong:
+    b: "Application Administrator gewährt breite Verwaltungsrechte über alle Anwendungen im Verzeichnis."
+    c: "Benutzerdefinierte Azure RBAC-Rollen steuern Azure-Ressourcen, keine Microsoft Entra-Anwendungsregistrierungen."
+    d: "Resource Group Contributor gilt für Azure-Ressourcen, nicht für Entra-Verzeichnisobjekte."

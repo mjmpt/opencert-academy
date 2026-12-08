@@ -1,0 +1,16 @@
+id: sc500-q-0054
+exam: sc-500
+lang: fr
+scenario: "La conformité réglementaire impose de conserver les enregistrements CommonSecurityLog de Microsoft Sentinel pendant 5 ans. Vous souhaitez 90 jours d'alerte KQL interactive rapide et 5 ans de stockage à faible coût dans la même table Log Analytics."
+question: "Comment devez-vous configurer la rétention sur la table CommonSecurityLog ?"
+options:
+  - { id: a, text: "Définir la rétention interactive sur 90 jours et la rétention totale (incluant la rétention à long terme) sur 1 826 jours sur CommonSecurityLog" }
+  - { id: b, text: "Définir la rétention interactive de tout l'espace de travail sur 730 jours" }
+  - { id: c, text: "Passer CommonSecurityLog au niveau Auxiliary pour 90 jours uniquement" }
+  - { id: d, text: "Supprimer les journaux après 90 jours et compter sur la suppression réversible Azure Backup" }
+explanation:
+  correct: "Définir la rétention interactive par table sur 90 jours (incluse gratuitement dans Sentinel) et la rétention totale jusqu'à 12 ans stocke les données plus anciennes en rétention à long terme à faible coût dans la même table."
+  wrong:
+    b: "La rétention interactive de 730 jours à l'échelle de l'espace de travail est coûteuse et reste inférieure à 5 ans."
+    c: "Le niveau Auxiliary seul avec 90 jours ne conserve pas les données pendant 5 ans."
+    d: "La suppression réversible Azure Backup ne sauvegarde pas les lignes des tables Log Analytics."

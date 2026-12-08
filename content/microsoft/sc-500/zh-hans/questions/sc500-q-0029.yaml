@@ -1,0 +1,16 @@
+id: sc500-q-0029
+exam: sc-500
+lang: zh-hans
+scenario: "您的安全团队需要 Azure Firewall 解密出站 HTTPS 流量、检查完整 URL 路径（不仅限于域名 FQDN），并使用 IDPS 阻止漏洞利用签名。"
+question: "需要哪种 Azure Firewall SKU？"
+options:
+  - { id: a, text: "Azure Firewall Premium" }
+  - { id: b, text: "Azure Firewall Standard" }
+  - { id: c, text: "Azure Firewall Basic" }
+  - { id: d, text: "带 NSG 的标准负载均衡器" }
+explanation:
+  correct: "TLS 检查、完整 URL 路径过滤和基于签名的 IDPS 是 Azure Firewall Premium 独有的功能。"
+  wrong:
+    b: "Azure Firewall Standard 支持域名级 FQDN 过滤和威胁情报，不支持 TLS 检查、URL 过滤或 IDPS。"
+    c: "Azure Firewall Basic 是入门级 SKU，不具备 TLS 检查或 IDPS。"
+    d: "负载均衡器和 NSG 在第 4 层运行，不执行 TLS 检查或 IDPS。"

@@ -1,0 +1,16 @@
+id: sc500-q-0024
+exam: sc-500
+lang: ko
+scenario: "SOC에서 Azure SQL Database에 대해 실행된 모든 스키마 변경, 실패한 로그인 및 쿼리에 대해 실시간 KQL 헌팅 쿼리와 Sentinel 분석 규칙을 실행하고자 합니다."
+question: "어떤 Azure SQL 감사 대상을 사용하도록 설정해야 합니까?"
+options:
+  - { id: a, text: "Log Analytics 작업 영역" }
+  - { id: b, text: "Azure Blob Storage 변경 불가능한 컨테이너만 사용" }
+  - { id: c, text: "Azure Key Vault AuditEvent" }
+  - { id: d, text: "로컬 VM Windows 이벤트 로그" }
+explanation:
+  correct: "Azure SQL 감사 로그를 Log Analytics 작업 영역으로 전송하면 KQL 및 Microsoft Sentinel에서 즉시 쿼리할 수 있습니다."
+  wrong:
+    b: "Azure Storage는 실시간 KQL 헌팅이나 Sentinel 분석 규칙이 아니라 저비용 장기 보관에 가장 적합합니다."
+    c: "Key Vault AuditEvent는 SQL 데이터베이스 쿼리가 아니라 자격 증명 모음 비밀/키 작업을 기록합니다."
+    d: "Azure SQL Database는 액세스 가능한 VM Windows 이벤트 로그가 없는 PaaS 서비스입니다."

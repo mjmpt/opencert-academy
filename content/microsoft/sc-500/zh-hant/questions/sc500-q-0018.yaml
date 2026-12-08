@@ -1,0 +1,16 @@
+id: sc500-q-0018
+exam: sc-500
+lang: zh-hant
+scenario: "客戶會將 PDF 上傳至 Azure Blob 容器。您已啟用 Microsoft Defender for Storage 上傳時惡意軟體掃描，並必須防止後勤應用程式讀取任何尚未通過掃描的 Blob。"
+question: "哪兩個機制可自動強制執行此要求？"
+options:
+  - { id: a, text: "讓 Azure Function 訂閱 Event Grid 的 MalwareScanningResult 事件以隔離惡意 Blob，並強制執行檢查 Malware Scanning scan result Blob 索引標籤的 Azure RBAC ABAC 條件" }
+  - { id: b, text: "在儲存體帳戶上啟用虛刪除並等待 14 天後再讀取" }
+  - { id: c, text: "依賴 Defender for Storage 在上傳時自動刪除惡意 Blob" }
+  - { id: d, text: "在儲存體帳戶上停用私人端點" }
+explanation:
+  correct: "Defender for Storage 會將掃描判定寫入 Blob 索引標籤並發出 Event Grid 事件，而非自動刪除 Blob；結合 Event Grid 隔離與 ABAC 條件即可在確認無威脅前封鎖讀取。"
+  wrong:
+    b: "虛刪除保留的是已刪除的 Blob，無法阻止讀取受感染的 Blob。"
+    c: "Defender for Storage 僅回報判定結果，不會自動刪除 Blob。"
+    d: "停用私人端點會削弱網路安全性，無法過濾惡意軟體。"

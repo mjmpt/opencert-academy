@@ -1,0 +1,16 @@
+id: sc500-q-0011
+exam: sc-500
+lang: ko
+scenario: "모든 Storage 계정에 HTTPS 전용을 사용 설정하도록 구독 범위에 Modify Azure Policy를 할당했습니다. 새 스토리지 계정은 자동으로 업데이트되었지만 기존 18개의 스토리지 계정은 여전히 비준수(Non-compliant)로 표시됩니다."
+question: "기존 18개의 스토리지 계정을 준수 상태로 전환하려면 어떻게 해야 합니까?"
+options:
+  - { id: a, text: "관리 ID를 사용하여 정책 할당에 대한 수정 작업(remediation task)을 만듭니다." }
+  - { id: b, text: "정책 효과를 Modify에서 Audit으로 변경합니다." }
+  - { id: c, text: "구독에 ReadOnly 리소스 잠금을 적용합니다." }
+  - { id: d, text: "모든 스토리지 소유자에게 User Access Administrator 역할을 할당합니다." }
+explanation:
+  correct: "Modify 및 DeployIfNotExists 정책은 새로 생성되거나 업데이트되는 리소스에는 자동으로 적용되지만, 기존의 비준수 리소스에는 수정 작업이 필요합니다."
+  wrong:
+    b: "Audit은 비준수 사항을 기록할 뿐 기존 리소스를 절대 수정하지 않습니다."
+    c: "ReadOnly 잠금은 수정을 차단하여 수정을 방해합니다."
+    d: "User Access Administrator를 할당해도 Azure Policy 수정이 트리거되지 않습니다."

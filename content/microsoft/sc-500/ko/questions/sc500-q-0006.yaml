@@ -1,0 +1,16 @@
+id: sc500-q-0006
+exam: sc-500
+lang: ko
+scenario: "애플리케이션이 40개의 다른 민감한 비밀도 함께 보관하고 있는 Azure Key Vault 내부의 DbPassword라는 특정 비밀 하나에 대해서만 읽기 액세스가 필요합니다."
+question: "어떤 Key Vault 권한 모델과 역할을 구성해야 합니까?"
+options:
+  - { id: a, text: "Get 및 List 비밀 권한이 있는 자격 증명 모음 액세스 정책" }
+  - { id: b, text: "개별 비밀 범위에 할당된 Key Vault Secrets User와 함께 Azure RBAC 권한 부여" }
+  - { id: c, text: "Key Vault 리소스 범위에 할당된 Azure RBAC Contributor" }
+  - { id: d, text: "리소스 그룹 범위의 관리 평면 Reader 역할" }
+explanation:
+  correct: "Azure RBAC는 개체별 범위 지정을 지원하므로 단일 비밀의 리소스 ID에 `Key Vault Secrets User`를 할당할 수 있습니다."
+  wrong:
+    a: "자격 증명 모음 액세스 정책은 전체 자격 증명 모음에 적용되며 단일 비밀로 액세스를 제한할 수 없습니다."
+    c: "Contributor는 관리 평면 역할이며 비밀 값을 읽을 수 있는 데이터 평면 권한을 부여하지 않습니다."
+    d: "Reader는 보안 주체가 자격 증명 모음 속성을 볼 수 있게 하는 관리 평면 역할이지 비밀 값을 읽을 수 있는 역할이 아닙니다."

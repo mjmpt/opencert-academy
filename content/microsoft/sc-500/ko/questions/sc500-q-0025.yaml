@@ -1,0 +1,16 @@
+id: sc500-q-0025
+exam: sc-500
+lang: ko
+scenario: "Microsoft Entra ID만 로그인할 수 있도록 Azure SQL 논리 서버에서 SQL Server 암호 인증을 비활성화해야 합니다."
+question: "Azure CLI 명령을 완성하십시오: az sql server ____ enable --name sql-prod --resource-group rg-data"
+options:
+  - { id: a, text: "ad-only-auth" }
+  - { id: b, text: "entra-lock" }
+  - { id: c, text: "disable-sql-login" }
+  - { id: d, text: "tde-key" }
+explanation:
+  correct: "`az sql server ad-only-auth enable`은 Azure SQL 논리 서버에 Microsoft Entra 전용 인증을 적용합니다."
+  wrong:
+    b: "entra-lock은 유효한 `az sql server` 하위 명령이 아닙니다."
+    c: "disable-sql-login은 유효한 `az sql server` 하위 명령이 아닙니다."
+    d: "tde-key는 Entra 전용 인증이 아니라 투명한 데이터 암호화 키를 구성합니다."

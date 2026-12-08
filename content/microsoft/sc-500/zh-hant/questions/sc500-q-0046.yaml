@@ -1,0 +1,16 @@
+id: sc500-q-0046
+exam: sc-500
+lang: zh-hant
+scenario: "您的 SOC 希望透過識別哪些暴露於網際網路的 VM 具有弱點與可觸及包含敏感資料之儲存體帳戶的受控識別，來排定 Defender for Cloud 建議的優先順序。"
+question: "哪一項 Defender for Cloud 功能可提供此情境圖譜分析？"
+options:
+  - { id: a, text: "Microsoft Defender CSPM 攻擊路徑分析與 Cloud Security Explorer" }
+  - { id: b, text: "僅基礎 CSPM 安全分數" }
+  - { id: c, text: "Azure Network Watcher 封包擷取" }
+  - { id: d, text: "Microsoft Sentinel 資料收集規則" }
+explanation:
+  correct: "Microsoft Defender CSPM 會建置雲端安全性圖譜來呈現可利用的攻擊路徑，並讓工程師在 Cloud Security Explorer 中執行圖譜查詢。"
+  wrong:
+    b: "基礎 CSPM 僅提供扁平的建議清單與安全分數，不包含攻擊路徑分析或 Cloud Security Explorer。"
+    c: "封包擷取檢查的是 VM 網路封包，而非雲端 IAM 與資料攻擊路徑。"
+    d: "Sentinel DCR 篩選的是內嵌的記錄，而非計算雲端態勢攻擊路徑。"

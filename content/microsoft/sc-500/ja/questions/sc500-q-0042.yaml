@@ -1,0 +1,16 @@
+id: sc500-q-0042
+exam: sc-500
+lang: ja
+scenario: "チームは Azure Logic Apps (従量課金) を使用して、API キーや個人データを含む顧客オンボーディング ワークフローを処理しています。監査人から、Logic App Operator RBAC アクセス権を持つ誰でも実行履歴内でそれらのシークレットをプレーンテキストで読み取れると報告されました。"
+question: "実行履歴で機密ペイロードを非表示にする Logic Apps 機能はどれですか？"
+options:
+  - { id: a, text: "機密性の高いワークフロー アクションでセキュリティで保護された入力とセキュリティで保護された出力を有効にする" }
+  - { id: b, text: "Azure Backup の論理的な削除を有効にする" }
+  - { id: c, text: "HTTPS ではなく HTTP を使用するように Logic App を切り替える" }
+  - { id: d, text: "すべてのオペレーターに Logic App Contributor を割り当てる" }
+explanation:
+  correct: "Logic Apps アクションでセキュリティで保護された入力 (Secure Inputs) とセキュリティで保護された出力 (Secure Outputs) を有効にすると、実行履歴ログ内の機密データが難読化され、オペレーターがシークレットや PII を読み取れなくなります。"
+  wrong:
+    b: "Azure Backup の論理的な削除は Logic Apps の実行履歴をマスクしません。"
+    c: "HTTP を使用するとトランスポート セキュリティが低下し、実行履歴のマスクも行われません。"
+    d: "Contributor を割り当てると、機密性の高い実行ペイロードを隠すどころかさらに広いアクセス許可が付与されます。"

@@ -1,0 +1,16 @@
+id: sc500-q-0002
+exam: sc-500
+lang: de
+scenario: "Ein Finanzbenutzer klickt bei einer Eingabeaufforderung einer nicht verifizierten Drittanbieter-OAuth-App auf Akzeptieren und gewährt ihr delegierte Mail.Read-Berechtigungen in Ihrem Mandanten. Sie müssen den Zugriff der App in Ihrem Mandanten sofort widerrufen."
+question: "Welches Objekt sollten Sie deaktivieren und welche Gewährungen sollten Sie in Microsoft Entra ID entfernen?"
+options:
+  - { id: a, text: "Die Enterprise-Anwendung (Dienstprinzipal) deaktivieren und ihre oauth2PermissionGrants entfernen" }
+  - { id: b, text: "Die globale App-Registrierung des Anbieters aus dessen Heimatmandanten löschen" }
+  - { id: c, text: "Das Kennwort des Finanzbenutzers zurücksetzen, ohne die Enterprise-Anwendung anzufassen" }
+  - { id: d, text: "Die Ausschlüsse des Benutzers aus Conditional-Access-Richtlinien entfernen" }
+explanation:
+  correct: "In einem Kundenmandanten hält die Enterprise-Anwendung (Dienstprinzipal) die lokale Sicherheitsinstanz und die gewährten OAuth-Berechtigungen (oauth2PermissionGrants). Durch Deaktivieren und Entfernen der Gewährungen wird der Zugriff widerrufen."
+  wrong:
+    b: "Sie können das Anwendungsobjekt (App-Registrierung) eines mehrinstanzenfähigen Anbieters in dessen Heimatmandanten nicht löschen."
+    c: "Das Zurücksetzen des Benutzerkennworts widerruft nicht automatisch bereits ausgestellte OAuth-Aktualisierungstoken, die der Dienstprinzipal hält."
+    d: "Conditional-Access-Ausschlüsse entfernen keine bestehende OAuth-Berechtigungsgewährung."

@@ -1,0 +1,16 @@
+id: sc500-q-0007
+exam: sc-500
+lang: de
+scenario: "Sie konfigurieren einen Azure Key Vault zum Speichern vom Kunden verwalteter Schlüssel (CMKs) für Azure Storage und Azure SQL Transparent Data Encryption."
+question: "Welche beiden Löschschutzeinstellungen müssen auf dem Key Vault aktiviert sein?"
+options:
+  - { id: a, text: "Vorläufiges Löschen (Soft Delete) und Löschschutz (Purge Protection)" }
+  - { id: b, text: "ReadOnly-Sperre und Diagnoseprotokollierung" }
+  - { id: c, text: "Tresorzugriffsrichtlinie und Standard-SKU" }
+  - { id: d, text: "Firewall-Umgehung und automatische Zertifikatsrotation" }
+explanation:
+  correct: "Sowohl vorläufiges Löschen als auch Löschschutz sind auf jedem Key Vault zwingend erforderlich, der vom Kunden verwaltete Schlüssel speichert, damit eine kompromittierte oder versehentliche Löschung verschlüsselte Daten nicht endgültig zerstören kann."
+  wrong:
+    b: "Ressourcensperren und Protokollierung sind gute Governance-Kontrollen, erfüllen jedoch nicht die plattformseitige CMK-Anforderung für den Löschschutz."
+    c: "Zugriffsmodell und SKU schützen nicht vor der endgültigen Bereinigung von Schlüsseln."
+    d: "Firewall-Umgehung und automatische Rotation verhindern keine dauerhafte Löschung von Schlüsseln."

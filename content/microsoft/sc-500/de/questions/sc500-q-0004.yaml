@@ -1,0 +1,16 @@
+id: sc500-q-0004
+exam: sc-500
+lang: de
+scenario: "Sie müssen eine neue Conditional-Access-Richtlinie bereitstellen, die für jeden Zugriff auf Azure Management konforme Geräte verlangt, und dabei sicherstellen, dass Sie keine Administratoren versehentlich aussperren oder Automatisierungsskripte unterbrechen."
+question: "Was sollten Sie tun, bevor Sie die Richtlinie aktivieren?"
+options:
+  - { id: a, text: "Die Richtlinie im Modus Nur Bericht aktivieren, Ihre Notfallzugriffskonten ausschließen und die Anmeldeprotokolle prüfen" }
+  - { id: b, text: "Zuerst alle bestehenden Conditional-Access-Richtlinien deaktivieren, damit sie nicht in Konflikt geraten" }
+  - { id: c, text: "Ältere benutzerbezogene MFA für alle Benutzer als Ausweichlösung aktivieren" }
+  - { id: d, text: "Die Global Administrator-Rollenzuweisungen für alle Benutzer löschen" }
+explanation:
+  correct: "Der Modus Nur Bericht wertet die Auswirkungen der Richtlinie aus und protokolliert sie in den Anmeldeprotokollen, ohne Benutzer zu blockieren, und der Ausschluss von Break-Glass-Notfallzugriffskonten verhindert eine Mandantenaussperrung."
+  wrong:
+    b: "Das Deaktivieren bestehender Richtlinien schwächt die Mandantensicherheit und testet die neue Richtlinie nicht sicher."
+    c: "Ältere benutzerbezogene MFA prüft keine Gerätekonformität und ersetzt keine Conditional-Access-Validierung."
+    d: "Das Entfernen von Global Administrator-Zuweisungen testet die Richtlinienauswirkung nicht und kann zu administrativer Aussperrung führen."

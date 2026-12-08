@@ -1,0 +1,16 @@
+id: sc500-q-0039
+exam: sc-500
+lang: ja
+scenario: "複数の本番 Linux VM はカーネル認定の制約によりゲスト セキュリティ エージェントを実行できませんが、セキュリティ チームはそれらのディスク上の OS/パッケージ CVE と休止状態のマルウェアを引き続き検出する必要があります。"
+question: "この機能を提供する Defender for Cloud の機能はどれですか？"
+options:
+  - { id: a, text: "Defender for Servers Plan 2 の VM 向けエージェントレス スキャン" }
+  - { id: b, text: "Just-In-Time (JIT) VM アクセス" }
+  - { id: c, text: "Microsoft Defender for Servers Plan 1" }
+  - { id: d, text: "Azure Bastion セッション記録" }
+explanation:
+  correct: "Defender for Servers Plan 2 にはエージェントレス VM スキャンが含まれており、ゲスト エージェントをインストールせずに帯域外のディスク スナップショットを分析して CVE とマルウェアの両方を検出します。"
+  wrong:
+    b: "JIT VM アクセスは RDP/SSH 用の受信 NSG ルールを制御するものであり、CVE やマルウェアを求めてディスクをスキャンしません。"
+    c: "Plan 1 は MDE ゲスト エージェントに依存しており、エージェントレス スキャンは含まれません。"
+    d: "Azure Bastion セッション記録は RDP/SSH のビデオを録画するものであり、ディスクの CVE やマルウェアではありません。"

@@ -1,0 +1,16 @@
+id: sc500-q-0003
+exam: sc-500
+lang: zh-hans
+scenario: "您正在部署一个包含五个 Azure 虚拟机规模集实例的池，它们都需要对单个存储账户拥有相同的 Storage Blob Data Reader 权限，并且您希望在部署 VM 之前预先置备 RBAC 分配。"
+question: "您应使用哪种身份类型？"
+options:
+  - { id: a, text: "每个 VM 上的系统分配托管标识" }
+  - { id: b, text: "跨实例共享的用户分配托管标识" }
+  - { id: c, text: "带有共享客户端密钥的应用注册" }
+  - { id: d, text: "个人 Microsoft Entra 用户账户" }
+explanation:
+  correct: "用户分配的托管标识是一个具有独立生命周期的独立 Azure 资源，支持预先置备 RBAC 并跨多个计算资源共享。"
+  wrong:
+    a: "系统分配的托管标识与单个资源是一对一绑定的，无法在计算资源存在之前创建或分配 RBAC。"
+    c: "客户端密钥会引入凭据存储和轮换风险，而托管标识可以消除这些风险。"
+    d: "用户账户不应用于非交互式服务器到服务器工作负载。"

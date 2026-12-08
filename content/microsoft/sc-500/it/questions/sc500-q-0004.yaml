@@ -1,0 +1,16 @@
+id: sc500-q-0004
+exam: sc-500
+lang: it
+scenario: "È necessario distribuire un nuovo criterio Conditional Access che richiede dispositivi conformi per tutto l'accesso ad Azure Management, garantendo al contempo di non bloccare accidentalmente gli amministratori né interrompere gli script di automazione."
+question: "Cosa occorre fare prima di impostare il criterio su On?"
+options:
+  - { id: a, text: "Abilitare il criterio in modalità Report-only, escludere gli account di accesso di emergenza ed esaminare i Sign-in logs" }
+  - { id: b, text: "Disabilitare prima tutti i criteri Conditional Access esistenti in modo che non entrino in conflitto" }
+  - { id: c, text: "Abilitare la MFA legacy per singolo utente per tutti gli utenti come ripiego" }
+  - { id: d, text: "Eliminare le assegnazioni del ruolo Global Administrator per tutti gli utenti" }
+explanation:
+  correct: "La modalità Report-only valuta e registra l'impatto del criterio nei Sign-in logs senza bloccare gli utenti, e l'esclusione degli account di accesso di emergenza break-glass previene il blocco del tenant."
+  wrong:
+    b: "Disabilitare i criteri esistenti indebolisce la sicurezza del tenant e non verifica in sicurezza il nuovo criterio."
+    c: "La MFA legacy per singolo utente non verifica la conformità del dispositivo né sostituisce la convalida di Conditional Access."
+    d: "La rimozione delle assegnazioni Global Administrator non verifica l'impatto del criterio e può causare un blocco amministrativo."

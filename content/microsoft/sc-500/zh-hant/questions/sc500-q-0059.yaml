@@ -1,0 +1,16 @@
+id: sc500-q-0059
+exam: sc-500
+lang: zh-hant
+scenario: "您的 SOC 希望部署自主 AI 工作流程，持續分類處理 Microsoft Defender 中使用者回報的網路釣魚電子郵件並識別 Microsoft Entra 中的條件式存取原則缺口，同時瀏覽經審查的合作夥伴建置安全代理程式。"
+question: "哪些 Security Copilot 功能可提供這些能力？"
+options:
+  - { id: a, text: "Microsoft 代理程式（Phishing Triage Agent、Conditional Access Optimization Agent）與 Security Store 代理程式" }
+  - { id: b, text: "Azure Bastion Developer SKU 與 Network Watcher" }
+  - { id: c, text: "Azure 儲存體預存存取原則" }
+  - { id: d, text: "Azure Policy ReadOnly 資源鎖定" }
+explanation:
+  correct: "Security Copilot 提供第一方 Microsoft 代理程式（例如 Phishing Triage 與 Conditional Access Optimization），以及 Microsoft Security Store 中的合作夥伴建置代理程式。"
+  wrong:
+    b: "Azure Bastion 與 Network Watcher 是 Azure 網路工具，而非 Security Copilot 代理程式。"
+    c: "預存存取原則治理的是 Azure 儲存體 SAS 權杖。"
+    d: "資源鎖定防止 Azure 資源遭到修改或刪除。"

@@ -1,0 +1,16 @@
+id: sc500-q-0010
+exam: sc-500
+lang: zh-hans
+scenario: "您正在通过 Azure CLI 部署一个新的 Azure Key Vault，并且必须确保启用了 RBAC 授权和不可逆的删除保护。"
+question: "请补全 Azure CLI 命令：az keyvault create -n kv-prod -g rg-sec --enable-rbac-authorization true --enable-____-protection true"
+options:
+  - { id: a, text: "purge" }
+  - { id: b, text: "soft" }
+  - { id: c, text: "lock" }
+  - { id: d, text: "vault" }
+explanation:
+  correct: "标志 `--enable-purge-protection true` 用于启用清除保护，使软删除的保管库和密钥在保留期到期前无法被永久清除。"
+  wrong:
+    b: "软删除默认处于启用状态，使用的是 `--enable-soft-delete`，而非 `--enable-soft-protection`。"
+    c: "`az keyvault create` 上没有 `--enable-lock-protection` 参数。"
+    d: "`az keyvault create` 上没有 `--enable-vault-protection` 参数。"

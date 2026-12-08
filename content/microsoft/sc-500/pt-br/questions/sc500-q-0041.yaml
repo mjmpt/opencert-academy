@@ -1,0 +1,16 @@
+id: sc500-q-0041
+exam: sc-500
+lang: pt-br
+scenario: "Você habilitou o Microsoft Entra ID com Azure RBAC em um cluster AKS, mas auditores observam que usuários com a função Cluster Admin do Azure ainda conseguem baixar certificados kubeconfig locais estáticos e contornar o Acesso Condicional."
+question: "Qual configuração do AKS corrige isso?"
+options:
+  - { id: a, text: "Desabilitar contas locais (--disable-local-accounts)" }
+  - { id: b, text: "Habilitar o usuário administrador do ACR" }
+  - { id: c, text: "Implantar um Load Balancer Basic" }
+  - { id: d, text: "Remover objetos NetworkPolicy do Kubernetes" }
+explanation:
+  correct: "Definir `--disable-local-accounts` desabilita certificados locais clusterAdmin/clusterUser do Kubernetes para que todo acesso ao servidor de API precise autenticar por meio do Microsoft Entra ID."
+  wrong:
+    b: "Habilitar o usuário administrador do ACR enfraquece a segurança do registro de contêineres e não afeta o acesso kubeconfig do AKS."
+    c: "O SKU do Load Balancer não desabilita contas locais do Kubernetes."
+    d: "Remover objetos NetworkPolicy reduz o isolamento de rede entre pods e não afeta a autenticação do servidor de API."

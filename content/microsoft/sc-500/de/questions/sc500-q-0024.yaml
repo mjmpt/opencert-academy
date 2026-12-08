@@ -1,0 +1,16 @@
+id: sc500-q-0024
+exam: sc-500
+lang: de
+scenario: "Ihr SOC möchte Echtzeit-KQL-Hunting-Abfragen und Sentinel-Analyseregeln auf allen Schemaänderungen, fehlgeschlagenen Anmeldungen und Abfragen ausführen, die gegen Azure SQL Database ausgeführt werden."
+question: "Welches Ziel für Azure SQL Auditing sollten Sie aktivieren?"
+options:
+  - { id: a, text: "Log Analytics-Arbeitsbereich" }
+  - { id: b, text: "Nur unveränderlicher Azure Blob Storage-Container" }
+  - { id: c, text: "Azure Key Vault AuditEvent" }
+  - { id: d, text: "Lokales VM-Windows-Ereignisprotokoll" }
+explanation:
+  correct: "Das Senden von Azure SQL Auditing-Protokollen an einen Log Analytics-Arbeitsbereich macht sie sofort in KQL und Microsoft Sentinel abfragbar."
+  wrong:
+    b: "Azure Storage eignet sich am besten für kostengünstige Archivierung, nicht für Echtzeit-KQL-Hunting oder Sentinel-Analyseregeln."
+    c: "Key Vault AuditEvent protokolliert Geheimnis-/Schlüsseloperationen im Tresor, keine SQL-Datenbankabfragen."
+    d: "Azure SQL Database ist ein PaaS-Dienst ohne zugängliches VM-Windows-Ereignisprotokoll."

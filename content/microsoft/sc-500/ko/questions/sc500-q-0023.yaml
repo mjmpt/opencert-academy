@@ -1,0 +1,16 @@
+id: sc500-q-0023
+exam: sc-500
+lang: ko
+scenario: "환경에서는 Azure SQL Database와 함께 Azure Database for PostgreSQL 유연한 서버 및 Azure Cosmos DB를 실행하고 있습니다. PostgreSQL 및 Cosmos DB에서 무차별 대입 로그인과 비정상적인 데이터 액세스에 대한 위협 탐지 경고를 받고자 합니다."
+question: "어떤 Defender for Cloud 가격 책정 플랜을 사용하도록 설정해야 합니까?"
+options:
+  - { id: a, text: "SqlServers 외에 OpenSourceRelationalDatabases 및 CosmosDbs" }
+  - { id: b, text: "모든 Azure 데이터베이스 엔진을 포괄하므로 SqlServers만 사용 설정" }
+  - { id: c, text: "PostgreSQL과 Cosmos DB가 Azure Storage에 파일을 저장하므로 StorageAccounts 사용 설정" }
+  - { id: d, text: "CloudPosture만 사용 설정" }
+explanation:
+  correct: "Defender for Databases는 엔진별 하위 플랜인 SqlServers, SqlServerVirtualMachines, OpenSourceRelationalDatabases(PostgreSQL/MySQL/MariaDB) 및 CosmosDbs로 나뉩니다."
+  wrong:
+    b: "SqlServers는 Azure SQL Database, Managed Instance 및 Synapse SQL 풀만 포괄합니다."
+    c: "StorageAccounts는 PostgreSQL이나 Cosmos DB 데이터베이스 원격 분석이 아니라 Blob, Files 및 ADLS Gen2를 보호합니다."
+    d: "CloudPosture(Defender CSPM)는 런타임 데이터베이스 위협 경고가 아니라 태세 관리를 제공합니다."

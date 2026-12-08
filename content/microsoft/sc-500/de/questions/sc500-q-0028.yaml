@@ -1,0 +1,16 @@
+id: sc500-q-0028
+exam: sc-500
+lang: de
+scenario: "Sie möchten verhindern, dass eine kompromittierte Azure-VM Daten in das Azure-Speicherkonto eines Angreifers in derselben Azure-Region exfiltriert, ihr aber weiterhin den privaten Zugriff auf Ihr Unternehmensspeicherkonto erlauben."
+question: "Welche Netzwerksteuerung sollten Sie bereitstellen?"
+options:
+  - { id: a, text: "Einen privaten Azure-Endpunkt, der auf Ihr spezifisches Unternehmensspeicherkonto abzielt" }
+  - { id: b, text: "Einen VNet-Dienstendpunkt für Microsoft.Storage" }
+  - { id: c, text: "Eine Anwendungssicherheitsgruppe auf dem Speicherkonto" }
+  - { id: d, text: "Azure Bastion Standard-SKU" }
+explanation:
+  correct: "Ein privater Endpunkt verweist auf genau eine spezifische Ressourcen-ID und verhindert im Zusammenspiel mit NSGs/DNS eine Exfiltration an andere Speicherkonten in der Region, anders als Dienstendpunkte."
+  wrong:
+    b: "VNet-Dienstendpunkte erlauben Datenverkehr zu jedem Speicherkonto in der Azure-Region, einschließlich des Kontos eines Angreifers."
+    c: "Anwendungssicherheitsgruppen gruppieren VM-NICs, keine PaaS-Speicherkonten."
+    d: "Azure Bastion vermittelt RDP-/SSH-Verwaltungssitzungen, keine Exfiltration auf der Storage-Datenebene."

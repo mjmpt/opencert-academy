@@ -1,0 +1,16 @@
+id: sc500-q-0036
+exam: sc-500
+lang: es
+scenario: "Su equipo de cumplimiento exige que el disco del SO, los discos de datos, el disco temporal y las cachés de disco de una Azure VM estén todos cifrados con una clave administrada por el cliente (CMK) sin consumir CPU del SO invitado."
+question: "¿Qué opción de cifrado de disco debe configurar?"
+options:
+  - { id: a, text: "Cifrado en host con un Disk Encryption Set" }
+  - { id: b, text: "Solo cifrado del lado del servidor (SSE) predeterminado" }
+  - { id: c, text: "Azure Disk Encryption (BitLocker / DM-Crypt)" }
+  - { id: d, text: "Tipo de seguridad Estándar sin cifrado" }
+explanation:
+  correct: "El cifrado en host cifra los discos de SO, de datos, temporales y las cachés de disco a nivel del host de la VM mediante un Disk Encryption Set (CMK) con cero sobrecarga de CPU en el invitado."
+  wrong:
+    b: "El SSE predeterminado no cifra los discos temporales ni las cachés del host de la VM con CMK."
+    c: "Azure Disk Encryption ejecuta BitLocker/DM-Crypt dentro del SO invitado, consumiendo CPU del invitado."
+    d: "El tipo de seguridad Estándar por sí solo no cifra los discos temporales ni las cachés con CMK."

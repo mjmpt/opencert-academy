@@ -1,0 +1,16 @@
+id: sc500-q-0059
+exam: sc-500
+lang: ko
+scenario: "SOC에서 Microsoft Defender의 사용자 보고 피싱 이메일을 지속적으로 분류하고 Microsoft Entra에서 조건부 액세스 정책 격차를 식별하는 자율 AI 워크플로를 배포하는 동시에, 검증된 파트너 빌드 보안 에이전트를 탐색하고자 합니다."
+question: "어떤 Security Copilot 기능이 이를 제공합니까?"
+options:
+  - { id: a, text: "Microsoft 에이전트(Phishing Triage Agent, Conditional Access Optimization Agent) 및 Security Store 에이전트" }
+  - { id: b, text: "Azure Bastion Developer SKU 및 Network Watcher" }
+  - { id: c, text: "Azure Storage 저장된 액세스 정책" }
+  - { id: d, text: "Azure Policy ReadOnly 리소스 잠금" }
+explanation:
+  correct: "Security Copilot은 Microsoft Security Store의 파트너 빌드 에이전트와 함께 자사 Microsoft 에이전트(예: Phishing Triage 및 Conditional Access Optimization)를 제공합니다."
+  wrong:
+    b: "Azure Bastion과 Network Watcher는 Security Copilot 에이전트가 아니라 Azure 네트워킹 도구입니다."
+    c: "저장된 액세스 정책은 Azure Storage SAS 토큰을 관리합니다."
+    d: "리소스 잠금은 Azure 리소스 수정 또는 삭제를 방지합니다."

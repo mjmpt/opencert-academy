@@ -1,0 +1,16 @@
+id: sc500-q-0034
+exam: sc-500
+lang: es
+scenario: "Está colocando Azure API Management (APIM) delante de Microsoft Foundry como AI Gateway. Debe impedir que una única aplicación cliente agote su cuota de tokens por minuto (TPM) de backend y autenticar APIM ante Foundry sin claves de API estáticas."
+question: "¿Qué dos directivas de APIM debe configurar en la sección inbound?"
+options:
+  - { id: a, text: "llm-token-limit y authentication-managed-identity" }
+  - { id: b, text: "Solo cors y cache-lookup" }
+  - { id: c, text: "rate-limit solo por recuento de solicitudes HTTP y encabezado de autenticación Basic" }
+  - { id: d, text: "Solo mock-response y set-backend-service" }
+explanation:
+  correct: "`llm-token-limit` aplica limitación de tasa basada en tokens por llamador, y `authentication-managed-identity` autentica APIM ante Microsoft Foundry sin claves de API estáticas."
+  wrong:
+    b: "CORS y el almacenamiento en caché no aplican límites de tasa de tokens ni autentican APIM ante Foundry."
+    c: "Los límites por recuento de solicitudes HTTP ignoran el tamaño en tokens del prompt, y la autenticación Basic usa credenciales estáticas."
+    d: "mock-response devuelve cargas útiles estáticas en lugar de proteger llamadas activas a Foundry."

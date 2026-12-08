@@ -1,0 +1,16 @@
+id: sc500-q-0043
+exam: sc-500
+lang: zh-hant
+scenario: "您在 Azure App Service Web 應用程式前端放置了處於預防模式的 Azure Front Door WAF，並設定 App Service 存取限制以允許 AzureFrontDoor.Backend 服務標籤。然而，滲透測試人員仍透過路由經由他們自己的 Azure Front Door 執行個體來繞過您的 WAF。"
+question: "您要如何防止其他租用戶的 Front Door 執行個體連線至您的 App Service？"
+options:
+  - { id: a, text: "在 App Service 存取限制上新增符合您專屬 X-Azure-FDID 標頭的 HTTP 標頭篩選（或使用搭配 Private Link 的 Front Door Premium）" }
+  - { id: b, text: "將 WAF 從預防模式切換為偵測模式" }
+  - { id: c, text: "在 App Service 上啟用 FTP 基本發佈認證" }
+  - { id: d, text: "移除 AzureFrontDoor.Backend 規則並允許 0.0.0.0/0" }
+explanation:
+  correct: "由於所有客戶共用 `AzureFrontDoor.Backend` 服務標籤 IP，您還必須依據您專屬的 `X-Azure-FDID` 標頭進行篩選（或使用 Front Door Premium + Private Link）。"
+  wrong:
+    b: "偵測模式會停止封鎖攻擊，且無法防止 Front Door 繞過。"
+    c: "FTP 認證與 Front Door HTTP 來源保護無關。"
+    d: "允許 0.0.0.0/0 會將 App Service 開放給整個網際網路。"

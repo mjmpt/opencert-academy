@@ -1,0 +1,16 @@
+id: sc500-q-0004
+exam: sc-500
+lang: zh-hant
+scenario: "您需要部署一條要求所有 Azure Management 存取皆須使用合規裝置的新條件式存取原則，同時確保不會意外鎖定管理員或中斷自動化指令碼。"
+question: "在將該原則切換為「開啟（On）」之前，您應該先做什麼？"
+options:
+  - { id: a, text: "以僅報告（Report-only）模式啟用原則、排除緊急存取帳戶，並檢查登入記錄（Sign-in logs）" }
+  - { id: b, text: "先停用所有現有的條件式存取原則，使它們不會產生衝突" }
+  - { id: c, text: "為所有使用者啟用舊版個別使用者 MFA 作為備援" }
+  - { id: d, text: "刪除所有使用者的 Global Administrator 角色指派" }
+explanation:
+  correct: "僅報告模式會在不封鎖使用者的情況下於登入記錄中評估並記錄原則影響，而排除 break-glass 緊急存取帳戶則可防止租用戶遭到鎖定。"
+  wrong:
+    b: "停用現有原則會削弱租用戶安全性，且無法安全地測試新原則。"
+    c: "舊版個別使用者 MFA 無法測試裝置合規性，也無法取代條件式存取驗證。"
+    d: "移除 Global Administrator 指派無法測試原則影響，且可能導致管理員遭鎖定。"

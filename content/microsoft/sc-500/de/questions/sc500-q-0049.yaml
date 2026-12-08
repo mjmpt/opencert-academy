@@ -1,0 +1,16 @@
+id: sc500-q-0049
+exam: sc-500
+lang: de
+scenario: "Sie möchten Empfehlungen mit hohem Schweregrad in Defender for Cloud Behebungsverantwortliche und 14-Tage-SLAs zuweisen, wobei bei Fristüberschreitung automatisch Benachrichtigungen an Vorgesetzte gesendet werden."
+question: "Welche Funktion von Defender for Cloud sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Governance-Regeln" }
+  - { id: b, text: "JIT-VM-Zugriffsrichtlinien" }
+  - { id: c, text: "Adaptive Netzwerkhärtung" }
+  - { id: d, text: "Freigabefähige Azure Bastion-Links" }
+explanation:
+  correct: "Governance-Regeln in Defender for Cloud weisen Empfehlungsbesitzer zu, legen Behebungszeiträume (SLAs) fest und senden E-Mail-Benachrichtigungen an Besitzer und Vorgesetzte."
+  wrong:
+    b: "JIT-VM-Zugriff steuert vorübergehende Öffnungen von RDP-/SSH-Ports."
+    c: "Adaptive Netzwerkhärtung schlägt NSG-Regeln auf Basis von Verkehrsbaselines vor."
+    d: "Freigabefähige Bastion-Links bieten Browserzugriff auf VMs."

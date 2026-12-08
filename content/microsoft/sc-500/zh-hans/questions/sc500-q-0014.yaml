@@ -1,0 +1,16 @@
+id: sc500-q-0014
+exam: sc-500
+lang: zh-hans
+scenario: "您需要向初级团队委派权限，使他们能够更新租户中单个特定 Microsoft Entra 应用程序注册上的凭据，而不能修改任何其他应用注册。"
+question: "您应如何配置？"
+options:
+  - { id: a, text: "创建一个包含 microsoft.directory/applications/credentials/update 的自定义 Microsoft Entra 角色，并将其作用域分配到该特定应用程序注册" }
+  - { id: b, text: "在租户作用域分配内置的 Application Administrator 角色" }
+  - { id: c, text: "创建一个包含 Microsoft.Compute/* 操作的自定义 Azure RBAC 角色" }
+  - { id: d, text: "分配 Azure 资源组 Contributor 角色" }
+explanation:
+  correct: "Microsoft Entra 自定义角色支持精细的 `microsoft.directory/*` 权限，并且可以将作用域限定到单个应用程序注册或管理单元。"
+  wrong:
+    b: "Application Administrator 会授予对目录中所有应用程序的宽泛管理权。"
+    c: "Azure RBAC 自定义角色治理 Azure 资源，而非 Microsoft Entra 应用程序注册。"
+    d: "资源组 Contributor 适用于 Azure 资源，而非 Entra 目录对象。"

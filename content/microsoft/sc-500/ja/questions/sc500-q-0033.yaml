@@ -1,0 +1,16 @@
+id: sc500-q-0033
+exam: sc-500
+lang: ja
+scenario: "Microsoft Entra Agent ID で認証された自律型 AI エージェントが、間接プロンプト インジェクションによって操作された疑いがあります。そのエージェントが到達できるすべての Microsoft Graph アクセス許可、Azure RBAC ロール、および機密データ ストアを確認する必要があります。"
+question: "エージェント ID の爆発半径をどこで分析する必要がありますか？"
+options:
+  - { id: a, text: "Microsoft Defender XDR 露出管理 / 攻撃対象領域マップ" }
+  - { id: b, text: "Azure Key Vault の論理的な削除ブレード" }
+  - { id: c, text: "Azure Storage ファイアウォールのバイパス設定" }
+  - { id: d, text: "Microsoft 365 管理センターの課金ページ" }
+explanation:
+  correct: "Microsoft Defender XDR は露出管理内で Microsoft Entra Agent ID と統合し、爆発半径、スポンサー、アクセス許可、およびマルチホップの攻撃パスを視覚化します。"
+  wrong:
+    b: "Key Vault の論理的な削除は削除されたコンテナー オブジェクトを表示するものであり、エージェント ID の攻撃パスではありません。"
+    c: "Storage ファイアウォール設定は Entra Agent ID のアクセス許可や Graph スコープをマッピングしません。"
+    d: "課金ページはライセンスを表示するものであり、セキュリティの爆発半径ではありません。"

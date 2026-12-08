@@ -1,0 +1,16 @@
+id: sc500-q-0059
+exam: sc-500
+lang: it
+scenario: "Il Suo SOC desidera distribuire flussi di lavoro IA autonomi che eseguano continuamente il triage delle email di phishing segnalate dagli utenti in Microsoft Defender e identifichino le lacune nei criteri Conditional Access in Microsoft Entra, nonché esplorare agenti di sicurezza verificati creati dai partner."
+question: "Quali funzionalità di Security Copilot forniscono queste capacità?"
+options:
+  - { id: a, text: "Agenti Microsoft (Phishing Triage Agent, Conditional Access Optimization Agent) e agenti Security Store" }
+  - { id: b, text: "Azure Bastion SKU Developer e Network Watcher" }
+  - { id: c, text: "Criteri di accesso archiviati di Azure Storage" }
+  - { id: d, text: "Blocchi delle risorse ReadOnly di Azure Policy" }
+explanation:
+  correct: "Security Copilot fornisce agenti Microsoft di prima parte (come Phishing Triage e Conditional Access Optimization) insieme agli agenti creati dai partner nel Microsoft Security Store."
+  wrong:
+    b: "Azure Bastion e Network Watcher sono strumenti di rete Azure, non agenti di Security Copilot."
+    c: "I criteri di accesso archiviati governano i token SAS di Azure Storage."
+    d: "I blocchi delle risorse impediscono modifiche o eliminazioni delle risorse Azure."

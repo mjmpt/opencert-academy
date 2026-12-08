@@ -1,0 +1,16 @@
+id: sc500-q-0034
+exam: sc-500
+lang: ja
+scenario: "AI Gateway として Microsoft Foundry の前面に Azure API Management (APIM) を配置しています。単一のクライアント アプリケーションがバックエンドの 1 分あたりのトークン数 (TPM) クォータを使い果たすのを防ぎ、静的な API キーなしで APIM から Foundry に認証する必要があります。"
+question: "inbound セクションでどの 2 つの APIM ポリシーを構成する必要がありますか？"
+options:
+  - { id: a, text: "llm-token-limit と authentication-managed-identity" }
+  - { id: b, text: "cors と cache-lookup のみ" }
+  - { id: c, text: "HTTP リクエスト数のみの rate-limit と Basic 認証ヘッダー" }
+  - { id: d, text: "mock-response と set-backend-service のみ" }
+explanation:
+  correct: "`llm-token-limit` は呼び出し元ごとのトークンベースのレート制限を強制し、`authentication-managed-identity` は静的 API キーなしで APIM から Microsoft Foundry に認証します。"
+  wrong:
+    b: "CORS とキャッシュはトークン レート制限を強制せず、APIM から Foundry への認証も行いません。"
+    c: "HTTP リクエスト数制限はプロンプト トークン サイズを無視し、Basic 認証は静的な資格情報を使用します。"
+    d: "`mock-response` はライブの Foundry 呼び出しを保護するのではなく静的なペイロードを返します。"

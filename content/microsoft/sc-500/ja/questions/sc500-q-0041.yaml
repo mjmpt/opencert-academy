@@ -1,0 +1,16 @@
+id: sc500-q-0041
+exam: sc-500
+lang: ja
+scenario: "AKS クラスターで Azure RBAC を備えた Microsoft Entra ID を有効にしましたが、監査人から Cluster Admin Azure ロールを持つユーザーが依然として静的なローカル kubeconfig 証明書をダウンロードして条件付きアクセスをバイパスできると指摘されました。"
+question: "これを修正する AKS 設定はどれですか？"
+options:
+  - { id: a, text: "ローカル アカウントを無効にする (--disable-local-accounts)" }
+  - { id: b, text: "ACR 管理者ユーザーを有効にする" }
+  - { id: c, text: "Basic Load Balancer をデプロイする" }
+  - { id: d, text: "Kubernetes NetworkPolicy オブジェクトを削除する" }
+explanation:
+  correct: "`--disable-local-accounts` を設定するとローカルの Kubernetes `clusterAdmin`/`clusterUser` 証明書が無効化され、すべての API サーバー アクセスが Microsoft Entra ID 経由で認証される必要があります。"
+  wrong:
+    b: "ACR 管理者ユーザーを有効にするとコンテナー レジストリのセキュリティが弱まり、AKS の kubeconfig アクセスには影響しません。"
+    c: "Load Balancer SKU はローカル Kubernetes アカウントを無効化しません。"
+    d: "NetworkPolicy オブジェクトを削除すると Pod ネットワーク分離が低下し、API サーバー認証には影響しません。"

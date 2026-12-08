@@ -1,0 +1,16 @@
+id: sc500-q-0014
+exam: sc-500
+lang: zh-hant
+scenario: "您需要將權限委派給資淺團隊，讓他們能更新某個特定 Microsoft Entra 應用程式註冊的認證，而不能修改租用戶中的任何其他應用程式註冊。"
+question: "您應該如何設定？"
+options:
+  - { id: a, text: "建立包含 microsoft.directory/applications/credentials/update 的自訂 Microsoft Entra 角色，並將其指派範圍限定於該特定應用程式註冊" }
+  - { id: b, text: "在租用戶範圍指派內建的 Application Administrator 角色" }
+  - { id: c, text: "建立包含 Microsoft.Compute/* 動作的自訂 Azure RBAC 角色" }
+  - { id: d, text: "指派 Azure 資源群組 Contributor 角色" }
+explanation:
+  correct: "Microsoft Entra 自訂角色支援細粒度的 `microsoft.directory/*` 權限，且可將範圍限定於單一應用程式註冊或系統管理單元。"
+  wrong:
+    b: "Application Administrator 會授與對目錄中所有應用程式的廣泛管理權限。"
+    c: "Azure RBAC 自訂角色治理的是 Azure 資源，而非 Microsoft Entra 應用程式註冊。"
+    d: "資源群組 Contributor 套用於 Azure 資源，而非 Entra 目錄物件。"

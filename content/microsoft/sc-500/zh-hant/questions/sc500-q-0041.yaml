@@ -1,0 +1,16 @@
+id: sc500-q-0041
+exam: sc-500
+lang: zh-hant
+scenario: "您在 AKS 叢集上啟用了搭配 Azure RBAC 的 Microsoft Entra ID，但稽核人員指出，具備 Cluster Admin Azure 角色的使用者仍可下載靜態的本機 kubeconfig 憑證並繞過條件式存取。"
+question: "哪一項 AKS 設定可修正此問題？"
+options:
+  - { id: a, text: "停用本機帳戶（--disable-local-accounts）" }
+  - { id: b, text: "啟用 ACR 管理員使用者" }
+  - { id: c, text: "部署 Basic Load Balancer" }
+  - { id: d, text: "移除 Kubernetes NetworkPolicy 物件" }
+explanation:
+  correct: "設定 `--disable-local-accounts` 會停用本機 Kubernetes clusterAdmin/clusterUser 憑證，使所有 API 伺服器存取都必須透過 Microsoft Entra ID 驗證。"
+  wrong:
+    b: "啟用 ACR 管理員使用者會削弱容器登錄安全性，且不會影響 AKS kubeconfig 存取。"
+    c: "Load Balancer SKU 不會停用本機 Kubernetes 帳戶。"
+    d: "移除 NetworkPolicy 物件會降低 Pod 網路隔離，且不會影響 API 伺服器驗證。"

@@ -1,0 +1,16 @@
+id: sc500-q-0039
+exam: sc-500
+lang: es
+scenario: "Varias VM Linux de producción no pueden ejecutar agentes de seguridad invitados debido a restricciones de certificación de kernel, pero su equipo de seguridad aún debe detectar CVE de SO/paquetes y malware latente en sus discos."
+question: "¿Qué característica de Defender for Cloud proporciona esta capacidad?"
+options:
+  - { id: a, text: "Análisis sin agentes para VM en Defender for Servers Plan 2" }
+  - { id: b, text: "Acceso Just-In-Time (JIT) a VM" }
+  - { id: c, text: "Microsoft Defender for Servers Plan 1" }
+  - { id: d, text: "Grabación de sesiones de Azure Bastion" }
+explanation:
+  correct: "Defender for Servers Plan 2 incluye análisis sin agentes de VM, que analiza instantáneas de disco fuera de banda en busca tanto de CVE como de malware sin instalar ningún agente invitado."
+  wrong:
+    b: "El acceso JIT a VM controla reglas NSG entrantes para RDP/SSH; no analiza discos en busca de CVE ni malware."
+    c: "El Plan 1 depende del agente invitado de MDE y no incluye análisis sin agentes."
+    d: "La grabación de sesiones de Azure Bastion captura video de RDP/SSH, no CVE ni malware en disco."

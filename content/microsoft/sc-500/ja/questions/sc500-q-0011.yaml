@@ -1,0 +1,16 @@
+id: sc500-q-0011
+exam: sc-500
+lang: ja
+scenario: "すべてのストレージ アカウントで HTTPS のみを有効にするため、サブスクリプション スコープで Modify Azure Policy を割り当てました。新しいストレージ アカウントは自動的に更新されますが、既存の 18 個のストレージ アカウントは引き続き「非準拠」と表示されています。"
+question: "既存の 18 個のストレージ アカウントを準拠状態にするために何を行う必要がありますか？"
+options:
+  - { id: a, text: "マネージド ID を使用してポリシー割り当ての修復タスクを作成する" }
+  - { id: b, text: "ポリシー効果を Modify から Audit に変更する" }
+  - { id: c, text: "サブスクリプションに ReadOnly リソース ロックを適用する" }
+  - { id: d, text: "すべてのストレージ所有者に User Access Administrator ロールを割り当てる" }
+explanation:
+  correct: "`Modify` および `DeployIfNotExists` ポリシーは新規/更新されたリソースには自動的に適用されますが、既存の非準拠リソースには修復タスクが必要です。"
+  wrong:
+    b: "`Audit` は非準拠を記録するだけで、既存のリソースを変更することはありません。"
+    c: "`ReadOnly` ロックは変更をブロックするため、修復を妨げます。"
+    d: "`User Access Administrator` を割り当てても Azure Policy の修復はトリガーされません。"

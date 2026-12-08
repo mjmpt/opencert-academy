@@ -1,0 +1,16 @@
+id: sc500-q-0043
+exam: sc-500
+lang: fr
+scenario: "Vous avez placé Azure Front Door avec WAF en mode Prevention devant une application web Azure App Service, et configuré les restrictions d'accès App Service pour autoriser l'étiquette de service AzureFrontDoor.Backend. Un testeur d'intrusion contourne tout de même votre WAF en routant via sa propre instance Azure Front Door."
+question: "Comment empêcher les instances Front Door d'autres locataires d'atteindre votre App Service ?"
+options:
+  - { id: a, text: "Ajouter un filtre d'en-tête HTTP sur la restriction d'accès App Service correspondant à votre en-tête X-Azure-FDID spécifique (ou utiliser Front Door Premium avec Private Link)" }
+  - { id: b, text: "Basculer le WAF du mode Prevention vers le mode Detection" }
+  - { id: c, text: "Activer les informations d'identification de publication de base FTP sur App Service" }
+  - { id: d, text: "Supprimer la règle AzureFrontDoor.Backend et autoriser 0.0.0.0/0" }
+explanation:
+  correct: "Comme tous les clients partagent les adresses IP de l'étiquette de service `AzureFrontDoor.Backend`, vous devez également filtrer sur votre en-tête unique `X-Azure-FDID` (ou utiliser Front Door Premium + Private Link)."
+  wrong:
+    b: "Le mode Detection cesse de bloquer les attaques et n'empêche pas le contournement de Front Door."
+    c: "Les identifiants FTP sont sans rapport avec la protection d'origine HTTP Front Door."
+    d: "Autoriser 0.0.0.0/0 ouvre App Service à l'ensemble d'Internet."

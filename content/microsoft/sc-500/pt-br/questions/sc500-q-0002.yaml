@@ -1,0 +1,16 @@
+id: sc500-q-0002
+exam: sc-500
+lang: pt-br
+scenario: "Um usuário financeiro clica em Aceitar em uma solicitação de aplicativo OAuth de terceiros não verificado, concedendo a ele permissões delegadas Mail.Read no seu tenant. Você precisa revogar o acesso do aplicativo imediatamente no seu tenant."
+question: "Qual objeto você deve desabilitar e quais concessões deve remover no Microsoft Entra ID?"
+options:
+  - { id: a, text: "Desabilitar o aplicativo empresarial (principal de serviço) e remover suas oauth2PermissionGrants" }
+  - { id: b, text: "Excluir o registro de aplicativo global do fornecedor do tenant inicial dele" }
+  - { id: c, text: "Redefinir a senha do usuário financeiro sem mexer no aplicativo empresarial" }
+  - { id: d, text: "Remover as exclusões de política de Acesso Condicional do usuário" }
+explanation:
+  correct: "Em um tenant de cliente, o aplicativo empresarial (principal de serviço) mantém a instância de segurança local e as permissões OAuth concedidas (oauth2PermissionGrants). Desabilitá-lo e remover as concessões revoga o acesso."
+  wrong:
+    b: "Você não pode excluir o objeto de aplicativo (registro de aplicativo) de um fornecedor multilocatário no tenant inicial dele."
+    c: "Redefinir a senha do usuário não revoga automaticamente os tokens de atualização OAuth já emitidos mantidos pelo principal de serviço."
+    d: "Exclusões de Acesso Condicional não removem uma concessão de permissão OAuth existente."

@@ -1,0 +1,16 @@
+id: sc500-q-0006
+exam: sc-500
+lang: it
+scenario: "Un'applicazione necessita dell'accesso in lettura a un solo secret specifico chiamato DbPassword all'interno di un Azure Key Vault che contiene anche altri 40 secret sensibili."
+question: "Quale modello di autorizzazione e ruolo di Key Vault occorre configurare?"
+options:
+  - { id: a, text: "Vault access policy con autorizzazioni secret Get e List" }
+  - { id: b, text: "Autorizzazione Azure RBAC con Key Vault Secrets User assegnato nell'ambito del singolo secret" }
+  - { id: c, text: "Azure RBAC Contributor assegnato nell'ambito della risorsa Key Vault" }
+  - { id: d, text: "Ruolo Reader del piano di gestione nell'ambito del gruppo di risorse" }
+explanation:
+  correct: "Azure RBAC supporta la definizione dell'ambito per singolo oggetto, consentendo di assegnare `Key Vault Secrets User` sull'ID risorsa del singolo secret."
+  wrong:
+    a: "I criteri di accesso dell'insieme si applicano all'intero insieme di credenziali e non possono limitare l'accesso a un singolo secret."
+    c: "Contributor è un ruolo del piano di gestione e non concede autorizzazioni del piano dati per leggere i valori dei secret."
+    d: "Reader è un ruolo del piano di gestione che consente a un principal di visualizzare le proprietà dell'insieme, non di leggere i valori dei secret."

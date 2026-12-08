@@ -1,0 +1,16 @@
+id: sc500-q-0045
+exam: sc-500
+lang: ja
+scenario: "バックエンド API に要求を転送する前に、Microsoft Entra ID によって発行された OAuth ベアラー トークンを検証するための Azure API Management inbound XML ポリシーを作成しています。"
+question: "次の APIM ポリシー要素名を完成させてください: <____ tenant-id=\"<tenant-id>\"><audiences><audience>api://orders</audience></audiences></____>"
+options:
+  - { id: a, text: "validate-azure-ad-token" }
+  - { id: b, text: "rate-limit-by-key" }
+  - { id: c, text: "ip-filter" }
+  - { id: d, text: "cors" }
+explanation:
+  correct: "`validate-azure-ad-token` (または `validate-jwt`) は、APIM で Microsoft Entra ID OAuth 2.0 ベアラー トークン、対象者 (audience)、および必要なクレームを検証します。"
+  wrong:
+    b: "`rate-limit-by-key` は JWT の署名やクレームを検証するのではなく、要求数を調整します。"
+    c: "`ip-filter` は OAuth トークンを検証するのではなく、クライアント IP アドレスを制限します。"
+    d: "`cors` はクロスオリジン リソース共有ヘッダーを構成するものであり、JWT 検証ではありません。"

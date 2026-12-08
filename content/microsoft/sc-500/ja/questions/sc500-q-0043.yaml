@@ -1,0 +1,16 @@
+id: sc500-q-0043
+exam: sc-500
+lang: ja
+scenario: "Azure App Service Web アプリの前面に防止モードで WAF を備えた Azure Front Door を配置し、AzureFrontDoor.Backend サービス タグを許可するように App Service アクセス制限を構成しました。それでもペネトレーション テスターが自身の Azure Front Door インスタンス経由でルーティングして WAF をバイパスしています。"
+question: "他のテナントの Front Door インスタンスが App Service に到達するのを防ぐにはどうすればよいですか？"
+options:
+  - { id: a, text: "特定の X-Azure-FDID ヘッダーに一致する HTTP ヘッダー フィルターを App Service アクセス制限に追加する (または Private Link を備えた Front Door Premium を使用する)" }
+  - { id: b, text: "WAF を防止モードから検出モードに切り替える" }
+  - { id: c, text: "App Service で FTP 基本発行資格情報を有効にする" }
+  - { id: d, text: "AzureFrontDoor.Backend ルールを削除し、0.0.0.0/0 を許可する" }
+explanation:
+  correct: "すべての顧客が `AzureFrontDoor.Backend` サービス タグの IP を共有しているため、固有の `X-Azure-FDID` ヘッダーでもフィルターする (または Front Door Premium + Private Link を使用する) 必要があります。"
+  wrong:
+    b: "検出モードは攻撃のブロックを停止するだけで、Front Door バイパスを防止しません。"
+    c: "FTP 資格情報は Front Door HTTP オリジン保護とは無関係です。"
+    d: "`0.0.0.0/0` を許可すると、App Service がインターネット全体に開放されてしまいます。"

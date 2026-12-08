@@ -1,0 +1,16 @@
+id: sc500-q-0015
+exam: sc-500
+lang: zh-hant
+scenario: "您正在撰寫 Azure 自訂 RBAC 角色 JSON 定義，以允許操作員在單一資源群組中重新啟動 VM。"
+question: "請完成限制該自訂角色可指派至哪些訂用帳戶或資源群組的 JSON 屬性名稱：\"____\": [\"/subscriptions/<sub-id>/resourceGroups/rg-prod\"]"
+options:
+  - { id: a, text: "AssignableScopes" }
+  - { id: b, text: "TargetResources" }
+  - { id: c, text: "AllowedSubscriptions" }
+  - { id: d, text: "NotActions" }
+explanation:
+  correct: "`AssignableScopes` 列出可指派 Azure 自訂角色定義的管理群組、訂用帳戶或資源群組。"
+  wrong:
+    b: "TargetResources 並非 Azure 自訂 RBAC 角色 JSON 定義中的屬性。"
+    c: "AllowedSubscriptions 並非有效的 Azure RBAC 角色結構描述欄位。"
+    d: "NotActions 是從 Actions 中減去權限，並未定義指派範圍。"

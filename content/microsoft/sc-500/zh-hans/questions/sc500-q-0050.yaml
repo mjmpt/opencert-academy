@@ -1,0 +1,16 @@
+id: sc500-q-0050
+exam: sc-500
+lang: zh-hans
+scenario: "您正在使用 Azure CLI 在订阅级别启用 Microsoft Defender CSPM。"
+question: "请使用 Defender CSPM 定价计划名称补全 Azure CLI 命令：az security pricing create --name ____ --tier Standard"
+options:
+  - { id: a, text: "CloudPosture" }
+  - { id: b, text: "DefenderCSPM" }
+  - { id: c, text: "VirtualMachines" }
+  - { id: d, text: "SecurityScore" }
+explanation:
+  correct: "在 Azure CLI 和 Defender for Cloud 定价 API 中，Microsoft Defender CSPM 的名称为 `CloudPosture`。"
+  wrong:
+    b: "`DefenderCSPM` 不是 ARM 定价资源名称；API 使用 `CloudPosture`。"
+    c: "`VirtualMachines` 是 Defender for Servers 的定价计划名称。"
+    d: "`SecurityScore` 不是有效的 `az security pricing` 计划名称。"

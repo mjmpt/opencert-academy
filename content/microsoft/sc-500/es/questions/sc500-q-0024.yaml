@@ -1,0 +1,16 @@
+id: sc500-q-0024
+exam: sc-500
+lang: es
+scenario: "Su SOC desea ejecutar consultas de búsqueda KQL en tiempo real y reglas de análisis de Sentinel sobre todos los cambios de esquema, inicios de sesión fallidos y consultas ejecutadas en Azure SQL Database."
+question: "¿Qué destino de Auditoría de Azure SQL debe habilitar?"
+options:
+  - { id: a, text: "Área de trabajo de Log Analytics" }
+  - { id: b, text: "Solo contenedor inmutable de Azure Blob Storage" }
+  - { id: c, text: "AuditEvent de Azure Key Vault" }
+  - { id: d, text: "Registro de eventos de Windows local de la VM" }
+explanation:
+  correct: "Enviar los registros de Auditoría de Azure SQL a un área de trabajo de Log Analytics permite consultarlos de inmediato en KQL y Microsoft Sentinel."
+  wrong:
+    b: "Azure Storage es ideal para archivado de bajo costo, no para búsqueda KQL en tiempo real ni reglas de análisis de Sentinel."
+    c: "AuditEvent de Key Vault registra operaciones de secretos y claves del almacén, no consultas de base de datos SQL."
+    d: "Azure SQL Database es un servicio PaaS sin registro de eventos de Windows de VM accesible."

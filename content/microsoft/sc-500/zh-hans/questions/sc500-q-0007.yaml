@@ -1,0 +1,16 @@
+id: sc500-q-0007
+exam: sc-500
+lang: zh-hans
+scenario: "您正在配置一个 Azure Key Vault，用于为 Azure 存储和 Azure SQL 透明数据加密存储客户管理的密钥 (CMK)。"
+question: "必须在 Key Vault 上启用哪两项删除保护设置？"
+options:
+  - { id: a, text: "软删除和清除保护" }
+  - { id: b, text: "ReadOnly 锁和诊断日志记录" }
+  - { id: c, text: "保管库访问策略和 Standard SKU" }
+  - { id: d, text: "防火墙绕过和证书自动轮换" }
+explanation:
+  correct: "在任何存储客户管理密钥的 Key Vault 上都必须同时启用软删除和清除保护，以防止恶意或意外删除永久销毁加密数据。"
+  wrong:
+    b: "资源锁和日志记录是良好的治理控制，但不能满足平台对 CMK 清除保护的要求。"
+    c: "访问模型和 SKU 无法防止永久清除密钥。"
+    d: "防火墙绕过和自动轮换无法防止密钥被永久删除。"

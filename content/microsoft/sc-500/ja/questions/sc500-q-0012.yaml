@@ -1,0 +1,16 @@
+id: sc500-q-0012
+exam: sc-500
+lang: ja
+scenario: "サブスクリプションの Owner を含むいかなる管理者も本番 Recovery Services コンテナーを誤って削除できないようにしつつ、毎日のバックアップ ジョブとポリシー更新は引き続き許可したいと考えています。"
+question: "どのリソース ロックと Azure Backup 機能を構成する必要がありますか？"
+options:
+  - { id: a, text: "コンテナーに対する CanNotDelete リソース ロックに加え、ロックされた不変性と分離された Resource Guard を使用したマルチユーザー承認 (MUA)" }
+  - { id: b, text: "MUA なしのコンテナーに対する ReadOnly リソース ロック" }
+  - { id: c, text: "リソース ロックなしの Audit Azure Policy 定義" }
+  - { id: d, text: "すべてのバックアップ オペレーターに割り当てられた Contributor RBAC ロール" }
+explanation:
+  correct: "`CanNotDelete` は運用上の書き込みを許可しつつ削除をブロックし、ロックされた不変性と分離された Resource Guard を備えた MUA は内部関係者やランサムウェアによる改ざんからバックアップを保護します。"
+  wrong:
+    b: "`ReadOnly` ロックは Recovery Services コンテナーの操作に必要なコントロール プレーンの書き込みをブロックします。"
+    c: "`Audit` ポリシーは削除をブロックしません。"
+    d: "`Contributor` ロールの割り当ては、Owner がコンテナーを削除するのを防げません。"

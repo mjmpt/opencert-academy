@@ -1,0 +1,16 @@
+id: sc500-q-0032
+exam: sc-500
+lang: de
+scenario: "Ihr Sicherheitsteam muss verhindern, dass Mitarbeitende proprietären Quellcode in nicht genehmigte generative KI-Websites von Drittanbietern einfügen, und außerdem verhindern, dass Microsoft 365 Copilot Dateien mit der Bezeichnung Highly Confidential zusammenfasst."
+question: "Welche Microsoft Purview-Funktion bietet einheitliche Bewertungen und Ein-Klick-DLP-Richtlinien für beide Szenarien?"
+options:
+  - { id: a, text: "Microsoft Purview Data Security Posture Management (DSPM) for AI" }
+  - { id: b, text: "Azure Bastion-Sitzungsaufzeichnung" }
+  - { id: c, text: "Azure Network Watcher NSG-Flussprotokolle" }
+  - { id: d, text: "Microsoft Defender EASM" }
+explanation:
+  correct: "Microsoft Purview DSPM for AI bietet wöchentliche Oversharing-Bewertungen, Protokollierung von KI-Interaktionen, DLP für Microsoft 365 Copilot sowie Endpunkt-DLP für KI-Websites von Drittanbietern."
+  wrong:
+    b: "Azure Bastion zeichnet VM-RDP-/SSH-Sitzungen auf, keine KI-Prompts oder Copilot-DLP."
+    c: "NSG-Flussprotokolle zeichnen Layer-4-Netzwerkflüsse auf, keine Vertraulichkeitsbezeichnungen oder KI-Browser-Uploads."
+    d: "Defender EASM entdeckt öffentlich im Internet erreichbare Assets, keine internen Purview-DLP-Richtlinien."

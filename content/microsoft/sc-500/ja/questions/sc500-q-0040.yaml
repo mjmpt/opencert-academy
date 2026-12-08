@@ -1,0 +1,16 @@
+id: sc500-q-0040
+exam: sc-500
+lang: ja
+scenario: "ハブ仮想ネットワークに Azure Bastion Standard をデプロイするために必要な専用サブネットを作成しています。"
+question: "必須のサブネット名を指定して次の Azure CLI コマンドを完成させてください: az network vnet subnet create -g rg-hub --vnet-name vnet-hub --name ____ --address-prefixes 10.0.10.0/26"
+options:
+  - { id: a, text: "AzureBastionSubnet" }
+  - { id: b, text: "GatewaySubnet" }
+  - { id: c, text: "AzureFirewallSubnet" }
+  - { id: d, text: "BastionHostSubnet" }
+explanation:
+  correct: "Azure Bastion では、最小プレフィックス `/26` で正確には `AzureBastionSubnet` という名前のサブネットが必要です。"
+  wrong:
+    b: "`GatewaySubnet` は VPN および ExpressRoute ゲートウェイ用に予約されており、Azure Bastion 用ではありません。"
+    c: "`AzureFirewallSubnet` は Azure Firewall 用に予約されており、Azure Bastion 用ではありません。"
+    d: "`BastionHostSubnet` は認識される Azure 予約サブネット名ではありません。"

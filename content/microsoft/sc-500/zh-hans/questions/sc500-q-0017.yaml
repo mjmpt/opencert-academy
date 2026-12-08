@@ -1,0 +1,16 @@
+id: sc500-q-0017
+exam: sc-500
+lang: zh-hans
+scenario: "您将 Azure 存储账户防火墙默认操作设置为 Deny，并将 Azure VM 的公共 IP 地址添加到 IP 允许列表中。但是，同一 Azure 区域内该 VM 上运行的脚本仍然收到 403 AuthorizationFailure。"
+question: "为什么连接失败，该如何修复？"
+options:
+  - { id: a, text: "同一区域的 Azure VM 流量使用内部 Azure IP；请添加 VM 的 VNet 子网规则（服务终结点）或使用专用终结点" }
+  - { id: b, text: "存储防火墙仅阻止 IPv6 地址，因此您必须在 VM 上禁用 IPv6" }
+  - { id: c, text: "您必须在存储账户上启用共享密钥访问" }
+  - { id: d, text: "您必须将最低 TLS 版本设置为 1.0" }
+explanation:
+  correct: "从同一 Azure 区域中的 VM 发往 Azure 存储的流量通过内部 Azure IP 地址传输，从而绕过了公共 IP 允许列表。请使用 VNet 子网规则或专用终结点。"
+  wrong:
+    b: "存储防火墙 IP 规则评估 IPv4；问题在于内部 Azure 路由，而非 IPv6。"
+    c: "共享密钥访问不会绕过网络防火墙规则。"
+    d: "将 TLS 降至 1.0 会削弱安全性，且无法解决防火墙路由问题。"

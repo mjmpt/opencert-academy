@@ -1,0 +1,16 @@
+id: sc500-q-0051
+exam: sc-500
+lang: de
+scenario: "Sie binden Tier-1-SOC-Analysten in Microsoft Sentinel ein. Sie müssen Vorfälle sichten, zuweisen, kommentieren und schließen können, dürfen jedoch keine Analyseregeln oder Datenconnectors erstellen oder ändern."
+question: "Welche integrierte Sentinel-RBAC-Rolle sollten Sie zuweisen?"
+options:
+  - { id: a, text: "Microsoft Sentinel Responder" }
+  - { id: b, text: "Microsoft Sentinel Contributor" }
+  - { id: c, text: "Microsoft Sentinel Reader" }
+  - { id: d, text: "Microsoft Sentinel Automation Contributor" }
+explanation:
+  correct: "Microsoft Sentinel Responder erlaubt es Analysten, Daten anzuzeigen und Vorfälle zu verwalten (zuweisen, sichten, schließen), ohne Berechtigung zum Erstellen oder Bearbeiten von Analyseregeln."
+  wrong:
+    b: "Sentinel Contributor erlaubt auch das Erstellen und Bearbeiten von Analyseregeln und Arbeitsmappen und verstößt gegen geringste Berechtigungen."
+    c: "Sentinel Reader gewährt nur Lesezugriff und kann keine Vorfälle zuweisen, aktualisieren oder schließen."
+    d: "Sentinel Automation Contributor wird vom Dienstprinzipal von Sentinel genutzt, um Playbooks aus Automatisierungsregeln auszuführen, nicht für menschliche Analysten."

@@ -1,0 +1,16 @@
+id: sc500-q-0040
+exam: sc-500
+lang: pt-br
+scenario: "Você está criando a sub-rede dedicada necessária para implantar o Azure Bastion Standard em uma rede virtual de hub."
+question: "Complete o comando da Azure CLI com o nome de sub-rede obrigatório: az network vnet subnet create -g rg-hub --vnet-name vnet-hub --name ____ --address-prefixes 10.0.10.0/26"
+options:
+  - { id: a, text: "AzureBastionSubnet" }
+  - { id: b, text: "GatewaySubnet" }
+  - { id: c, text: "AzureFirewallSubnet" }
+  - { id: d, text: "BastionHostSubnet" }
+explanation:
+  correct: "O Azure Bastion exige uma sub-rede chamada exatamente `AzureBastionSubnet` com prefixo mínimo de `/26`."
+  wrong:
+    b: "`GatewaySubnet` é reservada para gateways VPN e ExpressRoute, não para Azure Bastion."
+    c: "`AzureFirewallSubnet` é reservada para o Azure Firewall, não para Azure Bastion."
+    d: "`BastionHostSubnet` não é um nome de sub-rede reservado reconhecido pelo Azure."

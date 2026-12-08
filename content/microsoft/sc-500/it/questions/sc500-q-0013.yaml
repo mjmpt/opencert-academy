@@ -1,0 +1,16 @@
+id: sc500-q-0013
+exam: sc-500
+lang: it
+scenario: "Il Suo team di sviluppo desidera intercettare configurazioni Terraform e Bicep non sicure (come archiviazione pubblica o SSH aperto) durante le pull request di GitHub prima che qualsiasi risorsa venga distribuita su Azure."
+question: "Quale funzionalità di Defender for Cloud occorre configurare?"
+options:
+  - { id: a, text: "Defender for Cloud DevOps Security con scansione IaC Microsoft Security DevOps (MSDO) nella pipeline CI/CD" }
+  - { id: b, text: "Azure Network Watcher IP flow verify" }
+  - { id: c, text: "Microsoft Defender for Resource Manager" }
+  - { id: d, text: "Soft delete di Azure Backup" }
+explanation:
+  correct: "Defender for Cloud DevOps Security integra MSDO nelle pipeline GitHub/Azure DevOps per eseguire la scansione dei modelli IaC (Terraform, Bicep, ARM) e annotare le pull request prima della distribuzione."
+  wrong:
+    b: "IP flow verify verifica il traffico live della NIC della VM dopo la distribuzione, non il codice IaC."
+    c: "Defender for Resource Manager monitora le chiamate API ARM attive, non le pull request GitHub pre-distribuzione."
+    d: "Il soft delete di Azure Backup protegge i punti di ripristino del backup, non le pipeline IaC."

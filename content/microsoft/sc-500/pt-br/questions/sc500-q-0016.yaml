@@ -1,0 +1,16 @@
+id: sc500-q-0016
+exam: sc-500
+lang: pt-br
+scenario: "Um aplicativo parceiro atualmente autentica-se em um contêiner do Azure Blob usando um token SAS de serviço. Uma auditoria de segurança exige a capacidade de revogar a SAS imediatamente em caso de vazamento sem rotacionar as chaves da conta de armazenamento."
+question: "O que você deve configurar?"
+options:
+  - { id: a, text: "Vincular a SAS de serviço a uma política de acesso armazenada no contêiner (ou mudar para uma SAS de delegação de usuário)" }
+  - { id: b, text: "Gerar uma SAS de conta com expiração de 1 ano" }
+  - { id: c, text: "Habilitar criptografia de infraestrutura na conta de armazenamento" }
+  - { id: d, text: "Definir --allow-blob-public-access como true" }
+explanation:
+  correct: "Vincular uma SAS de serviço a uma política de acesso armazenada permite revogação instantânea excluindo ou modificando a política sem rotacionar chaves da conta; a SAS de delegação de usuário também pode ser revogada via Entra ID."
+  wrong:
+    b: "Uma SAS de conta ad-hoc não pode ser revogada individualmente sem rotacionar a chave da conta de armazenamento."
+    c: "A criptografia de infraestrutura fornece criptografia dupla em repouso, não revogação de SAS."
+    d: "Habilitar acesso público a blobs remove a autenticação em vez de melhorar a revogação de SAS."

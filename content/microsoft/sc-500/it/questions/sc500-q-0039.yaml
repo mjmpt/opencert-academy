@@ -1,0 +1,16 @@
+id: sc500-q-0039
+exam: sc-500
+lang: it
+scenario: "Diversi server Linux di produzione non possono eseguire agenti di sicurezza guest a causa di vincoli di certificazione del kernel, eppure il team di sicurezza deve comunque rilevare CVE di SO/pacchetti e malware latente sui relativi dischi."
+question: "Quale funzionalità di Defender for Cloud fornisce questa capacità?"
+options:
+  - { id: a, text: "Scansione senza agente per VM in Defender for Servers Plan 2" }
+  - { id: b, text: "Accesso alle VM Just-in-Time (JIT)" }
+  - { id: c, text: "Microsoft Defender for Servers Plan 1" }
+  - { id: d, text: "Registrazione delle sessioni di Azure Bastion" }
+explanation:
+  correct: "Defender for Servers Plan 2 include la scansione senza agente delle VM, che analizza snapshot fuori banda dei dischi alla ricerca sia di CVE sia di malware senza installare alcun agente guest."
+  wrong:
+    b: "L'accesso VM JIT controlla le regole NSG in ingresso per RDP/SSH; non scansiona i dischi alla ricerca di CVE o malware."
+    c: "Plan 1 si basa sull'agente guest MDE e non include la scansione senza agente."
+    d: "La registrazione delle sessioni Azure Bastion acquisisce il video RDP/SSH, non le CVE o il malware su disco."

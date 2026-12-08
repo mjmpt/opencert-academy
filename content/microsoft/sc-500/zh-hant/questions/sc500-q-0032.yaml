@@ -1,0 +1,16 @@
+id: sc500-q-0032
+exam: sc-500
+lang: zh-hant
+scenario: "您的安全團隊必須防止員工將專有原始碼貼入未經核准的第三方生成式 AI 網站，同時防止 Microsoft 365 Copilot 摘要標籤為 Highly Confidential 的檔案。"
+question: "哪一項 Microsoft Purview 功能可為這兩種情境提供統一評量與一鍵式 DLP 原則？"
+options:
+  - { id: a, text: "Microsoft Purview 資料安全態勢管理（DSPM）for AI" }
+  - { id: b, text: "Azure Bastion 工作階段錄製" }
+  - { id: c, text: "Azure Network Watcher NSG 流程記錄" }
+  - { id: d, text: "Microsoft Defender EASM" }
+explanation:
+  correct: "Microsoft Purview DSPM for AI 提供每週過度共用評量、AI 互動記錄、DLP for Microsoft 365 Copilot，以及針對第三方 AI 網站的 Endpoint DLP。"
+  wrong:
+    b: "Azure Bastion 錄製的是 VM RDP/SSH 工作階段，而非 AI 提示詞或 Copilot DLP。"
+    c: "NSG 流程記錄記錄的是 Layer 4 網路流程，而非敏感度標籤或 AI 瀏覽器上傳。"
+    d: "Defender EASM 探索的是面向公用網際網路的資產，而非內部 Purview DLP 原則。"

@@ -1,0 +1,16 @@
+id: sc500-q-0017
+exam: sc-500
+lang: zh-hant
+scenario: "您將 Azure 儲存體帳戶防火牆預設動作設為 Deny，並將您 Azure VM 的公用 IP 位址新增至 IP 允許清單。然而，在同一個 Azure 區域中該 VM 上執行的指令碼仍收到 403 AuthorizationFailure。"
+question: "為什麼連線會失敗，您又該如何修正？"
+options:
+  - { id: a, text: "同區域的 Azure VM 流量使用的是內部 Azure IP；請新增該 VM 的 VNet 子網路規則（服務端點）或使用私人端點" }
+  - { id: b, text: "儲存體防火牆僅封鎖 IPv6 位址，因此您必須在 VM 上停用 IPv6" }
+  - { id: c, text: "您必須在儲存體帳戶上啟用共用金鑰存取" }
+  - { id: d, text: "您必須將最低 TLS 版本設為 1.0" }
+explanation:
+  correct: "從同一個 Azure 區域的 VM 前往 Azure 儲存體的流量會經由內部 Azure IP 位址傳輸，因此會繞過公用 IP 允許清單。請使用 VNet 子網路規則或私人端點。"
+  wrong:
+    b: "儲存體防火牆 IP 規則評估的是 IPv4；此問題是內部 Azure 路由所致，而非 IPv6。"
+    c: "共用金鑰存取無法繞過網路防火牆規則。"
+    d: "將 TLS 降至 1.0 會削弱安全性，且無法解決防火牆路由問題。"

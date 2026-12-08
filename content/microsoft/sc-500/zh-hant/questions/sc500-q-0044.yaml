@@ -1,0 +1,16 @@
+id: sc500-q-0044
+exam: sc-500
+lang: zh-hant
+scenario: "您正在設定一個 Azure Container Registry（ACR），它必須隔離於 Azure 私人端點後方，並使用 Azure Key Vault 中的客戶自控金鑰加密儲存的映像。"
+question: "需要哪一個 ACR SKU？"
+options:
+  - { id: a, text: "Premium" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Developer" }
+explanation:
+  correct: "Private Link（私人端點）、防火牆規則與客戶自控金鑰（CMK）皆需要 ACR Premium SKU。"
+  wrong:
+    b: "ACR Standard 不支援私人端點或 CMK。"
+    c: "ACR Basic 不支援私人端點或 CMK。"
+    d: "ACR 沒有 Developer SKU。"

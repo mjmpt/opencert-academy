@@ -1,0 +1,16 @@
+id: sc500-q-0022
+exam: sc-500
+lang: pt-br
+scenario: "Você está habilitando o SQL Vulnerability Assessment em um servidor lógico do Azure SQL Database e deseja verificações semanais sem provisionar ou gerenciar uma conta dedicada do Armazenamento do Azure para relatórios de verificação."
+question: "Qual modo de configuração você deve escolher?"
+options:
+  - { id: a, text: "Configuração expressa" }
+  - { id: b, text: "Configuração clássica" }
+  - { id: c, text: "Modo manual de linha de base do PowerShell" }
+  - { id: d, text: "Modo de streaming de Event Hubs" }
+explanation:
+  correct: "A configuração expressa é o modo recomendado para o SQL Vulnerability Assessment e armazena os resultados da verificação internamente sem exigir uma conta de armazenamento do cliente."
+  wrong:
+    b: "A configuração clássica exige configurar uma conta dedicada do Armazenamento do Azure para armazenar relatórios de verificação JSON."
+    c: "O modo manual de linha de base do PowerShell não é uma opção de configuração de armazenamento de VA."
+    d: "Event Hubs é um destino de auditoria, não um modo de configuração do SQL Vulnerability Assessment."

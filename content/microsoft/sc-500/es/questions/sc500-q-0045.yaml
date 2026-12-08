@@ -1,0 +1,16 @@
+id: sc500-q-0045
+exam: sc-500
+lang: es
+scenario: "Está escribiendo una directiva XML entrante de Azure API Management para verificar tokens portadores OAuth emitidos por Microsoft Entra ID antes de reenviar solicitudes a una API de backend."
+question: "Complete el nombre del elemento de directiva de APIM: <____ tenant-id=\"<tenant-id>\"><audiences><audience>api://orders</audience></audiences></____>"
+options:
+  - { id: a, text: "validate-azure-ad-token" }
+  - { id: b, text: "rate-limit-by-key" }
+  - { id: c, text: "ip-filter" }
+  - { id: d, text: "cors" }
+explanation:
+  correct: "`validate-azure-ad-token` (o `validate-jwt`) valida los tokens portadores OAuth 2.0 de Microsoft Entra ID, las audiencias y las notificaciones obligatorias en APIM."
+  wrong:
+    b: "`rate-limit-by-key` limita los recuentos de solicitudes en lugar de validar firmas y notificaciones JWT."
+    c: "`ip-filter` restringe las direcciones IP de los clientes en lugar de validar tokens OAuth."
+    d: "`cors` configura encabezados de uso compartido de recursos entre orígenes, no validación JWT."

@@ -1,0 +1,16 @@
+id: sc500-q-0002
+exam: sc-500
+lang: zh-hant
+scenario: "一位財務使用者在未經驗證的第三方 OAuth 應用程式提示上點擊接受，授與其您租用戶中的 Mail.Read 委派權限。您必須立即在您的租用戶中撤銷該應用程式的存取權。"
+question: "您應該在 Microsoft Entra ID 中停用哪個物件並移除哪些授與？"
+options:
+  - { id: a, text: "停用企業應用程式（服務主體）並移除其 oauth2PermissionGrants" }
+  - { id: b, text: "從廠商的主租用戶中刪除其全域應用程式註冊" }
+  - { id: c, text: "重設該財務使用者的密碼而不更動企業應用程式" }
+  - { id: d, text: "移除該使用者的條件式存取原則排除項目" }
+explanation:
+  correct: "在客戶租用戶中，企業應用程式（服務主體）持有本機安全性執行個體與已授與的 OAuth 權限（oauth2PermissionGrants）。將其停用並移除這些授與即可撤銷存取權。"
+  wrong:
+    b: "您無法刪除多租用戶廠商在其主租用戶中的應用程式物件（應用程式註冊）。"
+    c: "重設使用者密碼並不會自動撤銷服務主體持有的已核發 OAuth 重新整理權杖。"
+    d: "條件式存取排除項目不會移除既有的 OAuth 權限授與。"

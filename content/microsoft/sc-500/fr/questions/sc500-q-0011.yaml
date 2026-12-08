@@ -1,0 +1,16 @@
+id: sc500-q-0011
+exam: sc-500
+lang: fr
+scenario: "Vous attribuez une stratégie Azure Policy Modify à la portée de l'abonnement pour activer HTTPS uniquement sur tous les comptes de stockage. Les nouveaux comptes de stockage sont mis à jour automatiquement, mais 18 comptes de stockage existants apparaissent toujours comme Non-compliant."
+question: "Que devez-vous faire pour mettre en conformité les 18 comptes de stockage existants ?"
+options:
+  - { id: a, text: "Créer une tâche de correction pour l'attribution de stratégie à l'aide de son identité managée" }
+  - { id: b, text: "Changer l'effet de la stratégie de Modify vers Audit" }
+  - { id: c, text: "Appliquer un verrou de ressource ReadOnly à l'abonnement" }
+  - { id: d, text: "Attribuer le rôle User Access Administrator à tous les propriétaires de stockage" }
+explanation:
+  correct: "Les stratégies Modify et DeployIfNotExists s'appliquent automatiquement aux ressources nouvelles ou mises à jour, tandis que les ressources existantes non conformes nécessitent une tâche de correction."
+  wrong:
+    b: "Audit journalise uniquement la non-conformité ; il ne modifie jamais les ressources existantes."
+    c: "Un verrou ReadOnly bloque les modifications, empêchant la correction."
+    d: "L'attribution de User Access Administrator ne déclenche pas la correction Azure Policy."

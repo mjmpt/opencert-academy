@@ -1,0 +1,16 @@
+id: sc500-q-0050
+exam: sc-500
+lang: ko
+scenario: "Azure CLI를 사용하여 구독 수준에서 Microsoft Defender CSPM을 사용하도록 설정하고 있습니다."
+question: "Defender CSPM 가격 책정 플랜 이름으로 Azure CLI 명령을 완성하십시오: az security pricing create --name ____ --tier Standard"
+options:
+  - { id: a, text: "CloudPosture" }
+  - { id: b, text: "DefenderCSPM" }
+  - { id: c, text: "VirtualMachines" }
+  - { id: d, text: "SecurityScore" }
+explanation:
+  correct: "Azure CLI 및 Defender for Cloud 가격 책정 API에서 Microsoft Defender CSPM의 이름은 `CloudPosture`입니다."
+  wrong:
+    b: "`DefenderCSPM`은 ARM 가격 책정 리소스 이름이 아니며 API는 `CloudPosture`를 사용합니다."
+    c: "`VirtualMachines`는 Defender for Servers의 가격 책정 플랜 이름입니다."
+    d: "`SecurityScore`는 유효한 `az security pricing` 플랜 이름이 아닙니다."

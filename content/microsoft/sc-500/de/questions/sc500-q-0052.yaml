@@ -1,0 +1,16 @@
+id: sc500-q-0052
+exam: sc-500
+lang: de
+scenario: "Sie müssen Common Event Format (CEF)-Protokolle von lokalen Palo Alto-Firewalls mithilfe der aktuell empfohlenen Architektur in Microsoft Sentinel erfassen."
+question: "Welche Komponenten müssen Sie bereitstellen?"
+options:
+  - { id: a, text: "Eine Linux-Protokollweiterleitungs-VM mit rsyslog/syslog-ng, dem Azure Monitor Agent (AMA) und einer Datensammlungsregel (DCR), die in CommonSecurityLog schreibt" }
+  - { id: b, text: "Den veralteten Log Analytics (MMA)-Agent direkt auf der Firewall installiert" }
+  - { id: c, text: "Azure Bastion Standard mit Verweis auf die Firewall" }
+  - { id: d, text: "Ein Key Vault Event Grid-Abonnement" }
+explanation:
+  correct: "CEF via AMA nutzt eine Linux-Protokollweiterleitung mit rsyslog oder syslog-ng plus Azure Monitor Agent und einer Datensammlungsregel, um CEF-Ereignisse in `CommonSecurityLog` aufzunehmen."
+  wrong:
+    b: "Der veraltete MMA-Agent ist eingestellt, und Firewalls können den Agent nicht direkt installieren."
+    c: "Azure Bastion leitet keine CEF-Syslog-Telemetrie weiter."
+    d: "Key Vault Event Grid erfasst keine CEF-Firewallprotokolle."

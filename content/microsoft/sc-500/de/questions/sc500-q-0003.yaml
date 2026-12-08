@@ -1,0 +1,16 @@
+id: sc500-q-0003
+exam: sc-500
+lang: de
+scenario: "Sie stellen einen Pool aus fünf Azure Virtual Machine Scale Set-Instanzen bereit, die alle identische Berechtigungen als Storage Blob Data Reader auf einem einzelnen Speicherkonto benötigen, und Sie möchten die RBAC-Zuweisung vorab vor der Bereitstellung der VMs einrichten."
+question: "Welchen Identitätstyp sollten Sie verwenden?"
+options:
+  - { id: a, text: "Systemseitig zugewiesene verwaltete Identität auf jeder VM" }
+  - { id: b, text: "Benutzerseitig zugewiesene verwaltete Identität, gemeinsam über die Instanzen genutzt" }
+  - { id: c, text: "App-Registrierung mit einem gemeinsamen geheimen Clientschlüssel" }
+  - { id: d, text: "Persönliches Microsoft Entra-Benutzerkonto" }
+explanation:
+  correct: "Eine benutzerseitig zugewiesene verwaltete Identität ist eine eigenständige Azure-Ressource mit unabhängigem Lebenszyklus, die eine Vorab-Bereitstellung von RBAC und eine gemeinsame Nutzung über mehrere Compute-Ressourcen ermöglicht."
+  wrong:
+    a: "Systemseitig zugewiesene verwaltete Identitäten sind 1:1 an eine einzelne Ressource gebunden und können vor Existenz der Compute-Ressource weder erstellt noch mit RBAC zugewiesen werden."
+    c: "Geheime Clientschlüssel verursachen Speicher- und Rotationsrisiken für Anmeldeinformationen, die verwaltete Identitäten beseitigen."
+    d: "Benutzerkonten sollten nicht für nicht-interaktive Server-zu-Server-Workloads verwendet werden."

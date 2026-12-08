@@ -1,0 +1,16 @@
+id: sc500-q-0016
+exam: sc-500
+lang: it
+scenario: "Un'applicazione partner si autentica attualmente a un contenitore Azure Blob utilizzando un token Service SAS. Un audit di sicurezza richiede la possibilità di revocare immediatamente la SAS in caso di fuga di notizie senza ruotare le chiavi dell'account di archiviazione."
+question: "Cosa occorre configurare?"
+options:
+  - { id: a, text: "Associare la Service SAS a un criterio di accesso archiviato (stored access policy) sul contenitore (oppure passare a una User delegation SAS)" }
+  - { id: b, text: "Generare una Account SAS con scadenza a 1 anno" }
+  - { id: c, text: "Abilitare la crittografia dell'infrastruttura sull'account di archiviazione" }
+  - { id: d, text: "Impostare --allow-blob-public-access su true" }
+explanation:
+  correct: "Associare una Service SAS a un criterio di accesso archiviato consente la revoca immediata eliminando o modificando il criterio senza ruotare le chiavi dell'account; anche la User delegation SAS può essere revocata tramite Entra ID."
+  wrong:
+    b: "Una Account SAS ad-hoc non può essere revocata singolarmente senza ruotare la chiave dell'account di archiviazione."
+    c: "La crittografia dell'infrastruttura fornisce doppia crittografia a riposo, non la revoca delle SAS."
+    d: "Abilitare l'accesso pubblico ai BLOB rimuove l'autenticazione anziché migliorare la revoca delle SAS."

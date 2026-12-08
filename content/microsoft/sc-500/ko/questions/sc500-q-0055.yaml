@@ -1,0 +1,16 @@
+id: sc500-q-0055
+exam: sc-500
+lang: ko
+scenario: "Logs Ingestion API를 통해 내부 결제 서비스의 JSON 감사 로그를 저장하기 위해 Microsoft Sentinel Log Analytics 작업 영역에 사용자 지정 로그 테이블을 만들고 있습니다."
+question: "유효한 사용자 지정 테이블 이름 접미사로 Azure CLI 명령을 완성하십시오: az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____"
+options:
+  - { id: a, text: "_CL" }
+  - { id: b, text: "_LOG" }
+  - { id: c, text: "_AZ" }
+  - { id: d, text: "_JSON" }
+explanation:
+  correct: "Azure Monitor Log Analytics / Microsoft Sentinel의 사용자 지정 로그 테이블은 반드시 `_CL` 접미사로 끝나야 합니다."
+  wrong:
+    b: "`_LOG`는 Log Analytics에서 요구되는 사용자 지정 테이블 접미사가 아닙니다."
+    c: "`_AZ`는 유효한 사용자 지정 테이블 접미사가 아닙니다."
+    d: "`_JSON`은 요구되는 사용자 지정 테이블 접미사가 아닙니다."

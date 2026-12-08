@@ -1,0 +1,16 @@
+id: sc500-q-0023
+exam: sc-500
+lang: ja
+scenario: "あなたの環境では、Azure SQL Database と並行して Azure Database for PostgreSQL フレキシブル サーバーと Azure Cosmos DB を実行しています。PostgreSQL と Cosmos DB に対するブルート フォース ログインと異常なデータ アクセスに関する脅威検出アラートを受け取りたいと考えています。"
+question: "どの Defender for Cloud 価格プランを有効にする必要がありますか？"
+options:
+  - { id: a, text: "SqlServers に加えて OpenSourceRelationalDatabases と CosmosDbs" }
+  - { id: b, text: "すべての Azure データベース エンジンをカバーするため SqlServers のみ" }
+  - { id: c, text: "PostgreSQL と Cosmos DB は Azure Storage にファイルを保存するため StorageAccounts" }
+  - { id: d, text: "CloudPosture のみ" }
+explanation:
+  correct: "Defender for Databases は、エンジン固有のサブプラン (`SqlServers`、`SqlServerVirtualMachines`、`OpenSourceRelationalDatabases` (PostgreSQL/MySQL/MariaDB)、および `CosmosDbs`) に分かれています。"
+  wrong:
+    b: "`SqlServers` は Azure SQL Database、Managed Instance、および Synapse SQL プールのみをカバーします。"
+    c: "`StorageAccounts` は Blob、Files、および ADLS Gen2 を保護するものであり、PostgreSQL や Cosmos DB のデータベース テレメトリは対象外です。"
+    d: "`CloudPosture` (Defender CSPM) は態勢管理を提供するものであり、ランタイムのデータベース脅威アラートではありません。"

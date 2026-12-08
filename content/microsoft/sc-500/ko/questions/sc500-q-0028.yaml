@@ -1,0 +1,16 @@
+id: sc500-q-0028
+exam: sc-500
+lang: ko
+scenario: "손상된 Azure VM이 회사 스토리지 계정에는 비공개로 계속 연결할 수 있도록 허용하면서 동일한 Azure 지역의 공격자 Azure Storage 계정으로 데이터를 유출하지 못하도록 방지하려고 합니다."
+question: "어떤 네트워크 제어를 배포해야 합니까?"
+options:
+  - { id: a, text: "특정 회사 스토리지 계정을 대상으로 하는 Azure 프라이빗 엔드포인트" }
+  - { id: b, text: "Microsoft.Storage용 VNet 서비스 엔드포인트" }
+  - { id: c, text: "스토리지 계정의 애플리케이션 보안 그룹" }
+  - { id: d, text: "Azure Bastion Standard SKU" }
+explanation:
+  correct: "프라이빗 엔드포인트는 서비스 엔드포인트와 달리 단일 특정 리소스 ID에 매핑되며 NSG/DNS와 결합해 해당 지역의 다른 스토리지 계정으로의 유출을 방지합니다."
+  wrong:
+    b: "VNet 서비스 엔드포인트는 공격자의 계정을 포함하여 해당 Azure 지역의 모든 스토리지 계정으로의 트래픽을 허용합니다."
+    c: "애플리케이션 보안 그룹은 PaaS 스토리지 계정이 아니라 VM NIC를 그룹화합니다."
+    d: "Azure Bastion은 Storage 데이터 평면 유출이 아니라 RDP/SSH 관리 세션을 중계합니다."

@@ -1,0 +1,16 @@
+id: sc500-q-0015
+exam: sc-500
+lang: pt-br
+scenario: "Você está escrevendo uma definição JSON de função personalizada do Azure RBAC para permitir que um operador reinicie VMs em um único grupo de recursos."
+question: "Complete o nome da propriedade JSON que restringe a quais assinaturas ou grupos de recursos a função personalizada pode ser atribuída: \"____\": [\"/subscriptions/<sub-id>/resourceGroups/rg-prod\"]"
+options:
+  - { id: a, text: "AssignableScopes" }
+  - { id: b, text: "TargetResources" }
+  - { id: c, text: "AllowedSubscriptions" }
+  - { id: d, text: "NotActions" }
+explanation:
+  correct: "`AssignableScopes` lista os grupos de gerenciamento, assinaturas ou grupos de recursos onde uma definição de função personalizada do Azure pode ser atribuída."
+  wrong:
+    b: "TargetResources não é uma propriedade em uma definição JSON de função personalizada do Azure RBAC."
+    c: "AllowedSubscriptions não é um campo válido de esquema de função do Azure RBAC."
+    d: "NotActions subtrai permissões de Actions; ele não define escopos de atribuição."

@@ -1,0 +1,16 @@
+id: sc500-q-0010
+exam: sc-500
+lang: pt-br
+scenario: "Você está implantando um novo Azure Key Vault via Azure CLI e deve garantir que a autorização RBAC e a proteção irreversível contra exclusão estejam habilitadas."
+question: "Complete o comando da Azure CLI: az keyvault create -n kv-prod -g rg-sec --enable-rbac-authorization true --enable-____-protection true"
+options:
+  - { id: a, text: "purge" }
+  - { id: b, text: "soft" }
+  - { id: c, text: "lock" }
+  - { id: d, text: "vault" }
+explanation:
+  correct: "O sinalizador `--enable-purge-protection true` habilita a proteção contra limpeza para que cofres e chaves excluídos temporariamente não possam ser limpos permanentemente antes do término da retenção."
+  wrong:
+    b: "A exclusão temporária é habilitada por padrão e usa `--enable-soft-delete`, não `--enable-soft-protection`."
+    c: "Não existe parâmetro `--enable-lock-protection` em `az keyvault create`."
+    d: "Não existe parâmetro `--enable-vault-protection` em `az keyvault create`."

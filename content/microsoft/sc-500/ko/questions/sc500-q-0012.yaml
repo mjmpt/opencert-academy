@@ -1,0 +1,16 @@
+id: sc500-q-0012
+exam: sc-500
+lang: ko
+scenario: "일일 백업 작업과 정책 업데이트는 계속 허용하면서 구독 Owner를 포함한 모든 관리자가 실수로 프로덕션 Recovery Services 자격 증명 모음을 삭제하지 못하도록 방지하려고 합니다."
+question: "어떤 리소스 잠금과 Azure Backup 기능을 구성해야 합니까?"
+options:
+  - { id: a, text: "자격 증명 모음에 CanNotDelete 리소스 잠금, 그리고 잠긴 변경 불가능성 및 격리된 Resource Guard를 사용한 다중 사용자 권한 부여(MUA)" }
+  - { id: b, text: "MUA 없이 자격 증명 모음에 ReadOnly 리소스 잠금" }
+  - { id: c, text: "리소스 잠금 없이 Audit Azure Policy 정의" }
+  - { id: d, text: "모든 백업 운영자에게 Contributor RBAC 역할 할당" }
+explanation:
+  correct: "CanNotDelete는 운영 쓰기를 허용하면서 삭제를 차단하며, 잠긴 변경 불가능성과 격리된 Resource Guard를 사용한 MUA는 내부자 및 랜섬웨어 변조로부터 백업을 보호합니다."
+  wrong:
+    b: "ReadOnly 잠금은 Recovery Services 자격 증명 모음 작업에 필요한 제어 평면 쓰기를 차단합니다."
+    c: "Audit 정책은 삭제를 차단하지 않습니다."
+    d: "Contributor 역할 할당은 Owner가 자격 증명 모음을 삭제하는 것을 막지 못합니다."

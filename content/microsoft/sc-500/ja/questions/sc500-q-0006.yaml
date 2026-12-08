@@ -1,0 +1,16 @@
+id: sc500-q-0006
+exam: sc-500
+lang: ja
+scenario: "あるアプリケーションが、他にも 40 個の機密シークレットを保持している Azure Key Vault 内の DbPassword という名前の特定の 1 つのシークレットに対してのみ読み取りアクセスを必要としています。"
+question: "どの Key Vault アクセス許可モデルとロールを構成する必要がありますか？"
+options:
+  - { id: a, text: "Get および List シークレット アクセス許可を持つコンテナー アクセス ポリシー" }
+  - { id: b, text: "個別のシークレット スコープで Key Vault Secrets User を割り当てた Azure RBAC 認可" }
+  - { id: c, text: "Key Vault リソース スコープで割り当てられた Azure RBAC Contributor" }
+  - { id: d, text: "リソース グループ スコープの管理プレーン Reader ロール" }
+explanation:
+  correct: "Azure RBAC はオブジェクト単位のスコープ設定をサポートしているため、単一のシークレットのリソース ID に対して `Key Vault Secrets User` を割り当てることができます。"
+  wrong:
+    a: "コンテナー アクセス ポリシーはコンテナー全体に適用され、単一のシークレットにアクセスを制限することはできません。"
+    c: "Contributor は管理プレーンのロールであり、シークレット値を読み取るためのデータ プレーン アクセス許可は付与しません。"
+    d: "Reader はプリンシパルがコンテナーのプロパティを表示できるようにする管理プレーンのロールであり、シークレット値を読み取ることはできません。"

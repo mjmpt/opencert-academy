@@ -1,0 +1,16 @@
+id: sc500-q-0012
+exam: sc-500
+lang: es
+scenario: "Desea evitar que cualquier administrador, incluidos los Owners de la suscripción, elimine accidentalmente un almacén de Recovery Services de producción, permitiendo al mismo tiempo los trabajos diarios de copia de seguridad y las actualizaciones de directivas."
+question: "¿Qué bloqueo de recursos y característica de Azure Backup debe configurar?"
+options:
+  - { id: a, text: "Un bloqueo de recursos CanNotDelete en el almacén, además de Inmutabilidad bloqueada y Autorización multiusuario (MUA) con un Resource Guard aislado" }
+  - { id: b, text: "Un bloqueo de recursos ReadOnly en el almacén sin MUA" }
+  - { id: c, text: "Una definición Audit de Azure Policy sin ningún bloqueo de recursos" }
+  - { id: d, text: "El rol RBAC Contributor asignado a todos los operadores de copias de seguridad" }
+explanation:
+  correct: "CanNotDelete bloquea la eliminación mientras permite las escrituras operativas, y la Inmutabilidad bloqueada más MUA con un Resource Guard aislado protege las copias de seguridad contra alteraciones internas o por ransomware."
+  wrong:
+    b: "Un bloqueo ReadOnly bloquea las escrituras del plano de control necesarias para las operaciones del almacén de Recovery Services."
+    c: "Las directivas Audit no bloquean eliminaciones."
+    d: "La asignación del rol Contributor no impide que un Owner elimine el almacén."

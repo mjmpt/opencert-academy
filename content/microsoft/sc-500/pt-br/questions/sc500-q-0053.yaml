@@ -1,0 +1,16 @@
+id: sc500-q-0053
+exam: sc-500
+lang: pt-br
+scenario: "Você deseja que o Microsoft Sentinel feche automaticamente incidentes conhecidos de scanner de vulnerabilidades benigno e atribua incidentes de força bruta de alta gravidade a analistas de Nível 2, disparando em seguida um playbook de Logic App para enriquecer o IP do invasor."
+question: "Qual recurso do Sentinel você deve configurar como orquestrador?"
+options:
+  - { id: a, text: "Regras de automação (configuradas para fechar/atribuir automaticamente de forma direta e invocar o playbook)" }
+  - { id: b, text: "Endpoints de Coleta de Dados" }
+  - { id: c, text: "Trabalhos de pesquisa de retenção de longo prazo" }
+  - { id: d, text: "Pastas de trabalho do Content Hub" }
+explanation:
+  correct: "Regras de automação do Sentinel cuidam da triagem rápida integrada de incidentes (atribuir proprietários, fechar incidentes benignos, marcar com tags) e disparam playbooks de Azure Logic Apps para enriquecimento externo."
+  wrong:
+    b: "Endpoints de Coleta de Dados recebem logs ingeridos pela API de Ingestão de Logs; eles não fazem triagem de incidentes."
+    c: "Trabalhos de pesquisa consultam logs arquivados/de retenção de longo prazo; eles não orquestram a resposta a incidentes."
+    d: "Pastas de trabalho visualizam dados; elas não automatizam a triagem de incidentes."

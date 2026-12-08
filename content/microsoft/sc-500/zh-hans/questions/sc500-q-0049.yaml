@@ -1,0 +1,16 @@
+id: sc500-q-0049
+exam: sc-500
+lang: zh-hans
+scenario: "您希望为 Defender for Cloud 中的高严重性建议指派修复所有者和 14 天 SLA，并向经理自动发送逾期通知。"
+question: "您应配置哪项 Defender for Cloud 功能？"
+options:
+  - { id: a, text: "治理规则 (Governance rules)" }
+  - { id: b, text: "JIT VM 访问策略" }
+  - { id: c, text: "自适应网络强化" }
+  - { id: d, text: "Azure Bastion 可共享链接" }
+explanation:
+  correct: "Defender for Cloud 中的治理规则指派建议所有者、设置修复时间范围 (SLA)，并向所有者和经理发送电子邮件通知。"
+  wrong:
+    b: "JIT VM 访问控制临时的 RDP/SSH 端口开放。"
+    c: "自适应网络强化根据流量基线建议 NSG 规则。"
+    d: "Bastion 可共享链接提供对 VM 的浏览器访问。"

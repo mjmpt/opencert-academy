@@ -1,0 +1,16 @@
+id: sc500-q-0031
+exam: sc-500
+lang: es
+scenario: "Durante un programa piloto de Microsoft 365 Copilot, un empleado pregunta a Copilot sobre compensación ejecutiva y recibe un resumen procedente de un sitio de SharePoint compartido con Everyone except external users (EEEU). Desea una solución a largo plazo que siga permitiendo a los ejecutivos autorizados usar Copilot en ese sitio."
+question: "¿Qué debe configurar?"
+options:
+  - { id: a, text: "Usar informes de Data Access Governance (DAG) de SharePoint para identificar el uso compartido excesivo y aplicar Restricted Access Control (RAC) para bloquear el sitio al grupo de seguridad de ejecutivos" }
+  - { id: b, text: "Deshabilitar las licencias de Microsoft 365 Copilot para todos los ejecutivos" }
+  - { id: c, text: "Habilitar Restricted SharePoint Search (RSS) de forma permanente como único control de permisos" }
+  - { id: d, text: "Eliminar todas las etiquetas de confidencialidad del sitio de SharePoint" }
+explanation:
+  correct: "Los informes DAG localizan sitios sobrecompartidos y Restricted Access Control (RAC) restringe el acceso del sitio a un grupo de seguridad explícito, corrigiendo el problema de permisos de raíz."
+  wrong:
+    b: "Quitar licencias impide a los ejecutivos autorizados usar Copilot sin corregir el sitio sobrecompartido subyacente."
+    c: "RSS solo oculta sitios del índice de búsqueda de Copilot en todo el inquilino de forma temporal y no elimina el acceso directo en SharePoint."
+    d: "Eliminar etiquetas de confidencialidad debilita la protección de datos en lugar de corregir los permisos del sitio."

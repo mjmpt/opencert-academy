@@ -1,0 +1,16 @@
+id: sc500-q-0014
+exam: sc-500
+lang: pt-br
+scenario: "Você precisa delegar permissão a uma equipe júnior para que ela possa atualizar credenciais em um registro de aplicativo específico do Microsoft Entra sem modificar nenhum outro registro de aplicativo no tenant."
+question: "O que você deve configurar?"
+options:
+  - { id: a, text: "Criar uma função personalizada do Microsoft Entra com microsoft.directory/applications/credentials/update e atribuí-la com escopo para esse registro de aplicativo específico" }
+  - { id: b, text: "Atribuir a função interna Application Administrator no escopo do tenant" }
+  - { id: c, text: "Criar uma função personalizada do Azure RBAC com ações Microsoft.Compute/*" }
+  - { id: d, text: "Atribuir a função Contributor do Grupo de Recursos do Azure" }
+explanation:
+  correct: "As funções personalizadas do Microsoft Entra oferecem suporte a permissões granulares `microsoft.directory/*` e podem ter escopo definido para um registro de aplicativo individual ou Unidade Administrativa."
+  wrong:
+    b: "Application Administrator concede direitos amplos de gerenciamento sobre todos os aplicativos do diretório."
+    c: "Funções personalizadas do Azure RBAC governam recursos do Azure, não registros de aplicativos do Microsoft Entra."
+    d: "Contributor do Grupo de Recursos aplica-se a recursos do Azure, não a objetos de diretório do Entra."

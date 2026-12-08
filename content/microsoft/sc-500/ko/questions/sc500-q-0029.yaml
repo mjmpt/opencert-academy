@@ -1,0 +1,16 @@
+id: sc500-q-0029
+exam: sc-500
+lang: ko
+scenario: "보안 팀은 Azure Firewall이 아웃바운드 HTTPS 트래픽을 해독하고, 도메인 FQDN을 넘어 전체 URL 경로를 검사하며, IDPS를 사용하여 악용 서명을 차단하도록 해야 합니다."
+question: "어떤 Azure Firewall SKU가 필요합니까?"
+options:
+  - { id: a, text: "Azure Firewall Premium" }
+  - { id: b, text: "Azure Firewall Standard" }
+  - { id: c, text: "Azure Firewall Basic" }
+  - { id: d, text: "NSG가 포함된 Standard Load Balancer" }
+explanation:
+  correct: "TLS 검사, 전체 URL 경로 필터링 및 서명 기반 IDPS는 Azure Firewall Premium 전용 기능입니다."
+  wrong:
+    b: "Azure Firewall Standard는 TLS 검사, URL 필터링 또는 IDPS가 아니라 도메인 수준 FQDN 필터링과 위협 인텔리전스를 지원합니다."
+    c: "Azure Firewall Basic은 TLS 검사나 IDPS가 없는 보급형 SKU입니다."
+    d: "Load Balancer와 NSG는 계층 4에서 작동하며 TLS 검사나 IDPS를 수행하지 않습니다."

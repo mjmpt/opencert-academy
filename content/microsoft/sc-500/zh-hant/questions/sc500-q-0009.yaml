@@ -1,0 +1,16 @@
+id: sc500-q-0009
+exam: sc-500
+lang: zh-hant
+scenario: "您的安全團隊希望在不安裝代理程式且不影響 VM CPU 效能的情況下，探索儲存於 Azure VM 磁碟內的純文字 SSH 私密金鑰與 API 認證。"
+question: "哪一項 Defender for Cloud 功能可提供此能力？"
+options:
+  - { id: a, text: "Microsoft Defender CSPM 中的無代理程式機密掃描" }
+  - { id: b, text: "Azure Key Vault Event Grid 通知" }
+  - { id: c, text: "Microsoft Defender for Key Vault" }
+  - { id: d, text: "Azure Policy ReadOnly 資源鎖定" }
+explanation:
+  correct: "Defender CSPM 透過檢查頻外 VM 磁碟快照中的純文字認證來執行無代理程式機密掃描，對 VM 執行階段零影響。"
+  wrong:
+    b: "Key Vault Event Grid 會通知保存庫物件的生命週期事件，而非位於 VM 磁碟上的機密。"
+    c: "Defender for Key Vault 監控的是 Key Vault 存取遙測，而非 VM 磁碟。"
+    d: "資源鎖定用於防止刪除或更新，不會掃描磁碟中的機密。"

@@ -1,0 +1,16 @@
+id: sc500-q-0001
+exam: sc-500
+lang: pt-br
+scenario: "Sua equipe de segurança deve substituir atribuições permanentes de Global Administrator por acesso just-in-time e exigir MFA resistente a phishing respaldada por hardware sempre que um administrador ativar a função."
+question: "Qual combinação de recursos do Microsoft Entra ID atende a ambos os requisitos?"
+options:
+  - { id: a, text: "MFA herdado por usuário no estado Enforced e atribuições de função ativas permanentes" }
+  - { id: b, text: "Atribuições qualificadas de função do PIM vinculadas a um contexto de autenticação do Acesso Condicional exigindo MFA resistente a phishing" }
+  - { id: c, text: "Correspondência de números do Microsoft Authenticator com atribuições de função ativas permanentes" }
+  - { id: d, text: "Redefinição de senha por autoatendimento (SSPR) combinada com códigos de uso único por SMS" }
+explanation:
+  correct: "As atribuições qualificadas do PIM removem privilégios permanentes, e vincular um contexto de autenticação do Acesso Condicional com MFA resistente a phishing (FIDO2, Windows Hello for Business ou CBA) impõe autenticação forte de elevação na ativação."
+  wrong:
+    a: "Atribuições ativas permanentes mantêm privilégios ativos 24 horas por dia, e o MFA herdado por usuário não é resistente a phishing."
+    c: "A correspondência de números impede a fadiga de MFA, mas não protege contra proxies de phishing AiTM, e atribuições permanentes não fornecem elevação just-in-time."
+    d: "O SSPR não governa a ativação de funções privilegiadas, e o SMS é vulnerável a troca de SIM e interceptação."

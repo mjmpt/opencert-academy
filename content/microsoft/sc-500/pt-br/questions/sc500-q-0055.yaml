@@ -1,0 +1,16 @@
+id: sc500-q-0055
+exam: sc-500
+lang: pt-br
+scenario: "Você está criando uma tabela de log personalizada em um workspace do Log Analytics do Microsoft Sentinel para armazenar logs de auditoria JSON de um serviço de pagamento interno por meio da API de Ingestão de Logs."
+question: "Complete o comando da Azure CLI com um sufixo válido de nome de tabela personalizada: az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____"
+options:
+  - { id: a, text: "_CL" }
+  - { id: b, text: "_LOG" }
+  - { id: c, text: "_AZ" }
+  - { id: d, text: "_JSON" }
+explanation:
+  correct: "Tabelas de log personalizadas no Azure Monitor Log Analytics / Microsoft Sentinel devem terminar com o sufixo `_CL`."
+  wrong:
+    b: "`_LOG` não é o sufixo obrigatório de tabela personalizada no Log Analytics."
+    c: "`_AZ` não é um sufixo válido de tabela personalizada."
+    d: "`_JSON` não é o sufixo obrigatório de tabela personalizada."

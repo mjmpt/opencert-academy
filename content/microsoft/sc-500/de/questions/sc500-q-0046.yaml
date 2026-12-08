@@ -1,0 +1,16 @@
+id: sc500-q-0046
+exam: sc-500
+lang: de
+scenario: "Ihr SOC möchte Empfehlungen von Defender for Cloud priorisieren, indem ermittelt wird, welche aus dem Internet erreichbaren VMs Schwachstellen und verwaltete Identitäten aufweisen, die Speicherkonten mit sensiblen Daten erreichen könnten."
+question: "Welche Funktion von Defender for Cloud bietet diese kontextbezogene Graph-Analyse?"
+options:
+  - { id: a, text: "Microsoft Defender CSPM-Angriffspfadanalyse und Cloud Security Explorer" }
+  - { id: b, text: "Nur der Secure Score von Foundational CSPM" }
+  - { id: c, text: "Azure Network Watcher-Paketerfassung" }
+  - { id: d, text: "Microsoft Sentinel-Datensammlungsregeln" }
+explanation:
+  correct: "Microsoft Defender CSPM erstellt den Cloud Security Graph, um ausnutzbare Angriffspfade offenzulegen und Ingenieuren Graph-Abfragen im Cloud Security Explorer zu ermöglichen."
+  wrong:
+    b: "Foundational CSPM bietet eine flache Empfehlungsliste und den Secure Score ohne Angriffspfadanalyse oder Cloud Security Explorer."
+    c: "Die Paketerfassung untersucht VM-Netzwerkpakete, keine Cloud-IAM- und Daten-Angriffspfade."
+    d: "Sentinel-DCRs filtern erfasste Protokolle, statt Cloud-Posture-Angriffspfade zu berechnen."

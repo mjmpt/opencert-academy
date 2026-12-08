@@ -1,0 +1,16 @@
+id: sc500-q-0037
+exam: sc-500
+lang: ja
+scenario: "トラステッド起動 (セキュア ブートおよび vTPM が有効) を備えた第 2 世代 Azure VM をデプロイしており、Microsoft Defender for Cloud でブート整合性を検証してアラートを受け取れるようにしたいと考えています。"
+question: "VM にどの VM 拡張機能をインストールする必要がありますか？"
+options:
+  - { id: a, text: "GuestAttestation" }
+  - { id: b, text: "AzureMonitorLinuxAgent" }
+  - { id: c, text: "CustomScriptExtension" }
+  - { id: d, text: "AzureBackupWindows" }
+explanation:
+  correct: "`GuestAttestation` 拡張機能は vTPM PCR 測定値を読み取り、Microsoft Defender for Cloud にブート整合性構成証明のステータスを報告します。"
+  wrong:
+    b: "`AzureMonitorLinuxAgent` は Azure Monitor と Sentinel 用のログ/メトリックを収集するものであり、vTPM ブート構成証明ではありません。"
+    c: "`CustomScriptExtension` は任意のスクリプトを実行するものであり、ブート整合性構成証明ではありません。"
+    d: "`AzureBackupWindows` は VM バックアップを処理するものであり、トラステッド起動の構成証明ではありません。"

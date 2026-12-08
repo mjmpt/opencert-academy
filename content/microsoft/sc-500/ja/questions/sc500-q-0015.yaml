@@ -1,0 +1,16 @@
+id: sc500-q-0015
+exam: sc-500
+lang: ja
+scenario: "オペレーターが単一のリソース グループ内で VM を再起動できるようにする Azure カスタム RBAC ロールの JSON 定義を作成しています。"
+question: "カスタム ロールを割り当てられるサブスクリプションまたはリソース グループを制限する次の JSON プロパティ名を完成させてください: \"____\": [\"/subscriptions/<sub-id>/resourceGroups/rg-prod\"]"
+options:
+  - { id: a, text: "AssignableScopes" }
+  - { id: b, text: "TargetResources" }
+  - { id: c, text: "AllowedSubscriptions" }
+  - { id: d, text: "NotActions" }
+explanation:
+  correct: "`AssignableScopes` は、Azure カスタム ロール定義を割り当てることができる管理グループ、サブスクリプション、またはリソース グループを一覧表示します。"
+  wrong:
+    b: "`TargetResources` は Azure カスタム RBAC ロール JSON 定義のプロパティではありません。"
+    c: "`AllowedSubscriptions` は有効な Azure RBAC ロール スキーマ フィールドではありません。"
+    d: "`NotActions` は `Actions` からアクセス許可を差し引くものであり、割り当てスコープを定義しません。"

@@ -1,0 +1,16 @@
+id: sc500-q-0001
+exam: sc-500
+lang: zh-hans
+scenario: "您的安全团队必须使用实时访问取代常设的 Global Administrator 分配，并要求管理员每次激活该角色时使用由硬件支持的抗网络钓鱼 MFA。"
+question: "Microsoft Entra ID 功能的哪种组合满足这两项要求？"
+options:
+  - { id: a, text: "处于“已强制”状态的旧版按用户 MFA 与永久有效角色分配" }
+  - { id: b, text: "链接到要求“抗网络钓鱼的 MFA”的条件访问身份验证上下文的 PIM 符合条件角色分配" }
+  - { id: c, text: "Microsoft Authenticator 数字匹配与永久有效角色分配" }
+  - { id: d, text: "自助密码重置 (SSPR) 结合短信一次性密码" }
+explanation:
+  correct: "PIM 符合条件的分配消除了常设特权，而将条件访问身份验证上下文与抗网络钓鱼的 MFA（FIDO2、Windows Hello 企业版或 CBA）链接可在激活时强制执行强分步身份验证。"
+  wrong:
+    a: "永久有效分配会使常设特权全天候处于活动状态，且旧版按用户 MFA 不具备抗网络钓鱼能力。"
+    c: "数字匹配可以阻止 MFA 疲劳攻击，但无法防范 AiTM 钓鱼代理，且永久分配不提供实时提权。"
+    d: "SSPR 不治理特权角色激活，且短信容易遭受 SIM 卡劫持和拦截。"

@@ -1,0 +1,16 @@
+id: sc500-q-0034
+exam: sc-500
+lang: zh-hans
+scenario: "您正在将 Azure API Management (APIM) 作为 AI Gateway 放置在 Microsoft Foundry 前方。您需要防止单个客户端应用程序耗尽您的后端每分钟令牌数 (TPM) 配额，并在不使用静态 API 密钥的情况下将 APIM 身份验证到 Foundry。"
+question: "您应在 inbound 部分配置哪两项 APIM 策略？"
+options:
+  - { id: a, text: "llm-token-limit 和 authentication-managed-identity" }
+  - { id: b, text: "仅 cors 和 cache-lookup" }
+  - { id: c, text: "仅按 HTTP 请求数限流和基本身份验证标头" }
+  - { id: d, text: "仅 mock-response 和 set-backend-service" }
+explanation:
+  correct: "`llm-token-limit` 按调用方强制执行基于令牌的速率限制，而 `authentication-managed-identity` 在不使用静态 API 密钥的情况下将 APIM 身份验证到 Microsoft Foundry。"
+  wrong:
+    b: "CORS 和缓存不会强制执行令牌速率限制或将 APIM 身份验证到 Foundry。"
+    c: "HTTP 请求数限制会忽略提示词令牌大小，且基本身份验证使用静态凭据。"
+    d: "mock-response 返回静态负载，而不是保护实时 Foundry 调用。"

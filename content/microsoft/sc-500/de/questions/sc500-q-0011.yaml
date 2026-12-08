@@ -1,0 +1,16 @@
+id: sc500-q-0011
+exam: sc-500
+lang: de
+scenario: "Sie weisen auf Abonnementebene eine Modify-Azure-Policy zu, um Nur-HTTPS für alle Speicherkonten zu aktivieren. Neue Speicherkonten werden automatisch aktualisiert, aber 18 bestehende Speicherkonten werden weiterhin als nicht konform angezeigt."
+question: "Was müssen Sie tun, um die 18 bestehenden Speicherkonten in einen konformen Zustand zu bringen?"
+options:
+  - { id: a, text: "Eine Wartungsaufgabe (Remediation Task) für die Richtlinienzuweisung unter Verwendung ihrer verwalteten Identität erstellen" }
+  - { id: b, text: "Den Richtlinieneffekt von Modify auf Audit ändern" }
+  - { id: c, text: "Eine ReadOnly-Ressourcensperre auf das Abonnement anwenden" }
+  - { id: d, text: "Allen Speicherbesitzern die Rolle User Access Administrator zuweisen" }
+explanation:
+  correct: "Modify- und DeployIfNotExists-Richtlinien gelten automatisch für neue/aktualisierte Ressourcen, während bestehende nicht konforme Ressourcen eine Wartungsaufgabe erfordern."
+  wrong:
+    b: "Audit protokolliert nur fehlende Konformität; es ändert niemals bestehende Ressourcen."
+    c: "Eine ReadOnly-Sperre blockiert Änderungen und verhindert damit die Behebung."
+    d: "Das Zuweisen von User Access Administrator löst keine Azure Policy-Wartung aus."

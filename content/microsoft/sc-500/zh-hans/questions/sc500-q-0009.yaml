@@ -1,0 +1,16 @@
+id: sc500-q-0009
+exam: sc-500
+lang: zh-hans
+scenario: "您的安全团队希望在不安装代理或影响 VM CPU 性能的情况下，发现存储在 Azure VM 磁盘中的明文 SSH 私钥和 API 凭据。"
+question: "Defender for Cloud 中的哪项功能提供此能力？"
+options:
+  - { id: a, text: "Microsoft Defender CSPM 中的无代理机密扫描" }
+  - { id: b, text: "Azure Key Vault Event Grid 通知" }
+  - { id: c, text: "Microsoft Defender for Key Vault" }
+  - { id: d, text: "Azure Policy ReadOnly 资源锁" }
+explanation:
+  correct: "Defender CSPM 通过检查带外 VM 磁盘快照中的明文凭据来执行无代理机密扫描，对 VM 运行时性能零影响。"
+  wrong:
+    b: "Key Vault Event Grid 针对保管库对象生命周期事件发出通知，而非存储在 VM 磁盘上的机密。"
+    c: "Defender for Key Vault 监控 Key Vault 访问遥测，而非 VM 磁盘。"
+    d: "资源锁用于防止删除或更新；它们不会扫描磁盘以查找机密。"

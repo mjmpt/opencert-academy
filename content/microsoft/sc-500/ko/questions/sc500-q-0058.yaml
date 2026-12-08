@@ -1,0 +1,16 @@
+id: sc500-q-0058
+exam: sc-500
+lang: ko
+scenario: "Security Copilot에서 Microsoft Sentinel 플러그인을 사용하도록 설정했지만, Sentinel 작업 영역을 쿼리하는 프롬프트가 인시던트나 테이블을 찾지 못합니다."
+question: "Microsoft Sentinel 플러그인에 필요한 구성 단계는 무엇입니까?"
+options:
+  - { id: a, text: "Azure 구독 ID, 리소스 그룹 및 Sentinel 작업 영역 이름으로 Sentinel 플러그인 설정을 구성합니다." }
+  - { id: b, text: "별도의 AWS CloudFormation StackSet을 프로비저닝합니다." }
+  - { id: c, text: "Sentinel 작업 영역에서 Always Encrypted를 사용하도록 설정합니다." }
+  - { id: d, text: "모든 Sentinel 테이블을 `_CL` 사용자 지정 테이블로 변환합니다." }
+explanation:
+  correct: "Security Copilot의 Microsoft Sentinel 플러그인은 작업 영역을 쿼리하기 전에 구독 ID, 리소스 그룹 및 작업 영역 이름을 명시적으로 구성해야 합니다."
+  wrong:
+    b: "AWS CloudFormation은 Sentinel 플러그인이 아니라 Defender for Cloud AWS 온보딩에 사용됩니다."
+    c: "Always Encrypted는 Log Analytics 작업 영역 설정이 아니라 Azure SQL 기능입니다."
+    d: "표준 Sentinel 테이블을 `_CL`로 변환할 필요는 없습니다."

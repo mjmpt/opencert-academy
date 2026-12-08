@@ -1,0 +1,16 @@
+id: sc500-q-0052
+exam: sc-500
+lang: ko
+scenario: "현재 권장 아키텍처를 사용하여 온프레미스 Palo Alto 방화벽의 Common Event Format(CEF) 로그를 Microsoft Sentinel로 수집해야 합니다."
+question: "어떤 구성 요소를 배포해야 합니까?"
+options:
+  - { id: a, text: "Azure Monitor Agent(AMA) 및 데이터 수집 규칙(DCR)과 함께 rsyslog/syslog-ng를 실행하여 CommonSecurityLog에 쓰는 Linux 로그 전달자 VM" }
+  - { id: b, text: "방화벽에 직접 설치된 레거시 Log Analytics(MMA) 에이전트" }
+  - { id: c, text: "방화벽을 가리키는 Azure Bastion Standard" }
+  - { id: d, text: "Key Vault Event Grid 구독" }
+explanation:
+  correct: "AMA를 통한 CEF는 rsyslog 또는 syslog-ng와 Azure Monitor Agent 및 데이터 수집 규칙을 실행하는 Linux 로그 전달자를 사용하여 CEF 이벤트를 `CommonSecurityLog`로 수집합니다."
+  wrong:
+    b: "레거시 MMA 에이전트는 사용 중지되었으며 방화벽에 에이전트를 직접 설치할 수도 없습니다."
+    c: "Azure Bastion은 CEF syslog 원격 분석을 전달하지 않습니다."
+    d: "Key Vault Event Grid는 방화벽 CEF 로그를 수집하지 않습니다."

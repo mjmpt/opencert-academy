@@ -1,0 +1,16 @@
+id: sc500-q-0039
+exam: sc-500
+lang: zh-hans
+scenario: "多台生产 Linux VM 由于内核认证限制无法运行来宾安全代理，但您的安全团队仍必须检测其磁盘上的 OS/软件包 CVE 以及休眠恶意软件。"
+question: "Defender for Cloud 的哪项功能提供此能力？"
+options:
+  - { id: a, text: "Defender for Servers 计划 2 中面向 VM 的无代理扫描" }
+  - { id: b, text: "实时 (JIT) VM 访问" }
+  - { id: c, text: "Microsoft Defender for Servers 计划 1" }
+  - { id: d, text: "Azure Bastion 会话录制" }
+explanation:
+  correct: "Defender for Servers 计划 2 包含无代理 VM 扫描，它在不安装任何来宾代理的情况下分析带外磁盘快照中的 CVE 和恶意软件。"
+  wrong:
+    b: "JIT VM 访问控制 RDP/SSH 的入站 NSG 规则；它不会扫描磁盘以查找 CVE 或恶意软件。"
+    c: "计划 1 依赖 MDE 来宾代理，不包含无代理扫描。"
+    d: "Azure Bastion 会话录制捕获 RDP/SSH 视频，而非磁盘 CVE 或恶意软件。"

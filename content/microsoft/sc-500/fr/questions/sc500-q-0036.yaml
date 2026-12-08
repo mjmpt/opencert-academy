@@ -1,0 +1,16 @@
+id: sc500-q-0036
+exam: sc-500
+lang: fr
+scenario: "Votre équipe de conformité exige que le disque OS, les disques de données, le disque temporaire et les caches de disque d'une VM Azure soient tous chiffrés avec une clé gérée par le client (CMK) sans consommer de CPU dans l'OS invité."
+question: "Quelle option de chiffrement de disque devez-vous configurer ?"
+options:
+  - { id: a, text: "Chiffrement sur l'hôte (Encryption at host) avec un Disk Encryption Set" }
+  - { id: b, text: "Chiffrement côté serveur (SSE) par défaut uniquement" }
+  - { id: c, text: "Azure Disk Encryption (BitLocker / DM-Crypt)" }
+  - { id: d, text: "Type de sécurité Standard sans chiffrement" }
+explanation:
+  correct: "Encryption at host chiffre les disques OS, de données, temporaires et les caches de disque au niveau de l'hôte de la VM à l'aide d'un Disk Encryption Set (CMK) sans aucune surcharge CPU invité."
+  wrong:
+    b: "SSE par défaut ne chiffre pas les disques temporaires ni les caches hôtes de la VM avec CMK."
+    c: "Azure Disk Encryption exécute BitLocker/DM-Crypt dans l'OS invité, consommant du CPU invité."
+    d: "Le type de sécurité Standard seul ne chiffre ni les disques temporaires ni les caches avec CMK."

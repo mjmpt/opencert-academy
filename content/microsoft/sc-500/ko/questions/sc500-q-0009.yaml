@@ -1,0 +1,16 @@
+id: sc500-q-0009
+exam: sc-500
+lang: ko
+scenario: "보안 팀이 에이전트를 설치하거나 VM CPU 성능에 영향을 주지 않고 Azure VM 디스크 내부에 저장된 일반 텍스트 SSH 프라이빗 키와 API 자격 증명을 검색하려고 합니다."
+question: "어떤 Defender for Cloud 기능이 이를 제공합니까?"
+options:
+  - { id: a, text: "Microsoft Defender CSPM의 에이전트 없는 비밀 스캔" }
+  - { id: b, text: "Azure Key Vault Event Grid 알림" }
+  - { id: c, text: "Microsoft Defender for Key Vault" }
+  - { id: d, text: "Azure Policy ReadOnly 리소스 잠금" }
+explanation:
+  correct: "Defender CSPM은 VM 런타임 영향 없이 일반 텍스트 자격 증명에 대해 대역 외 VM 디스크 스냅샷을 검사하여 에이전트 없는 비밀 스캔을 수행합니다."
+  wrong:
+    b: "Key Vault Event Grid는 VM 디스크에 있는 비밀이 아니라 자격 증명 모음 개체 수명 주기 이벤트에 대해 알립니다."
+    c: "Defender for Key Vault는 VM 디스크가 아니라 Key Vault 액세스 원격 분석을 모니터링합니다."
+    d: "리소스 잠금은 삭제나 업데이트를 방지할 뿐 디스크에서 비밀을 스캔하지 않습니다."

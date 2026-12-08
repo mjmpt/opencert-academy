@@ -1,0 +1,16 @@
+id: sc500-q-0021
+exam: sc-500
+lang: pt-br
+scenario: "Um diretor de conformidade da área de saúde exige que administradores de banco de dados com privilégios sysadmin ou db_owner não possam visualizar SSNs de pacientes em texto simples no Azure SQL Database."
+question: "Qual recurso de segurança do Azure SQL atende a esse requisito?"
+options:
+  - { id: a, text: "Always Encrypted" }
+  - { id: b, text: "Transparent Data Encryption (TDE) com chaves gerenciadas pelo cliente" }
+  - { id: c, text: "Mascaramento Dinâmico de Dados (DDM)" }
+  - { id: d, text: "Auditoria do Azure SQL" }
+explanation:
+  correct: "O Always Encrypted criptografa colunas confidenciais no lado do cliente antes que os dados cheguem ao SQL Server, de modo que DBAs e o mecanismo do banco de dados nunca vejam texto simples."
+  wrong:
+    b: "A TDE criptografa arquivos físicos e backups em repouso, mas DBAs consultando o banco de dados ainda veem texto simples."
+    c: "O Mascaramento Dinâmico de Dados é uma máscara na camada de apresentação que não impede usuários privilegiados (db_owner/sysadmin) de ver dados sem máscara."
+    d: "A Auditoria registra consultas para conformidade; ela não criptografa nem oculta valores de colunas dos DBAs."

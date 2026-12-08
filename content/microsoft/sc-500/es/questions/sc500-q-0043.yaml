@@ -1,0 +1,16 @@
+id: sc500-q-0043
+exam: sc-500
+lang: es
+scenario: "Colocó Azure Front Door con WAF en modo Prevención delante de una aplicación web de Azure App Service y configuró las Restricciones de acceso de App Service para permitir la etiqueta de servicio AzureFrontDoor.Backend. Un evaluador de penetración aún elude su WAF enrutando a través de su propia instancia de Azure Front Door."
+question: "¿Cómo impide que las instancias de Front Door de otros inquilinos lleguen a su App Service?"
+options:
+  - { id: a, text: "Agregar un filtro de encabezado HTTP en la Restricción de acceso de App Service que coincida con su encabezado X-Azure-FDID específico (o usar Front Door Premium con Private Link)" }
+  - { id: b, text: "Cambiar el WAF del modo Prevención al modo Detección" }
+  - { id: c, text: "Habilitar las credenciales de publicación básicas de FTP en App Service" }
+  - { id: d, text: "Eliminar la regla AzureFrontDoor.Backend y permitir 0.0.0.0/0" }
+explanation:
+  correct: "Dado que todos los clientes comparten las IP de la etiqueta de servicio `AzureFrontDoor.Backend`, también debe filtrar por su encabezado único `X-Azure-FDID` (o usar Front Door Premium + Private Link)."
+  wrong:
+    b: "El modo Detección deja de bloquear ataques y no impide la omisión de Front Door."
+    c: "Las credenciales FTP no están relacionadas con la protección del origen HTTP de Front Door."
+    d: "Permitir 0.0.0.0/0 abre App Service a toda la red de Internet."

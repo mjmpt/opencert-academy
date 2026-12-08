@@ -1,0 +1,16 @@
+id: sc500-q-0015
+exam: sc-500
+lang: de
+scenario: "Sie schreiben eine JSON-Definition einer benutzerdefinierten Azure RBAC-Rolle, damit ein Operator VMs in einer einzelnen Ressourcengruppe neu starten darf."
+question: "Vervollständigen Sie den Namen der JSON-Eigenschaft, die festlegt, welchen Abonnements oder Ressourcengruppen die benutzerdefinierte Rolle zugewiesen werden kann: \"____\": [\"/subscriptions/<sub-id>/resourceGroups/rg-prod\"]"
+options:
+  - { id: a, text: "AssignableScopes" }
+  - { id: b, text: "TargetResources" }
+  - { id: c, text: "AllowedSubscriptions" }
+  - { id: d, text: "NotActions" }
+explanation:
+  correct: "`AssignableScopes` listet die Verwaltungsgruppen, Abonnements oder Ressourcengruppen auf, denen eine benutzerdefinierte Azure-Rollendefinition zugewiesen werden kann."
+  wrong:
+    b: "TargetResources ist keine Eigenschaft in einer JSON-Definition einer benutzerdefinierten Azure RBAC-Rolle."
+    c: "AllowedSubscriptions ist kein gültiges Feld im Azure RBAC-Rollenschema."
+    d: "NotActions zieht Berechtigungen von Actions ab; es definiert keine Zuweisungsbereiche."

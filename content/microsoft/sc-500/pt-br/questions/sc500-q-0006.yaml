@@ -1,0 +1,16 @@
+id: sc500-q-0006
+exam: sc-500
+lang: pt-br
+scenario: "Um aplicativo precisa de acesso de leitura a apenas um segredo específico chamado DbPassword dentro de um Azure Key Vault que também armazena 40 outros segredos confidenciais."
+question: "Qual modelo de permissão e função do Key Vault você deve configurar?"
+options:
+  - { id: a, text: "Política de acesso ao cofre com permissões de segredo Get e List" }
+  - { id: b, text: "Autorização do Azure RBAC com Key Vault Secrets User atribuída no escopo do segredo individual" }
+  - { id: c, text: "Contributor do Azure RBAC atribuído no escopo do recurso Key Vault" }
+  - { id: d, text: "Função Reader do plano de gerenciamento no escopo do grupo de recursos" }
+explanation:
+  correct: "O Azure RBAC oferece suporte a escopo por objeto, permitindo atribuir `Key Vault Secrets User` no ID de recurso de um único segredo."
+  wrong:
+    a: "Políticas de acesso ao cofre aplicam-se ao cofre inteiro e não podem restringir o acesso a um único segredo."
+    c: "Contributor é uma função do plano de gerenciamento e não concede permissão no plano de dados para ler valores de segredos."
+    d: "Reader é uma função do plano de gerenciamento que permite visualizar propriedades do cofre, não ler valores de segredos."

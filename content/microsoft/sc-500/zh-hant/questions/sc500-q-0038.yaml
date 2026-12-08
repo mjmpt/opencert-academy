@@ -1,0 +1,16 @@
+id: sc500-q-0038
+exam: sc-500
+lang: zh-hant
+scenario: "您希望在中樞 VNet 中部署單一 Azure Bastion 執行個體，以提供對三個對等互連輪輻 VNet 中 VM 的 RDP 與 SSH 存取，並支援原生 CLI 通道與對內部部署伺服器的基於 IP 連線。"
+question: "最低需要哪一個 Azure Bastion SKU？"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Developer" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Free" }
+explanation:
+  correct: "需要 Azure Bastion Standard（或 Premium）才支援 VNet 對等互連、原生用戶端通道與基於 IP 的連線。"
+  wrong:
+    b: "Developer SKU 僅在入口網站連線至單一 VM，不支援 VNet 對等互連或原生用戶端。"
+    c: "Basic SKU 僅支援單一 VNet 內的瀏覽器式存取（不支援對等互連、原生用戶端或基於 IP 的連線）。"
+    d: "Azure Bastion 沒有 Free SKU。"

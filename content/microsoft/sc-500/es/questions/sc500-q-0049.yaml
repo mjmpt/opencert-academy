@@ -1,0 +1,16 @@
+id: sc500-q-0049
+exam: sc-500
+lang: es
+scenario: "Desea asignar propietarios de remediación y SLA de 14 días a recomendaciones de gravedad High en Defender for Cloud, con notificaciones automáticas de vencimiento enviadas a los gerentes."
+question: "¿Qué característica de Defender for Cloud debe configurar?"
+options:
+  - { id: a, text: "Reglas de gobernanza (Governance rules)" }
+  - { id: b, text: "Directivas de acceso JIT a VM" }
+  - { id: c, text: "Endurecimiento adaptativo de red" }
+  - { id: d, text: "Vínculos compartibles de Azure Bastion" }
+explanation:
+  correct: "Las Reglas de gobernanza en Defender for Cloud asignan propietarios a las recomendaciones, establecen plazos de remediación (SLA) y envían notificaciones por correo electrónico a propietarios y gerentes."
+  wrong:
+    b: "El acceso JIT a VM controla aperturas temporales de puertos RDP/SSH."
+    c: "El endurecimiento adaptativo de red sugiere reglas NSG basadas en líneas base de tráfico."
+    d: "Los vínculos compartibles de Bastion brindan acceso por navegador a VM."

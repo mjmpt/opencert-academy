@@ -1,0 +1,16 @@
+id: sc500-q-0017
+exam: sc-500
+lang: fr
+scenario: "Vous définissez l'action par défaut du pare-feu d'un compte Azure Storage sur Deny et ajoutez l'adresse IP publique de votre VM Azure à la liste d'autorisation IP. Cependant, les scripts exécutés sur cette VM dans la même région Azure reçoivent toujours l'erreur 403 AuthorizationFailure."
+question: "Pourquoi la connexion échoue-t-elle et comment résoudre le problème ?"
+options:
+  - { id: a, text: "Le trafic d'une VM Azure de la même région utilise des IP internes Azure ; ajoutez la règle de sous-réseau VNet de la VM (point de terminaison de service) ou utilisez un point de terminaison privé" }
+  - { id: b, text: "Les pare-feu Storage ne bloquent que les adresses IPv6, vous devez donc désactiver IPv6 sur la VM" }
+  - { id: c, text: "Vous devez activer l'accès par clé partagée sur le compte de stockage" }
+  - { id: d, text: "Vous devez définir la version TLS minimale sur 1.0" }
+explanation:
+  correct: "Le trafic des VM dans la même région Azure vers Azure Storage transite par des adresses IP internes Azure, contournant les listes d'autorisation d'IP publiques. Utilisez une règle de sous-réseau VNet ou un point de terminaison privé."
+  wrong:
+    b: "Les règles IP du pare-feu Storage évaluent IPv4 ; le problème vient du routage interne Azure, pas d'IPv6."
+    c: "L'accès par clé partagée ne contourne pas les règles du pare-feu réseau."
+    d: "Abaisser TLS à 1.0 affaiblit la sécurité et ne résout pas le routage du pare-feu."

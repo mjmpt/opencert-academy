@@ -1,0 +1,16 @@
+id: sc500-q-0037
+exam: sc-500
+lang: zh-hant
+scenario: "您部署了一部啟用信賴啟動（已啟用安全開機與 vTPM）的第 2 代 Azure VM，並希望 Microsoft Defender for Cloud 驗證開機完整性並在異常時發出警示。"
+question: "必須在該 VM 上安裝哪一個 VM 擴充功能？"
+options:
+  - { id: a, text: "GuestAttestation" }
+  - { id: b, text: "AzureMonitorLinuxAgent" }
+  - { id: c, text: "CustomScriptExtension" }
+  - { id: d, text: "AzureBackupWindows" }
+explanation:
+  correct: "GuestAttestation 擴充功能會讀取 vTPM PCR 度量值，並將開機完整性證明狀態回報給 Microsoft Defender for Cloud。"
+  wrong:
+    b: "AzureMonitorLinuxAgent 為 Azure Monitor 與 Sentinel 收集記錄/計量，而非執行 vTPM 開機證明。"
+    c: "CustomScriptExtension 用於執行任意指令碼，而非開機完整性證明。"
+    d: "AzureBackupWindows 處理的是 VM 備份，而非信賴啟動證明。"

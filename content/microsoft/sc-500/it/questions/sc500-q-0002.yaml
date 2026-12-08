@@ -1,0 +1,16 @@
+id: sc500-q-0002
+exam: sc-500
+lang: it
+scenario: "Un utente dell'area finanziaria fa clic su Accetta in una richiesta di un'app OAuth di terze parti non verificata, concedendole autorizzazioni delegate Mail.Read nel Suo tenant. È necessario revocare immediatamente l'accesso dell'app nel Suo tenant."
+question: "Quale oggetto occorre disabilitare e quali concessioni occorre rimuovere in Microsoft Entra ID?"
+options:
+  - { id: a, text: "Disabilitare l'applicazione aziendale (service principal) e rimuovere le relative oauth2PermissionGrants" }
+  - { id: b, text: "Eliminare la registrazione dell'app globale del fornitore dal suo tenant di origine" }
+  - { id: c, text: "Reimpostare la password dell'utente finanziario senza toccare l'applicazione aziendale" }
+  - { id: d, text: "Rimuovere le esclusioni dai criteri Conditional Access dell'utente" }
+explanation:
+  correct: "In un tenant cliente, l'applicazione aziendale (service principal) contiene l'istanza di sicurezza locale e le autorizzazioni OAuth concesse (oauth2PermissionGrants). Disabilitarla e rimuovere le concessioni revoca l'accesso."
+  wrong:
+    b: "Non è possibile eliminare l'oggetto applicazione (registrazione app) di un fornitore multi-tenant nel suo tenant di origine."
+    c: "La reimpostazione della password dell'utente non revoca automaticamente i refresh token OAuth già emessi detenuti dal service principal."
+    d: "Le esclusioni di Conditional Access non rimuovono una concessione di autorizzazione OAuth esistente."

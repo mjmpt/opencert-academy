@@ -1,0 +1,16 @@
+id: sc500-q-0031
+exam: sc-500
+lang: fr
+scenario: "Lors d'un pilote Microsoft 365 Copilot, un employé interroge Copilot sur la rémunération des dirigeants et reçoit un résumé provenant d'un site SharePoint partagé avec Everyone except external users (EEEU). Vous souhaitez un correctif à long terme qui permette toujours aux dirigeants autorisés d'utiliser Copilot sur ce site."
+question: "Que devez-vous configurer ?"
+options:
+  - { id: a, text: "Utiliser les rapports SharePoint Data Access Governance (DAG) pour identifier le partage excessif et appliquer Restricted Access Control (RAC) pour verrouiller le site sur le groupe de sécurité des dirigeants" }
+  - { id: b, text: "Désactiver les licences Microsoft 365 Copilot pour tous les dirigeants" }
+  - { id: c, text: "Activer Restricted SharePoint Search (RSS) de manière permanente comme seul contrôle d'autorisation" }
+  - { id: d, text: "Supprimer toutes les étiquettes de sensibilité du site SharePoint" }
+explanation:
+  correct: "Les rapports DAG localisent les sites surexposés, et Restricted Access Control (RAC) restreint l'accès au site à un groupe de sécurité explicite, corrigeant ainsi le problème d'autorisation à la source."
+  wrong:
+    b: "Supprimer les licences empêche les dirigeants autorisés d'utiliser Copilot sans corriger le site surexposé sous-jacent."
+    c: "RSS masque uniquement les sites dans l'index de recherche de Copilot à l'échelle du locataire temporairement et ne supprime pas l'accès direct à SharePoint."
+    d: "Supprimer les étiquettes de sensibilité affaiblit la protection des données plutôt que de corriger les autorisations du site."

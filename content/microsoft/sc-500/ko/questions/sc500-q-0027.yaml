@@ -1,0 +1,16 @@
+id: sc500-q-0027
+exam: sc-500
+lang: ko
+scenario: "VNet의 VM이 TCP 8443에서 외부 API에 연결할 수 없습니다. 서브넷 NSG와 NIC NSG가 모두 연결되어 있으며, 어느 정확한 규칙이 아웃바운드 패킷을 드롭하는지 즉시 확인하려고 합니다."
+question: "어떤 Azure Network Watcher 도구를 실행해야 합니까?"
+options:
+  - { id: a, text: "IP 흐름 확인(IP flow verify)" }
+  - { id: b, text: "연결 모니터(Connection monitor)" }
+  - { id: c, text: "패킷 캡처(Packet capture)" }
+  - { id: d, text: "VPN 문제 해결(VPN troubleshoot)" }
+explanation:
+  correct: "IP 흐름 확인은 VM NIC에 대해 특정 5-튜플을 평가하고 정확한 결정 NSG 또는 AVNM 규칙 이름과 함께 Allowed 또는 Denied를 보고합니다."
+  wrong:
+    b: "연결 모니터는 정확한 차단 NSG 규칙 이름을 알려 주기보다 시간 경과에 따른 엔드투엔드 대기 시간과 연결 가능성을 추적합니다."
+    c: "패킷 캡처는 VM NIC의 원시 트래픽을 기록하므로 어느 NSG 규칙이 아웃바운드 패킷을 드롭했는지는 보여 주지 않습니다."
+    d: "VPN 문제 해결은 VM NSG 규칙이 아니라 VPN 게이트웨이와 연결을 진단합니다."

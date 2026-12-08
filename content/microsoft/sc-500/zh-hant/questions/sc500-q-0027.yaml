@@ -1,0 +1,16 @@
+id: sc500-q-0027
+exam: sc-500
+lang: zh-hant
+scenario: "VNet 中的一部 VM 無法在 TCP 8443 上連線至外部 API。該處同時附加了子網路 NSG 與 NIC NSG，您希望立即驗證究竟是哪一條規則捨棄了該輸出封包。"
+question: "您應該執行哪一項 Azure Network Watcher 工具？"
+options:
+  - { id: a, text: "IP 流程驗證（IP flow verify）" }
+  - { id: b, text: "連線監視器（Connection monitor）" }
+  - { id: c, text: "封包擷取（Packet capture）" }
+  - { id: d, text: "VPN 疑難排解（VPN troubleshoot）" }
+explanation:
+  correct: "IP 流程驗證會針對 VM NIC 評估特定的 5 元組，並回報 Allowed 或 Denied 以及確切勝出的 NSG 或 AVNM 規則名稱。"
+  wrong:
+    b: "連線監視器隨時間追蹤端對端延遲與可連線性，而非指出確切的封鎖 NSG 規則名稱。"
+    c: "封包擷取會在 VM NIC 上記錄原始流量，不會顯示是哪條 NSG 規則捨棄了輸出封包。"
+    d: "VPN 疑難排解用於診斷 VPN 閘道與連線，而非 VM NSG 規則。"

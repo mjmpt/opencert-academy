@@ -1,0 +1,16 @@
+id: sc500-q-0014
+exam: sc-500
+lang: fr
+scenario: "Vous devez déléguer une autorisation à une équipe junior afin qu'elle puisse mettre à jour les informations d'identification d'une inscription d'application Microsoft Entra spécifique sans modifier aucune autre inscription d'application du locataire."
+question: "Que devez-vous configurer ?"
+options:
+  - { id: a, text: "Créer un rôle personnalisé Microsoft Entra avec microsoft.directory/applications/credentials/update et l'attribuer à la portée de cette inscription d'application spécifique" }
+  - { id: b, text: "Attribuer le rôle intégré Application Administrator à la portée du locataire" }
+  - { id: c, text: "Créer un rôle personnalisé Azure RBAC avec des actions Microsoft.Compute/*" }
+  - { id: d, text: "Attribuer le rôle Contributor sur le groupe de ressources Azure" }
+explanation:
+  correct: "Les rôles personnalisés Microsoft Entra prennent en charge des autorisations granulaires `microsoft.directory/*` et peuvent être limités à une inscription d'application individuelle ou à une unité administrative."
+  wrong:
+    b: "Application Administrator accorde des droits de gestion étendus sur toutes les applications de l'annuaire."
+    c: "Les rôles personnalisés Azure RBAC régissent les ressources Azure, pas les inscriptions d'applications Microsoft Entra."
+    d: "Resource Group Contributor s'applique aux ressources Azure, pas aux objets d'annuaire Entra."

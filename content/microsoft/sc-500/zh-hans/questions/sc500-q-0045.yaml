@@ -1,0 +1,16 @@
+id: sc500-q-0045
+exam: sc-500
+lang: zh-hans
+scenario: "您正在编写一个 Azure API Management 入站 XML 策略，以便在将请求转发到后端 API 之前验证由 Microsoft Entra ID 颁发的 OAuth 持有者令牌。"
+question: "请补全 APIM 策略元素名称：<____ tenant-id=\"<tenant-id>\"><audiences><audience>api://orders</audience></audiences></____>"
+options:
+  - { id: a, text: "validate-azure-ad-token" }
+  - { id: b, text: "rate-limit-by-key" }
+  - { id: c, text: "ip-filter" }
+  - { id: d, text: "cors" }
+explanation:
+  correct: "`validate-azure-ad-token`（或 `validate-jwt`）在 APIM 中验证 Microsoft Entra ID OAuth 2.0 持有者令牌、受众和必需声明。"
+  wrong:
+    b: "`rate-limit-by-key` 限制请求计数，而不是验证 JWT 签名和声明。"
+    c: "`ip-filter` 限制客户端 IP 地址，而不是验证 OAuth 令牌。"
+    d: "`cors` 配置跨域资源共享标头，不执行 JWT 验证。"

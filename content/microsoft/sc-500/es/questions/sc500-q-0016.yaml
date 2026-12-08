@@ -1,0 +1,16 @@
+id: sc500-q-0016
+exam: sc-500
+lang: es
+scenario: "Una aplicación asociada actualmente se autentica en un contenedor de Azure Blob usando un token SAS de servicio. Una auditoría de seguridad exige poder revocar la SAS de inmediato si se filtra sin rotar las claves de la cuenta de almacenamiento."
+question: "¿Qué debe configurar?"
+options:
+  - { id: a, text: "Vincular la SAS de servicio a una directiva de acceso almacenada en el contenedor (o cambiar a una SAS de delegación de usuario)" }
+  - { id: b, text: "Generar una SAS de cuenta con una expiración de 1 año" }
+  - { id: c, text: "Habilitar el cifrado de infraestructura en la cuenta de almacenamiento" }
+  - { id: d, text: "Establecer --allow-blob-public-access en true" }
+explanation:
+  correct: "Vincular una SAS de servicio a una directiva de acceso almacenada permite una revocación instantánea al eliminar o modificar la directiva sin rotar las claves de la cuenta; una SAS de delegación de usuario también puede revocarse mediante Entra ID."
+  wrong:
+    b: "Una SAS de cuenta ad hoc no se puede revocar de forma individual sin rotar la clave de la cuenta de almacenamiento."
+    c: "El cifrado de infraestructura proporciona cifrado doble en reposo, no revocación de SAS."
+    d: "Habilitar el acceso público a blobs elimina la autenticación en lugar de mejorar la revocación de SAS."

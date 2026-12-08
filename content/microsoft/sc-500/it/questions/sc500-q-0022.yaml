@@ -1,0 +1,16 @@
+id: sc500-q-0022
+exam: sc-500
+lang: it
+scenario: "Sta abilitando SQL Vulnerability Assessment su un server logico Azure SQL Database e desidera scansioni settimanali senza effettuare il provisioning o la gestione di un account Azure Storage dedicato per i report di scansione."
+question: "Quale modalità di configurazione occorre scegliere?"
+options:
+  - { id: a, text: "Configurazione Express" }
+  - { id: b, text: "Configurazione Classic" }
+  - { id: c, text: "Modalità baseline PowerShell manuale" }
+  - { id: d, text: "Modalità streaming Event Hubs" }
+explanation:
+  correct: "La configurazione Express è la modalità consigliata per SQL Vulnerability Assessment e archivia i risultati della scansione internamente senza richiedere un account di archiviazione del cliente."
+  wrong:
+    b: "La configurazione Classic richiede la configurazione di un account Azure Storage dedicato per archiviare i report di scansione JSON."
+    c: "La modalità baseline PowerShell non è un'opzione di configurazione dell'archiviazione VA."
+    d: "Event Hubs è una destinazione di audit, non una modalità di configurazione di SQL Vulnerability Assessment."

@@ -1,0 +1,16 @@
+id: sc500-q-0005
+exam: sc-500
+lang: zh-hans
+scenario: "一个 DevOps 团队正在配置 GitHub Actions 以在不存储客户端密钥的情况下部署到 Azure，方法是将 OIDC 凭据附加到用户分配的托管标识。"
+question: "请补全创建联合凭据的 Azure CLI 命令：az identity ____ create --name github-deploy --identity-name id-prod -g rg-prod"
+options:
+  - { id: a, text: "federated-credential" }
+  - { id: b, text: "client-secret" }
+  - { id: c, text: "service-principal" }
+  - { id: d, text: "access-policy" }
+explanation:
+  correct: "Azure CLI 子命令 `az identity federated-credential create` 用于在用户分配的托管标识上配置 OIDC 联合身份凭据。"
+  wrong:
+    b: "client-secret 不是 `az identity` 的子命令，且托管标识不使用客户端密钥。"
+    c: "service-principal 不是 `az identity` 下用于 OIDC 联合的子命令。"
+    d: "access-policy 用于 Key Vault 或存储容器，不用于 `az identity`。"

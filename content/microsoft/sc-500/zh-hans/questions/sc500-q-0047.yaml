@@ -1,0 +1,16 @@
+id: sc500-q-0047
+exam: sc-500
+lang: zh-hans
+scenario: "贵公司收购了一个包含 15 个 AWS 账户的 AWS 环境，并希望 Defender for Cloud 自动发现现有及新创建的 AWS 账户。"
+question: "您应如何在 Defender for Cloud 中接入 AWS？"
+options:
+  - { id: a, text: "在 AWS 管理账户中使用生成的 CloudFormation StackSet 创建 AWS 组织连接器" }
+  - { id: b, text: "在不配置 AWS 连接器的情况下手动安装 Azure Connected Machine 代理" }
+  - { id: c, text: "为每个 AWS 账户单独创建一个 Azure 资源锁" }
+  - { id: d, text: "将 Microsoft Defender EASM 用作唯一的 AWS 态势连接器" }
+explanation:
+  correct: "使用 Defender for Cloud CloudFormation StackSet 在 AWS 组织级别连接，可自动发现并保护所有当前和未来的成员账户。"
+  wrong:
+    b: "EC2 实例上的手动 Arc 代理不提供 AWS IAM/S3/CSPM 态势可见性。"
+    c: "Azure 资源锁仅适用于 Azure ARM 资源，不适用于 AWS 账户。"
+    d: "Defender EASM 由外向内发现外部公共资产，而非内部 AWS IAM/配置态势。"

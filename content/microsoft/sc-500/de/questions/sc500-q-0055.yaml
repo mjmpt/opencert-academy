@@ -1,0 +1,16 @@
+id: sc500-q-0055
+exam: sc-500
+lang: de
+scenario: "Sie erstellen eine benutzerdefinierte Protokolltabelle in einem Microsoft Sentinel Log Analytics-Arbeitsbereich, um JSON-Überwachungsprotokolle eines internen Zahlungsdienstes über die Logs Ingestion API zu speichern."
+question: "Vervollständigen Sie den Azure CLI-Befehl mit einem gültigen Suffix für benutzerdefinierte Tabellennamen: az monitor log-analytics workspace table create -g rg-sec --workspace-name law-sentinel --name PaymentAudit____"
+options:
+  - { id: a, text: "_CL" }
+  - { id: b, text: "_LOG" }
+  - { id: c, text: "_AZ" }
+  - { id: d, text: "_JSON" }
+explanation:
+  correct: "Benutzerdefinierte Protokolltabellen in Azure Monitor Log Analytics / Microsoft Sentinel müssen auf das Suffix `_CL` enden."
+  wrong:
+    b: "`_LOG` ist nicht das erforderliche Suffix für benutzerdefinierte Tabellen in Log Analytics."
+    c: "`_AZ` ist kein gültiges Suffix für benutzerdefinierte Tabellen."
+    d: "`_JSON` ist nicht das erforderliche Suffix für benutzerdefinierte Tabellen."

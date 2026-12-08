@@ -1,0 +1,16 @@
+id: sc500-q-0026
+exam: sc-500
+lang: zh-hant
+scenario: "您的中央網路團隊希望跨 30 個 VNet 封鎖來自網際網路的輸入 TCP 3389，使即使本機工作負載團隊在優先順序 100 建立 NSG Allow 規則，該流量仍會遭到捨棄。"
+question: "您應該設定哪一個 Azure Virtual Network Manager（AVNM）安全性管理員規則動作？"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Allow" }
+  - { id: c, text: "AlwaysAllow" }
+  - { id: d, text: "Audit" }
+explanation:
+  correct: "AVNM 安全性管理員規則會在 NSG 之前評估；`Deny` 動作會立即捨棄相符流量，且無法被本機 NSG 規則覆寫。"
+  wrong:
+    b: "Allow 允許流量通過管理員層，但仍會將評估傳遞給本機 NSG。"
+    c: "AlwaysAllow 會允許流量並略過本機 NSG。"
+    d: "Audit 是 Azure Policy 的效果，而非 AVNM 安全性管理員規則動作。"

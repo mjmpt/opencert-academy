@@ -1,0 +1,16 @@
+id: sc500-q-0009
+exam: sc-500
+lang: de
+scenario: "Ihr Sicherheitsteam möchte Klartext-SSH-Privatschlüssel und API-Anmeldeinformationen entdecken, die auf Azure-VM-Datenträgern gespeichert sind, ohne Agents zu installieren oder die CPU-Leistung der VM zu beeinträchtigen."
+question: "Welche Funktion von Defender for Cloud bietet dies?"
+options:
+  - { id: a, text: "Agentenlose Suche nach Geheimnissen in Microsoft Defender CSPM" }
+  - { id: b, text: "Azure Key Vault Event Grid-Benachrichtigungen" }
+  - { id: c, text: "Microsoft Defender for Key Vault" }
+  - { id: d, text: "Azure Policy ReadOnly-Ressourcensperren" }
+explanation:
+  correct: "Defender CSPM führt eine agentenlose Suche nach Geheimnissen durch, indem Out-of-Band-Momentaufnahmen von VM-Datenträgern ohne jede Auswirkung auf die VM-Laufzeit auf Klartextanmeldeinformationen untersucht werden."
+  wrong:
+    b: "Key Vault Event Grid benachrichtigt über Lebenszyklusereignisse von Tresorobjekten, nicht über Geheimnisse auf VM-Datenträgern."
+    c: "Defender for Key Vault überwacht Zugriffstelemetrie von Key Vault, nicht VM-Datenträger."
+    d: "Ressourcensperren verhindern Löschungen oder Aktualisierungen; sie scannen keine Datenträger nach Geheimnissen."

@@ -1,0 +1,16 @@
+id: sc500-q-0020
+exam: sc-500
+lang: zh-hant
+scenario: "您正透過 Azure CLI 更新 Azure 儲存體帳戶，使其防火牆預設封鎖所有網路，同時允許信任的 Microsoft 服務。"
+question: "請完成 Azure CLI 命令：az storage account update -n stprod01 -g rg-data --default-action ____ --bypass AzureServices"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Block" }
+  - { id: c, text: "Reject" }
+  - { id: d, text: "Private" }
+explanation:
+  correct: "`--default-action` 參數接受 `Allow` 或 `Deny`；`Deny` 會封鎖所有網路，僅允許明確許可的 VNet、IP 與 `--bypass AzureServices`。"
+  wrong:
+    b: "Block 並非 `az storage account update` 上 `--default-action` 的有效值。"
+    c: "Reject 並非 `--default-action` 的有效值。"
+    d: "Private 並非 `--default-action` 的有效值。"

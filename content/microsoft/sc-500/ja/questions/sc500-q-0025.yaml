@@ -1,0 +1,16 @@
+id: sc500-q-0025
+exam: sc-500
+lang: ja
+scenario: "Microsoft Entra ID のみがサインインできるように、Azure SQL 論理サーバー上で SQL Server パスワード認証を無効にする必要があります。"
+question: "次の Azure CLI コマンドを完成させてください: az sql server ____ enable --name sql-prod --resource-group rg-data"
+options:
+  - { id: a, text: "ad-only-auth" }
+  - { id: b, text: "entra-lock" }
+  - { id: c, text: "disable-sql-login" }
+  - { id: d, text: "tde-key" }
+explanation:
+  correct: "`az sql server ad-only-auth enable` は、Azure SQL 論理サーバー上で Microsoft Entra 専用認証を強制します。"
+  wrong:
+    b: "`entra-lock` は有効な `az sql server` サブコマンドではありません。"
+    c: "`disable-sql-login` は有効な `az sql server` サブコマンドではありません。"
+    d: "`tde-key` は Transparent Data Encryption キーを構成するものであり、Entra 専用認証ではありません。"

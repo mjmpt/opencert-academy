@@ -1,0 +1,16 @@
+id: sc500-q-0043
+exam: sc-500
+lang: zh-hans
+scenario: "您在 Azure App Service Web 应用前方放置了处于预防模式的带 WAF 的 Azure Front Door，并配置了 App Service 访问限制以允许 AzureFrontDoor.Backend 服务标记。但一名渗透测试人员仍通过自己的 Azure Front Door 实例路由绕过了您的 WAF。"
+question: "如何阻止其他租户的 Front Door 实例访问您的 App Service？"
+options:
+  - { id: a, text: "在 App Service 访问限制上添加匹配您特定 X-Azure-FDID 标头的 HTTP 标头筛选器（或使用带 Private Link 的 Front Door Premium）" }
+  - { id: b, text: "将 WAF 从预防模式切换到检测模式" }
+  - { id: c, text: "在 App Service 上启用 FTP 基本发布凭据" }
+  - { id: d, text: "移除 AzureFrontDoor.Backend 规则并允许 0.0.0.0/0" }
+explanation:
+  correct: "由于所有客户共享 `AzureFrontDoor.Backend` 服务标记 IP，您还必须针对您唯一的 `X-Azure-FDID` 标头进行筛选（或使用 Front Door Premium + Private Link）。"
+  wrong:
+    b: "检测模式会停止阻止攻击，且无法防止 Front Door 绕过。"
+    c: "FTP 凭据与 Front Door HTTP 源站保护无关。"
+    d: "允许 0.0.0.0/0 会将 App Service 向整个 Internet 开放。"

@@ -1,0 +1,16 @@
+id: sc500-q-0022
+exam: sc-500
+lang: zh-hant
+scenario: "您正在 Azure SQL Database 邏輯伺服器上啟用 SQL 弱點評量，並希望在不佈建或管理專用 Azure 儲存體帳戶來存放掃描報告的情況下執行每週掃描。"
+question: "您應該選擇哪一種組態模式？"
+options:
+  - { id: a, text: "快速組態（Express configuration）" }
+  - { id: b, text: "傳統組態（Classic configuration）" }
+  - { id: c, text: "手動 PowerShell 基準線模式" }
+  - { id: d, text: "Event Hubs 串流模式" }
+explanation:
+  correct: "快速組態是 SQL 弱點評量的建議模式，會在內部儲存掃描結果，無須客戶提供儲存體帳戶。"
+  wrong:
+    b: "傳統組態需要設定專用的 Azure 儲存體帳戶來儲存 JSON 掃描報告。"
+    c: "PowerShell 基準線模式並非 VA 儲存體組態選項。"
+    d: "Event Hubs 是稽核目的地，而非 SQL 弱點評量組態模式。"

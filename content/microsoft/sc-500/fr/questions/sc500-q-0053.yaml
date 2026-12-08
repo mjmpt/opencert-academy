@@ -1,0 +1,16 @@
+id: sc500-q-0053
+exam: sc-500
+lang: fr
+scenario: "Vous souhaitez que Microsoft Sentinel ferme automatiquement les incidents bénins connus de scanner de vulnérabilités et attribue les incidents de force brute à gravité élevée aux analystes de niveau 2, puis déclenche un playbook Logic App pour enrichir l'adresse IP de l'attaquant."
+question: "Quelle fonctionnalité Sentinel devez-vous configurer comme orchestrateur ?"
+options:
+  - { id: a, text: "Les règles d'automatisation (configurées pour fermer/attribuer automatiquement directement et invoquer le playbook)" }
+  - { id: b, text: "Les Data Collection Endpoints" }
+  - { id: c, text: "Les tâches de recherche (Search jobs) de rétention à long terme" }
+  - { id: d, text: "Les classeurs Content Hub" }
+explanation:
+  correct: "Les règles d'automatisation Sentinel gèrent le triage intégré rapide des incidents (attribution de propriétaires, fermeture d'incidents bénins, étiquetage) et déclenchent les playbooks Azure Logic Apps pour l'enrichissement externe."
+  wrong:
+    b: "Les Data Collection Endpoints reçoivent les journaux ingérés via l'API Logs Ingestion ; ils ne trient pas les incidents."
+    c: "Les tâches de recherche interrogent les journaux archivés/en rétention à long terme ; elles n'orchestrent pas la réponse aux incidents."
+    d: "Les classeurs visualisent des données ; ils n'automatisent pas le triage des incidents."

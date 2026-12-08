@@ -1,0 +1,16 @@
+id: sc500-q-0029
+exam: sc-500
+lang: ja
+scenario: "セキュリティ チームは、Azure Firewall が送信 HTTPS トラフィックを復号し、(ドメイン FQDN を超えて) 完全な URL パスを検査し、IDPS を使用してエクスプロイト シグネチャをブロックすることを求めています。"
+question: "どの Azure Firewall SKU が必要ですか？"
+options:
+  - { id: a, text: "Azure Firewall Premium" }
+  - { id: b, text: "Azure Firewall Standard" }
+  - { id: c, text: "Azure Firewall Basic" }
+  - { id: d, text: "NSG 付き Standard Load Balancer" }
+explanation:
+  correct: "TLS 検査、完全な URL パス フィルタリング、およびシグネチャベースの IDPS は Azure Firewall Premium 専用の機能です。"
+  wrong:
+    b: "Azure Firewall Standard はドメイン レベルの FQDN フィルタリングと脅威インテリジェンスをサポートしますが、TLS 検査、URL フィルタリング、または IDPS はサポートしません。"
+    c: "Azure Firewall Basic は TLS 検査や IDPS のないエントリーレベル SKU です。"
+    d: "ロード バランサーと NSG はレイヤー 4 で動作し、TLS 検査や IDPS を実行しません。"

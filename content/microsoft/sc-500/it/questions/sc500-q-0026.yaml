@@ -1,0 +1,16 @@
+id: sc500-q-0026
+exam: sc-500
+lang: it
+scenario: "Il Suo team di rete centrale desidera bloccare il traffico TCP 3389 in ingresso da Internet su 30 VNet in modo che, anche se un team di carico di lavoro locale crea una regola NSG Allow alla priorità 100, il traffico venga comunque scartato."
+question: "Quale azione della regola di amministrazione di sicurezza di Azure Virtual Network Manager (AVNM) occorre configurare?"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Allow" }
+  - { id: c, text: "AlwaysAllow" }
+  - { id: d, text: "Audit" }
+explanation:
+  correct: "Le regole di amministrazione di sicurezza AVNM vengono valutate prima degli NSG; un'azione `Deny` scarta immediatamente il traffico corrispondente e non può essere aggirata dalle regole NSG locali."
+  wrong:
+    b: "Allow consente il traffico attraverso il livello amministrativo e passa comunque la valutazione agli NSG locali."
+    c: "AlwaysAllow consente il traffico e ignora gli NSG locali."
+    d: "Audit è un effetto di Azure Policy, non un'azione di regola di amministrazione di sicurezza AVNM."

@@ -1,0 +1,16 @@
+id: sc500-q-0047
+exam: sc-500
+lang: ja
+scenario: "会社が 15 の AWS アカウントを持つ AWS 環境を買収し、Defender for Cloud で既存の AWS アカウントと新しく作成された AWS アカウントの両方を自動的に検出できるようにしたいと考えています。"
+question: "Defender for Cloud で AWS をどのようにオンボーディングする必要がありますか？"
+options:
+  - { id: a, text: "AWS 管理アカウントで生成された CloudFormation StackSet を使用して AWS Organization コネクタを作成する" }
+  - { id: b, text: "AWS コネクタなしで Azure Connected Machine エージェントを手動でインストールする" }
+  - { id: c, text: "各 AWS アカウントに対して個別の Azure リソース ロックを作成する" }
+  - { id: d, text: "唯一の AWS 態勢コネクタとして Microsoft Defender EASM を使用する" }
+explanation:
+  correct: "Defender for Cloud の CloudFormation StackSet を使用して AWS Organization レベルで接続すると、現在および将来のすべてのメンバー アカウントが自動的に検出および保護されます。"
+  wrong:
+    b: "EC2 インスタンス上の手動の Arc エージェントは、AWS IAM/S3/CSPM の態勢可視性を提供しません。"
+    c: "Azure リソース ロックは Azure ARM リソースにのみ適用され、AWS アカウントには適用されません。"
+    d: "Defender EASM は外側から内側へ外部公開資産を発見するものであり、内部の AWS IAM/構成態勢ではありません。"

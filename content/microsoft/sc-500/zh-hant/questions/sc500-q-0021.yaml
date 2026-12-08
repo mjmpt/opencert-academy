@@ -1,0 +1,16 @@
+id: sc500-q-0021
+exam: sc-500
+lang: zh-hant
+scenario: "醫療保健合規官要求具備 sysadmin 或 db_owner 特權的資料庫管理員無法在 Azure SQL Database 中檢視純文字的患者 SSN。"
+question: "哪一項 Azure SQL 安全性功能可滿足此需求？"
+options:
+  - { id: a, text: "Always Encrypted" }
+  - { id: b, text: "搭配客戶自控金鑰的透明資料加密（TDE）" }
+  - { id: c, text: "動態資料遮罩（DDM）" }
+  - { id: d, text: "Azure SQL 稽核" }
+explanation:
+  correct: "Always Encrypted 會在資料抵達 SQL Server 前先於用戶端加密敏感資料行，使 DBA 與資料庫引擎絕不會看見純文字。"
+  wrong:
+    b: "TDE 僅在待用時加密實體檔案與備份，查詢資料庫的 DBA 仍會看見純文字。"
+    c: "動態資料遮罩是一種呈現層遮罩，無法阻止特權使用者（db_owner/sysadmin）檢視未遮罩的資料。"
+    d: "稽核會記錄查詢以供合規性查驗，並不會向 DBA 加密或隱藏資料行值。"

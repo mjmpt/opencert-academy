@@ -1,0 +1,16 @@
+id: sc500-q-0038
+exam: sc-500
+lang: zh-hans
+scenario: "您希望在中心 VNet 中部署单个 Azure Bastion 实例，为三个对等互连辐射型 VNet 中的 VM 提供 RDP 和 SSH 访问，同时支持本机 CLI 隧道和到本地服务器的基于 IP 的连接。"
+question: "最低需要哪种 Azure Bastion SKU？"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Developer" }
+  - { id: c, text: "Basic" }
+  - { id: d, text: "Free" }
+explanation:
+  correct: "VNet 对等互连支持、本机客户端隧道和基于 IP 的连接需要 Azure Bastion Standard（或 Premium）。"
+  wrong:
+    b: "Developer SKU 在门户中连接到单个 VM，不支持 VNet 对等互连或本机客户端。"
+    c: "Basic SKU 仅支持单个 VNet 内的基于浏览器的访问（不支持对等互连、本机客户端或基于 IP 的连接）。"
+    d: "Azure Bastion 没有 Free SKU。"

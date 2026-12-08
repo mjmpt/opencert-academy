@@ -1,0 +1,16 @@
+id: sc500-q-0028
+exam: sc-500
+lang: es
+scenario: "Desea impedir que una Azure VM comprometida exfiltre datos hacia la cuenta de Azure Storage de un atacante en la misma región de Azure, permitiendo al mismo tiempo que acceda de forma privada a su cuenta de almacenamiento corporativa."
+question: "¿Qué control de red debe implementar?"
+options:
+  - { id: a, text: "Un Azure Private Endpoint dirigido a su cuenta de almacenamiento corporativa específica" }
+  - { id: b, text: "Un Punto de conexión de servicio de VNet para Microsoft.Storage" }
+  - { id: c, text: "Un Grupo de seguridad de aplicaciones en la cuenta de almacenamiento" }
+  - { id: d, text: "Azure Bastion SKU Standard" }
+explanation:
+  correct: "Un Private Endpoint se asigna a un único ID de recurso específico y se combina con NSG y DNS para impedir la exfiltración hacia otras cuentas de almacenamiento de la región, a diferencia de los Puntos de conexión de servicio."
+  wrong:
+    b: "Los Puntos de conexión de servicio de VNet permiten tráfico hacia cualquier cuenta de almacenamiento en la región de Azure, incluida la cuenta de un atacante."
+    c: "Los Grupos de seguridad de aplicaciones agrupan NIC de VM, no cuentas de almacenamiento PaaS."
+    d: "Azure Bastion intermedia sesiones de administración RDP/SSH, no la exfiltración del plano de datos de Storage."

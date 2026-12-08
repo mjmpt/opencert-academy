@@ -1,0 +1,16 @@
+id: sc500-q-0053
+exam: sc-500
+lang: de
+scenario: "Sie möchten, dass Microsoft Sentinel bekannte gutartige Schwachstellenscanner-Vorfälle automatisch schließt, Brute-Force-Vorfälle mit hohem Schweregrad Tier-2-Analysten zuweist und anschließend ein Logic App-Playbook zur Anreicherung der Angreifer-IP auslöst."
+question: "Welche Sentinel-Funktion sollten Sie als Orchestrator konfigurieren?"
+options:
+  - { id: a, text: "Automatisierungsregeln (konfiguriert zum direkten automatischen Schließen/Zuweisen und zum Aufrufen des Playbooks)" }
+  - { id: b, text: "Datensammlungsendpunkte" }
+  - { id: c, text: "Suchaufträge für Langzeitaufbewahrung" }
+  - { id: d, text: "Content Hub-Arbeitsmappen" }
+explanation:
+  correct: "Sentinel-Automatisierungsregeln übernehmen schnelle integrierte Vorfalltriage (Besitzer zuweisen, gutartige Vorfälle schließen, Taggen) und lösen Azure Logic Apps-Playbooks für externe Anreicherung aus."
+  wrong:
+    b: "Datensammlungsendpunkte empfangen erfasste Protokolle über die Logs Ingestion API; sie sichten keine Vorfälle."
+    c: "Suchaufträge durchsuchen archivierte bzw. langfristig aufbewahrte Protokolle; sie orchestrieren keine Vorfallreaktion."
+    d: "Arbeitsmappen visualisieren Daten; sie automatisieren keine Vorfalltriage."

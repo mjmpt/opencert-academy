@@ -1,0 +1,16 @@
+id: sc500-q-0026
+exam: sc-500
+lang: de
+scenario: "Ihr zentrales Netzwerkteam möchte eingehendes TCP 3389 aus dem Internet über 30 VNets hinweg blockieren, sodass der Datenverkehr selbst dann verworfen wird, wenn ein lokales Workload-Team eine NSG-Allow-Regel bei Priorität 100 erstellt."
+question: "Welche Sicherheitsadministratorregel-Aktion in Azure Virtual Network Manager (AVNM) sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Deny" }
+  - { id: b, text: "Allow" }
+  - { id: c, text: "AlwaysAllow" }
+  - { id: d, text: "Audit" }
+explanation:
+  correct: "AVNM-Sicherheitsadministratorregeln werden vor NSGs ausgewertet; eine Aktion `Deny` verwirft passenden Datenverkehr sofort und kann nicht durch lokale NSG-Regeln überschrieben werden."
+  wrong:
+    b: "Allow lässt Datenverkehr durch die Administratorebene passieren und reicht die Auswertung weiterhin an lokale NSGs durch."
+    c: "AlwaysAllow lässt Datenverkehr zu und umgeht lokale NSGs."
+    d: "Audit ist ein Azure Policy-Effekt, keine Aktion einer AVNM-Sicherheitsadministratorregel."
