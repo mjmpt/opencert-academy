@@ -506,15 +506,22 @@
     });
   }
 
-  // ---------- home: instant catalog filter and "/" search shortcut ----------
+  // ---------- home: instant catalog filter, vendor tabs, and "/" shortcut ----------
   var catInput = document.getElementById("cq");
   var vgroups = document.querySelector(".vgroups");
-  if (catInput && vgroups) {
+  var vtabsWrap = document.querySelector("[data-vtabs]");
+  if (vgroups) {
     var groups = Array.prototype.slice.call(vgroups.querySelectorAll(".vgroup"));
+    var activeVendor = "all";
     var filterCatalog = function () {
-      var q = catInput.value.trim().toLowerCase();
+      var q = catInput ? catInput.value.trim().toLowerCase() : "";
       var terms = q ? q.split(/\s+/) : [];
       groups.forEach(function (g) {
+        var slug = g.getAttribute("data-vendor") || g.id;
+        if (activeVendor !== "all" && slug !== activeVendor) {
+          g.hidden = true;
+          return;
+        }
         var rows = g.querySelectorAll(".index > li");
         var shown = 0;
         for (var i = 0; i < rows.length; i++) {
@@ -530,8 +537,26 @@
         g.hidden = terms.length > 0 && shown === 0;
       });
     };
-    catInput.addEventListener("input", filterCatalog);
-    if (catInput.value) filterCatalog();
+    if (catInput) {
+      catInput.addEventListener("input", filterCatalog);
+      if (catInput.value) filterCatalog();
+    }
+    if (vtabsWrap) {
+      var tabs = Array.prototype.slice.call(vtabsWrap.querySelectorAll("[data-vfilter]"));
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          activeVendor = tab.getAttribute("data-vfilter") || "all";
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.classList.toggle("is-active", on);
+            if (on) t.setAttribute("aria-current", "true");
+            else t.removeAttribute("aria-current");
+          });
+          filterCatalog();
+        });
+      });
+    }
   }
 
   var searchBox = catInput || document.querySelector('.searchbar input[type="search"]');

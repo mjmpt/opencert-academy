@@ -1,64 +1,61 @@
 {{define "mainclass"}}full{{end}}
 {{define "content"}}
-<section class="masthead">
+<section class="studio-hero">
   <div class="wrap">
-    <p class="mh-line"><b>{{.T "home.kicker_tag"}}</b><span>{{.T "home.kicker" .D.examCount}}</span></p>
-    <div class="mh-grid">
-      <div class="mh-copy">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="hero-badge">{{.T "home.kicker_tag"}}</span><span>{{.T "home.kicker" .D.examCount}}</span></p>
         <h1 class="display">{{.T "home.h1a"}} <em>{{.T "home.h1b"}}</em></h1>
         <p class="lead">{{.T "home.lead"}}</p>
-        <div class="cta">
-          <a class="btn big" href="#catalog">{{.T "home.cta_explore"}} {{template "icon" "arrow"}}</a>
-          <a class="textlink" href="#how">{{.T "nav.how"}}</a>
+        <form class="hero-search" method="get" action="{{.L "/search/"}}" role="search">
+          <label for="cq" class="sr-only">{{.T "nav.search"}}</label>
+          <span class="hs-ico" aria-hidden="true">{{template "icon" "search"}}</span>
+          <input id="cq" type="search" name="q" maxlength="80" placeholder="{{.T "search.placeholder"}}" autocomplete="off">
+          <button class="btn">{{.T "nav.search"}}</button>
+        </form>
+        <div class="hero-actions">
+          <a class="hero-link" href="#catalog">{{.T "home.cta_explore"}} {{template "icon" "arrow"}}</a>
+          <a class="hero-link muted-link" href="#how">{{.T "nav.how"}}</a>
+          <a class="hero-link muted-link" href="{{.L "/paths/"}}">{{.T "nav.paths"}}</a>
         </div>
-        {{with .D.resume}}<p class="resume"><span class="resume-h">{{$.T "home.resume"}}</span><a class="textlink" href="{{$.L (print "/exams/" .Exam.ID "/lessons/" .Lesson.ID "/")}}">{{template "icon" "play"}}<span><b>{{.Exam.Name}}</b> · <span{{if ne .Lesson.Lang $.Lang}} lang="{{htmllang .Lesson.Lang}}" dir="{{langdir .Lesson.Lang}}"{{end}}>{{.Lesson.Title}}</span></span></a></p>{{end}}
-        {{if .Static}}<p class="resume" data-resume hidden><span class="resume-h">{{.T "home.resume"}}</span><a class="textlink" href="#">{{template "icon" "play"}}<span><b data-resume-exam></b> · <span data-resume-lesson></span></span></a></p>{{end}}
-        <ul class="fine"><li>{{template "icon" "check"}}{{.T "home.fine1"}}</li><li>{{template "icon" "check"}}{{.T "home.fine2"}}</li><li>{{template "icon" "check"}}{{.T "home.fine3"}}</li></ul>
+        {{with .D.resume}}<p class="resume"><span class="resume-h">{{$.T "home.resume"}}</span><a class="resume-link" href="{{$.L (print "/exams/" .Exam.ID "/lessons/" .Lesson.ID "/")}}">{{template "icon" "play"}}<span><b>{{.Exam.Name}}</b> · <span{{if ne .Lesson.Lang $.Lang}} lang="{{htmllang .Lesson.Lang}}" dir="{{langdir .Lesson.Lang}}"{{end}}>{{.Lesson.Title}}</span></span></a></p>{{end}}
+        {{if .Static}}<p class="resume" data-resume hidden><span class="resume-h">{{.T "home.resume"}}</span><a class="resume-link" href="#">{{template "icon" "play"}}<span><b data-resume-exam></b> · <span data-resume-lesson></span></span></a></p>{{end}}
       </div>
-      {{/* The vendor rack: one 1U panel per vendor, linking to its group in the
-           catalog below. Decorative LEDs only; the counts carry a text label. */}}
-      <nav class="rack" aria-labelledby="rack-h">
-        <p class="rack-h" id="rack-h"><span class="led" aria-hidden="true"></span>{{.T "home.strip"}}</p>
-        <ol>
-          {{range .D.groups}}<li><a href="#{{.Slug}}"><span class="ru-ear" aria-hidden="true"></span><span class="ru-name">{{.Name}}</span><span class="ru-n" title="{{$.T "home.courses_n" (len .Items)}}"><span aria-hidden="true">{{printf "%02d" (len .Items)}}</span><span class="sr-only">{{$.T "home.courses_n" (len .Items)}}</span></span><span class="ru-leds" aria-hidden="true"><i></i><i></i><i></i></span><span class="ru-ear" aria-hidden="true"></span></a></li>
-          {{end}}
-        </ol>
-      </nav>
-    </div>
-    <div class="stats">
-      <div><strong>{{.D.examCount}}</strong><span>{{.T "home.stat_exams"}}</span></div>
-      <div><strong>{{.D.lessonCount}}</strong><span>{{.T "home.stat_lessons"}}</span></div>
-      <div><strong>{{.D.langCount}}</strong><span>{{.T "home.stat_langs"}}</span></div>
-      <div><strong>0</strong><span>{{.T "home.stat_dumps"}}</span></div>
+      <aside class="hero-panel" aria-label="{{.T "home.strip"}}">
+        <div class="hero-metrics">
+          <div><strong>{{.D.examCount}}</strong><span>{{.T "home.stat_exams"}}</span></div>
+          <div><strong>{{.D.lessonCount}}</strong><span>{{.T "home.stat_lessons"}}</span></div>
+          <div><strong>{{.D.langCount}}</strong><span>{{.T "home.stat_langs"}}</span></div>
+          <div><strong>0</strong><span>{{.T "home.stat_dumps"}}</span></div>
+        </div>
+        <ul class="hero-trust">
+          <li>{{template "icon" "check"}}{{.T "home.fine1"}}</li>
+          <li>{{template "icon" "check"}}{{.T "home.fine2"}}</li>
+          <li>{{template "icon" "check"}}{{.T "home.fine3"}}</li>
+        </ul>
+      </aside>
     </div>
   </div>
 </section>
 
-<section class="band" id="how">
+<section class="catalog-sec" id="catalog">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">{{.T "home.how_eyebrow"}}</p><h2>{{.T "home.how_h"}}</h2><p>{{.T "home.how_p"}}</p></div>
-    <ol class="steps4 col">
-      <li><h3>{{.T "home.s1_h"}}</h3><p>{{.T "home.s1"}}</p></li>
-      <li><h3>{{.T "home.s2_h"}}</h3><p>{{.T "home.s2"}}</p></li>
-      <li><h3>{{.T "home.s3_h"}}</h3><p>{{.T "home.s3"}}</p></li>
-      <li><h3>{{.T "home.s4_h"}}</h3><p>{{.T "home.s4"}}</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band" id="catalog">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">{{.T "home.cta_explore"}}</p><h2>{{.T "home.catalog"}}</h2><p>{{.T "home.catalog_p"}}</p></div>
-    <form class="searchbar" method="get" action="{{.L "/search/"}}" role="search">
-      <label for="cq" class="sr-only">{{.T "nav.search"}}</label>
-      <input id="cq" type="search" name="q" maxlength="80" placeholder="{{.T "search.placeholder"}}" autocomplete="off">
-      <button class="btn">{{template "icon" "search"}}{{.T "nav.search"}}</button>
-    </form>
+    <div class="cat-top">
+      <div>
+        <h2>{{.T "home.catalog"}}</h2>
+        <p>{{.T "home.catalog_p"}}</p>
+      </div>
+    </div>
+    <nav class="vtabs" aria-label="{{.T "home.strip"}}" data-vtabs>
+      <a class="vtab is-active" href="#catalog" data-vfilter="all"><span>{{.T "search.all"}}</span><small>{{.D.examCount}}</small></a>
+      {{range .D.groups}}<a class="vtab" href="#{{.Slug}}" data-vfilter="{{.Slug}}"><span>{{.Name}}</span><small>{{len .Items}}</small></a>
+      {{end}}
+    </nav>
     <div class="vgroups">
     {{range .D.groups}}
-      <section class="vgroup" id="{{.Slug}}" aria-labelledby="{{.Slug}}-h">
+      <section class="vgroup" id="{{.Slug}}" data-vendor="{{.Slug}}" aria-labelledby="{{.Slug}}-h">
         <h3 class="vg-h" id="{{.Slug}}-h"><span>{{.Name}}</span><small>{{$.T "home.courses_n" (len .Items)}}</small></h3>
-        <ol class="index">
+        <ol class="index card-grid">
         {{range .Items}}
           <li>{{template "ixrow" (dict2 $ .)}}</li>
         {{end}}
@@ -70,10 +67,10 @@
 </section>
 
 {{if and .D.popular .D.popularLive}}
-<section class="band" id="popular">
+<section class="band alt" id="popular">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">{{.T "popular.eyebrow"}}</p><h2>{{.T "popular.h"}}</h2><p>{{.T "popular.p_live"}}</p></div>
-    <ol class="index ranked">
+    <ol class="index card-grid ranked">
     {{range .D.popular}}
       <li>{{template "ixrow" (dict2 $ .)}}</li>
     {{end}}
@@ -82,30 +79,48 @@
 </section>
 {{end}}
 
+<section class="band alt" id="how">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">{{.T "home.how_eyebrow"}}</p><h2>{{.T "home.how_h"}}</h2><p>{{.T "home.how_p"}}</p></div>
+    <ol class="steps4">
+      <li><h3>{{.T "home.s1_h"}}</h3><p>{{.T "home.s1"}}</p></li>
+      <li><h3>{{.T "home.s2_h"}}</h3><p>{{.T "home.s2"}}</p></li>
+      <li><h3>{{.T "home.s3_h"}}</h3><p>{{.T "home.s3"}}</p></li>
+      <li><h3>{{.T "home.s4_h"}}</h3><p>{{.T "home.s4"}}</p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="band" id="about">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">{{.T "home.about_eyebrow"}}</p><h2>{{.T "home.about_h"}}</h2><p>{{.T "home.about_p2"}}</p></div>
-    <div class="pillars col">
+    <div class="pillars">
       <div class="pillar"><div><h3>{{.T "home.p1_h"}}</h3><p class="muted">{{.T "home.p1"}}</p></div></div>
       <div class="pillar"><div><h3>{{.T "home.p2_h"}}</h3><p class="muted">{{.T "home.p2"}}</p></div></div>
       <div class="pillar"><div><h3>{{.T "home.p3_h"}}</h3><p class="muted">{{.T "home.p3"}}</p></div></div>
       <div class="pillar"><div><h3>{{.T "home.p4_h"}}</h3><p class="muted">{{.T "home.p4"}}</p></div></div>
     </div>
-    <p class="col more"><a class="textlink" href="{{.L "/about/"}}">{{.T "home.about_link"}} {{template "icon" "arrow"}}</a></p>
+    <p class="more"><a class="textlink" href="{{.L "/about/"}}">{{.T "home.about_link"}} {{template "icon" "arrow"}}</a></p>
   </div>
 </section>
 
-<section class="band" id="paths">
+<section class="band alt" id="paths">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">{{.T "home.paths_eyebrow"}}</p><h2>{{.T "home.paths_h"}}</h2><p>{{.T "home.paths_p"}}</p></div>
-    <p class="col"><a class="btn ghost" href="{{.L "/paths/"}}">{{.T "paths.see_all"}} {{template "icon" "arrow"}}</a></p>
+    <div class="paths-banner">
+      <div>
+        <p class="eyebrow">{{.T "home.paths_eyebrow"}}</p>
+        <h2>{{.T "home.paths_h"}}</h2>
+        <p>{{.T "home.paths_p"}}</p>
+      </div>
+      <a class="btn big" href="{{.L "/paths/"}}">{{.T "paths.see_all"}} {{template "icon" "arrow"}}</a>
+    </div>
   </div>
 </section>
 
 <section class="band" id="faq">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">{{.T "home.faq_eyebrow"}}</p><h2>{{.T "home.faq_h"}}</h2></div>
-    <div class="faq col">
+    <div class="faq">
       <details><summary>{{.T "home.q1"}}</summary><p>{{.T "home.a1"}}</p></details>
       <details><summary>{{.T "home.q2"}}</summary><p>{{.T "home.a2"}}</p></details>
       <details><summary>{{.T "home.q3"}}</summary><p>{{.T "home.a3"}}</p></details>
@@ -116,33 +131,44 @@
   </div>
 </section>
 
-<section class="wrap" id="join">
-  <div class="final">
-    <h2>{{.T "home.final_h"}}</h2>
-    <p>{{.T "home.final_p"}}</p>
-    <div class="cta">
-      {{if or .User .Static}}
-      <a class="btn big" href="{{.L "/my/"}}">{{.T "home.final_continue"}} {{template "icon" "arrow"}}</a>
-      {{if .Static}}<a class="textlink" href="#catalog">{{.T "home.cta_explore"}}</a>{{end}}
-      {{else}}
-      <a class="btn big" href="{{.L "/signup/"}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.signup"}}{{end}}</a>
-      <a class="textlink" href="#catalog">{{.T "home.cta_explore"}}</a>
-      {{end}}
+<section class="closing-band" id="join">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <h2>{{.T "home.final_h"}}</h2>
+        <p>{{.T "home.final_p"}}</p>
+      </div>
+      <div class="cta">
+        {{if or .User .Static}}
+        <a class="btn big" href="{{.L "/my/"}}">{{.T "home.final_continue"}} {{template "icon" "arrow"}}</a>
+        {{if .Static}}<a class="hero-link" href="#catalog">{{.T "home.cta_explore"}}</a>{{end}}
+        {{else}}
+        <a class="btn big" href="{{.L "/signup/"}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.signup"}}{{end}}</a>
+        <a class="hero-link" href="#catalog">{{.T "home.cta_explore"}}</a>
+        {{end}}
+      </div>
     </div>
   </div>
 </section>
 {{end}}
 
-{{/* One row of the course index (catalog and most popular). Takes dict2:
+{{/* One card/row of the course index (catalog and most popular). Takes dict2:
      .P is the page, .X a catalogEntry. */}}
 {{define "ixrow"}}{{$p := .P}}{{$x := .X}}<div class="ix-row">
-  <span class="ix-code">{{if known $x.Exam.Code}}{{$x.Exam.Code}}{{else}}{{upper $x.Exam.ID}}{{end}}</span>
-  <span class="ix-main"><b><a class="ix-link" href="{{$p.L (print "/exams/" $x.Exam.ID "/")}}">{{$x.Exam.Name}}</a></b><small>{{$x.Exam.Vendor}} · {{$x.Info.Level}}</small>{{if $x.Info.Summary}}<span class="ix-sum"{{if ne $x.Info.Lang $p.Lang}} lang="{{htmllang $x.Info.Lang}}" dir="{{langdir $x.Info.Lang}}"{{end}}>{{$x.Info.Summary}}</span>{{end}}</span>
-  <span class="ix-facts">
+  <div class="ix-top">
+    <span class="ix-code">{{if known $x.Exam.Code}}{{$x.Exam.Code}}{{else}}{{upper $x.Exam.ID}}{{end}}</span>
+    <span class="ix-level">{{$x.Info.Level}}</span>
+    <span class="ix-go" aria-hidden="true">{{template "icon" "arrow"}}</span>
+  </div>
+  <div class="ix-main">
+    <b><a class="ix-link" href="{{$p.L (print "/exams/" $x.Exam.ID "/")}}">{{$x.Exam.Name}}</a></b>
+    <small>{{$x.Exam.Vendor}}</small>
+    {{if $x.Info.Summary}}<span class="ix-sum"{{if ne $x.Info.Lang $p.Lang}} lang="{{htmllang $x.Info.Lang}}" dir="{{langdir $x.Info.Lang}}"{{end}}>{{$x.Info.Summary}}</span>{{end}}
+  </div>
+  <div class="ix-facts">
     <span>{{$p.TN "home.lessons" $x.Lessons}}</span>
     {{if $x.Questions}}<span>{{$p.T "home.questions" $x.Questions}}</span>{{end}}
     {{if $x.Exam.DurationMinutes.Int}}<span>{{$p.T "exam.minutes" $x.Exam.DurationMinutes.Int}}</span>{{end}}
     {{if $x.Langs}}<span class="clangs">{{range $i, $l := $x.Langs}}{{if $i}}, {{end}}<a class="clang" href="{{$p.SetLang $l}}"{{if eq $l $p.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</span>{{end}}
-  </span>
-  <span class="ix-go" aria-hidden="true">{{template "icon" "arrow"}}</span>
+  </div>
 </div>{{end}}
