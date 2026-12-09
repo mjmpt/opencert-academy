@@ -1,0 +1,16 @@
+id: ccst-q-0058
+exam: ccst-net
+lang: zh-hans
+scenario: "PC 能 ping 通网关和同一子网打印机，但按服务器名称 ping 失败，按服务器地址 ping 成功。"
+question: "该模式定位了哪个服务？"
+options:
+  - { id: a, text: "DNS 名称解析" }
+  - { id: b, text: "DHCP 地址分配" }
+  - { id: c, text: "物理线缆连续性" }
+  - { id: d, text: "LAN 上的交换机转发" }
+explanation:
+  correct: "地址成功而名称失败，在本地和已路由 IP 交付到数字目标后定位了解析。"
+  wrong:
+    a: "DHCP 已提供能到达主机的可用地址。"
+    c: "地址回复已证明线缆连续性。"
+    d: "到打印机的本地交换证明 LAN 转发工作。"

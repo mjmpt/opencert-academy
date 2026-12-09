@@ -1,0 +1,15 @@
+id: ccst-q-0048
+exam: ccst-net
+lang: fr
+scenario: "Un campus communique entre VLAN sur des commutateurs de couche 3. Le personnel demande pourquoi un pur commutateur d'accès ne peut pas servir de passerelle VLAN."
+question: "Quelles deux affirmations expliquent cette limite ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Les commutateurs de couche 3 routent les paquets entre sous-réseaux VLAN" }
+  - { id: b, text: "Les commutateurs de couche 2 transfèrent les trames à l'intérieur d'un seul domaine de diffusion VLAN" }
+  - { id: c, text: "Les commutateurs de couche 2 choisissent les routes au plus long préfixe pour les hôtes" }
+  - { id: d, text: "Les commutateurs de couche 3 ont pour seule fonction d'inonder les adresses unicast inconnues" }
+explanation:
+  correct: "Le routage entre VLAN est une fonction de couche 3, tandis que la commutation de couche 2 reste à l'intérieur d'un VLAN."
+  wrong:
+    c: "Le routage au plus long préfixe appartient aux routeurs et aux commutateurs de couche 3."
+    d: "Les équipements de couche 3 routent et commutent selon le type d'interface, et ne se limitent pas à inonder les inconnues."

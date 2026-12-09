@@ -1,0 +1,31 @@
+id: pl300-q-0028
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A single flat table repeats customer address, product name, and manager on twelve million order rows. Slicers behave inconsistently across visuals."
+question: "Which redesign fits star schema guidance? (Choose one.)"
+options:
+  - { id: a, text: "Keep the flat table and add more measures" }
+  - { id: b, text: "Split into a fact table for order events plus dimension tables for product, customer, and date" }
+  - { id: c, text: "Hide the repeated columns from report view" }
+  - { id: d, text: "Sort the flat table by customer before publishing" }
+answer: [b]
+explanation:
+  correct: "A star schema separates event facts from descriptive dimensions so filters flow through keys to fact rows consistently."
+  wrong:
+    a: "More measures cannot fix inconsistent filter paths in a flat table."
+    c: "Hiding columns leaves the duplicated structure and filter problems intact."
+    d: "Sorting rows does not create dimension relationships."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    title: "Understand star schema and the importance for Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["star schema", "fact"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

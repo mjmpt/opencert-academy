@@ -1,0 +1,31 @@
+id: jsa-q-0036
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A billing script rounds halves and a test with a negative half disagrees with expectations."
+question: "What is `Math.round(-1.5)` in JavaScript?"
+options:
+  - { id: a, text: "-2" }
+  - { id: b, text: "-1.5 with no rounding" }
+  - { id: c, text: "An error because round accepts positives only" }
+  - { id: d, text: "-1" }
+answer: [d]
+explanation:
+  correct: "JavaScript rounds a .5 case toward positive infinity, so -1.5 rounds to -1."
+  wrong:
+    a: "That would be rounding away from zero, which Math.round does not do for negatives."
+    b: "Math.round always returns an integer for finite input."
+    c: "Math.round accepts negative numbers."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math
+    title: "Math (MDN)"
+    checked: 2026-12-09
+    expect: ["Math"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

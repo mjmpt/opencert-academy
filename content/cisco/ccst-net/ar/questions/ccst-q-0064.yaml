@@ -1,0 +1,16 @@
+id: ccst-q-0064
+exam: ccst-net
+lang: ar
+scenario: "يحتاج مهندس إلى أسرع ملخص يوضح أي واجهات المبدل تعمل وتحمل عناوين."
+question: "ما الأمر الذي يجب على الفني تشغيله؟"
+options:
+  - { id: a, text: "show ip interface brief" }
+  - { id: b, text: "show version" }
+  - { id: c, text: "show mac address-table" }
+  - { id: d, text: "show running-configuration بالكامل أولا" }
+explanation:
+  correct: "يلخص الجدول المختصر العنوان والحالة والبروتوكول لكل واجهة في عرض واحد."
+  wrong:
+    b: "تحدد مخرجات الإصدار الجهاز لكنها لا تعرض حالات المنافذ."
+    c: "تعرض جداول MAC المضيفين المتعلمين، لا ملخص حالة الواجهات."
+    d: "التهيئة الجارية الكاملة دليل تفصيلي يأتي بعد أن يحدد الملخص المختصر موضع الاهتمام."

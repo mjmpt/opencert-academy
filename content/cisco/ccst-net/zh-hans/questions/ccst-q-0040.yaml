@@ -1,0 +1,16 @@
+id: ccst-q-0040
+exam: ccst-net
+lang: zh-hans
+scenario: "图纸线条为 SW1 Gi1/0/24 到 PP1 端口 24。一条松散引线已插在 SW1 Gi1/0/9 上。"
+question: "技术人员应怎么做？"
+options:
+  - { id: a, text: "按标签把 SW1 Gi1/0/24 接到 PP1 端口 24，并给两端贴标" }
+  - { id: b, text: "用 Gi1/0/9 上的松散引线，因为更近" }
+  - { id: c, text: "把任意空闲交换机端口接到任意配线架端口" }
+  - { id: d, text: "省时间跳过贴标" }
+explanation:
+  correct: "图纸接口和配线架标签定义物理连接，贴标保留记录。"
+  wrong:
+    b: "距离远近不能覆盖工程端口映射。"
+    c: "任意端口会破坏文档拓扑。"
+    d: "无标签引线造成下一次故障谜团。"

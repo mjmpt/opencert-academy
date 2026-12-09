@@ -1,0 +1,35 @@
+id: ccst-q-0014
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall permits port 443 and blocks port 80. A user reports that an internal plain web page times out while the secure portal works."
+question: "Which protocol pairing explains the symptom?"
+options:
+  - { id: a, text: "HTTP on port 80 is blocked while HTTPS on port 443 is permitted" }
+  - { id: b, text: "HTTPS uses UDP port 69" }
+  - { id: c, text: "HTTP encrypts with certificates by default" }
+  - { id: d, text: "Port 443 is the NTP service" }
+answer: [a]
+explanation:
+  correct: "Plain HTTP uses TCP port 80 and HTTPS uses TCP port 443 with TLS, matching the permit and block pattern."
+  wrong:
+    b: "HTTPS runs over TCP, and UDP port 69 belongs to TFTP."
+    c: "Plain HTTP carries no TLS certificate encryption."
+    d: "NTP uses UDP port 123."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9110.txt
+    title: "HTTP Semantics (RFC 9110)"
+    checked: 2026-12-09
+    expect: ["Hypertext Transfer Protocol", "HTTP semantics"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0086
+exam: pl-300
+lang: ja
+scenario: "動的 RLS により、サインインしている各ユーザーが地域マッピング テーブルに自動的に照合されます。"
+question: "次の式を完成させてください: DimUserRegion[UserEmail] = ____() はサインインしているユーザーの ID を返します。"
+options:
+  - { id: a, text: "CUSTOMDATA" }
+  - { id: b, text: "SELECTEDVALUE" }
+  - { id: c, text: "USERPRINCIPALNAME" }
+  - { id: d, text: "USERNAME" }
+explanation:
+  correct: "USERPRINCIPALNAME は、動的 RLS でマッピング テーブルの行と照合するために使用される、認証済みユーザーの ID を返します。"
+  wrong:
+    a: "CUSTOMDATA は埋め込みカスタム ID シナリオ向けであり、標準的なサービスでのマッピング パターンには使用されません。"
+    b: "SELECTEDVALUE は単一の選択されたメンバーを返すものであり、サインインしているユーザーを返すわけではありません。"
+    d: "USERNAME はドメイン形式の ID を返す場合があり、サービスの UPN マッピング値と一致しないことがあります。"

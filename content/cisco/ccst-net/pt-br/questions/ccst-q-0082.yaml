@@ -1,0 +1,16 @@
+id: ccst-q-0082
+exam: ccst-net
+lang: pt-br
+scenario: "Uma requisição de saída cria estado em um firewall doméstico. As respostas retornam sem nenhum encaminhamento de porta de entrada."
+question: "Qual propriedade do firewall explica as respostas?"
+options:
+  - { id: a, text: "A inspeção com estado admite pacotes correspondentes à conversação permitida" }
+  - { id: b, text: "A negação implícita desaparece para todo o tráfego" }
+  - { id: c, text: "O NAT criptografa os pacotes de retorno por si só" }
+  - { id: d, text: "As regras de entrada e saída são idênticas em todo projeto" }
+explanation:
+  correct: "O estado da conversação acompanha o fluxo de saída permitido e admite as respostas correspondentes."
+  wrong:
+    b: "A negação implícita ainda descarta tráfego de entrada não solicitado e sem correspondência."
+    c: "O NAT traduz endereços e portas, mas não define por si só a política de permissão."
+    d: "A política de entrada normalmente é mais restrita do que a política de saída do cliente por projeto."

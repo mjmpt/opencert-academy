@@ -1,0 +1,16 @@
+id: ccst-q-0034
+exam: ccst-net
+lang: fr
+scenario: "Un poste de travail Linux doit lister ses adresses avant un test ping. Le technicien a besoin de la forme moderne de la commande ip."
+question: "Complétez avec la commande Linux qui liste les adresses des interfaces : ____"
+options:
+  - { id: a, text: "ip address show" }
+  - { id: b, text: "ifconfig" }
+  - { id: c, text: "ipconfig" }
+  - { id: d, text: "ping" }
+explanation:
+  correct: "ip address show liste les interfaces, les adresses et l'état des liaisons sous Linux."
+  wrong:
+    b: "ifconfig est l'ancien outil d'interface et peut être absent sur les installations modernes."
+    c: "ipconfig est la commande Windows d'affichage des adresses."
+    d: "ping teste l'accessibilité par écho plutôt que de lister les adresses."

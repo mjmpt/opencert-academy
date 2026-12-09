@@ -1,0 +1,34 @@
+id: ccst-q-0012
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a broadband outage, phones keep reading hosted email over cellular data while the office records server still works locally. Home staff lose VPN access to records."
+question: "Which two explanations match deployment scope? (Choose two.)"
+options:
+  - { id: a, text: "Cellular phones bypass the failed broadband path to the SaaS provider" }
+  - { id: b, text: "The local records server works over the surviving LAN while home VPN needs broadband" }
+  - { id: c, text: "The LAN is down because hosted email is unreachable in the office" }
+  - { id: d, text: "Cellular data proves the office LAN is healthy" }
+answer: [a, b]
+explanation:
+  correct: "Paths differ by deployment. Cellular reaches SaaS directly, local LAN traffic stays local, and home VPN crosses the failed broadband line."
+  wrong:
+    c: "Hosted email failure in the office reflects the broadband path, while local server work proves part of the LAN functions."
+    d: "Cellular success says nothing about office LAN health."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

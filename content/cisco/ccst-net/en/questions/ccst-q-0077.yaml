@@ -1,0 +1,33 @@
+id: ccst-q-0077
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.5]
+type: fill
+fold_case: true
+accept: ["show ip interface brief"]
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Cisco switch port summary is needed quickly: address, state, and protocol per interface."
+question: "Fill the blank with the Cisco IOS command name: ____"
+options:
+  - { id: a, text: "show ip interface brief" }
+  - { id: b, text: "show version" }
+  - { id: c, text: "show cdp neighbors" }
+  - { id: d, text: "show ip route" }
+answer: [a]
+explanation:
+  correct: "show ip interface brief gives the one line per interface operational summary."
+  wrong:
+    b: "show version reports identity, software, and uptime."
+    c: "show cdp neighbors lists discovered adjacent devices."
+    d: "show ip route prints forwarding table entries."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

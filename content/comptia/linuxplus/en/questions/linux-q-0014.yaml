@@ -1,0 +1,31 @@
+id: linux-q-0014
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Local subnet access works but every off subnet destination fails from a server, while the gateway itself answers ping."
+question: "Which network check should be performed first?"
+options:
+  - { id: a, text: "Open the application port in the firewall" }
+  - { id: b, text: "Change the DNS resolver address" }
+  - { id: c, text: "Check ip route for a correct default route through the gateway" }
+  - { id: d, text: "Check the application log for HTTP errors" }
+answer: [c]
+explanation:
+  correct: "A missing default route breaks off subnet destinations while local access remains intact."
+  wrong:
+    a: "Opening ports cannot help traffic with no route out."
+    b: "DNS changes do not create a default route."
+    d: "Application logs do not fix routing."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["address", "show"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

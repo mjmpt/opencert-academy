@@ -1,0 +1,32 @@
+id: pl300-q-0055
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One visual ignores the page Region story while sibling visuals obey it. The filters pane shows a hidden visual level filter on that chart."
+question: "Which two actions follow? (Choose two.)"
+options:
+  - { id: a, text: "Duplicate the page for the chart" }
+  - { id: b, text: "Enable bidirectional filtering" }
+  - { id: c, text: "Inspect filter scope in the filters pane for that visual" }
+  - { id: d, text: "Remove or align the hidden visual level filter with the page intent" }
+  - { id: e, text: "Rewrite every measure on the page" }
+answer: [c, d]
+explanation:
+  correct: "Filter scope layers explain disagreeing visuals, and removing the hidden filter restores the intended page context."
+  wrong:
+    a: "Duplicating pages perpetuates the inconsistent filter."
+    b: "Bidirectional filtering does not repair a hidden visual filter."
+    e: "Measure rewrites are unnecessary when filter placement is the cause."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

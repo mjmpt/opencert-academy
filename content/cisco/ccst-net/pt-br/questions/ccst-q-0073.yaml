@@ -1,0 +1,16 @@
+id: ccst-q-0073
+exam: ccst-net
+lang: pt-br
+scenario: "Um roteador doméstico oferece WPA, WPA2 Personal e WPA3 Personal. Todos os dispositivos da casa são modernos."
+question: "Qual escolha inicial melhor equilibra proteção atual e simplicidade?"
+options:
+  - { id: a, text: "WPA3 Personal com uma frase-senha longa e exclusiva" }
+  - { id: b, text: "WPA legado por compatibilidade" }
+  - { id: c, text: "Rede aberta com SSID oculto" }
+  - { id: d, text: "Cadastro por WPS PIN para todos os dispositivos" }
+explanation:
+  correct: "O WPA3 Personal oferece proteção moderna baseada em SAE onde os clientes oferecem suporte."
+  wrong:
+    b: "O WPA legado é um projeto intermediário antigo que deve ser evitado em novas configurações."
+    c: "SSIDs ocultos não autenticam nem criptografam clientes."
+    d: "O cadastro por WPS PIN tem histórico conhecido de ataques e deve ser desativado."

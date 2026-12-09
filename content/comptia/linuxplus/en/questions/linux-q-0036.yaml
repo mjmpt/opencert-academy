@@ -1,0 +1,30 @@
+id: linux-q-0036
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A departed administrators access must be removed completely after a project ends."
+question: "Which two actions are required beyond locking the password? (Choose two.)"
+options:
+  - { id: a, text: "Remove the users authorized_keys entries or disable key access" }
+  - { id: b, text: "Delete the journal so login history disappears" }
+  - { id: c, text: "Remove sudo rules and group memberships granted for the role" }
+  - { id: d, text: "Keep sudo rights because the password is locked" }
+answer: [a, c]
+explanation:
+  correct: "Key access and sudo rights persist after password locking and must be handled explicitly."
+  wrong:
+    b: "Deleting logs destroys audit evidence."
+    d: "Sudo rights remain granted until removed."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["user account", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccst-q-0042
+exam: ccst-net
+lang: es
+scenario: "Un enlace ascendente de fibra permanece apagado. Los módulos instalados son LC multimodo en un extremo y se encuentran piezas monomodo en la caja de repuestos."
+question: "¿Qué regla de manipulación evita el error probable?"
+options:
+  - { id: a, text: "Hacer coincidir el modo de fibra y el tipo de conector en ambos extremos y mantener la polaridad correcta" }
+  - { id: b, text: "Cualquier cable LC funciona con cualquier módulo" }
+  - { id: c, text: "Doblar la fibra firmemente para acortar el recorrido" }
+  - { id: d, text: "Tocar las caras del conector para comprobar la limpieza" }
+explanation:
+  correct: "El modo, el conector y la polaridad deben coincidir de extremo a extremo para que un enlace de fibra transporte la luz correctamente."
+  wrong:
+    b: "La forma LC por sí sola no garantiza la compatibilidad de modo."
+    c: "Las curvaturas cerradas causan pérdidas y pueden dañar la fibra."
+    d: "Las caras del conector deben permanecer limpias y sin contacto con los aceites de la piel."

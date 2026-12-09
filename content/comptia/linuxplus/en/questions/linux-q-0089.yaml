@@ -1,0 +1,31 @@
+id: linux-q-0089
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator edits a script and runs git commit, but the commit records the old version."
+question: "What step was omitted?"
+options:
+  - { id: a, text: "Creating a branch after the commit" }
+  - { id: b, text: "Pushing before staging" }
+  - { id: c, text: "Renaming the repository directory" }
+  - { id: d, text: "Staging the edited file with git add before committing" }
+answer: [d]
+explanation:
+  correct: "Commits record staged snapshots, not unstaged working tree edits."
+  wrong:
+    a: "Branching does not stage edits."
+    b: "Push publishes commits after they exist."
+    c: "Renaming does not affect staging state."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/git.1.html
+    title: "git manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["Git", "version control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

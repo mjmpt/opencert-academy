@@ -1,0 +1,30 @@
+id: linux-q-0052
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.6]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A container deployment ticket must include startup proof and a rollback path."
+question: "Which two items belong in the ticket? (Choose two.)"
+options:
+  - { id: a, text: "Container logs showing clean startup after the run command" }
+  - { id: b, text: "Pulling latest on every recreation without recording the tag" }
+  - { id: c, text: "A pinned image version tag and a named volume for persistent data" }
+  - { id: d, text: "Storing data only in the writable layer for speed" }
+answer: [a, c]
+explanation:
+  correct: "Logs prove startup behaviour and pinned tags with volumes give a rollback path."
+  wrong:
+    b: "Unrecorded latest tags make rollback unreproducible."
+    d: "Writable layer data is lost on recreation."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

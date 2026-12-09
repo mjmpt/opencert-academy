@@ -1,0 +1,35 @@
+id: ccst-q-0032
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An IP phone shows no dial tone. The desk PC beside it has network access through the same drop area via a separate switch port."
+question: "What is the best first endpoint specific check?"
+options:
+  - { id: a, text: "Phone registration, VLAN, and PoE state" }
+  - { id: b, text: "Browser cache on the PC" }
+  - { id: c, text: "Printer spooler queue" }
+  - { id: d, text: "Server disk health" }
+answer: [a]
+explanation:
+  correct: "Phones depend on voice VLAN membership, call control registration, and often PoE delivery in addition to data connectivity."
+  wrong:
+    b: "PC browsing does not prove phone registration or power."
+    c: "Print queues are unrelated to voice endpoints."
+    d: "One phone fault does not start with shared server disks."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

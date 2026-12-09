@@ -1,0 +1,16 @@
+id: ccst-q-0017
+exam: ccst-net
+lang: pt-br
+scenario: "Um cenário lista 172.32.5.10 como um suposto endereço privado para a LAN de uma filial."
+question: "Por que essa classificação está errada?"
+options:
+  - { id: a, text: "O bloco privado 172.16.0.0/12 termina em 172.31.255.255" }
+  - { id: b, text: "Faixas privadas precisam começar apenas com 192" }
+  - { id: c, text: "Endereços 172 são sempre de loopback" }
+  - { id: d, text: "Endereços públicos não podem ser usados em LANs" }
+explanation:
+  correct: "A RFC 1918 reserva de 172.16.0.0 até 172.31.255.255 como espaço privado, portanto 172.32 fica fora desse bloco."
+  wrong:
+    b: "Os blocos 10.0.0.0/8 e 192.168.0.0/16 também são faixas privadas."
+    c: "O espaço de loopback é 127.0.0.0/8, não o bloco 172.16."
+    d: "Organizações podem atribuir endereços públicos internamente por escolha de projeto, o que é incomum, mas não impossível."

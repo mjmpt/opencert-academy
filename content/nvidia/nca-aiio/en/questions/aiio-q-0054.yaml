@@ -1,0 +1,32 @@
+id: aiio-q-0054
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.10]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A node report must name the infrastructure offload class beside the host."
+question: "Type the three letter device class that offloads infrastructure services beside the host: ____"
+options:
+  - { id: a, text: "CPU" }
+  - { id: b, text: "NIC" }
+  - { id: c, text: "DPU" }
+  - { id: d, text: "GPU" }
+answer: [c]
+fold_case: true
+explanation:
+  correct: "A data processing unit handles networking, storage, and security offload."
+  wrong:
+    a: "The CPU runs host and control work."
+    b: "A plain NIC moves packets without the DPU service platform."
+    d: "The GPU runs training and inference math."
+sources:
+  - url: https://docs.nvidia.com/networking/
+    title: "NVIDIA Networking Documentation (NVIDIA Docs)"
+    checked: 2026-12-09
+    expect: ["data center", "dpu", "bluefield"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,33 @@
+id: jsa-q-0022
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A child class overrides a greeting and then adds the parent greeting."
+question: "Code runs `class A { hi() { return \"A\"; } } class B extends A { hi() { return super.hi() + \"B\"; } } console.log(new B().hi());` The text printed is ____."
+options:
+  - { id: a, text: "B" }
+  - { id: b, text: "AB" }
+  - { id: c, text: "A" }
+  - { id: d, text: "BA" }
+answer: [b]
+accept:
+  - "AB"
+explanation:
+  correct: "The child method calls `super.hi()` to get `A`, then appends `B`, giving `AB`."
+  wrong:
+    a: "`super.hi()` runs first, so `A` is included before `B`."
+    c: "The child body appends its own text after the parent result."
+    d: "The order is parent text first, then child text."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends
+    title: "extends (MDN)"
+    checked: 2026-12-09
+    expect: ["extends"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

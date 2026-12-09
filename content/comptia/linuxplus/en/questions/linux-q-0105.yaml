@@ -1,0 +1,31 @@
+id: linux-q-0105
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users cannot resolve an application name, while curl by IP address to the same server succeeds."
+question: "Which layer is isolated by that comparison?"
+options:
+  - { id: a, text: "Routing, because IP success proves no route exists" }
+  - { id: b, text: "Firewall filtering, because IP traffic bypasses rules" }
+  - { id: c, text: "Listening socket, because a name binds the port" }
+  - { id: d, text: "Name resolution, because transport by IP works while naming fails" }
+answer: [d]
+explanation:
+  correct: "The name versus IP split isolates DNS from transport."
+  wrong:
+    a: "IP success requires working routes."
+    b: "Firewall rules apply to IP traffic as well."
+    c: "Sockets bind addresses and ports, not names in this test."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["address", "show"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

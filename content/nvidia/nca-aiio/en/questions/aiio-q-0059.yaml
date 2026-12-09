@@ -1,0 +1,31 @@
+id: aiio-q-0059
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One team silently consumes the estate while others queue for weeks."
+question: "Which policy encodes fair sharing?"
+options:
+  - { id: a, text: "First emoji in the request" }
+  - { id: b, text: "Queues with quotas and borrowing rules" }
+  - { id: c, text: "Unwritten habit granted in chat" }
+  - { id: d, text: "Ticket title length" }
+answer: [b]
+explanation:
+  correct: "Scheduler queues and quotas express governance as configuration that can be audited."
+  wrong:
+    a: "Reactions do not enforce shares."
+    c: "Chat favours are not auditable policy."
+    d: "Title style does not allocate capacity."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/
+    title: "Workload Resources (Kubernetes Documentation)"
+    checked: 2026-12-09
+    expect: ["kubernetes", "memory", "data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

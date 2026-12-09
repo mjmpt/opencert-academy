@@ -1,0 +1,16 @@
+id: ccst-q-0046
+exam: ccst-net
+lang: es
+scenario: "Una PC en 192.168.20.44/24 debe comunicarse con una PC compañera en 192.168.20.50/24 en la misma sala."
+question: "¿Qué ruta de entrega es correcta?"
+options:
+  - { id: a, text: "Resolución MAC directa a través del switch local sin intervención de puerta de enlace" }
+  - { id: b, text: "Tramas enviadas primero a la MAC de la puerta de enlace predeterminada" }
+  - { id: c, text: "Paquetes enrutados hacia el proveedor de Internet" }
+  - { id: d, text: "Difusión a todas las subredes de la empresa" }
+explanation:
+  correct: "Los destinos en la misma subred se resuelven directamente en la capa de enlace y se conmutan de forma local."
+  wrong:
+    b: "Las puertas de enlace gestionan destinos remotos fuera de la red local."
+    c: "El enrutamiento del proveedor es innecesario para la entrega dentro de la misma subred."
+    d: "Las difusiones permanecen dentro del dominio de difusión local y no llegan a todas las subredes."

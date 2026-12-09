@@ -1,0 +1,31 @@
+id: pl300-q-0063
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users click a customer in a summary chart and need the order lines for that customer only on a detail page."
+question: "Which configuration delivers that behaviour? (Choose one.)"
+options:
+  - { id: a, text: "A constant line at the customer total" }
+  - { id: b, text: "A bookmark named Customer Detail" }
+  - { id: c, text: "A drillthrough page with a drillthrough filter on Customer" }
+  - { id: d, text: "A synced slicer across all pages" }
+answer: [c]
+explanation:
+  correct: "Drillthrough carries the clicked customer as filter context into the detail page, where the configured filter scopes every visual."
+  wrong:
+    a: "Reference lines do not navigate or filter detail pages."
+    b: "Bookmarks replay saved page states rather than clicked item context."
+    d: "Synced slicers share one selection but do not carry a clicked item into detail."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks
+    title: "Create report bookmarks in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["bookmark"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

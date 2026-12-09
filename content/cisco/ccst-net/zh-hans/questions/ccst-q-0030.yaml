@@ -1,0 +1,15 @@
+id: ccst-q-0030
+exam: ccst-net
+lang: zh-hans
+scenario: "仓库扫描器在一条通道内很慢。信号格看起来很强。小区服务许多客户端。"
+question: "哪两项证据最有助于诊断该小区？（选两项。）"
+options:
+  - { id: a, text: "信道利用率和重传行为" }
+  - { id: b, text: "客户端协商速率和频段" }
+  - { id: c, text: "打印机碳粉量" }
+  - { id: d, text: "办公椅位置历史" }
+explanation:
+  correct: "利用率、重传、频段和协商速率能揭示信号格掩盖的共享空口时间压力。"
+  wrong:
+    c: "碳粉量与无线电性能无关。"
+    d: "椅子历史不测量频谱或客户端能力。"

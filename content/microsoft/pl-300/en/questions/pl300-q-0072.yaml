@@ -1,0 +1,31 @@
+id: pl300-q-0072
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One day spikes far above the pattern in an otherwise smooth daily revenue series during a known promotion."
+question: "Which feature flags the point for investigation? (Choose one.)"
+options:
+  - { id: a, text: "Anomaly detection on the time series visual" }
+  - { id: b, text: "A constant line at the spike value" }
+  - { id: c, text: "A pie chart of weekdays" }
+  - { id: d, text: "Sorting the axis descending" }
+answer: [a]
+explanation:
+  correct: "Anomaly detection highlights points that deviate from the expected pattern so the analyst can investigate causes such as the promotion."
+  wrong:
+    b: "Constant lines mark targets, not deviations."
+    c: "Weekday pies do not evaluate the time series pattern."
+    d: "Sorting descending destroys the time order anomaly detection needs."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

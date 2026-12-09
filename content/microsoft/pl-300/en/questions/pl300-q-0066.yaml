@@ -1,0 +1,31 @@
+id: pl300-q-0066
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a measure rename, a parameter driven visual silently fails. The parameter definition still points at the old measure name."
+question: "What is the cause and fix? (Choose one.)"
+options:
+  - { id: a, text: "The page needs a phone layout" }
+  - { id: b, text: "Filters need bidirectional propagation" }
+  - { id: c, text: "The slicer needs syncing to more pages" }
+  - { id: d, text: "NAMEOF references in the parameter point to the renamed measure, so update the parameter DAX" }
+answer: [d]
+explanation:
+  correct: "Field parameters reference real fields by NAMEOF, so renames require updating the parameter definition."
+  wrong:
+    a: "Layout does not fix measure name bindings."
+    b: "Filter direction does not update parameter references."
+    c: "Sync scope does not repair broken field references."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
+    title: "Use field parameters in Power BI reports (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["field parameter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

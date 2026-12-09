@@ -1,0 +1,16 @@
+id: ccst-q-0021
+exam: ccst-net
+lang: es
+scenario: "La dirección 192.168.10.130 utiliza la máscara 255.255.255.192. Un par está en 192.168.10.70 con la misma máscara."
+question: "¿Cómo están relacionados los dos hosts?"
+options:
+  - { id: a, text: "Subredes /26 diferentes, por lo que el tráfico cruza un router" }
+  - { id: b, text: "Misma subred porque coinciden los tres primeros octetos" }
+  - { id: c, text: "Mismo dominio de broadcast sin necesidad de puerta de enlace" }
+  - { id: d, text: "Ambas son direcciones de red" }
+explanation:
+  correct: "El tamaño de bloque es 64, por lo que .130 se encuentra en la red .128 y .70 se encuentra en la red .64."
+  wrong:
+    b: "Que coincidan tres octetos no es suficiente cuando la máscara hace que el último octeto sea el relevante."
+    c: "Subredes diferentes significan dominios de broadcast diferentes y entrega enrutada."
+    d: "Las direcciones de host utilizables no son direcciones de red ni de broadcast en este patrón."

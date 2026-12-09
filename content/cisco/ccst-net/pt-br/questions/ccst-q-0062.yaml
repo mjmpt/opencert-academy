@@ -1,0 +1,16 @@
+id: ccst-q-0062
+exam: ccst-net
+lang: pt-br
+scenario: "Todos os caminhos de rede para um switch falham durante uma queda. Um técnico está fisicamente no rack com um cabo testado."
+question: "Qual método de acesso permanece disponível?"
+options:
+  - { id: a, text: "Acesso por console independente da alcançabilidade IP" }
+  - { id: b, text: "SSH pela rede com falha" }
+  - { id: c, text: "Painel em nuvem pela WAN com falha" }
+  - { id: d, text: "Telnet pelo gateway com falha" }
+explanation:
+  correct: "O acesso por console é local e fora de banda, portanto funciona quando os caminhos de rede não funcionam."
+  wrong:
+    b: "O SSH precisa da alcançabilidade IP que a queda removeu."
+    c: "O gerenciamento em nuvem precisa do caminho WAN que falhou."
+    d: "O Telnet também precisa de alcançabilidade de rede e não possui criptografia."

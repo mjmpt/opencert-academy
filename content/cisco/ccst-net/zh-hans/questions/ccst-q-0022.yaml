@@ -1,0 +1,16 @@
+id: ccst-q-0022
+exam: ccst-net
+lang: zh-hans
+scenario: "一台 Linux 主机列出 fe80::1ff:fe23:4567%eth0，以及以 2400:cb00:2048:1::/64 开头的全局地址。"
+question: "fe80 地址是什么？"
+options:
+  - { id: a, text: "仅在一条链路上有效的链路本地地址" }
+  - { id: b, text: "主机自身的环回地址" }
+  - { id: c, text: "组播组地址" }
+  - { id: d, text: "文档测试地址" }
+explanation:
+  correct: "fe80::/10 链路本地地址存在于每个 IPv6 接口上，并停留在本地链路。"
+  wrong:
+    b: "环回地址是 ::1，永远不离开主机。"
+    c: "组播地址以 ff00::/8 开头。"
+    d: "文档示例在保留测试范围中使用 2001:db8::/32。"

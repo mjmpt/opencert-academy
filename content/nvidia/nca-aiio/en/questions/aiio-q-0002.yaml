@@ -1,0 +1,32 @@
+id: aiio-q-0002
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator records the driver and device facts in a ticket before changing any framework version."
+question: "Type the command that lists GPUs and driver state: ____"
+options:
+  - { id: a, text: "lsblk" }
+  - { id: b, text: "hostname" }
+  - { id: c, text: "nvidia-smi" }
+  - { id: d, text: "nvcc" }
+answer: [c]
+fold_case: true
+explanation:
+  correct: "nvidia-smi reports devices, driver version, memory, and process state."
+  wrong:
+    a: "lsblk lists block devices, not GPUs."
+    b: "hostname prints only the host name."
+    d: "nvcc is the CUDA compiler entry point, not the device listing tool."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+    title: "NVIDIA AI Infrastructure and Operations Associate certification (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: ccst-q-0019
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A PC shows 192.168.10.77 with mask 255.255.255.0. The technician needs the network address."
+question: "Which network contains this host?"
+options:
+  - { id: a, text: "192.168.10.0/24" }
+  - { id: b, text: "192.168.0.0/16 as the only possible network" }
+  - { id: c, text: "192.168.10.77/32 host route only" }
+  - { id: d, text: "192.168.77.0/24" }
+answer: [a]
+explanation:
+  correct: "With a /24 mask the first three octets form the network, giving 192.168.10.0/24."
+  wrong:
+    b: "The stated /24 mask defines the network, not a /16 class default."
+    c: "A /32 would be a single host route and contradicts the given mask."
+    d: "The octets are rearranged incorrectly in that option."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "Address Allocation for Private Internets (RFC 1918)"
+    checked: 2026-12-09
+    expect: ["private address space"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

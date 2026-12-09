@@ -1,0 +1,31 @@
+id: pl300-q-0079
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Pure report consumers need finished finance reports. They must not enter the development workspace or see draft items."
+question: "Which distribution mechanism fits? (Choose one.)"
+options:
+  - { id: a, text: "Admin role shared for convenience" }
+  - { id: b, text: "Workspace Viewer role for every consumer" }
+  - { id: c, text: "An app publishing the finished items to the audience" }
+  - { id: d, text: "A folder link to the workspace" }
+answer: [c]
+explanation:
+  correct: "Apps package curated published items for an audience without granting workspace entry or draft visibility."
+  wrong:
+    a: "Admin rights far exceed consumer needs and risk."
+    b: "Workspace Viewer sees everything in the container, including drafts."
+    d: "Folder links expose the workspace contents used for the sharing incident pattern."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces
+    title: "Workspaces in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["workspace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

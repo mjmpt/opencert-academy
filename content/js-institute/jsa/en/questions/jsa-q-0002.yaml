@@ -1,0 +1,33 @@
+id: jsa-q-0002
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A profile form stores a full name under a key with a space and later prints it."
+question: "Code runs `const o = {}; o[\"first name\"] = \"Ada\"; console.log(o[\"first name\"]);` The text printed is ____."
+options:
+  - { id: a, text: "ada" }
+  - { id: b, text: "Ada" }
+  - { id: c, text: "first name" }
+  - { id: d, text: "o[\"first name\"]" }
+answer: [b]
+accept:
+  - "Ada"
+explanation:
+  correct: "The bracket access reads the property stored under that exact string key, so the printed text is `Ada`."
+  wrong:
+    a: "Key strings are case sensitive, and the stored value begins with a capital letter."
+    c: "The key names the property; it is not the value that gets printed."
+    d: "The printed result is the stored value, not the access expression itself."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+    title: "Object (MDN)"
+    checked: 2026-12-09
+    expect: ["Object", "properties"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

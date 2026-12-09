@@ -1,0 +1,31 @@
+id: linux-q-0068
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A service account has a password that never expires and a login shell, although it only runs a daemon."
+question: "Which hardening fits the service account?"
+options:
+  - { id: a, text: "Lock the password, use a nologin shell, and authenticate the service by keys or tokens as designed" }
+  - { id: b, text: "Give the service account a human ninety day password rotation" }
+  - { id: c, text: "Grant broad NOPASSWD sudo to compensate" }
+  - { id: d, text: "Enable root login through the service account" }
+answer: [a]
+explanation:
+  correct: "Service accounts should not have interactive password credentials."
+  wrong:
+    b: "Human rotation does not suit unattended service authentication."
+    c: "Broad sudo widens risk without addressing the credential."
+    d: "Root login through services breaks least privilege."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/shadow.5.html
+    title: "shadow manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["shadow", "password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

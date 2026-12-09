@@ -1,0 +1,32 @@
+id: pl300-q-0075
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manager clicks within a decomposition tree from company total to a region, then category, then one product that explains most of a drop."
+question: "Which two reading habits matter? (Choose two.)"
+options:
+  - { id: a, text: "Change filters mid walk and compare nodes across contexts" }
+  - { id: b, text: "Treat the first level order as proof of causation" }
+  - { id: c, text: "Read each node as a share of its parent before drilling deeper" }
+  - { id: d, text: "Confirm a tiny branch percentage before treating it as material" }
+  - { id: e, text: "Ignore node values and read only colours" }
+answer: [c, d]
+explanation:
+  correct: "Parent shares show materiality during the walk, and tiny branches need confirmation before their percentages drive decisions."
+  wrong:
+    a: "Changing filters mid walk breaks the parent share chain."
+    b: "Level order frames the exploration and does not prove cause."
+    e: "Node values and shares carry the evidence, not colour alone."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

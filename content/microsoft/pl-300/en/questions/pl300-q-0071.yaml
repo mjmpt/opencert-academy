@@ -1,0 +1,32 @@
+id: pl300-q-0071
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A forecast line is quoted in a meeting as an exact next quarter number. The confidence band is wide and history is six weeks."
+question: "Which two responses are professional? (Choose two.)"
+options:
+  - { id: a, text: "Extend the forecast to five years to look certain" }
+  - { id: b, text: "Remove the band so the slide looks cleaner" }
+  - { id: c, text: "Quote the forecast as a range with its horizon and band" }
+  - { id: d, text: "Flag that six weeks is thin history for seasonal forecasting" }
+  - { id: e, text: "Publish the centre line value as the committed target" }
+answer: [c, d]
+explanation:
+  correct: "Honest forecasting reports the range and acknowledges thin history, rather than presenting a modelled centre as a promise."
+  wrong:
+    a: "Longer horizons widen uncertainty rather than removing it."
+    b: "Hiding the band hides the uncertainty readers must judge."
+    e: "The centre line is a projection, not a commitment."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

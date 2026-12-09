@@ -1,0 +1,34 @@
+id: ccst-q-0041
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A small stack build is planned. Power, uplinks, and access links all need attention without downtime surprises."
+question: "Which two sequencing choices are sound? (Choose two.)"
+options:
+  - { id: a, text: "Power core devices first and verify boot before access patching" }
+  - { id: b, text: "Label both ends of cords and record the port map" }
+  - { id: c, text: "Patch everything at once to save time" }
+  - { id: d, text: "Remove stack cables to tidy the rack" }
+answer: [a, b]
+explanation:
+  correct: "Ordered power restoration with verification and complete labelling give a build that can be audited and extended."
+  wrong:
+    c: "Bulk patching removes verification gates and hides faults."
+    d: "Removing stack cables breaks the designed redundancy."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

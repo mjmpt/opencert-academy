@@ -1,0 +1,35 @@
+id: ccst-q-0071
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users report excellent passwords alone no longer stop account takeovers after credential phishing. The identity team proposes app approvals plus hardware backed proofs."
+question: "Which control concept is being added?"
+options:
+  - { id: a, text: "Multi factor authentication with a second proof class" }
+  - { id: b, text: "Longer usernames only" }
+  - { id: c, text: "More frequent password expiry rituals" }
+  - { id: d, text: "Shared departmental accounts" }
+answer: [a]
+explanation:
+  correct: "A second factor class such as an authenticator app or token limits the value of a stolen password."
+  wrong:
+    b: "Usernames are identifiers, not additional secret proof classes."
+    c: "Forced rotation alone drives reuse patterns and is not a second factor."
+    d: "Shared accounts destroy individual accountability."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

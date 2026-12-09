@@ -1,0 +1,32 @@
+id: pl300-q-0062
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.2]
+type: fill
+fold_case: false
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A button that jumps a report page to a saved view uses which action type in Power BI Desktop?"
+question: "Complete the sentence: the button action is a ____ action."
+options:
+  - { id: a, text: "Tooltip" }
+  - { id: b, text: "Q and A" }
+  - { id: c, text: "Bookmark" }
+  - { id: d, text: "Drillthrough" }
+answer: [c]
+explanation:
+  correct: "Bookmark actions on buttons navigate to saved bookmark states for guided presentation."
+  wrong:
+    a: "Tooltip pages appear on hover rather than button navigation."
+    b: "Q and A builds visuals from typed questions, not button states."
+    d: "Drillthrough actions carry a clicked item into a detail page."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks
+    title: "Create report bookmarks in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["bookmark"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

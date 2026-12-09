@@ -1,0 +1,31 @@
+id: jsa-q-0043
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A library upgrade breaks after a page added a method with a name the library later introduced."
+question: "Why is a prototype name collision dangerous?"
+options:
+  - { id: a, text: "Prototypes reject duplicate names with an error" }
+  - { id: b, text: "Collisions only matter for private fields" }
+  - { id: c, text: "Existing calls may silently reach the new or old implementation" }
+  - { id: d, text: "The engine renames conflicting methods automatically" }
+answer: [c]
+explanation:
+  correct: "A shared prototype has one slot per name, so a later definition replaces the earlier behaviour."
+  wrong:
+    a: "JavaScript does not throw on a prototype assignment collision."
+    b: "Private fields are separate from prototype methods."
+    d: "No automatic renaming occurs."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/prototype
+    title: "Object.prototype (MDN)"
+    checked: 2026-12-09
+    expect: ["prototype"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

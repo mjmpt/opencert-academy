@@ -1,0 +1,31 @@
+id: jsa-q-0003
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A buggy cleanup sets `user.token = undefined` and the login code still sees a token field."
+question: "What happens after `delete user.token`?"
+options:
+  - { id: a, text: "The property stays with the value undefined" }
+  - { id: b, text: "The whole object becomes empty" }
+  - { id: c, text: "The property is removed, so `\"token\" in user` is false" }
+  - { id: d, text: "An error is thrown in normal mode" }
+answer: [c]
+explanation:
+  correct: "The delete operator removes the property itself. Membership tests then report false."
+  wrong:
+    a: "Assigning undefined keeps the property present with that value."
+    b: "Delete removes only the named property, not the other properties."
+    d: "Deleting a normal configurable property does not throw."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete
+    title: "delete operator (MDN)"
+    checked: 2026-12-09
+    expect: ["delete operator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

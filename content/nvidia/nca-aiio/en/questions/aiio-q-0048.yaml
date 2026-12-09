@@ -1,0 +1,31 @@
+id: aiio-q-0048
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.8]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fabric note names the semantics that let a host read remote memory without remote CPU work per transfer."
+question: "Type the abbreviation for that capability: ____"
+options:
+  - { id: a, text: "RDMA" }
+  - { id: b, text: "SMTP" }
+  - { id: c, text: "DNS" }
+  - { id: d, text: "HTTP" }
+answer: [a]
+explanation:
+  correct: "Remote direct memory access moves data with low host overhead between endpoints."
+  wrong:
+    b: "SMTP carries mail, not direct memory access."
+    c: "DNS resolves names, not memory transfers."
+    d: "HTTP carries web requests, not RDMA semantics."
+sources:
+  - url: https://www.nvidia.com/en-us/networking/products/ethernet/
+    title: "NVIDIA Ethernet Networking (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "inference", "ethernet", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

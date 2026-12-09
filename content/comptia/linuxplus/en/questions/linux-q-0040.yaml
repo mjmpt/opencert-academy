@@ -1,0 +1,31 @@
+id: linux-q-0040
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A long report job started interactively must survive the administrator logging out."
+question: "Which approach fits an important job?"
+options:
+  - { id: a, text: "Run it in a tmux session or as a managed service so it persists beyond the login shell" }
+  - { id: b, text: "Start it with fg and close the terminal quickly" }
+  - { id: c, text: "Rely on a background shell job because bg guarantees persistence" }
+  - { id: d, text: "Use history expansion to restart it next login" }
+answer: [a]
+explanation:
+  correct: "Detached sessions and services survive logout by design."
+  wrong:
+    b: "Closing the terminal usually sends hangup to foreground jobs."
+    c: "Shell job control ends with the session unless detached properly."
+    d: "History does not manage running processes."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ps.1.html
+    title: "ps manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["processes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,32 @@
+id: pl300-q-0048
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Model size is 4 GB and refresh often times out. Analysis shows a full street address text column on the fact table."
+question: "Which two remedies target the cause? (Choose two.)"
+options:
+  - { id: a, text: "Move descriptive text off the fact table into dimensions and remove unused columns" }
+  - { id: b, text: "Hide the address column from report view" }
+  - { id: c, text: "Rewrite one measure with a shorter name" }
+  - { id: d, text: "Enable incremental refresh for large fact history" }
+  - { id: e, text: "Add bookmarks to speed refresh" }
+answer: [a, d]
+explanation:
+  correct: "Reducing cardinality and unused columns shrinks the model, and incremental refresh limits each load to changing partitions."
+  wrong:
+    b: "Hiding a column does not shrink the imported model."
+    c: "Renaming a measure does not change data volume or refresh cost."
+    e: "Bookmarks store views and do not affect refresh processing."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-aggregations
+    title: "Automatic aggregations overview (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

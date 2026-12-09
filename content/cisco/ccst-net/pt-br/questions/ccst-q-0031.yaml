@@ -1,0 +1,16 @@
+id: ccst-q-0031
+exam: ccst-net
+lang: pt-br
+scenario: "Um leitor de crachás relata eventos, uma câmera transmite vídeo e ambos possuem interfaces embarcadas pequenas com consoles do fabricante."
+question: "Qual classe de endpoint engloba ambos os dispositivos?"
+options:
+  - { id: a, text: "Dispositivos IoT" }
+  - { id: b, text: "Notebooks de uso geral" }
+  - { id: c, text: "Servidores de grande porte" }
+  - { id: d, text: "Impressoras de mesa" }
+explanation:
+  correct: "Sensores, câmeras, leitores de crachá e dispositivos de controle com funções de rede específicas são endpoints IoT."
+  wrong:
+    b: "Notebooks são computadores de usuário de uso geral com diagnósticos locais completos."
+    c: "Servidores hospedam serviços compartilhados para muitos clientes."
+    d: "Impressoras recebem trabalhos de impressão e não são a classe de leitores de crachá ou câmeras."

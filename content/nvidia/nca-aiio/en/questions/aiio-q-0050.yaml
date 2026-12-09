@@ -1,0 +1,31 @@
+id: aiio-q-0050
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A training system needs a familiar operations model and RDMA over Ethernet with disciplined tuning."
+question: "Which option fits that brief?"
+options:
+  - { id: a, text: "NVLink as the whole wide area fabric" }
+  - { id: b, text: "No fabric beyond one node" }
+  - { id: c, text: "Tuned Ethernet carrying RoCE" }
+  - { id: d, text: "Untuned office Ethernet with defaults" }
+answer: [c]
+explanation:
+  correct: "Engineered Ethernet with RoCE reuses operations while providing RDMA semantics under a loss policy."
+  wrong:
+    a: "NVLink domains are intra system, not the whole fabric."
+    b: "Multi node training needs a scale out fabric."
+    d: "Defaults degrade RoCE collectives."
+sources:
+  - url: https://www.nvidia.com/en-us/networking/products/infiniband/
+    title: "NVIDIA InfiniBand Networking (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "infiniband", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

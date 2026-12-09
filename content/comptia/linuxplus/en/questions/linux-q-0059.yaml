@@ -1,0 +1,31 @@
+id: linux-q-0059
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "On a ufw host, the administrator needs a numbered rule list before deleting one rule."
+question: "Type the ufw option keyword that shows rules with numbers: ____"
+options:
+  - { id: a, text: "dry-run" }
+  - { id: b, text: "numbered" }
+  - { id: c, text: "verbose" }
+  - { id: d, text: "force" }
+answer: [b]
+explanation:
+  correct: "ufw status numbered displays rule numbers used for deletions."
+  wrong:
+    a: "dry-run previews changes rather than listing numbered rules."
+    c: "verbose adds detail without the numbered deletion form."
+    d: "force confirms actions rather than listing numbers."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/iptables.8.html
+    title: "iptables manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["iptables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

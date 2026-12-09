@@ -1,0 +1,16 @@
+id: ccst-q-0076
+exam: ccst-net
+lang: es
+scenario: "Un técnico de Windows debe revelar los saltos enrutados hacia un servidor remoto."
+question: "Complete el espacio en blanco con el comando de descubrimiento de ruta en Windows: ____"
+options:
+  - { id: a, text: "tracert" }
+  - { id: b, text: "ping" }
+  - { id: c, text: "nslookup" }
+  - { id: d, text: "ipconfig" }
+explanation:
+  correct: "tracert descubre los saltos enrutados mediante sondas de estilo ICMP en Windows."
+  wrong:
+    b: "ping prueba la conectividad por eco hacia los destinos sin mostrar una lista de saltos."
+    c: "nslookup consulta registros en los servidores DNS."
+    d: "ipconfig muestra la configuración de direcciones local."

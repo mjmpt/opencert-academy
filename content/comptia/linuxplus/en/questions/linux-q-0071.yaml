@@ -1,0 +1,31 @@
+id: linux-q-0071
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A backup archive travelling on removable media must be unreadable to finders, and only the operations team may open it."
+question: "Which mechanism fits?"
+options:
+  - { id: a, text: "Set mode 777 so the team can read it anywhere" }
+  - { id: b, text: "Encrypt the archive to the operations public key with GPG" }
+  - { id: c, text: "Hash the archive with SHA-256 and store the digest with it" }
+  - { id: d, text: "Sign the archive with any private key" }
+answer: [b]
+explanation:
+  correct: "Encryption to a public key provides confidentiality for the intended recipient."
+  wrong:
+    a: "World readable modes expose the contents."
+    c: "Hashing detects changes but content remains readable."
+    d: "Signing proves origin, not secrecy."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/curl.1.html
+    title: "curl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["URL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

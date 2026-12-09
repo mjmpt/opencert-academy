@@ -1,0 +1,16 @@
+id: ccst-q-0080
+exam: ccst-net
+lang: zh-hans
+scenario: "Windows 支持通话需要证明已加入 Wi-Fi 网络、频段、信道和信号。"
+question: "填写空格，写出显示无线接口细节的 Windows 命令：____"
+options:
+  - { id: a, text: "netsh wlan show interfaces" }
+  - { id: b, text: "ipconfig" }
+  - { id: c, text: "arp -a" }
+  - { id: d, text: "nslookup" }
+explanation:
+  correct: "netsh wlan show interfaces 报告已连接网络、频段、信道、信号和速率。"
+  wrong:
+    b: "ipconfig 显示地址和网关，不是无线无线电细节。"
+    c: "arp -a 列出邻居地址映射。"
+    d: "nslookup 查询 DNS 服务器。"

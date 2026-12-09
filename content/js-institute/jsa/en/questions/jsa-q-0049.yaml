@@ -1,0 +1,31 @@
+id: jsa-q-0049
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A module counter must hide its state and expose only increment and read functions."
+question: "Which pattern creates private state with an immediately returned API?"
+options:
+  - { id: a, text: "An IIFE that returns functions closing over a local variable" }
+  - { id: b, text: "A global counter variable read by every script" }
+  - { id: c, text: "A class with a public counter field and no methods" }
+  - { id: d, text: "A JSON object with a count field" }
+answer: [a]
+explanation:
+  correct: "An IIFE runs at once and can return functions that close over its local state."
+  wrong:
+    b: "A global is shared and readable by any code."
+    c: "A public field is accessible from outside."
+    d: "JSON is data text, not a closure with behaviour."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Closure
+    title: "Closure (MDN)"
+    checked: 2026-12-09
+    expect: ["closure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

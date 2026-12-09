@@ -1,0 +1,16 @@
+id: ccst-q-0034
+exam: ccst-net
+lang: pt-br
+scenario: "Uma estação Linux precisa listar seus endereços antes de um teste de ping. O técnico precisa da forma moderna do comando ip."
+question: "Preencha a lacuna com o comando Linux que lista endereços de interface: ____"
+options:
+  - { id: a, text: "ip address show" }
+  - { id: b, text: "ifconfig" }
+  - { id: c, text: "ipconfig" }
+  - { id: d, text: "ping" }
+explanation:
+  correct: "ip address show lista interfaces, endereços e estado do enlace no Linux."
+  wrong:
+    b: "ifconfig é a ferramenta de interface mais antiga e pode estar ausente em instalações modernas."
+    c: "ipconfig é o comando de endereçamento do Windows."
+    d: "ping testa acessibilidade por eco em vez de listar endereços."

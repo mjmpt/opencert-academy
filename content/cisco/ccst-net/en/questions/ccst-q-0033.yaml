@@ -1,0 +1,34 @@
+id: ccst-q-0033
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A print queue fails for many users while web browsing works. The printer web page shows out of paper after a refill."
+question: "Which two locations should be checked first? (Choose two.)"
+options:
+  - { id: a, text: "Printer device state and paper path" }
+  - { id: b, text: "Print spooler and queue on the print server or clients" }
+  - { id: c, text: "WAN routing to the internet" }
+  - { id: d, text: "Bluetooth pairing on phones" }
+answer: [a, b]
+explanation:
+  correct: "Device readiness and spooler queues are the two printer specific stages where such failures live."
+  wrong:
+    c: "Internet routing is exonerated by working browsing and does not drive local printing."
+    d: "Phone Bluetooth pairing does not affect network print jobs."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

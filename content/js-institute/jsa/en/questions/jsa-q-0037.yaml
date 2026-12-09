@@ -1,0 +1,31 @@
+id: jsa-q-0037
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A validator builds a pattern from a user supplied string at runtime."
+question: "Which form builds a regular expression from a variable pattern?"
+options:
+  - { id: a, text: "`new RegExp(pattern)`" }
+  - { id: b, text: "A literal written with the variable inside slashes" }
+  - { id: c, text: "A template string used directly as a pattern" }
+  - { id: d, text: "Calling `pattern()` as a function" }
+answer: [a]
+explanation:
+  correct: "The RegExp constructor accepts a pattern held in a variable."
+  wrong:
+    b: "A literal is fixed text; a variable name inside slashes becomes literal characters."
+    c: "A string must be passed to RegExp or a string method that builds one."
+    d: "A pattern string is not callable."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp
+    title: "RegExp (MDN)"
+    checked: 2026-12-09
+    expect: ["regular expression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

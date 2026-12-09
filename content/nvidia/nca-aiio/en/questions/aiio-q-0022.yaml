@@ -1,0 +1,31 @@
+id: aiio-q-0022
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A scheduler service runs branchy control logic slowly on an accelerator."
+question: "Which placement fits that logic?"
+options:
+  - { id: a, text: "In the switch firmware" }
+  - { id: b, text: "Inside the container image registry" }
+  - { id: c, text: "On the CPU, which is optimised for latency and sequential control" }
+  - { id: d, text: "Entirely on the GPU because GPUs are faster at everything" }
+answer: [c]
+explanation:
+  correct: "CPUs excel at control logic and low latency sequential work, while GPUs excel at regular parallel math."
+  wrong:
+    a: "Switches do not run the scheduler application."
+    b: "Registries store images; they do not execute logic."
+    d: "GPUs are inefficient for irregular sequential control logic."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/grace-cpu/
+    title: "NVIDIA Grace CPU (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "cuda", "memory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

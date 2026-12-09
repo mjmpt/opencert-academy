@@ -1,0 +1,16 @@
+id: ccst-q-0081
+exam: ccst-net
+lang: es
+scenario: "Un plan asigna 10.20.0.128/26 para soporte con hosts utilizables de .129 a .190. Ventas ya ocupa 10.20.0.0/25."
+question: "¿Qué afirmación de verificación es correcta?"
+options:
+  - { id: a, text: "El bloque de soporte comienza en un múltiplo de 64 y termina antes del espacio sin asignar posterior a .191" }
+  - { id: b, text: "El bloque de soporte se superpone con la dirección de difusión de ventas en .127" }
+  - { id: c, text: "Mezclar /25 y /26 dentro de una misma red principal siempre es inválido" }
+  - { id: d, text: "El rango utilizable debería incluir .128 y .191 como hosts" }
+explanation:
+  correct: "Un tamaño de bloque /26 de 64 alinea .128 como inicio de red, con difusión .191 y hosts utilizables entre ambos."
+  wrong:
+    b: "La difusión del /25 de ventas es .127, por lo que el /26 comienza limpiamente después de ella en esta asignación."
+    c: "Las asignaciones de longitud variable son válidas cuando los límites están alineados y los rangos no se superponen."
+    d: "Las direcciones de red y de difusión no son hosts utilizables ordinarios."

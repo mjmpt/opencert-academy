@@ -1,0 +1,16 @@
+id: ccst-q-0054
+exam: ccst-net
+lang: fr
+scenario: "Un partage échoue après un déplacement. Le technicien change le câble, les paramètres IP et les autorisations du partage serveur en une seule visite. Le partage fonctionne ensuite."
+question: "Pourquoi la résolution reste-t-elle un échec méthodologique ?"
+options:
+  - { id: a, text: "Trois variables ont été modifiées en même temps, donc la cause ne peut pas être identifiée en cas de récidive" }
+  - { id: b, text: "Les correctifs ne doivent jamais rétablir le service" }
+  - { id: c, text: "La documentation est facultative après un succès" }
+  - { id: d, text: "Les utilisateurs ne doivent pas vérifier leur propre tâche" }
+explanation:
+  correct: "Modifier plusieurs variables à la fois rétablit le service sans prouver quel changement a compté."
+  wrong:
+    b: "Rétablir le service est l'objectif, mais la rigueur par les preuves reste de mise."
+    c: "La documentation consigne l'historique des tests qui évite de refaire le diagnostic."
+    d: "La vérification par l'utilisateur de la tâche d'origine est la bonne étape de clôture."

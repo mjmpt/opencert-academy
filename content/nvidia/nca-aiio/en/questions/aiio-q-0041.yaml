@@ -1,0 +1,31 @@
+id: aiio-q-0041
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Liquid cooled rows are proposed into a hall whose fire design predates liquid cooling."
+question: "What must be reviewed after the cooling choice?"
+options:
+  - { id: a, text: "Only the hall wallpaper" }
+  - { id: b, text: "Only the invoice font" }
+  - { id: c, text: "Only the meeting schedule" }
+  - { id: d, text: "Fire detection, suppression compatibility, and code approval for the new design" }
+answer: [d]
+explanation:
+  correct: "Cooling method changes risk, water paths, and suppression requirements, so safety design follows it."
+  wrong:
+    a: "Wallpaper is unrelated to fire safety."
+    b: "Fonts do not affect suppression approval."
+    c: "Schedules do not make a design compliant."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/
+    title: "NVIDIA Data Center Platform (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

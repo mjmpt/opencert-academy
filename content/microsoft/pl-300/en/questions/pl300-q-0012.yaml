@@ -1,0 +1,31 @@
+id: pl300-q-0012
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Totals are inflated after loading. Profiling shows the CustomerID candidate key repeats in the customer dimension extract."
+question: "What should happen before modelling? (Choose one.)"
+options:
+  - { id: a, text: "Build a many to many relationship to absorb duplicates" }
+  - { id: b, text: "Remove duplicates on the full candidate key in Power Query" }
+  - { id: c, text: "Add the duplicates together in a measure" }
+  - { id: d, text: "Hide the dimension table from report view" }
+answer: [b]
+explanation:
+  correct: "Duplicate dimension members break the one row per key promise, so deduplication on the full key must happen in the query."
+  wrong:
+    a: "Many to many handling does not repair a dimension that should hold one row per member."
+    c: "Summing duplicates in DAX papers over a loading defect."
+    d: "Hiding the table leaves the duplicate keys in the model."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types
+    title: "Data types in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["data type", "Data types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

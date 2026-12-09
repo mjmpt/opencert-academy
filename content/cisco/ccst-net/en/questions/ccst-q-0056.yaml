@@ -1,0 +1,31 @@
+id: ccst-q-0056
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A capture on a PC shows no traffic for a server conversation that the switch should carry to another port."
+question: "What is the most likely capture limitation?"
+options:
+  - { id: a, text: "An endpoint capture sees only traffic delivered to that host plus broadcasts" }
+  - { id: b, text: "Wireshark cannot decode Ethernet" }
+  - { id: c, text: "Display filters delete packets permanently" }
+  - { id: d, text: "Capture files cannot be saved" }
+answer: [a]
+explanation:
+  correct: "Switched endpoint captures are scoped to frames delivered to the capture host, so other conversations are absent by design."
+  wrong:
+    b: "Wireshark decodes Ethernet and stacked protocols routinely."
+    c: "Display filters only change the view, they never delete recorded packets."
+    d: "Sessions save to pcapng or pcap files for later reopening."
+sources:
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+    title: "Capturing Live Network Data (Wireshark User Guide)"
+    checked: 2026-12-09
+    expect: ["Capturing live network data", "capture engine", "network interfaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

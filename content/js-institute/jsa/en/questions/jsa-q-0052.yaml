@@ -1,0 +1,31 @@
+id: jsa-q-0052
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Logging must wrap a function without repeating its body in every feature."
+question: "Which higher order shape fits a decorator?"
+options:
+  - { id: a, text: "A loop that calls the function many times" }
+  - { id: b, text: "A string replace performed on the function source" }
+  - { id: c, text: "An object that stores the function name only" }
+  - { id: d, text: "A function that takes a function and returns a new function around it" }
+answer: [d]
+explanation:
+  correct: "A decorator is a higher order function that accepts a function and returns a wrapping function."
+  wrong:
+    a: "Repetition is not wrapping, and it does not add behaviour around one call."
+    b: "Source text editing is not the decorator pattern."
+    c: "A name record adds no call behaviour."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+    title: "Arrow functions (MDN)"
+    checked: 2026-12-09
+    expect: ["arrow functions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

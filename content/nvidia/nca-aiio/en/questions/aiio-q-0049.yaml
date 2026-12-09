@@ -1,0 +1,31 @@
+id: aiio-q-0049
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Procurement selects the cheapest switches while accelerators idle waiting on collectives."
+question: "How should fabric options be priced?"
+options:
+  - { id: a, text: "Per switch port alone" }
+  - { id: b, text: "Per cable colour" }
+  - { id: c, text: "Per rack height unit" }
+  - { id: d, text: "Per successful training step at target scale, including idle device time" }
+answer: [d]
+explanation:
+  correct: "Idle accelerator hours dominate fabric savings, so cost per useful step is the fair comparison."
+  wrong:
+    a: "Port price ignores delivered collective efficiency."
+    b: "Cable colour does not measure performance."
+    c: "Height does not measure training output."
+sources:
+  - url: https://www.nvidia.com/en-us/networking/products/infiniband/
+    title: "NVIDIA InfiniBand Networking (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "infiniband", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

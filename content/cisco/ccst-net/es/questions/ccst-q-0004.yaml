@@ -1,0 +1,16 @@
+id: ccst-q-0004
+exam: ccst-net
+lang: es
+scenario: "Un usuario descarga un archivo de 100 MB por un enlace negociado a 100 Mbit/s. La copia tarda unos diez segundos incluyendo la sobrecarga."
+question: "¿Qué métrica describe la cifra negociada de 100 Mbit/s?"
+options:
+  - { id: a, text: "Ancho de banda como capacidad máxima" }
+  - { id: b, text: "Throughput realmente alcanzado" }
+  - { id: c, text: "Latencia en milisegundos" }
+  - { id: d, text: "Variación de jitter" }
+explanation:
+  correct: "La velocidad negociada del enlace indica la capacidad máxima, que es el ancho de banda. La tasa lograda durante el intervalo de copia es el throughput."
+  wrong:
+    b: "El throughput es la tasa de transferencia observada, no el límite máximo negociado."
+    c: "La latencia es una medición de tiempo, no una tasa de bits."
+    d: "El jitter es la variación en el retardo entre paquetes, no la velocidad de un enlace."

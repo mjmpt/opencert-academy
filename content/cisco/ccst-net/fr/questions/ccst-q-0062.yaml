@@ -1,0 +1,16 @@
+id: ccst-q-0062
+exam: ccst-net
+lang: fr
+scenario: "Tous les chemins réseau vers un commutateur échouent lors d'une panne. Un technicien se trouve physiquement devant la baie avec un câble testé."
+question: "Quelle méthode d'accès reste disponible ?"
+options:
+  - { id: a, text: "Accès console indépendant de la connectivité IP" }
+  - { id: b, text: "SSH via le réseau en panne" }
+  - { id: c, text: "Tableau de bord cloud via le WAN en panne" }
+  - { id: d, text: "Telnet via la passerelle en panne" }
+explanation:
+  correct: "L'accès console est local et hors bande (out-of-band), il fonctionne donc lorsque les chemins réseau sont coupés."
+  wrong:
+    b: "SSH nécessite une connectivité IP que la panne a supprimée."
+    c: "La gestion cloud nécessite le chemin WAN qui est en panne."
+    d: "Telnet nécessite également une connectivité réseau et ne dispose pas de chiffrement."

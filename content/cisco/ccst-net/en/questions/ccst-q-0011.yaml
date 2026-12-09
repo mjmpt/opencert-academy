@@ -1,0 +1,35 @@
+id: ccst-q-0011
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company rents virtual servers. Staff install and patch the guest operating systems. The provider operates facilities and hypervisors."
+question: "Which responsibility line applies to guest operating system patching?"
+options:
+  - { id: a, text: "Customer patches guest systems on IaaS" }
+  - { id: b, text: "Provider patches guest systems on IaaS" }
+  - { id: c, text: "Customer patches the provider hypervisor" }
+  - { id: d, text: "Provider patches customer application data" }
+answer: [a]
+explanation:
+  correct: "IaaS leaves guest operating system and application duties with the customer while the provider runs the platform."
+  wrong:
+    b: "Guest patching is a customer duty in the IaaS model."
+    c: "Customers never patch provider hypervisors."
+    d: "Data content remains a customer responsibility in every model."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

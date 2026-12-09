@@ -1,0 +1,35 @@
+id: ccst-q-0008
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A drawing shows every desk cabled to one central switch. The technician must name the physical cabling shape."
+question: "Which physical topology is shown by desks all cabled into one central switch?"
+options:
+  - { id: a, text: "Star topology" }
+  - { id: b, text: "Bus topology with terminators" }
+  - { id: c, text: "Ring topology" }
+  - { id: d, text: "Full mesh topology" }
+answer: [a]
+explanation:
+  correct: "Cables radiating from a central switch form a star physical topology, the normal office pattern."
+  wrong:
+    b: "A bus uses one shared cable run with terminators, not home runs to a switch."
+    c: "A ring passes traffic around a loop of devices."
+    d: "A full mesh connects every pair with separate links."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pl300-q-0059
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users quote a chart as sales in single dollars when the axis was built from a measure already divided by 1000, without units in the title."
+question: "Best preventive design? (Choose one.)"
+options:
+  - { id: a, text: "Sort descending" }
+  - { id: b, text: "Add more colours to the chart" }
+  - { id: c, text: "Name the measure and title with units such as Sales in USD thousands" }
+  - { id: d, text: "Remove the axis" }
+answer: [c]
+explanation:
+  correct: "Units baked into measure names and titles travel with exports and screenshots, preventing scale misreads."
+  wrong:
+    a: "Sorting changes order, not unit interpretation."
+    b: "Colours do not communicate numeric scale."
+    d: "Removing the axis removes the evidence readers need."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

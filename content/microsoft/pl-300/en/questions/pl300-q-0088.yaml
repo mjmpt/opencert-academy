@@ -1,0 +1,31 @@
+id: pl300-q-0088
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "HR salary columns must not exist at all for general report users, while regional row filtering also applies."
+question: "Which layer hides whole columns? (Choose one.)"
+options:
+  - { id: a, text: "Row-level security" }
+  - { id: b, text: "Object-level security" }
+  - { id: c, text: "Sensitivity labels alone" }
+  - { id: d, text: "Bookmarks" }
+answer: [b]
+explanation:
+  correct: "Object-level security denies access to sensitive tables or columns so unauthorized users cannot see them, complementing row filters."
+  wrong:
+    a: "RLS filters rows and still exposes column existence and values within allowed rows."
+    c: "Labels classify handling and do not remove columns from a model view."
+    d: "Bookmarks store views and enforce no column security."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/desktop-rls
+    title: "Row-level security with Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Row-level security", "USERPRINCIPALNAME"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

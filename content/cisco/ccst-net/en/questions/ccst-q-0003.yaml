@@ -1,0 +1,34 @@
+id: ccst-q-0003
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A technician maps a web request onto the OSI model for a training sheet. Three statements are being reviewed."
+question: "Which two statements correctly map application traffic to layers? (Choose two.)"
+options:
+  - { id: a, text: "TCP segmentation occurs at the Transport layer" }
+  - { id: b, text: "IP packet forwarding occurs at the Network layer" }
+  - { id: c, text: "Ethernet framing occurs at the Transport layer" }
+  - { id: d, text: "HTTP request creation occurs at the Physical layer" }
+answer: [a, b]
+explanation:
+  correct: "TCP segments data at Transport and IP forwards packets at Network, so both mappings are correct."
+  wrong:
+    c: "Ethernet framing is a Data Link function, not Transport."
+    d: "HTTP requests are built at the Application layer, not the Physical signal layer."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9293.txt
+    title: "Transmission Control Protocol (RFC 9293)"
+    checked: 2026-12-09
+    expect: ["Transmission Control Protocol", "three-way handshake"]
+  - url: https://www.rfc-editor.org/rfc/rfc768.txt
+    title: "User Datagram Protocol (RFC 768)"
+    checked: 2026-12-09
+    expect: ["User Datagram Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

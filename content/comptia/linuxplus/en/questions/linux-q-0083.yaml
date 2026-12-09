@@ -1,0 +1,31 @@
+id: linux-q-0083
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script loop over backup filenames breaks when a name contains a space or newline."
+question: "Which loop pattern is robust?"
+options:
+  - { id: a, text: "Hard coding filenames in the script" }
+  - { id: b, text: "find with -print0 consumed so filenames are handled as null delimited records" }
+  - { id: c, text: "Unquoted glob expansion in a for loop" }
+  - { id: d, text: "Parsing ls output with default word splitting" }
+answer: [b]
+explanation:
+  correct: "Null delimited handling preserves arbitrary filenames."
+  wrong:
+    a: "Hard coding does not scale to new files."
+    c: "Globs and splitting break on spaces and newlines."
+    d: "ls parsing is fragile for unusual names."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

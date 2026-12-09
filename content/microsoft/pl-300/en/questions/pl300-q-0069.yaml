@@ -1,0 +1,31 @@
+id: pl300-q-0069
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A published bookmark tour works on the author machine but buttons appear dead for readers."
+question: "What is the likely cause? (Choose one.)"
+options:
+  - { id: a, text: "The phone layout is missing" }
+  - { id: b, text: "The measures need DIVIDE" }
+  - { id: c, text: "The calendar needs a hierarchy" }
+  - { id: d, text: "The bookmarks were personal and never published with the report" }
+answer: [d]
+explanation:
+  correct: "Only published bookmarks travel with the report; personal bookmarks stay with the author account."
+  wrong:
+    a: "Phone layout affects small screen arrangement, not bookmark availability."
+    b: "DIVIDE guards ratios and does not publish bookmarks."
+    c: "Hierarchies affect drilling, not button actions."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks
+    title: "Create report bookmarks in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["bookmark"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jsa-q-0020
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A balance field must be hidden so outside code cannot read it directly."
+question: "Which declaration keeps the field private to the class?"
+options:
+  - { id: a, text: "`balance = 0;` declared as a public field" }
+  - { id: b, text: "A property named `privateBalance` with no marker" }
+  - { id: c, text: "A getter with no backing field at all" }
+  - { id: d, text: "`#balance = 0;` declared in the class" }
+answer: [d]
+explanation:
+  correct: "The `#` prefix declares a true private field that only the class body can access."
+  wrong:
+    a: "Without `#` the field is public and readable from outside."
+    b: "A naming convention does not enforce privacy."
+    c: "A getter alone exposes a computed value and stores nothing by itself."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
+    title: "Classes (MDN)"
+    checked: 2026-12-09
+    expect: ["class", "constructor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccst-q-0046
+exam: ccst-net
+lang: fr
+scenario: "Un PC à l'adresse 192.168.20.44/24 doit joindre un PC partenaire à l'adresse 192.168.20.50/24 dans la même salle."
+question: "Quel chemin d'acheminement est correct ?"
+options:
+  - { id: a, text: "Résolution MAC directe via le commutateur local sans passerelle impliquée" }
+  - { id: b, text: "Trames envoyées d'abord à la MAC de la passerelle par défaut" }
+  - { id: c, text: "Paquets routés vers le fournisseur d'accès Internet" }
+  - { id: d, text: "Diffusion vers chaque sous-réseau de l'entreprise" }
+explanation:
+  correct: "Les destinations dans le même sous-réseau sont résolues directement au niveau de la couche liaison et commutées localement."
+  wrong:
+    b: "Les passerelles traitent les destinations distantes situées en dehors du réseau local."
+    c: "Le routage via le fournisseur est inutile pour une remise dans le même sous-réseau."
+    d: "Les diffusions restent dans le domaine de diffusion local et n'atteignent pas chaque sous-réseau."

@@ -1,0 +1,16 @@
+id: ccst-q-0023
+exam: ccst-net
+lang: es
+scenario: "Un estudiante escribe 2001:db8::1::2 como una dirección IPv6 para una pregunta de examen."
+question: "¿Por qué es inválida esa escritura?"
+options:
+  - { id: a, text: "El doble dos puntos solo puede aparecer una vez en una dirección" }
+  - { id: b, text: "Los grupos IPv6 deben estar en decimal" }
+  - { id: c, text: "Las direcciones requieren solo cuatro grupos" }
+  - { id: d, text: "Los separadores de dos puntos son opcionales" }
+explanation:
+  correct: "Un doble dos puntos comprime una secuencia de grupos de ceros y solo puede usarse una vez para evitar ambigüedad."
+  wrong:
+    b: "Los grupos IPv6 son hexadecimales, no decimales."
+    c: "Una dirección completa tiene ocho grupos antes de la compresión."
+    d: "Los dos puntos separan los ocho grupos hexadecimales."

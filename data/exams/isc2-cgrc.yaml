@@ -1,0 +1,77 @@
+# ISC2, exam CGRC. Facts read on 2026-12-05 from the ISC2 certification page, the CGRC exam outline page and the ISC2 exam pricing page.
+exams:
+  - id: isc2-cgrc
+    vendor: ISC2
+    name: "CGRC, Governance, Risk and Compliance"
+    code: CGRC
+    version: "exam outline effective June 15, 2024"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "Language as listed on the CGRC exam outline page on 2026-12-05."
+    question_count: "125 items"
+    question_types: [multiple choice, advanced item types]
+    duration_minutes: 180
+    passing_score: "700 out of 1000 points"
+    aliases: ["Certified in Governance, Risk and Compliance", "formerly CAP", "ISC2 CGRC"]
+    practice: { questions: 125, minutes: 180, scale_min: 0, scale_max: 1000, pass: 700 }   # scale_min 0 is an assumption, to confirm
+    price_usd: 599
+    retirement: not stated
+    level: professional
+    checked: 2026-12-05
+    notes: "Delivered at Pearson VUE testing centers. Required work experience: 2 years. Price is the Americas USD price on the ISC2 pricing page and varies by region. Sub-objective wording on the outline page has a duplicated 1.3 heading; 1.3 below is the one in the list of sub-objectives."
+    sources:
+      - https://www.isc2.org/certifications/cgrc
+      - https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline
+      - https://www.isc2.org/register-for-exam/isc2-exam-pricing
+    domains:
+      - id: cgrc-1
+        name: Security and Privacy Governance, Risk Management, and Compliance Program
+        weight: "16%"
+        objectives:
+          - { id: cgrc-1.1, name: "Demonstrate knowledge in security and privacy governance, risk management, and compliance program" }
+          - { id: cgrc-1.2, name: "Demonstrate knowledge in security and privacy governance, risk management and compliance program processes" }
+          - { id: cgrc-1.3, name: "Demonstrate knowledge of compliance frameworks, regulations, privacy, and security requirements" }
+      - id: cgrc-2
+        name: Scope of the System
+        weight: "10%"
+        objectives:
+          - { id: cgrc-2.1, name: Describe the system }
+          - { id: cgrc-2.2, name: Determine security compliance required }
+      - id: cgrc-3
+        name: "Selection and Approval of Framework, Security, and Privacy Controls"
+        weight: "14%"
+        objectives:
+          - { id: cgrc-3.1, name: Identify and document baseline and inherited controls }
+          - { id: cgrc-3.2, name: Select and tailor controls }
+      - id: cgrc-4
+        name: Implementation of Security and Privacy Controls
+        weight: "17%"
+        objectives:
+          - { id: cgrc-4.1, name: "Develop implementation strategy (e.g., resourcing, funding, timeline, effectiveness)" }
+          - { id: cgrc-4.2, name: Implement selected controls }
+          - { id: cgrc-4.3, name: Document control implementation }
+      - id: cgrc-5
+        name: Assessment/Audit of Security and Privacy Controls
+        weight: "16%"
+        objectives:
+          - { id: cgrc-5.1, name: Prepare for assessment/audit }
+          - { id: cgrc-5.2, name: Conduct assessment/audit }
+          - { id: cgrc-5.3, name: Prepare the initial assessment/audit report }
+          - { id: cgrc-5.4, name: Review initial assessment/audit report and plan risk response actions }
+          - { id: cgrc-5.5, name: Develop final assessment/audit report }
+          - { id: cgrc-5.6, name: Develop risk response plan }
+      - id: cgrc-6
+        name: System Compliance
+        weight: "14%"
+        objectives:
+          - { id: cgrc-6.1, name: Review and submit security/privacy documents }
+          - { id: cgrc-6.2, name: Determine system risk posture }
+          - { id: cgrc-6.3, name: Document system compliance }
+      - id: cgrc-7
+        name: Compliance Maintenance
+        weight: "13%"
+        objectives:
+          - { id: cgrc-7.1, name: Perform system change management }
+          - { id: cgrc-7.2, name: Perform ongoing compliance activities based on requirements }
+          - { id: cgrc-7.3, name: Engage in audits activities based on compliance requirements }
+          - { id: cgrc-7.4, name: Decommission system when applicable }

@@ -1,0 +1,31 @@
+id: pl300-q-0052
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Stakeholders ask which region grew fastest over the last eighteen months."
+question: "Which visual family fits the trend question? (Choose one.)"
+options:
+  - { id: a, text: "Pie chart of region share" }
+  - { id: b, text: "Line chart with time on the axis" }
+  - { id: c, text: "Card showing only the latest month total" }
+  - { id: d, text: "Table of every order line" }
+answer: [b]
+explanation:
+  correct: "A trend over time belongs on a time axis, which a line chart provides for comparing regional movement."
+  wrong:
+    a: "A pie shows composition at a point rather than change over time."
+    c: "A single card hides the eighteen month movement."
+    d: "Order level detail buries the regional trend the question asks about."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

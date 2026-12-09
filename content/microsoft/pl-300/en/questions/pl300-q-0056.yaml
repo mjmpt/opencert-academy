@@ -1,0 +1,31 @@
+id: pl300-q-0056
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A card shows 1.2 with no unit, and the meeting retells it as 1.2 thousand instead of 1.2 million."
+question: "Which formatting decision failed? (Choose one.)"
+options:
+  - { id: a, text: "The measure needs a calendar relationship" }
+  - { id: b, text: "Number format and units were not set to show scale clearly" }
+  - { id: c, text: "The page needs more slicers" }
+  - { id: d, text: "The chart needs a trend line" }
+answer: [b]
+explanation:
+  correct: "Missing units and precision in number formats cause thousand fold misreads when values travel beyond the page."
+  wrong:
+    a: "Calendar relationships do not control displayed scale units."
+    c: "Slicers filter rows and do not set number scale."
+    d: "Trend lines aid direction and do not fix unit display."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

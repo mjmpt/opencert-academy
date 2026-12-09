@@ -1,0 +1,16 @@
+id: ccst-q-0083
+exam: ccst-net
+lang: es
+scenario: "Dos pestañas del navegador se comunican con un mismo servidor web en 203.0.113.10 puerto 443 al mismo tiempo sin interferir entre sí."
+question: "¿Qué distingue las dos conversaciones a nivel de transporte?"
+options:
+  - { id: a, text: "Diferentes puertos de origen emparejados con el punto final del servidor" }
+  - { id: b, text: "Diferentes direcciones IP del servidor" }
+  - { id: c, text: "Únicamente diferentes tramas Ethernet" }
+  - { id: d, text: "Diferentes métodos HTTP por necesidad" }
+explanation:
+  correct: "Los valores de puerto de origen distinguen conversaciones simultáneas del cliente hacia la misma dirección del servidor y puerto de servicio."
+  wrong:
+    b: "Ambas pestañas se dirigen a la misma IP del servidor en este escenario."
+    c: "Las tramas de enlace se reconstruyen localmente y no definen la identidad de la conversación de extremo a extremo."
+    d: "Las pestañas pueden usar los mismos métodos mientras los puertos de origen separan los flujos."

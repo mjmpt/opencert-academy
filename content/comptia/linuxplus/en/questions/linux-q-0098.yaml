@@ -1,0 +1,31 @@
+id: linux-q-0098
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator must check disk performance rather than filesystem capacity on a slow host."
+question: "Type the command that reports disk await and utilisation: ____"
+options:
+  - { id: a, text: "du" }
+  - { id: b, text: "mount" }
+  - { id: c, text: "iostat" }
+  - { id: d, text: "df" }
+answer: [c]
+explanation:
+  correct: "iostat reports device performance including await and utilisation."
+  wrong:
+    a: "du estimates directory usage bottom up."
+    b: "mount lists attached filesystems."
+    d: "df reports capacity used per filesystem."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/top.1.html
+    title: "top manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["top", "tasks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

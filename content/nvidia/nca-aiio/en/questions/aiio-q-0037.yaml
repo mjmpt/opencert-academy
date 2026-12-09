@@ -1,0 +1,31 @@
+id: aiio-q-0037
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A cluster review approves servers and storage while leaving the fabric undocumented."
+question: "Which component is missing from the design?"
+options:
+  - { id: a, text: "Only the cafeteria menu" }
+  - { id: b, text: "Only the server wallpaper" }
+  - { id: c, text: "Only the vendor logo" }
+  - { id: d, text: "The fabric network with documented topology and port roles" }
+answer: [d]
+explanation:
+  correct: "Fabric, storage, management, and scheduling are cluster components with owners and failure modes."
+  wrong:
+    a: "Menus do not carry collective traffic."
+    b: "Wallpaper does not affect cluster design."
+    c: "Logos do not move data between nodes."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-superpod/
+    title: "NVIDIA DGX SuperPOD (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

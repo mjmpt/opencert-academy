@@ -1,0 +1,31 @@
+id: jsa-q-0045
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A greeting function should default the name only when no value is passed."
+question: "When does a default parameter value apply?"
+options:
+  - { id: a, text: "When the argument is `undefined`" }
+  - { id: b, text: "When the argument is `null`" }
+  - { id: c, text: "When the argument is an empty string" }
+  - { id: d, text: "When the argument is the number 0" }
+answer: [a]
+explanation:
+  correct: "Defaults trigger on undefined, including an explicitly passed undefined."
+  wrong:
+    b: "Null is a real value and does not trigger the default."
+    c: "An empty string is a passed value and is kept."
+    d: "Zero is a passed value and is kept."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Rest_parameters
+    title: "Rest parameters (MDN)"
+    checked: 2026-12-09
+    expect: ["rest parameters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

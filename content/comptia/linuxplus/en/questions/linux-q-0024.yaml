@@ -1,0 +1,30 @@
+id: linux-q-0024
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.6]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A backup redesign must prove recoverability rather than merely creating archives."
+question: "Which two practices prove the backup plan works? (Choose two.)"
+options:
+  - { id: a, text: "Restoring an archive into a scratch directory and checking restored files" }
+  - { id: b, text: "Keeping the newest archive only on the production disk" }
+  - { id: c, text: "Copying backups to separate storage and verifying a checksum after transfer" }
+  - { id: d, text: "Running the backup job with output discarded and no log" }
+answer: [a, c]
+explanation:
+  correct: "Scratch restores and off host copies prove recoverability and survive host failure."
+  wrong:
+    b: "Same disk copies do not survive disk loss."
+    d: "Discarded output hides failures."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/tar.1.html
+    title: "tar manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["archive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

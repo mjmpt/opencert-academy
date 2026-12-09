@@ -1,0 +1,16 @@
+id: ccst-q-0044
+exam: ccst-net
+lang: es
+scenario: "Un técnico conecta cableado de cobre en ambas mitades de un par de puertos de doble propósito y espera obtener dos enlaces activos."
+question: "¿Por qué solo funcionará una ruta?"
+options:
+  - { id: a, text: "Los diseños de doble propósito activan el conector de cobre o la ranura de fibra, no ambos" }
+  - { id: b, text: "Los switches prohíben puertos adyacentes" }
+  - { id: c, text: "PoE deshabilita las ranuras de fibra" }
+  - { id: d, text: "Los conectores RJ-45 dañan las ranuras SFP" }
+explanation:
+  correct: "Los pares de puertos de doble propósito comparten un único puerto lógico entre un conector de cobre y una ranura de fibra."
+  wrong:
+    b: "Los puertos ordinarios adyacentes funcionan de forma independiente."
+    c: "El suministro de PoE no controla la lógica de activación de puertos de doble propósito."
+    d: "Los conectores adecuados en sus tomas correspondientes no dañan las ranuras."

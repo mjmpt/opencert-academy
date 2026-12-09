@@ -1,0 +1,33 @@
+id: jsa-q-0046
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sum helper collects any number of prices into one rest list."
+question: "Code runs `function total(...nums) { return nums.length; } console.log(total(10, 20, 30));` The number printed is ____."
+options:
+  - { id: a, text: "6" }
+  - { id: b, text: "3" }
+  - { id: c, text: "10" }
+  - { id: d, text: "30" }
+answer: [b]
+accept:
+  - "3"
+explanation:
+  correct: "The rest parameter collects the three arguments into an array of length 3."
+  wrong:
+    a: "The function returns the count of collected items, not their sum."
+    c: "10 is the first item, not the returned length."
+    d: "30 is the last item, not the returned length."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Rest_parameters
+    title: "Rest parameters (MDN)"
+    checked: 2026-12-09
+    expect: ["rest parameters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

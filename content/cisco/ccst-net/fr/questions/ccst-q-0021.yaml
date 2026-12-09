@@ -1,0 +1,16 @@
+id: ccst-q-0021
+exam: ccst-net
+lang: fr
+scenario: "L'adresse 192.168.10.130 utilise le masque 255.255.255.192. Un pair se trouve à l'adresse 192.168.10.70 avec le même masque."
+question: "Quelle relation lie ces deux hôtes ?"
+options:
+  - { id: a, text: "Sous-réseaux /26 différents, le trafic passe donc par un routeur" }
+  - { id: b, text: "Même sous-réseau car les trois premiers octets correspondent" }
+  - { id: c, text: "Même domaine de diffusion sans passerelle nécessaire" }
+  - { id: d, text: "Les deux sont des adresses réseau" }
+explanation:
+  correct: "La taille de bloc est de 64 ; .130 se situe donc dans le réseau .128 et .70 dans le réseau .64."
+  wrong:
+    b: "La correspondance des trois premiers octets ne suffit pas lorsque le masque rend le dernier octet significatif."
+    c: "Des sous-réseaux différents impliquent des domaines de diffusion différents et une livraison routée."
+    d: "Les adresses d'hôtes utilisables ne sont ni des adresses réseau ni des adresses de diffusion dans ce schéma."

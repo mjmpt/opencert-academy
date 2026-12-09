@@ -1,0 +1,31 @@
+id: jsa-q-0025
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A learner inspects a class value in the console and sees a function."
+question: "What is `typeof` a declared class?"
+options:
+  - { id: a, text: "`\"function\"`" }
+  - { id: b, text: "`\"object\"` because a class is an object literal" }
+  - { id: c, text: "`\"class\"` as a dedicated type name" }
+  - { id: d, text: "`\"undefined\"` until an instance is made" }
+answer: [a]
+explanation:
+  correct: "Classes are functions with a constructor shaped calling convention, so `typeof` reports function."
+  wrong:
+    b: "A class is not an object literal."
+    c: "JavaScript has no `typeof` result named class."
+    d: "The class binding exists as soon as it is declared."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
+    title: "Classes (MDN)"
+    checked: 2026-12-09
+    expect: ["class", "constructor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

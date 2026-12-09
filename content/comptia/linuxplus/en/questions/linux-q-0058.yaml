@@ -1,0 +1,31 @@
+id: linux-q-0058
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a firewall change window, the team must allow TCP 9100 from the monitoring subnet only and prove denied sources still fail."
+question: "Which sequence is correct?"
+options:
+  - { id: a, text: "Assign the production interface to the trusted zone and open the port" }
+  - { id: b, text: "Test from localhost only and record success as reachability proof" }
+  - { id: c, text: "Check active zones, add a permanent source restricted rich rule, reload, list it, and test from allowed and denied sources" }
+  - { id: d, text: "Add a runtime port opening to all sources, test locally, and save it later if time permits" }
+answer: [c]
+explanation:
+  correct: "Zone inspection, permanent source restriction, reload, and both sided tests prove the change."
+  wrong:
+    a: "Trusted zone assignment removes filtering for the interface."
+    b: "Loopback tests do not traverse input firewall rules for network clients."
+    d: "Runtime all source openings violate the requirement and persistence risk."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/iptables.8.html
+    title: "iptables manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["iptables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

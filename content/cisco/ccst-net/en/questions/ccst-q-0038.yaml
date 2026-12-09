@@ -1,0 +1,31 @@
+id: ccst-q-0038
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer asks for a port fault report. The site contact can only say the light looks funny."
+question: "Which report gives the engineer actionable evidence?"
+options:
+  - { id: a, text: "Device model, port label, colour, pattern, and timing with a straight on photo" }
+  - { id: b, text: "The switch closet is messy" }
+  - { id: c, text: "The network feels slow" }
+  - { id: d, text: "All lights seem mostly okay" }
+answer: [a]
+explanation:
+  correct: "Named label, colour, pattern, timing, and a legible photo let the engineer map the indication to the model legend."
+  wrong:
+    b: "Housekeeping does not describe device state."
+    c: "Feelings are not front panel evidence."
+    d: "Vague reassurance cannot support remote diagnosis."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

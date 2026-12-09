@@ -1,0 +1,30 @@
+id: aiio-q-0036
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "placeholder scenario"
+question: "placeholder? (Choose two.)"
+options:
+  - { id: a, text: "Spiky experiments favour elastic cloud capacity" }
+  - { id: b, text: "Regulated datasets may be placed anywhere cheapest" }
+  - { id: c, text: "Steady large training should be judged on cost per useful device hour" }
+  - { id: d, text: "Egress terms never affect exit decisions" }
+answer: [a, c]
+explanation:
+  correct: "placeholder correct"
+  wrong:
+    b: "Custody and region duties can remove placement options before price is considered."
+    d: "Egress and format choices shape switching cost and must be in the policy."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-cloud/
+    title: "NVIDIA DGX Cloud (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "virtual"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jsa-q-0004
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A city field name arrives as a variable from a select box and must be written onto a user object."
+question: "Which line writes the property whose name is held in the variable `key`?"
+options:
+  - { id: a, text: "`user.key = value;` when the variable must control the name" }
+  - { id: b, text: "`user.\"?key\" = value;` as a quoted dot name" }
+  - { id: c, text: "`value[key] = user;` with the target and source swapped" }
+  - { id: d, text: "`user[key] = value;`" }
+answer: [d]
+explanation:
+  correct: "Bracket notation evaluates the variable and uses its value as the property name."
+  wrong:
+    a: "Dot notation always uses the literal text after the dot, here the words `key`."
+    b: "A quoted name after a dot is not valid property syntax."
+    c: "This line writes onto the value instead of onto the user object."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+    title: "Object (MDN)"
+    checked: 2026-12-09
+    expect: ["Object", "properties"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

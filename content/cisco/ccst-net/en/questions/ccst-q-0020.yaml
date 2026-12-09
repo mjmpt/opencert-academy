@@ -1,0 +1,33 @@
+id: ccst-q-0020
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-2.2]
+type: fill
+fold_case: true
+accept: ["255.255.255.192"]
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A subnet needs 60 usable hosts. The technician chooses 6 host bits. The /26 mask value in the last octet is required."
+question: "Fill the blank with the dotted decimal mask for a /26: ____"
+options:
+  - { id: a, text: "255.255.255.192" }
+  - { id: b, text: "255.255.255.128" }
+  - { id: c, text: "255.255.255.224" }
+  - { id: d, text: "255.255.255.0" }
+answer: [a]
+explanation:
+  correct: "A /26 leaves 6 host bits and its last octet mask is 192, giving 62 usable hosts."
+  wrong:
+    b: "255.255.255.128 is a /25 with 126 usable hosts."
+    c: "255.255.255.224 is a /27 with 30 usable hosts."
+    d: "255.255.255.0 is a /24 with 254 usable hosts."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

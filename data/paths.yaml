@@ -61,6 +61,7 @@ certs:
   - { id: ms-ai901, vendor: Microsoft, code: AI-901, name: "Azure AI Fundamentals", level: 1, domains: [ai], exam: ai-901, next: [ms-ai103], url: "https://learn.microsoft.com/en-us/credentials/browse/" }
   - { id: ms-ai103, short: "AI Apps and Agents Developer", vendor: Microsoft, code: AI-103, name: "Azure AI Apps and Agents Developer Associate", level: 2, domains: [ai, development], exam: ai-103, url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/" }
   - { id: ms-sc500, short: "Cloud & AI Security Eng.", vendor: Microsoft, code: SC-500, name: "Cloud and AI Security Engineer Associate", level: 2, domains: [security, ai], exam: sc-500, next: [ms-sc100], url: "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" }
+  - { id: ms-pl300, short: "Power BI Data Analyst", vendor: Microsoft, code: PL-300, name: "Power BI Data Analyst Associate", level: 2, domains: [ai], exam: pl-300, url: "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/" }
 
   # AWS (foundational, associate, professional, specialty)
   - { id: aws-clf, vendor: AWS, code: CLF-C02, name: "Cloud Practitioner", level: 1, domains: [cloud], exam: clf-c02, next: [aws-saa, aws-cloudops, aws-dev], url: "https://aws.amazon.com/certification/certified-cloud-practitioner/" }
@@ -90,7 +91,7 @@ certs:
   - { id: g-mle, short: "ML Engineer", vendor: Google Cloud, name: "Professional Machine Learning Engineer", level: 3, domains: [ai], url: "https://cloud.google.com/learn/certification" }
 
   # Cisco (support technician, associate, professional, expert)
-  - { id: c-ccst-net, vendor: Cisco, code: CCST, name: "CCST Networking", level: 1, domains: [networking], next: [c-ccna], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
+  - { id: c-ccst-net, vendor: Cisco, code: CCST, name: "CCST Networking", level: 1, domains: [networking], exam: ccst-net, next: [c-ccna], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
   - { id: c-ccst-cyber, vendor: Cisco, code: CCST, name: "CCST Cybersecurity", level: 1, domains: [security], next: [c-cbrops], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
   - { id: c-ccna, vendor: Cisco, code: "200-301", name: "CCNA", level: 2, domains: [networking], exam: ccna-v2, next: [c-ccnp-ent, c-ccnp-sec], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html" }
   - { id: c-cbrops, vendor: Cisco, code: "200-201", name: "CCNA Cybersecurity", level: 2, domains: [security], exam: cbrops, next: [c-ccnp-cyber], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
@@ -105,7 +106,8 @@ certs:
   - { id: ct-net, vendor: CompTIA, name: "Network+", level: 1, domains: [networking], exam: netplus, next: [ct-sec], url: "https://www.comptia.org/en-us/certifications/network/" }
   - { id: ct-sec, vendor: CompTIA, code: SY0-801, name: "Security+", level: 2, domains: [security], exam: secplus-v8, next: [ct-cysa, ct-pentest], url: "https://www.comptia.org/en-us/certifications/" }
   - { id: ct-cysa, vendor: CompTIA, name: "CySA+", level: 3, domains: [security], exam: cysa, next: [ct-secx], url: "https://www.comptia.org/en-us/certifications/" }
-  - { id: ct-pentest, vendor: CompTIA, name: "PenTest+", level: 3, domains: [security], next: [ct-secx], url: "https://www.comptia.org/en-us/certifications/pentest/" }
+  - { id: ct-pentest, vendor: CompTIA, name: "PenTest+", level: 3, domains: [security], exam: pentestplus, next: [ct-secx], url: "https://www.comptia.org/en-us/certifications/pentest/" }
+  - { id: ct-linux, vendor: CompTIA, code: XK0-006, name: "Linux+", level: 2, domains: [networking], exam: linuxplus, url: "https://www.comptia.org/en-us/certifications/linux/" }
   - { id: ct-secx, vendor: CompTIA, name: "SecurityX", level: 4, domains: [security], url: "https://www.comptia.org/en-us/certifications/securityx/" }
   - { id: ct-secai, vendor: CompTIA, code: CY0-001, name: "SecAI+", level: 3, domains: [security, ai], exam: secaiplus, url: "https://www.comptia.org/en-us/certifications/secai/" }
 

@@ -1,0 +1,31 @@
+id: aiio-q-0007
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A steering document budgets separately for AI, machine learning, and deep learning as competing products."
+question: "Which correction is accurate?"
+options:
+  - { id: a, text: "Machine learning requires no data when rules are written by hand" }
+  - { id: b, text: "Deep learning is part of machine learning, which sits inside the broad AI field" }
+  - { id: c, text: "AI, machine learning, and deep learning are three unrelated technologies" }
+  - { id: d, text: "Deep learning excludes machine learning methods" }
+answer: [b]
+explanation:
+  correct: "The terms are nested: deep learning uses multi layer neural networks within machine learning, within the broader AI field."
+  wrong:
+    a: "Machine learning learns from data; hand written rules alone are not learned."
+    c: "The terms are nested rather than unrelated."
+    d: "Deep learning is a subset of machine learning, not an exclusion from it."
+sources:
+  - url: https://www.nvidia.com/en-us/ai/
+    title: "NVIDIA AI (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

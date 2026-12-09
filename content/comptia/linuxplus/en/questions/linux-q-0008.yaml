@@ -1,0 +1,31 @@
+id: linux-q-0008
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "dmesg shows a new storage device was recognised, but no node exists under /dev and lsblk is empty."
+question: "Which explanation best fits this evidence?"
+options:
+  - { id: a, text: "The kernel detected hardware but a driver module or udev handling problem prevents a usable device from appearing" }
+  - { id: b, text: "The disk is mounted successfully but df is broken" }
+  - { id: c, text: "The application deleted the device node from the kernel" }
+  - { id: d, text: "lsblk hides all USB disks by design" }
+answer: [a]
+explanation:
+  correct: "Kernel detection without a device points to module or device manager handling rather than filesystem mounting."
+  wrong:
+    b: "A mounted filesystem would appear in mount and df output."
+    c: "Applications do not delete kernel device detection."
+    d: "lsblk is designed to show block devices including USB storage."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["list block devices", "tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

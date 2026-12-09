@@ -1,0 +1,32 @@
+id: pl300-q-0081
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.1]
+type: fill
+fold_case: false
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Creating a deployment pipeline stage backed container in the service uses a ____ workspace."
+question: "Complete the term: each pipeline stage assigns one ____ to hold its items."
+options:
+  - { id: a, text: "dataset" }
+  - { id: b, text: "bookmark" }
+  - { id: c, text: "slicer" }
+  - { id: d, text: "workspace" }
+answer: [d]
+explanation:
+  correct: "Deployment pipeline stages assign workspaces, so each stage holds its own set of deployed items."
+  wrong:
+    a: "A dataset is an item inside a workspace, not the stage container."
+    b: "A bookmark is a saved view inside a report."
+    c: "A slicer is a visual filter, not a stage container."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+    title: "Overview of Fabric deployment pipelines (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["deployment pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

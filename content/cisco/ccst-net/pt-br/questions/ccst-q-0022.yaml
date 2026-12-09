@@ -1,0 +1,16 @@
+id: ccst-q-0022
+exam: ccst-net
+lang: pt-br
+scenario: "Um host Linux lista fe80::1ff:fe23:4567%eth0 e um endereço global começando com 2400:cb00:2048:1::/64."
+question: "O que é o endereço fe80?"
+options:
+  - { id: a, text: "Endereço link-local válido em um único enlace" }
+  - { id: b, text: "Endereço de loopback para o próprio host" }
+  - { id: c, text: "Endereço de grupo multicast" }
+  - { id: d, text: "Endereço de teste para documentação" }
+explanation:
+  correct: "Endereços link-local fe80::/10 existem em toda interface IPv6 e permanecem no enlace local."
+  wrong:
+    b: "O loopback é ::1 e nunca sai do host."
+    c: "Endereços multicast começam com ff00::/8."
+    d: "Exemplos de documentação usam 2001:db8::/32 em faixas reservadas para teste."

@@ -1,0 +1,31 @@
+id: pl300-q-0044
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A growth ratio card shows an error when the user filters to a region with no prior year sales."
+question: "Which change makes the card show an honest blank instead? (Choose one.)"
+options:
+  - { id: a, text: "Replace DIVIDE with the slash operator" }
+  - { id: b, text: "Use DIVIDE with BLANK as the alternate result for a missing denominator" }
+  - { id: c, text: "Add a constant line at zero" }
+  - { id: d, text: "Format the card with red font" }
+answer: [b]
+explanation:
+  correct: "DIVIDE returns the chosen alternate result when the denominator is blank or zero, so empty contexts show blank rather than error."
+  wrong:
+    a: "Plain division surfaces errors for zero denominators."
+    c: "A reference line is a visual aid and does not fix measure errors."
+    d: "Font colour hides nothing about the underlying error value."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/divide-function-dax
+    title: "DIVIDE function DAX (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DIVIDE function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccst-q-0080
+exam: ccst-net
+lang: pt-br
+scenario: "Um chamado de suporte Windows precisa comprovar a rede Wi-Fi conectada, a banda, o canal e o sinal."
+question: "Preencha a lacuna com o comando do Windows que mostra detalhes da interface sem fio: ____"
+options:
+  - { id: a, text: "netsh wlan show interfaces" }
+  - { id: b, text: "ipconfig" }
+  - { id: c, text: "arp -a" }
+  - { id: d, text: "nslookup" }
+explanation:
+  correct: "netsh wlan show interfaces informa rede conectada, banda, canal, sinal e taxas."
+  wrong:
+    b: "ipconfig mostra endereços e gateways em vez de detalhes de rádio sem fio."
+    c: "arp -a lista mapeamentos de endereços de vizinhos."
+    d: "nslookup consulta servidores DNS."

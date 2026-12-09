@@ -1,0 +1,16 @@
+id: "ccst-q-0080"
+exam: "ccst-net"
+lang: "ar"
+scenario: "تحتاج مكالمة دعم لنظام Windows إلى إثبات شبكة Wi-Fi المتصلة والنطاق والقناة والإشارة."
+question: "املأ الفراغ بأمر Windows الذي يعرض تفاصيل الواجهة اللاسلكية: ____"
+options:
+  - { id: a, text: "netsh wlan show interfaces" }
+  - { id: b, text: "ipconfig" }
+  - { id: c, text: "arp -a" }
+  - { id: d, text: "nslookup" }
+explanation:
+  correct: "يعرض الأمر netsh wlan show interfaces الشبكة المتصلة والنطاق والقناة والإشارة والمعدلات."
+  wrong:
+    b: "يعرض الأمر ipconfig العناوين والبوابات بدلا من تفاصيل الراديو اللاسلكي."
+    c: "يسرد الأمر arp -a تعيينات عناوين الجيران."
+    d: "يستعلم الأمر nslookup من خوادم DNS."

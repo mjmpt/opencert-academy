@@ -1,0 +1,16 @@
+id: ccst-q-0060
+exam: ccst-net
+lang: es
+scenario: "El ping remoto no responde, traceroute se detiene en un borde del proveedor, pero la aplicación HTTPS se abre normalmente desde la misma PC."
+question: "¿Qué conclusión se ajusta mejor a la evidencia?"
+options:
+  - { id: a, text: "Es probable que exista filtrado de eco ICMP mientras el tráfico de servicio enrutado pasa" }
+  - { id: b, text: "La PC no tiene puerta de enlace" }
+  - { id: c, text: "El servidor web está inactivo" }
+  - { id: d, text: "El DNS debe estar mal configurado" }
+explanation:
+  correct: "El funcionamiento de HTTPS demuestra accesibilidad enrutada de la aplicación, mientras que la ausencia de respuesta al eco suele reflejar una política sobre ICMP."
+  wrong:
+    b: "El tráfico de la puerta de enlace funciona porque HTTPS sale a través de ella."
+    c: "Una aplicación en funcionamiento contradice la caída del servidor para ese servicio."
+    d: "Que HTTPS por nombre funcione descarta una falla general de DNS en esta prueba."

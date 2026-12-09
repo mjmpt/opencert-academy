@@ -1,0 +1,31 @@
+id: linux-q-0046
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.5]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After editing a unit file, systemd must reread its definitions before the next start."
+question: "Type the systemctl verb that reloads unit definitions: ____"
+options:
+  - { id: a, text: "restart" }
+  - { id: b, text: "enable" }
+  - { id: c, text: "daemon-reload" }
+  - { id: d, text: "reload" }
+answer: [c]
+explanation:
+  correct: "daemon-reload makes systemd reread unit files after edits."
+  wrong:
+    a: "restart stops and starts a unit using the loaded definition."
+    b: "enable changes boot links rather than reloading definitions."
+    d: "reload asks a service to reread its own configuration where supported."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

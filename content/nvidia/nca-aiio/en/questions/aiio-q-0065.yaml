@@ -1,0 +1,31 @@
+id: aiio-q-0065
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Latency sensitive tenants must not disturb each other on a shared device."
+question: "Which criterion should drive the choice?"
+options:
+  - { id: a, text: "Scheduling friendliness alone" }
+  - { id: b, text: "Cheapest cable available" }
+  - { id: c, text: "Most colourful dashboard" }
+  - { id: d, text: "Hardware enforced isolation with predictable shares" }
+answer: [d]
+explanation:
+  correct: "Sensitive tenants need defined compute and memory shares, as MIG provides, rather than scheduling courtesy."
+  wrong:
+    a: "Scheduling apart still allows contention."
+    b: "Cable price does not define isolation."
+    c: "Dashboards do not enforce shares."
+sources:
+  - url: https://docs.nvidia.com/datacenter/tesla/mig-user-guide/
+    title: "NVIDIA Multi-Instance GPU User Guide (NVIDIA Docs)"
+    checked: 2026-12-09
+    expect: ["gpu", "mig", "memory", "kubernetes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

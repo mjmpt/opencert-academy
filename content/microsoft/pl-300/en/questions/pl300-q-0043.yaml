@@ -1,0 +1,32 @@
+id: pl300-q-0043
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Prior year sales must respect the current region filter but shift the date filter back one year."
+question: "Which two elements are required? (Choose two.)"
+options:
+  - { id: a, text: "A stored prior year column refreshed daily" }
+  - { id: b, text: "Bidirectional filtering on the calendar" }
+  - { id: c, text: "A continuous date table marked as the date table" }
+  - { id: d, text: "CALCULATE with a date shifting function such as SAMEPERIODLASTYEAR" }
+  - { id: e, text: "A text month column sorted alphabetically" }
+answer: [c, d]
+explanation:
+  correct: "Time intelligence needs a marked continuous calendar, and CALCULATE applies the date shift inside the measure."
+  wrong:
+    a: "Stored prior year columns freeze per row values and ignore date filter context."
+    b: "Bidirectional calendar filtering is not a prerequisite for prior year measures."
+    e: "Text months cannot drive reliable date shifts."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/calculate-function-dax
+    title: "CALCULATE function DAX (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["CALCULATE function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

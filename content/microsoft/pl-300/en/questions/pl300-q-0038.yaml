@@ -1,0 +1,32 @@
+id: pl300-q-0038
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A report author must decide between a stored column and a measure for a new total."
+question: "Which two statements correctly separate measures from calculated columns? (Choose two.)"
+options:
+  - { id: a, text: "Calculated columns respond to every slicer change" }
+  - { id: b, text: "Measures store results for every row in the model" }
+  - { id: c, text: "Calculated columns are cheaper for large fact tables" }
+  - { id: d, text: "Calculated columns store a value per row at refresh and ignore slicers" }
+  - { id: e, text: "Measures compute at query time inside the current filter context" }
+answer: [d, e]
+explanation:
+  correct: "Columns are stored row logic, while measures are query time logic inside filter context with no stored results."
+  wrong:
+    a: "Stored columns cannot respond to slicer changes."
+    b: "Measures store no per row results."
+    c: "Stored columns add model size and refresh cost on large facts."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/dax-overview
+    title: "DAX overview (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DAX"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

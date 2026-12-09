@@ -1,0 +1,16 @@
+id: ccst-q-0025
+exam: ccst-net
+lang: fr
+scenario: "Un technicien trie une boîte de cordons. Une fiche est large avec huit contacts à ressort et s'enclenche dans un port Ethernet d'ordinateur portable."
+question: "Quel connecteur et quel usage correspondent à cette fiche ?"
+options:
+  - { id: a, text: "RJ-45 pour les cordons de brassage Ethernet" }
+  - { id: b, text: "RJ-11 pour les combinés téléphoniques" }
+  - { id: c, text: "Connecteur F pour la télévision par câble" }
+  - { id: d, text: "Connecteur LC pour la fibre optique" }
+explanation:
+  correct: "La fiche modulaire large à huit contacts est un connecteur RJ-45, utilisé sur les cordons de brassage Ethernet à paires torsadées."
+  wrong:
+    b: "Le connecteur RJ-11 est plus étroit et destiné aux lignes téléphoniques."
+    c: "Les connecteurs F se vissent sur un câble coaxial dans les installations de télévision."
+    d: "LC est un petit connecteur optique pour fibre, pas une fiche modulaire en cuivre."

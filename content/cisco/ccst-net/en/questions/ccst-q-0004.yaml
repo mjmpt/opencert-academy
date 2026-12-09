@@ -1,0 +1,35 @@
+id: ccst-q-0004
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user downloads a 100 MB file over a link negotiated at 100 Mbit/s. The copy takes about ten seconds including overhead."
+question: "Which metric describes the negotiated 100 Mbit/s figure?"
+options:
+  - { id: a, text: "Bandwidth as maximum capacity" }
+  - { id: b, text: "Throughput actually achieved" }
+  - { id: c, text: "Latency in milliseconds" }
+  - { id: d, text: "Jitter variation" }
+answer: [a]
+explanation:
+  correct: "Negotiated link speed states maximum capacity, which is bandwidth. Achieved rate over the copy interval is throughput."
+  wrong:
+    b: "Throughput is the observed transfer rate, not the negotiated ceiling."
+    c: "Latency is a time measurement, not a bit rate."
+    d: "Jitter is variation in delay between packets, not a link rate."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc768.txt
+    title: "User Datagram Protocol (RFC 768)"
+    checked: 2026-12-09
+    expect: ["User Datagram Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293.txt
+    title: "Transmission Control Protocol (RFC 9293)"
+    checked: 2026-12-09
+    expect: ["Transmission Control Protocol", "three-way handshake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

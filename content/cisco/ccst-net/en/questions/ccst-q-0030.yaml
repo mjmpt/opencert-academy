@@ -1,0 +1,34 @@
+id: ccst-q-0030
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A warehouse scanner is slow in one aisle. Signal bars look strong. The cell serves many clients."
+question: "Which two evidence items most help diagnose the cell? (Choose two.)"
+options:
+  - { id: a, text: "Channel utilisation and retry behaviour" }
+  - { id: b, text: "Client negotiated rate and band" }
+  - { id: c, text: "Printer toner level" }
+  - { id: d, text: "Desk chair position history" }
+answer: [a, b]
+explanation:
+  correct: "Utilisation, retries, band, and negotiated rate reveal shared airtime pressure that signal bars hide."
+  wrong:
+    c: "Toner level is unrelated to radio performance."
+    d: "Chair history does not measure spectrum or client capability."
+sources:
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+    title: "Capturing Live Network Data (Wireshark User Guide)"
+    checked: 2026-12-09
+    expect: ["Capturing live network data", "capture engine", "network interfaces"]
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

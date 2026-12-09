@@ -1,0 +1,35 @@
+id: ccst-q-0047
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A laptop pings its gateway successfully but cannot reach a server in another subnet. Cabling and Wi-Fi association are proven."
+question: "Where does the fault most likely sit?"
+options:
+  - { id: a, text: "Beyond first hop routing, gateway address correctness, firewall, or far path" }
+  - { id: b, text: "Physical cable to the laptop" }
+  - { id: c, text: "Wi-Fi password entry" }
+  - { id: d, text: "Local switch MAC learning for same subnet traffic" }
+answer: [a]
+explanation:
+  correct: "Gateway success clears link and first hop readiness, leaving routed path elements as the next branch."
+  wrong:
+    b: "Link success is already proven by the gateway replies."
+    c: "Association succeeded enough to reach the gateway."
+    d: "Remote delivery depends on gateway routing rather than local same subnet learning alone."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "Address Allocation for Private Internets (RFC 1918)"
+    checked: 2026-12-09
+    expect: ["private address space"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

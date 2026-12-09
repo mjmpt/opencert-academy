@@ -1,0 +1,16 @@
+id: ccst-q-0062
+exam: ccst-net
+lang: es
+scenario: "Todas las rutas de red hacia un switch fallan durante una interrupción. Un técnico está físicamente frente al rack con un cable probado."
+question: "¿Qué método de acceso sigue disponible?"
+options:
+  - { id: a, text: "Acceso por consola independiente de la conectividad IP" }
+  - { id: b, text: "SSH a través de la red caída" }
+  - { id: c, text: "Panel en la nube a través de la WAN caída" }
+  - { id: d, text: "Telnet a través de la puerta de enlace caída" }
+explanation:
+  correct: "El acceso por consola es local y fuera de banda, por lo que funciona cuando las rutas de red no lo hacen."
+  wrong:
+    b: "SSH necesita conectividad IP que la interrupción eliminó."
+    c: "La administración en la nube necesita la ruta WAN que falló."
+    d: "Telnet también necesita conectividad de red y carece de cifrado."

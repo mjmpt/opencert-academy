@@ -1,0 +1,31 @@
+id: pl300-q-0077
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An insight callout announces sharply rising sales. The slide team wants to quote it without date or filter context in a board pack."
+question: "What is the professional response? (Choose one.)"
+options:
+  - { id: a, text: "Confirm movement size and cause, then state the date range and filters beside the claim" }
+  - { id: b, text: "Remove the chart and keep only the insight sentence" }
+  - { id: c, text: "Average the insight period with last year to smooth it" }
+  - { id: d, text: "Quote the callout verbatim because built in insights are verified" }
+answer: [a]
+explanation:
+  correct: "Insight callouts prompt investigation, and quoted claims need verification plus stated context."
+  wrong:
+    b: "Stripping the chart removes the evidence needed to judge the claim."
+    c: "Averaging periods changes the claim instead of verifying it."
+    d: "Built in insights describe visible data association, not verified business cause."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

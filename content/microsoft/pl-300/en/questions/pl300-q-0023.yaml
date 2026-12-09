@@ -1,0 +1,31 @@
+id: pl300-q-0023
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An analyst must audit fact rows that have no matching dimension row, without changing the fact table."
+question: "Which join kind lists only unmatched fact rows? (Choose one.)"
+options:
+  - { id: a, text: "Full outer join" }
+  - { id: b, text: "Inner join" }
+  - { id: c, text: "Right outer join" }
+  - { id: d, text: "Left anti join" }
+answer: [d]
+explanation:
+  correct: "A left anti join returns only left table rows with no match on the right, which is the orphan audit pattern."
+  wrong:
+    a: "Full outer keeps rows from both sides, including matched rows."
+    b: "Inner returns matches only, the opposite of the audit need."
+    c: "Right outer keeps all lookup rows and matched facts, not orphan facts."
+sources:
+  - url: https://learn.microsoft.com/en-us/powerquery-m/table-join
+    title: "Table.Join Power Query M (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Table.Join", "Joins"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: ccst-q-0053
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A ticket must travel from desk staff to a network engineer without repeated questions."
+question: "Which two elements most improve the escalation? (Choose two.)"
+options:
+  - { id: a, text: "Scope, timeline, change history, and tests already run" }
+  - { id: b, text: "Exact error text, device identity, and pasted test output" }
+  - { id: c, text: "Caller volume as the sole priority" }
+  - { id: d, text: "Technician opinion without command results" }
+answer: [a, b]
+explanation:
+  correct: "Scope facts and executed test evidence let the engineer continue instead of repeating discovery."
+  wrong:
+    c: "Priority needs business impact, not caller volume alone."
+    d: "Opinions without results cannot be audited or reused."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

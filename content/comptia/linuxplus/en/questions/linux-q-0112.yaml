@@ -1,0 +1,31 @@
+id: linux-q-0112
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Containment is approved for a suspect account while forensics continue."
+question: "Which action stops access without destroying evidence?"
+options:
+  - { id: a, text: "Lock the password, disable its keys through the incident process, and preserve logs and files for analysis" }
+  - { id: b, text: "Delete the account, home directory, and logs immediately" }
+  - { id: c, text: "Grant the account more sudo rights to observe behaviour" }
+  - { id: d, text: "Format the host before copying any evidence" }
+answer: [a]
+explanation:
+  correct: "Locking preserves evidence while stopping further authentication."
+  wrong:
+    b: "Deletion destroys the evidentiary record."
+    c: "Expanding rights increases risk and contaminates behaviour."
+    d: "Formatting before preservation destroys all proof."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

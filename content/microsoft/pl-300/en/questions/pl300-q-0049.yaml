@@ -1,0 +1,31 @@
+id: pl300-q-0049
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A DirectQuery report slows as users explore new drill paths. Repeated queries ask for daily product totals."
+question: "Which optimisation matches the pattern? (Choose one.)"
+options:
+  - { id: a, text: "More calculated columns on the fact table" }
+  - { id: b, text: "Personal gateway mode on a laptop" }
+  - { id: c, text: "Bookmarks for each drill path" }
+  - { id: d, text: "Aggregations at the daily product grain so queries answer from summaries" }
+answer: [d]
+explanation:
+  correct: "Aggregations pre summarise repeated queries at a coarser grain, answering common drill paths without scanning detail each time."
+  wrong:
+    a: "Calculated columns add stored detail and do not summarise DirectQuery queries."
+    b: "Gateway mode does not change query grain economics."
+    c: "Bookmarks present saved states rather than accelerating source queries."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-aggregations
+    title: "Automatic aggregations overview (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: linux-q-0102
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In emergency mode, blkid shows a new UUID for the data disk while fstab still carries the old device entry."
+question: "What is the correct repair sequence?"
+options:
+  - { id: a, text: "Format the disk so fstab matches a fresh filesystem" }
+  - { id: b, text: "Start the application first so writes prove the mount" }
+  - { id: c, text: "Correct fstab with the literal UUID, test with mount -a, then leave rescue and verify a normal boot" }
+  - { id: d, text: "Reboot immediately after editing to test faster" }
+answer: [c]
+explanation:
+  correct: "Testing mounts before reboot avoids repeating the failed boot."
+  wrong:
+    a: "Formatting destroys data unnecessarily."
+    b: "Application writes before mount verification can land on the wrong filesystem."
+    d: "Untested reboots risk another emergency cycle."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

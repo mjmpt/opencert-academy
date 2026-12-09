@@ -1,0 +1,35 @@
+id: ccst-q-0021
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Address 192.168.10.130 uses mask 255.255.255.192. A peer is at 192.168.10.70 with the same mask."
+question: "How are the two hosts related?"
+options:
+  - { id: a, text: "Different /26 subnets, so traffic crosses a router" }
+  - { id: b, text: "Same subnet because the first three octets match" }
+  - { id: c, text: "Same broadcast domain with no gateway needed" }
+  - { id: d, text: "Both are network addresses" }
+answer: [a]
+explanation:
+  correct: "Block size is 64, so .130 sits in the .128 network and .70 sits in the .64 network."
+  wrong:
+    b: "Matching three octets is not enough when the mask makes the last octet interesting."
+    c: "Different subnets mean different broadcast domains and routed delivery."
+    d: "Usable host addresses are neither network nor broadcast addresses in this pattern."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "Address Allocation for Private Internets (RFC 1918)"
+    checked: 2026-12-09
+    expect: ["private address space"]
+  - url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+    title: "ip-address(8) Linux manual page"
+    checked: 2026-12-09
+    expect: ["protocol address management", "ip address command"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

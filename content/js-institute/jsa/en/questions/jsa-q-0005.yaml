@@ -1,0 +1,33 @@
+id: jsa-q-0005
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A dashboard counts the saved fields of a small preferences object."
+question: "Code runs `console.log(Object.keys({ theme: \"dark\", lang: \"en\" }).length);` The number printed is ____."
+options:
+  - { id: a, text: "2" }
+  - { id: b, text: "3" }
+  - { id: c, text: "0" }
+  - { id: d, text: "theme,lang" }
+answer: [a]
+accept:
+  - "2"
+explanation:
+  correct: "`Object.keys` returns one entry for each own enumerable string key, and there are two keys."
+  wrong:
+    b: "There are two keys in the object literal, not three."
+    c: "The object has keys, so the count is not zero."
+    d: "The result is the length number, not the list of key names."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
+    title: "Object.keys() (MDN)"
+    checked: 2026-12-09
+    expect: ["Object.keys", "own enumerable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aiio-q-0064
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Trusted bursty test jobs need packing on one device with minimal setup."
+question: "Which sharing mechanism fits lightest?"
+options:
+  - { id: a, text: "Time slicing with scheduling based sharing" }
+  - { id: b, text: "MIG hardware partitioning" }
+  - { id: c, text: "vGPU virtual machines" }
+  - { id: d, text: "Buying a second building" }
+answer: [a]
+explanation:
+  correct: "Time slicing alternates contexts for light trusted packing, accepting weaker isolation."
+  wrong:
+    b: "MIG gives stronger hardware shares than this brief needs."
+    c: "VM tenancy is heavier than bursty packing requires."
+    d: "A building does not share one device."
+sources:
+  - url: https://docs.nvidia.com/datacenter/tesla/mig-user-guide/
+    title: "NVIDIA Multi-Instance GPU User Guide (NVIDIA Docs)"
+    checked: 2026-12-09
+    expect: ["gpu", "mig", "memory", "kubernetes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

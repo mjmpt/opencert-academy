@@ -1,0 +1,15 @@
+id: ccst-q-0072
+exam: ccst-net
+lang: es
+scenario: "Un señuelo de factura muy elaborado recolecta credenciales. El personal pregunta qué preserva la evidencia y contiene el riesgo primero."
+question: "¿Qué dos primeras medidas son correctas? (Elija dos.)"
+options:
+  - { id: a, text: "Reportar mediante la vía aprobada para phishing y preservar encabezados y marcas de tiempo" }
+  - { id: b, text: "Contener la sospecha de compromiso bajo dirección de seguridad y restablecer las credenciales expuestas mediante vías aprobadas" }
+  - { id: c, text: "Eliminar el mensaje y todos los registros de la puerta de enlace de inmediato" }
+  - { id: d, text: "Reenviar las credenciales al remitente para verificación" }
+explanation:
+  correct: "El reporte preserva los encabezados para la mitigación, y la contención dirigida junto con los restablecimientos aprobados limitan el uso indebido de la cuenta."
+  wrong:
+    c: "Eliminar la evidencia destruye el material de investigación."
+    d: "Enviar credenciales a la dirección de un atacante significa que el señuelo tuvo éxito."

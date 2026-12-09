@@ -1,0 +1,31 @@
+id: pl300-q-0032
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "OrderDateID has an active relationship to DimDate. ShipDateID also relates to DimDate, and both date slicers affect every measure unpredictably."
+question: "Which design is most disciplined? (Choose one.)"
+options:
+  - { id: a, text: "Activate both relationships and enable bidirectional filtering" }
+  - { id: b, text: "Keep one active date path and activate the ship date path inside specific measures with USERELATIONSHIP" }
+  - { id: c, text: "Delete the calendar table" }
+  - { id: d, text: "Join ship dates on month name text" }
+answer: [b]
+explanation:
+  correct: "One active path avoids ambiguity, and USERELATIONSHIP inside a measure deliberately invokes the alternate ship date path."
+  wrong:
+    a: "Two active ambiguous paths plus bidirectional filtering make results unpredictable."
+    c: "Deleting the calendar removes the shared date attributes measures need."
+    d: "Joining on month names loses day grain and exact date filtering."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+    title: "Model relationships in Power BI Desktop (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["relationship", "filter direction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: ccst-q-0081
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A plan allocates 10.20.0.128/26 for support with usable hosts .129 to .190. Sales already holds 10.20.0.0/25."
+question: "Which verification statement is correct?"
+options:
+  - { id: a, text: "Support block starts at a multiple of 64 and ends before unallocated space beyond .191" }
+  - { id: b, text: "Support block overlaps sales broadcast at .127" }
+  - { id: c, text: "Mixing /25 and /26 in one parent is always invalid" }
+  - { id: d, text: "Usable range should include .128 and .191 as hosts" }
+answer: [a]
+explanation:
+  correct: "A /26 block size of 64 aligns .128 as a network start, with broadcast .191 and usable hosts between them."
+  wrong:
+    b: "Sales /25 broadcast is .127, so the /26 begins cleanly after it in this allocation."
+    c: "Variable length allocations are valid when boundaries align and ranges do not overlap."
+    d: "Network and broadcast addresses are not ordinary usable hosts."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "Address Allocation for Private Internets (RFC 1918)"
+    checked: 2026-12-09
+    expect: ["private address space"]
+  - url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+    title: "ip-address(8) Linux manual page"
+    checked: 2026-12-09
+    expect: ["protocol address management", "ip address command"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jsa-q-0048
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An options object arrives with some fields missing and the function needs safe defaults."
+question: "Which parameter shape gives destructured defaults for missing fields?"
+options:
+  - { id: a, text: "`function show(title, count)` with defaults that read an object" }
+  - { id: b, text: "`function show(...{ title, count })` with rest on an object literal" }
+  - { id: c, text: "`function show({ title, count } = null)` as the safe empty default" }
+  - { id: d, text: "`function show({ title = \"Untitled\", count = 0 } = {})`" }
+answer: [d]
+explanation:
+  correct: "Destructuring with a default object and per field defaults fills missing fields safely."
+  wrong:
+    a: "Positional parameters do not destructure an options object."
+    b: "Rest parameters collect arguments; they do not destructure one object argument like this."
+    c: "A null default throws when destructuring tries to read properties from null."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+    title: "Spread syntax (MDN)"
+    checked: 2026-12-09
+    expect: ["spread syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

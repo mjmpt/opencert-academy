@@ -1,0 +1,31 @@
+id: pl300-q-0090
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Users trust an uncertified sibling report over the governed finance model, and outdated copies circulate."
+question: "Which governance routine addresses trust and currency? (Choose one.)"
+options:
+  - { id: a, text: "Add bidirectional filters to the certified model" }
+  - { id: b, text: "Publish more copies across workspaces" }
+  - { id: c, text: "Certify the governed model and retire or recertify stale items through usage reviews" }
+  - { id: d, text: "Rename every report to start with Finance" }
+answer: [c]
+explanation:
+  correct: "Endorsement certification guides users to trusted content, and usage based retirement removes stale competitors."
+  wrong:
+    a: "Filter direction does not communicate endorsement status."
+    b: "More copies multiply the circulation problem."
+    d: "Naming alone does not mark trust or remove outdated copies."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/admin/service-admin-premium-manage
+    title: "Manage your Fabric capacity (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jsa-q-0015
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lightweight object should inherit defaults from a parent object without running a constructor."
+question: "Which call creates an object whose prototype is the parent?"
+options:
+  - { id: a, text: "`Object.create()` with no argument for a chosen parent" }
+  - { id: b, text: "`new parent()` when no constructor was defined" }
+  - { id: c, text: "`Object.create(parent)`" }
+  - { id: d, text: "`parent.create()` as an instance method" }
+answer: [c]
+explanation:
+  correct: "`Object.create` sets the new object prototype to the argument given."
+  wrong:
+    a: "With no argument the prototype is null, so the parent defaults are absent."
+    b: "This option assumes a constructor that may not exist and does not state the prototype directly."
+    d: "`create` is a static method of `Object`, not an instance method here."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create
+    title: "Object.create() (MDN)"
+    checked: 2026-12-09
+    expect: ["Object.create"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

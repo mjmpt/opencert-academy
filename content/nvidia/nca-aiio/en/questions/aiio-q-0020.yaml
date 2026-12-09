@@ -1,0 +1,31 @@
+id: aiio-q-0020
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Server dashboards stay green while model answers degrade after a data change."
+question: "Which monitoring belongs in the lifecycle?"
+options:
+  - { id: a, text: "Model drift and quality proxies tied to the deployed version" }
+  - { id: b, text: "Only host uptime checks" }
+  - { id: c, text: "Only invoice totals" }
+  - { id: d, text: "Only cable colours" }
+answer: [a]
+explanation:
+  correct: "Deployed model monitoring watches inputs, outputs, latency, and cost for the live version."
+  wrong:
+    b: "Uptime can stay green during silent model degradation."
+    c: "Invoices do not measure model behaviour."
+    d: "Cable state does not measure output quality."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA Docs)"
+    checked: 2026-12-09
+    expect: ["gpu", "inference", "tensorrt", "cuda"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

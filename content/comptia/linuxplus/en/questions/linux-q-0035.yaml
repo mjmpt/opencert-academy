@@ -1,0 +1,31 @@
+id: linux-q-0035
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator needs an existing user to keep current supplementary groups and also join the docker group."
+question: "Which usermod form preserves existing memberships?"
+options:
+  - { id: a, text: "usermod -G docker,builders username without checking current groups" }
+  - { id: b, text: "usermod -aG docker username" }
+  - { id: c, text: "usermod -G docker username" }
+  - { id: d, text: "usermod -g docker username" }
+answer: [b]
+explanation:
+  correct: "The -a append flag adds the group without replacing the supplementary list."
+  wrong:
+    a: "Replacing with a guessed list risks dropping unknown existing groups."
+    c: "Without -a, -G replaces supplementary groups."
+    d: "-g changes the primary group, not an appended supplementary membership."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["user account", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

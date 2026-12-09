@@ -1,0 +1,72 @@
+# NVIDIA, exam NCA-GENL. Facts read on 2026-12-05 from https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+exams:
+  - id: nca-genl
+    vendor: NVIDIA
+    name: "NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)"
+    code: NCA-GENL
+    version: "not stated on the page"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "Language as listed on the certification page on 2026-12-05: English."
+    question_count: "50-60"
+    question_types: [multiple choice]
+    duration_minutes: 60
+    passing_score: "to confirm (not on the page)"
+    aliases: ["NCA-GENL", "NVIDIA Generative AI LLM Associate", "NCAGENL"]
+    practice: { questions: 50, minutes: 60, scale_min: 0, scale_max: 100, pass: 70 }
+    price_usd: 125
+    retirement: not stated
+    level: associate
+    checked: 2026-12-05
+    sources:
+      - https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    notes: "AI-related. Delivered through Certiverse (per search summary of the page, to confirm). Valid two years; recertify by retaking. Prerequisite: basic understanding of generative AI and LLMs. Practice block pass mark is a placeholder, not vendor data. Some objective wording was truncated or de-duplicated when read; objectives repeated by NVIDIA in several domains are listed once, in the first domain. Re-read the page before writing content."
+    domains:
+      - id: genl-1
+        name: Core Machine Learning and AI Knowledge
+        weight: "30%"
+        objectives:
+          - { id: genl-1.1, name: Assist in deployment and evaluation of model scalability, performance, and reliability under the supervision of a senior team member }
+          - { id: genl-1.2, name: Awareness of the process of extracting insights from large datasets using data mining }
+          - { id: genl-1.3, name: "Build LLM use cases such as retrieval-augmented generation (RAG), chatbots, and summarizers" }
+          - { id: genl-1.4, name: Curate and embed content datasets for RAGs }
+          - { id: genl-1.5, name: "Familiarity with the fundamentals of machine learning (e.g., feature engineering, model comparison, cross validation)" }
+          - { id: genl-1.6, name: "Familiarity with the capabilities of Python natural language packages (spaCy, NumPy, vector databases, etc.)" }
+          - { id: genl-1.7, name: "Read research papers (articles, conference papers, etc.) to identify emerging LLM trends and technologies" }
+          - { id: genl-1.8, name: Select and use models to create text embeddings }
+          - { id: genl-1.9, name: Use prompt engineering principles to create prompts to achieve desired results }
+          - { id: genl-1.10, name: "Use Python packages (spaCy, NumPy, Keras, etc.) to implement specific traditional machine learning analyses" }
+      - id: genl-2
+        name: Data Analysis
+        weight: "14%"
+        objectives:
+          - { id: genl-2.1, name: "Compare models using statistical performance metrics, such as loss functions or proportion of explained variance" }
+          - { id: genl-2.2, name: Conduct data analysis under the supervision of a senior team member }
+          - { id: genl-2.3, name: "Create graphs, charts, or other visualizations to convey the results of data analysis using specialized software" }
+          - { id: genl-2.4, name: Identify relationships and trends or any factors that could affect the results of research }
+      - id: genl-3
+        name: Experimentation
+        weight: "22%"
+        objectives:
+          - { id: genl-3.1, name: Assist in model training and training optimization under the supervision of a senior team member }
+          - { id: genl-3.2, name: "Assist in preparing (e.g., scraping, tokenization) large datasets for pretraining, fine-tuning, and RLHF" }
+          - { id: genl-3.3, name: Assist in the design and conduct of hardware or software tests for LLM applications }
+          - { id: genl-3.4, name: "Assist in the evaluation of current or emerging technologies to consider factors such as cost, portability (wording truncated, to confirm)" }
+          - { id: genl-3.5, name: "Awareness of, and/or participation in, data collection from human subjects (e.g., RLHF)" }
+          - { id: genl-3.6, name: Evaluate and refine existing models / benchmarking }
+          - { id: genl-3.7, name: Executes experimentation to evaluate models and pipelines }
+      - id: genl-4
+        name: Software Development
+        weight: "24%"
+        objectives:
+          - { id: genl-4.1, name: Identify system data, hardware, or software components required to meet user needs }
+          - { id: genl-4.2, name: "Monitor functioning of data collection, experiments, and other software processes" }
+          - { id: genl-4.3, name: Write software components or scripts under the supervision of a senior team member }
+      - id: genl-5
+        name: Trustworthy AI
+        weight: "10%"
+        objectives:
+          - { id: genl-5.1, name: Describe the ethical principles of trustworthy AI }
+          - { id: genl-5.2, name: Describe the balance between data privacy and the importance of data consent }
+          - { id: genl-5.3, name: Describe how to use NVIDIA and other technologies to improve AI trustworthiness }
+          - { id: genl-5.4, name: Describe how to minimize bias in AI systems }

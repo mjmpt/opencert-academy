@@ -1,0 +1,32 @@
+id: pl300-q-0033
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A slow report shows filters crossing the whole model after bidirectional filtering was enabled everywhere to fix one visual."
+question: "Which two corrections are appropriate? (Choose two.)"
+options:
+  - { id: a, text: "Justify any remaining bidirectional filter for a stated many to many need" }
+  - { id: b, text: "Enable bidirectional filtering on every relationship" }
+  - { id: c, text: "Replace dimension tables with flat text columns on facts" }
+  - { id: d, text: "Hide inactive relationships so nobody sees them" }
+  - { id: e, text: "Return relationships to single direction dimension to fact by default" }
+answer: [a, e]
+explanation:
+  correct: "Single direction filtering is the safe star default, and bidirectional filtering should be a justified exception rather than a blanket setting."
+  wrong:
+    b: "Blanket bidirectional filtering is the cause of the model wide propagation."
+    c: "Text columns on facts abandon the star filter paths."
+    d: "Hiding relationships does not change their filter behaviour."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+    title: "Model relationships in Power BI Desktop (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["relationship", "filter direction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pl300-q-0018
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A handful of test orders with amounts of 1 sit in the production extract and distort a small category average."
+question: "Which handling is most defensible? (Choose one.)"
+options:
+  - { id: a, text: "Leave the rows and add a footnote to one visual" }
+  - { id: b, text: "Delete the whole category from the model" }
+  - { id: c, text: "Replace all amount errors with zero across every column" }
+  - { id: d, text: "Filter the test rows with a stated rule and document it" }
+answer: [d]
+explanation:
+  correct: "Known test rows should be filtered by an explicit, documented rule so scope stays honest and auditable."
+  wrong:
+    a: "A footnote does not stop the rows distorting calculations everywhere."
+    b: "Deleting a real category removes legitimate business data."
+    c: "Blanket replacement exceeds the scope of the known test rows."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types
+    title: "Data types in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["data type", "Data types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

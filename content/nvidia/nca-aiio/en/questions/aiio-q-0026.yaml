@@ -1,0 +1,31 @@
+id: aiio-q-0026
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A job fits parameters in memory consideration yet fails when the optimiser starts."
+question: "Which memory budget was underestimated?"
+options:
+  - { id: a, text: "DNS records" }
+  - { id: b, text: "Printer queues" }
+  - { id: c, text: "Parameters plus gradients, optimiser state, and activations" }
+  - { id: d, text: "Dashboard tiles" }
+answer: [c]
+explanation:
+  correct: "Full training state decides device memory fit, not parameter size alone."
+  wrong:
+    a: "Name resolution does not hold gradients."
+    b: "Print queues are unrelated to accelerator memory."
+    d: "Dashboards do not consume device training memory."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-h100/
+    title: "NVIDIA DGX H100 (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "cooling", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

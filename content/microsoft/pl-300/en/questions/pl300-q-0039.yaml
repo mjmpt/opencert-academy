@@ -1,0 +1,32 @@
+id: pl300-q-0039
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.2]
+type: fill
+fold_case: false
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A share of total measure must ignore the Region slicer in its denominator while keeping the Year slicer."
+question: "Complete the pattern: CALCULATE(SUM(FactOrders[Amount]), ____(DimCustomer[Region]))"
+options:
+  - { id: a, text: "SELECTEDVALUE" }
+  - { id: b, text: "ALL" }
+  - { id: c, text: "VALUES" }
+  - { id: d, text: "FILTER" }
+answer: [b]
+explanation:
+  correct: "ALL on the Region column clears only that column filter inside CALCULATE, leaving other slicers such as Year active."
+  wrong:
+    a: "SELECTEDVALUE returns one selected value rather than clearing filters."
+    c: "VALUES returns visible members rather than clearing the filter."
+    d: "FILTER returns a filtered table and is not the clear filter pattern here."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/all-function-dax
+    title: "ALL function DAX (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["ALL function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,15 @@
+id: ccst-q-0075
+exam: ccst-net
+lang: fr
+scenario: "Une réinitialisation du routeur remet un réseau domestique aux paramètres d'usine. Le propriétaire souhaite la séquence de configuration qui évite une récidive immédiate."
+question: "Quelles deux actions de configuration passent en premier ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Modifier les identifiants d'administration et mettre à jour le micrologiciel (firmware)" }
+  - { id: b, text: "Configurer un mode WPA moderne avec une longue phrase secrète gérée" }
+  - { id: c, text: "Afficher la phrase secrète sur l'étiquette du routeur à l'extérieur du domicile" }
+  - { id: d, text: "Activer le code PIN WPS par commodité" }
+explanation:
+  correct: "Le contrôle d'administration et un micrologiciel corrigé sécurisent l'équipement, puis un mode sans fil moderne avec une phrase secrète gérée protège l'accès."
+  wrong:
+    c: "L'affichage public de la phrase secrète annule l'authentification sans fil."
+    d: "L'enrôlement par code PIN WPS rouvre un chemin d'enrôlement connu pour sa faiblesse."

@@ -1,0 +1,31 @@
+id: linux-q-0021
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A server loses its configuration after a faulty deploy, and the only backup archive sits on the failed disk."
+question: "Why does this backup plan fail the restore requirement?"
+options:
+  - { id: a, text: "Tar archives cannot store configuration files" }
+  - { id: b, text: "Backups must never be compressed" }
+  - { id: c, text: "Restore testing is unnecessary for tar archives" }
+  - { id: d, text: "Production data and its only backup share the same disk, so one disk failure destroys both" }
+answer: [d]
+explanation:
+  correct: "A backup must survive the failure it protects against, including separate storage."
+  wrong:
+    a: "Tar archives can store configuration with modes and ownership."
+    b: "Compression is optional and supported."
+    c: "Restore testing proves archives are usable."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/tar.1.html
+    title: "tar manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["archive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

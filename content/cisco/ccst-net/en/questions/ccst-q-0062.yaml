@@ -1,0 +1,35 @@
+id: ccst-q-0062
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "All network paths to a switch fail during an outage. A technician is physically at the rack with a tested lead."
+question: "Which access method remains available?"
+options:
+  - { id: a, text: "Console access independent of IP reachability" }
+  - { id: b, text: "SSH through the failed network" }
+  - { id: c, text: "Cloud dashboard through the failed WAN" }
+  - { id: d, text: "Telnet through the failed gateway" }
+answer: [a]
+explanation:
+  correct: "Console access is local and out of band, so it works when network paths do not."
+  wrong:
+    b: "SSH needs IP reachability that the outage removed."
+    c: "Cloud management needs the WAN path that failed."
+    d: "Telnet also needs network reachability and lacks encryption."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

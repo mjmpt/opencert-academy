@@ -1,0 +1,37 @@
+id: ccst-q-0080
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.4]
+type: fill
+fold_case: true
+accept: ["netsh wlan show interfaces"]
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Windows support call needs proof of the joined Wi-Fi network, band, channel, and signal."
+question: "Fill the blank with the Windows command that shows wireless interface detail: ____"
+options:
+  - { id: a, text: "netsh wlan show interfaces" }
+  - { id: b, text: "ipconfig" }
+  - { id: c, text: "arp -a" }
+  - { id: d, text: "nslookup" }
+answer: [a]
+explanation:
+  correct: "netsh wlan show interfaces reports connected network, band, channel, signal, and rates."
+  wrong:
+    b: "ipconfig shows addresses and gateways rather than wireless radio detail."
+    c: "arp -a lists neighbour address mappings."
+    d: "nslookup queries DNS servers."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+    title: "Capturing Live Network Data (Wireshark User Guide)"
+    checked: 2026-12-09
+    expect: ["Capturing live network data", "capture engine", "network interfaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

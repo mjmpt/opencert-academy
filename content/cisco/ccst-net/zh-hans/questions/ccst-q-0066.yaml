@@ -1,0 +1,15 @@
+id: ccst-q-0066
+exam: ccst-net
+lang: zh-hans
+scenario: "分公司交换机上缺失远程子网。工程师要求路由证据和设备标识上下文。"
+question: "哪两个命令最相关？（选两项。）"
+options:
+  - { id: a, text: "show ip route 查看前缀和下一跳" }
+  - { id: b, text: "show version 查看型号、软件和运行时间" }
+  - { id: c, text: "show ip interface brief 只看链路状态" }
+  - { id: d, text: "show mac address-table 只看主机学习" }
+explanation:
+  correct: "路由表解释子网转发，版本输出确定设备标识和重启上下文。"
+  wrong:
+    c: "接口简表有助于链路故障，但不提供所要求的路由表。"
+    d: "MAC 表证明已学习主机，不能替代路由证据。"

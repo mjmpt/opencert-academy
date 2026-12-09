@@ -1,0 +1,32 @@
+id: pl300-q-0011
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A distribution view shows one Region value holding nearly every row, and amounts with a long tail ten times the median."
+question: "Which two profiling conclusions are appropriate? (Choose two.)"
+options:
+  - { id: a, text: "Average the amounts and publish without noting skew" }
+  - { id: b, text: "Rename the Region column to fix the distribution" }
+  - { id: c, text: "Confirm with the data owner whether the dominant category and large amounts are real business events" }
+  - { id: d, text: "Delete all large amounts as presumed errors before checking" }
+  - { id: e, text: "Check whether a default value was written into the Region column at the source" }
+answer: [c, e]
+explanation:
+  correct: "Dominant categories and outliers need confirmation against source behaviour and business reality before any cleaning decision."
+  wrong:
+    a: "Averaging without noting skew misrepresents typical orders."
+    b: "Renaming a column does not change its value distribution."
+    d: "Deleting large amounts without checking can remove genuine major sales."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-query/connectors/
+    title: "Power Query connectors (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Power Query", "connectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

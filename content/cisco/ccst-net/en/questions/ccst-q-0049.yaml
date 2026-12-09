@@ -1,0 +1,35 @@
+id: ccst-q-0049
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A fresh switch learns a printer address after the printer sends traffic. Later frames to the printer exit only the printer port."
+question: "Which switching behaviour is described?"
+options:
+  - { id: a, text: "MAC source learning builds a forwarding table entry" }
+  - { id: b, text: "IP routing selects a default gateway" }
+  - { id: c, text: "DHCP assigns the printer address" }
+  - { id: d, text: "Spanning tree blocks the port" }
+answer: [a]
+explanation:
+  correct: "Switches learn source MAC addresses per port and VLAN, then forward known unicast to the learned port."
+  wrong:
+    b: "Pure layer 2 switches do not route host packets between subnets."
+    c: "DHCP supplies IP parameters, not switch forwarding entries."
+    d: "Blocked ports do not deliver the printer frames described."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc826.txt
+    title: "Ethernet Address Resolution Protocol (RFC 826)"
+    checked: 2026-12-09
+    expect: ["Address Resolution Protocol", "Ethernet address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

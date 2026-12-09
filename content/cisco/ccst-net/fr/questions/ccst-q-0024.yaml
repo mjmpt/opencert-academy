@@ -1,0 +1,15 @@
+id: ccst-q-0024
+exam: ccst-net
+lang: fr
+scenario: "Un ordinateur portable double pile doit joindre sa passerelle par défaut IPv6 sur le LAN ainsi qu'un serveur IPv6 distant."
+question: "Quelles deux affirmations sont correctes ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Le saut suivant sur le LAN est souvent une adresse lien local fe80 résolue par Neighbor Discovery" }
+  - { id: b, text: "IPv6 utilise la diffusion (broadcast) pour la sollicitation de voisin" }
+  - { id: c, text: "L'adresse de bouclage est fe80::1" }
+  - { id: d, text: "Les messages Router Advertisement peuvent fournir des préfixes pour SLAAC" }
+explanation:
+  correct: "Les sauts suivants lien local avec Neighbor Discovery et les préfixes fournis par Router Advertisement pour SLAAC correspondent tous deux au comportement normal d'IPv6."
+  wrong:
+    b: "Neighbor Discovery utilise des groupes multicast, et IPv6 ne dispose pas de fonction de diffusion (broadcast)."
+    c: "L'adresse de bouclage en IPv6 est ::1, tandis que les adresses fe80 sont des adresses lien local."

@@ -1,0 +1,31 @@
+id: linux-q-0050
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Production containers must be reproducible on rollback rather than changing whenever a registry updates an image."
+question: "Type the image tag name that should be avoided for pinned production deploys: ____"
+options:
+  - { id: a, text: "pinned" }
+  - { id: b, text: "1.4.2" }
+  - { id: c, text: "latest" }
+  - { id: d, text: "stable" }
+answer: [c]
+explanation:
+  correct: "The movable latest tag changes over time, while version tags pin the deployment."
+  wrong:
+    a: "Pinned describes the desired practice rather than the movable tag."
+    b: "A version tag is the reproducible choice."
+    d: "A named stable tag in this scenario is a deliberate channel, unlike the default movable tag."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

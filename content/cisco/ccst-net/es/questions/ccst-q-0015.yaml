@@ -1,0 +1,16 @@
+id: ccst-q-0015
+exam: ccst-net
+lang: es
+scenario: "Un técnico debe transferir configuraciones de dispositivos de forma segura a un servidor. La herramienta aprobada se ejecuta dentro de SSH en el puerto TCP 22."
+question: "Complete el espacio en blanco con el nombre del protocolo de transferencia de archivos basado en SSH utilizado aquí: ____"
+options:
+  - { id: a, text: "SFTP" }
+  - { id: b, text: "FTP" }
+  - { id: c, text: "TFTP" }
+  - { id: d, text: "HTTP" }
+explanation:
+  correct: "SFTP se ejecuta sobre SSH en el puerto 22 y cifra las credenciales y los datos del archivo."
+  wrong:
+    b: "FTP es transferencia de archivos TCP sin cifrar en el puerto 21 y no proporciona cifrado SSH."
+    c: "TFTP utiliza el puerto UDP 69 sin autenticación ni cifrado."
+    d: "HTTP transfiere contenido web y no es el sistema de transferencia de archivos SSH."

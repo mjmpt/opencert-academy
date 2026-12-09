@@ -1,0 +1,16 @@
+id: pl300-q-0031
+exam: pl-300
+lang: ja
+scenario: "DAX では、ファクトの金額列を合計するメジャーは ____ 関数を使って記述します。"
+question: "メジャーを完成させてください: Total Sales は合計関数名 SUM を使用して ____(FactOrders[Amount]) となります。"
+options:
+  - { id: a, text: "CountRows" }
+  - { id: b, text: "SUM" }
+  - { id: c, text: "TOTAL" }
+  - { id: d, text: "AGGREGATE" }
+explanation:
+  correct: "SUM は現在のフィルター コンテキスト内で Amount 列を集計し、合計を算出します。"
+  wrong:
+    a: "COUNTROWS は金額を合計するのではなく、行数をカウントします。"
+    c: "TOTAL は列を合計するための DAX 集計関数ではありません。"
+    d: "AGGREGATE はこのメジャー パターンで使用される関数名ではありません。"

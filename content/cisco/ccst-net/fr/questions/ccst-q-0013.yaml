@@ -1,0 +1,16 @@
+id: ccst-q-0013
+exam: ccst-net
+lang: fr
+scenario: "Un ordinateur portable affiche l'adresse 169.254.12.8 et une route uniquement vers son lien local. L'accès au web échoue partout."
+question: "Quelle défaillance de service explique le plus probablement cette adresse ?"
+options:
+  - { id: a, text: "DHCP n'a pas réussi à attribuer un bail" }
+  - { id: b, text: "L'enregistrement DNS a expiré" }
+  - { id: c, text: "La dérive d'horloge NTP" }
+  - { id: d, text: "Le certificat HTTPS a expiré" }
+explanation:
+  correct: "Une adresse de repli lien local en 169.254 apparaît lorsque l'attribution DHCP échoue sur les systèmes IPv4 Windows."
+  wrong:
+    b: "Une panne DNS affecte la résolution de noms, pas l'attribution d'adresse numérique affichée."
+    c: "La dérive d'horloge affecte les certificats et les journaux, pas l'obtention d'un bail à elle seule."
+    d: "L'expiration d'un certificat affecte l'identité web sécurisée, pas l'adressage local."

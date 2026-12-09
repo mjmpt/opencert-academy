@@ -1,0 +1,34 @@
+id: ccst-q-0072
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-6.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A polished invoice lure harvests credentials. Staff ask what preserves evidence and contains risk first."
+question: "Which two first moves are correct? (Choose two.)"
+options:
+  - { id: a, text: "Report through the approved phishing path and preserve headers and timing" }
+  - { id: b, text: "Contain suspected compromise under security direction and reset exposed credentials through approved paths" }
+  - { id: c, text: "Delete the message and all gateway logs at once" }
+  - { id: d, text: "Forward credentials to the sender for verification" }
+answer: [a, b]
+explanation:
+  correct: "Reporting preserves headers for takedown, and directed containment plus approved resets limit account misuse."
+  wrong:
+    c: "Deleting evidence destroys investigation material."
+    d: "Sending credentials to an attacker address is the lure succeeding."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

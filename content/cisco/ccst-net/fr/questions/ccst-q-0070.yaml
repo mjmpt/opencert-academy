@@ -1,0 +1,16 @@
+id: ccst-q-0070
+exam: ccst-net
+lang: fr
+scenario: "Une connexion réussit mais l'accès à un partage restreint est refusé. Les journaux d'audit enregistrent l'utilisateur et la tentative d'accès au partage."
+question: "Quel élément AAA a refusé l'accès au partage ?"
+options:
+  - { id: a, text: "L'autorisation (Authorisation) contrôle ce à quoi l'utilisateur authentifié peut accéder" }
+  - { id: b, text: "La traçabilité (Accounting) a provoqué le refus" }
+  - { id: c, text: "L'authentification (Authentication) a échoué malgré la connexion réussie" }
+  - { id: d, text: "Le chiffrement a bloqué le partage" }
+explanation:
+  correct: "L'identité a été prouvée lors de la connexion, puis les permissions ont décidé de l'accès, ce qui relève de l'autorisation."
+  wrong:
+    b: "La traçabilité (Accounting) enregistre les événements après coup et n'accorde pas l'accès."
+    c: "La connexion réussie prouve que l'authentification a réussi pour cette ouverture de session."
+    d: "Le chiffrement protège le transport et ne définit pas les permissions de partage."

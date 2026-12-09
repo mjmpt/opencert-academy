@@ -1,0 +1,16 @@
+id: ccst-q-0002
+exam: ccst-net
+lang: fr
+scenario: "Un paquet voyage d'un ordinateur portable à travers un routeur vers un serveur distant. Un étudiant doit indiquer quelles adresses changent lorsque le paquet traverse le routeur."
+question: "Quelle affirmation décrit correctement l'adressage à travers le saut du routeur ?"
+options:
+  - { id: a, text: "L'IP de destination change, l'adresse MAC source reste constante" }
+  - { id: b, text: "L'adresse MAC de destination est reconstruite pour le saut suivant, l'IP de destination reste constante" }
+  - { id: c, text: "Les adresses MAC et IP changent toutes les deux à chaque routeur" }
+  - { id: d, text: "Les numéros de port modifient le réseau de destination" }
+explanation:
+  correct: "L'adresse IP de destination du paquet reste constante de bout en bout, tandis que chaque routeur construit une nouvelle trame avec de nouvelles adresses de couche liaison pour le saut suivant."
+  wrong:
+    a: "L'inversion est fausse car la trame vers la passerelle utilise l'adresse MAC du routeur sur le premier lien et l'adresse IP de destination reste celle du serveur distant."
+    c: "Seules les adresses de liaison sont reconstruites à chaque saut ; l'adresse IP de destination ne change pas à chaque routeur."
+    d: "Les ports identifient des services sur les hôtes et ne déterminent pas le réseau de destination."

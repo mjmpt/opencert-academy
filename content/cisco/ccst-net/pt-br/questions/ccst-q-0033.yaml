@@ -1,0 +1,15 @@
+id: ccst-q-0033
+exam: ccst-net
+lang: pt-br
+scenario: "Uma fila de impressão falha para vários usuários enquanto a navegação na web funciona. A página web da impressora indica falta de papel após um reabastecimento."
+question: "Quais dois locais devem ser verificados primeiro? (Escolha duas.)"
+options:
+  - { id: a, text: "Estado do dispositivo da impressora e trajeto do papel" }
+  - { id: b, text: "Spooler e fila de impressão no servidor de impressão ou nos clientes" }
+  - { id: c, text: "Roteamento WAN para a internet" }
+  - { id: d, text: "Pareamento Bluetooth nos celulares" }
+explanation:
+  correct: "A prontidão do dispositivo e as filas do spooler são os dois estágios específicos da impressora onde essas falhas ocorrem."
+  wrong:
+    c: "O roteamento de internet é descartado pela navegação funcionando e não controla a impressão local."
+    d: "O pareamento Bluetooth de celulares não afeta trabalhos de impressão em rede."

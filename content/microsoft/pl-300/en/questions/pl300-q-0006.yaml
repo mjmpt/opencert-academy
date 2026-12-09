@@ -1,0 +1,32 @@
+id: pl300-q-0006
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Ten department reports rebuild the same warehouse tables with slightly different measures. Totals drift between reports."
+question: "Which two design moves reduce drift? (Choose two.)"
+options:
+  - { id: a, text: "Centralise shared measures in the semantic model" }
+  - { id: b, text: "Copy measures between files by hand each month" }
+  - { id: c, text: "Turn on bidirectional filters in every file" }
+  - { id: d, text: "Publish one governed semantic model and connect reports live" }
+  - { id: e, text: "Keep a separate imported copy in every report file" }
+answer: [a, d]
+explanation:
+  correct: "A single governed model with live connections centralises tables and measures, so reports stop drifting apart."
+  wrong:
+    b: "Hand copied measures diverge at the next edit."
+    c: "Bidirectional filters do not centralise definitions and can add ambiguity."
+    e: "Separate imported copies per file are the cause of the drift."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about
+    title: "DirectQuery in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DirectQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

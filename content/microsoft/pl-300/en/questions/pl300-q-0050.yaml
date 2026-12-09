@@ -1,0 +1,31 @@
+id: pl300-q-0050
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst rewrites a slow measure and celebrates speed, but filtered totals no longer match the control total."
+question: "What failed? (Choose one.)"
+options:
+  - { id: a, text: "The model needed a calendar mark" }
+  - { id: b, text: "Users sliced the page during testing" }
+  - { id: c, text: "The rewrite changed semantics while improving latency, so equivalence was not proven" }
+  - { id: d, text: "Performance Analyzer recorded the page" }
+answer: [c]
+explanation:
+  correct: "A faster measure with different totals is a correctness bug, which is why rewrites require side by side result checks."
+  wrong:
+    a: "Calendar marks do not explain changed totals from a rewrite."
+    b: "Slicing during testing is expected context behaviour, not a rewrite defect."
+    d: "Recording performance is the measurement step, not the cause of mismatch."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/dax-overview
+    title: "DAX overview (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DAX"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

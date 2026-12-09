@@ -1,0 +1,31 @@
+id: linux-q-0025
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A consolidation plan moves physical servers to KVM guests managed by libvirt on one host."
+question: "Which description of the hypervisor layers is correct?"
+options:
+  - { id: a, text: "Libvirt is the kernel module and KVM emulates physical disks" }
+  - { id: b, text: "QEMU replaces the host kernel for each guest" }
+  - { id: c, text: "Virsh is a type 2 hypervisor installed on desktops" }
+  - { id: d, text: "KVM provides kernel hypervisor support and libvirt manages guests through tools such as virsh" }
+answer: [d]
+explanation:
+  correct: "KVM is the kernel component, QEMU commonly emulates devices, and libvirt or virsh manages guests."
+  wrong:
+    a: "The roles are reversed in that option."
+    b: "Guests share the host kernel model differently from full machine emulation claims."
+    c: "Virsh is a management client, not a hypervisor type."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

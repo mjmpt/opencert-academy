@@ -1,0 +1,31 @@
+id: linux-q-0053
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user logs in successfully with a valid password but cannot read a configuration file outside their role."
+question: "Which security function denied access after authentication succeeded?"
+options:
+  - { id: a, text: "Authentication, which proves the password was correct" }
+  - { id: b, text: "Accounting, which records the login event" }
+  - { id: c, text: "Encryption, which hides the file contents" }
+  - { id: d, text: "Authorization, which decides what the authenticated identity may access" }
+answer: [d]
+explanation:
+  correct: "Authentication proved identity; authorization by permissions denied the file."
+  wrong:
+    a: "Authentication already succeeded in this scenario."
+    b: "Accounting records rather than decides access."
+    c: "Encryption is not the stated denial mechanism."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/shadow.5.html
+    title: "shadow manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["shadow", "password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

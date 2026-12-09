@@ -1,0 +1,32 @@
+id: pl300-q-0060
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A review checklist pairs stakeholder questions with chart families before building pages."
+question: "Which two choices correctly pair a business question with a visual family? (Choose two.)"
+options:
+  - { id: a, text: "Which category is largest calls for a bar chart" }
+  - { id: b, text: "How do values move over time calls for a line chart" }
+  - { id: c, text: "How are price and volume related calls for a card visual" }
+  - { id: d, text: "How do values spread calls for a pie chart" }
+  - { id: e, text: "Which order was clicked calls for a forecast line" }
+answer: [a, b]
+explanation:
+  correct: "Comparison fits bars and trend fits time axis lines, while relationship and distribution questions need their own families."
+  wrong:
+    c: "Relationship questions need scatter plots, not a single card."
+    d: "Distribution questions need histograms, not pies."
+    e: "Clicked order detail belongs to drillthrough, not forecasting."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

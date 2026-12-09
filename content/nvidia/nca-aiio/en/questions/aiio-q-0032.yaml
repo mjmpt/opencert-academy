@@ -1,0 +1,31 @@
+id: aiio-q-0032
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Devices run slowly without errors while temperature is high and clocks are reduced."
+question: "What is the likely mechanism?"
+options:
+  - { id: a, text: "Thermal or power throttling protecting the hardware" }
+  - { id: b, text: "A dashboard colour theme" }
+  - { id: c, text: "Optimiser maths in the model" }
+  - { id: d, text: "DNS caching" }
+answer: [a]
+explanation:
+  correct: "Protective clock reduction under heat or power limits slows work while devices stay busy."
+  wrong:
+    b: "Display themes do not change device clocks."
+    c: "Model maths does not lower clocks by itself."
+    d: "Name caching does not throttle accelerators."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-systems/
+    title: "NVIDIA DGX Systems (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "power", "cooling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

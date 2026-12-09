@@ -1,0 +1,31 @@
+id: linux-q-0055
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user appears to have file access that mode triplets do not explain when checked with ls -l."
+question: "Which tool reveals the additional grants?"
+options:
+  - { id: a, text: "timedatectl, which shows clock settings" }
+  - { id: b, text: "getfacl, which shows access control list entries beyond the standard mode triplets" }
+  - { id: c, text: "hostnamectl, which shows system identity" }
+  - { id: d, text: "lsblk, which shows storage devices" }
+answer: [b]
+explanation:
+  correct: "ACL entries can grant access that the simple owner group others display hides."
+  wrong:
+    a: "Clock settings do not grant file rights."
+    c: "Host identity does not describe file permissions."
+    d: "Storage listing is unrelated to file access."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/shadow.5.html
+    title: "shadow manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["shadow", "password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

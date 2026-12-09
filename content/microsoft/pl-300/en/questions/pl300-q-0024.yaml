@@ -1,0 +1,31 @@
+id: pl300-q-0024
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Order dates arrive as text in the format 2026-13-01 style strings from several files, and month sorting is alphabetical."
+question: "What fix belongs in Power Query? (Choose one.)"
+options:
+  - { id: a, text: "Sort the text column in the visual" }
+  - { id: b, text: "Parse dates explicitly to date types and join a calendar model" }
+  - { id: c, text: "Rename months so alphabetical order matches calendar order" }
+  - { id: d, text: "Add a measure that extracts month text" }
+answer: [b]
+explanation:
+  correct: "True date types plus a calendar table give chronological grouping and sorting, replacing text date behaviour."
+  wrong:
+    a: "Visual sorting cannot repair text typed dates."
+    c: "Renaming breaks labels and still leaves text dates."
+    d: "Extracting text in DAX does not create a date type for the calendar."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types
+    title: "Data types in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["data type", "Data types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccst-q-0001
+exam: ccst-net
+lang: zh-hans
+scenario: "一台位于 192.168.10.40 的笔记本电脑必须访问同一办公 LAN 内位于 192.168.10.25 的服务器。交换机正确转发了流量。"
+question: "交换机在哪个层级转发这两台主机之间的帧？"
+options:
+  - { id: a, text: "第 2 层，使用 MAC 地址" }
+  - { id: b, text: "第 3 层，使用 IP 路由表" }
+  - { id: c, text: "第 4 层，使用 TCP 端口" }
+  - { id: d, text: "第 7 层，使用 HTTP 头部" }
+explanation:
+  correct: "交换机在数据链路层使用已学习的 MAC 地址，在同一 LAN 内转发 Ethernet 帧。"
+  wrong:
+    b: "第 3 层路由决定跨网络的转发，而同一子网内的交付需要 LAN 内转发帧。"
+    c: "TCP 端口标识主机上的进程，纯交换机不会使用它转发帧。"
+    d: "HTTP 头部属于应用层，交换机不会检查它来转发帧。"

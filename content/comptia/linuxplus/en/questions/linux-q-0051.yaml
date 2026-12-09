@@ -1,0 +1,31 @@
+id: linux-q-0051
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician claims containers provide the same isolation as virtual machines because each has its own filesystem."
+question: "What is the precise distinction?"
+options:
+  - { id: a, text: "Virtual machines are always faster because they share memory directly" }
+  - { id: b, text: "Containers share the host kernel while virtual machines run separate kernels on emulated hardware" }
+  - { id: c, text: "Containers run separate kernels and virtual machines share the host kernel" }
+  - { id: d, text: "Both run entirely without kernels" }
+answer: [b]
+explanation:
+  correct: "Kernel sharing is the defining isolation boundary for containers."
+  wrong:
+    a: "Performance claims do not define the isolation model."
+    c: "The statement reverses the two models."
+    d: "Both models rely on kernels in different placements."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

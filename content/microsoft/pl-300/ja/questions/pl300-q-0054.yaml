@@ -1,0 +1,16 @@
+id: pl300-q-0054
+exam: pl-300
+lang: ja
+scenario: "メジャーは割引額を売上額で安全に除算する必要があります。"
+question: "次の DAX 呼び出しを完成させてください: Avg Discount = ____(SUM(FactOrders[DiscountAmount]), SUM(FactOrders[Amount]))"
+options:
+  - { id: a, text: "SAFE_DIVIDE" }
+  - { id: b, text: "RATIO" }
+  - { id: c, text: "DIVIDE" }
+  - { id: d, text: "DIVIDES" }
+explanation:
+  correct: "DIVIDE は除算を実行し、分母が存在しない場合は空白の代替結果を返します。"
+  wrong:
+    a: "SAFE_DIVIDE は DAX 関数名ではありません。"
+    b: "RATIO は DAX の除算関数ではありません。"
+    d: "DIVIDES は DAX 関数名ではありません。"

@@ -1,0 +1,16 @@
+id: ccst-q-0009
+exam: ccst-net
+lang: pt-br
+scenario: "Um notebook tem um fone Bluetooth, conecta-se ao Wi-Fi do escritório e abre uma aplicação em nuvem pela banda larga. Quatro escopos aparecem em uma mesma tarefa."
+question: "Qual associação está correta para Bluetooth e Wi-Fi nesse cenário?"
+options:
+  - { id: a, text: "Bluetooth é PAN e Wi-Fi é WLAN" }
+  - { id: b, text: "Bluetooth é WAN e Wi-Fi é MAN" }
+  - { id: c, text: "Bluetooth é WLAN e Wi-Fi é PAN" }
+  - { id: d, text: "Ambos são enlaces CAN" }
+explanation:
+  correct: "O Bluetooth cobre o alcance pessoal ao redor do usuário, e o Wi-Fi fornece acesso LAN sem fio dentro do local."
+  wrong:
+    b: "Nenhuma das tecnologias nessa associação corresponde à definição do seu escopo."
+    c: "Os escopos das duas tecnologias estão trocados."
+    d: "CAN interliga vários prédios de um mesmo campus e não descreve esses enlaces locais."

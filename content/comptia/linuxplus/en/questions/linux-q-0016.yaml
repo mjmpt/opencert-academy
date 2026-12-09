@@ -1,0 +1,30 @@
+id: linux-q-0016
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A change ticket for a rebuilt server must prove addressing, routing, naming, and listening before a firewall window."
+question: "Which two checks belong in the evidence pack? (Choose two.)"
+options:
+  - { id: a, text: "ip route output showing the default gateway for off subnet destinations" }
+  - { id: b, text: "A screenshot of the application login page from localhost only" }
+  - { id: c, text: "ss -tlnp output showing the bound address and port for the application" }
+  - { id: d, text: "Editing netplan files before identifying the active network manager" }
+answer: [a, c]
+explanation:
+  correct: "Route evidence and listener evidence prove separate layers that local success cannot prove."
+  wrong:
+    b: "Localhost success does not prove network reachability."
+    d: "The active network manager must be identified before editing its files."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["address", "show"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

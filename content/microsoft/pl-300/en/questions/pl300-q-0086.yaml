@@ -1,0 +1,32 @@
+id: pl300-q-0086
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.2]
+type: fill
+fold_case: false
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Dynamic RLS matches each signed in user to a territory mapping table automatically."
+question: "Complete the expression: DimUserRegion[UserEmail] equals ____() returns the signed in identity."
+options:
+  - { id: a, text: "CUSTOMDATA" }
+  - { id: b, text: "SELECTEDVALUE" }
+  - { id: c, text: "USERPRINCIPALNAME" }
+  - { id: d, text: "USERNAME" }
+answer: [c]
+explanation:
+  correct: "USERPRINCIPALNAME returns the authenticated user identity used to match the mapping table row for dynamic RLS."
+  wrong:
+    a: "CUSTOMDATA serves embedded custom identity scenarios rather than the standard service mapping pattern."
+    b: "SELECTEDVALUE returns a single selected member, not the signed in user."
+    d: "USERNAME can return domain style identities that mismatch service UPN mapping values."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/desktop-rls
+    title: "Row-level security with Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Row-level security", "USERPRINCIPALNAME"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

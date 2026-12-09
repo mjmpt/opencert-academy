@@ -1,0 +1,15 @@
+id: ccst-q-0045
+exam: ccst-net
+lang: fr
+scenario: "Un inventaire de baie doit consigner les caractéristiques des émetteurs-récepteurs pour de futurs travaux de câblage."
+question: "Quels deux éléments appartiennent au plan de ports des liaisons montantes fibre ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Type de module installé et mode de fibre" }
+  - { id: b, text: "Classe de débit indiquée sur le module du logement" }
+  - { id: c, text: "Couleur de cordon préférée de l'installateur" }
+  - { id: d, text: "Noms des utilisateurs de bureau pour les ports d'accès de la rangée de baies" }
+explanation:
+  correct: "Le type de module, le mode et la classe de débit déterminent le cordon et l'équipement distant requis par la liaison montante."
+  wrong:
+    c: "Les préférences de couleur de cordon ne comportent aucune exigence technique."
+    d: "Les noms d'utilisateurs d'accès relèvent des dossiers de terminaux, pas des données des modules fibre."

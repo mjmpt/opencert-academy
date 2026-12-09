@@ -1,0 +1,31 @@
+id: linux-q-0003
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The same install steps fail on Ubuntu and RHEL servers because package commands and paths differ, although the application is unchanged."
+question: "What explains the difference between the two servers?"
+options:
+  - { id: a, text: "The shell is the distribution, so commands differ by shell brand" }
+  - { id: b, text: "They are different distributions packaging the kernel with different package managers, defaults, and file layouts" }
+  - { id: c, text: "They run different kernels so no Linux concepts transfer between them" }
+  - { id: d, text: "One server has no kernel because it uses containers only" }
+answer: [b]
+explanation:
+  correct: "Distributions differ in packaging and defaults while kernel concepts remain largely shared."
+  wrong:
+    a: "The distribution is the whole system image, not only the shell."
+    c: "Kernel concepts do transfer; packaging and tools are the main differences."
+    d: "A running Linux system still uses a kernel underneath containers."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

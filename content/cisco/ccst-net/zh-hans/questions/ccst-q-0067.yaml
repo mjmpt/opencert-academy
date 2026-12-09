@@ -1,0 +1,16 @@
+id: ccst-q-0067
+exam: ccst-net
+lang: zh-hans
+scenario: "出站 Web 浏览可用。工作站到互联网端口 25 的直连邮件失败。内部邮件提交可用。"
+question: "哪种防火墙行为最能解释这一分化？"
+options:
+  - { id: a, text: "出站 TCP 端口 25 被拒绝，而放行 Web 端口通过" }
+  - { id: b, text: "所有出站流量被拒绝" }
+  - { id: c, text: "入站规则阻止工作站回复" }
+  - { id: d, text: "DNS 端口 53 是邮件服务" }
+explanation:
+  correct: "按服务的端口策略放行浏览流，同时拒绝工作站直连 SMTP 出口。"
+  wrong:
+    b: "浏览可用与全面出站拒绝矛盾。"
+    c: "对放行出站流的回复由会话状态处理。"
+    d: "DNS 端口 53 做解析，不是所述工作站邮件提交。"

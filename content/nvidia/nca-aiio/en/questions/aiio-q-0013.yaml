@@ -1,0 +1,31 @@
+id: aiio-q-0013
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A consultancy proposes one infrastructure standard for imaging, forecasting, chat, and factory cameras."
+question: "What is wrong with that proposal?"
+options:
+  - { id: a, text: "All AI workloads have identical data and latency needs" }
+  - { id: b, text: "Only chat workloads ever use GPUs" }
+  - { id: c, text: "Factory cameras must train on the device itself" }
+  - { id: d, text: "The workloads differ in data type, latency, regulation, and serving location" }
+answer: [d]
+explanation:
+  correct: "Use cases differ enough that data pipelines, serving placement, and compliance must be designed per workload."
+  wrong:
+    a: "Latency and data needs vary sharply across those examples."
+    b: "Forecasting and imaging can also use accelerators depending on scale."
+    c: "Edge inference commonly pairs with central training."
+sources:
+  - url: https://www.nvidia.com/en-us/industries/
+    title: "NVIDIA Industries (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "virtual"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

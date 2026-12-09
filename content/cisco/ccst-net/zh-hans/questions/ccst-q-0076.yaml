@@ -1,0 +1,16 @@
+id: ccst-q-0076
+exam: ccst-net
+lang: zh-hans
+scenario: "Windows 技术人员必须揭示到远程服务器的已路由跳。"
+question: "填写空格，写出 Windows 路径发现命令：____"
+options:
+  - { id: a, text: "tracert" }
+  - { id: b, text: "ping" }
+  - { id: c, text: "nslookup" }
+  - { id: d, text: "ipconfig" }
+explanation:
+  correct: "tracert 在 Windows 上用 ICMP 样式探测发现已路由跳。"
+  wrong:
+    b: "ping 测试到目标的回显可达性，不列跳清单。"
+    c: "nslookup 查询 DNS 服务器记录。"
+    d: "ipconfig 显示本地地址配置。"

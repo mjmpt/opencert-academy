@@ -1,0 +1,31 @@
+id: jsa-q-0007
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A shallow copy of a user object is edited, and the nested address suddenly changes for the original too."
+question: "Why does a spread copy share the nested address object?"
+options:
+  - { id: a, text: "Spread always makes a full deep copy of every nested value" }
+  - { id: b, text: "Spread converts nested objects to strings" }
+  - { id: c, text: "Spread copies top level values by reference for nested objects" }
+  - { id: d, text: "Spread freezes the nested object" }
+answer: [c]
+explanation:
+  correct: "A shallow copy copies references one level down, so both objects point at the same nested address."
+  wrong:
+    a: "Only a deep cloning method copies nested values recursively."
+    b: "Spread copies the reference intact; it does not stringify values."
+    d: "Spread does not freeze anything."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+    title: "Spread syntax (MDN)"
+    checked: 2026-12-09
+    expect: ["spread syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccst-q-0081
+exam: ccst-net
+lang: fr
+scenario: "Un plan attribue 10.20.0.128/26 au support avec les hôtes utilisables .129 à .190. Les ventes détiennent déjà 10.20.0.0/25."
+question: "Quelle affirmation de vérification est correcte ?"
+options:
+  - { id: a, text: "Le bloc du support commence à un multiple de 64 et se termine avant l'espace non attribué au-delà de .191" }
+  - { id: b, text: "Le bloc du support chevauche la diffusion (broadcast) des ventes en .127" }
+  - { id: c, text: "Mélanger /25 et /26 dans un même parent est toujours invalide" }
+  - { id: d, text: "La plage utilisable devrait inclure .128 et .191 comme hôtes" }
+explanation:
+  correct: "Une taille de bloc /26 de 64 aligne .128 comme début de réseau, avec une diffusion en .191 et des hôtes utilisables entre les deux."
+  wrong:
+    b: "La diffusion du /25 des ventes est en .127, donc le /26 commence proprement après lui dans cette attribution."
+    c: "Les attributions de longueur variable sont valides lorsque les limites s'alignent et que les plages ne se chevauchent pas."
+    d: "Les adresses de réseau et de diffusion ne sont pas des adresses d'hôtes ordinaires utilisables."

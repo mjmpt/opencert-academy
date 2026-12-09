@@ -1,0 +1,35 @@
+id: ccst-q-0070
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A login succeeds but access to a restricted share is refused. Audit logs record the user and share attempt."
+question: "Which AAA element refused the share?"
+options:
+  - { id: a, text: "Authorisation controls what the authenticated user may access" }
+  - { id: b, text: "Accounting caused the refusal" }
+  - { id: c, text: "Authentication failed despite successful login" }
+  - { id: d, text: "Encryption blocked the share" }
+answer: [a]
+explanation:
+  correct: "Identity was proven by login, then permissions decided access, which is authorisation."
+  wrong:
+    b: "Accounting records events after the fact and does not grant access."
+    c: "Successful login proves authentication passed for that sign in."
+    d: "Encryption protects transport and does not define share permissions."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

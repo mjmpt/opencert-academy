@@ -1,0 +1,15 @@
+id: ccst-q-0045
+exam: ccst-net
+lang: es
+scenario: "Un inventario de rack debe registrar los datos de los transceptores para futuros trabajos de cableado."
+question: "¿Qué dos elementos pertenecen al mapa de puertos para enlaces ascendentes de fibra? (Elija dos.)"
+options:
+  - { id: a, text: "Tipo de módulo instalado y modo de fibra" }
+  - { id: b, text: "Clase de velocidad indicada en la etiqueta de la ranura del módulo" }
+  - { id: c, text: "Color de cable favorito del instalador" }
+  - { id: d, text: "Nombres de usuario de escritorio para los puertos de acceso de la fila del rack" }
+explanation:
+  correct: "El tipo de módulo, el modo y la clase de velocidad determinan qué latiguillo y qué equipo del extremo remoto requiere el enlace ascendente."
+  wrong:
+    c: "Las preferencias de color del cable no implican ningún requisito técnico."
+    d: "Los nombres de usuario de acceso pertenecen a los registros de dispositivos finales, no a los datos de módulos de fibra."

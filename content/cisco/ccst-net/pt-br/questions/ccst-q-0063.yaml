@@ -1,0 +1,15 @@
+id: ccst-q-0063
+exam: ccst-net
+lang: pt-br
+scenario: "Funcionários remotos precisam de acesso privado aos servidores do escritório por conexões de internet residenciais. A exposição direta é proibida pela política."
+question: "Quais dois projetos atendem ao requisito? (Escolha duas.)"
+options:
+  - { id: a, text: "VPN de acesso remoto com autenticação individual" }
+  - { id: b, text: "Jump host fortalecido acessado por caminhos seguros aprovados" }
+  - { id: c, text: "Abrir a porta RDP 3389 para toda a internet" }
+  - { id: d, text: "Contas Telnet compartilhadas em todos os dispositivos" }
+explanation:
+  correct: "O acesso por VPN e a mediação por jump host oferecem caminhos privados autenticados sem expor protocolos de desktop à internet."
+  wrong:
+    c: "A exposição direta de RDP na internet é um risco recorrente de ransomware e força bruta."
+    d: "Contas compartilhadas em texto claro falham nos objetivos de autenticação e confidencialidade."

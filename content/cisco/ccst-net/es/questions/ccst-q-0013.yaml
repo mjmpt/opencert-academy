@@ -1,0 +1,16 @@
+id: ccst-q-0013
+exam: ccst-net
+lang: es
+scenario: "Una computadora portátil muestra la dirección 169.254.12.8 y una ruta únicamente hacia su enlace local. El acceso web falla en todas partes."
+question: "¿Qué fallo de servicio explica con mayor probabilidad la dirección?"
+options:
+  - { id: a, text: "DHCP no pudo asignar una concesión" }
+  - { id: b, text: "El registro DNS expiró" }
+  - { id: c, text: "Desfase del reloj NTP" }
+  - { id: d, text: "El certificado HTTPS expiró" }
+explanation:
+  correct: "Una dirección de respaldo de enlace local 169.254 aparece cuando falla la asignación DHCP en sistemas IPv4 de Windows."
+  wrong:
+    b: "Un fallo de DNS afecta a los nombres, no a la asignación de dirección numérica mostrada."
+    c: "El desfase del reloj afecta a certificados y registros, no a la obtención de concesiones por sí sola."
+    d: "La expiración de certificados afecta la identidad web segura, no el direccionamiento local."

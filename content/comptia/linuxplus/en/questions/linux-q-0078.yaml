@@ -1,0 +1,32 @@
+id: linux-q-0078
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-4.1]
+type: fill
+fold_case: true
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A configuration step must be safe to rerun after partial failure without duplicating lines."
+question: "Type the property name for operations safe to repeat: ____"
+options:
+  - { id: a, text: "virtualization" }
+  - { id: b, text: "compression" }
+  - { id: c, text: "idempotency" }
+  - { id: d, text: "immutability" }
+answer: [c]
+explanation:
+  correct: "Idempotent operations converge to the same desired state on rerun."
+  wrong:
+    a: "Virtualization isolates machines rather than defining rerun safety."
+    b: "Compression reduces size rather than defining rerun behaviour."
+    d: "Immutability means artifacts are not changed after creation."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/crontab.1.html
+    title: "crontab manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["crontab", "install"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

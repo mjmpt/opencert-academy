@@ -1,0 +1,31 @@
+id: linux-q-0007
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Support needs the command that lists block devices in a tree with sizes and mount points."
+question: "Type the command name that lists block devices: ____"
+options:
+  - { id: a, text: "parted" }
+  - { id: b, text: "lsblk" }
+  - { id: c, text: "df" }
+  - { id: d, text: "fdisk" }
+answer: [b]
+explanation:
+  correct: "lsblk lists block devices, partitions, sizes, and mount points."
+  wrong:
+    a: "parted edits partitions rather than providing this listing."
+    c: "df reports mounted filesystems only."
+    d: "fdisk edits partition tables rather than listing the device tree in this form."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["list block devices", "tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

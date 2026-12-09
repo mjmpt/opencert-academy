@@ -1,0 +1,31 @@
+id: pl300-q-0005
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance needs the morning close numbers at 08:00 daily. Values do not need to change between refreshes, and page interaction must feel instant."
+question: "Which storage mode best fits this requirement? (Choose one.)"
+options:
+  - { id: a, text: "Import with scheduled refresh before 08:00" }
+  - { id: b, text: "Personal gateway mode from an analyst laptop" }
+  - { id: c, text: "Live connection to a spreadsheet copy" }
+  - { id: d, text: "DirectQuery against the warehouse for every visual" }
+answer: [a]
+explanation:
+  correct: "Import stores a copy at refresh time, so scheduled morning refresh gives fast interactions on stable daily numbers."
+  wrong:
+    b: "Personal gateway mode is a connection path, not a storage mode suited to team publishing."
+    c: "A spreadsheet copy is neither a governed model nor a reliable morning close source."
+    d: "DirectQuery would answer live but makes interaction speed depend on warehouse load for values that only need daily freshness."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about
+    title: "DirectQuery in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DirectQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

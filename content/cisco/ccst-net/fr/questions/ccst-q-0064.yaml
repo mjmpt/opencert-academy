@@ -1,0 +1,16 @@
+id: ccst-q-0064
+exam: ccst-net
+lang: fr
+scenario: "Un ingénieur a besoin du résumé le plus rapide indiquant quelles interfaces du commutateur sont actives et adressées."
+question: "Quelle commande le technicien doit-il exécuter ?"
+options:
+  - { id: a, text: "show ip interface brief" }
+  - { id: b, text: "show version" }
+  - { id: c, text: "show mac address-table" }
+  - { id: d, text: "Exécuter d'abord show running-configuration avec sortie complète" }
+explanation:
+  correct: "Le tableau abrégé résume l'adresse, l'état physique et l'état du protocole pour chaque interface en une seule vue."
+  wrong:
+    b: "La sortie de version identifie l'équipement mais n'indique pas l'état des ports."
+    c: "Les tables MAC montrent les hôtes appris, pas le résumé d'état des interfaces."
+    d: "La configuration active complète est une preuve détaillée utile après que le résumé abrégé a ciblé la zone d'intérêt."

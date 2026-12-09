@@ -1,0 +1,16 @@
+id: ccst-q-0001
+exam: ccst-net
+lang: pt-br
+scenario: "Um notebook em 192.168.10.40 precisa alcançar um servidor em 192.168.10.25 na mesma LAN do escritório. O switch encaminha o tráfego corretamente."
+question: "Em qual camada o switch encaminha quadros entre esses hosts?"
+options:
+  - { id: a, text: "Camada 2 usando endereços MAC" }
+  - { id: b, text: "Camada 3 usando tabelas de roteamento IP" }
+  - { id: c, text: "Camada 4 usando portas TCP" }
+  - { id: d, text: "Camada 7 usando cabeçalhos HTTP" }
+explanation:
+  correct: "Switches encaminham quadros Ethernet dentro de uma mesma LAN usando endereços MAC aprendidos na camada de Enlace de Dados."
+  wrong:
+    b: "O roteamento de Camada 3 decide entre redes diferentes, enquanto a entrega na mesma sub-rede exige encaminhamento de quadros dentro da LAN."
+    c: "Portas TCP identificam processos nos hosts e não são usadas por um switch puro para encaminhar quadros."
+    d: "Cabeçalhos HTTP pertencem à camada de Aplicação, e switches não os inspecionam para encaminhar quadros."

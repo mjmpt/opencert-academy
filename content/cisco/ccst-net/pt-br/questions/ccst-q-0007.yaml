@@ -1,0 +1,16 @@
+id: ccst-q-0007
+exam: ccst-net
+lang: pt-br
+scenario: "Um caixa de loja se comunica com uma maquininha de cartão no mesmo prédio sem usar o roteador. Em seguida, a equipe acessa um servidor de estoque do outro lado da cidade por meio de uma VPN."
+question: "Como esses dois escopos devem ser nomeados?"
+options:
+  - { id: a, text: "O tráfego da loja é tráfego de LAN e o tráfego até o estoque atravessa um caminho de WAN" }
+  - { id: b, text: "Ambos são tráfego de PAN" }
+  - { id: c, text: "Ambos são apenas tráfego de MAN" }
+  - { id: d, text: "O tráfego da loja é WAN e o tráfego até o estoque é PAN" }
+explanation:
+  correct: "Um único prédio sob uma mesma administração é uma LAN, enquanto o alcance por operadora ou VPN através da cidade tem escopo de WAN."
+  wrong:
+    b: "PAN cobre apenas metros ao redor de uma pessoa, não sistemas de uma loja."
+    c: "MAN abrange um serviço de rede em escala metropolitana e não nomeia a LAN interna da loja."
+    d: "Os escopos estão invertidos nessa opção."

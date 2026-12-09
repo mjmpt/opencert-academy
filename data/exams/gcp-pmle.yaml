@@ -1,0 +1,64 @@
+# Google Cloud, exam Professional Machine Learning Engineer. Facts read on 2026-12-05 from the Google Cloud certification page and the English exam guide PDF.
+exams:
+  - id: gcp-pmle
+    vendor: Google Cloud
+    name: "Professional Machine Learning Engineer"
+    code: "to confirm (Google does not print an exam code)"
+    version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "Languages as listed on the certification page on 2026-12-05."
+    question_count: "50-60"
+    question_types: [multiple choice, multiple select]
+    duration_minutes: 120
+    passing_score: "to confirm (not stated by Google; results are pass or fail)"
+    aliases: ["Google Cloud Machine Learning Engineer", "PMLE", "GCP ML Engineer"]
+    practice: { questions: 55, minutes: 120, percent: true, pass: 70, estimated: [questions, pass], note: "Google publishes a question range and no passing score; values are estimates." }   # questions: midpoint of the 50-60 range; pass score to confirm
+    price_usd: 200
+    retirement: not stated
+    level: professional
+    checked: 2026-12-05
+    notes: "Domains and weights below are from the 2026-06 guide (weights: 13, 16, 21, 20, 18, 13 percent, total 101 because of rounding by Google). The older 3.1 guide has 13, 14, 18, 20, 22, 13."
+    sources:
+      - https://cloud.google.com/learn/certification/machine-learning-engineer
+      - https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english.pdf
+      - https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf
+    domains:
+      - id: pmle-1
+        name: Architecting low-code AI solutions
+        weight: "~13%"
+        objectives:
+          - { id: pmle-1.1, name: Developing ML models using BigQuery ML or AutoML on Gemini Enterprise Agent Platform }
+          - { id: pmle-1.2, name: Building AI solutions using Google Cloud AI APIs or foundational models }
+      - id: pmle-2
+        name: Collaborating within and across teams to manage data and models
+        weight: "~16%"
+        objectives:
+          - { id: pmle-2.1, name: Exploring and preprocessing data for ML }
+          - { id: pmle-2.2, name: Model prototyping using notebooks }
+          - { id: pmle-2.3, name: Tracking and running ML experiments }
+      - id: pmle-3
+        name: Scaling prototypes into ML models
+        weight: "~21%"
+        objectives:
+          - { id: pmle-3.1, name: "Building models given the task considering cost, complexity, latency, and scalability" }
+          - { id: pmle-3.2, name: Training models }
+          - { id: pmle-3.3, name: Choosing appropriate hardware for training }
+      - id: pmle-4
+        name: Serving and scaling models
+        weight: "~20%"
+        objectives:
+          - { id: pmle-4.1, name: Serving models }
+          - { id: pmle-4.2, name: Scaling online model serving }
+      - id: pmle-5
+        name: Automating and orchestrating ML pipelines
+        weight: "~18%"
+        objectives:
+          - { id: pmle-5.1, name: Developing end-to-end ML pipelines }
+          - { id: pmle-5.2, name: Automating model retraining }
+      - id: pmle-6
+        name: Monitoring AI solutions
+        weight: "~13%"
+        objectives:
+          - { id: pmle-6.1, name: Identifying risks to AI solutions }
+          - { id: pmle-6.2, name: "Monitoring, testing, and troubleshooting AI solutions" }

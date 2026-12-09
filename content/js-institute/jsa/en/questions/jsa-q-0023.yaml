@@ -1,0 +1,31 @@
+id: jsa-q-0023
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vehicle hierarchy reuses the parent start method and adds a check before it."
+question: "How does the child reuse the parent method of the same name?"
+options:
+  - { id: a, text: "By calling `this.start()` only, which recurses" }
+  - { id: b, text: "By copying the parent code into the child" }
+  - { id: c, text: "By calling `super.start()`" }
+  - { id: d, text: "By removing the child method and losing the check" }
+answer: [c]
+explanation:
+  correct: "`super.method()` invokes the parent version from the child method."
+  wrong:
+    a: "`this.start()` would reach the child method again and recurse."
+    b: "Copying duplicates logic and loses the inheritance link."
+    d: "Removing the method also removes the child check."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends
+    title: "extends (MDN)"
+    checked: 2026-12-09
+    expect: ["extends"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

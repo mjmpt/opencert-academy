@@ -1,0 +1,16 @@
+id: ccst-q-0074
+exam: ccst-net
+lang: pt-br
+scenario: "Uma escola precisa de revogação sem fio por aluno quando um estudante sai. Uma frase-senha compartilhada exigiria mexer em todos os dispositivos."
+question: "Qual modo atende ao requisito?"
+options:
+  - { id: a, text: "Modo Enterprise com autenticação 802.1X por usuário" }
+  - { id: b, text: "Frase-senha compartilhada WPA3 Personal" }
+  - { id: c, text: "Rede aberta de visitantes para alunos" }
+  - { id: d, text: "Frase-senha compartilhada WPA legado" }
+explanation:
+  correct: "Contas 802.1X por usuário podem ser revogadas individualmente sem trocar um segredo de toda a rede."
+  wrong:
+    b: "Modos de frase-senha compartilhada revogam todos juntos quando o segredo muda."
+    c: "Redes abertas não fornecem autenticação por usuário nem criptografia de associação."
+    d: "Modos compartilhados legados têm o mesmo problema de revogação com proteção mais fraca."

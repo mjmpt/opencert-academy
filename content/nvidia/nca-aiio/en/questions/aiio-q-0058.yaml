@@ -1,0 +1,31 @@
+id: aiio-q-0058
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A distributed job starts half its workers and waits for partners that never arrive."
+question: "Which scheduling mechanism prevents this?"
+options:
+  - { id: a, text: "Larger monitor fonts" }
+  - { id: b, text: "Longer lunch breaks" }
+  - { id: c, text: "Gang scheduling that places all workers together or none" }
+  - { id: d, text: "Alphabetical job naming" }
+answer: [c]
+explanation:
+  correct: "Distributed jobs need whole placement, or scattered workers waste devices waiting for partners."
+  wrong:
+    a: "Fonts do not allocate devices."
+    b: "Breaks do not schedule gangs."
+    d: "Names do not place workers."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/
+    title: "Workload Resources (Kubernetes Documentation)"
+    checked: 2026-12-09
+    expect: ["kubernetes", "memory", "data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

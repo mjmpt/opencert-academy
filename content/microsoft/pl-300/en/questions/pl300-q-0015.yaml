@@ -1,0 +1,31 @@
+id: pl300-q-0015
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A merge on RegionName returns nulls for rows that clearly exist in both tables. One side carries trailing spaces in the key."
+question: "What is the most likely fix? (Choose one.)"
+options:
+  - { id: a, text: "Add a calculated column that counts the nulls" }
+  - { id: b, text: "Switch the merge to an inner join" }
+  - { id: c, text: "Clean the join key on both sides with trim steps before merging" }
+  - { id: d, text: "Expand more columns from the lookup" }
+answer: [c]
+explanation:
+  correct: "Text keys must match exactly, so trimming both sides of the join removes the invisible mismatch causing nulls."
+  wrong:
+    a: "Counting nulls measures the damage without fixing the join key."
+    b: "An inner join would delete the unmatched rows instead of repairing the key."
+    d: "Expanding more fields does not fix key inequality."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-query/connectors/
+    title: "Power Query connectors (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Power Query", "connectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

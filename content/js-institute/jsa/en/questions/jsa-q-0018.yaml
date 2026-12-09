@@ -1,0 +1,31 @@
+id: jsa-q-0018
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Every ticket should start with status `open` unless a constructor argument replaces it."
+question: "Where does a public field default belong in this class shape?"
+options:
+  - { id: a, text: "Only inside a getter with no field at all" }
+  - { id: b, text: "In a field declaration such as `status = \"open\";`" }
+  - { id: c, text: "In a comment above the class" }
+  - { id: d, text: "As a static field when each ticket needs its own value" }
+answer: [b]
+explanation:
+  correct: "A public field declaration initializes the field for each new instance."
+  wrong:
+    a: "A getter can compute a value, but it is not the field default described."
+    c: "Comments have no runtime effect."
+    d: "A static field is shared on the class, not stored per ticket."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields
+    title: "Public class fields (MDN)"
+    checked: 2026-12-09
+    expect: ["class fields"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

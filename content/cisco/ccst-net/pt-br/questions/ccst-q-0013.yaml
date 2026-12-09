@@ -1,0 +1,16 @@
+id: ccst-q-0013
+exam: ccst-net
+lang: pt-br
+scenario: "Um notebook exibe o endereço 169.254.12.8 e uma rota apenas para seu enlace local. O acesso à web falha em qualquer destino."
+question: "Qual falha de serviço mais provavelmente explica esse endereço?"
+options:
+  - { id: a, text: "O DHCP falhou em atribuir uma concessão (lease)" }
+  - { id: b, text: "O registro DNS expirou" }
+  - { id: c, text: "Desvio de relógio no NTP" }
+  - { id: d, text: "Certificado HTTPS expirado" }
+explanation:
+  correct: "Um endereço de fallback link-local 169.254 aparece quando a atribuição por DHCP falha em sistemas Windows com IPv4."
+  wrong:
+    b: "Falhas de DNS afetam nomes, não a atribuição numérica de endereço exibida."
+    c: "O desvio de relógio afeta certificados e registros de log, não a obtenção de concessão por si só."
+    d: "A expiração de certificado afeta a identidade segura na web, não o endereçamento local."

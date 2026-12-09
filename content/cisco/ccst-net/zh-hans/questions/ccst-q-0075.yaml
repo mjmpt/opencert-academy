@@ -1,0 +1,15 @@
+id: ccst-q-0075
+exam: ccst-net
+lang: zh-hans
+scenario: "路由器重置把家庭网络恢复默认。户主希望防止故障立刻重演的设置顺序。"
+question: "哪两项设置动作在先？（选两项。）"
+options:
+  - { id: a, text: "更改管理凭据并更新固件" }
+  - { id: b, text: "设现代 WPA 模式并用受管理的长口令短语" }
+  - { id: c, text: "在家外把口令短语贴在路由器标签上公布" }
+  - { id: d, text: "为方便启用 WPS PIN" }
+explanation:
+  correct: "管理控制和已修补固件保护设备，然后现代无线模式加受管理口令短语保护成员。"
+  wrong:
+    c: "公开口令短语使无线验证失效。"
+    d: "WPS PIN 注册重开已知弱注册路径。"

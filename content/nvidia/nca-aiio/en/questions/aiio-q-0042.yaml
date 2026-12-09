@@ -1,0 +1,32 @@
+id: aiio-q-0042
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.6]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A facility sheet converts rack count and per rack draw into service size."
+question: "Type the capacity unit for the total electrical service in megawatts or ____"
+options:
+  - { id: a, text: "packets" }
+  - { id: b, text: "epochs" }
+  - { id: c, text: "kilowatts" }
+  - { id: d, text: "tokens" }
+answer: [c]
+fold_case: true
+explanation:
+  correct: "Electrical service capacity is expressed in kilowatts or megawatts."
+  wrong:
+    a: "Packets measure network traffic."
+    b: "Epochs measure training passes."
+    d: "Tokens measure serving output."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/
+    title: "NVIDIA Data Center Platform (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

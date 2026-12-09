@@ -1,0 +1,16 @@
+id: ccst-q-0071
+exam: ccst-net
+lang: pt-br
+scenario: "Usuários relatam que senhas excelentes sozinhas não impedem mais invasões de contas após phishing de credenciais. A equipe de identidade propõe aprovações por aplicativo além de provas baseadas em hardware."
+question: "Qual conceito de controle está sendo adicionado?"
+options:
+  - { id: a, text: "Autenticação multifator com uma segunda classe de prova" }
+  - { id: b, text: "Apenas nomes de usuário mais longos" }
+  - { id: c, text: "Rituais mais frequentes de expiração de senha" }
+  - { id: d, text: "Contas departamentais compartilhadas" }
+explanation:
+  correct: "Uma segunda classe de fator, como um aplicativo autenticador ou token, limita o valor de uma senha roubada."
+  wrong:
+    b: "Nomes de usuário são identificadores, não classes adicionais de prova secreta."
+    c: "A rotação forçada sozinha gera padrões de reutilização e não é um segundo fator."
+    d: "Contas compartilhadas destroem a responsabilização individual."

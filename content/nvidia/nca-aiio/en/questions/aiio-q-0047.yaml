@@ -1,0 +1,31 @@
+id: aiio-q-0047
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "RDMA traffic over Ethernet suffers drops and retransmission stalls."
+question: "Which companion requirement was missed?"
+options:
+  - { id: a, text: "A different invoice format" }
+  - { id: b, text: "Lossless or carefully managed Ethernet behaviour end to end" }
+  - { id: c, text: "A longer monitor cable" }
+  - { id: d, text: "A new office chair" }
+answer: [b]
+explanation:
+  correct: "RoCE semantics need an engineered loss and congestion regime across adapters and switches."
+  wrong:
+    a: "Invoices do not configure congestion behaviour."
+    c: "Monitor cables do not carry fabric RDMA."
+    d: "Chairs do not affect packet loss."
+sources:
+  - url: https://www.nvidia.com/en-us/networking/products/ethernet/
+    title: "NVIDIA Ethernet Networking (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "inference", "ethernet", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

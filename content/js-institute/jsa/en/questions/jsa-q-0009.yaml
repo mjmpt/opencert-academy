@@ -1,0 +1,31 @@
+id: jsa-q-0009
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A cart object exposes a display name built from first and last name fields."
+question: "How is a getter defined with `get` read by callers?"
+options:
+  - { id: a, text: "As a property, such as `cart.label`, with no parentheses" }
+  - { id: b, text: "As a method call, such as `cart.label()`" }
+  - { id: c, text: "Only through `Object.keys(cart)`" }
+  - { id: d, text: "By calling the object itself as a function" }
+answer: [a]
+explanation:
+  correct: "A getter runs when the property is read, and the caller uses normal property syntax."
+  wrong:
+    b: "Getters are accessed like data properties, not like methods."
+    c: "Keys lists the name; it does not run the getter to produce the display text."
+    d: "An object with a getter is not callable."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+    title: "Object (MDN)"
+    checked: 2026-12-09
+    expect: ["Object", "properties"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

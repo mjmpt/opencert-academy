@@ -1,0 +1,30 @@
+id: aiio-q-0051
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.9]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "placeholder scenario"
+question: "placeholder? (Choose two.)"
+options:
+  - { id: a, text: "NVLink domains reduce traffic that must cross the network fabric" }
+  - { id: b, text: "InfiniBand is chosen as a coherent fabric system for sensitive collectives" }
+  - { id: c, text: "Storage traffic needs no separate bandwidth planning" }
+  - { id: d, text: "More switches always remove the need for topology design" }
+answer: [a, b]
+explanation:
+  correct: "placeholder correct"
+  wrong:
+    c: "Storage delivery can bound jobs and needs its own plane budget."
+    d: "Topology still decides path lengths and collective behaviour."
+sources:
+  - url: https://www.nvidia.com/en-us/networking/products/infiniband/
+    title: "NVIDIA InfiniBand Networking (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "infiniband", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

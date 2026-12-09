@@ -1,0 +1,16 @@
+id: ccst-q-0065
+exam: ccst-net
+lang: pt-br
+scenario: "Um switch deveria fazer uplink para outro switch. A saída de CDP do primeiro switch lista um modelo de desktop na porta local esperada."
+question: "O que a evidência de vizinhos comprova?"
+options:
+  - { id: a, text: "O cabeamento físico conecta esta porta a um desktop, e não ao switch esperado" }
+  - { id: b, text: "O roteamento IP até o desktop está comprovado" }
+  - { id: c, text: "A concessão DHCP do desktop é válida" }
+  - { id: d, text: "O CDP comprova alcançabilidade na internet" }
+explanation:
+  correct: "Vizinhos CDP identificam dispositivos e portas diretamente conectados, auditando alegações de cabeamento físico."
+  wrong:
+    b: "O CDP é evidência de adjacência de camada 2, não prova de IP roteado."
+    c: "A validade da concessão precisa de evidência DHCP, não de listas de vizinhos."
+    d: "A alcançabilidade da internet está além do escopo da descoberta local."

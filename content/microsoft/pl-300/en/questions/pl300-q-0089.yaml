@@ -1,0 +1,32 @@
+id: pl300-q-0089
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A finance model was shared by folder link and reached an unintended contractor."
+question: "Which two governance layers would have helped at decision time? (Choose two.)"
+options:
+  - { id: a, text: "Least privilege workspace and app audiences instead of folder links" }
+  - { id: b, text: "A larger canvas size" }
+  - { id: c, text: "More bookmarks in the report" }
+  - { id: d, text: "A forecast line on the cover page" }
+  - { id: e, text: "A Confidential sensitivity label making handling rules visible" }
+answer: [a, e]
+explanation:
+  correct: "Classification labels flag sensitive handling, and scoped audiences replace broad links that created the exposure."
+  wrong:
+    b: "Canvas size does not affect classification or access."
+    c: "Bookmarks do not govern who receives content."
+    d: "Forecasts do not control distribution or classification."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/admin/service-admin-premium-manage
+    title: "Manage your Fabric capacity (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

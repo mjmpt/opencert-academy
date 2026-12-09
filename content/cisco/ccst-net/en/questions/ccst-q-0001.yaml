@@ -1,0 +1,35 @@
+id: ccst-q-0001
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A laptop at 192.168.10.40 must reach a server at 192.168.10.25 on the same office LAN. The switch forwards the traffic correctly."
+question: "At which layer does the switch forward frames between these hosts?"
+options:
+  - { id: a, text: "Layer 2 using MAC addresses" }
+  - { id: b, text: "Layer 3 using IP routing tables" }
+  - { id: c, text: "Layer 4 using TCP ports" }
+  - { id: d, text: "Layer 7 using HTTP headers" }
+answer: [a]
+explanation:
+  correct: "Switches forward Ethernet frames inside one LAN using learned MAC addresses at the Data Link layer."
+  wrong:
+    b: "Layer 3 routing decides between networks, while same subnet delivery needs frame forwarding inside the LAN."
+    c: "TCP ports identify processes on hosts and are not used by a pure switch to forward frames."
+    d: "HTTP headers belong to the application layer and switches do not inspect them to forward frames."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc826.txt
+    title: "Ethernet Address Resolution Protocol (RFC 826)"
+    checked: 2026-12-09
+    expect: ["Address Resolution Protocol", "Ethernet address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

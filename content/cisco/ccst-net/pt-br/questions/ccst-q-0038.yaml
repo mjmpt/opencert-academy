@@ -1,0 +1,16 @@
+id: ccst-q-0038
+exam: ccst-net
+lang: pt-br
+scenario: "Um engenheiro solicita um relatório de falha em uma porta. O contato no local só consegue dizer que a luz parece estranha."
+question: "Qual relato fornece ao engenheiro evidências acionáveis?"
+options:
+  - { id: a, text: "Modelo do dispositivo, identificação da porta, cor, padrão e temporização com uma foto frontal" }
+  - { id: b, text: "O armário do switch está bagunçado" }
+  - { id: c, text: "A rede parece lenta" }
+  - { id: d, text: "Todas as luzes parecem quase normais" }
+explanation:
+  correct: "Identificação nomeada, cor, padrão, temporização e uma foto legível permitem que o engenheiro relacione a indicação à legenda do modelo."
+  wrong:
+    b: "A organização do local não descreve o estado do dispositivo."
+    c: "Percepções subjetivas não são evidências do painel frontal."
+    d: "Garantias vagas não dão suporte ao diagnóstico remoto."

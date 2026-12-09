@@ -1,0 +1,31 @@
+id: jsa-q-0044
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An audit finds a page that patched `String.prototype` to trim in a custom way."
+question: "What should a reviewer flag first?"
+options:
+  - { id: a, text: "Only strings created after the patch are affected" }
+  - { id: b, text: "The patch is scoped to one function by default" }
+  - { id: c, text: "The patch improves security by itself" }
+  - { id: d, text: "Every string in the page now inherits the patched behaviour" }
+answer: [d]
+explanation:
+  correct: "Prototype patches apply realm wide and change behaviour for all strings."
+  wrong:
+    a: "The prototype is shared, so earlier strings are affected as well."
+    b: "A prototype patch is not function scoped."
+    c: "A custom trim is behaviour change, not a security guarantee."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String
+    title: "String (MDN)"
+    checked: 2026-12-09
+    expect: ["String"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

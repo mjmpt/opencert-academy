@@ -1,0 +1,31 @@
+id: pl300-q-0009
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A composite model requirement states that a three billion row fact table must stay live while small product dimensions should be imported for speed."
+question: "Which design matches the requirement? (Choose one.)"
+options:
+  - { id: a, text: "Use DirectQuery for all tables including small dimensions" }
+  - { id: b, text: "Mix storage modes per table in one composite model" }
+  - { id: c, text: "Publish ten separate imported copies" }
+  - { id: d, text: "Import every table on a nightly schedule" }
+answer: [b]
+explanation:
+  correct: "Composite models allow different storage modes per table, keeping the huge fact live while importing small dimensions."
+  wrong:
+    a: "DirectQuery for the small dimensions loses the speed benefit the requirement asks for."
+    c: "Separate copies do not form one composite model with mixed modes."
+    d: "Importing the fact table contradicts the live and scale requirements."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about
+    title: "DirectQuery in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DirectQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,32 @@
+id: pl300-q-0041
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.2]
+type: fill
+fold_case: false
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A measure needs the distinct region names visible under current filters for a diagnostic label."
+question: "Complete the call: CONCATENATEX(____(DimCustomer[Region]), DimCustomer[Region]) reads visible members."
+options:
+  - { id: a, text: "ALL" }
+  - { id: b, text: "CALCULATE" }
+  - { id: c, text: "SUM" }
+  - { id: d, text: "VALUES" }
+answer: [d]
+explanation:
+  correct: "VALUES returns the distinct visible values of the column in the current context, which fits the diagnostic pattern."
+  wrong:
+    a: "ALL returns every value regardless of filters, not only visible members."
+    b: "CALCULATE modifies context rather than listing visible members."
+    c: "SUM aggregates numbers and cannot list region names."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/values-function-dax
+    title: "VALUES function DAX (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["VALUES function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

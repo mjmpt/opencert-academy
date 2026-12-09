@@ -1,0 +1,31 @@
+id: aiio-q-0025
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A node proposal lists device count and headline memory but no host or storage figures."
+question: "What is missing from a training node requirement?"
+options:
+  - { id: a, text: "Only the rack paint colour code" }
+  - { id: b, text: "Only the office chair count" }
+  - { id: c, text: "Only the invoice due date" }
+  - { id: d, text: "Host feeding capacity, storage throughput, and fabric bandwidth alongside device memory" }
+answer: [d]
+explanation:
+  correct: "Training nodes must be fed by hosts and storage and joined by a fabric, or accelerators idle."
+  wrong:
+    a: "Cosmetic details do not affect delivered training throughput."
+    b: "Furniture does not size a training node."
+    c: "Due dates do not measure node capability."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-h100/
+    title: "NVIDIA DGX H100 (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "cooling", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

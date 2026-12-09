@@ -1,0 +1,16 @@
+id: pl300-q-0025
+exam: pl-300
+lang: ja
+scenario: "増分更新には、予約された名前を持つ 2 つの Power Query 日付パラメーターが必要です。"
+question: "1 つ目のパラメーター名を正確に入力してください: ____Start"
+options:
+  - { id: a, text: "Window" }
+  - { id: b, text: "Refresh" }
+  - { id: c, text: "Slice" }
+  - { id: d, text: "Range" }
+explanation:
+  correct: "RangeStart は、増分更新ポリシーで必須となる大文字と小文字を区別する 2 つの予約済みパラメーター名のうちの 1 つです。"
+  wrong:
+    a: "WindowStart は予約済みのパラメーター名ではありません。"
+    b: "RefreshStart は予約済みのパラメーター名ではありません。"
+    c: "SliceStart は予約済みのパラメーター名ではありません。"

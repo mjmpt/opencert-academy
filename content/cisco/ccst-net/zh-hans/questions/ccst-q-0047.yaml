@@ -1,0 +1,16 @@
+id: ccst-q-0047
+exam: ccst-net
+lang: zh-hans
+scenario: "笔记本电脑成功 ping 通网关，却无法访问另一子网的服务器。布线和 Wi-Fi 关联已证实正常。"
+question: "故障最可能在哪里？"
+options:
+  - { id: a, text: "第一跳之外，网关地址正确性、防火墙或远端路径" }
+  - { id: b, text: "到笔记本电脑的物理线缆" }
+  - { id: c, text: "Wi-Fi 密码输入" }
+  - { id: d, text: "本地交换机对同一子网流量的 MAC 学习" }
+explanation:
+  correct: "网关成功排除了链路和第一跳就绪，留下路由路径因素为下一分支。"
+  wrong:
+    b: "网关回复已证明链路成功。"
+    c: "关联已成功到能到达网关的程度。"
+    d: "远程交付依赖网关路由，不只是本地同子网学习。"

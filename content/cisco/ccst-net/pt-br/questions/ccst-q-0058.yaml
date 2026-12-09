@@ -1,0 +1,16 @@
+id: ccst-q-0058
+exam: ccst-net
+lang: pt-br
+scenario: "Um PC faz ping no gateway e em uma impressora na mesma sub-rede, mas o ping pelo nome do servidor falha enquanto o ping pelo endereço do servidor funciona."
+question: "Qual serviço é isolado por esse padrão?"
+options:
+  - { id: a, text: "Resolução de nomes DNS" }
+  - { id: b, text: "Atribuição de endereços DHCP" }
+  - { id: c, text: "Continuidade física do cabo" }
+  - { id: d, text: "Encaminhamento do switch na LAN" }
+explanation:
+  correct: "O sucesso por endereço com falha por nome isola a resolução após a entrega IP local e roteada até o destino numérico."
+  wrong:
+    a: "O DHCP já forneceu um endereço utilizável que alcançou os hosts."
+    c: "A continuidade do cabo é comprovada pelas respostas por endereço."
+    d: "A comutação local até a impressora comprova que o encaminhamento na LAN funciona."

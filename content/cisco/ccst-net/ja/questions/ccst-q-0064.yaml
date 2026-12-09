@@ -1,0 +1,16 @@
+id: ccst-q-0064
+exam: ccst-net
+lang: ja
+scenario: "エンジニアは、どのスイッチ インターフェイスがアップしておりアドレスが割り当てられているかを最も速く要約で確認する必要があります。"
+question: "技術者はどのコマンドを実行すべきですか？"
+options:
+  - { id: a, text: "show ip interface brief" }
+  - { id: b, text: "show version" }
+  - { id: c, text: "show mac address-table" }
+  - { id: d, text: "最初に show running-configuration の全出力を確認する" }
+explanation:
+  correct: "brief テーブルは、すべてのインターフェイスのアドレス、状態、およびプロトコルを 1 つの画面に要約します。"
+  wrong:
+    b: "version 出力はデバイスを特定しますが、ポートの状態は示しません。"
+    c: "MAC テーブルは学習されたホストを示しますが、インターフェイス状態の要約ではありません。"
+    d: "完全な実行コンフィグは、brief 要約で対象箇所を特定した後に確認する詳細な証拠です。"

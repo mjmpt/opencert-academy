@@ -1,0 +1,31 @@
+id: aiio-q-0053
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A multi tenant node needs infrastructure secrets separated from the host operating system."
+question: "Which DPU property is being used?"
+options:
+  - { id: a, text: "A bigger training batch" }
+  - { id: b, text: "A longer fabric cable" }
+  - { id: c, text: "A new dashboard colour" }
+  - { id: d, text: "A trust boundary device for encryption and policy" }
+answer: [d]
+explanation:
+  correct: "Running security functions on the DPU separates infrastructure trust from host compromise."
+  wrong:
+    a: "Batch size does not create a trust boundary."
+    b: "Cables do not enforce tenant policy."
+    c: "Colours do not separate privileges."
+sources:
+  - url: https://docs.nvidia.com/networking/
+    title: "NVIDIA Networking Documentation (NVIDIA Docs)"
+    checked: 2026-12-09
+    expect: ["data center", "dpu", "bluefield"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

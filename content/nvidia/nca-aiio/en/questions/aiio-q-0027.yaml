@@ -1,0 +1,30 @@
+id: aiio-q-0027
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "placeholder scenario"
+question: "placeholder? (Choose two.)"
+options:
+  - { id: a, text: "Sustained utilisation on a representative job with the planned dataset" }
+  - { id: b, text: "Device count from the purchase order alone" }
+  - { id: c, text: "Checkpoint write behaviour under the planned checkpoint pattern" }
+  - { id: d, text: "A photograph of the installed rack" }
+answer: [a, c]
+explanation:
+  correct: "placeholder correct"
+  wrong:
+    b: "Purchase counts do not prove the integrated node sustains a real job."
+    d: "A photograph proves presence, not performance under representative load."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-h100/
+    title: "NVIDIA DGX H100 (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "cooling", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

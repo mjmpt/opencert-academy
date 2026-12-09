@@ -1,0 +1,15 @@
+id: ccst-q-0063
+exam: ccst-net
+lang: zh-hans
+scenario: "远程员工需要经家庭互联网连接私有访问办公室服务器。策略禁止直接暴露。"
+question: "哪两项设计满足要求？（选两项。）"
+options:
+  - { id: a, text: "带个人验证的远程访问 VPN" }
+  - { id: b, text: "经获准安全路径到达的加固跳板主机" }
+  - { id: c, text: "把 RDP 端口 3389 对全互联网开放" }
+  - { id: d, text: "每台设备共享 Telnet 账户" }
+explanation:
+  correct: "VPN 访问和跳板主机中介提供验证的私有路径，不把桌面协议暴露到互联网。"
+  wrong:
+    c: "直接把 RDP 暴露到互联网是反复出现的勒索软件和暴破风险。"
+    d: "共享明文账户不满足验证和保密目标。"

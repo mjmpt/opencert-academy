@@ -1,0 +1,31 @@
+id: linux-q-0097
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A dashboard shows healthy servers although users report afternoon slowness and swap activity is unalerted."
+question: "Which monitoring change exposes sustained pressure?"
+options:
+  - { id: a, text: "Alert only when free memory reaches zero" }
+  - { id: b, text: "Average all metrics into one daily score" }
+  - { id: c, text: "Remove process level views to simplify graphs" }
+  - { id: d, text: "Alert on sustained load, available memory, swap, and disk await against baselines rather than single averages" }
+answer: [d]
+explanation:
+  correct: "Sustained resource specific thresholds reveal pressure that averages hide."
+  wrong:
+    a: "Free memory excludes reclaimable cache and alarms late or falsely."
+    b: "A single averaged score hides which resource saturates."
+    c: "Process views identify contributors to pressure."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/top.1.html
+    title: "top manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["top", "tasks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

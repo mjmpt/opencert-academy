@@ -1,0 +1,31 @@
+id: pl300-q-0019
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A folder lands one CSV per day with identical columns for 90 days. The model needs one Orders table."
+question: "Which Power Query operation combines the files? (Choose one.)"
+options:
+  - { id: a, text: "Union through a DAX measure" }
+  - { id: b, text: "Merge queries on OrderDate" }
+  - { id: c, text: "Append queries stacking all files" }
+  - { id: d, text: "Group rows by day in the model" }
+answer: [c]
+explanation:
+  correct: "Append stacks same shape sources vertically, giving one Orders table with the combined rows."
+  wrong:
+    a: "DAX measures calculate values and do not ingest files."
+    b: "Merge joins on matching keys rather than stacking daily files."
+    d: "Grouping aggregates rows and loses order level detail."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-query/connectors/
+    title: "Power Query connectors (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Power Query", "connectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

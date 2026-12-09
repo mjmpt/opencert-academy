@@ -1,0 +1,31 @@
+id: aiio-q-0062
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Error counters rise across weeks while performance graphs look ordinary."
+question: "What decision do the counters support?"
+options:
+  - { id: a, text: "Disable monitoring" }
+  - { id: b, text: "Ignore faults until failure" }
+  - { id: c, text: "Drain and replace the device rather than tune the job" }
+  - { id: d, text: "Raise the batch size" }
+answer: [c]
+explanation:
+  correct: "Trending hardware errors are health evidence that changes the action from tuning to replacement."
+  wrong:
+    a: "Disabling monitoring hides the evidence."
+    b: "Waiting converts a managed drain into an incident."
+    d: "Larger batches increase pressure on a distressed device."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+    title: "NVIDIA AI Infrastructure and Operations Associate certification (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

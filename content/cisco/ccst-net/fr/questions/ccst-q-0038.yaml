@@ -1,0 +1,16 @@
+id: ccst-q-0038
+exam: ccst-net
+lang: fr
+scenario: "Un ingénieur demande un rapport sur une panne de port. Le contact sur site sait seulement dire que le voyant a l'air bizarre."
+question: "Quel rapport fournit à l'ingénieur des éléments exploitables ?"
+options:
+  - { id: a, text: "Modèle de l'appareil, libellé du port, couleur, motif et rythme avec une photo bien de face" }
+  - { id: b, text: "L'armoire de brassage est en désordre" }
+  - { id: c, text: "Le réseau semble lent" }
+  - { id: d, text: "Tous les voyants semblent globalement corrects" }
+explanation:
+  correct: "Le libellé exact, la couleur, le motif, le rythme et une photo lisible permettent à l'ingénieur de faire correspondre l'indication à la légende du modèle."
+  wrong:
+    b: "L'état de rangement ne décrit pas l'état de l'équipement."
+    c: "Les impressions subjectives ne sont pas des preuves du panneau avant."
+    d: "Une réassurance vague ne permet pas un diagnostic à distance."

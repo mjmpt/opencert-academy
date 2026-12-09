@@ -1,0 +1,35 @@
+id: ccst-q-0067
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Outbound web browsing works. Direct workstation mail to the internet on port 25 fails. Internal mail submission works."
+question: "Which firewall behaviour best explains the split?"
+options:
+  - { id: a, text: "Outbound TCP port 25 is denied while permitted web ports pass" }
+  - { id: b, text: "All outbound traffic is denied" }
+  - { id: c, text: "Inbound rules block workstation replies" }
+  - { id: d, text: "DNS port 53 is the mail service" }
+answer: [a]
+explanation:
+  correct: "Service specific port policy permits browsing flows while denying direct SMTP egress from workstations."
+  wrong:
+    b: "Working browsing contradicts a total outbound deny."
+    c: "Stateful replies to permitted outbound flows are handled by conversation state."
+    d: "DNS uses port 53 for resolution, not workstation mail submission as described."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

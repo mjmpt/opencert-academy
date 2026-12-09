@@ -1,0 +1,32 @@
+id: aiio-q-0039
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.5]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Collective traffic between compute nodes needs a documented switched system."
+question: "Type the component class that forms the node to node fabric: ____"
+options:
+  - { id: a, text: "checkpoint" }
+  - { id: b, text: "switch" }
+  - { id: c, text: "registry" }
+  - { id: d, text: "dashboard" }
+answer: [b]
+fold_case: true
+explanation:
+  correct: "Switches and adapters form the fabric that carries collective traffic between nodes."
+  wrong:
+    a: "A checkpoint is a saved training state."
+    c: "A registry stores artefacts, not fabric traffic."
+    d: "A dashboard reports state; it does not switch packets."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-superpod/
+    title: "NVIDIA DGX SuperPOD (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

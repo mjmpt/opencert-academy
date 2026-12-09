@@ -1,0 +1,31 @@
+id: jsa-q-0031
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Prices need a new label list with tax added, without changing the original price array."
+question: "Which array method fits a value by value transformation into a new array?"
+options:
+  - { id: a, text: "`forEach` called as if it returned the new list" }
+  - { id: b, text: "`sort` called on the original list in place" }
+  - { id: c, text: "`map`" }
+  - { id: d, text: "`push` used to append mapped values by hand" }
+answer: [c]
+explanation:
+  correct: "`map` returns a new array with the callback result for each item."
+  wrong:
+    a: "`forEach` runs a callback but returns undefined, not a mapped list."
+    b: "`sort` mutates the original order and does not transform values with tax."
+    d: "Manual pushing works but is not the transformation method described."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
+    title: "Array.prototype.map() (MDN)"
+    checked: 2026-12-09
+    expect: ["map()"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

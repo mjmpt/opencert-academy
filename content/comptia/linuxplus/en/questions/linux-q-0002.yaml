@@ -1,0 +1,31 @@
+id: linux-q-0002
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator must record the running kernel release in a ticket before investigating a driver problem."
+question: "Fill in the blank with the command that prints the running kernel release and architecture: ____ -a"
+options:
+  - { id: a, text: "lsb_release" }
+  - { id: b, text: "hostname" }
+  - { id: c, text: "uname" }
+  - { id: d, text: "cat /proc/version" }
+answer: [c]
+explanation:
+  correct: "uname -a reports the running kernel release and machine architecture."
+  wrong:
+    a: "lsb_release describes the distribution, not the running kernel release."
+    b: "hostname prints the host name only."
+    d: "That file is not the standard command for the running release in this ticket form."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: linux-q-0065
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A shared administrator password is suspected known outside the team and must be rotated today."
+question: "Which steps force secure rotation for human accounts?"
+options:
+  - { id: a, text: "Share the new password in a ticket comment for convenience" }
+  - { id: b, text: "Lock SSH keys but leave the shared password unchanged" }
+  - { id: c, text: "Set the password to never expire for administrators" }
+  - { id: d, text: "Set a new unique passphrase per administrator, expire it with passwd -e, and apply aging with chage" }
+answer: [d]
+explanation:
+  correct: "Rotation plus forced change and aging restore per person accountability."
+  wrong:
+    a: "Tickets are not secret stores and sharing defeats rotation."
+    b: "Keys alone do not remove the compromised shared password."
+    c: "Never expiring passwords preserve the audit finding."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/shadow.5.html
+    title: "shadow manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["shadow", "password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

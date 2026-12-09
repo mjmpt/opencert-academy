@@ -1,0 +1,32 @@
+id: pl300-q-0064
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Exploring product detail forces users off the overview page and they lose their place."
+question: "Which two additions help without navigation? (Choose two.)"
+options:
+  - { id: a, text: "A tooltip page showing the hovered product trend" }
+  - { id: b, text: "A tooltip filter configured on the hovered field" }
+  - { id: c, text: "Deleting the overview chart" }
+  - { id: d, text: "Duplicating every visual as a table" }
+  - { id: e, text: "A heavier tooltip with full order detail" }
+answer: [a, b]
+explanation:
+  correct: "Tooltip pages answer the next question on hover, and their filter must match the hovered item to show the right context."
+  wrong:
+    c: "Deleting the overview removes the starting point users need."
+    d: "Duplicated tables worsen the navigation problem."
+    e: "Heavy tooltips lag on hover and defeat the purpose."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks
+    title: "Create report bookmarks in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["bookmark"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

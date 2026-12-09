@@ -1,0 +1,16 @@
+id: ccst-q-0005
+exam: ccst-net
+lang: pt-br
+scenario: "Uma chamada de voz soa picotada enquanto um teste de velocidade no navegador informa alto throughput de download. Os tempos de ping oscilam entre 8 ms e 140 ms."
+question: "Qual métrica adicional explica melhor o áudio picotado?"
+options:
+  - { id: a, text: "Jitter (variação no atraso)" }
+  - { id: b, text: "Maior largura de banda do enlace" }
+  - { id: c, text: "Menor tamanho de pacote" }
+  - { id: d, text: "Throughput melhorado" }
+explanation:
+  correct: "A oscilação no atraso é o jitter, que prejudica a voz interativa mesmo quando o throughput em volume permanece alto."
+  wrong:
+    b: "Alta largura de banda não explica a variação de tempo, e o teste já mostra capacidade disponível."
+    c: "O tamanho do pacote não descreve as oscilações de tempo entre pacotes sucessivos."
+    d: "O teste de velocidade já sugere que o throughput não é o fator limitante da reclamação."

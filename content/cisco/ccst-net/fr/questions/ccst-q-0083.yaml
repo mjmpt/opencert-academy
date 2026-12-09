@@ -1,0 +1,16 @@
+id: ccst-q-0083
+exam: ccst-net
+lang: fr
+scenario: "Deux onglets de navigateur communiquent simultanément avec un même serveur web à l'adresse 203.0.113.10 sur le port 443 sans se perturber mutuellement."
+question: "Qu'est-ce qui distingue les deux conversations au niveau transport ?"
+options:
+  - { id: a, text: "Des ports source différents associés au point de terminaison du serveur" }
+  - { id: b, text: "Des adresses IP de serveur différentes" }
+  - { id: c, text: "Des trames Ethernet différentes uniquement" }
+  - { id: d, text: "Des méthodes HTTP différentes par nécessité" }
+explanation:
+  correct: "Les valeurs de port source distinguent les conversations clientes simultanées vers la même adresse et le même port de service du serveur."
+  wrong:
+    b: "Les deux onglets s'adressent à la même IP de serveur dans ce scénario."
+    c: "Les trames de liaison sont reconstruites localement et ne définissent pas l'identité de conversation de bout en bout."
+    d: "Les onglets peuvent utiliser les mêmes méthodes tandis que les ports source séparent les flux."

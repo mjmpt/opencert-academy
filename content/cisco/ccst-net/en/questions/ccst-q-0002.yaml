@@ -1,0 +1,35 @@
+id: ccst-q-0002
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A packet travels from a laptop through a router to a remote server. A student must state which addresses change as the packet crosses the router."
+question: "Which statement correctly describes addressing across the router hop?"
+options:
+  - { id: a, text: "Destination IP changes, source MAC stays constant" }
+  - { id: b, text: "Destination MAC is rebuilt for the next hop, destination IP stays constant" }
+  - { id: c, text: "Both MAC and IP change at every router" }
+  - { id: d, text: "Port numbers change the destination network" }
+answer: [b]
+explanation:
+  correct: "The IP packet destination stays constant end to end, while each router builds a new frame with new link layer addresses for the next hop."
+  wrong:
+    a: "The reversal is wrong because the gateway frame uses the router MAC on the first link and the destination IP remains the remote server."
+    c: "Only link addresses are rebuilt per hop, the destination IP does not change at each router."
+    d: "Ports identify services on hosts and do not decide the destination network."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9293.txt
+    title: "Transmission Control Protocol (RFC 9293)"
+    checked: 2026-12-09
+    expect: ["Transmission Control Protocol", "three-way handshake"]
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

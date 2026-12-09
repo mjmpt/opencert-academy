@@ -1,0 +1,16 @@
+id: ccst-q-0022
+exam: ccst-net
+lang: fr
+scenario: "Un hôte Linux liste fe80::1ff:fe23:4567%eth0 ainsi qu'une adresse globale commençant par 2400:cb00:2048:1::/64."
+question: "Qu'est-ce que l'adresse fe80 ?"
+options:
+  - { id: a, text: "Une adresse lien local valide sur un seul lien" }
+  - { id: b, text: "Une adresse de bouclage pour l'hôte lui-même" }
+  - { id: c, text: "Une adresse de groupe multicast" }
+  - { id: d, text: "Une adresse de test pour la documentation" }
+explanation:
+  correct: "Les adresses lien local fe80::/10 existent sur chaque interface IPv6 et restent sur le lien local."
+  wrong:
+    b: "L'adresse de bouclage est ::1 et ne quitte jamais l'hôte."
+    c: "Les adresses multicast commencent par ff00::/8."
+    d: "Les exemples de documentation utilisent 2001:db8::/32 dans des plages de test réservées."

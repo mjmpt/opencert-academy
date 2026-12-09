@@ -1,0 +1,33 @@
+id: jsa-q-0033
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A rounding label shows whole units below the true value."
+question: "Code runs `console.log(Math.floor(4.8));` The number printed is ____."
+options:
+  - { id: a, text: "4" }
+  - { id: b, text: "5" }
+  - { id: c, text: "4.8" }
+  - { id: d, text: "8" }
+answer: [a]
+accept:
+  - "4"
+explanation:
+  correct: "`Math.floor` rounds down to the greatest integer not above the input."
+  wrong:
+    b: "Rounding to nearest would give 5, but floor always goes down."
+    c: "Floor returns an integer, not the original decimal."
+    d: "8 is the fractional digit, not the floored result."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math
+    title: "Math (MDN)"
+    checked: 2026-12-09
+    expect: ["Math"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,32 @@
+id: aiio-q-0063
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Fill in the blank from the scenario."
+question: "Type the field family that must be read with temperature and power to spot throttling: ____"
+options:
+  - { id: a, text: "fonts" }
+  - { id: b, text: "clocks" }
+  - { id: c, text: "colours" }
+  - { id: d, text: "titles" }
+answer: [b]
+fold_case: true
+explanation:
+  correct: "SM clock speed shows whether protective limits are reducing delivered performance."
+  wrong:
+    a: "Fonts do not report clock state."
+    c: "Colours do not measure device speed."
+    d: "Titles do not throttle hardware."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+    title: "NVIDIA AI Infrastructure and Operations Associate certification (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

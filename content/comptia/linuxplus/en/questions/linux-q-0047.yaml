@@ -1,0 +1,31 @@
+id: linux-q-0047
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A custom service starts before the network is ready and fails intermittently after reboot on a copied example unit."
+question: "Which unit settings fix ordering and privilege for a network dependent service?"
+options:
+  - { id: a, text: "WantedBy graphical target on a headless server" }
+  - { id: b, text: "After=network-online.target with Wants for that target, plus a dedicated User and absolute ExecStart path" }
+  - { id: c, text: "Before=network-online.target with User=root and a relative ExecStart" }
+  - { id: d, text: "Restart=always with shell pipes inside ExecStart" }
+answer: [b]
+explanation:
+  correct: "Ordering, least privilege user, and absolute paths are the correct unit fundamentals."
+  wrong:
+    a: "Graphical target membership is wrong for a headless server service."
+    c: "The ordering direction is reversed and root execution is unsafe here."
+    d: "Shell syntax does not belong in ExecStart."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/systemd.unit.5.html
+    title: "systemd.unit manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["unit", "systemd"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

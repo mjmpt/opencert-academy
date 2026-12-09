@@ -1,0 +1,31 @@
+id: linux-q-0045
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service is enabled at boot yet returns errors minutes after startup, and manual restart helps briefly."
+question: "How should the two states be reported in the ticket?"
+options:
+  - { id: a, text: "Enabled means active, so the service cannot have failed" }
+  - { id: b, text: "Active means enabled, so boot state needs no check" }
+  - { id: c, text: "Restarting proves the service was disabled at boot" }
+  - { id: d, text: "Enabled describes boot behaviour and active describes current runtime, so report is-enabled and is-active separately" }
+answer: [d]
+explanation:
+  correct: "Enablement and activity are independent states and both must be evidenced."
+  wrong:
+    a: "A service can be enabled and failed at the same time."
+    b: "A service can be active now and disabled for next boot."
+    c: "Manual restart tests runtime, not boot configuration."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

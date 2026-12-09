@@ -1,0 +1,30 @@
+id: aiio-q-0018
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.6]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "placeholder scenario"
+question: "placeholder? (Choose two.)"
+options:
+  - { id: a, text: "DGX appliances provide a validated integrated training platform" }
+  - { id: b, text: "HGX boards require the buyer to accept more integration responsibility" }
+  - { id: c, text: "BlueField DPUs train neural networks faster than GPUs" }
+  - { id: d, text: "Networking products are optional accessories with no effect on training" }
+answer: [a, b]
+explanation:
+  correct: "placeholder correct"
+  wrong:
+    c: "DPUs offload infrastructure services; training math remains on GPUs."
+    d: "Undersized fabric stalls collectives and wastes accelerator capacity."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-systems/
+    title: "NVIDIA DGX Systems (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "power", "cooling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

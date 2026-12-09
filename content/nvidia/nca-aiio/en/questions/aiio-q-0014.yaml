@@ -1,0 +1,31 @@
+id: aiio-q-0014
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A factory inspection model must decide within a tight line side budget while training data arrives centrally."
+question: "Which architecture fits?"
+options:
+  - { id: a, text: "Training on each camera with no shared dataset" }
+  - { id: b, text: "No serving capacity because inspection is not AI" }
+  - { id: c, text: "Central batch training with inference placed at the inspection point" }
+  - { id: d, text: "One central server answering every camera over a slow link" }
+answer: [c]
+explanation:
+  correct: "Latency and link constraints push inference toward the edge while training stays centralised and governed."
+  wrong:
+    a: "Shared datasets and versioning belong in central training."
+    b: "Line side inference is a standard AI serving pattern."
+    d: "Slow links and latency budgets make distant central inference risky."
+sources:
+  - url: https://www.nvidia.com/en-us/industries/
+    title: "NVIDIA Industries (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "virtual"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

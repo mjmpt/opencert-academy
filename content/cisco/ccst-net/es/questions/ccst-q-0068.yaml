@@ -1,0 +1,16 @@
+id: ccst-q-0068
+exam: ccst-net
+lang: es
+scenario: "Una regla de permiso específica para un recurso compartido de servidor se escribe debajo de una denegación amplia para el mismo tráfico. El recurso compartido sigue fallando y los registros citan la regla de denegación."
+question: "¿Qué principio de reglas explica el fallo?"
+options:
+  - { id: a, text: "Prevalece la primera regla coincidente, por lo que la denegación amplia anterior eclipsa el permiso" }
+  - { id: b, text: "La denegación implícita siempre permite un flujo" }
+  - { id: c, text: "Los firewalls con estado ignoran el orden de las reglas" }
+  - { id: d, text: "Las líneas de registro nunca identifican reglas" }
+explanation:
+  correct: "La evaluación ordenada se detiene en la primera coincidencia, por lo que la posición importa tanto como la intención de permitir."
+  wrong:
+    b: "La denegación implícita rechaza el tráfico sin coincidencia al final de la lista."
+    c: "La inspección con estado sigue aplicando una política ordenada para los nuevos flujos."
+    d: "Los registros de sesión suelen registrar la regla decisiva para un flujo."

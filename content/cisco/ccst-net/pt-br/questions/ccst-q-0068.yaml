@@ -1,0 +1,16 @@
+id: ccst-q-0068
+exam: ccst-net
+lang: pt-br
+scenario: "Uma permissão específica para um compartilhamento de servidor é escrita abaixo de uma negação ampla para o mesmo tráfego. O compartilhamento ainda falha e os logs citam a regra de negação."
+question: "Qual princípio de regras explica a falha?"
+options:
+  - { id: a, text: "A primeira regra correspondente vence, então a negação ampla anterior oculta a permissão" }
+  - { id: b, text: "A negação implícita sempre permite um fluxo" }
+  - { id: c, text: "Firewalls com estado ignoram a ordem das regras" }
+  - { id: d, text: "Linhas de log nunca identificam regras" }
+explanation:
+  correct: "A avaliação ordenada para na primeira correspondência, então a posição importa tanto quanto a intenção de permissão."
+  wrong:
+    b: "A negação implícita recusa tráfego sem correspondência no final da lista."
+    c: "A inspeção com estado ainda segue a política ordenada para novos fluxos."
+    d: "Logs de sessão normalmente registram a regra decisiva para um fluxo."

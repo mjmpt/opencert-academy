@@ -1,0 +1,32 @@
+id: pl300-q-0078
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Stakeholders quote averages for every question in a steering meeting."
+question: "Which two pairings of statistic to question are correct? (Choose two.)"
+options:
+  - { id: a, text: "Typical order size under skew calls for a sum of all orders" }
+  - { id: b, text: "Future range questions call for a constant line only" }
+  - { id: c, text: "Service level questions call for the mean alone" }
+  - { id: d, text: "Typical order size under skew calls for a median" }
+  - { id: e, text: "Spread and service level questions call for a percentile" }
+answer: [d, e]
+explanation:
+  correct: "Medians describe typical values under skew, and percentiles answer spread and threshold questions that means conceal."
+  wrong:
+    a: "A grand sum answers total questions, not typical order size."
+    b: "Future ranges come from forecasts with bands, not constant lines."
+    c: "Means hide the tail behaviour service levels depend on."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

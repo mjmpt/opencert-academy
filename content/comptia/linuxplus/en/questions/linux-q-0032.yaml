@@ -1,0 +1,31 @@
+id: linux-q-0032
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script deletes uploads using a shell glob loop and fails when a filename contains a newline and a space."
+question: "What is the robust replacement pattern?"
+options:
+  - { id: a, text: "Use find with -print0 piped to xargs -0 so each filename is passed as one null delimited argument" }
+  - { id: b, text: "Quote the glob and rely on word splitting to handle newlines" }
+  - { id: c, text: "Sort filenames alphabetically before deletion" }
+  - { id: d, text: "Use ls parsing because ls quotes unusual names" }
+answer: [a]
+explanation:
+  correct: "Null delimited streams are the safe convention for arbitrary filenames in scripts."
+  wrong:
+    b: "Quoting does not fix glob expansion and newline splitting here."
+    c: "Sorting does not make parsing safe."
+    d: "Parsing ls output is fragile for unusual names."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["permissions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

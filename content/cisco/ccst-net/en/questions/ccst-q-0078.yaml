@@ -1,0 +1,33 @@
+id: ccst-q-0078
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.2]
+type: fill
+fold_case: true
+accept: ["tcp.analysis.retransmission"]
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After saving a capture, the analyst wants only retransmission marked packets displayed without deleting anything."
+question: "Fill the blank with the Wireshark display filter field sequence: ____"
+options:
+  - { id: a, text: "tcp.analysis.retransmission" }
+  - { id: b, text: "tcp.port == 445" }
+  - { id: c, text: "dns.flags.response" }
+  - { id: d, text: "http.request" }
+answer: [a]
+explanation:
+  correct: "The tcp.analysis.retransmission display filter highlights TCP retransmission analysis flags in the saved capture."
+  wrong:
+    b: "That filter selects service port 445 traffic rather than retransmissions."
+    c: "That filter selects DNS responses."
+    d: "That filter selects HTTP requests."
+sources:
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+    title: "Capturing Live Network Data (Wireshark User Guide)"
+    checked: 2026-12-09
+    expect: ["Capturing live network data", "capture engine", "network interfaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

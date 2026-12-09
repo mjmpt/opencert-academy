@@ -1,0 +1,31 @@
+id: pl300-q-0053
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A percentage column summed by default makes a discount rate visual exceed 100 percent."
+question: "What is the durable fix? (Choose one.)"
+options:
+  - { id: a, text: "Use a ratio measure built with DIVIDE so logic travels to every visual" }
+  - { id: b, text: "Sort the visual descending" }
+  - { id: c, text: "Change the chart colour palette" }
+  - { id: d, text: "Reduce the font size on the visual" }
+answer: [a]
+explanation:
+  correct: "Ratio measures carry correct aggregation logic into every visual, while default column sums corrupt percentage columns."
+  wrong:
+    b: "Sorting changes order, not the summed percentage values."
+    c: "Palette changes presentation only."
+    d: "Font size does not change aggregation logic."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

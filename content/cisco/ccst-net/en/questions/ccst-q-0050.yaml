@@ -1,0 +1,31 @@
+id: ccst-q-0050
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PC moves to a new wall point in the same VLAN. Minutes later traffic works without administrator changes."
+question: "Which mechanism most likely healed forwarding?"
+options:
+  - { id: a, text: "The next outbound frame relearned the MAC on the new port" }
+  - { id: b, text: "The switch rebooted automatically" }
+  - { id: c, text: "A VLAN trunk was created" }
+  - { id: d, text: "DHCP changed the subnet" }
+answer: [a]
+explanation:
+  correct: "Source learning updates the port for a moved device on its next transmitted frame."
+  wrong:
+    b: "No reboot is needed for normal relearn behaviour."
+    c: "Same VLAN moves need no trunk change."
+    d: "Subnet change would break addressing rather than heal it silently."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

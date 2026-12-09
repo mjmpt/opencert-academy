@@ -1,0 +1,32 @@
+id: pl300-q-0016
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.2]
+type: fill
+fold_case: false
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A loader must flag rows where Amount failed conversion without stopping the whole refresh."
+question: "Complete the M expression pattern: each ____ Value.Is(_, type number) otherwise false gives a validity flag per row."
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+answer: [a]
+explanation:
+  correct: "The try expression evaluates the conversion test and returns the otherwise result instead of raising an error row."
+  wrong:
+    b: "each is already the row iterator keyword in the pattern, not the error guard."
+    c: "trye is not an M keyword."
+    d: "catch is not the M guard keyword in this pattern."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-query/connectors/
+    title: "Power Query connectors (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Power Query", "connectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

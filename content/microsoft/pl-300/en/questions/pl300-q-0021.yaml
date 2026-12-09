@@ -1,0 +1,31 @@
+id: pl300-q-0021
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a merge expand, the row count jumps from 100000 orders to 340000 rows. Orders were duplicated."
+question: "What is the most likely cause? (Choose one.)"
+options:
+  - { id: a, text: "The Orders table needs a DAX measure instead" }
+  - { id: b, text: "Left outer joins always triple row counts" }
+  - { id: c, text: "The expand step needs more columns selected" }
+  - { id: d, text: "The lookup table has duplicate keys, so expansion multiplies fact rows" }
+answer: [d]
+explanation:
+  correct: "Expanding a lookup with duplicate keys matches each fact row to several dimension rows and inflates the result."
+  wrong:
+    a: "Measure choice does not change row counts in a query."
+    b: "Left outer joins preserve left rows; growth indicates non unique matches on the right."
+    c: "Selecting more fields does not multiply rows."
+sources:
+  - url: https://learn.microsoft.com/en-us/powerquery-m/table-join
+    title: "Table.Join Power Query M (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Table.Join", "Joins"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

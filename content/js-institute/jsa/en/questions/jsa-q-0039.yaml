@@ -1,0 +1,31 @@
+id: jsa-q-0039
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A label must be swapped in a sentence and the found part reused in the replacement."
+question: "Which replacement pattern inserts the first captured group?"
+options:
+  - { id: a, text: "Using `{1}` in the replacement string" }
+  - { id: b, text: "Using `%1` in the replacement string" }
+  - { id: c, text: "Using `$1` in the replacement string" }
+  - { id: d, text: "Using a variable written as `group1` with no marker" }
+answer: [c]
+explanation:
+  correct: "In a replacement string, `$1` through `$9` insert captured groups."
+  wrong:
+    a: "Braces are literal text in the replacement, not a group reference."
+    b: "Percent signs are literal in the replacement string."
+    d: "A bare name is literal text unless it is a function return value used by replace."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace
+    title: "String.prototype.replace() (MDN)"
+    checked: 2026-12-09
+    expect: ["replace()"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

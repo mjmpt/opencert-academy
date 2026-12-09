@@ -1,0 +1,16 @@
+id: ccst-q-0035
+exam: ccst-net
+lang: fr
+scenario: "Un ordinateur portable Windows s'associe au Wi-Fi du bureau mais affiche 169.254.9.14. L'utilisateur exige d'abord une correction du navigateur."
+question: "Quelle interprétation est correcte ?"
+options:
+  - { id: a, text: "L'association a réussi mais DHCP n'a pas attribué d'adresse utilisable" }
+  - { id: b, text: "Il est prouvé que DNS est en panne" }
+  - { id: c, text: "Le mot de passe sans fil est incorrect" }
+  - { id: d, text: "Le certificat du serveur a expiré" }
+explanation:
+  correct: "Une adresse de secours 169.254 apparaît après l'association Wi-Fi lorsque l'obtention du bail DHCP échoue."
+  wrong:
+    b: "Le DNS ne peut pas être évalué tant qu'une adresse réelle et une passerelle n'existent pas."
+    c: "Un mot de passe erroné bloquerait normalement l'association avant l'attribution d'une adresse de secours."
+    d: "L'état du certificat se situe en aval de l'adressage de base."

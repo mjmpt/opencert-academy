@@ -1,0 +1,35 @@
+id: ccst-q-0055
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Wireshark session must prove what happened during a ten second stall on a file share. The interface is busy with unrelated traffic."
+question: "Which capture setup best limits recorded traffic?"
+options:
+  - { id: a, text: "Capture filter for the server host applied before recording" }
+  - { id: b, text: "Display filter chosen after a week of recording" }
+  - { id: c, text: "Promiscuous capture of the whole building for a month" }
+  - { id: d, text: "Screenshot of the packet list only" }
+answer: [a]
+explanation:
+  correct: "A host capture filter records only the relevant conversation and keeps evidence manageable."
+  wrong:
+    b: "Recording everything first wastes storage and may miss the window."
+    c: "Indiscriminate long captures violate privacy and practicality."
+    d: "Screenshots cannot be refiltered or audited later."
+sources:
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+    title: "Capturing Live Network Data (Wireshark User Guide)"
+    checked: 2026-12-09
+    expect: ["Capturing live network data", "capture engine", "network interfaces"]
+  - url: https://man7.org/linux/man-pages/man8/tcpdump.8.html
+    title: "tcpdump(8) Linux manual page"
+    checked: 2026-12-09
+    expect: ["capture file", "network interface"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

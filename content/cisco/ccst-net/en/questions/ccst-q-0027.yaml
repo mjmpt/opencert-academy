@@ -1,0 +1,30 @@
+id: ccst-q-0027
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new rack needs links between buildings at distances beyond copper limits plus desk drops inside rooms."
+question: "Which two media choices are appropriate? (Choose two.)"
+options:
+  - { id: a, text: "Fibre for inter building runs beyond copper reach" }
+  - { id: b, text: "Cat rated twisted pair for in room desk drops" }
+  - { id: c, text: "Coax television cable as Ethernet desk drops" }
+  - { id: d, text: "RJ-11 leads for switch uplinks" }
+answer: [a, b]
+explanation:
+  correct: "Fibre serves long inter building paths, and twisted pair with RJ-45 serves in room Ethernet drops."
+  wrong:
+    c: "Television coax is not a modern Ethernet drop medium."
+    d: "RJ-11 telephone leads must not serve switch uplinks."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

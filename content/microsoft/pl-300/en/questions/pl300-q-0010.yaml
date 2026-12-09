@@ -1,0 +1,31 @@
+id: pl300-q-0010
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Profiling an Orders query shows the Amount column has 12 error values and the CustomerID key column has 400 empty values."
+question: "Which response matches the evidence? (Choose one.)"
+options:
+  - { id: a, text: "Hide both columns and publish anyway" }
+  - { id: b, text: "Delete the Orders table from the model" }
+  - { id: c, text: "Replace every error with zero and load the model" }
+  - { id: d, text: "Fix empty keys before relationships, and investigate the amount errors by count and cause" }
+answer: [d]
+explanation:
+  correct: "Empty key values break relationships and joins, while a small error count should be isolated and sized before choosing a remedy."
+  wrong:
+    a: "Hiding columns does not repair broken keys or wrong amounts."
+    b: "Deleting the fact table removes the data the report exists to show."
+    c: "Blanket zero replacement hides the amount problem and does nothing for empty keys."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types
+    title: "Data types in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["data type", "Data types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

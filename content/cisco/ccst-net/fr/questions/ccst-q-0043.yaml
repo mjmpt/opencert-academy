@@ -1,0 +1,16 @@
+id: ccst-q-0043
+exam: ccst-net
+lang: fr
+scenario: "Un administrateur de commutateur doit accéder à l'équipement pendant que le réseau IP est hors service. Un câble console bleu et un port USB inutilisé sont disponibles selon la conception du modèle."
+question: "Quel port fournit la voie de récupération ?"
+options:
+  - { id: a, text: "Port console pour un accès CLI hors bande" }
+  - { id: b, text: "Logement SFP de trafic" }
+  - { id: c, text: "Port d'accès PoE" }
+  - { id: d, text: "Supposition liée au port hôte USB de type imprimante" }
+explanation:
+  correct: "L'accès console atteint la CLI indépendamment de l'état de l'adressage réseau et du routage."
+  wrong:
+    b: "Les logements SFP accueillent des modules de trafic, et non des sessions de récupération locale."
+    c: "Les ports d'accès PoE acheminent le trafic des terminaux et l'alimentation."
+    d: "Les ports USB servent aux images et aux fichiers selon la politique du modèle, et non pour des sessions console supposées dans ce scénario."

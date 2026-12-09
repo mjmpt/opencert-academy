@@ -1,0 +1,31 @@
+id: jsa-q-0026
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Instance methods should not show up when listing a ticket own field keys."
+question: "Where do class methods live, and what follows for `Object.keys`?"
+options:
+  - { id: a, text: "As own enumerable properties on each instance" }
+  - { id: b, text: "On the prototype, so `Object.keys` lists own fields only" }
+  - { id: c, text: "On the class name as data fields only" }
+  - { id: d, text: "In a private scope hidden from the prototype" }
+answer: [b]
+explanation:
+  correct: "Class methods are placed on the prototype and are not own enumerable instance fields."
+  wrong:
+    a: "They are not copied onto each instance as own properties."
+    c: "Methods are prototype members, not static data fields."
+    d: "Private scope concerns `#` fields, not ordinary methods."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
+    title: "Classes (MDN)"
+    checked: 2026-12-09
+    expect: ["class", "constructor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

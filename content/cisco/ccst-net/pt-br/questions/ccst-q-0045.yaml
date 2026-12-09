@@ -1,0 +1,15 @@
+id: ccst-q-0045
+exam: ccst-net
+lang: pt-br
+scenario: "Um inventário de rack precisa registrar dados de transceptores para trabalhos futuros de cabeamento."
+question: "Quais dois itens pertencem ao mapa de portas para uplinks de fibra? (Escolha duas.)"
+options:
+  - { id: a, text: "Tipo de módulo instalado e modo da fibra" }
+  - { id: b, text: "Classe de velocidade na etiqueta do slot conforme o módulo" }
+  - { id: c, text: "Cor favorita do cabo escolhida pelo instalador" }
+  - { id: d, text: "Nomes dos usuários das mesas para portas de acesso na fileira do rack" }
+explanation:
+  correct: "O tipo de módulo, o modo e a classe de velocidade determinam qual cabo e equipamento da outra ponta o uplink exige."
+  wrong:
+    c: "Preferências de cor de cabo não trazem nenhum requisito técnico."
+    d: "Nomes de usuários de acesso pertencem aos registros de endpoints, não aos dados do módulo de fibra."

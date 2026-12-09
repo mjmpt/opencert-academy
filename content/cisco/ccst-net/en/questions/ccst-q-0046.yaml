@@ -1,0 +1,35 @@
+id: ccst-q-0046
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A PC at 192.168.20.44/24 must reach a partner PC at 192.168.20.50/24 in the same room."
+question: "Which delivery path is correct?"
+options:
+  - { id: a, text: "Direct MAC resolution through the local switch with no gateway involved" }
+  - { id: b, text: "Frames to the default gateway MAC first" }
+  - { id: c, text: "Packets routed to the internet provider" }
+  - { id: d, text: "Broadcast to every subnet in the firm" }
+answer: [a]
+explanation:
+  correct: "Same subnet destinations are resolved directly at link layer and switched locally."
+  wrong:
+    b: "Gateways handle remote destinations outside the local network."
+    c: "Provider routing is unnecessary for same subnet delivery."
+    d: "Broadcasts stay inside the local broadcast domain and do not reach every subnet."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+  - url: https://www.rfc-editor.org/rfc/rfc826.txt
+    title: "Ethernet Address Resolution Protocol (RFC 826)"
+    checked: 2026-12-09
+    expect: ["Address Resolution Protocol", "Ethernet address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

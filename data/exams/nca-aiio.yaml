@@ -1,0 +1,58 @@
+# NVIDIA, exam NCA-AIIO. Facts read on 2026-12-05 from https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+exams:
+  - id: nca-aiio
+    vendor: NVIDIA
+    name: "NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO)"
+    code: NCA-AIIO
+    version: "not stated on the page"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "to confirm: language not captured when the page was read."
+    question_count: "50"
+    question_types: ["to confirm (not captured; NCA-GENL page says multiple choice)"]
+    duration_minutes: 60
+    passing_score: "to confirm (not on the page)"
+    aliases: ["NCA-AIIO", "NVIDIA AI Infrastructure and Operations Associate", "NCAAIIO"]
+    practice: { questions: 50, minutes: 60, scale_min: 0, scale_max: 100, pass: 70 }
+    price_usd: 125
+    retirement: not stated
+    level: associate
+    checked: 2026-12-05
+    sources:
+      - https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+    notes: "AI-related, infrastructure side (GPU, networking, data center). Valid two years; recertify by retaking. Practice block pass mark is a placeholder, not vendor data. Full name of the exam as shown by NVIDIA to confirm."
+    domains:
+      - id: aiio-1
+        name: Essential AI Knowledge
+        weight: "38%"
+        objectives:
+          - { id: aiio-1.1, name: Describe the NVIDIA software stack used in AI environments }
+          - { id: aiio-1.2, name: Compare training and inference architecture requirements }
+          - { id: aiio-1.3, name: "Distinguish AI, machine learning, and deep learning" }
+          - { id: aiio-1.4, name: Explain what has driven recent AI improvement and adoption }
+          - { id: aiio-1.5, name: Explain key AI use cases and industries }
+          - { id: aiio-1.6, name: Explain the purpose and use cases of NVIDIA solutions }
+          - { id: aiio-1.7, name: Describe software components across the AI development and deployment lifecycle }
+          - { id: aiio-1.8, name: Compare GPU and CPU architectures }
+      - id: aiio-2
+        name: AI Infrastructure
+        weight: "40%"
+        objectives:
+          - { id: aiio-2.1, name: Identify hardware requirements for AI training use cases }
+          - { id: aiio-2.2, name: Scale GPU infrastructure for different use cases }
+          - { id: aiio-2.3, name: Explain power and cooling requirements in a data center }
+          - { id: aiio-2.4, name: "Weigh the advantages, challenges, and considerations of on-premises versus cloud infrastructure" }
+          - { id: aiio-2.5, name: Identify components and considerations of an accelerated computing cluster }
+          - { id: aiio-2.6, name: Identify facility requirements }
+          - { id: aiio-2.7, name: Determine networking requirements for AI workloads }
+          - { id: aiio-2.8, name: Describe data center networking protocols and key concepts }
+          - { id: aiio-2.9, name: Identify high-speed network options and their use cases }
+          - { id: aiio-2.10, name: Explain the purpose and benefits of a DPU in a data center }
+      - id: aiio-3
+        name: AI Operations
+        weight: "22%"
+        objectives:
+          - { id: aiio-3.1, name: Describe AI data center management and monitoring essentials }
+          - { id: aiio-3.2, name: Describe AI cluster orchestration and job scheduling essentials }
+          - { id: aiio-3.3, name: Identify key measures and criteria for monitoring GPUs }
+          - { id: aiio-3.4, name: Identify considerations for virtualizing accelerated infrastructure }

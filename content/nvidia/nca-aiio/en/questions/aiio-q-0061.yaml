@@ -1,0 +1,31 @@
+id: aiio-q-0061
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Utilisation reads full while throughput falls and clocks are reduced at high temperature."
+question: "Which combination explains the slowdown?"
+options:
+  - { id: a, text: "Healthy saturation proved by utilisation alone" }
+  - { id: b, text: "A dashboard refresh fault" }
+  - { id: c, text: "Model accuracy improving silently" }
+  - { id: d, text: "Thermal or power throttling lowers clocks while kernels stay busy" }
+answer: [d]
+explanation:
+  correct: "Temperature, power, and clocks together reveal protective throttling that utilisation hides."
+  wrong:
+    a: "Utilisation alone cannot prove useful saturation."
+    b: "Refresh faults do not lower device clocks."
+    c: "Accuracy does not explain clock reduction."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+    title: "NVIDIA AI Infrastructure and Operations Associate certification (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

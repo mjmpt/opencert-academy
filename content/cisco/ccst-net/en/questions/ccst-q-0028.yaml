@@ -1,0 +1,35 @@
+id: ccst-q-0028
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A tablet works on dock Wi-Fi, slows near a running microwave oven, and works outdoors on cellular data."
+question: "Which pairing of technologies and behaviours is correct?"
+options:
+  - { id: a, text: "Wi-Fi is a LAN radio service affected by interference, cellular is carrier WAN mobility" }
+  - { id: b, text: "Wi-Fi is WAN and cellular is PAN" }
+  - { id: c, text: "Microwaves affect wired Ethernet most" }
+  - { id: d, text: "Cellular is a wired LAN service" }
+answer: [a]
+explanation:
+  correct: "Wi-Fi shares 2.4 GHz spectrum with appliances, while cellular provides wide area carrier mobility."
+  wrong:
+    b: "Scopes are reversed and wrong."
+    c: "Shielded guided copper is largely insulated from microwave leakage."
+    d: "Cellular arrives by radio from carrier cells, not building cables."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+    title: "Capturing Live Network Data (Wireshark User Guide)"
+    checked: 2026-12-09
+    expect: ["Capturing live network data", "capture engine", "network interfaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

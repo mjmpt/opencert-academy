@@ -1,0 +1,31 @@
+id: jsa-q-0034
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A saved draft in JSON loses a function field and an undefined field without warning."
+question: "What does `JSON.stringify` do with those values in an object?"
+options:
+  - { id: a, text: "It stores them as readable text markers" }
+  - { id: b, text: "It omits function and undefined valued properties" }
+  - { id: c, text: "It throws an error for any function value" }
+  - { id: d, text: "It converts them to null in objects" }
+answer: [b]
+explanation:
+  correct: "In objects, JSON.stringify skips properties whose values are undefined, functions, or symbols."
+  wrong:
+    a: "Those values are omitted, not written as markers."
+    c: "Stringifying an object with such fields does not throw."
+    d: "In arrays they become null, but in objects they are omitted."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON
+    title: "JSON (MDN)"
+    checked: 2026-12-09
+    expect: ["JSON"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

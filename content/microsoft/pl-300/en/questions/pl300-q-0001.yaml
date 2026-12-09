@@ -1,0 +1,31 @@
+id: pl300-q-0001
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A dashboard ticket says the published report works on the analyst laptop but scheduled refresh fails every night. The source is a SQL Server on the company network."
+question: "What is the most likely missing piece in the refresh path? (Choose one.)"
+options:
+  - { id: a, text: "An on-premises data gateway installed on a reachable server inside the company network" }
+  - { id: b, text: "A live connection to the report file on the analyst laptop" }
+  - { id: c, text: "A larger page size on the report canvas" }
+  - { id: d, text: "A scheduled refresh time that matches office hours in the source timezone" }
+answer: [a]
+explanation:
+  correct: "The Power BI service cannot reach an on-premises SQL Server directly, so a gateway inside the network must relay refresh traffic to the source."
+  wrong:
+    b: "Live connection targets a semantic model, not a report file on a laptop."
+    c: "Canvas size affects layout, not whether the service can reach the source."
+    d: "Refresh timing does not create network reachability to a local network source."
+sources:
+  - url: https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-onprem
+    title: "What is an on-premises data gateway (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["on-premises data gateway", "gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
