@@ -1,0 +1,32 @@
+id: pl300-q-0027
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A published dataset refresh fails at combine steps that worked in Desktop. Sources span a warehouse and a file share."
+question: "Which two checks are relevant? (Choose two.)"
+options:
+  - { id: a, text: "Bookmarks are published with the report" }
+  - { id: b, text: "Visual titles use smaller fonts" }
+  - { id: c, text: "Privacy levels are set so the sources may be combined" }
+  - { id: d, text: "Service credentials and gateway reachability for each source" }
+  - { id: e, text: "The report page has a phone layout" }
+answer: [c, d]
+explanation:
+  correct: "Combine behaviour depends on privacy levels, and service refresh depends on credentials and gateway reachability that Desktop success does not prove."
+  wrong:
+    a: "Bookmarks store views and do not affect source combining."
+    b: "Font choices do not affect query credential or privacy behaviour."
+    e: "Phone layout is presentation, unrelated to refresh combine steps."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-query/connectors/
+    title: "Power Query connectors (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Power Query", "connectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

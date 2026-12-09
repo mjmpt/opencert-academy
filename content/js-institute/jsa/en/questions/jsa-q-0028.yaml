@@ -1,0 +1,31 @@
+id: jsa-q-0028
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Code checks whether a method belongs to the shared prototype or to one instance."
+question: "Which test shows that two instances share the class method?"
+options:
+  - { id: a, text: "Checking that each instance has the method as an own key" }
+  - { id: b, text: "Calling `Object.keys` and expecting the method name" }
+  - { id: c, text: "Expecting each instance to hold a separate method copy" }
+  - { id: d, text: "Comparing `a.method === b.method` for two instances" }
+answer: [d]
+explanation:
+  correct: "Both instances resolve the method through the same prototype, so the function value is identical."
+  wrong:
+    a: "The method is inherited, not an own enumerable key."
+    b: "`Object.keys` would not list the prototype method."
+    c: "Instances share the prototype method rather than copying it."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/prototype
+    title: "Object.prototype (MDN)"
+    checked: 2026-12-09
+    expect: ["prototype"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

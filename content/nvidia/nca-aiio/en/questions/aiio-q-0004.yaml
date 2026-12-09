@@ -1,0 +1,31 @@
+id: aiio-q-0004
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team proposes running a latency sensitive chat service on the busy training cluster."
+question: "Why is that a poor default home for the service?"
+options:
+  - { id: a, text: "Training nodes are queue oriented and shared, so waiting time and neighbour jobs add latency to every request" }
+  - { id: b, text: "Training GPUs cannot run inference models at all" }
+  - { id: c, text: "Inference needs no GPU memory" }
+  - { id: d, text: "Chat services must train continuously to stay accurate" }
+answer: [a]
+explanation:
+  correct: "Inference needs predictable serving capacity and low tail latency, while training capacity is batch oriented and contended."
+  wrong:
+    b: "GPUs do run inference; the issue is contention and latency, not capability."
+    c: "Inference still needs device memory for parameters and batches."
+    d: "Serving does not retrain the model per request."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+    title: "NVIDIA AI Infrastructure and Operations Associate certification (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

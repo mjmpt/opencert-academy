@@ -1,0 +1,31 @@
+id: jsa-q-0056
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A generator return value is read from the final step of manual iteration."
+question: "Which field carries the generator return value?"
+options:
+  - { id: a, text: "The `value` field where `done` is false" }
+  - { id: b, text: "A separate `return` field on the iterator" }
+  - { id: c, text: "The next yielded number after completion" }
+  - { id: d, text: "The `value` field of the result where `done` is true" }
+answer: [d]
+explanation:
+  correct: "When a generator returns, the final `next()` result has done true and its value is the return value."
+  wrong:
+    a: "Intermediate yields have done false."
+    b: "There is no separate return field on the result object."
+    c: "No further yield follows completion."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*
+    title: "function* declarations (MDN)"
+    checked: 2026-12-09
+    expect: ["generator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

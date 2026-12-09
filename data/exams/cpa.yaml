@@ -1,0 +1,79 @@
+# C++ Institute (OpenEDG), exam CPA-21-02. Facts read on 2026-12-05 from cppinstitute.org/cpa (certification page with syllabus section).
+exams:
+  - id: cpa
+    vendor: C++ Institute (OpenEDG)
+    name: "CPA: C++ Certified Associate Programmer"
+    code: CPA-21-02
+    version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "Languages as listed on the certification page on 2026-12-05."
+    question_count: "40 (each item has its own weight and point value, max 200 points)"
+    question_types: [single-choice, multiple-choice]
+    duration_minutes: 65
+    passing_score: "70% cumulative of total points (not a simple average of blocks)"
+    aliases: ["CPA", "CPA-21-02", "C++ Certified Associate Programmer"]
+    practice: { questions: 40, minutes: 65, scale_min: 0, scale_max: 100, pass: 70 }
+    price_usd: "from 325 (exam); from 375 (exam + retake)"
+    retirement: "not stated for CPA-21-02"
+    level: associate
+    checked: 2026-12-05
+    sources:
+      - https://cppinstitute.org/cpa
+    notes: "65 minutes exam plus about 10 minutes NDA/tutorial. Delivery: Pearson VUE / OnVUE online proctoring. No formal prerequisites. Next: CPP (C++ Certified Professional Programmer)."
+    domains:
+      - id: cpa-1
+        name: Types and Operators
+        weight: "24.5%"
+        objectives:
+          - { id: cpa-1.1, name: "Apply unary, binary, and ternary operators; understand precedence and associativity" }
+          - { id: cpa-1.2, name: "Use arithmetic, relational, logical, bitwise, assignment, increment/decrement, and short-circuit operators" }
+          - { id: cpa-1.3, name: "Apply the ternary conditional operator (?:)" }
+          - { id: cpa-1.4, name: "Recognize predefined standard types, data ranges, and internal representations" }
+          - { id: cpa-1.5, name: "Use literals in various forms (decimal, octal, hexadecimal, binary, floating-point, char, bool)" }
+          - { id: cpa-1.6, name: "Work with std::string objects, escape sequences, and string operations (e.g., compare, size, substr, insert)" }
+          - { id: cpa-1.7, name: "Declare and manipulate aggregates (vectors, arrays, structures, unions, enums)" }
+          - { id: cpa-1.8, name: "Understand type conversion rules, type casting, promotion, and the sizeof operator" }
+          - { id: cpa-1.9, name: "Apply declaration modifiers (signed, unsigned, static, const)" }
+      - id: cpa-2
+        name: Control and Exceptions
+        weight: "18%"
+        objectives:
+          - { id: cpa-2.1, name: "Use conditional statements (if, else), loops (while, do, for), and control flow keywords (break, continue, goto)" }
+          - { id: cpa-2.2, name: "Apply multiple-selection constructs (switch, case, default)" }
+          - { id: cpa-2.3, name: Understand the use of the return statement to exit functions }
+          - { id: cpa-2.4, name: "Understand exception handling mechanisms (try, catch, throw, catch-all)" }
+          - { id: cpa-2.5, name: Recognize exception hierarchies and use the throw() specifier in function declarations }
+      - id: cpa-3
+        name: Functions and Preprocessor Directives
+        weight: "17.5%"
+        objectives:
+          - { id: cpa-3.1, name: "Define, declare, and invoke functions with correct syntax" }
+          - { id: cpa-3.2, name: Use typed and void functions with appropriate return statements }
+          - { id: cpa-3.3, name: Overload functions and assign default parameter values }
+          - { id: cpa-3.4, name: "Pass arguments by value, reference, and pointer" }
+          - { id: cpa-3.5, name: Implement recursion }
+          - { id: cpa-3.6, name: Apply conventions for main() function declarations }
+          - { id: cpa-3.7, name: "Use preprocessor directives for conditional compilation (#if, #endif, #else, #ifdef)" }
+          - { id: cpa-3.8, name: Define parameterized and non-parameterized macros and understand macro expansion }
+      - id: cpa-4
+        name: Pointers
+        weight: "11%"
+        objectives:
+          - { id: cpa-4.1, name: "Declare and initialize pointers to variables, objects, functions, and aggregates" }
+          - { id: cpa-4.2, name: Dereference pointers and use the address-of operator (&) }
+          - { id: cpa-4.3, name: Perform pointer arithmetic and comparisons }
+          - { id: cpa-4.4, name: "Manage dynamic memory with new, delete, delete[], and avoid memory leaks" }
+      - id: cpa-5
+        name: Classes and Namespaces
+        weight: "29%"
+        objectives:
+          - { id: cpa-5.1, name: "Understand OOP principles: inheritance, encapsulation, polymorphism, abstraction" }
+          - { id: cpa-5.2, name: "Define classes, apply access specifiers, and use class components with the :: operator and this pointer" }
+          - { id: cpa-5.3, name: "Declare and invoke constructors and destructors, including default, copy, and explicit constructors" }
+          - { id: cpa-5.4, name: Overload class member functions and operators }
+          - { id: cpa-5.5, name: "Implement inheritance (single, multiple), manage visibility, and understand access levels" }
+          - { id: cpa-5.6, name: "Work with class type compatibility, casting between types, and use static_cast, dynamic_cast" }
+          - { id: cpa-5.7, name: "Override methods, use virtual and polymorphic functions, and apply const in objects and members" }
+          - { id: cpa-5.8, name: Use friend classes and functions }
+          - { id: cpa-5.9, name: "Define and use namespaces, including anonymous and named namespaces, aliases, and the scope resolution operator (::)" }

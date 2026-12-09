@@ -1,0 +1,31 @@
+id: aiio-q-0040
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A leased hall passes rent checks yet cannot carry the heaviest planned racks."
+question: "Which facility check was skipped?"
+options:
+  - { id: a, text: "Structural floor loading for dense rows" }
+  - { id: b, text: "Curtain colour approval" }
+  - { id: c, text: "Radio station reception" }
+  - { id: d, text: "Logo placement rules" }
+answer: [a]
+explanation:
+  correct: "Floor loading, height, and access decide whether accelerated racks can be installed at all."
+  wrong:
+    b: "Curtains do not carry rack weight."
+    c: "Reception does not prove structural capacity."
+    d: "Logos do not affect floor limits."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/
+    title: "NVIDIA Data Center Platform (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: linux-q-0109
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "SSH logins for an administrator on leave appear at unusual hours, and a new sudoers entry is unrecognised."
+question: "What is the correct first investigative posture?"
+options:
+  - { id: a, text: "Delete the account immediately to stop access" }
+  - { id: b, text: "Reboot to clear suspicious processes before recording evidence" }
+  - { id: c, text: "Announce the suspect account name in a public channel" }
+  - { id: d, text: "Preserve logs and listings, inspect auth events, keys, account state, and sudo rights with timestamps before cleanup" }
+answer: [d]
+explanation:
+  correct: "Attribution and preservation precede remediation in security incidents."
+  wrong:
+    a: "Deletion destroys files, keys, and history needed for attribution."
+    b: "Rebooting destroys volatile process and socket evidence."
+    c: "Public speculation contaminates the investigation."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

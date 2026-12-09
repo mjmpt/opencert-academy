@@ -1,0 +1,31 @@
+id: aiio-q-0016
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance compares a DGX appliance, a bare GPU board, and a cloud instance by price per GPU."
+question: "What comparison is like for like?"
+options:
+  - { id: a, text: "Price per supported training node including fabric, host pairing, software, and support" }
+  - { id: b, text: "Price per accelerator chip alone" }
+  - { id: c, text: "Price per rack unit of height" }
+  - { id: d, text: "Price per network port alone" }
+answer: [a]
+explanation:
+  correct: "Delivered solutions differ in integration, fabric, host, software, and support, so the node is the comparable unit."
+  wrong:
+    b: "Chip price omits the system around the device."
+    c: "Height does not measure delivered capability."
+    d: "Ports alone omit compute and software."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-systems/
+    title: "NVIDIA DGX Systems (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "power", "cooling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: ccst-q-0026
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A gigabit desk link negotiates only 100 Mbit/s after a cord is crushed under a chair. Moving the PC does not help."
+question: "Which cable explanation best fits the speed drop?"
+options:
+  - { id: a, text: "IP phones always cap every desk link at 100 Mbit/s" }
+  - { id: b, text: "Damaged pairs can force fallback from four pair gigabit signalling" }
+  - { id: c, text: "Switch ports ignore cable category and pair condition" }
+  - { id: d, text: "Fibre polarity affects copper link speed" }
+answer: [b]
+explanation:
+  correct: "Gigabit signalling uses four pairs, so crushed pair damage can force a fallback to 100 Mbit/s operation."
+  wrong:
+    a: "Phone presence does not impose a universal 100 Mbit/s cap on desk links."
+    c: "Negotiated speed reflects cable condition and category limits."
+    d: "Fibre polarity has no role in a copper link."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

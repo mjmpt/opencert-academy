@@ -1,0 +1,32 @@
+id: pl300-q-0036
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A dimension extract contains two rows for the same product key with different category spellings."
+question: "Which two consequences follow if loaded as a dimension? (Choose two.)"
+options:
+  - { id: a, text: "Category filters become ambiguous for that product" }
+  - { id: b, text: "Relationships behave as if the one side were not unique" }
+  - { id: c, text: "Totals automatically halve to compensate" }
+  - { id: d, text: "The calendar table fixes the keys" }
+  - { id: e, text: "Measures stop needing relationships" }
+answer: [a, b]
+explanation:
+  correct: "Duplicate dimension keys break uniqueness, making filters ambiguous and violating the cardinality relationships assume."
+  wrong:
+    c: "Totals do not halve automatically after duplicate keys."
+    d: "A calendar table is unrelated to product key duplicates."
+    e: "Measures still rely on relationships to respect dimension filters."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    title: "Understand star schema and the importance for Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["star schema", "fact"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

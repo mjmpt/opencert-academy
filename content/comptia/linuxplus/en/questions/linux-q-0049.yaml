@@ -1,0 +1,31 @@
+id: linux-q-0049
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reporting container must keep output when the container is recreated with a new image tag."
+question: "Where should application output data live?"
+options:
+  - { id: a, text: "In the container writable layer only" }
+  - { id: b, text: "Inside the image layers pulled from the registry" }
+  - { id: c, text: "In stopped container memory" }
+  - { id: d, text: "In a named volume or bind mount attached at the data path" }
+answer: [d]
+explanation:
+  correct: "Persistent data belongs in volumes or bind mounts outside the disposable writable layer."
+  wrong:
+    a: "Recreating the container discards writable layer data."
+    b: "Image layers are read only templates."
+    c: "Stopped containers do not preserve data as a designed store."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

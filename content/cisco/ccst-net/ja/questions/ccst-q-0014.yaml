@@ -1,0 +1,16 @@
+id: ccst-q-0014
+exam: ccst-net
+lang: ja
+scenario: "ファイアウォールはポート 443 を許可し、ポート 80 をブロックしています。ユーザーから、社内の平文 Web ページはタイムアウトする一方で、セキュアなポータルは動作すると報告がありました。"
+question: "この症状を説明するプロトコルの組み合わせはどれですか？"
+options:
+  - { id: a, text: "ポート 80 の HTTP がブロックされ、ポート 443 の HTTPS が許可されている" }
+  - { id: b, text: "HTTPS は UDP ポート 69 を使用する" }
+  - { id: c, text: "HTTP はデフォルトで証明書による暗号化を行う" }
+  - { id: d, text: "ポート 443 は NTP サービス用である" }
+explanation:
+  correct: "平文の HTTP は TCP ポート 80 を使用し、TLS を用いる HTTPS は TCP ポート 443 を使用するため、許可とブロックのパターンと一致します。"
+  wrong:
+    b: "HTTPS は TCP 上で動作し、UDP ポート 69 は TFTP に割り当てられています。"
+    c: "平文の HTTP には TLS 証明書による暗号化はありません。"
+    d: "NTP は UDP ポート 123 を使用します。"

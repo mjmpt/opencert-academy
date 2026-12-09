@@ -1,0 +1,32 @@
+id: pl300-q-0004
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.1]
+type: fill
+fold_case: false
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A report uses near real time operational values that must reflect the source at the moment a visual renders. Data volume is too large to import."
+question: "Complete the mode name: the report uses ____ storage so each visual queries the source live."
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+answer: [b]
+explanation:
+  correct: "DirectQuery sends the visual query to the source live instead of reading an imported copy, which matches the freshness and scale requirements."
+  wrong:
+    a: "Import reads a copied snapshot from the last refresh, not live values."
+    c: "A live connection presents a remote semantic model rather than querying this source per visual."
+    d: "Composite is not the per table live mode name asked for here."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about
+    title: "DirectQuery in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DirectQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

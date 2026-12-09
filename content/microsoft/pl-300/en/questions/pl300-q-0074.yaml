@@ -1,0 +1,31 @@
+id: pl300-q-0074
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Key influencers ranks Category and Region as the strongest correlates of a sales drop. The team wants to announce the cause to leadership."
+question: "What step should precede the announcement? (Choose one.)"
+options:
+  - { id: a, text: "Add the fields as slicers and stop" }
+  - { id: b, text: "Email the ranking screenshot without context" }
+  - { id: c, text: "Publish the influencer ranking as proven cause" }
+  - { id: d, text: "Confirm the drivers on a plain chart under identical filters and size the effect" }
+answer: [d]
+explanation:
+  correct: "Exploratory rankings suggest hypotheses, so confirming on a plain chart with matching filters and sized effects precedes conclusions."
+  wrong:
+    a: "Slicers alone do not verify driver magnitude."
+    b: "A context free screenshot invites the misreading the exam penalises."
+    c: "Association in an influencer visual is not proven causation."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

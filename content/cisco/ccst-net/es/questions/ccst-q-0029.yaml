@@ -1,0 +1,16 @@
+id: ccst-q-0029
+exam: ccst-net
+lang: es
+scenario: "Una oficina necesita más canales y velocidades más altas en las salas de reuniones. Las paredes están cerca y los clientes admiten bandas modernas."
+question: "¿Qué estrategia de bandas Wi-Fi se adapta mejor a salas densas?"
+options:
+  - { id: a, text: "5 GHz o 6 GHz para mayor capacidad a menor alcance" }
+  - { id: b, text: "Solo 2.4 GHz para lograr la máxima cantidad de canales" }
+  - { id: c, text: "Deshabilitar 5 GHz para reducir interferencias" }
+  - { id: d, text: "Usar canales de cable coaxial de televisión" }
+explanation:
+  correct: "Las bandas más altas ofrecen más canales y mayor capacidad para cobertura densa y cercana."
+  wrong:
+    b: "2.4 GHz tiene pocos canales no superpuestos a pesar de su mayor alcance."
+    c: "Deshabilitar la banda más amplia elimina la capacidad que necesitan las salas."
+    d: "Los conceptos de canales de televisión no configuran las celdas Wi-Fi."

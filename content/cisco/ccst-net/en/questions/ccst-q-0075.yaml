@@ -1,0 +1,34 @@
+id: ccst-q-0075
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-6.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A router reset returns a home network to defaults. The owner wants the setup sequence that prevents immediate repeat faults."
+question: "Which two setup actions come first? (Choose two.)"
+options:
+  - { id: a, text: "Change administration credentials and update firmware" }
+  - { id: b, text: "Set modern WPA mode with a long managed passphrase" }
+  - { id: c, text: "Publish the passphrase on the router label outside the home" }
+  - { id: d, text: "Enable WPS PIN for convenience" }
+answer: [a, b]
+explanation:
+  correct: "Admin control and patched firmware secure the device, then modern wireless mode with a managed passphrase protects membership."
+  wrong:
+    c: "Public passphrase display defeats wireless authentication."
+    d: "WPS PIN enrolment reopens a known weak enrolment path."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+  - url: https://www.rfc-editor.org/rfc/rfc2131.txt
+    title: "Dynamic Host Configuration Protocol (RFC 2131)"
+    checked: 2026-12-09
+    expect: ["Dynamic Host Configuration Protocol", "subnet mask"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

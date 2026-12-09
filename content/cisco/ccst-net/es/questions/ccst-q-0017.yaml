@@ -1,0 +1,16 @@
+id: ccst-q-0017
+exam: ccst-net
+lang: es
+scenario: "Un escenario enumera 172.32.5.10 como una supuesta dirección privada para una LAN de sucursal."
+question: "¿Por qué es incorrecta esa clasificación?"
+options:
+  - { id: a, text: "El bloque privado 172.16.0.0/12 termina en 172.31.255.255" }
+  - { id: b, text: "Los rangos privados deben comenzar únicamente con 192" }
+  - { id: c, text: "Las direcciones 172 son siempre de bucle invertido (loopback)" }
+  - { id: d, text: "Las direcciones públicas no pueden utilizarse en redes LAN" }
+explanation:
+  correct: "El RFC 1918 asigna el rango de 172.16.0.0 a 172.31.255.255 como privado, por lo que 172.32 queda fuera de ese bloque."
+  wrong:
+    b: "10.0.0.0/8 y 192.168.0.0/16 también son bloques privados."
+    c: "El espacio de loopback es 127.0.0.0/8, no el bloque 172.16."
+    d: "Las organizaciones pueden asignar direcciones públicas internamente por decisión de diseño, lo cual es poco común pero no imposible."

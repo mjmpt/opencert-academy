@@ -1,0 +1,31 @@
+id: linux-q-0006
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script uses /dev/sdb for a removable backup disk, and after adding another disk the script formatted the wrong device."
+question: "Why did the script fail and what should replace the device name?"
+options:
+  - { id: a, text: "udev renames devices randomly to prevent scripting" }
+  - { id: b, text: "The kernel assigns sdb permanently to the first USB disk ever attached" }
+  - { id: c, text: "Enumeration names can change when disks are added, so use a stable path such as /dev/disk/by-id or a UUID" }
+  - { id: d, text: "USB disks always keep the same letter across reboots" }
+answer: [c]
+explanation:
+  correct: "Names are assigned by detection order; by-id paths and UUIDs identify the actual device."
+  wrong:
+    a: "udev provides stable symlinks precisely to avoid this problem."
+    b: "No permanent assignment exists for sdb."
+    d: "Letters are enumeration based and can shift."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["list block devices", "tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

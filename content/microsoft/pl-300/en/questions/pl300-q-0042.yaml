@@ -1,0 +1,31 @@
+id: pl300-q-0042
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A matrix share is correct at the grand total row but wrong at subtotal rows grouped by year."
+question: "Which function best fits a denominator that keeps outer visual filters? (Choose one.)"
+options:
+  - { id: a, text: "VALUES with no CALCULATE" }
+  - { id: b, text: "COUNTROWS on the fact table" }
+  - { id: c, text: "ALL on the region dimension" }
+  - { id: d, text: "ALLSELECTED on the relevant grouping" }
+answer: [d]
+explanation:
+  correct: "ALLSELECTED preserves outer visual level filters while ignoring inner grouping, matching subtotal safe denominator behaviour."
+  wrong:
+    a: "VALUES lists members and does not compute the denominator total."
+    b: "Row counts do not provide the sales denominator the share needs."
+    c: "ALL clears the filters entirely and breaks subtotal context."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/all-function-dax
+    title: "ALL function DAX (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["ALL function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccst-q-0010
+exam: ccst-net
+lang: zh-hans
+scenario: "学校在浏览器中读取托管电子邮件。服务提供商修补邮件应用并运营其数据库。"
+question: "描述的是哪种服务模型？"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "IaaS" }
+  - { id: d, text: "本地电子邮件服务器" }
+explanation:
+  correct: "由提供商交付的成品电子邮件是软件即服务。"
+  wrong:
+    b: "PaaS 提供运行客户代码的运行时，不是成品电子邮件。"
+    c: "IaaS 出租虚拟硬件，由客户自行管理。"
+    d: "本地服务器会在学校内部运营。"

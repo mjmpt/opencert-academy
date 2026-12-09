@@ -1,0 +1,15 @@
+id: ccst-q-0066
+exam: ccst-net
+lang: fr
+scenario: "Un sous-réseau distant est absent d'un commutateur de succursale. L'ingénieur demande des preuves de routage et le contexte d'identité de l'équipement."
+question: "Quelles deux commandes sont les plus pertinentes ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "show ip route pour les préfixes et les prochains sauts" }
+  - { id: b, text: "show version pour le modèle, le logiciel et l'uptime" }
+  - { id: c, text: "show ip interface brief pour l'état des liaisons uniquement" }
+  - { id: d, text: "show mac address-table pour l'apprentissage des hôtes uniquement" }
+explanation:
+  correct: "Les tables de routage expliquent l'acheminement vers les sous-réseaux, et la sortie de version précise l'identité de l'équipement et le contexte de redémarrage."
+  wrong:
+    c: "Le résumé des interfaces aiderait pour des pannes de liaison mais ne fournit pas la table de routage demandée."
+    d: "Les tables MAC prouvent les hôtes appris et ne remplacent pas les preuves de routage."

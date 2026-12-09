@@ -1,0 +1,16 @@
+id: ccst-q-0043
+exam: ccst-net
+lang: pt-br
+scenario: "Um administrador de switch precisa de acesso enquanto a rede IP está fora do ar. Um cabo de console azul e uma entrada USB sem uso estão disponíveis conforme o projeto do modelo."
+question: "Qual porta fornece o caminho de recuperação?"
+options:
+  - { id: a, text: "Porta de console para acesso à CLI fora de banda" }
+  - { id: b, text: "Slot SFP de tráfego" }
+  - { id: c, text: "Porta de acesso PoE" }
+  - { id: d, text: "Suposição de entrada USB host de impressora" }
+explanation:
+  correct: "O acesso por console chega à CLI independentemente do estado de endereçamento e roteamento de rede."
+  wrong:
+    b: "Slots SFP transportam módulos de tráfego, não sessões locais de recuperação."
+    c: "Portas de acesso PoE transportam tráfego de endpoints e energia."
+    d: "Entradas USB servem imagens e arquivos conforme a política do modelo, não sessões de console presumidas neste cenário."

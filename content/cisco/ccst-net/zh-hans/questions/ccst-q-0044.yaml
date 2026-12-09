@@ -1,0 +1,16 @@
+id: ccst-q-0044
+exam: ccst-net
+lang: zh-hans
+scenario: "技术人员把铜缆插入双用途端口配对的两半，期望两条链路都活跃。"
+question: "为什么只有一条路径能工作？"
+options:
+  - { id: a, text: "双用途设计要么激活铜缆口要么激活光纤槽，不能同时" }
+  - { id: b, text: "交换机禁止相邻端口" }
+  - { id: c, text: "PoE 禁用光纤槽" }
+  - { id: d, text: "RJ-45 插头损坏 SFP 笼" }
+explanation:
+  correct: "双用途端口配对在一个铜缆口和一个光纤槽之间共享一个逻辑端口。"
+  wrong:
+    b: "相邻普通端口独立工作。"
+    c: "PoE 供电不控制双用途激活逻辑。"
+    d: "正确插头插入正确接口不会损坏模块笼。"

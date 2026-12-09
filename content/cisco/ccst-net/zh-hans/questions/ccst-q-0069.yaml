@@ -1,0 +1,15 @@
+id: ccst-q-0069
+exam: ccst-net
+lang: zh-hans
+scenario: "技术人员必须把被阻塞应用流升级给防火墙管理员。"
+question: "哪两项使升级可操作？（选两项。）"
+options:
+  - { id: a, text: "源、目的、协议、端口、方向和时间戳元组" }
+  - { id: b, text: "有确切流的防火墙日志行" }
+  - { id: c, text: "笼统声称网络很慢" }
+  - { id: d, text: "要求无期限的任意放行" }
+explanation:
+  correct: "精确元组和日志证据能定位防火墙路径中的决定性规则或缺失情况。"
+  wrong:
+    c: "笼统慢速让管理员无流可定位。"
+    d: "宽泛永久放行违反最小权限和变更纪律。"

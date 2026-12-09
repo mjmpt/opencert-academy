@@ -1,0 +1,31 @@
+id: jsa-q-0042
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A project needs array helpers but must avoid global side effects."
+question: "Which approach avoids mutating built in prototypes?"
+options:
+  - { id: a, text: "Add enumerable helpers to `Array.prototype`" }
+  - { id: b, text: "Wrap arrays in a dedicated class or helper functions" }
+  - { id: c, text: "Replace `Array` with a custom global function" }
+  - { id: d, text: "Edit object literals to look like arrays" }
+answer: [b]
+explanation:
+  correct: "Composition and helper functions keep the extension local to the project."
+  wrong:
+    a: "Enumerable prototype additions leak into loops and other code."
+    c: "Replacing a global breaks unrelated code that expects the built in."
+    d: "Object literals are not arrays, whatever their shape."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
+    title: "Array (MDN)"
+    checked: 2026-12-09
+    expect: ["Array"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

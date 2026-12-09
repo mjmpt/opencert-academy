@@ -1,0 +1,16 @@
+id: ccst-q-0082
+exam: ccst-net
+lang: fr
+scenario: "Une requête sortante crée un état sur un pare-feu domestique. Les réponses reviennent sans aucune redirection de port entrante."
+question: "Quelle propriété du pare-feu explique ces réponses ?"
+options:
+  - { id: a, text: "L'inspection dynamique (stateful) admet les paquets correspondant à la conversation autorisée" }
+  - { id: b, text: "Le refus implicite disparaît pour tout le trafic" }
+  - { id: c, text: "La NAT chiffre les paquets de retour par elle-même" }
+  - { id: d, text: "Les règles entrantes et sortantes sont identiques dans toute architecture" }
+explanation:
+  correct: "L'état de conversation suit le flux sortant autorisé et admet les réponses correspondantes."
+  wrong:
+    b: "Le refus implicite continue d'abandonner le trafic entrant non sollicité sans correspondance."
+    c: "La NAT traduit les adresses et les ports mais ne définit pas à elle seule la politique d'autorisation."
+    d: "La politique entrante est normalement plus étroite par conception que la politique sortante des clients."

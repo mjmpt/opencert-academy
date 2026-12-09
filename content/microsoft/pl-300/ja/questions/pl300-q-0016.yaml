@@ -1,0 +1,16 @@
+id: pl300-q-0016
+exam: pl-300
+lang: ja
+scenario: "ローダーは、更新全体を停止することなく Amount の変換に失敗した行にフラグを立てる必要があります。"
+question: "M 式のパターンを完成させてください。each ____ Value.Is(_, type number) otherwise false と記述すると、行ごとに有効性フラグが得られます。"
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+explanation:
+  correct: "try 式は変換テストを評価し、エラー行を発生させる代わりに otherwise の結果を返します。"
+  wrong:
+    b: "each はこのパターンにおける行イテレータのキーワードであり、エラーガードではありません。"
+    c: "trye は M 言語のキーワードではありません。"
+    d: "catch はこのパターンにおける M 言語のガードキーワードではありません。"

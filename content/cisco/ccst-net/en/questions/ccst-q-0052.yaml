@@ -1,0 +1,35 @@
+id: ccst-q-0052
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A caller says the network is down. No device, error, or timing is recorded yet."
+question: "What is the best first help desk action?"
+options:
+  - { id: a, text: "Identify the exact failing task, user, device, and error text" }
+  - { id: b, text: "Replace the core switch immediately" }
+  - { id: c, text: "Reboot every server in the building" }
+  - { id: d, text: "Close the ticket as user error" }
+answer: [a]
+explanation:
+  correct: "Precise problem identification creates a testable ticket before theories or changes begin."
+  wrong:
+    b: "Hardware replacement without scope evidence wastes parts and time."
+    c: "Mass reboots destroy evidence and risk other services."
+    d: "Blame without evidence damages trust and misses real faults."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+    title: "ping (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["Internet Control Message Protocol", "ping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

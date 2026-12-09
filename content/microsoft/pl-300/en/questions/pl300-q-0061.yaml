@@ -1,0 +1,31 @@
+id: pl300-q-0061
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A presenter must show the same page first for all regions and then filtered to West, without duplicating the page."
+question: "Which feature presents both states from one page? (Choose one.)"
+options:
+  - { id: a, text: "A second copy of every visual" }
+  - { id: b, text: "A phone layout" }
+  - { id: c, text: "A constant line" }
+  - { id: d, text: "Bookmarks captured for each state, triggered by buttons" }
+answer: [d]
+explanation:
+  correct: "Bookmarks store complete page state, so buttons can present the same page under different saved filters."
+  wrong:
+    a: "Duplicated visuals fork maintenance and are not the bookmark pattern."
+    b: "Phone layout rearranges visuals for small screens rather than presenting states."
+    c: "Constant lines are analytics reference aids, not saved page states."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks
+    title: "Create report bookmarks in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["bookmark"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

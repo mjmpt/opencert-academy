@@ -1,0 +1,31 @@
+id: jsa-q-0013
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A helper builds user records without the `new` keyword for a small script."
+question: "What does a factory function do?"
+options:
+  - { id: a, text: "It creates and returns a new object on each call" }
+  - { id: b, text: "It requires `new` before it can run" }
+  - { id: c, text: "It stores all results on its own prototype" }
+  - { id: d, text: "It can only be called once" }
+answer: [a]
+explanation:
+  correct: "A factory is a regular function that constructs and returns a fresh object."
+  wrong:
+    b: "Factories run as plain calls; no `new` is required."
+    c: "Returned objects are independent; results are not stored on the function prototype."
+    d: "A factory can be called any number of times."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new
+    title: "new operator (MDN)"
+    checked: 2026-12-09
+    expect: ["new operator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

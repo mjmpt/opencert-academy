@@ -1,0 +1,32 @@
+id: pl300-q-0002
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team must refresh reports from a local network database for 40 users. Refresh must survive patching of any single server."
+question: "Which two actions support reliable refresh? (Choose two.)"
+options:
+  - { id: a, text: "Store the data source credentials in the published dataset settings" }
+  - { id: b, text: "Edit credentials inside each report file before publishing" }
+  - { id: c, text: "Import the data by hand every morning from Desktop" }
+  - { id: d, text: "Use personal gateway mode on the lead analyst laptop" }
+  - { id: e, text: "Install the standard gateway on durable servers and cluster them" }
+answer: [a, e]
+explanation:
+  correct: "Standard gateway mode supports clusters for resilience, and published credentials are managed in dataset settings in the service."
+  wrong:
+    b: "Report files do not carry the service credential store used by scheduled refresh."
+    c: "Manual morning imports do not provide reliable scheduled refresh for 40 users."
+    d: "Personal mode depends on one person and one machine, which contradicts the resilience requirement."
+sources:
+  - url: https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-onprem
+    title: "What is an on-premises data gateway (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["on-premises data gateway", "gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

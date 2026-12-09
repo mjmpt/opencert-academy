@@ -1,0 +1,16 @@
+id: ccst-q-0044
+exam: ccst-net
+lang: pt-br
+scenario: "Um técnico conecta cabos de cobre nas duas metades de um par de portas de dupla finalidade e espera dois enlaces ativos."
+question: "Por que apenas um caminho funcionará?"
+options:
+  - { id: a, text: "Projetos de dupla finalidade ativam ou o conector de cobre ou o slot de fibra, nunca ambos" }
+  - { id: b, text: "Switches proíbem portas adjacentes" }
+  - { id: c, text: "PoE desativa slots de fibra" }
+  - { id: d, text: "Conectores RJ-45 danificam slots SFP" }
+explanation:
+  correct: "Pares de portas de dupla finalidade compartilham uma porta lógica entre um conector de cobre e um slot de fibra."
+  wrong:
+    b: "Portas comuns adjacentes operam de forma independente."
+    c: "O fornecimento de PoE não controla a lógica de ativação de dupla finalidade."
+    d: "Conectores corretos nos soquetes corretos não danificam os slots."

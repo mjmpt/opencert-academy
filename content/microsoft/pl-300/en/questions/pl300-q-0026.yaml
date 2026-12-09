@@ -1,0 +1,31 @@
+id: pl300-q-0026
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A model shows many helper staging tables in the fields pane. Later queries depend on those helpers."
+question: "What query setting cleans the pane without breaking dependencies? (Choose one.)"
+options:
+  - { id: a, text: "Hide the tables in the model view only" }
+  - { id: b, text: "Rename helpers with a leading underscore" }
+  - { id: c, text: "Delete every staging query" }
+  - { id: d, text: "Disable load for staging queries while keeping references" }
+answer: [d]
+explanation:
+  correct: "Disabling load keeps staging queries out of the model while downstream reference queries continue to use them."
+  wrong:
+    a: "Hiding affects presentation but loaded helpers still occupy the model."
+    b: "Renaming does not change load behaviour."
+    c: "Deleting helpers breaks queries that reference them."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-query/connectors/
+    title: "Power Query connectors (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Power Query", "connectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

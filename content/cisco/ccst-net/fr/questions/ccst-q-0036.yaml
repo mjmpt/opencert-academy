@@ -1,0 +1,16 @@
+id: ccst-q-0036
+exam: ccst-net
+lang: fr
+scenario: "Un iPhone accède à la messagerie du bureau sur le réseau cellulaire mais échoue sur le Wi-Fi du bureau. Les téléphones Android sur le même Wi-Fi fonctionnent."
+question: "Quelle conclusion sur le périmètre du problème est la meilleure ?"
+options:
+  - { id: a, text: "La panne suit le profil sans fil ou les paramètres client de l'iPhone" }
+  - { id: b, text: "Les serveurs du bureau sont hors service" }
+  - { id: c, text: "Tous les appareils mobiles manquent de prise en charge" }
+  - { id: d, text: "Le réseau cellulaire prouve que le Wi-Fi est sain" }
+explanation:
+  correct: "Le bon fonctionnement d'autres clients sur le même Wi-Fi isole la panne au profil de cet appareil, à ses certificats, à la gestion d'adresse privée ou à ses paramètres."
+  wrong:
+    b: "La bonne santé des serveurs est prouvée par les autres clients qui atteignent les services."
+    c: "Le succès d'Android sur le même réseau contredit une affirmation générale."
+    d: "Le réseau cellulaire contourne le Wi-Fi du bureau et ne prouve rien quant à sa santé pour ce client."

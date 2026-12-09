@@ -1,0 +1,31 @@
+id: linux-q-0005
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A USB disk attached during maintenance does not appear in df output, and the application team calls it faulty."
+question: "What is the best first check to prove whether the kernel detected the disk?"
+options:
+  - { id: a, text: "Run df -h only, because df lists every physical disk" }
+  - { id: b, text: "Format the expected device path to force detection" }
+  - { id: c, text: "Reboot repeatedly until the disk appears" }
+  - { id: d, text: "Run lsblk to list disks and partitions and see whether a new block device was detected" }
+answer: [d]
+explanation:
+  correct: "lsblk shows block devices whether mounted or not, while df shows only mounted filesystems."
+  wrong:
+    a: "df cannot show an unmounted new disk."
+    b: "Formatting before identification risks destroying the wrong device."
+    c: "Detection should be proven before reboot assumptions."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["list block devices", "tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

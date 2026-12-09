@@ -1,0 +1,16 @@
+id: pl300-q-0013
+exam: pl-300
+lang: ja
+scenario: "金額データに通貨記号と桁区切り文字が含まれて届くため、SUM メジャーが空白を返します。"
+question: "Power Query の考え方を完成させてください: まず M 関数 ____ で記号を削除してから、テキストを数値として解析します。"
+options:
+  - { id: a, text: "Table.RemoveColumns" }
+  - { id: b, text: "List.Remove" }
+  - { id: c, text: "Number.FromText" }
+  - { id: d, text: "Text.Remove" }
+explanation:
+  correct: "Text.Remove によって通貨記号や区切り文字が取り除かれるため、その後の数値変換を成功させることができます。"
+  wrong:
+    a: "Table.RemoveColumns は値の中の文字ではなく、列全体を削除します。"
+    b: "List.Remove はリスト項目を削除するものであり、テキストから文字を削除するものではありません。"
+    c: "Number.FromText はテキストを変換しますが、事前に記号を削除するわけではありません。"

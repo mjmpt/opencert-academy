@@ -1,0 +1,31 @@
+id: linux-q-0100
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Free memory looks tiny on a healthy database host, but available memory is ample and swap is inactive."
+question: "How should the reading be interpreted?"
+options:
+  - { id: a, text: "Cache is using otherwise idle memory and available memory is the pressure signal, so no memory alarm is warranted" }
+  - { id: b, text: "The host is out of memory and needs immediate RAM" }
+  - { id: c, text: "Removing cache will free performance permanently" }
+  - { id: d, text: "Swap inactivity proves the disk is faulty" }
+answer: [a]
+explanation:
+  correct: "Available memory accounts for reclaimable cache."
+  wrong:
+    b: "Ample available memory contradicts exhaustion."
+    c: "Cache reclaims automatically under real pressure."
+    d: "Swap inactivity says nothing about disk faults."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/top.1.html
+    title: "top manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["top", "tasks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

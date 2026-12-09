@@ -1,0 +1,31 @@
+id: linux-q-0113
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An application slows each afternoon with no errors, and iostat shows high await while top shows modest CPU."
+question: "What is the most consistent diagnosis?"
+options:
+  - { id: a, text: "CPU compute saturation by runnable processes" }
+  - { id: b, text: "Memory cache occupying free RAM" }
+  - { id: c, text: "DNS resolution delay on every request" }
+  - { id: d, text: "Disk latency is making processes wait, so storage performance is the saturated resource" }
+answer: [d]
+explanation:
+  correct: "High await with waiting processes identifies storage latency."
+  wrong:
+    a: "Modest CPU and waiting states contradict compute saturation."
+    b: "Cache occupancy is reclaimable and unrelated to await."
+    c: "Name delays would not raise disk await."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/iostat.1.html
+    title: "iostat manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["input/output statistics", "CPU"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

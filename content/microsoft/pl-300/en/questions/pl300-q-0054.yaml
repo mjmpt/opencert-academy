@@ -1,0 +1,32 @@
+id: pl300-q-0054
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.1]
+type: fill
+fold_case: false
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A measure must divide discount amount by sales amount safely."
+question: "Complete the DAX call: Avg Discount equals ____(SUM(FactOrders[DiscountAmount]), SUM(FactOrders[Amount]))"
+options:
+  - { id: a, text: "SAFE_DIVIDE" }
+  - { id: b, text: "RATIO" }
+  - { id: c, text: "DIVIDE" }
+  - { id: d, text: "DIVIDES" }
+answer: [c]
+explanation:
+  correct: "DIVIDE performs the division and returns a blank alternate result when the denominator is missing."
+  wrong:
+    a: "SAFE_DIVIDE is not a DAX function name."
+    b: "RATIO is not the DAX division function."
+    d: "DIVIDES is not a DAX function name."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/divide-function-dax
+    title: "DIVIDE function DAX (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DIVIDE function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

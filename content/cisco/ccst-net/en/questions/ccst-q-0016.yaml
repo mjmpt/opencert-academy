@@ -1,0 +1,35 @@
+id: ccst-q-0016
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A vendor asks for the public address of one laptop behind a home router. Twelve laptops share the router internet connection."
+question: "Which answer is technically correct?"
+options:
+  - { id: a, text: "All laptops share the router public address through NAT" }
+  - { id: b, text: "Each laptop owns a unique public IPv4 address" }
+  - { id: c, text: "Laptop private addresses are routed across the internet" }
+  - { id: d, text: "The vendor should use 192.168 addresses directly" }
+answer: [a]
+explanation:
+  correct: "NAT overload maps many private hosts to one public router address with distinct source ports."
+  wrong:
+    b: "Private hosts behind one router do not each own public addresses."
+    c: "Private ranges are never routed across the public internet as such."
+    d: "192.168 addresses are private and unreachable from the vendor internet side."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "Address Allocation for Private Internets (RFC 1918)"
+    checked: 2026-12-09
+    expect: ["private address space"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

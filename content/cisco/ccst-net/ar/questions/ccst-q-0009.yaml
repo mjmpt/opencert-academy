@@ -1,0 +1,16 @@
+id: ccst-q-0009
+exam: ccst-net
+lang: ar
+scenario: "يرتبط حاسوب محمول بسماعة رأس Bluetooth، ويتصل بشبكة Wi-Fi المكتبية، ويفتح تطبيقا سحابيا عبر النطاق العريض. وتظهر أربعة نطاقات في مهمة واحدة."
+question: "أي ربط صحيح لكل من Bluetooth وWi-Fi في هذه القصة؟"
+options:
+  - { id: a, text: "Bluetooth هو PAN وWi-Fi هو WLAN" }
+  - { id: b, text: "Bluetooth هو WAN وWi-Fi هو MAN" }
+  - { id: c, text: "Bluetooth هو WLAN وWi-Fi هو PAN" }
+  - { id: d, text: "كلاهما رابطا CAN" }
+explanation:
+  correct: "تغطي Bluetooth النطاق الشخصي حول المستخدم، وتوفر Wi-Fi وصول شبكة LAN لاسلكية داخل الموقع."
+  wrong:
+    b: "لا تطابق أي من التقنيتين في هذا الربط تعريف نطاقها."
+    c: "تم تبديل النطاقين الخاصين بالتقنيتين."
+    d: "تربط CAN عدة مبان في حرم واحد ولا تصف هذه الروابط المحلية."

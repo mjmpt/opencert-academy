@@ -1,0 +1,31 @@
+id: linux-q-0063
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A server has an unused legacy service enabled and listening, and a baseline review asks for the least risky reduction."
+question: "What is the best first hardening action?"
+options:
+  - { id: a, text: "Rename the service file to hide it from systemctl" }
+  - { id: b, text: "List enabled units and listening sockets, then disable and stop the unused service and verify the port is gone" }
+  - { id: c, text: "Reboot the host to see whether the service returns" }
+  - { id: d, text: "Open a firewall port for the service so it is intentional" }
+answer: [b]
+explanation:
+  correct: "Attack surface reduction starts by proving exposure then disabling the unneeded listener."
+  wrong:
+    a: "Hiding files does not remove the running service cleanly."
+    c: "Reboot symptom checks waste time without changing exposure."
+    d: "Intentionally opening more access worsens the finding."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/sshd_config.5.html
+    title: "sshd_config manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["sshd_config", "configuration file"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

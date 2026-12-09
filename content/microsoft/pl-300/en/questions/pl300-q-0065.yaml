@@ -1,0 +1,32 @@
+id: pl300-q-0065
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.2]
+type: fill
+fold_case: false
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One visual must let users switch among Sales, Quantity, and Margin from a slicer."
+question: "Complete the DAX pattern name: the switch list built with NAMEOF entries is a ____ parameter."
+options:
+  - { id: a, text: "MeasureOnly" }
+  - { id: b, text: "SwitchList" }
+  - { id: c, text: "DynamicTable" }
+  - { id: d, text: "Field" }
+answer: [d]
+explanation:
+  correct: "A field parameter holds NAMEOF references to selectable fields and binds to a visual so a slicer can switch them."
+  wrong:
+    a: "MeasureOnly is not the field parameter type name in Power BI."
+    b: "SwitchList is not the built in parameter name."
+    c: "DynamicTable is not the parameter feature name."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
+    title: "Use field parameters in Power BI reports (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["field parameter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

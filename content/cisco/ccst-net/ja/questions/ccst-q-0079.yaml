@@ -1,0 +1,16 @@
+id: ccst-q-0079
+exam: ccst-net
+lang: ja
+scenario: "WPA3 Personal では、共有鍵ハンドシェイクがパスワード認証型の交換方式に置き換えられています。"
+question: "空欄に WPA3 Personal の交換方式を表す 3 文字の名称を入力してください: ____"
+options:
+  - { id: a, text: "SAE" }
+  - { id: b, text: "PSK" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "CTS" }
+explanation:
+  correct: "SAE (Simultaneous Authentication of Equals) は、WPA3 Personal の鍵交換方式です。"
+  wrong:
+    b: "PSK は WPA2 Personal の事前共有鍵モデルです。"
+    c: "WEP は脆弱性が確認されている従来の古い無線暗号化方式です。"
+    d: "CTS は無線の制御フレーム名であり、WPA3 の交換方式ではありません。"

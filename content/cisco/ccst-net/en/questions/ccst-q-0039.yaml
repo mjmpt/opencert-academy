@@ -1,0 +1,34 @@
+id: ccst-q-0039
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A phone is dead at a desk. The switch port serving it shows no link and no PoE indication while neighbouring ports are green."
+question: "Which two first checks follow from the lights? (Choose two.)"
+options:
+  - { id: a, text: "Cable seating and pair condition on the phone drop" }
+  - { id: b, text: "PoE state and power budget for the port" }
+  - { id: c, text: "Web browser certificate validity" }
+  - { id: d, text: "DNS server response time" }
+answer: [a, b]
+explanation:
+  correct: "Dark link plus dark PoE points at cable path and power delivery before higher layer services."
+  wrong:
+    c: "Browser certificates are irrelevant until link and power exist."
+    d: "DNS timing cannot be tested or blamed while the endpoint has no link."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

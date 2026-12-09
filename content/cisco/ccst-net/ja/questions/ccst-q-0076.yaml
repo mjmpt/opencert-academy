@@ -1,0 +1,16 @@
+id: ccst-q-0076
+exam: ccst-net
+lang: ja
+scenario: "Windows の技術者が、リモート サーバーまでのルーティングされたホップを確認する必要があります。"
+question: "空欄に Windows の経路探索コマンドを入力してください: ____"
+options:
+  - { id: a, text: "tracert" }
+  - { id: b, text: "ping" }
+  - { id: c, text: "nslookup" }
+  - { id: d, text: "ipconfig" }
+explanation:
+  correct: "`tracert` は Windows 上で ICMP 形式のプローブを使用してルーティングされたホップを探索します。"
+  wrong:
+    b: "`ping` は宛先へのエコー到達性をテストしますが、ホップの一覧は取得しません。"
+    c: "`nslookup` は DNS サーバーに対してレコードを照会します。"
+    d: "`ipconfig` はローカルのアドレス構成を表示します。"

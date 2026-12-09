@@ -1,0 +1,30 @@
+id: linux-q-0004
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new starter is writing boot notes for the team and must label each stage correctly before a failed boot exercise."
+question: "Which two statements correctly label the boot stages? (Choose two.)"
+options:
+  - { id: a, text: "Firmware starts the bootloader, which loads the kernel and initial ramdisk" }
+  - { id: b, text: "The shell mounts the root filesystem before the kernel starts" }
+  - { id: c, text: "The init system, commonly systemd as PID 1, starts services in user space after the kernel mounts an initial root filesystem" }
+  - { id: d, text: "systemd services start before the kernel is loaded" }
+answer: [a, c]
+explanation:
+  correct: "Firmware to bootloader to kernel to init is the correct order, and systemd is PID 1 in user space after the kernel starts."
+  wrong:
+    b: "The kernel mounts the initial root filesystem; the shell is user space started later."
+    d: "Services are user space programs started by the init system after the kernel runs."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

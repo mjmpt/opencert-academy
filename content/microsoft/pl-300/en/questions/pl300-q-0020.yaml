@@ -1,0 +1,30 @@
+id: pl300-q-0020
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Orders must keep every row even when the customer lookup has no match. Unmatched orders need review, not deletion."
+question: "Which two choices fit? (Choose two.)"
+options:
+  - { id: a, text: "Inner join from Orders to Customers" }
+  - { id: b, text: "Left outer join from Orders to Customers" }
+  - { id: c, text: "Expand only the customer fields the model needs" }
+  - { id: d, text: "Delete null customer rows after expanding" }
+answer: [b, c]
+explanation:
+  correct: "A left outer join preserves all order rows, and expanding only needed lookup fields keeps the fact lean while nulls stay visible for review."
+  wrong:
+    a: "An inner join deletes orders whose customer lookup misses."
+    d: "Deleting null rows removes revenue that must be reviewed."
+sources:
+  - url: https://learn.microsoft.com/en-us/powerquery-m/table-join
+    title: "Table.Join Power Query M (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Table.Join", "Joins"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

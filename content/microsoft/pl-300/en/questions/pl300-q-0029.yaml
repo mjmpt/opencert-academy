@@ -1,0 +1,30 @@
+id: pl300-q-0029
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Designing DimProduct for a star model that will filter a fact table."
+question: "Which two properties should hold for DimProduct? (Choose two.)"
+options:
+  - { id: a, text: "Product descriptive attributes stored on DimProduct" }
+  - { id: b, text: "Order amounts repeated per product row" }
+  - { id: c, text: "Duplicate product keys tolerated for history" }
+  - { id: d, text: "One row per product member with a unique key" }
+answer: [a, d]
+explanation:
+  correct: "Dimensions hold one row per member with descriptive attributes, while measures of events stay on the fact table."
+  wrong:
+    b: "Amounts are fact measures, not dimension attributes."
+    c: "Duplicate keys break the one row per member promise and filter behaviour."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    title: "Understand star schema and the importance for Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["star schema", "fact"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

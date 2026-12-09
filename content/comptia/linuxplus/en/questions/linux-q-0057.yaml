@@ -1,0 +1,31 @@
+id: linux-q-0057
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall rule opens a port after adding it in a terminal, then vanishes after reload."
+question: "What was missing from the original command?"
+options:
+  - { id: a, text: "A second application restart to save rules" }
+  - { id: b, text: "A reboot to write runtime rules to disk" }
+  - { id: c, text: "Entry in fstab for the firewall service" }
+  - { id: d, text: "The permanent flag and a reload, because runtime only rules are replaced by permanent configuration" }
+answer: [d]
+explanation:
+  correct: "Firewalld permanent rules must be written deliberately and reloaded to persist."
+  wrong:
+    a: "Service restarts do not define firewall persistence."
+    b: "Runtime rules do not write themselves at reboot."
+    c: "fstab controls filesystem mounts, not firewall rules."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/iptables.8.html
+    title: "iptables manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["iptables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

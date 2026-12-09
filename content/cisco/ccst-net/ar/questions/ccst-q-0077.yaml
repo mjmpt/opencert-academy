@@ -1,0 +1,16 @@
+id: "ccst-q-0077"
+exam: "ccst-net"
+lang: "ar"
+scenario: "يلزم الحصول بسرعة على ملخص منافذ مبدل Cisco: العنوان والحالة والبروتوكول لكل واجهة."
+question: "املأ الفراغ باسم أمر Cisco IOS: ____"
+options:
+  - { id: a, text: "show ip interface brief" }
+  - { id: b, text: "show version" }
+  - { id: c, text: "show cdp neighbors" }
+  - { id: d, text: "show ip route" }
+explanation:
+  correct: "يعطي الأمر show ip interface brief ملخص التشغيل بسطر واحد لكل واجهة."
+  wrong:
+    b: "يعرض الأمر show version الهوية والبرمجيات ومدة التشغيل."
+    c: "يسرد الأمر show cdp neighbors الأجهزة المجاورة المكتشفة."
+    d: "يطبع الأمر show ip route إدخالات جدول التوجيه."

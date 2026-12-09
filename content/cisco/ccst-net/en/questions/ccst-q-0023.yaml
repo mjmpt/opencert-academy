@@ -1,0 +1,31 @@
+id: ccst-q-0023
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A student writes 2001:db8::1::2 as an IPv6 address for an exam item."
+question: "Why is that writing invalid?"
+options:
+  - { id: a, text: "Double colon may appear only once in an address" }
+  - { id: b, text: "IPv6 groups must be decimal" }
+  - { id: c, text: "Addresses need four groups only" }
+  - { id: d, text: "Colon separators are optional" }
+answer: [a]
+explanation:
+  correct: "A double colon compresses one run of zero groups and may be used only once to stay unambiguous."
+  wrong:
+    b: "IPv6 groups are hexadecimal, not decimal."
+    c: "A full address has eight groups before compression."
+    d: "Colons separate the eight hexadecimal groups."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8200.txt
+    title: "Internet Protocol Version 6 Specification (RFC 8200)"
+    checked: 2026-12-09
+    expect: ["Internet Protocol Version 6", "IPv6 header"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

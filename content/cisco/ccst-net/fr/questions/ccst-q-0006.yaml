@@ -1,0 +1,15 @@
+id: ccst-q-0006
+exam: ccst-net
+lang: fr
+scenario: "Un technicien souhaite obtenir des mesures directionnelles entre une clinique et une agence. Un test de vitesse dans le navigateur n'a donné qu'un résultat combiné."
+question: "Quelles deux actions fournissent des mesures contrôlées de débit directionnel ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Exécuter Iperf vers le pair de l'agence" }
+  - { id: b, text: "Exécuter Iperf dans le sens inverse et comparer" }
+  - { id: c, text: "Changer de serveur d'agence pendant le test" }
+  - { id: d, text: "Utiliser un seul ping comme mesure de débit" }
+explanation:
+  correct: "Les tests Iperf dans les deux sens entre des pairs identifiés fournissent des preuves contrôlées de débit directionnel."
+  wrong:
+    c: "Changer de pair en cours de test détruit la comparabilité des résultats."
+    d: "La commande ping mesure le temps d'écho et la perte de paquets, pas le débit de transfert atteint."

@@ -1,0 +1,16 @@
+id: ccst-q-0067
+exam: ccst-net
+lang: pt-br
+scenario: "A navegação web de saída funciona. O envio direto de e-mail da estação de trabalho para a internet na porta 25 falha. O envio de e-mail interno funciona."
+question: "Qual comportamento de firewall melhor explica essa divisão?"
+options:
+  - { id: a, text: "A porta TCP 25 de saída é negada enquanto portas web permitidas passam" }
+  - { id: b, text: "Todo o tráfego de saída é negado" }
+  - { id: c, text: "Regras de entrada bloqueiam as respostas da estação de trabalho" }
+  - { id: d, text: "A porta DNS 53 é o serviço de e-mail" }
+explanation:
+  correct: "Uma política de porta específica por serviço permite fluxos de navegação enquanto nega a saída direta de SMTP a partir de estações de trabalho."
+  wrong:
+    b: "A navegação funcionando contradiz uma negação total de saída."
+    c: "Respostas com estado para fluxos de saída permitidos são tratadas pelo estado da conversação."
+    d: "O DNS usa a porta 53 para resolução, não para envio de e-mail da estação de trabalho como descrito."

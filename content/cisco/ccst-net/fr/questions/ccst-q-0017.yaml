@@ -1,0 +1,16 @@
+id: ccst-q-0017
+exam: ccst-net
+lang: fr
+scenario: "Un scénario indique 172.32.5.10 comme étant prétendument une adresse privée pour un LAN d'agence."
+question: "Pourquoi cette classification est-elle fausse ?"
+options:
+  - { id: a, text: "Le bloc privé 172.16.0.0/12 se termine à 172.31.255.255" }
+  - { id: b, text: "Les plages privées doivent uniquement commencer par 192" }
+  - { id: c, text: "Les adresses 172 sont toujours des adresses de bouclage" }
+  - { id: d, text: "Les adresses publiques ne peuvent pas être utilisées sur des LAN" }
+explanation:
+  correct: "La RFC 1918 attribue la plage 172.16.0.0 à 172.31.255.255 comme privée ; l'adresse 172.32 sort donc de ce bloc."
+  wrong:
+    b: "Les blocs 10.0.0.0/8 et 192.168.0.0/16 sont également des plages privées."
+    c: "L'espace de bouclage est 127.0.0.0/8, pas le bloc 172.16."
+    d: "Les organisations peuvent attribuer des adresses publiques en interne par choix de conception, ce qui est rare mais pas impossible."

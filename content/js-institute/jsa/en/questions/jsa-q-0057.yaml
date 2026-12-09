@@ -1,0 +1,31 @@
+id: jsa-q-0057
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A loading screen must know whether async work is still running, finished, or failed."
+question: "Which three states describe a promise?"
+options:
+  - { id: a, text: "Pending, fulfilled, and rejected" }
+  - { id: b, text: "Running, complete, and stopped" }
+  - { id: c, text: "Open, closed, and errored as named states" }
+  - { id: d, text: "Queued, active, and archived as named states" }
+answer: [a]
+explanation:
+  correct: "Those are the three promise states in the specification language used by MDN."
+  wrong:
+    b: "These words describe jobs in general, not the promise state names."
+    c: "Errored is not the rejected state name used for promises."
+    d: "These words are not promise states."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+    title: "Promise (MDN)"
+    checked: 2026-12-09
+    expect: ["Promise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

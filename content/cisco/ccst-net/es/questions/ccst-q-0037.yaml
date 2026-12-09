@@ -1,0 +1,16 @@
+id: ccst-q-0037
+exam: ccst-net
+lang: es
+scenario: "El panel frontal de un switch muestra PWR en verde fijo y SYS en verde fijo. Un puerto ocupado está completamente apagado y la PC conectada no muestra enlace."
+question: "¿Qué indica la evidencia combinada?"
+options:
+  - { id: a, text: "La alimentación y el sistema están en buen estado mientras la ruta de ese puerto no tiene enlace" }
+  - { id: b, text: "Todo el switch falló la prueba POST" }
+  - { id: c, text: "La configuración IP de la PC es incorrecta" }
+  - { id: d, text: "El switch todavía está iniciando" }
+explanation:
+  correct: "Las luces fijas de alimentación y sistema descartan un fallo del dispositivo, mientras que un puerto apagado en ambos extremos localiza el problema en el cable, el tendido o la ruta del puerto."
+  wrong:
+    b: "La indicación verde fija del sistema sigue a un arranque exitoso en los modelos comunes."
+    c: "La configuración IP no puede evaluarse hasta que exista enlace."
+    d: "La finalización del arranque se indica mediante el estado fijo del sistema descrito."

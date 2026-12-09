@@ -1,0 +1,16 @@
+id: ccst-q-0047
+exam: ccst-net
+lang: es
+scenario: "Una computadora portátil hace ping a su puerta de enlace correctamente, pero no puede alcanzar un servidor en otra subred. El cableado y la asociación Wi-Fi están comprobados."
+question: "¿Dónde es más probable que se encuentre la falla?"
+options:
+  - { id: a, text: "Más allá del primer salto: en el enrutamiento, la exactitud de la dirección de puerta de enlace, el firewall o la ruta remota" }
+  - { id: b, text: "Cable físico hacia la computadora portátil" }
+  - { id: c, text: "Ingreso de la contraseña Wi-Fi" }
+  - { id: d, text: "Aprendizaje MAC del switch local para tráfico de la misma subred" }
+explanation:
+  correct: "El éxito hacia la puerta de enlace descarta problemas de enlace y primer salto, dejando los elementos de la ruta enrutada como siguiente paso de análisis."
+  wrong:
+    b: "El funcionamiento del enlace ya está demostrado por las respuestas de la puerta de enlace."
+    c: "La asociación funcionó lo suficiente como para alcanzar la puerta de enlace."
+    d: "La entrega remota depende del enrutamiento de la puerta de enlace y no solo del aprendizaje local en la misma subred."

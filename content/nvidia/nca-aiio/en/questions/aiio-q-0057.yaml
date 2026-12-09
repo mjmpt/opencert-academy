@@ -1,0 +1,32 @@
+id: aiio-q-0057
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Fill in the blank from the scenario."
+question: "Type the layer that reports power, cooling, and leak state for the hall: ____"
+options:
+  - { id: a, text: "model" }
+  - { id: b, text: "registry" }
+  - { id: c, text: "invoice" }
+  - { id: d, text: "facility" }
+answer: [d]
+fold_case: true
+explanation:
+  correct: "Facility monitoring covers electrical and cooling plant health."
+  wrong:
+    a: "Model monitoring covers deployed behaviour."
+    b: "A registry stores versions and artefacts."
+    c: "Billing records cost, not plant state."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/
+    title: "NVIDIA Data Center Platform (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

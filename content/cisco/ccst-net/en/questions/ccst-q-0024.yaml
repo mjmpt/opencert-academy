@@ -1,0 +1,34 @@
+id: ccst-q-0024
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A dual stack laptop must reach its IPv6 default gateway on the LAN and a remote IPv6 server."
+question: "Which two statements are correct? (Choose two.)"
+options:
+  - { id: a, text: "Next hop on the LAN is often a fe80 link local address resolved by neighbor discovery" }
+  - { id: b, text: "IPv6 uses broadcast for neighbor solicitation" }
+  - { id: c, text: "The loopback address is fe80::1" }
+  - { id: d, text: "Router advertisements can supply prefixes for SLAAC" }
+answer: [a, d]
+explanation:
+  correct: "Link local next hops with neighbor discovery and router advertisement prefixes for SLAAC are both normal IPv6 behaviour."
+  wrong:
+    b: "Neighbor discovery uses multicast groups, and IPv6 has no broadcast function."
+    c: "Loopback in IPv6 is ::1, while fe80 addresses are link local."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4861.txt
+    title: "Neighbor Discovery for IP Version 6 (RFC 4861)"
+    checked: 2026-12-09
+    expect: ["Neighbor Discovery", "IPv6"]
+  - url: https://www.rfc-editor.org/rfc/rfc4862.txt
+    title: "IPv6 Stateless Address Autoconfiguration (RFC 4862)"
+    checked: 2026-12-09
+    expect: ["Stateless Address Autoconfiguration", "IPv6 addresses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

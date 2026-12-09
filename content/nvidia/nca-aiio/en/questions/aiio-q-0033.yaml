@@ -1,0 +1,32 @@
+id: aiio-q-0033
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A rack sizing sheet needs the draw of eight devices plus host and overhead in watts."
+question: "Type the unit for rack power draw used in the sheet: ____"
+options:
+  - { id: a, text: "volts" }
+  - { id: b, text: "tokens" }
+  - { id: c, text: "packets" }
+  - { id: d, text: "watts" }
+answer: [d]
+fold_case: true
+explanation:
+  correct: "Rack capacity is planned in power draw, expressed in watts or kilowatts."
+  wrong:
+    a: "Voltage alone does not give power without current."
+    b: "Tokens measure model output, not electrical draw."
+    c: "Packets measure network traffic, not power."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-systems/
+    title: "NVIDIA DGX Systems (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "power", "cooling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

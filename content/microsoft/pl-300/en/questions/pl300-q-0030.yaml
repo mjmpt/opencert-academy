@@ -1,0 +1,31 @@
+id: pl300-q-0030
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Filtering Product Category to Bikes changes the table visual but a card total stays company wide. The card measure sums a stored column on the flat extract."
+question: "What layer mistake explains the card? (Choose one.)"
+options:
+  - { id: a, text: "The month names need a sort column" }
+  - { id: b, text: "The page needs a bookmark" }
+  - { id: c, text: "The card visual is too small" }
+  - { id: d, text: "A stored column cannot respond to slicer filters; the total belongs in a measure over fact rows reached through relationships" }
+answer: [d]
+explanation:
+  correct: "Stored columns ignore filter context, while measures over the fact respond to dimension filters arriving through relationships."
+  wrong:
+    a: "Month sorting does not explain a category filter being ignored."
+    b: "Bookmarks present saved states and do not compute totals."
+    c: "Visual size does not control measure filter behaviour."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    title: "Understand star schema and the importance for Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["star schema", "fact"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

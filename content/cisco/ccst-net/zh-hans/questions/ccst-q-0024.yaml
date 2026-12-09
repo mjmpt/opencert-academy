@@ -1,0 +1,15 @@
+id: ccst-q-0024
+exam: ccst-net
+lang: zh-hans
+scenario: "双栈笔记本电脑必须访问 LAN 上的 IPv6 默认网关和远程 IPv6 服务器。"
+question: "哪两项陈述正确？（选两项。）"
+options:
+  - { id: a, text: "LAN 上的下一跳常是 fe80 链路本地地址，由邻居发现解析" }
+  - { id: b, text: "IPv6 用广播做邻居请求" }
+  - { id: c, text: "环回地址是 fe80::1" }
+  - { id: d, text: "路由器通告可为 SLAAC 提供前缀" }
+explanation:
+  correct: "带邻居发现的链路本地下一跳，以及为 SLAAC 提供前缀的路由器通告，都是正常的 IPv6 行为。"
+  wrong:
+    b: "邻居发现使用组播组，IPv6 没有广播功能。"
+    c: "IPv6 环回地址是 ::1，而 fe80 地址是链路本地的。"

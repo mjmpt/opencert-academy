@@ -1,0 +1,31 @@
+id: jsa-q-0059
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A page shows data even when the server answered 404 with an error body."
+question: "What does `fetch` do on an HTTP error status?"
+options:
+  - { id: a, text: "It rejects for every status outside 200 to 299" }
+  - { id: b, text: "It throws before the promise chain starts" }
+  - { id: c, text: "It resolves, so code must check `response.ok` or `status`" }
+  - { id: d, text: "It returns only the response body text" }
+answer: [c]
+explanation:
+  correct: "Fetch rejects on network failure. HTTP error statuses resolve and must be checked by the caller."
+  wrong:
+    a: "Status handling is left to the caller."
+    b: "The promise is created normally; no immediate throw occurs."
+    d: "The caller receives a Response object and reads the body from it."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+    title: "Using the Fetch API (MDN)"
+    checked: 2026-12-09
+    expect: ["fetch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

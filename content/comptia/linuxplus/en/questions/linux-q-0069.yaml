@@ -1,0 +1,31 @@
+id: linux-q-0069
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A downloaded firmware image must be checked against the vendor published digest before installation."
+question: "Which tool and property match the requirement?"
+options:
+  - { id: a, text: "AES encryption, which proves the vendor origin" }
+  - { id: b, text: "A digital signature alone without any reference value" }
+  - { id: c, text: "Certificate expiry dates, which prove file integrity" }
+  - { id: d, text: "sha256sum comparison, which proves integrity against a trusted reference digest" }
+answer: [d]
+explanation:
+  correct: "Hash comparison detects alteration when the reference digest is trusted."
+  wrong:
+    a: "Encryption hides content but does not by itself prove vendor integrity."
+    b: "Signatures prove origin when verified with a trusted key, not the digest check asked here."
+    c: "Certificate dates describe identity validity, not file bytes."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/curl.1.html
+    title: "curl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["URL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

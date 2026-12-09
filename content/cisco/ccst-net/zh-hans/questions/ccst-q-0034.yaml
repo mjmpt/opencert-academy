@@ -1,0 +1,16 @@
+id: ccst-q-0034
+exam: ccst-net
+lang: zh-hans
+scenario: "Linux 工作站在 ping 测试前必须列出其地址。技术人员需要现代 ip 命令形式。"
+question: "填写空格，写出列出接口地址的 Linux 命令：____"
+options:
+  - { id: a, text: "ip address show" }
+  - { id: b, text: "ifconfig" }
+  - { id: c, text: "ipconfig" }
+  - { id: d, text: "ping" }
+explanation:
+  correct: "ip address show 在 Linux 上列出接口、地址和链路状态。"
+  wrong:
+    b: "ifconfig 是较老的接口工具，在现代安装中可能不存在。"
+    c: "ipconfig 是 Windows 地址命令。"
+    d: "ping 测试回显可达性，而不是列出地址。"

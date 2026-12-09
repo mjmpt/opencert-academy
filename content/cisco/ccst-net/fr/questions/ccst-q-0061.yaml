@@ -1,0 +1,16 @@
+id: ccst-q-0061
+exam: ccst-net
+lang: fr
+scenario: "Un routeur de production doit être administré depuis le LAN du bureau. Un accès en ligne de commande sécurisé et chiffré est exigé."
+question: "Quelle méthode d'accès faut-il choisir ?"
+options:
+  - { id: a, text: "SSH sur le port TCP 22" }
+  - { id: b, text: "Telnet sur le port TCP 23" }
+  - { id: c, text: "Session FTP en clair" }
+  - { id: d, text: "Page HTTP de l'équipement non authentifiée par défaut" }
+explanation:
+  correct: "SSH fournit un accès en ligne de commande chiffré et authentifié et constitue la méthode standard en production."
+  wrong:
+    b: "Telnet transmet les identifiants et les commandes en texte clair."
+    c: "FTP transfère des fichiers et ne fournit pas d'administration sécurisée."
+    d: "Les pages de gestion en clair exposent les sessions sauf si elles sont protégées par conception et par TLS."

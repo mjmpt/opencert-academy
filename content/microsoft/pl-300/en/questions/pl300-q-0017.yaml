@@ -1,0 +1,32 @@
+id: pl300-q-0017
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Cleaning removed 18 percent of rows from an orders extract. Nobody documented why."
+question: "Which two verification steps should follow? (Choose two.)"
+options:
+  - { id: a, text: "Reprofile cleaned columns to confirm error and empty counts improved" }
+  - { id: b, text: "Raise every total by 18 percent to compensate" }
+  - { id: c, text: "Publish first and let users report discrepancies" }
+  - { id: d, text: "Remove the cleaning steps and ship raw data" }
+  - { id: e, text: "Compare row and key counts before and after cleaning against the source" }
+answer: [a, e]
+explanation:
+  correct: "Before and after counts plus reprofiling prove what cleaning changed and whether the intended improvement actually happened."
+  wrong:
+    b: "Inflating totals by a guessed percentage hides the data loss."
+    c: "Publishing unverified cleaning exports the risk to report users."
+    d: "Reverting to raw data reintroduces the errors and duplicates cleaning addressed."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types
+    title: "Data types in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["data type", "Data types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

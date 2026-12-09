@@ -1,0 +1,16 @@
+id: ccst-q-0044
+exam: ccst-net
+lang: fr
+scenario: "Un technicien brasse du cuivre dans les deux moitiés d'une paire de ports à double usage et s'attend à deux liaisons actives."
+question: "Pourquoi un seul chemin fonctionnera-t-il ?"
+options:
+  - { id: a, text: "Les conceptions à double usage activent soit la prise cuivre soit le logement fibre, mais pas les deux" }
+  - { id: b, text: "Les commutateurs interdisent les ports adjacents" }
+  - { id: c, text: "Le PoE désactive les logements fibre" }
+  - { id: d, text: "Les fiches RJ-45 endommagent les logements SFP" }
+explanation:
+  correct: "Les paires de ports à double usage partagent un seul port logique entre une prise cuivre et un logement fibre."
+  wrong:
+    b: "Les ports ordinaires adjacents fonctionnent indépendamment."
+    c: "La fourniture PoE ne contrôle pas la logique d'activation du double usage."
+    d: "Des fiches adaptées dans des prises adaptées n'endommagent pas les logements."

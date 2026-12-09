@@ -1,0 +1,16 @@
+id: ccst-q-0034
+exam: ccst-net
+lang: ar
+scenario: "يجب أن تسرد محطة عمل Linux عناوينها قبل إجراء اختبار ping. يحتاج الفني إلى صيغة أمر ip الحديثة."
+question: "املأ الفراغ بأمر Linux الذي يسرد عناوين الواجهات: ____"
+options:
+  - { id: a, text: "ip address show" }
+  - { id: b, text: "ifconfig" }
+  - { id: c, text: "ipconfig" }
+  - { id: d, text: "ping" }
+explanation:
+  correct: "يسرد ip address show الواجهات والعناوين وحالة الوصلة على نظام Linux."
+  wrong:
+    b: "الأمر ifconfig هو أداة الواجهات الأقدم وقد يكون غير موجود في التثبيتات الحديثة."
+    c: "الأمر ipconfig هو أمر العناوين في نظام Windows."
+    d: "يختبر الأمر ping إمكانية الوصول بالصدى بدلا من سرد العناوين."

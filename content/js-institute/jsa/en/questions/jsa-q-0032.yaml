@@ -1,0 +1,31 @@
+id: jsa-q-0032
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A lookup table keys records by whole objects, not by strings."
+question: "Which structure accepts object keys directly?"
+options:
+  - { id: a, text: "A plain object, whose keys become strings" }
+  - { id: b, text: "An array searched with index based loops only" }
+  - { id: c, text: "A `Set` used as a key value table" }
+  - { id: d, text: "A `Map`" }
+answer: [d]
+explanation:
+  correct: "Map keys can be any value, including objects, with identity preserved."
+  wrong:
+    a: "Plain object keys are converted to strings, so distinct objects collide."
+    b: "A manual search can work, but it is not the direct key value structure."
+    c: "A Set stores single values, not key value pairs."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
+    title: "Map (MDN)"
+    checked: 2026-12-09
+    expect: ["Map"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

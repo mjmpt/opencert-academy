@@ -1,0 +1,31 @@
+id: jsa-q-0040
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A chat cleanup replaces each run of digits with a fixed marker."
+question: "Which call tests or replaces using a pattern on a string in one step?"
+options:
+  - { id: a, text: "`line.push(/\\d+/g)` as a string method" }
+  - { id: b, text: "`RegExp` called with no pattern argument" }
+  - { id: c, text: "`line.slice(/\\d+/)` with a pattern as an index" }
+  - { id: d, text: "`line.replace(/\\d+/g, \"#\")`" }
+answer: [d]
+explanation:
+  correct: "String replace accepts a regular expression and swaps every match when the global flag is set."
+  wrong:
+    a: "Strings have no push method for this task."
+    b: "RegExp needs a pattern."
+    c: "Slice expects numeric positions, not a pattern."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace
+    title: "String.prototype.replace() (MDN)"
+    checked: 2026-12-09
+    expect: ["replace()"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

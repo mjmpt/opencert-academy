@@ -1,0 +1,16 @@
+id: ccst-q-0009
+exam: ccst-net
+lang: fr
+scenario: "Un ordinateur portable dispose d'un casque Bluetooth, se connecte au Wi-Fi du bureau et ouvre une application cloud via le haut débit. Plusieurs portées apparaissent dans une même tâche."
+question: "Quelle association est correcte pour le Bluetooth et le Wi-Fi dans ce scénario ?"
+options:
+  - { id: a, text: "Bluetooth correspond au PAN et Wi-Fi correspond au WLAN" }
+  - { id: b, text: "Bluetooth correspond au WAN et Wi-Fi correspond au MAN" }
+  - { id: c, text: "Bluetooth correspond au WLAN et Wi-Fi correspond au PAN" }
+  - { id: d, text: "Les deux sont des liaisons CAN" }
+explanation:
+  correct: "Bluetooth couvre une portée personnelle autour de l'utilisateur, et le Wi-Fi fournit un accès réseau local sans fil sur le site."
+  wrong:
+    b: "Aucune des deux technologies dans cette association ne correspond à la définition de sa portée."
+    c: "Les portées des deux technologies sont inversées."
+    d: "Un CAN relie plusieurs bâtiments d'un même campus et ne décrit pas ces liaisons locales."

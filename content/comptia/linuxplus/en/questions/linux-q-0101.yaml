@@ -1,0 +1,31 @@
+id: linux-q-0101
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A server drops to emergency mode after a weekend storage change, and the current rescue journal is confusing the team."
+question: "Which journal view identifies the original boot failure?"
+options:
+  - { id: a, text: "Current boot journal only, because rescue messages explain the change" }
+  - { id: b, text: "dmesg from the rescue session only" }
+  - { id: c, text: "Shell history of the last administrator" }
+  - { id: d, text: "journalctl --list-boots followed by the previous boot at error priority" }
+answer: [d]
+explanation:
+  correct: "The failed boot is a previous boot index, readable with journalctl -b -1 style queries."
+  wrong:
+    a: "Rescue boot messages describe recovery, not the original failure."
+    b: "Rescue dmesg misses the failed boot sequence."
+    c: "History does not attribute mount failures."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

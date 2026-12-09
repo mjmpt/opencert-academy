@@ -1,0 +1,31 @@
+id: jsa-q-0016
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Reading a property finds a value on the prototype, then code assigns to the instance."
+question: "What does assignment do in that situation?"
+options:
+  - { id: a, text: "It writes through to the prototype object for every instance" }
+  - { id: b, text: "It deletes the prototype property" }
+  - { id: c, text: "It fails because the property is inherited" }
+  - { id: d, text: "It creates or updates an own property on the instance, shadowing the prototype" }
+answer: [d]
+explanation:
+  correct: "Assignment creates an own property on the receiver. Later reads find the own value first."
+  wrong:
+    a: "A plain assignment does not modify the shared prototype."
+    b: "Assignment does not delete anything from the prototype."
+    c: "Inherited properties are readable and shadowable by an own property."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/prototype
+    title: "Object.prototype (MDN)"
+    checked: 2026-12-09
+    expect: ["prototype"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

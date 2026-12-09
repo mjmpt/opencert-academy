@@ -1,0 +1,35 @@
+id: ccst-q-0068
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A narrow permit for a server share is written below a broad deny for the same traffic. The share still fails and logs cite the deny rule."
+question: "Which rule principle explains the failure?"
+options:
+  - { id: a, text: "First matching rule wins, so the earlier broad deny shadows the permit" }
+  - { id: b, text: "Implicit deny always permits one flow" }
+  - { id: c, text: "Stateful firewalls ignore rule order" }
+  - { id: d, text: "Log lines never identify rules" }
+answer: [a]
+explanation:
+  correct: "Ordered evaluation stops at the first match, so position matters as much as permit intent."
+  wrong:
+    b: "Implicit deny refuses unmatched traffic at the end of the list."
+    c: "Stateful inspection still follows ordered policy for new flows."
+    d: "Session logs commonly record the decisive rule for a flow."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+    title: "ping (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["Internet Control Message Protocol", "ping"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

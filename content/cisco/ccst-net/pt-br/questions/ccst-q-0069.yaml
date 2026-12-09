@@ -1,0 +1,15 @@
+id: ccst-q-0069
+exam: ccst-net
+lang: pt-br
+scenario: "Um técnico precisa escalonar um fluxo de aplicação bloqueado para um administrador de firewall."
+question: "Quais dois itens tornam o escalonamento acionável? (Escolha duas.)"
+options:
+  - { id: a, text: "Tupla de origem, destino, protocolo, porta, direção e carimbo de data e hora" }
+  - { id: b, text: "Linha de log do firewall para o fluxo exato quando disponível" }
+  - { id: c, text: "Afirmação genérica de que a rede está lenta" }
+  - { id: d, text: "Solicitação de uma permissão any any sem expiração" }
+explanation:
+  correct: "Tuplas precisas e evidências de log identificam a regra decisiva ou a ausência do fluxo no caminho do firewall."
+  wrong:
+    c: "Lentidão genérica não dá ao administrador nenhum fluxo para localizar."
+    d: "Permissões amplas permanentes violam o menor privilégio e a disciplina de mudanças."

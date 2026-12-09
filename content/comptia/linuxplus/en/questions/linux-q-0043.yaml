@@ -1,0 +1,31 @@
+id: linux-q-0043
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An install stops with a repository signature warning on one host."
+question: "What is the correct action?"
+options:
+  - { id: a, text: "Delete the package database and reinstall everything" }
+  - { id: b, text: "Stop the change and fix the repository key or source rather than bypassing signature verification" }
+  - { id: c, text: "Add an option to skip signature checks and continue" }
+  - { id: d, text: "Switch the host to unsigned packages for convenience" }
+answer: [b]
+explanation:
+  correct: "Signature failure breaks the trust chain and must be resolved, not bypassed."
+  wrong:
+    a: "Deleting databases does not repair repository trust."
+    c: "Skipping verification defeats supply chain protection."
+    d: "Unsigned convenience installs create unacceptable risk."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/dnf.8.html
+    title: "dnf manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["DNF", "package"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

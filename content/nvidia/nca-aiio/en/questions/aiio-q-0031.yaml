@@ -1,0 +1,31 @@
+id: aiio-q-0031
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hall sized by average building load refuses a dense training row."
+question: "What is the correct planning unit?"
+options:
+  - { id: a, text: "Total invoice value" }
+  - { id: b, text: "Power and cooling per rack and per row" }
+  - { id: c, text: "Average load across the whole building" }
+  - { id: d, text: "Number of office floors" }
+answer: [b]
+explanation:
+  correct: "Local rack and row density trips first, so density is the planning unit for power and cooling."
+  wrong:
+    a: "Invoice value does not measure heat or draw."
+    c: "Averages hide the local limit that binds."
+    d: "Floors do not measure electrical density."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-systems/
+    title: "NVIDIA DGX Systems (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "power", "cooling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

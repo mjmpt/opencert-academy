@@ -1,0 +1,31 @@
+id: jsa-q-0058
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fetch chain must clean up a spinner whether the request succeeds or fails."
+question: "Which handler runs in both outcomes?"
+options:
+  - { id: a, text: "`catch` alone, which also runs on success" }
+  - { id: b, text: "`finally`" }
+  - { id: c, text: "`then` alone, which also runs on failure without a rejection handler" }
+  - { id: d, text: "A `return` statement inside `then`" }
+answer: [b]
+explanation:
+  correct: "`finally` runs after fulfillment or rejection and is used for cleanup."
+  wrong:
+    a: "`catch` runs only on rejection."
+    c: "`then` with a fulfillment handler does not run for a rejection unless the rejection propagates."
+    d: "Returning inside `then` does not create a cleanup handler."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+    title: "Promise (MDN)"
+    checked: 2026-12-09
+    expect: ["Promise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

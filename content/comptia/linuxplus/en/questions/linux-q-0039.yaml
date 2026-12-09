@@ -1,0 +1,31 @@
+id: linux-q-0039
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "ps shows a process in Z state whose parent is a long running service, and killing its PID has no effect."
+question: "What explains the zombie process?"
+options:
+  - { id: a, text: "Zombie processes consume CPU at full speed until killed" }
+  - { id: b, text: "The process already exited and its parent has not collected the exit status, so the parent must reap it or be restarted" }
+  - { id: c, text: "The zombie needs KILL signal repeated with sudo" }
+  - { id: d, text: "The kernel will reuse the PID only after a reboot" }
+answer: [b]
+explanation:
+  correct: "Zombies are finished children awaiting parent collection; signalling the zombie cannot help."
+  wrong:
+    a: "Zombies occupy a table entry, not CPU execution."
+    c: "A zombie cannot be killed because it has already terminated."
+    d: "Reboot eventually clears it, but the correct fix is the parent."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ps.1.html
+    title: "ps manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["processes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

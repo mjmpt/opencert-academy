@@ -1,0 +1,31 @@
+id: jsa-q-0038
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A result list needs every whole number in a log line."
+question: "With the global flag, what does `line.match(/\\d+/g)` return for a line with numbers?"
+options:
+  - { id: a, text: "Only the first match with capture groups" }
+  - { id: b, text: "An array of all matches" }
+  - { id: c, text: "A single number value" }
+  - { id: d, text: "null even when matches exist" }
+answer: [b]
+explanation:
+  correct: "With `g`, match returns every match as strings in an array."
+  wrong:
+    a: "Capture group details are returned without `g`; with `g` only the full matches are listed."
+    c: "Matches are strings, not a number value."
+    d: "When matches exist the result is an array, not null."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match
+    title: "String.prototype.match() (MDN)"
+    checked: 2026-12-09
+    expect: ["match()"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

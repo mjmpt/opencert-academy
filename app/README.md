@@ -12,6 +12,7 @@ Run from `app/` on Linux, macOS or WSL (Go 1.27).
 ```
 go run ./cmd/oca local            # offline edition; flags: -port 8642, -data <folder>, -no-browser
 go run ./cmd/oca serve            # hosted mode, default 127.0.0.1:8080
+go run ./cmd/oca static -out <dir>  # browser edition: static PWA site for GitHub Pages (the live site)
 go run ./cmd/oca check            # content rules (objectives, sources, answers, reviews)
 go run ./cmd/oca check -links     # also fetch every source URL and its expect phrases
 go run ./cmd/oca lint             # style lint, same rules and banned.txt as tools/style/lint.ps1
@@ -28,7 +29,7 @@ On Windows with Smart App Control on, locally built unsigned binaries are blocke
 ## Layout
 
 ```
-cmd/oca/              entry point: local, serve, check, lint, consent-verify, freshness
+cmd/oca/              entry point: local, serve, static (browser edition), check, lint, consent-verify, freshness
 cmd/loadtest/         GET load generator with latency percentiles and gzip page sizes
 internal/content/     registry, lesson and question loading, publishing rules, link checker, freshness report
 internal/lint/        style lint (Go port of tools/style/lint.ps1)

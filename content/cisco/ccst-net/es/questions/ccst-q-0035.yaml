@@ -1,0 +1,16 @@
+id: ccst-q-0035
+exam: ccst-net
+lang: es
+scenario: "Una computadora portátil con Windows se asocia al Wi-Fi de la oficina pero muestra 169.254.9.14. El usuario exige primero una reparación del navegador."
+question: "¿Qué interpretación es correcta?"
+options:
+  - { id: a, text: "La asociación tuvo éxito pero DHCP no asignó una dirección utilizable" }
+  - { id: b, text: "Se ha demostrado que DNS está fallando" }
+  - { id: c, text: "La contraseña inalámbrica es incorrecta" }
+  - { id: d, text: "El certificado del servidor expiró" }
+explanation:
+  correct: "Una dirección de respaldo 169.254 aparece después de la asociación Wi-Fi cuando falla la obtención de una concesión DHCP."
+  wrong:
+    b: "DNS no puede evaluarse hasta que exista una dirección real y una puerta de enlace."
+    c: "Una contraseña incorrecta normalmente bloquearía la asociación antes del direccionamiento de respaldo."
+    d: "El estado del certificado depende de que primero exista direccionamiento básico."

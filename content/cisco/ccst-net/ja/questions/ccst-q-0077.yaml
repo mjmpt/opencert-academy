@@ -1,0 +1,16 @@
+id: ccst-q-0077
+exam: ccst-net
+lang: ja
+scenario: "Cisco スイッチのポート概要 (インターフェイスごとのアドレス、状態、およびプロトコル) を迅速に確認する必要があります。"
+question: "空欄に Cisco IOS コマンド名を入力してください: ____"
+options:
+  - { id: a, text: "show ip interface brief" }
+  - { id: b, text: "show version" }
+  - { id: c, text: "show cdp neighbors" }
+  - { id: d, text: "show ip route" }
+explanation:
+  correct: "`show ip interface brief` は、インターフェイスごとに 1 行で稼働状況の概要を表示します。"
+  wrong:
+    b: "`show version` はデバイスの識別情報、ソフトウェア、および稼働時間を報告します。"
+    c: "`show cdp neighbors` は検出された隣接デバイスを一覧表示します。"
+    d: "`show ip route` は転送テーブルのエントリを出力します。"

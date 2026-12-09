@@ -1,0 +1,16 @@
+id: ccst-q-0064
+exam: ccst-net
+lang: es
+scenario: "Un ingeniero necesita el resumen más rápido de qué interfaces del switch están activas y tienen dirección asignada."
+question: "¿Qué comando debe ejecutar el técnico?"
+options:
+  - { id: a, text: "show ip interface brief" }
+  - { id: b, text: "show version" }
+  - { id: c, text: "show mac address-table" }
+  - { id: d, text: "show running-configuration (salida completa primero)" }
+explanation:
+  correct: "La tabla resumida muestra la dirección, el estado y el protocolo de cada interfaz en una sola vista."
+  wrong:
+    b: "La salida de version identifica el dispositivo, pero no los estados de los puertos."
+    c: "Las tablas MAC muestran hosts aprendidos, no el resumen del estado de las interfaces."
+    d: "La configuración en ejecución completa es evidencia detallada después de que el resumen breve delimite el punto de interés."

@@ -1,0 +1,16 @@
+id: ccst-q-0032
+exam: ccst-net
+lang: pt-br
+scenario: "Um telefone IP não apresenta tom de discagem. O PC da mesa ao lado tem acesso à rede na mesma área de pontos por meio de uma porta de switch separada."
+question: "Qual é a melhor primeira verificação específica do endpoint?"
+options:
+  - { id: a, text: "Registro do telefone, VLAN e estado do PoE" }
+  - { id: b, text: "Cache do navegador no PC" }
+  - { id: c, text: "Fila do spooler de impressão" }
+  - { id: d, text: "Integridade do disco do servidor" }
+explanation:
+  correct: "Telefones dependem de associação à VLAN de voz, registro no controle de chamadas e frequentemente de alimentação PoE, além da conectividade de dados."
+  wrong:
+    b: "A navegação no PC não comprova o registro nem a alimentação elétrica do telefone."
+    c: "Filas de impressão não têm relação com endpoints de voz."
+    d: "A falha de um único telefone não começa pela verificação dos discos de servidores compartilhados."

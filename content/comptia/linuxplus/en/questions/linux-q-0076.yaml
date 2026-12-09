@@ -1,0 +1,31 @@
+id: linux-q-0076
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Logs kept only on a host show a gap after a suspected compromise, and the auditor rejects the evidence pack."
+question: "What control weakness explains the gap risk?"
+options:
+  - { id: a, text: "Logs stored only on a potentially compromised host can be edited or lost, so important logs should be forwarded off host" }
+  - { id: b, text: "Log rotation always destroys the newest logs first" }
+  - { id: c, text: "Journal persistence guarantees logs cannot be altered remotely" }
+  - { id: d, text: "Retention periods are unrelated to evidence quality" }
+answer: [a]
+explanation:
+  correct: "Off host forwarding protects evidence integrity and availability."
+  wrong:
+    b: "Rotation manages size and age by policy, not silent newest loss."
+    c: "Local persistence alone does not protect against host compromise."
+    d: "Retention directly affects whether evidence survives for review."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

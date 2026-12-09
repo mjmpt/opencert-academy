@@ -1,0 +1,30 @@
+id: linux-q-0064
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A hardening pack must show evidence for SSH, services, files, and patching."
+question: "Which two evidence items belong in the pack? (Choose two.)"
+options:
+  - { id: a, text: "ss output showing the unused service no longer listens" }
+  - { id: b, text: "A statement that hardening was discussed at standup" }
+  - { id: c, text: "A new SSH key login succeeding while root password login is refused" }
+  - { id: d, text: "Screenshots of the desktop wallpaper policy" }
+answer: [a, c]
+explanation:
+  correct: "Socket evidence and file scans prove controls took effect on the host."
+  wrong:
+    b: "Discussion is not host evidence."
+    d: "Wallpaper policy is unrelated host hardening evidence."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/sshd_config.5.html
+    title: "sshd_config manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["sshd_config", "configuration file"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

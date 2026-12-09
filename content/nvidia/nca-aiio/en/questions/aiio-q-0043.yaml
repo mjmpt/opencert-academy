@@ -1,0 +1,31 @@
+id: aiio-q-0043
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A job runs well on four nodes and collapses on sixteen with synchronisation dominating step time."
+question: "Which budget was undersized?"
+options:
+  - { id: a, text: "Office lighting" }
+  - { id: b, text: "Fabric bandwidth and tail latency for collective traffic" }
+  - { id: c, text: "Monitor resolution" }
+  - { id: d, text: "Keyboard layout" }
+answer: [b]
+explanation:
+  correct: "Collective volume grows with scale, so fabric bandwidth, latency, and loss policy decide step time."
+  wrong:
+    a: "Lighting does not bound training steps."
+    c: "Display settings do not carry collectives."
+    d: "Keyboards do not affect synchronisation."
+sources:
+  - url: https://www.nvidia.com/en-us/networking/products/infiniband/
+    title: "NVIDIA InfiniBand Networking (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "infiniband", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

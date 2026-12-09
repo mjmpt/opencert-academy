@@ -1,0 +1,31 @@
+id: aiio-q-0011
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A business case tracks device purchase price while utilisation sits low and failed jobs waste hours."
+question: "What measurement fixes the business case?"
+options:
+  - { id: a, text: "Floor space per rack" }
+  - { id: b, text: "Cost per successful job using useful device hours as the denominator" }
+  - { id: c, text: "Price per GPU on the purchase order" }
+  - { id: d, text: "Number of licences owned" }
+answer: [b]
+explanation:
+  correct: "Effective cost divides spend by useful hours from successful work, exposing idle and wasted capacity."
+  wrong:
+    a: "Floor space does not measure useful compute."
+    c: "Device price ignores utilisation and failure waste."
+    d: "Licence count does not measure delivered training output."
+sources:
+  - url: https://www.nvidia.com/en-us/ai/
+    title: "NVIDIA AI (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

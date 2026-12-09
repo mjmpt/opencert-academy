@@ -1,0 +1,77 @@
+# Cisco, exam 350-401 ENCOR. Facts read on 2026-12-05 from the Cisco exam page, the Cisco Learning Network ENCOR exam topics page and the v1.2 blueprint PDF.
+exams:
+  - id: encor
+    vendor: Cisco
+    name: "Implementing and Operating Cisco Enterprise Network Core Technologies (ENCOR)"
+    code: 350-401
+    version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "Languages as listed on the Cisco exam page and the Learning Network page on 2026-12-05."
+    question_count: "to confirm (not stated on the vendor pages)"
+    question_types: [performance-based, multiple choice, drag and drop]
+    duration_minutes: 120
+    passing_score: "to confirm (Cisco does not publish it on the pages read)"
+    aliases: ["CCNP Enterprise core", "ENCOR", "350401", "Cisco Certified Specialist Enterprise Core"]
+    practice: { questions: 100, minutes: 120, scale_min: 0, scale_max: 100, pass: 80 }
+    price_usd: 400
+    retirement: not stated
+    level: professional
+    checked: 2026-12-05
+    sources:
+      - https://www.cisco.com/site/us/en/learn/training-certifications/exams/encor.html
+      - https://learningnetwork.cisco.com/s/encor-exam-topics
+      - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+    notes: "AI-related: v1.2 domain 6 is titled Automation and Artificial Intelligence and 4.5 mentions AI-powered Catalyst Center workflows. The practice block is a placeholder, not vendor data (question count and pass mark are to confirm). Earns Cisco Certified Specialist Enterprise Core and is the core exam for CCNP Enterprise and CCIE Enterprise Infrastructure."
+    domains:
+      - id: encor-1
+        name: Architecture
+        weight: "15%"
+        objectives:
+          - { id: encor-1.1, name: "Explain the different design principles used in an enterprise network (2-tier, 3-tier, fabric, cloud; high availability: redundancy, FHRP, SSO)" }
+          - { id: encor-1.2, name: "Explain the working principles of the Cisco Catalyst SD-WAN solution (control and data planes; benefits and limitations)" }
+          - { id: encor-1.3, name: "Explain the working principles of the Cisco SD-Access solution (control and data planes; traditional campus interoperating with SD-Access)" }
+          - { id: encor-1.4, name: Interpret QoS configurations }
+      - id: encor-2
+        name: Virtualization
+        weight: "10%"
+        objectives:
+          - { id: encor-2.1, name: "Describe device virtualization technologies (hypervisor type 1 and 2, virtual machine, virtual switching)" }
+          - { id: encor-2.2, name: "Configure and verify data path virtualization technologies (VRF, GRE and IPsec tunneling)" }
+          - { id: encor-2.3, name: "Describe network virtualization concepts (LISP, VXLAN)" }
+      - id: encor-3
+        name: Infrastructure
+        weight: "30%"
+        objectives:
+          - { id: encor-3.1, name: "Layer 2: troubleshoot 802.1q trunking and EtherChannels; configure and verify RSTP, MST and Spanning Tree enhancements such as root guard and BPDU guard" }
+          - { id: encor-3.2, name: "Layer 3: compare EIGRP and OSPF; configure OSPFv2/v3 with multiple normal areas, summarization and filtering; configure and verify eBGP between directly connected neighbors; describe policy-based routing" }
+          - { id: encor-3.3, name: "IP Services: interpret NTP and PTP; configure NAT/PAT; configure first hop redundancy protocols such as HSRP and VRRP; describe multicast protocols (RPF check, PIM SM, IGMP v2/v3, SSM, bidir, MSDP)" }
+      - id: encor-4
+        name: Network Assurance
+        weight: "10%"
+        objectives:
+          - { id: encor-4.1, name: "Diagnose network problems using such as debugs, conditional debugs, traceroute, ping, SNMP, and syslog" }
+          - { id: encor-4.2, name: Configure and verify Flexible NetFlow }
+          - { id: encor-4.3, name: Configure SPAN/RSPAN/ERSPAN }
+          - { id: encor-4.4, name: Configure and verify IPSLA }
+          - { id: encor-4.5, name: "Describe how Cisco Catalyst Center (formerly Cisco DNA Center) is used to apply network configuration, monitoring, and management using traditional and AI-powered workflows" }
+          - { id: encor-4.6, name: Configure and verify NETCONF and RESTCONF }
+      - id: encor-5
+        name: Security
+        weight: "20%"
+        objectives:
+          - { id: encor-5.1, name: "Configure and verify device access control (lines and local user authentication; authentication and authorization using AAA)" }
+          - { id: encor-5.2, name: "Configure and verify infrastructure security features (ACLs, CoPP)" }
+          - { id: encor-5.3, name: Describe REST API security }
+          - { id: encor-5.4, name: "Describe the components of network security design (threat defense, endpoint security, next-generation firewall, TrustSec and MACsec)" }
+      - id: encor-6
+        name: Automation and Artificial Intelligence
+        weight: "15%"
+        objectives:
+          - { id: encor-6.1, name: Interpret basic Python components and scripts }
+          - { id: encor-6.2, name: Construct valid JSON-encoded files }
+          - { id: encor-6.3, name: "Describe the high-level principles and benefits of a data modeling language, such as YANG" }
+          - { id: encor-6.4, name: Describe APIs for Cisco Catalyst Center and SD-WAN Manager }
+          - { id: encor-6.5, name: Interpret REST API response codes and results in payload using Cisco Catalyst Center and RESTCONF }
+          - { id: encor-6.6, name: "Construct an EEM applet to automate configuration, troubleshooting, or data collection" }
+          - { id: encor-6.7, name: Compare agent vs. agentless orchestration tools }

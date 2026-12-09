@@ -1,0 +1,32 @@
+id: pl300-q-0007
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.1]
+type: fill
+fold_case: false
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A nightly warehouse load copies rows into Power BI so visuals read the local copy until the next refresh."
+question: "Fill in the blank with the storage mode name: ____ mode copies data into Power BI at refresh time."
+options:
+  - { id: a, text: "Push dataset" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Import" }
+  - { id: d, text: "Live connection" }
+answer: [c]
+explanation:
+  correct: "Import mode copies data into the Power BI columnar store at refresh, after which visuals read the local copy."
+  wrong:
+    a: "A push dataset is an ingestion API concept, not the copy at refresh mode."
+    b: "DirectQuery queries the source live and does not copy the full data at refresh."
+    d: "Live connection reads a remote model and does not import a local copy."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+    title: "Data sources in Power BI Desktop (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Data sources", "Power BI Desktop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

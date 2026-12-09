@@ -1,0 +1,31 @@
+id: linux-q-0009
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web server root filesystem is at 100 percent while the data volume is at 61 percent, and uploads grew on the root disk."
+question: "Which sequence finds the consuming directory safely?"
+options:
+  - { id: a, text: "Run du -h / from the root without regard to mounts" }
+  - { id: b, text: "Delete the largest files immediately to free space" }
+  - { id: c, text: "Run df -i only and delete files based on inode counts" }
+  - { id: d, text: "Run df -h to identify the full filesystem, then du -x -h on that filesystem to find large directories without crossing mounts" }
+answer: [d]
+explanation:
+  correct: "df identifies the filesystem and du -x measures directories on that filesystem only."
+  wrong:
+    a: "du without -x crosses into other mounts and misattributes usage."
+    b: "Deleting before identification risks removing needed data."
+    c: "Inode counts do not locate large directories."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["list block devices", "tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

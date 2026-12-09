@@ -1,0 +1,30 @@
+id: linux-q-0080
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-4.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fleet automation proposal must define scope and scheduling correctly before tooling is chosen."
+question: "Which two statements are correct? (Choose two.)"
+options:
+  - { id: a, text: "Configuration management encodes desired state and reports drift from it" }
+  - { id: b, text: "Cron jobs inherit the administrators interactive alias set" }
+  - { id: c, text: "Scheduled jobs must use absolute paths because their environment is minimal" }
+  - { id: d, text: "Automation means every task must run without any logging" }
+answer: [a, c]
+explanation:
+  correct: "Desired state with drift reporting and timer scheduling are sound foundations."
+  wrong:
+    b: "Cron uses a minimal environment without interactive aliases."
+    d: "Unlogged automation hides failures."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/crontab.1.html
+    title: "crontab manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["crontab", "install"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

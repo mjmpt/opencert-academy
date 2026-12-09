@@ -1,0 +1,35 @@
+id: ccst-q-0044
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician patches copper into both halves of a dual purpose port pairing and expects two active links."
+question: "Why will only one path work?"
+options:
+  - { id: a, text: "Dual purpose designs activate either the copper jack or the fibre slot, not both" }
+  - { id: b, text: "Switches forbid adjacent ports" }
+  - { id: c, text: "PoE disables fibre slots" }
+  - { id: d, text: "RJ-45 plugs damage SFP cages" }
+answer: [a]
+explanation:
+  correct: "Dual purpose port pairings share one logical port between a copper jack and a fibre slot."
+  wrong:
+    b: "Adjacent ordinary ports operate independently."
+    c: "PoE delivery does not control dual purpose activation logic."
+    d: "Correct plugs in correct sockets do not damage cages."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

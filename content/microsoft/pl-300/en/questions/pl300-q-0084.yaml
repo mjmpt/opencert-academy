@@ -1,0 +1,31 @@
+id: pl300-q-0084
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A workspace consuming large capacity resources needs its performance and features tied to the funded capacity."
+question: "Which admin action assigns that intent? (Choose one.)"
+options:
+  - { id: a, text: "Assign the workspace to the intended Fabric capacity" }
+  - { id: b, text: "Add a bookmark to the capacity report" }
+  - { id: c, text: "Rename the workspace" }
+  - { id: d, text: "Enable a phone layout" }
+answer: [a]
+explanation:
+  correct: "Capacity assignment on the workspace determines the resources and features available to its items."
+  wrong:
+    b: "Bookmarks are report views and assign no capacity."
+    c: "Renaming does not change capacity backing."
+    d: "Phone layout is presentation design in Desktop."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/admin/service-admin-premium-manage
+    title: "Manage your Fabric capacity (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

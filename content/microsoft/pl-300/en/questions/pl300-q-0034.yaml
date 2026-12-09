@@ -1,0 +1,31 @@
+id: pl300-q-0034
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "New report authors keep picking helper key columns and staging tables from a cluttered fields pane."
+question: "What model finishing step helps most? (Choose one.)"
+options:
+  - { id: a, text: "Sort fields alphabetically" }
+  - { id: b, text: "Publish the staging tables as reports" }
+  - { id: c, text: "Add more visuals so authors stay on the page" }
+  - { id: d, text: "Rename fields to business language, add descriptions, and hide keys and helpers from report view" }
+answer: [d]
+explanation:
+  correct: "Clean naming, descriptions, and hidden internals make the fields pane trustworthy and reduce wrong field selection."
+  wrong:
+    a: "Alphabetical sorting leaves cryptic names and helpers visible."
+    b: "Publishing staging tables exposes internals to audiences."
+    c: "More visuals do not fix field selection errors."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    title: "Understand star schema and the importance for Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["star schema", "fact"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

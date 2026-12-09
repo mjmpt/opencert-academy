@@ -1,0 +1,37 @@
+id: ccst-q-0015
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.5]
+type: fill
+fold_case: true
+accept: ["sftp"]
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician must transfer device configs securely to a server. The approved tool runs inside SSH on TCP port 22."
+question: "Fill the blank with the SSH based file transfer protocol name used here: ____"
+options:
+  - { id: a, text: "SFTP" }
+  - { id: b, text: "FTP" }
+  - { id: c, text: "TFTP" }
+  - { id: d, text: "HTTP" }
+answer: [a]
+explanation:
+  correct: "SFTP runs over SSH on port 22 and encrypts credentials and file data."
+  wrong:
+    b: "FTP is plain TCP file transfer on port 21 and does not provide SSH encryption."
+    c: "TFTP uses UDP port 69 without authentication or encryption."
+    d: "HTTP transfers web content and is not the SSH file transfer system."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc959.txt
+    title: "File Transfer Protocol (RFC 959)"
+    checked: 2026-12-09
+    expect: ["File Transfer Protocol", "data connection"]
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

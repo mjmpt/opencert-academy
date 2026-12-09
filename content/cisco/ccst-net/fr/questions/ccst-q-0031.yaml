@@ -1,0 +1,16 @@
+id: ccst-q-0031
+exam: ccst-net
+lang: fr
+scenario: "Un lecteur de badges signale des événements, une caméra diffuse de la vidéo, et les deux disposent de petites interfaces embarquées avec des consoles constructeur."
+question: "Quelle classe de terminaux regroupe ces deux appareils ?"
+options:
+  - { id: a, text: "Appareils IoT" }
+  - { id: b, text: "Ordinateurs portables polyvalents" }
+  - { id: c, text: "Grands serveurs" }
+  - { id: d, text: "Imprimantes de bureau" }
+explanation:
+  correct: "Les capteurs, caméras, lecteurs de badges et dispositifs de contrôle ayant des fonctions réseau ciblées sont des terminaux IoT."
+  wrong:
+    b: "Les ordinateurs portables sont des ordinateurs utilisateur polyvalents dotés d'outils de diagnostic locaux complets."
+    c: "Les serveurs hébergent des services partagés pour de nombreux clients."
+    d: "Les imprimantes reçoivent des travaux d'impression et ne constituent pas la classe des badges ou des caméras."

@@ -1,0 +1,31 @@
+id: linux-q-0048
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A packaged service needs a local override value without editing the vendor file in /lib."
+question: "Which method is correct?"
+options:
+  - { id: a, text: "Use systemctl edit to create a drop in override and verify the merged unit with systemctl cat" }
+  - { id: b, text: "Edit /lib/systemd/system file directly so updates keep the change" }
+  - { id: c, text: "Copy the vendor file to /etc and rename the service" }
+  - { id: d, text: "Run daemon-reload to override the packaged definition permanently" }
+answer: [a]
+explanation:
+  correct: "Drop ins override packaged units safely and survive package updates."
+  wrong:
+    b: "Vendor edits in /lib are overwritten by updates."
+    c: "Renaming creates a different unit rather than an override."
+    d: "daemon-reload rereads definitions but does not create an override."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/systemd.unit.5.html
+    title: "systemd.unit manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["unit", "systemd"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

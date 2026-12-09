@@ -1,0 +1,67 @@
+# HPE Aruba Networking, exam HPE6-A86. Facts read on 2026-12-05 from the HPE exam datasheet (Exam Preparation Guide, Revision 4, December 2024) and the HPE exam price list.
+exams:
+  - id: hpe6-a86
+    vendor: HPE Aruba Networking
+    name: "HPE Network Switching Associate Exam (credential: HPE Aruba Networking Certified Associate - Switching)"
+    code: HPE6-A86
+    version: "Exam Preparation Guide Revision 4, December 2024"
+    target_for_content: true
+    exam_languages: [en, ja, es]
+    language_notes: "Delivery languages as listed on the datasheet: English, Japanese, Latin American Spanish."
+    question_count: "60"
+    question_types: ["to confirm (datasheet says proctored; sample question types not in this guide)"]
+    duration_minutes: 90
+    passing_score: "73%"
+    aliases: ["ACA Switching", "HPE Aruba Networking Certified Associate Switching", "HPE6A86"]
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 73 }
+    price_usd: "260 (HPE0/HPE6 exams, developed countries; 145 in emerging countries, per HPE price list)"
+    retirement: not stated
+    level: associate
+    checked: 2026-12-05
+    sources:
+      - https://certification-learning.hpe.com/tr/datasheet/exam/HPE6-A86
+      - https://certification-learning.hpe.com/tr/certification-exams/types
+    notes: "Proctored, no reference material, may contain beta items. Datasheet advises first earning the Aruba Certified Network Technician credential. Weights in parentheses on sub-objectives are the vendor's."
+    domains:
+      - id: a86-1
+        name: Identify, describe, and apply foundational networking architectures and technologies
+        weight: "24%"
+        objectives:
+          - { id: a86-1.1, name: Describe and explain the OSI Model (2%) }
+          - { id: a86-1.2, name: Describe and explain the most common layer media (Layer 1) (2%) }
+          - { id: a86-1.3, name: "Describe the basics of Layer 2 Ethernet, including broadcast domains (3%)" }
+          - { id: a86-1.4, name: "Describe the basics of Layer 3 addressing, including subnetting, ARP, and routing (4%)" }
+          - { id: a86-1.5, name: Define and recognize the purpose and interaction of Layer 4 (Transport) protocols in an IP network (1%) }
+          - { id: a86-1.6, name: "Identify the role of various network management protocols such as TFTP, SFTP, FTP, Telnet, and SNMPv2 (2%)" }
+          - { id: a86-1.7, name: Identify and describe the concept of QoS and explain its significance in converged networks (1%) }
+          - { id: a86-1.8, name: Describe and explain the basic network security setup on HPE Aruba Networking switches (2%) }
+          - { id: a86-1.9, name: "Describe Layer 2 redundancy technologies such as STP/RSTP and VSF, including their benefits (2%)" }
+          - { id: a86-1.10, name: Describe and apply link aggregation (2%) }
+          - { id: a86-1.11, name: "Identify, describe, and explain VLANs (3%)" }
+      - id: a86-2
+        name: "Identify, describe, and differentiate HPE Aruba Networking products' and solutions' functions and features"
+        weight: "21%"
+        objectives:
+          - { id: a86-2.1, name: Identify basic features and management options for HPE Aruba Networking wired products (5%) }
+          - { id: a86-2.2, name: Identify the software capabilities and differentiators in the HPE Networking switching product line (6%) }
+          - { id: a86-2.3, name: Identify the hardware capabilities and differentiators in the HPE Networking switching product line (5%) }
+          - { id: a86-2.4, name: "Identify and describe available tool sets for managing HPE Aruba Networking products (CLI-based, web, scripted, SNMP, Aruba Central, mobile app, and API) (5%)" }
+      - id: a86-3
+        name: "Install, configure, set up, and validate wired network solutions"
+        weight: "22%"
+        objectives:
+          - { id: a86-3.1, name: "Configure basic features on HPE Aruba Networking switches, including initial settings and management access (7%)" }
+          - { id: a86-3.2, name: "Configure HPE Aruba Networking switches with Layer 2 technologies such as RSTP/MSTP, link aggregation, VLANs, and LLDP (6%)" }
+          - { id: a86-3.3, name: "Configure HPE Aruba Networking switches with Layer 3 technologies including IP addressing, routing (5%)" }
+          - { id: a86-3.4, name: Validate the installed solution via show commands (4%) }
+      - id: a86-4
+        name: "Troubleshoot, operate, and maintain HPE Aruba Networking solutions"
+        weight: "17%"
+        objectives:
+          - { id: a86-4.1, name: Troubleshoot switched and routed networks (10%) }
+          - { id: a86-4.2, name: Use general troubleshooting tools (7%) }
+      - id: a86-5
+        name: Manage and monitor HPE Aruba Networking solutions
+        weight: "16%"
+        objectives:
+          - { id: a86-5.1, name: Perform network management and administrative tasks according to best practices (16%) }

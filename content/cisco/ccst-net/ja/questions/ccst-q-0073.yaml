@@ -1,0 +1,16 @@
+id: ccst-q-0073
+exam: ccst-net
+lang: ja
+scenario: "家庭用ルーターが WPA、WPA2 Personal、および WPA3 Personal を提供しています。家庭内のすべてのデバイスは最新のものです。"
+question: "現在の保護レベルとシンプルさのバランスが最も優れた最初の選択肢はどれですか？"
+options:
+  - { id: a, text: "長く一意なパスフレーズを設定した WPA3 Personal" }
+  - { id: b, text: "互換性のための従来の WPA" }
+  - { id: c, text: "SSID を非表示にしたオープン ネットワーク" }
+  - { id: d, text: "すべてのデバイスに対する WPS PIN 登録" }
+explanation:
+  correct: "クライアントが対応している環境では、WPA3 Personal が SAE に基づく最新の保護を提供します。"
+  wrong:
+    b: "従来の WPA は過渡期の古い設計であり、新規構成では避けるべきです。"
+    c: "SSID の非表示はクライアントの認証や暗号化を行いません。"
+    d: "WPS PIN 登録には既知の攻撃手法が存在するため、無効化すべきです。"

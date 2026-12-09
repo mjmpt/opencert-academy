@@ -1,0 +1,16 @@
+id: pl300-q-0007
+exam: pl-300
+lang: ja
+scenario: "夜間のウェアハウス ロードで行が Power BI にコピーされるため、次の更新までビジュアルはローカル コピーを読み取ります。"
+question: "ストレージ モード名で空欄を埋めてください: ____ モードは更新時に Power BI にデータをコピーします。"
+options:
+  - { id: a, text: "Push dataset" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Import" }
+  - { id: d, text: "Live connection" }
+explanation:
+  correct: "Import モードは更新時に Power BI の列ストアにデータをコピーし、その後ビジュアルはそのローカル コピーを読み取ります。"
+  wrong:
+    a: "Push dataset は取り込み API の概念であり、更新時にコピーするモードではありません。"
+    b: "DirectQuery はソースにライブでクエリを実行し、更新時に全データをコピーしません。"
+    d: "Live connection はリモート モデルを読み取るものであり、ローカル コピーをインポートしません。"

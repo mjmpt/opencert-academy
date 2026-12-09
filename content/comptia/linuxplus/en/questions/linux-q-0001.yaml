@@ -1,0 +1,31 @@
+id: linux-q-0001
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A junior asks whether the Bash shell is part of the Linux kernel on a server that just booted."
+question: "Which statement correctly separates the shell from the kernel?"
+options:
+  - { id: a, text: "The shell is the kernel and directly schedules hardware interrupts" }
+  - { id: b, text: "The kernel is a user space program started by the shell at login" }
+  - { id: c, text: "The shell replaces the kernel when a graphical session is used" }
+  - { id: d, text: "The shell is a user space program that interprets commands and asks the kernel to perform work through system calls" }
+answer: [d]
+explanation:
+  correct: "The shell runs in user space and requests kernel services; it is not the kernel itself."
+  wrong:
+    a: "The shell does not perform kernel scheduling; the kernel manages CPU and devices."
+    b: "The kernel starts before user space and is not started by the shell."
+    c: "A graphical session still relies on the same kernel underneath user space."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

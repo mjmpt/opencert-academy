@@ -1,0 +1,34 @@
+id: ccst-q-0069
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-6.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A technician must escalate a blocked application flow to a firewall administrator."
+question: "Which two items make the escalation actionable? (Choose two.)"
+options:
+  - { id: a, text: "Source, destination, protocol, port, direction, and timestamp tuple" }
+  - { id: b, text: "Firewall log line for the exact flow when available" }
+  - { id: c, text: "General claim that the network is slow" }
+  - { id: d, text: "Request for an any any permit without expiry" }
+answer: [a, b]
+explanation:
+  correct: "Precise tuples and log evidence identify the decisive rule or absence from the firewall path."
+  wrong:
+    c: "General slowness gives the administrator no flow to locate."
+    d: "Broad permanent permits violate least privilege and change discipline."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

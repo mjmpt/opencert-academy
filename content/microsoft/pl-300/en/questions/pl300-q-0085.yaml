@@ -1,0 +1,31 @@
+id: pl300-q-0085
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "West territory managers must see only West rows in every visual, enforced by the engine."
+question: "Which security mechanism fits? (Choose one.)"
+options:
+  - { id: a, text: "A bookmark for West" }
+  - { id: b, text: "A synced slicer defaults" }
+  - { id: c, text: "Hiding the East rows in one table visual" }
+  - { id: d, text: "A static row-level security role filtering Region to West" }
+answer: [d]
+explanation:
+  correct: "Row-level security roles apply DAX filters that restrict visible rows for assigned members on every query."
+  wrong:
+    a: "Bookmarks present saved views but do not enforce row security."
+    b: "Slicer defaults are user adjustable presentation choices."
+    c: "Hiding rows in one visual does not secure other visuals or exports."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/desktop-rls
+    title: "Row-level security with Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Row-level security", "USERPRINCIPALNAME"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

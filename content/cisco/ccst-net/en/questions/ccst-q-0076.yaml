@@ -1,0 +1,33 @@
+id: ccst-q-0076
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.3]
+type: fill
+fold_case: true
+accept: ["tracert"]
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Windows technician must reveal routed hops toward a remote server."
+question: "Fill the blank with the Windows path discovery command: ____"
+options:
+  - { id: a, text: "tracert" }
+  - { id: b, text: "ping" }
+  - { id: c, text: "nslookup" }
+  - { id: d, text: "ipconfig" }
+answer: [a]
+explanation:
+  correct: "tracert discovers routed hops using ICMP style probes on Windows."
+  wrong:
+    b: "ping tests echo reachability to targets without a hop list."
+    c: "nslookup queries DNS servers for records."
+    d: "ipconfig shows local address configuration."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+    title: "tracert (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["tracert", "Internet Control Message Protocol (ICMP) Echo Request"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

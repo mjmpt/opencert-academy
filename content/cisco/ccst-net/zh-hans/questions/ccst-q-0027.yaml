@@ -1,0 +1,15 @@
+id: ccst-q-0027
+exam: ccst-net
+lang: zh-hans
+scenario: "新机架需要超出铜缆极限距离的楼间链路，还需要房间内的工位布线。"
+question: "哪两项介质选择合适？（选两项。）"
+options:
+  - { id: a, text: "超出铜缆可达范围的楼间布线用光纤" }
+  - { id: b, text: "房间内工位布线用标有类别的双绞线" }
+  - { id: c, text: "用同轴电视线缆作 Ethernet 工位布线" }
+  - { id: d, text: "用 RJ-11 引线作交换机上行链路" }
+explanation:
+  correct: "光纤服务于长距离楼间路径，带 RJ-45 的双绞线服务于房间内 Ethernet 布线。"
+  wrong:
+    c: "电视同轴线缆不是现代 Ethernet 布线介质。"
+    d: "RJ-11 电话引线不得用于交换机上行链路。"

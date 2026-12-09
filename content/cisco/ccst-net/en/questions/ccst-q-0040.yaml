@@ -1,0 +1,35 @@
+id: ccst-q-0040
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A diagram line reads SW1 Gi1/0/24 to PP1 port 24. A loose cord is already plugged into SW1 Gi1/0/9."
+question: "What should the technician do?"
+options:
+  - { id: a, text: "Patch the labelled SW1 Gi1/0/24 to PP1 port 24 and label both ends" }
+  - { id: b, text: "Use the loose cord in Gi1/0/9 because it is nearer" }
+  - { id: c, text: "Patch any free switch port to any panel port" }
+  - { id: d, text: "Skip labelling to save time" }
+answer: [a]
+explanation:
+  correct: "Diagram interface and panel labels define the physical connection, and labelling preserves the record."
+  wrong:
+    b: "Proximity does not override the engineered port map."
+    c: "Arbitrary ports break the documented topology."
+    d: "Unlabelled cords create the next outage mystery."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pl300-q-0037
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A calculated column labelled Total Sales was precomputed per row at refresh. The Region slicer does not change the card that uses it."
+question: "Which correction is right? (Choose one.)"
+options:
+  - { id: a, text: "Replace the column total with a measure so it evaluates inside filter context" }
+  - { id: b, text: "Add the column to more visuals" }
+  - { id: c, text: "Turn on bidirectional filtering" }
+  - { id: d, text: "Keep the column and sort the card" }
+answer: [a]
+explanation:
+  correct: "Totals that must respect slicers belong in measures evaluated in filter context, not stored per row columns."
+  wrong:
+    b: "Reusing the column spreads the same context problem to more visuals."
+    c: "Bidirectional filtering cannot make stored values recompute per slice."
+    d: "Sorting does not make a stored column respond to filters."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculated-columns
+    title: "Using calculated columns in Power BI Desktop (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["calculated column"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

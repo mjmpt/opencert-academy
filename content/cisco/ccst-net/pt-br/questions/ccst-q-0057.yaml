@@ -1,0 +1,15 @@
+id: ccst-q-0057
+exam: ccst-net
+lang: pt-br
+scenario: "A investigação de uma lentidão precisa de evidências que um segundo analista possa reabrir e verificar na semana seguinte."
+question: "Quais duas práticas preservam o valor probatório? (Escolha duas.)"
+options:
+  - { id: a, text: "Salvar o arquivo de captura com interface, horário, filtros e ação do usuário registrados" }
+  - { id: b, text: "Reproduzir a ação original com falha dentro da janela de captura" }
+  - { id: c, text: "Enviar apenas um resumo verbal da contagem de pacotes" }
+  - { id: d, text: "Manter a captura apenas em uma unidade pessoal" }
+explanation:
+  correct: "Arquivos salvos com contexto e falhas reproduzidas permitem refiltragem e verificação independentes."
+  wrong:
+    c: "Resumos verbais não podem ser refiltrados nem auditados."
+    d: "Armazenamento pessoal viola a política de custódia e retenção de evidências."

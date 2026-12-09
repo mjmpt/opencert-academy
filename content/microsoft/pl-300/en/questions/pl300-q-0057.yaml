@@ -1,0 +1,32 @@
+id: pl300-q-0057
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A matrix is all red this month and all green last month although values barely moved. Colour scales use automatic bounds."
+question: "Which two formatting practices stabilise meaning? (Choose two.)"
+options:
+  - { id: a, text: "Apply scales within one measure column at a time" }
+  - { id: b, text: "Remove titles so colours stand out" }
+  - { id: c, text: "Widen the table with more columns" }
+  - { id: d, text: "Let bounds float monthly for contrast" }
+  - { id: e, text: "Fix minimum and maximum bounds for the colour scale" }
+answer: [a, e]
+explanation:
+  correct: "Fixed bounds keep colour comparable over time, and per column scales prevent unlike units being compared by hue."
+  wrong:
+    b: "Removing titles removes the context colours need."
+    c: "More columns do not stabilise scale bounds."
+    d: "Floating bounds are the stated cause of the misleading colour swing."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

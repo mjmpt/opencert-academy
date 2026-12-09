@@ -1,0 +1,35 @@
+id: ccst-q-0037
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A switch front panel shows PWR steady green and SYS steady green. One occupied port is completely dark and the attached PC shows no link."
+question: "What does the combined evidence indicate?"
+options:
+  - { id: a, text: "Power and system are healthy while that port path has no link" }
+  - { id: b, text: "The whole switch failed POST" }
+  - { id: c, text: "The PC IP settings are wrong" }
+  - { id: d, text: "The switch is still booting" }
+answer: [a]
+explanation:
+  correct: "Steady power and system lights clear the device, while a dark port at both ends localises to cord, run, or port path."
+  wrong:
+    b: "Steady green system indication follows successful boot on common models."
+    c: "IP settings cannot be judged until link exists."
+    d: "Boot completion is indicated by the steady system state described."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

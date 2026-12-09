@@ -1,0 +1,31 @@
+id: linux-q-0110
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.4]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An investigator needs the effective sudo commands for one named user."
+question: "Type the sudo option form that lists rights for a user: ____"
+options:
+  - { id: a, text: "-i" }
+  - { id: b, text: "-v" }
+  - { id: c, text: "-l -U" }
+  - { id: d, text: "-l -F" }
+answer: [c]
+explanation:
+  correct: "sudo -l -U user lists permitted commands for that account."
+  wrong:
+    a: "-i starts a login shell rather than listing rights."
+    b: "-v validates credentials rather than listing another users rights."
+    d: "That pairing is not the per user listing form."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,15 @@
+id: ccst-q-0012
+exam: ccst-net
+lang: fr
+scenario: "Pendant une panne de la ligne haut débit, les téléphones continuent de lire la messagerie hébergée via les données cellulaires tandis que le serveur de dossiers du bureau fonctionne toujours localement. Le personnel en télétravail perd l'accès VPN aux dossiers."
+question: "Quelles deux explications correspondent à la portée du déploiement ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Les téléphones cellulaires contournent le chemin haut débit en panne vers le fournisseur SaaS" }
+  - { id: b, text: "Le serveur de dossiers local fonctionne sur le LAN resté actif tandis que le VPN depuis le domicile nécessite le haut débit" }
+  - { id: c, text: "Le LAN est en panne parce que la messagerie hébergée est injoignable au bureau" }
+  - { id: d, text: "Les données cellulaires prouvent que le LAN du bureau est sain" }
+explanation:
+  correct: "Les chemins varient selon le déploiement. Le réseau cellulaire atteint le SaaS directement, le trafic LAN local reste local et le VPN à domicile passe par la ligne haut débit en panne."
+  wrong:
+    c: "L'échec de la messagerie hébergée au bureau reflète la panne du chemin haut débit, tandis que le fonctionnement du serveur local prouve qu'une partie du LAN fonctionne."
+    d: "La réussite sur réseau cellulaire ne donne aucune indication sur l'état du LAN du bureau."

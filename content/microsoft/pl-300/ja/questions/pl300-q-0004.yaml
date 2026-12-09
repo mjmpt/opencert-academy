@@ -1,0 +1,16 @@
+id: pl300-q-0004
+exam: pl-300
+lang: ja
+scenario: "レポートでは、ビジュアルがレンダリングされる瞬間のソースを反映する必要がある準リアルタイムの運用値を使用します。データ量が大きすぎてインポートできません。"
+question: "モード名を完成させてください: 各ビジュアルがソースにライブでクエリを実行するように、レポートは ____ ストレージを使用します。"
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+explanation:
+  correct: "DirectQuery はインポートされたコピーを読み取るのではなく、ビジュアルのクエリをソースに直接送信するため、鮮度と規模の要件に一致します。"
+  wrong:
+    a: "Import はライブ値ではなく、前回の更新時にコピーされたスナップショットを読み取ります。"
+    c: "Live connection はビジュアルごとにこのソースへクエリを実行するのではなく、リモートのセマンティック モデルを提示します。"
+    d: "Composite based はここで求められているテーブル単位のライブ モード名ではありません。"

@@ -1,0 +1,31 @@
+id: jsa-q-0027
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A review compares an old constructor function with a new class that has the same shape."
+question: "Which statement about classes is correct?"
+options:
+  - { id: a, text: "A class removes the prototype from instances entirely" }
+  - { id: b, text: "A class instance has no prototype chain" }
+  - { id: c, text: "A class is a typed way to declare a constructor function and its prototype methods" }
+  - { id: d, text: "A class can be called without `new` like a plain function" }
+answer: [c]
+explanation:
+  correct: "Classes build on constructor functions and prototypes with stricter declaration rules."
+  wrong:
+    a: "Instances still use prototypes for method lookup."
+    b: "The prototype chain remains in place."
+    d: "Class constructors throw when called without `new`."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
+    title: "Classes (MDN)"
+    checked: 2026-12-09
+    expect: ["class", "constructor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: linux-q-0108
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Interface drop counters rise during slow transfers while address, route, DNS, and listener checks all pass."
+question: "Where should investigation move?"
+options:
+  - { id: a, text: "The link, driver, cable, or physical layer, because lower network counters show errors" }
+  - { id: b, text: "DNS resolver tuning, because drops corrupt names silently" }
+  - { id: c, text: "Application thread counts, because sockets hide drops" }
+  - { id: d, text: "fstab options, because mounts affect packet loss" }
+answer: [a]
+explanation:
+  correct: "Passing upper layers plus link errors point below IP configuration."
+  wrong:
+    b: "Resolver tuning does not repair physical drops."
+    c: "Application threads do not create interface CRC or drop counters."
+    d: "Mount options do not govern link quality."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["address", "show"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

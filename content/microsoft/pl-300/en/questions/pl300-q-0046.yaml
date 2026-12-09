@@ -1,0 +1,31 @@
+id: pl300-q-0046
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A report page takes over a minute to render. The team has guessed at fixes for weeks."
+question: "What is the first professional step? (Choose one.)"
+options:
+  - { id: a, text: "Add more measures to the page" }
+  - { id: b, text: "Republish at the end of the day" }
+  - { id: c, text: "Enable bidirectional filtering everywhere" }
+  - { id: d, text: "Record the page in Performance Analyzer and inspect per visual durations" }
+answer: [d]
+explanation:
+  correct: "Performance Analyzer ranks visuals by DAX query time and display time, replacing guesses with evidence."
+  wrong:
+    a: "More measures increase page cost before the culprit is known."
+    b: "Republishing repeats the same queries that are already slow."
+    c: "Bidirectional filtering changes propagation and often adds cost without diagnosis."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/dax-overview
+    title: "DAX overview (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DAX"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

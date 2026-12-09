@@ -1,0 +1,16 @@
+id: ccst-q-0034
+exam: ccst-net
+lang: es
+scenario: "Una estación de trabajo Linux debe enumerar sus direcciones antes de una prueba de ping. El técnico necesita la forma moderna del comando ip."
+question: "Complete el espacio en blanco con el comando de Linux que enumera las direcciones de interfaz: ____"
+options:
+  - { id: a, text: "ip address show" }
+  - { id: b, text: "ifconfig" }
+  - { id: c, text: "ipconfig" }
+  - { id: d, text: "ping" }
+explanation:
+  correct: "ip address show enumera las interfaces, las direcciones y el estado del enlace en Linux."
+  wrong:
+    b: "ifconfig es la herramienta de interfaz más antigua y puede no estar presente en instalaciones modernas."
+    c: "ipconfig es el comando de direcciones de Windows."
+    d: "ping prueba la accesibilidad mediante eco en lugar de enumerar direcciones."

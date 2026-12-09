@@ -1,0 +1,31 @@
+id: aiio-q-0023
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Accelerating one kernel gives a large speedup, yet total job time barely improves."
+question: "What principle explains the result?"
+options:
+  - { id: a, text: "Benchmark kernels measure whole pipelines" }
+  - { id: b, text: "Unaccelerated pipeline stages cap the total gain" }
+  - { id: c, text: "GPU speedup automatically multiplies every stage" }
+  - { id: d, text: "CPU stages disappear once a GPU is present" }
+answer: [b]
+explanation:
+  correct: "Serial and unaccelerated stages limit end to end improvement regardless of one kernel speedup."
+  wrong:
+    a: "Isolated kernel benchmarks omit pipeline stages."
+    c: "Only the accelerated fraction gains speed."
+    d: "Preprocessing and control still run somewhere."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/grace-cpu/
+    title: "NVIDIA Grace CPU (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "cuda", "memory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

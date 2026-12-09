@@ -1,0 +1,31 @@
+id: pl300-q-0008
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Desktop file refreshes data from a local path without errors. After publishing, the same report shows stale values and refresh history shows path errors."
+question: "What is the best diagnosis? (Choose one.)"
+options:
+  - { id: a, text: "The measures are wrong, so totals stay stale" }
+  - { id: b, text: "Desktop can reach paths the service cannot, so the published refresh path is broken" }
+  - { id: c, text: "The canvas needs a phone layout before refresh works" }
+  - { id: d, text: "The report needs more bookmarks to refresh" }
+answer: [b]
+explanation:
+  correct: "Local success in Desktop does not prove service reachability; published refresh needs a path or gateway the service can actually use."
+  wrong:
+    a: "Measure logic does not cause file path errors in refresh history."
+    c: "Phone layout affects presentation, not refresh execution."
+    d: "Bookmarks store views and do not affect source reachability."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+    title: "Data sources in Power BI Desktop (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Data sources", "Power BI Desktop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

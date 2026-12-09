@@ -1,0 +1,75 @@
+# Cisco, exam 100-150 CCST Networking. Facts read on 2026-12-05 from the Cisco exam page, the Cisco Learning Network exam topics page and the Cisco objective domain PDF.
+exams:
+  - id: ccst-net
+    vendor: Cisco
+    name: "Cisco Certified Support Technician (CCST) Networking"
+    code: 100-150
+    version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+    target_for_content: true
+    exam_languages: [en, ar, zh-hans, es, fr, ja, pt-br]
+    language_notes: "Languages as listed on the Cisco exam page on 2026-12-05: English, Arabic, Chinese, Spanish, French, Japanese, Portuguese."
+    question_count: "to confirm (Cisco says the number of questions may vary because of performance-based items)"
+    question_types: ["to confirm (Cisco mentions performance-based lab items)"]
+    duration_minutes: 50
+    passing_score: "to confirm (not on the vendor pages read)"
+    aliases: ["CCST Networking", "Cisco CCST Networking", "100150"]
+    practice: { questions: 40, minutes: 50, scale_min: 0, scale_max: 100, pass: 70 }
+    price_usd: 125
+    retirement: not stated
+    level: fundamentals
+    checked: 2026-12-05
+    sources:
+      - https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html
+      - https://learningnetwork.cisco.com/s/ccst-networking-exam-topics
+      - https://learningcontent.cisco.com/documents/CCST+Networking+Objective+Domain_Cisco_Final_wCiscoLogo.pdf
+    notes: "The practice block is a placeholder, not vendor data (question count and pass mark are to confirm). Cisco publishes no domain weights for this exam. Cisco calls it a first step toward CCNA. Sub-topics in parentheses are the vendor bullets under each objective."
+    domains:
+      - id: ccst-1
+        name: Standards and Concepts
+        weight: "not stated"
+        objectives:
+          - { id: ccst-1.1, name: "Identify the fundamental conceptual building blocks of networks (TCP/IP model, OSI model, frames and packets, addressing)" }
+          - { id: ccst-1.2, name: "Differentiate between bandwidth and throughput (latency, delay, speed test vs. Iperf)" }
+          - { id: ccst-1.3, name: "Differentiate between LAN, WAN, MAN, CAN, PAN, and WLAN (common physical and logical network topologies)" }
+          - { id: ccst-1.4, name: "Compare and contrast cloud and on-premises applications and services (public, private, hybrid, SaaS, PaaS, IaaS, remote work/hybrid work)" }
+          - { id: ccst-1.5, name: "Describe common network applications and protocols (TCP vs. UDP, FTP, SFTP, TFTP, HTTP, HTTPS, DHCP, DNS, ICMP, NTP)" }
+      - id: ccst-2
+        name: Addressing and Subnet Formats
+        weight: "not stated"
+        objectives:
+          - { id: ccst-2.1, name: "Compare and contrast private addresses and public addresses (address classes, NAT concepts)" }
+          - { id: ccst-2.2, name: "Identify IPv4 addresses and subnet formats (subnet concepts, subnet calculator, slash notation, subnet mask, broadcast domain)" }
+          - { id: ccst-2.3, name: "Identify IPv6 addresses and prefix formats (types of addresses, prefix concepts)" }
+      - id: ccst-3
+        name: Endpoints and Media Types
+        weight: "not stated"
+        objectives:
+          - { id: ccst-3.1, name: "Identify cables and connectors commonly used in local area networks (fiber, copper, twisted pair; coax, RJ-45, RJ-11, fiber connector types)" }
+          - { id: ccst-3.2, name: "Differentiate between Wi-Fi, cellular, and wired network technologies (copper, fiber, 802.11 2.4/5/6 GHz, cellular, sources of interference)" }
+          - { id: ccst-3.3, name: "Describe endpoint devices (IoT devices, computers, mobile devices, IP phone, printer, server)" }
+          - { id: ccst-3.4, name: "Demonstrate how to set up and check network connectivity on Windows, Linux, Mac OS, Android, and Apple iOS (networking utilities, troubleshooting commands, wireless client settings)" }
+      - id: ccst-4
+        name: Infrastructure
+        weight: "not stated"
+        objectives:
+          - { id: ccst-4.1, name: "Identify the status lights on a Cisco device when given instruction by an engineer (link light color and status)" }
+          - { id: ccst-4.2, name: "Use a network diagram provided by an engineer to attach the appropriate cables (patch cables, switches and routers, small topologies, power, rack layout)" }
+          - { id: ccst-4.3, name: "Identify the various ports on network devices (console, serial, fiber, Ethernet, SFPs, USB, PoE)" }
+          - { id: ccst-4.4, name: "Explain basic routing concepts (default gateway, layer 2 vs. layer 3 switches, local vs. remote network)" }
+          - { id: ccst-4.5, name: "Explain basic switching concepts (MAC address tables, MAC address filtering, VLAN)" }
+      - id: ccst-5
+        name: Diagnosing Problems
+        weight: "not stated"
+        objectives:
+          - { id: ccst-5.1, name: "Demonstrate effective troubleshooting methodologies and help desk best practices, including ticketing, documentation, and information gathering" }
+          - { id: ccst-5.2, name: "Perform a packet capture with Wireshark and save it to a file" }
+          - { id: ccst-5.3, name: "Run basic diagnostic commands and interpret the results (ping, ipconfig/ifconfig/ip, tracert/traceroute, nslookup; firewall influence)" }
+          - { id: ccst-5.4, name: "Differentiate between different ways to access and collect data about network devices (RDP, SSH, telnet, VPN, console, NMS, Meraki, scripts)" }
+          - { id: ccst-5.5, name: "Run basic show commands on a Cisco network device (show run, show cdp neighbors, show ip interface brief, show ip route, show version, show mac address-table and others)" }
+      - id: ccst-6
+        name: Security
+        weight: "not stated"
+        objectives:
+          - { id: ccst-6.1, name: "Describe how firewalls operate to filter traffic (blocked ports and protocols, deny or permit rules)" }
+          - { id: ccst-6.2, name: "Describe foundational security concepts (CIA, AAA, MFA, encryption, certificates, password complexity, identity stores, threats, spam, phishing, malware, denial of service)" }
+          - { id: ccst-6.3, name: "Configure basic wireless security on a home router (WPA, WPA2, WPA3; Personal vs. Enterprise)" }

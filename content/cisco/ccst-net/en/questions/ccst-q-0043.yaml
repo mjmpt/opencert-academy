@@ -1,0 +1,35 @@
+id: ccst-q-0043
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A switch admin needs access while the IP network is down. A blue console lead and an unused USB socket are available by model design."
+question: "Which port provides the recovery path?"
+options:
+  - { id: a, text: "Console port for out of band CLI access" }
+  - { id: b, text: "SFP traffic cage" }
+  - { id: c, text: "PoE access port" }
+  - { id: d, text: "Printer USB host socket assumption" }
+answer: [a]
+explanation:
+  correct: "Console access reaches the CLI independent of network addressing and routing state."
+  wrong:
+    b: "SFP cages carry traffic modules, not local recovery sessions."
+    c: "PoE access ports carry endpoint traffic and power."
+    d: "USB sockets serve images and files by model policy, not assumed console sessions in this scenario."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

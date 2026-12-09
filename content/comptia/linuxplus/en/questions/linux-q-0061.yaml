@@ -1,0 +1,31 @@
+id: linux-q-0061
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hardened server still allows SSH root password login after an edit, and the administrator wants to apply safely."
+question: "Which sequence protects against lockout?"
+options:
+  - { id: a, text: "Restart sshd immediately without testing and close all sessions" }
+  - { id: b, text: "Edit the file and reboot to apply" }
+  - { id: c, text: "Disable password authentication before checking any key login" }
+  - { id: d, text: "Validate with sshd -t, reload sshd while keeping an existing session open, then prove a new administrator key login" }
+answer: [d]
+explanation:
+  correct: "Validation, reload, and a proven new login prevent self lockout."
+  wrong:
+    a: "Untested restarts risk syntax lockout."
+    b: "Reboot is unnecessary and still risks the same invalid config."
+    c: "Removing password auth before proving keys can strand administrators."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/sshd_config.5.html
+    title: "sshd_config manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["sshd_config", "configuration file"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

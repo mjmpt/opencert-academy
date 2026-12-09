@@ -1,0 +1,31 @@
+id: pl300-q-0058
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A question asks how sales composition splits across four product categories within each quarter."
+question: "Which visual best presents composition with size preserved? (Choose one.)"
+options:
+  - { id: a, text: "Scatter plot of price against quantity" }
+  - { id: b, text: "Card for total company sales" }
+  - { id: c, text: "Stacked bar by quarter and category" }
+  - { id: d, text: "Pie chart with fourteen slices per quarter" }
+answer: [c]
+explanation:
+  correct: "Stacked bars show part to whole composition across quarters while bar length preserves magnitude."
+  wrong:
+    a: "Scatter answers relationship questions, not composition."
+    b: "A company total card shows no category split."
+    d: "Fourteen slices per quarter overwhelm a pie and hide quarter comparison."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

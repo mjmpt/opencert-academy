@@ -1,0 +1,31 @@
+id: aiio-q-0005
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A training memory estimate counts only model weights and the job runs out of memory at the first optimiser step."
+question: "What was omitted from the estimate?"
+options:
+  - { id: a, text: "The network switch ports" }
+  - { id: b, text: "The container registry credentials" }
+  - { id: c, text: "The dashboard refresh interval" }
+  - { id: d, text: "Gradients, optimiser state, and activations in addition to parameters" }
+answer: [d]
+explanation:
+  correct: "Training memory includes parameters plus gradients, optimiser state, and activations."
+  wrong:
+    a: "Switch ports affect communication time, not device memory fit."
+    b: "Registry credentials affect image pulls, not training memory."
+    c: "Dashboard timing does not consume device memory."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+    title: "NVIDIA AI Infrastructure and Operations Associate certification (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jsa-q-0011
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A method extracted into a variable is passed to a timer and then prints undefined values."
+question: "What is the usual cause when a method that uses `this` loses its receiver?"
+options:
+  - { id: a, text: "`this` in a method always means the global object" }
+  - { id: b, text: "Methods cannot read properties that were set at creation" }
+  - { id: c, text: "The method was copied and called without its object, so `this` is not the object" }
+  - { id: d, text: "The object was frozen by defining the method" }
+answer: [c]
+explanation:
+  correct: "A method gets `this` from how it is called. Detaching it from the object removes that receiver."
+  wrong:
+    a: "`this` depends on the call site, and a method call supplies the object as receiver."
+    b: "The method can read own properties when called on the object; the fault is the detached call."
+    d: "Defining a method does not freeze the object."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+    title: "Object (MDN)"
+    checked: 2026-12-09
+    expect: ["Object", "properties"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

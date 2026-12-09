@@ -1,0 +1,31 @@
+id: linux-q-0116
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Localhost application tests are fast while remote tests are slow, and interface error counters are rising."
+question: "Which comparison points away from the application code alone?"
+options:
+  - { id: a, text: "Local versus remote timing plus link errors, indicating a network path or physical fault" }
+  - { id: b, text: "Comparing two identical localhost runs" }
+  - { id: c, text: "Checking only application log timestamps" }
+  - { id: d, text: "Reading CPU percentages from a later healthy period" }
+answer: [a]
+explanation:
+  correct: "Path dependent timing with link errors separates network faults from local application performance."
+  wrong:
+    b: "Identical local runs cannot reveal path faults."
+    c: "Log timestamps alone do not locate the network layer."
+    d: "Healthy period CPU does not explain current link errors."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/iostat.1.html
+    title: "iostat manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["input/output statistics", "CPU"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

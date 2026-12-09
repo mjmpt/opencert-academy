@@ -1,0 +1,31 @@
+id: jsa-q-0006
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A report lists only the fields saved on one record, not fields inherited from a default template object."
+question: "Which call returns only the own enumerable string keys of the record?"
+options:
+  - { id: a, text: "`Object.getOwnPropertyNames(record)` including non enumerable names" }
+  - { id: b, text: "`Object.keys(record)`" }
+  - { id: c, text: "A `for...in` loop with no own property check" }
+  - { id: d, text: "`Object.values(record)`" }
+answer: [b]
+explanation:
+  correct: "`Object.keys` returns own enumerable string keyed properties only."
+  wrong:
+    a: "That call also returns non enumerable own names, which the report excludes."
+    c: "A plain `for...in` loop also visits inherited enumerable keys."
+    d: "Values returns the property values, not their names."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
+    title: "Object.keys() (MDN)"
+    checked: 2026-12-09
+    expect: ["Object.keys", "own enumerable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

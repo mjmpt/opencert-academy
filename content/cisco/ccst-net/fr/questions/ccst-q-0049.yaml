@@ -1,0 +1,16 @@
+id: ccst-q-0049
+exam: ccst-net
+lang: fr
+scenario: "Un commutateur fraîchement démarré apprend l'adresse d'une imprimante après que celle-ci a émis du trafic. Les trames ultérieures destinées à l'imprimante ne sortent que par le port de l'imprimante."
+question: "Quel comportement de commutation est décrit ?"
+options:
+  - { id: a, text: "L'apprentissage MAC source construit une entrée dans la table de transfert" }
+  - { id: b, text: "Le routage IP sélectionne une passerelle par défaut" }
+  - { id: c, text: "DHCP attribue l'adresse de l'imprimante" }
+  - { id: d, text: "Spanning tree bloque le port" }
+explanation:
+  correct: "Les commutateurs apprennent les adresses MAC sources par port et par VLAN, puis transfèrent le trafic unicast connu vers le port appris."
+  wrong:
+    b: "Les purs commutateurs de couche 2 ne routent pas les paquets hôtes entre sous-réseaux."
+    c: "DHCP fournit des paramètres IP, pas des entrées de table de transfert de commutateur."
+    d: "Les ports bloqués ne délivrent pas les trames vers l'imprimante décrites."

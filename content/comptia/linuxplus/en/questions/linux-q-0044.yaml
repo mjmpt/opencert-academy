@@ -1,0 +1,31 @@
+id: linux-q-0044
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator must prove which package owns a hand edited configuration file before an upgrade overwrites it."
+question: "Which command answers the ownership question on a Debian family host?"
+options:
+  - { id: a, text: "dpkg -S /path/to/configfile" }
+  - { id: b, text: "apt search configfile" }
+  - { id: c, text: "systemctl status configfile" }
+  - { id: d, text: "journalctl -u configfile" }
+answer: [a]
+explanation:
+  correct: "dpkg -S queries the package database for the owning package of an installed path."
+  wrong:
+    b: "Search finds candidate packages, not ownership of an installed file."
+    c: "Services do not own files in the package database."
+    d: "Journal units do not answer file ownership."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/dnf.8.html
+    title: "dnf manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["DNF", "package"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

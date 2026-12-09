@@ -1,0 +1,15 @@
+id: ccst-q-0075
+exam: ccst-net
+lang: es
+scenario: "Un restablecimiento del router devuelve una red doméstica a los valores predeterminados. El propietario quiere la secuencia de configuración que evite fallos repetidos inmediatos."
+question: "¿Qué dos acciones de configuración van primero? (Elija dos.)"
+options:
+  - { id: a, text: "Cambiar las credenciales de administración y actualizar el firmware" }
+  - { id: b, text: "Establecer un modo WPA moderno con una frase de contraseña larga administrada" }
+  - { id: c, text: "Publicar la frase de contraseña en la etiqueta del router fuera del hogar" }
+  - { id: d, text: "Habilitar el PIN de WPS por comodidad" }
+explanation:
+  correct: "El control administrativo y el firmware parcheado aseguran el dispositivo; luego, el modo inalámbrico moderno con una frase de contraseña administrada protege el acceso."
+  wrong:
+    c: "Mostrar públicamente la frase de contraseña anula la autenticación inalámbrica."
+    d: "El registro mediante PIN de WPS vuelve a abrir una vía de registro conocida por su debilidad."

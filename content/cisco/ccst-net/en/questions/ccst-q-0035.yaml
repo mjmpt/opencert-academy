@@ -1,0 +1,31 @@
+id: ccst-q-0035
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Windows laptop associates with office Wi-Fi but shows 169.254.9.14. The user demands a browser fix first."
+question: "Which interpretation is correct?"
+options:
+  - { id: a, text: "Association succeeded but DHCP did not assign a usable address" }
+  - { id: b, text: "DNS is proven broken" }
+  - { id: c, text: "The wireless password is wrong" }
+  - { id: d, text: "The server certificate expired" }
+answer: [a]
+explanation:
+  correct: "A 169.254 fallback appears after Wi-Fi association when DHCP lease acquisition fails."
+  wrong:
+    b: "DNS cannot be judged until a real address and gateway exist."
+    c: "A wrong password would normally block association before fallback addressing."
+    d: "Certificate state is downstream of basic addressing."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

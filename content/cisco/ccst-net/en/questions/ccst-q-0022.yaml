@@ -1,0 +1,35 @@
+id: ccst-q-0022
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Linux host lists fe80::1ff:fe23:4567%eth0 and a global address beginning 2400:cb00:2048:1::/64."
+question: "What is the fe80 address?"
+options:
+  - { id: a, text: "Link local address valid on one link" }
+  - { id: b, text: "Loopback address for the host itself" }
+  - { id: c, text: "Multicast group address" }
+  - { id: d, text: "Documentation test address" }
+answer: [a]
+explanation:
+  correct: "fe80::/10 link local addresses exist on every IPv6 interface and stay on the local link."
+  wrong:
+    b: "Loopback is ::1 and never leaves the host."
+    c: "Multicast addresses begin with ff00::/8."
+    d: "Documentation examples use 2001:db8::/32 in reserved test ranges."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8200.txt
+    title: "Internet Protocol Version 6 Specification (RFC 8200)"
+    checked: 2026-12-09
+    expect: ["Internet Protocol Version 6", "IPv6 header"]
+  - url: https://www.rfc-editor.org/rfc/rfc4861.txt
+    title: "Neighbor Discovery for IP Version 6 (RFC 4861)"
+    checked: 2026-12-09
+    expect: ["Neighbor Discovery", "IPv6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

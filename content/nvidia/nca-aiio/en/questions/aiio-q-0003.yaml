@@ -1,0 +1,30 @@
+id: aiio-q-0003
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "placeholder scenario"
+question: "placeholder? (Choose two.)"
+options:
+  - { id: a, text: "Whether the container runtime injected host GPUs into the container" }
+  - { id: b, text: "Whether the Python code imports the framework" }
+  - { id: c, text: "Whether the host driver version pairs with the image CUDA libraries" }
+  - { id: d, text: "Whether the job queue order is alphabetical" }
+answer: [a, c]
+explanation:
+  correct: "Container GPU visibility depends on runtime injection and a compatible host driver pairing with the image libraries."
+  wrong:
+    b: "Framework imports can be tested inside a container that already sees devices; they do not explain missing visibility."
+    d: "Queue order does not inject devices into a running container."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+    title: "NVIDIA AI Infrastructure and Operations Associate certification (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

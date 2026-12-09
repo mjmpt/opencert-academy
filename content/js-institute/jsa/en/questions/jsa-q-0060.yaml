@@ -1,0 +1,33 @@
+id: jsa-q-0060
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An async helper awaits a resolved title and prints it."
+question: "Code runs `(async () => { const v = await Promise.resolve(\"ready\"); console.log(v); })();` The text printed is ____."
+options:
+  - { id: a, text: "undefined" }
+  - { id: b, text: "Promise" }
+  - { id: c, text: "v" }
+  - { id: d, text: "ready" }
+answer: [d]
+accept:
+  - "ready"
+explanation:
+  correct: "Awaiting a fulfilled promise gives its value, here the string `ready`, which is then printed."
+  wrong:
+    a: "The awaited value is defined, so it is not undefined."
+    b: "The printed text is the resolved value, not the constructor name."
+    c: "The variable holds the value; printing it shows the value."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
+    title: "Async functions (MDN)"
+    checked: 2026-12-09
+    expect: ["async function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

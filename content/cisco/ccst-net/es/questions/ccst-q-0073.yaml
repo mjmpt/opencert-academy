@@ -1,0 +1,16 @@
+id: ccst-q-0073
+exam: ccst-net
+lang: es
+scenario: "Un router doméstico ofrece WPA, WPA2 Personal y WPA3 Personal. Todos los dispositivos del hogar son modernos."
+question: "¿Qué opción inicial equilibra mejor la protección actual y la simplicidad?"
+options:
+  - { id: a, text: "WPA3 Personal con una frase de contraseña larga y única" }
+  - { id: b, text: "WPA heredado para compatibilidad" }
+  - { id: c, text: "Red abierta con un SSID oculto" }
+  - { id: d, text: "Registro mediante PIN de WPS para cada dispositivo" }
+explanation:
+  correct: "WPA3 Personal proporciona protección moderna basada en SAE cuando los clientes la admiten."
+  wrong:
+    b: "WPA heredado es un diseño antiguo provisional que debe evitarse en configuraciones nuevas."
+    c: "Los SSID ocultos no autentican ni cifran a los clientes."
+    d: "El registro mediante PIN de WPS tiene un historial conocido de ataques y debe deshabilitarse."

@@ -1,0 +1,32 @@
+id: pl300-q-0031
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.1]
+type: fill
+fold_case: false
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "In DAX, a measure that sums the fact amount column is written with the function ____."
+question: "Complete the measure: Total Sales equals ____(FactOrders[Amount]) using the sum function name SUM."
+options:
+  - { id: a, text: "CountRows" }
+  - { id: b, text: "SUM" }
+  - { id: c, text: "TOTAL" }
+  - { id: d, text: "AGGREGATE" }
+answer: [b]
+explanation:
+  correct: "SUM aggregates the Amount column inside the current filter context to produce the total."
+  wrong:
+    a: "COUNTROWS counts rows rather than summing amounts."
+    c: "TOTAL is not the DAX aggregation function for a column sum."
+    d: "AGGREGATE is not the function name used in this measure pattern."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/dax-overview
+    title: "DAX overview (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DAX"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

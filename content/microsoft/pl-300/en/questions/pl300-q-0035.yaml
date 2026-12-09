@@ -1,0 +1,31 @@
+id: pl300-q-0035
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Year to Quarter to Month drilling requires manual multi field builds on every visual, and month names appear out of order."
+question: "Which model features address both symptoms? (Choose one.)"
+options:
+  - { id: a, text: "Denormalised year and month text on every fact row" }
+  - { id: b, text: "A date hierarchy plus month attributes sorted by month number in a calendar table" }
+  - { id: c, text: "Text month columns sorted alphabetically on the fact table" }
+  - { id: d, text: "More bookmarks on each page" }
+answer: [b]
+explanation:
+  correct: "Hierarchies encode drill paths, and a calendar with month number sorting presents months chronologically."
+  wrong:
+    a: "Repeated text on facts abandons the calendar model."
+    c: "Alphabetical text sorting puts April before January and lives on the wrong table."
+    d: "Bookmarks store views rather than drill structure."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+    title: "Model relationships in Power BI Desktop (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["relationship", "filter direction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

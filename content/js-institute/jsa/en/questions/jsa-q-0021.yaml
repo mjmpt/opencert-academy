@@ -1,0 +1,31 @@
+id: jsa-q-0021
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A derived class constructor needs to set up the parent part before using `this`."
+question: "What must a derived constructor do before it returns or uses `this`?"
+options:
+  - { id: a, text: "Call `super(...)`" }
+  - { id: b, text: "Call `this(...)` as a function" }
+  - { id: c, text: "Wait for the parent fields to appear by themselves" }
+  - { id: d, text: "Use `new` on the parent class name" }
+answer: [a]
+explanation:
+  correct: "In a derived class, `super()` initializes the parent fields and binds `this`."
+  wrong:
+    b: "There is no `this` call that performs parent initialization."
+    c: "Parent fields are not available until `super` runs."
+    d: "`super` is the mechanism for parent construction in a derived constructor."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends
+    title: "extends (MDN)"
+    checked: 2026-12-09
+    expect: ["extends"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

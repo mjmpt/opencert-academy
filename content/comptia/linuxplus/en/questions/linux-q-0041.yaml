@@ -1,0 +1,31 @@
+id: linux-q-0041
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring agent must be installed on both Ubuntu and RHEL family hosts during one change."
+question: "Which pairing correctly matches tools to families?"
+options:
+  - { id: a, text: "dnf with dpkg on Debian systems and apt with rpm elsewhere" }
+  - { id: b, text: "apt on RHEL systems and dnf on Ubuntu by default" }
+  - { id: c, text: "dpkg on RHEL systems and rpm on Debian systems only" }
+  - { id: d, text: "apt with dpkg on Debian family systems and dnf with rpm on RHEL family systems" }
+answer: [d]
+explanation:
+  correct: "Debian family uses apt and dpkg while RHEL family uses dnf and rpm."
+  wrong:
+    a: "Package formats and tools do not cross families that way."
+    b: "Defaults follow the distribution family."
+    c: "Ownership query tools match their package databases."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/dnf.8.html
+    title: "dnf manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["DNF", "package"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

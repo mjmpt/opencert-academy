@@ -1,0 +1,16 @@
+id: ccst-q-0067
+exam: ccst-net
+lang: es
+scenario: "La navegación web saliente funciona. El envío directo de correo desde la estación de trabajo a Internet por el puerto 25 falla. El envío interno de correo funciona."
+question: "¿Qué comportamiento del firewall explica mejor esta diferencia?"
+options:
+  - { id: a, text: "El puerto TCP 25 saliente está denegado mientras los puertos web permitidos pasan" }
+  - { id: b, text: "Todo el tráfico saliente está denegado" }
+  - { id: c, text: "Las reglas entrantes bloquean las respuestas de las estaciones de trabajo" }
+  - { id: d, text: "El puerto DNS 53 es el servicio de correo" }
+explanation:
+  correct: "La política de puertos específica por servicio permite los flujos de navegación mientras deniega la salida directa de SMTP desde las estaciones de trabajo."
+  wrong:
+    b: "El funcionamiento de la navegación contradice una denegación total de salida."
+    c: "Las respuestas con estado a flujos salientes permitidos se gestionan mediante el estado de conversación."
+    d: "DNS utiliza el puerto 53 para resolución, no para el envío de correo desde estaciones de trabajo como se describe."

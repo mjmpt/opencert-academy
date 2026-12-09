@@ -1,0 +1,16 @@
+id: ccst-q-0054
+exam: ccst-net
+lang: pt-br
+scenario: "Um compartilhamento falha após uma mudança. O técnico troca o cabo, as configurações de IP e a permissão do compartilhamento no servidor em uma única visita. Depois disso, o compartilhamento funciona."
+question: "Por que a correção ainda é uma falha de metodologia?"
+options:
+  - { id: a, text: "Três variáveis foram alteradas ao mesmo tempo, então a causa não pode ser identificada em caso de recorrência" }
+  - { id: b, text: "Correções nunca devem restaurar o serviço" }
+  - { id: c, text: "A documentação é opcional após o sucesso" }
+  - { id: d, text: "Usuários não devem verificar sua própria tarefa" }
+explanation:
+  correct: "Alterar várias variáveis de uma vez restaura o serviço sem provar qual mudança fez diferença."
+  wrong:
+    b: "Restaurar o serviço é o objetivo, mas a disciplina com evidências continua valendo."
+    c: "A documentação registra o histórico de testes que evita diagnósticos repetidos."
+    d: "A verificação da tarefa original pelo usuário é a etapa correta de encerramento."

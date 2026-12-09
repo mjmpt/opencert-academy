@@ -1,0 +1,33 @@
+id: jsa-q-0054
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A generator yields two numbers in sequence."
+question: "Code runs `function* g() { yield 7; yield 8; } const it = g(); console.log(it.next().value);` The number printed is ____."
+options:
+  - { id: a, text: "8" }
+  - { id: b, text: "7" }
+  - { id: c, text: "undefined" }
+  - { id: d, text: "it" }
+answer: [b]
+accept:
+  - "7"
+explanation:
+  correct: "The first `next()` call runs to the first yield and returns its value, 7."
+  wrong:
+    a: "8 is produced by the second yield, which has not run yet."
+    c: "The first result has a value, so it is not undefined."
+    d: "The printed text is the yielded value, not the iterator variable."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*
+    title: "function* declarations (MDN)"
+    checked: 2026-12-09
+    expect: ["generator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

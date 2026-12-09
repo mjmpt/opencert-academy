@@ -1,0 +1,31 @@
+id: pl300-q-0070
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A manager wants a target line at one million on a monthly sales chart, without writing a reusable measure."
+question: "Which feature adds it fastest? (Choose one.)"
+options:
+  - { id: a, text: "A bookmark" }
+  - { id: b, text: "A drillthrough filter" }
+  - { id: c, text: "A calculated column on the fact table" }
+  - { id: d, text: "The analytics pane constant line" }
+answer: [d]
+explanation:
+  correct: "Analytics pane reference lines such as a constant target are visual aids added without model changes."
+  wrong:
+    a: "Bookmarks store page states rather than drawing reference lines."
+    b: "Drillthrough filters scope detail pages and draw nothing."
+    c: "A stored column at target value would bloat the fact and still need visual logic."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

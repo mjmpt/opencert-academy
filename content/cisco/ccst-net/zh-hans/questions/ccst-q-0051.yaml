@@ -1,0 +1,15 @@
+id: ccst-q-0051
+exam: ccst-net
+lang: zh-hans
+scenario: "用户 PC 接到打印机 VLAN 端口，得到打印机范围编址，无法访问办公共享。"
+question: "哪两项设计事实解释了症状？（选两项。）"
+options:
+  - { id: a, text: "接入端口属于一个 VLAN 广播域" }
+  - { id: b, text: "VLAN 之间需要路由器或三层设备" }
+  - { id: c, text: "交换机把每个接入端口路由到互联网" }
+  - { id: d, text: "MAC 学习分配 IP 地址" }
+explanation:
+  correct: "错误的 VLAN 成员把 PC 置于错误广播和编址范围，并由路由策略与用户资源隔离。"
+  wrong:
+    c: "接入交换机默认不会把每个端口路由到互联网。"
+    d: "DHCP 分配地址，MAC 学习转发帧。"

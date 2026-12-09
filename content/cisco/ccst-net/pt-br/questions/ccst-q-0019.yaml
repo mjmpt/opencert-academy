@@ -1,0 +1,16 @@
+id: ccst-q-0019
+exam: ccst-net
+lang: pt-br
+scenario: "Um PC exibe 192.168.10.77 com máscara 255.255.255.0. O técnico precisa do endereço de rede."
+question: "Qual rede contém esse host?"
+options:
+  - { id: a, text: "192.168.10.0/24" }
+  - { id: b, text: "192.168.0.0/16 como a única rede possível" }
+  - { id: c, text: "192.168.10.77/32 apenas como rota de host" }
+  - { id: d, text: "192.168.77.0/24" }
+explanation:
+  correct: "Com uma máscara /24, os três primeiros octetos formam a rede, resultando em 192.168.10.0/24."
+  wrong:
+    b: "A máscara /24 informada define a rede, não um padrão classful /16."
+    c: "Um /32 seria uma rota de host único e contradiz a máscara fornecida."
+    d: "Os octetos estão reorganizados incorretamente nessa opção."

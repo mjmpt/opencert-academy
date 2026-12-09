@@ -1,0 +1,15 @@
+id: ccst-q-0063
+exam: ccst-net
+lang: es
+scenario: "El personal remoto necesita acceso privado a los servidores de la oficina a través de conexiones domésticas a Internet. La exposición directa está prohibida por política."
+question: "¿Qué dos diseños cumplen el requisito? (Elija dos.)"
+options:
+  - { id: a, text: "VPN de acceso remoto con autenticación individual" }
+  - { id: b, text: "Host de salto reforzado al que se accede mediante rutas seguras aprobadas" }
+  - { id: c, text: "Abrir el puerto RDP 3389 a todo Internet" }
+  - { id: d, text: "Cuentas Telnet compartidas en cada dispositivo" }
+explanation:
+  correct: "El acceso VPN y la mediación mediante host de salto ofrecen rutas privadas autenticadas sin exponer protocolos de escritorio a Internet."
+  wrong:
+    c: "La exposición directa de RDP a Internet es un riesgo frecuente de ransomware y fuerza bruta."
+    d: "Las cuentas compartidas en texto sin cifrar incumplen los objetivos de autenticación y confidencialidad."

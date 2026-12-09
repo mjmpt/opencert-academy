@@ -1,0 +1,31 @@
+id: linux-q-0060
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "firewall-cmd lists the new rich rule, but nft list ruleset shows no matching chain for the port."
+question: "What does the mismatch indicate?"
+options:
+  - { id: a, text: "Another tool also manages packet filtering tables or the front end translation did not apply as expected, so inspect the backend before proceeding" }
+  - { id: b, text: "firewall-cmd output is always authoritative over the kernel ruleset" }
+  - { id: c, text: "nft output is unrelated to firewalld operation" }
+  - { id: d, text: "The rule must be added in fstab to reach nftables" }
+answer: [a]
+explanation:
+  correct: "Cross checking the backend ruleset verifies what the kernel actually enforces."
+  wrong:
+    b: "Kernel state is the enforcement truth for diagnosis."
+    c: "Firewalld builds on the nftables backend commonly."
+    d: "fstab does not define firewall rules."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/iptables.8.html
+    title: "iptables manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["iptables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,34 @@
+id: ccst-q-0063
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Remote staff need private access to office servers across home internet connections. Direct exposure is forbidden by policy."
+question: "Which two designs satisfy the requirement? (Choose two.)"
+options:
+  - { id: a, text: "Remote access VPN with individual authentication" }
+  - { id: b, text: "Hardened jump host reached through approved secure paths" }
+  - { id: c, text: "Open RDP port 3389 to the whole internet" }
+  - { id: d, text: "Shared telnet accounts on every device" }
+answer: [a, b]
+explanation:
+  correct: "VPN access and jump host mediation give authenticated private paths without exposing desktop protocols to the internet."
+  wrong:
+    c: "Direct internet RDP exposure is a repeated ransomware and brute force risk."
+    d: "Shared clear text accounts fail authentication and confidentiality goals."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

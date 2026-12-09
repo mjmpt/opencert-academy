@@ -1,0 +1,31 @@
+id: jsa-q-0008
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A saved draft must be copied so later edits to nested tags cannot affect the saved version."
+question: "Which approach fits, given plain JSON safe data?"
+options:
+  - { id: a, text: "`{ ...draft }` described as a deep copy" }
+  - { id: b, text: "`Object.assign({}, draft)` described as a deep copy" }
+  - { id: c, text: "Assigning `copy = draft` under a new variable name" }
+  - { id: d, text: "`structuredClone(draft)` for a deep copy" }
+answer: [d]
+explanation:
+  correct: "`structuredClone` copies nested objects and arrays recursively, so the copy is independent."
+  wrong:
+    a: "Spread and assign are shallow, so nested values stay shared."
+    b: "A second variable name still points at the same object."
+    c: "Neither approach copies nested values recursively."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+    title: "Object (MDN)"
+    checked: 2026-12-09
+    expect: ["Object", "properties"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

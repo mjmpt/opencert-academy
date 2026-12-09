@@ -1,0 +1,31 @@
+id: jsa-q-0019
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A counter on tickets must be shared by the whole class, not stored on each ticket."
+question: "How is a shared class method declared?"
+options:
+  - { id: a, text: "As a normal instance method called on one ticket" }
+  - { id: b, text: "As a public field initialized per ticket" }
+  - { id: c, text: "With `static` inside the class, called on the class itself" }
+  - { id: d, text: "As a private field within the constructor only" }
+answer: [c]
+explanation:
+  correct: "Static members belong to the class and are called through the class name."
+  wrong:
+    a: "An instance method runs through an instance and can be different per instance."
+    b: "A field is per instance storage, not a static method."
+    d: "A private field is storage, not a shared method."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static
+    title: "Static methods and fields (MDN)"
+    checked: 2026-12-09
+    expect: ["static"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

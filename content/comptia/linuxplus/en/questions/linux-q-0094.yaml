@@ -1,0 +1,32 @@
+id: linux-q-0094
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-4.5]
+type: fill
+fold_case: true
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before running a suggested cleanup command, the administrator prints resolved variables and previews matching files."
+question: "Type the concept name for testing with synthetic or copied data before production: ____"
+options:
+  - { id: a, text: "merge" }
+  - { id: b, text: "archive" }
+  - { id: c, text: "dry run" }
+  - { id: d, text: "push" }
+answer: [c]
+explanation:
+  correct: "A dry run previews effects without applying them, revealing assumptions first."
+  wrong:
+    a: "Merge combines branches rather than previewing effects."
+    b: "Archive relates to backups rather than preview testing."
+    d: "Push publishes commits rather than previewing effects."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

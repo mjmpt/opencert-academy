@@ -1,0 +1,16 @@
+id: ccst-q-0036
+exam: ccst-net
+lang: pt-br
+scenario: "Um iPhone acessa o e-mail do escritório pela rede celular, mas falha no Wi-Fi do escritório. Celulares Android no mesmo Wi-Fi funcionam."
+question: "Qual conclusão de escopo é a melhor?"
+options:
+  - { id: a, text: "A falha acompanha o perfil sem fio ou as configurações de cliente do iPhone" }
+  - { id: b, text: "Os servidores do escritório estão fora do ar" }
+  - { id: c, text: "Todos os dispositivos móveis carecem de suporte" }
+  - { id: d, text: "A rede celular comprova que o Wi-Fi está saudável" }
+explanation:
+  correct: "Outros clientes funcionando no mesmo Wi-Fi isolam a falha ao perfil, certificados, tratamento de endereço privado ou configurações desse dispositivo."
+  wrong:
+    b: "A integridade dos servidores é comprovada por outros clientes alcançando os serviços."
+    c: "O funcionamento dos dispositivos Android na mesma rede contradiz uma afirmação generalizada."
+    d: "A rede celular contorna o Wi-Fi do escritório e não comprova nada sobre a saúde dele para esse cliente."

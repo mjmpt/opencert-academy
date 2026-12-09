@@ -1,0 +1,15 @@
+id: ccst-q-0048
+exam: ccst-net
+lang: ar
+scenario: "ينقل حرم جامعي الحركة بين شبكات VLAN على أجهزة layer 3 switch. يسأل الموظفون لماذا لا يستطيع جهاز access switch خالص العمل كبوابة للـ VLAN."
+question: "أي عبارتين تفسران هذا الحد؟ (اختر اثنتين.)"
+options:
+  - { id: a, text: "توجه أجهزة layer 3 switch الحزم بين الشبكات الفرعية للـ VLAN" }
+  - { id: b, text: "تعيد أجهزة layer 2 switch توجيه الإطارات داخل نطاق بث VLAN واحد" }
+  - { id: c, text: "تختار أجهزة layer 2 switch مسارات أطول بادئة للمضيفين" }
+  - { id: d, text: "تغمر أجهزة layer 3 switch البث أحادي الوجهة غير المعروف بوصفه وظيفتها الوحيدة" }
+explanation:
+  correct: "التوجيه بين شبكات VLAN هو وظيفة layer 3، بينما يبقى التبديل في layer 2 داخل VLAN واحدة."
+  wrong:
+    c: "تخص مسارات أطول بادئة أجهزة router وأجهزة layer 3 switch."
+    d: "توجه أجهزة layer 3 وتبدل حسب نوع الواجهة، ولا تقتصر على غمر المجهول."

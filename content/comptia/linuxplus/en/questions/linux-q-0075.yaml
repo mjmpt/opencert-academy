@@ -1,0 +1,31 @@
+id: linux-q-0075
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor wants evidence that security updates were applied during the quarter on RHEL family hosts."
+question: "Which source provides dated patch evidence?"
+options:
+  - { id: a, text: "Unrecorded verbal confirmation at the audit meeting" }
+  - { id: b, text: "dnf history output showing transactions and timestamps for installed updates" }
+  - { id: c, text: "Shell history files from individual administrators" }
+  - { id: d, text: "The desktop wallpaper" }
+answer: [b]
+explanation:
+  correct: "Package manager history provides attributable dated update records."
+  wrong:
+    a: "Verbal claims are not reviewable evidence."
+    c: "Shell history is incomplete and user controlled."
+    d: "Wallpaper policy is unrelated."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

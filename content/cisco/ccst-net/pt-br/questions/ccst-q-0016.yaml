@@ -1,0 +1,16 @@
+id: ccst-q-0016
+exam: ccst-net
+lang: pt-br
+scenario: "Um fabricante solicita o endereço público de um notebook conectado atrás de um roteador residencial. Doze notebooks compartilham a conexão de internet do roteador."
+question: "Qual resposta está tecnicamente correta?"
+options:
+  - { id: a, text: "Todos os notebooks compartilham o endereço público do roteador por meio de NAT" }
+  - { id: b, text: "Cada notebook possui um endereço IPv4 público exclusivo" }
+  - { id: c, text: "Os endereços privados dos notebooks são roteados pela internet" }
+  - { id: d, text: "O fabricante deve usar os endereços 192.168 diretamente" }
+explanation:
+  correct: "O NAT overload mapeia vários hosts privados para um único endereço público do roteador com portas de origem distintas."
+  wrong:
+    b: "Hosts privados atrás de um único roteador não possuem cada um seu próprio endereço público."
+    c: "Faixas privadas nunca são roteadas pela internet pública dessa forma."
+    d: "Endereços 192.168 são privados e inalcançáveis a partir do lado da internet do fabricante."

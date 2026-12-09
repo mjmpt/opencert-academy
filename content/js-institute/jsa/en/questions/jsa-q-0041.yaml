@@ -1,0 +1,31 @@
+id: jsa-q-0041
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team considers adding a helper directly onto every array in a shared page."
+question: "What is the main risk of extending `Array.prototype`?"
+options:
+  - { id: a, text: "The change affects all arrays and can collide with other code" }
+  - { id: b, text: "The change applies only to arrays created later in that file" }
+  - { id: c, text: "The helper becomes a private field automatically" }
+  - { id: d, text: "The change is removed when the page reloads by design" }
+answer: [a]
+explanation:
+  correct: "Prototype changes are global to the realm and can affect libraries and future code."
+  wrong:
+    b: "Existing arrays see the change too, because they share the prototype."
+    c: "Prototype additions are ordinary properties, not private fields."
+    d: "Persistence depends on the code running again, not on a built in reset."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
+    title: "Array (MDN)"
+    checked: 2026-12-09
+    expect: ["Array"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

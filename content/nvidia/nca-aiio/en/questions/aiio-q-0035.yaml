@@ -1,0 +1,31 @@
+id: aiio-q-0035
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Moving a job to cheaper distant capacity makes data transfer dominate every run."
+question: "Which factor was underweighted?"
+options:
+  - { id: a, text: "Badge colours" }
+  - { id: b, text: "Data gravity and egress cost" }
+  - { id: c, text: "Rack label fonts" }
+  - { id: d, text: "Meeting room size" }
+answer: [b]
+explanation:
+  correct: "Large datasets and checkpoints tax distant placement through transfer time and egress charges."
+  wrong:
+    a: "Badge colours are unrelated to placement economics."
+    c: "Labels do not affect data movement cost."
+    d: "Rooms do not move training data."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-cloud/
+    title: "NVIDIA DGX Cloud (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "virtual"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

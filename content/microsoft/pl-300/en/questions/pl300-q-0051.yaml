@@ -1,0 +1,32 @@
+id: pl300-q-0051
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A slow report team is writing its performance working agreement for future tickets."
+question: "Which two statements describe sound performance practice? (Choose two.)"
+options:
+  - { id: a, text: "Rewrite measures first for every slow page regardless of cause" }
+  - { id: b, text: "Trust automatic fixes without baseline numbers" }
+  - { id: c, text: "Measure before changing, then remeasure after one change at a time" }
+  - { id: d, text: "Hide large columns to shrink model size" }
+  - { id: e, text: "Prefer removing columns and reducing cardinality over hiding them" }
+answer: [c, e]
+explanation:
+  correct: "Baseline measurement, one change at a time, and real size reduction are the dependable optimisation habits."
+  wrong:
+    a: "Measure rewrites are last when structure or volume is the cause."
+    b: "Unmeasured changes cannot prove improvement."
+    d: "Hiding does not reduce imported model size."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-aggregations
+    title: "Automatic aggregations overview (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

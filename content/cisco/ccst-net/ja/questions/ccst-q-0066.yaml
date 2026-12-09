@@ -1,0 +1,15 @@
+id: ccst-q-0066
+exam: ccst-net
+lang: ja
+scenario: "ブランチ スイッチにリモート サブネットが欠落しています。エンジニアは経路の証拠とデバイス識別情報のコンテキストを要求しています。"
+question: "最も関連性の高い 2 つのコマンドはどれですか？ (2 つ選択してください。)"
+options:
+  - { id: a, text: "プレフィックスとネクスト ホップを確認するための show ip route" }
+  - { id: b, text: "モデル、ソフトウェア、および稼働時間を確認するための show version" }
+  - { id: c, text: "リンク状態のみを確認するための show ip interface brief" }
+  - { id: d, text: "ホスト学習のみを確認するための show mac address-table" }
+explanation:
+  correct: "ルーティング テーブルはサブネット転送を説明し、version 出力はデバイス識別情報と再起動コンテキストを確定させます。"
+  wrong:
+    c: "interface brief はリンク障害には役立ちますが、求められているルーティング テーブルは提供しません。"
+    d: "MAC テーブルは学習されたホストを証明しますが、経路の証拠の代わりにはなりません。"

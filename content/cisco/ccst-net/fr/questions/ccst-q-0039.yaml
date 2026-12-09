@@ -1,0 +1,15 @@
+id: ccst-q-0039
+exam: ccst-net
+lang: fr
+scenario: "Un téléphone est éteint sur un bureau. Le port du commutateur qui le dessert n'affiche ni voyant de liaison ni indication PoE alors que les ports voisins sont verts."
+question: "Quelles deux premières vérifications découlent de ces voyants ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Enfichage du câble et état des paires sur la desserte du téléphone" }
+  - { id: b, text: "État PoE et budget d'alimentation du port" }
+  - { id: c, text: "Validité du certificat du navigateur web" }
+  - { id: d, text: "Temps de réponse du serveur DNS" }
+explanation:
+  correct: "Une liaison éteinte accompagnée d'un PoE éteint oriente vers le chemin du câble et la fourniture d'alimentation avant les services de couches supérieures."
+  wrong:
+    c: "Les certificats de navigateur sont sans objet tant que la liaison et l'alimentation n'existent pas."
+    d: "La latence DNS ne peut être ni testée ni incriminée tant que le terminal n'a pas de liaison."

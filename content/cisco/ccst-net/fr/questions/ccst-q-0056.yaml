@@ -1,0 +1,16 @@
+id: ccst-q-0056
+exam: ccst-net
+lang: fr
+scenario: "Une capture sur un PC ne montre aucun trafic pour une conversation avec un serveur que le commutateur devrait acheminer vers un autre port."
+question: "Quelle est la limitation de capture la plus probable ?"
+options:
+  - { id: a, text: "Une capture sur terminal ne voit que le trafic remis à cet hôte plus les diffusions" }
+  - { id: b, text: "Wireshark ne sait pas décoder Ethernet" }
+  - { id: c, text: "Les filtres d'affichage suppriment définitivement les paquets" }
+  - { id: d, text: "Les fichiers de capture ne peuvent pas être enregistrés" }
+explanation:
+  correct: "Les captures sur un terminal en réseau commuté sont limitées aux trames remises à l'hôte de capture, donc les autres conversations sont absentes par conception."
+  wrong:
+    b: "Wireshark décode couramment Ethernet et les protocoles empilés."
+    c: "Les filtres d'affichage modifient uniquement la vue, ils ne suppriment jamais les paquets enregistrés."
+    d: "Les sessions s'enregistrent dans des fichiers pcapng ou pcap pour être rouvertes plus tard."

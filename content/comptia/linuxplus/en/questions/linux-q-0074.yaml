@@ -1,0 +1,32 @@
+id: linux-q-0074
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.6]
+type: fill
+fold_case: true
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Audit relevant hosts must retain journal evidence across reboots."
+question: "Type the journald storage mode value that persists logs to disk: ____"
+options:
+  - { id: a, text: "auto" }
+  - { id: b, text: "none" }
+  - { id: c, text: "persistent" }
+  - { id: d, text: "volatile" }
+answer: [c]
+explanation:
+  correct: "Storage=persistent writes journal files under /var/log/journal across reboots."
+  wrong:
+    a: "Auto depends on directory presence and is not the explicit persistent setting asked here."
+    b: "None disables persistent journal storage."
+    d: "Volatile storage keeps logs only in memory and loses them at reboot."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

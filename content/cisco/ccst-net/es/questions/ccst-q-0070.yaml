@@ -1,0 +1,16 @@
+id: ccst-q-0070
+exam: ccst-net
+lang: es
+scenario: "Un inicio de sesión tiene éxito, pero se rechaza el acceso a un recurso compartido restringido. Los registros de auditoría registran al usuario y el intento de acceso al recurso compartido."
+question: "¿Qué elemento de AAA rechazó el recurso compartido?"
+options:
+  - { id: a, text: "La autorización controla a qué puede acceder el usuario autenticado" }
+  - { id: b, text: "La contabilidad provocó el rechazo" }
+  - { id: c, text: "La autenticación falló a pesar del inicio de sesión exitoso" }
+  - { id: d, text: "El cifrado bloqueó el recurso compartido" }
+explanation:
+  correct: "La identidad se demostró al iniciar sesión y luego los permisos decidieron el acceso, lo cual corresponde a la autorización."
+  wrong:
+    b: "La contabilidad registra eventos después de ocurridos y no concede acceso."
+    c: "El inicio de sesión exitoso demuestra que la autenticación se superó para ese acceso."
+    d: "El cifrado protege el transporte y no define los permisos de los recursos compartidos."

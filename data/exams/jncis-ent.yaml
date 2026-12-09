@@ -1,0 +1,81 @@
+# HPE Juniper Networking (Juniper Networks Certification Program), exam JN0-352. Facts read on 2026-12-05 from networking-training.hpe.com (JNCIS-ENT certification overview, id 14355).
+exams:
+  - id: jncis-ent
+    vendor: HPE Juniper Networking
+    name: "Enterprise Routing and Switching, Specialist (JNCIS-ENT)"
+    code: JN0-352
+    version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "The page says the exam is only provided in English."
+    question_count: "65"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "to confirm (pass/fail shown immediately; mark not published on the page)"
+    aliases: ["JNCIS-ENT", "JN0-352", "Juniper Enterprise Routing and Switching Specialist", "JN0352"]
+    practice: { questions: 65, minutes: 90, scale_min: 0, scale_max: 100, pass: 70 }
+    price_usd: "to confirm (not on the page)"
+    retirement: not stated
+    level: associate   # Juniper calls it Specialist level (above JNCIA, below JNCIP)
+    checked: 2026-12-05
+    sources:
+      - https://networking-training.hpe.com/content/user_activity_info.aspx?id=14355
+      - https://networking-training.hpe.com/content/user_activity_info.aspx?id=14346
+    notes: "Prerequisite certification: JNCIA-Junos (already a course here). Delivered by Pearson VUE. Certification valid three years. Practice block pass mark is a placeholder, not vendor data. Juniper publishes objectives without weights. Each objective below merges the vendor's concept and configure/monitor/troubleshoot lines."
+    domains:
+      - id: ent-1
+        name: Layer 2 Switching or VLANs
+        weight: "not stated"
+        objectives:
+          - { id: ent-1.1, name: "Identify the concepts, operations, or functionalities of Layer 2 switching for Junos OS: bridging components, frame processing" }
+          - { id: ent-1.2, name: "Describe the concepts, benefits, or functionalities of VLANs: ports, tagging, native and voice VLANs, inter-VLAN routing" }
+          - { id: ent-1.3, name: "Configure, monitor, or troubleshoot Layer 2 switching or VLANs: interfaces and ports, VLANs, inter-VLAN routing" }
+      - id: ent-2
+        name: Spanning Tree
+        weight: "not stated"
+        objectives:
+          - { id: ent-2.1, name: "Describe STP concepts, benefits, operations: STP and RSTP, port roles and states, BPDUs, convergence and reconvergence" }
+          - { id: ent-2.2, name: "Configure, monitor, or troubleshoot STP and RSTP" }
+      - id: ent-3
+        name: Layer 2 Security
+        weight: "not stated"
+        objectives:
+          - { id: ent-3.1, name: "Identify Layer 2 protection and security features: BPDU, loop or root protection; port security including MAC limiting, DHCP snooping, DAI, IP source guard; MACsec; storm control" }
+          - { id: ent-3.2, name: "Identify Layer 2 firewall filters: filter types, processing order, match criteria and actions" }
+          - { id: ent-3.3, name: "Configure, monitor, or troubleshoot Layer 2 security: protection, port security, storm control, firewall filter configuration and application" }
+      - id: ent-4
+        name: Protocol Independent Routing
+        weight: "not stated"
+        objectives:
+          - { id: ent-4.1, name: "Identify protocol-independent routing components: static, aggregate and generated routes, martian addresses, routing instances and RIB groups, load balancing, filter-based forwarding" }
+          - { id: ent-4.2, name: "Configure, monitor, or troubleshoot static, aggregate and generated routes, load balancing, filter-based forwarding" }
+      - id: ent-5
+        name: OSPF
+        weight: "not stated"
+        objectives:
+          - { id: ent-5.1, name: "Describe OSPF: link-state database, packet types, router ID, adjacencies, DR and BDR, area and router types, realms, LSA types" }
+          - { id: ent-5.2, name: "Configure, monitor, or troubleshoot OSPF: areas, interfaces, neighbors, routing policy application, troubleshooting tools" }
+      - id: ent-6
+        name: IS-IS
+        weight: "not stated"
+        objectives:
+          - { id: ent-6.1, name: "Describe IS-IS: link-state database, PDUs, TLVs, adjacencies, levels and areas, DIS, metrics" }
+          - { id: ent-6.2, name: "Configure, monitor, or troubleshoot IS-IS: levels, interfaces, adjacencies, routing policy application, troubleshooting tools" }
+      - id: ent-7
+        name: BGP
+        weight: "not stated"
+        objectives:
+          - { id: ent-7.1, name: "Describe BGP: basic operation, message types, attributes, route/path selection, IBGP and EBGP" }
+          - { id: ent-7.2, name: "Configure, monitor, or troubleshoot BGP: groups and peers, routing policy application, troubleshooting tools" }
+      - id: ent-8
+        name: Tunnels
+        weight: "not stated"
+        objectives:
+          - { id: ent-8.1, name: "Identify IP tunneling concepts: applications and considerations, GRE, IP-IP" }
+          - { id: ent-8.2, name: "Configure, monitor, or troubleshoot IP tunnels: GRE, IP-IP, troubleshooting tools" }
+      - id: ent-9
+        name: High Availability
+        weight: "not stated"
+        objectives:
+          - { id: ent-9.1, name: "Identify high availability concepts: LAG, RTG, virtual chassis, graceful restart, GRES, NSR, NSB, BFD, VRRP, unified ISSU" }
+          - { id: ent-9.2, name: "Configure, monitor, or troubleshoot LAG and RTG, virtual chassis, graceful restart, GRES, NSB and NSR, VRRP, ISSU" }

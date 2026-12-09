@@ -1,0 +1,31 @@
+id: aiio-q-0056
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Servers stay green while live answers degrade after an input change."
+question: "Which layer must report this condition?"
+options:
+  - { id: a, text: "Model layer monitoring of drift and quality proxies" }
+  - { id: b, text: "Facility power layer alone" }
+  - { id: c, text: "Rack paint layer" }
+  - { id: d, text: "Invoice layer" }
+answer: [a]
+explanation:
+  correct: "Model behaviour monitoring catches silent degradation that infrastructure health misses."
+  wrong:
+    b: "Power can be normal during model drift."
+    c: "Paint is not a monitoring layer."
+    d: "Invoices do not measure output quality."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/
+    title: "NVIDIA Data Center Platform (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

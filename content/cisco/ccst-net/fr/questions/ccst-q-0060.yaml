@@ -1,0 +1,16 @@
+id: ccst-q-0060
+exam: ccst-net
+lang: fr
+scenario: "Le ping distant reste silencieux et traceroute s'arrête en bordure de fournisseur, mais l'application HTTPS s'ouvre normalement depuis le même PC."
+question: "Quelle conclusion correspond le mieux aux indices observés ?"
+options:
+  - { id: a, text: "Un filtrage ICMP echo est probable tandis que le trafic applicatif routé passe" }
+  - { id: b, text: "Le PC n'a pas de passerelle" }
+  - { id: c, text: "Le serveur web est hors service" }
+  - { id: d, text: "Le DNS est forcément incorrect" }
+explanation:
+  correct: "Le bon fonctionnement d'HTTPS prouve l'accessibilité routée de l'application, tandis que le silence aux requêtes echo reflète couramment une politique ICMP."
+  wrong:
+    b: "Le trafic vers la passerelle fonctionne puisque HTTPS passe par elle."
+    c: "Une application fonctionnelle contredit une panne du serveur pour ce service."
+    d: "Le fonctionnement d'HTTPS par nom va à l'encontre d'une défaillance générale du DNS dans ce test."

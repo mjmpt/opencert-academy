@@ -1,0 +1,16 @@
+id: ccst-q-0025
+exam: ccst-net
+lang: pt-br
+scenario: "Um técnico organiza uma caixa de cabos. Um conector é largo, tem oito contatos metálicos e se encaixa com um clique na porta Ethernet de um notebook."
+question: "Qual conector e uso correspondem a esse plugue?"
+options:
+  - { id: a, text: "RJ-45 para cabos de manobra (patch cords) Ethernet" }
+  - { id: b, text: "RJ-11 para aparelhos telefônicos" }
+  - { id: c, text: "Conector F para televisão a cabo" }
+  - { id: d, text: "Conector LC para fibra óptica" }
+explanation:
+  correct: "O plugue modular largo de oito contatos é o RJ-45, usado em cabos Ethernet de par trançado."
+  wrong:
+    b: "O RJ-11 é mais estreito e destinado a linhas telefônicas."
+    c: "Conectores F são rosqueados em cabos coaxiais em instalações de televisão."
+    d: "LC é um conector óptico pequeno para fibra, não um plugue modular de cobre."

@@ -1,0 +1,31 @@
+id: jsa-q-0029
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A report needs the count of unique customer ids from a list with repeats."
+question: "Which built in structure stores each id once?"
+options:
+  - { id: a, text: "A `Set` built from the list" }
+  - { id: b, text: "An array that is never checked for repeats" }
+  - { id: c, text: "An object used only as a counter with string keys" }
+  - { id: d, text: "A `Date` value for each id" }
+answer: [a]
+explanation:
+  correct: "A Set removes duplicates while preserving first insertion order."
+  wrong:
+    b: "A plain array keeps repeats unless extra code removes them."
+    c: "Object keys turn values into strings and are not the direct set structure here."
+    d: "Dates represent times, not unique id collections."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
+    title: "Set (MDN)"
+    checked: 2026-12-09
+    expect: ["Set"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

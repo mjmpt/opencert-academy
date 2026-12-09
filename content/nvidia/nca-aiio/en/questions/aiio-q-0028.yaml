@@ -1,0 +1,31 @@
+id: aiio-q-0028
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Doubling nodes barely speeds a job whose steps are dominated by synchronisation."
+question: "Which mechanism was scaled incorrectly?"
+options:
+  - { id: a, text: "Device count was raised while fabric communication remained the bottleneck" }
+  - { id: b, text: "Replica count for a training gang" }
+  - { id: c, text: "Container image layers" }
+  - { id: d, text: "Dashboard refresh rate" }
+answer: [a]
+explanation:
+  correct: "Collective dominated jobs need fabric capacity and locality, not device count alone."
+  wrong:
+    b: "Replicas add serving concurrency, not training gang placement."
+    c: "Image layers do not carry collective traffic."
+    d: "Dashboards do not bound step time."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+    title: "NVIDIA GB200 NVL72 (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "cooling", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

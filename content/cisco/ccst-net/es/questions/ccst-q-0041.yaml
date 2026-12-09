@@ -1,0 +1,15 @@
+id: ccst-q-0041
+exam: ccst-net
+lang: es
+scenario: "Se planifica la implementación de una pequeña pila (stack). La energía, los enlaces ascendentes y los enlaces de acceso requieren atención sin sorpresas de tiempo de inactividad."
+question: "¿Qué dos decisiones de secuenciación son sólidas? (Elija dos.)"
+options:
+  - { id: a, text: "Encender primero los dispositivos centrales y verificar el arranque antes de conectar los puertos de acceso" }
+  - { id: b, text: "Etiquetar ambos extremos de los cables y registrar el mapa de puertos" }
+  - { id: c, text: "Conectar todo a la vez para ahorrar tiempo" }
+  - { id: d, text: "Retirar los cables de apilamiento (stack) para ordenar el rack" }
+explanation:
+  correct: "La restauración ordenada de energía con verificación y el etiquetado completo producen una implementación auditable y ampliable."
+  wrong:
+    c: "La conexión masiva elimina los puntos de verificación y oculta los fallos."
+    d: "Retirar los cables de apilamiento rompe la redundancia diseñada."

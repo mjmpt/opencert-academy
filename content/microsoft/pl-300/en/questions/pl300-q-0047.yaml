@@ -1,0 +1,31 @@
+id: pl300-q-0047
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Performance Analyzer shows fast DAX query times but very high visual display time on a dense matrix."
+question: "Where is the latency concentrated? (Choose one.)"
+options:
+  - { id: a, text: "Calendar table missing a mark" }
+  - { id: b, text: "Measure logic scanning the fact table" }
+  - { id: c, text: "Rendering and laying out many visual rows" }
+  - { id: d, text: "Gateway credentials expiring" }
+answer: [c]
+explanation:
+  correct: "High display time with fast queries points at visual rendering cost, such as too many rows to layout."
+  wrong:
+    a: "Date table marks affect time intelligence, not display duration."
+    b: "Fact scanning would appear as high DAX query duration."
+    d: "Credential problems fail refresh rather than slowing rendering."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/admin/service-admin-premium-manage
+    title: "Manage your Fabric capacity (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

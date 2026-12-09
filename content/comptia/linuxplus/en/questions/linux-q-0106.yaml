@@ -1,0 +1,31 @@
+id: linux-q-0106
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator needs the route the kernel would use for one specific destination."
+question: "Type the ip route subcommand that answers for a single destination: ____"
+options:
+  - { id: a, text: "flush" }
+  - { id: b, text: "monitor" }
+  - { id: c, text: "get" }
+  - { id: d, text: "show" }
+answer: [c]
+explanation:
+  correct: "ip route get reports the chosen interface and gateway for a destination."
+  wrong:
+    a: "flush removes routes rather than querying one."
+    b: "monitor streams route changes rather than answering one lookup."
+    d: "show dumps the whole table rather than one destination decision."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["address", "show"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

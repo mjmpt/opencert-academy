@@ -1,0 +1,31 @@
+id: aiio-q-0001
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A rebuilt node fails training with a library version error while the device list is empty."
+question: "Which layer should be checked first?"
+options:
+  - { id: a, text: "The framework code, because library errors always originate in Python" }
+  - { id: b, text: "The container image, because images carry their own kernel driver" }
+  - { id: c, text: "The scheduler queue, because pending jobs hide driver faults" }
+  - { id: d, text: "The host driver layer, because no device is visible for higher layers to use" }
+answer: [d]
+explanation:
+  correct: "nvidia-smi style device visibility proves the driver layer before framework or image changes are meaningful."
+  wrong:
+    a: "Framework code cannot run on a device the driver does not expose."
+    b: "Containers use the host driver; they do not carry the kernel driver."
+    c: "Queue state does not create device visibility."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+    title: "NVIDIA AI Infrastructure and Operations Associate certification (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

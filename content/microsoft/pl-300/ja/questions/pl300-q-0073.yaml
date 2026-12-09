@@ -1,0 +1,16 @@
+id: pl300-q-0073
+exam: pl-300
+lang: ja
+scenario: "少数の大口注文によって平均値が歪む場合に典型的な注文額を表すため、DAX には中央値の反復子関数 ____ が用意されています。"
+question: "関数を完成させてください: Median Order Value はファクト行に対して ____X を使用します。"
+options:
+  - { id: a, text: "MEDIANX" }
+  - { id: b, text: "AVERAGEX" }
+  - { id: c, text: "PERCENTILEX.INC" }
+  - { id: d, text: "MEDIAN" }
+explanation:
+  correct: "MEDIANX は行を反復処理して式を評価し、中央値を返すため、平均値よりも歪みの影響を受けにくくなります。"
+  wrong:
+    b: "AVERAGEX は平均値を返すため、大口注文の影響を受けやすいままです。"
+    c: "PERCENTILEX.INC は求められている中央値ではなく、指定されたパーセンタイルを返します。"
+    d: "MEDIAN は値の列に対して機能しますが、このパターンの空欄の位置では反復子形式が求められています。"

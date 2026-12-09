@@ -1,0 +1,16 @@
+id: ccst-q-0059
+exam: ccst-net
+lang: pt-br
+scenario: "Um traceroute mostra saltos respondendo, depois asteriscos e, em seguida, o destino respondendo no último salto."
+question: "Como os asteriscos devem ser interpretados?"
+options:
+  - { id: a, text: "Respostas de diagnóstico intermediárias foram filtradas ou ficaram sem resposta enquanto o encaminhamento continuou" }
+  - { id: b, text: "O salto silencioso está comprovadamente inoperante" }
+  - { id: c, text: "O destino está inacessível" }
+  - { id: d, text: "Loops de roteamento estão comprovados" }
+explanation:
+  correct: "Saltos posteriores respondendo comprovam que as sondas foram encaminhadas além do salto silencioso, então os asteriscos registram diagnósticos sem resposta."
+  wrong:
+    b: "Um salto de encaminhamento comprovadamente inoperante não conseguiria passar sondas para saltos posteriores."
+    c: "Respostas do destino final comprovam a alcançabilidade para essas sondas."
+    d: "Loops exigem padrões repetidos de saltos, não rodadas isoladas sem resposta."

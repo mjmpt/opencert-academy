@@ -1,0 +1,31 @@
+id: aiio-q-0052
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Host CPUs spend their time on packets and encryption while data loading waits."
+question: "What does a DPU contribute?"
+options:
+  - { id: a, text: "Offload of networking, storage, and security functions from host cores" }
+  - { id: b, text: "Faster neural network training math" }
+  - { id: c, text: "Larger monitor displays" }
+  - { id: d, text: "Cheaper office chairs" }
+answer: [a]
+explanation:
+  correct: "DPUs such as BlueField move infrastructure work off the host so application cores stay available."
+  wrong:
+    b: "Training math stays on GPUs."
+    c: "Displays do not free host cores."
+    d: "Furniture does not offload packet work."
+sources:
+  - url: https://docs.nvidia.com/networking/
+    title: "NVIDIA Networking Documentation (NVIDIA Docs)"
+    checked: 2026-12-09
+    expect: ["data center", "dpu", "bluefield"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

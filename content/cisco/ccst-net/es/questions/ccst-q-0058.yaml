@@ -1,0 +1,16 @@
+id: ccst-q-0058
+exam: ccst-net
+lang: es
+scenario: "Una PC hace ping a su puerta de enlace y a una impresora de la misma subred, pero el ping por nombre de servidor falla mientras que el ping por dirección del servidor funciona."
+question: "¿Qué servicio queda aislado por ese patrón?"
+options:
+  - { id: a, text: "Resolución de nombres DNS" }
+  - { id: b, text: "Asignación de direcciones DHCP" }
+  - { id: c, text: "Continuidad del cable físico" }
+  - { id: d, text: "Reenvío del switch en la LAN" }
+explanation:
+  correct: "El éxito por dirección con fallo por nombre aísla la resolución después de comprobar la entrega IP local y enrutada hacia el destino numérico."
+  wrong:
+    a: "DHCP ya proporcionó una dirección utilizable que alcanzó a los hosts."
+    c: "La continuidad del cable queda demostrada por las respuestas a la dirección."
+    d: "La conmutación local hacia la impresora demuestra que el reenvío LAN funciona."

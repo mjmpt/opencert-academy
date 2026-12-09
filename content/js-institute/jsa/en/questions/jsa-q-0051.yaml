@@ -1,0 +1,31 @@
+id: jsa-q-0051
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A button handler loses the object receiver when passed as a callback."
+question: "Which call fixes the receiver to the object?"
+options:
+  - { id: a, text: "`obj.method()` copied into a variable with no binding" }
+  - { id: b, text: "`obj.method.call = obj;` as an assignment" }
+  - { id: c, text: "`obj.method.bind(obj)`" }
+  - { id: d, text: "Calling the method through a plain arrow wrapper with no receiver use" }
+answer: [c]
+explanation:
+  correct: "`bind` returns a function whose `this` is fixed to the given object."
+  wrong:
+    a: "Copying the function reference does not bind a receiver."
+    b: "Assigning a property named call does not invoke the binding mechanism."
+    d: "An arrow wrapper helps only if it explicitly calls the method on the object."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind
+    title: "Function.prototype.bind() (MDN)"
+    checked: 2026-12-09
+    expect: ["bind()"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccst-q-0060
+exam: ccst-net
+lang: zh-hans
+scenario: "远程 ping 静默，traceroute 停在运营商边缘，但同一 PC 上 HTTPS 应用正常打开。"
+question: "哪项结论最符合证据？"
+options:
+  - { id: a, text: "可能过滤了 ICMP 回显，而路由服务流量通过" }
+  - { id: b, text: "PC 没有网关" }
+  - { id: c, text: "Web 服务器宕机" }
+  - { id: d, text: "DNS 必定错误" }
+explanation:
+  correct: "HTTPS 可用证明已路由应用可达，回显静默通常反映 ICMP 策略。"
+  wrong:
+    b: "HTTPS 经网关离开，网关流量可用。"
+    c: "应用可用与该服务服务器宕机矛盾。"
+    d: "按名称 HTTPS 可用反对本次测试的一般 DNS 故障。"

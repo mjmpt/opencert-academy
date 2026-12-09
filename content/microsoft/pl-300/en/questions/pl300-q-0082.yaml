@@ -1,0 +1,31 @@
+id: pl300-q-0082
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fix was edited directly in the production report on Friday. By Monday test and production logic have diverged."
+question: "Which lifecycle design prevents the divergence? (Choose one.)"
+options:
+  - { id: a, text: "Personal gateway mode for the editor" }
+  - { id: b, text: "Bidirectional filters in both copies" }
+  - { id: c, text: "More bookmarks in production" }
+  - { id: d, text: "Deployment pipelines promoting tested changes forward through stages" }
+answer: [d]
+explanation:
+  correct: "Pipelines replace live production edits with staged promotion, comparing and testing changes before they reach production."
+  wrong:
+    a: "Gateway mode affects connection paths, not change control."
+    b: "Filter direction does not stop edition drift."
+    c: "Bookmarks store views and do not govern promotion."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+    title: "Overview of Fabric deployment pipelines (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["deployment pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

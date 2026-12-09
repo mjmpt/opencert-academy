@@ -1,0 +1,30 @@
+id: aiio-q-0066
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "placeholder scenario"
+question: "placeholder? (Choose two.)"
+options:
+  - { id: a, text: "vGPU fits estates where virtual machines are the tenancy boundary" }
+  - { id: b, text: "MIG fits predictable serving shares on supported devices" }
+  - { id: c, text: "Time slicing gives hardware error isolation" }
+  - { id: d, text: "Large training jobs should always be partitioned first" }
+answer: [a, b]
+explanation:
+  correct: "placeholder correct"
+  wrong:
+    c: "Time slicing shares by scheduling, not hardware error isolation."
+    d: "Partitioning large training sacrifices the peak capacity the job needs."
+sources:
+  - url: https://docs.nvidia.com/datacenter/tesla/mig-user-guide/
+    title: "NVIDIA Multi-Instance GPU User Guide (NVIDIA Docs)"
+    checked: 2026-12-09
+    expect: ["gpu", "mig", "memory", "kubernetes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

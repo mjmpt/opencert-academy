@@ -1,0 +1,15 @@
+id: ccst-q-0039
+exam: ccst-net
+lang: es
+scenario: "Un teléfono está apagado en un escritorio. El puerto del switch que lo atiende no muestra enlace ni indicación de PoE, mientras los puertos vecinos están en verde."
+question: "¿Qué dos primeras comprobaciones se derivan de las luces? (Elija dos.)"
+options:
+  - { id: a, text: "Asentamiento del cable y estado de los pares en la toma del teléfono" }
+  - { id: b, text: "Estado de PoE y presupuesto de energía para el puerto" }
+  - { id: c, text: "Validez del certificado del navegador web" }
+  - { id: d, text: "Tiempo de respuesta del servidor DNS" }
+explanation:
+  correct: "La ausencia de enlace junto con la ausencia de PoE apunta a la ruta del cable y a la entrega de energía antes que a servicios de capas superiores."
+  wrong:
+    c: "Los certificados del navegador son irrelevantes hasta que existan enlace y energía."
+    d: "Los tiempos de DNS no pueden probarse ni culparse mientras el terminal no tenga enlace."

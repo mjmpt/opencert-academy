@@ -1,0 +1,35 @@
+id: ccst-q-0059
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A traceroute shows responding hops, then asterisks, then the destination responding at the final hop."
+question: "How should the asterisks be interpreted?"
+options:
+  - { id: a, text: "Intermediate diagnostic replies were filtered or unanswered while forwarding continued" }
+  - { id: b, text: "The silent hop is proven dead" }
+  - { id: c, text: "The destination is unreachable" }
+  - { id: d, text: "Routing loops are proven" }
+answer: [a]
+explanation:
+  correct: "Later responding hops prove probes were forwarded past the silent hop, so asterisks record unanswered diagnostics."
+  wrong:
+    b: "A proven dead forwarding hop could not pass probes to later hops."
+    c: "Final destination replies prove reachability for those probes."
+    d: "Loops need repeated hop patterns, not single silent rounds."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+    title: "tracert (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["tracert", "Internet Control Message Protocol (ICMP) Echo Request"]
+  - url: https://man7.org/linux/man-pages/man8/ping.8.html
+    title: "ping(8) Linux manual page"
+    checked: 2026-12-09
+    expect: ["send ICMP ECHO_REQUEST to network hosts", "ICMP protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

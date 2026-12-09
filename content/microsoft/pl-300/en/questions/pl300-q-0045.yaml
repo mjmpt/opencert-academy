@@ -1,0 +1,31 @@
+id: pl300-q-0045
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A long sales versus target measure repeats the same CALCULATE three times and reviewers refuse to edit it."
+question: "Which improvement preserves results while aiding review? (Choose one.)"
+options:
+  - { id: a, text: "Use VAR to name intermediate results such as ActualSales and TargetSales inside one measure" }
+  - { id: b, text: "Move the calculation into a calculated column" }
+  - { id: c, text: "Replace DIVIDE with manual nesting" }
+  - { id: d, text: "Split the measure into three measures with shorter names" }
+answer: [a]
+explanation:
+  correct: "VAR names intermediate results once, avoiding repetition and making the logic auditable without changing evaluation."
+  wrong:
+    b: "A stored column would ignore filter context and break the comparison."
+    c: "Deeper nesting makes the readability problem worse."
+    d: "Splitting can work but the direct readability fix asked for is named variables inside the measure."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/dax-overview
+    title: "DAX overview (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DAX"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pl300-q-0076
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users type questions such as sales by region last quarter and expect sensible charts, but answers use cryptic field names."
+question: "Which model work improves Q and A most? (Choose one.)"
+options:
+  - { id: a, text: "Rename fields in user language and add synonyms for common terms" }
+  - { id: b, text: "Publish more bookmarks" }
+  - { id: c, text: "Enable bidirectional filtering" }
+  - { id: d, text: "Add constant lines to every visual" }
+answer: [a]
+explanation:
+  correct: "Q and A builds visuals from field names and synonyms, so business language naming is the leverage point."
+  wrong:
+    b: "Bookmarks present saved states and do not improve natural language mapping."
+    c: "Filter direction does not teach Q and A vocabulary."
+    d: "Reference lines do not affect question parsing."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

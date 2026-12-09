@@ -1,0 +1,33 @@
+id: jsa-q-0010
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A counter object reports its current count through a method that uses `this`."
+question: "Code runs `const c = { n: 5, read() { return this.n; } }; console.log(c.read());` The number printed is ____."
+options:
+  - { id: a, text: "undefined" }
+  - { id: b, text: "5" }
+  - { id: c, text: "this.n" }
+  - { id: d, text: "read" }
+answer: [b]
+accept:
+  - "5"
+explanation:
+  correct: "Calling `c.read()` sets `this` to `c`, so `this.n` reads the value 5."
+  wrong:
+    a: "The method is called on the object, so `this` is bound and the value is present."
+    c: "The expression returns the value, rather than printing its own source text."
+    d: "The result is the returned number, not the method name."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+    title: "Object (MDN)"
+    checked: 2026-12-09
+    expect: ["Object", "properties"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

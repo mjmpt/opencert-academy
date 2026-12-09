@@ -1,0 +1,35 @@
+id: ccst-q-0065
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch should uplink to another switch. CDP output from the first switch lists a desktop model on the expected local port."
+question: "What does neighbour evidence prove?"
+options:
+  - { id: a, text: "Physical cabling connects this port to a desktop, not the expected switch" }
+  - { id: b, text: "IP routing to the desktop is proven" }
+  - { id: c, text: "The desktop DHCP lease is valid" }
+  - { id: d, text: "CDP proves internet reachability" }
+answer: [a]
+explanation:
+  correct: "CDP neighbours identify directly connected devices and ports, auditing physical patching claims."
+  wrong:
+    b: "CDP is layer 2 adjacency evidence, not routed IP proof."
+    c: "Lease validity needs DHCP evidence, not neighbour lists."
+    d: "Internet reachability is beyond local discovery scope."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

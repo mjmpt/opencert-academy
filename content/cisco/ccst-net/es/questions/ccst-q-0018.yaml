@@ -1,0 +1,15 @@
+id: ccst-q-0018
+exam: ccst-net
+lang: es
+scenario: "Dos sucursales utilizan ambas 192.168.1.0/24 y deben comunicarse entre sí a través de túneles VPN."
+question: "¿Qué dos consecuencias se derivan de los rangos privados superpuestos? (Elija dos.)"
+options:
+  - { id: a, text: "El tráfico enrutado no puede distinguir las dos subredes idénticas" }
+  - { id: b, text: "Un sitio necesita renumerarse a un rango único" }
+  - { id: c, text: "El tráfico local dentro de cada sitio también falla debido a la superposición" }
+  - { id: d, text: "Los firewalls pueden resolver la superposición sin cambios de dirección en un diseño VPN enrutado normal" }
+explanation:
+  correct: "Las subredes idénticas en dos sitios enrutados son ambiguas, por lo que se requiere una numeración única mientras la entrega local dentro de cada sitio sigue funcionando."
+  wrong:
+    c: "La entrega local sigue funcionando dentro de cada sitio porque cada sitio ve únicamente su propio dominio de difusión (broadcast), por lo que el fallo local no es consecuencia de la superposición."
+    d: "Un diseño VPN enrutado normal no puede distinguir subredes de destino idénticas únicamente mediante reglas de firewall."

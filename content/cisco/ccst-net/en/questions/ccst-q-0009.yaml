@@ -1,0 +1,35 @@
+id: ccst-q-0009
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A laptop has a Bluetooth headset, joins office Wi-Fi, and opens a cloud application over broadband. Four scopes appear in one task."
+question: "Which pairing is correct for Bluetooth and Wi-Fi in this story?"
+options:
+  - { id: a, text: "Bluetooth is PAN and Wi-Fi is WLAN" }
+  - { id: b, text: "Bluetooth is WAN and Wi-Fi is MAN" }
+  - { id: c, text: "Bluetooth is WLAN and Wi-Fi is PAN" }
+  - { id: d, text: "Both are CAN links" }
+answer: [a]
+explanation:
+  correct: "Bluetooth covers personal range around the user, and Wi-Fi provides wireless LAN access inside the site."
+  wrong:
+    b: "Neither technology in that pairing matches its scope definition."
+    c: "The scopes for the two technologies are swapped."
+    d: "CAN joins several buildings of one campus and does not describe these local links."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

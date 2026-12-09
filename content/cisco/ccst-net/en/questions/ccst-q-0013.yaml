@@ -1,0 +1,35 @@
+id: ccst-q-0013
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A laptop shows address 169.254.12.8 and a route only to its local link. Web access fails everywhere."
+question: "What most likely service failure explains the address?"
+options:
+  - { id: a, text: "DHCP failed to assign a lease" }
+  - { id: b, text: "DNS record expired" }
+  - { id: c, text: "NTP clock drift" }
+  - { id: d, text: "HTTPS certificate expired" }
+answer: [a]
+explanation:
+  correct: "A 169.254 link local fallback address appears when DHCP assignment fails on IPv4 Windows systems."
+  wrong:
+    b: "DNS failure affects names, not the numeric address assignment shown."
+    c: "Clock drift affects certificates and logs, not lease acquisition by itself."
+    d: "Certificate expiry affects secure web identity, not local addressing."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131.txt
+    title: "Dynamic Host Configuration Protocol (RFC 2131)"
+    checked: 2026-12-09
+    expect: ["Dynamic Host Configuration Protocol", "subnet mask"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

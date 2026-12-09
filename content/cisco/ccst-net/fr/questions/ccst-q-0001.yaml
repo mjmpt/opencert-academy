@@ -1,0 +1,16 @@
+id: ccst-q-0001
+exam: ccst-net
+lang: fr
+scenario: "Un ordinateur portable à l'adresse 192.168.10.40 doit joindre un serveur à l'adresse 192.168.10.25 sur le même LAN de bureau. Le commutateur transmet correctement le trafic."
+question: "À quelle couche le commutateur transmet-il les trames entre ces hôtes ?"
+options:
+  - { id: a, text: "Couche 2 à l'aide des adresses MAC" }
+  - { id: b, text: "Couche 3 à l'aide des tables de routage IP" }
+  - { id: c, text: "Couche 4 à l'aide des ports TCP" }
+  - { id: d, text: "Couche 7 à l'aide des en-têtes HTTP" }
+explanation:
+  correct: "Les commutateurs transmettent les trames Ethernet au sein d'un même LAN en utilisant les adresses MAC apprises à la couche Liaison de données."
+  wrong:
+    b: "Le routage de couche 3 prend des décisions entre réseaux, tandis que la livraison dans un même sous-réseau nécessite la transmission de trames au sein du LAN."
+    c: "Les ports TCP identifient des processus sur les hôtes et ne sont pas utilisés par un commutateur pur pour transmettre des trames."
+    d: "Les en-têtes HTTP appartiennent à la couche Application et les commutateurs ne les inspectent pas pour transmettre les trames."

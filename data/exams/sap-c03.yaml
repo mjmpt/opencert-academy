@@ -1,0 +1,65 @@
+# AWS, exam SAP-C03. Facts read on 2026-12-05 from the AWS certification page and the AWS exam guide (docs.aws.amazon.com).
+exams:
+  - id: sap-c03
+    vendor: AWS
+    name: "AWS Certified Solutions Architect Professional"
+    code: SAP-C03
+    version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+    target_for_content: true
+    exam_languages: [en, ja, ko, pt-br, zh-hans, es]
+    language_notes: "Languages as listed on the certification page on 2026-12-05."
+    question_count: "75 (65 scored, 10 unscored)"
+    question_types: [multiple choice, multiple response]
+    duration_minutes: 180
+    passing_score: "750 on a 100-1000 scale, compensatory"
+    aliases: ["AWS Solutions Architect Professional", "SAP C03", "SAPC03", "SA Pro"]
+    practice: { questions: 75, minutes: 180, scale_min: 100, scale_max: 1000, pass: 750 }
+    price_usd: 300
+    retirement: not stated
+    level: professional
+    checked: 2026-12-05
+    sources:
+      - https://aws.amazon.com/certification/certified-solutions-architect-professional/
+      - https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+    domains:
+      - id: sap-1
+        name: Architecture Design and Implementation Built for the Cloud
+        weight: "25%"
+        objectives:
+          - { id: sap-1.1, name: Design architectures built for the cloud }
+          - { id: sap-1.2, name: Integrate AI and ML services into architectures }
+          - { id: sap-1.3, name: Design hybrid cloud integration patterns }
+          - { id: sap-1.4, name: Design network architectures }
+          - { id: sap-1.5, name: "Design data, storage, and database architectures" }
+      - id: sap-2
+        name: "Security, Compliance, and Governance"
+        weight: "25%"
+        objectives:
+          - { id: sap-2.1, name: Design identity security architectures }
+          - { id: sap-2.2, name: Design solutions to implement encryption and key management strategies }
+          - { id: sap-2.3, name: Design multi-account governance and compliance solutions }
+          - { id: sap-2.4, name: Design architectures to meet compliance requirements }
+          - { id: sap-2.5, name: Design security and responsible AI controls }
+      - id: sap-3
+        name: Cost-Optimized Architecture Design
+        weight: "15%"
+        objectives:
+          - { id: sap-3.1, name: Design architectures based on AWS pricing models }
+          - { id: sap-3.2, name: Optimize data transfer and network costs }
+          - { id: sap-3.3, name: Design cost allocation and visibility solutions }
+          - { id: sap-3.4, name: Optimize storage and database costs }
+      - id: sap-4
+        name: "Resilience, Migration, and Business Continuity"
+        weight: "15%"
+        objectives:
+          - { id: sap-4.1, name: Design migration strategies by using AWS frameworks }
+          - { id: sap-4.2, name: Design disaster recovery architectures }
+          - { id: sap-4.3, name: Design solutions to meet business continuity and resiliency requirements }
+      - id: sap-5
+        name: Operational Excellence and Automation
+        weight: "20%"
+        objectives:
+          - { id: sap-5.1, name: Design infrastructure as code }
+          - { id: sap-5.2, name: Design CI/CD and DevSecOps pipelines }
+          - { id: sap-5.3, name: Design observability and monitoring solutions }
+          - { id: sap-5.4, name: Design operational automation and resilient systems }

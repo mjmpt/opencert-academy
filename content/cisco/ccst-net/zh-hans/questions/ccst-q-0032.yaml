@@ -1,0 +1,16 @@
+id: ccst-q-0032
+exam: ccst-net
+lang: zh-hans
+scenario: "IP 电话无拨号音。旁边的工位 PC 经独立交换机端口在同一布线区有网络访问。"
+question: "最好的第一项终端专用检查是什么？"
+options:
+  - { id: a, text: "电话注册、VLAN 和 PoE 状态" }
+  - { id: b, text: "PC 的浏览器缓存" }
+  - { id: c, text: "打印机后台队列" }
+  - { id: d, text: "服务器磁盘健康" }
+explanation:
+  correct: "电话除数据连通外还依赖语音 VLAN 成员、呼叫控制注册和常有的 PoE 供电。"
+  wrong:
+    b: "PC 浏览正常不能证明电话注册或供电。"
+    c: "打印队列与语音终端无关。"
+    d: "单部电话故障不会从共享服务器磁盘查起。"

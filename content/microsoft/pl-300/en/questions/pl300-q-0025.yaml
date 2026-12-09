@@ -1,0 +1,32 @@
+id: pl300-q-0025
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.3]
+type: fill
+fold_case: false
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Incremental refresh needs two Power Query date parameters with reserved names."
+question: "Type the first parameter name exactly: ____Start"
+options:
+  - { id: a, text: "Window" }
+  - { id: b, text: "Refresh" }
+  - { id: c, text: "Slice" }
+  - { id: d, text: "Range" }
+answer: [d]
+explanation:
+  correct: "RangeStart is one of the two reserved, case sensitive parameter names that incremental refresh policies require."
+  wrong:
+    a: "WindowStart is not the reserved parameter name."
+    b: "RefreshStart is not the reserved parameter name."
+    c: "SliceStart is not the reserved parameter name."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+    title: "Incremental refresh for Power BI semantic models (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["incremental refresh", "RangeStart"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

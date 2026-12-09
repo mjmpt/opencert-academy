@@ -1,0 +1,31 @@
+id: linux-q-0056
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A PAM session module is missing for a service, and users authenticate but home directories and logging are skipped."
+question: "Which layer explains the symptom?"
+options:
+  - { id: a, text: "PAM session handling, which runs after authentication to set up sessions and related services" }
+  - { id: b, text: "Password hashing, which verifies the stored secret" }
+  - { id: c, text: "File modes, which would deny reads with errors" }
+  - { id: d, text: "Kernel modules, which provide network devices" }
+answer: [a]
+explanation:
+  correct: "PAM stacks separate authentication from account and session phases."
+  wrong:
+    b: "Hash verification can succeed while session setup is skipped."
+    c: "Mode errors present differently at file access time."
+    d: "Device modules are unrelated to login session setup."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/shadow.5.html
+    title: "shadow manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["shadow", "password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

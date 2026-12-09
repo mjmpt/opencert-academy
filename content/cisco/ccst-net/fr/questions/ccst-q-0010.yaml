@@ -1,0 +1,16 @@
+id: ccst-q-0010
+exam: ccst-net
+lang: fr
+scenario: "Une école consulte une messagerie hébergée dans un navigateur. Le fournisseur applique les correctifs de l'application de messagerie et exploite ses bases de données."
+question: "Quel modèle de service est décrit ?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "IaaS" }
+  - { id: d, text: "Serveur de messagerie sur site" }
+explanation:
+  correct: "Une messagerie prête à l'emploi fournie par le prestataire relève du logiciel en tant que service (SaaS)."
+  wrong:
+    b: "Le PaaS fournit un environnement d'exécution pour le code du client, pas une messagerie prête à l'emploi."
+    c: "L'IaaS loue du matériel virtuel que le client doit gérer."
+    d: "Un serveur sur site serait exploité à l'intérieur de l'école."

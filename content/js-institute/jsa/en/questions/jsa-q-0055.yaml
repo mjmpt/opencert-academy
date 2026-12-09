@@ -1,0 +1,31 @@
+id: jsa-q-0055
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A custom collection must work with `for...of` and spread."
+question: "What must the collection provide?"
+options:
+  - { id: a, text: "A `length` property alone" }
+  - { id: b, text: "A method named `forEach` alone" }
+  - { id: c, text: "A `Symbol.iterator` method returning an iterator" }
+  - { id: d, text: "A string conversion method alone" }
+answer: [c]
+explanation:
+  correct: "The iterable protocol is a `Symbol.iterator` method that returns an object with `next`."
+  wrong:
+    a: "Length helps array like code but does not make `for...of` work."
+    b: "`forEach` is a convenience method, not the protocol."
+    d: "String conversion does not supply iteration steps."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator
+    title: "Symbol.iterator (MDN)"
+    checked: 2026-12-09
+    expect: ["Symbol.iterator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

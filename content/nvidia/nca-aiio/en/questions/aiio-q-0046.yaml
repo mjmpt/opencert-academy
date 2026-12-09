@@ -1,0 +1,31 @@
+id: aiio-q-0046
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Reviewers treat NVLink, RoCE, and InfiniBand as interchangeable cable brands."
+question: "Which correction is accurate?"
+options:
+  - { id: a, text: "RoCE removes the need for Ethernet engineering" }
+  - { id: b, text: "NVLink replaces the data center fabric at any distance" }
+  - { id: c, text: "They sit at different layers: intra system interconnect, RDMA over Ethernet, and a fabric system" }
+  - { id: d, text: "All three are identical switch port types" }
+answer: [c]
+explanation:
+  correct: "NVLink connects inside systems, RoCE carries RDMA over tuned Ethernet, and InfiniBand is a coherent fabric system."
+  wrong:
+    a: "RoCE depends on engineered Ethernet loss behaviour."
+    b: "NVLink scale is bounded by system design."
+    d: "The technologies differ in layer, reach, and companions."
+sources:
+  - url: https://www.nvidia.com/en-us/networking/products/ethernet/
+    title: "NVIDIA Ethernet Networking (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "inference", "ethernet", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

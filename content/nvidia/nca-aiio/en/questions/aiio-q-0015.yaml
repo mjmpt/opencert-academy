@@ -1,0 +1,32 @@
+id: aiio-q-0015
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.5]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A support assistant capacity plan is expressed in tokens rather than training epochs."
+question: "Type the unit the plan should budget per request class: ____"
+options:
+  - { id: a, text: "racks" }
+  - { id: b, text: "tokens" }
+  - { id: c, text: "epochs" }
+  - { id: d, text: "ports" }
+answer: [b]
+fold_case: true
+explanation:
+  correct: "Language serving capacity is measured in tokens per second and concurrent requests."
+  wrong:
+    a: "Racks measure placement, not serving capacity."
+    c: "Epochs measure training passes, not serving throughput."
+    d: "Ports measure network connections, not model output volume."
+sources:
+  - url: https://www.nvidia.com/en-us/industries/
+    title: "NVIDIA Industries (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "virtual"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

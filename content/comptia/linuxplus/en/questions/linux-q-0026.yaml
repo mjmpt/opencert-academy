@@ -1,0 +1,31 @@
+id: linux-q-0026
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloned guest boots but appears on the network with the same hostname and machine identity as its template."
+question: "What is the correct diagnosis?"
+options:
+  - { id: a, text: "Snapshots automatically assign new hostnames" }
+  - { id: b, text: "Bridged networking copies identity from the host" }
+  - { id: c, text: "The disk image was copied without resetting guest identity such as hostname and machine ID" }
+  - { id: d, text: "The hypervisor duplicated the physical network card" }
+answer: [c]
+explanation:
+  correct: "Image cloning copies identity unless a sealing or cloud init step resets it."
+  wrong:
+    a: "Snapshots preserve state rather than assigning identity."
+    b: "Bridging affects reachability, not hostname identity."
+    d: "Virtual hardware does not copy guest identity."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

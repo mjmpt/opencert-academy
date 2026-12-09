@@ -1,0 +1,31 @@
+id: aiio-q-0010
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance asks why AI spending rose sharply although neural network maths is old."
+question: "Which set of drivers best explains the change?"
+options:
+  - { id: a, text: "Cheaper office laptops for data entry" }
+  - { id: b, text: "Longer cables between servers" }
+  - { id: c, text: "More data, practical accelerator compute, and mature software arriving together" }
+  - { id: d, text: "A single new equation replacing all earlier maths" }
+answer: [c]
+explanation:
+  correct: "Capability gains came from data scale, accelerator practicality, and tooling maturity together, not from one equation."
+  wrong:
+    a: "Office laptops do not train large models."
+    b: "Cables alone do not create training capacity."
+    d: "No single equation explains the infrastructure shift."
+sources:
+  - url: https://www.nvidia.com/en-us/ai/
+    title: "NVIDIA AI (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

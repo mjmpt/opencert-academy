@@ -1,0 +1,32 @@
+id: pl300-q-0068
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A report release review covers accessibility and phone viewing for executives."
+question: "Which two design choices support accessible, phone friendly reports? (Choose two.)"
+options:
+  - { id: a, text: "Carry meaning with text labels as well as colour" }
+  - { id: b, text: "Design a vertical phone layout beginning with headline cards" }
+  - { id: c, text: "Encode meaning in colour alone" }
+  - { id: d, text: "Publish the wide desktop canvas unchanged to phones" }
+  - { id: e, text: "Order visuals so tab sequence scrambles the story" }
+answer: [a, b]
+explanation:
+  correct: "Redundant text encoding serves colour blind readers, and a designed phone layout puts headline values first in a vertical stream."
+  wrong:
+    c: "Colour alone excludes readers who cannot distinguish the hues."
+    d: "Unchanged wide canvases force panning on phones."
+    e: "Scrambled order breaks keyboard and screen reader navigation."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

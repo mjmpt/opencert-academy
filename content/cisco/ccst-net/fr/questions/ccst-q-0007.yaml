@@ -1,0 +1,16 @@
+id: ccst-q-0007
+exam: ccst-net
+lang: fr
+scenario: "Une caisse de magasin communique avec un terminal de paiement dans le même bâtiment sans passer par le routeur. Le personnel accède ensuite à un serveur d'entrepôt à l'autre bout de la ville via un VPN."
+question: "Comment nommer ces deux portées réseau ?"
+options:
+  - { id: a, text: "Le trafic du magasin est du trafic LAN et le trafic vers l'entrepôt traverse un chemin WAN" }
+  - { id: b, text: "Les deux sont du trafic PAN" }
+  - { id: c, text: "Les deux sont uniquement du trafic MAN" }
+  - { id: d, text: "Le trafic du magasin est WAN et le trafic vers l'entrepôt est PAN" }
+explanation:
+  correct: "Un bâtiment unique sous une même administration constitue un LAN, tandis que la liaison à travers la ville via un fournisseur ou un VPN relève du WAN."
+  wrong:
+    b: "Un PAN couvre quelques mètres autour d'une personne, pas les systèmes d'un magasin."
+    c: "Un MAN couvre un service réseau à l'échelle d'une ville et ne désigne pas le LAN interne du magasin."
+    d: "Les portées sont inversées dans cette option."

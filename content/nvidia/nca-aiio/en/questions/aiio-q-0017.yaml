@@ -1,0 +1,31 @@
+id: aiio-q-0017
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A custom server with strong GPUs starves for data because its host side was sized as an afterthought."
+question: "Which NVIDIA platform concept addresses host pairing directly?"
+options:
+  - { id: a, text: "BlueField DPUs as training accelerators" }
+  - { id: b, text: "TensorRT engines as host processors" }
+  - { id: c, text: "InfiniBand switches as CPUs" }
+  - { id: d, text: "Grace CPU designs paired closely with accelerators" }
+answer: [d]
+explanation:
+  correct: "Grace class hosts are designed to feed paired accelerators efficiently and remove host bottlenecks."
+  wrong:
+    a: "DPUs offload infrastructure, they do not replace the host CPU role here."
+    b: "TensorRT is serving software, not a processor."
+    c: "Switches move fabric traffic, they are not host CPUs."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-systems/
+    title: "NVIDIA DGX Systems (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "power", "cooling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

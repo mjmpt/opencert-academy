@@ -1,0 +1,15 @@
+id: ccst-q-0039
+exam: ccst-net
+lang: pt-br
+scenario: "Um telefone está sem vida em uma mesa. A porta do switch que o atende não mostra enlace nem indicação de PoE, enquanto as portas vizinhas estão verdes."
+question: "Quais duas primeiras verificações decorrem das luzes? (Escolha duas.)"
+options:
+  - { id: a, text: "Encaixe do cabo e condição dos pares no ponto do telefone" }
+  - { id: b, text: "Estado do PoE e orçamento de energia da porta" }
+  - { id: c, text: "Validade do certificado no navegador web" }
+  - { id: d, text: "Tempo de resposta do servidor DNS" }
+explanation:
+  correct: "Enlace apagado somado a PoE apagado aponta para o caminho do cabo e entrega de energia antes de serviços de camadas superiores."
+  wrong:
+    c: "Certificados de navegador são irrelevantes até que existam enlace e energia."
+    d: "O tempo de resposta do DNS não pode ser testado nem culpado enquanto o endpoint não tiver enlace."

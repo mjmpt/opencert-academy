@@ -1,0 +1,31 @@
+id: jsa-q-0047
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A call must pass the items of an existing array as separate arguments to a maximum helper."
+question: "Which syntax spreads an array into a call?"
+options:
+  - { id: a, text: "`Math.max(values)` with the array as one argument" }
+  - { id: b, text: "`Math.max(*values)` with a star marker" }
+  - { id: c, text: "`Math.max(...values)`" }
+  - { id: d, text: "`Math.max(...values.toString())` as the spread form" }
+answer: [c]
+explanation:
+  correct: "Spread expands the array elements into separate argument positions."
+  wrong:
+    a: "Without spread, the whole array is one argument and the result is not the maximum item."
+    b: "The spread marker is three dots, not a star."
+    d: "Spreading a string spreads characters, which is the wrong input here."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+    title: "Spread syntax (MDN)"
+    checked: 2026-12-09
+    expect: ["spread syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

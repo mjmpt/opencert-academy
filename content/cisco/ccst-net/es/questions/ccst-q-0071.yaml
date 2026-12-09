@@ -1,0 +1,16 @@
+id: ccst-q-0071
+exam: ccst-net
+lang: es
+scenario: "Los usuarios informan que las contraseñas sólidas por sí solas ya no detienen la toma de cuentas tras el phishing de credenciales. El equipo de identidad propone aprobaciones por aplicación más pruebas respaldadas por hardware."
+question: "¿Qué concepto de control se está añadiendo?"
+options:
+  - { id: a, text: "Autenticación multifactor con una segunda clase de prueba" }
+  - { id: b, text: "Solo nombres de usuario más largos" }
+  - { id: c, text: "Caducidad más frecuente de contraseñas" }
+  - { id: d, text: "Cuentas departamentales compartidas" }
+explanation:
+  correct: "Una segunda clase de factor, como una aplicación autenticadora o un token, limita la utilidad de una contraseña robada."
+  wrong:
+    b: "Los nombres de usuario son identificadores, no clases adicionales de prueba secreta."
+    c: "La rotación forzada por sí sola fomenta patrones de reutilización y no constituye un segundo factor."
+    d: "Las cuentas compartidas destruyen la responsabilidad individual."

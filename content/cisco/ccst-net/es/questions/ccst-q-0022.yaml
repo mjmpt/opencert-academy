@@ -1,0 +1,16 @@
+id: ccst-q-0022
+exam: ccst-net
+lang: es
+scenario: "Un host Linux muestra fe80::1ff:fe23:4567%eth0 y una dirección global que comienza por 2400:cb00:2048:1::/64."
+question: "¿Qué es la dirección fe80?"
+options:
+  - { id: a, text: "Dirección de enlace local (link-local) válida en un enlace" }
+  - { id: b, text: "Dirección de bucle invertido (loopback) para el propio host" }
+  - { id: c, text: "Dirección de grupo de multidifusión (multicast)" }
+  - { id: d, text: "Dirección de prueba de documentación" }
+explanation:
+  correct: "Las direcciones link-local fe80::/10 existen en cada interfaz IPv6 y permanecen en el enlace local."
+  wrong:
+    b: "La dirección loopback es ::1 y nunca sale del host."
+    c: "Las direcciones multicast comienzan por ff00::/8."
+    d: "Los ejemplos de documentación utilizan 2001:db8::/32 en rangos reservados de prueba."

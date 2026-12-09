@@ -1,0 +1,16 @@
+id: ccst-q-0037
+exam: ccst-net
+lang: zh-hans
+scenario: "交换机前面板显示电源灯稳定绿、系统灯稳定绿。一个占用端口完全熄灭，所接 PC 无链路。"
+question: "综合证据说明什么？"
+options:
+  - { id: a, text: "电源和系统健康，而该端口路径无链路" }
+  - { id: b, text: "整台交换机 POST 失败" }
+  - { id: c, text: "PC 的 IP 设置错误" }
+  - { id: d, text: "交换机仍在启动" }
+explanation:
+  correct: "稳定电源和系统灯排除了设备本身，两端端口熄灭则定位到引线、布线或端口路径。"
+  wrong:
+    b: "在常见型号上系统灯稳定绿意味着启动成功。"
+    c: "链路存在前无法判断 IP 设置。"
+    d: "所述稳定系统状态表明启动已完成。"

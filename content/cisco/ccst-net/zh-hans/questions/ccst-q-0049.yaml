@@ -1,0 +1,16 @@
+id: ccst-q-0049
+exam: ccst-net
+lang: zh-hans
+scenario: "新交换机在打印机发送流量后学到打印机地址。随后发往打印机的帧只从打印机端口出去。"
+question: "描述的是哪种交换行为？"
+options:
+  - { id: a, text: "MAC 源学习建立转发条目" }
+  - { id: b, text: "IP 路由选择默认网关" }
+  - { id: c, text: "DHCP 分配打印机地址" }
+  - { id: d, text: "生成树阻塞该端口" }
+explanation:
+  correct: "交换机按端口和 VLAN 学习源 MAC 地址，然后把已知单播转发到学到的端口。"
+  wrong:
+    b: "纯二层交换机不在子网之间路由主机数据包。"
+    c: "DHCP 提供 IP 参数，不提供交换机转发条目。"
+    d: "被阻塞端口不会交付所述打印机帧。"

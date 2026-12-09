@@ -1,0 +1,16 @@
+id: ccst-q-0015
+exam: ccst-net
+lang: fr
+scenario: "Un technicien doit transférer de manière sécurisée des configurations d'équipements vers un serveur. L'outil approuvé fonctionne à l'intérieur de SSH sur le port TCP 22."
+question: "Complétez le blanc avec le nom du protocole de transfert de fichiers basé sur SSH utilisé ici : ____"
+options:
+  - { id: a, text: "SFTP" }
+  - { id: b, text: "FTP" }
+  - { id: c, text: "TFTP" }
+  - { id: d, text: "HTTP" }
+explanation:
+  correct: "SFTP fonctionne sur SSH sur le port 22 et chiffre les identifiants ainsi que les données des fichiers."
+  wrong:
+    b: "FTP effectue des transferts de fichiers TCP en clair sur le port 21 et n'offre pas le chiffrement SSH."
+    c: "TFTP utilise le port UDP 69 sans authentification ni chiffrement."
+    d: "HTTP transfère du contenu web et n'est pas le système de transfert de fichiers SSH."

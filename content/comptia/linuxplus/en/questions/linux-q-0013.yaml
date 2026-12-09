@@ -1,0 +1,31 @@
+id: linux-q-0013
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A rebuilt server works locally but remote users time out, and the application health check succeeds on loopback."
+question: "Which ss result explains remote failure while local success continues?"
+options:
+  - { id: a, text: "The application listens on 0.0.0.0, which blocks remote clients" }
+  - { id: b, text: "ss proves the application is down because a socket is listed" }
+  - { id: c, text: "Local curl success proves remote routing is correct" }
+  - { id: d, text: "The application listens only on 127.0.0.1, so network clients cannot reach it" }
+answer: [d]
+explanation:
+  correct: "A loopback bind serves only local clients even when the application itself is healthy."
+  wrong:
+    a: "A wildcard bind would accept network clients subject to firewall rules."
+    b: "A listening socket proves the service bound the port."
+    c: "Loopback success says nothing about remote paths."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["address", "show"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

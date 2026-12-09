@@ -1,0 +1,34 @@
+id: ccst-q-0051
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-4.5]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A user PC patched to a printer VLAN port receives printer scope addressing and cannot reach office shares."
+question: "Which two design facts explain the symptom? (Choose two.)"
+options:
+  - { id: a, text: "Access ports belong to one VLAN broadcast domain" }
+  - { id: b, text: "Routers or layer 3 devices are needed between VLANs" }
+  - { id: c, text: "Switches route every access port to the internet" }
+  - { id: d, text: "MAC learning assigns IP addresses" }
+answer: [a, b]
+explanation:
+  correct: "Wrong VLAN membership places the PC in the wrong broadcast and addressing scope, separated from user resources by routing policy."
+  wrong:
+    c: "Access switches do not route every port to the internet by default."
+    d: "DHCP assigns addresses, MAC learning forwards frames."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc2131.txt
+    title: "Dynamic Host Configuration Protocol (RFC 2131)"
+    checked: 2026-12-09
+    expect: ["Dynamic Host Configuration Protocol", "subnet mask"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

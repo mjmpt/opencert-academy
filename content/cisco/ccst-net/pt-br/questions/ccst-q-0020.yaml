@@ -1,0 +1,16 @@
+id: ccst-q-0020
+exam: ccst-net
+lang: pt-br
+scenario: "Uma sub-rede precisa de 60 hosts utilizáveis. O técnico escolhe 6 bits de host. É necessário informar o valor da máscara /26 no último octeto."
+question: "Preencha a lacuna com a máscara decimal pontuada para uma rede /26: ____"
+options:
+  - { id: a, text: "255.255.255.192" }
+  - { id: b, text: "255.255.255.128" }
+  - { id: c, text: "255.255.255.224" }
+  - { id: d, text: "255.255.255.0" }
+explanation:
+  correct: "Um prefixo /26 deixa 6 bits de host e seu último octeto na máscara é 192, fornecendo 62 hosts utilizáveis."
+  wrong:
+    b: "255.255.255.128 corresponde a /25, com 126 hosts utilizáveis."
+    c: "255.255.255.224 corresponde a /27, com 30 hosts utilizáveis."
+    d: "255.255.255.0 corresponde a /24, com 254 hosts utilizáveis."

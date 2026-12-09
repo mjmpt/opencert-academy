@@ -1,0 +1,31 @@
+id: aiio-q-0019
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A model reaches production by manual copy with no dataset or evaluation record."
+question: "Where did the lifecycle fail?"
+options:
+  - { id: a, text: "At the invoice layer only" }
+  - { id: b, text: "At the versioned handover and evaluation gates between stages" }
+  - { id: c, text: "At the power distribution layer only" }
+  - { id: d, text: "At the cable layer only" }
+answer: [b]
+explanation:
+  correct: "Each stage must hand a versioned artefact to the next, and promotion requires an evaluation report for the exact checkpoint."
+  wrong:
+    a: "Cabling does not govern model promotion."
+    c: "Manual copies skip artefact handovers and gates."
+    d: "Power faults would stop hosts, not create unrecorded promotions."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA Docs)"
+    checked: 2026-12-09
+    expect: ["gpu", "inference", "tensorrt", "cuda"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

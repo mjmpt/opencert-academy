@@ -1,0 +1,16 @@
+id: pl300-q-0022
+exam: pl-300
+lang: ja
+scenario: "M 言語において、クエリ内で 2 つのテーブルをキーで結合するには ____ 関数を使用します。"
+question: "関数名を完成させてください。Table.____ はキー列によって行を結合します。"
+options:
+  - { id: a, text: "Combine" }
+  - { id: b, text: "NestJoin" }
+  - { id: c, text: "Join" }
+  - { id: d, text: "Merge" }
+explanation:
+  correct: "Table.NestedJoin は、後で展開されるネストされた参照列を生成する結合ステップを実行します。"
+  wrong:
+    a: "Table.Combine はキーによる結合ではなく、テーブルの追加を行います。"
+    c: "示された M ライブラリのパターンでは Table.Join 関数は使われていません。"
+    d: "クエリのマージは UI のコマンド名であり、ここで呼び出される Table 関数ではありません。"

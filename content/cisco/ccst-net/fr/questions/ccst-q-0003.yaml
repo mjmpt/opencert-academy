@@ -1,0 +1,15 @@
+id: ccst-q-0003
+exam: ccst-net
+lang: fr
+scenario: "Un technicien associe une requête web au modèle OSI pour une fiche de formation. Plusieurs affirmations sont passées en revue."
+question: "Quelles deux affirmations associent correctement le trafic applicatif aux couches ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "La segmentation TCP a lieu à la couche Transport" }
+  - { id: b, text: "Le transfert de paquets IP a lieu à la couche Réseau" }
+  - { id: c, text: "Le tramage Ethernet a lieu à la couche Transport" }
+  - { id: d, text: "La création de requêtes HTTP a lieu à la couche Physique" }
+explanation:
+  correct: "TCP segmente les données à la couche Transport et IP transfère les paquets à la couche Réseau ; ces deux associations sont donc correctes."
+  wrong:
+    c: "Le tramage Ethernet est une fonction de la couche Liaison de données, pas de la couche Transport."
+    d: "Les requêtes HTTP sont construites à la couche Application, pas à la couche Physique chargée des signaux."

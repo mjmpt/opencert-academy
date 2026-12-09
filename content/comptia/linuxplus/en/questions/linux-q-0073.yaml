@@ -1,0 +1,31 @@
+id: linux-q-0073
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor asks for privileged command evidence after an incident, but auditd rules were written and never loaded."
+question: "Why is the evidence missing?"
+options:
+  - { id: a, text: "Auditd records privileged actions without any rules" }
+  - { id: b, text: "Journal persistence replaces audit rules automatically" }
+  - { id: c, text: "Loaded rules are only needed after an incident" }
+  - { id: d, text: "Rules must be loaded into the kernel with augenrules or auditctl, otherwise the daemon records nothing for them" }
+answer: [d]
+explanation:
+  correct: "Written rules have no effect until loaded."
+  wrong:
+    a: "Default audit configuration is narrow and explicit rules matter."
+    b: "Journal logs complement auditd rather than replacing its rules."
+    c: "Loading after the fact cannot recreate past events."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

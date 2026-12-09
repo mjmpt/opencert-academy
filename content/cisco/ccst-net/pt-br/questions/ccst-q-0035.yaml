@@ -1,0 +1,16 @@
+id: ccst-q-0035
+exam: ccst-net
+lang: pt-br
+scenario: "Um notebook Windows se associa ao Wi-Fi do escritório, mas exibe 169.254.9.14. O usuário exige primeiro uma correção no navegador."
+question: "Qual interpretação está correta?"
+options:
+  - { id: a, text: "A associação teve sucesso, mas o DHCP não atribuiu um endereço utilizável" }
+  - { id: b, text: "O DNS está comprovadamente quebrado" }
+  - { id: c, text: "A senha da rede sem fio está errada" }
+  - { id: d, text: "O certificado do servidor expirou" }
+explanation:
+  correct: "Um endereço de fallback 169.254 aparece após a associação ao Wi-Fi quando a obtenção de concessão DHCP falha."
+  wrong:
+    b: "O DNS não pode ser avaliado enquanto não existirem um endereço válido e um gateway."
+    c: "Uma senha errada normalmente bloquearia a associação antes da atribuição do endereço de fallback."
+    d: "O estado do certificado depende de o endereçamento básico estar funcionando antes."

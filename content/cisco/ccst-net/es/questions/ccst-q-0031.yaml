@@ -1,0 +1,16 @@
+id: ccst-q-0031
+exam: ccst-net
+lang: es
+scenario: "Un lector de credenciales informa eventos, una cámara transmite video y ambos tienen interfaces integradas pequeñas con consolas de proveedor."
+question: "¿Qué clase de terminales contiene ambos dispositivos?"
+options:
+  - { id: a, text: "Dispositivos IoT" }
+  - { id: b, text: "Computadoras portátiles de propósito general" }
+  - { id: c, text: "Servidores grandes" }
+  - { id: d, text: "Impresoras de escritorio" }
+explanation:
+  correct: "Los sensores, cámaras, lectores de credenciales y dispositivos de control con funciones de red específicas son terminales IoT."
+  wrong:
+    b: "Las computadoras portátiles son equipos de usuario de propósito general con diagnósticos locales completos."
+    c: "Los servidores alojan servicios compartidos para muchos clientes."
+    d: "Las impresoras aceptan trabajos de impresión y no son la clase correspondiente a lectores de credenciales o cámaras."

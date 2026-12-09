@@ -1,0 +1,16 @@
+id: pl300-q-0041
+exam: pl-300
+lang: ja
+scenario: "診断用ラベルのために、現在のフィルター下で表示されている一意の地域名を取得するメジャーが必要です。"
+question: "呼び出しを完成させてください: CONCATENATEX(____(DimCustomer[Region]), DimCustomer[Region]) と記述すると表示されているメンバーを読み取れます。"
+options:
+  - { id: a, text: "ALL" }
+  - { id: b, text: "CALCULATE" }
+  - { id: c, text: "SUM" }
+  - { id: d, text: "VALUES" }
+explanation:
+  correct: "VALUES は現在のコンテキストで表示されている列の一意の値を返すため、この診断パターンに適しています。"
+  wrong:
+    a: "ALL はフィルターに関係なくすべての値を返すため、表示されているメンバーのみを取得するわけではありません。"
+    b: "CALCULATE は表示されているメンバーを一覧表示するのではなく、コンテキストを変更します。"
+    c: "SUM は数値を集計する関数であり、地域名を一覧表示することはできません。"

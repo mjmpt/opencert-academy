@@ -1,0 +1,31 @@
+id: jsa-q-0035
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A settings file contains a trailing comma and the loader crashes."
+question: "What does `JSON.parse` do with invalid JSON text?"
+options:
+  - { id: a, text: "It returns an empty object silently" }
+  - { id: b, text: "It repairs trailing commas automatically" }
+  - { id: c, text: "It throws a SyntaxError" }
+  - { id: d, text: "It returns the input string unchanged" }
+answer: [c]
+explanation:
+  correct: "JSON.parse validates the text and throws on malformed input."
+  wrong:
+    a: "Invalid input does not produce an empty object."
+    b: "The parser does not repair invalid JSON."
+    d: "The input is not returned as a successful parse result."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON
+    title: "JSON (MDN)"
+    checked: 2026-12-09
+    expect: ["JSON"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: linux-q-0070
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.5]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A browser suddenly rejects a server certificate although the chain worked yesterday."
+question: "Type the openssl subcommand that inspects an X509 certificate file: ____"
+options:
+  - { id: a, text: "enc" }
+  - { id: b, text: "rand" }
+  - { id: c, text: "x509" }
+  - { id: d, text: "s_client" }
+answer: [c]
+explanation:
+  correct: "openssl x509 reads certificate subject, issuer, dates, and fingerprint."
+  wrong:
+    a: "enc handles symmetric file encryption."
+    b: "rand generates random bytes."
+    d: "s_client tests a live TLS endpoint rather than reading a certificate file."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/curl.1.html
+    title: "curl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["URL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

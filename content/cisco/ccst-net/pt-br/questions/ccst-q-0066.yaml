@@ -1,0 +1,15 @@
+id: ccst-q-0066
+exam: ccst-net
+lang: pt-br
+scenario: "Uma sub-rede remota está ausente de um switch de filial. O engenheiro solicita evidência de rotas e contexto de identidade do dispositivo."
+question: "Quais dois comandos são mais relevantes? (Escolha duas.)"
+options:
+  - { id: a, text: "show ip route para prefixos e próximos saltos" }
+  - { id: b, text: "show version para modelo, software e tempo de atividade" }
+  - { id: c, text: "show ip interface brief apenas para estados de enlace" }
+  - { id: d, text: "show mac address-table apenas para aprendizado de hosts" }
+explanation:
+  correct: "Tabelas de rotas explicam o encaminhamento de sub-redes, e a saída de version define a identidade do dispositivo e o contexto de reinicialização."
+  wrong:
+    c: "O interface brief ajudaria em falhas de enlace, mas não fornece a tabela de rotas solicitada."
+    d: "Tabelas MAC comprovam hosts aprendidos e não substituem evidências de rota."

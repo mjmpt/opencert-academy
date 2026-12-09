@@ -1,0 +1,16 @@
+id: ccst-q-0078
+exam: ccst-net
+lang: zh-hans
+scenario: "保存捕获后，分析员只想显示标记为重传的数据包，不删除任何内容。"
+question: "填写空格，写出 Wireshark 显示过滤器字段序列：____"
+options:
+  - { id: a, text: "tcp.analysis.retransmission" }
+  - { id: b, text: "tcp.port == 445" }
+  - { id: c, text: "dns.flags.response" }
+  - { id: d, text: "http.request" }
+explanation:
+  correct: "tcp.analysis.retransmission 显示过滤器高亮已保存捕获中的 TCP 重传分析标志。"
+  wrong:
+    b: "该过滤器选服务端口 445 流量，不是重传。"
+    c: "该过滤器选 DNS 回复。"
+    d: "该过滤器选 HTTP 请求。"

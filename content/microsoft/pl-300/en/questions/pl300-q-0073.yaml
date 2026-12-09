@@ -1,0 +1,32 @@
+id: pl300-q-0073
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.3]
+type: fill
+fold_case: false
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "To describe a typical order when a few large orders skew the mean, DAX offers the median iterator ____."
+question: "Complete the function: Median Order Value uses ____X over the fact rows."
+options:
+  - { id: a, text: "MEDIANX" }
+  - { id: b, text: "AVERAGEX" }
+  - { id: c, text: "PERCENTILEX.INC" }
+  - { id: d, text: "MEDIAN" }
+answer: [a]
+explanation:
+  correct: "MEDIANX iterates rows evaluating an expression and returns the median, resisting skew better than an average."
+  wrong:
+    b: "AVERAGEX returns a mean, which remains sensitive to large orders."
+    c: "PERCENTILEX.INC returns a chosen percentile rather than the median asked for."
+    d: "MEDIAN works on a column of values in this pattern the iterator form is asked for by the blank position."
+sources:
+  - url: https://learn.microsoft.com/en-us/dax/dax-overview
+    title: "DAX overview (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["DAX"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

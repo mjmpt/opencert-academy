@@ -1,0 +1,31 @@
+id: ccst-q-0025
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician sorts a box of leads. One plug is wide with eight spring contacts and clicks into a laptop Ethernet port."
+question: "Which connector and use match that plug?"
+options:
+  - { id: a, text: "RJ-45 for Ethernet patch cords" }
+  - { id: b, text: "RJ-11 for telephone handsets" }
+  - { id: c, text: "F connector for cable television" }
+  - { id: d, text: "LC connector for fibre" }
+answer: [a]
+explanation:
+  correct: "The wide eight contact modular plug is RJ-45, used on twisted pair Ethernet patch cords."
+  wrong:
+    b: "RJ-11 is narrower for telephone lines."
+    c: "F connectors screw onto coax in television plant."
+    d: "LC is a small fibre optical connector, not a copper modular plug."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

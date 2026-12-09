@@ -1,0 +1,35 @@
+id: ccst-q-0036
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An iPhone reaches office email on cellular data but fails on office Wi-Fi. Android phones on the same Wi-Fi work."
+question: "Which scope conclusion is best?"
+options:
+  - { id: a, text: "Fault follows the iPhone wireless profile or client settings" }
+  - { id: b, text: "Office servers are down" }
+  - { id: c, text: "All mobile devices lack support" }
+  - { id: d, text: "Cellular proves Wi-Fi is healthy" }
+answer: [a]
+explanation:
+  correct: "Other clients working on the same Wi-Fi isolates the fault to this device profile, certificates, private address handling, or settings."
+  wrong:
+    b: "Server health is proven by other clients reaching services."
+    c: "Android success on the same network contradicts a blanket claim."
+    d: "Cellular bypasses office Wi-Fi and proves nothing about its health for this client."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Windows Commands)"
+    checked: 2026-12-09
+    expect: ["subnet mask", "default gateway", "Dynamic Host Configuration Protocol (DHCP)"]
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

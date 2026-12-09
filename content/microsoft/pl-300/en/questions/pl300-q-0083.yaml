@@ -1,0 +1,32 @@
+id: pl300-q-0083
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A promoted report reads the test database in production. The report definition is otherwise correct."
+question: "Which two controls address the cause? (Choose two.)"
+options:
+  - { id: a, text: "Renaming the report with the word Production" }
+  - { id: b, text: "Editing the report file after each promotion" }
+  - { id: c, text: "Deployment rules binding the production server per stage" }
+  - { id: d, text: "A stage check confirming source bindings before deploying" }
+  - { id: e, text: "A constant line on the home page" }
+answer: [c, d]
+explanation:
+  correct: "Environment values belong in deployment rules verified at the stage gate, so logic promotes unchanged while bindings swap."
+  wrong:
+    a: "Titles do not redirect connections."
+    b: "Post promotion edits recreate the drift pipelines exist to prevent."
+    e: "Reference lines do not change data source bindings."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+    title: "Overview of Fabric deployment pipelines (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["deployment pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

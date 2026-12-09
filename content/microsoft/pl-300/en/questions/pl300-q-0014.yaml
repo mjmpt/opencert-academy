@@ -1,0 +1,31 @@
+id: pl300-q-0014
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A slicer shows North, north, and NORTH as separate entries after loading both source systems."
+question: "Which cleaning sequence addresses the cause? (Choose one.)"
+options:
+  - { id: a, text: "Add a measure that sums the three spellings" }
+  - { id: b, text: "Hide two of the slicer entries in the visual" }
+  - { id: c, text: "Sort the slicer alphabetically so variants group together" }
+  - { id: d, text: "Trim and standardise casing in Power Query, then replace known variants" }
+answer: [d]
+explanation:
+  correct: "Grouped categories need consistent text values created in Power Query steps that repeat on refresh, with trim, casing, and variant replacement."
+  wrong:
+    a: "DAX cannot repair category identity for slicers and grouping."
+    b: "Hiding entries hides valid sales under those spellings."
+    c: "Sorting does not merge distinct text values."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-query/connectors/
+    title: "Power Query connectors (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Power Query", "connectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

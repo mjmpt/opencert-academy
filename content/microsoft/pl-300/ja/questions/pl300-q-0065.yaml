@@ -1,0 +1,16 @@
+id: pl300-q-0065
+exam: pl-300
+lang: ja
+scenario: "1 つのビジュアルで、ユーザーがスライサーから Sales、Quantity、Margin を切り替えられるようにする必要があります。"
+question: "DAX パターン名を完成させてください: NAMEOF エントリで構築される切り替えリストは ____ パラメーターです。"
+options:
+  - { id: a, text: "MeasureOnly" }
+  - { id: b, text: "SwitchList" }
+  - { id: c, text: "DynamicTable" }
+  - { id: d, text: "Field" }
+explanation:
+  correct: "フィールド パラメーター (Field parameter) は選択可能なフィールドへの NAMEOF 参照を保持し、ビジュアルにバインドすることでスライサーによる切り替えを可能にします。"
+  wrong:
+    a: "MeasureOnly は Power BI におけるフィールド パラメーターの種類の名前ではありません。"
+    b: "SwitchList は組み込みのパラメーター名ではありません。"
+    c: "DynamicTable はこのパラメーター機能の名称ではありません。"

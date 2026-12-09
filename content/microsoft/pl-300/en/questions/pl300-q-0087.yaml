@@ -1,0 +1,31 @@
+id: pl300-q-0087
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A user belongs to a Workers role that denies payroll rows and a Managers role that allows all payroll rows. The user sees all payroll rows."
+question: "Why? (Choose one.)"
+options:
+  - { id: a, text: "Object-level security overrides row roles automatically" }
+  - { id: b, text: "Row-level security failed and must be rebuilt" }
+  - { id: c, text: "Multiple role filters combine additively as a union, so the allow role governs the union result" }
+  - { id: d, text: "The payroll table needs a bookmark" }
+answer: [c]
+explanation:
+  correct: "RLS filters union across assigned roles rather than intersecting, so membership in an allow all role exposes the rows."
+  wrong:
+    a: "OLS is a separate column layer and does not define role union maths."
+    b: "Union behaviour is designed RLS semantics, not an engine failure."
+    d: "Bookmarks do not change role filter combination."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/desktop-rls
+    title: "Row-level security with Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Row-level security", "USERPRINCIPALNAME"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

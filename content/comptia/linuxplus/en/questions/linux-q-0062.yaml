@@ -1,0 +1,31 @@
+id: linux-q-0062
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A baseline scan must find world writable files under the application tree on one filesystem."
+question: "Type the find option that matches files with the other write bit set: ____"
+options:
+  - { id: a, text: "-mtime +2" }
+  - { id: b, text: "-user root" }
+  - { id: c, text: "-perm -0002" }
+  - { id: d, text: "-perm 777" }
+answer: [c]
+explanation:
+  correct: "The -0002 mask matches entries writable by others in the intended scan form."
+  wrong:
+    a: "mtime filters by time rather than permissions."
+    b: "user filters by ownership rather than mode bits."
+    d: "777 matches an exact mode rather than any mode containing others write."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/sshd_config.5.html
+    title: "sshd_config manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["sshd_config", "configuration file"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

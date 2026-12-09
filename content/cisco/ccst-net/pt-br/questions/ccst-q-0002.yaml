@@ -1,0 +1,16 @@
+id: ccst-q-0002
+exam: ccst-net
+lang: pt-br
+scenario: "Um pacote viaja de um notebook através de um roteador até um servidor remoto. Um estudante precisa informar quais endereços mudam quando o pacote atravessa o roteador."
+question: "Qual afirmação descreve corretamente o endereçamento através do salto do roteador?"
+options:
+  - { id: a, text: "O IP de destino muda, o MAC de origem permanece constante" }
+  - { id: b, text: "O MAC de destino é reconstruído para o próximo salto, o IP de destino permanece constante" }
+  - { id: c, text: "Tanto o MAC quanto o IP mudam em cada roteador" }
+  - { id: d, text: "Os números de porta alteram a rede de destino" }
+explanation:
+  correct: "O destino do pacote IP permanece constante de ponta a ponta, enquanto cada roteador constrói um novo quadro com novos endereços da camada de enlace para o próximo salto."
+  wrong:
+    a: "Essa inversão está incorreta porque o quadro até o gateway usa o MAC do roteador no primeiro enlace e o IP de destino continua sendo o do servidor remoto."
+    c: "Apenas os endereços de enlace são reconstruídos a cada salto; o IP de destino não muda em cada roteador."
+    d: "As portas identificam serviços nos hosts e não decidem a rede de destino."

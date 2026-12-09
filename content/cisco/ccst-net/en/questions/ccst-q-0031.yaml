@@ -1,0 +1,31 @@
+id: ccst-q-0031
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A badge reader reports events, a camera streams video, and both have small embedded interfaces with vendor consoles."
+question: "Which endpoint class contains both devices?"
+options:
+  - { id: a, text: "IoT devices" }
+  - { id: b, text: "General purpose laptops" }
+  - { id: c, text: "Large servers" }
+  - { id: d, text: "Desktop printers" }
+answer: [a]
+explanation:
+  correct: "Sensors, cameras, badges, and control devices with narrow network functions are IoT endpoints."
+  wrong:
+    b: "Laptops are general purpose user computers with rich local diagnostics."
+    c: "Servers host shared services for many clients."
+    d: "Printers accept print jobs and are not the class for badges or cameras."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

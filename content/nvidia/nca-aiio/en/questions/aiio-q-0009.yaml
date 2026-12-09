@@ -1,0 +1,32 @@
+id: aiio-q-0009
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A project trains on unlabelled flow records to surface unusual groupings without target labels."
+question: "Type the learning paradigm name for training without labels: ____"
+options:
+  - { id: a, text: "supervised" }
+  - { id: b, text: "reinforcement" }
+  - { id: c, text: "inference" }
+  - { id: d, text: "unsupervised" }
+answer: [d]
+fold_case: true
+explanation:
+  correct: "Unsupervised learning finds structure in unlabelled data."
+  wrong:
+    a: "Supervised learning requires labelled examples."
+    b: "Reinforcement learning optimises actions through rewards in an environment."
+    c: "Inference is deployment use of a trained model, not a training paradigm."
+sources:
+  - url: https://www.nvidia.com/en-us/ai/
+    title: "NVIDIA AI (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

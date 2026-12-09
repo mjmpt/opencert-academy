@@ -1,0 +1,32 @@
+id: pl300-q-0080
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A contractor opened finance content after a folder link was sent for quick review. Cleanup is starting."
+question: "Which two first actions belong in cleanup? (Choose two.)"
+options:
+  - { id: a, text: "Revoke the exposed folder link" }
+  - { id: b, text: "Review workspace roles and item shares for unintended access" }
+  - { id: c, text: "Rename the report title" }
+  - { id: d, text: "Add more bookmarks for the contractor" }
+  - { id: e, text: "Rewrite measures to hide finance values" }
+answer: [a, b]
+explanation:
+  correct: "Stopping the exposure path and auditing who else holds unintended access come before cosmetic or measure changes."
+  wrong:
+    c: "Renaming does not change who can reach the content."
+    d: "Bookmarks do not control audience access."
+    e: "Measure rewrites do not repair sharing paths."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces
+    title: "Workspaces in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["workspace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccst-q-0025
+exam: ccst-net
+lang: es
+scenario: "Un técnico clasifica una caja de cables. Un conector es ancho, tiene ocho contactos de resorte y hace clic al insertarse en el puerto Ethernet de una computadora portátil."
+question: "¿Qué conector y uso coinciden con esa clavija?"
+options:
+  - { id: a, text: "RJ-45 para cables de conexión Ethernet" }
+  - { id: b, text: "RJ-11 para auriculares telefónicos" }
+  - { id: c, text: "Conector F para televisión por cable" }
+  - { id: d, text: "Conector LC para fibra" }
+explanation:
+  correct: "La clavija modular ancha de ocho contactos es RJ-45, utilizada en cables de conexión Ethernet de par trenzado."
+  wrong:
+    b: "RJ-11 es más estrecho y se utiliza para líneas telefónicas."
+    c: "Los conectores F se enroscan en cable coaxial en instalaciones de televisión."
+    d: "LC es un conector óptico pequeño para fibra, no una clavija modular de cobre."

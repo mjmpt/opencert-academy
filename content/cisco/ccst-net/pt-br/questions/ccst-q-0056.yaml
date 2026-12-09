@@ -1,0 +1,16 @@
+id: ccst-q-0056
+exam: ccst-net
+lang: pt-br
+scenario: "Uma captura em um PC não mostra tráfego de uma conversa com o servidor que o switch deveria encaminhar para outra porta."
+question: "Qual é a limitação de captura mais provável?"
+options:
+  - { id: a, text: "Uma captura no endpoint vê apenas o tráfego entregue àquele host mais broadcasts" }
+  - { id: b, text: "O Wireshark não consegue decodificar Ethernet" }
+  - { id: c, text: "Filtros de exibição apagam pacotes permanentemente" }
+  - { id: d, text: "Arquivos de captura não podem ser salvos" }
+explanation:
+  correct: "Capturas em endpoints conectados a switches limitam-se aos quadros entregues ao host de captura, portanto outras conversas ficam ausentes por projeto."
+  wrong:
+    b: "O Wireshark decodifica Ethernet e protocolos empilhados rotineiramente."
+    c: "Filtros de exibição apenas mudam a visualização e nunca apagam pacotes gravados."
+    d: "As sessões são salvas em arquivos pcapng ou pcap para reabertura posterior."

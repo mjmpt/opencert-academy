@@ -1,0 +1,16 @@
+id: ccst-q-0077
+exam: ccst-net
+lang: es
+scenario: "Se necesita rápidamente un resumen de los puertos de un switch Cisco: dirección, estado y protocolo por interfaz."
+question: "Complete el espacio en blanco con el nombre del comando de Cisco IOS: ____"
+options:
+  - { id: a, text: "show ip interface brief" }
+  - { id: b, text: "show version" }
+  - { id: c, text: "show cdp neighbors" }
+  - { id: d, text: "show ip route" }
+explanation:
+  correct: "show ip interface brief ofrece el resumen operativo de una línea por interfaz."
+  wrong:
+    b: "show version informa la identidad, el software y el tiempo de actividad."
+    c: "show cdp neighbors lista los dispositivos adyacentes descubiertos."
+    d: "show ip route muestra las entradas de la tabla de reenvío."

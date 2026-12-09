@@ -1,0 +1,31 @@
+id: linux-q-0022
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-1.6]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before extracting a downloaded archive in a terminal, the administrator lists its contents safely."
+question: "Type the tar option letters that list a gzipped archive file: ____"
+options:
+  - { id: a, text: "-xzf" }
+  - { id: b, text: "-rvf" }
+  - { id: c, text: "-tzf" }
+  - { id: d, text: "-czf" }
+answer: [c]
+explanation:
+  correct: "tar -tzf lists the contents of a gzipped archive without extracting."
+  wrong:
+    a: "xzf extracts rather than lists safely first."
+    b: "rvf appends files to an archive."
+    d: "czf creates a gzipped archive rather than listing it."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/tar.1.html
+    title: "tar manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["archive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

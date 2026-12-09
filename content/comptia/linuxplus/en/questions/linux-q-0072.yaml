@@ -1,0 +1,30 @@
+id: linux-q-0072
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-3.5]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A compliance reviewer asks to separate integrity, confidentiality, and origin proof for three artifacts."
+question: "Which two pairings are correct? (Choose two.)"
+options:
+  - { id: a, text: "SHA-256 digest comparison for firmware integrity" }
+  - { id: b, text: "AES encryption as proof of vendor origin" }
+  - { id: c, text: "Verify a release signature with the vendors trusted public key" }
+  - { id: d, text: "Hashing a backup as a substitute for encrypting it" }
+answer: [a, c]
+explanation:
+  correct: "Digests prove integrity and signatures prove origin when keys are trusted."
+  wrong:
+    b: "Encryption to a recipient does not prove vendor origin by itself."
+    d: "Hashes do not hide backup contents."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/curl.1.html
+    title: "curl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["URL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

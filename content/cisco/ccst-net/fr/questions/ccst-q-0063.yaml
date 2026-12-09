@@ -1,0 +1,15 @@
+id: ccst-q-0063
+exam: ccst-net
+lang: fr
+scenario: "Des employés à distance ont besoin d'un accès privé aux serveurs du bureau depuis leur connexion Internet domestique. L'exposition directe est interdite par la politique."
+question: "Quelles deux architectures répondent à cette exigence ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "VPN d'accès à distance avec authentification individuelle" }
+  - { id: b, text: "Hôte bastion (jump host) durci accessible par des chemins sécurisés approuvés" }
+  - { id: c, text: "Ouverture du port RDP 3389 sur l'ensemble d'Internet" }
+  - { id: d, text: "Comptes Telnet partagés sur chaque équipement" }
+explanation:
+  correct: "L'accès VPN et la médiation par un hôte bastion offrent des chemins privés authentifiés sans exposer les protocoles de bureau à Internet."
+  wrong:
+    c: "L'exposition directe de RDP sur Internet constitue un risque fréquent de rançongiciel et d'attaque par force brute."
+    d: "Les comptes partagés en texte clair échouent aux objectifs d'authentification et de confidentialité."

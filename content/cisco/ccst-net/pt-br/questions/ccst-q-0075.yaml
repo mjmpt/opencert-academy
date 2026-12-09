@@ -1,0 +1,15 @@
+id: ccst-q-0075
+exam: ccst-net
+lang: pt-br
+scenario: "Uma redefinição de roteador retorna uma rede doméstica aos padrões de fábrica. O proprietário quer a sequência de configuração que evita falhas repetidas imediatas."
+question: "Quais duas ações de configuração vêm primeiro? (Escolha duas.)"
+options:
+  - { id: a, text: "Alterar as credenciais de administração e atualizar o firmware" }
+  - { id: b, text: "Definir o modo WPA moderno com uma frase-senha longa e gerenciada" }
+  - { id: c, text: "Publicar a frase-senha na etiqueta do roteador do lado de fora da casa" }
+  - { id: d, text: "Habilitar o WPS PIN por conveniência" }
+explanation:
+  correct: "O controle administrativo e o firmware corrigido protegem o dispositivo; depois, o modo sem fio moderno com frase-senha gerenciada protege a associação."
+  wrong:
+    c: "Exibir a frase-senha publicamente anula a autenticação sem fio."
+    d: "O cadastro por WPS PIN reabre um caminho de registro reconhecidamente fraco."

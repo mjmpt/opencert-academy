@@ -1,0 +1,16 @@
+id: ccst-q-0032
+exam: ccst-net
+lang: fr
+scenario: "Un téléphone IP n'affiche aucune tonalité. Le PC de bureau à côté dispose d'un accès réseau dans la même zone de prise via un port de commutateur distinct."
+question: "Quelle est la meilleure première vérification spécifique au terminal ?"
+options:
+  - { id: a, text: "Enregistrement du téléphone, VLAN et état PoE" }
+  - { id: b, text: "Cache du navigateur sur le PC" }
+  - { id: c, text: "File d'attente du spouleur d'impression" }
+  - { id: d, text: "État des disques du serveur" }
+explanation:
+  correct: "Les téléphones dépendent de l'appartenance au VLAN voix, de l'enregistrement auprès du contrôleur d'appels et souvent de l'alimentation PoE, en plus de la connectivité de données."
+  wrong:
+    b: "La navigation sur le PC ne prouve ni l'enregistrement du téléphone ni son alimentation."
+    c: "Les files d'impression sont sans rapport avec les terminaux vocaux."
+    d: "Une panne sur un seul téléphone ne commence pas par l'état des disques d'un serveur partagé."

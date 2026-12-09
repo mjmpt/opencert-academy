@@ -1,0 +1,35 @@
+id: ccst-q-0005
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A voice call sounds choppy while a browser speed test reports high download throughput. Ping times swing between 8 ms and 140 ms."
+question: "Which additional metric best explains the choppy voice?"
+options:
+  - { id: a, text: "Jitter variation in delay" }
+  - { id: b, text: "Higher link bandwidth" }
+  - { id: c, text: "Lower packet size" }
+  - { id: d, text: "Improved throughput" }
+answer: [a]
+explanation:
+  correct: "Swinging delay is jitter, which damages interactive voice even when bulk throughput stays high."
+  wrong:
+    b: "High bandwidth does not explain timing variation and the test already shows capacity."
+    c: "Packet size does not describe timing swings between successive packets."
+    d: "The speed test already suggests throughput is not the limiting complaint."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/ping.8.html
+    title: "ping(8) Linux manual page"
+    checked: 2026-12-09
+    expect: ["send ICMP ECHO_REQUEST to network hosts", "ICMP protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293.txt
+    title: "Transmission Control Protocol (RFC 9293)"
+    checked: 2026-12-09
+    expect: ["Transmission Control Protocol", "three-way handshake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

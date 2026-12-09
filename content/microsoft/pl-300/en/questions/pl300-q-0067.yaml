@@ -1,0 +1,31 @@
+id: pl300-q-0067
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The Region slicer on page one changes page three totals as well, surprising authors who expected page local behaviour."
+question: "What setting creates that cross page promise? (Choose one.)"
+options:
+  - { id: a, text: "A field parameter" }
+  - { id: b, text: "A drillthrough filter" }
+  - { id: c, text: "A synced slicer scoped to those pages" }
+  - { id: d, text: "A bookmark" }
+answer: [c]
+explanation:
+  correct: "Synced slicers publish one selection across chosen pages, so a change on one page reaches the others by design."
+  wrong:
+    a: "Field parameters switch fields rather than syncing filter selections."
+    b: "Drillthrough filters scope detail pages to a clicked item."
+    d: "Bookmarks store and replay saved states rather than sharing slicer selections."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a
+    title: "Overview of visualizations in Power BI (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["visualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

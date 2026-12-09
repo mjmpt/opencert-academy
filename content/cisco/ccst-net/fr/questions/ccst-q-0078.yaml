@@ -1,0 +1,16 @@
+id: ccst-q-0078
+exam: ccst-net
+lang: fr
+scenario: "Après avoir enregistré une capture, l'analyste veut afficher uniquement les paquets marqués comme retransmissions sans rien supprimer."
+question: "Complétez le blanc avec la séquence de champ de filtre d'affichage Wireshark : ____"
+options:
+  - { id: a, text: "tcp.analysis.retransmission" }
+  - { id: b, text: "tcp.port == 445" }
+  - { id: c, text: "dns.flags.response" }
+  - { id: d, text: "http.request" }
+explanation:
+  correct: "Le filtre d'affichage tcp.analysis.retransmission met en évidence les indicateurs d'analyse de retransmission TCP dans la capture enregistrée."
+  wrong:
+    b: "Ce filtre sélectionne le trafic du port de service 445 plutôt que les retransmissions."
+    c: "Ce filtre sélectionne les réponses DNS."
+    d: "Ce filtre sélectionne les requêtes HTTP."

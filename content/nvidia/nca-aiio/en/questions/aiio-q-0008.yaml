@@ -1,0 +1,31 @@
+id: aiio-q-0008
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A risk scorer uses decision trees on tabular records and a vision system uses a multi layer neural network on images."
+question: "Which labels fit?"
+options:
+  - { id: a, text: "Both are machine learning, and only the vision system is deep learning" }
+  - { id: b, text: "Both are deep learning because trees are neural networks" }
+  - { id: c, text: "Neither is machine learning because neither uses rules" }
+  - { id: d, text: "The vision system is AI only and cannot be machine learning" }
+answer: [a]
+explanation:
+  correct: "Classical trees are machine learning without deep learning, while multi layer networks are both."
+  wrong:
+    b: "Decision trees are not neural networks, so this is not deep learning."
+    c: "Both learn patterns from data, which is machine learning."
+    d: "Deep learning sits inside machine learning within AI."
+sources:
+  - url: https://www.nvidia.com/en-us/ai/
+    title: "NVIDIA AI (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

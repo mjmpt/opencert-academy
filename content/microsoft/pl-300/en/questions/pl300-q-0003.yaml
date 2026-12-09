@@ -1,0 +1,31 @@
+id: pl300-q-0003
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A folder receives one CSV export per day with identical columns. The report must append all files."
+question: "Which connection approach fits this source? (Choose one.)"
+options:
+  - { id: a, text: "Live connection to last weeks report" }
+  - { id: b, text: "Web connector pointed at the folder path" }
+  - { id: c, text: "Folder connector that appends the daily files" }
+  - { id: d, text: "DirectQuery to the CSV files" }
+answer: [c]
+explanation:
+  correct: "A folder connector reads files from a stable path and can append same shape exports into one table."
+  wrong:
+    a: "Live connection reuses a semantic model, it does not ingest new files."
+    b: "A web connector fetches a web endpoint, not a local folder of files."
+    d: "DirectQuery applies to database style sources, not folder CSV appends."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+    title: "Data sources in Power BI Desktop (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Data sources", "Power BI Desktop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

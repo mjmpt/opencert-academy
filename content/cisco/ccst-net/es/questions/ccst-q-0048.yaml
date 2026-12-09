@@ -1,0 +1,15 @@
+id: ccst-q-0048
+exam: ccst-net
+lang: es
+scenario: "Un campus se comunica entre VLAN en switches de capa 3. El personal pregunta por qué un switch de acceso puro no puede actuar como puerta de enlace de VLAN."
+question: "¿Qué dos afirmaciones explican esta diferencia? (Elija dos.)"
+options:
+  - { id: a, text: "Los switches de capa 3 enrutan paquetes entre subredes de VLAN" }
+  - { id: b, text: "Los switches de capa 2 reenvían tramas dentro de un único dominio de difusión de VLAN" }
+  - { id: c, text: "Los switches de capa 2 seleccionan rutas de prefijo más largo para los hosts" }
+  - { id: d, text: "Los switches de capa 3 inundan el tráfico unicast desconocido como su única función" }
+explanation:
+  correct: "El enrutamiento entre VLAN es una función de capa 3, mientras que el reenvío de capa 2 permanece dentro de una VLAN."
+  wrong:
+    c: "El enrutamiento por coincidencia de prefijo más largo corresponde a routers y switches de capa 3."
+    d: "Los dispositivos de capa 3 enrutan y conmutan según el tipo de interfaz, no solo inundan tráfico desconocido."

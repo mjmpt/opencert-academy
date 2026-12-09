@@ -1,0 +1,15 @@
+id: ccst-q-0003
+exam: ccst-net
+lang: pt-br
+scenario: "Um técnico mapeia uma requisição web no modelo OSI para uma ficha de treinamento. Três afirmações estão sendo revisadas."
+question: "Quais duas afirmações mapeiam corretamente o tráfego de aplicação às camadas? (Escolha duas.)"
+options:
+  - { id: a, text: "A segmentação TCP ocorre na camada de Transporte" }
+  - { id: b, text: "O encaminhamento de pacotes IP ocorre na camada de Rede" }
+  - { id: c, text: "O encapsulamento em quadros Ethernet ocorre na camada de Transporte" }
+  - { id: d, text: "A criação de requisições HTTP ocorre na camada Física" }
+explanation:
+  correct: "O TCP segmenta dados na camada de Transporte e o IP encaminha pacotes na camada de Rede, portanto ambos os mapeamentos estão corretos."
+  wrong:
+    c: "O encapsulamento em quadros Ethernet é uma função da camada de Enlace de Dados, não de Transporte."
+    d: "Requisições HTTP são construídas na camada de Aplicação, não na camada Física de sinais."

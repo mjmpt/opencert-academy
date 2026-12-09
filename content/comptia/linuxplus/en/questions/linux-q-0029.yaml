@@ -1,0 +1,31 @@
+id: linux-q-0029
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application cannot write its log file although the file mode appears correct, and operations staff can write without trouble."
+question: "Which additional permission must be checked?"
+options:
+  - { id: a, text: "Read permission on the root home directory only" }
+  - { id: b, text: "Write permission on the shell binary" }
+  - { id: c, text: "Ownership of the terminal device" }
+  - { id: d, text: "Execute permission on the parent directory, which is required to reach named files inside it" }
+answer: [d]
+explanation:
+  correct: "Directories need execute permission to traverse to files beneath them."
+  wrong:
+    a: "The relevant parent directory of the log file controls access."
+    b: "Shell binaries do not gate application file writes."
+    c: "Terminal ownership is unrelated to regular file access."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["permissions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

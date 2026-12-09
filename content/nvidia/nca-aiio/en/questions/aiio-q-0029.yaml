@@ -1,0 +1,31 @@
+id: aiio-q-0029
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Small inference services pack poorly on one large device per service."
+question: "Which mechanism improves packing with defined shares?"
+options:
+  - { id: a, text: "Buying a slower office switch" }
+  - { id: b, text: "Disabling all device memory" }
+  - { id: c, text: "Running one service per building" }
+  - { id: d, text: "MIG partitioning into isolated instances" }
+answer: [d]
+explanation:
+  correct: "MIG creates hardware defined instances so small tenants pack with predictable shares."
+  wrong:
+    a: "Switch speed does not create device partitions."
+    b: "Disabling memory removes capacity rather than sharing it predictably."
+    c: "One service per building wastes the device."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+    title: "NVIDIA GB200 NVL72 (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "cooling", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

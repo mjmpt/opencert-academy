@@ -1,0 +1,90 @@
+# Oracle University, exam 1Z0-831. Facts read on 2026-12-05 from the Oracle MyLearn exam page (exam topics expanded) and dev.java/learn/java-cert-overview.
+# Note: the same objectives structure applies to 1Z0-830 (Java SE 21), page read 2026-12-05, 50 questions, 120 minutes, 68%, no retirement date stated. 1Z0-829 (Java SE 17) shows "Retires February 28, 2027" in its MyLearn title.
+exams:
+  - id: oracle-1z0-831
+    vendor: Oracle
+    name: "Java SE 25 Developer Professional"
+    code: 1Z0-831
+    version: "Java SE 25 (version/date of objectives not stated on the page)"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "to confirm: the MyLearn exam page does not list exam languages."
+    question_count: "50"
+    question_types: [multiple choice]
+    duration_minutes: 120
+    passing_score: "68%"
+    aliases: ["Oracle Certified Professional: Java SE 25 Developer", "OCP Java 25", "1Z0831"]
+    practice: { questions: 50, minutes: 120, scale_min: 0, scale_max: 100, pass: 68 }
+    price_usd: "to confirm (not on the MyLearn exam page)"
+    retirement: not stated
+    level: professional
+    checked: 2026-12-05
+    sources:
+      - https://mylearn.oracle.com/ou/exam/java-se-25-developer-professional-1z0-831/105037/161532/270890
+      - https://dev.java/learn/java-cert-overview/
+    notes: "Proctored online, government ID required. Oracle does not publish topic weights on the page. Weights below are not stated. Also expected: Java Logging API basics, annotations, generics with wildcards (stated for 1Z0-830, check 1Z0-831 list). Java SE 21 alternative: 1Z0-830, same format, objectives nearly identical, read on https://mylearn.oracle.com/ou/exam/java-se-21-developer-professional-1z0-830/105037/139080/220555."
+    domains:
+      - id: j25-1
+        name: "Handling Date, Time, Text, Numeric and Boolean Values"
+        weight: "not stated"
+        objectives:
+          - { id: j25-1.1, name: "Use primitives and wrapper classes. Evaluate arithmetic and boolean expressions, using the Math API and by applying precedence rules, type conversions, and casting" }
+          - { id: j25-1.2, name: "Manipulate text, including text blocks, using String and StringBuilder classes" }
+          - { id: j25-1.3, name: "Manipulate date, time, duration, period, instant and time-zone objects including daylight saving time using Date-Time API" }
+      - id: j25-2
+        name: Implementing Program Flow Control Using Decision and Looping Constructs
+        weight: "not stated"
+        objectives:
+          - { id: j25-2.1, name: "Create program flow control constructs including if/else, switch statements and expressions, loops, and break and continue statements" }
+      - id: j25-3
+        name: Applying Object-Oriented Principles in Java Programs
+        weight: "not stated"
+        objectives:
+          - { id: j25-3.1, name: "Declare and instantiate Java objects including nested class objects, and explain the object life-cycle including creation, reassigning references, and garbage collection" }
+          - { id: j25-3.2, name: "Create classes and records, and define and use instance and static fields and methods, constructors, including flexible constructor bodies, and instance and static initializers" }
+          - { id: j25-3.3, name: "Implement overloaded methods, including var-arg methods" }
+          - { id: j25-3.4, name: "Understand variable scopes, apply encapsulation, and create immutable objects. Use local variable type inference and unnamed variables" }
+          - { id: j25-3.5, name: "Implement inheritance, including abstract and sealed types as well as record classes. Override methods, including that of the Object class. Implement polymorphism and differentiate between object type and reference type" }
+          - { id: j25-3.6, name: "Create and use interfaces, identify functional interfaces, and utilize private, static, and default interface methods" }
+          - { id: j25-3.7, name: "Create and use enum types with fields, methods, and constructors" }
+      - id: j25-4
+        name: Implementing Exception Handling in Java Applications
+        weight: "not stated"
+        objectives:
+          - { id: j25-4.1, name: "Handle exceptions using try/catch/finally, try-with-resources, and multi-catch blocks, including custom exceptions" }
+      - id: j25-5
+        name: Using Arrays and Collections to Store and Retrieve Data
+        weight: "not stated"
+        objectives:
+          - { id: j25-5.1, name: "Create arrays, List, Set, Map, Deque, and sequenced collections, and add, remove, update, retrieve, and sort their elements" }
+      - id: j25-6
+        name: Processing Data Using Streams and Lambda Expressions
+        weight: "not stated"
+        objectives:
+          - { id: j25-6.1, name: "Use Java object and primitive Streams, including lambda expressions implementing functional interfaces, to create, filter, transform, process, and sort data" }
+          - { id: j25-6.2, name: "Perform decomposition, concatenation, reduction, grouping and partitioning, and gather operations on sequential and parallel streams" }
+      - id: j25-7
+        name: Packaging and Deploying Java Code
+        weight: "not stated"
+        objectives:
+          - { id: j25-7.1, name: "Define modules and expose module content, including that by reflection, declare module dependencies, define services, providers, and consumers, and use module import declarations" }
+          - { id: j25-7.2, name: "Compile and run Java source code, including compact source files, instance main methods, and multi-file source-code programs; create modular and non-modular jars and runtime images; and implement migration to modules using unnamed and automatic modules" }
+      - id: j25-8
+        name: Implementing Multithreading for Concurrent Code Execution
+        weight: "not stated"
+        objectives:
+          - { id: j25-8.1, name: "Create both platform and virtual threads. Use Runnable and Callable objects, manage the thread lifecycle, use different Executor services and concurrent API to run tasks, and use scoped values to share immutable context" }
+          - { id: j25-8.2, name: "Develop thread-safe code, using locking mechanisms and concurrent API" }
+          - { id: j25-8.3, name: "Process Java collections concurrently and utilize parallel streams" }
+      - id: j25-9
+        name: Performing Input and Output Operations Using the Java I/O API
+        weight: "not stated"
+        objectives:
+          - { id: j25-9.1, name: "Read and write console and file data using I/O streams" }
+          - { id: j25-9.2, name: "Serialize and de-serialize Java objects" }
+          - { id: j25-9.3, name: "Construct, traverse, create, read, and write Path objects and their properties using the java.nio.file API" }
+      - id: j25-10
+        name: Developing Applications with Localization Support
+        weight: "not stated"
+        objectives:
+          - { id: j25-10.1, name: "Implement localization using locales and resource bundles. Parse and format messages, dates, times, and numbers, including currency and percentage values" }

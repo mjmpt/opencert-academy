@@ -1,0 +1,33 @@
+id: jsa-q-0017
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A learner starts a class declaration for a ticket record."
+question: "In code `____ Ticket { constructor(id) { this.id = id; } }`, the missing keyword is ____."
+options:
+  - { id: a, text: "class" }
+  - { id: b, text: "Class" }
+  - { id: c, text: "ticket" }
+  - { id: d, text: "object" }
+answer: [a]
+accept:
+  - "class"
+explanation:
+  correct: "A class declaration begins with the lowercase `class` keyword, followed by the class name."
+  wrong:
+    b: "JavaScript keywords are case sensitive, so the capital form is not the keyword."
+    c: "The name follows the keyword; it does not replace it."
+    d: "Classes are declared with `class`, not with the `object` keyword."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/class
+    title: "Class declarations (MDN)"
+    checked: 2026-12-09
+    expect: ["class declarations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

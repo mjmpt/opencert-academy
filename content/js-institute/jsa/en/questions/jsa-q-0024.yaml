@@ -1,0 +1,31 @@
+id: jsa-q-0024
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A ticket inherits from a base record and code asks whether a child instance is also a base record."
+question: "For `class Child extends Base {}`, what does `new Child() instanceof Base` give?"
+options:
+  - { id: a, text: "false, because the prototype chains are unrelated" }
+  - { id: b, text: "true only after a manual prototype assignment" }
+  - { id: c, text: "An error because unrelated classes cannot be tested" }
+  - { id: d, text: "true" }
+answer: [d]
+explanation:
+  correct: "Instances of a subclass are found on the parent prototype chain, so the test is true."
+  wrong:
+    a: "`extends` links the chains, so the two classes are related."
+    b: "No manual assignment is needed; the link comes from `extends`."
+    c: "`instanceof` can test related classes without throwing."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends
+    title: "extends (MDN)"
+    checked: 2026-12-09
+    expect: ["extends"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

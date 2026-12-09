@@ -1,0 +1,31 @@
+id: linux-q-0107
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Local tests pass, the gateway answers, but off subnet destinations all fail after a rebuild."
+question: "Which finding explains the pattern?"
+options:
+  - { id: a, text: "The firewall trusted zone is public" }
+  - { id: b, text: "The default route is missing or points to the wrong gateway" }
+  - { id: c, text: "The DNS resolver is slow" }
+  - { id: d, text: "The application binds loopback only" }
+answer: [b]
+explanation:
+  correct: "Off subnet traffic needs a correct default route through the gateway."
+  wrong:
+    a: "Zone names affect filtering, not route existence."
+    c: "DNS failures present by name while IP routes fail more broadly."
+    d: "Loopback binds affect inbound service reachability, not outbound routing tests."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["address", "show"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

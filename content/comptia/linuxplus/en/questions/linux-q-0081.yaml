@@ -1,0 +1,31 @@
+id: linux-q-0081
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A backup check script must fail monitoring alerts when archives are stale, not merely print a message."
+question: "Which script property makes the failure machine readable?"
+options:
+  - { id: a, text: "Always exiting zero so cron stays quiet" }
+  - { id: b, text: "Printing the word error in green text" }
+  - { id: c, text: "Relying on shell history to record the run" }
+  - { id: d, text: "A deliberate nonzero exit code on the stale condition, with logging for humans" }
+answer: [d]
+explanation:
+  correct: "Exit codes are the contract monitoring and schedulers consume."
+  wrong:
+    a: "Always zero hides failure from automation."
+    b: "Text colour is not machine readable status."
+    c: "History is not a reliable execution record."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

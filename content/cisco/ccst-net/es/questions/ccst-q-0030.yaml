@@ -1,0 +1,15 @@
+id: ccst-q-0030
+exam: ccst-net
+lang: es
+scenario: "Un escáner de almacén funciona lento en un pasillo. Las barras de señal se ven fuertes. La celda atiende a muchos clientes."
+question: "¿Qué dos elementos de evidencia ayudan más a diagnosticar la celda? (Elija dos.)"
+options:
+  - { id: a, text: "Utilización del canal y comportamiento de reintentos" }
+  - { id: b, text: "Velocidad negociada y banda del cliente" }
+  - { id: c, text: "Nivel de tóner de la impresora" }
+  - { id: d, text: "Historial de posición de las sillas de escritorio" }
+explanation:
+  correct: "La utilización, los reintentos, la banda y la velocidad negociada revelan la presión compartida en el tiempo aire que las barras de señal ocultan."
+  wrong:
+    c: "El nivel de tóner no tiene relación con el rendimiento de radio."
+    d: "El historial de sillas no mide el espectro ni la capacidad del cliente."

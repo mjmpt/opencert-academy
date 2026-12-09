@@ -1,0 +1,31 @@
+id: aiio-q-0038
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Jobs queue while accelerators idle because no policy allocates devices fairly."
+question: "Which component owns that decision?"
+options:
+  - { id: a, text: "The chair lift" }
+  - { id: b, text: "The paint supplier" }
+  - { id: c, text: "The scheduler and its queues" }
+  - { id: d, text: "The rack PDUs" }
+answer: [c]
+explanation:
+  correct: "Scheduling policy allocates devices, enforces quotas, and places gangs."
+  wrong:
+    a: "Lifts move equipment, not job placements."
+    b: "Paint does not govern queues."
+    d: "Power distribution supplies electricity, not allocation policy."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-superpod/
+    title: "NVIDIA DGX SuperPOD (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

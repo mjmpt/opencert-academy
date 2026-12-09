@@ -1,0 +1,16 @@
+id: ccst-q-0078
+exam: ccst-net
+lang: ja
+scenario: "キャプチャを保存した後、アナリストは何も削除することなく、再送としてマークされたパケットのみを表示したいと考えています。"
+question: "空欄に Wireshark の表示フィルター フィールドの文字列を入力してください: ____"
+options:
+  - { id: a, text: "tcp.analysis.retransmission" }
+  - { id: b, text: "tcp.port == 445" }
+  - { id: c, text: "dns.flags.response" }
+  - { id: d, text: "http.request" }
+explanation:
+  correct: "`tcp.analysis.retransmission` 表示フィルターは、保存されたキャプチャ内の TCP 再送解析フラグが付いたパケットを抽出して表示します。"
+  wrong:
+    b: "このフィルターは再送ではなく、サービス ポート 445 のトラフィックを選択します。"
+    c: "このフィルターは DNS 応答を選択します。"
+    d: "このフィルターは HTTP リクエストを選択します。"

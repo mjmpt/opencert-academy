@@ -1,0 +1,15 @@
+id: ccst-q-0072
+exam: ccst-net
+lang: fr
+scenario: "Un leurre de facture soigné récolte des identifiants. Le personnel demande ce qui préserve les preuves et contient le risque en premier."
+question: "Quelles deux premières actions sont correctes ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Signaler via le canal approuvé de signalement d'hameçonnage et préserver les en-têtes et l'horodatage" }
+  - { id: b, text: "Contenir la compromission suspectée sous la direction de la sécurité et réinitialiser les identifiants exposés via les procédures approuvées" }
+  - { id: c, text: "Supprimer immédiatement le message et tous les journaux de la passerelle" }
+  - { id: d, text: "Transférer les identifiants à l'expéditeur pour vérification" }
+explanation:
+  correct: "Le signalement préserve les en-têtes pour le blocage, et le confinement dirigé suivi de réinitialisations approuvées limite l'utilisation abusive du compte."
+  wrong:
+    c: "Supprimer les preuves détruit le matériel d'enquête."
+    d: "Envoyer les identifiants à l'adresse de l'attaquant revient à faire réussir le leurre."

@@ -1,0 +1,16 @@
+id: ccst-q-0077
+exam: ccst-net
+lang: zh-hans
+scenario: "需要快速 Cisco 交换机端口摘要：每接口的地址、状态和协议。"
+question: "填写空格，写出 Cisco IOS 命令名称：____"
+options:
+  - { id: a, text: "show ip interface brief" }
+  - { id: b, text: "show version" }
+  - { id: c, text: "show cdp neighbors" }
+  - { id: d, text: "show ip route" }
+explanation:
+  correct: "show ip interface brief 给出每接口一行运行摘要。"
+  wrong:
+    b: "show version 报告标识、软件和运行时间。"
+    c: "show cdp neighbors 列出发现的相邻设备。"
+    d: "show ip route 打印转发条目。"

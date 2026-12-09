@@ -1,0 +1,32 @@
+id: pl300-q-0013
+exam: pl-300
+exam_version: "skills measured as of April 20, 2026"
+objective_ids: [pl300-1.2]
+type: fill
+fold_case: false
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Amounts arrive with currency symbols and thousand separators, so the SUM measure returns blanks."
+question: "Complete the Power Query idea: parse the text to a number by first removing symbols with the M function ____."
+options:
+  - { id: a, text: "Table.RemoveColumns" }
+  - { id: b, text: "List.Remove" }
+  - { id: c, text: "Number.FromText" }
+  - { id: d, text: "Text.Remove" }
+answer: [d]
+explanation:
+  correct: "Text.Remove strips the currency symbols and separators so the subsequent number conversion can succeed."
+  wrong:
+    a: "Table.RemoveColumns drops whole columns rather than characters inside values."
+    b: "List.Remove removes list items, not characters from text."
+    c: "Number.FromText converts text but does not remove the symbols first."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-query/connectors/
+    title: "Power Query connectors (Microsoft Learn)"
+    checked: 2026-12-09
+    expect: ["Power Query", "connectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

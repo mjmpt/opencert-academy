@@ -1,0 +1,31 @@
+id: jsa-q-0053
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A loop over a plain settings object with `for...of` fails at runtime."
+question: "Why does `for...of` fail on that object?"
+options:
+  - { id: a, text: "Plain objects are not iterable unless they implement the iterable protocol" }
+  - { id: b, text: "`for...of` works on every object by default" }
+  - { id: c, text: "The object needs a numeric length property for `for...of`" }
+  - { id: d, text: "`for...of` only fails in strict mode" }
+answer: [a]
+explanation:
+  correct: "Iteration needs an iterator. Plain objects do not provide one by default."
+  wrong:
+    b: "`for...of` requires an iterable such as an array or string."
+    c: "Length based access belongs to array like handling, not the iterable protocol."
+    d: "The failure happens in normal mode as well."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols
+    title: "Iteration protocols (MDN)"
+    checked: 2026-12-09
+    expect: ["iteration protocols", "iterable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

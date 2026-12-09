@@ -1,0 +1,16 @@
+id: ccst-q-0015
+exam: ccst-net
+lang: ja
+scenario: "技術者はデバイスの設定ファイルをサーバーへ安全に転送する必要があります。承認されているツールは TCP ポート 22 の SSH 内部で動作します。"
+question: "ここで使用される SSH ベースのファイル転送プロトコル名で空欄を埋めてください: ____"
+options:
+  - { id: a, text: "SFTP" }
+  - { id: b, text: "FTP" }
+  - { id: c, text: "TFTP" }
+  - { id: d, text: "HTTP" }
+explanation:
+  correct: "SFTP はポート 22 の SSH 上で動作し、認証情報やファイル データを暗号化します。"
+  wrong:
+    b: "FTP はポート 21 を使用する平文の TCP ファイル転送であり、SSH による暗号化は提供しません。"
+    c: "TFTP は UDP ポート 69 を使用し、認証や暗号化を行いません。"
+    d: "HTTP は Web コンテンツを転送するプロトコルであり、SSH ベースのファイル転送システムではありません。"

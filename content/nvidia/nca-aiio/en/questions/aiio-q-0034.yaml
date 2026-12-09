@@ -1,0 +1,31 @@
+id: aiio-q-0034
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A flat, always busy training load is rented at spike prices for years."
+question: "Which placement error occurred?"
+options:
+  - { id: a, text: "Cloud capacity can never run training" }
+  - { id: b, text: "Owned capacity needs no power planning" }
+  - { id: c, text: "Elastic rental was used where steady owned or reserved capacity fits the demand pattern" }
+  - { id: d, text: "Regular capacity is always cheaper in every case" }
+answer: [c]
+explanation:
+  correct: "Steady baseline load favours owned or reserved capacity, while rental suits spiky demand."
+  wrong:
+    a: "Cloud services do run training workloads."
+    b: "Owned halls still need power and cooling design."
+    d: "Fit depends on utilisation and pattern, not a universal rule."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/dgx-cloud/
+    title: "NVIDIA DGX Cloud (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "virtual"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

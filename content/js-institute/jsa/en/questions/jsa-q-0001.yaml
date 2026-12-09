@@ -1,0 +1,31 @@
+id: jsa-q-0001
+exam: jsa
+exam_version: "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)"
+objective_ids: [jsa-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A settings object needs a key that contains a space, taken from a form field."
+question: "Which access form fits a key such as `first name`?"
+options:
+  - { id: a, text: "Bracket notation, such as `settings[\"first name\"]`" }
+  - { id: b, text: "Dot notation, such as `settings.first name`" }
+  - { id: c, text: "Calling the key as a method on the object" }
+  - { id: d, text: "Reading the key with a template placeholder in dot notation" }
+answer: [a]
+explanation:
+  correct: "A key with a space is not a valid identifier, so it must be named as a string in brackets."
+  wrong:
+    b: "Dot notation requires an identifier and cannot contain a space."
+    c: "Keys are properties, not methods, unless a function value was stored."
+    d: "A placeholder does not turn dot notation into a valid property name."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+    title: "Object (MDN)"
+    checked: 2026-12-09
+    expect: ["Object", "properties"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

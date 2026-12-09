@@ -1,0 +1,30 @@
+id: aiio-q-0012
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-1.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "placeholder scenario"
+question: "placeholder? (Choose two.)"
+options:
+  - { id: a, text: "More training data requires governed storage and ingest pipelines" }
+  - { id: b, text: "Better algorithms remove the need for power planning" }
+  - { id: c, text: "Cloud rental removes all unit cost concerns" }
+  - { id: d, text: "Faster accelerators increase the importance of fabric and power design" }
+answer: [a, d]
+explanation:
+  correct: "placeholder correct"
+  wrong:
+    b: "Accelerator progress raises power and fabric demands rather than removing them."
+    c: "Rental replaces capital timing with reservation, utilisation, and egress economics."
+sources:
+  - url: https://www.nvidia.com/en-us/ai/
+    title: "NVIDIA AI (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ccst-q-0029
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An office needs more channels and higher rates in meeting rooms. Walls are near, and clients support modern bands."
+question: "Which Wi-Fi band strategy best fits dense rooms?"
+options:
+  - { id: a, text: "5 GHz or 6 GHz for capacity at shorter range" }
+  - { id: b, text: "2.4 GHz only for maximum channel count" }
+  - { id: c, text: "Disable 5 GHz to reduce interference" }
+  - { id: d, text: "Use television coax channels" }
+answer: [a]
+explanation:
+  correct: "Higher bands offer more channels and wider capacity for dense nearby coverage."
+  wrong:
+    b: "2.4 GHz has few non overlapping channels despite longer range."
+    c: "Disabling the fuller band removes the capacity the rooms need."
+    d: "Television channel concepts do not configure Wi-Fi cells."
+sources:
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

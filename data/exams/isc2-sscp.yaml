@@ -1,0 +1,90 @@
+# ISC2, exam SSCP. Facts read on 2026-12-05 from the ISC2 certification page, the SSCP exam outline page and the ISC2 exam pricing page.
+exams:
+  - id: isc2-sscp
+    vendor: ISC2
+    name: "SSCP, Systems Security Certified Practitioner"
+    code: SSCP
+    version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+    target_for_content: true
+    exam_languages: [en, ja, es]
+    language_notes: "Languages as listed on the SSCP exam outline page on 2026-12-05."
+    question_count: "100-125 items (computerized adaptive testing)"
+    question_types: [multiple choice, advanced item types]
+    duration_minutes: 120
+    passing_score: "700 out of 1000 points"
+    aliases: ["Systems Security Certified Practitioner", "ISC2 SSCP"]
+    practice: { questions: 100, minutes: 120, scale_min: 0, scale_max: 1000, pass: 700 }   # questions: low end of the 100-125 adaptive range; scale_min 0 is an assumption, to confirm
+    price_usd: 249
+    retirement: not stated
+    level: associate
+    checked: 2026-12-05
+    notes: "Delivered at Pearson VUE testing centers. Required work experience: 1 year. Price is the Americas USD price on the ISC2 pricing page and varies by region."
+    sources:
+      - https://www.isc2.org/certifications/sscp
+      - https://www.isc2.org/certifications/sscp/sscp-certification-exam-outline
+      - https://www.isc2.org/register-for-exam/isc2-exam-pricing
+    domains:
+      - id: sscp-1
+        name: Security Concepts and Practices
+        weight: "16%"
+        objectives:
+          - { id: sscp-1.1, name: Comply with codes of ethics }
+          - { id: sscp-1.2, name: Understand security concepts }
+          - { id: sscp-1.3, name: Identify and implement security controls }
+          - { id: sscp-1.4, name: Document and maintain functional security controls }
+          - { id: sscp-1.5, name: "Support and implement asset management lifecycle (i.e., hardware, software, and data)" }
+          - { id: sscp-1.6, name: Support and/or implement change management lifecycle }
+          - { id: sscp-1.7, name: Support and/or implement security awareness and training }
+          - { id: sscp-1.8, name: Collaborate with physical security operations }
+      - id: sscp-2
+        name: Access Controls
+        weight: "15%"
+        objectives:
+          - { id: sscp-2.1, name: Implement and maintain authentication methods }
+          - { id: sscp-2.2, name: Understand and support internetwork trust architectures }
+          - { id: sscp-2.3, name: Support and/or implement the identity management lifecycle }
+          - { id: sscp-2.4, name: Understand and administer access controls }
+      - id: sscp-3
+        name: "Risk Identification, Monitoring and Analysis"
+        weight: "15%"
+        objectives:
+          - { id: sscp-3.1, name: Understand risk management }
+          - { id: sscp-3.2, name: "Understand legal and regulatory concerns (e.g., jurisdiction, limitations, privacy)" }
+          - { id: sscp-3.3, name: Perform security assessments and vulnerability management activities }
+          - { id: sscp-3.4, name: "Operate and monitor security platforms (e.g., continuous monitoring)" }
+          - { id: sscp-3.5, name: Analyze monitoring results }
+      - id: sscp-4
+        name: Incident Response and Recovery
+        weight: "14%"
+        objectives:
+          - { id: sscp-4.1, name: Understand and support incident response lifecycle }
+          - { id: sscp-4.2, name: Understand and support forensic investigations }
+          - { id: sscp-4.3, name: Understand and support business continuity plan (BCP) and disaster recovery plan (DRP) }
+      - id: sscp-5
+        name: Cryptography
+        weight: "9%"
+        objectives:
+          - { id: sscp-5.1, name: Understand reasons and requirements for cryptography }
+          - { id: sscp-5.2, name: Apply cryptography concepts }
+          - { id: sscp-5.3, name: Understand and implement secure protocols }
+          - { id: sscp-5.4, name: Understand public key infrastructure (PKI) }
+      - id: sscp-6
+        name: Network and Communication Security
+        weight: "16%"
+        objectives:
+          - { id: sscp-6.1, name: Understand and apply fundamental concepts of networking }
+          - { id: sscp-6.2, name: Understand network attacks }
+          - { id: sscp-6.3, name: Manage network access controls }
+          - { id: sscp-6.4, name: Manage network security }
+          - { id: sscp-6.5, name: Operate and configure network-based security appliances and services }
+          - { id: sscp-6.6, name: Secure wireless communications }
+          - { id: sscp-6.7, name: Secure and monitor Internet of Things (IoT) }
+      - id: sscp-7
+        name: Systems and Application Security
+        weight: "15%"
+        objectives:
+          - { id: sscp-7.1, name: Identify and analyze malicious code and activity }
+          - { id: sscp-7.2, name: Implement and operate endpoint device security }
+          - { id: sscp-7.3, name: Administer and manage mobile devices }
+          - { id: sscp-7.4, name: Understand and configure cloud security }
+          - { id: sscp-7.5, name: Operate and maintain secure virtual environments }

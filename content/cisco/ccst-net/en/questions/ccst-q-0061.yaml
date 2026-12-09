@@ -1,0 +1,35 @@
+id: ccst-q-0061
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A production router must be administered from the office LAN. Secure encrypted command access is required."
+question: "Which access method should be selected?"
+options:
+  - { id: a, text: "SSH over TCP port 22" }
+  - { id: b, text: "Telnet over TCP port 23" }
+  - { id: c, text: "Plain FTP session" }
+  - { id: d, text: "Unauthenticated HTTP device page by default" }
+answer: [a]
+explanation:
+  correct: "SSH provides encrypted authenticated command access and is the standard production path."
+  wrong:
+    b: "Telnet sends credentials and commands in clear text."
+    c: "FTP transfers files and does not provide secure administration."
+    d: "Plain management pages expose sessions unless protected by design and TLS."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "SSH Protocol Architecture (RFC 4251)"
+    checked: 2026-12-09
+    expect: ["Secure Shell", "transport layer"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"
+    checked: 2026-12-09
+    expect: ["Transport Layer Security", "TLS 1.3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

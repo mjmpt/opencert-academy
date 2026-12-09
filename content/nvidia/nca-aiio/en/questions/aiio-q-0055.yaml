@@ -1,0 +1,31 @@
+id: aiio-q-0055
+exam: nca-aiio
+exam_version: "not stated on the page"
+objective_ids: [aiio-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Four teams monitor separate layers and an incident takes a day to localise."
+question: "What management design is missing?"
+options:
+  - { id: a, text: "Unowned alerts archived by date" }
+  - { id: b, text: "Correlated facility, cluster, job, and model signals with named owners" }
+  - { id: c, text: "More screenshots in separate folders" }
+  - { id: d, text: "A louder alarm sound only" }
+answer: [b]
+explanation:
+  correct: "Joined signals with correlation keys and owners turn layer dashboards into one incident workflow."
+  wrong:
+    a: "Archived noise does not localise faults."
+    c: "Screenshots without keys cannot reconstruct a timeline."
+    d: "Volume does not assign ownership."
+sources:
+  - url: https://www.nvidia.com/en-us/data-center/
+    title: "NVIDIA Data Center Platform (NVIDIA)"
+    checked: 2026-12-09
+    expect: ["gpu", "training", "inference", "ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

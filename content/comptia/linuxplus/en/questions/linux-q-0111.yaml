@@ -1,0 +1,31 @@
+id: linux-q-0111
+exam: linuxplus
+exam_version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
+objective_ids: [lx-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Accepted SSH logins use a key that does not belong to the travelling administrator, and authorized_keys contains an unfamiliar entry."
+question: "Which evidence item is decisive?"
+options:
+  - { id: a, text: "Shell history search speed" }
+  - { id: b, text: "The authorized_keys entry matching the unfamiliar key, correlated with Accepted journal lines" }
+  - { id: c, text: "Failed password attempts from the internet" }
+  - { id: d, text: "The colour of the login banner" }
+answer: [b]
+explanation:
+  correct: "Key records plus accepted authentication lines attribute the access path."
+  wrong:
+    a: "History speed does not attribute logins."
+    c: "Failed attempts show guessing, not the successful key path."
+    d: "Banner presentation is irrelevant evidence."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-09
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

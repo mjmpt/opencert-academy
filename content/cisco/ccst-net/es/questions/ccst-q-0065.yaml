@@ -1,0 +1,16 @@
+id: ccst-q-0065
+exam: ccst-net
+lang: es
+scenario: "Un switch debería conectarse mediante enlace ascendente a otro switch. La salida de CDP del primer switch lista un modelo de escritorio en el puerto local esperado."
+question: "¿Qué demuestra la evidencia de vecinos?"
+options:
+  - { id: a, text: "El cableado físico conecta este puerto a una computadora de escritorio, no al switch esperado" }
+  - { id: b, text: "Se demuestra el enrutamiento IP hacia la computadora de escritorio" }
+  - { id: c, text: "La concesión DHCP de la computadora de escritorio es válida" }
+  - { id: d, text: "CDP demuestra la conectividad a Internet" }
+explanation:
+  correct: "Los vecinos CDP identifican dispositivos y puertos conectados directamente, permitiendo auditar el cableado físico declarado."
+  wrong:
+    b: "CDP es evidencia de adyacencia de capa 2, no prueba de enrutamiento IP."
+    c: "La validez de la concesión requiere evidencia DHCP, no listas de vecinos."
+    d: "La conectividad a Internet queda fuera del alcance del descubrimiento local."

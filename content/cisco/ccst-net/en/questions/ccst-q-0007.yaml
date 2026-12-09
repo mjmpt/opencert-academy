@@ -1,0 +1,35 @@
+id: ccst-q-0007
+exam: ccst-net
+exam_version: "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)"
+objective_ids: [ccst-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A shop till talks to a card terminal in the same building without using the router. Staff then reach a warehouse server across town through a VPN."
+question: "How should the two scopes be named?"
+options:
+  - { id: a, text: "Shop traffic is LAN traffic and warehouse traffic crosses a WAN path" }
+  - { id: b, text: "Both are PAN traffic" }
+  - { id: c, text: "Both are MAN traffic only" }
+  - { id: d, text: "Shop traffic is WAN and warehouse traffic is PAN" }
+answer: [a]
+explanation:
+  correct: "One building under one administration is a LAN, while cross town provider or VPN reach is WAN scope."
+  wrong:
+    b: "PAN covers metres around one person, not shop systems."
+    c: "MAN spans a city network service and does not name the in shop LAN."
+    d: "The scopes are reversed in that option."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc894.txt
+    title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"
+    checked: 2026-12-09
+    expect: ["Standard for the Transmission of IP Datagrams over Ethernet Networks", "Ethernet"]
+  - url: https://www.kernel.org/doc/html/latest/networking/index.html
+    title: "Networking (Linux Kernel Documentation)"
+    checked: 2026-12-09
+    expect: ["Networking", "Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
