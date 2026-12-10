@@ -1,0 +1,39 @@
+id: acnt-q-0016
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A sender application hands data down the stack, and each lower layer adds its own header before the bits reach the medium."
+question: "What is this layer by layer addition of headers called?"
+options:
+  - { id: a, text: "Fragmentation of one packet into many networks" }
+  - { id: b, text: "Encapsulation on the sending host, with decapsulation on the receiver" }
+  - { id: c, text: "Routing of one frame across many application sessions" }
+  - { id: d, text: "Compression applied by the physical layer to every header" }
+answer: [b]
+explanation:
+  correct: "Each layer wraps the unit from above with its own header. The receiver removes those headers in reverse order."
+  wrong:
+    a: "Fragmentation splits an oversized packet, which is a different process."
+    c: "Routing chooses paths between networks and does not name header wrapping."
+    d: "Headers are added, not compressed away, by lower layers."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc793.txt
+    title: "RFC 793, Transmission Control Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Transmission Control Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

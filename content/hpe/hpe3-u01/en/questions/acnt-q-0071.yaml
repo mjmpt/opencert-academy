@@ -1,0 +1,35 @@
+id: acnt-q-0071
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two neighbouring access points in a 2.4 GHz design use channels 3 and 4 at 20 MHz width, and clients between them see poor quality despite strong readings."
+question: "Which interference type best explains the channel choices?"
+options:
+  - { id: a, text: "Co channel interference in its pure form, because both use one identical channel" }
+  - { id: b, text: "Adjacent channel interference, because partly overlapping channels disturb each other" }
+  - { id: c, text: "No interference, because different channel numbers always mean clean separation" }
+  - { id: d, text: "Wired crosstalk, because radio channels leak into copper pairs" }
+answer: [b]
+explanation:
+  correct: "Channels 3 and 4 overlap in spectrum at normal widths. Energy from a neighbouring channel interferes even though the numbers differ."
+  wrong:
+    a: "Co channel means reuse of the same channel, not neighbouring numbers."
+    c: "In 2.4 GHz only widely spaced channels such as 1, 6 and 11 are treated as non overlapping at 20 MHz."
+    d: "The fault described is radio spectrum overlap, not copper crosstalk."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6
+    title: "Wi-Fi CERTIFIED 6 (Wi-Fi Alliance)"
+    checked: 2026-12-10
+    expect: ["Wi-Fi 6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

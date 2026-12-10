@@ -1,0 +1,31 @@
+id: acnt-q-0021
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two captures are compared. One shows a clean open and close. The other shows repeated SYNs with no reply after a firewall change."
+question: "Which interpretation separates normal TCP behaviour from the fault?"
+options:
+  - { id: a, text: "Repeated SYNs are the normal three way handshake, and FIN is the first opening segment" }
+  - { id: b, text: "A silent path proves UDP is in use, because TCP always answers every segment" }
+  - { id: c, text: "Repeated unanswered SYNs point to filtering or a silent path, while SYN, SYN ACK, ACK followed later by FIN exchange is normal" }
+  - { id: d, text: "The firewall change is irrelevant, because TCP opens use broadcast packets" }
+answer: [c]
+explanation:
+  correct: "TCP opens with explicit segments and closes with FIN flags. SYNs that meet silence indicate the SYN or its reply is being dropped somewhere on the path."
+  wrong:
+    a: "The handshake has three different segments, not repeated SYNs as its normal form."
+    b: "Silence does not prove UDP, and TCP endpoints normally reply to a SYN they receive."
+    d: "TCP connection segments are unicast between the two endpoints, not broadcast."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc793.txt
+    title: "RFC 793, Transmission Control Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Transmission Control Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: acnt-q-0048
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Staff in VLAN 20 lose access after a trunk change. The access ports still show VLAN 20, but the uplink does not list VLAN 20 as allowed."
+question: "Which fault and check explain the symptom?"
+options:
+  - { id: a, text: "The trunk allowed list dropped VLAN 20, proved by showing VLAN membership on the trunk and restoring the allowed VLAN" }
+  - { id: b, text: "The staff PCs changed VLAN colour, proved by replacing every patch lead" }
+  - { id: c, text: "Spanning tree blocked the access ports, proved by deleting VLAN 20 everywhere" }
+  - { id: d, text: "DNS lost the VLAN name, proved by flushing name caches on the PCs" }
+answer: [a]
+explanation:
+  correct: "Access membership is only half the path. The trunk must also carry that VLAN, and its allowed list is the evidence and the fix point."
+  wrong:
+    b: "Cable colour does not carry VLAN identity."
+    c: "Blocking would be a spanning tree state issue, while the stated evidence points at the allowed list."
+    d: "VLAN identifiers are numeric forwarding tags, not DNS names."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: acnt-q-0044
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A frame arrives from a new host on port 3. Its destination is also unknown. Moments later the destination replies from port 6."
+question: "Which sequence describes the table during those events?"
+options:
+  - { id: a, text: "Arrival teaches the destination on port 3, then routing chooses port 6 by IP" }
+  - { id: b, text: "Arrival teaches the new source on port 3, the first destination floods, and the reply teaches the replier on port 6" }
+  - { id: c, text: "The first frame is dropped until DHCP teaches both addresses" }
+  - { id: d, text: "The reply frame cannot teach the switch because learning uses destinations" }
+answer: [b]
+explanation:
+  correct: "Learning follows source addresses on arrival, regardless of destination outcome. Unknown unicast floods, and replies then teach their source ports."
+  wrong:
+    a: "Sources teach tables, and access forwarding does not choose ports by IP routing."
+    c: "Unknown unicast floods rather than waiting for a lease lesson."
+    d: "Reply sources are exactly what later delivery learns from."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc826.txt
+    title: "RFC 826, Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Ethernet Address Resolution Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

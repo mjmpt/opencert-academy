@@ -1,0 +1,35 @@
+id: acnt-q-0033
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A change sequence sets the hostname, creates VLAN 20, assigns an access port, enables it, leaves interface context, returns to manager context, verifies, then writes memory."
+question: "Which ordering fault would an examiner most likely plant in a variant of this sequence?"
+options:
+  - { id: a, text: "Verifying after configuring, because verification must precede every edit" }
+  - { id: b, text: "Creating VLANs before assigning ports, because ports create VLANs automatically" }
+  - { id: c, text: "Writing memory before any show command proves the change, or assigning a port before its VLAN exists" }
+  - { id: d, text: "Leaving a subcontext before the next step, because contexts cannot be exited" }
+answer: [c]
+explanation:
+  correct: "Build in dependency order and verify before saving. Port assignment depends on the VLAN, and proof should come before the configuration is stored."
+  wrong:
+    a: "Verification after a step is the normal rhythm of configure then prove."
+    b: "Ports depend on existing VLANs for membership, not the reverse."
+    d: "Exiting contexts is normal navigation in the CLI."
+sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/sd00007450en_us?page=content.json
+    title: "AOS-CX 10.17 Fundamentals Guide, initial configuration using the CLI (HPE)"
+    checked: 2026-12-10
+    expect: ["Initial configuration using the CLI"]
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, LLDP (IEEE)"
+    checked: 2026-12-10
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

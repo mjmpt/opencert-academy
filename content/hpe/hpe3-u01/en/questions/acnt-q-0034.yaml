@@ -1,0 +1,31 @@
+id: acnt-q-0034
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An old hub segment slows under load because every station shares one medium and collisions waste transmission time."
+question: "How does replacing the hub with a switch change collision behaviour?"
+options:
+  - { id: a, text: "All ports merge into one larger collision domain with a faster hub" }
+  - { id: b, text: "Collisions move to the router, because switches forward collision signals" }
+  - { id: c, text: "Broadcast domains disappear, because switches block broadcasts by port" }
+  - { id: d, text: "Each switch port becomes its own collision domain, so collisions on one port do not involve the others" }
+answer: [d]
+explanation:
+  correct: "A switch isolates each port at layer 2. Stations on separate ports no longer share one collision domain, although they may still share a broadcast domain."
+  wrong:
+    a: "Switching splits collision domains rather than merging them into one hub style domain."
+    b: "Routers do not carry collisions from the access layer."
+    c: "Broadcast scope is a separate boundary controlled by VLANs and routers."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

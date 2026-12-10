@@ -1,0 +1,35 @@
+id: acnt-q-0088
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A ceiling access point serves a default SSID locally and clients connect, yet it never appears in the headquarters cloud console."
+question: "Which missing management path best explains a working but unmanaged access point?"
+options:
+  - { id: a, text: "Local client success proves cloud management works, so console absence is impossible" }
+  - { id: b, text: "The access point lacks the management path to the platform, such as correct name resolution, outbound reachability, claiming and site assignment" }
+  - { id: c, text: "The SSID name must match the console name before any device can be claimed" }
+  - { id: d, text: "Wired switch forwarding disappears once an access point is claimed" }
+answer: [b]
+explanation:
+  correct: "Local user traffic and cloud management use different paths. An unmanaged access point commonly lacks DNS, outbound reachability, claiming or site assignment."
+  wrong:
+    a: "Local service can work while management reachability is absent."
+    c: "Device claiming uses device identity and site assignment, not SSID equality as the idea here."
+    d: "Claiming adds management control; it does not remove wired forwarding."
+sources:
+  - url: https://developer.arubanetworks.com/new-central/docs/onboarding.md
+    title: "HPE Aruba Networking Central onboarding guide (HPE)"
+    checked: 2026-12-10
+    expect: ["Site creation and device assignment"]
+  - url: https://www.rfc-editor.org/rfc/rfc1035.txt
+    title: "RFC 1035, Domain Names (IETF)"
+    checked: 2026-12-10
+    expect: ["Domain names"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

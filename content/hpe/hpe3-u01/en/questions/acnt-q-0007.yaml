@@ -1,0 +1,31 @@
+id: acnt-q-0007
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A laptop opens one web page from one server, and no other host is meant to receive that response."
+question: "Which delivery type is this traffic?"
+options:
+  - { id: a, text: "Broadcast, one sender to every host in the local domain" }
+  - { id: b, text: "Multicast, one sender to a subscribed group" }
+  - { id: c, text: "Anycast delivered to every host whether subscribed or not" }
+  - { id: d, text: "Unicast, one sender to one receiver" }
+answer: [d]
+explanation:
+  correct: "A single independent receiver means unicast delivery."
+  wrong:
+    a: "Broadcast would deliver to every local host, which a web response does not need."
+    b: "The server is not streaming to a subscribed group."
+    c: "The page response has one intended receiver."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

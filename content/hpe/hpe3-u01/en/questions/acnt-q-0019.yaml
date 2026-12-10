@@ -1,0 +1,31 @@
+id: acnt-q-0019
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A client application opens a new TCP connection to a server and both sides must agree on starting sequence numbers before data flows."
+question: "Which three segments open the connection in order?"
+options:
+  - { id: a, text: "ACK, SYN, FIN from the client alone" }
+  - { id: b, text: "SYN ACK, ACK, RST from the server alone" }
+  - { id: c, text: "READY, GO, DATA from both sides in turn" }
+  - { id: d, text: "SYN from client, SYN ACK from server, ACK from client" }
+answer: [d]
+explanation:
+  correct: "The client proposes synchronization, the server acknowledges and proposes its own, and the client acknowledges that reply. Data can then flow."
+  wrong:
+    a: "A reset tears a connection down, and FIN closes rather than opens it."
+    b: "The server does not send the first SYN in a client initiated open."
+    c: "Those labels are not TCP segment types."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc793.txt
+    title: "RFC 793, Transmission Control Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Transmission Control Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

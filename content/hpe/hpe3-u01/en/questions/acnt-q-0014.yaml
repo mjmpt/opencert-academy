@@ -1,0 +1,35 @@
+id: acnt-q-0014
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fault ticket says the cable and link light are fine, frames arrive at the switch, but packets never reach a server on another network."
+question: "Which layer split best describes where forwarding failed?"
+options:
+  - { id: a, text: "Layer 2 delivery worked on the local link, while layer 3 routing toward the other network failed" }
+  - { id: b, text: "Layer 1 failed, because a lit link light proves a broken cable" }
+  - { id: c, text: "Layer 7 failed, because the application chose the wrong network" }
+  - { id: d, text: "Layer 4 failed first, because transport headers carry IP routing tables" }
+answer: [a]
+explanation:
+  correct: "A working link and arriving frames show layers 1 and 2 doing their job locally. Failure to reach another network points to layer 3 routing or gateway use."
+  wrong:
+    b: "A lit link argues against a dead cable as the first cause."
+    c: "Applications sit above intact transport and network delivery, so they are not the first suspect here."
+    d: "Transport headers carry ports and sequence data, not routing tables."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

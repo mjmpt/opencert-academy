@@ -1,0 +1,43 @@
+id: acnt-q-0027
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A remote administrator needs encrypted terminal access to a switch, a standard way to copy device images, quick reachability tests, and automatic neighbour discovery on links."
+question: "Which set of services covers those four jobs?"
+options:
+  - { id: a, text: "HTTP for encrypted terminal access, DNS for file copies, DHCP for pings, and ARP for neighbour tables on the CLI" }
+  - { id: b, text: "Telnet plaintext for modern admin access, ICMP for encrypted login, and routing tables for link neighbour identity" }
+  - { id: c, text: "SSH for terminal access, FTP family tools for file transfer as taught at this level, ICMP for reachability tests, and LLDP for neighbour discovery" }
+  - { id: d, text: "SSH for name resolution, FTP for gateway assignment, and HTTP echo replies" }
+answer: [c]
+explanation:
+  correct: "SSH provides encrypted terminal sessions. File transfer services move images. ICMP supports echo tests. LLDP reports directly connected neighbours from link layer frames."
+  wrong:
+    a: "HTTP is not the encrypted terminal service named here, and the other pairings name the wrong jobs."
+    b: "Plaintext terminal access and ICMP login reverse secure practice and ICMP purpose."
+    d: "Those services do not perform each others named jobs."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "RFC 4251, Secure Shell (IETF)"
+    checked: 2026-12-10
+    expect: ["Secure Shell"]
+  - url: https://www.rfc-editor.org/rfc/rfc792.txt
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Control Message Protocol"]
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, LLDP (IEEE)"
+    checked: 2026-12-10
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+  - url: https://www.rfc-editor.org/rfc/rfc959.txt
+    title: "RFC 959, File Transfer Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["File Transfer Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

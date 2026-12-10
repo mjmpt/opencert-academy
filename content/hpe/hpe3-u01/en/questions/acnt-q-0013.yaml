@@ -1,0 +1,35 @@
+id: acnt-q-0013
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A student draws the model with physical transmission at the bottom and application services at the top, seven layers in total."
+question: "In which order do those layers run from the wire upward?"
+options:
+  - { id: a, text: "Application, presentation, session, transport, network, data link, physical as the sending order" }
+  - { id: b, text: "Network, transport, physical, data link, application, presentation, session" }
+  - { id: c, text: "Physical and network only, because the middle layers were removed from the model" }
+  - { id: d, text: "Physical, data link, network, transport, session, presentation, application" }
+answer: [d]
+explanation:
+  correct: "Layer 1 is physical, layer 2 is data link, layer 3 is network, layer 4 is transport, layer 5 is session, layer 6 is presentation, and layer 7 is application."
+  wrong:
+    a: "That list runs from the top layer down, not upward from the wire."
+    b: "Layers are numbered bottom up in that sequence, not in topic groups."
+    c: "The model still has all seven layers."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

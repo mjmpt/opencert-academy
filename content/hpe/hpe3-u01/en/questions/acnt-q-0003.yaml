@@ -1,0 +1,35 @@
+id: acnt-q-0003
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A small diagram shows PCs joined by a switch, the switch joined to a router, and the router joined to a provider circuit. A ticket argues about which box forwards by MAC address."
+question: "Which statement about the diagram is correct?"
+options:
+  - { id: a, text: "The router forwards frames by MAC address inside the LAN, and the switch routes packets between networks" }
+  - { id: b, text: "Both boxes forward only by IP address, so the switch is a small router" }
+  - { id: c, text: "The switch forwards frames by MAC address inside the LAN, and the router forwards packets by IP address between networks" }
+  - { id: d, text: "Both boxes forward only by MAC address, so the router is a big switch" }
+answer: [c]
+explanation:
+  correct: "Forwarding by MAC address within one broadcast domain is switch work. Forwarding between IP networks by routing table lookup is router work."
+  wrong:
+    a: "This reverses the two roles."
+    b: "A switch does not make routing decisions between IP networks."
+    d: "A router does not forward between networks by MAC address alone."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

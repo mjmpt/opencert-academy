@@ -1,0 +1,35 @@
+id: acnt-q-0052
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A plan uses 192.168.10.0 with mask 255.255.255.0 for one office subnet."
+question: "How many usable host addresses does that slash 24 provide?"
+options:
+  - { id: a, text: "256 usable hosts, because every address including ends can be assigned" }
+  - { id: b, text: "254 usable hosts, from 256 addresses minus network and broadcast" }
+  - { id: c, text: "24 usable hosts, because the slash number counts hosts directly" }
+  - { id: d, text: "65,534 usable hosts, because private ranges hold that many by rule" }
+answer: [b]
+explanation:
+  correct: "Eight host bits give 256 addresses. The all zeros host address is the network and the all ones host address is the broadcast, leaving 254 usable."
+  wrong:
+    a: "Network and broadcast ends are reserved and are not assigned to hosts."
+    c: "The slash value counts network bits here, not hosts."
+    d: "That count belongs to a 16 bit host space, not this 8 bit host space."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-12-10
+    expect: ["Address Allocation for Private Internets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

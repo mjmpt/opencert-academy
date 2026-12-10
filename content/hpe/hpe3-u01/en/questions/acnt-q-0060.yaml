@@ -1,0 +1,31 @@
+id: acnt-q-0060
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A table holds 192.168.0.0 slash 16 via next hop A with metric 10, and 192.168.10.0 slash 24 via next hop B with metric 20. A packet goes to 192.168.10.5."
+question: "Which next hop wins, and why?"
+options:
+  - { id: a, text: "Next hop B, because the slash 24 is the longest match even though its metric is higher" }
+  - { id: b, text: "Next hop A, because lower metric always beats prefix length" }
+  - { id: c, text: "Both hops at once, because routers load share unequal prefixes per packet" }
+  - { id: d, text: "Neither, because overlapping table entries are invalid and both are dropped" }
+answer: [a]
+explanation:
+  correct: "Prefix length decides first. The slash 24 is more specific than the slash 16, so its next hop wins before metric comparison."
+  wrong:
+    b: "Metric comparison matters between entries of equal prefix length, not against longest match."
+    c: "One packet follows one chosen next hop by the matching rule."
+    d: "Overlapping prefixes of different lengths are normal routing practice."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: acnt-q-0055
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A laptop reaches printers and servers in its own office subnet yet fails every internet site, and its gateway field is empty."
+question: "What role is missing from the laptop configuration?"
+options:
+  - { id: a, text: "A second IP address on the laptop, because hosts need two addresses to route" }
+  - { id: b, text: "A DNS server, because IP traffic to websites needs names before routing" }
+  - { id: c, text: "A static route to each website, because gateways only forward local frames" }
+  - { id: d, text: "A default gateway address for traffic leaving the local subnet" }
+answer: [d]
+explanation:
+  correct: "Hosts send off subnet traffic to the default gateway. Without that address the host treats remote destinations as unreachable."
+  wrong:
+    a: "One correct gateway address is the missing piece, not a second host address."
+    b: "Name lookup happens after addressing, and direct IP access in this story points at the gateway gap."
+    c: "The gateway forwards selected traffic onward, including to remote networks."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc826.txt
+    title: "RFC 826, Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Ethernet Address Resolution Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

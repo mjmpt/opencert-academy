@@ -1,0 +1,35 @@
+id: acnt-q-0030
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A home style wireless router is deployed in a small office. It provides DHCP, NAT, a four port switch and one wireless network in a single box."
+question: "Why can that one box cover so many roles in a small site?"
+options:
+  - { id: a, text: "Because every small site legally needs only one network device of any kind" }
+  - { id: b, text: "Because a switch alone performs NAT and routing when ports are added" }
+  - { id: c, text: "Because it combines layer 2 switching, layer 3 routing with NAT, addressing service and wireless access in one device" }
+  - { id: d, text: "Because wireless access points forward packets between IP networks by radio" }
+answer: [c]
+explanation:
+  correct: "Small site boxes combine several roles. Roles remain distinct even when vendors pack them into one chassis."
+  wrong:
+    a: "Device count follows roles and scale, not a one box rule."
+    b: "Switching alone does not provide routing or NAT."
+    d: "Access points attach clients to a LAN rather than routing between networks."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

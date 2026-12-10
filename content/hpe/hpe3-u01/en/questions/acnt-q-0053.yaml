@@ -1,0 +1,31 @@
+id: acnt-q-0053
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A slash 24 must become four equal subnets for four departments, with room calculated before any address is assigned."
+question: "Which subnet size and step follow from borrowing two bits?"
+options:
+  - { id: a, text: "Four slash 26 subnets of 64 addresses each, stepping by 64 in the last octet" }
+  - { id: b, text: "Four slash 25 subnets of 128 addresses each, stepping by 128" }
+  - { id: c, text: "Four slash 24 subnets of 256 addresses each, stepping by 256" }
+  - { id: d, text: "Sixty four slash 26 subnets, because borrowed bits count groups directly" }
+answer: [a]
+explanation:
+  correct: "Borrowing two bits creates four groups. Six host bits remain, giving 64 addresses per subnet and a step of 64."
+  wrong:
+    b: "One borrowed bit creates only two groups of 128."
+    c: "No bits borrowed yet means one group of 256."
+    d: "Two borrowed bits create four groups, not sixty four."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

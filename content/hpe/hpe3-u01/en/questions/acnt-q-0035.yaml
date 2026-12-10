@@ -1,0 +1,35 @@
+id: acnt-q-0035
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One switch carries three department VLANs. A broadcast from the staff VLAN must not be heard by guests on the same switch."
+question: "What defines the boundary that keeps that broadcast local?"
+options:
+  - { id: a, text: "The collision domain of a single access port" }
+  - { id: b, text: "The VLAN broadcast domain, which ends at the routing boundary for that VLAN" }
+  - { id: c, text: "The physical rack the switch sits in" }
+  - { id: d, text: "The SSID name advertised by a nearby access point" }
+answer: [b]
+explanation:
+  correct: "Each VLAN is one broadcast domain. A frame broadcast stays inside its VLAN and crosses only through layer 3 forwarding."
+  wrong:
+    a: "A port collision domain concerns shared medium contention, not VLAN broadcast scope."
+    c: "Hardware location does not define logical broadcast scope."
+    d: "Wireless names do not create the wired VLAN boundary."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

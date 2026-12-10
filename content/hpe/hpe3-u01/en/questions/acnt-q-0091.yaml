@@ -1,0 +1,35 @@
+id: acnt-q-0091
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician must create a staff WLAN at a new branch before devices are claimed, sites are assigned, or security is decided."
+question: "Why is rushing straight to the SSID name a poor first move?"
+options:
+  - { id: a, text: "SSID names must be chosen before a site exists in every cloud workflow" }
+  - { id: b, text: "Security can always be added later without changing the deployed WLAN" }
+  - { id: c, text: "Device claiming happens automatically after client association begins" }
+  - { id: d, text: "The wizard stages depend on site, device and security decisions, so naming the SSID first can create a network nobody should join" }
+answer: [d]
+explanation:
+  correct: "Staged deployment puts identity, site and device context before wireless and security choices. Early SSID naming reverses those dependencies."
+  wrong:
+    a: "Site and device context come before a usable WLAN design in the staged flow."
+    b: "Leaving security unsettled creates an insecure network rather than a complete one."
+    c: "Claiming is a management step separate from clients associating to a radio."
+sources:
+  - url: https://developer.arubanetworks.com/central/docs/wlan-configurations.md
+    title: "WLAN Configurations workflows for Classic Central (HPE)"
+    checked: 2026-12-10
+    expect: ["UI wizard"]
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

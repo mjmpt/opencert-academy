@@ -1,0 +1,35 @@
+id: acnt-q-0086
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A branch fault recurs monthly. Central records show the pattern follows busy occupancy and interference peaks across many access points."
+question: "What operational benefit does that history demonstrate?"
+options:
+  - { id: a, text: "Aggregated cloud telemetry can reveal recurring patterns that isolated local logs collected after one incident cannot reconstruct as completely" }
+  - { id: b, text: "Local logs are always complete because each device stores the whole estate history" }
+  - { id: c, text: "Central history removes the need for any site survey or local evidence" }
+  - { id: d, text: "Pattern records prove the cloud caused interference in the branch" }
+answer: [a]
+explanation:
+  correct: "Stored multi site telemetry lets operators correlate time, occupancy, radio and device events over months, which supports recurring fault diagnosis."
+  wrong:
+    b: "A single device log knows only its local slice of events."
+    c: "Central records complement surveys and local tests rather than replacing them."
+    d: "Correlation identifies conditions to investigate; it does not by itself prove the platform caused radio interference."
+sources:
+  - url: https://developer.arubanetworks.com/new-central/docs/about.md
+    title: "HPE Aruba Networking Central overview (HPE)"
+    checked: 2026-12-10
+    expect: ["HPE Aruba Networking Central"]
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Framework (IETF)"
+    checked: 2026-12-10
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

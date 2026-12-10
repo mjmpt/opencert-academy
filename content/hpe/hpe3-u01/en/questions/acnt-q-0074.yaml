@@ -1,0 +1,35 @@
+id: acnt-q-0074
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An installer proposes maximum transmit power on every access point to guarantee coverage at the building edges."
+question: "Why can that proposal worsen the wireless network?"
+options:
+  - { id: a, text: "Oversized cells increase co channel contention and can leave weak client uplinks unmatched by the loud downlink" }
+  - { id: b, text: "Maximum power always improves roaming because clients hear every access point" }
+  - { id: c, text: "Power settings affect only wired switch ports, never cell size" }
+  - { id: d, text: "Lower power always reduces coverage quality even where cells overlap heavily" }
+answer: [a]
+explanation:
+  correct: "Cell size is set by power together with antenna and client transmit ability. Maximum power everywhere raises interference and can strand distant client uplinks."
+  wrong:
+    b: "Hearing many access points is not the same as a clean single association."
+    c: "Radio transmit power directly shapes the coverage cell."
+    d: "Planned lower power is a normal design tool in overlapping enterprise cells."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6
+    title: "Wi-Fi CERTIFIED 6 (Wi-Fi Alliance)"
+    checked: 2026-12-10
+    expect: ["Wi-Fi 6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: acnt-q-0010
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A trainee must verify an address plan by hand and meets the binary pattern 11000000 in the first octet of a mask."
+question: "What decimal value does that pattern represent?"
+options:
+  - { id: a, text: "128, from the first bit alone" }
+  - { id: b, text: "65, from small weights at the right side" }
+  - { id: c, text: "255, because every bit is treated as on" }
+  - { id: d, text: "192, from 128 plus 64" }
+answer: [d]
+explanation:
+  correct: "Weights from the left are 128, 64, 32, 16, 8, 4, 2, 1. The bits set here add to 128 plus 64, which is 192."
+  wrong:
+    a: "That counts only the first bit and ignores the second."
+    b: "Small right side weights do not produce 65 from this pattern."
+    c: "All eight bits set would give 255, but the last six bits here are zero."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

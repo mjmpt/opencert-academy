@@ -1,0 +1,34 @@
+id: acnt-q-0054
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A host is planned as 192.168.10.70 in a slash 26 subnet carved from 192.168.10.0 slash 24."
+question: "Which two addresses bound that host subnet? Select two."
+options:
+  - { id: a, text: "Network 192.168.10.70, because the host address names its subnet" }
+  - { id: b, text: "Network 192.168.10.64" }
+  - { id: c, text: "Broadcast 192.168.10.255, because the parent slash 24 end bounds every child subnet" }
+  - { id: d, text: "Broadcast 192.168.10.127" }
+answer: [b, d]
+explanation:
+  correct: "Slash 26 subnets step by 64, so networks are .0, .64, .128 and .192. Address .70 sits in the .64 network, whose broadcast is .127."
+  wrong:
+    a: "The network address is the aligned start of the block, not the host address inside it."
+    c: "The child subnet broadcast is block start plus size minus one, not the parent broadcast."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-12-10
+    expect: ["Address Allocation for Private Internets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

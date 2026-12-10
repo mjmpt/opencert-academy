@@ -1,0 +1,35 @@
+id: acnt-q-0042
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a printer moves desks, its ARP entry on a PC and its MAC row on the old switch port are both stale, while link lights look healthy."
+question: "Which pair of refresh actions restores normal delivery?"
+options:
+  - { id: a, text: "Rebooting the printer into a new VLAN, and deleting the gateway route on every PC" }
+  - { id: b, text: "Waiting for DNS TTL expiry alone, because tables refresh only from name servers" }
+  - { id: c, text: "New traffic from the moved printer relearns the switch port, and fresh ARP resolution replaces the stale host cache entry" }
+  - { id: d, text: "Changing the printer IP address, because stale tables follow numbers not locations" }
+answer: [c]
+explanation:
+  correct: "Source traffic updates switch learning at the new port. A new ARP exchange updates the host cache with the correct hardware path."
+  wrong:
+    a: "A move within the same VLAN needs relearned locations, not a new VLAN or deleted routes."
+    b: "DNS expiry does not update layer 2 location tables."
+    d: "Tables track where addresses were last seen, so movement is the event being relearned."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc826.txt
+    title: "RFC 826, Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Ethernet Address Resolution Protocol"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

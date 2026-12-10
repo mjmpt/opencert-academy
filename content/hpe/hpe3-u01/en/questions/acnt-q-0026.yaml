@@ -1,0 +1,35 @@
+id: acnt-q-0026
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users can reach a server by its IP address but fail by its fully qualified name on every PC in the office."
+question: "Which service is most likely broken, and what is the fastest proof?"
+options:
+  - { id: a, text: "DNS name resolution, proved by resolving the name and comparing it with the known working IP address" }
+  - { id: b, text: "DHCP leasing, proved by renewing addresses until names work by luck" }
+  - { id: c, text: "LLDP discovery, proved by reading neighbour tables for the server name" }
+  - { id: d, text: "SSH transport, proved by the fact that IP traffic already works" }
+answer: [a]
+explanation:
+  correct: "Hosts reach the IP address directly yet fail by name, so name resolution is the broken step. A lookup test separates DNS faults from connectivity faults."
+  wrong:
+    b: "Fresh leases would not repair a name server fault."
+    c: "LLDP confirms physical neighbours, not name to address mappings."
+    d: "Working IP traffic argues against transport as the first suspect."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1035.txt
+    title: "RFC 1035, Domain Names (IETF)"
+    checked: 2026-12-10
+    expect: ["Domain names"]
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

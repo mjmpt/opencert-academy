@@ -1,0 +1,31 @@
+id: acnt-q-0058
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A router receives a packet for 192.168.10.5 and its table lists several candidate networks."
+question: "How does a router choose among different prefix lengths that match?"
+options:
+  - { id: a, text: "It uses the shortest matching prefix so one default entry wins always" }
+  - { id: b, text: "It chooses the first entry printed in the table regardless of length" }
+  - { id: c, text: "It floods the packet until some device claims the destination network" }
+  - { id: d, text: "It uses the longest matching prefix first" }
+answer: [d]
+explanation:
+  correct: "Longest prefix match is the primary routing rule. More specific matches win over less specific ones."
+  wrong:
+    a: "Shortest match would discard the most precise information without a reason."
+    b: "Table order does not override the longest match rule."
+    c: "Routers forward by table lookup, not by flooding IP packets."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

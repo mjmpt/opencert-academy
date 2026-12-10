@@ -1,0 +1,35 @@
+id: acnt-q-0051
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Users report slowness, MAC addresses flap between ports in logs, and broadcast counters climb after an undocumented link is added between access switches."
+question: "What is the correct first recovery action?"
+options:
+  - { id: a, text: "Reboot the core router first, because loops are layer 3 events" }
+  - { id: b, text: "Raise the broadcast rate on every access port to absorb circulation" }
+  - { id: c, text: "Remove or shut down the loop causing link, then confirm spanning tree state and clearing MAC flapping" }
+  - { id: d, text: "Wait for ARP timers, because flapping MAC rows repair themselves without topology fixes" }
+answer: [c]
+explanation:
+  correct: "A loop is a topology fault. Removing its source stops circulation, after which spanning tree and MAC learning return to stable values."
+  wrong:
+    a: "The flapping and broadcast growth described are layer 2 loop evidence."
+    b: "Adding capacity does not break a forwarding loop."
+    d: "Timers age entries but the loop keeps relearning conflicting locations until it is removed."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

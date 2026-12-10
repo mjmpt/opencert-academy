@@ -1,0 +1,35 @@
+id: acnt-q-0050
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two core switches are joined by two links for redundancy. Normal traffic uses one path, and the second link forwards only after the first fails."
+question: "Which control process keeps the redundant design from looping?"
+options:
+  - { id: a, text: "Spanning tree electing active ports and blocking redundant ports until a failure changes the topology" }
+  - { id: b, text: "ARP aging on the core switches, which blocks duplicate links automatically" }
+  - { id: c, text: "DNS round robin, which sends each broadcast down one link only" }
+  - { id: d, text: "Faster links, which outrun looped frames before they multiply" }
+answer: [a]
+explanation:
+  correct: "Spanning tree builds one active loop free topology from redundant links. Blocked ports stay available as backup paths."
+  wrong:
+    b: "ARP maps addresses on a link and does not manage redundant topology."
+    c: "Name resolution does not control layer 2 forwarding paths."
+    d: "Speed does not remove the logical loop."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: acnt-q-0017
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A capture at the server shows an Ethernet frame containing an IP packet containing a TCP segment containing application data."
+question: "Which order of units from outer to inner is correct?"
+options:
+  - { id: a, text: "Frame, then packet, then segment, then application data" }
+  - { id: b, text: "Segment, then frame, then application data, then packet" }
+  - { id: c, text: "Packet, then frame, then data, then segment" }
+  - { id: d, text: "Application data wrapped by Ethernet first, then by TCP, then by IP" }
+answer: [a]
+explanation:
+  correct: "TCP adds its header to form a segment. IP wraps that segment into a packet. Ethernet wraps the packet into a frame for the local link."
+  wrong:
+    b: "Segment is inside packet, not outside the frame."
+    c: "Packet sits inside the frame and outside the segment."
+    d: "Headers are added bottom up from application data, so Ethernet is added last."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

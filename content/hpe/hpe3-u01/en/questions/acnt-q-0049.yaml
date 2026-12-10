@@ -1,0 +1,35 @@
+id: acnt-q-0049
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A spare patch cable is plugged between two ports of the same access switch to tidy a cupboard, and the floor network slows sharply within a minute."
+question: "Why does that small cabling act cause a large outage?"
+options:
+  - { id: a, text: "The cable is too short electrically, so every frame becomes a routing loop" }
+  - { id: b, text: "The switch learns a new IP gateway on the spare ports and stops forwarding" }
+  - { id: c, text: "Broadcast traffic gains a TTL at layer 2 and expires after one loop" }
+  - { id: d, text: "Layer 2 has no TTL, so looping frames and broadcasts multiply until links and tables are overwhelmed" }
+answer: [d]
+explanation:
+  correct: "A physical loop lets the same frames circulate and multiply. Unlike routed packets, layer 2 frames carry no hop limit to kill them."
+  wrong:
+    a: "Short cable length is not the cause of a forwarding loop."
+    b: "Learning does not invent a gateway from spare patch leads."
+    c: "There is no layer 2 TTL that ends the circulation."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

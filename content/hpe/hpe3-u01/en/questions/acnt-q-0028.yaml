@@ -1,0 +1,35 @@
+id: acnt-q-0028
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A diagram shows laptops, a switch, a router to the internet, and a ceiling wireless access point plugged into the switch."
+question: "Which box attaches the wireless laptops to the wired LAN?"
+options:
+  - { id: a, text: "The router, because wireless clients join IP networks at the router only" }
+  - { id: b, text: "The wireless access point, connected through a switch port with power where needed" }
+  - { id: c, text: "The switch alone, because switch ports radiate radio for nearby laptops" }
+  - { id: d, text: "The firewall, because wireless traffic must start as filtered traffic" }
+answer: [b]
+explanation:
+  correct: "An access point bridges radio clients onto the wired LAN, normally through a switch port that may also supply power."
+  wrong:
+    a: "The router joins networks at layer 3 and is not the radio attachment point."
+    c: "A wired switch port has no radio by itself."
+    d: "Filtering can occur on the path, but attachment to radio is the access point role."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

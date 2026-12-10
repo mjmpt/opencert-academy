@@ -1,0 +1,35 @@
+id: acnt-q-0063
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A multilayer switch carries VLAN 10 and VLAN 30 trunks correctly. Hosts ping their own gateway, but cross VLAN pings fail."
+question: "Which check most directly targets the remaining fault?"
+options:
+  - { id: a, text: "Verify that the access ports have different cable colours for each VLAN" }
+  - { id: b, text: "Verify that DNS publishes both VLAN names before any ping by number" }
+  - { id: c, text: "Verify that each VLAN routed interface has the correct gateway address, is enabled, and that host gateways point at those interfaces" }
+  - { id: d, text: "Replace the trunk with a hub so both VLANs share one broadcast domain" }
+answer: [c]
+explanation:
+  correct: "Inter VLAN faults after working trunks usually sit at layer 3 gateways or host gateway settings. Routed interface state and addressing are the direct evidence."
+  wrong:
+    a: "Cable colour does not configure routed interfaces."
+    b: "Ping by number removes name resolution from the test."
+    d: "Sharing one broadcast domain would remove the segmentation the design needs."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

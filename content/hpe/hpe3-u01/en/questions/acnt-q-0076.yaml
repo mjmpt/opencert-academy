@@ -1,0 +1,31 @@
+id: acnt-q-0076
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-6.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A phone joins a new SSID and a capture shows beacons, probe exchanges, authentication and association before data flows."
+question: "Which frame family carried the discovery and joining steps?"
+options:
+  - { id: a, text: "Control frames, because beacons reserve the medium for data" }
+  - { id: b, text: "Management frames" }
+  - { id: c, text: "Data frames, because association fields carry user payloads" }
+  - { id: d, text: "Wired Ethernet frames, because wireless joining uses cable headers" }
+answer: [b]
+explanation:
+  correct: "Beacons, probing, authentication and association are management functions that run the cell and membership."
+  wrong:
+    a: "Control frames reserve the medium and acknowledge frames; they do not advertise or join networks."
+    c: "Data frames carry user payloads after membership is established."
+    d: "The 802.11 management exchange happens over the radio link."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

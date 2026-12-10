@@ -1,0 +1,35 @@
+id: acnt-q-0040
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A switch table lists a printer MAC address on port 7 in VLAN 20 after the printer sent a frame from its new desk."
+question: "What does that row prove?"
+options:
+  - { id: a, text: "The switch routed an IP packet to the printer on port 7" }
+  - { id: b, text: "The switch learned that source address on that port and VLAN from incoming traffic" }
+  - { id: c, text: "DHCP reserved port 7 for the printer during lease setup" }
+  - { id: d, text: "The printer broadcast domain ends at port 7 alone" }
+answer: [b]
+explanation:
+  correct: "MAC tables are built from source learning. A row ties a station address to the port and VLAN where it was last seen sending."
+  wrong:
+    a: "Access switching is layer 2 forwarding by MAC, not IP routing."
+    c: "Lease setup does not write switch forwarding rows."
+    d: "The row describes a learned station location, not a whole broadcast boundary by itself."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc826.txt
+    title: "RFC 826, Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Ethernet Address Resolution Protocol"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

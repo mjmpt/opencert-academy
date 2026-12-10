@@ -1,0 +1,35 @@
+id: acnt-q-0068
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lecture theatre gets slow under full occupancy even though signal strength is excellent on every seat."
+question: "Which WiFi 6 feature family directly targets that dense client contention?"
+options:
+  - { id: a, text: "802.11b single stream radio, which maximises sharing in dense rooms" }
+  - { id: b, text: "802.11ax efficiency features such as OFDMA, which serves many clients in slices of one channel" }
+  - { id: c, text: "Wider channels alone in 2.4 GHz, which remove interference by width" }
+  - { id: d, text: "Higher transmit power alone, which slices one channel among more clients" }
+answer: [b]
+explanation:
+  correct: "OFDMA was introduced with ax to improve efficiency when many clients contend for airtime in dense environments."
+  wrong:
+    a: "Legacy b has low rates and no OFDMA slicing."
+    c: "Neighbouring wide 2.4 GHz channels overlap and increase contention."
+    d: "Power enlarges cells and contention; it does not slice a channel among clients."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6
+    title: "Wi-Fi CERTIFIED 6 (Wi-Fi Alliance)"
+    checked: 2026-12-10
+    expect: ["Wi-Fi 6"]
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

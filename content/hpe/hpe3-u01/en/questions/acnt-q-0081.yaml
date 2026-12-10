@@ -1,0 +1,35 @@
+id: acnt-q-0081
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "MAC tables flap and traffic duplicates after a topology change, while switch hardware forwards every frame it is told to forward without errors."
+question: "Which plane owns the root fault in that description?"
+options:
+  - { id: a, text: "The management plane, because SSH sessions can create MAC flapping directly" }
+  - { id: b, text: "The user plane alone, because hardware forwarding invents looped paths by itself" }
+  - { id: c, text: "The control plane, because wrong or unstable path decisions are being executed faithfully by forwarding hardware" }
+  - { id: d, text: "No plane, because flapping tables are only a reporting artefact" }
+answer: [c]
+explanation:
+  correct: "Hardware forwarding executes the state it is given. Unstable learning or spanning tree state is control plane behaviour causing the user visible duplication."
+  wrong:
+    a: "Administration access does not by itself decide forwarding paths."
+    b: "Forwarding hardware does not originate the topology decision that created the loop."
+    d: "Flapping rows are evidence of unstable learned state, not a mere display fault."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
