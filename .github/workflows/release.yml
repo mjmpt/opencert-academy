@@ -112,7 +112,8 @@ jobs:
 
   build-macos:
     needs: [prepare, publish]
-    runs-on: macos-latest
+    # The job cross-compiles both macOS targets; avoid the constrained arm64 queue.
+    runs-on: macos-26-intel
     timeout-minutes: 25
     permissions:
       contents: write
