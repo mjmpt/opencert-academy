@@ -1,0 +1,16 @@
+id: pl300-q-0010
+exam: pl-300
+lang: es
+scenario: "La elaboración de perfiles de una consulta Orders muestra que la columna Amount tiene 12 valores de error y que la columna clave CustomerID tiene 400 valores vacíos."
+question: "¿Qué respuesta coincide con la evidencia? (Elija una.)"
+options:
+  - { id: a, text: "Ocultar ambas columnas y publicar de todos modos" }
+  - { id: b, text: "Eliminar la tabla Orders del modelo" }
+  - { id: c, text: "Reemplazar cada error con cero y cargar el modelo" }
+  - { id: d, text: "Corregir las claves vacías antes de las relaciones e investigar los errores de importe por recuento y causa" }
+explanation:
+  correct: "Los valores de clave vacíos rompen las relaciones y las combinaciones, mientras que un recuento pequeño de errores debe aislarse y dimensionarse antes de elegir un remedio."
+  wrong:
+    a: "Ocultar columnas no repara las claves rotas ni los importes incorrectos."
+    b: "Eliminar la tabla de hechos elimina los datos que el informe debe mostrar."
+    c: "Reemplazar todo con cero oculta el problema de importe y no hace nada por las claves vacías."

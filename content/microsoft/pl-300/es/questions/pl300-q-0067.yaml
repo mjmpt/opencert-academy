@@ -1,0 +1,16 @@
+id: pl300-q-0067
+exam: pl-300
+lang: es
+scenario: "El segmentador Region en la página uno también cambia los totales de la página tres, lo que sorprende a los autores que esperaban un comportamiento local a la página."
+question: "¿Qué configuración crea esa promesa entre páginas? (Elija una.)"
+options:
+  - { id: a, text: "Un parámetro de campo" }
+  - { id: b, text: "Un filtro de drillthrough" }
+  - { id: c, text: "Un segmentador sincronizado delimitado a esas páginas" }
+  - { id: d, text: "Un marcador" }
+explanation:
+  correct: "Los segmentadores sincronizados publican una única selección en las páginas elegidas, por lo que un cambio en una página llega a las demás por diseño."
+  wrong:
+    a: "Los parámetros de campo cambian de campo en lugar de sincronizar selecciones de filtro."
+    b: "Los filtros de drillthrough delimitan las páginas de detalle a un elemento seleccionado."
+    d: "Los marcadores almacenan y reproducen estados guardados en lugar de compartir selecciones de segmentador."

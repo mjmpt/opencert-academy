@@ -1,0 +1,17 @@
+id: pl300-q-0078
+exam: pl-300
+lang: es
+scenario: "Las partes interesadas citan promedios para cada pregunta en una reunión de dirección."
+question: "¿Qué dos correspondencias entre estadística y pregunta son correctas? (Elija dos.)"
+options:
+  - { id: a, text: "El tamaño típico de pedido con distorsión requiere una suma de todos los pedidos" }
+  - { id: b, text: "Las preguntas sobre intervalos futuros requieren solo una línea constante" }
+  - { id: c, text: "Las preguntas sobre nivel de servicio requieren solo la media" }
+  - { id: d, text: "El tamaño típico de pedido con distorsión requiere una mediana" }
+  - { id: e, text: "Las preguntas sobre dispersión y nivel de servicio requieren un percentil" }
+explanation:
+  correct: "Las medianas describen valores típicos con distorsión, y los percentiles responden preguntas de dispersión y umbral que las medias ocultan."
+  wrong:
+    a: "Una suma total responde preguntas de total, no el tamaño típico de pedido."
+    b: "Los intervalos futuros proceden de pronósticos con bandas, no de líneas constantes."
+    c: "Las medias ocultan el comportamiento de la cola del que dependen los niveles de servicio."

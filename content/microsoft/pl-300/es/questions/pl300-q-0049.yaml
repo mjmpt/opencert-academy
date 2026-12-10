@@ -1,0 +1,16 @@
+id: pl300-q-0049
+exam: pl-300
+lang: es
+scenario: "Un informe DirectQuery se ralentiza cuando los usuarios exploran rutas de exploración jerárquica nuevas. Las consultas repetidas solicitan totales diarios por producto."
+question: "¿Qué optimización encaja con el patrón? (Elija una.)"
+options:
+  - { id: a, text: "Más columnas calculadas en la tabla de hechos" }
+  - { id: b, text: "Modo de gateway personal en un equipo portátil" }
+  - { id: c, text: "Marcadores para cada ruta de exploración jerárquica" }
+  - { id: d, text: "Agregaciones en el grano diario por producto para que las consultas respondan desde resúmenes" }
+explanation:
+  correct: "Las agregaciones resumen previamente las consultas repetidas en un grano más grueso y responden a las rutas de exploración jerárquica habituales sin analizar el detalle cada vez."
+  wrong:
+    a: "Las columnas calculadas añaden detalle almacenado y no resumen las consultas DirectQuery."
+    b: "El modo del gateway no cambia la economía del grano de consulta."
+    c: "Los marcadores presentan estados guardados en lugar de acelerar las consultas al origen."

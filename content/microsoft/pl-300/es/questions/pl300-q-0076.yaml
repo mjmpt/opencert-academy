@@ -1,0 +1,16 @@
+id: pl300-q-0076
+exam: pl-300
+lang: es
+scenario: "Los usuarios escriben preguntas como ventas por región el último trimestre y esperan gráficos razonables, pero las respuestas utilizan nombres de campo crípticos."
+question: "¿Qué trabajo en el modelo mejora más Q and A? (Elija una.)"
+options:
+  - { id: a, text: "Renombrar los campos en lenguaje del usuario y agregar sinónimos para los términos comunes" }
+  - { id: b, text: "Publicar más marcadores" }
+  - { id: c, text: "Habilitar el filtrado bidireccional" }
+  - { id: d, text: "Agregar líneas constantes a cada visual" }
+explanation:
+  correct: "Q and A crea visuales a partir de nombres de campo y sinónimos, por lo que los nombres en lenguaje empresarial son el punto de mayor impacto."
+  wrong:
+    b: "Los marcadores presentan estados guardados y no mejoran la asignación del lenguaje natural."
+    c: "La dirección del filtro no enseña vocabulario a Q and A."
+    d: "Las líneas de referencia no afectan al análisis de la pregunta."

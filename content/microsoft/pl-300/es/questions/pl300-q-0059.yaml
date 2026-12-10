@@ -1,0 +1,16 @@
+id: pl300-q-0059
+exam: pl-300
+lang: es
+scenario: "Los usuarios citan un gráfico como ventas en dólares únicos cuando el eje se creó desde una medida ya dividida entre 1000, sin unidades en el título."
+question: "¿Cuál es el mejor diseño preventivo? (Elija una.)"
+options:
+  - { id: a, text: "Ordenar de forma descendente" }
+  - { id: b, text: "Agregar más colores al gráfico" }
+  - { id: c, text: "Nombrar la medida y el título con unidades como Ventas en miles de USD" }
+  - { id: d, text: "Eliminar el eje" }
+explanation:
+  correct: "Las unidades incorporadas en los nombres de las medidas y en los títulos viajan con las exportaciones y las capturas de pantalla, y evitan lecturas erróneas de la escala."
+  wrong:
+    a: "La ordenación cambia el orden, no la interpretación de las unidades."
+    b: "Los colores no comunican la escala numérica."
+    d: "Eliminar el eje elimina la evidencia que necesitan los lectores."

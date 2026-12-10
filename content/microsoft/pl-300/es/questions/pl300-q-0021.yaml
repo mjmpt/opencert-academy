@@ -1,0 +1,16 @@
+id: pl300-q-0021
+exam: pl-300
+lang: es
+scenario: "Después de expandir tras una combinación, el recuento de filas salta de 100000 pedidos a 340000 filas. Los pedidos se duplicaron."
+question: "¿Cuál es la causa más probable? (Elija una.)"
+options:
+  - { id: a, text: "La tabla Orders necesita una medida DAX en su lugar" }
+  - { id: b, text: "Los left outer join siempre triplican los recuentos de filas" }
+  - { id: c, text: "El paso de expansión necesita más columnas seleccionadas" }
+  - { id: d, text: "La tabla de búsqueda tiene claves duplicadas, por lo que la expansión multiplica las filas de hechos" }
+explanation:
+  correct: "Expandir una búsqueda con claves duplicadas hace coincidir cada fila de hechos con varias filas de dimensión e infla el resultado."
+  wrong:
+    a: "La elección de medida no cambia los recuentos de filas en una consulta."
+    b: "Los left outer join conservan las filas de la izquierda; el crecimiento indica coincidencias no únicas a la derecha."
+    c: "Seleccionar más campos no multiplica las filas."

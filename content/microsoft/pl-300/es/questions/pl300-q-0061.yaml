@@ -1,0 +1,16 @@
+id: pl300-q-0061
+exam: pl-300
+lang: es
+scenario: "Un presentador debe mostrar primero la misma página para todas las regiones y después filtrada para West, sin duplicar la página."
+question: "¿Qué función presenta ambos estados desde una sola página? (Elija una.)"
+options:
+  - { id: a, text: "Una segunda copia de cada visual" }
+  - { id: b, text: "Un diseño para teléfono" }
+  - { id: c, text: "Una línea constante" }
+  - { id: d, text: "Marcadores capturados para cada estado, activados mediante botones" }
+explanation:
+  correct: "Los marcadores almacenan el estado completo de la página, por lo que los botones pueden presentar la misma página con filtros guardados distintos."
+  wrong:
+    a: "Los visuales duplicados dividen el mantenimiento y no corresponden al patrón de marcadores."
+    b: "El diseño para teléfono reorganiza los visuales para pantallas pequeñas en lugar de presentar estados."
+    c: "Las líneas constantes son ayudas analíticas de referencia, no estados de página guardados."

@@ -1,0 +1,16 @@
+id: pl300-q-0090
+exam: pl-300
+lang: es
+scenario: "Los usuarios confían en un informe hermano no certificado por encima del modelo financiero gobernado, y circulan copias obsoletas."
+question: "¿Qué rutina de gobernanza aborda la confianza y la vigencia? (Elija una.)"
+options:
+  - { id: a, text: "Agregar filtros bidireccionales al modelo certificado" }
+  - { id: b, text: "Publicar más copias en áreas de trabajo" }
+  - { id: c, text: "Certificar el modelo gobernado y retirar o volver a certificar los elementos obsoletos mediante revisiones de uso" }
+  - { id: d, text: "Cambiar el nombre de cada informe para que comience con Finance" }
+explanation:
+  correct: "La certificación de respaldo guía a los usuarios hacia contenido confiable, y la retirada basada en el uso elimina a los competidores obsoletos."
+  wrong:
+    a: "La dirección del filtro no comunica el estado de respaldo."
+    b: "Más copias multiplican el problema de circulación."
+    d: "El nombre por sí solo no marca la confianza ni elimina las copias obsoletas."

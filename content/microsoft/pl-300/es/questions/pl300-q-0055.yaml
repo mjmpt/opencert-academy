@@ -1,0 +1,17 @@
+id: pl300-q-0055
+exam: pl-300
+lang: es
+scenario: "Un visual ignora la región de la página mientras que los demás visuales la respetan. El panel de filtros muestra un filtro oculto de nivel de visual en ese gráfico."
+question: "¿Qué dos acciones siguen? (Elija dos.)"
+options:
+  - { id: a, text: "Duplicar la página para el gráfico" }
+  - { id: b, text: "Habilitar el filtrado bidireccional" }
+  - { id: c, text: "Inspeccionar el ámbito del filtro en el panel de filtros para ese visual" }
+  - { id: d, text: "Eliminar el filtro oculto de nivel de visual o alinearlo con la intención de la página" }
+  - { id: e, text: "Reescribir cada medida de la página" }
+explanation:
+  correct: "Las capas de ámbito del filtro explican los visuales que discrepan, y eliminar el filtro oculto restablece el contexto previsto de la página."
+  wrong:
+    a: "Duplicar páginas perpetúa el filtro incoherente."
+    b: "El filtrado bidireccional no repara un filtro oculto de visual."
+    e: "Las reescrituras de medidas son innecesarias cuando la causa es la ubicación del filtro."

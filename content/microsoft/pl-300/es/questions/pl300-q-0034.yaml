@@ -1,0 +1,16 @@
+id: pl300-q-0034
+exam: pl-300
+lang: es
+scenario: "Los autores nuevos de informes siguen seleccionando columnas clave auxiliares y tablas de preparación en un panel de campos desordenado."
+question: "¿Qué paso de acabado del modelo ayuda más? (Elija una.)"
+options:
+  - { id: a, text: "Ordenar los campos alfabéticamente" }
+  - { id: b, text: "Publicar las tablas de preparación como informes" }
+  - { id: c, text: "Agregar más visuales para que los autores permanezcan en la página" }
+  - { id: d, text: "Renombrar los campos con lenguaje empresarial, agregar descripciones y ocultar las claves y los elementos auxiliares de la vista de informe" }
+explanation:
+  correct: "Unos nombres limpios, unas descripciones y unos elementos internos ocultos hacen que el panel de campos sea fiable y reducen la selección de campos incorrectos."
+  wrong:
+    a: "La ordenación alfabética deja visibles los nombres crípticos y los elementos auxiliares."
+    b: "Publicar las tablas de preparación expone los elementos internos a las audiencias."
+    c: "Más visuales no corrigen los errores de selección de campos."

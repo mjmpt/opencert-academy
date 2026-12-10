@@ -1,0 +1,17 @@
+id: pl300-q-0060
+exam: pl-300
+lang: es
+scenario: "Una lista de verificación de revisión empareja preguntas de las partes interesadas con familias de gráficos antes de crear las páginas."
+question: "¿Qué dos elecciones emparejan correctamente una pregunta empresarial con una familia visual? (Elija dos.)"
+options:
+  - { id: a, text: "Qué categoría es la mayor requiere un gráfico de barras" }
+  - { id: b, text: "Cómo evolucionan los valores en el tiempo requiere un gráfico de líneas" }
+  - { id: c, text: "Cómo se relacionan el precio y el volumen requiere un visual de tarjeta" }
+  - { id: d, text: "Cómo se distribuyen los valores requiere un gráfico circular" }
+  - { id: e, text: "Qué pedido se seleccionó requiere una línea de pronóstico" }
+explanation:
+  correct: "La comparación encaja con las barras y la tendencia encaja con las líneas sobre un eje temporal, mientras que las preguntas de relación y de distribución necesitan sus propias familias."
+  wrong:
+    c: "Las preguntas de relación necesitan gráficos de dispersión, no una sola tarjeta."
+    d: "Las preguntas de distribución necesitan histogramas, no gráficos circulares."
+    e: "El detalle del pedido seleccionado pertenece al drillthrough, no al pronóstico."

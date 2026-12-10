@@ -1,0 +1,17 @@
+id: pl300-q-0089
+exam: pl-300
+lang: es
+scenario: "Un modelo financiero se compartió mediante un vínculo a una carpeta y llegó a un contratista no previsto."
+question: "¿Qué dos capas de gobernanza habrían ayudado en el momento de la decisión? (Elija dos.)"
+options:
+  - { id: a, text: "Audiencias de área de trabajo y de aplicación con privilegios mínimos en lugar de vínculos a carpetas" }
+  - { id: b, text: "Un tamaño de lienzo mayor" }
+  - { id: c, text: "Más marcadores en el informe" }
+  - { id: d, text: "Una línea de pronóstico en la página de portada" }
+  - { id: e, text: "Una etiqueta de confidencialidad Confidential que hace visibles las reglas de tratamiento" }
+explanation:
+  correct: "Las etiquetas de clasificación señalan el tratamiento confidencial, y las audiencias delimitadas sustituyen a los vínculos amplios que crearon la exposición."
+  wrong:
+    b: "El tamaño del lienzo no afecta a la clasificación ni al acceso."
+    c: "Los marcadores no rigen quién recibe el contenido."
+    d: "Los pronósticos no controlan la distribución ni la clasificación."

@@ -1,0 +1,17 @@
+id: pl300-q-0033
+exam: pl-300
+lang: es
+scenario: "Un informe lento muestra filtros que cruzan todo el modelo después de habilitar el filtrado bidireccional en todas partes para corregir un solo visual."
+question: "¿Qué dos correcciones son adecuadas? (Elija dos.)"
+options:
+  - { id: a, text: "Justificar cualquier filtro bidireccional restante con una necesidad declarada de muchos a muchos" }
+  - { id: b, text: "Habilitar el filtrado bidireccional en cada relación" }
+  - { id: c, text: "Reemplazar las tablas de dimensiones por columnas de texto planas en las tablas de hechos" }
+  - { id: d, text: "Ocultar las relaciones inactivas para que nadie las vea" }
+  - { id: e, text: "Volver las relaciones a la dirección única de dimensión a tabla de hechos como valor predeterminado" }
+explanation:
+  correct: "El filtrado en dirección única es el valor predeterminado seguro en un esquema en estrella, y el filtrado bidireccional debe ser una excepción justificada en lugar de un ajuste general."
+  wrong:
+    b: "El filtrado bidireccional general es la causa de la propagación por todo el modelo."
+    c: "Las columnas de texto en las tablas de hechos abandonan las rutas de filtro en estrella."
+    d: "Ocultar las relaciones no cambia su comportamiento de filtrado."

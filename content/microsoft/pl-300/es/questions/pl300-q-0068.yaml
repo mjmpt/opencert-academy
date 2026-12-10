@@ -1,0 +1,17 @@
+id: pl300-q-0068
+exam: pl-300
+lang: es
+scenario: "Una revisión de publicación de un informe abarca la accesibilidad y la visualización en teléfono para ejecutivos."
+question: "¿Qué dos decisiones de diseño favorecen informes accesibles y adecuados para teléfono? (Elija dos.)"
+options:
+  - { id: a, text: "Transmitir el significado con etiquetas de texto además de con el color" }
+  - { id: b, text: "Diseñar un diseño vertical para teléfono que comience con tarjetas de titular" }
+  - { id: c, text: "Codificar el significado solo con el color" }
+  - { id: d, text: "Publicar el lienzo ancho de escritorio sin cambios en los teléfonos" }
+  - { id: e, text: "Ordenar los visuales de forma que la secuencia de tabulaciones desordene la historia" }
+explanation:
+  correct: "La codificación redundante con texto sirve a los lectores con daltonismo, y un diseño para teléfono diseñado coloca primero los valores principales en un flujo vertical."
+  wrong:
+    c: "El color por sí solo excluye a los lectores que no pueden distinguir los tonos."
+    d: "Los lienzos anchos sin cambios obligan a desplazar la vista en los teléfonos."
+    e: "El orden desordenado interrumpe la navegación con teclado y con lector de pantalla."

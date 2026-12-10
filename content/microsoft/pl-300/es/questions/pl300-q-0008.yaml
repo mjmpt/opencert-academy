@@ -1,0 +1,16 @@
+id: pl300-q-0008
+exam: pl-300
+lang: es
+scenario: "Un archivo de Desktop actualiza datos desde una ruta local sin errores. Después de publicar, el mismo informe muestra valores desactualizados y el historial de actualización muestra errores de ruta."
+question: "¿Cuál es el mejor diagnóstico? (Elija una.)"
+options:
+  - { id: a, text: "Las medidas son incorrectas, por lo que los totales permanecen desactualizados" }
+  - { id: b, text: "Desktop puede llegar a rutas que el servicio no puede alcanzar, por lo que la ruta de actualización publicada está rota" }
+  - { id: c, text: "El lienzo necesita un diseño para teléfono antes de que la actualización funcione" }
+  - { id: d, text: "El informe necesita más marcadores para actualizarse" }
+explanation:
+  correct: "El éxito local en Desktop no demuestra la accesibilidad del servicio; la actualización publicada necesita una ruta o un gateway que el servicio pueda usar realmente."
+  wrong:
+    a: "La lógica de medidas no causa errores de ruta de archivo en el historial de actualización."
+    c: "El diseño para teléfono afecta a la presentación, no a la ejecución de la actualización."
+    d: "Los marcadores almacenan vistas y no afectan a la accesibilidad al origen."

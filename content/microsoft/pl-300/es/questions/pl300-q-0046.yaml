@@ -1,0 +1,16 @@
+id: pl300-q-0046
+exam: pl-300
+lang: es
+scenario: "Una página de informe tarda más de un minuto en representarse. El equipo lleva semanas adivinando correcciones."
+question: "¿Cuál es el primer paso profesional? (Elija una.)"
+options:
+  - { id: a, text: "Agregar más medidas a la página" }
+  - { id: b, text: "Volver a publicar al final del día" }
+  - { id: c, text: "Habilitar el filtrado bidireccional en todas partes" }
+  - { id: d, text: "Grabar la página en Performance Analyzer e inspeccionar las duraciones por visual" }
+explanation:
+  correct: "Performance Analyzer clasifica los visuales por tiempo de consulta DAX y tiempo de visualización, y sustituye las conjeturas por evidencia."
+  wrong:
+    a: "Más medidas aumentan el costo de la página antes de conocer la causa."
+    b: "Volver a publicar repite las mismas consultas que ya son lentas."
+    c: "El filtrado bidireccional cambia la propagación y a menudo añade costo sin diagnóstico."

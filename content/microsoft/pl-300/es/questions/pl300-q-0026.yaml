@@ -1,0 +1,16 @@
+id: pl300-q-0026
+exam: pl-300
+lang: es
+scenario: "Un modelo muestra muchas tablas auxiliares de preparación en el panel de campos. Las consultas posteriores dependen de esas tablas auxiliares."
+question: "¿Qué configuración de consulta limpia el panel sin romper las dependencias? (Elija una.)"
+options:
+  - { id: a, text: "Ocultar las tablas solo en la vista del modelo" }
+  - { id: b, text: "Renombrar las auxiliares con un guion bajo inicial" }
+  - { id: c, text: "Eliminar cada consulta de preparación" }
+  - { id: d, text: "Desactivar la carga de las consultas de preparación manteniendo las referencias" }
+explanation:
+  correct: "Desactivar la carga mantiene las consultas de preparación fuera del modelo mientras las consultas de referencia posteriores siguen usándolas."
+  wrong:
+    a: "Ocultar afecta a la presentación, pero las auxiliares cargadas siguen ocupando el modelo."
+    b: "Renombrar no cambia el comportamiento de carga."
+    c: "Eliminar las auxiliares rompe las consultas que hacen referencia a ellas."

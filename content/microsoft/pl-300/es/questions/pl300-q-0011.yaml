@@ -1,0 +1,17 @@
+id: pl300-q-0011
+exam: pl-300
+lang: es
+scenario: "Una vista de distribución muestra un valor de Region que concentra casi todas las filas, e importes con una cola larga diez veces mayor que la mediana."
+question: "¿Qué dos conclusiones de elaboración de perfiles son adecuadas? (Elija dos.)"
+options:
+  - { id: a, text: "Promediar los importes y publicar sin señalar la asimetría" }
+  - { id: b, text: "Renombrar la columna Region para corregir la distribución" }
+  - { id: c, text: "Confirmar con el propietario de los datos si la categoría dominante y los importes grandes son eventos empresariales reales" }
+  - { id: d, text: "Eliminar todos los importes grandes como presuntos errores antes de comprobarlos" }
+  - { id: e, text: "Comprobar si un valor predeterminado se escribió en la columna Region en el origen" }
+explanation:
+  correct: "Las categorías dominantes y los valores atípicos necesitan confirmación frente al comportamiento del origen y la realidad empresarial antes de cualquier decisión de limpieza."
+  wrong:
+    a: "Promediar sin señalar la asimetría representa mal los pedidos típicos."
+    b: "Renombrar una columna no cambia su distribución de valores."
+    d: "Eliminar importes grandes sin comprobarlos puede borrar ventas importantes reales."

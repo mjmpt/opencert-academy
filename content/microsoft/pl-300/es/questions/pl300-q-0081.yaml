@@ -1,0 +1,16 @@
+id: pl300-q-0081
+exam: pl-300
+lang: es
+scenario: "Crear un contenedor asignado a una etapa de una canalización de implementación en el servicio utiliza un ____."
+question: "Complete el término: cada etapa de la canalización asigna un ____ para contener sus elementos."
+options:
+  - { id: a, text: "dataset" }
+  - { id: b, text: "bookmark" }
+  - { id: c, text: "slicer" }
+  - { id: d, text: "workspace" }
+explanation:
+  correct: "Las etapas de las canalizaciones de implementación asignan áreas de trabajo, por lo que cada etapa contiene su propio conjunto de elementos implementados."
+  wrong:
+    a: "Un dataset es un elemento dentro de un área de trabajo, no el contenedor de la etapa."
+    b: "Un marcador es una vista guardada dentro de un informe."
+    c: "Un segmentador es un filtro visual, no un contenedor de etapa."

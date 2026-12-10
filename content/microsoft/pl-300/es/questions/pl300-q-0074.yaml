@@ -1,0 +1,16 @@
+id: pl300-q-0074
+exam: pl-300
+lang: es
+scenario: "Key influencers clasifica Category y Region como las correlaciones más fuertes de una caída de ventas. El equipo desea anunciar la causa a la dirección."
+question: "¿Qué paso debe preceder al anuncio? (Elija una.)"
+options:
+  - { id: a, text: "Agregar los campos como segmentadores y detenerse" }
+  - { id: b, text: "Enviar la captura de la clasificación sin contexto" }
+  - { id: c, text: "Publicar la clasificación de factores influyentes como causa demostrada" }
+  - { id: d, text: "Confirmar los factores en un gráfico sencillo con filtros idénticos y cuantificar el efecto" }
+explanation:
+  correct: "Las clasificaciones exploratorias sugieren hipótesis, por lo que confirmarlas en un gráfico sencillo con filtros coincidentes y efectos cuantificados debe preceder a las conclusiones."
+  wrong:
+    a: "Los segmentadores por sí solos no verifican la magnitud del factor."
+    b: "Una captura sin contexto invita a la interpretación errónea que penaliza el examen."
+    c: "La asociación en un visual de factores influyentes no es una causalidad demostrada."

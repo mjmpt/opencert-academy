@@ -1,0 +1,16 @@
+id: pl300-q-0035
+exam: pl-300
+lang: es
+scenario: "La exploración jerárquica de año a trimestre a mes requiere construir varios campos manualmente en cada visual, y los nombres de los meses aparecen desordenados."
+question: "¿Qué características del modelo resuelven ambos síntomas? (Elija una.)"
+options:
+  - { id: a, text: "Año y mes desnormalizados en texto en cada fila de hechos" }
+  - { id: b, text: "Una jerarquía de fechas junto con atributos de mes ordenados por número de mes en una tabla de calendario" }
+  - { id: c, text: "Columnas de texto de mes ordenadas alfabéticamente en la tabla de hechos" }
+  - { id: d, text: "Más marcadores en cada página" }
+explanation:
+  correct: "Las jerarquías codifican las rutas de exploración jerárquica, y un calendario con ordenación por número de mes presenta los meses en orden cronológico."
+  wrong:
+    a: "El texto repetido en las tablas de hechos abandona el modelo de calendario."
+    c: "La ordenación alfabética del texto coloca abril antes de enero y reside en la tabla incorrecta."
+    d: "Los marcadores almacenan vistas en lugar de la estructura de exploración jerárquica."

@@ -1,0 +1,17 @@
+id: pl300-q-0043
+exam: pl-300
+lang: es
+scenario: "Las ventas del año anterior deben respetar el filtro de región actual, pero desplazar el filtro de fecha un año atrás."
+question: "¿Qué dos elementos son necesarios? (Elija dos.)"
+options:
+  - { id: a, text: "Una columna almacenada del año anterior actualizada a diario" }
+  - { id: b, text: "Filtrado bidireccional en el calendario" }
+  - { id: c, text: "Una tabla de fechas continua marcada como tabla de fechas" }
+  - { id: d, text: "CALCULATE con una función de desplazamiento de fechas como SAMEPERIODLASTYEAR" }
+  - { id: e, text: "Una columna de texto de mes ordenada alfabéticamente" }
+explanation:
+  correct: "La inteligencia de tiempo necesita un calendario continuo marcado, y CALCULATE aplica el desplazamiento de fechas dentro de la medida."
+  wrong:
+    a: "Las columnas almacenadas del año anterior congelan valores por fila e ignoran el contexto de filtro de fecha."
+    b: "El filtrado bidireccional del calendario no es un requisito previo para las medidas del año anterior."
+    e: "Los meses en texto no pueden impulsar desplazamientos de fecha fiables."

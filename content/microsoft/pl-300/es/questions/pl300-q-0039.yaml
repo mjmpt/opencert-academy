@@ -1,0 +1,16 @@
+id: pl300-q-0039
+exam: pl-300
+lang: es
+scenario: "Una medida de participación en el total debe ignorar el segmentador de región en el denominador y mantener el segmentador de año."
+question: "Complete el patrón: CALCULATE(SUM(FactOrders[Amount]), ____(DimCustomer[Region]))"
+options:
+  - { id: a, text: "SELECTEDVALUE" }
+  - { id: b, text: "ALL" }
+  - { id: c, text: "VALUES" }
+  - { id: d, text: "FILTER" }
+explanation:
+  correct: "ALL sobre la columna Region borra solo el filtro de esa columna dentro de CALCULATE, mientras que otros segmentadores como Year permanecen activos."
+  wrong:
+    a: "SELECTEDVALUE devuelve un único valor seleccionado en lugar de borrar filtros."
+    c: "VALUES devuelve los miembros visibles en lugar de borrar el filtro."
+    d: "FILTER devuelve una tabla filtrada y no es el patrón para borrar filtros en este caso."

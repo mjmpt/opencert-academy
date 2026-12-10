@@ -1,0 +1,17 @@
+id: pl300-q-0075
+exam: pl-300
+lang: es
+scenario: "Un responsable hace clic dentro de un árbol de descomposición desde el total de la empresa hasta una región, después una categoría y luego un producto que explica la mayor parte de una caída."
+question: "¿Qué dos hábitos de lectura importan? (Elija dos.)"
+options:
+  - { id: a, text: "Cambiar los filtros durante el recorrido y comparar nodos entre contextos distintos" }
+  - { id: b, text: "Tratar el orden del primer nivel como prueba de causalidad" }
+  - { id: c, text: "Leer cada nodo como una proporción de su nodo superior antes de profundizar" }
+  - { id: d, text: "Confirmar el porcentaje de una rama pequeña antes de tratarla como significativa" }
+  - { id: e, text: "Ignorar los valores de los nodos y leer solo los colores" }
+explanation:
+  correct: "Las proporciones respecto al nodo superior muestran la importancia durante el recorrido, y las ramas pequeñas necesitan confirmación antes de que sus porcentajes orienten decisiones."
+  wrong:
+    a: "Cambiar los filtros durante el recorrido rompe la cadena de proporciones respecto al nodo superior."
+    b: "El orden de niveles enmarca la exploración y no prueba la causalidad."
+    e: "Los valores y las proporciones de los nodos aportan la evidencia, no solo el color."

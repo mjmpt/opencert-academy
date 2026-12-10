@@ -1,0 +1,16 @@
+id: pl300-q-0052
+exam: pl-300
+lang: es
+scenario: "Las partes interesadas preguntan qué región creció más rápido en los últimos dieciocho meses."
+question: "¿Qué familia de visuales encaja con la pregunta de tendencia? (Elija una.)"
+options:
+  - { id: a, text: "Gráfico circular de participación regional" }
+  - { id: b, text: "Gráfico de líneas con el tiempo en el eje" }
+  - { id: c, text: "Tarjeta que muestra solo el total del mes más reciente" }
+  - { id: d, text: "Tabla de cada línea de pedido" }
+explanation:
+  correct: "Una tendencia en el tiempo pertenece a un eje temporal, que un gráfico de líneas proporciona para comparar el movimiento regional."
+  wrong:
+    a: "Un gráfico circular muestra la composición en un momento en lugar del cambio en el tiempo."
+    c: "Una sola tarjeta oculta el movimiento de dieciocho meses."
+    d: "El detalle por pedido oculta la tendencia regional objeto de la pregunta."

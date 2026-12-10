@@ -1,0 +1,16 @@
+id: pl300-q-0013
+exam: pl-300
+lang: es
+scenario: "Los importes llegan con símbolos de moneda y separadores de miles, por lo que la medida SUM devuelve valores en blanco."
+question: "Complete la idea de Power Query: analice el texto como número eliminando primero los símbolos con la función M ____."
+options:
+  - { id: a, text: "Table.RemoveColumns" }
+  - { id: b, text: "List.Remove" }
+  - { id: c, text: "Number.FromText" }
+  - { id: d, text: "Text.Remove" }
+explanation:
+  correct: "Text.Remove elimina los símbolos de moneda y los separadores para que la conversión numérica posterior pueda realizarse."
+  wrong:
+    a: "Table.RemoveColumns elimina columnas completas en lugar de caracteres dentro de los valores."
+    b: "List.Remove elimina elementos de una lista, no caracteres del texto."
+    c: "Number.FromText convierte el texto, pero no elimina primero los símbolos."

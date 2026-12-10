@@ -1,0 +1,16 @@
+id: pl300-q-0072
+exam: pl-300
+lang: es
+scenario: "Un día supera ampliamente el patrón en una serie diaria de ingresos por lo demás uniforme durante una promoción conocida."
+question: "¿Qué función señala el punto para su investigación? (Elija una.)"
+options:
+  - { id: a, text: "La detección de anomalías en el visual de serie temporal" }
+  - { id: b, text: "Una línea constante en el valor del pico" }
+  - { id: c, text: "Un gráfico circular de días de la semana" }
+  - { id: d, text: "Ordenar el eje en orden descendente" }
+explanation:
+  correct: "La detección de anomalías resalta los puntos que se desvían del patrón esperado para que el analista pueda investigar causas como la promoción."
+  wrong:
+    b: "Las líneas constantes marcan objetivos, no desviaciones."
+    c: "Los gráficos circulares de días de la semana no evalúan el patrón de la serie temporal."
+    d: "Ordenar en orden descendente destruye el orden temporal que necesita la detección de anomalías."

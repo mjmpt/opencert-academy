@@ -1,0 +1,16 @@
+id: pl300-q-0063
+exam: pl-300
+lang: es
+scenario: "Los usuarios hacen clic en un cliente en un gráfico de resumen y necesitan las líneas de pedido de ese cliente solamente en una página de detalle."
+question: "¿Qué configuración ofrece ese comportamiento? (Elija una.)"
+options:
+  - { id: a, text: "Una línea constante en el total del cliente" }
+  - { id: b, text: "Un marcador llamado Customer Detail" }
+  - { id: c, text: "Una página de drillthrough con un filtro de drillthrough en Customer" }
+  - { id: d, text: "Un segmentador sincronizado en todas las páginas" }
+explanation:
+  correct: "Drillthrough lleva el cliente seleccionado como contexto de filtro a la página de detalle, donde el filtro configurado delimita cada visual."
+  wrong:
+    a: "Las líneas de referencia no permiten navegar ni filtrar páginas de detalle."
+    b: "Los marcadores reproducen estados de página guardados en lugar del contexto del elemento seleccionado."
+    d: "Los segmentadores sincronizados comparten una única selección, pero no llevan un elemento seleccionado a una página de detalle."

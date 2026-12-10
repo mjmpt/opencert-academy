@@ -1,0 +1,17 @@
+id: pl300-q-0002
+exam: pl-300
+lang: es
+scenario: "Un equipo debe actualizar informes desde una base de datos en la red local para 40 usuarios. La actualización debe resistir la aplicación de parches en cualquier servidor individual."
+question: "¿Qué dos acciones apoyan una actualización fiable? (Elija dos.)"
+options:
+  - { id: a, text: "Almacenar las credenciales del origen de datos en la configuración del conjunto de datos publicado" }
+  - { id: b, text: "Editar las credenciales dentro de cada archivo de informe antes de publicar" }
+  - { id: c, text: "Importar los datos a mano cada mañana desde Desktop" }
+  - { id: d, text: "Usar el modo personal del gateway en el portátil del analista principal" }
+  - { id: e, text: "Instalar el gateway standard en servidores duraderos y agruparlos en un clúster" }
+explanation:
+  correct: "El modo standard del gateway admite clústeres para lograr resiliencia, y las credenciales publicadas se administran en la configuración del conjunto de datos en el servicio."
+  wrong:
+    b: "Los archivos de informe no contienen el almacén de credenciales del servicio que usa la actualización programada."
+    c: "Las importaciones manuales cada mañana no proporcionan una actualización programada fiable para 40 usuarios."
+    d: "El modo personal depende de una persona y de un equipo, lo que contradice el requisito de resiliencia."

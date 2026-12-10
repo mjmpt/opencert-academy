@@ -1,0 +1,16 @@
+id: pl300-q-0018
+exam: pl-300
+lang: es
+scenario: "Un puñado de pedidos de prueba con importes de 1 se encuentra en el extracto de producción y distorsiona el promedio de una categoría pequeña."
+question: "¿Qué tratamiento es el más defendible? (Elija una.)"
+options:
+  - { id: a, text: "Dejar las filas y añadir una nota al pie en un visual" }
+  - { id: b, text: "Eliminar toda la categoría del modelo" }
+  - { id: c, text: "Reemplazar todos los errores de importe con cero en cada columna" }
+  - { id: d, text: "Filtrar las filas de prueba con una regla declarada y documentarla" }
+explanation:
+  correct: "Las filas de prueba conocidas deben filtrarse con una regla explícita y documentada para que el alcance permanezca honesto y auditable."
+  wrong:
+    a: "Una nota al pie no impide que las filas distorsionen los cálculos en todas partes."
+    b: "Eliminar una categoría real elimina datos empresariales legítimos."
+    c: "El reemplazo general excede el alcance de las filas de prueba conocidas."

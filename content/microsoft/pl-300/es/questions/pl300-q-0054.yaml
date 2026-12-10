@@ -1,0 +1,16 @@
+id: pl300-q-0054
+exam: pl-300
+lang: es
+scenario: "Una medida debe dividir el importe de descuento entre el importe de ventas de forma segura."
+question: "Complete la llamada DAX: Avg Discount equivale a ____(SUM(FactOrders[DiscountAmount]), SUM(FactOrders[Amount]))"
+options:
+  - { id: a, text: "SAFE_DIVIDE" }
+  - { id: b, text: "RATIO" }
+  - { id: c, text: "DIVIDE" }
+  - { id: d, text: "DIVIDES" }
+explanation:
+  correct: "DIVIDE realiza la división y devuelve un resultado alternativo en blanco cuando falta el denominador."
+  wrong:
+    a: "SAFE_DIVIDE no es un nombre de función de DAX."
+    b: "RATIO no es la función de división de DAX."
+    d: "DIVIDES no es un nombre de función de DAX."

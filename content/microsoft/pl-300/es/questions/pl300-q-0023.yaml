@@ -1,0 +1,16 @@
+id: pl300-q-0023
+exam: pl-300
+lang: es
+scenario: "Un analista debe auditar las filas de hechos que no tienen una fila de dimensión coincidente, sin cambiar la tabla de hechos."
+question: "¿Qué tipo de combinación enumera solo las filas de hechos sin coincidencia? (Elija una.)"
+options:
+  - { id: a, text: "Full outer join" }
+  - { id: b, text: "Inner join" }
+  - { id: c, text: "Right outer join" }
+  - { id: d, text: "Left anti join" }
+explanation:
+  correct: "Un left anti join devuelve solo las filas de la tabla izquierda sin coincidencia a la derecha, que es el patrón de auditoría de huérfanos."
+  wrong:
+    a: "Full outer conserva filas de ambos lados, incluidas las filas coincidentes."
+    b: "Inner devuelve solo coincidencias, lo contrario de la necesidad de auditoría."
+    c: "Right outer conserva todas las filas de búsqueda y los hechos coincidentes, no los hechos huérfanos."

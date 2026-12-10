@@ -1,0 +1,16 @@
+id: pl300-q-0009
+exam: pl-300
+lang: es
+scenario: "Un requisito de modelo compuesto indica que una tabla de hechos de tres mil millones de filas debe permanecer en directo, mientras que las dimensiones pequeñas de producto deben importarse para ganar velocidad."
+question: "¿Qué diseño coincide con el requisito? (Elija una.)"
+options:
+  - { id: a, text: "Usar DirectQuery para todas las tablas, incluidas las dimensiones pequeñas" }
+  - { id: b, text: "Combinar modos de almacenamiento por tabla en un único modelo compuesto" }
+  - { id: c, text: "Publicar diez copias importadas separadas" }
+  - { id: d, text: "Importar todas las tablas con una programación nocturna" }
+explanation:
+  correct: "Los modelos compuestos permiten modos de almacenamiento distintos por tabla, lo que mantiene en directo la tabla de hechos enorme e importa las dimensiones pequeñas."
+  wrong:
+    a: "Usar DirectQuery para las dimensiones pequeñas pierde el beneficio de velocidad que pide el requisito."
+    c: "Las copias separadas no forman un único modelo compuesto con modos combinados."
+    d: "Importar la tabla de hechos contradice los requisitos de inmediatez y escala."

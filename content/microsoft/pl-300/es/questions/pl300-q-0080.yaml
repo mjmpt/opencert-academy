@@ -1,0 +1,17 @@
+id: pl300-q-0080
+exam: pl-300
+lang: es
+scenario: "Un contratista abrió contenido financiero después de que se enviara un vínculo a una carpeta para una revisión rápida. La limpieza está comenzando."
+question: "¿Qué dos primeras acciones corresponden a la limpieza? (Elija dos.)"
+options:
+  - { id: a, text: "Revocar el vínculo a la carpeta expuesto" }
+  - { id: b, text: "Revisar los roles del área de trabajo y el uso compartido de elementos en busca de acceso no deseado" }
+  - { id: c, text: "Cambiar el título del informe" }
+  - { id: d, text: "Agregar más marcadores para el contratista" }
+  - { id: e, text: "Reescribir las medidas para ocultar los valores financieros" }
+explanation:
+  correct: "Detener la vía de exposición y auditar quién más tiene acceso no deseado debe preceder a los cambios cosméticos o de medidas."
+  wrong:
+    c: "Cambiar el nombre no modifica quién puede acceder al contenido."
+    d: "Los marcadores no controlan el acceso de la audiencia."
+    e: "Reescribir las medidas no repara las vías de uso compartido."

@@ -1,0 +1,16 @@
+id: pl300-q-0001
+exam: pl-300
+lang: es
+scenario: "Un ticket del panel indica que el informe publicado funciona en el portátil del analista, pero la actualización programada falla cada noche. El origen es un SQL Server en la red de la empresa."
+question: "¿Cuál es el elemento que falta con más probabilidad en la ruta de actualización? (Elija una.)"
+options:
+  - { id: a, text: "Un on-premises data gateway instalado en un servidor accesible dentro de la red de la empresa" }
+  - { id: b, text: "Una Live connection con el archivo de informe del portátil del analista" }
+  - { id: c, text: "Un tamaño de página mayor en el lienzo del informe" }
+  - { id: d, text: "Una hora de actualización programada que coincida con el horario laboral en la zona horaria del origen" }
+explanation:
+  correct: "El servicio de Power BI no puede llegar directamente a un SQL Server local, por lo que un gateway dentro de la red debe retransmitir el tráfico de actualización al origen."
+  wrong:
+    b: "Una Live connection apunta a un modelo semántico, no a un archivo de informe en un portátil."
+    c: "El tamaño del lienzo afecta al diseño, no a si el servicio puede llegar al origen."
+    d: "Cambiar la hora de actualización no crea la accesibilidad de red al origen en la red local."

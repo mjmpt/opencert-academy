@@ -1,0 +1,16 @@
+id: pl300-q-0066
+exam: pl-300
+lang: es
+scenario: "Después de renombrar una medida, un visual basado en un parámetro falla sin aviso. La definición del parámetro sigue apuntando al nombre antiguo de la medida."
+question: "¿Cuál es la causa y la solución? (Elija una.)"
+options:
+  - { id: a, text: "La página necesita un diseño para teléfono" }
+  - { id: b, text: "Los filtros necesitan propagación bidireccional" }
+  - { id: c, text: "El segmentador necesita sincronizarse con más páginas" }
+  - { id: d, text: "Las referencias NAMEOF del parámetro apuntan a la medida renombrada, por lo que actualice el DAX del parámetro" }
+explanation:
+  correct: "Los parámetros de campo hacen referencia a campos reales mediante NAMEOF, por lo que los cambios de nombre requieren actualizar la definición del parámetro."
+  wrong:
+    a: "El diseño no corrige las vinculaciones de nombres de medidas."
+    b: "La dirección del filtro no actualiza las referencias del parámetro."
+    c: "El alcance de sincronización no repara las referencias de campo deterioradas."

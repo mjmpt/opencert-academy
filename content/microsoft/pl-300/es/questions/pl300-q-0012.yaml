@@ -1,0 +1,16 @@
+id: pl300-q-0012
+exam: pl-300
+lang: es
+scenario: "Los totales están inflados después de la carga. La elaboración de perfiles muestra que la clave candidata CustomerID se repite en el extracto de la dimensión de cliente."
+question: "¿Qué debe ocurrir antes del modelado? (Elija una.)"
+options:
+  - { id: a, text: "Crear una relación de muchos a muchos para absorber los duplicados" }
+  - { id: b, text: "Quitar los duplicados según la clave candidata completa en Power Query" }
+  - { id: c, text: "Sumar los duplicados en una medida" }
+  - { id: d, text: "Ocultar la tabla de dimensión en la vista del informe" }
+explanation:
+  correct: "Los miembros duplicados de la dimensión rompen la promesa de una fila por clave, por lo que la deduplicación según la clave completa debe ocurrir en la consulta."
+  wrong:
+    a: "El tratamiento de muchos a muchos no repara una dimensión que debe contener una fila por miembro."
+    c: "Sumar los duplicados en DAX encubre un defecto de carga."
+    d: "Ocultar la tabla deja las claves duplicadas en el modelo."

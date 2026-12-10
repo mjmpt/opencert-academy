@@ -1,0 +1,17 @@
+id: pl300-q-0083
+exam: pl-300
+lang: es
+scenario: "Un informe promovido lee la base de datos de prueba en producción. La definición del informe es correcta en lo demás."
+question: "¿Qué dos controles abordan la causa? (Elija dos.)"
+options:
+  - { id: a, text: "Renombrar el informe con la palabra Production" }
+  - { id: b, text: "Editar el archivo del informe después de cada promoción" }
+  - { id: c, text: "Reglas de implementación que vinculan el servidor de producción por etapa" }
+  - { id: d, text: "Una comprobación de etapa que confirma las vinculaciones de origen antes de implementar" }
+  - { id: e, text: "Una línea constante en la página principal" }
+explanation:
+  correct: "Los valores de entorno corresponden a reglas de implementación verificadas en la puerta de la etapa, para que la lógica se promueva sin cambios mientras se intercambian las vinculaciones."
+  wrong:
+    a: "Los títulos no redirigen las conexiones."
+    b: "Las ediciones posteriores a la promoción recrean la deriva que las canalizaciones pretenden evitar."
+    e: "Las líneas de referencia no cambian las vinculaciones del origen de datos."

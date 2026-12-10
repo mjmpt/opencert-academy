@@ -1,0 +1,17 @@
+id: pl300-q-0064
+exam: pl-300
+lang: es
+scenario: "Explorar el detalle de un producto obliga a los usuarios a salir de la página de resumen y pierden su posición."
+question: "¿Qué dos adiciones ayudan sin navegación? (Elija dos.)"
+options:
+  - { id: a, text: "Una página de información sobre herramientas que muestra la tendencia del producto sobre el que se pasa el cursor" }
+  - { id: b, text: "Un filtro de información sobre herramientas configurado en el campo sobre el que se pasa el cursor" }
+  - { id: c, text: "Eliminar el gráfico de resumen" }
+  - { id: d, text: "Duplicar cada visual como una tabla" }
+  - { id: e, text: "Una información sobre herramientas más pesada con el detalle completo del pedido" }
+explanation:
+  correct: "Las páginas de información sobre herramientas responden a la siguiente pregunta al pasar el cursor, y su filtro debe coincidir con el elemento sobre el que se pasa el cursor para mostrar el contexto correcto."
+  wrong:
+    c: "Eliminar el resumen elimina el punto de partida que los usuarios necesitan."
+    d: "Las tablas duplicadas agravan el problema de navegación."
+    e: "Las informaciones sobre herramientas pesadas se retrasan al pasar el cursor y anulan el objetivo."

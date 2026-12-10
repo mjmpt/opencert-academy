@@ -1,0 +1,16 @@
+id: pl300-q-0085
+exam: pl-300
+lang: es
+scenario: "Los responsables del territorio West deben ver solo las filas de West en cada visual, con aplicación por parte del motor."
+question: "¿Qué mecanismo de seguridad encaja? (Elija una.)"
+options:
+  - { id: a, text: "Un marcador para West" }
+  - { id: b, text: "Valores predeterminados de un segmentador sincronizado" }
+  - { id: c, text: "Ocultar las filas de East en un visual de tabla" }
+  - { id: d, text: "Un rol estático de seguridad a nivel de fila que limita Region a West" }
+explanation:
+  correct: "Los roles de seguridad a nivel de fila aplican filtros DAX que restringen las filas visibles para los miembros asignados en cada consulta."
+  wrong:
+    a: "Los marcadores presentan vistas guardadas, pero no aplican seguridad a nivel de fila."
+    b: "Los valores predeterminados del segmentador son opciones de presentación que el usuario puede ajustar."
+    c: "Ocultar filas en un visual no protege otros visuales ni las exportaciones."

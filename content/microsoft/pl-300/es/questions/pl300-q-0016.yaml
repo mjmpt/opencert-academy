@@ -1,0 +1,16 @@
+id: pl300-q-0016
+exam: pl-300
+lang: es
+scenario: "Un cargador debe marcar las filas donde Amount falló en la conversión sin detener toda la actualización."
+question: "Complete el patrón de expresión M: each ____ Value.Is(_, type number) otherwise false proporciona un indicador de validez por fila."
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+explanation:
+  correct: "La expresión try evalúa la prueba de conversión y devuelve el resultado otherwise en lugar de generar una fila de error."
+  wrong:
+    b: "each ya es la palabra clave iteradora de filas en el patrón, no el resguardo contra errores."
+    c: "trye no es una palabra clave de M."
+    d: "catch no es la palabra clave de resguardo de M en este patrón."

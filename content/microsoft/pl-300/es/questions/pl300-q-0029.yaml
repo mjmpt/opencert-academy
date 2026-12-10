@@ -1,0 +1,15 @@
+id: pl300-q-0029
+exam: pl-300
+lang: es
+scenario: "Diseño de DimProduct para un modelo en estrella que filtrará una tabla de hechos."
+question: "¿Qué dos propiedades deben cumplirse para DimProduct? (Elija dos.)"
+options:
+  - { id: a, text: "Atributos descriptivos del producto almacenados en DimProduct" }
+  - { id: b, text: "Importes de pedido repetidos por fila de producto" }
+  - { id: c, text: "Claves de producto duplicadas toleradas para el historial" }
+  - { id: d, text: "Una fila por miembro de producto con una clave única" }
+explanation:
+  correct: "Las dimensiones contienen una fila por miembro con atributos descriptivos, mientras que las medidas de eventos permanecen en la tabla de hechos."
+  wrong:
+    b: "Los importes son medidas de hechos, no atributos de dimensión."
+    c: "Las claves duplicadas rompen la promesa de una fila por miembro y el comportamiento de filtrado."

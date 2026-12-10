@@ -1,0 +1,17 @@
+id: pl300-q-0057
+exam: pl-300
+lang: es
+scenario: "Una matriz aparece toda en rojo este mes y toda en verde el mes anterior aunque los valores apenas se movieron. Las escalas de color utilizan límites automáticos."
+question: "¿Qué dos prácticas de formato estabilizan el significado? (Elija dos.)"
+options:
+  - { id: a, text: "Aplicar escalas dentro de una sola columna de medida cada vez" }
+  - { id: b, text: "Eliminar los títulos para que los colores destaquen" }
+  - { id: c, text: "Ampliar la tabla con más columnas" }
+  - { id: d, text: "Dejar que los límites fluctúen cada mes para buscar contraste" }
+  - { id: e, text: "Fijar los límites mínimo y máximo de la escala de color" }
+explanation:
+  correct: "Los límites fijos mantienen el color comparable en el tiempo, y las escalas por columna evitan que unidades distintas se comparen por el tono."
+  wrong:
+    b: "Eliminar los títulos elimina el contexto que necesitan los colores."
+    c: "Más columnas no estabilizan los límites de la escala."
+    d: "Los límites fluctuantes son la causa declarada del cambio engañoso de color."

@@ -1,0 +1,16 @@
+id: pl300-q-0088
+exam: pl-300
+lang: es
+scenario: "Las columnas salariales de Recursos Humanos no deben existir en absoluto para los usuarios generales del informe, mientras que también se aplica el filtrado regional por filas."
+question: "¿Qué capa oculta columnas completas? (Elija una.)"
+options:
+  - { id: a, text: "Seguridad a nivel de fila" }
+  - { id: b, text: "Seguridad a nivel de objeto" }
+  - { id: c, text: "Solo etiquetas de confidencialidad" }
+  - { id: d, text: "Marcadores" }
+explanation:
+  correct: "La seguridad a nivel de objeto deniega el acceso a tablas o columnas confidenciales para que los usuarios no autorizados no puedan verlas, y complementa los filtros de fila."
+  wrong:
+    a: "RLS filtra filas y aun así expone la existencia de las columnas y los valores dentro de las filas permitidas."
+    c: "Las etiquetas clasifican el tratamiento y no eliminan columnas de una vista del modelo."
+    d: "Los marcadores almacenan vistas y no aplican ninguna seguridad de columnas."
