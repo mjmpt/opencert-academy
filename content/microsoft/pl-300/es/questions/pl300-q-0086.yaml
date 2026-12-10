@@ -1,0 +1,16 @@
+id: pl300-q-0086
+exam: pl-300
+lang: es
+scenario: "La seguridad dinámica a nivel de fila empareja automáticamente a cada usuario que inició sesión con una tabla de asignación de territorio."
+question: "Complete la expresión: DimUserRegion[UserEmail] igual a ____() devuelve la identidad de la sesión iniciada."
+options:
+  - { id: a, text: "CUSTOMDATA" }
+  - { id: b, text: "SELECTEDVALUE" }
+  - { id: c, text: "USERPRINCIPALNAME" }
+  - { id: d, text: "USERNAME" }
+explanation:
+  correct: "USERPRINCIPALNAME devuelve la identidad autenticada del usuario utilizada para emparejar la fila de la tabla de asignación en el RLS dinámico."
+  wrong:
+    a: "CUSTOMDATA sirve para escenarios de identidad personalizada integrada en lugar del patrón estándar de asignación del servicio."
+    b: "SELECTEDVALUE devuelve un único miembro seleccionado, no el usuario que inició sesión."
+    d: "USERNAME puede devolver identidades con estilo de dominio que no coinciden con los valores UPN de asignación del servicio."

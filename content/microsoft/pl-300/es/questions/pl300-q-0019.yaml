@@ -1,0 +1,16 @@
+id: pl300-q-0019
+exam: pl-300
+lang: es
+scenario: "Una carpeta recibe un archivo CSV por día con columnas idénticas durante 90 días. El modelo necesita una única tabla Orders."
+question: "¿Qué operación de Power Query combina los archivos? (Elija una.)"
+options:
+  - { id: a, text: "Unión mediante una medida DAX" }
+  - { id: b, text: "Combinar consultas en OrderDate" }
+  - { id: c, text: "Anexar consultas apilando todos los archivos" }
+  - { id: d, text: "Agrupar filas por día en el modelo" }
+explanation:
+  correct: "Anexar apila orígenes con la misma estructura en vertical y obtiene una única tabla Orders con las filas combinadas."
+  wrong:
+    a: "Las medidas DAX calculan valores y no incorporan archivos."
+    b: "Combinar une registros mediante claves coincidentes en lugar de apilar archivos diarios."
+    d: "Agrupar agrega las filas y pierde el detalle a nivel de pedido."

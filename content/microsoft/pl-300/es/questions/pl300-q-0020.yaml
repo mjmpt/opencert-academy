@@ -1,0 +1,15 @@
+id: pl300-q-0020
+exam: pl-300
+lang: es
+scenario: "Orders debe conservar cada fila incluso cuando la búsqueda de cliente no tiene coincidencia. Los pedidos sin coincidencia necesitan revisión, no eliminación."
+question: "¿Qué dos opciones encajan? (Elija dos.)"
+options:
+  - { id: a, text: "Inner join de Orders a Customers" }
+  - { id: b, text: "Left outer join de Orders a Customers" }
+  - { id: c, text: "Expandir solo los campos de cliente que el modelo necesita" }
+  - { id: d, text: "Eliminar las filas con cliente nulo después de expandir" }
+explanation:
+  correct: "Un left outer join conserva todas las filas de pedidos, y expandir solo los campos de búsqueda necesarios mantiene la tabla de hechos ligera mientras los valores nulos permanecen visibles para su revisión."
+  wrong:
+    a: "Un inner join elimina los pedidos cuya búsqueda de cliente no coincide."
+    d: "Eliminar las filas nulas elimina ingresos que deben revisarse."

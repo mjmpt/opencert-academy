@@ -1,0 +1,16 @@
+id: pl300-q-0032
+exam: pl-300
+lang: es
+scenario: "OrderDateID tiene una relación activa con DimDate. ShipDateID también se relaciona con DimDate, y ambos segmentadores de fecha afectan a todas las medidas de forma imprevisible."
+question: "¿Qué diseño es el más disciplinado? (Elija una.)"
+options:
+  - { id: a, text: "Activar ambas relaciones y habilitar el filtrado bidireccional" }
+  - { id: b, text: "Mantener una ruta de fecha activa y activar la ruta de fecha de envío dentro de medidas concretas con USERELATIONSHIP" }
+  - { id: c, text: "Eliminar la tabla de calendario" }
+  - { id: d, text: "Unir las fechas de envío por el nombre del mes en texto" }
+explanation:
+  correct: "Una sola ruta activa evita la ambigüedad, y USERELATIONSHIP dentro de una medida invoca deliberadamente la ruta alternativa de fecha de envío."
+  wrong:
+    a: "Dos rutas activas ambiguas junto con el filtrado bidireccional hacen que los resultados sean imprevisibles."
+    c: "Eliminar el calendario elimina los atributos de fecha compartidos que necesitan las medidas."
+    d: "Unir por nombres de mes pierde la granularidad diaria y el filtrado exacto por fecha."

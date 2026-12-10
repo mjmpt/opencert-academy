@@ -1,0 +1,16 @@
+id: pl300-q-0079
+exam: pl-300
+lang: es
+scenario: "Los consumidores puros de informes necesitan informes financieros terminados. No deben entrar en el área de trabajo de desarrollo ni ver elementos en borrador."
+question: "¿Qué mecanismo de distribución encaja? (Elija una.)"
+options:
+  - { id: a, text: "Rol de administrador compartido por comodidad" }
+  - { id: b, text: "Rol Viewer del área de trabajo para cada consumidor" }
+  - { id: c, text: "Una aplicación que publica los elementos terminados para la audiencia" }
+  - { id: d, text: "Un vínculo a una carpeta del área de trabajo" }
+explanation:
+  correct: "Las aplicaciones empaquetan elementos publicados seleccionados para una audiencia sin conceder acceso al área de trabajo ni visibilidad de borradores."
+  wrong:
+    a: "Los derechos de administrador superan ampliamente las necesidades y el riesgo para un consumidor."
+    b: "El rol Viewer del área de trabajo ve todo el contenedor, incluidos los borradores."
+    d: "Los vínculos a carpetas exponen el contenido del área de trabajo utilizado en el patrón del incidente de uso compartido."

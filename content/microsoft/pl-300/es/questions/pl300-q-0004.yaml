@@ -1,0 +1,16 @@
+id: pl300-q-0004
+exam: pl-300
+lang: es
+scenario: "Un informe usa valores operativos casi en tiempo real que deben reflejar el origen en el momento en que se representa un visual. El volumen de datos es demasiado grande para importarlo."
+question: "Complete el nombre del modo: el informe usa almacenamiento ____ para que cada visual consulte el origen en directo."
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+explanation:
+  correct: "DirectQuery envía la consulta del visual al origen en directo en lugar de leer una copia importada, lo que coincide con los requisitos de actualidad y escala."
+  wrong:
+    a: "Import lee una instantánea copiada de la última actualización, no valores en directo."
+    c: "Una Live connection presenta un modelo semántico remoto en lugar de consultar este origen por visual."
+    d: "Composite based no es el nombre del modo en directo por tabla que se pide aquí."

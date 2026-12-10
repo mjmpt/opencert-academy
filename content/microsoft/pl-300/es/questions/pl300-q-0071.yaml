@@ -1,0 +1,17 @@
+id: pl300-q-0071
+exam: pl-300
+lang: es
+scenario: "En una reunión se cita una línea de pronóstico como una cifra exacta del próximo trimestre. La banda de confianza es amplia y el historial es de seis semanas."
+question: "¿Qué dos respuestas son profesionales? (Elija dos.)"
+options:
+  - { id: a, text: "Extender el pronóstico a cinco años para parecer seguro" }
+  - { id: b, text: "Quitar la banda para que la diapositiva parezca más limpia" }
+  - { id: c, text: "Citar el pronóstico como un intervalo con su horizonte y su banda" }
+  - { id: d, text: "Indicar que seis semanas son un historial insuficiente para un pronóstico estacional" }
+  - { id: e, text: "Publicar el valor de la línea central como objetivo comprometido" }
+explanation:
+  correct: "Un pronóstico honesto comunica el intervalo y reconoce un historial insuficiente, en lugar de presentar un centro modelado como una promesa."
+  wrong:
+    a: "Los horizontes más largos amplían la incertidumbre en lugar de eliminarla."
+    b: "Ocultar la banda oculta la incertidumbre que los lectores deben valorar."
+    e: "La línea central es una proyección, no un compromiso."

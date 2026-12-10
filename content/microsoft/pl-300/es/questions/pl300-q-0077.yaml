@@ -1,0 +1,16 @@
+id: pl300-q-0077
+exam: pl-300
+lang: es
+scenario: "Una llamada de información anuncia un fuerte aumento de las ventas. El equipo de diapositivas desea citarla sin contexto de fechas ni de filtros en un paquete para el consejo."
+question: "¿Cuál es la respuesta profesional? (Elija una.)"
+options:
+  - { id: a, text: "Confirmar la magnitud y la causa del movimiento, y luego indicar el intervalo de fechas y los filtros junto a la afirmación" }
+  - { id: b, text: "Quitar el gráfico y conservar solo la frase de información" }
+  - { id: c, text: "Promediar el periodo de la información con el año pasado para suavizarlo" }
+  - { id: d, text: "Citar la llamada textualmente porque las informaciones integradas están verificadas" }
+explanation:
+  correct: "Las llamadas de información instan a investigar, y las afirmaciones citadas necesitan verificación además del contexto declarado."
+  wrong:
+    b: "Quitar el gráfico elimina la evidencia necesaria para valorar la afirmación."
+    c: "Promediar los periodos cambia la afirmación en lugar de verificarla."
+    d: "Las informaciones integradas describen la asociación visible en los datos, no una causa empresarial verificada."

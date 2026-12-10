@@ -1,0 +1,16 @@
+id: pl300-q-0047
+exam: pl-300
+lang: es
+scenario: "Performance Analyzer muestra tiempos de consulta DAX rápidos, pero un tiempo de visualización muy alto en una matriz densa."
+question: "¿Dónde se concentra la latencia? (Elija una.)"
+options:
+  - { id: a, text: "Una tabla de calendario sin marcar" }
+  - { id: b, text: "La lógica de la medida explora la tabla de hechos" }
+  - { id: c, text: "La representación y la disposición de muchas filas visuales" }
+  - { id: d, text: "Credenciales del gateway caducadas" }
+explanation:
+  correct: "Un tiempo de visualización alto con consultas rápidas apunta al costo de representación del visual, como el exceso de filas que deben disponerse."
+  wrong:
+    a: "La marca de la tabla de fechas afecta a la inteligencia de tiempo, no a la duración de la visualización."
+    b: "La exploración de la tabla de hechos aparecería como una duración alta de la consulta DAX."
+    d: "Los problemas de credenciales hacen fallar la actualización en lugar de ralentizar la representación."

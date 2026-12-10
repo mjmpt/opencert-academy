@@ -1,0 +1,16 @@
+id: pl300-q-0087
+exam: pl-300
+lang: es
+scenario: "Un usuario pertenece a un rol Workers que deniega las filas de nómina y a un rol Managers que permite todas las filas de nómina. El usuario ve todas las filas de nómina."
+question: "¿Por qué? (Elija una.)"
+options:
+  - { id: a, text: "La seguridad a nivel de objeto anula automáticamente los roles de fila" }
+  - { id: b, text: "La seguridad a nivel de fila falló y debe reconstruirse" }
+  - { id: c, text: "Los filtros de varios roles se combinan de forma aditiva como una unión, por lo que el rol que permite rige el resultado de la unión" }
+  - { id: d, text: "La tabla de nómina necesita un marcador" }
+explanation:
+  correct: "Los filtros de RLS se unen entre los roles asignados en lugar de intersecarse, por lo que pertenecer a un rol que lo permite todo expone las filas."
+  wrong:
+    a: "OLS es una capa de columnas independiente y no define la lógica de unión de roles."
+    b: "El comportamiento de unión es la semántica diseñada de RLS, no un fallo del motor."
+    d: "Los marcadores no cambian la combinación de filtros de roles."

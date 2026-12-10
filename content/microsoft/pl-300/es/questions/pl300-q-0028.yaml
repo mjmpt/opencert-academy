@@ -1,0 +1,16 @@
+id: pl300-q-0028
+exam: pl-300
+lang: es
+scenario: "Una única tabla plana repite la dirección del cliente, el nombre del producto y el gerente en doce millones de filas de pedidos. Los segmentadores se comportan de forma incoherente entre visuales."
+question: "¿Qué rediseño encaja con las directrices del esquema en estrella? (Elija una.)"
+options:
+  - { id: a, text: "Mantener la tabla plana y añadir más medidas" }
+  - { id: b, text: "Dividir en una tabla de hechos para los eventos de pedido y tablas de dimensión para producto, cliente y fecha" }
+  - { id: c, text: "Ocultar las columnas repetidas en la vista del informe" }
+  - { id: d, text: "Ordenar la tabla plana por cliente antes de publicar" }
+explanation:
+  correct: "Un esquema en estrella separa los hechos de eventos de las dimensiones descriptivas para que los filtros fluyan a través de las claves hasta las filas de hechos de forma coherente."
+  wrong:
+    a: "Más medidas no pueden corregir las rutas de filtro incoherentes en una tabla plana."
+    c: "Ocultar columnas deja intactas la estructura duplicada y los problemas de filtro."
+    d: "Ordenar las filas no crea relaciones de dimensión."

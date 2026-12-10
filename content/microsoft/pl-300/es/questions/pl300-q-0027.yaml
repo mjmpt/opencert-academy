@@ -1,0 +1,17 @@
+id: pl300-q-0027
+exam: pl-300
+lang: es
+scenario: "La actualización de un conjunto de datos publicado falla en pasos de combinación que funcionaban en Desktop. Los orígenes abarcan un almacén y un recurso compartido de archivos."
+question: "¿Qué dos comprobaciones son pertinentes? (Elija dos.)"
+options:
+  - { id: a, text: "Los marcadores se publican con el informe" }
+  - { id: b, text: "Los títulos de los visuales usan fuentes más pequeñas" }
+  - { id: c, text: "Los niveles de privacidad están configurados para que los orígenes puedan combinarse" }
+  - { id: d, text: "Las credenciales del servicio y la accesibilidad del gateway para cada origen" }
+  - { id: e, text: "La página del informe tiene un diseño para teléfono" }
+explanation:
+  correct: "El comportamiento de combinación depende de los niveles de privacidad, y la actualización del servicio depende de las credenciales y la accesibilidad del gateway, que el éxito en Desktop no demuestra."
+  wrong:
+    a: "Los marcadores almacenan vistas y no afectan a la combinación de orígenes."
+    b: "La elección de fuentes no afecta al comportamiento de credenciales ni de privacidad de las consultas."
+    e: "El diseño para teléfono es presentación y no guarda relación con los pasos de combinación de la actualización."

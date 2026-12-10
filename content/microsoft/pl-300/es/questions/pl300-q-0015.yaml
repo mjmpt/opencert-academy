@@ -1,0 +1,16 @@
+id: pl300-q-0015
+exam: pl-300
+lang: es
+scenario: "Una combinación en RegionName devuelve valores nulos para filas que existen claramente en ambas tablas. Un lado lleva espacios finales en la clave."
+question: "¿Cuál es la corrección más probable? (Elija una.)"
+options:
+  - { id: a, text: "Añadir una columna calculada que cuente los valores nulos" }
+  - { id: b, text: "Cambiar la combinación a un inner join" }
+  - { id: c, text: "Limpiar la clave de combinación en ambos lados con pasos de recorte antes de combinar" }
+  - { id: d, text: "Expandir más columnas desde la búsqueda" }
+explanation:
+  correct: "Las claves de texto deben coincidir exactamente, por lo que recortar ambos lados de la combinación elimina la discrepancia invisible que causa los valores nulos."
+  wrong:
+    a: "Contar los valores nulos mide el daño sin corregir la clave de combinación."
+    b: "Una inner join eliminaría las filas sin coincidencia en lugar de reparar la clave."
+    d: "Expandir más campos no corrige la desigualdad de claves."

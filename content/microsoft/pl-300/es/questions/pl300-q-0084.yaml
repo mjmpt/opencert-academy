@@ -1,0 +1,16 @@
+id: pl300-q-0084
+exam: pl-300
+lang: es
+scenario: "Un área de trabajo que consume recursos de capacidad grandes necesita que su rendimiento y sus características estén vinculados a la capacidad financiada."
+question: "¿Qué acción de administrador asigna esa intención? (Elija una.)"
+options:
+  - { id: a, text: "Asignar el área de trabajo a la capacidad de Fabric prevista" }
+  - { id: b, text: "Agregar un marcador al informe de capacidad" }
+  - { id: c, text: "Cambiar el nombre del área de trabajo" }
+  - { id: d, text: "Habilitar un diseño para teléfono" }
+explanation:
+  correct: "La asignación de capacidad en el área de trabajo determina los recursos y las características disponibles para sus elementos."
+  wrong:
+    b: "Los marcadores son vistas de informes y no asignan capacidad."
+    c: "Cambiar el nombre no modifica el respaldo de capacidad."
+    d: "El diseño para teléfono es un diseño de presentación en Desktop."

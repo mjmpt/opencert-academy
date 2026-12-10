@@ -1,0 +1,16 @@
+id: pl300-q-0082
+exam: pl-300
+lang: es
+scenario: "Se editó directamente una corrección en el informe de producción el viernes. El lunes, la lógica de prueba y la de producción han divergido."
+question: "¿Qué diseño de ciclo de vida evita la divergencia? (Elija una.)"
+options:
+  - { id: a, text: "Modo personal de gateway para el editor" }
+  - { id: b, text: "Filtros bidireccionales en ambas copias" }
+  - { id: c, text: "Más marcadores en producción" }
+  - { id: d, text: "Canalizaciones de implementación que promueven cambios probados hacia adelante a través de etapas" }
+explanation:
+  correct: "Las canalizaciones de implementación sustituyen las ediciones directas en producción por una promoción por etapas, con comparación y prueba de cambios antes de que lleguen a producción."
+  wrong:
+    a: "El modo de gateway afecta a las rutas de conexión, no al control de cambios."
+    b: "La dirección del filtro no detiene la deriva de ediciones."
+    c: "Los marcadores almacenan vistas y no rigen la promoción."

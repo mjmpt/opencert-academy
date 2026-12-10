@@ -1,0 +1,17 @@
+id: pl300-q-0051
+exam: pl-300
+lang: es
+scenario: "El equipo de un informe lento está redactando su acuerdo de trabajo sobre rendimiento para incidencias futuras."
+question: "¿Qué dos afirmaciones describen una práctica de rendimiento sólida? (Elija dos.)"
+options:
+  - { id: a, text: "Reescribir las medidas primero en cada página lenta sin tener en cuenta la causa" }
+  - { id: b, text: "Confiar en correcciones automáticas sin cifras de referencia" }
+  - { id: c, text: "Medir antes de cambiar y volver a medir después de un cambio cada vez" }
+  - { id: d, text: "Ocultar las columnas grandes para reducir el tamaño del modelo" }
+  - { id: e, text: "Preferir eliminar columnas y reducir la cardinalidad antes que ocultarlas" }
+explanation:
+  correct: "La medición de referencia, un cambio cada vez y la reducción real del tamaño son los hábitos de optimización fiables."
+  wrong:
+    a: "Las reescrituras de medidas van en último lugar cuando la causa es la estructura o el volumen."
+    b: "Los cambios sin medición no pueden demostrar una mejora."
+    d: "Ocultar columnas no reduce el tamaño del modelo importado."

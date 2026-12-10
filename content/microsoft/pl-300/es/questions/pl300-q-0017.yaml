@@ -1,0 +1,17 @@
+id: pl300-q-0017
+exam: pl-300
+lang: es
+scenario: "La limpieza eliminó el 18 % de las filas de un extracto de pedidos. Nadie documentó por qué."
+question: "¿Qué dos pasos de verificación deben seguir? (Elija dos.)"
+options:
+  - { id: a, text: "Volver a elaborar perfiles de las columnas limpiadas para confirmar que los recuentos de errores y vacíos mejoraron" }
+  - { id: b, text: "Aumentar cada total en un 18 % para compensar" }
+  - { id: c, text: "Publicar primero y dejar que los usuarios informen de las discrepancias" }
+  - { id: d, text: "Quitar los pasos de limpieza y publicar los datos sin procesar" }
+  - { id: e, text: "Comparar los recuentos de filas y claves antes y después de la limpieza frente al origen" }
+explanation:
+  correct: "Los recuentos antes y después, junto con la nueva elaboración de perfiles, demuestran qué cambió la limpieza y si la mejora prevista ocurrió realmente."
+  wrong:
+    b: "Inflar los totales con un porcentaje estimado oculta la pérdida de datos."
+    c: "Publicar una limpieza sin verificar traslada el riesgo a los usuarios del informe."
+    d: "Volver a los datos sin procesar reintroduce los errores y duplicados que la limpieza abordó."

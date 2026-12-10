@@ -1,0 +1,16 @@
+id: pl300-q-0050
+exam: pl-300
+lang: es
+scenario: "Un analista reescribe una medida lenta y celebra la velocidad, pero los totales filtrados ya no coinciden con el total de control."
+question: "¿Qué falló? (Elija una.)"
+options:
+  - { id: a, text: "El modelo necesitaba una marca de calendario" }
+  - { id: b, text: "Los usuarios segmentaron la página durante las pruebas" }
+  - { id: c, text: "La reescritura cambió la semántica al mejorar la latencia, por lo que no se demostró la equivalencia" }
+  - { id: d, text: "Performance Analyzer grabó la página" }
+explanation:
+  correct: "Una medida más rápida con totales distintos no es correcta, por lo que las reescrituras requieren comparaciones directas de resultados."
+  wrong:
+    a: "Las marcas de calendario no explican los totales cambiados por una reescritura."
+    b: "Segmentar durante las pruebas es un comportamiento de contexto esperado, no un defecto de la reescritura."
+    d: "Grabar el rendimiento es el paso de medición, no la causa de la discrepancia."

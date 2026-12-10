@@ -1,0 +1,16 @@
+id: pl300-q-0070
+exam: pl-300
+lang: es
+scenario: "Un responsable desea una línea objetivo en un millón en un gráfico mensual de ventas, sin escribir una medida reutilizable."
+question: "¿Qué función la agrega más rápido? (Elija una.)"
+options:
+  - { id: a, text: "Un marcador" }
+  - { id: b, text: "Un filtro de drillthrough" }
+  - { id: c, text: "Una columna calculada en la tabla de hechos" }
+  - { id: d, text: "La línea constante del panel de análisis" }
+explanation:
+  correct: "Las líneas de referencia del panel de análisis, como un objetivo constante, son ayudas visuales que se agregan sin cambios en el modelo."
+  wrong:
+    a: "Los marcadores almacenan estados de página en lugar de dibujar líneas de referencia."
+    b: "Los filtros de drillthrough delimitan páginas de detalle y no dibujan nada."
+    c: "Una columna almacenada con el valor objetivo inflaría la tabla de hechos y aun así necesitaría lógica en el visual."

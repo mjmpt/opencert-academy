@@ -1,0 +1,16 @@
+id: pl300-q-0005
+exam: pl-300
+lang: es
+scenario: "Finanzas necesita las cifras del cierre de la mañana a las 08:00 cada día. Los valores no necesitan cambiar entre actualizaciones y la interacción con la página debe ser instantánea."
+question: "¿Qué modo de almacenamiento encaja mejor con este requisito? (Elija una.)"
+options:
+  - { id: a, text: "Import con actualización programada antes de las 08:00" }
+  - { id: b, text: "Modo personal del gateway desde un portátil de un analista" }
+  - { id: c, text: "Live connection a una copia en una hoja de cálculo" }
+  - { id: d, text: "DirectQuery al almacén para cada visual" }
+explanation:
+  correct: "Import almacena una copia en el momento de la actualización, por lo que una actualización programada por la mañana ofrece interacciones rápidas sobre cifras diarias estables."
+  wrong:
+    b: "El modo personal del gateway es una ruta de conexión, no un modo de almacenamiento adecuado para publicar en equipo."
+    c: "Una copia en una hoja de cálculo no es ni un modelo gobernado ni un origen fiable para el cierre de la mañana."
+    d: "DirectQuery respondería en directo, pero haría que la velocidad de interacción dependiera de la carga del almacén para valores que solo necesitan actualidad diaria."

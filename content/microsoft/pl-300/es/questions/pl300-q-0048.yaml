@@ -1,0 +1,17 @@
+id: pl300-q-0048
+exam: pl-300
+lang: es
+scenario: "El tamaño del modelo es de 4 GB y la actualización agota el tiempo con frecuencia. El análisis muestra una columna de texto con la dirección postal completa en la tabla de hechos."
+question: "¿Qué dos remedios atacan la causa? (Elija dos.)"
+options:
+  - { id: a, text: "Mover el texto descriptivo fuera de la tabla de hechos hacia las dimensiones y eliminar las columnas sin uso" }
+  - { id: b, text: "Ocultar la columna de dirección en la vista de informe" }
+  - { id: c, text: "Reescribir una medida con un nombre más corto" }
+  - { id: d, text: "Habilitar la actualización incremental para el historial grande de hechos" }
+  - { id: e, text: "Agregar marcadores para acelerar la actualización" }
+explanation:
+  correct: "Reducir la cardinalidad y las columnas sin uso reduce el tamaño del modelo, y la actualización incremental limita cada carga a las particiones cambiantes."
+  wrong:
+    b: "Ocultar una columna no reduce el modelo importado."
+    c: "Renombrar una medida no cambia el volumen de datos ni el costo de actualización."
+    e: "Los marcadores almacenan vistas y no afectan al procesamiento de la actualización."

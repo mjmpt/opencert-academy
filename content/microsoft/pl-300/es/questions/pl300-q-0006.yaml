@@ -1,0 +1,17 @@
+id: pl300-q-0006
+exam: pl-300
+lang: es
+scenario: "Diez informes departamentales reconstruyen las mismas tablas del almacén con medidas ligeramente distintas. Los totales divergen entre informes."
+question: "¿Qué dos decisiones de diseño reducen la divergencia? (Elija dos.)"
+options:
+  - { id: a, text: "Centralizar las medidas compartidas en el modelo semántico" }
+  - { id: b, text: "Copiar medidas entre archivos a mano cada mes" }
+  - { id: c, text: "Activar filtros bidireccionales en cada archivo" }
+  - { id: d, text: "Publicar un modelo semántico gobernado y conectar los informes en directo" }
+  - { id: e, text: "Mantener una copia importada separada en cada archivo de informe" }
+explanation:
+  correct: "Un único modelo gobernado con conexiones en directo centraliza tablas y medidas, por lo que los informes dejan de divergir."
+  wrong:
+    b: "Las medidas copiadas a mano divergen en la siguiente edición."
+    c: "Los filtros bidireccionales no centralizan las definiciones y pueden añadir ambigüedad."
+    e: "Las copias importadas separadas por archivo son la causa de la divergencia."

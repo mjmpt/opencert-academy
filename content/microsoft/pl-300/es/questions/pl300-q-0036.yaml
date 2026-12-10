@@ -1,0 +1,17 @@
+id: pl300-q-0036
+exam: pl-300
+lang: es
+scenario: "Una extracción de dimensión contiene dos filas para la misma clave de producto con grafías de categoría distintas."
+question: "¿Qué dos consecuencias siguen si se carga como dimensión? (Elija dos.)"
+options:
+  - { id: a, text: "Los filtros de categoría se vuelven ambiguos para ese producto" }
+  - { id: b, text: "Las relaciones se comportan como si el lado uno no fuera único" }
+  - { id: c, text: "Los totales se reducen automáticamente a la mitad para compensar" }
+  - { id: d, text: "La tabla de calendario corrige las claves" }
+  - { id: e, text: "Las medidas dejan de necesitar relaciones" }
+explanation:
+  correct: "Las claves de dimensión duplicadas rompen la unicidad, vuelven ambiguos los filtros y vulneran la cardinalidad que presuponen las relaciones."
+  wrong:
+    c: "Los totales no se reducen automáticamente a la mitad tras las claves duplicadas."
+    d: "Una tabla de calendario no guarda relación con los duplicados de clave de producto."
+    e: "Las medidas siguen dependiendo de las relaciones para respetar los filtros de dimensión."

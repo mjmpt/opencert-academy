@@ -1,0 +1,16 @@
+id: pl300-q-0044
+exam: pl-300
+lang: es
+scenario: "Una tarjeta de ratio de crecimiento muestra un error cuando se filtra una región sin ventas del año anterior."
+question: "¿Qué cambio hace que la tarjeta muestre un valor en blanco en lugar del error? (Elija una.)"
+options:
+  - { id: a, text: "Reemplazar DIVIDE por el operador de división" }
+  - { id: b, text: "Usar DIVIDE con BLANK como resultado alternativo para un denominador ausente" }
+  - { id: c, text: "Agregar una línea constante en cero" }
+  - { id: d, text: "Aplicar formato a la tarjeta con fuente roja" }
+explanation:
+  correct: "DIVIDE devuelve el resultado alternativo elegido cuando el denominador está en blanco o es cero, por lo que los contextos vacíos muestran un valor en blanco en lugar de un error."
+  wrong:
+    a: "La división directa muestra errores con denominadores cero."
+    c: "Una línea de referencia es una ayuda visual y no corrige los errores de la medida."
+    d: "El color de la fuente no oculta nada sobre el valor de error subyacente."

@@ -1,0 +1,16 @@
+id: pl300-q-0073
+exam: pl-300
+lang: es
+scenario: "Para describir un pedido típico cuando unos pocos pedidos grandes distorsionan la media, DAX ofrece el iterador de mediana ____."
+question: "Complete la función: Median Order Value utiliza ____X sobre las filas de la tabla de hechos."
+options:
+  - { id: a, text: "MEDIANX" }
+  - { id: b, text: "AVERAGEX" }
+  - { id: c, text: "PERCENTILEX.INC" }
+  - { id: d, text: "MEDIAN" }
+explanation:
+  correct: "MEDIANX itera las filas evaluando una expresión y devuelve la mediana, con menor sensibilidad a la distorsión que un promedio."
+  wrong:
+    b: "AVERAGEX devuelve una media, que sigue siendo sensible a los pedidos grandes."
+    c: "PERCENTILEX.INC devuelve un percentil elegido en lugar de la mediana solicitada."
+    d: "MEDIAN funciona sobre una columna de valores; en este patrón se solicita la forma de iterador en la posición del espacio en blanco."

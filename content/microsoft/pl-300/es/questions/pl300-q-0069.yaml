@@ -1,0 +1,16 @@
+id: pl300-q-0069
+exam: pl-300
+lang: es
+scenario: "Una visita guiada con marcadores publicados funciona en el equipo del autor, pero los botones parecen no responder para los lectores."
+question: "¿Cuál es la causa probable? (Elija una.)"
+options:
+  - { id: a, text: "Falta el diseño para teléfono" }
+  - { id: b, text: "Las medidas necesitan DIVIDE" }
+  - { id: c, text: "El calendario necesita una jerarquía" }
+  - { id: d, text: "Los marcadores eran personales y nunca se publicaron con el informe" }
+explanation:
+  correct: "Solo los marcadores publicados acompañan al informe; los marcadores personales permanecen en la cuenta del autor."
+  wrong:
+    a: "El diseño para teléfono afecta a la disposición en pantallas pequeñas, no a la disponibilidad de marcadores."
+    b: "DIVIDE protege los cocientes y no publica marcadores."
+    c: "Las jerarquías afectan a la exploración detallada, no a las acciones de los botones."

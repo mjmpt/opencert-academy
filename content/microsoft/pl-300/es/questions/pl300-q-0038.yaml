@@ -1,0 +1,17 @@
+id: pl300-q-0038
+exam: pl-300
+lang: es
+scenario: "Un autor de informes debe decidir entre una columna almacenada y una medida para un total nuevo."
+question: "¿Qué dos afirmaciones separan correctamente las medidas de las columnas calculadas? (Elija dos.)"
+options:
+  - { id: a, text: "Las columnas calculadas responden a cada cambio de segmentador" }
+  - { id: b, text: "Las medidas almacenan resultados para cada fila del modelo" }
+  - { id: c, text: "Las columnas calculadas son más económicas para tablas de hechos grandes" }
+  - { id: d, text: "Las columnas calculadas almacenan un valor por fila en la actualización e ignoran los segmentadores" }
+  - { id: e, text: "Las medidas calculan en el momento de la consulta dentro del contexto de filtro actual" }
+explanation:
+  correct: "Las columnas son lógica almacenada por fila, mientras que las medidas son lógica en el momento de la consulta dentro del contexto de filtro y sin resultados almacenados."
+  wrong:
+    a: "Las columnas almacenadas no pueden responder a los cambios de segmentador."
+    b: "Las medidas no almacenan resultados por fila."
+    c: "Las columnas almacenadas aumentan el tamaño del modelo y el costo de actualización en tablas de hechos grandes."

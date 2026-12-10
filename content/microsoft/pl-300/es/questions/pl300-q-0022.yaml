@@ -1,0 +1,16 @@
+id: pl300-q-0022
+exam: pl-300
+lang: es
+scenario: "En M, combinar dos tablas mediante claves dentro de una consulta usa la función ____."
+question: "Complete el nombre de la función: Table.____ combina filas mediante columnas clave."
+options:
+  - { id: a, text: "Combine" }
+  - { id: b, text: "NestJoin" }
+  - { id: c, text: "Join" }
+  - { id: d, text: "Merge" }
+explanation:
+  correct: "Table.NestedJoin realiza el paso de combinación que produce la columna de búsqueda anidada que después se expande."
+  wrong:
+    a: "Table.Combine anexa tablas en lugar de combinarlas mediante claves."
+    c: "No existe una función Table.Join en el patrón de biblioteca M mostrado."
+    d: "Merge queries es el nombre del comando de la interfaz de usuario, no la función Table llamada aquí."

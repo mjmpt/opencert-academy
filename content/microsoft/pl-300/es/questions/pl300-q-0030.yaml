@@ -1,0 +1,16 @@
+id: pl300-q-0030
+exam: pl-300
+lang: es
+scenario: "Filtrar Product Category a Bikes cambia el visual de tabla, pero el total de una tarjeta permanece en todo el conjunto de la empresa. La medida de la tarjeta suma una columna almacenada en el extracto plano."
+question: "¿Qué error de capa explica la tarjeta? (Elija una.)"
+options:
+  - { id: a, text: "Los nombres de mes necesitan una columna de ordenación" }
+  - { id: b, text: "La página necesita un marcador" }
+  - { id: c, text: "El visual de tarjeta es demasiado pequeño" }
+  - { id: d, text: "Una columna almacenada no puede responder a los filtros del segmentador; el total pertenece a una medida sobre filas de hechos alcanzadas mediante relaciones" }
+explanation:
+  correct: "Las columnas almacenadas ignoran el contexto de filtro, mientras que las medidas sobre la tabla de hechos responden a los filtros de dimensión que llegan mediante relaciones."
+  wrong:
+    a: "La ordenación de meses no explica que se ignore un filtro de categoría."
+    b: "Los marcadores presentan estados guardados y no calculan totales."
+    c: "El tamaño del visual no controla el comportamiento de filtro de las medidas."

@@ -1,0 +1,16 @@
+id: pl300-q-0053
+exam: pl-300
+lang: es
+scenario: "Una columna de porcentaje sumada por defecto hace que un visual de tasa de descuento supere el 100 %."
+question: "¿Cuál es la corrección duradera? (Elija una.)"
+options:
+  - { id: a, text: "Usar una medida de ratio creada con DIVIDE para que la lógica viaje a cada visual" }
+  - { id: b, text: "Ordenar el visual de forma descendente" }
+  - { id: c, text: "Cambiar la paleta de colores del gráfico" }
+  - { id: d, text: "Reducir el tamaño de fuente del visual" }
+explanation:
+  correct: "Las medidas de ratio llevan la lógica de agregación correcta a cada visual, mientras que las sumas por defecto de columnas corrompen las columnas de porcentaje."
+  wrong:
+    b: "La ordenación cambia el orden, no los valores porcentuales sumados."
+    c: "La paleta cambia solo la presentación."
+    d: "El tamaño de fuente no cambia la lógica de agregación."

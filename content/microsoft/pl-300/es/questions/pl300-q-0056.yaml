@@ -1,0 +1,16 @@
+id: pl300-q-0056
+exam: pl-300
+lang: es
+scenario: "Una tarjeta muestra 1.2 sin unidad, y en la reunión se interpreta como 1.2 mil en lugar de 1.2 millones."
+question: "¿Qué decisión de formato falló? (Elija una.)"
+options:
+  - { id: a, text: "La medida necesita una relación de calendario" }
+  - { id: b, text: "No se establecieron el formato numérico ni las unidades para mostrar la escala con claridad" }
+  - { id: c, text: "La página necesita más segmentadores" }
+  - { id: d, text: "El gráfico necesita una línea de tendencia" }
+explanation:
+  correct: "La falta de unidades y de precisión en los formatos numéricos provoca lecturas erróneas por un factor de mil cuando los valores salen de la página."
+  wrong:
+    a: "Las relaciones de calendario no controlan las unidades de escala mostradas."
+    c: "Los segmentadores filtran filas y no establecen la escala numérica."
+    d: "Las líneas de tendencia ayudan a ver la dirección y no corrigen la presentación de unidades."

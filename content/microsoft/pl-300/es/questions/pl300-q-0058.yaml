@@ -1,0 +1,16 @@
+id: pl300-q-0058
+exam: pl-300
+lang: es
+scenario: "Una pregunta pide saber cómo se reparte la composición de ventas entre cuatro categorías de producto dentro de cada trimestre."
+question: "¿Qué visual presenta mejor la composición conservando el tamaño? (Elija una.)"
+options:
+  - { id: a, text: "Gráfico de dispersión de precio frente a cantidad" }
+  - { id: b, text: "Tarjeta con el total de ventas de la empresa" }
+  - { id: c, text: "Gráfico de barras apiladas por trimestre y categoría" }
+  - { id: d, text: "Gráfico circular con catorce porciones por trimestre" }
+explanation:
+  correct: "Las barras apiladas muestran la composición parte a todo entre trimestres mientras que la longitud de la barra conserva la magnitud."
+  wrong:
+    a: "La dispersión responde a preguntas de relación, no de composición."
+    b: "Una tarjeta con el total de la empresa no muestra la división por categoría."
+    d: "Catorce porciones por trimestre saturan un gráfico circular y ocultan la comparación entre trimestres."

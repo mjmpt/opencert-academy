@@ -1,0 +1,16 @@
+id: pl300-q-0037
+exam: pl-300
+lang: es
+scenario: "Una columna calculada denominada Total Sales se precalculó por fila en la actualización. El segmentador de región no cambia la tarjeta que la utiliza."
+question: "¿Qué corrección es la adecuada? (Elija una.)"
+options:
+  - { id: a, text: "Reemplazar el total de la columna por una medida para que se evalúe dentro del contexto de filtro" }
+  - { id: b, text: "Agregar la columna a más visuales" }
+  - { id: c, text: "Activar el filtrado bidireccional" }
+  - { id: d, text: "Mantener la columna y ordenar la tarjeta" }
+explanation:
+  correct: "Los totales que deben respetar los segmentadores pertenecen a medidas evaluadas en el contexto de filtro, no a columnas almacenadas por fila."
+  wrong:
+    b: "Reutilizar la columna extiende el mismo problema de contexto a más visuales."
+    c: "El filtrado bidireccional no puede hacer que los valores almacenados se recalculen por cada selección."
+    d: "La ordenación no hace que una columna almacenada responda a los filtros."

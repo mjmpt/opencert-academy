@@ -1,0 +1,16 @@
+id: pl300-q-0007
+exam: pl-300
+lang: es
+scenario: "Una carga nocturna del almacén copia filas en Power BI para que los visuales lean la copia local hasta la siguiente actualización."
+question: "Complete el espacio en blanco con el nombre del modo de almacenamiento: el modo ____ copia los datos en Power BI en el momento de la actualización."
+options:
+  - { id: a, text: "Push dataset" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Import" }
+  - { id: d, text: "Live connection" }
+explanation:
+  correct: "El modo Import copia los datos en el almacén columnar de Power BI durante la actualización, tras lo cual los visuales leen la copia local."
+  wrong:
+    a: "Un push dataset es un concepto de API de ingesta, no el modo de copia durante la actualización."
+    b: "DirectQuery consulta el origen en directo y no copia todos los datos durante la actualización."
+    d: "Una Live connection lee un modelo remoto y no importa una copia local."

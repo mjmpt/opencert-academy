@@ -1,0 +1,16 @@
+id: pl300-q-0062
+exam: pl-300
+lang: es
+scenario: "¿Un botón que lleva una página de informe a una vista guardada utiliza qué tipo de acción en Power BI Desktop?"
+question: "Complete la frase: la acción del botón es una acción de ____."
+options:
+  - { id: a, text: "Tooltip" }
+  - { id: b, text: "Q and A" }
+  - { id: c, text: "Bookmark" }
+  - { id: d, text: "Drillthrough" }
+explanation:
+  correct: "Las acciones Bookmark en los botones permiten navegar hasta estados de marcador guardados para una presentación guiada."
+  wrong:
+    a: "Las páginas Tooltip aparecen al pasar el cursor en lugar de mediante la navegación con botones."
+    b: "Q and A crea visuales a partir de preguntas escritas, no de estados de botones."
+    d: "Las acciones Drillthrough llevan el elemento seleccionado a una página de detalle."

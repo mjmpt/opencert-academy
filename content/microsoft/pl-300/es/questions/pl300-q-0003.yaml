@@ -1,0 +1,16 @@
+id: pl300-q-0003
+exam: pl-300
+lang: es
+scenario: "Una carpeta recibe una exportación CSV por día con columnas idénticas. El informe debe anexar todos los archivos."
+question: "¿Qué enfoque de conexión encaja con este origen? (Elija una.)"
+options:
+  - { id: a, text: "Live connection al informe de la semana pasada" }
+  - { id: b, text: "Conector web dirigido a la ruta de la carpeta" }
+  - { id: c, text: "Conector de carpetas que anexa los archivos diarios" }
+  - { id: d, text: "DirectQuery a los archivos CSV" }
+explanation:
+  correct: "Un conector de carpetas lee archivos desde una ruta estable y puede anexar exportaciones con la misma estructura en una sola tabla."
+  wrong:
+    a: "Una Live connection reutiliza un modelo semántico y no incorpora archivos nuevos."
+    b: "Un conector web obtiene un punto de conexión web, no una carpeta local de archivos."
+    d: "DirectQuery se aplica a orígenes con estilo de base de datos, no a anexos de archivos CSV en carpetas."
