@@ -1,0 +1,35 @@
+id: acnt-q-0001
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A distributor opens a second warehouse across town with its own office cabling and a carrier circuit back to headquarters."
+question: "Which description matches the two sites and the link between them?"
+options:
+  - { id: a, text: "One LAN because both sites run the same inventory application" }
+  - { id: b, text: "One WAN inside each building and a LAN between the buildings" }
+  - { id: c, text: "A LAN owned by the carrier inside each office" }
+  - { id: d, text: "Two LANs joined by a WAN link" }
+answer: [d]
+explanation:
+  correct: "Each building has its own short, owned local network. The carrier circuit between distant sites is the WAN part."
+  wrong:
+    a: "Running the same application does not merge separate local networks into one LAN."
+    b: "The owned cabling inside a building is LAN scope, not WAN scope."
+    c: "The organisation owns the cabling inside its buildings, not the carrier."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

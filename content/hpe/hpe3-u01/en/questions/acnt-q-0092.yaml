@@ -1,0 +1,35 @@
+id: acnt-q-0092
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During WLAN creation the wizard asks for the SSID, security method, VLAN mapping and client addressing before activation."
+question: "Which outcome should the technician verify before activating that WLAN?"
+options:
+  - { id: a, text: "Only that the SSID text saves, because VLAN and security follow automatically" }
+  - { id: b, text: "Clients land in the intended VLAN with intended addressing and security, proved by a test association after activation checks" }
+  - { id: c, text: "Only that the access point radio is on, because client addressing is a switch default" }
+  - { id: d, text: "A default open SSID first, because security can be tightened after users depend on it" }
+answer: [b]
+explanation:
+  correct: "Wizard choices combine identity, security, VLAN and addressing. Verification confirms the combined result on a real client before handover."
+  wrong:
+    a: "SSID save alone does not prove VLAN, addressing or security intent."
+    c: "Radio state does not prove the client path through VLAN and gateway design."
+    d: "Activating an open network first creates avoidable exposure and rework."
+sources:
+  - url: https://developer.arubanetworks.com/central/docs/wlan-configurations.md
+    title: "WLAN Configurations workflows for Classic Central (HPE)"
+    checked: 2026-12-10
+    expect: ["UI wizard"]
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: acnt-q-0057
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A host uses 192.168.10.20 slash 24 with gateway 192.168.20.1. Local pings work, but all off subnet traffic fails."
+question: "Which gateway fault explains both halves of the symptom?"
+options:
+  - { id: a, text: "The gateway is correct because any router address works as a next hop" }
+  - { id: b, text: "Local pings prove the gateway works, so remote failure must be DNS only" }
+  - { id: c, text: "The gateway address belongs to a different subnet, so the host cannot treat it as an on link next hop" }
+  - { id: d, text: "The mask is irrelevant once the gateway field is filled" }
+answer: [c]
+explanation:
+  correct: "A usable gateway normally sits inside the host subnet. A gateway in another subnet cannot be reached by normal on link framing."
+  wrong:
+    a: "The next hop must be reachable on the local link."
+    b: "Local success proves local delivery only, not gateway use."
+    d: "Mask and gateway subnet must agree for off link traffic to start."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: acnt-q-0002
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Office PCs on one floor cannot reach a server in the same building, while the circuit to a branch office works normally."
+question: "Where should the technician look first for this fault?"
+options:
+  - { id: a, text: "Inside the local network, such as ports, cabling, VLAN assignment or address settings" }
+  - { id: b, text: "At the carrier, because every fault starts on the WAN circuit" }
+  - { id: c, text: "At remote routing, because same building traffic crosses a router" }
+  - { id: d, text: "At name publication on the internet, because local hosts need public names" }
+answer: [a]
+explanation:
+  correct: "Traffic that stays inside one building normally never crosses the WAN. Local layer 1, layer 2 and addressing faults are the first suspects."
+  wrong:
+    b: "A healthy branch circuit does not explain a fault between local devices."
+    c: "Same building traffic is switched locally and does not need a router hop."
+    d: "Local delivery depends on local addressing and switching, not public name publication."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

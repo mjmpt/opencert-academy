@@ -1,0 +1,31 @@
+id: acnt-q-0004
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A rack technician must connect a switch to a server fifty metres away in the same building and asks which medium is standard for that link."
+question: "Which choice fits a normal in building Ethernet link?"
+options:
+  - { id: a, text: "Long haul carrier circuit rented from a provider" }
+  - { id: b, text: "Twisted pair copper Ethernet cabling" }
+  - { id: c, text: "Single mode fiber laid between continents" }
+  - { id: d, text: "No medium at all, because switched traffic needs no physical path" }
+answer: [b]
+explanation:
+  correct: "Short in building Ethernet links normally use twisted pair copper, typically within the standard channel distance."
+  wrong:
+    a: "A carrier circuit is for joining distant sites, not for a link inside one building."
+    c: "Intercontinental single mode fiber is far beyond a fifty metre building link."
+    d: "Every wired link needs a physical medium."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

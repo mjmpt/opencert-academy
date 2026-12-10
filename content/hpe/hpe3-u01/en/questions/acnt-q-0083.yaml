@@ -1,0 +1,35 @@
+id: acnt-q-0083
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer runs forty distant shops. Headquarters needs one policy, current firmware everywhere, and no three hour drives for routine changes."
+question: "Which model best fits those stated criteria despite subscription cost?"
+options:
+  - { id: a, text: "Local logins per box, because forty different passwords prove strong control" }
+  - { id: b, text: "Central server based management, because reach, consistency and operating cost outweigh local sticker savings at that scale" }
+  - { id: c, text: "No management platform, because travel time is cheaper than any subscription by definition" }
+  - { id: d, text: "Wireless local management only, because wired shops never need central policy" }
+answer: [b]
+explanation:
+  correct: "Distance, device count and drift dominate the comparison. Central management removes repeated travel and reduces configuration divergence across many sites."
+  wrong:
+    a: "Divergent local passwords are a burden and a risk, not proof of central control."
+    c: "The criteria given favour central operations once scale and distance are counted."
+    d: "Shops include switches and services beyond wireless boxes."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5905.txt
+    title: "RFC 5905, Network Time Protocol Version 4 (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Time Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Framework (IETF)"
+    checked: 2026-12-10
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: acnt-q-0056
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A host with address 192.168.10.25 slash 24 must reach 203.0.113.10 on the internet."
+question: "What does the host do first with that destination?"
+options:
+  - { id: a, text: "It broadcasts ARP for the internet address itself on the local segment" }
+  - { id: b, text: "It compares the destination with its mask, decides it is off link, and frames the packet to the gateway MAC address" }
+  - { id: c, text: "It sends frames directly to the destination MAC address over the office switch" }
+  - { id: d, text: "It uses DNS to learn the gateway hardware address for every off link packet" }
+answer: [b]
+explanation:
+  correct: "Mask comparison decides on link versus off link. Off link traffic goes to the gateway, whose hardware address is resolved locally by ARP."
+  wrong:
+    a: "ARP resolves only on link addresses, so the host does not ARP for a remote IP address."
+    c: "Switches deliver frames to the gateway port, not directly to a remote host MAC."
+    d: "The gateway IP to MAC mapping is local ARP work, not a DNS lookup per packet."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc826.txt
+    title: "RFC 826, Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Ethernet Address Resolution Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

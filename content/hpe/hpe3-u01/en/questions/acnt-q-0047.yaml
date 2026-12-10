@@ -1,0 +1,31 @@
+id: acnt-q-0047
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Frames for VLAN 30 and VLAN 20 must cross one switch to switch link while staying separate, and management traffic uses untagged native VLAN traffic on that link."
+question: "How does the trunk carry the tagged VLANs?"
+options:
+  - { id: a, text: "By sending each VLAN on a separate physical pair inside the same cable bundle" }
+  - { id: b, text: "With 802.1Q tags inserted by switches, one tag per tagged frame, carrying the VLAN identifier" }
+  - { id: c, text: "By colouring frames in software while keeping one untagged stream" }
+  - { id: d, text: "By routing each frame at layer 3 between the two switches" }
+answer: [b]
+explanation:
+  correct: "An 802.1Q trunk tags frames with a VLAN identifier so receivers can place each frame in the correct broadcast domain. Native VLAN traffic is the normal untagged exception."
+  wrong:
+    a: "One trunk link carries many VLANs through tagging, not separate pairs per VLAN."
+    c: "Tags are explicit header fields, not informal colouring."
+    d: "Inter switch trunking is layer 2 forwarding, not routing per frame."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

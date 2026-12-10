@@ -1,0 +1,39 @@
+id: acnt-q-0022
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician sorts protocols by the layer they belong to before answering a mapping question."
+question: "Which mapping is correct?"
+options:
+  - { id: a, text: "Ethernet at layer 3, IP at layer 2, TCP at layer 7, HTTP at layer 4" }
+  - { id: b, text: "Ethernet at layer 7, IP at layer 4, TCP at layer 3, HTTP at layer 1" }
+  - { id: c, text: "All four at layer 2, because they all travel on the same cable" }
+  - { id: d, text: "Ethernet at layer 2, IP at layer 3, TCP at layer 4, HTTP at layer 7" }
+answer: [d]
+explanation:
+  correct: "Ethernet frames belong to the link layer, IP packets to the network layer, TCP segments to transport, and HTTP requests to the application layer."
+  wrong:
+    a: "That reverses every layer in the list."
+    b: "That places each protocol at the wrong layer."
+    c: "Sharing a cable does not put every protocol at layer 2."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc793.txt
+    title: "RFC 793, Transmission Control Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Transmission Control Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: acnt-q-0043
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A switch receives a frame for a station whose MAC address is already listed on port 3, and the frame arrived on port 5."
+question: "What does the switch do with that frame?"
+options:
+  - { id: a, text: "It floods the frame out of every port except port 5" }
+  - { id: b, text: "It drops the frame because destination learning is not allowed" }
+  - { id: c, text: "It sends the frame to the default gateway port automatically" }
+  - { id: d, text: "It forwards the frame only out of port 3 toward the known station" }
+answer: [d]
+explanation:
+  correct: "A known unicast destination is forwarded to its learned port. Flooding is for unknown destinations."
+  wrong:
+    a: "Flooding applies when the destination is not in the table."
+    b: "Known destinations are the normal filtered forwarding case."
+    c: "Layer 2 delivery to a local station does not use the gateway."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

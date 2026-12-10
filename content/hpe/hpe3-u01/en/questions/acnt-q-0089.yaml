@@ -1,0 +1,35 @@
+id: acnt-q-0089
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new branch access point needs acceptance before opening. Power and PoE are present, but the console still does not show it as managed."
+question: "Which pre go live verification sequence catches the remaining faults first?"
+options:
+  - { id: a, text: "Verify address, gateway and DNS, outbound reachability to the platform, sane time, then claiming, site assignment and synced status" }
+  - { id: b, text: "Broadcast the SSID for a week, then check management only if clients complain" }
+  - { id: c, text: "Change the SSID security first, because radio settings prove management reachability" }
+  - { id: d, text: "Move the access point manually in the ceiling plan before it has an address" }
+answer: [a]
+explanation:
+  correct: "Acceptance walks the management path in dependency order: local addressing and DNS, platform reachability and time, then claiming and synced managed status."
+  wrong:
+    b: "Client use of a default SSID does not prove the management path."
+    c: "Radio security settings do not substitute for address and reachability checks."
+    d: "Physical placement follows a device that can be identified and managed."
+sources:
+  - url: https://developer.arubanetworks.com/new-central/docs/onboarding.md
+    title: "HPE Aruba Networking Central onboarding guide (HPE)"
+    checked: 2026-12-10
+    expect: ["Site creation and device assignment"]
+  - url: https://www.rfc-editor.org/rfc/rfc1035.txt
+    title: "RFC 1035, Domain Names (IETF)"
+    checked: 2026-12-10
+    expect: ["Domain names"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

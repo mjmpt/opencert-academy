@@ -1,0 +1,35 @@
+id: acnt-q-0079
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A ticket needs plain language for work that forwards user frames, work that decides paths, and work that lets engineers administer the box."
+question: "Which trio names those three device planes?"
+options:
+  - { id: a, text: "Power plane, radio plane, and license plane" }
+  - { id: b, text: "Physical plane, application plane, and internet plane" }
+  - { id: c, text: "Backup plane, monitoring plane, and warranty plane" }
+  - { id: d, text: "User plane forwarding, control plane decisions, and management plane administration" }
+answer: [d]
+explanation:
+  correct: "The user plane forwards traffic, the control plane builds forwarding state, and the management plane provides administration and monitoring access."
+  wrong:
+    a: "Those are not the three planes used for device behaviour."
+    b: "Physical transmission is part of forwarding, not a replacement trio."
+    c: "Support processes are not device forwarding or control planes."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Framework (IETF)"
+    checked: 2026-12-10
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

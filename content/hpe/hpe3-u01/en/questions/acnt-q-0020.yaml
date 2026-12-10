@@ -1,0 +1,35 @@
+id: acnt-q-0020
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A capture shows a client SYN answered by SYN ACK, then nothing from the client, and the server retransmits and eventually warns of a timeout."
+question: "Which step was missing, and what follows as a result?"
+options:
+  - { id: a, text: "The first SYN from the server, so the server waits for the client to listen" }
+  - { id: b, text: "The final ACK from the client, so the server retransmits its SYN ACK and the connection never fully opens" }
+  - { id: c, text: "The FIN from the client, so the server keeps sending application data" }
+  - { id: d, text: "The PUSH flag on server data, so empty segments carry the file" }
+answer: [b]
+explanation:
+  correct: "Without the third handshake segment the server side is not fully established. It retransmits according to its timers until the attempt times out."
+  wrong:
+    a: "In a client initiated open the client sends the first SYN."
+    c: "FIN belongs to teardown after data transfer, not to opening."
+    d: "Application data waits for establishment in this sequence."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc793.txt
+    title: "RFC 793, Transmission Control Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Transmission Control Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc768.txt
+    title: "RFC 768, User Datagram Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["User Datagram Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

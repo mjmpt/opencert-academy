@@ -1,0 +1,31 @@
+id: acnt-q-0075
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-6.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Users near an access point get full bars but uploads stall, while download tests look strong. The access point power is set far above client radios."
+question: "Which design fault and remedy fit best?"
+options:
+  - { id: a, text: "A wired duplex mismatch, fixed by raising access point power further" }
+  - { id: b, text: "A DNS fault, fixed by moving the access point higher on maximum power" }
+  - { id: c, text: "An oversized loud cell beyond reliable client uplink range, fixed by reducing access point power or adding a nearer access point" }
+  - { id: d, text: "An antenna gain fault, fixed by shrinking the cell to one desk with a patch antenna" }
+answer: [c]
+explanation:
+  correct: "Wireless links must work in both directions. If clients cannot reliably reach a distant loud access point, the cell is too large for the uplink despite strong downlink readings."
+  wrong:
+    a: "The symptom pattern points at radio range asymmetry, not wired duplex."
+    b: "Name resolution does not cause directional upload stalls at distance."
+    d: "A single desk patch pattern is not the remedy for a general cell size problem."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

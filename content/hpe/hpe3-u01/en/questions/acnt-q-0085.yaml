@@ -1,0 +1,35 @@
+id: acnt-q-0085
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Branch access points in several countries appear on one map at headquarters after being claimed to sites in a cloud platform."
+question: "What platform role is being used there?"
+options:
+  - { id: a, text: "A local CLI context that appears only on each access point" }
+  - { id: b, text: "A wired switch port type with no management role" }
+  - { id: c, text: "A DNS server that replaces device lifecycle management" }
+  - { id: d, text: "HPE Aruba Networking Central as a cloud based management platform for sites and devices" }
+answer: [d]
+explanation:
+  correct: "Central provides cloud management across sites and devices from one platform, including inventory and lifecycle operations."
+  wrong:
+    a: "The view is provided from the central platform, not a local CLI context."
+    b: "Port types forward traffic and do not supply the multi site console."
+    c: "Name resolution supports reachability but is not the management platform itself."
+sources:
+  - url: https://developer.arubanetworks.com/new-central/docs/about.md
+    title: "HPE Aruba Networking Central overview (HPE)"
+    checked: 2026-12-10
+    expect: ["HPE Aruba Networking Central"]
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

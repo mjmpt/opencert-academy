@@ -1,0 +1,39 @@
+id: acnt-q-0024
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "One question asks for a link layer neighbour protocol, another for a network layer forwarding protocol, and a third for an application service that moves web pages."
+question: "Which trio answers all three in layer order?"
+options:
+  - { id: a, text: "LLDP at layer 2, IP at layer 3, and HTTP at layer 7" }
+  - { id: b, text: "HTTP at layer 2, LLDP at layer 3, and IP at layer 7" }
+  - { id: c, text: "TCP at layer 2, Ethernet at layer 3, and DNS at layer 1" }
+  - { id: d, text: "IP at layer 2, HTTP at layer 3, and LLDP at layer 7" }
+answer: [a]
+explanation:
+  correct: "LLDP works on the local link, IP forwards packets between networks, and HTTP is an application protocol carried above transport."
+  wrong:
+    b: "That assigns each named protocol to the wrong layer."
+    c: "TCP is transport, Ethernet is link layer, and DNS is application layer work."
+    d: "That reverses the layer order of the trio."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, LLDP (IEEE)"
+    checked: 2026-12-10
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc9110.txt
+    title: "RFC 9110, HTTP Semantics (IETF)"
+    checked: 2026-12-10
+    expect: ["HTTP Semantics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

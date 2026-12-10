@@ -1,0 +1,31 @@
+id: acnt-q-0015
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An exam stem places a switch forwarding by MAC address, a router using IP addresses, and TCP giving byte order to a stream on one diagram."
+question: "Which layer assignment for the three devices and protocols is correct?"
+options:
+  - { id: a, text: "Switch at layer 3, router at layer 2, and TCP at layer 7" }
+  - { id: b, text: "Switch at layer 4, router at layer 7, and TCP at layer 1" }
+  - { id: c, text: "Switch at layer 2, router at layer 3, and TCP at layer 4" }
+  - { id: d, text: "All three at layer 3, because every referenced address is an IP address" }
+answer: [c]
+explanation:
+  correct: "MAC forwarding is data link work, IP forwarding between networks is network layer work, and TCP ordered delivery is transport work."
+  wrong:
+    a: "That swaps the switch and router layers and misplaces TCP."
+    b: "TCP does not carry bits on the medium, and routers are not application layer services."
+    d: "MAC addresses and transport ports are not IP addresses."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

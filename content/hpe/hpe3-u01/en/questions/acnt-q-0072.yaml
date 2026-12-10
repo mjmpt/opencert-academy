@@ -1,0 +1,30 @@
+id: acnt-q-0072
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-6.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A redesign must fix overlapping cells that share one channel too closely and neighbouring wide channels that bleed into each other."
+question: "Which two causes should the redesign address? Select two."
+options:
+  - { id: a, text: "Excessive wired switch buffer counts on access ports" }
+  - { id: b, text: "Co channel interference from reusing the same channel at too short a distance" }
+  - { id: c, text: "Adjacent channel interference from overlapping or excessively wide channels" }
+  - { id: d, text: "SSID name length exceeding the beacon limit" }
+answer: [b, c]
+explanation:
+  correct: "CCI comes from same channel reuse without enough separation. ACI comes from neighbouring channels overlapping in spectrum. Both are fixed by channel and power planning."
+  wrong:
+    a: "Access port buffers do not create radio channel interference."
+    d: "Beacon names do not define channel reuse or spectral overlap."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

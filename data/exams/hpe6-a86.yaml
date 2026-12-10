@@ -2,7 +2,7 @@
 exams:
   - id: hpe6-a86
     vendor: HPE Aruba Networking
-    name: "HPE Network Switching Associate Exam (credential: HPE Aruba Networking Certified Associate - Switching)"
+    name: "HPE Network Switching Associate Exam (credential: HPE Aruba Networking Certified Associate in Switching)"
     code: HPE6-A86
     version: "Exam Preparation Guide Revision 4, December 2024"
     target_for_content: true

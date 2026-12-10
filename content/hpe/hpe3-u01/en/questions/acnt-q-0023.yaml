@@ -1,0 +1,35 @@
+id: acnt-q-0023
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A capture shows ordered byte delivery with retransmission for a file transfer, while another capture shows the same file checks without connection setup."
+question: "Which transport pairing explains both captures?"
+options:
+  - { id: a, text: "UDP for the ordered stream, because only UDP retransmits lost data" }
+  - { id: b, text: "TCP for the ordered reliable stream, and UDP for the connectionless datagrams" }
+  - { id: c, text: "TCP for both, because UDP is an application name for web traffic" }
+  - { id: d, text: "IP for both, because transport behaviour belongs to layer 3" }
+answer: [b]
+explanation:
+  correct: "TCP provides ordering, acknowledgement and retransmission. UDP sends datagrams without that connection machinery."
+  wrong:
+    a: "Retransmission and ordering are TCP work, not UDP work."
+    c: "The connectionless capture is UDP behaviour."
+    d: "IP routes packets and does not provide transport ordering."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc793.txt
+    title: "RFC 793, Transmission Control Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Transmission Control Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc768.txt
+    title: "RFC 768, User Datagram Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["User Datagram Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

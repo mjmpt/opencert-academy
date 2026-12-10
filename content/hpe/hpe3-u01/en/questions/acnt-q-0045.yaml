@@ -1,0 +1,31 @@
+id: acnt-q-0045
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Receivers report a short flood burst after a server moves to a new switch port during maintenance, then normal delivery resumes."
+question: "Which explanation fits the burst and the recovery?"
+options:
+  - { id: a, text: "Until the server receives a new IP address, frames flood because switches route by address number" }
+  - { id: b, text: "The burst is a broadcast storm caused by the server joining a multicast group" }
+  - { id: c, text: "Until the moved server sends traffic from the new port, its destination looks unknown and frames flood; its first source frame relearns the port" }
+  - { id: d, text: "Recovery happens when DNS publishes the new port number to the switch" }
+answer: [c]
+explanation:
+  correct: "Switches learn from sources. A moved silent host leaves a stale row, so traffic floods until that host speaks from the new location and updates the table."
+  wrong:
+    a: "Moves within a VLAN keep the IP address while the learned port changes."
+    b: "A brief unknown unicast flood is not a multicast membership event."
+    d: "Name publication does not write MAC table rows."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

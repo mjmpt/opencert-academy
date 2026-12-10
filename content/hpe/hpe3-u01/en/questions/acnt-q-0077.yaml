@@ -1,0 +1,35 @@
+id: acnt-q-0077
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hidden station problem is eased when a sender first reserves nearby airtime and the receiver answers before the data frame is sent."
+question: "Which frame family performs that reservation and acknowledgement work?"
+options:
+  - { id: a, text: "Control frames such as RTS, CTS and ACK" }
+  - { id: b, text: "Management frames such as beacons and probes" }
+  - { id: c, text: "Data frames carrying the user file itself" }
+  - { id: d, text: "Neighbor discovery frames from the wired gateway" }
+answer: [a]
+explanation:
+  correct: "RTS and CTS reserve the medium around hidden stations, and ACK confirms unicast delivery at layer 2. Those are control family jobs."
+  wrong:
+    b: "Beacons and probes discover and advertise networks."
+    c: "The reserved exchange precedes the payload in a data frame."
+    d: "Neighbour discovery in this sense belongs to wired IPv6 practice, not the 802.11 reservation exchange."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7
+    title: "Wi-Fi CERTIFIED 7 (Wi-Fi Alliance)"
+    checked: 2026-12-10
+    expect: ["Wi-Fi 7"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

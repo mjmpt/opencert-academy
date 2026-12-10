@@ -1,0 +1,35 @@
+id: acnt-q-0009
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Network staff must send one video stream to forty subscribed receivers in three departments without sending forty separate copies from the source."
+question: "Which delivery model fits, and what must receivers do to take part?"
+options:
+  - { id: a, text: "Broadcast to every host, because groups cannot limit delivery" }
+  - { id: b, text: "Unicast repeated by the source for each receiver, because that saves source traffic" }
+  - { id: c, text: "Multicast, where interested receivers join a group the sender transmits to" }
+  - { id: d, text: "No delivery model, because one sender can never reach many receivers" }
+answer: [c]
+explanation:
+  correct: "Multicast sends one stream to a group. Receivers express interest by joining the group, so uninterested hosts need not receive it."
+  wrong:
+    a: "Broadcast reaches everyone locally and ignores stated interest."
+    b: "Repeated unicast copies multiply source traffic instead of saving it."
+    d: "Multicast exists for exactly this one sender to many receivers case."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, LLDP (IEEE)"
+    checked: 2026-12-10
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

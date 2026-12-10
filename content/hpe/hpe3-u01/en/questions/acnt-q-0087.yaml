@@ -1,0 +1,35 @@
+id: acnt-q-0087
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A manager expects a cloud platform to give one policy reach while admitting operational limits during procurement review."
+question: "Which benefit and limit pairing is balanced?"
+options:
+  - { id: a, text: "Benefit: no site network needed. Limit: access points manage themselves without claiming anywhere" }
+  - { id: b, text: "Benefit: wired switching disappears. Limit: wireless clients lose their LAN attachment" }
+  - { id: c, text: "Benefit: one place for inventory, policy and multi site visibility. Limit: devices still need site reachability, claiming and subscription entitlement to be managed there" }
+  - { id: d, text: "Benefit: unlimited local logging replaces telemetry. Limit: sites lose maps and device inventory" }
+answer: [c]
+explanation:
+  correct: "Cloud management centralises inventory and policy, but a device must be reachable, claimed and entitled before the platform can manage it."
+  wrong:
+    a: "Management reachability is a prerequisite, not an optional extra."
+    b: "Access points still attach clients to wired LANs under central management."
+    d: "Central telemetry and inventory are part of the benefit, not replaced by local logs."
+sources:
+  - url: https://developer.arubanetworks.com/new-central/docs/about.md
+    title: "HPE Aruba Networking Central overview (HPE)"
+    checked: 2026-12-10
+    expect: ["HPE Aruba Networking Central"]
+  - url: https://developer.arubanetworks.com/new-central/docs/onboarding.md
+    title: "HPE Aruba Networking Central onboarding guide (HPE)"
+    checked: 2026-12-10
+    expect: ["Site creation and device assignment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

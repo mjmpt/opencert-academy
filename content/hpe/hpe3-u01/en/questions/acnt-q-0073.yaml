@@ -1,0 +1,31 @@
+id: acnt-q-0073
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-6.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A corridor access point must serve rooms along a hall rather than radiating equally into a car park behind the building."
+question: "Which antenna choice best fits that coverage shape?"
+options:
+  - { id: a, text: "An omnidirectional antenna set to maximum power in every direction" }
+  - { id: b, text: "No antenna, because access point radios radiate in chosen shapes alone" }
+  - { id: c, text: "A cable coupler that removes the antenna pattern entirely" }
+  - { id: d, text: "A directional antenna aimed along the corridor pattern" }
+answer: [d]
+explanation:
+  correct: "Antenna pattern focuses energy. A directional pattern aimed along the hall serves the intended area with less spill elsewhere."
+  wrong:
+    a: "Equal radiation wastes energy outside the target area and can worsen interference."
+    b: "The antenna is the element that shapes the pattern."
+    c: "Removing the antenna radiator removes the intended radiation path."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

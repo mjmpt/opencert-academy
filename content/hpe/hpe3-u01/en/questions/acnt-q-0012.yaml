@@ -1,0 +1,35 @@
+id: acnt-q-0012
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A mask shown as 255.255.255.128 must be checked against a plan that calls it a slash 25. The slash value counts ones across the whole mask."
+question: "Is the plan description correct, and why?"
+options:
+  - { id: a, text: "Yes, because the first three octets give 24 ones and the 128 octet adds one more one bit in binary" }
+  - { id: b, text: "No, because 128 in the last octet means 128 host bits follow it" }
+  - { id: c, text: "Yes, because the number 128 in the mask is written as slash 25 by convention alone" }
+  - { id: d, text: "No, because a mask with a 128 octet has zeros before ones and is invalid" }
+answer: [a]
+explanation:
+  correct: "255 is eight one bits, so three full octets give 24 ones. 128 is 10000000 in binary, one more one, for a total of 25 network bits."
+  wrong:
+    b: "128 is a decimal octet value here, not a count of host bits."
+    c: "The slash value is a count of one bits, not a naming convention for 128 alone."
+    d: "Ones followed by zeros is the valid mask pattern, and 128 follows that pattern."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-12-10
+    expect: ["Address Allocation for Private Internets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

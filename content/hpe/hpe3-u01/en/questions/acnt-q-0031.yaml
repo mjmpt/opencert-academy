@@ -1,0 +1,31 @@
+id: acnt-q-0031
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A trainee types a configuration command at the manager prompt and the switch rejects it, because that context accepts show and diagnostic work only."
+question: "What should the trainee do before typing that command again?"
+options:
+  - { id: a, text: "Type the same manager prompt command louder, because rejection means a typo only" }
+  - { id: b, text: "Save memory first, because rejected commands become valid after a save" }
+  - { id: c, text: "Use show running-config to apply the change from manager context" }
+  - { id: d, text: "Enter the config context, then the correct subcontext for the object being changed" }
+answer: [d]
+explanation:
+  correct: "AOS-CX scopes commands by context. Configuration belongs in config and its subcontexts, while manager context verifies with show commands."
+  wrong:
+    a: "Rejection here signals wrong context, not volume or spelling alone."
+    b: "Saving stores accepted configuration and does not change the context rule."
+    c: "Show output displays configuration and does not apply changes."
+sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/sd00007450en_us?page=content.json
+    title: "AOS-CX 10.17 Fundamentals Guide, initial configuration using the CLI (HPE)"
+    checked: 2026-12-10
+    expect: ["Initial configuration using the CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

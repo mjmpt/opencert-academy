@@ -1,0 +1,35 @@
+id: acnt-q-0036
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A diagram shows a hub with four PCs, a switch with two hub segments, and a router joining two switch VLANs. Counts are requested for collision and broadcast domains."
+question: "Which counting statement is sound?"
+options:
+  - { id: a, text: "Each hub segment is one collision domain, each switch port splits collisions further, and each routed VLAN is one broadcast domain" }
+  - { id: b, text: "The whole diagram is one collision domain and one broadcast domain because it is one physical network" }
+  - { id: c, text: "Every PC port is its own broadcast domain, so VLANs are unnecessary" }
+  - { id: d, text: "Routers extend broadcast domains, while switches split broadcast domains directly" }
+answer: [a]
+explanation:
+  correct: "Hubs share collisions. Switch ports isolate collisions. VLANs and router boundaries define broadcast scope."
+  wrong:
+    b: "Physical connection alone does not merge all domain boundaries."
+    c: "Hosts in one VLAN share a broadcast domain across switch ports."
+    d: "Routers bound broadcasts, and switches split collisions while VLANs bound broadcasts."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

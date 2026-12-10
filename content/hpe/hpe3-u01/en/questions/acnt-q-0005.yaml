@@ -1,0 +1,35 @@
+id: acnt-q-0005
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two buildings on the same campus, three hundred metres apart, need a fast permanent link that is immune to electrical noise from a nearby substation."
+question: "Which medium best matches that requirement?"
+options:
+  - { id: a, text: "Fiber optic cable between the buildings" }
+  - { id: b, text: "Unshielded twisted pair run outdoors well beyond its normal channel distance" }
+  - { id: c, text: "A wireless link chosen without line of sight or interference checks" }
+  - { id: d, text: "Coaxial cable kept from an older television distribution plant" }
+answer: [a]
+explanation:
+  correct: "Fiber carries light, reaches farther than copper Ethernet channels, and does not pick up electrical interference."
+  wrong:
+    b: "Pushing copper Ethernet far beyond its channel distance risks failed links."
+    c: "Unplanned wireless links ignore obstruction and interference limits."
+    d: "Legacy coax is not the standard campus backbone choice here."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: acnt-q-0046
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Guests and staff share one physical switch, yet guest broadcasts must not reach staff PCs."
+question: "Which mechanism separates them logically on that hardware?"
+options:
+  - { id: a, text: "Separate switches, because VLANs require new hardware per group" }
+  - { id: b, text: "A faster hub, because speed limits broadcast scope" }
+  - { id: c, text: "Different cable colours, because colour encodes broadcast boundaries" }
+  - { id: d, text: "Separate VLANs, with each group in its own broadcast domain" }
+answer: [d]
+explanation:
+  correct: "VLANs create logical broadcast domains on shared switching hardware."
+  wrong:
+    a: "Sharing hardware is the point of VLAN segmentation."
+    b: "Speed does not define broadcast boundaries."
+    c: "Cable colour is a labelling habit, not a forwarding boundary."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

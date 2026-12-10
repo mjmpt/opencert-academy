@@ -1,0 +1,35 @@
+id: acnt-q-0029
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Staff VLANs on separate access switches must exchange packets with each other and with the internet through one edge device."
+question: "Which device role belongs at that boundary?"
+options:
+  - { id: a, text: "A router or multilayer switch forwarding by IP address between VLANs and to the internet" }
+  - { id: b, text: "A hub repeating bits to every port in every VLAN" }
+  - { id: c, text: "An access point sending frames by SSID name like an IP route" }
+  - { id: d, text: "A media converter changing copper to fiber inside each VLAN" }
+answer: [a]
+explanation:
+  correct: "Moving packets between IP networks is routing work, done by a router or a multilayer switch with routed VLAN interfaces."
+  wrong:
+    b: "A hub repeats bits and cannot make IP forwarding decisions."
+    c: "Radio attachment does not replace inter network forwarding."
+    d: "Media conversion changes the physical medium, not the packet path."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

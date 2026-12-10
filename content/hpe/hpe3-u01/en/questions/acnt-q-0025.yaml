@@ -1,0 +1,35 @@
+id: acnt-q-0025
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new laptop joins the office network and obtains an IP address, mask and gateway without manual typing."
+question: "Which service normally supplied those settings?"
+options:
+  - { id: a, text: "DNS, because it assigns addresses to new hosts" }
+  - { id: b, text: "ICMP, because echo replies configure interfaces" }
+  - { id: c, text: "LLDP, because neighbour frames carry IP leases" }
+  - { id: d, text: "DHCP" }
+answer: [d]
+explanation:
+  correct: "DHCP leases address configuration to clients. DNS resolves names, ICMP reports errors and echoes, and LLDP describes neighbours."
+  wrong:
+    a: "DNS maps names to addresses after a host already has configuration."
+    b: "ICMP does not assign host addressing plans."
+    c: "LLDP advertises device and port identity, not IP leases."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131.txt
+    title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Dynamic Host Configuration Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc1035.txt
+    title: "RFC 1035, Domain Names (IETF)"
+    checked: 2026-12-10
+    expect: ["Domain names"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

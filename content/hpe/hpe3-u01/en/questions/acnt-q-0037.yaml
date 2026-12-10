@@ -1,0 +1,31 @@
+id: acnt-q-0037
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A switch receives the first frame from a new PC and a colleague asks how the switch knows where to send later replies."
+question: "What does the switch do on that first frame?"
+options:
+  - { id: a, text: "It asks DHCP for the port belonging to that MAC address" }
+  - { id: b, text: "It routes the frame by IP address to a default gateway port" }
+  - { id: c, text: "It broadcasts the frame forever because learning is disabled by default" }
+  - { id: d, text: "It learns the source MAC address and the arrival port, then applies its forwarding decision" }
+answer: [d]
+explanation:
+  correct: "Switches learn source addresses on arrival. Later frames to a known address can be forwarded to the learned port instead of flooded."
+  wrong:
+    a: "Port learning is local switch behaviour, not a DHCP assignment."
+    b: "Layer 2 forwarding uses MAC tables, not IP routing at access switches."
+    c: "Unknown destinations may flood once, but learning still occurs from sources."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

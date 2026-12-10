@@ -1,0 +1,35 @@
+id: acnt-q-0061
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Staff in VLAN 10 and a file server in VLAN 30 ping well inside their own VLANs, yet pings between the VLANs fail on fully working switches."
+question: "What is missing for communication between the two VLANs?"
+options:
+  - { id: a, text: "A faster trunk, because VLANs talk once links exceed a speed" }
+  - { id: b, text: "A shared broadcast domain, because both groups must hear each other broadcasts" }
+  - { id: c, text: "A second IP address on every PC, because hosts route between VLANs alone" }
+  - { id: d, text: "A layer 3 path between the subnets, such as routed VLAN interfaces or a router" }
+answer: [d]
+explanation:
+  correct: "VLANs separate broadcast domains. Traffic between them needs a router or multilayer switch acting as gateway for each VLAN."
+  wrong:
+    a: "Trunk capacity does not create a layer 3 path."
+    b: "Broadcast sharing would defeat VLAN separation and still not route packets correctly."
+    c: "Hosts use their gateway for off subnet traffic rather than routing it themselves here."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

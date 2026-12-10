@@ -1,0 +1,35 @@
+id: acnt-q-0059
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new clinic subnet can ping its file server, yet internet access fails. The router table shows only its two connected local networks."
+question: "What is missing from the table, and what symptom follows?"
+options:
+  - { id: a, text: "A connected route to the internet, because connected routes cover remote networks too" }
+  - { id: b, text: "A default route toward the provider, so no entry matches internet destinations" }
+  - { id: c, text: "An ARP entry on the router, because routing tables store hardware addresses" }
+  - { id: d, text: "A DNS route, because packet forwarding follows names" }
+answer: [b]
+explanation:
+  correct: "Connected routes cover local networks only. Without a default or other remote entry, internet destinations match nothing and are dropped."
+  wrong:
+    a: "Connected entries describe directly attached networks, not provider paths."
+    c: "Routing tables store IP prefixes and next hops, while ARP is separate local resolution."
+    d: "Forwarding uses IP addresses and tables, not name lookups."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-12-10
+    expect: ["Address Allocation for Private Internets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

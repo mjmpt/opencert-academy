@@ -1,0 +1,35 @@
+id: acnt-q-0093
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Inside the wizard a wide channel is selected casually for a new SSID, undoing careful channel reuse planning already set for the site."
+question: "What staged review prevents that outcome?"
+options:
+  - { id: a, text: "Accept every wizard default because defaults cannot interact with site planning" }
+  - { id: b, text: "Activate first and let neighbouring access points negotiate channels by themselves" }
+  - { id: c, text: "Review radio choices together with the site channel plan and expected client bands before activation, not each wizard screen in isolation" }
+  - { id: d, text: "Choose the widest channel on every band because wider always repairs interference" }
+answer: [c]
+explanation:
+  correct: "Wizard radio settings interact with site spectrum planning. Combined review before activation catches wide channel choices that would damage reuse."
+  wrong:
+    a: "Defaults still need review against the local spectrum plan."
+    b: "Access points do not repair a poor width choice by negotiation alone."
+    d: "Wider channels can increase interference exposure and reduce reuse."
+sources:
+  - url: https://developer.arubanetworks.com/central/docs/wlan-configurations.md
+    title: "WLAN Configurations workflows for Classic Central (HPE)"
+    checked: 2026-12-10
+    expect: ["UI wizard"]
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6
+    title: "Wi-Fi CERTIFIED 6 (Wi-Fi Alliance)"
+    checked: 2026-12-10
+    expect: ["Wi-Fi 6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

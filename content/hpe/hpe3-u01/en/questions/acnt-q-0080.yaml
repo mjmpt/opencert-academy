@@ -1,0 +1,35 @@
+id: acnt-q-0080
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a broadcast storm, every switch CLI still answers promptly while user traffic crawls and links saturate."
+question: "Which plane conclusion fits the evidence?"
+options:
+  - { id: a, text: "The whole device failed, because responsive CLI output proves forwarding is healthy" }
+  - { id: b, text: "Management access stayed usable while user forwarding was overwhelmed, so plane evidence must be gathered separately" }
+  - { id: c, text: "Only the control plane answers CLI commands, so forwarding cannot be affected" }
+  - { id: d, text: "Planes share nothing, so extreme forwarding load can never touch administration" }
+answer: [b]
+explanation:
+  correct: "Plane separation is logical. Storm evidence can show a saturated user plane with management sessions still responding, although shared resources can interact under extreme load."
+  wrong:
+    a: "CLI responsiveness does not prove healthy user forwarding."
+    c: "CLI administration belongs to the management plane."
+    d: "Planes are logically separate but share device resources in practice."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Framework (IETF)"
+    checked: 2026-12-10
+    expect: ["SNMP"]
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, LLDP (IEEE)"
+    checked: 2026-12-10
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

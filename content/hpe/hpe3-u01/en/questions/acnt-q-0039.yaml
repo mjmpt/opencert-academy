@@ -1,0 +1,35 @@
+id: acnt-q-0039
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A ticket needs proof of what physically connects to a switch port and proof of which MAC addresses were learned behind it."
+question: "Which pair of outputs answers the ticket?"
+options:
+  - { id: a, text: "The routing table for neighbours, and DNS for learned MAC addresses" }
+  - { id: b, text: "Interface errors alone for neighbours, and a broadcast storm count for stations" }
+  - { id: c, text: "LLDP neighbour output for the connected device, and the MAC address table for learned stations" }
+  - { id: d, text: "The ARP cache on every PC, because switch tables cannot be read" }
+answer: [c]
+explanation:
+  correct: "LLDP reports directly connected neighbours. The switching table lists learned source MAC addresses by port and VLAN."
+  wrong:
+    a: "Routing tables show IP paths, and DNS maps names, not switch learned stations."
+    b: "Error counters do not identify the neighbour device or station list."
+    d: "The switch table is the direct evidence for its own learning."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, LLDP (IEEE)"
+    checked: 2026-12-10
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

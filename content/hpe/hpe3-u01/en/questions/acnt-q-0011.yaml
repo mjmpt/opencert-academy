@@ -1,0 +1,35 @@
+id: acnt-q-0011
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vendor sheet lists one octet in hexadecimal as C0, and the log format uses the same notation for hardware addresses."
+question: "Which decimal octet value corresponds to hex C0?"
+options:
+  - { id: a, text: "12, because C alone fixes the whole octet value" }
+  - { id: b, text: "192, because C is 12 and one hex digit holds four bits" }
+  - { id: c, text: "201, because hex digits count from zero in decimal order" }
+  - { id: d, text: "240, because F style values round to the top of the range" }
+answer: [b]
+explanation:
+  correct: "C0 in binary is 1100 0000. That is 128 plus 64, which is 192 in decimal."
+  wrong:
+    a: "12 is only the value of the first hex digit, not the full octet."
+    c: "Hex digits are positional, so C0 is not read as a decimal count."
+    d: "240 would be F0, since F is 15 in the high nibble."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1918.txt
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-12-10
+    expect: ["Address Allocation for Private Internets"]
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

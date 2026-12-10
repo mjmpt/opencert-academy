@@ -1,0 +1,35 @@
+id: acnt-q-0018
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Users report that a small file transfer wastes more of each frame on headers than expected after a new application adds layers of its own."
+question: "What practical cost does repeated header addition create?"
+options:
+  - { id: a, text: "Free extra capacity, because headers replace payload bytes one for one" }
+  - { id: b, text: "No cost, because headers travel outside the frame and outside MTU accounting" }
+  - { id: c, text: "Overhead, because every header consumes bytes on the wire and large frames can hit MTU limits" }
+  - { id: d, text: "Indirect routing, because each added header forces a new router" }
+answer: [c]
+explanation:
+  correct: "Headers are real bytes inside the frame. Small payloads carry a higher overhead share, and frames beyond the path MTU may need fragmentation or smaller sends."
+  wrong:
+    a: "Headers add bytes alongside payload, they do not replace it for free."
+    b: "Headers are counted inside the frame toward size limits."
+    d: "Header addition happens on the host stack, not by forcing router hops."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc793.txt
+    title: "RFC 793, Transmission Control Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Transmission Control Protocol"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

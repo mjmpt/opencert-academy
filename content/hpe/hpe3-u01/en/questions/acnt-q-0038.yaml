@@ -1,0 +1,35 @@
+id: acnt-q-0038
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A link between two switches must carry staff, voice and guest VLANs, while a desk PC link must carry only the staff VLAN untagged."
+question: "Which port types match the two links?"
+options:
+  - { id: a, text: "A tagged trunk between switches, and an access port for the single VLAN PC" }
+  - { id: b, text: "An access port between switches, and a trunk for every desk PC" }
+  - { id: c, text: "Two trunks with all VLANs untagged, because tags are optional decoration" }
+  - { id: d, text: "A routed port for the PC and a hub port for the switches" }
+answer: [a]
+explanation:
+  correct: "Trunks carry tagged frames for many VLANs. Access ports carry one VLAN untagged for an endpoint."
+  wrong:
+    b: "That reverses the roles of the two link types."
+    c: "Multiple VLANs on a trunk need tags so switches can separate them."
+    d: "The PC link is layer 2 access, not a routed link."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

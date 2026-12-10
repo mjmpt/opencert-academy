@@ -1,0 +1,31 @@
+id: acnt-q-0084
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A proposal claims central management removes every local dependency while giving one consistent policy to many sites."
+question: "Which balanced judgement is correct?"
+options:
+  - { id: a, text: "Central management improves consistency and reach, but adds platform, connectivity and subscription dependencies and a larger central blast radius" }
+  - { id: b, text: "Central management is dependency free because devices stop needing power and uplinks" }
+  - { id: c, text: "Local management is always safer because forty hand edited boxes cannot drift" }
+  - { id: d, text: "Hybrid practice is impossible because estates must choose one model forever" }
+answer: [a]
+explanation:
+  correct: "Trade off naming is the skill being tested. Central reach and consistency come with platform and connectivity dependencies, while local methods struggle at scale."
+  wrong:
+    b: "Centrally managed devices still need local power, links and reachability to the platform."
+    c: "Hand edits across many sites drift in settings, passwords and firmware."
+    d: "Real estates commonly mix local emergency access with central policy."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Framework (IETF)"
+    checked: 2026-12-10
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: acnt-q-0062
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One router connects to a switch by a single trunk. Staff and guest traffic cross that link while keeping separate VLAN identities."
+question: "Which design is this, and how are gateways provided?"
+options:
+  - { id: a, text: "Router on a stick, with one subinterface per VLAN acting as that VLAN gateway" }
+  - { id: b, text: "A hub design, with one gateway address shared by every VLAN" }
+  - { id: c, text: "A multilayer design with no routing device in the path" }
+  - { id: d, text: "A routed access design with one physical router port per PC" }
+answer: [a]
+explanation:
+  correct: "Router on a stick uses tagged subinterfaces on one physical link. Each subinterface is the gateway for its VLAN."
+  wrong:
+    b: "A hub cannot separate VLAN gateways on one trunk link."
+    c: "Multilayer routing would place routed interfaces in the switch."
+    d: "Router ports serve VLAN links here, not individual PCs."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

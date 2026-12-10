@@ -1,0 +1,31 @@
+id: acnt-q-0082
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-7.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Each shop switch is configured by logging into that switch alone, with different passwords and firmware at every site."
+question: "Which management model is that shop using?"
+options:
+  - { id: a, text: "Server based central management from one platform" }
+  - { id: b, text: "Controller based management with wireless coordination only" }
+  - { id: c, text: "No management, because logged in devices need no administration model" }
+  - { id: d, text: "Local per device management" }
+answer: [d]
+explanation:
+  correct: "Configuring and logging into each box separately is local device management."
+  wrong:
+    a: "A central platform would push consistent policy from one place."
+    b: "Wireless controller coordination is not the model in the description."
+    c: "Per device logins are still a management model, just a local one."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Framework (IETF)"
+    checked: 2026-12-10
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

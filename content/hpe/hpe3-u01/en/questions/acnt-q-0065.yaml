@@ -1,0 +1,35 @@
+id: acnt-q-0065
+exam: hpe3-u01
+exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' in the PDF footer, to confirm)"
+objective_ids: [u01-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lab PC holds a global IPv6 address and a fe80 address. The technician pings the gateway successfully with the fe80 address."
+question: "Why is the link local address suitable for that first hop test?"
+options:
+  - { id: a, text: "Link local addresses are valid on the connected link, which is exactly where the gateway sits for that test" }
+  - { id: b, text: "Link local addresses are routable across the internet, so they prove global reachability" }
+  - { id: c, text: "The fe80 address works because every IPv6 host also holds an IPv4 gateway" }
+  - { id: d, text: "Pinging link local traffic crosses routers like any global unicast packet" }
+answer: [a]
+explanation:
+  correct: "Fe80 addresses with slash 10 scope are confined to one link. A gateway on that same link is reachable with its link local address."
+  wrong:
+    b: "Link local scope stops at the link boundary and does not prove internet reachability."
+    c: "IPv6 first hop tests use IPv6 neighbour mechanisms, not an IPv4 gateway field."
+    d: "Link local packets are not routed across the internet."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8200.txt
+    title: "RFC 8200, Internet Protocol, Version 6 (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol, Version 6"]
+  - url: https://www.rfc-editor.org/rfc/rfc4861.txt
+    title: "RFC 4861, Neighbor Discovery for IP Version 6 (IETF)"
+    checked: 2026-12-10
+    expect: ["Neighbor Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
