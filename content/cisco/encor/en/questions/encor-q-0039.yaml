@@ -1,0 +1,31 @@
+id: encor-q-0039
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Users on VLAN 30 work locally on an access switch but cannot reach servers on another switch. The uplink trunk shows VLANs 10 and 20 in its allowed list and VLAN 30 exists on access ports at both sites."
+question: "What is the most likely trunk fault?"
+options:
+  - { id: a, text: "The native VLAN differs, so tagged VLAN 30 traffic is blocked by encapsulation alone" }
+  - { id: b, text: "Spanning tree blocks the uplink because VLAN 30 has no root bridge anywhere" }
+  - { id: c, text: "VLAN 30 is missing from the trunk allowed VLAN list on the uplink path" }
+  - { id: d, text: "The server gateway address must be changed because local VLAN existence proves routing" }
+answer: [c]
+explanation:
+  correct: "A VLAN can exist locally while the trunk allowed list prevents it from crossing. Adding VLAN 30 to allowed lists on both trunk ends restores the Layer 2 path."
+  wrong:
+    a: "Native VLAN mismatch affects untagged frames. The allowed list absence directly explains tagged VLAN failure."
+    b: "A forwarding trunk port can still block a VLAN through allowed list filtering before spanning tree roles matter."
+    d: "Gateway addressing is a Layer 3 test after Layer 2 delivery across the uplink is proven."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323
+    title: "IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.1Q-2022"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

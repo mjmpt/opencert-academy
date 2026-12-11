@@ -1,0 +1,16 @@
+id: sscp-q-0108
+exam: isc2-sscp
+lang: es
+scenario: "Las aperturas de firewall de la era de un incidente permanecen dos años después, sin responsables, conteos de aciertos ni revisiones de vencimiento."
+question: "¿Qué práctica de ciclo de vida se necesita?"
+options:
+  - { id: a, text: "Conserve las aperturas porque retirarlas es arriesgado sin revisión" }
+  - { id: b, text: "Revise las reglas por responsable, propósito, aciertos y vencimiento, probando antes de retirar" }
+  - { id: c, text: "Amplíe el registro indefinidamente" }
+  - { id: d, text: "Acepte los hallazgos de auditoría sin cambios" }
+explanation:
+  correct: "La revisión de reglas poda la exposición obsoleta mientras las pruebas protegen los flujos legítimos que aún necesitan rutas."
+  wrong:
+    a: "Las aperturas sin revisar persisten como riesgo permanente desconocido."
+    c: "Registrar por sí solo no retira reglas peligrosas."
+    d: "Los hallazgos exigen remediación, no aceptación pasiva."

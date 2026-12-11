@@ -1,0 +1,16 @@
+id: encor-q-0051
+exam: encor
+lang: ja
+scenario: "Cisco のみのキャンパスは、選ばれた支店境界でのサマライゼーションと、チームが学んだ DUAL feasible successor 振る舞いを重視します。コアは別会社部門でマルチベンダー OSPF ドメインも運びます。"
+question: "どの比較結論がバランスが取れていますか。"
+options:
+  - { id: a, text: "インターフェイス境界での EIGRP サマライゼーションと DUAL バックアップは Cisco キャンパスニーズに合い、OSPF エリアはマルチベンダー ドメイン構造に合います" }
+  - { id: b, text: "OSPF には feasible successor があり、EIGRP にはエリア内部でフラッディングする LSA が核心仕組みとしてあります" }
+  - { id: c, text: "EIGRP にはバックボーン エリア 0 が必要であり、OSPF サマライゼーションはどこでも物理インターフェイスでのみ機能します" }
+  - { id: d, text: "インターフェイス帯域単独ですべてのコストを定義するため、両プロトコルは同一メトリックを使います" }
+explanation:
+  correct: "OSPF はエリアとリンク ステート フラッディングを通じてスケーリングします。EIGRP は選ばれたサマライゼーション境界と DUAL successor 振る舞いを通じてスケーリングします。シナリオの手がかりはそれらの仕組みにきれいに対応します。"
+  wrong:
+    b: "Feasible successor は EIGRP DUAL に属します。LSA とエリアは OSPF に属します。"
+    c: "バックボーン エリアは OSPF に属します。EIGRP サマライゼーションは選ばれた境界でインターフェイス ベースです。"
+    d: "OSPF コストは帯域比を中心とします。EIGRP ワイド メトリックには遅延が含まれ、同一式ではありません。"

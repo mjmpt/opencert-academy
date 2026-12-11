@@ -1,0 +1,16 @@
+id: pl300-q-0007
+exam: pl-300
+lang: zh-hant
+scenario: "夜間資料倉儲載入會將列複製進 Power BI，讓視覺效果讀取本機副本，直到下一次重新整理為止。"
+question: "請填入儲存模式名稱：____ 模式會在重新整理時將資料複製進 Power BI。"
+options:
+  - { id: a, text: "Push dataset" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Import" }
+  - { id: d, text: "Live connection" }
+explanation:
+  correct: "Import 模式會在重新整理時將資料複製進 Power BI 的資料行式儲存體，之後視覺效果讀取本機副本。"
+  wrong:
+    a: "Push dataset 是攝入 API 的概念，不是重新整理時複製的模式。"
+    b: "DirectQuery 即時查詢來源，不會在重新整理時複製完整資料。"
+    d: "即時連線讀取遠端模型，不會匯入本機副本。"

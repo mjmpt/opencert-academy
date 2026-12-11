@@ -1,0 +1,35 @@
+id: dbx-q-0059
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Baseline answers are accurate but terse, while the desired output adds greeting, guidance, and a helpful close."
+question: "Which prompt change best moves from baseline to the desired presentation?"
+options:
+  - { id: a, text: "Rewrite the entire prompt warmer and hope factual discipline survives the edit" }
+  - { id: b, text: "Hold grounding and refusal invariants fixed while adjusting presentation with a target example" }
+  - { id: c, text: "Describe the desired style with adjectives such as friendly and professional only" }
+  - { id: d, text: "Change tone, length, structure, and persona in one large prompt revision" }
+answer: [b]
+explanation:
+  correct: "Baseline to desired adjustment changes the presentation layer only. Invariants for grounding, citations, and refusal stay fixed, a target example specifies shape, and the same labelled set rescues facts beside style."
+  wrong:
+    a: "Wholesale rewrites commonly drop grounding instructions that protected factual accuracy."
+    c: "Style adjectives produce inconsistent shapes compared with a concrete target example."
+    d: "Bundled changes make regressions unattributable when facts move during a style edit."
+sources:
+  - url: https://docs.databricks.com/aws/en/large-language-models/ai-playground
+    title: "AI Playground (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Playground"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

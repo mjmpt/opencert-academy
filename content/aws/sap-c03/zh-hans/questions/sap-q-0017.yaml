@@ -1,0 +1,16 @@
+id: sap-q-0017
+exam: sap-c03
+lang: zh-hans
+scenario: "混合路由在首个中转网关附加时失败，因为本地网络和两 VPC 用重叠私有地址范围。"
+question: "正确修复是什么？"
+options:
+  - { id: a, text: "中转网关启更大 MTU 容许重叠" }
+  - { id: b, text: "建对等或中转路由前，一端重新编址到规划不重叠 CIDR 分配" }
+  - { id: c, text: "重叠范围经公共负载均衡器路由" }
+  - { id: d, text: "忽视重叠，因为 NAT 会自动翻译" }
+explanation:
+  correct: "路由器无法区分不同网络相同前缀，因此不重叠 CIDR 规划须先于混合附加。"
+  wrong:
+    a: "MTU 影响包尺寸而非前缀歧义。"
+    c: "公共负载均衡不修复网络间私有路由重叠。"
+    d: "经路由 VPC 混合路径 NAT 翻译非自动，不解决附加拒绝。"

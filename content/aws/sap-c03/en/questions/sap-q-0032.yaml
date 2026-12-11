@@ -1,0 +1,31 @@
+id: sap-q-0032
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An API stores user sessions in the relational database. Session reads dominate queries, rows expire unevenly, and checkout queries slow when session traffic spikes."
+question: "Which service pattern best fits session storage?"
+options:
+  - { id: a, text: "Keep sessions as rows in the same transactional database" }
+  - { id: b, text: "Use a key value store such as DynamoDB or a cache such as ElastiCache sized for session lookups by identifier" }
+  - { id: c, text: "Store each session as an S3 object downloaded per request" }
+  - { id: d, text: "Store sessions in local files on each application instance" }
+answer: [b]
+explanation:
+  correct: "Primary key lookups with expiry fit a key value store or cache designed for identifier access, removing session traffic from the transactional database."
+  wrong:
+    a: "Keeping sessions in the transactional store preserves the contention described."
+    c: "Per request object downloads add latency and request cost unsuitable for session reads."
+    d: "Local files break horizontal scaling and lose sessions on instance replacement."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+    title: "Amazon DynamoDB (AWS)"
+    checked: 2026-12-10
+    expect: ["dynamodb"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

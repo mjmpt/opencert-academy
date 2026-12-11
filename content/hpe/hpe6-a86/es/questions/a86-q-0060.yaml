@@ -1,0 +1,16 @@
+id: a86-q-0060
+exam: hpe6-a86
+lang: es
+scenario: "Una persona ingeniera termina la configuración básica y necesita administración remota cifrada en la VRF de gestión sin servicios en texto claro."
+question: "¿Qué patrón de comando habilita el servicio requerido en AOS-CX?"
+options:
+  - { id: a, text: "telnet server enable for all user VLANs" }
+  - { id: b, text: "user netops role administrators password" }
+  - { id: c, text: "copy running-config checkpoint baseline" }
+  - { id: d, text: "ssh server vrf mgmt" }
+explanation:
+  correct: "El comando ssh server habilita el servidor SSH por VRF en AOS-CX, aquí en la VRF mgmt. Funciona después de fijar la contraseña de administrador."
+  wrong:
+    a: "Habilitar Telnet añade exposición en texto claro y contradice el requisito."
+    b: "El comando user crea una cuenta con sintaxis de grupo en CX, y la redacción de la opción usa aquí el patrón de palabra clave equivocado."
+    c: "Un punto de control guarda el estado y no habilita ningún servicio de gestión."

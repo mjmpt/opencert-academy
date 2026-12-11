@@ -1,0 +1,16 @@
+id: pl300-q-0016
+exam: pl-300
+lang: it
+scenario: "Un caricatore deve segnalare le righe in cui Amount non è riuscito a convertirsi senza arrestare l'intero aggiornamento."
+question: "Completi lo schema dell'espressione M: each ____ Value.Is(_, type number) otherwise false dà una segnalazione di validità per riga."
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+explanation:
+  correct: "L'espressione try valuta il test di conversione e restituisce il risultato otherwise anziché sollevare una riga in errore."
+  wrong:
+    b: "each è già la parola chiave dell'iteratore di riga nello schema, non la protezione dagli errori."
+    c: "trye non è una parola chiave M."
+    d: "catch non è la parola chiave di protezione M in questo schema."

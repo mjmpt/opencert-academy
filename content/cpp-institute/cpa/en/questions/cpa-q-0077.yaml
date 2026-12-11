@@ -1,0 +1,31 @@
+id: cpa-q-0077
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trace applies the inverse pair to a valid handle."
+question: "For valid ptr bound to an object, what does &*ptr yield?"
+options:
+  - { id: a, text: "The pointed to object value" }
+  - { id: b, text: "The original ptr value" }
+  - { id: c, text: "nullptr" }
+  - { id: d, text: "A compile error" }
+answer: [b]
+explanation:
+  correct: "Dereferencing a valid pointer and retaking its address cancel, yielding the original pointer value."
+  wrong:
+    a: "Dereference yields the object, but the leading address operator converts that object back to its address handle."
+    c: "nullptr arises only from null initialisation or assignment, not from the inverse cancellation on a valid binding."
+    d: "Address-of applied to a dereferenced valid pointer is well formed."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

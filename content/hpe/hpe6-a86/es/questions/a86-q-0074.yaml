@@ -1,0 +1,16 @@
+id: a86-q-0074
+exam: hpe6-a86
+lang: es
+scenario: "Un enlace se activa a 100 Mbps en dúplex medio en un tendido diseñado para Gigabit en dúplex completo. Las colisiones tardías y los errores CRC suben bajo carga."
+question: "¿Qué patrón de fallo coincide con la evidencia?"
+options:
+  - { id: a, text: "Una ruta predeterminada ausente en el host" }
+  - { id: b, text: "Discrepancia de dúplex o instalación marginal, con la negociación y los contadores que demuestran el fallo" }
+  - { id: c, text: "Fallo de inicio de sesión de aplicación por encima de la capa 4" }
+  - { id: d, text: "Agotamiento del ámbito DHCP en el servidor" }
+explanation:
+  correct: "Una velocidad y un dúplex negociados equivocados con errores en aumento son un fallo de instalación o de negociación de capa 1. La negociación automática en ambos extremos más la reparación de la instalación es la cura."
+  wrong:
+    a: "Las rutas predeterminadas operan después de que la negociación del enlace tenga éxito y no cambian el estado de dúplex."
+    c: "Los inicios de sesión de aplicación suponen un enlace sano y no pueden fijar una negociación en dúplex medio."
+    d: "El agotamiento del ámbito afecta a las ofertas de direcciones, no a la negociación física ni a los contadores de colisión."

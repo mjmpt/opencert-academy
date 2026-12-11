@@ -1,0 +1,31 @@
+id: cgrc-q-0033
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hospital inherits a moderate baseline requiring short idle session termination. Clinicians need charts open during care and propose disabling the control. What is the professional tailoring path?"
+question: "How should the session timeout conflict be resolved?"
+options:
+  - { id: a, text: "Keep the requirement, tailor the parameter with staff testing and compensating measures" }
+  - { id: b, text: "Disable the control locally without a record" }
+  - { id: c, text: "Force the draft value and accept workarounds" }
+  - { id: d, text: "Delete the requirement from policy" }
+answer: [a]
+explanation:
+  correct: "Tailoring adjusts testable parameters and adds protections for context. Quiet disabling abandons the duty, and unworkable values guarantee bypass."
+  wrong:
+    b: "Local disabling without deviation handling is non compliance."
+    c: "Workarounds defeat the control the value was meant to serve."
+    d: "Policy edits do not remove baseline duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

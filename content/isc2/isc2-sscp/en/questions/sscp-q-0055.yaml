@@ -1,0 +1,31 @@
+id: sscp-q-0055
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A qualifying personal data breach is discovered. Logs rotate in seven days and nobody owns regulator notification decisions."
+question: "What preparation failure matters most now?"
+options:
+  - { id: a, text: "Customer laptops required patching" }
+  - { id: b, text: "The office lacked a longer privacy notice" }
+  - { id: c, text: "No breach playbook assigns decision owners, notification clocks and evidence preservation" }
+  - { id: d, text: "Marketing consent needed renewal" }
+answer: [c]
+explanation:
+  correct: "Playbooks must name who decides, start regulator clocks at awareness, communicate as required and preserve evidence before rotation."
+  wrong:
+    a: "Patch state is a separate control from notification readiness."
+    b: "Notice length does not govern breach response ownership."
+    d: "Consent renewal does not handle active breach duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

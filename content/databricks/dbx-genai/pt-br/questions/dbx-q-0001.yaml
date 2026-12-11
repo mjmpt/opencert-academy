@@ -1,0 +1,16 @@
+id: dbx-q-0001
+exam: dbx-genai
+lang: pt-br
+scenario: "Um fluxo de tickets rejeita respostas do modelo porque cada resposta chega em um estilo diferente de parágrafo. A equipe precisa de registros que um parser consiga consumir sempre."
+question: "Qual desenho de prompt apoia melhor um parser posterior que valida cada resposta?"
+options:
+  - { id: a, text: "Peça que o modelo tome cuidado e retorne um parágrafo curto que o fluxo consiga interpretar" }
+  - { id: b, text: "Liste os campos obrigatórios em prosa, sem exemplo e sem valores permitidos" }
+  - { id: c, text: "Aceite a explicação mais longa como resposta e remova a pontuação antes de analisar" }
+  - { id: d, text: "Especifique campos nomeados com valores permitidos e um objeto de exemplo, e depois valide a resposta em código" }
+explanation:
+  correct: "Uma resposta formatada é um contrato com seu consumidor. Campos nomeados, valores enumerados, um exemplo concreto e validação em código tornam a conformidade testável, enquanto pedidos em prosa deixam a análise ao acaso."
+  wrong:
+    a: "Prosa curta convida o parser a adivinhar a estrutura pela redação, o que quebra na próxima resposta."
+    b: "Nomes de campos sem valores permitidos ainda permitem categorias inventadas e chaves extras."
+    c: "Explicações longas enterram o registro e remover pontuação não recupera campos ausentes."

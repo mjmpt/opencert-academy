@@ -1,0 +1,31 @@
+id: encor-q-0019
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Counters on a WAN router show the VOICE class matching DSCP EF packets, yet calls still wait behind file transfers during congestion. Reading the policy shows a bandwidth statement for voice but no priority treatment."
+question: "What is missing from the QoS behavior?"
+options:
+  - { id: a, text: "A second classification statement, because EF packets cannot be counted without one" }
+  - { id: b, text: "A larger DSCP value, because EF is below bulk classes in queue order by definition" }
+  - { id: c, text: "A routing change, because queueing only applies to packets from the default route" }
+  - { id: d, text: "Priority queue treatment for the voice class within a policed budget at the congestion point" }
+answer: [d]
+explanation:
+  correct: "Correct classification and marking still need queue service order. Voice requires low latency treatment, normally priority queueing guarded by a policer, at the outbound congestion point."
+  wrong:
+    a: "Counters prove classification is already matching EF traffic."
+    b: "EF is designed for expedited treatment. Service order comes from queueing actions, not a larger code point."
+    c: "Queueing is a forwarding behavior on interfaces and does not depend on the routing source of the packet."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2598.txt
+    title: "RFC 2598, An Expedited Forwarding PHB (IETF)"
+    checked: 2026-12-10
+    expect: ["Expedited Forwarding PHB"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

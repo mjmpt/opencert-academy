@@ -1,0 +1,16 @@
+id: encor-q-0041
+exam: encor
+lang: ja
+scenario: "VLAN 30 出力は、意図したコアへの root ポート、designated 役割で転送するアクセス ポート、discarding の冗長アップリンク 1 本を示します。冗長アップリンクをテストのため切断した後にユーザーは障害を報告しません。"
+question: "discarding アップリンクをどう解釈すべきですか。"
+options:
+  - { id: a, text: "VLAN 30 を復旧するため強制的に forwarding しなければならない障害ポートです" }
+  - { id: b, text: "トランク上でタグ付きトラフィックすべてをブロックする native VLAN 不一致です" }
+  - { id: c, text: "discarding ポートは有効ではあり得ないため、ルート ブリッジ選出が失敗した証明です" }
+  - { id: d, text: "意図した RSTP ループ防止です。冗長経路は root 経路が転送する間、予備として保持されるためです" }
+explanation:
+  correct: "冗長ポートでの RSTP discarding 状態は正常なループ防止です。転送 root 経路がトラフィックを運び、バックアップは障害後に役立ちます。"
+  wrong:
+    a: "ブロッキング冗長リンクを強制的に forwarding させると、物理冗長トポロジでレイヤ2 ループが生まれます。"
+    b: "Native VLAN 状態と RSTP discarding は別々の出力事実です。Discarding 単独ではタギングは診断されません。"
+    c: "ルート選出は root ポートとブリッジ優先度出力で証明されます。Discarding バックアップ役割は想定内です。"

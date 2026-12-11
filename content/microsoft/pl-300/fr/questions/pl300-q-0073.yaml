@@ -1,0 +1,16 @@
+id: pl300-q-0073
+exam: pl-300
+lang: fr
+scenario: "Pour décrire une commande typique alors que quelques grandes commandes biaisent la moyenne, DAX propose l'itérateur médian ____."
+question: "Complétez la fonction : Median Order Value utilise ____X sur les lignes de faits."
+options:
+  - { id: a, text: "MEDIANX" }
+  - { id: b, text: "AVERAGEX" }
+  - { id: c, text: "PERCENTILEX.INC" }
+  - { id: d, text: "MEDIAN" }
+explanation:
+  correct: "MEDIANX itère les lignes en évaluant une expression et renvoie la médiane, en résistant mieux à l'obliquité qu'une moyenne."
+  wrong:
+    b: "AVERAGEX renvoie une moyenne, qui reste sensible aux grandes commandes."
+    c: "PERCENTILEX.INC renvoie un percentile choisi plutôt que la médiane demandée."
+    d: "MEDIAN agrège une seule colonne ; la position du blanc demande la forme itérative ligne par ligne, MEDIANX."

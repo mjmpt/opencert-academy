@@ -1,0 +1,31 @@
+id: jncis-q-0030
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An ethernet-switching filter term matches source MAC 00:11:22:33:44:55 and discards it. No log or counter review is configured and operators see no evidence of hits."
+question: "What is missing for visibility?"
+options:
+  - { id: a, text: "A higher bridge priority" }
+  - { id: b, text: "A counter or log action, reviewed with show firewall filter" }
+  - { id: c, text: "An IRB interface on the VLAN" }
+  - { id: d, text: "A trunk native VLAN statement" }
+answer: [b]
+explanation:
+  correct: "Discard drops silently by default. Per term counters in show firewall filter, or an explicit log action, prove hits. Visibility is a filter design choice, not a forwarding result."
+  wrong:
+    a: "Bridge priority affects STP election, not filter evidence."
+    c: "An IRB routes between VLANs and does not log Layer 2 filter hits."
+    d: "Native VLAN controls untagged trunk traffic, not filter counters."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-overview.html
+    title: "Firewall Filter Overview (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Firewall Filters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: a86-q-0080
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Uplink errors are reported at 10,000 this morning and 10,400 next morning with no incident ticket in between. The team debates whether the link is failing."
+question: "What calculation gives the tool its meaning?"
+options:
+  - { id: a, text: "One snapshot count proves the rate without an interval" }
+  - { id: b, text: "Error totals never matter, only link state" }
+  - { id: c, text: "Utilisation percentage replaces error counters entirely" }
+  - { id: d, text: "Growth of 400 errors over the interval between reads is a rate requiring continued monitoring and plant investigation" }
+answer: [d]
+explanation:
+  correct: "Counter evidence becomes a rate with bracketed reads and a stated interval. Sustained growth over a day is a plant fault ticket even while the link stays up."
+  wrong:
+    a: "A single count has no time dimension and cannot express growth."
+    b: "Link state hides marginal plant faults that counters expose."
+    c: "Utilisation measures load, while error growth measures link health separately."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1035.txt
+    title: "RFC 1035, Domain Names (IETF)"
+    checked: 2026-12-10
+    expect: ["Domain names"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

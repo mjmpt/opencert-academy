@@ -1,0 +1,35 @@
+id: pmle-q-0042
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A language team proposes a TPU machine type, but its framework path and checkpoint format are built for GPU workers."
+question: "What is the deciding check before adopting TPU shapes?"
+options:
+  - { id: a, text: "TPU hourly price in the region" }
+  - { id: b, text: "Notebook availability for the team" }
+  - { id: c, text: "Dataset size alone" }
+  - { id: d, text: "Framework and shape compatibility with built in accelerators where supported" }
+answer: [d]
+explanation:
+  correct: "TPU machine types serve supported inference and training shapes with built in accelerators, so the framework path must support the shape."
+  wrong:
+    a: "Price cannot rescue an unsupported framework path."
+    b: "Notebook access does not change training shape compatibility."
+    c: "Dataset size matters for scaling pattern, not basic compatibility."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/use-tpu
+    title: "Deploy a model to Cloud TPU VMs (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Deploy a model to Cloud TPU VMs"]
+  - url: https://docs.cloud.google.com/compute/docs/gpus
+    title: "GPU machine types (Compute Engine)"
+    checked: 2026-12-10
+    expect: ["GPU machine types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

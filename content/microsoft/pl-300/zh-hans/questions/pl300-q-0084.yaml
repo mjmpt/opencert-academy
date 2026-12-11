@@ -1,0 +1,16 @@
+id: pl300-q-0084
+exam: pl-300
+lang: zh-hans
+scenario: "消耗大量容量资源的工作区需要使其性能和功能与已筹资容量绑定。"
+question: "哪项管理员行动赋予该意图？（选择一项。）"
+options:
+  - { id: a, text: "将工作区分配到预期的 Fabric 容量" }
+  - { id: b, text: "给容量报告添加书签" }
+  - { id: c, text: "重命名工作区" }
+  - { id: d, text: "启用手机布局" }
+explanation:
+  correct: "工作区上的容量分配决定其项可用的资源和功能。"
+  wrong:
+    b: "书签是报告视图，不分配容量。"
+    c: "重命名不会改变容量支撑。"
+    d: "手机布局是 Desktop 中的呈现设计。"

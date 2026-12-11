@@ -1,0 +1,31 @@
+id: j25-q-0041
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A catch ladder declares catch (RuntimeException e) first and catch (NumberFormatException e) second around a parse call."
+question: "How does the compiler treat the second catch block?"
+options:
+  - { id: a, text: "It accepts it and selects it for NumberFormatException because specific types win regardless of order" }
+  - { id: b, text: "It swaps the blocks automatically at compile time to restore specificity" }
+  - { id: c, text: "It rejects the subclass block as unreachable because the superclass handler above it already matches that exception type" }
+  - { id: d, text: "It accepts it but warns that the first handler will never run" }
+answer: [c]
+explanation:
+  correct: "NumberFormatException extends RuntimeException through IllegalArgumentException, so the first catch matches every parse failure the second catch could handle. Unreachable catch blocks are a compile error, which forces specific handlers before general ones."
+  wrong:
+    a: "Handler selection follows declaration order, and the compiler proves reachability from that order. A superclass handler first matches every subclass exception, so the later specific block can never run and is rejected."
+    b: "The compiler never reorders catch blocks. Source order is the selection order, and the programmer must place the NumberFormatException handler before the RuntimeException handler."
+    d: "The first handler runs for every RuntimeException including the subclass case, so it is the second block that is unreachable. The diagnostic names the dead block rather than the live general handler."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html
+    title: "Exceptions (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["the catch or specify requirement", "the try block"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

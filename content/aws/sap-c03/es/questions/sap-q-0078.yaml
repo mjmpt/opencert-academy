@@ -1,0 +1,16 @@
+id: sap-q-0078
+exam: sap-c03
+lang: es
+scenario: "Un clúster Aurora muestra cargos altos. Las horas de instancia son modestas, el almacenamiento es grande, y los cargos por solicitudes de E/S dominan la factura de la base de datos."
+question: "¿Qué opción de precios Aurora debe evaluarse para esta forma pesada en E/S?"
+options:
+  - { id: a, text: "Aurora I/O Optimized, intercambiando un mayor precio de almacenamiento por la eliminación de cargos de E/S por solicitud, tras modelar el cruce desde la E/S medida" }
+  - { id: b, text: "Añadir más réplicas de lectura para absorber cargos de E/S" }
+  - { id: c, text: "Mover el clúster permanentemente a una forma mayor de instancia" }
+  - { id: d, text: "Desactivar el cifrado de almacenamiento para reducir cargos de E/S" }
+explanation:
+  correct: "Los precios I/O Optimized encajan en clústeres donde los cargos por millón de E/S superan la prima de almacenamiento, un cruce calculado desde la E/S medida de la carga."
+  wrong:
+    b: "Las réplicas añaden coste de instancia y almacenamiento y no eliminan los cargos de E/S del primario por solicitud."
+    c: "Una forma mayor sube las horas de instancia sin abordar el medidor de E/S."
+    d: "Los ajustes de cifrado no eliminan las mecánicas de precios de E/S de Aurora."

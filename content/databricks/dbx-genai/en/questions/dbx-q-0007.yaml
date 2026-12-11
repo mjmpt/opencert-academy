@@ -1,0 +1,35 @@
+id: dbx-q-0007
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A chain receives a bare question with no evidence and produces unsupported answers, although prompt wording looks sound."
+question: "Which component is missing from a chain whose model receives questions without evidence?"
+options:
+  - { id: a, text: "Describe the whole application as one prompt and let the model arrange the stages" }
+  - { id: b, text: "Build the prompt first and retrieve evidence only if the model asks for more detail" }
+  - { id: c, text: "Add a parser stage before the model call so malformed input is rejected early" }
+  - { id: d, text: "Draw stages with explicit inputs and outputs, ordering retrieval before prompt construction" }
+answer: [d]
+explanation:
+  correct: "Each stage owns a contract. Retrieval produces passages, the prompt builder consumes question plus evidence, the model consumes the prompt, and parsing follows generation. Missing or reordered stages break the contracts downstream stages depend on."
+  wrong:
+    a: "A single prompt cannot manufacture evidence, citations, or validated records by itself."
+    b: "Evidence inserted after prompt construction never reaches the model input."
+    c: "Parsing before generation validates text that does not exist yet and leaves output unchecked."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+    title: "RAG on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["retrieval-augmented generation", "Delta Lake"]
+  - url: https://docs.databricks.com/aws/en/mlflow/
+    title: "MLflow on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["MLflow", "Unity Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: genl-q-0070
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A senior engineer assigns a chunking script for policy documents. The script will write the retrieval index input and a nightly summary."
+question: "What should exist before implementation begins?"
+options:
+  - { id: a, text: "A repository created after the first successful run to preserve whatever was written" }
+  - { id: b, text: "Permission to read production credentials from a nearby text file" }
+  - { id: c, text: "A promise to document behaviour if time remains after launch" }
+  - { id: d, text: "A contract stating inputs, outputs, failure policy for bad records, volume limits, and acceptance checks agreed with the senior engineer" }
+answer: [d]
+explanation:
+  correct: "Review checks code against agreed behaviour, so inputs, outputs, failure policy, and checks come before coding."
+  wrong:
+    a: "Retroactive documentation cannot recover decisions that were never agreed or tested."
+    b: "Secrets in nearby files leak through repositories and screenshots, against supervised practice."
+    c: "Undocumented launch behaviour becomes folklore that nobody dares to edit safely."
+sources:
+  - url: https://docs.python.org/3/library/index.html
+    title: "Python Standard Library (Python.org)"
+    checked: 2026-12-10
+    expect: ["python standard library"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0058
+exam: pl-300
+lang: de
+scenario: "Eine Frage fragt, wie sich die Verkaufszusammensetzung innerhalb jedes Quartals auf vier Produktkategorien aufteilt."
+question: "Welches Visual präsentiert die Zusammensetzung am besten mit bewahrter Größe? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Streudiagramm von Preis gegen Menge" }
+  - { id: b, text: "Karte für die gesamten Unternehmensverkäufe" }
+  - { id: c, text: "Gestapelter Balken nach Quartal und Kategorie" }
+  - { id: d, text: "Kreisdiagramm mit vierzehn Schnitten pro Quartal" }
+explanation:
+  correct: "Gestapelte Balken zeigen die Zusammensetzung von Teil zu Ganzem über Quartale hinweg, während die Balkenlänge die Größenordnung bewahrt."
+  wrong:
+    a: "Scatter beantwortet Beziehungsfragen, keine Zusammensetzung."
+    b: "Eine Karte für die Unternehmensgesamtsumme zeigt keine Kategorienaufteilung."
+    d: "Vierzehn Schnitte pro Quartal überfordern ein Kreisdiagramm und verbergen den Quartalsvergleich."

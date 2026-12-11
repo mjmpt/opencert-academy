@@ -1,0 +1,16 @@
+id: sscp-q-0019
+exam: isc2-sscp
+lang: es
+scenario: "Los servidores retirados se venden después de que finanzas los da de baja, mientras las unidades interiores nunca se sanitizaron ni registraron."
+question: "¿Cuál es el principal fallo del ciclo de vida?"
+options:
+  - { id: a, text: "Los servidores debieron permanecer en la jaula para siempre" }
+  - { id: b, text: "Los servidores se retiraron demasiado despacio para la garantía" }
+  - { id: c, text: "La eliminación careció de clasificación de datos, evidencia de sanitización y cierre del registro" }
+  - { id: d, text: "Finanzas falló al inflar el valor del activo" }
+explanation:
+  correct: "La retirada necesita sanitización acorde con la clasificación, cierre de licencias y cuentas, y evidencia que cierre cada fila del registro."
+  wrong:
+    a: "El almacenamiento indefinido crea riesgo y costo sin cerrar el ciclo de vida."
+    b: "El momento de la garantía es secundario frente a proteger los datos dejados en unidades eliminadas."
+    d: "Los valores de baja no abordan los datos que permanecen en medios de almacenamiento."

@@ -1,0 +1,35 @@
+id: pmle-q-0001
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst in BigQuery trains a binary churn model with CREATE MODEL and wants an honest quality estimate before a campaign."
+question: "Which step gives the most defensible quality estimate?"
+options:
+  - { id: a, text: "Evaluate on the training rows and report training fit" }
+  - { id: b, text: "Evaluate with ML.EVALUATE on later rows not used in training" }
+  - { id: c, text: "Report the loss printed during training only" }
+  - { id: d, text: "Score current customers and assume the labels are right" }
+answer: [b]
+explanation:
+  correct: "ML.EVALUATE on later held out rows estimates performance on future data, which is what the campaign needs."
+  wrong:
+    a: "Training fit measures memorised rows, not future campaign quality."
+    c: "Training loss is a training diagnostic, not a held out quality estimate."
+    d: "Scoring current customers produces predictions, not measured quality."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model
+    title: "Create a machine learning model in BigQuery ML by using SQL (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Create a machine learning model in BigQuery ML by using SQL"]
+  - url: https://docs.cloud.google.com/bigquery/docs/bqml-introduction
+    title: "Introduction to ML in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to ML in BigQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

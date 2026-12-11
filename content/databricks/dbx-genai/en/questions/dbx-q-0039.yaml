@@ -1,0 +1,35 @@
+id: dbx-q-0039
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-2.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Small chunks rank sharply but answers lack the governing definition pages earlier in contracts."
+question: "Which strategy best repairs context starvation from precise small chunk ranking?"
+options:
+  - { id: a, text: "Adopt the newest named chunking technique for every corpus without a baseline comparison" }
+  - { id: b, text: "Shrink all chunks uniformly whenever context feels thin" }
+  - { id: c, text: "Select advanced chunking from the named miss class, such as parent child context for starved small chunks" }
+  - { id: d, text: "Use semantic grouping where reliable clause and heading markup already exists" }
+answer: [c]
+explanation:
+  correct: "Advanced strategies repair specific structural failures. Parent child retrieval serves ranking with small chunks and answering with parent context, while markup aware splitting respects the structure authors already provided."
+  wrong:
+    a: "Technique selection without a failure class adds complexity with no measured benefit."
+    b: "Uniform shrinking worsens context starvation and multiplies near duplicate retrievals."
+    d: "Similarity grouping wastes compute and destabilises boundaries where markup is reliable."
+sources:
+  - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+    title: "AI Search retrieval quality guide (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Search retrieval quality guide", "metadata filtering"]
+  - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+    title: "Build an unstructured data pipeline for RAG (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["unstructured data pipeline for RAG"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

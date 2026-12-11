@@ -1,0 +1,17 @@
+id: pl300-q-0080
+exam: pl-300
+lang: de
+scenario: "Eine externe Fachkraft hat Finanzinhalte geöffnet, nachdem ein Ordner-Link zur schnellen Prüfung gesendet worden war. Die Bereinigung beginnt."
+question: "Welche zwei ersten Aktionen gehören zur Bereinigung? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Den exponierten Ordner-Link widerrufen" }
+  - { id: b, text: "Arbeitsbereichsrollen und Elementfreigaben auf unbeabsichtigten Zugriff prüfen" }
+  - { id: c, text: "Den Berichtstitel umbenennen" }
+  - { id: d, text: "Weitere Lesezeichen für die externe Fachkraft hinzufügen" }
+  - { id: e, text: "Measures umschreiben, um Finanzwerte zu verbergen" }
+explanation:
+  correct: "Den Expositionspfad zu stoppen und zu prüfen, wer sonst noch unbeabsichtigten Zugriff hält, kommt vor kosmetischen oder Measure-Änderungen."
+  wrong:
+    c: "Umbenennen verändert nicht, wer die Inhalte erreichen kann."
+    d: "Lesezeichen steuern den Publikumszugriff nicht."
+    e: "Measure-Umschreibungen reparieren keine Freigabepfade."

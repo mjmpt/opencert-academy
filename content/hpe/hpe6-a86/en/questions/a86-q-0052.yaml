@@ -1,0 +1,31 @@
+id: a86-q-0052
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A campus core failure would outage every building. The design team debates redundant power supplies and modular serviceable parts against fixed access simplicity."
+question: "Which principle selects the hardware pattern?"
+options:
+  - { id: a, text: "Redundancy hardware follows failure blast radius, so core roles justify redundant supplies and serviceable parts" }
+  - { id: b, text: "Fixed switches are always more reliable because they have fewer parts" }
+  - { id: c, text: "Redundant supplies remove the need for configuration backups" }
+  - { id: d, text: "Every closet needs identical core hardware regardless of impact" }
+answer: [a]
+explanation:
+  correct: "Failure impact selects redundancy: whole site blast radius justifies redundant power and modular serviceability, while small closets tolerate simpler fixed designs."
+  wrong:
+    b: "Part count alone does not determine role fitness or failure impact."
+    c: "Power redundancy does not preserve configuration evidence or rollback state."
+    d: "Identical hardware everywhere wastes budget and still miscovers core risks."
+sources:
+  - url: https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6000-switch-series/p/1014098570
+    title: "HPE Networking CX 6000 Switch Series (HPE)"
+    checked: 2026-12-10
+    expect: ["CX 6000"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

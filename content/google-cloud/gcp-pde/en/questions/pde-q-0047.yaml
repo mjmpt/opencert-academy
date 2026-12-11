@@ -1,0 +1,33 @@
+id: pde-q-0047
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regulator asks which source columns produced a dashboard figure, who may see a sensitive column feeding it, and who owns fixing it."
+question: "Which governance artifacts answer all three questions?"
+options:
+  - { id: a, text: "Named catalog ownership for the asset and its stewards" }
+  - { id: b, text: "A screenshot of the dashboard from last quarter" }
+  - { id: c, text: "Column lineage from sources through serving to dashboard" }
+  - { id: d, text: "Policy tags restricting the sensitive column by role" }
+answer: [c, d, a]
+explanation:
+  correct: "Lineage traces sources, policy tags enforce column access, and catalog ownership routes accountability."
+  wrong:
+    b: "A screenshot proves appearance, not source, access, or ownership."
+sources:
+  - url: https://cloud.google.com/dataplex/docs/introduction
+    title: "Knowledge Catalog introduction (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Knowledge Catalog"]
+  - url: https://cloud.google.com/bigquery/docs/schemas
+    title: "Specifying a schema in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["schema"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: jsa-q-0055
+exam: jsa
+lang: es
+scenario: "Una colección personalizada debe funcionar con `for...of` y spread."
+question: "¿Qué debe aportar la colección?"
+options:
+  - { id: a, text: "Solo una propiedad `length`" }
+  - { id: b, text: "Solo un método llamado `forEach`" }
+  - { id: c, text: "Un método `Symbol.iterator` que devuelva un iterador" }
+  - { id: d, text: "Solo un método de conversión a cadena" }
+explanation:
+  correct: "El protocolo iterable es un método `Symbol.iterator` que devuelve un objeto con `next`."
+  wrong:
+    a: "Length ayuda al código tipo arreglo, pero no hace funcionar a `for...of`."
+    b: "`forEach` es un método de conveniencia, no el protocolo."
+    d: "La conversión a cadena no suministra pasos de iteración."

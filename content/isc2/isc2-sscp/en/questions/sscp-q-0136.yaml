@@ -1,0 +1,31 @@
+id: sscp-q-0136
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Warehouse scanners are shared across shifts and carry leftover client sessions between operators."
+question: "Which model and routine fit?"
+options:
+  - { id: a, text: "Personal container per scanner" }
+  - { id: b, text: "Shared device kiosk profile with session end and data clear handover between shifts" }
+  - { id: c, text: "Unmanaged browsing for operators" }
+  - { id: d, text: "Full wipe after every scan no matter what" }
+answer: [b]
+explanation:
+  correct: "Shared operational devices need locked profiles and deterministic handover clearing between users."
+  wrong:
+    a: "Individual personal containers mismatch shift shared hardware."
+    c: "Unmanaged browsing exceeds scanner duties."
+    d: "Wiping after every transaction may be disproportionate where session clear suffices."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+    title: "NIST SP 800-124 Rev. 2, Guidelines for Managing Mobile Device Security (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines for Managing the Security of Mobile Devices in the Enterprise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

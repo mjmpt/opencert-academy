@@ -1,0 +1,17 @@
+id: pl300-q-0036
+exam: pl-300
+lang: pt-br
+scenario: "Uma extração de dimensão contém duas linhas para a mesma chave de produto com grafias diferentes de categoria."
+question: "Quais duas consequências seguem se carregada como dimensão? (Escolha duas.)"
+options:
+  - { id: a, text: "Filtros de categoria se tornam ambíguos para aquele produto" }
+  - { id: b, text: "Relações se comportam como se o lado um não fosse único" }
+  - { id: c, text: "Totais automaticamente caem pela metade para compensar" }
+  - { id: d, text: "A tabela de calendário corrige as chaves" }
+  - { id: e, text: "Medidas deixam de precisar de relações" }
+explanation:
+  correct: "Chaves duplicadas de dimensão quebram a unicidade, tornando os filtros ambíguos e violando a cardinalidade que as relações pressupõem."
+  wrong:
+    c: "Totais não caem automaticamente pela metade após chaves duplicadas."
+    d: "Uma tabela de calendário não tem relação com duplicidades de chave de produto."
+    e: "Medidas ainda dependem de relações para respeitar filtros de dimensão."

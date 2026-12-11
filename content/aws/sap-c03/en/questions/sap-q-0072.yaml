@@ -1,0 +1,31 @@
+id: sap-q-0072
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance receives one blended bill for forty accounts. Teams estimate their share by opinion and untagged resources cannot be attributed at all."
+question: "Which foundation makes chargeback possible?"
+options:
+  - { id: a, text: "Enforced tag taxonomy through Organizations tag policies with cost allocation activation, plus CUR line items carrying tags per resource" }
+  - { id: b, text: "A monthly spreadsheet where teams self report estimates" }
+  - { id: c, text: "Grouping the bill by service only in Cost Explorer" }
+  - { id: d, text: "One account per company goal with no tags" }
+answer: [a]
+explanation:
+  correct: "Enforced tags activated for allocation and carried in CUR line items attribute each charge to an owner and product from the data itself."
+  wrong:
+    b: "Self reported estimates cannot reconcile to line items and invite dispute."
+    c: "Service grouping shows what was bought, not who owns the cost."
+    d: "Account sprawl without tags still leaves resources unattributed."
+sources:
+  - url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+    title: "Cost and usage reports (AWS Data Exports)"
+    checked: 2026-12-10
+    expect: ["cost and usage reports"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

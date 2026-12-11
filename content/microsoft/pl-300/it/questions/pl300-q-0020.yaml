@@ -1,0 +1,15 @@
+id: pl300-q-0020
+exam: pl-300
+lang: it
+scenario: "Orders deve conservare ogni riga anche quando la ricerca del cliente non ha corrispondenza. Gli ordini senza corrispondenza necessitano di revisione, non di eliminazione."
+question: "Quali due scelte si convengono? (Ne scelga due.)"
+options:
+  - { id: a, text: "Unione inner da Orders a Customers" }
+  - { id: b, text: "Unione left outer da Orders a Customers" }
+  - { id: c, text: "Espandere solo i campi cliente necessari al modello" }
+  - { id: d, text: "Eliminare le righe con cliente null dopo l'espansione" }
+explanation:
+  correct: "Un'unione left outer conserva tutte le righe degli ordini, e l'espansione solo dei campi di ricerca necessari mantiene snello il fatto mentre i null restano visibili per la revisione."
+  wrong:
+    a: "Un'unione inner elimina gli ordini la cui ricerca del cliente manca."
+    d: "Eliminare le righe null rimuove ricavo che deve essere sottoposto a revisione."

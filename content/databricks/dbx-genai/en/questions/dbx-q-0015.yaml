@@ -1,0 +1,35 @@
+id: dbx-q-0015
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A serial number known to the warranty tool arrives paraphrased and wrong at the manual search stage."
+question: "Which handoff form best preserves the serial number between stages?"
+options:
+  - { id: a, text: "Send the full multi step task to the model in one call and trust it to sequence steps" }
+  - { id: b, text: "Draft the reply first, then check warranty, evidence, and part fit against the draft" }
+  - { id: c, text: "Define contracted tools and sequence them by information dependency, drafting only after results exist" }
+  - { id: d, text: "Pass prose summaries between tools so each stage reads fluent context" }
+answer: [c]
+explanation:
+  correct: "Multi stage reasoning is dependency order made explicit. Warranty results feed manual search and compatibility checks, and drafting waits for all three. Structured handoffs preserve the fields later stages need."
+  wrong:
+    a: "One model leap invents arguments and part numbers when stages have not run."
+    b: "Drafting first anchors the answer before facts exist to support or contradict it."
+    d: "Prose summaries drop identifiers and exact fields, compounding drift at every handoff."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/
+    title: "Develop agents on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Agent Bricks", "MLflow Tracing"]
+  - url: https://docs.databricks.com/aws/en/agents/agent-bricks/multi-agent-supervisor
+    title: "Supervisor Agent for multi-agent systems (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Supervisor Agent", "MCP servers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

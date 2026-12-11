@@ -1,0 +1,31 @@
+id: sap-q-0035
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Month end reports run against the orders primary and slow checkout. Reports tolerate data that is minutes old, while checkout writes must see current data."
+question: "How should read load be separated?"
+options:
+  - { id: a, text: "Point reports at an asynchronously replicated read replica or warehouse copy, keeping writes on the primary" }
+  - { id: b, text: "Point checkout writes at the read replica for balance" }
+  - { id: c, text: "Run reports on the primary with higher priority locks" }
+  - { id: d, text: "Copy the whole database to laptops for reporting" }
+answer: [a]
+explanation:
+  correct: "An asynchronous replica or warehouse serves reporting without competing with transactional writes, accepting measured lag for report freshness."
+  wrong:
+    b: "Replicas do not accept the write flow in this pattern for checkout balance."
+    c: "Priority locks on the primary still make reports and checkout share the same resource."
+    d: "Laptop copies are uncontrolled, stale and a governance risk."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: "What is Amazon Relational Database Service (AWS)"
+    checked: 2026-12-10
+    expect: ["relational database service", "amazon rds"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

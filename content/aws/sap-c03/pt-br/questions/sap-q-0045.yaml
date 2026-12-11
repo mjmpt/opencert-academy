@@ -1,0 +1,16 @@
+id: sap-q-0045
+exam: sap-c03
+lang: pt-br
+scenario: "Uma carga na conta A deve descriptografar objetos criptografados na conta B, com uma chave KMS gerenciada pelo cliente. A política de chave e o IAM estão sendo projetados."
+question: "O que deve ser permitido para a descriptografia entre contas funcionar?"
+options:
+  - { id: a, text: "Apenas uma política do IAM na conta A é suficiente, em todos os casos" }
+  - { id: b, text: "Tanto a política de chave KMS na conta B, quanto uma política do IAM na conta A, permitindo a operação de descriptografia nessa chave" }
+  - { id: c, text: "Apenas a política de chave na conta B, sem que jamais se exija uma política de identidade de quem chama" }
+  - { id: d, text: "Acesso público de descriptografia na chave, para o prefixo específico de objeto" }
+explanation:
+  correct: "O uso do KMS entre contas geralmente exige permissão dos dois lados: a política de chave concedendo ao principal externo, e a política de identidade de quem chama permitindo a operação."
+  wrong:
+    a: "O IAM de quem chama, isolado, não pode conceder o uso de uma chave cuja política não permite o principal externo."
+    c: "A política de chave sozinha omite a permissão do lado de quem chama, exigida neste padrão."
+    d: "A descriptografia pública exporia dados a qualquer principal e falha no privilégio mínimo."

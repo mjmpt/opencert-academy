@@ -1,0 +1,16 @@
+id: a86-q-0035
+exam: hpe6-a86
+lang: es
+scenario: "Un LAG se forma con tres miembros a 10 Gbps. Se conecta un cuarto cable a 1 Gbps y permanece fuera del grupo mientras los tres miembros transportan tráfico con normalidad."
+question: "¿Qué explica al miembro excluido?"
+options:
+  - { id: a, text: "El hash LACP se niega a usar más de tres miembros" }
+  - { id: b, text: "El cuarto puerto necesita una VLAN nativa distinta" }
+  - { id: c, text: "Los miembros deben coincidir en velocidad para participar en el mismo agregado" }
+  - { id: d, text: "Spanning tree bloquea el cuarto miembro por diseño" }
+explanation:
+  correct: "Los miembros del agregado deben coincidir en velocidad. Un miembro que entra a una velocidad distinta no participa con normalidad en el grupo."
+  wrong:
+    a: "La distribución por hash funciona entre miembros participantes y no impone aquí un límite de tres miembros."
+    b: "La política de VLAN nativa vive en la interfaz lag, y la discrepancia de velocidad es el diferenciador declarado."
+    d: "Spanning tree ve el agregado como un enlace lógico en lugar de bloquear miembros individuales de esta manera."

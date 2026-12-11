@@ -1,0 +1,35 @@
+id: genl-q-0005
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants customer segments based on behaviour, but no labelled outcome exists yet. A colleague proposes training a classifier to predict segment membership."
+question: "What approach matches this goal and data situation?"
+options:
+  - { id: a, text: "Classification, which requires labelled examples that do not yet exist for these segments" }
+  - { id: b, text: "Clustering, which groups similar records without labels to reveal segments for later interpretation" }
+  - { id: c, text: "Association rules, which would assign each customer a single segment label directly" }
+  - { id: d, text: "Trend analysis, which predicts segment membership from calendar patterns alone" }
+answer: [b]
+explanation:
+  correct: "Clustering answers similarity grouping questions without labels, which fits unlabelled behavioural data."
+  wrong:
+    a: "Classification learns categories from labelled history, and there is no labelled segment history to learn from."
+    c: "Association rules describe cooccurrence, not membership assignment, so the technique does not match the question."
+    d: "Seasonal trends describe change over time, not similarity groups among customers."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

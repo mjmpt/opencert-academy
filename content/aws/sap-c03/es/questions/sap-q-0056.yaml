@@ -1,0 +1,16 @@
+id: sap-q-0056
+exam: sap-c03
+lang: es
+scenario: "Los datos sensibles deben retenerse demostrablemente durante siete años y luego eliminarse demostrablemente, incluidas réplicas y copias de seguridad. Los equipos hoy caducan solo los objetos del bucket primario."
+question: "¿Qué diseño completa la gobernanza de retención y eliminación?"
+options:
+  - { id: a, text: "Caducidad por ciclo de vida en cada ubicación de copia alineada con la matriz de retención, con Object Lock durante el periodo exigido y evidencia de eliminación en logs centrales" }
+  - { id: b, text: "Eliminación manual por personas operadoras cada trimestre desde el bucket primario" }
+  - { id: c, text: "Retener todas las copias indefinidamente por seguridad" }
+  - { id: d, text: "Eliminar la clave KMS mientras permanecen copias en otras Regions" }
+explanation:
+  correct: "La retención y la eliminación deben cubrir primarios, réplicas, copias de seguridad y logs juntos, con inmutabilidad durante la retención y evidencia tras la caducidad."
+  wrong:
+    b: "La eliminación manual solo del primario pierde copias y carece de evidencia consistente."
+    c: "La retención indefinida viola el requisito de eliminación y sigue pagando por datos."
+    d: "Eliminar la clave en una ubicación no gobierna copias cifradas bajo otras claves o Regions."

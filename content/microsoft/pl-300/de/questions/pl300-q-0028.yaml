@@ -1,0 +1,16 @@
+id: pl300-q-0028
+exam: pl-300
+lang: de
+scenario: "Eine einzige flache Tabelle wiederholt Kundenadresse, Produktname und Manager auf zwölf Millionen Auftragszeilen. Slicer verhalten sich über Visuals hinweg uneinheitlich."
+question: "Welche Neugestaltung passt zur Anleitung zum Sternschema? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die flache Tabelle behalten und weitere Measures hinzufügen" }
+  - { id: b, text: "In eine Faktentabelle für Auftragsvorgänge plus Dimensionstabellen für Produkt, Kunde und Datum aufteilen" }
+  - { id: c, text: "Die wiederholten Spalten aus der Berichtsansicht ausblenden" }
+  - { id: d, text: "Die flache Tabelle vor der Veröffentlichung nach Kunde sortieren" }
+explanation:
+  correct: "Ein Sternschema trennt Ereignisfakten von beschreibenden Dimensionen, sodass Filter über Schlüssel konsistent zu Faktzeilen fließen."
+  wrong:
+    a: "Weitere Measures können uneinheitliche Filterpfade in einer flachen Tabelle nicht korrigieren."
+    c: "Spalten auszublenden lässt die duplizierte Struktur und die Filterprobleme intakt."
+    d: "Zeilen zu sortieren erzeugt keine Dimensionsbeziehungen."

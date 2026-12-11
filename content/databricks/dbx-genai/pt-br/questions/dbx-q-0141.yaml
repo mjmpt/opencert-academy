@@ -1,0 +1,16 @@
+id: dbx-q-0141
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma instrução de documento faz um agente enviar ações que o usuário nunca pediu."
+question: "Que defesa deve preceder a execução de ferramentas para comandos vindos de documentos?"
+options:
+  - { id: a, text: "Implante um único filtro de entrada e declare ataques vindos de documentos cobertos por ele" }
+  - { id: b, text: "Confie em uma instrução de prompt para ignorar comandos ocultos em documentos recuperados" }
+  - { id: c, text: "Combine técnicas com limites de ataque: triagem de entrada, defesa da fonte, validação de ferramentas, direitos de quem chama" }
+  - { id: d, text: "Trie apenas redação enquanto a recuperação executa com direitos mais amplos que os de quem chama" }
+explanation:
+  correct: "Entrada maliciosa entra em limites distintos. Texto do usuário precisa de triagem, texto recuperado deve ser tratado como dado com validação de ferramentas e ataques de extração são falhas de permissão com verificações de saída como reserva."
+  wrong:
+    a: "A triagem de entrada não pode governar instruções que chegam dentro de evidência recuperada."
+    b: "Desejos de prompt não validam argumentos de ferramentas antes de execução danosa."
+    d: "Filtros educados de redação ainda vazam dados proibidos recuperados sob direitos excessivos."

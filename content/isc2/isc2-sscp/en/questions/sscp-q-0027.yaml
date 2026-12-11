@@ -1,0 +1,31 @@
+id: sscp-q-0027
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Metrics show reports rising after a campaign while clicks also rise slightly, and median time to report falls by half."
+question: "How should programme leadership interpret this?"
+options:
+  - { id: a, text: "Reason to stop measuring time to report" }
+  - { id: b, text: "Failure, because any click means training failed" }
+  - { id: c, text: "Success in detection behaviour, with coaching targeted by repeat data" }
+  - { id: d, text: "Proof that simulations should be made punitive" }
+answer: [c]
+explanation:
+  correct: "Faster reporting shrinks incident scope, and repeat behaviour data can target support where needed."
+  wrong:
+    a: "Time to report is a key behavioural metric worth keeping."
+    b: "Clicks alone ignore the faster reporting that limits harm after mistakes."
+    d: "Punishment would suppress the reporting gains in the data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

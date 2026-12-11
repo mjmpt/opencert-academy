@@ -1,0 +1,16 @@
+id: sscp-q-0025
+exam: isc2-sscp
+lang: es
+scenario: "Todo el personal completó un curso anual en línea, pero el fraude de facturas tiene éxito porque nadie recuerda cómo notificar los correos de cambio de pagos."
+question: "¿Qué brecha del programa explica el fallo?"
+options:
+  - { id: a, text: "La concienciación no se reforzó y finanzas careció de capacitación practicada por rol" }
+  - { id: b, text: "El personal necesita conferencias más largas cada año" }
+  - { id: c, text: "Los correos de fraude eran demasiado realistas para mencionarlos en la capacitación" }
+  - { id: d, text: "Las finalizaciones de cursos se registraron en el portal equivocado" }
+explanation:
+  correct: "La finalización genérica no construyó un hábito memorable de notificación para todo el personal ni pasos ensayados de validación para finanzas."
+  wrong:
+    b: "Las conferencias anuales más largas repiten el mismo patrón de decaimiento sin práctica por rol ni métricas."
+    c: "Los ejemplos locales realistas deben usarse en la práctica, no evitarse."
+    d: "La ubicación en el portal no explica el fallo de comportamiento ante mensajes realistas."

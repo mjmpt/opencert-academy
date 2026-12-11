@@ -1,0 +1,16 @@
+id: pl300-q-0014
+exam: pl-300
+lang: pt-br
+scenario: "Um segmentador mostra North, north e NORTH como entradas separadas após carregar os dois sistemas de origem."
+question: "Qual sequência de limpeza ataca a causa? (Escolha uma.)"
+options:
+  - { id: a, text: "Adicionar uma medida que soma as três grafias" }
+  - { id: b, text: "Ocultar duas das entradas do segmentador no visual" }
+  - { id: c, text: "Ordenar o segmentador alfabeticamente para que as variantes se agrupem" }
+  - { id: d, text: "Aparar e padronizar a caixa no Power Query e depois substituir variantes conhecidas" }
+explanation:
+  correct: "Categorias agrupadas precisam de valores de texto consistentes criados em etapas do Power Query que se repetem na atualização, com aparo, caixa e substituição de variantes."
+  wrong:
+    a: "DAX não pode reparar a identidade de categoria para segmentadores e agrupamentos."
+    b: "Ocultar entradas esconde vendas válidas sob essas grafias."
+    c: "Ordenar não mescla valores de texto distintos."

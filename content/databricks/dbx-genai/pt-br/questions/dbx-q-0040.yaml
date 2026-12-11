@@ -1,0 +1,16 @@
+id: dbx-q-0040
+exam: dbx-genai
+lang: pt-br
+scenario: "Relatórios longos se dividem no meio da frase sob divisão plana fixa apesar de marcação clara de títulos."
+question: "Qual ordem de divisão respeita melhor a estrutura do relatório limitando o tamanho?"
+options:
+  - { id: a, text: "Adote a técnica de fragmentação nomeada mais nova para cada corpus sem comparação de linha de base" }
+  - { id: b, text: "Selecione fragmentação avançada pela classe de falha nomeada, como contexto pai-filho para fragmentos pequenos famintos" }
+  - { id: c, text: "Encolha todos os fragmentos uniformemente sempre que o contexto parecer escasso" }
+  - { id: d, text: "Use agrupamento semântico onde marcação confiável de cláusulas e títulos já existe" }
+explanation:
+  correct: "Estratégias avançadas reparam falhas estruturais específicas. Recuperação pai-filho serve a classificação com fragmentos pequenos e a resposta com contexto pai, enquanto divisão consciente de marcação respeita a estrutura que os autores já forneceram."
+  wrong:
+    a: "Seleção de técnica sem classe de falha adiciona complexidade sem benefício medido."
+    c: "Encolhimento uniforme piora fome de contexto e multiplica recuperações quase duplicadas."
+    d: "Agrupamento por similaridade desperdiça computação e desestabiliza limites onde marcação é confiável."

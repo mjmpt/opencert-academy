@@ -1,0 +1,31 @@
+id: cgrc-q-0030
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One merchant contract requires annual assessment evidence although no statute mentions it for this flow. Engineering calls it optional. What is correct?"
+question: "How should a contractual duty above legal minimums be treated?"
+options:
+  - { id: a, text: "As voluntary guidance until law requires it" }
+  - { id: b, text: "As a binding obligation in the register with commercial consequence" }
+  - { id: c, text: "As a sales preference engineering may waive" }
+  - { id: d, text: "As satisfied by the legal baseline alone" }
+answer: [b]
+explanation:
+  correct: "Contracts bind through termination, damages and lost business. Obligation registers record force per duty, not only legal force."
+  wrong:
+    a: "Voluntary guidance lacks the contract consequence present here."
+    c: "Engineering cannot waive customer contract duties unilaterally."
+    d: "Legal satisfaction does not fulfill stricter promises."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

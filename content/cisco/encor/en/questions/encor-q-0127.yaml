@@ -1,0 +1,31 @@
+id: encor-q-0127
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before deploying a branch uplink applet, the engineer writes the trigger test, expected syslog order, route verification and restore commands. The first controlled shutdown produces one history entry and the intended backup preference."
+question: "Why does that evidence close the test?"
+options:
+  - { id: a, text: "Because a single successful firing proves every future event will be identical without monitoring" }
+  - { id: b, text: "Because controller dashboards replace applet history as proof of local execution" }
+  - { id: c, text: "Because route preference alone proves the event detector arguments were broad" }
+  - { id: d, text: "Because history, counters and resulting state prove one intended execution with a recovery path tested" }
+answer: [d]
+explanation:
+  correct: "Applet verification combines registered event scope, execution history and resulting device state under a controlled trigger with rollback ready."
+  wrong:
+    a: "One test is scoped evidence for deployment readiness, not a guarantee about every future fault variant."
+    b: "Local history is direct evidence of execution. Central dashboards aggregate afterward."
+    c: "Route state alone does not prove trigger scope was narrow. History and event arguments together do."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411.txt
+    title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks (IETF)"
+    checked: 2026-12-10
+    expect: ["Simple Network Management Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

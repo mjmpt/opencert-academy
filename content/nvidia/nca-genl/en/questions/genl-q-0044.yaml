@@ -1,0 +1,35 @@
+id: genl-q-0044
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A supervised fine tuning job is about to launch. Dataset files were copied by a colleague, and the adapter name in the folder differs from the runbook."
+question: "What is your correct action before launch?"
+options:
+  - { id: a, text: "Launch anyway because file names rarely affect training behaviour" }
+  - { id: b, text: "Rename files locally without recording the change so the run can proceed" }
+  - { id: c, text: "Verify dataset version, adapter reference, and configuration values against the runbook, and stop to escalate any mismatch" }
+  - { id: d, text: "Start the run and check evaluation scores at the end to see whether it mattered" }
+answer: [c]
+explanation:
+  correct: "Input verification prevents a wasted night on the wrong data or adapter, and mismatches belong to the senior engineer before launch."
+  wrong:
+    a: "Wrong datasets and adapters invalidate runs completely, whatever the launch enthusiasm."
+    b: "Unrecorded renaming creates a provenance gap that makes results impossible to interpret later."
+    d: "End of run scores cannot rescue compute spent training on the wrong inputs."
+sources:
+  - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html
+    title: "NVIDIA NeMo Framework Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo", "customization"]
+  - url: https://docs.nvidia.com/nemo/index.html
+    title: "NVIDIA NeMo Documentation (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

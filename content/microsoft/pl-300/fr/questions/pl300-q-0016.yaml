@@ -1,0 +1,16 @@
+id: pl300-q-0016
+exam: pl-300
+lang: fr
+scenario: "Un chargeur doit signaler les lignes où Amount a échoué à la conversion sans arrêter toute l'actualisation."
+question: "Complétez le motif d'expression M : each ____ Value.Is(_, type number) otherwise false donne un indicateur de validité par ligne."
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+explanation:
+  correct: "L'expression try évalue le test de conversion et renvoie le résultat otherwise au lieu de produire une ligne d'erreur."
+  wrong:
+    b: "each est déjà le mot-clé d'itérateur de ligne dans le motif, et non la protection contre les erreurs."
+    c: "trye n'est pas un mot-clé M."
+    d: "catch n'est pas le mot-clé de protection M dans ce motif."

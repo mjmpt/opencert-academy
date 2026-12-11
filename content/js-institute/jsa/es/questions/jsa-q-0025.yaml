@@ -1,0 +1,16 @@
+id: jsa-q-0025
+exam: jsa
+lang: es
+scenario: "Una persona que aprende inspecciona un valor de clase en la consola y ve una función."
+question: "¿Qué es `typeof` de una clase declarada?"
+options:
+  - { id: a, text: "`\"function\"`" }
+  - { id: b, text: "`\"object\"` porque una clase es un literal de objeto" }
+  - { id: c, text: "`\"class\"` como nombre de tipo dedicado" }
+  - { id: d, text: "`\"undefined\"` hasta que se crea una instancia" }
+explanation:
+  correct: "Las clases son funciones con una convención de llamada con forma de constructor, así que `typeof` informa function."
+  wrong:
+    b: "Una clase no es un literal de objeto."
+    c: "JavaScript no tiene un resultado `typeof` llamado class."
+    d: "El enlace de la clase existe en cuanto se declara."

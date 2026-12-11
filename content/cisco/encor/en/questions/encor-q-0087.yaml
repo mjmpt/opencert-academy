@@ -1,0 +1,31 @@
+id: encor-q-0087
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A voice oriented IP SLA UDP jitter operation crosses its configured delay variation threshold three afternoons in a row. Reactions are set to log only during the first validation week."
+question: "Which configuration element turned measurements into events?"
+options:
+  - { id: a, text: "Responder enablement alone, because responders log threshold crossings at targets automatically" }
+  - { id: b, text: "Operation frequency, because frequent probes necessarily create syslog reactions" }
+  - { id: c, text: "Collector export, because flow records convert jitter samples into IP SLA thresholds" }
+  - { id: d, text: "Threshold reaction configuration watching the metric and generating a log on crossing" }
+answer: [d]
+explanation:
+  correct: "IP SLA measurements become events through reaction thresholds tied to metric values. Frequency controls sampling, while the reaction defines the crossing behavior."
+  wrong:
+    a: "Responders support measurement detail at targets. They do not define source reaction thresholds."
+    b: "Sampling rate affects evidence density. It does not create an alert reaction by itself."
+    c: "Flow export is a separate telemetry system and does not configure IP SLA reactions."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5357.txt
+    title: "RFC 5357, A Two-Way Active Measurement Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Two-Way Active Measurement Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

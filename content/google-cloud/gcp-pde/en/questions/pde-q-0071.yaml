@@ -1,0 +1,34 @@
+id: pde-q-0071
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Five business units share projects. Finance cannot attribute warehouse spend, and research runs production sized jobs in shared development."
+question: "Which organisation fixes attribution and separation?"
+options:
+  - { id: a, text: "One shared project for everyone with informal quotas" }
+  - { id: b, text: "Month end spreadsheet estimates of usage" }
+  - { id: c, text: "Unit owned projects within platform folders" }
+  - { id: d, text: "Labels for team, environment, and class with billing exports" }
+answer: [c, d]
+explanation:
+  correct: "Structural ownership plus systematic attribution make spend and environments separable by unit."
+  wrong:
+    a: "Shared projects are the attribution failure in the stem."
+    b: "Manual estimates replace evidence with recurring argument."
+sources:
+  - url: https://cloud.google.com/architecture/framework/cost-optimization
+    title: "Well-Architected Framework: cost optimization pillar (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["cost optimization"]
+  - url: https://cloud.google.com/bigquery/docs/best-practices-costs
+    title: "Estimate and control costs in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["cost"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

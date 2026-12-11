@@ -1,0 +1,16 @@
+id: dbx-q-0029
+exam: dbx-genai
+lang: pt-br
+scenario: "O fragmentador recebe texto plano sem sinais de título de páginas HTML bem estruturadas."
+question: "Onde o tratamento específico de formato deve viver para etapas posteriores permanecerem simples?"
+options:
+  - { id: a, text: "Roteie cada formato para um parser adequado e preserve títulos, listas, tabelas e metadados de página" }
+  - { id: b, text: "Use um leitor único de texto simples para PDFs, HTML e arquivos de texto para manter o código simples" }
+  - { id: c, text: "Achate todos os formatos em caracteres brutos e deixe o fragmentador inferir estrutura depois" }
+  - { id: d, text: "Trate extração vazia de páginas digitalizadas como documento vazio sem nada a corrigir" }
+explanation:
+  correct: "Formatos armazenam conteúdo de modos diferentes. PDF, HTML e processadores de texto precisam cada um de extratores que preservem a estrutura que etapas posteriores consomem, com metadados expondo falhas silenciosas como páginas digitalizadas."
+  wrong:
+    b: "Um leitor genérico perde ordem de leitura de PDF, títulos HTML e estrutura de estilos de texto."
+    c: "Caracteres sem estrutura dão ao fragmentador tabelas sem cabeçalhos e etapas órfãs."
+    d: "Páginas digitalizadas não têm camada de texto, então saída vazia sinaliza uma etapa de reconhecimento ausente."

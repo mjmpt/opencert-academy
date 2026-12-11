@@ -1,0 +1,35 @@
+id: genl-q-0064
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A support chatbot must serve 300 staff at peak with answers from current manuals in one language. The senior engineer asks for a component list tied to the requirement."
+question: "Which list is correctly derived from user needs?"
+options:
+  - { id: a, text: "The largest GPU available, a generic chat interface, and a folder of manuals" }
+  - { id: b, text: "An embedding model, chosen before the workload and freshness requirements are known" }
+  - { id: c, text: "Workload profile, curated manual store and embedding index with metadata, sized GPU serving with headroom at peak, versioned serving software, and logging with owners and checks per component" }
+  - { id: d, text: "A hosted API contract with no data, permission, retention, or recovery components named" }
+answer: [c]
+explanation:
+  correct: "Components must trace to the profile: users, peak load, freshness, language, and constraints, each with an owner and a verification step."
+  wrong:
+    a: "A hardware first list ignores data governance, serving discipline, and observability that the requirement implies."
+    b: "Choosing models before requirements exist reverses the design sequence this objective examines."
+    d: "A contract alone leaves data lifecycle, permissions, and recovery undesigned."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/
+    title: "AI Inference Microservices, NVIDIA NIM (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["inference microservices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

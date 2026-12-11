@@ -1,0 +1,31 @@
+id: pmle-q-0060
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A pipeline component reads a live mutable table by name. Caching reuses its output after the table changes, training on stale features."
+question: "What makes reuse safe in this design?"
+options:
+  - { id: a, text: "Disable all caching in every pipeline" }
+  - { id: b, text: "Rename the table each month" }
+  - { id: c, text: "Train twice and keep the second result" }
+  - { id: d, text: "Declare versioned data identifiers as component inputs so changed inputs invalidate reuse" }
+answer: [d]
+explanation:
+  correct: "Reuse is safe only when declared inputs capture versioned data identities that affect outputs."
+  wrong:
+    a: "Blanket cache disabling forfeits safe reuse where inputs are declared."
+    b: "Renaming does not version the contents consumed."
+    c: "Retraining twice on stale inputs still trains on stale inputs."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
+    title: "Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini Enterprise Agent Platform Pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

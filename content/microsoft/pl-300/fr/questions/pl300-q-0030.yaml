@@ -1,0 +1,16 @@
+id: pl300-q-0030
+exam: pl-300
+lang: fr
+scenario: "Filtrer Product Category sur Bikes modifie le visuel de table mais un total de carte reste à l'échelle de l'entreprise. La mesure de la carte additionne une colonne stockée sur l'extraction plate."
+question: "Quelle erreur de couche explique la carte ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Les noms de mois ont besoin d'une colonne de tri" }
+  - { id: b, text: "La page a besoin d'un signet" }
+  - { id: c, text: "Le visuel de carte est trop petit" }
+  - { id: d, text: "Une colonne stockée ne peut pas répondre aux filtres des segments ; le total appartient à une mesure sur les lignes de faits atteintes par les relations" }
+explanation:
+  correct: "Les colonnes stockées ignorent le contexte de filtre, tandis que les mesures sur le fait répondent aux filtres de dimension arrivant par les relations."
+  wrong:
+    a: "Le tri des mois n'explique pas qu'un filtre de catégorie soit ignoré."
+    b: "Les signets présentent des états enregistrés et ne calculent pas les totaux."
+    c: "La taille du visuel ne contrôle pas le comportement de filtre des mesures."

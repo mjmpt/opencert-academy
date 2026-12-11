@@ -1,0 +1,16 @@
+id: dbx-q-0066
+exam: dbx-genai
+lang: pt-br
+scenario: "Um fluxo de formato rígido quebra em produção embora respostas de demonstração parecessem perfeitas."
+question: "Por que o sucesso de demonstração não previu confiabilidade de formato rígido?"
+options:
+  - { id: a, text: "Coroem o líder do ranking e testem encaixe na aplicação depois" }
+  - { id: b, text: "Selecione pelo charme de uma demonstração curta em prompts de brinquedo apenas com entradas amigáveis" }
+  - { id: c, text: "Filtre candidatos por atributos rígidos da aplicação e depois sonde sobreviventes em formatos de prompt de produção" }
+  - { id: d, text: "Deixe um atributo preferido de qualidade anular uma restrição violada de idioma ou latência" }
+explanation:
+  correct: "Atributos da aplicação são filtros antes de preferências. Contexto, idioma, chamada de ferramentas, confiabilidade de formato, latência e custo por pedido concluído são sondados com entradas em formato de carga entre candidatos que o caminho de serviço pode realmente chamar."
+  wrong:
+    a: "Posição em ranking mede tarefas não relacionadas e pode violar restrições rígidas desta aplicação."
+    b: "Demonstrações de brinquedo escondem falhas de formato, idioma, ferramentas e latência em tamanhos de prompt de produção."
+    d: "Restrições rígidas eliminam candidatos independentemente da força de preferência em outro lugar."

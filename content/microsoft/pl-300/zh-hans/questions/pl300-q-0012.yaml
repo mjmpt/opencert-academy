@@ -1,0 +1,16 @@
+id: pl300-q-0012
+exam: pl-300
+lang: zh-hans
+scenario: "加载后合计被夸大。剖析显示 CustomerID 候选键在客户维度提取中重复。"
+question: "建模之前应做什么？（选择一项。）"
+options:
+  - { id: a, text: "建立多对多关系以吸收重复" }
+  - { id: b, text: "在 Power Query 中按完整候选键删除重复项" }
+  - { id: c, text: "在度量值中把重复项加在一起" }
+  - { id: d, text: "从报告视图隐藏维度表" }
+explanation:
+  correct: "重复维度成员破坏每键一行的承诺，故应在查询中按完整键去重。"
+  wrong:
+    a: "多对多处理不会修复本应每成员一行的维度。"
+    c: "在 DAX 中加总重复项盖住了加载缺陷。"
+    d: "隐藏表会把重复键留在模型中。"

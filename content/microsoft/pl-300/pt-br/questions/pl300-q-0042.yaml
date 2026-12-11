@@ -1,0 +1,16 @@
+id: pl300-q-0042
+exam: pl-300
+lang: pt-br
+scenario: "Uma participação em matriz está correta na linha de total geral, mas errada nas linhas de subtotal agrupadas por ano."
+question: "Qual função combina melhor com um denominador que mantém filtros visuais externos? (Escolha uma.)"
+options:
+  - { id: a, text: "VALUES sem CALCULATE" }
+  - { id: b, text: "COUNTROWS na tabela fato" }
+  - { id: c, text: "ALL na dimensão de região" }
+  - { id: d, text: "ALLSELECTED no agrupamento relevante" }
+explanation:
+  correct: "ALLSELECTED preserva filtros visuais externos em nível de visual ignorando o agrupamento interno, combinando com o comportamento seguro de denominador para subtotais."
+  wrong:
+    a: "VALUES lista membros e não calcula o total do denominador."
+    b: "Contagens de linhas não oferecem o denominador de vendas de que a participação precisa."
+    c: "ALL limpa os filtros por completo e quebra o contexto de subtotal."

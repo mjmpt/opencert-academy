@@ -1,0 +1,16 @@
+id: sap-q-0067
+exam: sap-c03
+lang: zh-hans
+scenario: "私有子网实例恒读写 S3。其路由表默认路由送 NAT 网关，NAT 处理费大。"
+question: "哪路径去掉 S3 流量 NAT 处理？"
+options:
+  - { id: a, text: "私有路由表加 S3 网关 VPC 端点" }
+  - { id: b, text: "每子网加 S3 接口端点" }
+  - { id: c, text: "每区加更多 NAT 网关" }
+  - { id: d, text: "S3 流量经中转网关中心路由" }
+explanation:
+  correct: "网关端点经路由表把 S3 流量放 AWS 网络，无端点小时税无 NAT 穿越。"
+  wrong:
+    b: "此处接口端点不必要，为 S3 加小时处理费。"
+    c: "更多 NAT 网关扩昂贵路径而非去掉流量。"
+    d: "中心路由给应留服务路径流量加中转处理。"

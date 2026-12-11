@@ -1,0 +1,16 @@
+id: sscp-q-0020
+exam: isc2-sscp
+lang: es
+scenario: "Un inventario de software enumera nombres de productos pero no versiones, conteos de licencias ni estado de soporte en las oficinas."
+question: "¿Qué riesgo deja sin gestionar ese inventario?"
+options:
+  - { id: a, text: "Software sin soporte y sin licencia que porta vulnerabilidades y exposición de cumplimiento" }
+  - { id: b, text: "El ancho de banda de Internet usado por actualizaciones de software" }
+  - { id: c, text: "El consumo de papel de impresoras de oficina" }
+  - { id: d, text: "Los saldos de vacaciones del personal" }
+explanation:
+  correct: "Los activos de software necesitan versión, derecho y estado de soporte para gestionar licencias, parches y exposición sin soporte."
+  wrong:
+    b: "Informar del ancho de banda no revela exceso de licencias ni defectos al fin del soporte."
+    c: "Los suministros de impresora no se relacionan con el riesgo del ciclo de vida del software."
+    d: "Los saldos de vacaciones no tienen conexión con la gestión de activos de software."

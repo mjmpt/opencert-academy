@@ -1,0 +1,31 @@
+id: pde-q-0078
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The same supplier lateness incident recurs quarterly. Reviews blame tired operators and close without system changes."
+question: "What should reviews produce instead?"
+options:
+  - { id: a, text: "Stronger reminders to be careful" }
+  - { id: b, text: "System fixes with owners and dates, such as sensors, gates, or absent data alerts" }
+  - { id: c, text: "Longer incident meetings" }
+  - { id: d, text: "Individual performance warnings as the main action" }
+answer: [b]
+explanation:
+  correct: "Blameless system fixes target recurrence classes with accountable corrective actions."
+  wrong:
+    a: "Exhortation does not change the system that produced the failure."
+    c: "Meeting length is not a corrective mechanism."
+    d: "Blame suppresses facts and leaves system causes intact."
+sources:
+  - url: https://cloud.google.com/architecture/framework/operational-excellence
+    title: "Well-Architected Framework: operational excellence pillar (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["operational excellence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

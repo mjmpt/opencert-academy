@@ -4,7 +4,7 @@ Free training for real IT certifications, in the languages people actually take 
 
 **Start here: https://opencertacademy.org/**
 
-OpenCert Academy teaches industry certifications from Microsoft, AWS, Google, Google Cloud, Cisco, CompTIA, ISC2, Juniper, HPE Aruba Networking, Oracle, Python Institute, JS Institute and C++ Institute. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
+OpenCert Academy teaches industry certifications from Microsoft, AWS, Google, Google Cloud, Cisco, CompTIA, ISC2, Juniper, HPE Aruba Networking, Oracle, Python Institute, JS Institute, C++ Institute, NVIDIA and Databricks. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
 
 ![Landing page](docs/screenshots/home.png)
 
@@ -48,7 +48,7 @@ Your browser opens the site at `http://127.0.0.1:8642/`. Create a profile (just 
 
 ### Run it from the source code
 
-No package needed: with the full code and Go you get the same offline app. You need [Go 1.27.4 or newer](https://go.dev/dl/) and about 300 MB of disk space. Get the code with `git clone https://github.com/mjmpt/opencert-academy.git`, or use **Code > Download ZIP** on this page and unpack it.
+No package needed: with the full code and Go you get the same offline app. You need [Go 1.27.5 or newer](https://go.dev/dl/) and about 300 MB of disk space. Get the code with `git clone https://github.com/mjmpt/opencert-academy.git`, or use **Code > Download ZIP** on this page and unpack it.
 
 **Windows.** Install Go with the `.msi` from go.dev. Open PowerShell in the project folder and run:
 
@@ -81,13 +81,13 @@ To build a program you can keep and start without Go: `go build -o oca ./cmd/oca
 
 | | |
 |---|---|
-| Courses | 37 certifications from 13 vendor catalogs (and growing) |
-| Lessons | 5,327 (1,125 in English, the rest translations) |
-| Practice questions | 16,306 |
+| Courses | 56 certifications from 15 vendor catalogs (and growing) |
+| Lessons | 7,238 (1,807 in English, the rest translations) |
+| Practice questions | 21,852 |
 | Course languages | 13: English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish |
 | Interface languages | 16, including right-to-left Arabic and Urdu |
 
-Courses: AZ-900, AZ-104, AZ-305, AI-901, AI-103, SC-900, SC-200, SC-500 (Microsoft); CLF-C02, AIF-C01, SAA-C03, DVA-C02, SOA-C03, AIP-C01 (AWS); Cloud Digital Leader, Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Cloud Security Engineer (Google Cloud); CCNA, CyberOps Associate (Cisco); A+, Network+, Security+, CySA+, SecAI+ (CompTIA); CC, CISSP, CCSP (ISC2); JNCIA-Junos, JNCIA-MistAI (Juniper); HPE6-A85 (HPE Aruba Networking); 1Z0-811 Java Foundations (Oracle); PCEP, PCAP (Python Institute); JSE (JS Institute); CPE (C++ Institute).
+Courses: AZ-900, AZ-104, AZ-305, AI-901, AI-103, SC-900, SC-200, SC-500, PL-300 (Microsoft); CLF-C02, AIF-C01, SAA-C03, DVA-C02, SOA-C03, AIP-C01, SAP-C03 (AWS); Cloud Digital Leader, Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Cloud Security Engineer, Professional Data Engineer, Professional Machine Learning Engineer (Google Cloud); CCST Networking, CCNA, CyberOps Associate, ENCOR 350-401 (Cisco); A+, Network+, Security+, CySA+, Linux+, PenTest+, SecAI+ (CompTIA); CC, SSCP, CISSP, CCSP, CGRC (ISC2); JNCIA-Junos, JNCIA-MistAI, JNCIS-ENT (Juniper); HPE3-U01 Network Technician, HPE6-A85, HPE6-A86 (HPE Aruba Networking); 1Z0-811 Java Foundations, 1Z0-831 Java SE 25 Developer Professional (Oracle); PCEP, PCAP (Python Institute); JSE, JSA (JS Institute); CPE, CPA (C++ Institute); NCA-GENL, NCA-AIIO (NVIDIA); Certified Generative AI Engineer Associate (Databricks).
 
 Each English lesson follows one depth standard (`docs/content-depth.md`): a real admin scenario, the concepts, how it works in practice, common traps, the exam focus and a summary, at 1,100 words or more. A checkpoint quiz follows every three lessons.
 

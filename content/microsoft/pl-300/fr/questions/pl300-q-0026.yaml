@@ -1,0 +1,16 @@
+id: pl300-q-0026
+exam: pl-300
+lang: fr
+scenario: "Un modèle montre de nombreuses tables intermédiaires auxiliaires dans le volet des champs. Des requêtes ultérieures dépendent de ces auxiliaires."
+question: "Quel paramètre de requête nettoie le volet sans briser les dépendances ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Masquer les tables dans la vue du modèle uniquement" }
+  - { id: b, text: "Renommer les auxiliaires avec un trait de soulignement de tête" }
+  - { id: c, text: "Supprimer chaque requête intermédiaire" }
+  - { id: d, text: "Désactiver le chargement des requêtes intermédiaires tout en gardant les références" }
+explanation:
+  correct: "Désactiver le chargement garde les requêtes intermédiaires hors du modèle pendant que les requêtes de référence en aval continuent de les utiliser."
+  wrong:
+    a: "Le masquage affecte la présentation mais les auxiliaires chargés occupent toujours le modèle."
+    b: "Renommer ne modifie pas le comportement de chargement."
+    c: "Supprimer les auxiliaires brise les requêtes qui les référencent."

@@ -1,0 +1,16 @@
+id: dbx-q-0079
+exam: dbx-genai
+lang: pt-br
+scenario: "Comportamento em notebook funciona enquanto a versão implantada no endpoint se comporta diferente."
+question: "Qual contrato ausente explica comportamento divergente entre notebook e endpoint?"
+options:
+  - { id: a, text: "Construa o agente sem tracing e depure a partir de respostas finais depois que o ajuste terminar" }
+  - { id: b, text: "Reescreva a lógica do agente para implantação em vez de servir o contrato de entrada testado" }
+  - { id: c, text: "Avalie apenas texto final porque traces complicam o ciclo de desenvolvimento" }
+  - { id: d, text: "Trace execuções do agente desde o dia um, sirva atrás de um contrato de entrada e promova versões registradas" }
+explanation:
+  correct: "Código agêntico ramifica dinamicamente, então traces do MLflow registram etapas de modelo e ferramentas para depuração e avaliação. Um contrato de entrada serve notebooks e endpoints, e versões registradas carregam a promoção."
+  wrong:
+    a: "Texto final não pode explicar escolhas erradas de ferramentas, argumentos ruins ou etapas puladas."
+    b: "Reescrever para implantação descarta o comportamento testado e convida deriva de serviço."
+    c: "Pontuação apenas de texto perde falhas de trajetória que traces e pontuadores existem para expor."

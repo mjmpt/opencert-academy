@@ -1,0 +1,35 @@
+id: genl-q-0017
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An evaluation script must compute cosine similarities between thousands of query and document embeddings and summarise score distributions."
+question: "Which tool role fits this stage best?"
+options:
+  - { id: a, text: "spaCy named entity recognition run separately for every embedding dimension" }
+  - { id: b, text: "NumPy array operations over embedding matrices, including similarity calculations and distribution statistics" }
+  - { id: c, text: "A vector database queried once per similarity value through a web interface" }
+  - { id: d, text: "Handwritten nested loops in pure Python chosen for maximal runtime" }
+answer: [b]
+explanation:
+  correct: "Embedding similarity and statistics over large arrays are core NumPy work, fast enough for evaluation scale."
+  wrong:
+    a: "Entities describe text spans, not numeric similarity between vectors."
+    c: "Per value interface calls waste the database search stage and slow a computation NumPy performs in bulk."
+    d: "Nested loops ignore vectorised operations and would make the evaluation needlessly slow."
+sources:
+  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
+    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["embedding model", "vectors"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

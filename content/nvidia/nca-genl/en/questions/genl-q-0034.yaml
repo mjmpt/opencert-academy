@@ -1,0 +1,35 @@
+id: genl-q-0034
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product manager asks whether a new onboarding flow reduced drop-off. This month has more paid traffic than last month, and the flows log one step differently."
+question: "What must the supervised analysis brief fix before data work begins?"
+options:
+  - { id: a, text: "A headline percentage comparing this month with last month using raw counts" }
+  - { id: b, text: "Permission to exclude inconvenient channels after seeing segment results" }
+  - { id: c, text: "A conclusion paragraph written before the funnel data is profiled" }
+  - { id: d, text: "The step definition, matched cohorts, comparison window, and ship or revert threshold, agreed with the senior analyst" }
+answer: [d]
+explanation:
+  correct: "Definition errors are the expensive kind, so cohorts, windows, instrumentation, and thresholds need senior sign off before analysis."
+  wrong:
+    a: "Raw counts across unmatched months mix traffic changes with flow effects and ignore the logging change."
+    b: "Exclusions decided after results invite cherry picking and cannot be defended in review."
+    c: "Writing conclusions first reverses the supervised sequence and guarantees confirmation pressure."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

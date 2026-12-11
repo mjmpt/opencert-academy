@@ -1,0 +1,16 @@
+id: sscp-q-0011
+exam: isc2-sscp
+lang: es
+scenario: "El personal sigue compartiendo contraseñas. Una opción compra filtrado web avanzado, otra combina capacitación y coaching con bloqueos técnicos en las rutas de uso compartido de credenciales y seguimiento gerencial."
+question: "¿Qué selección coincide mejor con el modo de fallo?"
+options:
+  - { id: a, text: "Cerraduras físicas solo en la sala de servidores" }
+  - { id: b, text: "Solo filtrado, porque las herramientas corrigen con fiabilidad los problemas de personas" }
+  - { id: c, text: "Controles sobre personas y procesos más barreras técnicas ajustadas al uso compartido de contraseñas" }
+  - { id: d, text: "Una declaración de política sin capacitación, herramientas ni seguimiento" }
+explanation:
+  correct: "El uso compartido de contraseñas es un fallo humano y de proceso reforzado por el diseño de cuentas, por lo que encajan mejor los controles administrativos más barreras técnicas."
+  wrong:
+    a: "Las cerraduras de la sala de servidores no abordan que el personal comparta credenciales de cuentas."
+    b: "El filtrado no enseña ni previene el uso compartido de credenciales dentro de sistemas legítimos."
+    d: "La política sola rara vez cambia el comportamiento sin capacitación, barreras y seguimiento."

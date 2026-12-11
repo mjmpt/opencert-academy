@@ -1,0 +1,16 @@
+id: sscp-q-0102
+exam: isc2-sscp
+lang: es
+scenario: "En hora punta, las esperas por bloqueos de la base de datos de pagos aumentan mientras direcciones rotativas sondean puertos de administración cerrados sin ningún inicio con éxito."
+question: "¿Qué conclusión coincide con la evidencia de flujos?"
+options:
+  - { id: a, text: "Compre mitigación de inundación e ignore la base de datos" }
+  - { id: b, text: "Cierre el portal para detener el escaneo" }
+  - { id: c, text: "Toda la lentitud es un ataque distribuido de denegación" }
+  - { id: d, text: "Los fallos de capacidad y consulta explican la lentitud, mientras el ruido de escaneo separado necesita comprobaciones de exposición" }
+explanation:
+  correct: "La evidencia separa la carga legítima en hora punta y las esperas en la base de datos del sondeo hostil distinto de puertos cerrados."
+  wrong:
+    a: "La mitigación sola deja el fallo de consulta dañando a la clientela."
+    b: "Cerrar el portal comercial es desproporcionado frente a sondeos de puertos cerrados."
+    c: "La evidencia sincronizada de esperas en la base de datos contradice una explicación solo de inundación."

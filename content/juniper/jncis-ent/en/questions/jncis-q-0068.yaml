@@ -1,0 +1,35 @@
+id: jncis-q-0068
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Outbound traffic prefers provider 2 although its AS path is longer. Import policy on provider 2 sets local-preference 200, while provider 1 routes keep default 100."
+question: "Which algorithm step decided the preference?"
+options:
+  - { id: a, text: "MED comparison within one neighbour AS" }
+  - { id: b, text: "IGP metric to next hop" }
+  - { id: c, text: "Oldest EBGP route stability" }
+  - { id: d, text: "Local preference, higher wins inside the AS" }
+answer: [d]
+explanation:
+  correct: "Local preference is compared before AS path length. Value 200 beats default 100 at internal routers, so the longer provider path wins for outbound selection inside the enterprise AS, as coded by import policy."
+  wrong:
+    a: "MED compares only between paths from the same neighbouring AS and after origin."
+    b: "IGP metric to next hop is a later tie break step."
+    c: "Oldest route stability applies near the end of the algorithm."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/bgp-peering-sessions.html
+    title: "BGP Peering Sessions (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["BGP Peering Sessions"]
+  - url: https://www.rfc-editor.org/rfc/rfc4271
+    title: "RFC 4271, A Border Gateway Protocol 4 (IETF)"
+    checked: 2026-12-10
+    expect: ["Border Gateway Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

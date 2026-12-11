@@ -1,0 +1,31 @@
+id: cgrc-q-0145
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Which ongoing reporting pattern supports governance between authorizations?"
+question: "What monthly reporting helps system owners govern compliance?"
+options:
+  - { id: a, text: "Threshold breaches, outcome samples, obligation changes and aging items" }
+  - { id: b, text: "Activity counts and dashboard screenshots" }
+  - { id: c, text: "Vendor feature releases" }
+  - { id: d, text: "Assessor travel schedules" }
+answer: [a]
+explanation:
+  correct: "Decision oriented reporting surfaces breaches, quality samples, duty changes and staleness owners can act on. Activity theater consumes the same meeting without governing."
+  wrong:
+    b: "Counts perform oversight without decisions."
+    c: "Features are procurement news, not compliance health."
+    d: "Travel logistics are not risk reporting."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "SP 800-137, Information Security Continuous Monitoring (NIST)"
+    checked: 2026-12-10
+    expect: ["continuous monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

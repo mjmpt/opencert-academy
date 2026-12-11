@@ -1,0 +1,31 @@
+id: sscp-q-0130
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Endpoint detection agents go silent on several sensitive hosts while fleet totals still look healthy on average."
+question: "Which report split prevents the blind spot?"
+options:
+  - { id: a, text: "Ticket closure counts" }
+  - { id: b, text: "Laptop purchase totals" }
+  - { id: c, text: "Enrolled, compliant and healthy device counts separately with owner follow up" }
+  - { id: d, text: "One overall percentage only" }
+answer: [c]
+explanation:
+  correct: "Averages hide subgroups. Separating enrolment, compliance and agent health assigns different corrective owners."
+  wrong:
+    a: "Closure counts do not prove sensor health."
+    b: "Purchases do not show current protection state."
+    d: "A single percentage can mask sensitive silent devices."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Malware Incident Prevention and Handling for Desktops and Laptops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

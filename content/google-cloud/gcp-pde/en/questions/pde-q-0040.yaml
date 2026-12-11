@@ -1,0 +1,35 @@
+id: pde-q-0040
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The BigQuery bill triples after a dashboard query change. Nobody knows which queries waste bytes."
+question: "What is the first diagnostic step?"
+options:
+  - { id: a, text: "Delete old partitions to reduce scanning" }
+  - { id: b, text: "Ask users to run fewer reports" }
+  - { id: c, text: "Buy more slots before investigating" }
+  - { id: d, text: "Rank jobs by bytes billed and slots in INFORMATION_SCHEMA job history" }
+answer: [d]
+explanation:
+  correct: "Job history evidence ranks offenders by bytes and slots so fixes target real waste before capacity changes."
+  wrong:
+    a: "Deleting partitions may help storage but does not identify query waste."
+    b: "Arbitrary report bans treat symptoms without evidence."
+    c: "Purchasing capacity institutionalises unmeasured waste."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/information-schema-intro
+    title: "Introduction to INFORMATION_SCHEMA (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["INFORMATION_SCHEMA"]
+  - url: https://cloud.google.com/bigquery/docs/best-practices-costs
+    title: "Estimate and control costs in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["cost"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

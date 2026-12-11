@@ -1,0 +1,16 @@
+id: pl300-q-0079
+exam: pl-300
+lang: zh-hans
+scenario: "纯报告消费者需要成品财务报告。他们不得进入开发工作区或看到草稿项。"
+question: "哪种分发机制适用？（选择一项。）"
+options:
+  - { id: a, text: "为方便授予的 Admin 角色" }
+  - { id: b, text: "每个消费者工作区 Viewer 角色" }
+  - { id: c, text: "向受众发布成品项的应用" }
+  - { id: d, text: "到工作区的文件夹链接" }
+explanation:
+  correct: "应用为受众打包精选已发布项，不授予工作区入口或草稿可见性。"
+  wrong:
+    a: "Admin 权限远超消费者需要且风险过大。"
+    b: "工作区 Viewer 看到容器一切，包括草稿。"
+    d: "文件夹链接暴露作共享事故模式的工作区内容。"

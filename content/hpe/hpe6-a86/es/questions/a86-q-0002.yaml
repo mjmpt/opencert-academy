@@ -1,0 +1,16 @@
+id: a86-q-0002
+exam: hpe6-a86
+lang: es
+scenario: "Un portátil no muestra luz de enlace tras un traslado de escritorio. El portátil vecino en el mismo switch funciona con un cable distinto."
+question: "¿Qué comprobación coincide con la capa sospechosa?"
+options:
+  - { id: a, text: "Salida show ip route para el gateway" }
+  - { id: b, text: "Salida show interface para enlace, velocidad y dúplex" }
+  - { id: c, text: "Inicio de sesión en la página web de la GUI del switch" }
+  - { id: d, text: "Resolución DNS desde el portátil" }
+explanation:
+  correct: "Sin luz de enlace es un síntoma de capa 1, y la salida de interfaz que demuestra el estado del enlace, la velocidad y el dúplex es la evidencia decisiva."
+  wrong:
+    a: "Las rutas son estado de capa 3 y suponen primero un enlace funcional."
+    c: "El acceso a la GUI demuestra alcanzabilidad de gestión, no el estado físico del puerto."
+    d: "La resolución de nombres necesita primero un enlace funcional y una dirección IP para poder probarse."

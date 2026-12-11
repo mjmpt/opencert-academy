@@ -1,0 +1,16 @@
+id: jsa-q-0021
+exam: jsa
+lang: es
+scenario: "Un constructor de clase derivada necesita preparar la parte del padre antes de usar `this`."
+question: "¿Qué debe hacer un constructor derivado antes de devolver o usar `this`?"
+options:
+  - { id: a, text: "Llamar `super(...)`" }
+  - { id: b, text: "Llamar `this(...)` como función" }
+  - { id: c, text: "Esperar a que los campos del padre aparezcan por sí solos" }
+  - { id: d, text: "Usar `new` sobre el nombre de la clase padre" }
+explanation:
+  correct: "En una clase derivada, `super()` inicializa los campos del padre y enlaza `this`."
+  wrong:
+    b: "No existe una llamada `this` que realice la inicialización del padre."
+    c: "Los campos del padre no están disponibles hasta que corre `super`."
+    d: "`super` es el mecanismo de construcción del padre en un constructor derivado."

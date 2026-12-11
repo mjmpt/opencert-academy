@@ -1,0 +1,17 @@
+id: pl300-q-0089
+exam: pl-300
+lang: it
+scenario: "Un modello finanziario è stato condiviso tramite collegamento a cartella e ha raggiunto un contraente indesiderato."
+question: "Quali due livelli di governance avrebbero aiutato al momento della decisione? (Ne scelga due.)"
+options:
+  - { id: a, text: "Pubblici di area di lavoro e app a privilegio minimo anziché collegamenti a cartella" }
+  - { id: b, text: "Una dimensione della tela più grande" }
+  - { id: c, text: "Più segnalibri nel report" }
+  - { id: d, text: "Una linea di previsione nella pagina di copertina" }
+  - { id: e, text: "Un'etichetta di riservatezza Confidential che rende visibili le regole di gestione" }
+explanation:
+  correct: "Le etichette di classificazione segnalano la gestione sensibile, e i pubblici limitati sostituiscono i collegamenti ampi che hanno creato l'esposizione."
+  wrong:
+    b: "La dimensione della tela non influisce sulla classificazione né sull'accesso."
+    c: "I segnalibri non governano chi riceve i contenuti."
+    d: "Le previsioni non controllano la distribuzione né la classificazione."

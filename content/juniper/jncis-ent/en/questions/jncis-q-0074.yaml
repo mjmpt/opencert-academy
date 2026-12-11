@@ -1,0 +1,31 @@
+id: jncis-q-0074
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-8.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Inner routing over a new GRE /30 shows the far prefix inactive. Underlay pings to the tunnel destination fail."
+question: "Which layer is faulty first?"
+options:
+  - { id: a, text: "Inner BGP attributes" }
+  - { id: b, text: "Tunnel endpoint reachability in the underlay" }
+  - { id: c, text: "GRE header protocol type" }
+  - { id: d, text: "VRRP mastership" }
+answer: [b]
+explanation:
+  correct: "Tunnel interfaces depend on a valid source and reachable destination in the underlay. Inner routes cannot install or forward until endpoints resolve, regardless of inner protocol configuration."
+  wrong:
+    a: "BGP attributes operate only after tunnel forwarding and inner sessions work."
+    c: "Protocol type mismatch would show encapsulation counters failing with reachable endpoints."
+    d: "VRRP governs gateway mastership on routed LANs, not tunnel endpoints."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-encryption/topics/topic-map/configuring-gre-tunnel-interfaces.html
+    title: "Configuring GRE Tunnel Interfaces (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Configuring GRE Tunnel Interfaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dbx-q-0007
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma cadeia recebe uma pergunta nua sem evidência e produz respostas sem apoio, embora a redação do prompt pareça adequada."
+question: "Qual componente está ausente em uma cadeia cujo modelo recebe perguntas sem evidência?"
+options:
+  - { id: a, text: "Descreva toda a aplicação como um único prompt e deixe o modelo arranjar as etapas" }
+  - { id: b, text: "Construa o prompt primeiro e recupere evidência somente se o modelo pedir mais detalhe" }
+  - { id: c, text: "Adicione uma etapa de parser antes da chamada ao modelo para que entrada malformada seja rejeitada cedo" }
+  - { id: d, text: "Desenhe etapas com entradas e saídas explícitas, ordenando recuperação antes da construção do prompt" }
+explanation:
+  correct: "Cada etapa tem um contrato. A recuperação produz trechos, o construtor de prompt consome pergunta mais evidência, o modelo consome o prompt e a análise segue a geração. Etapas ausentes ou reordenadas quebram os contratos de que etapas posteriores dependem."
+  wrong:
+    a: "Um prompt único não pode fabricar evidência, citações ou registros validados sozinho."
+    b: "Evidência inserida após a construção do prompt nunca chega à entrada do modelo."
+    c: "Analisar antes da geração valida texto que ainda não existe e deixa a saída sem verificação."

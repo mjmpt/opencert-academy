@@ -1,0 +1,16 @@
+id: sscp-q-0095
+exam: isc2-sscp
+lang: es
+scenario: "Se sospecha que una clave privada de firma de código fue robada. El firmware firmado tras el robo aún valida."
+question: "¿Qué respuesta de PKI se requiere?"
+options:
+  - { id: a, text: "Publique la clave privada para que todas las personas puedan verificar" }
+  - { id: b, text: "Renueve el certificado solo con un vencimiento posterior" }
+  - { id: c, text: "Revoque con prontitud los certificados afectados, rote las claves, audite la emisión y notifique a las partes dependientes según corresponda" }
+  - { id: d, text: "Oculte el incidente hasta la próxima versión" }
+explanation:
+  correct: "La respuesta al compromiso contiene la confianza mediante revocación y rotación de claves, y después investiga la emisión indebida."
+  wrong:
+    a: "Publicar claves privadas destruye la seguridad de las firmas."
+    b: "Un vencimiento posterior extiende la confianza sospechosa en lugar de terminarla."
+    d: "Ocultar deja a las partes dependientes confiando en una autoridad de firma robada."

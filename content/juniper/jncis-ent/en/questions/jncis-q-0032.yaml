@@ -1,0 +1,35 @@
+id: jncis-q-0032
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Hosts receive gateway addresses from a rogue DHCP server on a classroom switch. The real server is reached through xe-0/0/0 to the uplink."
+question: "Which configuration step stops rogue offers while allowing real offers?"
+options:
+  - { id: a, text: "Trust every access port so offers arrive faster" }
+  - { id: b, text: "Enable DAI before any bindings exist" }
+  - { id: c, text: "Disable snooping on the staff VLAN" }
+  - { id: d, text: "Trust xe-0/0/0 for the VLAN and leave access ports untrusted under DHCP snooping" }
+answer: [d]
+explanation:
+  correct: "DHCP snooping drops server offers arriving on untrusted ports and builds bindings from legitimate leases seen through trusted ports. Trusting only the path to the real server is the enabling step for the whole chain."
+  wrong:
+    a: "Trusting access ports lets rogue servers answer freely there."
+    b: "DAI needs snooping bindings first; enforcement on an empty table blocks legitimate ARP."
+    c: "Disabling snooping removes the protection entirely."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/example/port-security-protect-from-arp-spoofing.html
+    title: "Example: Protecting Against ARP Spoofing Attacks (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["DHCP snooping"]
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Dynamic Host Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

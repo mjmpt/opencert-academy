@@ -1,0 +1,35 @@
+id: dbx-q-0132
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.14]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Evaluation results cannot be tied to the exact prompt that produced them."
+question: "Which artefact property makes evaluation results attributable to exact prompts?"
+options:
+  - { id: a, text: "Register prompt versions in a governed registry and load production aliases after evaluation gates" }
+  - { id: b, text: "Keep production prompt text in notebooks and slide decks as the system of record" }
+  - { id: c, text: "Hard code prompt text and version numbers inside application code" }
+  - { id: d, text: "Push prompt edits live when a demo reads well to reviewers" }
+answer: [a]
+explanation:
+  correct: "Prompts become immutable governed versions with tags and lineage. Deployments load by environment alias, promotion follows labelled evaluation, and superseded versions retire for audit."
+  wrong:
+    b: "Notebook text cannot be versioned, gated, reproduced, or rolled back as an artefact."
+    c: "Embedded text and numbers couple deployment to code changes during incidents."
+    d: "Demo impressions bypass the evaluation evidence promotion requires."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry
+    title: "MLflow Prompt Registry (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Prompt Registry", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

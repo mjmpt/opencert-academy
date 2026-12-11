@@ -1,0 +1,16 @@
+id: sap-q-0053
+exam: sap-c03
+lang: es
+scenario: "Las reglas de residencia de datos aprueban solo la Region A. Una base de datos primaria conforme existe en la Region A, pero las copias nocturnas replican a bóvedas en la Region B y los logs se envían a la Region C."
+question: "¿Qué está mal en el diseño de residencia?"
+options:
+  - { id: a, text: "La Region de la base de datos primaria sola determina la residencia para todas las copias" }
+  - { id: b, text: "Cada ubicación de copia cuenta, así que las copias de seguridad y logs en Regions no aprobadas incumplen la residencia aun con un primario conforme" }
+  - { id: c, text: "Las copias de seguridad están exentas de reglas de residencia en todos los marcos" }
+  - { id: d, text: "Los logs nunca contienen datos regulados y no necesitan control de ubicación" }
+explanation:
+  correct: "La residencia gobierna dónde residen las copias de datos, incluidas copias de seguridad, réplicas y logs, así que cada ubicación de copia debe aprobarse y gobernarse."
+  wrong:
+    a: "Las declaraciones de residencia que nombran solo el primario ocultan copias no conformes."
+    c: "Las copias con datos regulados permanecen datos regulados dondequiera que se ubiquen las bóvedas."
+    d: "Los logs pueden contener identificadores y datos de solicitudes, así que su ubicación importa."

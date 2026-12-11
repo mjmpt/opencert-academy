@@ -1,0 +1,16 @@
+id: dbx-q-0180
+exam: dbx-genai
+lang: pt-br
+scenario: "Correções saem por intuição e erros relatados anteriormente reaparecem após o lançamento."
+question: "Qual portão prova que defeitos relatados por especialistas permanecem corrigidos?"
+options:
+  - { id: a, text: "Converta comentários de especialistas em casos rotulados com dono que bloqueiam lançamentos e acompanham recorrência" }
+  - { id: b, text: "Colete comentários de especialistas em documentos compartilhados que engenheiros leem quando há tempo" }
+  - { id: c, text: "Faça média da discordância entre especialistas e codifique a maioria como verdade de referência silenciosamente" }
+  - { id: d, text: "Lance correções por intuição de desenvolvedor sem execução de regressão sobre casos de especialistas" }
+explanation:
+  correct: "O feedback de especialistas melhora agentes apenas como casos rotulados com evidência, veredito, classe de defeito e dono. Discordância vira decisões de desenho registradas, e casos acumulados bloqueiam promoção."
+  wrong:
+    b: "Comentários lidos por cima não podem reproduzir falhas, rotear correções nem provar que a recorrência parou."
+    c: "Maiorias silenciosas corrompem rótulos e reintroduzem ambiguidade de política no lançamento."
+    d: "Correções por intuição sem evidência de regressão deixam defeitos provados voltarem sem detecção."

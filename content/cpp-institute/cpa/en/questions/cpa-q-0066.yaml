@@ -1,0 +1,31 @@
+id: cpa-q-0066
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two functions reach their closing brace without a return statement on one path."
+question: "Which fall through behaviour is defined by the special main rule?"
+options:
+  - { id: a, text: "main falls through as return 0, an ordinary typed helper does not" }
+  - { id: b, text: "Both fall through as return 0" }
+  - { id: c, text: "Neither may fall through" }
+  - { id: d, text: "Both are undefined in the same way" }
+answer: [a]
+explanation:
+  correct: "Reaching the closing brace of main returns zero by the entry point rule, while ordinary typed functions may not fall through."
+  wrong:
+    b: "The zero equivalence applies to main alone, not to every typed function."
+    c: "Main is expressly defined to return zero when its body completes without a return."
+    d: "Main fall through is defined behaviour, unlike the undefined result use after an ordinary typed fall through."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
+    title: "main function and command-line arguments (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["main function", "argc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

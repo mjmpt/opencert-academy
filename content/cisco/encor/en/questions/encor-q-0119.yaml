@@ -1,0 +1,31 @@
+id: encor-q-0119
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A weekly report joins inventory data exported at 08:00 with assurance issues exported at 17:00, then attributes morning compliance failures to afternoon client events without timestamps in the report."
+question: "Which API evidence practice was omitted?"
+options:
+  - { id: a, text: "Larger token lifetimes, because stale joins become accurate when sessions last longer" }
+  - { id: b, text: "Device RESTCONF paths, because controller reports should never record query provenance" }
+  - { id: c, text: "Template deployment rights for reporters, because write access improves timestamp accuracy" }
+  - { id: d, text: "Recording query time, filters, pagination and resource versions beside exported evidence" }
+answer: [d]
+explanation:
+  correct: "Joined API exports need provenance. Query times, filters and collection completeness prevent false correlation across time separated datasets."
+  wrong:
+    a: "Longer sessions do not align data capture times or correct stale evidence joins."
+    b: "Device YANG paths do not remove the need for controller export provenance."
+    c: "Write rights increase risk without improving temporal accuracy of read evidence."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040.txt
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

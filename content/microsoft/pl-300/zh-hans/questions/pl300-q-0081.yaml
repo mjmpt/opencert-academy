@@ -1,0 +1,16 @@
+id: pl300-q-0081
+exam: pl-300
+lang: zh-hans
+scenario: "在服务中创建部署管道阶段支撑容器使用 ____ 工作区。"
+question: "补全术语：每个管道阶段分配一个 ____ 承载其项。"
+options:
+  - { id: a, text: "dataset" }
+  - { id: b, text: "bookmark" }
+  - { id: c, text: "slicer" }
+  - { id: d, text: "workspace" }
+explanation:
+  correct: "部署管道阶段分配工作区，每阶段承载自己的一组已部署项。"
+  wrong:
+    a: "数据集是工作区内的项，不是阶段容器。"
+    b: "书签是报告内的已保存视图。"
+    c: "切片器是视觉对象筛选，不是阶段容器。"

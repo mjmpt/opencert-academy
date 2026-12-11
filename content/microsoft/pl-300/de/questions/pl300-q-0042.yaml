@@ -1,0 +1,16 @@
+id: pl300-q-0042
+exam: pl-300
+lang: de
+scenario: "Ein Matrixanteil ist in der Gesamtsummenzeile korrekt, aber in Zwischensummenzeilen, die nach Jahr gruppiert sind, falsch."
+question: "Welche Funktion passt am besten zu einem Nenner, der äußere Visual-Filter behält? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "VALUES ohne CALCULATE" }
+  - { id: b, text: "COUNTROWS auf der Faktentabelle" }
+  - { id: c, text: "ALL auf der Regionsdimension" }
+  - { id: d, text: "ALLSELECTED auf der relevanten Gruppierung" }
+explanation:
+  correct: "ALLSELECTED bewahrt äußere Filter auf Visual-Ebene und ignoriert die innere Gruppierung, was zum Verhalten eines bei Zwischensummen sicheren Nenners passt."
+  wrong:
+    a: "VALUES listet Mitglieder auf und berechnet die Nennergesamtsumme nicht."
+    b: "Zeilenanzahlen liefern nicht den Verkaufsnenner, den der Anteil benötigt."
+    c: "ALL löscht die Filter vollständig und bricht den Zwischensummenkontext."

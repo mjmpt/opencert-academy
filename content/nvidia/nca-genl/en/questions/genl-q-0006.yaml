@@ -1,0 +1,35 @@
+id: genl-q-0006
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A mined pattern linking a surge in sizing tickets to returns is statistically detectable, but it rests on twelve records. The team wants budget for a sizing overhaul."
+question: "What should the report emphasise before budget is approved?"
+options:
+  - { id: a, text: "The significance result alone, because detected patterns always justify budget on their own" }
+  - { id: b, text: "A larger sample of the same mined data collected by relaxing every quality filter" }
+  - { id: c, text: "A confident recommendation based on the pattern ranking first in the mining output" }
+  - { id: d, text: "The small affected count and effect size, with the pattern treated as a hypothesis to validate on more data rather than a proven quarter level problem" }
+answer: [d]
+explanation:
+  correct: "Effect size governs business importance, and a pattern affecting a handful of records does not justify major spend without validation."
+  wrong:
+    a: "Significance without size misleads budget decisions, since trivial effects can be statistically detectable in large tables."
+    b: "Relaxing filters adds test accounts, duplicates, and bot traffic, which can manufacture or inflate the pattern."
+    c: "Mining output ranks candidates for investigation, and ranking is not evidence of commercial impact."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

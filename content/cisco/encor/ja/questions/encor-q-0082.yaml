@@ -1,0 +1,16 @@
+id: encor-q-0082
+exam: encor
+lang: ja
+scenario: "RESTCONF クライアントは、インターフェイス リソース 1 つを置換し、後でテスト インターフェイスを削除しなければなりません。URI パスはインターフェイス向け YANG モデル ツリーに従います。"
+question: "どの動詞対応が正しいですか。"
+options:
+  - { id: a, text: "GET がリソースを置換し、DELETE が 1 インターフェイスのモデル化状態を取得します" }
+  - { id: b, text: "POST は常に削除し、PUT は RESTCONF でインターフェイス リソースを常に読みます" }
+  - { id: c, text: "PUT がアドレス指定リソースを置換し、DELETE がアドレス指定リソースを取り除きます。一方 GET はそれを読みます" }
+  - { id: d, text: "RESTCONF は HTTPS 上で読み取り専用であるため、PATCH はモデル化リソースを変更できません" }
+explanation:
+  correct: "RESTCONF は HTTP 動詞をリソース操作へ対応させます。GET は読み、PUT は置換し、PATCH は部分的に変更し、DELETE はアドレス指定モデル化リソースを取り除きます。"
+  wrong:
+    a: "GET は読み取り動詞です。DELETE は状態取得ではなくリソースを取り除きます。"
+    b: "POST 意味論はアドレス指定コレクションやアクションに依存します。名前付き置換と削除操作は PUT と DELETE です。"
+    d: "RESTCONF は認可とデータストア ルールを条件として HTTPS 上の書込み操作を支えます。"

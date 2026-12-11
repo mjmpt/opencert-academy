@@ -1,0 +1,35 @@
+id: genl-q-0057
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Support chats collected for service improvement are proposed as RLHF training data. Customers were never told their messages might train models."
+question: "What is the consent problem?"
+options:
+  - { id: a, text: "No problem exists because the company already possesses the chat records" }
+  - { id: b, text: "Collection for service improvement does not cover training reuse, so a valid basis for the new purpose must be established and personal data handled before use" }
+  - { id: c, text: "Consent is unnecessary when transcripts are anonymised by removing names only" }
+  - { id: d, text: "Customers implicitly consent by contacting support at all" }
+answer: [b]
+explanation:
+  correct: "Purpose limitation means a new training purpose needs its own basis, and name removal alone rarely de-identifies threaded conversations."
+  wrong:
+    a: "Possession of records does not grant every later use of them."
+    c: "Threaded text re-identifies people through context even after direct names are removed."
+    d: "Contacting support for help is not informed agreement to model training."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+  - url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    title: "OWASP Top 10 for Large Language Model Applications (OWASP)"
+    checked: 2026-12-10
+    expect: ["large language model applications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sscp-q-0081
+exam: isc2-sscp
+lang: es
+scenario: "Un mensaje debe permanecer ilegible para observadoras de red, llegar sin cambios, y probar qué servidor lo envió."
+question: "¿Qué servicios se piden en orden?"
+options:
+  - { id: a, text: "Confidencialidad, integridad y autenticidad" }
+  - { id: b, text: "Rotación, custodia y retirada" }
+  - { id: c, text: "Compresión, caché y enrutamiento" }
+  - { id: d, text: "Disponibilidad, usabilidad y marca" }
+explanation:
+  correct: "El cifrado oculta el contenido, los mecanismos de integridad detectan la alteración, y la identidad autenticada prueba el origen."
+  wrong:
+    b: "Los términos del ciclo de vida de claves no nombran los servicios de comunicación."
+    c: "Los mecanismos de rendimiento no prestan las protecciones declaradas."
+    d: "La disponibilidad no la prestan directamente estas tres operaciones."

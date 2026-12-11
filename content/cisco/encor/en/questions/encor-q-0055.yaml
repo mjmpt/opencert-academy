@@ -1,0 +1,31 @@
+id: encor-q-0055
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A translation table row shows protocol TCP, inside global 203.0.113.5 port 51001, inside local 10.60.1.20 port 51001 and an outside destination. The flow originated from the office host."
+question: "How should the tuple be read for outbound initiation?"
+options:
+  - { id: a, text: "Inside local host 10.60.1.20 is translated to inside global 203.0.113.5 for the outbound session" }
+  - { id: b, text: "Outside local is the office host and inside global is the remote web server address" }
+  - { id: c, text: "The public server published at 203.0.113.5 initiated the connection to the office host" }
+  - { id: d, text: "NAT rows prove routing direction, so inside and outside network labels are interchangeable" }
+answer: [a]
+explanation:
+  correct: "Outbound flows begin at the inside local address and appear outside as the inside global address. The tuple records that translation for return traffic."
+  wrong:
+    b: "The remote destination is outside global. Inside local remains the original private office host."
+    c: "203.0.113.5 is the translated inside global for the office sender in this row, not a published server initiating inbound."
+    d: "Inside and outside labels define translation direction. Swapping them reverses the packet story."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3022.txt
+    title: "RFC 3022, Traditional IP Network Address Translator (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Address Translator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

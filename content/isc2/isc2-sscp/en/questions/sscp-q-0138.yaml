@@ -1,0 +1,31 @@
+id: sscp-q-0138
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Public storage buckets, spreadsheet root keys and silent firewall changes are found in a software service tenant."
+question: "Which customer duties failed?"
+options:
+  - { id: a, text: "Data centre cooling" }
+  - { id: b, text: "Physical badge issuance" }
+  - { id: c, text: "Provider hypervisor duties" }
+  - { id: d, text: "Tenant identity, storage exposure and network configuration despite application hosting by provider" }
+answer: [d]
+explanation:
+  correct: "Software services still leave tenant settings, users, data and integrations to the customer."
+  wrong:
+    a: "Cooling does not govern tenant configuration."
+    b: "Badge systems do not set cloud tenant policies."
+    c: "The platform beneath the application is provider operated, not tenant buckets or keys."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/146/final
+    title: "NIST SP 800-146, Cloud Computing Synopsis and Recommendations (NIST)"
+    checked: 2026-12-10
+    expect: ["Cloud Computing Synopsis and Recommendations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

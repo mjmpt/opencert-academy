@@ -1,0 +1,31 @@
+id: sscp-q-0064
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A small team buys an enterprise rule library requiring constant tuning it cannot staff, while basic high fidelity detections remain unbuilt."
+question: "What design adjustment fits capacity?"
+options:
+  - { id: a, text: "Add more feeds to increase excitement" }
+  - { id: b, text: "Choose fewer higher fidelity detections with automation, runbooks and a triage rota" }
+  - { id: c, text: "Disable all alerting until staffing doubles" }
+  - { id: d, text: "Mark every alert critical to force attention" }
+answer: [b]
+explanation:
+  correct: "Monitoring design must match analyst capacity with tuned content, enrichment and queue discipline."
+  wrong:
+    a: "More feeds worsen noise without staff to operate them."
+    c: "Disabling monitoring removes detection entirely."
+    d: "Inflated severity destroys queue meaning."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "NIST SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Computer Security Log Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

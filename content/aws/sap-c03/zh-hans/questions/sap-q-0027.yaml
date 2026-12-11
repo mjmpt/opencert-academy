@@ -1,0 +1,16 @@
+id: sap-q-0027
+exam: sap-c03
+lang: zh-hans
+scenario: "三区全部私有子网共用 A 区一 NAT 网关。A 区故障移除全 VPC 出站互联网，跨区转移费上升。"
+question: "哪重设计纠正两问题？"
+options:
+  - { id: a, text: "单 NAT 网关加第二弹性 IP" }
+  - { id: b, text: "每区公共子网放一 NAT 网关，每私有路由表指向本区 NAT" }
+  - { id: c, text: "全部应用实例移到公共子网" }
+  - { id: d, text: "移除 NAT 网关，每实例分配公共 IP" }
+explanation:
+  correct: "NAT 网关按可用区存在，每区一给区本地出口、消除单故障点、避跨区发夹。"
+  wrong:
+    a: "一网关第二地址不改变其区放置。"
+    c: "公共放置暴露应用实例并放弃分层设计。"
+    d: "移除 NAT 暴露实例以成本换重大安全退步。"

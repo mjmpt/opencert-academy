@@ -1,0 +1,31 @@
+id: encor-q-0121
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PUT request returns 400 with an error tag invalid-value and an error path naming the mtu leaf. The same payload is resent unchanged three times by a retry loop."
+question: "What is the correct triage action?"
+options:
+  - { id: a, text: "Keep retrying because 400 responses become valid after repeated identical requests" }
+  - { id: b, text: "Correct the payload value at the named model path, then resend after local validation" }
+  - { id: c, text: "Renew the API token because invalid-value tags describe expired scope claims" }
+  - { id: d, text: "Read back the device repeatedly because 400 errors prove a partial write occurred" }
+answer: [b]
+explanation:
+  correct: "A 400 invalid value response names a payload model fault. Repetition cannot repair syntax or value validity, so construction must be corrected at the named path."
+  wrong:
+    a: "Identical invalid requests deterministically reproduce client errors."
+    c: "Token problems produce authentication families and scope messages, not an invalid leaf path."
+    d: "Read back can confirm state in ambiguous cases, but the named cause here is payload correction."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8259.txt
+    title: "RFC 8259, The JavaScript Object Notation Data Interchange Format (IETF)"
+    checked: 2026-12-10
+    expect: ["JavaScript Object Notation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

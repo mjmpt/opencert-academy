@@ -1,0 +1,16 @@
+id: sap-q-0109
+exam: sap-c03
+lang: pt-br
+scenario: "As equipes são acionadas por violações de utilização de host, enquanto os objetivos mensais dos clientes passam despercebidos. Liberações são enviadas até o orçamento de erros se esgotar, sem nenhum sinal governante."
+question: "Qual modelo de alertas alinha as operações aos resultados do usuário?"
+options:
+  - { id: a, text: "Acionar a cada cruzamento de limite de infraestrutura" }
+  - { id: b, text: "Definir SLOs por serviço, alarmar sobre a queima do orçamento de erros em múltiplas janelas, roteada aos donos, com runbooks, e condicionar liberações ao orçamento restante" }
+  - { id: c, text: "Revisar a disponibilidade trimestralmente, e acionar sobre tendências" }
+  - { id: d, text: "Elevar os limites até os acionamentos pararem" }
+explanation:
+  correct: "Os alertas por taxa de queima de SLO medem a experiência do usuário em relação ao orçamento, roteiam sinais acionáveis aos donos, e tornam a confiabilidade um governador de liberações."
+  wrong:
+    a: "Acionamentos de infraestrutura disparam sem contexto de impacto ao cliente, e criam ruído."
+    c: "A revisão trimestral não consegue governar decisões de liberação dentro da janela do orçamento."
+    d: "Elevar limites para silenciar acionamentos oculta o dano ao usuário em vez de medi-lo."

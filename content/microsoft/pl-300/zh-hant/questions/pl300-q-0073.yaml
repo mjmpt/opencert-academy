@@ -1,0 +1,16 @@
+id: pl300-q-0073
+exam: pl-300
+lang: zh-hant
+scenario: "當少數大訂單偏斜均值時，要描述典型訂單，DAX 提供中位數疊代器 ____。"
+question: "請補全函式：Median Order Value 對事實列使用 ____X。"
+options:
+  - { id: a, text: "MEDIANX" }
+  - { id: b, text: "AVERAGEX" }
+  - { id: c, text: "PERCENTILEX.INC" }
+  - { id: d, text: "MEDIAN" }
+explanation:
+  correct: "MEDIANX 會疊代列並評估運算式，傳回中位數，比平均值更能抵抗偏態。"
+  wrong:
+    b: "AVERAGEX 傳回均值，仍對大訂單敏感。"
+    c: "PERCENTILEX.INC 傳回所選的百分位數，而非所問的中位數。"
+    d: "MEDIAN 對單一欄位進行彙總；空格位置要求的是逐列迭代形式 MEDIANX。"

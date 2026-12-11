@@ -1,0 +1,16 @@
+id: sscp-q-0033
+exam: isc2-sscp
+lang: es
+scenario: "Un inicio de sesión usa una contraseña más una pregunta sobre el apellido de soltera de la madre, y una gerencia lo llama autenticación de dos factores."
+question: "¿Cuántos tipos de factor hay presentes?"
+options:
+  - { id: a, text: "Un factor de conocimiento, porque ambas respuestas son cosas conocidas" }
+  - { id: b, text: "Tres, porque cada petición es un factor" }
+  - { id: c, text: "Ninguno, porque las contraseñas están obsoletas" }
+  - { id: d, text: "Dos, porque aparecieron dos peticiones" }
+explanation:
+  correct: "El conteo de tipos de factor cuenta categorías, y una contraseña más una pregunta de conocimiento siguen siendo un factor de conocimiento."
+  wrong:
+    b: "Cada petición no es un tipo de factor separado."
+    c: "Las contraseñas siguen siendo un factor de conocimiento pese a sus debilidades."
+    d: "El conteo de peticiones no es el conteo de tipos de factor."

@@ -1,0 +1,16 @@
+id: encor-q-0106
+exam: encor
+lang: ja
+scenario: "デバイス状態辞書はホスト名を状態文字列へ対応付けます。関数は割り当て形式 host = SW2 で host を受け取り、status という名前の辞書から対応付けられた状態値を取得しなければなりません。"
+question: "host の状態向け辞書アクセス式を入力してください。"
+options:
+  - { id: a, text: "status[host]" }
+  - { id: b, text: "status.host" }
+  - { id: c, text: "status(host)" }
+  - { id: d, text: "host[status]" }
+explanation:
+  correct: "辞書値は括弧キー アクセスで取得されます。status[host] はホスト名キーに対応付けられた状態文字列を返します。"
+  wrong:
+    b: "ドット アクセスは属性構文であり、この構造向け辞書キー参照ではありません。"
+    c: "丸括弧は呼び出し可能オブジェクトを呼び出します。ここでは辞書キー アクセスは実行しません。"
+    d: "キーとコンテナを逆転させると、誤ったマッピング オブジェクト内部で status キーを参照します。"

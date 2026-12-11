@@ -1,0 +1,31 @@
+id: a86-q-0001
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user prints to a printer in the same VLAN but cannot reach a file server in another subnet. Link lights and VLAN membership look correct on both hosts."
+question: "Which layer should the engineer test first for the server failure?"
+options:
+  - { id: a, text: "Layer 3 gateway and route reachability" }
+  - { id: b, text: "Layer 1 cable continuity between printer and user" }
+  - { id: c, text: "Layer 7 application login credentials" }
+  - { id: d, text: "Layer 5 session negotiation settings" }
+answer: [a]
+explanation:
+  correct: "Different subnet delivery needs a gateway route, so Layer 3 addressing and routing are the first suspects once link and VLAN state pass."
+  wrong:
+    b: "The printer works, so the local link and cable path already prove Layer 1 for that host."
+    c: "Credentials are tested only after network reachability to the server subnet is proven."
+    d: "Session settings sit above transport and cannot explain a subnet boundary failure."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

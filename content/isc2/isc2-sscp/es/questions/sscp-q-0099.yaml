@@ -1,0 +1,16 @@
+id: sscp-q-0099
+exam: isc2-sscp
+lang: es
+scenario: "Un conmutador reenvía tramas por direcciones MAC aprendidas dentro de una VLAN. Un router reenvía paquetes por direcciones IP entre redes."
+question: "¿Qué claves de reenvío son correctas?"
+options:
+  - { id: a, text: "Ambos reenvían solo por puerto de aplicación" }
+  - { id: b, text: "Ambos reenvían por nombre de host" }
+  - { id: c, text: "Conmutador por MAC dentro del dominio de difusión, router por IP entre redes" }
+  - { id: d, text: "Conmutador por IP, router por MAC" }
+explanation:
+  correct: "La conmutación de capa 2 usa direcciones MAC localmente, y el enrutamiento de capa 3 usa destinos de red IP."
+  wrong:
+    a: "Los puertos identifican servicios tras la entrega, no la decisión principal de reenvío aquí."
+    b: "Los nombres de host los resuelven servicios, no son claves de reenvío."
+    d: "Los tipos de dirección están intercambiados en esta opción."

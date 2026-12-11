@@ -1,0 +1,31 @@
+id: sscp-q-0140
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud exit plan lists vendor names but no export formats, restore tests, DNS dependencies or root recovery drill."
+question: "What resilience element is missing?"
+options:
+  - { id: a, text: "Provider marketing confidence" }
+  - { id: b, text: "Testable export, rebuild, account recovery and dependency evidence against objectives" }
+  - { id: c, text: "Longer invoice retention" }
+  - { id: d, text: "More public status pages" }
+answer: [b]
+explanation:
+  correct: "Exit and recovery need demonstrated data export, service rebuild, account access recovery and timed evidence."
+  wrong:
+    a: "Brand confidence does not prove portability or recovery."
+    c: "Invoices govern finance records, not technical exit capability."
+    d: "Status pages observe provider health without tenant recovery."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/146/final
+    title: "NIST SP 800-146, Cloud Computing Synopsis and Recommendations (NIST)"
+    checked: 2026-12-10
+    expect: ["Cloud Computing Synopsis and Recommendations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

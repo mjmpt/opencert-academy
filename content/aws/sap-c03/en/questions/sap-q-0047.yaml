@@ -1,0 +1,31 @@
+id: sap-q-0047
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A workload account administrator disables the account logging configuration. The organisation discovers the gap a month later during an audit sample."
+question: "Which preventive plus detective design prevents and detects this?"
+options:
+  - { id: a, text: "A rota of manual quarterly account checks by the platform team" }
+  - { id: b, text: "An SCP denying logging tampering outside the security role, an organisation trail to the log archive, and Config rules evaluating trail status" }
+  - { id: c, text: "A wiki instruction telling administrators not to disable logging" }
+  - { id: d, text: "Billing alerts on the log archive account" }
+answer: [b]
+explanation:
+  correct: "SCPs prevent tampering by workload principals, the delegated organisation trail keeps evidence outside the account, and Config detects any residual drift."
+  wrong:
+    a: "Quarterly manual checks arrive after the evidence gap has opened."
+    c: "Instructions without enforcement do not stop compromised or careless administrators."
+    d: "Billing alerts measure cost, not logging configuration state."
+sources:
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+    title: "Service control policies (AWS Organizations)"
+    checked: 2026-12-10
+    expect: ["service control polic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

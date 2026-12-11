@@ -1,0 +1,16 @@
+id: dbx-q-0058
+exam: dbx-genai
+lang: pt-br
+scenario: "O campo necessário de conta está em branco enquanto a pergunta diz minha conta do mês passado."
+question: "Que comportamento serve a uma referência de conta não resolvida?"
+options:
+  - { id: a, text: "Peça ao modelo inferir conta, nível e período pelo tom da pergunta" }
+  - { id: b, text: "Cole todo o formulário enviado e a conversa anterior em cada prompt" }
+  - { id: c, text: "Recupere primeiro e resolva referências vagas apenas se respostas parecerem genéricas" }
+  - { id: d, text: "Resolva campos, termos e intenção em código em contexto rotulado com filtros de direitos" }
+explanation:
+  correct: "Perguntas elípticas precisam de referentes resolvidos antes da recuperação. Campos de formulário, termos extraídos e intenção detectada se tornam fatos rotulados de prompt e filtros de recuperação, com esclarecimento quando a resolução falha."
+  wrong:
+    a: "O tom não carrega informação confiável de conta, região ou nível para o modelo inferir."
+    b: "Despejos brutos desperdiçam orçamento e vazam contexto entre usuários e conversas."
+    c: "Recuperar antes da resolução busca evidência de nível errado que prompts posteriores não podem desver."

@@ -1,0 +1,16 @@
+id: sscp-q-0106
+exam: isc2-sscp
+lang: es
+scenario: "Un puerto de conmutador acepta cualquier portátil conectado en la VLAN del personal. Los dispositivos desconocidos deberían aterrizar en cuarentena."
+question: "¿Qué mecanismo de admisión encaja?"
+options:
+  - { id: a, text: "Dirección MAC impresa en la tapa del portátil" }
+  - { id: b, text: "Seguridad por color de cable" }
+  - { id: c, text: "Una frase inalámbrica más larga" }
+  - { id: d, text: "Autenticación 802.1X de dispositivo y usuario antes de la asignación de VLAN" }
+explanation:
+  correct: "La admisión autenticada sitúa los dispositivos válidos por política y pone en cuarentena los endpoints desconocidos antes del acceso normal."
+  wrong:
+    a: "Los identificadores visibles pueden copiarse y no son prueba de autenticación."
+    b: "La codificación por colores es una ayuda administrativa, no un control de admisión."
+    c: "Las frases compartidas no autentican aquí dispositivos cableados individuales."

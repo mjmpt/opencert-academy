@@ -1,0 +1,16 @@
+id: pl300-q-0001
+exam: pl-300
+lang: fr
+scenario: "Un ticket de tableau de bord indique que le rapport publié fonctionne sur le portable de l'analyste mais que l'actualisation planifiée échoue chaque nuit. La source est un SQL Server sur le réseau de l'entreprise."
+question: "Quel est l'élément manquant le plus probable dans le chemin d'actualisation ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Une passerelle de données on-premises (on-premises data gateway) installée sur un serveur accessible dans le réseau de l'entreprise" }
+  - { id: b, text: "Une connexion directe (live connection) au fichier du rapport sur le portable de l'analyste" }
+  - { id: c, text: "Une plus grande taille de page sur le canevas du rapport" }
+  - { id: d, text: "Une heure d'actualisation planifiée correspondant aux heures de bureau dans le fuseau horaire de la source" }
+explanation:
+  correct: "Le service Power BI ne peut pas atteindre directement un SQL Server on-premises, si bien qu'une passerelle dans le réseau doit relayer le trafic d'actualisation vers la source."
+  wrong:
+    b: "La connexion directe cible un modèle sémantique, et non un fichier de rapport sur un portable."
+    c: "La taille du canevas affecte la mise en page, et non la capacité du service à atteindre la source."
+    d: "Le calendrier d'actualisation ne crée pas l'accessibilité réseau vers une source du réseau local."

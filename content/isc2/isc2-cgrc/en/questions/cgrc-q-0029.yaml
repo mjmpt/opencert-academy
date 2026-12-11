@@ -1,0 +1,31 @@
+id: cgrc-q-0029
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Founders of a payments startup ask for the cheapest compliance package that satisfies investors. Flows span three countries and merchant contracts. What is the correct first move?"
+question: "What must precede package selection for the startup?"
+options:
+  - { id: a, text: "Derive required compliance per flow from data, region, law and contract" }
+  - { id: b, text: "Select the cheapest recognized badge" }
+  - { id: c, text: "Ask investors which badge they prefer" }
+  - { id: d, text: "Adopt the processor marketing tier" }
+answer: [a]
+explanation:
+  correct: "Required compliance is derived, not chosen. Cheap badges that ignore flow duties create legal and contractual exposure."
+  wrong:
+    b: "Badge choice before derivation inverts the professional sequence."
+    c: "Investor preference does not determine mandatory duties."
+    d: "Processor tiers govern processor scope, not startup flows."
+sources:
+  - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline
+    title: "CGRC certification exam outline (ISC2)"
+    checked: 2026-12-10
+    expect: ["governance, risk and compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

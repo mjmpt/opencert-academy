@@ -1,0 +1,16 @@
+id: sscp-q-0013
+exam: isc2-sscp
+lang: es
+scenario: "Una auditoría pide el ajuste aprobado de bloqueo de cuenta. El equipo solo puede decir que una persona técnica lo fijó hace años y los servidores discrepan."
+question: "¿Qué falta de forma más directa?"
+options:
+  - { id: a, text: "Un registro completo de control con valor aprobado, alcance, responsable y evidencia" }
+  - { id: b, text: "La compra de un producto nuevo de bloqueo" }
+  - { id: c, text: "Un cartel que recuerde a las personas usuarias elegir contraseñas fuertes" }
+  - { id: d, text: "Una cola más rápida de mesa de ayuda para llamadas de bloqueo" }
+explanation:
+  correct: "El hallazgo es de trazabilidad: ajuste aprobado, alcance, propiedad y evidencia de prueba que una persona sucesora puede verificar."
+  wrong:
+    b: "Comprar productos no documenta qué valor se aprobó o se aplicó."
+    c: "Los recordatorios a usuarios no establecen el registro de control que pidió la auditoría."
+    d: "La rapidez de la cola no prueba el ajuste aprobado ni atrapa la deriva entre servidores."

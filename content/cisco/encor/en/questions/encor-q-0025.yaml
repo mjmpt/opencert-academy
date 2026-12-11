@@ -1,0 +1,31 @@
+id: encor-q-0025
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A virtual router interface shows up inside the guest, yet no frames arrive from a peer VM on the same host. The peer is attached to a different port group VLAN than the router lab network requires after a host rebuild."
+question: "Which layer owns the fault?"
+options:
+  - { id: a, text: "Guest routing protocol timers, because interface up state proves virtual switching is correct" }
+  - { id: b, text: "Virtual switch port group assignment, because guest delivery depends on the virtual network attached to the adapter" }
+  - { id: c, text: "Physical core routing tables, because inter VM traffic on one host must cross the core" }
+  - { id: d, text: "Hypervisor firmware, because type 1 guests cannot use multiple virtual networks" }
+answer: [b]
+explanation:
+  correct: "The virtual adapter is attached to the wrong port group broadcast domain. Guest configuration can be correct while the hypervisor virtual switch delivers frames to the wrong segment."
+  wrong:
+    a: "Interface up inside the guest proves the virtual adapter exists. It does not prove correct port group delivery."
+    c: "Same host VM traffic can switch locally through the virtual switch without crossing physical core routers."
+    d: "Multiple port groups are a normal virtual switching feature on type 1 and type 2 platforms."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/architecture
+    title: "Hyper-V architecture (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["hypervisor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

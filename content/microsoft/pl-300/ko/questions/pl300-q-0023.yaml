@@ -1,0 +1,16 @@
+id: pl300-q-0023
+exam: pl-300
+lang: ko
+scenario: "분석가는 팩트 테이블을 바꾸지 않고 일치 차원 행이 없는 팩트 행을 감사해야 합니다."
+question: "일치하지 않는 팩트 행만 나열하는 결합 종류는 무엇입니까? (하나를 선택하십시오.)"
+options:
+  - { id: a, text: "Full outer 결합" }
+  - { id: b, text: "Inner 결합" }
+  - { id: c, text: "Right outer 결합" }
+  - { id: d, text: "Left anti 결합" }
+explanation:
+  correct: "left anti 결합은 오른쪽에 일치가 없는 왼쪽 테이블 행만 반환하는데, 이는 고아 감사 패턴입니다."
+  wrong:
+    a: "Full outer는 일치 행을 포함해 양쪽 행을 유지합니다."
+    b: "Inner는 일치만 반환하는데, 이는 감사 필요의 반대입니다."
+    c: "Right outer는 고아 팩트가 아니라 모든 조회 행과 일치 팩트를 유지합니다."

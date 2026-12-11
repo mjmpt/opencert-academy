@@ -1,0 +1,16 @@
+id: pl300-q-0050
+exam: pl-300
+lang: de
+scenario: "Eine Analystin oder ein Analyst schreibt ein langsames Measure um und feiert die Geschwindigkeit, aber gefilterte Summen stimmen nicht mehr mit der Kontrollsumme überein."
+question: "Was ist fehlgeschlagen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Das Modell benötigte eine Kalendermarkierung" }
+  - { id: b, text: "Benutzer haben die Seite während des Testens gesliced" }
+  - { id: c, text: "Die Umschreibung veränderte die Semantik, während sie die Latenz verbesserte, sodass die Äquivalenz nicht bewiesen wurde" }
+  - { id: d, text: "Performance Analyzer hat die Seite aufgezeichnet" }
+explanation:
+  correct: "Ein schnelleres Measure mit anderen Summen ist ein Korrektheitsfehler, weshalb Umschreibungen Vergleiche der Ergebnisse nebeneinander verlangen."
+  wrong:
+    a: "Kalendermarkierungen erklären keine veränderten Summen durch eine Umschreibung."
+    b: "Das Slicen während des Testens ist erwartetes Kontextverhalten, kein Umschreibungsdefekt."
+    d: "Das Aufzeichnen der Leistung ist der Messschritt, nicht die Ursache der Abweichung."

@@ -1,0 +1,31 @@
+id: cgrc-q-0152
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A timed mock evidence request succeeds from the indexed system in two hours for a customer audit. What readiness habit does this demonstrate?"
+question: "What ongoing habit produces audit readiness?"
+options:
+  - { id: a, text: "Binder building before audits" }
+  - { id: b, text: "Staff rehearsal sessions" }
+  - { id: c, text: "Vendor evidence purchases" }
+  - { id: d, text: "Routine retrieval discipline tested by mock requests" }
+answer: [d]
+explanation:
+  correct: "Readiness is retrieval practiced during operations. Mock timing exposes indexing and ownership gaps while corrections remain internal."
+  wrong:
+    a: "Binders assembled under deadline signal reconstruction."
+    b: "Rehearsal without retrieval fails at first request."
+    c: "Purchased proof cannot substitute local records."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

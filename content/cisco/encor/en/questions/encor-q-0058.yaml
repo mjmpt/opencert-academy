@@ -1,0 +1,31 @@
+id: encor-q-0058
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A partner feed has one known source sending to many receivers. Receivers join that exact source and group with IGMPv3 source lists. No rendezvous point is configured for the feed."
+question: "Which multicast model fits the design?"
+options:
+  - { id: a, text: "Source Specific Multicast building a shortest path tree to the known source without an RP" }
+  - { id: b, text: "PIM sparse mode shared tree through an RP that must be configured before joins work" }
+  - { id: c, text: "BIDIR PIM through designated forwarders because many receivers imply bidirectional trees" }
+  - { id: d, text: "MSDP active source exchange because one source requires inter domain RP peering first" }
+answer: [a]
+explanation:
+  correct: "SSM matches known source applications. Receivers join a specific source and group, and routers build source trees without RP registration."
+  wrong:
+    b: "Sparse mode any source designs centered on an RP do not match the explicit no RP source specific requirement."
+    c: "BIDIR serves many to many shared tree patterns. One known source points to SSM."
+    d: "MSDP connects PIM sparse domains. It is unnecessary where the model intentionally removes the RP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4607.txt
+    title: "RFC 4607, Source-Specific Multicast for IP (IETF)"
+    checked: 2026-12-10
+    expect: ["Source-Specific Multicast"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

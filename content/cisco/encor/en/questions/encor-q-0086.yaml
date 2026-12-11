@@ -1,0 +1,31 @@
+id: encor-q-0086
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SPAN capture misses packets during a burst, yet production users report no loss and source counters increment normally. Destination monitor port counters show copy drops during the same burst."
+question: "What is the correct interpretation?"
+options:
+  - { id: a, text: "Production forwarding lost the packets, because every mirrored copy drop mirrors a user loss" }
+  - { id: b, text: "The source port must be shut down so SPAN stops copying burst traffic" }
+  - { id: c, text: "Destination saturation dropped copies, so absence in the capture does not prove absence on the wire" }
+  - { id: d, text: "Flow export counters replace mirror drops as proof of frame contents" }
+answer: [c]
+explanation:
+  correct: "SPAN copies are best effort deliveries to a monitor port. Destination drops corrupt capture completeness without proving production loss."
+  wrong:
+    a: "Production success with destination copy drops separates forwarding from capture delivery capacity."
+    b: "Shutting the source would create the outage operators are trying to avoid."
+    d: "Flow records summarize conversations. They cannot prove individual frame payloads in a mirror capture."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3954.txt
+    title: "RFC 3954, Cisco Systems NetFlow Services Export Version 9 (IETF)"
+    checked: 2026-12-10
+    expect: ["NetFlow Services Export Version 9"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

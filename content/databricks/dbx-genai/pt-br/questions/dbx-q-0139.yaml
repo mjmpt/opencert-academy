@@ -1,0 +1,16 @@
+id: dbx-q-0139
+exam: dbx-genai
+lang: pt-br
+scenario: "Um codinome de projeto vindo de um trecho aparece em respostas apesar do mascaramento por padrão."
+question: "Qual controle adicional serve a codinomes específicos da organização?"
+options:
+  - { id: a, text: "Bloqueie cada resposta que contém padrão sensível, inclusive ajuda legítima de faturamento" }
+  - { id: b, text: "Mascare apenas a resposta final exibida enquanto prompts e registros mantêm valores brutos" }
+  - { id: c, text: "Use apenas padrões genéricos para codinomes da empresa que nenhum catálogo de padrões conhece" }
+  - { id: d, text: "Mascare valores sensíveis estruturados em limites de ingestão, recuperação, saída e registro" }
+explanation:
+  correct: "O mascaramento substitui segredos estruturados enquanto interações legítimas continuam, atingindo os objetivos de confidencialidade e usabilidade. Colocação antes de registro e armazenamento impede cópias viajando pelo pipeline."
+  wrong:
+    a: "Bloqueio geral satisfaz confidencialidade destruindo a ajuda de faturamento que o serviço existe para fornecer."
+    b: "Mascaramento tardio deixa valores brutos em traces, prompts e tabelas que sobrevivem à conversa."
+    c: "Segredos específicos da organização precisam de regras personalizadas além de padrões estruturados genéricos."

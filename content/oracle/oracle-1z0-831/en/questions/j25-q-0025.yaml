@@ -1,0 +1,35 @@
+id: j25-q-0025
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A holiday fee method declares its last parameter with an ellipsis for a variable list of dates. A call passes no holiday dates at all."
+question: "What does the invoked method receive for the variable argument parameter?"
+options:
+  - { id: a, text: "A compile error because at least one trailing argument is required" }
+  - { id: b, text: "The previous call array reused from the last invocation on the same receiver" }
+  - { id: c, text: "An empty array of length zero representing the absent trailing arguments" }
+  - { id: d, text: "A null array that the method must check before reading its length" }
+answer: [c]
+explanation:
+  correct: "Inside a variable argument method the parameter is an ordinary array. Supplying no trailing values packs zero elements into that array, so length reports 0 and iteration simply does not run."
+  wrong:
+    a: "The ellipsis form explicitly permits zero trailing arguments. Requiring at least one value would describe a different declaration shape that Java does not provide for varargs."
+    b: "Each invocation receives the array created for that call, or the caller array passed explicitly. No receiver state carries a variable argument array between calls."
+    d: "A variable argument call with no trailing arguments passes an empty array, never null. The method reads length zero and treats the holiday list as empty without a null check."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+    title: "Defining Methods (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["method signature", "overloading"]
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html
+    title: "Classes (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["class declarations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: encor-q-0020
+exam: encor
+lang: ja
+scenario: "学生がポリシー断片を順序どおり読みます。Gi1/1 上の service policy input、DSCP EF を設定する class VOICE、DSCP AF31 を設定する class CALL-SIGNALING、DSCP default を設定する class-default です。質問は最初の構造確認を求めます。"
+question: "最初に何を確認すべきですか。"
+options:
+  - { id: a, text: "service policy のインターフェイスと方向、その後それが参照する各クラス アクションです" }
+  - { id: b, text: "すべてのベンダー実装で EF が数値的に AF31 より大きいかどうかです" }
+  - { id: c, text: "キャンパス入力ポリシーはマーキングに決して影響しないため、WAN プロバイダー契約です" }
+  - { id: d, text: "クラス アクションがハードウェア trust 設定を自動的に上書きするため、電話モデルです" }
+explanation:
+  correct: "接続インターフェイスと方向が、ポリシー チェーンが作用する場所を決めます。クラス アクションは、その正確な適用点に入ってくるトラフィックについてのみ重要です。"
+  wrong:
+    b: "コードポイント番号ではポリシー構造は定義されません。接続とアクションが振る舞いを決めます。"
+    c: "プロバイダー契約は後で中継レートを支配します。断片はキャンパス入力マーキング ポリシーを表します。"
+    d: "ハードウェア trust はポリシーと相互作用することがありますが、service policy 配置が確認すべき最初の構造的事実です。"

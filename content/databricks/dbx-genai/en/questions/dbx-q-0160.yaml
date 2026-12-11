@@ -1,0 +1,35 @@
+id: dbx-q-0160
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Live logs show fresh passages while answers still quote retired wording."
+question: "Which log pattern indicts generation grounding rather than retrieval?"
+options:
+  - { id: a, text: "Diagnose deployed complaints from user anecdotes without examining live records" }
+  - { id: b, text: "Inspect live inference records by retrieved identifiers, answers, versions, and sampled scorer trends" }
+  - { id: c, text: "Log responses without retrieved identifiers, prompts, or version bindings" }
+  - { id: d, text: "Average production quality across segments so refresh faults hide in the mean" }
+answer: [b]
+explanation:
+  correct: "Inference logging records live requests, evidence, and responses. Retrieved identifiers separate freshness faults from generation faults, and sampled scorers aligned to change events attribute regressions."
+  wrong:
+    a: "Anecdotes cannot establish scope, stage, or change alignment for deployed faults."
+    c: "Missing identifiers blind retrieval diagnosis even when answers are logged."
+    d: "Segment blending hides the refresh window where stale evidence appeared."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+    title: "Set up production monitoring (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["production monitoring"]
+  - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+    title: "RAG on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["retrieval-augmented generation", "Delta Lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

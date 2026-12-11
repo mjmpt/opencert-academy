@@ -1,0 +1,16 @@
+id: a86-q-0032
+exam: hpe6-a86
+lang: es
+scenario: "Un armario de cableado debe sobrevivir a la pérdida de su switch principal sin renumerar cada puerto de acceso. El diseño usa varios switches CX gestionados como un dispositivo lógico con papeles de conductor y standby."
+question: "¿Qué tecnología coincide con el requisito?"
+options:
+  - { id: a, text: "Switches independientes con configuración manual por caja" }
+  - { id: b, text: "Comportamiento de hub en dúplex medio entre armarios" }
+  - { id: c, text: "Solo rutas estáticas entre switches de acceso" }
+  - { id: d, text: "Stacking VSF que presenta un switch lógico con miembros conductor y standby" }
+explanation:
+  correct: "VSF forma un switch lógico desde varios miembros. Un conductor gestiona el stack y un standby está listo para asumir ese papel, con puertos direccionados entre miembros como un dispositivo."
+  wrong:
+    a: "La operación manual por caja es la carga de gestión que el requisito busca eliminar."
+    b: "Los hubs comparten comportamiento de colisión y no pueden presentar un switch lógico gestionado."
+    c: "Las rutas estáticas abordan la alcanzabilidad enrutada, no la operación como dispositivo lógico único."

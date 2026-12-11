@@ -1,0 +1,31 @@
+id: sscp-q-0038
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A contractor employee is fired at 09:00. The portal session continues all afternoon because assertions remain cached."
+question: "What trust design element is too weak?"
+options:
+  - { id: a, text: "Plant portal branding" }
+  - { id: b, text: "Contractor password length at home" }
+  - { id: c, text: "Home authentication by the contractor" }
+  - { id: d, text: "Session lifetime and revocation propagation bounds" }
+answer: [d]
+explanation:
+  correct: "Revocation speed depends on assertion lifetime, session checks and partner notification duties agreed in advance."
+  wrong:
+    a: "Branding has no effect on revocation."
+    b: "Home password length does not terminate relying sessions."
+    c: "Home sign in quality does not shorten stale portal sessions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

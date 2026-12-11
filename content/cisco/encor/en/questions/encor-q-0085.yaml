@@ -1,0 +1,31 @@
+id: encor-q-0085
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Flexible NetFlow record matches source address, destination address and destination port as keys, then collects bytes, packets and output interface as non keys. Long transfers appear as repeated records every sixty seconds in the collector."
+question: "Which behavior explains the repeated records and field roles?"
+options:
+  - { id: a, text: "Non key fields split conversations by byte count, while keys only label the exporter" }
+  - { id: b, text: "Key fields aggregate each conversation and active timeout periodically exports long flows as successive records" }
+  - { id: c, text: "Inactive timeout creates new keys for long flows after sixty seconds of silence" }
+  - { id: d, text: "Collector sorting creates key fields locally after UDP export arrives" }
+answer: [b]
+explanation:
+  correct: "Keys identify conversation aggregation. Non keys add measurements, and active timeout breaks long flows into periodic exported records."
+  wrong:
+    a: "Byte counters as non keys measure a conversation without splitting its cache entry by value."
+    c: "Inactive timeout expires idle conversations. Active timeout governs periodic export of still active long flows."
+    d: "The record definition on the device decides collected fields before export. Collector sorting presents results afterward."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011.txt
+    title: "RFC 7011, IP Flow Information Export (IETF)"
+    checked: 2026-12-10
+    expect: ["IP Flow Information eXport"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

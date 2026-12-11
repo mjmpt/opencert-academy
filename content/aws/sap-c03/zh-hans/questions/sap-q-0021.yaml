@@ -1,0 +1,16 @@
+id: sap-q-0021
+exam: sap-c03
+lang: zh-hans
+scenario: "工作室剪辑人员本地剪辑大视频项目需要本地速度，财务要求相同文件在云存储受保护。项目每日变更，从云存储下载慢。"
+question: "哪混合存储模式合适？"
+options:
+  - { id: a, text: "全部剪辑移到无本地缓存云挂载共享" }
+  - { id: b, text: "AWS File Gateway 本地缓存按活跃项目定尺寸，异步上传 S3" }
+  - { id: c, text: "项目每夜复制 S3，从邮件副本剪辑" }
+  - { id: d, text: "仅换剪辑机为更大本地磁盘" }
+explanation:
+  correct: "File Gateway 提供 S3 后备本地文件共享，本地缓存工作数据保速度，新内容异步上传保持久性。"
+  wrong:
+    a: "无缓存设计使每操作穿 WAN 到云副本。"
+    c: "每夜副本破坏协作，丢受保护副本当日工作。"
+    d: "仅更大本地磁盘不提供异地保护。"

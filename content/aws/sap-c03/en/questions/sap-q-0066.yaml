@@ -1,0 +1,31 @@
+id: sap-q-0066
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Heavy steady DynamoDB traffic pays on demand per request rates. The team also faces unpredictable seasonal spikes lasting two days per quarter."
+question: "Which billing design best fits the measured shape?"
+options:
+  - { id: a, text: "Provisioned capacity with auto scaling for steady traffic, evaluating capacity reservations for the baseline, with headroom behaviour tested for spikes" }
+  - { id: b, text: "On demand billing forever because spikes exist" }
+  - { id: c, text: "A fixed provisioned setting at peak traffic all year" }
+  - { id: d, text: "Moving the table to a relational instance sized for peaks" }
+answer: [a]
+explanation:
+  correct: "Steady volume favours provisioned economics with scaling, while spike behaviour must be tested with headroom rather than forcing peak capacity permanently."
+  wrong:
+    b: "Pure on demand ignores the steady volume crossover where provisioned pricing wins."
+    c: "Peak sized fixed provisioning wastes capacity for the remaining quarters."
+    d: "Changing database category avoids the pricing mode decision and likely worsens fit."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+    title: "Amazon DynamoDB (AWS)"
+    checked: 2026-12-10
+    expect: ["dynamodb"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

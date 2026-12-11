@@ -1,0 +1,16 @@
+id: sscp-q-0045
+exam: isc2-sscp
+lang: es
+scenario: "La persona creadora de un archivo elige personalmente qué colegas pueden leer o editar una carpeta de proyecto, sin etiquetas centrales."
+question: "¿Qué modelo se está usando?"
+options:
+  - { id: a, text: "Control discrecional por la persona propietaria del recurso" }
+  - { id: b, text: "Evaluación de políticas basada en atributos" }
+  - { id: c, text: "Solo paquetes basados en roles" }
+  - { id: d, text: "Control obligatorio mediante etiquetas de seguridad" }
+explanation:
+  correct: "Los permisos concedidos por la persona propietaria son la característica definitoria del control de acceso discrecional."
+  wrong:
+    b: "No se describe una evaluación dinámica de atributos."
+    c: "Los paquetes de roles laborales no son aquí el mecanismo de decisión."
+    d: "Las etiquetas centrales caracterizan los modelos obligatorios."

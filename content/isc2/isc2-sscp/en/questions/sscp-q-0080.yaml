@@ -1,0 +1,31 @@
+id: sscp-q-0080
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a flood week, claims staff take new claims by phone forms while servers are unreachable, then later restore systems."
+question: "Which term covers the phone and paper bridge?"
+options:
+  - { id: a, text: "Disaster recovery restoration" }
+  - { id: b, text: "Business continuity workaround keeping essential functions operating" }
+  - { id: c, text: "Risk transfer to an insurer" }
+  - { id: d, text: "Forensic acquisition" }
+answer: [b]
+explanation:
+  correct: "Continuity keeps essential functions going during disruption, distinct from later system restoration."
+  wrong:
+    a: "Restoration rebuilds systems after the bridge period."
+    c: "Insurance transfers financial consequences, not intake operations."
+    d: "Forensics preserves evidence, not business intake in this scenario."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-12-10
+    expect: ["Contingency Planning Guide for Federal Information Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

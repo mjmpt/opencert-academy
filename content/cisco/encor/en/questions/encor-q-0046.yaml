@@ -1,0 +1,31 @@
+id: encor-q-0046
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A workstation port configured with portfast receives BPDUs after a user plugs in a small unmanaged switch. The help desk finds the access port errdisabled within seconds."
+question: "Which spanning tree protection acted?"
+options:
+  - { id: a, text: "Root guard, because the small switch claimed a superior bridge priority" }
+  - { id: b, text: "BPDU guard, because a portfast edge port must never receive BPDUs from an endpoint device" }
+  - { id: c, text: "Loop guard, because expected BPDUs stopped arriving on the distribution uplink" }
+  - { id: d, text: "MST mapping mismatch, because the small switch lacks the campus region name" }
+answer: [b]
+explanation:
+  correct: "BPDU guard errdisables portfast edge ports when BPDUs arrive, treating the event as a rogue bridged device on a host port."
+  wrong:
+    a: "Root guard produces root inconsistent state on switch facing ports. The named result here is errdisable."
+    c: "Loop guard addresses missing BPDUs on links where BPDUs are expected, not arrival on host edges."
+    d: "Region mapping governs MST instances between participating switches. Edge protection is the immediate mechanism."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

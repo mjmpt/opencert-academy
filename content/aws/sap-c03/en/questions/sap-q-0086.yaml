@@ -1,0 +1,31 @@
+id: sap-q-0086
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reporting system tolerates recovery within one day with data loss up to the last nightly backup. It currently has no standby infrastructure."
+question: "Which DR strategy fits these objectives?"
+options:
+  - { id: a, text: "Multi site active active in two Regions" }
+  - { id: b, text: "Warm standby with continuous replication" }
+  - { id: c, text: "Backup and restore with tested restores meeting the day scale objectives" }
+  - { id: d, text: "Pilot light with a full application tier always running" }
+answer: [c]
+explanation:
+  correct: "Long recovery tolerance and backup bounded data loss match the cheapest strategy, backup and restore, proven by timed restore exercises."
+  wrong:
+    a: "Active active far exceeds the stated objectives at near duplicate production cost."
+    b: "Warm standby pays continuous replication for recovery speed the workload does not require."
+    d: "An always running full tier describes warm or active patterns beyond the objective."
+sources:
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+    title: "What is AWS Backup (AWS)"
+    checked: 2026-12-10
+    expect: ["aws backup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

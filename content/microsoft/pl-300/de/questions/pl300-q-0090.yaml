@@ -1,0 +1,16 @@
+id: pl300-q-0090
+exam: pl-300
+lang: de
+scenario: "Benutzer vertrauen einem nicht zertifizierten Schwesterbericht mehr als dem verwalteten Finanzmodell, und veraltete Kopien zirkulieren."
+question: "Welche Governance-Routine adressiert Vertrauen und Aktualität? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bidirektionale Filter zum zertifizierten Modell hinzufügen" }
+  - { id: b, text: "Weitere Kopien über Arbeitsbereiche hinweg veröffentlichen" }
+  - { id: c, text: "Das verwaltete Modell zertifizieren und veraltete Elemente durch Nutzungsprüfungen stilllegen oder rezertifizieren" }
+  - { id: d, text: "Jeden Bericht so umbenennen, dass er mit Finance beginnt" }
+explanation:
+  correct: "Die Zertifizierung durch Freigaben lenkt Benutzer zu vertrauenswürdigen Inhalten, und die Stilllegung auf Basis der Nutzung entfernt veraltete Konkurrenten."
+  wrong:
+    a: "Die Filterrichtung kommuniziert keinen Freigabestatus."
+    b: "Weitere Kopien vervielfachen das Zirkulationsproblem."
+    d: "Die Benennung allein markiert kein Vertrauen und entfernt keine veralteten Kopien."

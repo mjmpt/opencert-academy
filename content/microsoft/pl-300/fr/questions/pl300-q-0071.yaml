@@ -1,0 +1,17 @@
+id: pl300-q-0071
+exam: pl-300
+lang: fr
+scenario: "Une ligne de prévision est citée en réunion comme un nombre exact du prochain trimestre. La bande de confiance est large et l'historique fait six semaines."
+question: "Quelles deux réponses sont professionnelles ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Étendre la prévision à cinq ans pour paraître certain" }
+  - { id: b, text: "Supprimer la bande afin que le document semble plus propre" }
+  - { id: c, text: "Citer la prévision comme une plage avec son horizon et sa bande" }
+  - { id: d, text: "Signaler que six semaines forment un historique mince pour une prévision saisonnière" }
+  - { id: e, text: "Publier la valeur de la ligne centrale comme objectif engagé" }
+explanation:
+  correct: "Une prévision honnête rapporte la plage et reconnaît l'historique mince, plutôt que de présenter un centre modélisé comme une promesse."
+  wrong:
+    a: "Des horizons plus longs élargissent l'incertitude plutôt que de la supprimer."
+    b: "Masquer la bande masque l'incertitude que les lecteurs doivent juger."
+    e: "La ligne centrale est une projection, et non un engagement."

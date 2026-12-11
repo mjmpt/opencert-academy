@@ -1,0 +1,16 @@
+id: dbx-q-0101
+exam: dbx-genai
+lang: pt-br
+scenario: "Equipes de produção caçam em execuções de notebook um artefato de modelo implantável."
+question: "Qual desenho de registro torna o modelo testado um ativo lançável?"
+options:
+  - { id: a, text: "Registre o artefato sob um nome governado do Unity Catalog e implante versões por aliases" }
+  - { id: b, text: "Implante artefatos de execução de experimento copiando identificadores de execução em etapas de serviço" }
+  - { id: c, text: "Reconstrua o modelo por ambiente, em vez de promover versões registradas" }
+  - { id: d, text: "Registre em um esquema pessoal que qualquer usuário do espaço de trabalho pode substituir livremente" }
+explanation:
+  correct: "Registro publica uma identidade governada de modelo com versões imutáveis. Aliases orientam promoção e rollback, privilégios de catálogo governam o ciclo de vida e linhagem liga produção a evidência produtora."
+  wrong:
+    b: "Identificadores de execução são referências de desenvolvimento sem governança, colocação nem disciplina de promoção."
+    c: "Reconstruções invalidam o artefato avaliado e multiplicam deriva de implantação por ambiente."
+    d: "Colocação pessoal recria caos de notebook com marca de catálogo."

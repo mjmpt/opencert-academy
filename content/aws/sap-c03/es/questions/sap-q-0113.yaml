@@ -1,0 +1,16 @@
+id: sap-q-0113
+exam: sap-c03
+lang: es
+scenario: "Existen runbooks de automatización para incidentes conocidos, pero el tiempo medio de remediación apenas se mueve porque los fallos nuevos aún consumen el mismo esfuerzo manual de descubrimiento."
+question: "¿Qué mejora operativa se espera a continuación?"
+options:
+  - { id: a, text: "Automatizar cada llamada de juicio sin puertas de aprobación" }
+  - { id: b, text: "Medir tiempos de detección y remediación, promover a runbooks pasos manuales repetidos de incidentes tras la segunda ocurrencia, y retener aprobación humana para acciones destructivas o nuevas" }
+  - { id: c, text: "Retirar los runbooks para que las personas operadoras improvisen más rápido" }
+  - { id: d, text: "Expandir los roles de automatización a administradora para evitar fricción de permisos" }
+explanation:
+  correct: "Las métricas de gobernanza de la automatización dirigen los siguientes runbooks al trabajo manual repetido preservando juicio humano y roles limitados para acciones consecuentes."
+  wrong:
+    a: "Automatizar sin puertas los juicios nuevos retira el control que los incidentes exigen."
+    c: "Retirar los runbooks devuelve las operaciones a la improvisación en portátiles."
+    d: "Los roles de automatización de administradora aumentan el radio de explosión, no la velocidad de remediación ante fallos nuevos."

@@ -1,0 +1,35 @@
+id: pmle-q-0075
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Feature distributions look stable after a retrain, but prediction behaviour changes because the new model weights features differently."
+question: "Which monitor extension catches this behaviour shift?"
+options:
+  - { id: a, text: "Traffic volume alerts only" }
+  - { id: b, text: "Endpoint replica graphs only" }
+  - { id: c, text: "Feature attribution skew and drift monitoring where explanations are enabled" }
+  - { id: d, text: "Notebook cell counts" }
+answer: [c]
+explanation:
+  correct: "Attribution monitoring detects behaviour changes in feature contributions even when raw input distributions remain stable."
+  wrong:
+    a: "Volume does not reveal model weighting changes."
+    b: "Replica health does not measure decision behaviour."
+    d: "Notebook activity does not score production behaviour."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/monitor-explainable-ai
+    title: "Monitor feature attribution skew and drift (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Monitor feature attribution skew and drift"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview
+    title: "Introduction to Model Monitoring (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Introduction to Model Monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

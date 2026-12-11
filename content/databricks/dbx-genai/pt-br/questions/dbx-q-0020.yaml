@@ -1,0 +1,16 @@
+id: dbx-q-0020
+exam: dbx-genai
+lang: pt-br
+scenario: "Pedaços de tamanho fixo cortam frases ao meio e separam títulos de seus parágrafos."
+question: "Qual estratégia de fragmentação se encaixa melhor em manuais mistos com estrutura clara e limites de modelo?"
+options:
+  - { id: a, text: "Divida cada documento em uma contagem fixa de caracteres, independentemente da estrutura" }
+  - { id: b, text: "Divida primeiro em títulos e unidades estruturais e depois aplique limites de tamanho medidos com metadados" }
+  - { id: c, text: "Escolha o tamanho do fragmento de um padrão de tutorial e ignore limites de título" }
+  - { id: d, text: "Mantenha documentos inteiros como fragmentos para nenhum contexto poder se perder" }
+explanation:
+  correct: "A estrutura cria limites significativos e limites de tamanho os refinam. Metadados de título mantêm o contexto governante anexado, enquanto divisão fixa corta frases e procedimentos arbitrariamente."
+  wrong:
+    a: "Contagens fixas cortam no meio da frase e deixam títulos órfãos dos parágrafos que governam."
+    c: "Padrões de tutorial ignoram a estrutura deste corpus e as restrições de modelo em uso."
+    d: "Documentos inteiros diluem embeddings e estouram orçamentos de prompt com texto irrelevante."

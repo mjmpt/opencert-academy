@@ -1,0 +1,31 @@
+id: pmle-q-0071
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Feature attributions for one rejected candidate are presented to leadership as proof the model is fair and reliable."
+question: "What limit must be stated to stakeholders?"
+options:
+  - { id: a, text: "Attributions are exact causal proof for whole populations" }
+  - { id: b, text: "Attributions guarantee privacy" }
+  - { id: c, text: "A single attribution reflects one sample and depends on model and training data, so fairness needs separate evaluation" }
+  - { id: d, text: "Attribution charts replace group error measurement" }
+answer: [c]
+explanation:
+  correct: "Explainability guidance limits attributions to sample specific model behaviour, which cannot by itself prove fairness or reliability."
+  wrong:
+    a: "Attribution is not causal proof across a population."
+    b: "Explanations can leak information and need privacy review."
+    d: "Group error evaluation remains necessary evidence."
+sources:
+  - url: https://docs.cloud.google.com/vertex-ai/docs/explainable-ai/overview
+    title: "Introduction to Vertex Explainable AI (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Vertex Explainable AI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

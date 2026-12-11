@@ -1,0 +1,16 @@
+id: sap-q-0047
+exam: sap-c03
+lang: zh-hans
+scenario: "工作负载账户管理员停账户日志配置。组织一月后审计抽样才发现缺口。"
+question: "哪预防加检测设计防并查此？"
+options:
+  - { id: a, text: "平台团队手工季度账户检查轮值" }
+  - { id: b, text: "安全角色外拒日志篡改 SCP，日志档案组织跟踪，评估跟踪状态 Config 规则" }
+  - { id: c, text: "wiki 指示告诉管理员不要停日志" }
+  - { id: d, text: "日志档案账户计费告警" }
+explanation:
+  correct: "SCP 防工作负载主体篡改，委派组织跟踪把证据留账户外，Config 查残漂移。"
+  wrong:
+    a: "季度手工检查在证据缺口开启后才到。"
+    c: "无强制指示停不了被攻破或粗心管理员。"
+    d: "计费告警测成本而非日志配置状态。"

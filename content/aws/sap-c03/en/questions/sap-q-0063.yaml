@@ -1,0 +1,31 @@
+id: sap-q-0063
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Nightly batch bursts from 40 to 300 instances for three hours and tolerates restart from checkpoints. The web baseline must never be interrupted."
+question: "How should purchase models be split across the two workloads?"
+options:
+  - { id: a, text: "Spot for the checkpointable batch burst with diversified pools, committed or On-Demand capacity for the web baseline" }
+  - { id: b, text: "Spot for every instance including the web baseline" }
+  - { id: c, text: "Three year commitments sized for the nightly peak" }
+  - { id: d, text: "On-Demand for batch and Spot for the baseline" }
+answer: [a]
+explanation:
+  correct: "Interruption tolerant burst work suits Spot with checkpointing, while the uninterrupted baseline belongs on committed or On-Demand capacity."
+  wrong:
+    b: "All Spot exposes the baseline to reclamation outages it cannot tolerate."
+    c: "Committing to the peak pays for unused hours the rest of the day."
+    d: "The split is reversed, placing interruption risk on the workload that forbids it."
+sources:
+  - url: https://aws.amazon.com/ec2/pricing/on-demand/
+    title: "Amazon EC2 On-Demand pricing (AWS)"
+    checked: 2026-12-10
+    expect: ["on-demand", "pricing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

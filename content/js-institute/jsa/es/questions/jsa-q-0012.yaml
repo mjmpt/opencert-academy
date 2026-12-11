@@ -1,0 +1,16 @@
+id: jsa-q-0012
+exam: jsa
+lang: es
+scenario: "Un valor de configuración no debe reasignarse por código posterior en modo estricto."
+question: "¿Qué elección de descriptor hace que la asignación lance error en modo estricto?"
+options:
+  - { id: a, text: "`Object.defineProperty(cfg, \"mode\", { value: \"live\", writable: true, configurable: true })`" }
+  - { id: b, text: "`cfg.mode = \"live\";` sin descriptor alguno" }
+  - { id: c, text: "`Object.freeze(cfg)` sin nombrar propiedad alguna" }
+  - { id: d, text: "`Object.defineProperty(cfg, \"mode\", { value: \"live\", writable: false })`" }
+explanation:
+  correct: "Una propiedad de datos no escribible rechaza la asignación, y el modo estricto convierte ese fallo silencioso en un TypeError."
+  wrong:
+    a: "Writable en true permite la asignación posterior."
+    b: "Una asignación simple crea una propiedad escribible y configurable."
+    c: "Freeze protege todo el objeto, pero no define esta propiedad con este valor."

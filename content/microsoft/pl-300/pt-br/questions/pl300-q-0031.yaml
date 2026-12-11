@@ -1,0 +1,16 @@
+id: pl300-q-0031
+exam: pl-300
+lang: pt-br
+scenario: "Em DAX, uma medida que soma a coluna de valor do fato é escrita com a função ____."
+question: "Complete a medida: Total Sales é igual a ____(FactOrders[Amount]) usando o nome da função de soma SUM."
+options:
+  - { id: a, text: "CountRows" }
+  - { id: b, text: "SUM" }
+  - { id: c, text: "TOTAL" }
+  - { id: d, text: "AGGREGATE" }
+explanation:
+  correct: "SUM agrega a coluna Amount dentro do contexto de filtro atual para produzir o total."
+  wrong:
+    a: "COUNTROWS conta linhas em vez de somar valores."
+    c: "TOTAL não é a função de agregação DAX para uma soma de coluna."
+    d: "AGGREGATE não é o nome da função usada neste padrão de medida."

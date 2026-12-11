@@ -1,0 +1,16 @@
+id: pl300-q-0035
+exam: pl-300
+lang: it
+scenario: "Il drill da Year a Quarter a Month richiede costruzioni manuali su più campi in ogni elemento visivo, e i nomi dei mesi appaiono fuori ordine."
+question: "Quali funzionalità del modello affrontano entrambi i sintomi? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Testo di anno e mese denormalizzato su ogni riga dei fatti" }
+  - { id: b, text: "Una gerarchia data più attributi del mese ordinati per numero di mese in una tabella calendario" }
+  - { id: c, text: "Colonne di testo dei mesi ordinate alfabeticamente sulla tabella dei fatti" }
+  - { id: d, text: "Più segnalibri in ogni pagina" }
+explanation:
+  correct: "Le gerarchie codificano i percorsi di drill, e un calendario con ordinamento per numero di mese presenta i mesi in ordine cronologico."
+  wrong:
+    a: "Il testo ripetuto sui fatti abbandona il modello di calendario."
+    c: "L'ordinamento alfabetico del testo pone April prima di January e vive sulla tabella sbagliata."
+    d: "I segnalibri archiviano viste anziché la struttura di drill."

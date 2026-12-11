@@ -1,0 +1,31 @@
+id: encor-q-0076
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A design needs per hop delay components to locate where delay enters a path. Target devices along the path can timestamp probe arrival and departure when responders are enabled."
+question: "Which IP SLA pattern provides per hop components?"
+options:
+  - { id: a, text: "Path echo operations with responders at hops reporting delay and loss components" }
+  - { id: b, text: "ICMP echo to the final server only, because final RTT decomposes itself by hop" }
+  - { id: c, text: "TCP connect to a web port, because connection timing reveals every router queue" }
+  - { id: d, text: "SNMP interface polling, because counters timestamp packets at each hop automatically" }
+answer: [a]
+explanation:
+  correct: "Responder supported path operations collect hop by hop timing components. Final destination echo alone gives only end to end timing."
+  wrong:
+    b: "A single final RTT cannot identify which hop added delay without responder data."
+    c: "TCP connect measures endpoint service timing. It does not timestamp intermediate hops."
+    d: "Polling counters shows aggregates at interfaces, not synchronized per hop probe delay for a path operation."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5357.txt
+    title: "RFC 5357, A Two-Way Active Measurement Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Two-Way Active Measurement Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

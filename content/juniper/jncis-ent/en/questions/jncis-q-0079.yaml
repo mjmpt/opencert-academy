@@ -1,0 +1,31 @@
+id: jncis-q-0079
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-9.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A routed adjacency must react to neighbour failure in under a second instead of waiting for protocol hello expiry. Intervals negotiate to 300 milliseconds with multiplier 3 on both ends."
+question: "What detection time results, and what does BFD itself do?"
+options:
+  - { id: a, text: "900 milliseconds; BFD forwards traffic on a backup path" }
+  - { id: b, text: "300 milliseconds total regardless of multiplier" }
+  - { id: c, text: "Detection is interval times multiplier; BFD signals protocols, which then reconverge" }
+  - { id: d, text: "BFD replaces hello protocols permanently" }
+answer: [c]
+explanation:
+  correct: "BFD detection time is the negotiated transmit interval multiplied by the multiplier, here 300 milliseconds times 3 equals 900 milliseconds. BFD only detects liveness and notifies bound protocols; routing and forwarding reactions remain protocol work."
+  wrong:
+    a: "BFD carries no user traffic and installs no backup forwarding path itself."
+    b: "Multiplier is part of detection time by design."
+    d: "BFD accelerates detection beside routing protocols; it does not replace their adjacency logic."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5880
+    title: "RFC 5880, Bidirectional Forwarding Detection (IETF)"
+    checked: 2026-12-10
+    expect: ["Bidirectional Forwarding Detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

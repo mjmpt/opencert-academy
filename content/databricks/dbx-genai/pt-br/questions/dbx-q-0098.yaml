@@ -1,0 +1,16 @@
+id: dbx-q-0098
+exam: dbx-genai
+lang: pt-br
+scenario: "Recuperação colapsa após uma mudança de modelo de embedding sem outras edições."
+question: "Qual falha de vínculo explica colapso de recuperação após a troca de embedding?"
+options:
+  - { id: a, text: "Declare flavour, modelo de embedding, recuperador, dependências, exemplos de entrada e assinatura completamente" }
+  - { id: b, text: "Registre a cadeia com um prompt e nome de endpoint, deixando detalhes de empacotamento implícitos" }
+  - { id: c, text: "Troque o modelo de embedding sozinho enquanto recuperador e índice mantêm o vínculo antigo" }
+  - { id: d, text: "Infira a assinatura de uma única execução feliz e envie sem revisão de contrato" }
+explanation:
+  correct: "Um artefato RAG está completo apenas com seus seis elementos. Flavour e assinatura formam o contrato de serviço, embedding e recuperador permanecem vinculados a um único espaço vetorial, e dependências mais exemplos o tornam reproduzível."
+  wrong:
+    b: "Empacotamento implícito deixa o serviço redescobrir flavour, dependências e formatos de chamada de forma cara."
+    c: "Espaços vetoriais descompassados de consulta e índice colapsam a recuperação após a troca."
+    d: "Uma única execução feliz consagra formatos acidentais e opcionais ausentes no contrato do cliente."

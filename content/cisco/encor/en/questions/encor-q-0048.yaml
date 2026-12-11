@@ -1,0 +1,31 @@
+id: encor-q-0048
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two routers configured for OSPF fail to become neighbors. Interface output is up, IPs ping directly and both run OSPF. The mismatch is hello interval 10 on one side and hello interval 30 on the other."
+question: "Why does adjacency not form?"
+options:
+  - { id: a, text: "OSPF areas require identical router IDs before hellos can be exchanged" }
+  - { id: b, text: "Link state routers ignore hello timers and form adjacency by IP reachability alone" }
+  - { id: c, text: "Hello and dead timer mismatch prevents OSPF neighbor adjacency formation" }
+  - { id: d, text: "EIGRP feasibility rejects OSPF hellos when timers differ between vendors" }
+answer: [c]
+explanation:
+  correct: "OSPF neighbor parameters must agree. Hello interval mismatch is an adjacency parameter fault even with IP reachability present."
+  wrong:
+    a: "Router IDs identify routers in the domain. They do not need to be identical, and typically must be unique."
+    b: "Hello packets carry parameters that must match for adjacency. Reachability alone is insufficient."
+    d: "EIGRP mechanisms do not govern OSPF hello acceptance on an OSPF link."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328.txt
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-12-10
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

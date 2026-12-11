@@ -1,0 +1,16 @@
+id: sscp-q-0100
+exam: isc2-sscp
+lang: es
+scenario: "El ping por dirección IP a un servidor funciona, pero el ping por nombre del servidor falla en todas partes en una subred. Las concesiones DHCP parecen correctas."
+question: "¿Qué servicio de apoyo es sospechoso?"
+options:
+  - { id: a, text: "El cableado físico" }
+  - { id: b, text: "La resolución de nombres DNS" }
+  - { id: c, text: "La retransmisión TCP" }
+  - { id: d, text: "La aritmética de máscara de subred para la ruta IP" }
+explanation:
+  correct: "La alcanzabilidad por direcciones funciona mientras la traducción de nombres falla, lo cual apunta al servicio DNS o a los ajustes del resolvedor."
+  wrong:
+    a: "El cableado también rompería el ping por IP."
+    c: "TCP no se necesita para el fallo básico de consulta de nombres mostrado."
+    d: "La ruta IP con éxito muestra que lo básico de direccionamiento funciona."

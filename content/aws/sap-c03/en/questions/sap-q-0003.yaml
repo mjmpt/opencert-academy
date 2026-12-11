@@ -1,0 +1,31 @@
+id: sap-q-0003
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A portal must survive one Availability Zone failure with no manual rebuild, and must be recoverable in a second Region within agreed targets that are tested twice a year. The budget does not support permanently doubling production capacity in the second Region."
+question: "Which design meets both requirements at the lowest steady cost?"
+options:
+  - { id: a, text: "Active active production in both Regions with synchronous database writes between Regions" }
+  - { id: b, text: "A single Region design with nightly backups copied to the second Region and no deployment templates" }
+  - { id: c, text: "Multi AZ production in the primary Region, with infrastructure templates and tested backups deployable to the second Region" }
+  - { id: d, text: "A second Region standby that is built and patched by hand once a year" }
+answer: [c]
+explanation:
+  correct: "Multi AZ placement handles zone failure, while templates plus tested backups allow a timed rebuild in the second Region without paying for a permanently doubled production estate."
+  wrong:
+    a: "Active active meets tighter targets than stated and doubles running cost plus replication complexity."
+    b: "Backups without templates and restore tests cannot evidence the recovery time target."
+    d: "A hand built yearly standby drifts from production and has no proven deployment time."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+    title: "AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)"
+    checked: 2026-12-10
+    expect: ["aws certified solutions architect", "sap-c03"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0016
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A configuration fragment defines a class map matching DSCP EF and a policy map setting DSCP EF for that class. No interface applies the policy map. Voice quality complaints continue during congestion."
+question: "What is the correct interpretation?"
+options:
+  - { id: a, text: "The policy has no effect because no service policy applies it to an interface in either direction" }
+  - { id: b, text: "Voice is protected because defining the class map automatically activates marking on all ports" }
+  - { id: c, text: "DSCP EF marking alone creates a priority queue on every router in the path" }
+  - { id: d, text: "The access list inside the class map forwards voice without a policy attachment" }
+answer: [a]
+explanation:
+  correct: "Class and policy definitions are inert until a service policy applies the policy map to an interface and direction where packets actually pass."
+  wrong:
+    b: "Definition alone activates nothing. Application to an interface is the activation step."
+    c: "Marking signals priority through headers. Queue treatment still requires a policy action at congestion points."
+    d: "Classification selects packets for actions. It does not forward or apply actions without the policy chain."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2474.txt
+    title: "RFC 2474, Definition of the Differentiated Services Field (IETF)"
+    checked: 2026-12-10
+    expect: ["Differentiated Services Field"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

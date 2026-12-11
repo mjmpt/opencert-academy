@@ -1,0 +1,16 @@
+id: sscp-q-0034
+exam: isc2-sscp
+lang: es
+scenario: "Un atacante prueba una contraseña común en miles de cuentas durante una noche. Las entradas con éxito son raras pero temidas para correo y VPN."
+question: "¿Qué respuesta por capas conviene a la pulverización de contraseñas?"
+options:
+  - { id: a, text: "Bloquee cada cuenta de forma permanente tras la noche" }
+  - { id: b, text: "Comparta la lista de direcciones del atacante con todo el personal" }
+  - { id: c, text: "Solo reglas de composición más largas" }
+  - { id: d, text: "Comprobación frente a brechas, limitación de ritmo y alertas, más MFA en servicios sensibles" }
+explanation:
+  correct: "La pulverización se frena con retrasos y detección, se debilita con la comprobación frente a brechas, y se derrota en servicios clave con MFA."
+  wrong:
+    a: "Los bloqueos permanentes dañan la disponibilidad y no son necesarios con retrasos progresivos."
+    b: "Difundir listas de atacantes ayuda poco y arriesga un manejo descuidado."
+    c: "Las reglas de composición solas hacen poco frente a contraseñas comunes ya conocidas."

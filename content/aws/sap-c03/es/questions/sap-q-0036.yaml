@@ -1,0 +1,16 @@
+id: sap-q-0036
+exam: sap-c03
+lang: es
+scenario: "Las personas investigadoras necesitan recorrer relaciones entre cuentas, dispositivos y transacciones para hallar redes conectadas mediante atributos compartidos. Los joins relacionales de muchos saltos se vuelven inmantenibles."
+question: "¿Qué categoría de base de datos encaja en consultas de recorrido de grafos?"
+options:
+  - { id: a, text: "Amazon Neptune para relaciones y recorridos de grafos" }
+  - { id: b, text: "Buckets Amazon S3 de clase estándar de almacenamiento" }
+  - { id: c, text: "Volúmenes EBS con un archivo personalizado de índice" }
+  - { id: d, text: "Tablas Amazon Redshift en formato columnar sin modelo de grafos" }
+explanation:
+  correct: "Neptune está diseñado para almacenamiento de grafos de propiedades y consultas de recorrido entre entidades conectadas."
+  wrong:
+    b: "El almacenamiento de objetos no tiene motor de recorrido de grafos."
+    c: "Un volumen en bloques con un índice construido a mano recrea mal la ingeniería de bases de datos."
+    d: "Un warehouse columnar sirve escaneos analíticos, no patrones interactivos de recorrido de grafos."

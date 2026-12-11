@@ -1,0 +1,35 @@
+id: pmle-q-0014
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bureau score joined from the current snapshot reflects collections activity months after the application decision being predicted."
+question: "What modelling fault does this create?"
+options:
+  - { id: a, text: "Class imbalance in the label" }
+  - { id: b, text: "Excess query cost from partition pruning" }
+  - { id: c, text: "Insufficient notebook memory" }
+  - { id: d, text: "Leakage through time from future information" }
+answer: [d]
+explanation:
+  correct: "Using information recorded after the prediction moment leaks the future and inflates offline metrics."
+  wrong:
+    a: "Label balance is a separate concern from future information use."
+    b: "Cost does not explain overly optimistic validation."
+    c: "Memory limits do not create post decision feature values."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["BigQuery overview"]
+  - url: https://docs.cloud.google.com/bigquery/docs/partitioned-tables
+    title: "Introduction to partitioned tables (BigQuery)"
+    checked: 2026-12-10
+    expect: ["Introduction to partitioned tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

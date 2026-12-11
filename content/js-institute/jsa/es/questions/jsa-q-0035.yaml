@@ -1,0 +1,16 @@
+id: jsa-q-0035
+exam: jsa
+lang: es
+scenario: "Un archivo de ajustes contiene una coma final y el cargador falla."
+question: "¿Qué hace `JSON.parse` con un texto JSON inválido?"
+options:
+  - { id: a, text: "Devuelve un objeto vacío en silencio" }
+  - { id: b, text: "Repara comas finales automáticamente" }
+  - { id: c, text: "Lanza un SyntaxError" }
+  - { id: d, text: "Devuelve la cadena de entrada sin cambios" }
+explanation:
+  correct: "JSON.parse valida el texto y lanza error con entrada malformada."
+  wrong:
+    a: "Una entrada inválida no produce un objeto vacío."
+    b: "El analizador no repara JSON inválido."
+    d: "La entrada no se devuelve como resultado de análisis con éxito."

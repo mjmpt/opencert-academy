@@ -1,0 +1,31 @@
+id: a86-q-0053
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A template correction must land identically on forty switches. Hand entering the CLI on each switch is proposed by a junior engineer."
+question: "Which tool pattern is correct for the job?"
+options:
+  - { id: a, text: "Central group templates or reviewed automation with per switch conformance output collected afterwards" }
+  - { id: b, text: "Hand CLI edits on all forty switches in one visit" }
+  - { id: c, text: "Local web GUI port descriptions on each switch only" }
+  - { id: d, text: "No verification, because identical keystrokes guarantee identical results" }
+answer: [a]
+explanation:
+  correct: "Fleet identical change needs templating or reviewed automation plus collected conformance proof from every target switch."
+  wrong:
+    b: "Hand repetition across forty devices invites drift and cannot prove coverage afterwards."
+    c: "GUI edits still repeat per device and do not supply fleet conformance evidence."
+    d: "Keystroke intent without device output cannot prove the applied state."
+sources:
+  - url: https://developer.arubanetworks.com/new-central/docs/about.md
+    title: "HPE Aruba Networking Central overview (HPE)"
+    checked: 2026-12-10
+    expect: ["HPE Aruba Networking Central"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

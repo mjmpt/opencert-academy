@@ -1,0 +1,17 @@
+id: pl300-q-0011
+exam: pl-300
+lang: fr
+scenario: "Une vue de distribution montre une valeur Region détenant presque chaque ligne, et des montants avec une longue queue dix fois supérieure à la médiane."
+question: "Quelles deux conclusions de profilage sont appropriées ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Faire la moyenne des montants et publier sans noter l'obliquité" }
+  - { id: b, text: "Renommer la colonne Region pour corriger la distribution" }
+  - { id: c, text: "Confirmer auprès de la personne responsable des données si la catégorie dominante et les montants élevés sont de vrais événements d'entreprise" }
+  - { id: d, text: "Supprimer tous les montants élevés comme erreurs présumées avant vérification" }
+  - { id: e, text: "Vérifier si une valeur par défaut a été écrite dans la colonne Region à la source" }
+explanation:
+  correct: "Les catégories dominantes et les valeurs aberrantes exigent une confirmation par rapport au comportement de la source et à la réalité d'entreprise avant toute décision de nettoyage."
+  wrong:
+    a: "Faire la moyenne sans noter l'obliquité déforme les commandes typiques."
+    b: "Renommer une colonne ne modifie pas sa distribution de valeurs."
+    d: "Supprimer des montants élevés sans vérification peut retirer de vraies ventes majeures."

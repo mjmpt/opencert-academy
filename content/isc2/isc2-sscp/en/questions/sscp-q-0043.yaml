@@ -1,0 +1,31 @@
+id: sscp-q-0043
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A leaver service account script remains owned by the departed employee, with its secret unchanged and a powerful database role."
+question: "Which lifecycle actions are required?"
+options:
+  - { id: a, text: "Give the secret to the whole team for continuity" }
+  - { id: b, text: "Ignore it because scripts have no owners" }
+  - { id: c, text: "Transfer ownership, rotate secrets, scope rights and monitor the account" }
+  - { id: d, text: "Delete the script without dependency checks" }
+answer: [c]
+explanation:
+  correct: "Non human identities need surviving owners, rotation when custodians leave, least privilege and monitoring."
+  wrong:
+    a: "Team sharing secrets destroys custody and accountability."
+    b: "Scripts depend on service identities that attackers value highly."
+    d: "Blind deletion can break dependencies without assessing ownership."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

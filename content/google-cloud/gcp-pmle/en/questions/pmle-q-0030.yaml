@@ -1,0 +1,31 @@
+id: pmle-q-0030
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A candidate endpoint machine costs more per hour than the current shape but needs half the replicas to hold the latency target at peak."
+question: "How should finance compare the designs?"
+options:
+  - { id: a, text: "By hourly machine price alone" }
+  - { id: b, text: "By the benchmark score of the largest model" }
+  - { id: c, text: "By cost per prediction at forecast volume with the latency target met" }
+  - { id: d, text: "By training cost only, serving excluded" }
+answer: [c]
+explanation:
+  correct: "Platform guidance for inference compute notes larger machines can lower overall cost through fewer replicas, so unit cost at volume governs."
+  wrong:
+    a: "Hourly price ignores replica count and latency performance."
+    b: "Benchmark scores do not state serving unit cost."
+    d: "Serving cost dominates many production designs and cannot be excluded."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute
+    title: "Configure compute resources for inference (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Configure compute resources for inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

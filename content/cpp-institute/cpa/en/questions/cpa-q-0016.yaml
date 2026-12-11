@@ -1,0 +1,31 @@
+id: cpa-q-0016
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "On a target whose execution character set is ASCII, a parser stores a digit character into an integer."
+question: "What integer value is stored by int code = '7'; on that ASCII target?"
+options:
+  - { id: a, text: "7" }
+  - { id: b, text: "55" }
+  - { id: c, text: "0" }
+  - { id: d, text: "The assignment does not compile" }
+answer: [b]
+explanation:
+  correct: "In ASCII the character 7 has code 55, and converting the char literal to int stores that code."
+  wrong:
+    a: "7 is the numeric digit value, but a character literal holds the character code of the glyph 7."
+    c: "0 would be the code of the null character, not of the digit glyph."
+    d: "A char literal converts to int by integral promotion, so the assignment is well formed."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
+    title: "Built-in types (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Built-in types", "integral"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

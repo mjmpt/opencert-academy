@@ -1,0 +1,16 @@
+id: dbx-q-0107
+exam: dbx-genai
+lang: pt-br
+scenario: "Um pequeno assistente precisa de um modelo de chat capaz agora, sem operar infraestrutura de inferência."
+question: "Qual caminho de serviço se encaixa na necessidade imediata de chat gerenciado?"
+options:
+  - { id: a, text: "Construa e opere infraestrutura de Model Serving para uma tarefa padrão gerenciada de chat" }
+  - { id: b, text: "Roteie modelos gerenciados por endpoints Foundation Model API e artefatos próprios por serviço personalizado" }
+  - { id: c, text: "Chame provedores externos de notebooks com chaves literais para cada experimento" }
+  - { id: d, text: "Presuma que qualquer endpoint de fundação acessível é intercambiável sem sondas" }
+explanation:
+  correct: "Propriedade decide o caminho de serviço. Capacidade gerenciada de fundação é consumida por endpoints governados, artefatos da equipe servem como endpoints personalizados e sondas ainda selecionam qual modelo gerenciado fica à frente do serviço."
+  wrong:
+    a: "Operar serviço para uma tarefa gerenciada gasta esforço que a plataforma já fornece."
+    c: "Chaves literais contornam permissões de endpoint, atribuição de uso e governança de espaço de trabalho."
+    d: "Modelos gerenciados diferem em formatos, idiomas, ferramentas, latência e custo por pedido."

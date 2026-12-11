@@ -1,0 +1,35 @@
+id: j25-q-0036
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A class in a pricing library declares a private method inside its discount interface to share rounding logic between two default methods, without exposing it in the public contract."
+question: "Can a private method be declared in an interface, and who calls it?"
+options:
+  - { id: a, text: "No, interfaces may contain only abstract and default methods" }
+  - { id: b, text: "Yes, other methods of the same interface call it, while implementors and clients cannot reach it" }
+  - { id: c, text: "Yes, and implementing classes inherit it as a private member they may call" }
+  - { id: d, text: "No, helpers must be declared public static to be shared between defaults" }
+answer: [b]
+explanation:
+  correct: "Private interface methods factor shared code inside the interface declaration. They are helper implementation details, invisible to implementing classes and to callers, exactly as the rounding helper requires."
+  wrong:
+    a: "Private interface methods are a standard member kind for sharing helper code between default and static methods. Restricting interfaces to abstract plus default forms describes pre Java 9 rules rather than the current language."
+    c: "Implementors do not inherit private interface methods and cannot call them. Privacy here means the interface declaration itself is the only caller context, like a private helper in a class."
+    d: "Public static helpers would widen the contract with an operation every client can call. Private methods exist precisely to share code without publishing an operation, so the public static form defeats the stated purpose."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+    title: "Lambda Expressions (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["functional interface", "target type"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/FunctionalInterface.html
+    title: "FunctionalInterface (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["functionalinterface"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cpa-q-0057
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A bump helper increments its parameter and the caller prints its variable afterwards."
+question: "What does the caller variable hold after bumpCopy(plain) when plain starts at 7 and the parameter is by value?"
+options:
+  - { id: a, text: "8" }
+  - { id: b, text: "7" }
+  - { id: c, text: "0" }
+  - { id: d, text: "The call does not compile" }
+answer: [b]
+explanation:
+  correct: "Pass by value copies plain into a fresh parameter, so the caller object is unchanged when the copy is incremented."
+  wrong:
+    a: "8 is the incremented private copy inside the callee, which is discarded at return."
+    c: "Nothing in the call assigns zero to the caller variable."
+    d: "Passing an int variable by value to an int parameter is well formed."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

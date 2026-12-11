@@ -1,0 +1,35 @@
+id: pmle-q-0005
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance wants a numeric price prediction from closed quotes in BigQuery, with final_price as the target."
+question: "Which setup fits the task?"
+options:
+  - { id: a, text: "LOGISTIC_REG with final_price as the label" }
+  - { id: b, text: "KMEANS clustering on final_price" }
+  - { id: c, text: "AutoML image classification over quote rows" }
+  - { id: d, text: "LINEAR_REG with input_label_cols set to final_price" }
+answer: [d]
+explanation:
+  correct: "A numeric target calls for linear regression with final_price named as the input label column."
+  wrong:
+    a: "Logistic regression predicts categories, not a numeric price."
+    b: "Clustering has no numeric target to learn from."
+    c: "Tabular quotes are not images."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create
+    title: "The CREATE MODEL statement (BigQuery)"
+    checked: 2026-12-10
+    expect: ["The CREATE MODEL statement"]
+  - url: https://docs.cloud.google.com/bigquery/docs/bqml-introduction
+    title: "Introduction to ML in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to ML in BigQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

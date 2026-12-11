@@ -1,0 +1,16 @@
+id: pl300-q-0024
+exam: pl-300
+lang: de
+scenario: "Auftragsdatumsangaben treffen aus mehreren Dateien als Text im Format 2026-13-01 ein, und die Monatssortierung ist alphabetisch."
+question: "Welche Korrektur gehört in Power Query? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Textspalte im Visual sortieren" }
+  - { id: b, text: "Datumsangaben ausdrücklich zu Datumstypen analysieren und ein Kalendermodell verknüpfen" }
+  - { id: c, text: "Monate so umbenennen, dass die alphabetische Reihenfolge zur Kalenderreihenfolge passt" }
+  - { id: d, text: "Ein Measure hinzufügen, das den Monatstext extrahiert" }
+explanation:
+  correct: "Echte Datumstypen plus eine Kalendertabelle ergeben chronologische Gruppierung und Sortierung und ersetzen das Verhalten von Textdatumsangaben."
+  wrong:
+    a: "Visuelle Sortierung kann falsch typisierte Textdatumsangaben nicht reparieren."
+    c: "Umbenennen bricht Beschriftungen und lässt Textdatumsangaben bestehen."
+    d: "Das Extrahieren von Text in DAX erzeugt keinen Datumstyp für den Kalender."

@@ -1,0 +1,31 @@
+id: encor-q-0007
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a transport failure, payment traffic at a store keeps working on the surviving LTE tunnel while overnight bulk updates also shift to LTE and slow down. Central policy was meant to prefer measured paths per application."
+question: "What design element should have separated payment traffic from bulk updates during the failure?"
+options:
+  - { id: a, text: "Stretching the payment VLAN to headquarters so spanning tree chooses the surviving link" }
+  - { id: b, text: "Disabling OMP so each store independently selects the fastest physical interface by default" }
+  - { id: c, text: "Centralized application aware policy using measured loss, latency and jitter per transport and segment" }
+  - { id: d, text: "Replacing tunnels with plain routed ISP links so each application class keeps its own public address" }
+answer: [c]
+explanation:
+  correct: "Application aware routing policies use tunnel measurements and segment rules to place flows on suitable transports. Payment flows can prefer the surviving acceptable path while bulk traffic follows lower priority policy."
+  wrong:
+    a: "VLAN stretching does not create application path policy and would extend broadcast scope."
+    b: "Disabling the overlay routing protocol removes centralized tunnel reachability and policy distribution."
+    d: "Plain ISP routing removes tunnel segmentation and encrypted overlay behavior that the design requires."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4364.txt
+    title: "RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)"
+    checked: 2026-12-10
+    expect: ["BGP/MPLS IP Virtual Private Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

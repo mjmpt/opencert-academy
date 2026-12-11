@@ -1,0 +1,16 @@
+id: pl300-q-0007
+exam: pl-300
+lang: zh-hans
+scenario: "夜间仓库加载将行复制到 Power BI，使视觉对象在下次刷新前读取本地副本。"
+question: "用存储模式名称填空：____ 模式在刷新时将数据复制到 Power BI。"
+options:
+  - { id: a, text: "Push dataset" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Import" }
+  - { id: d, text: "Live connection" }
+explanation:
+  correct: "Import 模式在刷新时将数据复制到 Power BI 列式存储，随后视觉对象读取本地副本。"
+  wrong:
+    a: "push dataset 是摄入 API 概念，不是刷新时复制的模式。"
+    b: "DirectQuery 实时查询源，不在刷新时复制完整数据。"
+    d: "实时连接读取远程模型，不导入本地副本。"

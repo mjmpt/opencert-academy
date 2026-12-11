@@ -1,0 +1,16 @@
+id: sap-q-0007
+exam: sap-c03
+lang: pt-br
+scenario: "Gerentes de suporte querem cada e-mail de cliente marcado com o sentimento, e com quaisquer identificadores pessoais destacados, antes que os analistas leiam a mensagem numa caixa de entrada compartilhada."
+question: "Qual combinação do Amazon Comprehend atende às duas necessidades?"
+options:
+  - { id: a, text: "Detectar o sentimento e detectar informações de identificação pessoal, e depois mascarar os identificadores na cópia compartilhada" }
+  - { id: b, text: "Transcrever o texto do e-mail para fala e armazenar o áudio" }
+  - { id: c, text: "Usar o Rekognition para rotular a foto do perfil do remetente" }
+  - { id: d, text: "Chamar o Polly para ler o e-mail em voz alta para os analistas" }
+explanation:
+  correct: "O Comprehend oferece detecção de sentimento e detecção de dados pessoais em texto, permitindo o mascaramento antes do compartilhamento mais amplo."
+  wrong:
+    b: "O Transcribe converte fala em texto e é irrelevante para a marcação de e-mails escritos."
+    c: "A rotulagem de imagens não marca o sentimento de e-mails nem identificadores pessoais."
+    d: "O Polly converte texto em fala e não agrega valor de classificação aqui."

@@ -1,0 +1,16 @@
+id: sscp-q-0052
+exam: isc2-sscp
+lang: es
+scenario: "Un paquete contable sin soporte se retira y las cuentas migran a un sistema con soporte, lo cual elimina por completo su exposición a defectos."
+question: "¿Qué tratamiento es este?"
+options:
+  - { id: a, text: "Aceptación del riesgo residual del defecto" }
+  - { id: b, text: "Mitigación monitorizando el paquete viejo para siempre" }
+  - { id: c, text: "Evitación retirando la actividad arriesgada" }
+  - { id: d, text: "Transferencia a la persona proveedora de software" }
+explanation:
+  correct: "La evitación retira la actividad que crea el riesgo en lugar de blindarla indefinidamente."
+  wrong:
+    a: "La aceptación toleraría el defecto en uso continuado."
+    b: "Blindar el paquete viejo sería mitigación, no retirada."
+    d: "La responsabilidad del proveedor no surge solo por retirar la herramienta."

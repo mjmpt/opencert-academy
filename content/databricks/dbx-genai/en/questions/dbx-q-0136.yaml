@@ -1,0 +1,35 @@
+id: dbx-q-0136
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.15]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Field staff receive a notebook link as the production interface."
+question: "Why does the notebook link fail as the field staff surface?"
+options:
+  - { id: a, text: "Force executives, field staff, and developers through one notebook interface" }
+  - { id: b, text: "Match Databricks Apps, chat integrations, and conversational APIs to audience habitats behind one backend" }
+  - { id: c, text: "Offer raw conversational APIs to executives who work inside team chat" }
+  - { id: d, text: "Build separate agent backends per surface instead of governing one backend" }
+answer: [b]
+explanation:
+  correct: "Interfaces follow user habitat. Apps host governed staff surfaces, chat integrations meet collaborative work with identity mapping, and APIs serve programmatic callers, all over one governed agent backend."
+  wrong:
+    a: "Notebook interfaces are development surfaces without production identity or hosting discipline."
+    c: "Raw APIs force human audiences to build their own rendering and conversation handling."
+    d: "Duplicated backends fragment prompts, guardrails, evaluation, and permissions per surface."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/
+    title: "Develop agents on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Agent Bricks", "MLflow Tracing"]
+  - url: https://docs.databricks.com/aws/en/agents/custom-agents/non-conversational-agents
+    title: "Non-conversational AI agents using MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Non-conversational AI agents using MLflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

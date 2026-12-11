@@ -1,0 +1,31 @@
+id: cgrc-q-0082
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Evidence shows approvals inside review tickets are missing, although tickets exist. One assessor reads tickets and rates satisfied. What error occurred?"
+question: "What error rates a control on artifact existence alone?"
+options:
+  - { id: a, text: "Too much evidence examined" }
+  - { id: b, text: "Missing required elements inside artifacts were ignored" }
+  - { id: c, text: "Assessor disagreement is prohibited" }
+  - { id: d, text: "Tickets prove approvals inherently" }
+answer: [b]
+explanation:
+  correct: "Ratings compare evidence to requirement elements: actor, action, frequency and scope. Existing tickets without approvals fail the action element."
+  wrong:
+    a: "Examination depth is the remedy, not the error."
+    c: "Disagreement resolved by criteria is healthy calibration."
+    d: "Artifacts must contain the elements the requirement demands."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

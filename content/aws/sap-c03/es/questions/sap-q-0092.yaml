@@ -1,0 +1,16 @@
+id: sap-q-0092
+exam: sap-c03
+lang: es
+scenario: "Una liberación defectuosa se promovió a todas las cuentas y Regions simultáneamente. La tasa de errores subió en todas partes antes de que alguien pudiera detener el despliegue."
+question: "¿Qué diseño de entrega acota el radio de explosión del cambio?"
+options:
+  - { id: a, text: "Promoción más rápida para que el defecto llegue a todas las usuarias antes de las ventanas de detección" }
+  - { id: b, text: "Entrega progresiva mediante cuentas y Regions canary con reversión automática ante señales de presupuesto de errores" }
+  - { id: c, text: "Promoción manual del viernes por la persona responsable de liberaciones" }
+  - { id: d, text: "Cambios directos en consola en producción durante incidentes" }
+explanation:
+  correct: "La promoción limitada a canary con reversión guiada por señales contiene un cambio defectuoso a un radio de explosión acotado mientras se acumula evidencia."
+  wrong:
+    a: "La promoción rápida a todo el entorno maximiza el radio de explosión del defecto."
+    c: "El momento manual no acota el ámbito ni automatiza la reversión."
+    d: "Los cambios en consola eluden los controles de canalización que vuelven sistemática la reversión."

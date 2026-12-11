@@ -1,0 +1,35 @@
+id: j25-q-0031
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A record Circle is declared, and a developer tries to declare class ColoredCircle extends Circle to add a color component."
+question: "Why is the extension rejected?"
+options:
+  - { id: a, text: "Records can be extended when the subclass adds no new components" }
+  - { id: b, text: "Extension is rejected only because Circle lacks a serialVersionUID" }
+  - { id: c, text: "Records may extend only the implicit record supertype because they are implicitly final classes" }
+  - { id: d, text: "Extension would compile if ColoredCircle were declared non-sealed" }
+answer: [c]
+explanation:
+  correct: "Every record is implicitly final and extends the record supertype that the platform provides. A record therefore cannot be extended by any class, and a permits clause can still name the record itself as a leaf type."
+  wrong:
+    a: "The component count is irrelevant to the rule. Final types admit no subclasses in Java, and records carry that finality implicitly as part of their declaration form."
+    b: "Serialisation versioning is unrelated to inheritance permission. The structural rule is finality: records are final by declaration form, so no subclass declaration is accepted whatever its other members are."
+    d: "Non-sealed modifies sealed hierarchies and permits further subclasses of the non-sealed type. It cannot override the finality of a record, which forbids extension before any sealed rule is consulted."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html
+    title: "Record (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["immutable"]
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html
+    title: "Classes (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["class declarations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

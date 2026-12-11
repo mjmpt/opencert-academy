@@ -1,0 +1,16 @@
+id: jsa-q-0056
+exam: jsa
+lang: es
+scenario: "Un valor de retorno de generador se lee desde el paso final de una iteración manual."
+question: "¿Qué campo lleva el valor de retorno del generador?"
+options:
+  - { id: a, text: "El campo `value` donde `done` es false" }
+  - { id: b, text: "Un campo `return` separado en el iterador" }
+  - { id: c, text: "El siguiente número producido tras la finalización" }
+  - { id: d, text: "El campo `value` del resultado donde `done` es true" }
+explanation:
+  correct: "Cuando un generador devuelve, el resultado final de `next()` tiene done en true y su value es el valor de retorno."
+  wrong:
+    a: "Los yield intermedios tienen done en false."
+    b: "No hay un campo return separado en el objeto resultado."
+    c: "Ningún yield posterior sigue a la finalización."

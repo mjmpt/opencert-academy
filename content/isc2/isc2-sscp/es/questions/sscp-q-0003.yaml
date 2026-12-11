@@ -1,0 +1,16 @@
+id: sscp-q-0003
+exam: isc2-sscp
+lang: es
+scenario: "Un profesional descubre que el informe de seguridad del mes pasado exageró el éxito de las pruebas de copias, y la entrega del proyecto depende de que ese informe se acepte sin cambios esta semana."
+question: "¿Qué exige el deber de ética?"
+options:
+  - { id: a, text: "Culpe a una persona técnica junior en la nota de corrección del informe" }
+  - { id: b, text: "Deje el informe sin cambios hasta la siguiente auditoría" }
+  - { id: c, text: "Corrija el informe con prontitud ante todas las personas que confiaron en él y registre el cambio" }
+  - { id: d, text: "Corrija en silencio las copias para que la declaración vieja se vuelva verdadera después" }
+explanation:
+  correct: "La honestidad y la diligencia exigen una corrección pronta ante las partes que confiaron, con hechos y registros, aunque la corrección resulte incómoda."
+  wrong:
+    a: "Culpar a una persona concreta distrae de la corrección factual y de una responsabilidad justa."
+    b: "Esperar a la siguiente auditoría deja a quienes deciden actuando con una seguridad falsa."
+    d: "Las correcciones futuras no vuelven verdadera la declaración del mes pasado ni corrigen el registro en el que se confió."

@@ -1,0 +1,35 @@
+id: genl-q-0045
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A run shows spiking loss and invalid values early, right after a data refresh. The approved config worked correctly on the previous dataset version."
+question: "What is the most likely investigation path?"
+options:
+  - { id: a, text: "Raise the learning rate because instability usually means steps are too small" }
+  - { id: b, text: "Sample the refreshed inputs for duplicated, malformed, or mislabelled records, since data faults commonly produce distinctive curve failures" }
+  - { id: c, text: "Remove all checkpoints to force a clean and simpler run" }
+  - { id: d, text: "Ignore the spike because early training curves are always chaotic" }
+answer: [b]
+explanation:
+  correct: "Data faults such as duplicates and broken labels are frequent causes of divergence after a refresh, and sampling inputs is a first diagnostic."
+  wrong:
+    a: "Higher learning rates destabilise training further and contradict the spike symptom."
+    c: "Deleting checkpoints removes the recovery points needed when a run fails late."
+    d: "Loss spikes to invalid values are escalation events in the runbook, not background noise to ignore."
+sources:
+  - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html
+    title: "NVIDIA NeMo Framework Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo", "customization"]
+  - url: https://docs.nvidia.com/nemo/index.html
+    title: "NVIDIA NeMo Documentation (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

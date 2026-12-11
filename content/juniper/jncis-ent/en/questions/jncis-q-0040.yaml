@@ -1,0 +1,31 @@
+id: jncis-q-0040
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Traffic arrives destined to a reserved special purpose range that Junos treats as a martian destination in the default table."
+question: "How should the router treat ordinary forwarding to that destination?"
+options:
+  - { id: a, text: "Forward it toward the default route" }
+  - { id: b, text: "Install it as a connected route" }
+  - { id: c, text: "Summarise it into an aggregate" }
+  - { id: d, text: "Drop it under martian handling instead of forwarding" }
+answer: [d]
+explanation:
+  correct: "Martian addresses are reserved ranges that must never be ordinary forwarding destinations. Junos martian handling drops such traffic by default, and operators configure exceptions only for ranges a design truly uses."
+  wrong:
+    a: "Forwarding reserved destinations toward a default creates leaks and loops."
+    b: "Martian ranges are not connected prefixes to install."
+    c: "Summarising reserved space into an aggregate advertises traffic that must be refused."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config_static-routes.html
+    title: "Configuring Static Routes (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Static Routes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

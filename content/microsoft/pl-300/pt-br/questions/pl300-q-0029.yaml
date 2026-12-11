@@ -1,0 +1,15 @@
+id: pl300-q-0029
+exam: pl-300
+lang: pt-br
+scenario: "Projetar DimProduct para um modelo em estrela que vai filtrar uma tabela fato."
+question: "Quais duas propriedades devem valer para DimProduct? (Escolha duas.)"
+options:
+  - { id: a, text: "Atributos descritivos de produto armazenados em DimProduct" }
+  - { id: b, text: "Valores de pedidos repetidos por linha de produto" }
+  - { id: c, text: "Chaves de produto duplicadas toleradas para histórico" }
+  - { id: d, text: "Uma linha por membro de produto com chave única" }
+explanation:
+  correct: "Dimensões guardam uma linha por membro com atributos descritivos, enquanto medidas de eventos ficam na tabela fato."
+  wrong:
+    b: "Valores são medidas do fato, não atributos de dimensão."
+    c: "Chaves duplicadas quebram a promessa de uma linha por membro e o comportamento de filtro."

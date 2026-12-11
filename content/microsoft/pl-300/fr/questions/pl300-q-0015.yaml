@@ -1,0 +1,16 @@
+id: pl300-q-0015
+exam: pl-300
+lang: fr
+scenario: "Une fusion sur RegionName renvoie des valeurs nulles pour des lignes qui existent manifestement dans les deux tables. Un côté porte des espaces de fin dans la clé."
+question: "Quelle est la correction la plus probable ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Ajouter une colonne calculée qui compte les valeurs nulles" }
+  - { id: b, text: "Passer la fusion à une jointure interne" }
+  - { id: c, text: "Nettoyer la clé de jointure des deux côtés avec des étapes de trim avant la fusion" }
+  - { id: d, text: "Développer plus de colonnes depuis la recherche" }
+explanation:
+  correct: "Les clés texte doivent correspondre exactement, si bien que le trim des deux côtés de la jointure supprime l'invisibilité qui cause les valeurs nulles."
+  wrong:
+    a: "Compter les valeurs nulles mesure le dommage sans corriger la clé de jointure."
+    b: "Une jointure interne supprimerait les lignes sans concordance au lieu de réparer la clé."
+    d: "Développer plus de champs ne corrige pas l'inégalité des clés."

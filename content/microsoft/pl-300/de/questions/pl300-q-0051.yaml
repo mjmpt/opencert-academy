@@ -1,0 +1,17 @@
+id: pl300-q-0051
+exam: pl-300
+lang: de
+scenario: "Ein Team für einen langsamen Bericht schreibt seine Arbeitsvereinbarung zur Leistung für künftige Tickets."
+question: "Welche zwei Aussagen beschreiben eine solide Leistungspraxis? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Measures zuerst für jede langsame Seite umschreiben, unabhängig von der Ursache" }
+  - { id: b, text: "Automatischen Korrekturen ohne Ausgangszahlen vertrauen" }
+  - { id: c, text: "Vor dem Verändern messen und dann nach jeweils einer Änderung erneut messen" }
+  - { id: d, text: "Große Spalten ausblenden, um die Modellgröße zu senken" }
+  - { id: e, text: "Das Entfernen von Spalten und die Verringerung der Kardinalität dem Ausblenden vorziehen" }
+explanation:
+  correct: "Ausgangsmessung, eine Änderung nach der anderen und echte Größenreduktion sind die verlässlichen Optimierungsgewohnheiten."
+  wrong:
+    a: "Measure-Umschreibungen sind zuletzt an der Reihe, wenn Struktur oder Volumen die Ursache ist."
+    b: "Ungemessene Änderungen können keine Verbesserung beweisen."
+    d: "Ausblenden verringert die importierte Modellgröße nicht."

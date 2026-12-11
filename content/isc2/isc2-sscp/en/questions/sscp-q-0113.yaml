@@ -1,0 +1,31 @@
+id: sscp-q-0113
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A portal is flooded with malformed HTTP requests against its application, while network packet filtering passes them as valid web traffic."
+question: "Which appliance specialisation fits the threat?"
+options:
+  - { id: a, text: "Web application firewall in front of the HTTP application" }
+  - { id: b, text: "Rogue access point survey" }
+  - { id: c, text: "Cable certification" }
+  - { id: d, text: "Host screen lock policy" }
+answer: [a]
+explanation:
+  correct: "Application layer HTTP attacks need web application inspection beyond packet and port rules."
+  wrong:
+    b: "Radio surveys do not filter application input."
+    c: "Cable quality does not detect HTTP attacks."
+    d: "Screen lock does not inspect web requests."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

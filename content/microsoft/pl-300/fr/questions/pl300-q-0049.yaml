@@ -1,0 +1,16 @@
+id: pl300-q-0049
+exam: pl-300
+lang: fr
+scenario: "Un rapport DirectQuery ralentit à mesure que les utilisateurs explorent de nouveaux chemins de descente. Des requêtes répétées demandent des totaux produit journaliers."
+question: "Quelle optimisation correspond au motif ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Plus de colonnes calculées sur la table de faits" }
+  - { id: b, text: "Mode de passerelle personnel sur un portable" }
+  - { id: c, text: "Des signets pour chaque chemin de descente" }
+  - { id: d, text: "Des agrégations au grain produit journalier afin que les requêtes répondent à partir des résumés" }
+explanation:
+  correct: "Les agrégations pré-résument les requêtes répétées à un grain plus grossier, en répondant aux chemins de descente courants sans scanner le détail à chaque fois."
+  wrong:
+    a: "Les colonnes calculées ajoutent du détail stocké et ne résument pas les requêtes DirectQuery."
+    b: "Le mode de passerelle ne modifie pas l'économie du grain des requêtes."
+    c: "Les signets présentent des états enregistrés plutôt que d'accélérer les requêtes sources."

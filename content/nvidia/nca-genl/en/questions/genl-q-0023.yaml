@@ -1,0 +1,35 @@
+id: genl-q-0023
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two embedding candidates are under review. The team has thirty real support questions with known relevant manual passages."
+question: "How should the candidates be compared?"
+options:
+  - { id: a, text: "Measure recall at a small depth on the thirty questions, such as whether the needed passage appears in the top five, and inspect failures" }
+  - { id: b, text: "Compare vendor benchmark headlines and choose the higher advertised score" }
+  - { id: c, text: "Embed the manuals once with each model and judge which index file is smaller" }
+  - { id: d, text: "Ask the LLM which model sounds more capable for retrieval" }
+answer: [a]
+explanation:
+  correct: "Own question recall measures the retrieval property the system actually needs, including where each candidate fails."
+  wrong:
+    b: "Public benchmarks may not match local vocabulary, languages, or document shapes."
+    c: "Index size is a cost detail, not evidence that relevant passages are retrieved."
+    d: "Model self opinion is not a retrieval measurement and cannot rank embedding quality."
+sources:
+  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
+    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/cuvs/getting-started/introduction/vector-database
+    title: "What Is a Vector Database? NVIDIA cuVS (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["vector database", "vector search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

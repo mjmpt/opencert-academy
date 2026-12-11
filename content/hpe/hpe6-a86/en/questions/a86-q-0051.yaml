@@ -1,0 +1,31 @@
+id: a86-q-0051
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Facilities rejects a fan cooled proposal for a small quiet workspace and asks for documented hardware fit instead."
+question: "Which hardware facts belong in the answer?"
+options:
+  - { id: a, text: "Only the forwarding rate in gigabits per second" }
+  - { id: b, text: "Only the purchase price per port" }
+  - { id: c, text: "Form factor, fan and noise characteristics, depth, cooling airflow and rack fit for the exact model" }
+  - { id: d, text: "Only the switch logo and colour" }
+answer: [c]
+explanation:
+  correct: "Physical fit facts decide installability in the named space: form factor, fan noise, depth, airflow and rack constraints for the exact SKU."
+  wrong:
+    a: "Forwarding rate does not answer whether the chassis fits or can be tolerated acoustically."
+    b: "Price does not establish physical or thermal fit."
+    d: "Cosmetic branding has no bearing on hardware fit."
+sources:
+  - url: https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6100-switch-series/p/1013114991
+    title: "HPE Networking CX6100 Switch Series (HPE)"
+    checked: 2026-12-10
+    expect: ["CX6100"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sap-q-0092
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A defective release promoted to all accounts and Regions simultaneously. Error rate rose everywhere before anyone could halt the rollout."
+question: "Which delivery design bounds change blast radius?"
+options:
+  - { id: a, text: "Faster promotion so the defect reaches all users before detection windows" }
+  - { id: b, text: "Progressive delivery through canary accounts and Regions with automated rollback on error budget signals" }
+  - { id: c, text: "Manual Friday promotion by the release manager" }
+  - { id: d, text: "Direct console changes in production during incidents" }
+answer: [b]
+explanation:
+  correct: "Canary scoped promotion with signal driven rollback contains a defective change to a bounded blast radius while evidence accumulates."
+  wrong:
+    a: "Faster estate wide promotion maximises the defect blast radius."
+    c: "Manual timing does not bound scope or automate rollback."
+    d: "Console changes bypass the pipeline controls that make rollback systematic."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+    title: "Amazon EC2 Auto Scaling (AWS)"
+    checked: 2026-12-10
+    expect: ["auto scaling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

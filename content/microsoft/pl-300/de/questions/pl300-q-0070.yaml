@@ -1,0 +1,16 @@
+id: pl300-q-0070
+exam: pl-300
+lang: de
+scenario: "Eine Managerin oder ein Manager möchte eine Ziellinie bei einer Million auf einem monatlichen Verkaufsdiagramm, ohne ein wiederverwendbares Measure zu schreiben."
+question: "Welche Funktion fügt sie am schnellsten hinzu? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ein Lesezeichen" }
+  - { id: b, text: "Ein Drillthrough-Filter" }
+  - { id: c, text: "Eine berechnete Spalte auf der Faktentabelle" }
+  - { id: d, text: "Die konstante Linie im Analysebereich" }
+explanation:
+  correct: "Referenzlinien im Analysebereich wie ein konstantes Ziel sind visuelle Hilfen, die ohne Modelländerungen hinzugefügt werden."
+  wrong:
+    a: "Lesezeichen speichern Seitenzustände, statt Referenzlinien zu zeichnen."
+    b: "Drillthrough-Filter begrenzen Detailseiten und zeichnen nichts."
+    c: "Eine gespeicherte Spalte beim Zielwert würde den Fakt aufblähen und dennoch visuelle Logik brauchen."

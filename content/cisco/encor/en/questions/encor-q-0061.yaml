@@ -1,0 +1,31 @@
+id: encor-q-0061
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Area 20 contains four branch /24 networks. The area border router advertises one /16 aggregate to the backbone, and core routers show the summary without the four component routes beyond that border."
+question: "Which OSPF mechanism produced the core table result?"
+options:
+  - { id: a, text: "Filtering every component route at the core without an aggregate replacement" }
+  - { id: b, text: "Totally stubby suppression of the backbone area itself" }
+  - { id: c, text: "eBGP redistribution of branch routes into area 20" }
+  - { id: d, text: "Area range summarization at the area border router advertising the aggregate across the boundary" }
+answer: [d]
+explanation:
+  correct: "Area range summarization replaces component detail with an aggregate at the border. Receiving routers beyond that boundary install the summary and not the suppressed components."
+  wrong:
+    a: "Filtering without an aggregate creates a reachability hole rather than a designed summary route."
+    b: "Stub options alter leaf area information. The described result is border summarization across a normal design."
+    c: "Redistribution between protocols does not create an OSPF area aggregate by itself."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328.txt
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-12-10
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

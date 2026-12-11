@@ -1,0 +1,16 @@
+id: pl300-q-0074
+exam: pl-300
+lang: it
+scenario: "Influenzanti chiave classifica Category e Region come i correlati più forti di un calo delle vendite. Il team vuole annunciare la causa alla dirigenza."
+question: "Quale passaggio dovrebbe precedere l'annuncio? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aggiungere i campi come slicer e fermarsi" }
+  - { id: b, text: "Inviare via email lo screenshot della classifica senza contesto" }
+  - { id: c, text: "Pubblicare la classifica degli influenzanti come causa provata" }
+  - { id: d, text: "Confermare i fattori trainanti su un grafico semplice sotto filtri identici e dimensionare l'effetto" }
+explanation:
+  correct: "Le classifiche esplorative suggeriscono ipotesi, perciò la conferma su un grafico semplice con filtri corrispondenti ed effetti dimensionati precede le conclusioni."
+  wrong:
+    a: "Gli slicer da soli non verificano la magnitudine dei fattori trainanti."
+    b: "Uno screenshot senza contesto invita alla lettura errata che l'esame penalizza."
+    c: "L'associazione in un elemento visivo di influenzanti non è causalità provata."

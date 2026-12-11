@@ -1,0 +1,35 @@
+id: genl-q-0053
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform scores best on quality per request but stores indexes in a proprietary format with no export path. Migration would require rebuilding every artifact."
+question: "How should portability enter the recommendation?"
+options:
+  - { id: a, text: "Ignored, because lock in concerns are pessimism rather than engineering inputs" }
+  - { id: b, text: "As a priced risk with an exit cost estimate and, where feasible, a small export and re-host test before commitment" }
+  - { id: c, text: "Treated as decisive against any hosted option regardless of quality or price" }
+  - { id: d, text: "Handled by keeping a paper copy of the index format specification" }
+answer: [b]
+explanation:
+  correct: "Portability is a quantifiable risk and cost, best handled with exit estimates and a practical export test."
+  wrong:
+    a: "Rebuild dependent architectures create real switching costs that belong in the decision ledger."
+    c: "Portability weighs alongside quality and cost, and absolute bans discard measured advantages without analysis."
+    d: "A specification copy does not move vectors, indexes, or tuned artifacts to a new platform."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

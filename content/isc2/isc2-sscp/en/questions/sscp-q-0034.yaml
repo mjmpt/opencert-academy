@@ -1,0 +1,31 @@
+id: sscp-q-0034
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker tries one common password across thousands of accounts in a night. Successful entries are rare but feared for email and VPN."
+question: "Which layered response fits password spraying?"
+options:
+  - { id: a, text: "Lock every account permanently after the night" }
+  - { id: b, text: "Share the attacker address list with all staff" }
+  - { id: c, text: "Longer composition rules only" }
+  - { id: d, text: "Breach screening, throttling and alerting, plus MFA on sensitive services" }
+answer: [d]
+explanation:
+  correct: "Spraying is slowed by delays and detection, weakened by breached password screening, and defeated on key services by MFA."
+  wrong:
+    a: "Permanent locks harm availability and are not needed with progressive delays."
+    b: "Broadcasting attacker lists helps little and risks careless handling."
+    c: "Composition rules alone do little against already known common passwords."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

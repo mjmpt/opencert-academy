@@ -1,0 +1,31 @@
+id: cgrc-q-0128
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customer, regulator and leadership extracts show different finding counts for the same system. Each team edited its own document. What design prevents this?"
+question: "What design keeps audience extracts factually identical?"
+options:
+  - { id: a, text: "Separate records tuned per audience" }
+  - { id: b, text: "Marketing review of all facts" }
+  - { id: c, text: "Annual reconciliation meetings" }
+  - { id: d, text: "One authoritative compliance record with tiered scoped extracts" }
+answer: [d]
+explanation:
+  correct: "Tiered detail from one record allows different emphasis with identical facts. Divergent records manufacture contradictions auditors find first."
+  wrong:
+    a: "Per audience facts diverge under editing pressure."
+    b: "Brand review does not govern factual reconciliation."
+    c: "Annual meetings cannot repair daily divergence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

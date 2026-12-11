@@ -1,0 +1,35 @@
+id: j25-q-0029
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sealed interface lists three permitted record and class subtypes. A fourth class outside the module tries to implement the sealed interface."
+question: "How does the compiler treat the fourth implementation?"
+options:
+  - { id: a, text: "It is rejected because a sealed type permits only its listed direct subtypes anywhere" }
+  - { id: b, text: "It compiles if the fourth class is declared final" }
+  - { id: c, text: "It compiles because interfaces may be implemented by any class" }
+  - { id: d, text: "It compiles after adding a default method to the sealed interface" }
+answer: [a]
+explanation:
+  correct: "Sealing closes the hierarchy: every direct subclass or implementor must be named in the permits clause and must itself be final, sealed or non-sealed. An outside class that is not listed cannot implement the sealed interface."
+  wrong:
+    b: "Finality controls whether the fourth class can be extended further, not whether it may join a sealed hierarchy. Permission comes only from the permits list, and final alone grants none."
+    c: "A sealed type restricts its permitted direct subtypes to the permits list, for interfaces exactly as for classes. An unlisted implementation outside the permitted set is rejected by the compiler."
+    d: "Default methods change inherited behaviour, not subtype permission. The sealed restriction on direct subtypes is unaffected by methods the interface adds."
+sources:
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html
+    title: "Classes (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["class declarations"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html
+    title: "Record (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

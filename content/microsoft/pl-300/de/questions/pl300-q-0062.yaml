@@ -1,0 +1,16 @@
+id: pl300-q-0062
+exam: pl-300
+lang: de
+scenario: "Eine Schaltfläche, die eine Berichtsseite zu einer gespeicherten Ansicht springen lässt, verwendet in Power BI Desktop welchen Aktionstyp?"
+question: "Vervollständigen Sie den Satz: Die Schaltflächenaktion ist eine ____-Aktion."
+options:
+  - { id: a, text: "Tooltip" }
+  - { id: b, text: "Q and A" }
+  - { id: c, text: "Bookmark" }
+  - { id: d, text: "Drillthrough" }
+explanation:
+  correct: "Lesezeichen-Aktionen auf Schaltflächen navigieren zu gespeicherten Lesezeichen-Zuständen für eine geführte Präsentation."
+  wrong:
+    a: "Tooltip-Seiten erscheinen beim Hovern statt bei Schaltflächen-Navigation."
+    b: "Q&A baut Visuals aus getippten Fragen, nicht aus Schaltflächen-Zuständen."
+    d: "Drillthrough-Aktionen tragen ein angeklicktes Element in eine Detailseite."

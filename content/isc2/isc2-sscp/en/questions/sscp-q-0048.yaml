@@ -1,0 +1,31 @@
+id: sscp-q-0048
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Staff bypass slow access requests by sharing folders, while managers add permanent exceptions for favoured teams."
+question: "Which pair of fixes addresses the system problem?"
+options:
+  - { id: a, text: "Stricter locks with no request path" }
+  - { id: b, text: "Usable request paths for legitimate access plus owned expiring exceptions" }
+  - { id: c, text: "Discretionary owner grants with no reviews" }
+  - { id: d, text: "Attribute policies with no testing" }
+answer: [b]
+explanation:
+  correct: "Usable legitimate paths reduce workarounds, while exception registers with owners and expiry stop permanent drift."
+  wrong:
+    a: "Locks without paths increase sharing workarounds."
+    c: "Unreviewed owner grants reproduce the drift problem."
+    d: "Untested policies can block work and invite bypasses."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/162/final
+    title: "NIST SP 800-162, Guide to Attribute Based Access Control (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Attribute Based Access Control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sscp-q-0082
+exam: isc2-sscp
+lang: es
+scenario: "Un proveedor de salud cifra su base de datos pero guarda las claves de descifrado en la misma carpeta de copias que las copias cifradas."
+question: "¿Qué fallo de requisitos domina?"
+options:
+  - { id: a, text: "Los periodos de retención de copias están documentados con cuidado" }
+  - { id: b, text: "Los registros de pacientes no necesitan deberes de protección" }
+  - { id: c, text: "La elección de algoritmo es demasiado moderna" }
+  - { id: d, text: "La separación de custodia de claves falló, de modo que el robo de copias entrega datos y claves a la vez" }
+explanation:
+  correct: "Las claves deben protegerse separadas de los datos que protegen, con custodia controlada y rotación."
+  wrong:
+    a: "Una retención cuidadosa no es el fallo descrito."
+    b: "Los deberes sobre datos de salud hacen esencial la protección."
+    c: "Los algoritmos modernos no son la debilidad declarada."

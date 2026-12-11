@@ -1,0 +1,16 @@
+id: sap-q-0046
+exam: sap-c03
+lang: es
+scenario: "Un portal necesita un certificado TLS con confianza pública en su balanceador con renovación automática y sin archivos de certificado por servidor."
+question: "¿Qué servicio ofrece certificados administrados para balanceadores de AWS?"
+options:
+  - { id: a, text: "AWS Certificate Manager" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS CloudHSM" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: "ACM aprovisiona y renueva certificados para balanceadores y distribuciones tras la validación de dominio, eliminando el tratamiento manual de archivos."
+  wrong:
+    b: "Secrets Manager guarda valores secretos y rota credenciales, no emite certificados TLS para listeners."
+    c: "CloudHSM ofrece custodia dedicada de claves en hardware, no emisión TLS pública administrada."
+    d: "Route 53 Resolver gestiona resolución DNS, no el ciclo de vida de certificados."

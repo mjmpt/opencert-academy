@@ -1,0 +1,16 @@
+id: dbx-q-0048
+exam: dbx-genai
+lang: pt-br
+scenario: "Um agente grande com muitas ferramentas acumula código de chamada artesanal em cada notebook."
+question: "Quando a montagem escrita à mão deixa de ser a escolha econômica?"
+options:
+  - { id: a, text: "Faça inventário de componentes exigidos e depois combine framework, formato de runtime e suporte a tracing do Databricks" }
+  - { id: b, text: "Escolha o framework com a maior comunidade, independentemente das necessidades de componentes" }
+  - { id: c, text: "Adote um runtime de agente para um fluxo fixo recuperar e depois responder" }
+  - { id: d, text: "Escreva à mão cada chamada para um agente crescente baseado em ferramentas com muitas integrações" }
+explanation:
+  correct: "A seleção de framework segue o inventário de componentes. Fluxos fixos precisam de componentes de cadeia, escolha dinâmica de ferramentas precisa de um runtime de agente e integração de endpoint Databricks mais tracing MLflow pertence à comparação."
+  wrong:
+    b: "Popularidade não fornece por si só contrato de prompt, recuperador, parser ou tracing."
+    c: "Maquinário de agente adiciona imprevisibilidade dinâmica que um fluxo fixo nunca pediu."
+    d: "Cola repetida escrita à mão multiplica manutenção em uma superfície crescente de ferramentas."

@@ -1,0 +1,16 @@
+id: pl300-q-0076
+exam: pl-300
+lang: pt-br
+scenario: "Usuários digitam perguntas como vendas por região no trimestre passado e esperam gráficos sensatos, mas as respostas usam nomes de campos crípticos."
+question: "Qual trabalho no modelo melhora mais o Q&A? (Escolha uma.)"
+options:
+  - { id: a, text: "Renomear campos em linguagem do usuário e adicionar sinônimos para termos comuns" }
+  - { id: b, text: "Publicar mais favoritos" }
+  - { id: c, text: "Habilitar a filtragem bidirecional" }
+  - { id: d, text: "Adicionar linhas constantes a cada visual" }
+explanation:
+  correct: "O Q&A constrói visuais a partir de nomes de campos e sinônimos, então a nomeação em linguagem de negócio é o ponto de alavanca."
+  wrong:
+    b: "Favoritos apresentam estados salvos e não melhoram o mapeamento em linguagem natural."
+    c: "A direção de filtro não ensina vocabulário ao Q&A."
+    d: "Linhas de referência não afetam a análise da pergunta."

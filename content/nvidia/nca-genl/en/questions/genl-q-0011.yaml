@@ -1,0 +1,35 @@
+id: genl-q-0011
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Retrieved chunks contain single sentences whose product and condition are unclear without their headings. Answers quote fragments that mislead users."
+question: "What chunking change should be tried first?"
+options:
+  - { id: a, text: "Chunk at paragraph or heading boundaries and prepend the document title and section path to each chunk" }
+  - { id: b, text: "Make chunks much smaller so each sentence stands alone without heading context" }
+  - { id: c, text: "Remove titles and metadata so retrieval ranks pure answer text only" }
+  - { id: d, text: "Store whole manuals as single chunks so nothing loses context" }
+answer: [a]
+explanation:
+  correct: "Titled, section aware chunks preserve the context that makes a passage understandable while staying small enough to rank well."
+  wrong:
+    b: "Smaller fragments worsen the missing context problem that produced the misleading quotes."
+    c: "Titles and metadata are the context carriers, so removing them deepens the defect."
+    d: "Whole manuals dilute relevance and waste prompt budget, replacing one retrieval fault with another."
+sources:
+  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
+    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/cuvs/getting-started/introduction/vector-database
+    title: "What Is a Vector Database? NVIDIA cuVS (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["vector database", "vector search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

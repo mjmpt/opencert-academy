@@ -1,0 +1,16 @@
+id: a86-q-0084
+exam: hpe6-a86
+lang: es
+scenario: "Tras una rotación de contraseña de monitorización, tres switches desaparecen de los paneles durante un mes mientras las aulas no informan de fallos. Las credenciales en la plataforma de polling nunca se actualizaron."
+question: "¿Qué diseño de rutina previene el punto ciego?"
+options:
+  - { id: a, text: "Rotar contraseñas en silencio y descubrir los huecos desde las reclamaciones" }
+  - { id: b, text: "Desactivar el polling para los switches con contraseñas cambiadas" }
+  - { id: c, text: "Revisar los paneles solo durante las averías" }
+  - { id: d, text: "Rote las credenciales del dispositivo y los secretos de la plataforma de monitorización en el mismo movimiento de lista de comprobación, con prueba de alcanzabilidad después" }
+explanation:
+  correct: "La rotación de credenciales debe actualizar a los consumidores de gestión en el mismo movimiento, demostrado por la alcanzabilidad por polling, o los dispositivos gestionados se vuelven invisibles por procedimiento."
+  wrong:
+    a: "La rotación silenciosa fabrica puntos ciegos por diseño."
+    b: "Los switches sin polling son switches sin gestionar durante la duración del hueco."
+    c: "Revisar los paneles solo en averías renuncia a las tendencias y al aviso temprano."

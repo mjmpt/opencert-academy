@@ -1,0 +1,16 @@
+id: sap-q-0025
+exam: sap-c03
+lang: zh-hans
+scenario: "备份计划预期本地磁带式保管库处理，保留副本移到 AWS 低成本归档存储，采用保留工作流。"
+question: "哪 Storage Gateway 模式匹配磁带式运维？"
+options:
+  - { id: a, text: "存储模式 Volume Gateway" }
+  - { id: b, text: "Tape Gateway 呈现 S3 Glacier 存储类后备虚拟磁带库" }
+  - { id: c, text: "NFS 共享 File Gateway" }
+  - { id: d, text: "备份软件直传 S3 对象，无网关" }
+explanation:
+  correct: "Tape Gateway 为兼容备份软件模拟磁带库运维，保管库数据存 AWS Glacier 类。"
+  wrong:
+    a: "存储模式卷呈现带云快照块存储，而非磁带库语义。"
+    c: "文件共享服务文件协议而非磁带设备工作流。"
+    d: "直传绕过现有软件预期的磁带定向接口。"

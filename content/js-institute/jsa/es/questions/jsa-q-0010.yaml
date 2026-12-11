@@ -1,0 +1,16 @@
+id: jsa-q-0010
+exam: jsa
+lang: es
+scenario: "Un objeto contador informa de su conteo actual mediante un método que usa `this`."
+question: "El código ejecuta `const c = { n: 5, read() { return this.n; } }; console.log(c.read());` El número impreso es ____."
+options:
+  - { id: a, text: "undefined" }
+  - { id: b, text: "5" }
+  - { id: c, text: "this.n" }
+  - { id: d, text: "read" }
+explanation:
+  correct: "Llamar `c.read()` pone `this` en `c`, así que `this.n` lee el valor 5."
+  wrong:
+    a: "El método se llama en el objeto, así que `this` está enlazado y el valor está presente."
+    c: "La expresión devuelve el valor, en lugar de imprimir su propio texto fuente."
+    d: "El resultado es el número devuelto, no el nombre del método."

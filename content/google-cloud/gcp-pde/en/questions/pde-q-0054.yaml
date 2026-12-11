@@ -1,0 +1,35 @@
+id: pde-q-0054
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Training rows join today customer lifetime spend onto predictions made last year. Production scoring uses spend known at prediction time instead."
+question: "Which preparation pattern removes the skew?"
+options:
+  - { id: a, text: "Use the latest feature snapshot for all historical rows" }
+  - { id: b, text: "Point in time as of joins using feature values effective on the prediction date" }
+  - { id: c, text: "Shuffle training rows to hide temporal differences" }
+  - { id: d, text: "Train on a random split across all years" }
+answer: [b]
+explanation:
+  correct: "As of correctness makes each training row see exactly what serving knew at prediction, removing train serve skew."
+  wrong:
+    a: "Latest snapshots leak future values into history."
+    c: "Shuffling hides but does not fix temporal leakage."
+    d: "Random splits across years leak the future into training."
+sources:
+  - url: https://cloud.google.com/vertex-ai/docs/pipelines/introduction
+    title: "Introduction to Vertex AI Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["pipelines"]
+  - url: https://cloud.google.com/aiplatform/docs/training/overview
+    title: "Training overview in Vertex AI (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["training"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

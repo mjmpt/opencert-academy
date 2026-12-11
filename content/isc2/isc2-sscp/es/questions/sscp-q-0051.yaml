@@ -1,0 +1,16 @@
+id: sscp-q-0051
+exam: isc2-sscp
+lang: es
+scenario: "Los registros de personas inquilinas enfrentan un riesgo de divulgación ilícita. La gerencia propone comprar un seguro y no cambiar nada en las salvaguardas técnicas ni procedimentales."
+question: "¿Qué tiene de erróneo ese plan de tratamiento?"
+options:
+  - { id: a, text: "Los controles no pueden reducir la probabilidad de divulgación" }
+  - { id: b, text: "El seguro no está disponible para eventos de privacidad" }
+  - { id: c, text: "La transferencia desplaza algo de consecuencia financiera pero permanecen la responsabilidad y los deberes de prevención" }
+  - { id: d, text: "El seguro siempre elimina el riesgo residual" }
+explanation:
+  correct: "La transferencia no retira el deber de proteger a personas y datos ni la necesidad de controles de mitigación."
+  wrong:
+    a: "El parcheo, el control de acceso y la minimización pueden reducir probabilidad e impacto."
+    b: "Los productos de ciberseguro sí existen para muchos eventos de privacidad."
+    d: "El riesgo residual permanece tras la transferencia financiera."

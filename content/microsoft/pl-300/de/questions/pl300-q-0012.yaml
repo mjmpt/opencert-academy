@@ -1,0 +1,16 @@
+id: pl300-q-0012
+exam: pl-300
+lang: de
+scenario: "Die Summen sind nach dem Laden aufgebläht. Die Profilierung zeigt, der Kandidatenschlüssel CustomerID wiederholt sich im Auszug der Kundendimension."
+question: "Was sollte vor der Modellierung geschehen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Eine Viele-zu-viele-Beziehung bauen, um Duplikate aufzunehmen" }
+  - { id: b, text: "Duplikate am vollständigen Kandidatenschlüssel in Power Query entfernen" }
+  - { id: c, text: "Die Duplikate in einem Measure zusammenaddieren" }
+  - { id: d, text: "Die Dimensionstabelle aus der Berichtsansicht ausblenden" }
+explanation:
+  correct: "Doppelte Dimensionsmitglieder brechen das Versprechen einer Zeile pro Schlüssel, sodass die Deduplizierung am vollständigen Schlüssel in der Abfrage geschehen muss."
+  wrong:
+    a: "Die Behandlung von Viele-zu-viele repariert keine Dimension, die eine Zeile pro Mitglied halten sollte."
+    c: "Duplikate in DAX zu summieren übermalt einen Ladefehler."
+    d: "Die Tabelle auszublenden lässt die doppelten Schlüssel im Modell."

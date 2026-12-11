@@ -1,0 +1,31 @@
+id: pmle-q-0020
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A pricing notebook wins only when cells run out of order. Run top to bottom from a fresh kernel, results collapse."
+question: "What should happen before trusting the prototype?"
+options:
+  - { id: a, text: "Restart and run top to bottom, then extract a script path to production" }
+  - { id: b, text: "Tune the model in the same session state" }
+  - { id: c, text: "Screenshot the winning cells for the report" }
+  - { id: d, text: "Increase the notebook machine size" }
+answer: [a]
+explanation:
+  correct: "Clean top to bottom execution exposes hidden state, and promotion requires a rerunnable script rather than session artefacts."
+  wrong:
+    b: "Session state is exactly what clean execution tests for."
+    c: "Screenshots document a result nobody can reproduce."
+    d: "Bigger machines do not fix execution order dependencies."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction
+    title: "Introduction to Agent Platform Workbench (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Agent Platform Workbench"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0035
+exam: pl-300
+lang: fr
+scenario: "La descente Year vers Quarter vers Month exige des constructions manuelles à plusieurs champs sur chaque visuel, et les noms de mois apparaissent désordonnés."
+question: "Quelles fonctionnalités du modèle traitent les deux symptômes ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Du texte d'année et de mois dénormalisé sur chaque ligne de fait" }
+  - { id: b, text: "Une hiérarchie de dates plus des attributs de mois triés par numéro de mois dans une table calendrier" }
+  - { id: c, text: "Des colonnes de mois texte triées alphabétiquement sur la table de faits" }
+  - { id: d, text: "Plus de signets sur chaque page" }
+explanation:
+  correct: "Les hiérarchies encodent les chemins de descente, et un calendrier avec un tri par numéro de mois présente les mois chronologiquement."
+  wrong:
+    a: "Du texte répété sur les faits abandonne le modèle calendrier."
+    c: "Le tri alphabétique du texte place April avant January et vit sur la mauvaise table."
+    d: "Les signets stockent des vues plutôt que la structure de descente."

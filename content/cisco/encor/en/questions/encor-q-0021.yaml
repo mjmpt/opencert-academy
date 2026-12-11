@@ -1,0 +1,31 @@
+id: encor-q-0021
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A WAN edge hands traffic from a 100 Mbps interface to a 40 Mbps provider service. The provider policer drops bursts at its boundary before the router queue can prioritize voice. The team can shape or police bulk traffic on the router outbound."
+question: "Which action aligns router queueing with the slower provider service?"
+options:
+  - { id: a, text: "Police inbound at the provider boundary so excess packets vanish before voice is classified" }
+  - { id: b, text: "Shape outbound bulk classes to the service rate so excess packets wait in router queues under QoS control" }
+  - { id: c, text: "Raise the physical interface speed statement without changing the provider contract" }
+  - { id: d, text: "Mark bulk traffic EF so the provider queue treats bursts as voice" }
+answer: [b]
+explanation:
+  correct: "Outbound shaping holds excess bulk packets in controlled router queues at the service rate. Voice priority then operates inside the shaped budget instead of losing packets at the upstream policer."
+  wrong:
+    a: "Inbound policing at the provider does not create local queues for outbound voice ordering."
+    c: "Interface speed labels do not change the contracted service rate that causes provider drops."
+    d: "Marking bulk as voice destroys class meaning and still leaves bursts above the service rate."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2697.txt
+    title: "RFC 2697, A Single Rate Three Color Marker (IETF)"
+    checked: 2026-12-10
+    expect: ["Single Rate Three Color Marker"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

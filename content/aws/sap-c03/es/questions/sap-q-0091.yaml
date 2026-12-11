@@ -1,0 +1,16 @@
+id: sap-q-0091
+exam: sap-c03
+lang: es
+scenario: "El tráfico anómalo de un inquilino consume la capacidad compartida de API y degrada a cada cliente. La plataforma hoy tiene un pool compartido sin límites por inquilino."
+question: "¿Qué patrón de aislamiento acota a la vecina ruidosa?"
+options:
+  - { id: a, text: "Subir la capacidad total indefinidamente" }
+  - { id: b, text: "Bulkheads por inquilino con capacidad reservada, límites de tasa y cuotas por cliente sobre dependencias compartidas" }
+  - { id: c, text: "Reiniciar el servicio compartido cuando un inquilino se comporta mal" }
+  - { id: d, text: "Mover al inquilino ruidoso a un endpoint público fuera de la plataforma" }
+explanation:
+  correct: "Los bulkheads, las reservas y los límites por inquilino contienen el fallo o la sobrecarga de un inquilino para que la capacidad compartida de otras sobreviva."
+  wrong:
+    a: "La capacidad sin límite sube el coste sin acotar el comportamiento del inquilino."
+    c: "Los reinicios castigan a todos los inquilinos y no cambian el consumo por inquilino."
+    d: "Exiliar inquilinos sin un patrón gobernado rompe el diseño de tenencia."

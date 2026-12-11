@@ -1,0 +1,31 @@
+id: cgrc-q-0054
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two senior engineers support three migrations at full rigor. Hardware lead times are six months. What must the strategy show?"
+question: "What must a credible implementation timeline show?"
+options:
+  - { id: a, text: "Percent complete by workstream" }
+  - { id: b, text: "Dependencies, procurement lead times, staffing capacity and buffers" }
+  - { id: c, text: "A single public launch date" }
+  - { id: d, text: "Vendor roadmap milestones only" }
+answer: [b]
+explanation:
+  correct: "Credible timelines integrate capacity and lead times with dependency order. Percent estimates hide the constraints that determine delivery."
+  wrong:
+    a: "Estimates without artifacts mislead governance."
+    c: "Single dates without options hide risk choices."
+    d: "Vendor milestones omit internal dependencies."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

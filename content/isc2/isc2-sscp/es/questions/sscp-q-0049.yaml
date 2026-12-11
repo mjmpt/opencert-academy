@@ -1,0 +1,16 @@
+id: sscp-q-0049
+exam: isc2-sscp
+lang: es
+scenario: "Un consejo revisa el ransomware en registros de personas inquilinas, un archivo en papel inundado, y un paquete contable sin soporte antes de decidir tratamientos."
+question: "¿Qué primer paso debe preceder a elegir controles?"
+options:
+  - { id: a, text: "Evalúe activos, amenazas, vulnerabilidades, probabilidad e impacto para clasificar riesgos" }
+  - { id: b, text: "Acepte todos los riesgos porque los incidentes son raros" }
+  - { id: c, text: "Pregunte a proveedores qué productos son más populares" }
+  - { id: d, text: "Compre un ciberseguro para los tres" }
+explanation:
+  correct: "La gestión de riesgos clasifica combinaciones creíbles de amenaza y vulnerabilidad frente al apetito antes de elegir el gasto en tratamiento."
+  wrong:
+    b: "La aceptación general ignora probabilidad, impacto y deberes legales."
+    c: "La popularidad no mide el riesgo organizativo."
+    d: "El seguro es una opción de tratamiento a elegir tras la evaluación, no la evaluación misma."

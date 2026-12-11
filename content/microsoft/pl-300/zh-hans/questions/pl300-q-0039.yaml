@@ -1,0 +1,16 @@
+id: pl300-q-0039
+exam: pl-300
+lang: zh-hans
+scenario: "占总计份额度量值必须在分母中忽略 Region 切片器，同时保留 Year 切片器。"
+question: "补全模式：CALCULATE(SUM(FactOrders[Amount]), ____(DimCustomer[Region]))"
+options:
+  - { id: a, text: "SELECTEDVALUE" }
+  - { id: b, text: "ALL" }
+  - { id: c, text: "VALUES" }
+  - { id: d, text: "FILTER" }
+explanation:
+  correct: "Region 列上的 ALL 在 CALCULATE 内部仅清除该列筛选，其他切片器如 Year 保持活动。"
+  wrong:
+    a: "SELECTEDVALUE 返回一个选中值，而不是清除筛选。"
+    c: "VALUES 返回可见成员，而不是清除筛选。"
+    d: "FILTER 返回筛选表，不是此处的清除筛选模式。"

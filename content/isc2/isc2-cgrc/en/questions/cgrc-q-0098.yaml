@@ -1,0 +1,31 @@
+id: cgrc-q-0098
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Milestones slip twice and the plan dates quietly move in the tracker. No escalation occurs. What governance link is missing?"
+question: "What link prevents silent milestone slipping?"
+options:
+  - { id: a, text: "Longer tracker retention" }
+  - { id: b, text: "Exception records with escalation triggers to governance on misses" }
+  - { id: c, text: "More detailed task lists" }
+  - { id: d, text: "Assessor notification alone" }
+answer: [b]
+explanation:
+  correct: "Aging items need triggers that resurface risk acceptance at governance. Silent rescheduling converts managed exceptions into forgotten exposure."
+  wrong:
+    a: "Retention preserves history without forcing decisions."
+    c: "Detail without escalation still slips quietly."
+    d: "Notification without authority decides nothing."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

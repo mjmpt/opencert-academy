@@ -1,0 +1,16 @@
+id: sap-q-0035
+exam: sap-c03
+lang: es
+scenario: "Los informes de fin de mes corren contra el primario de pedidos y ralentizan el pago. Los informes toleran datos con minutos de antigüedad, mientras el pago escribe debe ver datos actuales."
+question: "¿Cómo debe separarse la carga de lectura?"
+options:
+  - { id: a, text: "Apuntar los informes a una réplica de lectura replicada asincrónicamente o una copia de warehouse, manteniendo las escrituras en el primario" }
+  - { id: b, text: "Apuntar las escrituras de pago a la réplica de lectura por equilibrio" }
+  - { id: c, text: "Ejecutar los informes en el primario con bloqueos de mayor prioridad" }
+  - { id: d, text: "Copiar toda la base de datos a portátiles para informes" }
+explanation:
+  correct: "Una réplica asíncrona o un warehouse sirve los informes sin competir con las escrituras transaccionales, aceptando un retardo medido para la frescura de informes."
+  wrong:
+    b: "Las réplicas no aceptan el flujo de escritura en este patrón para equilibrar el pago."
+    c: "Los bloqueos por prioridad en el primario aún hacen que informes y pago compartan el mismo recurso."
+    d: "Las copias en portátiles son incontroladas, obsoletas y un riesgo de gobernanza."

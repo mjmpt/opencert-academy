@@ -1,0 +1,16 @@
+id: pl300-q-0032
+exam: pl-300
+lang: zh-hant
+scenario: "OrderDateID 與 DimDate 有有效關係。ShipDateID 也關聯到 DimDate，兩個日期切片器都以不可預測的方式影響每個度量值。"
+question: "下列哪種設計最有紀律？（請選一項。）"
+options:
+  - { id: a, text: "啟用兩條關係並啟用雙向篩選" }
+  - { id: b, text: "保持一條有效日期路徑，並在特定度量值中以 USERELATIONSHIP 啟用出貨日期路徑" }
+  - { id: c, text: "刪除行事曆資料表" }
+  - { id: d, text: "依月份名稱文字加入出貨日期" }
+explanation:
+  correct: "一條有效路徑避免含糊，度量值內的 USERELATIONSHIP 則刻意呼叫替代的出貨日期路徑。"
+  wrong:
+    a: "兩條含糊的有效路徑加上雙向篩選，會讓結果不可預測。"
+    c: "刪除行事曆會移除度量值需要的共用日期屬性。"
+    d: "依月份名稱加入會遺失日粒度與精確日期篩選。"

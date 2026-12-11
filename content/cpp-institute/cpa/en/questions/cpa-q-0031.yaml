@@ -1,0 +1,31 @@
+id: cpa-q-0031
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A reading classifier assigns a level from three exclusive ranges."
+question: "What level is stored when reading is 7?\n\n```cpp\nint level = 0;\nif (reading >= 10) {\n    level = 3;\n} else if (reading >= 5) {\n    level = 2;\n} else {\n    level = 1;\n}\n```"
+options:
+  - { id: a, text: "3" }
+  - { id: b, text: "2" }
+  - { id: c, text: "1" }
+  - { id: d, text: "0" }
+answer: [b]
+explanation:
+  correct: "The first test fails and the second passes, so the chain stores level 2 and skips the rest."
+  wrong:
+    a: "3 requires reading>=10 to be true, but 7 fails that first test."
+    c: "1 is the final else value, reached only when both earlier tests fail."
+    d: "0 is the initial value and every branch of the chain overwrites it."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp
+    title: "Expressions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Expressions", "precedence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

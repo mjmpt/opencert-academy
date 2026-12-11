@@ -1,0 +1,17 @@
+id: pl300-q-0051
+exam: pl-300
+lang: it
+scenario: "Un team alle prese con un report lento sta scrivendo il Suo accordo di lavoro sulle prestazioni per i ticket futuri."
+question: "Quali due affermazioni descrivono una pratica solida sulle prestazioni? (Ne scelga due.)"
+options:
+  - { id: a, text: "Riscrivere prima le misure per ogni pagina lenta indipendentemente dalla causa" }
+  - { id: b, text: "Fidarsi di correzioni automatiche senza numeri di riferimento" }
+  - { id: c, text: "Misurare prima di cambiare, quindi rimisurare dopo una modifica alla volta" }
+  - { id: d, text: "Nascondere grandi colonne per ridurre la dimensione del modello" }
+  - { id: e, text: "Preferire la rimozione delle colonne e la riduzione della cardinalità al nasconderle" }
+explanation:
+  correct: "La misurazione di riferimento, una modifica alla volta e la vera riduzione della dimensione sono le abitudini di ottimizzazione affidabili."
+  wrong:
+    a: "Le riscritture delle misure vengono per ultime quando la causa è struttura o volume."
+    b: "Le modifiche non misurate non possono provare un miglioramento."
+    d: "Nascondere non riduce la dimensione del modello importato."

@@ -1,0 +1,16 @@
+id: sap-q-0098
+exam: sap-c03
+lang: pt-br
+scenario: "Um template de base de logging e de rede deve existir corretamente em quarenta contas. Os engenheiros hoje o implantam manualmente, conta a conta, com resultados inconsistentes."
+question: "Qual padrão do CloudFormation implanta linhas de base na escala do ambiente?"
+options:
+  - { id: a, text: "StackSets do CloudFormation, administrados centralmente, com implantação percentual faseada e funções delimitadas de destino" }
+  - { id: b, text: "Quarenta pilhas criadas manualmente, a partir de sessões no console" }
+  - { id: c, text: "Uma única pilha na conta de gerenciamento, que alcança as contas membro sem funções" }
+  - { id: d, text: "Enviar templates por e-mail aos donos das contas, para aplicação em autosserviço" }
+explanation:
+  correct: "StackSets distribuem um template governado entre contas e Regions, a partir de um ponto central de administração, com controle de implantação limitando o raio de impacto de defeitos."
+  wrong:
+    b: "Pilhas manuais por conta reproduzem linhas de base inconsistentes."
+    c: "Uma pilha de gerenciamento, sem funções nas contas de destino, não consegue provisionar recursos membro."
+    d: "Templates enviados por e-mail dependem de execução local inconsistente."

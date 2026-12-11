@@ -1,0 +1,31 @@
+id: jncis-q-0022
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two uplinks reach the same root. Raising the cost on the slow uplink from 2000 to 20000 moves the root port to the fast uplink on the access switch."
+question: "What did the cost change control?"
+options:
+  - { id: a, text: "Which bridge becomes root" }
+  - { id: b, text: "Which port faces the root" }
+  - { id: c, text: "Whether the port is edge" }
+  - { id: d, text: "The bridge priority increment" }
+answer: [b]
+explanation:
+  correct: "Port cost feeds root port selection on each bridge. Higher cost makes that path less attractive toward the root, so the lower cost uplink becomes the root port. Bridge priority alone elects the root bridge."
+  wrong:
+    a: "Bridge priority elects the root; cost steers ports toward it."
+    c: "Edge is a separate interface mode statement."
+    d: "Priority increments are bridge settings, not interface costs."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
+    title: "Configuring RSTP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Rapid Spanning Tree Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sscp-q-0096
+exam: isc2-sscp
+lang: es
+scenario: "Subdominios olvidados guardan certificados cerca del vencimiento sin responsables, lo cual causa interrupciones repetidas y renovaciones de emergencia."
+question: "¿Qué disciplina de PKI falta?"
+options:
+  - { id: a, text: "Periodos de validez más largos para todo" }
+  - { id: b, text: "Inventario de certificados con responsables, alertas de vencimiento y procedimientos de renovación" }
+  - { id: c, text: "Más capacitación de usuarios para hacer clic" }
+  - { id: d, text: "Publicación de la clave raíz" }
+explanation:
+  correct: "Los vínculos de confianza deben inventariarse y renovarse bajo propiedad nombrada antes de que el vencimiento rompa el servicio."
+  wrong:
+    a: "Una validez más larga aumenta la exposición y aún vence sin gestión."
+    c: "Los usuarios no deberían superar con clics los fallos de validación como rutina."
+    d: "Las claves raíz deben permanecer protegidas, nunca publicarse."

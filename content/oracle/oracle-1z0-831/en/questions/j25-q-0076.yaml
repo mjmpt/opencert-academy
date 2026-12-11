@@ -1,0 +1,35 @@
+id: j25-q-0076
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-9.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A log writer buffers characters and the tool exits through an exception path without calling close. The last log record is missing from the file on every such exit."
+question: "Which mechanism guarantees the buffered tail reaches the file on the exception path?"
+options:
+  - { id: a, text: "Making the writer fields static so the buffer survives for the next process run" }
+  - { id: b, text: "Setting the writer buffer size to zero so every write is unbuffered" }
+  - { id: c, text: "Flushing inside a catch block that rethrows after the flush call" }
+  - { id: d, text: "Declaring the writer in a try-with-resources header so closing flushes it on every exit path" }
+answer: [d]
+explanation:
+  correct: "Try-with-resources closes header resources as the block exits by any path, and closing a buffered writer flushes its remaining characters. The exception path therefore delivers the tail record before propagation continues."
+  wrong:
+    a: "Static state dies with the process, and the next run starts with an empty buffer regardless. The missing record was never written to disk in the failed run, so survival across runs cannot recover it."
+    b: "An unbuffered writer would indeed push each write immediately, at the cost of a system call per character that bufferingexists to avoid. The reviewed repair keeps buffering and guarantees the close flush instead."
+    c: "A catch flush can work for one known exception path but misses return, break and other abrupt exits that bypass that catch. The guarantee the scenario needs covers every exit path from the block, which a single catch does not."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+    title: "The try-with-resources Statement (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["try-with-resources", "autocloseable"]
+  - url: https://docs.oracle.com/javase/tutorial/essential/io/file.html
+    title: "Reading, Writing, and Creating Files (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["reading, writing, and creating files"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

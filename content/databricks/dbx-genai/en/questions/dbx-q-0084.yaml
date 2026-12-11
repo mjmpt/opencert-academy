@@ -1,0 +1,35 @@
+id: dbx-q-0084
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.12]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Production failures surprise the team because no harvested cases entered evaluation."
+question: "How should surprising production traces enter the lifecycle?"
+options:
+  - { id: a, text: "Keep labelled pre release evaluation separate from live monitoring, sharing scorers without merging phases" }
+  - { id: b, text: "Treat the pre release pass as a permanent guarantee under live traffic change" }
+  - { id: c, text: "Call live dashboard watching an evaluation of the next candidate version" }
+  - { id: d, text: "Use different scorers offline and online so production drops cannot be compared" }
+answer: [a]
+explanation:
+  correct: "Evaluation proves a version on labelled data before release. Monitoring observes shipped behaviour under uncontrolled traffic. Shared scorers keep results comparable while phase conclusions stay scoped."
+  wrong:
+    b: "Offline proof expires when corpora, traffic, prompts, or models change after release."
+    c: "Live observation cannot prove an unshipped candidate beats the incumbent cleanly."
+    d: "Different rulers offline and online destroy comparability between the phases."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+    title: "Set up production monitoring (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["production monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

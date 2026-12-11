@@ -1,0 +1,31 @@
+id: sscp-q-0116
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An appliance fails during a payment update and traffic passes uninspected for a week because fail open was a vendor default nobody chose."
+question: "What architecture record was missing?"
+options:
+  - { id: a, text: "Appliance colour scheme" }
+  - { id: b, text: "Explicit fail open or fail closed behaviour per crossing, with bypass approval and expiry" }
+  - { id: c, text: "Longer support contract wording" }
+  - { id: d, text: "More physical rack labels" }
+answer: [b]
+explanation:
+  correct: "Failure behaviour is a risk decision per path, requiring approved bypass paths with owners and expiry."
+  wrong:
+    a: "Appearance does not decide inspection loss during outages."
+    c: "Contract length does not specify path failure behaviour."
+    d: "Labels do not authorise or bound bypass risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

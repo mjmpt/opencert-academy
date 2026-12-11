@@ -1,0 +1,31 @@
+id: jncis-q-0007
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two switches trunk between them. Tagged VLANs 10 and 20 work both ways, but untagged traffic arrives in VLAN 10 on one side and VLAN 999 on the other."
+question: "What is the most likely fault?"
+options:
+  - { id: a, text: "VLAN 10 is missing from members" }
+  - { id: b, text: "802.1Q tags are stripped on access ports" }
+  - { id: c, text: "Native VLAN mismatch between trunk ends" }
+  - { id: d, text: "Voice VLAN is enabled on the trunk" }
+answer: [c]
+explanation:
+  correct: "Untagged frames on a trunk belong to the native VLAN. When the two ends disagree on native-vlan-id, untagged traffic silently lands in different VLANs at each side while tagged VLANs keep working."
+  wrong:
+    a: "A missing member would break tagged VLAN 10 in one direction, not remap untagged traffic."
+    b: "Access ports carry no tags to hosts by design; that does not explain the trunk remap."
+    d: "Voice VLAN is an access port feature and does not remap trunk native traffic."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

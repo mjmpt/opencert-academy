@@ -1,0 +1,16 @@
+id: dbx-q-0036
+exam: dbx-genai
+lang: pt-br
+scenario: "Trechos corretos existem no corpus, mas raramente aparecem perto do topo dos resultados."
+question: "Qual desenho de avaliação isola se recuperação ou geração causa as falhas?"
+options:
+  - { id: a, text: "Meça classificação em conjunto rotulado com trechos aceitáveis e classifique falhas por etapa" }
+  - { id: b, text: "Pontue fluência da resposta final e troque o modelo de chat quando respostas decepcionam" }
+  - { id: c, text: "Mude as perguntas rotuladas entre experimentos para cada desenho enfrentar testes mais amigáveis" }
+  - { id: d, text: "Relate uma média única de satisfação sem inspecionar resultados individuais classificados" }
+explanation:
+  correct: "A recuperação deve ser medida separadamente da geração. Perguntas rotuladas com identificadores aceitáveis de trecho, fixas entre experimentos, mais classificação de falhas revelam qual etapa repara qual falha."
+  wrong:
+    b: "Fluência da resposta mistura falhas de recuperação e geração, levando a trocas na camada errada."
+    c: "Mover perguntas entre experimentos torna cada comparação sem sentido."
+    d: "Médias escondem falhas sistemáticas que a inspeção de classificações individuais expõe por classe."

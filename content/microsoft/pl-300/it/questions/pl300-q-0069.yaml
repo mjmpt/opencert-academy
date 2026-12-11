@@ -1,0 +1,16 @@
+id: pl300-q-0069
+exam: pl-300
+lang: it
+scenario: "Un tour con segnalibri pubblicati funziona sulla macchina dell'autore, ma i pulsanti appaiono morti per i lettori."
+question: "Qual è la causa probabile? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Manca il layout per telefono" }
+  - { id: b, text: "Le misure necessitano di DIVIDE" }
+  - { id: c, text: "Il calendario necessita di una gerarchia" }
+  - { id: d, text: "I segnalibri erano personali e non sono mai stati pubblicati con il report" }
+explanation:
+  correct: "Solo i segnalibri pubblicati viaggiano con il report; i segnalibri personali restano con l'account dell'autore."
+  wrong:
+    a: "Il layout per telefono influisce sulla disposizione su schermi piccoli, non sulla disponibilità dei segnalibri."
+    b: "DIVIDE protegge i rapporti e non pubblica i segnalibri."
+    c: "Le gerarchie influiscono sul drill, non sulle azioni dei pulsanti."

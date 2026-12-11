@@ -1,0 +1,16 @@
+id: sscp-q-0027
+exam: isc2-sscp
+lang: es
+scenario: "Las métricas muestran notificaciones crecientes tras una campaña mientras los clics también aumentan ligeramente, y el tiempo medio hasta notificar se reduce a la mitad."
+question: "¿Cómo debe interpretar esto la dirección del programa?"
+options:
+  - { id: a, text: "Motivo para dejar de medir el tiempo hasta notificar" }
+  - { id: b, text: "Fallo, porque cualquier clic significa que la capacitación falló" }
+  - { id: c, text: "Éxito en el comportamiento de detección, con coaching dirigido por datos de repetición" }
+  - { id: d, text: "Prueba de que las simulaciones deben volverse punitivas" }
+explanation:
+  correct: "Una notificación más rápida reduce el alcance del incidente, y los datos de comportamiento repetido pueden dirigir el apoyo donde se necesite."
+  wrong:
+    a: "El tiempo hasta notificar es una métrica conductual clave que merece conservarse."
+    b: "Los clics solos ignoran la notificación más rápida que limita el daño tras errores."
+    d: "El castigo suprimiría las ganancias de notificación de los datos."

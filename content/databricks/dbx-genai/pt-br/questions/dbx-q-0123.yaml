@@ -1,0 +1,16 @@
+id: dbx-q-0123
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma etapa repete escrita de seu resultado duas vezes e a próxima etapa lê ambas as cópias."
+question: "Qual comportamento de escrita torna novas tentativas de etapa seguras para leitores?"
+options:
+  - { id: a, text: "Mantenha estado intermediário apenas em texto de prompt entre reinicializações e novas tentativas" }
+  - { id: b, text: "Mescle transcrições de sessão e preferências de longo prazo em uma única loja indiferenciada" }
+  - { id: c, text: "Guarde estado de sessão e memória durável como registros governados com chave, com retenção e caminhos de exclusão" }
+  - { id: d, text: "Anexe resultados de etapas sob nova tentativa para etapas posteriores lerem duplicadas como atuais" }
+explanation:
+  correct: "Sessões delimitam uma interação e memória persiste entre conversas sob consentimento. Lojas estruturadas com chave sobrevivem a reinicializações, apoiam retomada idempotente e carregam disciplina de retenção mais exclusão."
+  wrong:
+    a: "Texto de prompt é uma renderização, então reinicializações e novas tentativas corrompem estado guardado apenas ali."
+    b: "Escopos mesclados vazam contexto de trabalho para memória durável e perdem limites de sessão."
+    d: "Anexar sob nova tentativa duplica resultados intermediários que leitores não distinguem."

@@ -1,0 +1,16 @@
+id: pl300-q-0081
+exam: pl-300
+lang: it
+scenario: "La creazione di un contenitore supportato da una fase della pipeline di distribuzione nel servizio usa un ____ workspace."
+question: "Completi il termine: ogni fase della pipeline assegna un ____ per contenere i Suoi elementi."
+options:
+  - { id: a, text: "dataset" }
+  - { id: b, text: "bookmark" }
+  - { id: c, text: "slicer" }
+  - { id: d, text: "workspace" }
+explanation:
+  correct: "Le fasi della pipeline di distribuzione assegnano aree di lavoro, perciò ogni fase contiene il proprio insieme di elementi distribuiti."
+  wrong:
+    a: "Un dataset è un elemento entro un'area di lavoro, non il contenitore della fase."
+    b: "Un segnalibro è una vista salvata entro un report."
+    c: "Uno slicer è un filtro di elemento visivo, non un contenitore di fase."

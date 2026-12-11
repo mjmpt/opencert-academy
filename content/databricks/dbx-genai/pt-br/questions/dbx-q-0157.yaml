@@ -1,0 +1,16 @@
+id: dbx-q-0157
+exam: dbx-genai
+lang: pt-br
+scenario: "Um incidente de campo se repete porque nenhum caso rastreado entrou no conjunto de avaliação."
+question: "O que deve acontecer com uma falha de campo rastreada antes do próximo lançamento?"
+options:
+  - { id: a, text: "Avalie apenas o texto final da resposta e aprove agentes que alcançaram respostas por ferramentas proibidas" }
+  - { id: b, text: "Avalie respostas salvas sem reexecutar o agente nem capturar traces de etapas" }
+  - { id: c, text: "Julgue cada versão em um conjunto de dados e conjunto de pontuadores diferente escolhido por lançamento" }
+  - { id: d, text: "Execute o agente em casos rotulados, capture traces do MLflow e pontue desfechos, trajetórias e etapas" }
+explanation:
+  correct: "A avaliação de agentes precisa de traces porque falhas vivem em escolhas e argumentos de ferramentas. Pontuadores de desfecho, trajetória e etapa sobre traces capturados bloqueiam versões em um conjunto rotulado fixo."
+  wrong:
+    a: "Caminhos proibidos se escondem atrás de texto final sortudo que a pontuação de desfecho não pode acusar."
+    b: "Texto salvo não contém chamadas de ferramentas, argumentos nem spans de evidência para pontuadores avaliarem."
+    c: "Mudar conjuntos de dados ou réguas entre versões destrói a comparabilidade das pontuações."

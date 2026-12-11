@@ -1,0 +1,16 @@
+id: dbx-q-0015
+exam: dbx-genai
+lang: pt-br
+scenario: "Um número de série conhecido pela ferramenta de garantia chega parafraseado e errado à etapa de busca em manual."
+question: "Qual forma de entrega preserva melhor o número de série entre etapas?"
+options:
+  - { id: a, text: "Envie a tarefa completa em várias etapas ao modelo em uma única chamada e confie que ele sequencie os passos" }
+  - { id: b, text: "Redija a resposta primeiro e depois verifique garantia, evidência e encaixe da peça contra o rascunho" }
+  - { id: c, text: "Defina ferramentas com contratos e sequencie-as por dependência de informação, redigindo somente após resultados existirem" }
+  - { id: d, text: "Passe resumos em prosa entre ferramentas para cada etapa ler contexto fluente" }
+explanation:
+  correct: "Raciocínio em várias etapas é ordem de dependência tornada explícita. Resultados de garantia alimentam busca em manual e verificações de compatibilidade, e a redação espera os três. Entregas estruturadas preservam os campos de que etapas posteriores precisam."
+  wrong:
+    a: "Um salto único do modelo inventa argumentos e números de peça quando etapas não executaram."
+    b: "Redigir primeiro ancora a resposta antes de fatos existirem para apoiá-la ou contradizê-la."
+    d: "Resumos em prosa descartam identificadores e campos exatos, compondo desvio em cada entrega."

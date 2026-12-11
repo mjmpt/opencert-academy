@@ -1,0 +1,17 @@
+id: pl300-q-0036
+exam: pl-300
+lang: de
+scenario: "Ein Dimensionsauszug enthält zwei Zeilen für denselben Produktschlüssel mit unterschiedlichen Kategorieschreibweisen."
+question: "Welche zwei Folgen entstehen, wenn er als Dimension geladen wird? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Kategoriefilter werden für dieses Produkt mehrdeutig" }
+  - { id: b, text: "Beziehungen verhalten sich, als wäre die Eins-Seite nicht eindeutig" }
+  - { id: c, text: "Summen halbieren sich automatisch zur Kompensation" }
+  - { id: d, text: "Die Kalendertabelle korrigiert die Schlüssel" }
+  - { id: e, text: "Measures benötigen keine Beziehungen mehr" }
+explanation:
+  correct: "Doppelte Dimensionsschlüssel brechen die Eindeutigkeit, machen Filter mehrdeutig und verletzen die Kardinalität, die Beziehungen voraussetzen."
+  wrong:
+    c: "Summen halbieren sich nach doppelten Schlüsseln nicht automatisch."
+    d: "Eine Kalendertabelle steht in keiner Beziehung zu Duplikaten bei Produktschlüsseln."
+    e: "Measures verlassen sich weiterhin auf Beziehungen, um Dimensionsfilter zu respektieren."

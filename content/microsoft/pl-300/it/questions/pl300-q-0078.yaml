@@ -1,0 +1,17 @@
+id: pl300-q-0078
+exam: pl-300
+lang: it
+scenario: "Gli interessati citano medie per ogni domanda in una riunione di indirizzo."
+question: "Quali due abbinamenti di statistica a domanda sono corretti? (Ne scelga due.)"
+options:
+  - { id: a, text: "La dimensione tipica dell'ordine sotto sbilanciamento richiede una somma di tutti gli ordini" }
+  - { id: b, text: "Le domande sull'intervallo futuro richiedono solo una linea costante" }
+  - { id: c, text: "Le domande sul livello di servizio richiedono la sola media" }
+  - { id: d, text: "La dimensione tipica dell'ordine sotto sbilanciamento richiede una mediana" }
+  - { id: e, text: "Le domande su dispersione e livello di servizio richiedono un percentile" }
+explanation:
+  correct: "Le mediane descrivono valori tipici sotto sbilanciamento, e i percentili rispondono a domande su dispersione e soglie che le medie occultano."
+  wrong:
+    a: "Una somma totale risponde a domande sui totali, non alla dimensione tipica dell'ordine."
+    b: "Gli intervalli futuri provengono da previsioni con bande, non da linee costanti."
+    c: "Le medie nascondono il comportamento della coda da cui dipendono i livelli di servizio."

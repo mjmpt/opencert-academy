@@ -1,0 +1,35 @@
+id: dbx-q-0077
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.10]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Reviewers crown the top scorer while the panel also shows repeated safety failures."
+question: "Which reasoning error selects a model with safety failures from a quality lead?"
+options:
+  - { id: a, text: "Apply safety, format, and latency thresholds to the metric panel, then rank quality among survivors" }
+  - { id: b, text: "Select the highest quality scorer winner regardless of safety and latency failures" }
+  - { id: c, text: "Compare models evaluated under different prompts and evidence as if scores were fair" }
+  - { id: d, text: "Treat cheapest cost as a hard threshold that overrides safety failures" }
+answer: [a]
+explanation:
+  correct: "Experiment selection is threshold filtering over a panel. Hard application contracts eliminate candidates first, identical configurations make scores comparable, and the record names deciding metrics."
+  wrong:
+    b: "A quality lead cannot override safety failures or latency breaches in the same panel."
+    c: "Mismatched inputs and settings produce marketing numbers rather than comparable evidence."
+    d: "Cost is a preference among safe survivors, never a licence to fail safety thresholds."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+  - url: https://docs.databricks.com/aws/en/mlflow/
+    title: "MLflow on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["MLflow", "Unity Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

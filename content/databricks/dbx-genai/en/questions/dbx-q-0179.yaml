@@ -1,0 +1,35 @@
+id: dbx-q-0179
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-6.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two experts give conflicting expected answers with different policy rationales."
+question: "How should conflicting expert verdicts be recorded and resolved?"
+options:
+  - { id: a, text: "Collect expert comments in shared documents engineers skim when time permits" }
+  - { id: b, text: "Convert SME comments into labelled owned cases that gate releases and track recurrence" }
+  - { id: c, text: "Average expert disagreement away and encode the majority as ground truth silently" }
+  - { id: d, text: "Ship developer intuition fixes with no regression run over expert cases" }
+answer: [b]
+explanation:
+  correct: "SME feedback improves agents only as labelled cases with evidence, verdict, defect class, and owner. Disagreement becomes recorded design decisions, and accumulated cases gate promotion."
+  wrong:
+    a: "Skimmed comments cannot reproduce failures, route fixes, or prove recurrence stopped."
+    c: "Silent majorities corrupt labels and reintroduce policy ambiguity at release time."
+    d: "Intuition fixes without regression evidence let proven defects return undetected."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+    title: "Set up production monitoring (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["production monitoring"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

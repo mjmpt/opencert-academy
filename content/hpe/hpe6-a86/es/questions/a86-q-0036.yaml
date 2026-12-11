@@ -1,0 +1,16 @@
+id: a86-q-0036
+exam: hpe6-a86
+lang: es
+scenario: "Un único flujo grande de copia de seguridad a través de un LAG de cuatro miembros nunca supera la velocidad de un enlace miembro, mientras muchos flujos de clientes agregan un rendimiento total alto."
+question: "¿Qué propiedad del LAG explica el resultado?"
+options:
+  - { id: a, text: "LACP limita la tasa de cada flujo a temporizadores lentos" }
+  - { id: b, text: "La interfaz lag descarta el tráfico por encima de la velocidad del miembro" }
+  - { id: c, text: "Spanning tree limita por diseño la tasa de flujos únicos" }
+  - { id: d, text: "El hash fija cada flujo a un miembro, así que un flujo no puede superar la velocidad del miembro" }
+explanation:
+  correct: "El hash de flujos distribuye las conversaciones entre miembros. Un único flujo permanece en un miembro y queda limitado a la velocidad de ese miembro, mientras muchos flujos usan el ancho del agregado."
+  wrong:
+    a: "Los temporizadores LACP gobiernan la frecuencia de intercambio del protocolo, no los límites de rendimiento por flujo."
+    b: "El agregado reenvía el flujo a velocidad de miembro en lugar de descartar el exceso como haría un policer."
+    c: "La topología de spanning tree ve un único enlace agregado lógico en este diseño."

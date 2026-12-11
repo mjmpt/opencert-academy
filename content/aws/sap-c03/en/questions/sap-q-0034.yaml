@@ -1,0 +1,31 @@
+id: sap-q-0034
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Users need full text search over product descriptions with relevance ranking. Queries currently scan a relational table and return slowly with poor ranking."
+question: "Which purpose built service fits the search pattern?"
+options:
+  - { id: a, text: "Amazon OpenSearch Service for inverted index full text search" }
+  - { id: b, text: "A larger RDS instance for the same table scans" }
+  - { id: c, text: "S3 storage class transitions for the product text" }
+  - { id: d, text: "ElastiCache with no index change" }
+answer: [a]
+explanation:
+  correct: "OpenSearch builds inverted indexes for full text search and relevance ranking, which relational scans cannot match efficiently."
+  wrong:
+    b: "Scaling the scanned table does not create index based relevance search."
+    c: "Storage classes change object storage cost, not text indexing behaviour."
+    d: "A cache without an index still needs the underlying slow query to miss or hit."
+sources:
+  - url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html
+    title: "What is Amazon OpenSearch Service (AWS)"
+    checked: 2026-12-10
+    expect: ["opensearch service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

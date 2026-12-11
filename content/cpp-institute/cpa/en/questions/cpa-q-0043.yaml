@@ -1,0 +1,31 @@
+id: cpa-q-0043
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Handlers for a base type and a derived type are listed in the wrong order for a derived throw."
+question: "A std::out_of_range is thrown. Handlers are listed catch (const std::exception&) first and catch (const std::out_of_range&) second. Which handler runs?"
+options:
+  - { id: a, text: "The out_of_range handler, as the most specific" }
+  - { id: b, text: "The std::exception handler" }
+  - { id: c, text: "The catch-all handler" }
+  - { id: d, text: "Neither, the program terminates" }
+answer: [b]
+explanation:
+  correct: "out_of_range derives from std::exception, handlers test in written order, and the first match wins."
+  wrong:
+    a: "Specificity does not reorder handlers; written order decides, and the base handler matches first."
+    c: "No catch-all is listed in this handler set, and a matching earlier handler stops the search."
+    d: "A matching handler exists first in the list, so no propagation to termination occurs."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/try-throw-and-catch-statements-cpp
+    title: "try, throw, and catch Statements (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["try block", "catch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

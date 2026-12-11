@@ -1,0 +1,31 @@
+id: encor-q-0079
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Catalyst Center becomes unreachable during a WAN outage. Existing switches keep forwarding from running configurations, but operators cannot push new templates or see fresh assurance views until management reachability returns."
+question: "Which limitation statement is correct?"
+options:
+  - { id: a, text: "All forwarding stops because the controller is the campus data plane" }
+  - { id: b, text: "Switches lose running configuration when controller sessions drop" }
+  - { id: c, text: "Templates already applied roll back automatically at controller loss" }
+  - { id: d, text: "Local forwarding continues from device state, while change and visibility depend on controller reachability" }
+answer: [d]
+explanation:
+  correct: "Devices retain and execute running configuration locally. Controller loss affects management, provisioning and aggregated visibility rather than basic forwarding from existing state."
+  wrong:
+    a: "Campus switches and routers are the forwarding devices. The controller manages and monitors them."
+    b: "Running configuration persists on devices subject to platform storage behavior. Controller session loss does not erase it as a rule."
+    c: "Applied templates remain device state until changed. No automatic rollback occurs merely because management reachability is lost."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411.txt
+    title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks (IETF)"
+    checked: 2026-12-10
+    expect: ["Simple Network Management Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0016
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A contract clause requires encryption the current product cannot meet, although health privacy law is satisfied. Sales wants to ignore the clause. What is correct?"
+question: "How should an unmet stricter contract clause be handled?"
+options:
+  - { id: a, text: "Ignore it because the law is satisfied" }
+  - { id: b, text: "Hide it in the crosswalk mapping" }
+  - { id: c, text: "Let sales sign and engineering discover later" }
+  - { id: d, text: "Treat it as a binding duty to renegotiate, redesign or accept by documented decision" }
+answer: [d]
+explanation:
+  correct: "Contract duties bind commercially even when law is met. Impossible clauses need negotiation, redesign or a documented risk decision before reliance."
+  wrong:
+    a: "Legal compliance does not cancel contract exposure."
+    b: "Concealment converts a manageable gap into breach risk."
+    c: "Late discovery is the failure the applicability register prevents."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

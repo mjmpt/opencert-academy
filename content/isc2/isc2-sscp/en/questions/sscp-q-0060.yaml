@@ -1,0 +1,31 @@
+id: sscp-q-0060
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Patching all workstations at once breaks a classroom application for a week, although a pilot class could have reported the fault first."
+question: "Which deployment practice was missing?"
+options:
+  - { id: a, text: "Severity scoring" }
+  - { id: b, text: "Patch rings starting with a pilot group and expanding under change control" }
+  - { id: c, text: "Longer scanner reports" }
+  - { id: d, text: "Printer validation" }
+answer: [b]
+explanation:
+  correct: "Ring deployment limits breakage blast radius and gathers evidence before broad rollout."
+  wrong:
+    a: "Scores prioritise flaws but do not stage deployment safely."
+    c: "Report length does not prevent faulty patch impact."
+    d: "Printer checks do not govern workstation patch waves."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-12-10
+    expect: ["Technical Guide to Information Security Testing and Assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0049
+exam: pl-300
+lang: pt-br
+scenario: "Um relatório DirectQuery fica lento conforme os usuários exploram novos caminhos de detalhamento. Consultas repetidas pedem totais diários por produto."
+question: "Qual otimização combina com o padrão? (Escolha uma.)"
+options:
+  - { id: a, text: "Mais colunas calculadas na tabela fato" }
+  - { id: b, text: "Modo personal de gateway em um laptop" }
+  - { id: c, text: "Favoritos para cada caminho de detalhamento" }
+  - { id: d, text: "Agregações no grão diário por produto para que consultas respondam a partir de resumos" }
+explanation:
+  correct: "Agregações pré-resumem consultas repetidas em um grão mais grosseiro, respondendo a caminhos comuns de detalhamento sem varrer o detalhe a cada vez."
+  wrong:
+    a: "Colunas calculadas adicionam detalhe armazenado e não resumem consultas DirectQuery."
+    b: "O modo de gateway não muda a economia do grão de consulta."
+    c: "Favoritos apresentam estados salvos em vez de acelerar consultas à fonte."

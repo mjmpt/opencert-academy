@@ -1,0 +1,31 @@
+id: cgrc-q-0101
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two findings remain contested without sufficient proof to change them. The program asks to delete them from the final report for cleanliness. What must happen instead?"
+question: "How should unresolved contested findings appear in final reports?"
+options:
+  - { id: a, text: "Ratings stand with dissent and both positions recorded" }
+  - { id: b, text: "Delete contested items for consensus" }
+  - { id: c, text: "Mark them satisfied pending debate" }
+  - { id: d, text: "Move them to an unpublished appendix" }
+answer: [a]
+explanation:
+  correct: "Preserved dissent tells authorizers what evidence proved and what owners believe. Deletion launders disagreement into false consensus."
+  wrong:
+    b: "Cleanliness is not an adjudication criterion."
+    c: "Pending debate does not satisfy requirements."
+    d: "Hidden appendices break relied upon transparency."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

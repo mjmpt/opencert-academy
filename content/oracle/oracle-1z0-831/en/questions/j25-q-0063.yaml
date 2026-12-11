@@ -1,0 +1,35 @@
+id: j25-q-0063
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-7.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A legacy tool ships as a jar whose manifest carries Main-Class naming its entry class. Operators run it with java -jar tool.jar on the class path."
+question: "Which part of the archive does the launcher read to find the entry point in this mode?"
+options:
+  - { id: a, text: "The Main-Class attribute in the jar manifest" }
+  - { id: b, text: "The module-info.class descriptor at the archive root" }
+  - { id: c, text: "The first class file alphabetically inside the archive" }
+  - { id: d, text: "A module-info.java source file beside the jar on disk" }
+answer: [a]
+explanation:
+  correct: "Classic jar launch reads Main-Class from META-INF/MANIFEST.MF and runs that class from the archive contents. That is the contract the legacy tool relies on, distinct from both module launch and source file mode naming."
+  wrong:
+    b: "Module descriptors govern modular launches by module name on the module path. In jar classic mode the launcher follows the manifest Main-Class attribute instead, and any descriptor in a classpath jar does not switch the launch into modular mode."
+    c: "Archive member order carries no entry point meaning for the launcher. Without a manifest attribute the launch fails with no main manifest attribute rather than guessing an alphabetical class."
+    d: "The launcher reads archive contents, not sibling source files in the working directory. Source file mode is a separate invocation that names a .java file explicitly to the launcher."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/specs/man/jar.html
+    title: "jar (Java SE 25 Tools)"
+    checked: 2026-12-10
+    expect: ["operation modes"]
+  - url: https://docs.oracle.com/javase/tutorial/deployment/jar/basicsindex.html
+    title: "Packaging Programs in JAR Files (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["jar file", "manifest"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

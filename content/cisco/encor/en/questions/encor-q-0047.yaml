@@ -1,0 +1,31 @@
+id: encor-q-0047
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A distribution link stops receiving BPDUs after a neighbor failure that does not shut the local interface. The switch briefly considers forwarding on the port as if it were designated, risking a loop until guard state blocks it."
+question: "Which guard addresses missing BPDUs?"
+options:
+  - { id: a, text: "Loop guard, because absent expected BPDUs move the port to a loop inconsistent state" }
+  - { id: b, text: "Root guard, because missing BPDUs are superior claims from the root" }
+  - { id: c, text: "BPDU guard, because every missing BPDU should errdisable host ports" }
+  - { id: d, text: "Portfast, because edge treatment prevents missing BPDU events on uplinks" }
+answer: [a]
+explanation:
+  correct: "Loop guard monitors expected BPDU arrival. When BPDUs stop without a topology reason, forwarding is blocked until messages resume."
+  wrong:
+    b: "Root guard reacts to superior BPDUs arriving from the wrong direction, the opposite event."
+    c: "BPDU guard reacts to BPDUs arriving on edge ports, not missing messages on uplinks."
+    d: "Portfast accelerates host port forwarding. It does not detect missing BPDUs on switch links."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323
+    title: "IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.1Q-2022"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

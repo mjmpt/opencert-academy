@@ -1,0 +1,35 @@
+id: j25-q-0040
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A batch importer wraps a whole file loop in one catch block for NumberFormatException. A malformed row in the middle aborts all remaining rows and the log never says which row failed."
+question: "Which handler placement matches the design requirement that one bad row must not abort the batch?"
+options:
+  - { id: a, text: "Catch NumberFormatException around each row parse so processing continues with the next row after logging the bad one" }
+  - { id: b, text: "Wrap the loop in a finally block so failed rows are processed again automatically" }
+  - { id: c, text: "Declare NumberFormatException in the method throws clause and let the caller retry the file" }
+  - { id: d, text: "Catch Exception around the whole loop so no failure can escape the method" }
+answer: [a]
+explanation:
+  correct: "Handling the unchecked parse failure at the row boundary contains the defect to that row. The loop then continues with the following rows, and the handler can record the row identity the whole loop catch could not supply."
+  wrong:
+    b: "Finally runs cleanup on exit paths and never retries processing. A finally block cannot continue a loop to the next row after an exception has been thrown inside it."
+    c: "Declaring the unchecked exception changes nothing at runtime, and retrying the whole file reproves the same malformed row. The requirement is per row containment, which a throws declaration does not provide."
+    d: "A broad whole loop catch still aborts the remaining rows on the first failure and hides the row identity in a generic handler. Breadth of catching does not restore continuation after the failure point."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html
+    title: "Exceptions (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["the catch or specify requirement", "the try block"]
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html
+    title: "Blocks, Statements, and Patterns (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["blocks, statements, and patterns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

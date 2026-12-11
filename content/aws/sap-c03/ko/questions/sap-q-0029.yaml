@@ -1,0 +1,16 @@
+id: sap-q-0029
+exam: sap-c03
+lang: ko
+scenario: "웹 애플리케이션은 다른 서비스 버전 URL 경로 라우팅과 AWS WAF 검사가 필요합니다. 별도 텔레메트리 시스템은 매우 높은 연결률 원시 TCP 전달이 필요합니다."
+question: "올바른 로드 밸런서 짝은 무엇입니까?"
+options:
+  - { id: a, text: "웹 경로와 WAF Application Load Balancer, TCP 텔레메트리 Network Load Balancer" }
+  - { id: b, text: "HTTP 경로 Network Load Balancer, 원시 TCP Application Load Balancer" }
+  - { id: c, text: "양쪽 워크로드 Classic Load Balancer" }
+  - { id: d, text: "로드 밸런서 없음, 각 인스턴스 퍼블릭 IP" }
+explanation:
+  correct: "ALB는 HTTP 인식 라우팅과 WAF 연결용 계층 7 동작하고 NLB는 텔레메트리 흐름 계층 4 규모로 TCP 전달합니다."
+  wrong:
+    b: "짝은 계층 바꿔 웹 경로 라우팅과 TCP HTTP 의미론 잃습니다."
+    c: "Classic Load Balancer에는 이 요구 현대 경로 라우팅과 현재 피처 지원이 없습니다."
+    d: "퍼블릭 인스턴스는 상태 검사, 존 분산, 중앙 인증서 처리 잃습니다."

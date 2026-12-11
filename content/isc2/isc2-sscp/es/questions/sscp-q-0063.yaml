@@ -1,0 +1,16 @@
+id: sscp-q-0063
+exam: isc2-sscp
+lang: es
+scenario: "Una plataforma muestra totales sanos mientras cuatro agentes de endpoint han estado silenciosos durante semanas en hosts sensibles."
+question: "¿Qué comprobación operativa falló?"
+options:
+  - { id: a, text: "La monitorización del vencimiento de certificados" }
+  - { id: b, text: "La ergonomía del teclado de analistas" }
+  - { id: c, text: "La conciliación de salud de alimentaciones y cobertura contra activos descubiertos, con investigación de hosts silenciosos" }
+  - { id: d, text: "La revisión del conteo de reglas de firewall" }
+explanation:
+  correct: "Las operaciones de monitorización deben vigilar a quienes vigilan mediante la cobertura y la salud de reenvío por fuente."
+  wrong:
+    a: "Las fechas de certificados son una preocupación separada de la plataforma."
+    b: "La ergonomía no explica la telemetría ausente de endpoints."
+    d: "Los conteos de reglas no prueban la cobertura de informes de agentes."

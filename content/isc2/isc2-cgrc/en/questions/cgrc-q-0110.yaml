@@ -1,0 +1,31 @@
+id: cgrc-q-0110
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retest across a new quarter sample shows zero missing approvals and workflow gates operating. The item meets its stated completion criteria. What happens?"
+question: "When may a POA&M item close?"
+options:
+  - { id: a, text: "When the fix activity is announced" }
+  - { id: b, text: "When resampling evidence meets completion criteria over a new period" }
+  - { id: c, text: "When one ticket looks perfect" }
+  - { id: d, text: "When the owner requests closure" }
+answer: [b]
+explanation:
+  correct: "Closure follows verified operation against criteria set at planning. Activity and requests initiate verification, they do not replace it."
+  wrong:
+    a: "Announcements precede evidence."
+    c: "Perfection in one artifact is not period operation."
+    d: "Owner requests trigger retest, not automatic closure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0001
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hospital portal cannot meet every control before launch. The project manager says the signed vendor contract makes the risk the vendor problem. Who should accept the residual risk for patient data?"
+question: "Who owns acceptance of residual risk for the portal patient data?"
+options:
+  - { id: a, text: "The hospital role accountable for patient data risk, within delegation limits" }
+  - { id: b, text: "The vendor project manager" }
+  - { id: c, text: "The portal development team lead" }
+  - { id: d, text: "The hospital network administrator" }
+answer: [a]
+explanation:
+  correct: "Accountability for patient data stays with the organization role that owns that risk. A contract allocates vendor tasks and remedies, it does not transfer the data owner accountability."
+  wrong:
+    b: "A vendor manages contracted tasks, not the hospital accountability for its patient data."
+    c: "A development lead can recommend options but cannot accept risk above delegated authority."
+    d: "An administrator operates controls and cannot accept enterprise risk on behalf of the data owner."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

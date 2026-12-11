@@ -1,0 +1,31 @@
+id: a86-q-0015
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A new VLAN must support 50 hosts today with growth room, and the engineer must pick a prefix from the site plan."
+question: "Which prefix choice fits the requirement?"
+options:
+  - { id: a, text: "A /27 giving 30 usable hosts" }
+  - { id: b, text: "A /28 giving 14 usable hosts" }
+  - { id: c, text: "A /26 giving 62 usable hosts" }
+  - { id: d, text: "A /30 giving 2 usable hosts" }
+answer: [c]
+explanation:
+  correct: "A /26 block gives 64 addresses and 62 usable hosts, covering 50 hosts with a small growth margin inside the subnet."
+  wrong:
+    a: "A /27 gives only 30 usable hosts, below the 50 host requirement."
+    b: "A /28 gives only 14 usable hosts."
+    d: "A /30 is a point to point link size with 2 usable addresses."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

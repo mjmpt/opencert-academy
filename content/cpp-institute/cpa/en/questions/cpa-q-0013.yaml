@@ -1,0 +1,31 @@
+id: cpa-q-0013
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A wrap test converts a negative count to the unsigned type of matching width."
+question: "For unsigned int level equal to 12u and unsigned int wrapped holding static_cast<unsigned int>(-12), what does wrapped > level print as a bool?"
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "A compile error" }
+  - { id: c, text: "1" }
+  - { id: d, text: "It prints -12" }
+answer: [c]
+explanation:
+  correct: "Converting -12 to unsigned int wraps modulo the range size, giving a value greater than 12u."
+  wrong:
+    a: "0 would mean wrapped is not greater, but the wrapped unsigned value is a large positive result of modulo conversion."
+    b: "The conversion from a negative int to unsigned int of matching width is defined modulo conversion."
+    d: "The comparison yields a bool, and the unsigned operand value is not -12 after conversion."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
+    title: "Built-in types (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Built-in types", "integral"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

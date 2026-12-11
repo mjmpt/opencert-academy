@@ -1,0 +1,31 @@
+id: cgrc-q-0019
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Proctoring software records faces, screens and room audio. Security proposes encryption. Privacy asks purpose, notice, retention and deletion rights. Neither team alone can approve. What is needed?"
+question: "What resolves the proctoring conflict completely?"
+options:
+  - { id: a, text: "Encryption alone with access controls" }
+  - { id: b, text: "A consent banner on the login page" }
+  - { id: c, text: "A joint requirement set covering safeguards plus purpose, minimization, retention and rights" }
+  - { id: d, text: "Vendor marketing assurances on privacy" }
+answer: [c]
+explanation:
+  correct: "Security protects collected data. Privacy decides whether collection is justified, minimized, announced, retained briefly and deletable. Both duty sets must be stated."
+  wrong:
+    a: "Safeguards do not answer collection justification."
+    b: "A banner does not replace minimization, retention or rights handling."
+    d: "Vendor assurances are not requirements or evidence."
+sources:
+  - url: https://www.nist.gov/privacy-framework
+    title: "Privacy Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["privacy framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

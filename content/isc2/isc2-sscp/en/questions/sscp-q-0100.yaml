@@ -1,0 +1,31 @@
+id: sscp-q-0100
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ping by IP address to a server works, but ping by server name fails everywhere on a subnet. DHCP leases look correct."
+question: "Which supporting service is suspect?"
+options:
+  - { id: a, text: "Physical cabling" }
+  - { id: b, text: "DNS name resolution" }
+  - { id: c, text: "TCP retransmission" }
+  - { id: d, text: "Subnet mask arithmetic for the IP path" }
+answer: [b]
+explanation:
+  correct: "Address reachability works while name translation fails, pointing to DNS service or resolver settings."
+  wrong:
+    a: "Cabling would break IP ping as well."
+    c: "TCP is not needed for the basic name lookup failure shown."
+    d: "The successful IP path shows addressing basics work."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

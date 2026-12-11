@@ -1,0 +1,16 @@
+id: dbx-q-0167
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma quebra de qualidade não pode ser atribuída porque vínculos de versão nunca foram registrados."
+question: "Qual elemento de desenho de monitoramento permite atribuição de mudanças após uma quebra?"
+options:
+  - { id: a, text: "Habilite registros de payload sem interpretação de monitoramento, amostragem ou dono de alertas" }
+  - { id: b, text: "Combine tabelas de inferência para registros governados com sinais amostrados do Agent Monitoring e propriedade de alertas" }
+  - { id: c, text: "Julgue cada resposta ao vivo com pontuadores caros independentemente da economia" }
+  - { id: d, text: "Acompanhe qualidade ao vivo por reclamações de usuários chegando após incidentes" }
+explanation:
+  correct: "Tabelas de inferência fornecem registros duráveis e governados de payload. O Agent Monitoring interpreta tráfego amostrado em tendências de qualidade e operação, fatiadas por versão contra eventos de mudança com alertas com dono."
+  wrong:
+    a: "Registros brutos sem interpretação deixam incidentes para consultas ad hoc e memória."
+    c: "Julgamento exaustivo torna o monitoramento antieconômico e colapsa sob crescimento de tráfego."
+    d: "Reclamações chegam após o dano e não podem acompanhar tendência, fatiar nem atribuir mudanças sistematicamente."

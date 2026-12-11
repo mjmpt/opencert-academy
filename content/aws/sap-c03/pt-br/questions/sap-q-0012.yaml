@@ -1,0 +1,16 @@
+id: sap-q-0012
+exam: sap-c03
+lang: pt-br
+scenario: "O assistente pode verificar o status de um pedido chamando uma API interna. Um testador o provoca para emitir um reembolso, elaborando argumentos de ferramenta no texto do chat."
+question: "Como as chamadas de ferramenta devem ser protegidas?"
+options:
+  - { id: a, text: "Permitir que o modelo chame a API interna diretamente, com uma chave de administrador fornecida no prompt" }
+  - { id: b, text: "Validar os argumentos da ferramenta e a permissão de quem chama no código do aplicativo, executar as ferramentas sob uma função de serviço delimitada, e exigir confirmação explícita para ferramentas que alteram estado" }
+  - { id: c, text: "Bloquear todas as chamadas de ferramenta e responder às perguntas sobre pedidos a partir da memória do modelo" }
+  - { id: d, text: "Confiar nos argumentos de ferramenta que chegam já formatados como JSON" }
+explanation:
+  correct: "O modelo propõe, e o aplicativo dispõe: validação de esquema e de permissão no código, funções delimitadas de execução, e confirmação para ações que alteram estado param o abuso conduzido por prompt."
+  wrong:
+    a: "Credenciais fornecidas pelo modelo e chamadas diretas removem todos os pontos de imposição."
+    c: "Bloquear as ferramentas por completo abandona a capacidade exigida em vez de protegê-la."
+    d: "A formatação em JSON nada diz sobre a permissão de quem chama nem sobre a segurança dos argumentos."

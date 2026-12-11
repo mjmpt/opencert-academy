@@ -1,0 +1,35 @@
+id: pde-q-0012
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A pipeline hardcodes project, region, bucket, and dataset values inside transform code. Promoting it to a second environment requires risky code edits under deadline."
+question: "What change makes promotion safer?"
+options:
+  - { id: a, text: "Edit production constants directly after deployment" }
+  - { id: b, text: "Infer environment values from whichever project the job happens to run in" }
+  - { id: c, text: "Clone the code into a second copy for the new environment" }
+  - { id: d, text: "Externalize environment values as parameters and secret references so one artifact promotes unchanged" }
+answer: [d]
+explanation:
+  correct: "Parameterization removes environment facts from code, so the tested artifact promotes by configuration alone."
+  wrong:
+    a: "Direct production edits bypass testing and records."
+    b: "Implicit inference makes behaviour invisible and unsafe to reason about."
+    c: "Cloned copies diverge and destroy single artifact traceability."
+sources:
+  - url: https://cloud.google.com/docs/terraform/terraform-overview
+    title: "Terraform on Google Cloud overview"
+    checked: 2026-12-10
+    expect: ["Terraform"]
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes in Cloud Storage (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["storage classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

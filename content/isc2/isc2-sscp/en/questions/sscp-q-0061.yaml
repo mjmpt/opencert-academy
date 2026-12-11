@@ -1,0 +1,31 @@
+id: sscp-q-0061
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Firewall, server and endpoint logs are forwarded to a platform, but alerts fire on every patch and analysts ignore the queue."
+question: "What operating element is principally weak?"
+options:
+  - { id: a, text: "Detection ownership, tuning and analyst triage discipline" }
+  - { id: b, text: "Network cable quality" }
+  - { id: c, text: "Dashboard colour choices" }
+  - { id: d, text: "Log storage capacity" }
+answer: [a]
+explanation:
+  correct: "Continuous monitoring needs owned tuned detections and staffed triage, not collection alone."
+  wrong:
+    b: "Cabling does not explain rule noise or queue neglect."
+    c: "Visual preferences do not create detection quality."
+    d: "Capacity may matter later, but ignored noisy alerts signal content and operations failure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "NIST SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Computer Security Log Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

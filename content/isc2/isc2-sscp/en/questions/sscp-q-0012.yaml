@@ -1,0 +1,31 @@
+id: sscp-q-0012
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After controls are installed, a known flaw remains on an internal tool. The system owner signs acceptance, records compensating monitoring, and sets a review in three months."
+question: "What has happened to the remaining risk?"
+options:
+  - { id: a, text: "It has been transferred to the tool vendor automatically" }
+  - { id: b, text: "It has been avoided because the tool still runs" }
+  - { id: c, text: "It has become residual risk formally accepted by an authorised owner" }
+  - { id: d, text: "It has disappeared because monitoring was added" }
+answer: [c]
+explanation:
+  correct: "Risk remaining after treatment is residual risk, and signed acceptance with monitoring and review makes the decision accountable."
+  wrong:
+    a: "No transfer is stated, and accountability remains with the organisation."
+    b: "Avoidance would remove the tool activity, not tolerate it with controls."
+    d: "Monitoring reduces exposure but does not make residual risk disappear."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

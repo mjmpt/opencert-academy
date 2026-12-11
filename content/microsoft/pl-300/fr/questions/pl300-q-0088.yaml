@@ -1,0 +1,16 @@
+id: pl300-q-0088
+exam: pl-300
+lang: fr
+scenario: "Les colonnes de salaire HR ne doivent pas exister du tout pour les utilisateurs généraux des rapports, tandis qu'un filtrage régional des lignes s'applique aussi."
+question: "Quelle couche masque des colonnes entières ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La sécurité au niveau des lignes" }
+  - { id: b, text: "La sécurité au niveau des objets" }
+  - { id: c, text: "Les étiquettes de sensibilité seules" }
+  - { id: d, text: "Les signets" }
+explanation:
+  correct: "La sécurité au niveau des objets refuse l'accès à des tables ou des colonnes sensibles afin que les utilisateurs non autorisés ne puissent pas les voir, en complément des filtres de lignes."
+  wrong:
+    a: "La sécurité au niveau des lignes filtre les lignes et expose toujours l'existence des colonnes et leurs valeurs dans les lignes autorisées."
+    c: "Les étiquettes classifient le traitement et ne suppriment pas les colonnes d'une vue du modèle."
+    d: "Les signets stockent des vues et n'appliquent aucune sécurité des colonnes."

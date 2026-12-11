@@ -1,0 +1,16 @@
+id: pl300-q-0034
+exam: pl-300
+lang: fr
+scenario: "Les nouveaux auteurs de rapports choisissent sans cesse les colonnes clés auxiliaires et les tables intermédiaires dans un volet des champs encombré."
+question: "Quelle étape de finition du modèle aide le plus ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Trier les champs par ordre alphabétique" }
+  - { id: b, text: "Publier les tables intermédiaires comme rapports" }
+  - { id: c, text: "Ajouter plus de visuels afin que les auteurs restent sur la page" }
+  - { id: d, text: "Renommer les champs en langage d'entreprise, ajouter des descriptions, et masquer les clés et les auxiliaires dans la vue du rapport" }
+explanation:
+  correct: "Un nommage propre, des descriptions et des internes masqués rendent le volet des champs fiable et réduisent les mauvais choix de champs."
+  wrong:
+    a: "Le tri alphabétique laisse les noms cryptiques et les auxiliaires visibles."
+    b: "Publier des tables intermédiaires expose les internes aux publics."
+    c: "Plus de visuels ne corrigent pas les erreurs de choix de champs."

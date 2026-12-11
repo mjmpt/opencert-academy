@@ -1,0 +1,16 @@
+id: jsa-q-0015
+exam: jsa
+lang: es
+scenario: "Un objeto ligero debe heredar valores predeterminados de un objeto padre sin ejecutar un constructor."
+question: "¿Qué llamada crea un objeto cuyo prototype es el padre?"
+options:
+  - { id: a, text: "`Object.create()` sin argumento para un padre elegido" }
+  - { id: b, text: "`new parent()` cuando no se definió constructor" }
+  - { id: c, text: "`Object.create(parent)`" }
+  - { id: d, text: "`parent.create()` como método de instancia" }
+explanation:
+  correct: "`Object.create` fija el prototype del objeto nuevo en el argumento dado."
+  wrong:
+    a: "Sin argumento el prototype es null, así que faltan los predeterminados del padre."
+    b: "Esta opción supone un constructor que quizá no exista y no declara el prototype directamente."
+    d: "`create` es un método estático de `Object`, no un método de instancia aquí."

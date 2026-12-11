@@ -1,0 +1,31 @@
+id: cpa-q-0045
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A caller handles a whole branch of the standard hierarchy with one handler."
+question: "Which handler catches a thrown std::out_of_range object?"
+options:
+  - { id: a, text: "catch (const std::runtime_error&)" }
+  - { id: b, text: "catch (const std::logic_error&)" }
+  - { id: c, text: "catch (const std::bad_alloc&)" }
+  - { id: d, text: "Only catch (...) can catch it" }
+answer: [b]
+explanation:
+  correct: "out_of_range derives from logic_error, so a handler for that base catches the throw."
+  wrong:
+    a: "out_of_range belongs to the logic_error branch, not the runtime_error branch, so this handler does not match."
+    c: "bad_alloc is a separate branch under std::exception and is not a base of out_of_range."
+    d: "Compatible base class handlers catch derived throws, so catch-all is not the only option."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/try-throw-and-catch-statements-cpp
+    title: "try, throw, and catch Statements (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["try block", "catch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

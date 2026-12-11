@@ -1,0 +1,16 @@
+id: pl300-q-0031
+exam: pl-300
+lang: de
+scenario: "In DAX wird ein Measure, das die Spalte für den Faktenbetrag summiert, mit der Funktion ____ geschrieben."
+question: "Vervollständigen Sie das Measure: Total Sales ist gleich ____(FactOrders[Amount]) mit dem Namen der Summenfunktion SUM."
+options:
+  - { id: a, text: "CountRows" }
+  - { id: b, text: "SUM" }
+  - { id: c, text: "TOTAL" }
+  - { id: d, text: "AGGREGATE" }
+explanation:
+  correct: "SUM aggregiert die Spalte Amount innerhalb des aktuellen Filterkontextes, um die Summe zu erzeugen."
+  wrong:
+    a: "COUNTROWS zählt Zeilen, statt Beträge zu summieren."
+    c: "TOTAL ist nicht die DAX-Aggregationsfunktion für eine Spaltensumme."
+    d: "AGGREGATE ist nicht der in diesem Measure-Muster verwendete Funktionsname."

@@ -1,0 +1,31 @@
+id: sap-q-0054
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Public exposure of a sensitive S3 bucket reached production through a permissive bucket policy written by a workload team."
+question: "Which preventive control makes public exposure unreachable by default?"
+options:
+  - { id: a, text: "Account level S3 Block Public Access applied through the baseline, with SCP denies on weakening it" }
+  - { id: b, text: "A monthly review of bucket policies by the security team" }
+  - { id: c, text: "Requester pays on the bucket" }
+  - { id: d, text: "Versioning enabled on the bucket" }
+answer: [a]
+explanation:
+  correct: "Block Public Access at account level overrides public policy paths, and guardrails prevent workload teams from switching the protection off."
+  wrong:
+    b: "Monthly reviews detect exposure after data may already be public."
+    c: "Requester pays changes requestor billing, not public access exposure."
+    d: "Versioning preserves object history and does not block public reads."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+    title: "Blocking public access to Amazon S3 storage (AWS)"
+    checked: 2026-12-10
+    expect: ["block public access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

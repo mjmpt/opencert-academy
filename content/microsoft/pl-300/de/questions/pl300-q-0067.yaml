@@ -1,0 +1,16 @@
+id: pl300-q-0067
+exam: pl-300
+lang: de
+scenario: "Der Regions-Slicer auf Seite eins verändert auch die Summen auf Seite drei, was Autorinnen und Autoren überrascht, die ein Verhalten nur auf der Seite erwartet haben."
+question: "Welche Einstellung erzeugt dieses Versprechen über Seiten hinweg? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ein Feldparameter" }
+  - { id: b, text: "Ein Drillthrough-Filter" }
+  - { id: c, text: "Ein synchronisierter Slicer, der auf diese Seiten begrenzt ist" }
+  - { id: d, text: "Ein Lesezeichen" }
+explanation:
+  correct: "Synchronisierte Slicer veröffentlichen eine Auswahl über gewählte Seiten hinweg, sodass eine Änderung auf einer Seite die anderen nach Entwurf erreicht."
+  wrong:
+    a: "Feldparameter schalten Felder um, statt Filterauswahlen zu synchronisieren."
+    b: "Drillthrough-Filter begrenzen Detailseiten auf ein angeklicktes Element."
+    d: "Lesezeichen speichern und spielen gespeicherte Zustände ab, statt Slicer-Auswahlen zu teilen."

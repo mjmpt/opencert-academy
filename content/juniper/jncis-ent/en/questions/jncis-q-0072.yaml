@@ -1,0 +1,35 @@
+id: jncis-q-0072
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-8.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Inner packets of 1500 bytes cross a GRE tunnel on a 1500 byte underlay path. Small pings pass and large transfers stall with fragmentation messages."
+question: "What design budget was missed?"
+options:
+  - { id: a, text: "GRE provides encryption, so payload expands by design" }
+  - { id: b, text: "Keepalive timers fragment large packets" }
+  - { id: c, text: "Static routes prefer underlay paths" }
+  - { id: d, text: "Encapsulation overhead reduces inner MTU below the packet size" }
+answer: [d]
+explanation:
+  correct: "GRE adds outer IP and GRE header bytes, commonly budgeted at 24 bytes without options. Inner traffic near 1500 bytes exceeds the effective tunnel MTU on a 1500 byte path, so fragmentation or drops occur while small tests pass."
+  wrong:
+    a: "GRE encrypts nothing by itself; overhead is header bytes, not cipher expansion."
+    b: "Keepalives detect dead peers; they do not fragment payloads."
+    c: "Route preference chooses paths and does not change packet size budgets."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-encryption/topics/topic-map/configuring-gre-tunnel-interfaces.html
+    title: "Configuring GRE Tunnel Interfaces (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Configuring GRE Tunnel Interfaces"]
+  - url: https://www.rfc-editor.org/rfc/rfc2784
+    title: "RFC 2784, Generic Routing Encapsulation (IETF)"
+    checked: 2026-12-10
+    expect: ["Generic Routing Encapsulation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

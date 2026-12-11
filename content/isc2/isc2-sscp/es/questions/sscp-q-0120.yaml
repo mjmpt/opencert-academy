@@ -1,0 +1,16 @@
+id: sscp-q-0120
+exam: isc2-sscp
+lang: es
+scenario: "Los puntos de acceso sirven al aparcamiento a potencia completa, aunque la cobertura clínica interior solo necesita un alcance modesto cerca de las ventanas."
+question: "¿Qué acción de diseño de radio reduce la exposición?"
+options:
+  - { id: a, text: "Aumente la potencia de transmisión por comodidad" }
+  - { id: b, text: "Estudie la cobertura, reduzca la potencia y dé forma a las celdas para minimizar el derrame exterior" }
+  - { id: c, text: "Publique la frase del personal fuera" }
+  - { id: d, text: "Desactive el aislamiento de clientes para acelerar el roaming" }
+explanation:
+  correct: "El alcance de radio es un límite de seguridad, por lo que la potencia y la colocación deben cubrir el espacio previsto sin servir innecesariamente a personas externas."
+  wrong:
+    a: "Una potencia mayor amplía el alcance del atacante."
+    c: "Publicar destruye la autenticación inalámbrica."
+    d: "Desactivar el aislamiento aumenta la exposición entre dispositivos pares."

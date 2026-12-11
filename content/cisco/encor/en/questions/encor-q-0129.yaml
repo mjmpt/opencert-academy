@@ -1,0 +1,31 @@
+id: encor-q-0129
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Server teams run an installed client on each host that checks in, executes cached tasks during controller partitions and reports posture. Network routers in the same estate are managed over APIs because they expose management channels instead of that client runtime."
+question: "Which comparison is correct?"
+options:
+  - { id: a, text: "Both device classes should receive the server client because orchestration patterns are identical everywhere" }
+  - { id: b, text: "Agentless tools require endpoint agents during partitions, while agent tools use only APIs" }
+  - { id: c, text: "Servers use agent based local services, while routers commonly use agentless SSH and model driven APIs suited to their platforms" }
+  - { id: d, text: "Cached intent belongs only to agentless pushes because connections store tasks on controllers" }
+answer: [c]
+explanation:
+  correct: "Device class drives pattern selection. Hosts can run lifecycle managed agents, while network devices expose SSH and model driven management channels for agentless control."
+  wrong:
+    a: "Forcing one pattern across classes ignores platform runtimes and lifecycle constraints."
+    b: "The partition and channel descriptions are reversed."
+    d: "Cached local execution is an agent pattern property when designed. Agentless execution depends on reachable management channels."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python documentation)"
+    checked: 2026-12-10
+    expect: ["defining functions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

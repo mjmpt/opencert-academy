@@ -1,0 +1,16 @@
+id: dbx-q-0032
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma política corrigida substitui o texto antigo, mas respostas ainda exibem o parágrafo substituído."
+question: "Qual sequência atualiza corretamente um documento corrigido na tabela de fragmentos?"
+options:
+  - { id: a, text: "Mantenha fragmentos em notebooks e copie-os para equipes que precisam do mesmo corpus" }
+  - { id: b, text: "Valide fragmentos com chave e depois escreva-os em uma tabela Delta governada no Unity Catalog" }
+  - { id: c, text: "Anexe cada reexecução à tabela sem chaves estáveis de documento e fragmento" }
+  - { id: d, text: "Sobrescreva todo o catálogo sem delimitar o que a escrita substitui" }
+explanation:
+  correct: "Persistência governada com chaves estáveis torna atualização e retirada seguras. Validação antes da escrita e modo de escrita escolhido pelo desenho de chaves evitam cópias divergentes e evidência duplicada."
+  wrong:
+    a: "Cópias de notebook divergem e não podem ser governadas, atualizadas ou auditadas como um corpus único."
+    c: "Append sem chaves duplica fragmentos em cada reexecução, então ambas as versões são recuperadas."
+    d: "Sobrescritas sem escopo podem destruir documentos sem relação que compartilham o mesmo nome de tabela."

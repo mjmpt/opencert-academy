@@ -1,0 +1,16 @@
+id: encor-q-0037
+exam: encor
+lang: ja
+scenario: "試験問題文は、VNI 値、VTEP アドレス、UDP カプセル化、テナント セグメント内部の未知ユニキャスト フラッディングに名前を付けます。学生は LISP マッピング語彙なしにネットワーク仮想化概念を選ばなければなりません。"
+question: "どの概念が名前付きフィールドに一致しますか。"
+options:
+  - { id: a, text: "VNI が EID 通知として交換されるため、LISP map server 登録です" }
+  - { id: b, text: "VTEP がセグメントごとにアクティブ ゲートウェイを選出するため、HSRP 優先度選出です" }
+  - { id: c, text: "VTEP 間の IP アンダーレイ上でテナント Ethernet フレームを運ぶ VXLAN オーバーレイです" }
+  - { id: d, text: "VNI 値が route distinguisher であるため、MPLS VPN route target です" }
+explanation:
+  correct: "VXLAN は VNI でテナント セグメントを識別し、UDP/IP 上で VTEP 間にフレームを運びます。未知宛先向けフラッディング振る舞いは基本モデルの一部です。"
+  wrong:
+    a: "LISP 登録は EID を RLOC へマッピングします。VNI と VTEP の言葉は VXLAN カプセル化を表します。"
+    b: "ゲートウェイ選出では VTEP カプセル化もセグメント フラッディングも定義されません。"
+    d: "Route distinguisher は VPN アドレス一意性に属します。VNI は VXLAN セグメント識別子です。"

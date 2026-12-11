@@ -1,0 +1,31 @@
+id: encor-q-0099
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An API error response returns a full stack trace, internal file paths and database schema details for a malformed request. The operations lead asks for the least risk response behavior for production APIs."
+question: "Which behavior is correct?"
+options:
+  - { id: a, text: "Return complete server traces so clients can debug production faults without tickets" }
+  - { id: b, text: "Hide status codes and return success for malformed requests to avoid attacker learning" }
+  - { id: c, text: "Log nothing because detailed errors are evidence only when shown to every caller" }
+  - { id: d, text: "Return a concise client error with a correlation identifier and store full diagnostics in server logs" }
+answer: [d]
+explanation:
+  correct: "Production APIs should expose minimal error detail to callers and preserve rich diagnostics server side under a correlation identifier."
+  wrong:
+    a: "Full traces assist attackers with internal mapping and are not needed for normal client correction."
+    b: "False success hides faults and breaks client error handling and audit accuracy."
+    c: "Removing logs destroys diagnosability. Store detail server side rather than sending it to callers."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6750.txt
+    title: "RFC 6750, OAuth 2.0 Bearer Token Usage (IETF)"
+    checked: 2026-12-10
+    expect: ["Bearer Token"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

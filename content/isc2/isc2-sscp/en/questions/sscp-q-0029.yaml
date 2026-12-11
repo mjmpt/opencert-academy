@@ -1,0 +1,31 @@
+id: sscp-q-0029
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A cleaner badge expired last month still opens a server room, and facilities assumed IT had removed it while IT assumed facilities owned badge expiry."
+question: "What joint routine fixes the gap?"
+options:
+  - { id: a, text: "Monthly reconciliation of badge holders with staff and contract lists, owned by both teams" }
+  - { id: b, text: "Remove the door lock until ownership is clear" }
+  - { id: c, text: "Tell cleaners to avoid the server room politely" }
+  - { id: d, text: "IT issues a memo blaming facilities" }
+answer: [a]
+explanation:
+  correct: "Shared lifecycle reconciliation closes hand off gaps between facilities, contracts and IT systems."
+  wrong:
+    b: "Removing locks worsens physical protection."
+    c: "Informal avoidance leaves the active credential risk in place."
+    d: "Blame does not repair provisioning or review discipline."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

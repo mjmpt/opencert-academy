@@ -1,0 +1,31 @@
+id: cpa-q-0033
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Nested branches without braces decide whether a fee is charged."
+question: "With a true and b false, which statement runs?\n\n```cpp\nif (a)\n    if (b)\n        chargePremium();\nelse\n    chargeStandard();\n```"
+options:
+  - { id: a, text: "chargePremium only" }
+  - { id: b, text: "chargeStandard only" }
+  - { id: c, text: "Both calls" }
+  - { id: d, text: "Neither call" }
+answer: [b]
+explanation:
+  correct: "The else binds to the nearest unmatched if, which is the inner if (b), so a false b selects chargeStandard."
+  wrong:
+    a: "chargePremium requires b true inside the outer branch, but b is false."
+    c: "The branches are alternatives under the if structure; both bodies cannot run for one evaluation."
+    d: "The outer condition a is true and the inner else path selects chargeStandard."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp
+    title: "Expressions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Expressions", "precedence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

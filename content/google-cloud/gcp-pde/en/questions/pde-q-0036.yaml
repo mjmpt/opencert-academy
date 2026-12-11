@@ -1,0 +1,35 @@
+id: pde-q-0036
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts run daytime scans against the order database, increasing transaction latency at peak ordering. The database bill unit is provisioned capacity."
+question: "Which split addresses the trade off?"
+options:
+  - { id: a, text: "Add more indexes for analytic questions on the primary" }
+  - { id: b, text: "Move payouts into the analytical warehouse" }
+  - { id: c, text: "Enlarge the transactional instance indefinitely" }
+  - { id: d, text: "Export orders to BigQuery for analytics and keep the operational store transactional" }
+answer: [d]
+explanation:
+  correct: "Separating scan economics from transaction mechanics protects latency and matches each billing unit to its rhythm."
+  wrong:
+    a: "Analytic indexes burden writes on the transactional primary."
+    b: "Payouts need transactional guarantees the warehouse shape does not provide."
+    c: "Enlargement pays peak prices for analytical work and still couples the workloads."
+sources:
+  - url: https://cloud.google.com/sql/docs/postgres/introduction
+    title: "Cloud SQL for PostgreSQL introduction (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud SQL"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "Introduction to BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["BigQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

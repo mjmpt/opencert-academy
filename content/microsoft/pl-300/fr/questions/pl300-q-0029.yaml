@@ -1,0 +1,15 @@
+id: pl300-q-0029
+exam: pl-300
+lang: fr
+scenario: "Conception de DimProduct pour un modèle en étoile qui filtrera une table de faits."
+question: "Quelles deux propriétés DimProduct devrait-il respecter ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Des attributs descriptifs de produit stockés sur DimProduct" }
+  - { id: b, text: "Des montants de commandes répétés par ligne de produit" }
+  - { id: c, text: "Des clés produit dupliquées tolérées pour l'historique" }
+  - { id: d, text: "Une ligne par membre produit avec une clé unique" }
+explanation:
+  correct: "Les dimensions détiennent une ligne par membre avec des attributs descriptifs, tandis que les mesures d'événements restent sur la table de faits."
+  wrong:
+    b: "Les montants sont des mesures de faits, et non des attributs de dimension."
+    c: "Les clés dupliquées brisent la promesse d'une ligne par membre et le comportement des filtres."

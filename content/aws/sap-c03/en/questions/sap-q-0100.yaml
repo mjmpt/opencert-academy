@@ -1,0 +1,31 @@
+id: sap-q-0100
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Drift detection reports weekly differences because incident responders patch production security groups in the console and never return through the pipeline."
+question: "Which operating correction closes the drift loop?"
+options:
+  - { id: a, text: "Ignore drift reports below a count threshold" }
+  - { id: b, text: "Restrict routine production console mutation by IAM, and require each emergency console change to be codified in the template or reverted with a follow up task" }
+  - { id: c, text: "Disable drift detection so reports stop" }
+  - { id: d, text: "Transfer stack ownership to the incident responders laptop" }
+answer: [b]
+explanation:
+  correct: "Pipeline only mutation plus a codify or revert duty after emergencies keeps templates authoritative and drift meaningful."
+  wrong:
+    a: "Threshold ignoring institutionalises drift as normal operation."
+    c: "Disabling detection hides the exact failure the scenario reports."
+    d: "Laptop ownership moves the source of truth further from review."
+sources:
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+    title: "AWS Config (AWS)"
+    checked: 2026-12-10
+    expect: ["aws config"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

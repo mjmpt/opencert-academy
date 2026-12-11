@@ -1,0 +1,31 @@
+id: sscp-q-0134
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A leaver who used a personal phone retains active sessions and container documents weeks after joining a competitor."
+question: "Which leaver actions were missed?"
+options:
+  - { id: a, text: "Private photo backup" }
+  - { id: b, text: "Mobile purchase reimbursement" }
+  - { id: c, text: "Container wipe, certificate revocation and session termination with confirmation" }
+  - { id: d, text: "Device passcode reminder" }
+answer: [c]
+explanation:
+  correct: "Personal device leaving duties remove firm container data, certificates and sessions while leaving private content untouched."
+  wrong:
+    a: "Private backups are outside firm container duties."
+    b: "Reimbursement does not govern data separation."
+    d: "Passcode reminders do not revoke organisational access."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+    title: "NIST SP 800-124 Rev. 2, Guidelines for Managing Mobile Device Security (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines for Managing the Security of Mobile Devices in the Enterprise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

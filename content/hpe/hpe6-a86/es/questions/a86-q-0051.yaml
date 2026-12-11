@@ -1,0 +1,16 @@
+id: a86-q-0051
+exam: hpe6-a86
+lang: es
+scenario: "El equipo de instalaciones rechaza una propuesta refrigerada por ventilador para un espacio de trabajo pequeño y tranquilo y pide en su lugar un encaje de hardware documentado."
+question: "¿Qué datos de hardware pertenecen a la respuesta?"
+options:
+  - { id: a, text: "Solo la tasa de reenvío en gigabits por segundo" }
+  - { id: b, text: "Solo el precio de compra por puerto" }
+  - { id: c, text: "Factor de forma, características de ventilador y ruido, profundidad, flujo de aire de refrigeración y encaje en rack del modelo exacto" }
+  - { id: d, text: "Solo el logotipo y el color del switch" }
+explanation:
+  correct: "Los datos de encaje físico deciden la instalabilidad en el espacio con nombre: factor de forma, ruido del ventilador, profundidad, flujo de aire y restricciones de rack del SKU exacto."
+  wrong:
+    a: "La tasa de reenvío no responde a si el chasis cabe ni a si puede tolerarse acústicamente."
+    b: "El precio no establece el encaje físico ni térmico."
+    d: "La marca cosmética no tiene ninguna relación con el encaje de hardware."

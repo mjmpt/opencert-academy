@@ -1,0 +1,16 @@
+id: pl300-q-0009
+exam: pl-300
+lang: pt-br
+scenario: "Um requisito de modelo composite declara que uma tabela fato de três bilhões de linhas precisa ficar ao vivo, enquanto dimensões pequenas de produto devem ser importadas para ganhar velocidade."
+question: "Qual projeto combina com o requisito? (Escolha uma.)"
+options:
+  - { id: a, text: "Usar DirectQuery para todas as tabelas, incluindo dimensões pequenas" }
+  - { id: b, text: "Misturar modos de armazenamento por tabela em um único modelo composite" }
+  - { id: c, text: "Publicar dez cópias importadas separadas" }
+  - { id: d, text: "Importar todas as tabelas em um agendamento noturno" }
+explanation:
+  correct: "Modelos composite permitem modos de armazenamento diferentes por tabela, mantendo o fato imenso ao vivo enquanto importam dimensões pequenas."
+  wrong:
+    a: "DirectQuery para as dimensões pequenas perde o benefício de velocidade pedido pelo requisito."
+    c: "Cópias separadas não formam um único modelo composite com modos mistos."
+    d: "Importar a tabela fato contraria os requisitos de modo ao vivo e de escala."

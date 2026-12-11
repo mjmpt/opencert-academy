@@ -1,0 +1,31 @@
+id: cgrc-q-0005
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A logistics firm can lose deliveries in peak season if route planning fails. The register says high risk with no likelihood or delivery impact. What must be added before choosing a response?"
+question: "What analysis must precede the response choice for this risk?"
+options:
+  - { id: a, text: "Threat, weakness, likelihood and mission impact in deliveries and penalties" }
+  - { id: b, text: "A firewall purchase order number" }
+  - { id: c, text: "An insurance premium quote alone" }
+  - { id: d, text: "A server uptime percentage" }
+answer: [a]
+explanation:
+  correct: "Responses follow from a complete risk statement. Without likelihood and mission impact, decision makers cannot compare mitigation, acceptance or transfer."
+  wrong:
+    b: "A purchase follows analysis, it does not replace it."
+    c: "A quote prices transfer without stating the underlying risk."
+    d: "Uptime alone says nothing about delivery harm from failure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

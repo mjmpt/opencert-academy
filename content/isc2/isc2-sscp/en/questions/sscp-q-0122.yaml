@@ -1,0 +1,31 @@
+id: sscp-q-0122
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Sensors only need to report to a collector, cameras to a recorder, and badge readers to a controller."
+question: "Which segmentation pattern fits?"
+options:
+  - { id: a, text: "Internet exposure for vendor convenience" }
+  - { id: b, text: "Office shares mounted on sensors" }
+  - { id: c, text: "One IoT VLAN with all device classes talking freely" }
+  - { id: d, text: "Separate constrained paths with default deny outside documented flows" }
+answer: [d]
+explanation:
+  correct: "Each device class should keep only flows its function requires, enforced between zones."
+  wrong:
+    a: "Public exposure invites compromise of limited devices."
+    b: "Office shares exceed sensor needs and widen impact."
+    c: "Free device to device paths maximise lateral movement."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/213/final
+    title: "NIST SP 800-213, IoT Device Cybersecurity Guidance (NIST)"
+    checked: 2026-12-10
+    expect: ["IoT Device Cybersecurity Guidance for the Federal Government"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

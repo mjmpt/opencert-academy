@@ -1,0 +1,31 @@
+id: pde-q-0048
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One curated table must serve broad analysts for most columns while identifiers stay restricted to a steward team."
+question: "Which BigQuery mechanism fits?"
+options:
+  - { id: a, text: "Grant broad table access and trust analysts to ignore identifiers" }
+  - { id: b, text: "Remove the identifiers from the source system" }
+  - { id: c, text: "Copy the table per audience until versions drift" }
+  - { id: d, text: "Policy tags on sensitive columns with column level access policies" }
+answer: [d]
+explanation:
+  correct: "Policy tags enforce per column sensitivity inside one governed table for multiple audiences."
+  wrong:
+    a: "Trust based access is not enforcement."
+    b: "The source system legitimately needs its identifiers operationally."
+    c: "Per audience copies drift and multiply governance."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/schemas
+    title: "Specifying a schema in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["schema"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

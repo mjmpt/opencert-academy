@@ -1,0 +1,15 @@
+id: pl300-q-0029
+exam: pl-300
+lang: de
+scenario: "Entwurf von DimProduct für ein Sternmodell, das eine Faktentabelle filtern wird."
+question: "Welche zwei Eigenschaften sollten für DimProduct gelten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Beschreibende Produktattribute sind auf DimProduct gespeichert" }
+  - { id: b, text: "Auftragsbeträge sind pro Produktzeile wiederholt" }
+  - { id: c, text: "Doppelte Produktschlüssel werden für den Verlauf toleriert" }
+  - { id: d, text: "Eine Zeile pro Produktmitglied mit einem eindeutigen Schlüssel" }
+explanation:
+  correct: "Dimensionen halten eine Zeile pro Mitglied mit beschreibenden Attributen, während Maße für Ereignisse auf der Faktentabelle bleiben."
+  wrong:
+    b: "Beträge sind Fakten-Maße, keine Dimensionsattribute."
+    c: "Doppelte Schlüssel brechen das Versprechen einer Zeile pro Mitglied und das Filterverhalten."

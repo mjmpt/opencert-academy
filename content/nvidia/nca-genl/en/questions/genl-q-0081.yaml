@@ -1,0 +1,35 @@
+id: genl-q-0081
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Models are served as versioned NIM microservices, but production configuration drifts from the evaluated setup after an urgent fix. Trust scores from evaluation are quoted in release notes."
+question: "What trustworthiness finding should be raised?"
+options:
+  - { id: a, text: "No finding, because versioned containers guarantee identical behaviour" }
+  - { id: b, text: "Evaluated and deployed configurations diverged, so prior trust evidence no longer applies until the trust set is rerun on the deployed system" }
+  - { id: c, text: "No finding, because urgent fixes are exempt from evaluation" }
+  - { id: d, text: "A documentation task only, since behaviour cannot change without a model swap" }
+answer: [b]
+explanation:
+  correct: "Trust evidence attaches to the exact evaluated configuration, and drift voids it until retesting on the running system."
+  wrong:
+    a: "Configuration, prompts, retrieval, and rails all shape behaviour inside a stable container version."
+    c: "Urgency explains drift without making stale evidence valid for the changed system."
+    d: "Behaviour changes through configuration and data paths even when the model artifact stays fixed."
+sources:
+  - url: https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview
+    title: "NVIDIA NeMo Guardrails Library Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["guardrails", "safety"]
+  - url: https://www.nvidia.com/en-us/ai-trust-center/
+    title: "AI Trust Center (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["responsible ai", "ai trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

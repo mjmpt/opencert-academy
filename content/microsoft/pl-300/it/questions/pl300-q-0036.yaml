@@ -1,0 +1,17 @@
+id: pl300-q-0036
+exam: pl-300
+lang: it
+scenario: "Un estratto di dimensione contiene due righe per la stessa chiave prodotto con ortografie diverse della categoria."
+question: "Quali due conseguenze seguono se viene caricato come dimensione? (Ne scelga due.)"
+options:
+  - { id: a, text: "I filtri di categoria diventano ambigui per quel prodotto" }
+  - { id: b, text: "Le relazioni si comportano come se il lato uno non fosse univoco" }
+  - { id: c, text: "I totali si dimezzano automaticamente per compensare" }
+  - { id: d, text: "La tabella calendario corregge le chiavi" }
+  - { id: e, text: "Le misure smettono di necessitare di relazioni" }
+explanation:
+  correct: "Le chiavi duplicate delle dimensioni rompono l'unicità, rendendo i filtri ambigui e violando la cardinalità presupposta dalle relazioni."
+  wrong:
+    c: "I totali non si dimezzano automaticamente dopo chiavi duplicate."
+    d: "Una tabella calendario non è correlata ai duplicati delle chiavi prodotto."
+    e: "Le misure si affidano comunque alle relazioni per rispettare i filtri delle dimensioni."

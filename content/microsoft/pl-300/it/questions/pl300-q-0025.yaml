@@ -1,0 +1,16 @@
+id: pl300-q-0025
+exam: pl-300
+lang: it
+scenario: "L'aggiornamento incrementale necessita di due parametri data Power Query con nomi riservati."
+question: "Digiti esattamente il primo nome del parametro: ____Start"
+options:
+  - { id: a, text: "Window" }
+  - { id: b, text: "Refresh" }
+  - { id: c, text: "Slice" }
+  - { id: d, text: "Range" }
+explanation:
+  correct: "RangeStart è uno dei due nomi di parametri riservati e sensibili alle maiuscole/minuscole richiesti dalle policy di aggiornamento incrementale."
+  wrong:
+    a: "WindowStart non è il nome del parametro riservato."
+    b: "RefreshStart non è il nome del parametro riservato."
+    c: "SliceStart non è il nome del parametro riservato."

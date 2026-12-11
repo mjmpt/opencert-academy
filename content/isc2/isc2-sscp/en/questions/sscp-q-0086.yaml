@@ -1,0 +1,31 @@
+id: sscp-q-0086
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A stolen user database contains fast unsalted password hashes copied across accounts. Attackers test guesses offline rapidly."
+question: "What storage error enabled recovery?"
+options:
+  - { id: a, text: "Database backups were encrypted" }
+  - { id: b, text: "Users chose passphrases" }
+  - { id: c, text: "Salt was unique per password" }
+  - { id: d, text: "Passwords used a fast general hash without per password salt or deliberate slowness" }
+answer: [d]
+explanation:
+  correct: "Password vaults need slow salted adaptive functions to resist offline guessing after theft."
+  wrong:
+    a: "Backup encryption does not protect disclosed password hashes."
+    b: "Passphrases can be strong when storage is designed correctly."
+    c: "Unique salts are a correct property, not the failure here."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    title: "NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)"
+    checked: 2026-12-10
+    expect: ["Transitioning the Use of Cryptographic Algorithms and Key Lengths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

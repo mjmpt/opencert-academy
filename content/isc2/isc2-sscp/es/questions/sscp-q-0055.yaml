@@ -1,0 +1,16 @@
+id: sscp-q-0055
+exam: isc2-sscp
+lang: es
+scenario: "Se descubre una brecha calificable de datos personales. Los registros rotan en siete días y nadie es dueño de las decisiones de notificación regulatoria."
+question: "¿Qué fallo de preparación importa más ahora?"
+options:
+  - { id: a, text: "Los portátiles de clientes necesitaban parches" }
+  - { id: b, text: "La oficina carecía de un aviso de privacidad más largo" }
+  - { id: c, text: "Ningún manual de brecha asigna personas responsables de decisiones, relojes de notificación y preservación de evidencia" }
+  - { id: d, text: "El consentimiento de marketing necesitaba renovación" }
+explanation:
+  correct: "Los manuales deben nombrar quién decide, iniciar los relojes regulatorios al conocer la brecha, comunicar según se exija y preservar la evidencia antes de la rotación."
+  wrong:
+    a: "El estado de parches es un control separado de la prontitud de notificación."
+    b: "La longitud del aviso no gobierna la propiedad de la respuesta a brechas."
+    d: "La renovación del consentimiento no maneja los deberes activos ante una brecha."

@@ -1,0 +1,31 @@
+id: a86-q-0013
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A host holds address 192.168.20.35 with mask 255.255.255.240. The gateway is 192.168.20.33."
+question: "Which destination is in the same subnet as the host?"
+options:
+  - { id: a, text: "192.168.20.40" }
+  - { id: b, text: "192.168.20.50" }
+  - { id: c, text: "172.16.0.10" }
+  - { id: d, text: "192.168.31.35" }
+answer: [a]
+explanation:
+  correct: "Mask 255.255.255.240 is a /28 with 16 address blocks, so .32 to .47 form one subnet containing the gateway .33, the host .35 and .40."
+  wrong:
+    b: ".50 falls in the next /28 block (.48 to .63), so traffic to .50 must use the gateway."
+    c: "172.16.0.10 is a different network entirely and must be routed."
+    d: "Different third octet means a different subnet, so the gateway is required."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

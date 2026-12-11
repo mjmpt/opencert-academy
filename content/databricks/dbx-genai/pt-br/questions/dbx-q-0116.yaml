@@ -1,0 +1,16 @@
+id: dbx-q-0116
+exam: dbx-genai
+lang: pt-br
+scenario: "A primeira execução completa em lote falha em permissão de endpoint após horas de computação."
+question: "Quais verificações pré-execução evitam a janela noturna fracassada?"
+options:
+  - { id: a, text: "Execute um laço de notebook interativo sobre milhões de tickets linha por linha durante a noite" }
+  - { id: b, text: "Identifique cargas de volume em tabela e execute ai_query sobre linhas governadas com custo amostrado" }
+  - { id: c, text: "Use ai_query dentro de um tratador de pedidos ao vivo onde usuários esperam por resposta" }
+  - { id: d, text: "Execute a tabela completa imediatamente sem amostrar qualidade de prompt nem direitos de endpoint" }
+explanation:
+  correct: "Inferência em lote aplica um modelo a tabelas governadas dentro de uma janela. A forma documentada ai_query(endpoint, request) invoca um endpoint permitido por expressão por linha, com amostragem e registro de falhas completando o desenho."
+  wrong:
+    a: "Laços em notebook não conseguem atender janelas de escala de tabela como uma única declaração SQL consegue."
+    c: "Latência interativa precisa de desenho de serviço por pedido, e não de maquinário em lote de tabela."
+    d: "Execuções completas não amostradas arriscam estouros de custo e falhas de permissão descobertas tarde demais."

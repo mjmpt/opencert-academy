@@ -1,0 +1,31 @@
+id: cgrc-q-0072
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The lead assessor designed two systems under review last year. Management argues honesty removes the problem. What is required?"
+question: "How must assessor conflicts be handled?"
+options:
+  - { id: a, text: "Accept declared honesty as independence" }
+  - { id: b, text: "Add owner staff to balance judgment" }
+  - { id: c, text: "Delay assessment until memory fades" }
+  - { id: d, text: "Reassign conflicted systems and document independence checks" }
+answer: [d]
+explanation:
+  correct: "Credibility requires structural independence, not intentions. Conflicted assignments get reassigned before testing begins."
+  wrong:
+    a: "Honesty does not cure appearance or bias in grading own design."
+    b: "Owner presence does not balance assessor conflict."
+    c: "Time does not remove the conflict of interest."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

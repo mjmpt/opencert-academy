@@ -1,0 +1,16 @@
+id: sap-q-0060
+exam: sap-c03
+lang: es
+scenario: "Un modelo prestamista marca solicitantes automáticamente. Las personas revisoras no pueden ver por qué, las solicitantes no reciben motivo, y nadie mide resultados por grupo protegido."
+question: "¿Qué elementos de gobernanza faltan?"
+options:
+  - { id: a, text: "Instancias de entrenamiento mayores y endpoints más rápidos" }
+  - { id: b, text: "Evaluación previa de sesgos, supervisión de deriva y calidad en producción, códigos de motivo con anulación humana, y una ruta de apelación" }
+  - { id: c, text: "Un feature store mayor con más atributos de solicitantes" }
+  - { id: d, text: "Reentrenamiento diario con las solicitudes más nuevas sin evaluación" }
+explanation:
+  correct: "Las decisiones prestamistas responsables exigen resultados por grupo medidos, deriva supervisada, motivos explicables, anulación humana y recurso, nada de lo cual aporta el tamaño del endpoint."
+  wrong:
+    a: "La escala de cómputo no crea medición de equidad ni recurso."
+    c: "Más atributos sin gobernanza pueden empeorar el riesgo de discriminación por proxies."
+    d: "El reentrenamiento sin evaluar puede atrincherar deriva y sesgo en silencio."

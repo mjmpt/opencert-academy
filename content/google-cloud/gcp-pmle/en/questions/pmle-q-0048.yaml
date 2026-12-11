@@ -1,0 +1,35 @@
+id: pmle-q-0048
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A candidate model beats the incumbent offline. Product wants a staged rollout with bounded risk."
+question: "Which rollout pattern best fits?"
+options:
+  - { id: a, text: "Immediate one hundred percent traffic cutover" }
+  - { id: b, text: "Deploy beside the incumbent and move a representative traffic slice first" }
+  - { id: c, text: "Replace the incumbent and delete its version" }
+  - { id: d, text: "Wait for perfect offline certainty" }
+answer: [b]
+explanation:
+  correct: "Traffic splits bound blast radius while live evidence accumulates, with rollback to the incumbent slice."
+  wrong:
+    a: "Full cutover exposes every caller to an unproven live version."
+    c: "Deleting the fallback removes the rollback path."
+    d: "Offline certainty cannot fully substitute for live slice evidence."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api
+    title: "Deploy a model by using the gcloud CLI (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Deploy a model by using the gcloud CLI"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions
+    title: "Get online inferences from a custom trained model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Get online inferences from a custom trained model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,32 @@
+id: encor-q-0063
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.2]
+type: fill
+accept: ["set ip next-hop 10.70.0.2"]
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legacy application must leave through a secondary next hop while other traffic to the same destination follows the routing table. The route map already matches the application ACL. The completion line must set the explicit next hop."
+question: "Type the route map set clause for next hop 10.70.0.2."
+options:
+  - { id: a, text: "set ip next-hop 10.70.0.2" }
+  - { id: b, text: "set ip default next-hop 10.70.0.2" }
+  - { id: c, text: "match ip next-hop 10.70.0.2" }
+  - { id: d, text: "set routing-table next-hop 10.70.0.2" }
+answer: [a]
+explanation:
+  correct: "Policy based routing uses a set ip next-hop action after the match clause. That action overrides destination based forwarding for packets the route map selects."
+  wrong:
+    b: "Default next-hop language applies to default neighbor behavior in other contexts, not the explicit PBR next hop clause needed here."
+    c: "Match clauses select packets. They do not choose the forwarding next hop."
+    d: "Routing-table wording is not the IOS XE PBR set action syntax for this clause."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4271.txt
+    title: "RFC 4271, A Border Gateway Protocol 4 (IETF)"
+    checked: 2026-12-10
+    expect: ["Border Gateway Protocol 4"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

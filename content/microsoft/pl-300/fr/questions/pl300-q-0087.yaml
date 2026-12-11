@@ -1,0 +1,16 @@
+id: pl300-q-0087
+exam: pl-300
+lang: fr
+scenario: "Un utilisateur appartient à un rôle Workers qui refuse les lignes de paie et à un rôle Managers qui autorise toutes les lignes de paie. L'utilisateur voit toutes les lignes de paie."
+question: "Pourquoi ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La sécurité au niveau des objets remplace automatiquement les rôles de lignes" }
+  - { id: b, text: "La sécurité au niveau des lignes a échoué et doit être reconstruite" }
+  - { id: c, text: "Plusieurs filtres de rôles se combinent de façon additive en union, si bien que le rôle d'autorisation gouverne le résultat de l'union" }
+  - { id: d, text: "La table de paie a besoin d'un signet" }
+explanation:
+  correct: "Les filtres de sécurité au niveau des lignes s'unissent entre les rôles affectés plutôt que de s'intersecter, si bien que l'appartenance à un rôle autorisant tout expose les lignes."
+  wrong:
+    a: "La sécurité au niveau des objets est une couche de colonnes séparée et ne définit pas les mathématiques d'union des rôles."
+    b: "Le comportement d'union est une sémantique conçue de la sécurité au niveau des lignes, et non un échec du moteur."
+    d: "Les signets ne modifient pas la combinaison des filtres de rôle."

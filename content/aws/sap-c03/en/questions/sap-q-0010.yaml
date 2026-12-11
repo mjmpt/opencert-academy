@@ -1,0 +1,31 @@
+id: sap-q-0010
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Parcel damage photos are auto labelled on arrival. Mislabeled damage claims are rising because blurry photos are labelled with low confidence and accepted without checks."
+question: "Which design change improves quality without stopping the flow?"
+options:
+  - { id: a, text: "Raise the Rekognition label threshold and route below threshold photos to a human review queue with the source image attached" }
+  - { id: b, text: "Remove confidence scores from storage to simplify the claims process" }
+  - { id: c, text: "Store only the label names and delete the original photos after labelling" }
+  - { id: d, text: "Call the labelling API repeatedly until a high confidence label appears" }
+answer: [a]
+explanation:
+  correct: "Confidence thresholds with a human review path for uncertain items protect claim quality while keeping automation for clear cases, and retaining source photos allows audit."
+  wrong:
+    b: "Deleting confidence data removes the quality signal needed to route uncertain cases."
+    c: "Deleting originals prevents review, appeal and reprocessing when labels are disputed."
+    d: "Repeated identical calls do not improve a blurry input and add cost without new information."
+sources:
+  - url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+    title: "What is Amazon Rekognition (AWS)"
+    checked: 2026-12-10
+    expect: ["rekognition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dbx-q-0028
+exam: dbx-genai
+lang: pt-br
+scenario: "Vários PDFs produzem texto nenhum, embora contagens de páginas pareçam normais na listagem de arquivos."
+question: "O que texto vazio com contagem normal de páginas mais provavelmente indica?"
+options:
+  - { id: a, text: "Use um leitor único de texto simples para PDFs, HTML e arquivos de texto para manter o código simples" }
+  - { id: b, text: "Roteie cada formato para um parser adequado e preserve títulos, listas, tabelas e metadados de página" }
+  - { id: c, text: "Achate todos os formatos em caracteres brutos e deixe o fragmentador inferir estrutura depois" }
+  - { id: d, text: "Trate extração vazia de páginas digitalizadas como documento vazio sem nada a corrigir" }
+explanation:
+  correct: "Formatos armazenam conteúdo de modos diferentes. PDF, HTML e processadores de texto precisam cada um de extratores que preservem a estrutura que etapas posteriores consomem, com metadados expondo falhas silenciosas como páginas digitalizadas."
+  wrong:
+    a: "Um leitor genérico perde ordem de leitura de PDF, títulos HTML e estrutura de estilos de texto."
+    c: "Caracteres sem estrutura dão ao fragmentador tabelas sem cabeçalhos e etapas órfãs."
+    d: "Páginas digitalizadas não têm camada de texto, então saída vazia sinaliza uma etapa de reconhecimento ausente."

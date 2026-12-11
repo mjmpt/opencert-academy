@@ -1,0 +1,35 @@
+id: genl-q-0052
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Three options compete: a hosted API, containers on company GPUs, and a smaller open model on existing servers. Each vendor deck wins on a different chart."
+question: "What evaluation structure settles the choice defensibly?"
+options:
+  - { id: a, text: "The vendor chart with the largest headline number" }
+  - { id: b, text: "The cheapest licence price before operating costs are counted" }
+  - { id: c, text: "Measured quality, latency, total operating cost, portability and exit costs, and support fit on the same local tasks with recorded conditions" }
+  - { id: d, text: "The option the loudest sponsor prefers" }
+answer: [c]
+explanation:
+  correct: "A defensible choice prices quality against total cost, portability, and operational fit measured identically across candidates."
+  wrong:
+    a: "Vendor charts use chosen conditions and metrics, which is why independent measurement on local tasks is required."
+    b: "Licence price omits accelerator hours, integration, monitoring, and exit costs that dominate ownership."
+    d: "Sponsor preference without measured evidence cannot survive budget review."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

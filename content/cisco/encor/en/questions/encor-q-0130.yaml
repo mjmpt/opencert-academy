@@ -1,0 +1,31 @@
+id: encor-q-0130
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An agentless rollout fails across a router group with authentication errors after a credential rotation. Connection logs show the controller presenting old keys while devices reject them during the push window."
+question: "Which fault family and correction fit?"
+options:
+  - { id: a, text: "Agent version drift on routers, fixed by upgrading endpoint clients that do not exist in this pattern" }
+  - { id: b, text: "Agentless credential distribution fault, fixed by updating vaulted keys and scoped connection identities before retry" }
+  - { id: c, text: "Physical interface failure, fixed by replacing cables because authentication errors prove link loss" }
+  - { id: d, text: "EEM recursion, fixed by adding local applets to absorb controller credential errors" }
+answer: [b]
+explanation:
+  correct: "Agentless execution depends on controller held credentials and management reachability. A rotation mismatch produces clustered authentication failures corrected at the vault and identity scope."
+  wrong:
+    a: "Version drift applies to installed agents. The routers in this pattern have no such endpoint client to upgrade."
+    c: "Authentication rejection after connection attempts is not evidence of physical link failure."
+    d: "Local applets do not repair controller credential distribution for external pushes."
+sources:
+  - url: https://docs.ansible.com/ansible/latest/getting_started/get_started_ansible.html
+    title: "Getting started with Ansible (Ansible documentation)"
+    checked: 2026-12-10
+    expect: ["Ansible"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

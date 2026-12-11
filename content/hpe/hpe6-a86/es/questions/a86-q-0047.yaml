@@ -1,0 +1,16 @@
+id: a86-q-0047
+exam: hpe6-a86
+lang: es
+scenario: "Dos switches reenvían a velocidad de línea. Un equipo puede muestrear flujos de tráfico, consultar contadores y leer tablas de vecinas, mientras el otro solo puede inspeccionar las luces de enlace durante incidentes."
+question: "¿Cómo debe tratarse esta diferencia en la selección?"
+options:
+  - { id: a, text: "Como irrelevante porque el reenvío en régimen estable es idéntico" }
+  - { id: b, text: "Como una razón para comprar el modelo con más puertos" }
+  - { id: c, text: "Como un diferenciador de telemetría y visibilidad ponderado junto a la capacidad de reenvío" }
+  - { id: d, text: "Como prueba de que las herramientas de monitorización son opcionales en producción" }
+explanation:
+  correct: "El software de visibilidad decide la velocidad de diagnóstico y la evidencia de capacidad. Es un diferenciador legítimo de selección junto al rendimiento de reenvío."
+  wrong:
+    a: "El reenvío idéntico de los días buenos esconde una capacidad distinta de diagnóstico en los días malos."
+    b: "Los puertos extra no suministran registros de flujo ni historial de contadores."
+    d: "Las redes de producción requieren herramientas de evidencia para fallos y decisiones de capacidad."

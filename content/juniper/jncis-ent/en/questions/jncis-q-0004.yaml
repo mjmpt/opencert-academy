@@ -1,0 +1,31 @@
+id: jncis-q-0004
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "PC A learned on ge-0/0/1 in VLAN 10 sends to PC B. PC B was learned yesterday on ge-0/0/7 in VLAN 20 after a move, and no static entry exists."
+question: "What happens to the frame addressed to PC B?"
+options:
+  - { id: a, text: "It is forwarded to ge-0/0/7 in VLAN 10" }
+  - { id: b, text: "It is routed to VLAN 20 by the switch" }
+  - { id: c, text: "It is delivered because the MAC table is global" }
+  - { id: d, text: "It is flooded within VLAN 10 because PC B is unknown there" }
+answer: [d]
+explanation:
+  correct: "Lookup is scoped to the ingress VLAN. PC B is unknown in VLAN 10, so the frame floods in VLAN 10 and never leaks across VLANs at Layer 2."
+  wrong:
+    a: "The learned port is in VLAN 20; VLAN 10 forwarding cannot use it."
+    b: "Layer 2 switches never route between VLANs without a Layer 3 interface hop."
+    c: "The table is per device and per forwarding domain, not global."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

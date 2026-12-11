@@ -1,0 +1,31 @@
+id: sap-q-0029
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web application needs routing by URL path to different service versions and inspection with AWS WAF. A separate telemetry system needs raw TCP forwarding at very high connection rates."
+question: "Which load balancer pairing is correct?"
+options:
+  - { id: a, text: "Application Load Balancer for the web paths and WAF, Network Load Balancer for the TCP telemetry" }
+  - { id: b, text: "Network Load Balancer for HTTP paths and Application Load Balancer for raw TCP" }
+  - { id: c, text: "Classic Load Balancer for both workloads" }
+  - { id: d, text: "No load balancer, with public IPs on each instance" }
+answer: [a]
+explanation:
+  correct: "ALB operates at layer 7 for HTTP aware routing and WAF association, while NLB forwards TCP at layer 4 scale for the telemetry flow."
+  wrong:
+    b: "The pairing swaps layers, losing path routing for web and HTTP semantics for TCP."
+    c: "Classic Load Balancer lacks modern path routing and current feature support for these needs."
+    d: "Public instances lose health checks, zone spread and central certificate handling."
+sources:
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/what-is-load-balancer.html
+    title: "Application Load Balancer (Elastic Load Balancing)"
+    checked: 2026-12-10
+    expect: ["elastic load balancing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

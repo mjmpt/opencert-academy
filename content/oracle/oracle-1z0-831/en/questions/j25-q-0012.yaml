@@ -1,0 +1,35 @@
+id: j25-q-0012
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A parcel tariff states that parcels up to and including 500 grams take the basic price. The code tests grams < 500 and misprices parcels weighing exactly 500 grams."
+question: "Which correction matches the tariff wording?"
+options:
+  - { id: a, text: "Replace the if chain with a while loop over the weight bands" }
+  - { id: b, text: "Change the test to grams == 500 so only the boundary weight is priced" }
+  - { id: c, text: "Change the test to grams <= 500 so the boundary weight takes the basic price" }
+  - { id: d, text: "Add a break statement after the basic price assignment" }
+answer: [c]
+explanation:
+  correct: "The tariff limit is inclusive, so the condition must admit the value 500 itself. Replacing the strict less than with less than or equal puts the boundary parcel in the basic band as specified."
+  wrong:
+    a: "Loop form does not change boundary inclusivity. A while loop testing grams < 500 excludes the boundary weight exactly as the if chain did."
+    b: "An equality test would price only the exact boundary weight in the basic band and reject every lighter parcel from it. The tariff band covers all weights up to the limit, not the limit alone."
+    d: "A break has no effect inside an if branch, and it does not change which weights the condition admits. The defect is the boundary comparison, not a fall through problem."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html
+    title: "The switch Statement (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["switch expression"]
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html
+    title: "Blocks, Statements, and Patterns (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["blocks, statements, and patterns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

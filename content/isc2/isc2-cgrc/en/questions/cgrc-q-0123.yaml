@@ -1,0 +1,31 @@
+id: cgrc-q-0123
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An authorizer can authorize, condition, narrow or deny a warehouse system. The program presents only full authorization. What presentation defect results?"
+question: "Why present all four authorizer decisions?"
+options:
+  - { id: a, text: "Authorizers decide only yes or no" }
+  - { id: b, text: "Programs must advocate one option" }
+  - { id: c, text: "Mixed risk pictures often support proportionate conditioned or narrowed outcomes" }
+  - { id: d, text: "Alternatives weaken negotiations" }
+answer: [c]
+explanation:
+  correct: "Complete options let authorizers choose proportionately. Narrowed and conditioned decisions preserve mission value that forced binary choices destroy."
+  wrong:
+    a: "Four distinct decisions structure authorization practice."
+    b: "Advocacy without alternatives hides professional judgment."
+    d: "Alternatives strengthen credible recommendations."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

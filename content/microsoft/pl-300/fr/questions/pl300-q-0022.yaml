@@ -1,0 +1,16 @@
+id: pl300-q-0022
+exam: pl-300
+lang: fr
+scenario: "En M, une étape de fusion ajoute une colonne de recherche imbriquée à partir d'une table correspondante, à développer ensuite."
+question: "Complétez le nom de la fonction : Table.____ crée cette colonne imbriquée en jointoyant sur des colonnes clés."
+options:
+  - { id: a, text: "Combine" }
+  - { id: b, text: "NestJoin" }
+  - { id: c, text: "Join" }
+  - { id: d, text: "Merge" }
+explanation:
+  correct: "Table.NestedJoin effectue l'étape de jointure qui produit la colonne de recherche imbriquée développée ensuite."
+  wrong:
+    a: "Table.Combine ajoute des tables plutôt que de les joindre sur des clés."
+    c: "Table.Join joint deux tables directement en une seule table ; elle ne crée pas la colonne de recherche imbriquée demandée ici."
+    d: "Merge queries est le nom de la commande d'interface, et non la fonction Table appelée ici."

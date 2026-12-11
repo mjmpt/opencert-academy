@@ -1,0 +1,17 @@
+id: pl300-q-0060
+exam: pl-300
+lang: fr
+scenario: "Une liste de contrôle de revue associe les questions des parties prenantes aux familles de graphiques avant la construction des pages."
+question: "Quels deux choix associent correctement une question d'entreprise à une famille de visuels ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Quelle catégorie est la plus grande appelle un graphique en barres" }
+  - { id: b, text: "Comment les valeurs évoluent dans le temps appelle un graphique linéaire" }
+  - { id: c, text: "Comment prix et volume sont-ils liés appelle un visuel de carte" }
+  - { id: d, text: "Comment les valeurs se répartissent appelle un camembert" }
+  - { id: e, text: "Quelle commande a été cliquée appelle une ligne de prévision" }
+explanation:
+  correct: "La comparaison convient aux barres et la tendance aux lignes sur un axe temporel, tandis que les questions de relation et de distribution exigent leurs propres familles."
+  wrong:
+    c: "Les questions de relation exigent des nuages de points, et non une seule carte."
+    d: "Les questions de distribution exigent des histogrammes, et non des camemberts."
+    e: "Le détail d'une commande cliquée appartient à l'exploration, et non à la prévision."

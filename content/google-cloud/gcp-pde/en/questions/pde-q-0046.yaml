@@ -1,0 +1,31 @@
+id: pde-q-0046
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Dashboards break weekly because they query raw landing tables that change volatilely with each source update."
+question: "Which layer protects consumers from foundation changes?"
+options:
+  - { id: a, text: "Analyst copies of landing files in personal projects" }
+  - { id: b, text: "Serving contracts such as governed views and marts over integration tables" }
+  - { id: c, text: "Direct access to raw landing prefixes for flexibility" }
+  - { id: d, text: "More frequent source schema changes" }
+answer: [b]
+explanation:
+  correct: "Serving assets present stable shapes while integration foundations evolve behind them."
+  wrong:
+    a: "Personal copies fork truth and ageing rapidly."
+    c: "Raw access maximises consumer exposure to volatility."
+    d: "More change without contracts worsens breakage."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/views-intro
+    title: "Introduction to views in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["views"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

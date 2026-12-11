@@ -1,0 +1,16 @@
+id: a86-q-0045
+exam: hpe6-a86
+lang: es
+scenario: "Una sucursal tiene un núcleo ascendente, un camino predeterminado, y una lista corta de resúmenes remotos. No existe ningún requisito de enrutamiento dinámico en el diseño."
+question: "¿Qué capacidad de software en modelos CX de entrada encaja en la sucursal?"
+options:
+  - { id: a, text: "Switching de capa 2 con soporte de enrutamiento estático, ACL, QoS, sFlow e IPv6 como se anuncia para la gama de entrada" }
+  - { id: b, text: "Enrutamiento dinámico completo con miles de rutas aprendidas como única respuesta aceptable" }
+  - { id: c, text: "Ningún soporte de enrutamiento, así que los hosts deben usar una red plana" }
+  - { id: d, text: "Reenvío overlay como requisito previo para cualquier sucursal enrutada" }
+explanation:
+  correct: "Los modelos de entrada CX 6000 y CX 6100 se describen con soporte de enrutamiento estático, lo cual coincide con un diseño de sucursal de camino predeterminado único con resúmenes."
+  wrong:
+    b: "Miles de rutas aprendidas superan el requisito declarado y el papel de entrada."
+    c: "La red plana suspende el diseño segmentado de sucursal de las lecciones circundantes."
+    d: "Los diseños de sucursal con rutas estáticas no requieren reenvío overlay."

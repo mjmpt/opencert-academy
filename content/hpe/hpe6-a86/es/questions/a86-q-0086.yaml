@@ -1,0 +1,16 @@
+id: a86-q-0086
+exam: hpe6-a86
+lang: es
+scenario: "La revisión mensual muestra un armario con asignación PoE alta sostenida y un enlace ascendente del núcleo que satura cada periodo matutino de inicios de sesión."
+question: "¿Qué acción administrativa coincide con los umbrales escritos?"
+options:
+  - { id: a, text: "Esperar a los tickets de denegación antes de presupuestar cualquier cambio" }
+  - { id: b, text: "Registre en ticket proyectos de capacidad para el presupuesto PoE y la actualización del enlace ascendente con evidencia medida de picos" }
+  - { id: c, text: "Elevar los umbrales en el informe hasta que la revisión pase" }
+  - { id: d, text: "Contar los puertos libres y declarar suficiente el margen" }
+explanation:
+  correct: "La administración basada en umbrales registra en ticket el trabajo de capacidad desde la asignación medida y la utilización punta, antes de que las denegaciones y la saturación se vuelvan averías para las usuarias."
+  wrong:
+    a: "La planificación impulsada por denegaciones garantiza que el impacto en las usuarias preceda a la inversión."
+    c: "Editar los umbrales sin cambiar la capacidad esconde el riesgo solo en papel."
+    d: "Los puertos libres no miden vatios ni el rendimiento punta de la mañana."

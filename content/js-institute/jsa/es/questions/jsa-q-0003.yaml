@@ -1,0 +1,16 @@
+id: jsa-q-0003
+exam: jsa
+lang: es
+scenario: "Una limpieza con error fija `user.token = undefined` y el código de inicio de sesión sigue viendo un campo token."
+question: "¿Qué ocurre tras `delete user.token`?"
+options:
+  - { id: a, text: "La propiedad permanece con el valor undefined" }
+  - { id: b, text: "Todo el objeto queda vacío" }
+  - { id: c, text: "La propiedad se elimina, así que `\"token\" in user` es false" }
+  - { id: d, text: "Se lanza un error en modo normal" }
+explanation:
+  correct: "El operador delete elimina la propia propiedad. Las pruebas de pertenencia informan entonces false."
+  wrong:
+    a: "Asignar undefined mantiene presente la propiedad con ese valor."
+    b: "Delete elimina solo la propiedad nombrada, no las demás propiedades."
+    d: "Eliminar una propiedad normal configurable no lanza error."

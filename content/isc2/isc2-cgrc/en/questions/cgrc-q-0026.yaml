@@ -1,0 +1,31 @@
+id: cgrc-q-0026
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A component inventory lists servers but names no owners, including a contractor database processing production data. What risk does this create?"
+question: "What risk do unowned components create?"
+options:
+  - { id: a, text: "Lower assessment cost" }
+  - { id: b, text: "Unassessed and unpatched risk operating outside accountability" }
+  - { id: c, text: "Faster vendor onboarding" }
+  - { id: d, text: "Simpler boundary diagrams" }
+answer: [b]
+explanation:
+  correct: "Every component needs an owner for maintenance and evidence. Unowned production components become unassessed risk by default."
+  wrong:
+    a: "Exclusion by omission does not lower risk, only visibility."
+    c: "Onboarding speed without ownership creates orphan systems."
+    d: "Simpler diagrams hide the dependencies assessors will find."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

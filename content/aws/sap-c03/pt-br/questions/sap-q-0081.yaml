@@ -1,0 +1,16 @@
+id: sap-q-0081
+exam: sap-c03
+lang: pt-br
+scenario: "Um varejista deve sair do seu data center em dezoito meses. O programa propõe reescrever todos os oitenta aplicativos em padrões nativos em nuvem, antes de qualquer movimentação."
+question: "Qual estratégia baseada no MAP corrige o programa?"
+options:
+  - { id: a, text: "Avaliar o portfólio, atribuir um padrão por aplicativo a partir dos 7 Rs, mobilizar a landing zone, ondas piloto, e então executar ondas financiadas" }
+  - { id: b, text: "Reescrever tudo primeiro, porque o replatform atrasa o valor" }
+  - { id: c, text: "Replicar todos os servidores de imediato e descobrir as dependências durante a virada" }
+  - { id: d, text: "Aposentar todo aplicativo com mais de cinco anos" }
+explanation:
+  correct: "As fases do MAP combinam evidência de avaliação, prontidão de mobilização e execução de ondas, com a seleção de padrão por aplicativo correspondendo a prazo, diferenciação e realidade de dependências."
+  wrong:
+    b: "Reescrever tudo maximiza risco e atraso frente a um prazo fixo de saída."
+    c: "Replicar antes da descoberta repete o modo de falha de onda na escala do ambiente."
+    d: "A aposentadoria pela idade descarta sistemas de negócio sem avaliação."

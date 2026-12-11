@@ -1,0 +1,31 @@
+id: pde-q-0072
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Capacity planning each quarter relies on anecdotes. January reservations no longer match June demand, yet nobody reviews them."
+question: "What operating rhythm prevents stale sizing?"
+options:
+  - { id: a, text: "Resize only after incidents" }
+  - { id: b, text: "Let each unit guess its peak privately" }
+  - { id: c, text: "Buy maximum commitments once for five years" }
+  - { id: d, text: "Quarterly reviews comparing measured demand per tier against reservations and quotas" }
+answer: [d]
+explanation:
+  correct: "Regular evidence based reviews adjust capacity and commitments as measured demand evolves."
+  wrong:
+    a: "Incident driven resizing is late by definition."
+    b: "Private guesses recreate anecdote planning."
+    c: "Long guesses lock in obsolete peaks and waste."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/best-practices-costs
+    title: "Estimate and control costs in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["cost"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

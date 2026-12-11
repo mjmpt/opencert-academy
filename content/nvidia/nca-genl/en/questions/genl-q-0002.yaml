@@ -1,0 +1,35 @@
+id: genl-q-0002
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A load test of a chat service holds the same prompt set and model version. At concurrency 100, p95 latency climbs sharply, throughput stops rising, GPU memory nears its limit, and errors begin at the same step every run."
+question: "What does this pattern most likely indicate?"
+options:
+  - { id: a, text: "The model itself needs retraining because its answers became less accurate under load" }
+  - { id: b, text: "The users network connections caused the pattern because errors repeat at the same load level" }
+  - { id: c, text: "The average latency is the key figure because a flat average proves users are unaffected" }
+  - { id: d, text: "The service has reached a capacity bottleneck in queueing and GPU memory, so added concurrency buys waiting instead of completed requests" }
+answer: [d]
+explanation:
+  correct: "Flat throughput with rising queue time and near full GPU memory is the signature of saturation, where the key value cache and scheduler capacity limit completed work."
+  wrong:
+    a: "Retraining changes answer quality, not the saturation pattern that repeats at a fixed concurrency step."
+    b: "A network fault would not reproduce so cleanly at the same concurrency step while memory sits near its limit."
+    c: "Averages hide the slowest requests, and the p95 climb is precisely the user experience that matters at peak load."
+sources:
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+  - url: https://docs.nvidia.com/deeplearning/tensorrt/latest/
+    title: "NVIDIA TensorRT Documentation (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["tensorrt", "inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

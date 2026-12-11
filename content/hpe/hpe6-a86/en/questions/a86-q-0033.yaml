@@ -1,0 +1,31 @@
+id: a86-q-0033
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An access port receives BPDUs from a newly connected unmanaged switch. The intent is desk endpoints only on that port, and the port should not participate in topology changes."
+question: "Which edge configuration is correct?"
+options:
+  - { id: a, text: "Configure admin edge with BPDU guard and loop protection on the user port" }
+  - { id: b, text: "Make the port the root bridge for the VLAN" }
+  - { id: c, text: "Block the uplink to the core to stop BPDUs" }
+  - { id: d, text: "Raise the port cost on all core trunks" }
+answer: [a]
+explanation:
+  correct: "Admin edge ports forward immediately for endpoints, while BPDU guard shuts the port if BPDUs arrive and loop protection catches loops through unmanaged devices."
+  wrong:
+    b: "Desk ports must never become root; root placement belongs at the designated core."
+    c: "Blocking the core uplink damages the designed path instead of protecting the edge."
+    d: "Trunk costs do not protect a desk port from unauthorised BPDUs."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

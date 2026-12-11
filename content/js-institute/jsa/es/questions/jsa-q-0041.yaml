@@ -1,0 +1,16 @@
+id: jsa-q-0041
+exam: jsa
+lang: es
+scenario: "Un equipo considera añadir un auxiliar directamente a cada arreglo en una página compartida."
+question: "¿Cuál es el riesgo principal de extender `Array.prototype`?"
+options:
+  - { id: a, text: "El cambio afecta a todos los arreglos y puede colisionar con otro código" }
+  - { id: b, text: "El cambio se aplica solo a arreglos creados después en ese archivo" }
+  - { id: c, text: "El auxiliar se vuelve automáticamente un campo privado" }
+  - { id: d, text: "El cambio se elimina al recargar la página por diseño" }
+explanation:
+  correct: "Los cambios de prototype son globales al realm y pueden afectar a bibliotecas y código futuro."
+  wrong:
+    b: "Los arreglos existentes también ven el cambio, porque comparten el prototype."
+    c: "Las adiciones al prototype son propiedades ordinarias, no campos privados."
+    d: "La persistencia depende de que el código vuelva a correr, no de un restablecimiento incorporado."

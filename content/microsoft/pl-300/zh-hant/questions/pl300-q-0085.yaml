@@ -1,0 +1,16 @@
+id: pl300-q-0085
+exam: pl-300
+lang: zh-hant
+scenario: "West 領地的經理必須在每個視覺效果中只看見 West 列，由引擎強制執行。"
+question: "下列哪種安全性機制適合？（請選一項。）"
+options:
+  - { id: a, text: "West 的書籤" }
+  - { id: b, text: "已同步切片器的預設值" }
+  - { id: c, text: "在單一資料表視覺效果中隱藏 East 列" }
+  - { id: d, text: "將 Region 篩選至 West 的靜態資料列層級安全性角色" }
+explanation:
+  correct: "資料列層級安全性角色套用 DAX 篩選，在每次查詢時限制獲指派成員可見的列。"
+  wrong:
+    a: "書籤呈現已儲存畫面，不強制列安全性。"
+    b: "切片器預設值是使用者可調整的呈現選擇。"
+    c: "在單一視覺效果中隱藏列，無法保護其他視覺效果或匯出。"

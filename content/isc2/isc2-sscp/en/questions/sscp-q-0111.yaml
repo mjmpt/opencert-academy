@@ -1,0 +1,31 @@
+id: sscp-q-0111
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Switch management consoles are reachable from ordinary user laptops, and cloud root sign in is permitted from office workstations without jump hosts."
+question: "Which plane is exposed?"
+options:
+  - { id: a, text: "Backup rotation plane" }
+  - { id: b, text: "Guest wireless plane" }
+  - { id: c, text: "Management plane that controls all other paths and needs isolated recorded access" }
+  - { id: d, text: "Printer spooling plane" }
+answer: [c]
+explanation:
+  correct: "Administration paths must sit behind jump hosts, strong factors and recorded sessions in their own protected zone."
+  wrong:
+    a: "Backup schedules do not expose consoles."
+    b: "Guest access does not explain console reachability to management interfaces."
+    d: "Spooling does not grant device control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

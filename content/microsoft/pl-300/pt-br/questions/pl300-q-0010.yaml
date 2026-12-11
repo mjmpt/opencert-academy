@@ -1,0 +1,16 @@
+id: pl300-q-0010
+exam: pl-300
+lang: pt-br
+scenario: "O perfil de uma consulta Orders mostra que a coluna Amount tem 12 valores com erro e a coluna-chave CustomerID tem 400 valores vazios."
+question: "Qual resposta combina com a evidência? (Escolha uma.)"
+options:
+  - { id: a, text: "Ocultar as duas colunas e publicar mesmo assim" }
+  - { id: b, text: "Excluir a tabela Orders do modelo" }
+  - { id: c, text: "Substituir cada erro por zero e carregar o modelo" }
+  - { id: d, text: "Corrigir chaves vazias antes das relações e investigar os erros de valor por contagem e causa" }
+explanation:
+  correct: "Valores vazios em chaves quebram relações e junções, enquanto uma contagem pequena de erros deve ser isolada e dimensionada antes de escolher um remédio."
+  wrong:
+    a: "Ocultar colunas não repara chaves quebradas nem valores errados."
+    b: "Excluir a tabela fato remove os dados que o relatório existe para mostrar."
+    c: "A substituição geral por zero esconde o problema dos valores e não faz nada pelas chaves vazias."

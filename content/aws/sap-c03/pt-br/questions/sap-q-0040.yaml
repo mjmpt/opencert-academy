@@ -1,0 +1,16 @@
+id: sap-q-0040
+exam: sap-c03
+lang: pt-br
+scenario: "Uma SCP nega uma ação, mas um desenvolvedor com uma política ampla de Allow ainda espera acesso, e propõe adicionar outra política de Allow na conta de carga, para anular a negação."
+question: "Como a requisição realmente se comportará?"
+options:
+  - { id: a, text: "O acesso é permitido, porque a política de Allow mais nova vence" }
+  - { id: b, text: "O acesso permanece negado, porque um limite de SCP e qualquer negação explícita não podem ser anulados por um Allow de identidade" }
+  - { id: c, text: "O acesso só é permitido a partir da conta de gerenciamento" }
+  - { id: d, text: "A SCP é ignorada para funções criadas depois que ela foi anexada" }
+explanation:
+  correct: "As permissões efetivas são a interseção com os limites, e as negações explícitas vencem, então adicionar uma permissão dentro da conta não pode anular o limite da organização."
+  wrong:
+    a: "Permissões não anulam limites nem negações explícitas na avaliação de políticas."
+    c: "O contexto da conta de gerenciamento não cria um contorno para principais de carga."
+    d: "SCPs se aplicam aos principais no escopo, independentemente de quando a função foi criada."

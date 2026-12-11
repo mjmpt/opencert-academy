@@ -1,0 +1,16 @@
+id: pl300-q-0085
+exam: pl-300
+lang: pt-br
+scenario: "Gerentes do território Oeste precisam ver apenas linhas do Oeste em cada visual, imposto pelo mecanismo."
+question: "Qual mecanismo de segurança combina? (Escolha uma.)"
+options:
+  - { id: a, text: "Um favorito para o Oeste" }
+  - { id: b, text: "Padrões de segmentador sincronizado" }
+  - { id: c, text: "Ocultar as linhas do Leste em um visual de tabela" }
+  - { id: d, text: "Um papel estático de segurança em nível de linha filtrando Region para West" }
+explanation:
+  correct: "Papéis de segurança em nível de linha aplicam filtros DAX que restringem as linhas visíveis para membros atribuídos em cada consulta."
+  wrong:
+    a: "Favoritos apresentam visões salvas, mas não impõem segurança de linha."
+    b: "Padrões de segmentador são escolhas de apresentação ajustáveis pelo usuário."
+    c: "Ocultar linhas em um visual não protege outros visuais nem exportações."

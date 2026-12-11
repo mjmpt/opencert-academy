@@ -1,0 +1,31 @@
+id: cgrc-q-0051
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A budget covers security tool licenses for one year but no operators for tuning, evidence or review duties. What predictable failure follows?"
+question: "What fails when licenses are funded without operators?"
+options:
+  - { id: a, text: "Licenses expire too slowly" }
+  - { id: b, text: "Staffing arrives automatically" }
+  - { id: c, text: "Installed controls decay for lack of sustainment staffing" }
+  - { id: d, text: "Tools configure themselves" }
+answer: [c]
+explanation:
+  correct: "Controls need people to operate, evidence and improve them. License only funding creates a cliff and decaying installations."
+  wrong:
+    a: "Expiry speed is not the core operational gap."
+    b: "Staffing must be planned and funded explicitly."
+    d: "Self configuration does not replace review and evidence duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

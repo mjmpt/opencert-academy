@@ -1,0 +1,34 @@
+id: pmle-q-0077
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-6.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A quality incident begins after a quiet weekend. Model version is unchanged, traffic looks normal and endpoint health checks pass."
+question: "Which two troubleshooting steps localise the fault fastest?"
+options:
+  - { id: a, text: "Retrain immediately on the newest window" }
+  - { id: b, text: "List recent changes across features, pipelines, traffic and sources, then bound impact" }
+  - { id: c, text: "Replay a concrete bad logged instance against incumbent and staging paths" }
+  - { id: d, text: "Raise replica count until tickets stop" }
+answer: [b, c]
+explanation:
+  correct: "Change lists and instance replay separate data, model, serving and caller faults before remedies are chosen."
+  wrong:
+    a: "Retraining before diagnosis can automate a data or serving fault."
+    d: "Capacity guesses do not localise a quality fault with healthy endpoints."
+sources:
+  - url: https://docs.cloud.google.com/logging/docs/overview
+    title: "Cloud Logging overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Logging overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview
+    title: "Introduction to Model Monitoring (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Introduction to Model Monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

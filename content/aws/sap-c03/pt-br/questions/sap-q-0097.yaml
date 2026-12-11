@@ -1,0 +1,16 @@
+id: sap-q-0097
+exam: sap-c03
+lang: pt-br
+scenario: "Três ambientes precisam do mesmo projeto de rede e de banco de dados, com intervalos CIDR, tamanhos de instância e tags de conformidade diferentes. Copiar templates por ambiente já causou divergência."
+question: "Qual projeto de template evita templates bifurcados por ambiente?"
+options:
+  - { id: a, text: "Um conjunto parametrizado de templates por camada, com valores de ambiente fornecidos como parâmetros e segredos referenciados a partir de um armazenamento de segredos" }
+  - { id: b, text: "Um template por ambiente, editado independentemente por cada equipe" }
+  - { id: c, text: "Criação pelo console, por ambiente, a partir de uma lista de verificação" }
+  - { id: d, text: "Valores de produção codificados, com edições de homologação aplicadas no console" }
+explanation:
+  correct: "A parametrização carrega a variação de ambiente, enquanto a lógica do módulo permanece compartilhada, impedindo a divergência por bifurcação e mantendo os segredos fora dos templates."
+  wrong:
+    b: "Templates independentes por ambiente divergem assim que as edições pousam de forma desigual."
+    c: "Listas de verificação no console recriam a deriva manual por ambiente."
+    d: "Valores codificados, mais edições pelo console, garantem diferenças entre produção e homologação."

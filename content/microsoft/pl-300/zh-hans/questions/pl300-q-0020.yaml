@@ -1,0 +1,15 @@
+id: pl300-q-0020
+exam: pl-300
+lang: zh-hans
+scenario: "Orders 必须保持每一行，即使客户查找无匹配。未匹配订单需要评审，不可删除。"
+question: "哪两项选择适配？（选择两项。）"
+options:
+  - { id: a, text: "从 Orders 到 Customers 的内联接" }
+  - { id: b, text: "从 Orders 到 Customers 的左外联接" }
+  - { id: c, text: "只展开模型需要的客户字段" }
+  - { id: d, text: "展开后删除空客户行" }
+explanation:
+  correct: "左外联接保留每一行订单，只展开需要的查找字段使事实表精简，空值则可见以便评审。"
+  wrong:
+    a: "内联接会删除客户查找未命中的订单。"
+    d: "删除空行会删掉须评审的收入。"

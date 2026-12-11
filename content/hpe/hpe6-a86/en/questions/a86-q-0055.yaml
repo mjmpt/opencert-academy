@@ -1,0 +1,31 @@
+id: a86-q-0055
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script will change SNMP settings on the whole fleet. The script author proposes running it everywhere at once from a laptop."
+question: "Which guardrails must be added before rollout?"
+options:
+  - { id: a, text: "Faster execution so errors propagate before anyone notices" }
+  - { id: b, text: "Shared credentials embedded in the script for convenience" }
+  - { id: c, text: "Staged pilot on one switch, checkpoint before change, collected verification output and a tested rollback path" }
+  - { id: d, text: "No output collection, because the script exit code is proof enough" }
+answer: [c]
+explanation:
+  correct: "Fleet automation needs pilot staging, checkpoints, verification outputs and rehearsed rollback so a defect affects one switch first and can be reversed."
+  wrong:
+    a: "Speed of propagation worsens blast radius when no staging or proof exists."
+    b: "Embedded shared credentials create a security finding inside the automation itself."
+    d: "An exit code does not prove device state across the fleet."
+sources:
+  - url: https://developer.arubanetworks.com/new-central/docs/about.md
+    title: "HPE Aruba Networking Central overview (HPE)"
+    checked: 2026-12-10
+    expect: ["HPE Aruba Networking Central"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0009
+exam: pl-300
+lang: de
+scenario: "Eine Anforderung an ein zusammengesetztes Modell besagt, eine Faktentabelle mit drei Milliarden Zeilen müsse live bleiben, während kleine Produktdimensionen der Geschwindigkeit wegen importiert werden sollten."
+question: "Welcher Entwurf passt zur Anforderung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "DirectQuery für alle Tabellen einschließlich der kleinen Dimensionen verwenden" }
+  - { id: b, text: "Speichermodi pro Tabelle in einem zusammengesetzten Modell mischen" }
+  - { id: c, text: "Zehn getrennte importierte Kopien veröffentlichen" }
+  - { id: d, text: "Jede Tabelle nach einem nächtlichen Zeitplan importieren" }
+explanation:
+  correct: "Zusammengesetzte Modelle erlauben unterschiedliche Speichermodi pro Tabelle, sodass der riesige Fakt live bleibt, während kleine Dimensionen importiert werden."
+  wrong:
+    a: "DirectQuery für die kleinen Dimensionen verliert den Geschwindigkeitsvorteil, den die Anforderung verlangt."
+    c: "Getrennte Kopien bilden kein einziges zusammengesetztes Modell mit gemischten Modi."
+    d: "Den Fakt zu importieren widerspricht den Anforderungen an Live-Betrieb und Umfang."

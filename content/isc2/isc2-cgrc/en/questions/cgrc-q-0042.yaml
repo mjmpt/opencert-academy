@@ -1,0 +1,31 @@
+id: cgrc-q-0042
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Provider evidence is current and scoped, but the consumer never configured required forwarding or review. The matrix shows both duties split. Who owns the finding?"
+question: "Who owns a hybrid control finding on the consumer duty?"
+options:
+  - { id: a, text: "The provider for all hybrid failures" }
+  - { id: b, text: "The consumer team owning the unperformed forwarded and review duties" }
+  - { id: c, text: "Nobody, because inheritance applies" }
+  - { id: d, text: "The assessor for sampling both sides" }
+answer: [b]
+explanation:
+  correct: "Hybrid findings follow the duty split. Provider evidence covers provider operation, consumer failures remain consumer findings."
+  wrong:
+    a: "Providers answer for provider scope only."
+    c: "Inheritance never erases consumer duties."
+    d: "Assessors test both sides by design."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

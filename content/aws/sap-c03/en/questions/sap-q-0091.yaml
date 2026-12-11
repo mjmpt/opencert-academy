@@ -1,0 +1,31 @@
+id: sap-q-0091
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One tenant anomalous traffic consumes the shared API capacity and degrades every customer. The platform currently has one shared pool with no per tenant limits."
+question: "Which isolation pattern bounds the noisy neighbour?"
+options:
+  - { id: a, text: "Raise total capacity indefinitely" }
+  - { id: b, text: "Per tenant bulkheads with reserved capacity, rate limits and quotas per client on shared dependencies" }
+  - { id: c, text: "Restart the shared service when one tenant misbehaves" }
+  - { id: d, text: "Move the noisy tenant to a public endpoint outside the platform" }
+answer: [b]
+explanation:
+  correct: "Bulkheads, reservations and per tenant limits contain one tenant failure or overload so shared capacity for others survives."
+  wrong:
+    a: "Unbounded capacity raises cost without bounding tenant behaviour."
+    c: "Restarts punish all tenants and do not change per tenant consumption."
+    d: "Exiling tenants without a governed pattern breaks tenancy design."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: "AWS Well-Architected Framework (AWS)"
+    checked: 2026-12-10
+    expect: ["well-architected framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

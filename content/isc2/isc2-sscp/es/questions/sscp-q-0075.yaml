@@ -1,0 +1,16 @@
+id: sscp-q-0075
+exam: isc2-sscp
+lang: es
+scenario: "Los registros muestran un inicio de sesión correcto en un sistema de finanzas bajo una cuenta de contratista. No se comprueban registros de credenciales ni imágenes de cámara."
+question: "¿Qué error de informe arriesga seguir?"
+options:
+  - { id: a, text: "La cuenta debió eliminarse primero" }
+  - { id: b, text: "Ninguno, porque los registros prueban que actuó la persona" }
+  - { id: c, text: "Tratar una observación de registro como prueba de identidad personal sin corroboración es exceso de inferencia" }
+  - { id: d, text: "Los hashes debieron sustituir a todos los registros" }
+explanation:
+  correct: "Observación e inferencia difieren. La atribución personal necesita corroboración más allá de una línea de registro de cuenta."
+  wrong:
+    a: "Eliminar cuentas destruye la evidencia y el historial de accesos."
+    b: "La actividad de la cuenta por sí sola no prueba quién estaba ante el teclado."
+    d: "El hashing verifica copias pero no atribuye acciones humanas."

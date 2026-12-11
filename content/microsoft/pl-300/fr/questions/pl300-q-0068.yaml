@@ -1,0 +1,17 @@
+id: pl300-q-0068
+exam: pl-300
+lang: fr
+scenario: "Une revue de sortie de rapport couvre l'accessibilité et la consultation sur téléphone par les cadres."
+question: "Quels deux choix de conception favorisent des rapports accessibles et adaptés au téléphone ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Porter le sens avec des étiquettes texte autant qu'avec la couleur" }
+  - { id: b, text: "Concevoir une mise en page téléphone verticale commençant par les cartes clés" }
+  - { id: c, text: "Encoder le sens dans la couleur seule" }
+  - { id: d, text: "Publier le large canevas Desktop inchangé sur les téléphones" }
+  - { id: e, text: "Ordonner les visuels afin que la séquence de tabulation brouille le récit" }
+explanation:
+  correct: "Un encodage texte redondant sert les lecteurs daltoniens, et une mise en page téléphone conçue place les valeurs clés d'abord dans un flux vertical."
+  wrong:
+    c: "La couleur seule exclut les lecteurs qui ne distinguent pas les teintes."
+    d: "Des canevas larges inchangés forcent le panoramique sur les téléphones."
+    e: "Un ordre brouillé brise la navigation au clavier et par lecteur d'écran."

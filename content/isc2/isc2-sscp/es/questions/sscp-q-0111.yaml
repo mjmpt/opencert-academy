@@ -1,0 +1,16 @@
+id: sscp-q-0111
+exam: isc2-sscp
+lang: es
+scenario: "Las consolas de gestión de conmutadores son alcanzables desde portátiles ordinarios de usuarios, y el inicio raíz en la nube se permite desde estaciones de oficina sin hosts de salto."
+question: "¿Qué plano está expuesto?"
+options:
+  - { id: a, text: "El plano de rotación de copias" }
+  - { id: b, text: "El plano inalámbrico de invitados" }
+  - { id: c, text: "El plano de gestión que controla todas las demás rutas y necesita acceso aislado registrado" }
+  - { id: d, text: "El plano de cola de impresión" }
+explanation:
+  correct: "Las rutas de administración deben situarse tras hosts de salto, con factores fuertes y sesiones registradas en su propia zona protegida."
+  wrong:
+    a: "Los calendarios de copias no exponen consolas."
+    b: "El acceso de invitados no explica la alcanzabilidad de consolas hasta interfaces de gestión."
+    d: "La cola de impresión no concede control de dispositivos."

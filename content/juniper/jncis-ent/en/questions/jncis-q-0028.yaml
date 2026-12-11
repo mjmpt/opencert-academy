@@ -1,0 +1,31 @@
+id: jncis-q-0028
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A building uplink needs protection from wiretapping between two directly connected switches. Traffic beyond the far switch does not need the same protection."
+question: "What does MACsec provide here?"
+options:
+  - { id: a, text: "End to end encryption across routed paths" }
+  - { id: b, text: "DHCP lease protection" }
+  - { id: c, text: "Broadcast rate limiting" }
+  - { id: d, text: "Link layer encryption and authentication on that connected Ethernet link" }
+answer: [d]
+explanation:
+  correct: "MACsec, IEEE 802.1AE, encrypts and authenticates point to point Ethernet links between directly connected nodes. Protection ends at each link hop and both ends need matching connectivity associations."
+  wrong:
+    a: "MACsec protects single links, not routed end to end paths."
+    b: "Lease protection is DHCP snooping and DAI territory."
+    c: "Rate limiting broadcast is storm control."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/fusion-enterprise/topics/concept/fusion-enterprise-macsec-understanding.html
+    title: "Understanding MACsec on Junos Fusion Enterprise (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["MACsec"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

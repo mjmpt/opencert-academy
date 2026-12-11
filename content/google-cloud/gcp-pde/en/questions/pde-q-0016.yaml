@@ -1,0 +1,31 @@
+id: pde-q-0016
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Static reference tables and archived files must move to Cloud Storage. The source systems holding them can be read without any downtime requirement."
+question: "Which transfer pattern is appropriate?"
+options:
+  - { id: a, text: "Streaming inserts one row at a time through an application" }
+  - { id: b, text: "Dual run with two live databases for a year" }
+  - { id: c, text: "Continuous CDC replication for every static table" }
+  - { id: d, text: "Bulk transfer with Storage Transfer Service schedules and verification" }
+answer: [d]
+explanation:
+  correct: "Bulk transfer with scheduled verification fits static data that has no freshness requirement."
+  wrong:
+    a: "Row by row application transfers are slow and fragile for bulk files."
+    b: "Dual running live databases is disproportionate for static archives."
+    c: "CDC pays continuous replication costs for data that never changes."
+sources:
+  - url: https://cloud.google.com/storage-transfer-service/docs/overview
+    title: "Storage Transfer Service overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["transfer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

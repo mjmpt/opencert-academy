@@ -1,0 +1,16 @@
+id: sscp-q-0008
+exam: isc2-sscp
+lang: es
+scenario: "Una persona de facturación necesita pantallas de facturas a diario pero también conserva derechos de exportación de nómina concedidos para un proyecto pasado hace dos años."
+question: "¿Qué exige ahora el privilegio mínimo?"
+options:
+  - { id: a, text: "Conserve los derechos de exportación porque retirarlos exige esfuerzo" }
+  - { id: b, text: "Retire los derechos de exportación de nómina y conserve solo el acceso vigente a facturas" }
+  - { id: c, text: "Amplíe los derechos para que proyectos futuros no necesiten peticiones" }
+  - { id: d, text: "Comparta la cuenta de facturación con el personal de nómina para ahorrar revisiones" }
+explanation:
+  correct: "El acceso debe corresponder a las funciones vigentes durante el tiempo útil más breve, por lo que deben retirarse los derechos obsoletos de nómina."
+  wrong:
+    a: "El esfuerzo no justifica un acceso permanente a exportaciones sensibles más allá de las funciones vigentes."
+    c: "Ampliar los derechos aumenta el daño por errores y compromiso sin una necesidad presente."
+    d: "Las cuentas compartidas destruyen la responsabilidad individual y amplían aún más el acceso a nómina."

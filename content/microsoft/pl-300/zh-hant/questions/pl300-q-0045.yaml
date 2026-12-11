@@ -1,0 +1,16 @@
+id: pl300-q-0045
+exam: pl-300
+lang: zh-hant
+scenario: "某冗長的銷售與目標度量值重複同一個 CALCULATE 三次，審查者拒絕編輯它。"
+question: "下列哪項改善能在幫助審查的同時保留結果？（請選一項。）"
+options:
+  - { id: a, text: "以 VAR 在單一度量值內命名中間結果，例如 ActualSales 與 TargetSales" }
+  - { id: b, text: "將計算移入計算資料行" }
+  - { id: c, text: "以手動巢狀取代 DIVIDE" }
+  - { id: d, text: "將度量值拆成三個名稱較短的度量值" }
+explanation:
+  correct: "VAR 只命名一次中間結果，避免重複，並讓邏輯可稽核而不改變評估。"
+  wrong:
+    b: "已儲存的資料行會忽略篩選內容並破壞比較。"
+    c: "更深的巢狀會惡化可讀性問題。"
+    d: "拆分或許可行，但此處所問的直接可讀性修法是度量值內的具名變數。"

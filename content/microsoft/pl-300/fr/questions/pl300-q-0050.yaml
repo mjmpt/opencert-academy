@@ -1,0 +1,16 @@
+id: pl300-q-0050
+exam: pl-300
+lang: fr
+scenario: "Un analyste réécrit une mesure lente et célèbre la vitesse, mais les totaux filtrés ne correspondent plus au total de contrôle."
+question: "Qu'est-ce qui a échoué ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Le modèle avait besoin d'une marque de calendrier" }
+  - { id: b, text: "Les utilisateurs ont segmenté la page pendant les tests" }
+  - { id: c, text: "La réécriture a modifié la sémantique tout en améliorant la latence, si bien que l'équivalence n'a pas été prouvée" }
+  - { id: d, text: "Performance Analyzer a enregistré la page" }
+explanation:
+  correct: "Une mesure plus rapide avec des totaux différents est un bogue de correction, ce qui explique pourquoi les réécritures exigent des contrôles de résultats côte à côte."
+  wrong:
+    a: "Les marques de calendrier n'expliquent pas des totaux modifiés par une réécriture."
+    b: "Segmenter pendant les tests est un comportement de contexte attendu, et non un défaut de réécriture."
+    d: "Enregistrer les performances est l'étape de mesure, et non la cause de la discordance."

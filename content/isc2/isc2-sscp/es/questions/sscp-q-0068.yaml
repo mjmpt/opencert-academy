@@ -1,0 +1,16 @@
+id: sscp-q-0068
+exam: isc2-sscp
+lang: es
+scenario: "Dos servidores de bases de datos consultan un dominio desconocido después de que un mecanismo de licencias de proveedor cambió la noche anterior, apoyado por un ticket de cambio."
+question: "¿Qué evidencia de disposición es la más fuerte?"
+options:
+  - { id: a, text: "Que el dominio sea desconocido por sí solo prueba el compromiso" }
+  - { id: b, text: "Benigno con monitorización, basado en la corroboración del ticket y la ausencia de tráfico malicioso posterior" }
+  - { id: c, text: "Borrado inmediato del host antes de leer el ticket" }
+  - { id: d, text: "Acusación pública contra el proveedor" }
+explanation:
+  correct: "La evidencia independiente de cambio explica el patrón mientras la monitorización preserva la cautela."
+  wrong:
+    a: "Lo desconocido es una pista, no una prueba frente a registros corroborantes."
+    c: "Borrar destruye la evidencia y el servicio basándose en una sola pista."
+    d: "Las acusaciones exigen una investigación más allá de una observación de dominio."

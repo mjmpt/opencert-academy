@@ -1,0 +1,16 @@
+id: a86-q-0056
+exam: hpe6-a86
+lang: es
+scenario: "El camino de red hacia un switch de armario está inactivo y las sesiones remotas SSH fallan. La persona ingeniera debe recuperar el control sin adivinar direcciones."
+question: "¿Cuál es el método correcto de primer acceso?"
+options:
+  - { id: a, text: "Intentos repetidos de SSH a la última dirección conocida" }
+  - { id: b, text: "Notificaciones push al teléfono móvil desde la plataforma de monitorización" }
+  - { id: c, text: "Restablecimiento de fábrica desde la GUI web por el camino roto" }
+  - { id: d, text: "Acceso por consola al switch, después diagnóstico desde la salida show local" }
+explanation:
+  correct: "El acceso por consola es independiente del camino de red roto y suministra evidencia local desde la cual se diagnostican los fallos de direccionamiento y configuración."
+  wrong:
+    a: "SSH depende del camino fallido y repite el mismo resultado inalcanzable."
+    b: "Las notificaciones pueden avisar pero no pueden configurar ni diagnosticar el dispositivo localmente."
+    c: "Un restablecimiento destruye la evidencia y la configuración necesarias para la recuperación."

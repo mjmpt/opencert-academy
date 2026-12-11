@@ -1,0 +1,16 @@
+id: sap-q-0062
+exam: sap-c03
+lang: ko
+scenario: "권리 크기 조정 인스턴스 정상 기준선이 2년간 변하지 않았습니다. 재무는 여전히 전 On-Demand 가격을 내는 이유를 묻습니다. 계획 마이그레이션이 내년에 패밀리를 바꿀 수 있습니다."
+question: "모양 유연성을 유지하면서 입증 기준선을 할인하는 구매 모델은 무엇입니까?"
+options:
+  - { id: a, text: "현재 인스턴스 모양 고정 3년 Reserved Instances" }
+  - { id: b, text: "패밀리와 크기 전반 적격 컴퓨팅 시간당 달러 약정 Savings Plans" }
+  - { id: c, text: "전체 기준선 플릿 Spot Instances" }
+  - { id: d, text: "월간 재협상 계속 On-Demand 구매" }
+explanation:
+  correct: "Savings Plans는 고정 모양 아닌 지출을 약정하여 정상 기준선 할인하고 계획 마이그레이션이 모양 바꿀 때 패밀리와 크기 이동 허용합니다."
+  wrong:
+    a: "고정 모양 Reserved Instances는 기준선 할인하지만 로드맵이 바꿀 모양을 잠급니다."
+    c: "Spot 중단 위험은 설명한 예측 기준선 서비스에 맞지 않습니다."
+    d: "계속 On-Demand는 입증 할인 기회 실현하지 않습니다."

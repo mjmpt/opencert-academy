@@ -1,0 +1,17 @@
+id: pl300-q-0083
+exam: pl-300
+lang: de
+scenario: "Ein beförderter Bericht liest in der Produktion die Testdatenbank. Die Berichtsdefinition ist ansonsten korrekt."
+question: "Welche zwei Kontrollen adressieren die Ursache? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Den Bericht mit dem Wort Production umbenennen" }
+  - { id: b, text: "Die Berichtdatei nach jeder Beförderung bearbeiten" }
+  - { id: c, text: "Bereitstellungsregeln, die den Produktionsserver pro Stufe binden" }
+  - { id: d, text: "Eine Stufenprüfung, die Quellenbindungen vor dem Bereitstellen bestätigt" }
+  - { id: e, text: "Eine konstante Linie auf der Startseite" }
+explanation:
+  correct: "Umgebungswerte gehören in Bereitstellungsregeln, die am Stufen-Gate verifiziert werden, sodass die Logik unverändert befördert wird, während die Bindungen austauschen."
+  wrong:
+    a: "Titel leiten Verbindungen nicht um."
+    b: "Bearbeitungen nach der Beförderung erzeugen die Drift erneut, die Pipelines verhindern sollen."
+    e: "Referenzlinien verändern keine Bindungen der Datenquelle."

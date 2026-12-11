@@ -1,0 +1,17 @@
+id: pl300-q-0064
+exam: pl-300
+lang: de
+scenario: "Das Erkunden von Produktdetails zwingt Benutzer von der Übersichtsseite herunter, und sie verlieren ihre Stelle."
+question: "Welche zwei Ergänzungen helfen ohne Navigation? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Eine Tooltip-Seite, die den Trend des gehoverten Produkts zeigt" }
+  - { id: b, text: "Ein Tooltip-Filter, der auf dem gehoverten Feld konfiguriert ist" }
+  - { id: c, text: "Das Übersichtsdiagramm löschen" }
+  - { id: d, text: "Jedes Visual als Tabelle duplizieren" }
+  - { id: e, text: "Ein schwererer Tooltip mit vollständigen Auftragsdaten" }
+explanation:
+  correct: "Tooltip-Seiten beantworten die nächste Frage beim Hovern, und ihr Filter muss zum gehoverten Element passen, um den richtigen Kontext zu zeigen."
+  wrong:
+    c: "Das Übersichtsdiagramm zu löschen entfernt den Ausgangspunkt, den Benutzer brauchen."
+    d: "Duplizierte Tabellen verschlechtern das Navigationsproblem."
+    e: "Schwere Tooltips hinken beim Hovern und vereiteln den Zweck."

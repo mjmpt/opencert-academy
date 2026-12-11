@@ -1,0 +1,17 @@
+id: pl300-q-0080
+exam: pl-300
+lang: it
+scenario: "Un contraente ha aperto contenuti finanziari dopo l'invio di un collegamento a cartella per una revisione rapida. La pulizia sta iniziando."
+question: "Quali due prime azioni appartengono alla pulizia? (Ne scelga due.)"
+options:
+  - { id: a, text: "Revocare il collegamento a cartella esposto" }
+  - { id: b, text: "Rivedere ruoli di area di lavoro e condivisioni di elementi per accessi indesiderati" }
+  - { id: c, text: "Rinominare il titolo del report" }
+  - { id: d, text: "Aggiungere più segnalibri per il contraente" }
+  - { id: e, text: "Riscrivere le misure per nascondere i valori finanziari" }
+explanation:
+  correct: "Fermare il percorso di esposizione e verificare chi altro detiene un accesso indesiderato precedono modifiche cosmetiche o sulle misure."
+  wrong:
+    c: "La rinominazione non cambia chi può raggiungere i contenuti."
+    d: "I segnalibri non controllano l'accesso del pubblico."
+    e: "Le riscritture delle misure non riparano i percorsi di condivisione."

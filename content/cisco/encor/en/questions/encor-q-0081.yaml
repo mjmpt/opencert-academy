@@ -1,0 +1,31 @@
+id: encor-q-0081
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An automation client edits interface descriptions through NETCONF. It sends the change to the candidate datastore, receives an ok reply, validates and commits. A second check reads running configuration and shows the new description live."
+question: "Which datastore sequence is described?"
+options:
+  - { id: a, text: "Running edit, startup read, then candidate deletion without validation" }
+  - { id: b, text: "Candidate edit and validation before commit, followed by running state verification" }
+  - { id: c, text: "Operational state write only, because candidate datastores never affect running configuration in NETCONF" }
+  - { id: d, text: "RESTCONF PUT success status alone, with no datastore distinction in NETCONF operations" }
+answer: [b]
+explanation:
+  correct: "NETCONF candidate workflows separate proposal, validation and commitment. Running reads prove the committed state after the transaction succeeds."
+  wrong:
+    a: "The order reverses the safety model. Candidate validation exists to protect running state from unreviewed edits."
+    c: "Operational data describes current state values. Configuration edits target candidate or running datastores as designed."
+    d: "HTTP status concepts belong to RESTCONF. NETCONF replies use RPC ok and error elements."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6241.txt
+    title: "RFC 6241, Network Configuration Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

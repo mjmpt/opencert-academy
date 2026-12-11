@@ -1,0 +1,35 @@
+id: genl-q-0072
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A patch fixing chunk boundaries touches nine files and changes naming, config, logging, and output format together. Review stalls for a week."
+question: "What supervised coding practice was violated?"
+options:
+  - { id: a, text: "Writing tests with synthetic fixtures before coding the fix" }
+  - { id: b, text: "Keeping configuration outside the code as arguments" }
+  - { id: c, text: "Small explainable changes submitted with purpose, behaviour, and checks stated, so review can verify one behaviour at a time" }
+  - { id: d, text: "Recording run instructions where the team versions them" }
+answer: [c]
+explanation:
+  correct: "Bundled unrelated changes defeat review, while the other practices listed are sound supervised habits."
+  wrong:
+    a: "Synthetic fixtures are recommended practice and do not stall review."
+    b: "External configuration is the correct habit, not a cause of review delay."
+    d: "Documented run instructions support handover and do not explain a stalled nine file patch."
+sources:
+  - url: https://docs.python.org/3/library/index.html
+    title: "Python Standard Library (Python.org)"
+    checked: 2026-12-10
+    expect: ["python standard library"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0041
+exam: pl-300
+lang: zh-hant
+scenario: "某度量值需要目前篩選下可見的相異區域名稱，以供診斷標籤使用。"
+question: "請補全呼叫：CONCATENATEX(____(DimCustomer[Region]), DimCustomer[Region]) 會讀取可見成員。"
+options:
+  - { id: a, text: "ALL" }
+  - { id: b, text: "CALCULATE" }
+  - { id: c, text: "SUM" }
+  - { id: d, text: "VALUES" }
+explanation:
+  correct: "VALUES 會傳回目前內容中該資料行的相異可見值，符合診斷樣式。"
+  wrong:
+    a: "ALL 會傳回不論篩選的所有值，而非僅可見成員。"
+    b: "CALCULATE 修改內容，而非列出可見成員。"
+    c: "SUM 彙總數字，無法列出區域名稱。"

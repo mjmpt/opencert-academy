@@ -1,0 +1,31 @@
+id: sap-q-0095
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a zone evacuation exercise, the surviving zone runs at 95 percent utilisation and latency breaches objectives although every component is technically redundant."
+question: "What resilience requirement did the design miss?"
+options:
+  - { id: a, text: "Availability Zone redundancy alone guarantees survivor capacity" }
+  - { id: b, text: "Headroom must be sized so peak load runs within objectives after losing the largest zone, proven by load tests at survivor configuration" }
+  - { id: c, text: "Increasing the number of zones to six fixes utilisation automatically" }
+  - { id: d, text: "Disabling health checks in the surviving zone restores latency" }
+answer: [b]
+explanation:
+  correct: "Redundancy without survivor headroom overloads the remaining capacity, so minimum fleet sizing must follow the failure scenario and be load tested."
+  wrong:
+    a: "Presence in two zones does not ensure either zone can carry full peak alone."
+    c: "More zones without sizing still leaves per zone survivor capacity undefined."
+    d: "Health checks protect routing to healthy capacity and are not the utilisation cause."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+    title: "Amazon EC2 Auto Scaling (AWS)"
+    checked: 2026-12-10
+    expect: ["auto scaling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

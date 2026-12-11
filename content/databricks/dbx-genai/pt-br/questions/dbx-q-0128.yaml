@@ -1,0 +1,16 @@
+id: dbx-q-0128
+exam: dbx-genai
+lang: pt-br
+scenario: "Um servidor parceiro é conectado com credenciais amplas e cada ferramenta habilitada."
+question: "Qual falha de desenho de conexão arrisca exposição de dados pelo servidor parceiro?"
+options:
+  - { id: a, text: "Construa servidores personalizados para funções de catálogo que a plataforma já fornece gerenciadas" }
+  - { id: b, text: "Combine cada capacidade com hospedagem MCP gerenciada, externa ou personalizada com identidade e ferramentas delimitadas" }
+  - { id: c, text: "Conecte um servidor externo com exposição irrestrita de dados e credenciais literais" }
+  - { id: d, text: "Exponha uma API interna artesanal como ferramenta sem validação de argumentos nem autenticação" }
+explanation:
+  correct: "Classe de hospedagem segue propriedade de capacidade. Ferramentas gerenciadas da plataforma minimizam hospedagem, servidores externos precisam de conexões governadas e listas de permissão, e servidores personalizados ganham seu custo para capacidades genuinamente internas."
+  wrong:
+    a: "Hospedagem personalizada para capacidades comoditizadas da plataforma desperdiça esforço de propriedade e governança."
+    c: "Conexões externas irrestritas vazam dados de chamadores além das ferramentas realmente necessárias."
+    d: "Ferramentas internas não validadas executam argumentos danosos uma vez que o agente pode alcançá-las."

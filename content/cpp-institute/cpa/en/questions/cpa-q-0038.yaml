@@ -1,0 +1,31 @@
+id: cpa-q-0038
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A switch sits inside a loop and one case contains a break statement."
+question: "In a loop over three items where the switch case for the middle item executes break, what does that break do?"
+options:
+  - { id: a, text: "It exits the switch only, and the loop continues" }
+  - { id: b, text: "It exits the loop at once" }
+  - { id: c, text: "It moves to the next loop iteration like continue" }
+  - { id: d, text: "It is a compile error" }
+answer: [a]
+explanation:
+  correct: "break inside a switch exits the innermost enclosing switch; the surrounding loop proceeds to its next iteration."
+  wrong:
+    b: "Exiting the loop would require break placed in the loop but outside the switch, or a return from the function."
+    c: "continue is the keyword that skips to the next iteration; break leaves the switch construct."
+    d: "break inside a switch case is the normal way to end a case group."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

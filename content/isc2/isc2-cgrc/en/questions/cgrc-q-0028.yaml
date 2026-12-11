@@ -1,0 +1,31 @@
+id: cgrc-q-0028
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After assessor issue, engineers redraw the boundary during fieldwork to exclude a failing component. The report still describes the old boundary. What discipline was violated?"
+question: "What discipline governed boundary changes after issue?"
+options:
+  - { id: a, text: "Flexible scoping during fieldwork" }
+  - { id: b, text: "Owner discretion to redraw diagrams" }
+  - { id: c, text: "Silent updates to save schedule" }
+  - { id: d, text: "Version control with formal amendment and impact handling" }
+answer: [d]
+explanation:
+  correct: "The frozen description is the assessment target. Changes follow amendment with impact notes, or results describe a system that no longer exists."
+  wrong:
+    a: "Flexibility without records destroys reliance on results."
+    b: "Diagram edits are scope decisions with consequences."
+    c: "Schedule savings that break traceability cost more later."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

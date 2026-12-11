@@ -1,0 +1,35 @@
+id: genl-q-0047
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Scraped text enters a pretraining corpus with no source log. A rights holder withdrawal request arrives after tokenisation has begun."
+question: "What defect does this situation expose?"
+options:
+  - { id: a, text: "Missing provenance, because sources, terms, and dates were not recorded per collection, blocking reliable takedown propagation" }
+  - { id: b, text: "Excessive deduplication, because exact duplicates were removed before tokenisation" }
+  - { id: c, text: "Tokenizer mismatch, because vocabulary files were copied from another model family" }
+  - { id: d, text: "Missing held out split, because evaluation records were carved too early" }
+answer: [a]
+explanation:
+  correct: "Unlogged scraping makes it impossible to find and remove every record from a source, which takedown requires."
+  wrong:
+    b: "Deduplication reduces waste and memorisation, and it is not the cause of the withdrawal problem."
+    c: "The scenario states no tokenizer conflict, and the blocker is source accounting."
+    d: "Carving held out sets protects evaluation, whereas the failure here is rights and provenance handling."
+sources:
+  - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html
+    title: "NVIDIA NeMo Framework Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo", "customization"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

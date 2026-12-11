@@ -1,0 +1,16 @@
+id: dbx-q-0144
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma licença somente para uso interno é usada para citar trechos em respostas a clientes."
+question: "Qual distinção de direitos a citação ao cliente viola neste caso?"
+options:
+  - { id: a, text: "Admita fontes por direitos registrados de cópia, indexação e exibição, com caminhos de retirada" }
+  - { id: b, text: "Ingira fontes convenientes primeiro e consulte o jurídico depois de o corpus construído" }
+  - { id: c, text: "Trate permissão de leitura de uma fonte como permissão para exibi-la a clientes" }
+  - { id: d, text: "Mantenha proveniência desconhecida quando a qualidade do conteúdo parecer excelente" }
+explanation:
+  correct: "O escopo da licença é um filtro de admissão. Base de direitos, usos permitidos, aprovador e expiração por fonte governam cópia no pipeline e exibição em respostas, com retirada com chave quando a permissão termina."
+  wrong:
+    b: "Revisão legal posterior descobre risco em escala de corpus depois que a cópia já aconteceu."
+    c: "Direitos de leitura e direitos de exibição ao cliente são usos permitidos distintos nos termos da fonte."
+    d: "Proveniência desconhecida não pode apoiar direitos auditáveis de indexação e citação."

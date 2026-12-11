@@ -1,0 +1,31 @@
+id: encor-q-0002
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Headquarters routes a warehouse network through OSPF. Warehouse users report that printer broadcasts from headquarters never arrive, while unicast print jobs work. A technician proposes stretching the printer VLAN across the WAN link to fix discovery."
+question: "What is the correct design explanation?"
+options:
+  - { id: a, text: "Broadcasts stop at routers, so the stretched VLAN proposal would extend one broadcast domain across buildings and enlarge the fault scope" }
+  - { id: b, text: "Printers fail because OSPF blocks broadcast traffic and the VLAN must be stretched for IP routing to work" }
+  - { id: c, text: "The warehouse gateway is wrong because broadcasts prove Layer 3 forwarding is disabled" }
+  - { id: d, text: "Routers forward broadcasts by default when the same VLAN ID exists at both sites" }
+answer: [a]
+explanation:
+  correct: "Routers do not forward Layer 2 broadcasts between IP networks. Unicast routing works, while stretching the VLAN would merge broadcast domains and increase loop and broadcast risk."
+  wrong:
+    b: "OSPF carries unicast routes. Broadcast scope is a Layer 2 domain decision, not an OSPF forwarding block."
+    c: "A gateway can be correct for unicast while broadcasts still stop. That behavior matches routed network design."
+    d: "VLAN IDs are local Layer 2 identifiers. Routers end broadcast domains regardless of matching local numbers."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cpa-q-0090
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A static member count is incremented by every constructor and read through the class name."
+question: "After two objects are constructed, what does Counter::createdCount() return for the shared static member pattern?"
+options:
+  - { id: a, text: "The count belonging to the last object only" }
+  - { id: b, text: "2" }
+  - { id: c, text: "1" }
+  - { id: d, text: "A compile error for class access" }
+answer: [b]
+explanation:
+  correct: "Each constructor increments the one class shared static member, so two constructions give the value 2."
+  wrong:
+    a: "A static data member has one shared object for the whole class, not a per instance copy."
+    c: "1 would be the result if each object owned a private copy reset per instance, which static members do not."
+    d: "Qualified access through the class name is the normal way to reach a public static member."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
+    title: "Constructors (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["member initializer list", "explicit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

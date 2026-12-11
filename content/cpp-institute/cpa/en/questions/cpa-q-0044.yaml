@@ -1,0 +1,31 @@
+id: cpa-q-0044
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A handler logs an exception and must pass the same exception upward unchanged."
+question: "Which statement inside a catch handler rethrows the current exception object itself?"
+options:
+  - { id: a, text: "throw;" }
+  - { id: b, text: "throw e;" }
+  - { id: c, text: "throw std::exception();" }
+  - { id: d, text: "return;" }
+answer: [a]
+explanation:
+  correct: "A bare throw rethrows the active exception object, preserving its original dynamic type."
+  wrong:
+    b: "throw e copies the handler parameter object, which can slice a derived exception to the parameter type."
+    c: "That throws a fresh base exception object, discarding the caught derived information."
+    d: "return exits the function normally and handles the exception locally instead of rethrowing it."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/try-throw-and-catch-statements-cpp
+    title: "try, throw, and catch Statements (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["try block", "catch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sap-q-0073
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sandbox load balancer runs idle for weeks, deepening spend before the monthly review. Finance wants correction inside the month it occurs."
+question: "Which combination achieves in month control?"
+options:
+  - { id: a, text: "AWS Budgets per account and tag with threshold alerts plus anomaly detection monitors routed to owners" }
+  - { id: b, text: "A single organisation budget reviewed at month end" }
+  - { id: c, text: "Quarterly invoice reconciliation meetings" }
+  - { id: d, text: "Disabling load balancers in sandbox accounts permanently" }
+answer: [a]
+explanation:
+  correct: "Scoped budgets with forecast thresholds and anomaly detection surface runaways to owners while remediation inside the period is still possible."
+  wrong:
+    b: "A single month end review discovers the waste after the money is spent."
+    c: "Quarterly meetings are slower than the billing cycle itself."
+    d: "Disabling sandbox load balancers breaks legitimate testing and punishes the wrong behaviour."
+sources:
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+    title: "Managing costs with AWS Budgets (AWS)"
+    checked: 2026-12-10
+    expect: ["aws budgets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

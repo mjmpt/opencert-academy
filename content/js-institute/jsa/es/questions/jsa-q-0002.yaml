@@ -1,0 +1,16 @@
+id: jsa-q-0002
+exam: jsa
+lang: es
+scenario: "Un formulario de perfil guarda un nombre completo bajo una clave con un espacio y lo imprime después."
+question: "El código ejecuta `const o = {}; o[\"first name\"] = \"Ada\"; console.log(o[\"first name\"]);` El texto impreso es ____."
+options:
+  - { id: a, text: "ada" }
+  - { id: b, text: "Ada" }
+  - { id: c, text: "first name" }
+  - { id: d, text: "o[\"first name\"]" }
+explanation:
+  correct: "El acceso con corchetes lee la propiedad guardada bajo esa clave de cadena exacta, así que el texto impreso es `Ada`."
+  wrong:
+    a: "Las claves de cadena distinguen mayúsculas, y el valor guardado empieza con mayúscula."
+    c: "La clave nombra la propiedad; no es el valor que se imprime."
+    d: "El resultado impreso es el valor guardado, no la propia expresión de acceso."

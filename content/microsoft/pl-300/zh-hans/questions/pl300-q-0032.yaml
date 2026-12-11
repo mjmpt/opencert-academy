@@ -1,0 +1,16 @@
+id: pl300-q-0032
+exam: pl-300
+lang: zh-hans
+scenario: "OrderDateID 与 DimDate 有活动关系。ShipDateID 也与 DimDate 相关，两个日期切片器都不可预测地影响每个度量值。"
+question: "哪种设计最有纪律？（选择一项。）"
+options:
+  - { id: a, text: "同时激活两条关系并启用双向筛选" }
+  - { id: b, text: "保持一条活动日期路径，并用 USERELATIONSHIP 在特定度量值内部激活发货日期路径" }
+  - { id: c, text: "删除日历表" }
+  - { id: d, text: "按月份名称文本联接发货日期" }
+explanation:
+  correct: "一条活动路径避免含糊，度量值内部的 USERELATIONSHIP 有意识调用备选发货日期路径。"
+  wrong:
+    a: "两条活动含糊路径加双向筛选使结果不可预测。"
+    c: "删除日历会删掉度量值需要的共享日期属性。"
+    d: "按月份名称联接会丢失日粒度和精确日期筛选。"

@@ -1,0 +1,31 @@
+id: pde-q-0005
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Six months later a regulator asks who read a regulated dataset last quarter. The team finds only administration changes in logs and no record of data reads."
+question: "What was missing from the logging design?"
+options:
+  - { id: a, text: "Data Access logs enabled for the dataset with a sink retained for the audit period" }
+  - { id: b, text: "More Admin Activity logs in the same short retention bucket" }
+  - { id: c, text: "A spreadsheet of approved readers maintained monthly" }
+  - { id: d, text: "Cloud Monitoring CPU metrics for the warehouse" }
+answer: [a]
+explanation:
+  correct: "Reads are recorded by Data Access logs, which must be enabled deliberately and retained in a sink for the audit period."
+  wrong:
+    b: "Admin Activity logs record changes, not dataset reads, regardless of volume."
+    c: "A manual spreadsheet is not evidence of actual reads and goes stale immediately."
+    d: "Infrastructure metrics cannot prove who read which dataset."
+sources:
+  - url: https://cloud.google.com/logging/docs/audit
+    title: "Cloud Audit Logs overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Audit Logs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

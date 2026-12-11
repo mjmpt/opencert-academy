@@ -1,0 +1,16 @@
+id: a86-q-0004
+exam: hpe6-a86
+lang: es
+scenario: "Un tendido nuevo de oficina mide 115 metros desde el switch del armario hasta la roseta de pared, incluidos los cables de conexión. La instaladora propone cable Cat6 y un puerto de switch más rápido."
+question: "¿Cuál es la decisión de diseño correcta?"
+options:
+  - { id: a, text: "Aceptar el tendido porque Cat6 es más rápido que Cat5e" }
+  - { id: b, text: "Aceptar el tendido si el puerto del switch es de 10 Gbps" }
+  - { id: c, text: "Acortar solo los cables de conexión y conservar el cable instalado" }
+  - { id: d, text: "Mueva el switch o añada un punto de red para que el canal permanezca dentro de 100 metros" }
+explanation:
+  correct: "El límite de 100 metros cubre todo el canal, incluidos los cables de conexión, así que debe cambiar la topología en lugar de la categoría del cable o la velocidad del switch."
+  wrong:
+    a: "La categoría mejora el ancho de banda y el comportamiento frente a diafonía, pero no extiende la longitud estándar del canal."
+    b: "La velocidad del puerto no cambia el límite físico de alcance del canal horizontal."
+    c: "Acortar los cables de conexión ayuda solo si el canal total, incluido el cable instalado, queda dentro del límite."

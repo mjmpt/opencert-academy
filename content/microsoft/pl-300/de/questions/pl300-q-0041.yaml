@@ -1,0 +1,16 @@
+id: pl300-q-0041
+exam: pl-300
+lang: de
+scenario: "Ein Measure benötigt die unter aktuellen Filtern sichtbaren distinkten Regionsnamen für eine diagnostische Beschriftung."
+question: "Vervollständigen Sie den Aufruf: CONCATENATEX(____(DimCustomer[Region]), DimCustomer[Region]) liest sichtbare Mitglieder."
+options:
+  - { id: a, text: "ALL" }
+  - { id: b, text: "CALCULATE" }
+  - { id: c, text: "SUM" }
+  - { id: d, text: "VALUES" }
+explanation:
+  correct: "VALUES liefert die distinkten sichtbaren Werte der Spalte im aktuellen Kontext zurück, was zum Diagnosemuster passt."
+  wrong:
+    a: "ALL liefert jeden Wert unabhängig von Filtern zurück, nicht nur sichtbare Mitglieder."
+    b: "CALCULATE verändert den Kontext, statt sichtbare Mitglieder aufzulisten."
+    c: "SUM aggregiert Zahlen und kann keine Regionsnamen auflisten."

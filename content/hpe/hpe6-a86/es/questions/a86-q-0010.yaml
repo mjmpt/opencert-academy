@@ -1,0 +1,16 @@
+id: a86-q-0010
+exam: hpe6-a86
+lang: es
+scenario: "Un hub se sustituye por un switch moderno en una revisión de diseño."
+question: "¿Qué afirmación sobre los dominios de colisión es correcta?"
+options:
+  - { id: a, text: "Todos los puertos del switch comparten un dominio de colisión como un hub" }
+  - { id: b, text: "Cada puerto de switch es su propio dominio de colisión y el dúplex completo elimina las colisiones" }
+  - { id: c, text: "Los dominios de colisión quedan controlados por fronteras de VLAN" }
+  - { id: d, text: "Los dominios de broadcast terminan las colisiones en los puertos de acceso" }
+explanation:
+  correct: "Los switches dan a cada puerto su propio dominio de colisión, y los enlaces en dúplex completo envían y reciben simultáneamente sin colisiones."
+  wrong:
+    a: "Compartir un dominio de colisión describe el comportamiento de hub, no los puertos modernos de switch."
+    c: "Las VLAN acotan los dominios de broadcast, que es un concepto distinto de las colisiones."
+    d: "El alcance del broadcast lo contienen las VLAN o los routers, mientras que las colisiones terminaron con el switching y el dúplex completo."

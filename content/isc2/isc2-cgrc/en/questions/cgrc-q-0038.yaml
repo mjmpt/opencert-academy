@@ -1,0 +1,31 @@
+id: cgrc-q-0038
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "One stale provider report supports forty consumer systems. The provider changed services two quarters ago without notice reaching consumers. What risk accumulated?"
+question: "What risk does one stale inherited report create?"
+options:
+  - { id: a, text: "Minor documentation aging" }
+  - { id: b, text: "Silent expiry multiplies findings across every relying system" }
+  - { id: c, text: "Faster assessments for consumers" }
+  - { id: d, text: "Stronger collective security" }
+answer: [b]
+explanation:
+  correct: "Inherited currency multiplies in both directions. Expired scope supporting many systems converts one provider change into a program wide finding."
+  wrong:
+    a: "Aging evidence is a substantive failure at reliance scale."
+    c: "Speed bought with stale scope is false economy."
+    d: "Collective exposure rises when claims share one stale source."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

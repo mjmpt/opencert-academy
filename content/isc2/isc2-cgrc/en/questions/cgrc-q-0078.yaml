@@ -1,0 +1,31 @@
+id: cgrc-q-0078
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Mid assessment, an owner says partner logging gaps relate to a temporary connection. No change records exist for the period. What evidence is requested first?"
+question: "What evidence tests the temporary connection claim?"
+options:
+  - { id: a, text: "A manager email confirming temporariness" }
+  - { id: b, text: "Boundary and change records covering the connection period" }
+  - { id: c, text: "A revised diagram drawn today" }
+  - { id: d, text: "Assessor agreement to drop the point" }
+answer: [b]
+explanation:
+  correct: "Scope claims need period records. Boundary and change evidence test whether the connection operated, when, and under what protections."
+  wrong:
+    a: "Recollection does not outweigh missing contemporaneous records."
+    c: "Today diagrams cannot prove past scope."
+    d: "Dropping points without evidence corrupts findings."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sap-q-0080
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Development databases run around the clock at production size all month, although developers use them only on weekdays."
+question: "Which cost pattern fits non production databases?"
+options:
+  - { id: a, text: "Production size instances running continuously by default" }
+  - { id: b, text: "Smaller shapes with start stop schedules outside working hours and snapshot refresh instead of permanent replicas" }
+  - { id: c, text: "Multi AZ production clusters duplicated exactly for development" }
+  - { id: d, text: "No backups for development data under any retention rule" }
+answer: [b]
+explanation:
+  correct: "Rightsized shapes and schedules align non production cost with actual use, while snapshot refresh replaces permanent duplicate capacity where appropriate."
+  wrong:
+    a: "Continuous production sizing pays production rates for idle development hours."
+    c: "Duplicating production topology in development doubles the waste pattern."
+    d: "Abandoning retention rules entirely risks needed development recovery points."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: "What is Amazon Relational Database Service (AWS)"
+    checked: 2026-12-10
+    expect: ["relational database service", "amazon rds"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

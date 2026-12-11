@@ -1,0 +1,35 @@
+id: genl-q-0007
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Support answers must reflect current product manuals, with citations, and must change as soon as a manual revision ships. Managers resist answers generated from model memory alone."
+question: "Which application shape fits this requirement?"
+options:
+  - { id: a, text: "Retrieval augmented generation that retrieves current manual chunks and answers from that context with a refusal path when context is missing" }
+  - { id: b, text: "A free form chatbot with a long memory of past conversations and no document corpus" }
+  - { id: c, text: "A summarizer that compresses each manual into a short abstract for managers" }
+  - { id: d, text: "A general chat assistant prompted to sound confident about product details" }
+answer: [a]
+explanation:
+  correct: "Grounded answers from changing documents are the defining contract of retrieval augmented generation, including refusal when retrieved context lacks the answer."
+  wrong:
+    b: "Conversation memory does not ground answers in current manuals and can preserve outdated facts across sessions."
+    c: "Compression serves reading efficiency, not question answering with citations over current documents."
+    d: "Confidence styling increases the risk of invented product details, which is the failure the requirement aims to prevent."
+sources:
+  - url: https://www.nvidia.com/en-us/glossary/retrieval-augmented-generation/
+    title: "Retrieval-Augmented Generation Glossary (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["retrieval-augmented generation"]
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sap-q-0016
+exam: sap-c03
+lang: es
+scenario: "Un sitio de fábrica necesita conectividad estable de alto volumen a AWS para replicación, más una ruta de respaldo que pueda establecerse rápido en sucursales. El enlace principal no debe depender del rendimiento de internet público."
+question: "¿Qué combinación de conectividad encaja?"
+options:
+  - { id: a, text: "Site-to-Site VPN como único enlace para todos los sitios" }
+  - { id: b, text: "Direct Connect como ruta primaria estable con Site-to-Site VPN como respaldo para sitios adecuados" }
+  - { id: c, text: "Herramientas de transferencia de archivos por internet público sin cifrado VPN" }
+  - { id: d, text: "Un único túnel VPN compartido por cada sitio mediante un router de oficina" }
+explanation:
+  correct: "Direct Connect ofrece ancho de banda privado predecible para volumen estable, mientras VPN da una ruta de respaldo cifrada rápida de establecer por internet."
+  wrong:
+    a: "VPN sola liga el rendimiento estable de alto volumen a las condiciones de la ruta de internet."
+    c: "La transferencia pública sin cifrar falla los requisitos de confidencialidad para tráfico de replicación."
+    d: "Un túnel compartido único concentra el fallo y no escala a sitios de sucursal."

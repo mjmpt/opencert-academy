@@ -1,0 +1,35 @@
+id: genl-q-0022
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retrieval corpus was embedded with model A. Engineers now embed incoming queries with model B because B ranks better on public benchmarks."
+question: "What is the predictable result?"
+options:
+  - { id: a, text: "Retrieval improves because the better benchmark model compensates for the mismatch" }
+  - { id: b, text: "Results stay neutral because cosine similarity normalises away model differences" }
+  - { id: c, text: "Only document titles are affected because passage vectors remain comparable" }
+  - { id: d, text: "Retrieval degrades because corpus and query vectors come from incompatible spaces, despite the public benchmark ranking" }
+answer: [d]
+explanation:
+  correct: "Corpus and queries must share one embedding model, since vectors from different models cannot be meaningfully compared."
+  wrong:
+    a: "A benchmark advantage does not make incompatible vector spaces comparable at query time."
+    b: "Normalisation addresses vector length, not completely different representation spaces."
+    c: "Passage vectors are exactly the values that become incomparable under mixed models."
+sources:
+  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
+    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/cuvs/getting-started/introduction/vector-database
+    title: "What Is a Vector Database? NVIDIA cuVS (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["vector database", "vector search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

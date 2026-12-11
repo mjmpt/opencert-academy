@@ -1,0 +1,35 @@
+id: j25-q-0079
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-9.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A serialisable class relies on the compiler computed serialVersionUID. A release adds a new field, and reading customer files saved by the previous release fails at load."
+question: "Why did compatible looking evolution break the old files?"
+options:
+  - { id: a, text: "The reader failed because the cart class had no default constructor for loading" }
+  - { id: b, text: "The computed serialVersionUID changed with the new structure, so stream and local versions disagree and the read is rejected" }
+  - { id: c, text: "Old files break because new fields must be transient to be readable" }
+  - { id: d, text: "Adding any field makes serialisation impossible even with a pinned version" }
+answer: [b]
+explanation:
+  correct: "The default UID is a hash of the class structure, so adding a field changes it, and ObjectInputStream rejects version mismatches with InvalidClassException. Declaring an explicit static final long UID pins compatibility across such evolutions."
+  wrong:
+    a: "Deserialisation bypasses constructors entirely, so constructor absence cannot be the failure. Version mismatch against the stream descriptor is raised before any field values are considered."
+    c: "Transient is neither required nor sufficient for evolution compatibility. The version pin decides whether the reader accepts the stream at all, after which added fields default and removed fields drop under the standard rules."
+    d: "Field addition is a compatible evolution when the version identifier is pinned: old streams read with the new field at its default. The breakage comes from the computed UID changing with the class structure, not from addition itself."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html
+    title: "Serializable (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["interface Serializable", "serializable"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectOutputStream.html
+    title: "ObjectOutputStream (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["class ObjectOutputStream"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

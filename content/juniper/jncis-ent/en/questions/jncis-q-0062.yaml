@@ -1,0 +1,31 @@
+id: jncis-q-0062
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "OPEN messages propose hold times 180 on one side and 90 on the other. The session establishes normally."
+question: "What hold time governs the session?"
+options:
+  - { id: a, text: "The larger proposed value, 180 seconds" }
+  - { id: b, text: "The smaller negotiated value, 90 seconds" }
+  - { id: c, text: "The average of the two values" }
+  - { id: d, text: "Hold time is not negotiated" }
+answer: [b]
+explanation:
+  correct: "BGP negotiates the smaller of the two OPEN hold time proposals. Keepalives then run at a third of the negotiated value, which is why matching timers matter for flap diagnosis."
+  wrong:
+    a: "Negotiation selects the minimum, not the maximum."
+    c: "BGP does not average hold proposals."
+    d: "Hold negotiation is a core OPEN function."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/bgp-peering-sessions.html
+    title: "BGP Peering Sessions (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["BGP Peering Sessions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: pl300-q-0089
+exam: pl-300
+lang: de
+scenario: "Ein Finanzmodell wurde per Ordner-Link geteilt und erreichte eine unbeabsichtigte externe Fachkraft."
+question: "Welche zwei Governance-Schichten hätten zum Entscheidungszeitpunkt geholfen? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Workspace- und App-Publika mit geringsten Berechtigungen statt Ordner-Links" }
+  - { id: b, text: "Eine größere Arbeitsflächengröße" }
+  - { id: c, text: "Weitere Lesezeichen im Bericht" }
+  - { id: d, text: "Eine Prognoselinie auf der Titelseite" }
+  - { id: e, text: "Eine Sensitivity Label mit der Stufe Confidential, die Handhabungsregeln sichtbar macht" }
+explanation:
+  correct: "Klassifizierungsbezeichnungen markieren sensible Handhabung, und begrenzte Publika ersetzen breite Links, die die Exposition erzeugt haben."
+  wrong:
+    b: "Die Arbeitsflächengröße beeinflusst weder Klassifizierung noch Zugriff."
+    c: "Lesezeichen regeln nicht, wer Inhalte empfängt."
+    d: "Prognosen steuern weder Verteilung noch Klassifizierung."

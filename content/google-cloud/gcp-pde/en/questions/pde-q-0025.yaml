@@ -1,0 +1,35 @@
+id: pde-q-0025
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Viewer counts grouped by arrival minute jump whenever device backlog drains. Events carry phone timestamps with several minutes of skew and tunnel delay."
+question: "Which streaming design produces stable counts?"
+options:
+  - { id: a, text: "Window by event time with a watermark and allowed lateness sized from measured delay" }
+  - { id: b, text: "Delay all results by one day to guarantee completeness" }
+  - { id: c, text: "Drop events arriving more than one minute late" }
+  - { id: d, text: "Group by processing time arrival buckets" }
+answer: [a]
+explanation:
+  correct: "Event time windowing with watermark plus measured lateness makes aggregates a function of the data and handles skew explicitly."
+  wrong:
+    b: "A day delay destroys the live purpose of the counts."
+    c: "Dropping delayed viewers biases every busy period."
+    d: "Processing time buckets change with backlog and retries."
+sources:
+  - url: https://docs.cloud.google.com/dataflow/docs/concepts/streaming-pipelines
+    title: "Streaming pipelines in Dataflow (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["streaming"]
+  - url: https://docs.cloud.google.com/dataflow/model/programming-model
+    title: "Dataflow programming model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["programming model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

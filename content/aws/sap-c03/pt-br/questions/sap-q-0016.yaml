@@ -1,0 +1,16 @@
+id: sap-q-0016
+exam: sap-c03
+lang: pt-br
+scenario: "Um local de fábrica precisa de conectividade estável e de alto volume para a AWS, para replicação, mais um caminho de backup que possa ser estabelecido rapidamente em locais de filial. O link primário não deve depender do desempenho da internet pública."
+question: "Qual combinação de conectividade se encaixa?"
+options:
+  - { id: a, text: "Site-to-Site VPN como único link para todos os locais" }
+  - { id: b, text: "Direct Connect como caminho primário estável, com Site-to-Site VPN como backup nos locais adequados" }
+  - { id: c, text: "Ferramentas públicas de transferência de arquivos pela internet, sem criptografia de VPN" }
+  - { id: d, text: "Um único túnel VPN compartilhado por todos os locais, por um roteador de escritório" }
+explanation:
+  correct: "O Direct Connect oferece largura de banda privada e previsível para volume estável, enquanto a VPN dá um caminho criptografado, rápido de estabelecer, de backup pela internet."
+  wrong:
+    a: "A VPN sozinha atrela o desempenho estável de alto volume às condições do caminho de internet."
+    c: "A transferência pública sem criptografia falha nos requisitos de confidencialidade do tráfego de replicação."
+    d: "Um túnel compartilhado concentra a falha e não escala para locais de filial."

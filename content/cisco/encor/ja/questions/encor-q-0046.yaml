@@ -1,0 +1,16 @@
+id: encor-q-0046
+exam: encor
+lang: ja
+scenario: "portfast で設定されたワークステーション ポートが、ユーザーが小さな管理外スイッチを接続した後に BPDU を受け取ります。ヘルプデスクはアクセス ポートが数秒で errdisable になっているのを見つけます。"
+question: "どのスパニングツリー保護が作用しましたか。"
+options:
+  - { id: a, text: "小さなスイッチが superior ブリッジ優先度を主張したため、root guard です" }
+  - { id: b, text: "portfast エッジ ポートはエンドポイント デバイスから BPDU を決して受け取ってはならないため、BPDU guard です" }
+  - { id: c, text: "ディストリビューション アップリンクで期待 BPDU の到着が止まったため、loop guard です" }
+  - { id: d, text: "小さなスイッチにキャンパス リージョン名がないため、MST マッピング不一致です" }
+explanation:
+  correct: "BPDU guard は、BPDU が到着したときに portfast エッジ ポートを errdisable し、そのイベントをホスト ポート上の不正ブリッジ デバイスとして扱います。"
+  wrong:
+    a: "Root guard はスイッチに面するポートで root inconsistent 状態を作ります。ここに名指された結果は errdisable です。"
+    c: "Loop guard は、BPDU が期待されるリンク上の欠けた BPDU に対処し、ホスト エッジへの到着には対処しません。"
+    d: "リージョン マッピングは参加スイッチ間の MST インスタンスを支配します。エッジ保護が直接の仕組みです。"

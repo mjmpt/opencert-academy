@@ -1,0 +1,31 @@
+id: cpa-q-0017
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A log formatter extracts a two character field from a short code string."
+question: "What string does substr return for this code?\n\n```cpp\nstd::string code = \"abcdef\";\nstd::string field = code.substr(2, 2);\n```"
+options:
+  - { id: a, text: "bc" }
+  - { id: b, text: "cd" }
+  - { id: c, text: "cdef" }
+  - { id: d, text: "bcd" }
+answer: [b]
+explanation:
+  correct: "Position 2 is c in zero based indexing, and length 2 selects c and d."
+  wrong:
+    a: "bc starts at index 1, but substr positions count from zero and pos 2 starts at c."
+    c: "cdef takes four characters, but the length argument 2 limits the result to two characters."
+    d: "bcd starts one position too early and takes three characters instead of two."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/basic-concepts-cpp
+    title: "Basic Concepts (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["main function and command-line arguments", "C++ type system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

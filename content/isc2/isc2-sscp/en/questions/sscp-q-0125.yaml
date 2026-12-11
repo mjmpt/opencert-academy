@@ -1,0 +1,31 @@
+id: sscp-q-0125
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A program spreads itself across network shares without user clicks, then downloads additional tools."
+question: "Which behaviour family is most prominent?"
+options:
+  - { id: a, text: "Worm like self propagation with loader behaviour" }
+  - { id: b, text: "Hardware printer fault" }
+  - { id: c, text: "Backup compression utility" }
+  - { id: d, text: "Static document template" }
+answer: [a]
+explanation:
+  correct: "Self propagation independent of clicks distinguishes worm behaviour, with secondary payload delivery following."
+  wrong:
+    b: "Printer faults do not download tools."
+    c: "Compression utilities do not spread or install payloads."
+    d: "Templates do not self propagate across shares unaided."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Malware Incident Prevention and Handling for Desktops and Laptops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

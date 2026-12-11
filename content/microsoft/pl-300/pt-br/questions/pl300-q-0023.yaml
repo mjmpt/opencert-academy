@@ -1,0 +1,16 @@
+id: pl300-q-0023
+exam: pl-300
+lang: pt-br
+scenario: "Um analista precisa auditar linhas fato sem uma linha de dimensão correspondente, sem mudar a tabela fato."
+question: "Qual tipo de junção lista apenas linhas fato sem correspondência? (Escolha uma.)"
+options:
+  - { id: a, text: "Full outer join" }
+  - { id: b, text: "Inner join" }
+  - { id: c, text: "Right outer join" }
+  - { id: d, text: "Left anti join" }
+explanation:
+  correct: "Um left anti join retorna apenas linhas da tabela da esquerda sem correspondência à direita, que é o padrão de auditoria de órfãos."
+  wrong:
+    a: "Full outer mantém linhas dos dois lados, incluindo linhas correspondentes."
+    b: "Inner retorna apenas correspondências, o oposto da necessidade de auditoria."
+    c: "Right outer mantém todas as linhas de consulta e fatos correspondentes, não fatos órfãos."

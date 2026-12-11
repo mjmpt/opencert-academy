@@ -1,0 +1,16 @@
+id: pl300-q-0044
+exam: pl-300
+lang: it
+scenario: "Una scheda di rapporto di crescita mostra un errore quando l'utente filtra su una regione senza vendite dell'anno precedente."
+question: "Quale modifica fa sì che la scheda mostri invece un vuoto onesto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Sostituire DIVIDE con l'operatore barra" }
+  - { id: b, text: "Usare DIVIDE con BLANK come risultato alternativo per un denominatore mancante" }
+  - { id: c, text: "Aggiungere una linea costante a zero" }
+  - { id: d, text: "Formattare la scheda con carattere rosso" }
+explanation:
+  correct: "DIVIDE restituisce il risultato alternativo scelto quando il denominatore è vuoto o zero, perciò i contesti vuoti mostrano vuoto anziché errore."
+  wrong:
+    a: "La divisione semplice fa emergere errori per denominatori zero."
+    c: "Una linea di riferimento è un ausilio visivo e non corregge gli errori delle misure."
+    d: "Il colore del carattere non nasconde nulla sul valore di errore sottostante."

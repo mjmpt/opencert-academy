@@ -1,0 +1,16 @@
+id: sscp-q-0031
+exam: isc2-sscp
+lang: es
+scenario: "Durante una alarma de incendio, el personal evacua pasando junto a racks de servidores mientras una gerencia pide a quienes responden que agarren unidades de copia antes de salir."
+question: "¿Qué prioridad debe gobernar las decisiones de incidentes físicos?"
+options:
+  - { id: a, text: "Vuelva por portátiles cuando las llamas sean visibles" }
+  - { id: b, text: "Primero las unidades de copia porque la recuperación depende de ellas" }
+  - { id: c, text: "Primero la seguridad de la vida y la evacuación, y después contención y evidencia cuando las personas estén a salvo" }
+  - { id: d, text: "Apagado de servidores a toda costa antes de evacuar" }
+explanation:
+  correct: "La seguridad de las personas prima sobre la protección de activos en toda decisión de incidente físico."
+  wrong:
+    a: "Volver a entrar por dispositivos viola la disciplina de evacuación."
+    b: "La recuperación de equipos nunca justifica retrasar la evacuación ni entrar en peligros."
+    d: "Apagar sistemas no debe retrasar las acciones de seguridad de la vida."

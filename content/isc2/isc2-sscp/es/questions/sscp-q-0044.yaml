@@ -1,0 +1,16 @@
+id: sscp-q-0044
+exam: isc2-sscp
+lang: es
+scenario: "Los registros de recursos humanos anotan las salidas con fiabilidad, pero los tickets dependen de que las gerencias reenvíen correos antes de desactivar cuentas."
+question: "¿Qué debe sustituir al reenvío por correo electrónico?"
+options:
+  - { id: a, text: "Asuntos de correo más urgentes" }
+  - { id: b, text: "Una alimentación autorizada que impulse la desactivación y la revocación dentro de tiempos definidos" }
+  - { id: c, text: "Guardias que comprueben solo credenciales" }
+  - { id: d, text: "Cambios mensuales de contraseña para personas que se marchan" }
+explanation:
+  correct: "Las alimentaciones desde fuentes autorizadas retiran la memoria de los eventos de salida y vuelven oportuna y auditable la desactivación."
+  wrong:
+    a: "La redacción urgente no crea una vía fiable de eventos."
+    c: "Las comprobaciones de credenciales no desactivan cuentas lógicas ni sesiones."
+    d: "Las personas ya salidas no deberían estar cambiando contraseñas."

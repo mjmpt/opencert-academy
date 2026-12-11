@@ -1,0 +1,16 @@
+id: sap-q-0061
+exam: sap-c03
+lang: es
+scenario: "La dirección de soporte quiere comprobaciones de calidad por muestreo sobre un servicio administrado de etiquetado con AI. Las salidas para un tipo de documento se degradaron tras un cambio de formato de entrada y nadie lo notó durante semanas."
+question: "¿Qué práctica operativa detecta esta clase de fallo?"
+options:
+  - { id: a, text: "Guardar salidas del modelo con la versión del servicio, muestrear salidas para precisión, seguir tasas de rechazo por tipo de documento, y alarmar ante movimientos" }
+  - { id: b, text: "Suponer que los servicios administrados nunca cambian de comportamiento" }
+  - { id: c, text: "Borrar salidas sin procesar tras cada informe para ahorrar almacenamiento" }
+  - { id: d, text: "Revisar salidas solo durante la auditoría anual" }
+explanation:
+  correct: "El almacenamiento versionado de salidas más métricas de calidad por muestreo por clase de entrada vuelven visible la degradación silenciosa dentro del ciclo operativo."
+  wrong:
+    b: "Los cambios de servicio administrado y de entrada sí cambian las salidas, así que operar por suposición pierde fallos."
+    c: "Borrar salidas elimina la evidencia necesaria para detectar y reprocesar regresiones de calidad."
+    d: "La revisión anual es mucho más lenta que el fallo descrito."

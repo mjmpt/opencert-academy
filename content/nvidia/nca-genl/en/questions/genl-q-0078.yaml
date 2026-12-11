@@ -1,0 +1,35 @@
+id: genl-q-0078
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team argues that more personal data always improves the assistant, so it keeps full chat logs indefinitely and grants broad internal access."
+question: "What privacy balance is missing?"
+options:
+  - { id: a, text: "Nothing, because model quality justifies indefinite broad retention" }
+  - { id: b, text: "Only stronger passwords, which substitute for purpose limits" }
+  - { id: c, text: "Consent from employees, which covers customer transcript use" }
+  - { id: d, text: "Data minimisation and access control tied to stated purposes, with retention limits, because excess personal data adds risk without proportional task benefit" }
+answer: [d]
+explanation:
+  correct: "Privacy by design limits collection, access, and retention to what each described purpose needs."
+  wrong:
+    a: "Indefinite sensitive stores create breach and misuse exposure that marginal quality gains rarely justify."
+    b: "Authentication does not legitimise purposes or audiences beyond the stated need."
+    c: "Staff consent cannot authorise the use of customer personal data for new purposes."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/privacy
+    title: "Privacy Glossary Term (NIST CSRC)"
+    checked: 2026-12-10
+    expect: ["privacy"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

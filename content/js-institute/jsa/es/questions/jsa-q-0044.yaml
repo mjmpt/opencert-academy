@@ -1,0 +1,16 @@
+id: jsa-q-0044
+exam: jsa
+lang: es
+scenario: "Una auditoría encuentra una página que parcheó `String.prototype` para recortar de una manera propia."
+question: "¿Qué debe señalar primero una persona revisora?"
+options:
+  - { id: a, text: "Solo están afectadas las cadenas creadas tras el parche" }
+  - { id: b, text: "El parche está acotado a una función por defecto" }
+  - { id: c, text: "El parche mejora la seguridad por sí mismo" }
+  - { id: d, text: "Cada cadena de la página hereda ahora el comportamiento parcheado" }
+explanation:
+  correct: "Los parches al prototype se aplican a todo el realm y cambian el comportamiento de todas las cadenas."
+  wrong:
+    a: "El prototype es compartido, así que cadenas anteriores también se afectan."
+    b: "Un parche al prototype no está acotado a una función."
+    c: "Un trim propio es un cambio de comportamiento, no una garantía de seguridad."

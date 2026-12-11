@@ -1,0 +1,16 @@
+id: sap-q-0043
+exam: sap-c03
+lang: pt-br
+scenario: "Desenvolvimento e produção compartilham uma única chave KMS gerenciada pelo cliente para dados sensíveis. Um comprometimento em dev expõe o caminho de uso da chave aos dados de produção, e o auditor rejeita o projeto."
+question: "Qual projeto de chaves corrige a falha de separação?"
+options:
+  - { id: a, text: "Chaves gerenciadas pelo cliente separadas, por ambiente e classe de dados, com políticas de chave concedendo descriptografia apenas às funções de serviço consumidoras" }
+  - { id: b, text: "Manter uma única chave compartilhada, mas rotacioná-la mensalmente" }
+  - { id: c, text: "Mover a chave compartilhada para um alias com um nome mais curto" }
+  - { id: d, text: "Desativar a chave compartilhada durante o horário de desenvolvimento" }
+explanation:
+  correct: "Chaves por ambiente e por classe isolam o comprometimento e o escopo da política, com concessões de descriptografia limitadas às funções que precisam dos dados de cada ambiente."
+  wrong:
+    b: "A rotação de uma chave compartilhada não restaura a separação de ambientes."
+    c: "Aliases são conveniências de nomeação e não mudam o escopo de acesso."
+    d: "A desativação programada quebra a disponibilidade da produção, sem corrigir o acesso compartilhado."

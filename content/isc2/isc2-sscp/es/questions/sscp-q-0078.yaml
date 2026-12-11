@@ -1,0 +1,16 @@
+id: sscp-q-0078
+exam: isc2-sscp
+lang: es
+scenario: "La replicación espeja la producción fielmente, incluido el cifrado de ransomware que llega a las 02:00. No existe copia inmutable sin conexión."
+question: "¿Qué debilidad de recuperación sigue?"
+options:
+  - { id: a, text: "Las copias deben eliminarse cada noche" }
+  - { id: b, text: "El RTO debe superar siempre al RPO" }
+  - { id: c, text: "La replicación es demasiado lenta para datos pequeños" }
+  - { id: d, text: "La corrupción replicada destruye las únicas copias de recuperación, lo cual necesita protección inmutable o con separación física" }
+explanation:
+  correct: "La replicación rápida propaga el daño tan eficientemente como los datos buenos a menos que exista una copia limpia aislada."
+  wrong:
+    a: "La eliminación nocturna destruye las opciones de recuperación."
+    b: "Los objetivos se fijan por impacto, no por una regla universal de ordenación."
+    c: "La rapidez de replicación no es aquí el fallo central."

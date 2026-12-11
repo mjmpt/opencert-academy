@@ -1,0 +1,16 @@
+id: pl300-q-0077
+exam: pl-300
+lang: pt-br
+scenario: "Um destaque de insight anuncia vendas em forte alta. A equipe de slides quer citá-lo sem contexto de data ou filtro em um pacote para a diretoria."
+question: "Qual é a resposta profissional? (Escolha uma.)"
+options:
+  - { id: a, text: "Confirmar tamanho e causa do movimento e depois declarar o intervalo de datas e os filtros ao lado da afirmação" }
+  - { id: b, text: "Remover o gráfico e manter apenas a frase do insight" }
+  - { id: c, text: "Fazer a média do período do insight com o ano passado para suavizá-lo" }
+  - { id: d, text: "Citar o destaque literalmente porque insights embutidos são verificados" }
+explanation:
+  correct: "Destaques de insights convidam à investigação, e afirmações citadas precisam de verificação mais contexto declarado."
+  wrong:
+    b: "Remover o gráfico tira a evidência necessária para julgar a afirmação."
+    c: "Fazer média de períodos muda a afirmação em vez de verificá-la."
+    d: "Insights embutidos descrevem associação nos dados visíveis, não causa de negócio verificada."

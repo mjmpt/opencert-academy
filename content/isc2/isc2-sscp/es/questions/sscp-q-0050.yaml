@@ -1,0 +1,16 @@
+id: sscp-q-0050
+exam: isc2-sscp
+lang: es
+scenario: "Un evento único de ransomware costaría 200000 en recuperación y tiempo muerto. Personas expertas estiman una probabilidad anual de 0,25. Un paquete de controles que cuesta 18000 al año reduciría a la mitad el riesgo."
+question: "¿Qué cálculo apoya mejor la decisión?"
+options:
+  - { id: a, text: "La probabilidad y la pérdida única no pueden combinarse en ningún modelo" }
+  - { id: b, text: "El precio del seguro por sí solo da la pérdida anual esperada" }
+  - { id: c, text: "La pérdida anual esperada es 50000 antes de los controles y unos 25000 después, con una pérdida esperada residual por encima del costo del paquete" }
+  - { id: d, text: "La pérdida anual esperada es 800000, lo cual prueba que cualquier gasto está justificado" }
+explanation:
+  correct: "La pérdida única multiplicada por la tasa anual da 50000 de pérdida anual esperada; reducir la tasa a la mitad deja unos 25000, aún un beneficio material frente a un costo de 18000."
+  wrong:
+    a: "Los modelos sencillos de pérdida esperada se usan precisamente para tales comparaciones de costo."
+    b: "Las primas reflejan factores de la aseguradora, no una pérdida esperada organizativa directa."
+    d: "Multiplicar 200000 por 0,25 da 50000, no 800000."

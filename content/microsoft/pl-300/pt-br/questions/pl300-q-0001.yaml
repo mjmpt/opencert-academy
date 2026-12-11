@@ -1,0 +1,16 @@
+id: pl300-q-0001
+exam: pl-300
+lang: pt-br
+scenario: "Um chamado de dashboard diz que o relatório publicado funciona no laptop do analista, mas a atualização agendada falha toda noite. A fonte é um SQL Server na rede da empresa."
+question: "Qual é a peça que provavelmente falta no caminho de atualização? (Escolha uma.)"
+options:
+  - { id: a, text: "Um on-premises data gateway instalado em um servidor acessível dentro da rede da empresa" }
+  - { id: b, text: "Uma live connection para o arquivo do relatório no laptop do analista" }
+  - { id: c, text: "Um tamanho de página maior na tela do relatório" }
+  - { id: d, text: "Um horário de atualização agendada que corresponda ao horário comercial no fuso da fonte" }
+explanation:
+  correct: "O serviço do Power BI não alcança um SQL Server local diretamente, então um gateway dentro da rede precisa transmitir o tráfego de atualização à fonte."
+  wrong:
+    b: "Live connection mira um modelo semântico, não um arquivo de relatório em um laptop."
+    c: "O tamanho da tela afeta o layout, não se o serviço alcança a fonte."
+    d: "O horário da atualização não cria acessibilidade de rede a uma fonte na rede local."

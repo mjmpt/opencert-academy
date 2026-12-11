@@ -1,0 +1,31 @@
+id: sscp-q-0124
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sensor fleet was bought with shared factory credentials, unsigned updates and a one year support horizon, now expired."
+question: "Which lifecycle response is defensible?"
+options:
+  - { id: a, text: "Change procurement terms for the next fleet and isolate or replace unsupported units now" }
+  - { id: b, text: "Keep credentials because manuals are public anyway" }
+  - { id: c, text: "Disable monitoring because devices are simple" }
+  - { id: d, text: "Connect sensors directly to finance systems for efficiency" }
+answer: [a]
+explanation:
+  correct: "Unsupported constrained fleets need procurement duties for future purchases and isolation or replacement for present risk."
+  wrong:
+    b: "Public defaults are precisely why shared credentials must be replaced."
+    c: "Simplicity does not remove monitoring needs."
+    d: "Finance reach exceeds sensor function and adds impact."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/213/final
+    title: "NIST SP 800-213, IoT Device Cybersecurity Guidance (NIST)"
+    checked: 2026-12-10
+    expect: ["IoT Device Cybersecurity Guidance for the Federal Government"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dbx-q-0033
+exam: dbx-genai
+lang: pt-br
+scenario: "O corpus mistura manuais atuais com posts de blog, notas antigas de versão e arquivos pessoais."
+question: "Qual processo de admissão se encaixa melhor no conjunto de perguntas do assistente de suporte?"
+options:
+  - { id: a, text: "Ingira primeiro cada documento alcançável e deixe a recuperação resolver a qualidade depois" }
+  - { id: b, text: "Admita qualquer documento cujo tema corresponda, independentemente de dono ou idade" }
+  - { id: c, text: "Admita fontes pelas perguntas exigidas, testando autoridade, atualidade e completude por documento" }
+  - { id: d, text: "Deixe documentos contraditórios entrarem ambos e permita ao modelo reconciliá-los" }
+explanation:
+  correct: "A admissão de fontes começa das perguntas exigidas. Filtros de autoridade, atualidade e completude mais uma verificação de cobertura mantêm fora do corpus material promocional, obsoleto e fragmentário cujas respostas devem ser confiáveis."
+  wrong:
+    a: "Ingestão sem filtro recupera blogs e rascunhos ao lado de política normativa como evidência igual."
+    b: "Correspondência apenas de tema admite afirmações de marketing e notas antigas que falham em autoridade ou atualidade."
+    d: "Fontes contraditórias forçam o modelo a inventar reconciliações entre política antiga e nova."

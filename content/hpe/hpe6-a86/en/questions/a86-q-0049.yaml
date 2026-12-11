@@ -1,0 +1,31 @@
+id: a86-q-0049
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A closet must power twelve wireless access points drawing 25 watts each on average, plus growth headroom. Candidate CX 6100 models carry 370 W and 740 W PoE budgets."
+question: "Which budget calculation supports the decision?"
+options:
+  - { id: a, text: "Twelve times 25 watts equals 300 watts, so the 370 W model fits with limited headroom and the 740 W model adds growth room" }
+  - { id: b, text: "Twelve devices fit any model because twelve ports are free" }
+  - { id: c, text: "Count ports only and choose the cheaper chassis" }
+  - { id: d, text: "Class 4 devices always draw exactly 30 watts regardless of load" }
+answer: [a]
+explanation:
+  correct: "Watt arithmetic drives the choice: 300 watts of access point load leaves about 70 watts on the 370 W model and substantial headroom on the 740 W model."
+  wrong:
+    b: "Free port count does not guarantee watt allocation for powered devices."
+    c: "Port counting ignores the per device draw that exhausts shared budgets."
+    d: "Class defines maximum allocation behaviour while actual draw varies by device state and load."
+sources:
+  - url: https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6100-switch-series/p/1013114991
+    title: "HPE Networking CX6100 Switch Series (HPE)"
+    checked: 2026-12-10
+    expect: ["CX6100"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

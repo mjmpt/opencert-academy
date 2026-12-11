@@ -1,0 +1,31 @@
+id: jncis-q-0014
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer runs commit check, commits, then verifies membership from the same configuration session with show-node style reads and reports success before hosts arrive."
+question: "What verification gap remains?"
+options:
+  - { id: a, text: "None, candidate state equals running state" }
+  - { id: b, text: "Operational proof of link, membership, and learning after commit is still missing" }
+  - { id: c, text: "The VLAN IDs must be renumbered" }
+  - { id: d, text: "Spanning tree must be disabled" }
+answer: [b]
+explanation:
+  correct: "Committed intent is not running proof. show vlans, interface state, and the MAC table after hosts transmit prove layers separately from a fresh operational view."
+  wrong:
+    a: "Candidate views can look correct while commit or runtime state differs."
+    c: "Renumbering does not substitute for operational verification."
+    d: "STP remains part of a healthy access design."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

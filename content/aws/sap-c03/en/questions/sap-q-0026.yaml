@@ -1,0 +1,31 @@
+id: sap-q-0026
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An instance in a subnet receives a public IP address yet cannot reach the internet. The subnet route table contains only the local route."
+question: "What is missing from the subnet design?"
+options:
+  - { id: a, text: "A more specific security group rule for outbound traffic" }
+  - { id: b, text: "A route to an internet gateway in the subnet route table" }
+  - { id: c, text: "A larger subnet CIDR block" }
+  - { id: d, text: "A second elastic IP address on the instance" }
+answer: [b]
+explanation:
+  correct: "Public access requires a route table entry to an internet gateway; a public IP alone does not create internet reachability."
+  wrong:
+    a: "Security groups filter traffic that routing delivers, they do not create a path."
+    c: "Subnet size affects address count, not default routing."
+    d: "Another public address cannot compensate for a missing gateway route."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+    title: "What is Amazon VPC (AWS)"
+    checked: 2026-12-10
+    expect: ["virtual private cloud", "amazon vpc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sap-q-0047
+exam: sap-c03
+lang: es
+scenario: "Una persona administradora de una cuenta de carga desactiva la configuración de registro de la cuenta. La organización descubre el hueco un mes después durante una muestra de auditoría."
+question: "¿Qué diseño preventivo más detectivo evita y detecta esto?"
+options:
+  - { id: a, text: "Una tanda de comprobaciones manuales trimestrales de cuentas por el equipo de plataforma" }
+  - { id: b, text: "Una SCP que deniegue manipular el registro fuera del rol de seguridad, un trail de organización al archivo de registros, y reglas de Config que evalúen el estado del trail" }
+  - { id: c, text: "Una instrucción en wiki que diga a personas administradoras que no desactiven el registro" }
+  - { id: d, text: "Alertas de facturación en la cuenta de archivo de registros" }
+explanation:
+  correct: "Las SCP evitan la manipulación por principales de carga, el trail delegado de organización mantiene la evidencia fuera de la cuenta, y Config detecta cualquier deriva residual."
+  wrong:
+    a: "Las comprobaciones manuales trimestrales llegan después de abierto el hueco de evidencia."
+    c: "Las instrucciones sin imposición no detienen a administradoras comprometidas o descuidadas."
+    d: "Las alertas de facturación miden coste, no el estado de la configuración de registro."

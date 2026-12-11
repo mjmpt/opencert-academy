@@ -1,0 +1,16 @@
+id: pl300-q-0081
+exam: pl-300
+lang: de
+scenario: "Das Erstellen eines durch eine Bereitstellungspipeline-Stufe gestützten Containers im Dienst verwendet einen ____-Arbeitsbereich."
+question: "Vervollständigen Sie den Begriff: Jede Pipeline-Stufe weist einen ____ zu, um seine Elemente zu halten."
+options:
+  - { id: a, text: "dataset" }
+  - { id: b, text: "bookmark" }
+  - { id: c, text: "slicer" }
+  - { id: d, text: "workspace" }
+explanation:
+  correct: "Stufen der Bereitstellungspipeline weisen Arbeitsbereiche zu, sodass jede Stufe ihren eigenen Satz bereitgestellter Elemente hält."
+  wrong:
+    a: "Ein Dataset ist ein Element innerhalb eines Arbeitsbereichs, nicht der Stufen-Container."
+    b: "Ein Lesezeichen ist eine gespeicherte Ansicht innerhalb eines Berichts."
+    c: "Ein Slicer ist ein visueller Filter, kein Stufen-Container."

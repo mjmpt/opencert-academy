@@ -1,0 +1,16 @@
+id: sscp-q-0130
+exam: isc2-sscp
+lang: es
+scenario: "Los agentes de detección de endpoints guardan silencio en varios hosts sensibles mientras los totales de la flota aún parecen sanos en promedio."
+question: "¿Qué división de informe evita el punto ciego?"
+options:
+  - { id: a, text: "Conteos de cierre de tickets" }
+  - { id: b, text: "Totales de compra de portátiles" }
+  - { id: c, text: "Conteos separados de dispositivos inscritos, conformes y sanos con seguimiento del responsable" }
+  - { id: d, text: "Solo un porcentaje global" }
+explanation:
+  correct: "Los promedios ocultan subgrupos. Separar inscripción, cumplimiento y salud del agente asigna responsables correctivos distintos."
+  wrong:
+    a: "Los conteos de cierre no prueban la salud de sensores."
+    b: "Las compras no muestran el estado actual de protección."
+    d: "Un solo porcentaje puede enmascarar dispositivos sensibles silenciosos."

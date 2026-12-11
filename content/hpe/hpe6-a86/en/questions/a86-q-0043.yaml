@@ -1,0 +1,31 @@
+id: a86-q-0043
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two proposals offer 48 port switches for a headquarters closet. One stacks as a single logical device with fast uplinks, the other is standalone with slower uplinks at a lower price."
+question: "Which question decides between the proposals?"
+options:
+  - { id: a, text: "How many front panel ports each model lists" }
+  - { id: b, text: "Which model has more indicator lights" }
+  - { id: c, text: "Whether the role needs stacking, uplink speed and routing depth beyond 48 access ports" }
+  - { id: d, text: "Which vendor logo is larger on the chassis" }
+answer: [c]
+explanation:
+  correct: "Stacking, uplink speed and routing depth are role differentiators. Identical port counts do not make the proposals equivalent."
+  wrong:
+    a: "Port count is identical in the stem, so it cannot decide the comparison."
+    b: "Indicator counts do not express forwarding, stacking or routing capability."
+    d: "Branding carries no engineering capability information."
+sources:
+  - url: https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6000-switch-series/p/1014098570
+    title: "HPE Networking CX 6000 Switch Series (HPE)"
+    checked: 2026-12-10
+    expect: ["CX 6000"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

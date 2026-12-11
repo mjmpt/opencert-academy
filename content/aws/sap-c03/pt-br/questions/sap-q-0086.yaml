@@ -1,0 +1,16 @@
+id: sap-q-0086
+exam: sap-c03
+lang: pt-br
+scenario: "Um sistema de relatórios tolera recuperação dentro de um dia, com perda de dados até o último backup noturno. Ele hoje não tem infraestrutura standby."
+question: "Qual estratégia de DR se encaixa nesses objetivos?"
+options:
+  - { id: a, text: "Multi-site ativo-ativo em duas Regions" }
+  - { id: b, text: "Standby morno, com replicação contínua" }
+  - { id: c, text: "Backup e restauração, com restaurações testadas atendendo aos objetivos na escala de um dia" }
+  - { id: d, text: "Pilot light, com uma camada completa de aplicativo sempre rodando" }
+explanation:
+  correct: "A longa tolerância de recuperação, e a perda de dados limitada por backup, correspondem à estratégia mais barata, backup e restauração, provada por exercícios cronometrados de restauração."
+  wrong:
+    a: "O ativo-ativo excede em muito os objetivos declarados, a um custo quase duplicado de produção."
+    b: "O standby morno paga replicação contínua por uma velocidade de recuperação de que a carga não precisa."
+    d: "Uma camada completa sempre rodando descreve padrões mornos ou ativos, além do objetivo."

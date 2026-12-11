@@ -1,0 +1,16 @@
+id: pl300-q-0016
+exam: pl-300
+lang: de
+scenario: "Ein Lader muss Zeilen kennzeichnen, in denen Amount die Umwandlung nicht geschafft hat, ohne die gesamte Aktualisierung anzuhalten."
+question: "Vervollständigen Sie das M-Ausdrucksmuster: each ____ Value.Is(_, type number) otherwise false ergibt eine Gültigkeitskennzeichnung pro Zeile."
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+explanation:
+  correct: "Der try-Ausdruck wertet den Umwandlungstest aus und liefert das otherwise-Ergebnis zurück, statt eine Fehlerzeile zu erheben."
+  wrong:
+    b: "each ist bereits das Schlüsselwort für den Zeilen-Iterator im Muster, nicht die Fehlerabsicherung."
+    c: "trye ist kein M-Schlüsselwort."
+    d: "catch ist nicht das M-Absicherungsschlüsselwort in diesem Muster."

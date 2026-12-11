@@ -1,0 +1,31 @@
+id: cpa-q-0020
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A readings list starts empty and receives three appended values."
+question: "What does readings.size() return after this code?\n\n```cpp\nstd::vector<int> readings;\nreadings.push_back(5);\nreadings.push_back(9);\nreadings.push_back(2);\n```"
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "2" }
+  - { id: c, text: "3" }
+  - { id: d, text: "4" }
+answer: [c]
+explanation:
+  correct: "Each push_back appends one element, so three calls give size 3."
+  wrong:
+    a: "0 was the size before any push_back call; each append adds one element."
+    b: "2 misses one appended element; three push_back calls grow the size to three."
+    d: "4 would require four appends, but only three push_back statements run."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0142
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Access reviews count completed tickets, while sampled approvals lack justification and leavers persist. What review redesign is needed?"
+question: "What should periodic reviews test beyond activity counts?"
+options:
+  - { id: a, text: "Higher ticket completion targets" }
+  - { id: b, text: "Outcome quality sampled from the work itself" }
+  - { id: c, text: "More frequent activity reports" }
+  - { id: d, text: "Attendance at review meetings" }
+answer: [b]
+explanation:
+  correct: "Effectiveness reviews examine approval quality, timeliness and outcomes. Activity counts can look perfect beside failing duties."
+  wrong:
+    a: "Targets for counts reward volume, not quality."
+    c: "Reports of activity repeat the theater."
+    d: "Meetings do not sample work."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

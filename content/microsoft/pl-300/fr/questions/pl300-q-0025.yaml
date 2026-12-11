@@ -1,0 +1,16 @@
+id: pl300-q-0025
+exam: pl-300
+lang: fr
+scenario: "L'actualisation incrémentale exige deux paramètres de date Power Query aux noms réservés."
+question: "Tapez exactement le premier nom de paramètre : ____Start"
+options:
+  - { id: a, text: "Window" }
+  - { id: b, text: "Refresh" }
+  - { id: c, text: "Slice" }
+  - { id: d, text: "Range" }
+explanation:
+  correct: "RangeStart est l'un des deux noms de paramètres réservés et sensibles à la casse qu'exigent les politiques d'actualisation incrémentale."
+  wrong:
+    a: "WindowStart n'est pas le nom de paramètre réservé."
+    b: "RefreshStart n'est pas le nom de paramètre réservé."
+    c: "SliceStart n'est pas le nom de paramètre réservé."

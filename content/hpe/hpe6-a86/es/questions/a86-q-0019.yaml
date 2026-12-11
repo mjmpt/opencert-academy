@@ -1,0 +1,16 @@
+id: a86-q-0019
+exam: hpe6-a86
+lang: es
+scenario: "Un servicio de consulta de nombres debe responder a consultas pequeñas con rapidez donde una retransmisión tardía es peor que una respuesta perdida. El equipo de diseño debate TCP y UDP para este servicio."
+question: "¿Qué elección de transporte coincide con el requisito y por qué?"
+options:
+  - { id: a, text: "TCP, porque las conexiones garantizan la entrega de cada consulta" }
+  - { id: b, text: "Ninguno, porque las consultas de nombres son broadcasts de capa 2" }
+  - { id: c, text: "UDP, porque el servicio usa datagramas ligeros sin sobrecarga de establecimiento de conexión" }
+  - { id: d, text: "TCP solo en el puerto 443 para todas las consultas de nombres" }
+explanation:
+  correct: "Las consultas de estilo DNS usan clásicamente UDP en el puerto 53. Los datagramas evitan el coste de establecimiento de conexión, y las respuestas perdidas se gestionan con una consulta nueva."
+  wrong:
+    a: "La entrega garantizada añade retardo de apretón de manos y retransmisión que este patrón de consulta no necesita."
+    b: "Las consultas de nombres a un servicio resolver son tráfico IP que usa UDP puerto 53, no broadcasts locales de capa 2."
+    d: "El puerto 443 es tráfico web HTTPS, no el puerto estándar del servicio de nombres."

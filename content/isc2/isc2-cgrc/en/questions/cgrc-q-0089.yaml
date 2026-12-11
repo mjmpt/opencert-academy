@@ -1,0 +1,31 @@
+id: cgrc-q-0089
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A finding states requirement, observation, period impact and evidence reference for missing approvals across two quarters. Owners can now respond constructively. Why?"
+question: "Why is this finding structure effective?"
+options:
+  - { id: a, text: "It gives owners an actionable, evidence linked basis for correction" }
+  - { id: b, text: "It is longer than other findings" }
+  - { id: c, text: "It avoids naming impact" }
+  - { id: d, text: "It hides sample scope" }
+answer: [a]
+explanation:
+  correct: "Precise findings convert assessment into corrective work. Each element tells the owner what failed, when, why it matters and what proves it."
+  wrong:
+    b: "Length alone is not the virtue, completeness is."
+    c: "Impact naming is required for prioritization."
+    d: "Sample scope must be visible for fair generalization."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0024
+exam: pl-300
+lang: pt-br
+scenario: "Datas de pedidos chegam como texto em strings no formato 2026-13-01 de vários arquivos, e a ordenação de meses é alfabética."
+question: "Que correção pertence ao Power Query? (Escolha uma.)"
+options:
+  - { id: a, text: "Ordenar a coluna de texto no visual" }
+  - { id: b, text: "Analisar datas de forma explícita para tipos date e juntar um modelo de calendário" }
+  - { id: c, text: "Renomear meses para que a ordem alfabética corresponda à ordem de calendário" }
+  - { id: d, text: "Adicionar uma medida que extraia o texto do mês" }
+explanation:
+  correct: "Tipos date verdadeiros mais uma tabela de calendário oferecem agrupamento e ordenação cronológicos, substituindo o comportamento de datas em texto."
+  wrong:
+    a: "A ordenação no visual não pode reparar datas digitadas como texto."
+    c: "Renomear quebra rótulos e ainda deixa datas em texto."
+    d: "Extrair texto em DAX não cria um tipo date para o calendário."

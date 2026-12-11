@@ -1,0 +1,31 @@
+id: sap-q-0015
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Different teams need to swap foundation models without rebuilding the application, log which model produced each answer, and route simple questions cheaply."
+question: "Which Bedrock design pattern provides this?"
+options:
+  - { id: a, text: "Hard code one model identifier in every Lambda function and prompt" }
+  - { id: b, text: "Reference models through configuration, log model and guardrail version per answer, and route by question class" }
+  - { id: c, text: "Fork the codebase per model provider" }
+  - { id: d, text: "Store model choice only in a wiki page for operators" }
+answer: [b]
+explanation:
+  correct: "Configuration referenced models with per answer version logging and class based routing give portability, auditability and cost control."
+  wrong:
+    a: "Hard coded identifiers scatter change across functions and break version logging discipline."
+    c: "Per provider forks duplicate the application for a configuration level decision."
+    d: "A wiki record cannot route traffic or prove which model answered a given request."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "Amazon Bedrock overview (AWS)"
+    checked: 2026-12-10
+    expect: ["bedrock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

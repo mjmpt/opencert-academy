@@ -1,0 +1,31 @@
+id: a86-q-0017
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A host in VLAN 20 must send traffic to its default gateway at 192.168.20.1. The host knows the gateway IP address but not its MAC address."
+question: "What happens next on the host subnet?"
+options:
+  - { id: a, text: "The host sends an ARP request for the gateway IP address and the gateway replies with its MAC address" }
+  - { id: b, text: "The switch routes the packet using the MAC table alone" }
+  - { id: c, text: "The host broadcasts the payload to every VLAN on the switch" }
+  - { id: d, text: "DNS resolves the gateway name to a MAC address" }
+answer: [a]
+explanation:
+  correct: "ARP resolves a local IP address to a MAC address inside the same subnet. The gateway answers the broadcast ARP request with its MAC, enabling frame delivery to the gateway."
+  wrong:
+    b: "MAC tables forward frames after addresses are known; ARP supplies the gateway MAC the host needs first."
+    c: "ARP and broadcast framing stay inside the local VLAN boundary."
+    d: "Name resolution maps names to IP addresses, not IP addresses to MAC addresses."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

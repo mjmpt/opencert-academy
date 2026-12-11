@@ -1,0 +1,31 @@
+id: cpa-q-0113
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.9]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A helper is defined inside an anonymous namespace in one source file and another file tries to call it by that name."
+question: "What happens to the cross file call?"
+options:
+  - { id: a, text: "It links normally to the helper" }
+  - { id: b, text: "It fails because the helper is confined to its translation unit" }
+  - { id: c, text: "It calls a same named helper in the second file instead" }
+  - { id: d, text: "It becomes a member of the global namespace" }
+answer: [b]
+explanation:
+  correct: "Internal linkage keeps the name and definition in one file, so another file cannot call that helper."
+  wrong:
+    a: "Anonymous namespace members have internal linkage and are not visible to other translation units."
+    c: "A second file would need its own definition; the first file helper is simply unavailable, not substituted."
+    d: "Anonymous namespace declaration does not publish names globally across files."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/namespaces-cpp
+    title: "Namespaces (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["prevent name collisions", "anonymous namespace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

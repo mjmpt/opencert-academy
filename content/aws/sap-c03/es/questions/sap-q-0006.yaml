@@ -1,0 +1,16 @@
+id: sap-q-0006
+exam: sap-c03
+lang: es
+scenario: "Las facturas llegan como imágenes escaneadas. El personal de contabilidad necesita extraer nombre del proveedor, número de factura, fecha de vencimiento y totales de línea como campos estructurados, con los elementos de baja confianza marcados para revisión en lugar de teclearlos a mano."
+question: "¿Qué servicio administrado y patrón encajan en este requisito?"
+options:
+  - { id: a, text: "Amazon Comprehend para detectar sentimiento en los archivos de imagen escaneados" }
+  - { id: b, text: "Un endpoint personalizado de SageMaker entrenado desde cero con imágenes de facturas por el equipo financiero" }
+  - { id: c, text: "Amazon Textract analyze-document con funciones FORMS y TABLES, guardando salidas y enrutando campos de baja confianza a revisión" }
+  - { id: d, text: "Amazon Rekognition para detectar rostros en los escaneos de facturas" }
+explanation:
+  correct: "Textract extrae pares clave valor y tablas de documentos, y una cola de revisión enrutada por confianza gestiona los campos inciertos sin construir un modelo."
+  wrong:
+    a: "Comprehend analiza sentimiento y entidades en texto, no la extracción de formatos de documentos escaneados."
+    b: "Entrenar un modelo personalizado es innecesario cuando un servicio administrado de extracción de documentos coincide con la tarea."
+    d: "Rekognition analiza imágenes y escenas de video, no campos de formularios ni tablas de facturas."

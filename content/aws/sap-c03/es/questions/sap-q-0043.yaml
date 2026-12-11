@@ -1,0 +1,16 @@
+id: sap-q-0043
+exam: sap-c03
+lang: es
+scenario: "Desarrollo y producción comparten una clave KMS administrada por el cliente para datos sensibles. Un compromiso en desarrollo expone la ruta de uso de la clave a datos de producción, y la persona auditora rechaza el diseño."
+question: "¿Qué diseño de claves corrige el fallo de separación?"
+options:
+  - { id: a, text: "Claves separadas administradas por el cliente por entorno y clase de datos, con políticas de clave que concedan descifrado solo a los roles de servicio consumidores" }
+  - { id: b, text: "Mantener una clave compartida pero rotarla mensualmente" }
+  - { id: c, text: "Mover la clave compartida a un alias con un nombre más corto" }
+  - { id: d, text: "Desactivar la clave compartida durante horas de desarrollo" }
+explanation:
+  correct: "Las claves por entorno y clase aíslan el compromiso y el ámbito de política, con concesiones de descifrado limitadas a los roles que necesitan los datos de cada entorno."
+  wrong:
+    b: "Rotar una clave compartida no restaura la separación de entornos."
+    c: "Los alias son comodidades de nombres y no cambian el ámbito de acceso."
+    d: "La desactivación programada rompe la disponibilidad en producción sin corregir el acceso compartido."

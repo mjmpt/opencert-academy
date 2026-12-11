@@ -1,0 +1,33 @@
+id: encor-q-0090
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.1]
+type: fill
+accept: ["transport input ssh"]
+fold_case: true
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VTY hardening template must limit remote device administration to SSH. The line block already binds the AAA login method and an exec timeout. One completion line is missing."
+question: "Type the VTY line command that restricts transport to SSH."
+options:
+  - { id: a, text: "transport input ssh" }
+  - { id: b, text: "transport input telnet ssh" }
+  - { id: c, text: "login authentication LOGIN-METHOD" }
+  - { id: d, text: "ip ssh version 2" }
+answer: [a]
+explanation:
+  correct: "The VTY transport input ssh command restricts the line to SSH sessions, complementing the authentication method bound on the same lines."
+  wrong:
+    b: "Including telnet contradicts the SSH only requirement in the stem."
+    c: "Login authentication binds identity proof. It does not restrict allowed transport protocols."
+    d: "SSH version sets protocol behavior globally. It does not by itself limit VTY transport input."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2865.txt
+    title: "RFC 2865, Remote Authentication Dial In User Service (IETF)"
+    checked: 2026-12-10
+    expect: ["Remote Authentication Dial In User Service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

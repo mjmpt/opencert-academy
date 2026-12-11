@@ -1,0 +1,16 @@
+id: pl300-q-0063
+exam: pl-300
+lang: zh-hans
+scenario: "用户点击汇总图表中的客户，需要在明细页只看该客户的订单行。"
+question: "哪种配置实现这种行为？（选择一项。）"
+options:
+  - { id: a, text: "客户合计处的常量线" }
+  - { id: b, text: "名为 Customer Detail 的书签" }
+  - { id: c, text: "带 Customer 下钻筛选的下钻页" }
+  - { id: d, text: "跨所有页面的同步切片器" }
+explanation:
+  correct: "下钻把所点击客户作为筛选上下文带入明细页，已配置筛选在那里限定每个视觉对象。"
+  wrong:
+    a: "参考线不导航、不筛选明细页。"
+    b: "书签重播已保存页面状态，而非所点击项上下文。"
+    d: "同步切片器共享一个选择，但不把所点击项带入明细。"

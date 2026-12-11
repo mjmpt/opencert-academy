@@ -1,0 +1,31 @@
+id: sscp-q-0114
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An intrusion sensor alerts analysts, while an inline prevention system can drop matched hostile traffic but caused payment outages after a bad update."
+question: "How should prevention be operated?"
+options:
+  - { id: a, text: "Disable detection to avoid updates" }
+  - { id: b, text: "Mark payment traffic as trusted hostile patterns" }
+  - { id: c, text: "Bypass prevention permanently after any fault" }
+  - { id: d, text: "Stage signature updates with tests and rollback, recording any bypass with expiry" }
+answer: [d]
+explanation:
+  correct: "Inline systems need staged change control and time boxed bypass exceptions, not permanent removal."
+  wrong:
+    a: "Detection alerts remain valuable for investigations."
+    b: "Trusting hostile patterns defeats prevention purpose."
+    c: "Permanent bypass silently removes the control value purchased."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

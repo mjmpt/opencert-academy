@@ -1,0 +1,16 @@
+id: pl300-q-0040
+exam: pl-300
+lang: fr
+scenario: "Une mesure de part régionale utilise ALL sur toute la dimension client dans le dénominateur. Les parts trimestrielles ignorent maintenant aussi le segment Year."
+question: "Qu'est-ce qui a mal tourné ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "ALL sur la table a effacé les filtres liés à l'année qui circulent dans la dimension, dépassant la portée prévue" }
+  - { id: b, text: "Le numérateur a besoin de VALUES au lieu de SUM" }
+  - { id: c, text: "DIVIDE devrait être remplacé par l'opérateur slash" }
+  - { id: d, text: "La table calendrier devrait être supprimée" }
+explanation:
+  correct: "Effacer toute la table supprime plus de filtres que la seule colonne Region que la mesure voulait ignorer."
+  wrong:
+    b: "La somme du numérateur est correcte ; la portée du dénominateur est le défaut."
+    c: "Le choix de l'opérateur n'explique pas que les filtres d'année soient effacés."
+    d: "Le calendrier n'a aucun lien avec la portée ALL à l'échelle de la dimension."

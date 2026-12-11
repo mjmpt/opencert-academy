@@ -1,0 +1,31 @@
+id: cgrc-q-0074
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Interviews alone are planned to assess whether multifactor authentication technically blocks stolen passwords. What method mismatch exists?"
+question: "Which method mismatch weakens this plan?"
+options:
+  - { id: a, text: "Interviews are never useful" }
+  - { id: b, text: "Live testing is feasible and needed for a mechanism behavior claim" }
+  - { id: c, text: "Testing requires owner permission to refuse" }
+  - { id: d, text: "Authentication cannot be assessed" }
+answer: [b]
+explanation:
+  correct: "Method must match assertion type. Interviews reveal understanding, tests prove mechanism behavior at a point in time."
+  wrong:
+    a: "Interviews are valuable for process understanding."
+    c: "Refusal here is a scope issue to resolve in planning."
+    d: "Technical claims are assessed by testing routinely."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pde-q-0021
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An incremental orders load uses an updated_at watermark with no overlap. Late committing transactions with earlier timestamps vanish from every subsequent run."
+question: "Which watermark design fixes the loss?"
+options:
+  - { id: a, text: "Read with an overlap window beyond the watermark and merge by key, or use CDC where available" }
+  - { id: b, text: "Remove the watermark and append each nightly extract" }
+  - { id: c, text: "Partition by ingestion time so late rows form new days" }
+  - { id: d, text: "Widen the nightly full reload window" }
+answer: [a]
+explanation:
+  correct: "Overlap reads absorb late commits and the key merge deduplicates the overlap slice, which CDC achieves directly for supported sources."
+  wrong:
+    b: "Appending extracts duplicates unchanged rows nightly."
+    c: "Ingestion partitioning relabels late data rather than merging it correctly."
+    d: "A bigger full reload hides the design fault at growing cost."
+sources:
+  - url: https://cloud.google.com/datastream/docs/overview
+    title: "Datastream overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Datastream"]
+  - url: https://cloud.google.com/bigquery/docs/schemas
+    title: "Specifying a schema in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["schema"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

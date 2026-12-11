@@ -1,0 +1,31 @@
+id: sap-q-0004
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two workers poll an orders table every minute. Both read the same new order, customers are charged twice, and month end volume overwhelms the pollers while downstream steps wait in one synchronous chain."
+question: "Which redesign removes duplicate processing and absorbs the burst?"
+options:
+  - { id: a, text: "Increase the polling frequency and add a database lock column checked by both workers" }
+  - { id: b, text: "Publish each order once to a FIFO queue with a stable order identifier, and make consumers idempotent with a dead letter queue" }
+  - { id: c, text: "Move the table to a larger instance so polling finishes faster" }
+  - { id: d, text: "Have each worker poll a different table partition by time of day" }
+answer: [b]
+explanation:
+  correct: "A queue decouples intake from processing, the identifier makes redelivery safe through idempotent consumers, and a dead letter queue isolates repeated failures."
+  wrong:
+    a: "Faster polling worsens contention and still allows two workers to read the same row."
+    c: "A larger instance does not fix duplicate reads or synchronous coupling between steps."
+    d: "Partitioning by time keeps one order visible to one poller only by luck and breaks at boundaries."
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon Simple Queue Service (AWS)"
+    checked: 2026-12-10
+    expect: ["simple queue service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

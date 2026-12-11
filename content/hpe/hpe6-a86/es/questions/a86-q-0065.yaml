@@ -1,0 +1,16 @@
+id: a86-q-0065
+exam: hpe6-a86
+lang: es
+scenario: "Tras recablear dos armarios, la revisión de configuración pasa pero las usuarias de un armario llegan al núcleo de edificio equivocado. Los registros de parcheo discrepan de la realidad."
+question: "¿Qué salida de verificación zanja la verdad física?"
+options:
+  - { id: a, text: "show lldp neighbor-info que identifica el chasis y puerto del extremo lejano de cada enlace ascendente" }
+  - { id: b, text: "show ip route en orden alfabético" }
+  - { id: c, text: "show version con desplazamiento de la versión" }
+  - { id: d, text: "show running-config solo con el nombre de host" }
+explanation:
+  correct: "La información de vecinas LLDP informa de la identidad de chasis y puerto conectados directamente, y expone enlaces ascendentes intercambiados que la revisión de configuración no puede ver."
+  wrong:
+    b: "El orden de visualización de rutas no identifica el cableado físico en la capa 2."
+    c: "La salida de versión demuestra el estado del software, no qué cable aterriza dónde."
+    d: "La configuración del nombre de host demuestra la intención, no el extremo lejano conectado."

@@ -1,0 +1,31 @@
+id: a86-q-0035
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A LAG forms with three members at 10 Gbps. A fourth cable is patched in at 1 Gbps and stays out of the group while the three members carry traffic normally."
+question: "What explains the excluded member?"
+options:
+  - { id: a, text: "LACP hashing refuses to use more than three members" }
+  - { id: b, text: "The fourth port needs a different native VLAN" }
+  - { id: c, text: "Members must match in speed to participate in the same aggregate" }
+  - { id: d, text: "Spanning tree blocks the fourth member by design" }
+answer: [c]
+explanation:
+  correct: "Aggregate members must match in speed. A member arriving at a different speed does not participate normally in the group."
+  wrong:
+    a: "Hash distribution works across participating members and does not impose a three member limit here."
+    b: "Native VLAN policy lives on the lag interface, and a speed mismatch is the stated differentiator."
+    d: "Spanning tree sees the aggregate as one logical link rather than blocking individual members this way."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

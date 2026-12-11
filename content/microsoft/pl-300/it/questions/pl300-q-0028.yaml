@@ -1,0 +1,16 @@
+id: pl300-q-0028
+exam: pl-300
+lang: it
+scenario: "Un'unica tabella piatta ripete indirizzo cliente, nome prodotto e responsabile su dodici milioni di righe d'ordine. Gli slicer si comportano in modo incoerente tra gli elementi visivi."
+question: "Quale riprogettazione si conviene alla guida sugli schemi a stella? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Mantenere la tabella piatta e aggiungere più misure" }
+  - { id: b, text: "Dividere in una tabella dei fatti per gli eventi d'ordine più tabelle delle dimensioni per prodotto, cliente e data" }
+  - { id: c, text: "Nascondere le colonne ripetute dalla vista del report" }
+  - { id: d, text: "Ordinare la tabella piatta per cliente prima della pubblicazione" }
+explanation:
+  correct: "Uno schema a stella separa i fatti degli eventi dalle dimensioni descrittive in modo che i filtri scorrono tramite chiavi alle righe dei fatti in modo coerente."
+  wrong:
+    a: "Più misure non possono correggere percorsi di filtro incoerenti in una tabella piatta."
+    c: "Nascondere le colonne lascia intatte la struttura duplicata e i problemi di filtro."
+    d: "Ordinare le righe non crea relazioni di dimensione."

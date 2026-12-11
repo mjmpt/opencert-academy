@@ -1,0 +1,16 @@
+id: pl300-q-0028
+exam: pl-300
+lang: fr
+scenario: "Une seule table plate répète l'adresse du client, le nom du produit et le responsable sur douze millions de lignes de commandes. Les segments se comportent de façon incohérente entre les visuels."
+question: "Quelle refonte correspond aux directives du schéma en étoile ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Garder la table plate et ajouter plus de mesures" }
+  - { id: b, text: "Diviser en une table de faits pour les événements de commandes plus des tables de dimensions pour produit, client et date" }
+  - { id: c, text: "Masquer les colonnes répétées dans la vue du rapport" }
+  - { id: d, text: "Trier la table plate par client avant la publication" }
+explanation:
+  correct: "Un schéma en étoile sépare les faits d'événements des dimensions descriptives afin que les filtres circulent de façon cohérente par les clés vers les lignes de faits."
+  wrong:
+    a: "Plus de mesures ne peuvent pas corriger des chemins de filtre incohérents dans une table plate."
+    c: "Masquer des colonnes laisse la structure dupliquée et les problèmes de filtres intacts."
+    d: "Trier les lignes ne crée pas de relations de dimension."

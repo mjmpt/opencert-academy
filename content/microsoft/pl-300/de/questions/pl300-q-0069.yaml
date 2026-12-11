@@ -1,0 +1,16 @@
+id: pl300-q-0069
+exam: pl-300
+lang: de
+scenario: "Eine veröffentlichte Lesezeichen-Tour funktioniert auf der Maschine der Autorin oder des Autors, aber die Schaltflächen erscheinen für Lesende tot."
+question: "Was ist die wahrscheinliche Ursache? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Das Telefon-Layout fehlt" }
+  - { id: b, text: "Die Measures benötigen DIVIDE" }
+  - { id: c, text: "Der Kalender benötigt eine Hierarchie" }
+  - { id: d, text: "Die Lesezeichen waren persönlich und wurden niemals mit dem Bericht veröffentlicht" }
+explanation:
+  correct: "Nur veröffentlichte Lesezeichen reisen mit dem Bericht, persönliche Lesezeichen bleiben beim Konto der Autorin oder des Autors."
+  wrong:
+    a: "Das Telefon-Layout beeinflusst die Anordnung auf kleinen Bildschirmen, nicht die Verfügbarkeit von Lesezeichen."
+    b: "DIVIDE bewacht Verhältnisse und veröffentlicht keine Lesezeichen."
+    c: "Hierarchien beeinflussen das Drillen, nicht Schaltflächen-Aktionen."

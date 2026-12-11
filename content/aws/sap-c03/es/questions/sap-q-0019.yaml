@@ -1,0 +1,16 @@
+id: sap-q-0019
+exam: sap-c03
+lang: es
+scenario: "El software de control de fábrica debe seguir corriendo durante una interrupción WAN de días. La analítica puede esperar el enlace, pero el control local no."
+question: "¿Qué patrón de ubicación cumple el requisito de operación local?"
+options:
+  - { id: a, text: "Mover el software de control a una Region distante y aceptar interrupción durante la pérdida WAN" }
+  - { id: b, text: "Ejecutar la carga de control localmente, opcionalmente en AWS Outposts bajo gestión en la nube, con replicación a la nube para datos analíticos" }
+  - { id: c, text: "Detener el software de control durante interrupciones y reiniciarlo manualmente después" }
+  - { id: d, text: "Alojar el software de control en un servidor público de sitios web" }
+explanation:
+  correct: "La operación local con gestión opcional de Outposts mantiene el control corriendo sin la WAN, mientras la replicación de datos aún llega a analítica en la nube cuando vuelve el enlace."
+  wrong:
+    a: "El alojamiento distante vuelve el control local dependiente del propio enlace que falla."
+    c: "Detener las funciones de control durante interrupciones viola el requisito de continuidad."
+    d: "El alojamiento público no guarda relación y presenta una exposición inaceptable."

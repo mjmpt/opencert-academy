@@ -1,0 +1,16 @@
+id: jsa-q-0014
+exam: jsa
+lang: es
+scenario: "Una función constructora guarda un nombre en la instancia nueva."
+question: "El código ejecuta `function Person(n) { this.n = n; } const p = new Person(\"Sam\"); console.log(p.n);` El texto impreso es ____."
+options:
+  - { id: a, text: "Person" }
+  - { id: b, text: "Sam" }
+  - { id: c, text: "undefined" }
+  - { id: d, text: "p.n" }
+explanation:
+  correct: "La llamada con `new` ejecuta el constructor con un `this` nuevo, la asignación guarda `Sam`, y leer `p.n` lo imprime."
+  wrong:
+    a: "El valor impreso es el nombre guardado, no el nombre del constructor."
+    c: "`new` suministra `this`, así que la propiedad se fija y no es undefined."
+    d: "El resultado es el valor de la propiedad, no el texto de acceso."

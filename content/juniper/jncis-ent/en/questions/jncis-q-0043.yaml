@@ -1,0 +1,31 @@
+id: jncis-q-0043
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "show route shows two equal cost routes in inet.0, but show route forwarding-table for the destination lists only one next hop. No forwarding-table export policy exists."
+question: "What change installs both next hops for forwarding?"
+options:
+  - { id: a, text: "Raise static preference on one route" }
+  - { id: b, text: "Add a rib-group import for inet.0" }
+  - { id: c, text: "Apply a forwarding-table export policy with a load-balance action" }
+  - { id: d, text: "Set the aggregate to active" }
+answer: [c]
+explanation:
+  correct: "Junos installs one best next hop by default. A policy-statement with load-balance per-flow or per-packet, exported under routing-options forwarding-table, programs equal cost next hops as a unilist in the forwarding table."
+  wrong:
+    a: "Preference would instead make the routes unequal and defeat balancing."
+    b: "Rib-group imports copy routes between tables; they do not balance equal next hops."
+    d: "Active aggregates do not change forwarding table installation of equal routes."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config_static-routes.html
+    title: "Configuring Static Routes (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Static Routes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

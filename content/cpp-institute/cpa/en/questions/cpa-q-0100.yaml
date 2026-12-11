@@ -1,0 +1,31 @@
+id: cpa-q-0100
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A wrapped sensor inherits protected and main tries to call its inherited setter through the object."
+question: "Why is wrapped.setCalibration(3) ill formed in main under protected inheritance?"
+options:
+  - { id: a, text: "Setters can never be inherited" }
+  - { id: b, text: "The setter is protected in WrappedSensor and main is outside code" }
+  - { id: c, text: "The class name hides the setter" }
+  - { id: d, text: "Protected inheritance deletes base members" }
+answer: [b]
+explanation:
+  correct: "Protected inheritance lowers public base members to protected, reachable inside derived code but not from outside scope."
+  wrong:
+    a: "Members are inherited subject to access transformation; the public setter becomes protected in this derived type."
+    c: "Name hiding concerns lookup among same named members, while this failure is access level based."
+    d: "Protected members of the base remain present and reachable from derived member bodies."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/inheritance-cpp
+    title: "Inheritance (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Single inheritance", "Multiple base classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

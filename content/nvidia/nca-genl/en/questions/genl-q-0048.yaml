@@ -1,0 +1,35 @@
+id: genl-q-0048
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Fine tuning examples use a chat template from a different model family, while serving uses the target model template. Offline loss looks normal."
+question: "What will happen at serving time and what prevents it?"
+options:
+  - { id: a, text: "Nothing, because templates are cosmetic wrappers models ignore during serving" }
+  - { id: b, text: "Loss will rise visibly during training, warning the team before deployment" }
+  - { id: c, text: "The model faithfully learns the wrong template and fails at serving, prevented by format verification against the target chat template before launch" }
+  - { id: d, text: "The tokenizer will translate templates automatically between model families" }
+answer: [c]
+explanation:
+  correct: "Format errors train perfectly and surface only where serving templates differ, so assertions on roles and structure must gate launch."
+  wrong:
+    a: "Models learn templates as behaviour, so wrapper differences are functional faults, not decoration."
+    b: "A consistently wrong template produces smooth loss while entrenching the serving mismatch."
+    d: "Tokenizers convert text to token ids and do not rewrite chat formats between families."
+sources:
+  - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html
+    title: "NVIDIA NeMo Framework Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo", "customization"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

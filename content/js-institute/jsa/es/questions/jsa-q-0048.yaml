@@ -1,0 +1,16 @@
+id: jsa-q-0048
+exam: jsa
+lang: es
+scenario: "Un objeto de opciones llega con algunos campos ausentes y la función necesita predeterminados seguros."
+question: "¿Qué forma de parámetro da predeterminados desestructurados para campos ausentes?"
+options:
+  - { id: a, text: "`function show(title, count)` con predeterminados que leen un objeto" }
+  - { id: b, text: "`function show(...{ title, count })` con rest en un literal de objeto" }
+  - { id: c, text: "`function show({ title, count } = null)` como predeterminado vacío seguro" }
+  - { id: d, text: "`function show({ title = \"Untitled\", count = 0 } = {})`" }
+explanation:
+  correct: "Desestructurar con un objeto predeterminado y predeterminados por campo rellena los campos ausentes con seguridad."
+  wrong:
+    a: "Los parámetros posicionales no desestructuran un objeto de opciones."
+    b: "Los parámetros rest recogen argumentos; no desestructuran así un solo argumento de objeto."
+    c: "Un predeterminado null lanza error cuando desestructurar intenta leer propiedades de null."

@@ -1,0 +1,16 @@
+id: pl300-q-0084
+exam: pl-300
+lang: de
+scenario: "Ein Arbeitsbereich, der große Kapazitätsressourcen verbraucht, benötigt seine Leistung und Funktionen an die finanzierte Kapazität gebunden."
+question: "Welche Verwaltungsaktion weist diese Absicht zu? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Den Arbeitsbereich der beabsichtigten Fabric-Kapazität zuweisen" }
+  - { id: b, text: "Ein Lesezeichen zum Kapazitätsbericht hinzufügen" }
+  - { id: c, text: "Den Arbeitsbereich umbenennen" }
+  - { id: d, text: "Ein Telefon-Layout einschalten" }
+explanation:
+  correct: "Die Kapazitätszuweisung auf dem Arbeitsbereich bestimmt die Ressourcen und Funktionen, die seinen Elementen zur Verfügung stehen."
+  wrong:
+    b: "Lesezeichen sind Berichtansichten und weisen keine Kapazität zu."
+    c: "Umbenennen verändert die Kapazitätsunterstützung nicht."
+    d: "Das Telefon-Layout ist Präsentationsdesign in Desktop."

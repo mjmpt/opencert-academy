@@ -1,0 +1,32 @@
+id: encor-q-0109
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.2]
+type: fill
+accept: ["true"]
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An interface payload needs the enabled boolean set to yes in JSON text. The Python source dictionary uses True, and the encoder will emit the wire spelling during serialization."
+question: "Type the JSON literal that represents boolean true on the wire."
+options:
+  - { id: a, text: "true" }
+  - { id: b, text: "True" }
+  - { id: c, text: "TRUE" }
+  - { id: d, text: "yes" }
+answer: [a]
+explanation:
+  correct: "JSON boolean true is spelled in lowercase on the wire. Python True serializes to that spelling through a JSON encoder."
+  wrong:
+    b: "Capitalized True is a Python literal spelling, not valid JSON text."
+    c: "Uppercase TRUE is not a JSON literal."
+    d: "Yes is a string concept in this context, not the boolean literal required by the schema field."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8259.txt
+    title: "RFC 8259, The JavaScript Object Notation Data Interchange Format (IETF)"
+    checked: 2026-12-10
+    expect: ["JavaScript Object Notation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

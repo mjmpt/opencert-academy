@@ -1,0 +1,31 @@
+id: cgrc-q-0129
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A status statement certified last year remains unchanged after the identity provider changed and a milestone slipped. Customers renew relying on it. What upkeep failed?"
+question: "What upkeep keeps compliance statements reliable?"
+options:
+  - { id: a, text: "Change triggered updates with versioning on provider, scope and finding changes" }
+  - { id: b, text: "Annual attestation habits" }
+  - { id: c, text: "Signature seniority" }
+  - { id: d, text: "Legal review at drafting only" }
+answer: [a]
+explanation:
+  correct: "Status decays as systems and providers change. Review triggers force updates while reliance decisions remain current."
+  wrong:
+    b: "Calendars alone miss material mid cycle changes."
+    c: "Senior signatures do not freeze facts."
+    d: "Initial legal review cannot foresee later changes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

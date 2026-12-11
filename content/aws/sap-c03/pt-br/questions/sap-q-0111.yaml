@@ -1,0 +1,16 @@
+id: sap-q-0111
+exam: sap-c03
+lang: pt-br
+scenario: "Uma automação acionada por alarme reinicia um serviço repetidamente. A implantação subjacente é defeituosa, e ciclos de reinicialização movimentam capacidade, enquanto os erros persistem."
+question: "Quais salvaguardas devem limitar este caminho de autocura?"
+options:
+  - { id: a, text: "Reinicializações ilimitadas, até o sinal limpar" }
+  - { id: b, text: "Limites de tentativas, com backoff, tetos de concorrência, escalonamento para humanos, e sinais de reversão de implantação que param a movimentação quando o defeito é uma liberação" }
+  - { id: c, text: "Direitos mais amplos de administrador para a função de automação" }
+  - { id: d, text: "Remover o alarme, para que os operadores parem de ver o ciclo" }
+explanation:
+  correct: "Tentativas limitadas, escalonamento e pareamento com reversão distinguem falhas recuperáveis de liberações defeituosas, que a cura não deve mascarar."
+  wrong:
+    a: "Ciclos ilimitados amplificam a interrupção e queimam capacidade."
+    c: "Direitos mais amplos aumentam o raio de impacto de uma automação com defeito."
+    d: "Suprimir o alarme remove o sinal de detecção de que os operadores precisam."

@@ -1,0 +1,35 @@
+id: pmle-q-0008
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Recorded support calls need transcripts in the caller language, then replies translated for tenants."
+question: "Which combination of managed capabilities fits?"
+options:
+  - { id: a, text: "Speech to Text for audio, then Cloud Translation for replies" }
+  - { id: b, text: "Natural Language sentiment for audio, Vision for text" }
+  - { id: c, text: "Document AI for calls, Dialogflow for translation" }
+  - { id: d, text: "Custom speech training before any transcription test" }
+answer: [a]
+explanation:
+  correct: "Speech to Text converts audio to text and Cloud Translation converts the text between languages."
+  wrong:
+    b: "Sentiment and vision do not transcribe audio or translate replies."
+    c: "Document extraction and conversational agents do not provide this pair."
+    d: "Measure the managed transcription first before investing in custom speech."
+sources:
+  - url: https://docs.cloud.google.com/speech-to-text/docs/overview
+    title: "Cloud Speech-to-Text overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Speech-to-Text overview"]
+  - url: https://docs.cloud.google.com/translate/docs/overview
+    title: "Google translation offerings (Cloud Translation)"
+    checked: 2026-12-10
+    expect: ["Google translation offerings"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

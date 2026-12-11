@@ -1,0 +1,31 @@
+id: encor-q-0033
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A GRE tunnel is up and tenant routes exchange, but the security review requires confidentiality across the provider. The current design has GRE only with no encryption or peer authentication."
+question: "Which addition meets the requirement without changing the carriage model?"
+options:
+  - { id: a, text: "Increase tunnel MTU so headers hide inner addresses from provider inspection" }
+  - { id: b, text: "Move the tunnel interface to the global table so providers encrypt by default" }
+  - { id: c, text: "Protect the GRE traffic with IPsec tunnel mode security associations, usually with IKE established keys" }
+  - { id: d, text: "Enable PAT overload on tunnel endpoints to translate inner sources into provider addresses" }
+answer: [c]
+explanation:
+  correct: "IPsec adds confidentiality, integrity and peer authentication around carried traffic. GRE remains the carriage semantics and routing still runs over the tunnel."
+  wrong:
+    a: "MTU sizing affects fragmentation. Header size does not provide cryptographic confidentiality."
+    b: "Global table placement changes lookup scope. It does not create IPsec protection by default."
+    d: "PAT rewrites addresses and ports for translation policy. It is not tunnel encryption."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301.txt
+    title: "RFC 4301, Security Architecture for the Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Security Architecture for the Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

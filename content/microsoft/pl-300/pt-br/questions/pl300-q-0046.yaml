@@ -1,0 +1,16 @@
+id: pl300-q-0046
+exam: pl-300
+lang: pt-br
+scenario: "Uma página de relatório leva mais de um minuto para renderizar. A equipe tem chutado correções há semanas."
+question: "Qual é a primeira etapa profissional? (Escolha uma.)"
+options:
+  - { id: a, text: "Adicionar mais medidas à página" }
+  - { id: b, text: "Republicar no fim do dia" }
+  - { id: c, text: "Habilitar a filtragem bidirecional em toda parte" }
+  - { id: d, text: "Gravar a página no Performance Analyzer e inspecionar as durações por visual" }
+explanation:
+  correct: "O Performance Analyzer classifica visuais pelo tempo da consulta DAX e pelo tempo de exibição, substituindo palpites por evidência."
+  wrong:
+    a: "Mais medidas aumentam o custo da página antes que o culpado seja conhecido."
+    b: "Republicar repete as mesmas consultas que já estão lentas."
+    c: "A filtragem bidirecional muda a propagação e costuma adicionar custo sem diagnóstico."

@@ -1,0 +1,16 @@
+id: pl300-q-0076
+exam: pl-300
+lang: de
+scenario: "Benutzer tippen Fragen wie Verkäufe nach Region im letzten Quartal ein und erwarten sinnvolle Diagramme, aber die Antworten verwenden kryptische Feldnamen."
+question: "Welche Modellarbeit verbessert Q&A am meisten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Felder in Benutzersprache umbenennen und Synonyme für übliche Begriffe hinzufügen" }
+  - { id: b, text: "Weitere Lesezeichen veröffentlichen" }
+  - { id: c, text: "Bidirektionales Filtern einschalten" }
+  - { id: d, text: "Zu jedem Visual konstante Linien hinzufügen" }
+explanation:
+  correct: "Q&A baut Visuals aus Feldnamen und Synonymen, sodass die Benennung in Geschäftssprache der Hebelpunkt ist."
+  wrong:
+    b: "Lesezeichen präsentieren gespeicherte Zustände und verbessern die Abbildung natürlicher Sprache nicht."
+    c: "Die Filterrichtung lehrt Q&A kein Vokabular."
+    d: "Referenzlinien beeinflussen die Analyse der Frage nicht."

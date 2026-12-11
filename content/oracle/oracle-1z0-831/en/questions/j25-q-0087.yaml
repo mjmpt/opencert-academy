@@ -1,0 +1,35 @@
+id: j25-q-0087
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-10.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A confirmation page formats a nightly rate of 0.25 as a discount. The code uses NumberFormat.getPercentInstance(locale) rather than printing the raw fraction."
+question: "What does the percent instance render for 0.25 in a US locale?"
+options:
+  - { id: a, text: "$0.25, because percent instances reuse currency grouping rules" }
+  - { id: b, text: "25 with no symbol, because scaling discards the percent marker" }
+  - { id: c, text: "0.25 with a leading percent sign from the raw value" }
+  - { id: d, text: "25%, because the percent instance multiplies by 100 and appends the locale percent symbol" }
+answer: [d]
+explanation:
+  correct: "The percent factory kind encodes the scaling and symbol rules for the locale. A quarter rate therefore renders as 25 percent in the US form, replacing the raw fraction defect from the scenario."
+  wrong:
+    a: "Currency formatting is a different factory kind with a currency symbol and fraction digits. The percent kind scales and marks percent, and conflating the two kinds is a stated identification trap."
+    b: "The percent instance adds the locale percent sign as part of its format. Omitting the symbol would leave an unexplained scaled integer that readers could mistake for a currency amount."
+    c: "Percent instances scale by one hundred before rendering, so the raw fraction 0.25 is not what appears. The printed form also follows locale symbol placement rather than a hand placed sign."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/text/NumberFormat.html
+    title: "NumberFormat (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["currency", "percent"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html
+    title: "Locale (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["resource bundle", "immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

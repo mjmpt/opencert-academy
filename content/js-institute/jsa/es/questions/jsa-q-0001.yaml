@@ -1,0 +1,16 @@
+id: jsa-q-0001
+exam: jsa
+lang: es
+scenario: "Un objeto de ajustes necesita una clave que contiene un espacio, tomada de un campo de formulario."
+question: "¿Qué forma de acceso encaja con una clave como `first name`?"
+options:
+  - { id: a, text: "Notación con corchetes, como `settings[\"first name\"]`" }
+  - { id: b, text: "Notación con punto, como `settings.first name`" }
+  - { id: c, text: "Llamar la clave como método en el objeto" }
+  - { id: d, text: "Leer la clave con un marcador de plantilla en notación con punto" }
+explanation:
+  correct: "Una clave con un espacio no es un identificador válido, así que debe nombrarse como cadena entre corchetes."
+  wrong:
+    b: "La notación con punto exige un identificador y no puede contener un espacio."
+    c: "Las claves son propiedades, no métodos, salvo que se haya guardado un valor de función."
+    d: "Un marcador no vuelve válida a la notación con punto como nombre de propiedad."

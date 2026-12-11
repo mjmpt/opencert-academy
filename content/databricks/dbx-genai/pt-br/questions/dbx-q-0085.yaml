@@ -1,0 +1,16 @@
+id: dbx-q-0085
+exam: dbx-genai
+lang: pt-br
+scenario: "Respostas combinadas precisam de redação de manual mais números de garantia de tabelas governadas."
+question: "Qual ligação possibilita melhor respostas de documento mais dados pelo supervisor?"
+options:
+  - { id: a, text: "Deixe o supervisor inventar números a partir de trechos de documentos quando tabelas são necessárias" }
+  - { id: b, text: "Roteie perguntas por descrições vagas de especialistas sem regras de propriedade" }
+  - { id: c, text: "Delegue sob uma identidade privilegiada para o acesso a tabelas ficar mais simples" }
+  - { id: d, text: "Delegue perguntas de tabelas a um especialista Genie com contexto resolvido e permissões de quem chama" }
+explanation:
+  correct: "Um especialista Genie atende perguntas governadas de dados dentro de um desenho multiagente. Contexto resolvido viaja com cada delegação, direitos de quem chama governam acesso a tabelas e descrições mais regras de combinação decidem o roteamento."
+  wrong:
+    a: "Fluência documental não pode fornecer números governados precisos que o supervisor inventa."
+    b: "Propriedade vaga envia perguntas de dados a especialistas em documentos e de volta."
+    c: "Delegação privilegiada amplia o acesso de quem chama e vaza agregados restritos."

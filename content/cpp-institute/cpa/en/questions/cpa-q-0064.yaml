@@ -1,0 +1,31 @@
+id: cpa-q-0064
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.6]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A tool is invoked with a program name and one user word."
+question: "Type the argc value for that invocation."
+options:
+  - { id: a, text: "1" }
+  - { id: b, text: "2" }
+  - { id: c, text: "0" }
+  - { id: d, text: "3" }
+answer: [b]
+explanation:
+  correct: "argc counts the program name at index 0 plus one user argument, giving 2."
+  wrong:
+    a: "1 counts only the program name, but argc includes the one user word as well."
+    c: "argc is at least 1 in normal invocation because argv[0] holds the program name."
+    d: "3 would require two user words beyond the program name."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
+    title: "main function and command-line arguments (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["main function", "argc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

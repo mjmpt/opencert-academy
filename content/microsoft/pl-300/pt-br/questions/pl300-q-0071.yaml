@@ -1,0 +1,17 @@
+id: pl300-q-0071
+exam: pl-300
+lang: pt-br
+scenario: "Uma linha de previsão é citada em uma reunião como um número exato do próximo trimestre. A faixa de confiança é larga e o histórico é de seis semanas."
+question: "Quais duas respostas são profissionais? (Escolha duas.)"
+options:
+  - { id: a, text: "Estender a previsão para cinco anos para parecer certa" }
+  - { id: b, text: "Remover a faixa para o slide ficar mais limpo" }
+  - { id: c, text: "Citar a previsão como faixa com seu horizonte e faixa" }
+  - { id: d, text: "Sinalizar que seis semanas são histórico fraco para previsão sazonal" }
+  - { id: e, text: "Publicar o valor da linha central como meta assumida" }
+explanation:
+  correct: "Uma previsão honesta relata a faixa e reconhece o histórico fraco, em vez de apresentar um centro modelado como promessa."
+  wrong:
+    a: "Horizontes mais longos alargam a incerteza em vez de removê-la."
+    b: "Esconder a faixa esconde a incerteza que os leitores precisam julgar."
+    e: "A linha central é uma projeção, não um compromisso."

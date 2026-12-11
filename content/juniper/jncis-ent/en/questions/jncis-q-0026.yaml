@@ -1,0 +1,31 @@
+id: jncis-q-0026
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Classroom host ports must disable immediately if any bridge appears. Edge ports currently become normal ports on BPDU receipt."
+question: "Which statement changes that policy?"
+options:
+  - { id: a, text: "set protocols rstp interface all cost 2000" }
+  - { id: b, text: "set protocols rstp bpdu-block-on-edge" }
+  - { id: c, text: "set vlans staff mac-table-aging-time 300" }
+  - { id: d, text: "set protocols ospf area 0.0.0.0 interface all" }
+answer: [b]
+explanation:
+  correct: "The bpdu-block-on-edge statement under rstp makes edge ports disable on BPDU receipt instead of transitioning to normal ports, which suits host ports where no bridge should ever appear."
+  wrong:
+    a: "Cost changes root port selection and does not change edge BPDU reaction."
+    c: "Aging time controls MAC expiry, not BPDU handling."
+    d: "OSPF area statements are unrelated to spanning tree edge policy."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
+    title: "Configuring RSTP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Rapid Spanning Tree Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

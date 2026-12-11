@@ -1,0 +1,31 @@
+id: a86-q-0027
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new switch is racked with factory defaults, uplinks patched, and user ports enabled before anyone sets passwords. The default address answers from the staff VLAN."
+question: "Which statement identifies the primary fault?"
+options:
+  - { id: a, text: "The switch model lacks a web GUI for secure setup" }
+  - { id: b, text: "Spanning tree priority was set too low at the core" }
+  - { id: c, text: "Installation exposed an unhardened device with default access on a production VLAN" }
+  - { id: d, text: "The PoE budget was calculated in ports instead of watts" }
+answer: [c]
+explanation:
+  correct: "Hardening order is the fault: identity, credentials, management restriction and disabled insecure services must precede user port connection."
+  wrong:
+    a: "GUI availability does not cause subjects of the stem exposure; default access on a user VLAN does."
+    b: "Core priority setting does not open default management access to staff hosts."
+    d: "PoE arithmetic affects powered devices, not management reachability."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

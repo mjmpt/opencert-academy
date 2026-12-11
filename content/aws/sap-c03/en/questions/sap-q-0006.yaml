@@ -1,0 +1,31 @@
+id: sap-q-0006
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Invoices arrive as scanned images. Accountants need vendor name, invoice number, due date and line totals extracted as structured fields, with low confidence items flagged for review instead of typed by hand."
+question: "Which managed service and pattern fits this requirement?"
+options:
+  - { id: a, text: "Amazon Comprehend to detect sentiment in the scanned image files" }
+  - { id: b, text: "A custom SageMaker endpoint trained from scratch on invoice images by the finance team" }
+  - { id: c, text: "Amazon Textract analyze-document with FORMS and TABLES features, storing outputs and routing low confidence fields to review" }
+  - { id: d, text: "Amazon Rekognition to detect faces in the invoice scans" }
+answer: [c]
+explanation:
+  correct: "Textract extracts key value pairs and tables from documents, and a confidence routed review queue handles uncertain fields without building a model."
+  wrong:
+    a: "Comprehend analyses text sentiment and entities, not scanned document layout extraction."
+    b: "Training a custom model is unnecessary when a managed document extraction service matches the task."
+    d: "Rekognition analyses images and video scenes, not form fields or invoice tables."
+sources:
+  - url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+    title: "What is Amazon Textract (AWS)"
+    checked: 2026-12-10
+    expect: ["textract"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

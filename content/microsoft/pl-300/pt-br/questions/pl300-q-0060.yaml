@@ -1,0 +1,17 @@
+id: pl300-q-0060
+exam: pl-300
+lang: pt-br
+scenario: "Uma lista de verificação de revisão pareia perguntas das partes interessadas com famílias de gráficos antes de construir páginas."
+question: "Quais duas escolhas pareiam corretamente uma pergunta de negócio com uma família visual? (Escolha duas.)"
+options:
+  - { id: a, text: "Qual categoria é a maior pede um gráfico de barras" }
+  - { id: b, text: "Como os valores se movem no tempo pede um gráfico de linha" }
+  - { id: c, text: "Como preço e volume se relacionam pede um visual de cartão" }
+  - { id: d, text: "Como os valores se espalham pede um gráfico de pizza" }
+  - { id: e, text: "Qual pedido foi clicado pede uma linha de previsão" }
+explanation:
+  correct: "Comparação combina com barras e tendência combina com linhas no eixo temporal, enquanto perguntas de relação e de distribuição precisam de suas próprias famílias."
+  wrong:
+    c: "Perguntas de relação precisam de gráficos de dispersão, não de um único cartão."
+    d: "Perguntas de distribuição precisam de histogramas, não de pizzas."
+    e: "O detalhe do pedido clicado pertence ao detalhamento, não à previsão."

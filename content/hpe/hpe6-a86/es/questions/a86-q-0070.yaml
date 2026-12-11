@@ -1,0 +1,16 @@
+id: a86-q-0070
+exam: hpe6-a86
+lang: es
+scenario: "Una persona ingeniera de puesta en servicio debe validar un armario nuevo rápida y completamente antes de que llegue el estudiantado. Hay diez comandos show disponibles."
+question: "¿Qué pareja inicial de validación es correcta?"
+options:
+  - { id: a, text: "Pruebas de inicio de sesión de aplicación desde cada escritorio primero" }
+  - { id: b, text: "show version para plataforma y versión, después show interface brief para modo, estado, razón y velocidad por puerto" }
+  - { id: c, text: "Lectura de la tabla de rutas antes de conocer la identidad" }
+  - { id: d, text: "Revisión filtrada de configuración sin comprobaciones de estado en vivo" }
+explanation:
+  correct: "Identidad y versión primero, después la visualización de verdad de hardware del resumen de interfaces, abren una pasada de validación en la que pueden apoyarse las comprobaciones posteriores de funciones."
+  wrong:
+    a: "Los inicios desde los escritorios prueban muchas capas a la vez y no pueden aislar eficientemente los fallos de puesta en servicio."
+    c: "Las rutas suponen la plataforma, la versión y el estado de interfaz correctos."
+    d: "La revisión de intención sin estado en vivo pierde puertos inactivos y discrepancias de hardware."

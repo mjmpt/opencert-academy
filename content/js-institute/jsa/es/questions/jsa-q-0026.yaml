@@ -1,0 +1,16 @@
+id: jsa-q-0026
+exam: jsa
+lang: es
+scenario: "Los métodos de instancia no deben aparecer al listar las claves de campos propios de un ticket."
+question: "¿Dónde viven los métodos de clase, y qué sigue para `Object.keys`?"
+options:
+  - { id: a, text: "Como propiedades propias enumerables en cada instancia" }
+  - { id: b, text: "En el prototype, así que `Object.keys` lista solo campos propios" }
+  - { id: c, text: "En el nombre de la clase solo como campos de datos" }
+  - { id: d, text: "En un ámbito privado oculto al prototype" }
+explanation:
+  correct: "Los métodos de clase se colocan en el prototype y no son campos enumerables propios de la instancia."
+  wrong:
+    a: "No se copian a cada instancia como propiedades propias."
+    c: "Los métodos son miembros del prototype, no campos estáticos de datos."
+    d: "El ámbito privado concierne a campos `#`, no a métodos ordinarios."

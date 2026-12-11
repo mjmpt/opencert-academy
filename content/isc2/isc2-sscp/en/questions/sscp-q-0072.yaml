@@ -1,0 +1,31 @@
+id: sscp-q-0072
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Service is restored from the newest backup, which was taken after encryption began, and restored files are already encrypted."
+question: "What recovery rule was violated?"
+options:
+  - { id: a, text: "Backups must be verified clean and predating compromise before restore" }
+  - { id: b, text: "Newest backups are always safest" }
+  - { id: c, text: "Recovery should skip monitoring afterward" }
+  - { id: d, text: "Lessons learned should precede containment" }
+answer: [a]
+explanation:
+  correct: "Recovery needs clean verified backups from before compromise, staged restoration and heightened monitoring."
+  wrong:
+    b: "Newest copies can contain malicious or encrypted state."
+    c: "Post restore monitoring detects reinfection and damage."
+    d: "Lessons follow response rather than preceding urgent containment."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)"
+    checked: 2026-12-10
+    expect: ["Computer Security Incident Handling Guide"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

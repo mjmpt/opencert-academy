@@ -1,0 +1,31 @@
+id: a86-q-0057
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A factory default CX switch is racked for a classroom. The installer connects the console cable as the first setup step."
+question: "Which immediate action belongs in the first console session?"
+options:
+  - { id: a, text: "Set the admin password when prompted and establish the device identity before connecting user ports" }
+  - { id: b, text: "Patch all user ports live first for speed" }
+  - { id: c, text: "Enable Telnet for convenient remote setup" }
+  - { id: d, text: "Copy the previous switch configuration without checking identity" }
+answer: [a]
+explanation:
+  correct: "First console login prompts for the admin password and establishes identity safely. User ports join production only after identity and access control exist."
+  wrong:
+    b: "Live user ports on a default device expose production traffic before hardening."
+    c: "Telnet would add clear text exposure to a new installation."
+    d: "Copied configuration without identity checks imports stale addressing and credentials blindly."
+sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/sd00007450en_us?page=content.json
+    title: "AOS-CX Fundamentals Guide, initial configuration using the CLI (HPE)"
+    checked: 2026-12-10
+    expect: ["Initial configuration using the CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

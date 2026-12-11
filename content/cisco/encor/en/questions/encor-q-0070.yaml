@@ -1,0 +1,31 @@
+id: encor-q-0070
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Collector records during the afternoon window show one backup server destination dominating bytes on the WAN output interface, matched to output drops. Payroll sessions remain comparatively small in the same records."
+question: "Which conclusion is supported?"
+options:
+  - { id: a, text: "The backup server is innocent because flow records only count management traffic" }
+  - { id: b, text: "Payroll traffic caused saturation because destination ports look familiar to operators" }
+  - { id: c, text: "Bulk backup flows are the dominant egress load aligned with drops and the complaint window" }
+  - { id: d, text: "Custom Flexible NetFlow fields prove the server generated physical interface errors" }
+answer: [c]
+explanation:
+  correct: "Direction, interface, byte volume and timing align. Backup traffic is the dominant load associated with queue drops during the window."
+  wrong:
+    a: "Flow records measure production traffic conversations, not only management sessions."
+    b: "Familiar application patterns do not override byte volume evidence in the records."
+    d: "Flow data identifies load. Physical error counters remain a separate evidence source."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3954.txt
+    title: "RFC 3954, Cisco Systems NetFlow Services Export Version 9 (IETF)"
+    checked: 2026-12-10
+    expect: ["NetFlow Services Export Version 9"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

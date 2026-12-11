@@ -1,0 +1,35 @@
+id: j25-q-0073
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-8.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A notification feature keeps a registry of watcher objects. Watchers change rarely, while every event iterates the registry from many threads."
+question: "Which list implementation matches the read heavy stable profile?"
+options:
+  - { id: a, text: "ArrayList guarded by synchronized iteration blocks around every notification" }
+  - { id: b, text: "CopyOnWriteArrayList, whose snapshot iteration is lock free while writes copy the backing array" }
+  - { id: c, text: "LinkedList, because linked iteration tolerates concurrent modification automatically" }
+  - { id: d, text: "ArrayBlockingQueue drained by each notification thread" }
+answer: [b]
+explanation:
+  correct: "Copy on write lists copy the array on structural modification, an acceptable cost when registrations are rare, and iterate the snapshot with no synchronisation and no concurrent modification failure. Rare writes plus constant iteration is exactly the profile that implementation was designed for."
+  wrong:
+    a: "External locking can make ArrayList iteration safe, but every event then contends for the monitor and risks concurrent modification discipline errors. The profile calls for an implementation whose iteration needs no lock at all."
+    c: "LinkedList iteration is fail fast like other standard lists and breaks under concurrent structural modification. Linked structure solves index cost problems, none of which the notification profile presents."
+    d: "A blocking queue transfers elements consumptively, so one notifying thread would remove watchers other threads still need to notify. Registry iteration must visit every watcher without consuming the registry, which queue semantics cannot express."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html
+    title: "CopyOnWriteArrayList (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["class CopyOnWriteArrayList"]
+  - url: https://docs.oracle.com/javase/tutorial/essential/concurrency/collections.html
+    title: "Concurrent Collections (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["concurrent collections"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

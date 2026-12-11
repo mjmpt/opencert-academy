@@ -1,0 +1,16 @@
+id: sap-q-0046
+exam: sap-c03
+lang: zh-hans
+scenario: "门户需要在负载均衡器上使用受信公共 TLS 证书，自动续期无逐服务器证书文件。"
+question: "哪服务为 AWS 负载均衡器提供托管证书？"
+options:
+  - { id: a, text: "AWS Certificate Manager" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS CloudHSM" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: "ACM 域名验证后为负载均衡器和分发配置续期证书，免除手工文件处理。"
+  wrong:
+    b: "Secrets Manager 存机密值轮换凭证，不为监听器签发 TLS 证书。"
+    c: "CloudHSM 提供专用硬件密钥托管，非托管公共 TLS 签发。"
+    d: "Route 53 Resolver 处理 DNS 解析，非证书生命周期。"

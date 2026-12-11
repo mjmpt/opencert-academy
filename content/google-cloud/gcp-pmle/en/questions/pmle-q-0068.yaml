@@ -1,0 +1,38 @@
+id: pmle-q-0068
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-5.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retrained candidate beats the incumbent offline. The organisation wants safe live promotion."
+question: "Which two steps belong in the promotion path before full traffic?"
+options:
+  - { id: a, text: "Rescore incumbent and candidate on the identical current evaluation set" }
+  - { id: b, text: "Shadow score live requests and compare segment behaviour in a traffic slice" }
+  - { id: c, text: "Delete the incumbent at slice start" }
+  - { id: d, text: "Promote on the training metric alone" }
+answer: [a, b]
+explanation:
+  correct: "Identical evaluation proves the comparison fairly, and shadow plus slice evidence proves serving parity and live segment behaviour with rollback retained."
+  wrong:
+    c: "Deleting the incumbent removes rollback during the riskiest phase."
+    d: "Training metrics do not compare future production behaviour."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+    title: "Model evaluation in Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Model evaluation in Gemini platform"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
+    title: "Introduction to Model Registry (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Introduction to Model Registry"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api
+    title: "Deploy a model by using the gcloud CLI (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Deploy a model by using the gcloud CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

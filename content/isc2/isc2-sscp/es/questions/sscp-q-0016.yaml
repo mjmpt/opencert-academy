@@ -1,0 +1,16 @@
+id: sscp-q-0016
+exam: isc2-sscp
+lang: es
+scenario: "Un proveedor recibe una excepción verbal para saltar el inicio multifactor en una cuenta de soporte, sin vencimiento registrado."
+question: "¿Qué vuelve defectuosa esta excepción?"
+options:
+  - { id: a, text: "Solo el estilo verbal, porque las mentiras escritas son más fuertes" }
+  - { id: b, text: "La ausencia de responsable, medida compensatoria, aceptación del riesgo o fecha de vencimiento" }
+  - { id: c, text: "Que el proveedor sea externo, lo cual prohíbe siempre las excepciones" }
+  - { id: d, text: "Que el inicio multifactor no sea un control real" }
+explanation:
+  correct: "Las excepciones necesitan propiedad con responsabilidad asignada, aceptación registrada del riesgo, límites compensatorios y una fecha de vencimiento o revisión."
+  wrong:
+    a: "Escribir por sí solo no corrige la ausencia de propiedad, límites y vencimiento en la excepción."
+    c: "El soporte externo puede recibir a veces excepciones limitadas bajo condiciones estrictas."
+    d: "La autenticación multifactor es un control técnico reconocido para el riesgo de inicio de sesión."

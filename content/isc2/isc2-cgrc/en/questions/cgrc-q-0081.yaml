@@ -1,0 +1,31 @@
+id: cgrc-q-0081
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Under schedule pressure, the lead assessor is asked to soften a deficiency to satisfied because the owner is cooperative. What is the correct action?"
+question: "How should pressure to soften criteria be handled?"
+options:
+  - { id: a, text: "Hold criteria, record the dispute and escalate to the engagement sponsor" }
+  - { id: b, text: "Soften wording to preserve relationship" }
+  - { id: c, text: "Negotiate a partial satisfaction" }
+  - { id: d, text: "Delay the finding to next year" }
+answer: [a]
+explanation:
+  correct: "Independence survives through escalation records and fixed criteria. Relationship pressure is exactly what sponsor channels exist to absorb."
+  wrong:
+    b: "Cooperation earns fair process, not altered ratings."
+    c: "Partial labels without criteria blur the factual record."
+    d: "Delay hides known deficiencies from decision makers."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

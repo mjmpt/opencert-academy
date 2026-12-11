@@ -1,0 +1,16 @@
+id: sscp-q-0124
+exam: isc2-sscp
+lang: es
+scenario: "Se compró una flota de sensores con credenciales compartidas de fábrica, actualizaciones sin firma y un horizonte de soporte de un año, ahora vencido."
+question: "¿Qué respuesta de ciclo de vida es defendible?"
+options:
+  - { id: a, text: "Cambie los términos de adquisición para la próxima flota y aísle o sustituya ahora las unidades sin soporte" }
+  - { id: b, text: "Conserve las credenciales porque los manuales son públicos de todos modos" }
+  - { id: c, text: "Desactive la monitorización porque los dispositivos son sencillos" }
+  - { id: d, text: "Conecte los sensores directamente a sistemas de finanzas por eficiencia" }
+explanation:
+  correct: "Las flotas limitadas sin soporte necesitan deberes de adquisición para compras futuras y aislamiento o sustitución ante el riesgo presente."
+  wrong:
+    b: "Los valores por defecto públicos son precisamente por qué deben sustituirse las credenciales compartidas."
+    c: "La sencillez no retira las necesidades de monitorización."
+    d: "El alcance a finanzas excede la función del sensor y añade impacto."

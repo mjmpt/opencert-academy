@@ -1,0 +1,16 @@
+id: sscp-q-0067
+exam: isc2-sscp
+lang: es
+scenario: "Una persona analista formula la hipótesis de que atacantes abusan de herramientas administrativas firmadas para persistencia y consulta telemetría de procesos, comandos y red buscando esa huella."
+question: "¿Qué actividad se describe?"
+options:
+  - { id: a, text: "Recertificación de accesos" }
+  - { id: b, text: "Triaje de alertas de un solo elemento de la cola" }
+  - { id: c, text: "Caza de amenazas guiada por hipótesis con comprobación de explicaciones benignas" }
+  - { id: d, text: "Prueba de restauración de copias" }
+explanation:
+  correct: "La caza parte de hipótesis de comportamiento y las pone a prueba en la telemetría con reglas de detención y disposiciones."
+  wrong:
+    a: "La recertificación revisa derechos, no hipótesis de telemetría."
+    b: "El trabajo de cola de una sola alerta es triaje, no prueba proactiva de hipótesis."
+    d: "La prueba de restauración demuestra recuperación, no huellas de atacantes."

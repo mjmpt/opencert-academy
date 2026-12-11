@@ -1,0 +1,31 @@
+id: sap-q-0101
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Releases are built on one laptop and uploaded manually. Nobody can state which build runs in production or roll back faster than restoring a server backup."
+question: "Which pipeline foundation fixes provenance and rollback?"
+options:
+  - { id: a, text: "Larger Friday upload windows with two operators" }
+  - { id: b, text: "Continuous integration building a versioned artefact once, promoted unchanged through stages to production with deployment history" }
+  - { id: c, text: "Server snapshots taken before each upload" }
+  - { id: d, text: "A shared production login for the release operator" }
+answer: [b]
+explanation:
+  correct: "CI builds a single tested versioned artefact and CD promotes that identical artefact with traceable deployments and designed rollback paths."
+  wrong:
+    a: "Longer manual windows do not create provenance or fast rollback."
+    c: "Snapshots are slow infrastructure rollback and lose application state changes."
+    d: "Shared logins worsen accountability for releases."
+sources:
+  - url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+    title: "What is AWS CodePipeline (AWS)"
+    checked: 2026-12-10
+    expect: ["codepipeline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

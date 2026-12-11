@@ -1,0 +1,35 @@
+id: pde-q-0067
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "DAGs deploy by uploading files during incidents. A wrong file reaches production and rollbacks require hunting for the previous copy."
+question: "Which deployment automation fixes the path?"
+options:
+  - { id: a, text: "Production scheduler edits during incidents" }
+  - { id: b, text: "Faster manual uploads with naming conventions" }
+  - { id: c, text: "Automated promotion from version control through tested environments, with recorded versions for rollback" }
+  - { id: d, text: "A shared drive folder where engineers drop DAGs" }
+answer: [c]
+explanation:
+  correct: "Gated automated promotion tests changes before production and records versions so rollback redeploys a known artifact."
+  wrong:
+    a: "Scheduler edits bypass review and provenance entirely."
+    b: "Faster uploads preserve untested, unrecorded deployment."
+    d: "Shared folders lack test gates and version records."
+sources:
+  - url: https://cloud.google.com/composer/docs/composer-3/composer-overview
+    title: "Cloud Composer overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Composer"]
+  - url: https://cloud.google.com/build/docs/overview
+    title: "Cloud Build overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Build"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

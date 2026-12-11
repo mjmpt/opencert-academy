@@ -1,0 +1,31 @@
+id: jncis-q-0021
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A PC port enabled as edge forwards immediately after link up. Someone connects a small switch to that port."
+question: "What happens to the edge port role?"
+options:
+  - { id: a, text: "It becomes a normal non edge port when a BPDU arrives" }
+  - { id: b, text: "It remains edge and forwards BPDUs" }
+  - { id: c, text: "It becomes the root port" }
+  - { id: d, text: "It is disabled by root protection" }
+answer: [a]
+explanation:
+  correct: "Edge ports face end devices and expect no BPDUs. Receipt of a BPDU revokes edge status and the port participates as a normal port, unless a separate guard action is configured."
+  wrong:
+    b: "Edge status does not survive BPDU receipt by definition."
+    c: "Root port is the path toward root on a non root bridge, not an edge outcome."
+    d: "Root protection applies to designated ports facing downstream, not edge revocation."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
+    title: "Configuring RSTP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Rapid Spanning Tree Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

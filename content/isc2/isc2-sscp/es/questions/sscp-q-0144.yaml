@@ -1,0 +1,16 @@
+id: sscp-q-0144
+exam: isc2-sscp
+lang: es
+scenario: "Un estudio no puede probar que las máquinas invitadas de clientes estén aisladas porque las personas responsables de plantillas, el acceso a instantáneas y el estado de parches del host están sin registrar."
+question: "¿Qué evidencia respondería a las preguntas de aislamiento?"
+options:
+  - { id: a, text: "Diagramas de arquitectura sin registros" }
+  - { id: b, text: "Registros por capas de parcheo del host y acceso de administración, responsables de invitados y plantillas, custodia y eliminación de instantáneas" }
+  - { id: c, text: "Fondos de escritorio de invitados" }
+  - { id: d, text: "Estadísticas más largas de tiempo de actividad del host" }
+explanation:
+  correct: "Las afirmaciones de aislamiento necesitan evidencia con responsable en las capas de hipervisor, invitado, instantánea y gestión."
+  wrong:
+    a: "Los diagramas sin registrar afirman en lugar de probar la separación."
+    c: "Los fondos no se relacionan con el aislamiento de inquilinos."
+    d: "El tiempo de actividad solo no muestra disciplina de parches ni de accesos."

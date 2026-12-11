@@ -1,0 +1,16 @@
+id: pl300-q-0007
+exam: pl-300
+lang: fr
+scenario: "Un chargement nocturne d'entrepôt copie des lignes dans Power BI afin que les visuels lisent la copie locale jusqu'à la prochaine actualisation."
+question: "Complétez le blanc avec le nom du mode de stockage : le mode ____ copie les données dans Power BI au moment de l'actualisation."
+options:
+  - { id: a, text: "Push dataset" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Import" }
+  - { id: d, text: "Live connection" }
+explanation:
+  correct: "Le mode Import copie les données dans le magasin en colonnes de Power BI lors de l'actualisation, après quoi les visuels lisent la copie locale."
+  wrong:
+    a: "Un jeu de données poussé (push dataset) est un concept d'API d'ingestion, et non le mode de copie à l'actualisation."
+    b: "DirectQuery interroge la source en direct et ne copie pas toutes les données lors de l'actualisation."
+    d: "La connexion directe lit un modèle distant et n'importe pas de copie locale."

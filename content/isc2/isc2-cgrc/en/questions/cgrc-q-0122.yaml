@@ -1,0 +1,31 @@
+id: cgrc-q-0122
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Posture credit is claimed for overtime funded manual reviews expiring next month, with no replacement staffed. How should the statement treat this protection?"
+question: "How should expiring interim protection affect posture?"
+options:
+  - { id: a, text: "Credit it indefinitely as standing protection" }
+  - { id: b, text: "Credit it today with its expiry as a review trigger and gap consequence stated" }
+  - { id: c, text: "Ignore expiry until it lapses" }
+  - { id: d, text: "Replace it with a hiring intention" }
+answer: [b]
+explanation:
+  correct: "Expiring protection supports posture only to its end date. Statements must surface the cliff so governance revisits before exposure widens."
+  wrong:
+    a: "Indefinite credit overstates future protection."
+    c: "Ignoring expiry manufactures surprise findings."
+    d: "Intentions do not staff controls."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "SP 800-137, Information Security Continuous Monitoring (NIST)"
+    checked: 2026-12-10
+    expect: ["continuous monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

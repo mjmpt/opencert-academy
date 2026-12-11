@@ -1,0 +1,35 @@
+id: genl-q-0024
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A multilingual support corpus scores well overall, but Spanish questions miss relevant passages far more often. Overall recall looks acceptable."
+question: "What should the selection process do?"
+options:
+  - { id: a, text: "Accept the overall score because averages summarise multilingual quality fairly" }
+  - { id: b, text: "Remove Spanish documents from the corpus until the aggregate score rises" }
+  - { id: c, text: "Treat the per language failure as a selection criterion, test candidates per language, and include latency and memory in the final choice" }
+  - { id: d, text: "Add more English questions to the test set so the weak language is diluted further" }
+answer: [c]
+explanation:
+  correct: "Multilingual quality must be measured per language, since averages conceal failing user groups and drive the wrong selection."
+  wrong:
+    a: "An acceptable average can coexist with an unusable experience for one language community."
+    b: "Deleting user content to improve a score harms the users the system exists to serve."
+    d: "Diluting the failing segment makes measurement less honest rather than fixing retrieval."
+sources:
+  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
+    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/cuvs/getting-started/introduction/vector-database
+    title: "What Is a Vector Database? NVIDIA cuVS (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["vector database", "vector search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

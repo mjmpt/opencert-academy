@@ -1,0 +1,16 @@
+id: sap-q-0039
+exam: sap-c03
+lang: pt-br
+scenario: "Desenvolvedores podem criar funções de execução do Lambda para os próprios serviços. Um desenvolvedor cria uma função, anexa a ela a política gerenciada de administrador, e então usa a função livremente."
+question: "Qual controle impede a escalação, preservando a criação delegada de funções?"
+options:
+  - { id: a, text: "Remover toda capacidade dos desenvolvedores para criar funções" }
+  - { id: b, text: "Dar aos criadores de funções um limite de permissões que limita as funções criadas a ações de carga, sobre recursos marcados com tags, usando a condição iam:PermissionsBoundary" }
+  - { id: c, text: "Auditar a criação de funções mensalmente, e remover depois as funções abusivas" }
+  - { id: d, text: "Exigir aprovação do root para cada implantação do Lambda" }
+explanation:
+  correct: "Um limite de permissões limita qualquer política anexada a uma função criada, então a criação delegada não pode cunhar direitos de administrador além do limite."
+  wrong:
+    a: "Remover por completo a criação pode ser seguro, mas isso abandona o requisito declarado de delegação."
+    c: "A auditoria mensal detecta a escalação depois que o acesso já foi obtido."
+    d: "A aprovação do root para implantações não restringe os direitos de criação de funções."

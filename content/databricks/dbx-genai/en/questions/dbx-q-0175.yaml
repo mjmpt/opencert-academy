@@ -1,0 +1,35 @@
+id: dbx-q-0175
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-6.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Answers must cite exact clauses, use approved refusal codes, and avoid retired endpoints."
+question: "Which mechanism best enforces exact citation and code requirements?"
+options:
+  - { id: a, text: "Ask an LLM judge to verify exact citation identifiers and reason codes" }
+  - { id: b, text: "Rerun the full agent for every scorer threshold adjustment during development" }
+  - { id: c, text: "Loosen a custom scorer silently and compare scores across ruler versions" }
+  - { id: d, text: "Encode local countable rules as versioned code scorers iterated over stored traces" }
+answer: [d]
+explanation:
+  correct: "Custom code scorers enforce organisation specific rules over traces deterministically. Stored traces make iteration cheap, judges handle semantic qualities, and scorer versions protect comparability."
+  wrong:
+    a: "Exact identifiers and codes are countable facts judges can miscount theatrically."
+    b: "Fresh agent runs per tweak waste compute and destroy reproducible scorer debugging."
+    c: "Silent ruler changes manufacture improvement without application change."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/custom-scorer-dev-workflow
+    title: "Develop code-based scorers (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["custom code-based scorers", "MLflow Tracing"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

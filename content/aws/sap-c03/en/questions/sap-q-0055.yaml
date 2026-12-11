@@ -1,0 +1,31 @@
+id: sap-q-0055
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor samples one account and asks which resources were publicly accessible and unencrypted last quarter, with configuration history to prove the answer."
+question: "Which service plus central aggregation answers the question over time?"
+options:
+  - { id: a, text: "AWS Config with history aggregation in the security account evaluating encryption and public access rules" }
+  - { id: b, text: "EC2 instance counts from the console home page" }
+  - { id: c, text: "Support cases filed during the quarter" }
+  - { id: d, text: "AMI names in the account registry" }
+answer: [a]
+explanation:
+  correct: "Config records configuration history and evaluates rules continuously, and aggregation makes the sampled account queryable centrally."
+  wrong:
+    b: "Instance counts do not describe encryption or exposure state history."
+    c: "Support cases are unrelated operational correspondence."
+    d: "AMI names do not evidence bucket or volume configuration over time."
+sources:
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+    title: "AWS Config (AWS)"
+    checked: 2026-12-10
+    expect: ["aws config"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

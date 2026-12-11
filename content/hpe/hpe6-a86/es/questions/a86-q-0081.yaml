@@ -1,0 +1,16 @@
+id: a86-q-0081
+exam: hpe6-a86
+lang: es
+scenario: "La revisión de configuración muestra ajustes troncales perfectos, pero un armario llega al núcleo equivocado. El registro de parcheo afirma el tendido etiquetado."
+question: "¿Qué evidencia de herramienta supera al papeleo?"
+options:
+  - { id: a, text: "show lldp neighbor-info que nombra el chasis y puerto reales del extremo lejano en cada enlace ascendente" }
+  - { id: b, text: "show version con desplazamiento para las notas de versión" }
+  - { id: c, text: "show ip route ordenado por prefijo" }
+  - { id: d, text: "show mac-address-table solo con totales de conteo" }
+explanation:
+  correct: "La identidad de vecinas LLDP es evidencia física en vivo procedente del propio dispositivo conectado y supera a los registros de parcheo obsoletos."
+  wrong:
+    b: "La salida de versión no identifica los caminos de cableado."
+    c: "El orden de rutas no demuestra las conexiones físicas de capa 2."
+    d: "Los conteos MAC en bruto no nombran los puertos del switch del extremo lejano."

@@ -1,0 +1,34 @@
+id: pde-q-0069
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During finance close, exploratory queries consume shared slots and deadline jobs queue. Marketing backfills run at the same hour."
+question: "Which workload organisation protects the deadline?"
+options:
+  - { id: a, text: "Reserve slot capacity for the deadline class during close" }
+  - { id: b, text: "Cap exploratory assignments and schedule backfills off peak" }
+  - { id: c, text: "Share one pool so fastest arrivals win" }
+  - { id: d, text: "Increase every team quota equally" }
+answer: [a, b]
+explanation:
+  correct: "Consequence based reservations and caps isolate deadline assurance from exploratory bursts, timed around the business calendar."
+  wrong:
+    c: "Arrival order ignores the consequence differences in the stem."
+    d: "Equal increases preserve contention without priorities."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/slots
+    title: "Understand slots in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["slot"]
+  - url: https://cloud.google.com/scheduler/docs/overview
+    title: "Cloud Scheduler overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Scheduler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

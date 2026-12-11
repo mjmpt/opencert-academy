@@ -1,0 +1,16 @@
+id: sscp-q-0126
+exam: isc2-sscp
+lang: es
+scenario: "El antivirus elimina un archivo cargador visible, pero una tarea programada lo recrea tras el reinicio y se cosecharon credenciales."
+question: "¿Qué paso de erradicación se perdió?"
+options:
+  - { id: a, text: "Advertencias emergentes más largas" }
+  - { id: b, text: "Volver a comprobar solo el nombre visible del archivo" }
+  - { id: c, text: "Retirada de la persistencia, rotación de credenciales, cierre de la vía de entrada y caza en todo el entorno" }
+  - { id: d, text: "Eliminación más rápida de archivos" }
+explanation:
+  correct: "La erradicación del malware debe retirar la persistencia y los secretos expuestos, cerrar la entrada y cazar hosts relacionados."
+  wrong:
+    a: "Las advertencias no erradican tareas programadas ni credenciales robadas."
+    b: "Las comprobaciones por nombre pierden la persistencia basada en comportamiento."
+    d: "La rapidez al eliminar un archivo no afecta a la persistencia superviviente."

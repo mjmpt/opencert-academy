@@ -1,0 +1,16 @@
+id: dbx-q-0059
+exam: dbx-genai
+lang: pt-br
+scenario: "Respostas de linha de base são precisas mas concisas, enquanto a saída desejada adiciona saudação, orientação e encerramento útil."
+question: "Qual mudança de prompt move melhor de linha de base à apresentação desejada?"
+options:
+  - { id: a, text: "Reescreva todo o prompt mais caloroso e espere que a disciplina factual sobreviva à edição" }
+  - { id: b, text: "Mantenha invariantes de fundamentação e recusa fixos ajustando apresentação com um exemplo alvo" }
+  - { id: c, text: "Descreva o estilo desejado apenas com adjetivos como amigável e profissional" }
+  - { id: d, text: "Mude tom, comprimento, estrutura e persona em uma grande revisão de prompt" }
+explanation:
+  correct: "O ajuste de linha de base a desejado muda apenas a camada de apresentação. Invariantes de fundamentação, citações e recusa permanecem fixos, um exemplo alvo especifica o formato e o mesmo conjunto rotulado resgata fatos ao lado do estilo."
+  wrong:
+    a: "Reescritas completas comumente descartam instruções de fundamentação que protegiam a precisão factual."
+    c: "Adjetivos de estilo produzem formatos inconsistentes comparados com um exemplo alvo concreto."
+    d: "Mudanças agrupadas tornam regressões não atribuíveis quando fatos se movem durante uma edição de estilo."

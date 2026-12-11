@@ -1,0 +1,16 @@
+id: encor-q-0048
+exam: encor
+lang: ja
+scenario: "OSPF で設定された 2 ルーターが隣接機器になれません。インターフェイス出力はアップ、IP は直接 ping でき、両者は OSPF を動作させます。不一致は一方の hello interval 10 と他方の hello interval 30 です。"
+question: "隣接関係が形成されないのはなぜですか。"
+options:
+  - { id: a, text: "hello を交換できる前に、OSPF エリアは同一 Router ID を必要とするためです" }
+  - { id: b, text: "リンク ステート ルーターは hello タイマーを無視し、IP 到達性だけで隣接関係を形成するためです" }
+  - { id: c, text: "hello とデッド タイマー不一致により、OSPF 隣接機器隣接関係形成が防がれるためです" }
+  - { id: d, text: "タイマーがベンダー間で異なるとき、EIGRP feasibility が OSPF hello を拒否するためです" }
+explanation:
+  correct: "OSPF 隣接機器パラメーターは一致しなければなりません。Hello interval 不一致は、IP 到達性があっても隣接関係パラメーター障害です。"
+  wrong:
+    a: "Router ID はドメイン内でルーターを識別します。同一である必要はなく、通常は一意でなければなりません。"
+    b: "Hello パケットは隣接関係について一致しなければならないパラメーターを運びます。到達性だけでは不十分です。"
+    d: "EIGRP 仕組みは、OSPF リンク上の OSPF hello 受け入れを支配しません。"

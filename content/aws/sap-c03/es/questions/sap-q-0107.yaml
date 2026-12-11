@@ -1,0 +1,16 @@
+id: sap-q-0107
+exam: sap-c03
+lang: es
+scenario: "Los servidores de aplicación los sustituye Auto Scaling durante incidentes, llevándose sus logs locales. Las personas investigadoras no pueden reconstruir solicitudes a posteriori."
+question: "¿Adónde deben enviarse por diseño los logs de aplicación?"
+options:
+  - { id: a, text: "A un archivo en el servidor superviviente de oficina" }
+  - { id: b, text: "Centralizados a CloudWatch Logs con campos estructurados e identificadores de correlación, retenidos según necesidades de investigación" }
+  - { id: c, text: "A ningún lugar, porque las métricas sustituyen por completo a los logs" }
+  - { id: d, text: "Al user data de la próxima plantilla de lanzamiento de instancia" }
+explanation:
+  correct: "El envío central de logs sobrevive a la sustitución de instancias y hace posibles consultas estructuradas entre flotas con identificadores de correlación."
+  wrong:
+    a: "Los archivos en el servidor de oficina dependen de la recolección manual y pierden instancias sustituidas."
+    c: "Las métricas resumen el comportamiento pero no pueden reconstruir eventos individuales de solicitud."
+    d: "User data es una ubicación de script de arranque, no un almacén de logs."

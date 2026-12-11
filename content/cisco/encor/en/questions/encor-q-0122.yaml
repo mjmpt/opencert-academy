@@ -1,0 +1,31 @@
+id: encor-q-0122
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A mutating POST times out after submission. No status code is received. The operator proposes immediately repeating the POST to ensure the device received it."
+question: "Which safe recovery sequence applies?"
+options:
+  - { id: a, text: "Repeat indefinitely until any response arrives, because timeouts prove the write never occurred" }
+  - { id: b, text: "Delete the resource collection proactively, because timeouts create duplicate records by default" }
+  - { id: c, text: "Read back current device or controller state first, then retry only if the intended change is absent and repetition is safe" }
+  - { id: d, text: "Convert the POST to a GET retry because read verbs can complete creates after timeouts" }
+answer: [c]
+explanation:
+  correct: "Ambiguous mutating outcomes require state read back. Repetition without verification risks duplicates or conflicts when the original request actually landed."
+  wrong:
+    a: "Timeouts hide whether the server applied the change before the connection failed."
+    b: "Proactive deletion can destroy valid created state and is not a default timeout recovery."
+    d: "GET reads state. It does not complete a timed out creation operation."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040.txt
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

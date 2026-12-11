@@ -1,0 +1,31 @@
+id: a86-q-0056
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The network path to a closet switch is down and remote SSH sessions fail. The engineer must regain control without guessing at addresses."
+question: "What is the correct first access method?"
+options:
+  - { id: a, text: "Repeated SSH attempts to the last known address" }
+  - { id: b, text: "Mobile phone push notifications from the monitoring platform" }
+  - { id: c, text: "Factory reset from the web GUI over the broken path" }
+  - { id: d, text: "Console access to the switch, then diagnosis from local show output" }
+answer: [d]
+explanation:
+  correct: "Console access is independent of the broken network path and supplies local evidence from which addressing and configuration faults are diagnosed."
+  wrong:
+    a: "SSH depends on the failed path and repeats the same unreachable result."
+    b: "Notifications may alert but cannot configure or diagnose the device locally."
+    c: "A reset destroys the evidence and configuration needed for recovery."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, An Architecture for Describing Simple Network Management Protocol Management Frameworks (IETF)"
+    checked: 2026-12-10
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,34 @@
+id: pmle-q-0050
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-4.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A rolling replacement is proposed for a like for like retrain with strong offline evidence, instead of a dual version traffic slice."
+question: "Which two conditions make rolling replacement reasonable?"
+options:
+  - { id: a, text: "No golden request test after deployment" }
+  - { id: b, text: "Registered previous version retained for redeploy rollback" }
+  - { id: c, text: "Strong identical evaluation evidence for the candidate" }
+  - { id: d, text: "Incumbent version deleted at change start" }
+answer: [b, c]
+explanation:
+  correct: "Rolling replacement commits the endpoint after strong evidence, provided the previous registered version remains available for rollback and the serving contract is verified."
+  wrong:
+    a: "Skipping contract verification risks shape and format faults reaching callers."
+    d: "Deleting the fallback converts the change into an irreversible cutover."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api
+    title: "Deploy a model by using the gcloud CLI (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Deploy a model by using the gcloud CLI"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
+    title: "Introduction to Model Registry (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Introduction to Model Registry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

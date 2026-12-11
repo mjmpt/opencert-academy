@@ -1,0 +1,31 @@
+id: a86-q-0008
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch receives a frame whose destination MAC address has never been learned for that VLAN. The destination host is on another port in the same VLAN."
+question: "What does the switch do with the frame?"
+options:
+  - { id: a, text: "Drop the frame because the destination is unknown" }
+  - { id: b, text: "Forward it only out of the ingress port" }
+  - { id: c, text: "Route it to the default gateway address" }
+  - { id: d, text: "Flood it to all ports in the VLAN except the ingress port" }
+answer: [d]
+explanation:
+  correct: "Unknown unicast destinations flood within the VLAN until the destination source speaks and the switch learns its port."
+  wrong:
+    a: "Dropping would break normal learning behaviour for new or silent hosts."
+    b: "Forwarding only back out of the ingress port cannot reach hosts on other ports."
+    c: "A Layer 2 switch does not route unknown frames to a gateway."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

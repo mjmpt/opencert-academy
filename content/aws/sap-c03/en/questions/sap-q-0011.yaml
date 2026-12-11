@@ -1,0 +1,31 @@
+id: sap-q-0011
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A support assistant must answer only from current product manuals, cite the manual passage behind each answer, and never expose passages belonging to another tenant."
+question: "Which architecture satisfies all three requirements?"
+options:
+  - { id: a, text: "A Bedrock model with a long prompt instructing it to be accurate, and no retrieval" }
+  - { id: b, text: "RAG with tenant filtered retrieval from OpenSearch into the Bedrock prompt, citations required, and refusal when retrieval finds no relevant passage" }
+  - { id: c, text: "Fine tuning a Bedrock model on all manuals from all tenants combined" }
+  - { id: d, text: "A chatbot that stores all manuals in a shared prompt cache" }
+answer: [b]
+explanation:
+  correct: "Retrieval supplies tenant filtered passages with citations, and an explicit refusal path prevents invented answers when retrieval is empty."
+  wrong:
+    a: "Prompt instructions alone cannot supply current manual facts or prevent invented answers."
+    c: "Combined fine tuning mixes tenant data and still cannot cite source passages reliably."
+    d: "A shared cache risks cross tenant exposure and does not ground answers in retrieved passages."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "Amazon Bedrock overview (AWS)"
+    checked: 2026-12-10
+    expect: ["bedrock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

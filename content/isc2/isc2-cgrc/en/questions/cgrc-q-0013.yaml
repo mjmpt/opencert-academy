@@ -1,0 +1,31 @@
+id: cgrc-q-0013
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A control owner runs account reviews, but nobody owns producing period evidence for audits. At review time proof is missing although work occurred. What role is missing?"
+question: "Which ownership gap explains missing period evidence?"
+options:
+  - { id: a, text: "An evidence owner for generation, completeness and retrievability" }
+  - { id: b, text: "A second control operator" }
+  - { id: c, text: "A vendor evidence service" }
+  - { id: d, text: "A policy author" }
+answer: [a]
+explanation:
+  correct: "Control ownership and evidence ownership are distinct duties. Without an evidence owner, operating controls still fail assessments for lack of retrievable proof."
+  wrong:
+    b: "More operators do not fix proof ownership."
+    c: "Vendors cannot own the organization evidence duty by default."
+    d: "Policy authorship does not produce period records."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0127
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An analyst wants to open a suspicious invoice attachment on a normal office workstation to observe behaviour quickly."
+question: "Which analysis method is required instead?"
+options:
+  - { id: a, text: "Run it on the finance server after hours" }
+  - { id: b, text: "Open it willfully on production to save time" }
+  - { id: c, text: "Static and dynamic analysis inside an isolated sandbox with monitored behaviour" }
+  - { id: d, text: "Forward it to all staff for opinions" }
+answer: [c]
+explanation:
+  correct: "Samples are analysed only in isolated monitored environments, never by executing on production systems."
+  wrong:
+    a: "Server execution endangers production data and services."
+    b: "Curiosity execution risks the analyst machine and estate."
+    d: "Crowd execution multiplies exposure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Malware Incident Prevention and Handling for Desktops and Laptops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

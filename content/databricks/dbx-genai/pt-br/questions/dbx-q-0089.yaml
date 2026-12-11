@@ -1,0 +1,16 @@
+id: dbx-q-0089
+exam: dbx-genai
+lang: pt-br
+scenario: "Clientes recebem texto malformado, embora recuperação e geração se comportaram corretamente."
+question: "Qual etapa impõe o contrato de saída antes de clientes receberem resultados?"
+options:
+  - { id: a, text: "Empacote a cadeia como modelo pyfunc com pré-processamento, pós-processamento, assinatura e dependências" }
+  - { id: b, text: "Sirva células de notebook diretamente e deixe o endpoint reconstruir estado da cadeia da memória" }
+  - { id: c, text: "Retorne texto bruto do modelo a partir de predict sem etapa de validação nem modelagem de saída" }
+  - { id: d, text: "Deixe resolução de contexto para prosa de prompt dentro da chamada de modelo" }
+explanation:
+  correct: "Um artefato pyfunc carrega etapas determinísticas em código. Pré-processamento resolve contexto, pós-processamento valida saída e assinatura mais dependências tornam o serviço reproduzível fora do notebook do autor."
+  wrong:
+    b: "Kernels de endpoint não guardam estado de notebook, então servir células diretamente não pode reconstruir a cadeia."
+    c: "Texto bruto de geração quebra contratos de clientes, a menos que pós-processamento valide e molde."
+    d: "Prosa de prompt adivinha campos que código de pré-processamento deveria resolver deterministicamente."

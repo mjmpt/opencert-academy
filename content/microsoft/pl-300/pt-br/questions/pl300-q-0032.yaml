@@ -1,0 +1,16 @@
+id: pl300-q-0032
+exam: pl-300
+lang: pt-br
+scenario: "OrderDateID tem uma relação ativa com DimDate. ShipDateID também se relaciona com DimDate, e os dois segmentadores de data afetam cada medida de forma imprevisível."
+question: "Qual projeto é o mais disciplinado? (Escolha uma.)"
+options:
+  - { id: a, text: "Ativar as duas relações e habilitar a filtragem bidirecional" }
+  - { id: b, text: "Manter um caminho ativo de data e ativar o caminho de data de envio dentro de medidas específicas com USERELATIONSHIP" }
+  - { id: c, text: "Excluir a tabela de calendário" }
+  - { id: d, text: "Juntar datas de envio pelo texto do nome do mês" }
+explanation:
+  correct: "Um caminho ativo evita ambiguidade, e USERELATIONSHIP dentro de uma medida invoca deliberadamente o caminho alternativo de data de envio."
+  wrong:
+    a: "Dois caminhos ativos ambíguos mais filtragem bidirecional tornam os resultados imprevisíveis."
+    c: "Excluir o calendário remove os atributos compartilhados de data de que as medidas precisam."
+    d: "Juntar por nomes de meses perde o grão de dia e a filtragem exata de data."

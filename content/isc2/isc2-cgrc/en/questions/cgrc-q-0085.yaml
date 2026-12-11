@@ -1,0 +1,31 @@
+id: cgrc-q-0085
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An initial report runs ninety pages of screenshots with ratings and no executive summary. Owners cannot prioritize responses. What restructuring is required?"
+question: "What makes an initial report usable for response and decisions?"
+options:
+  - { id: a, text: "An executive summary with scope, major risks, limitations and traceable findings" }
+  - { id: b, text: "More screenshots per rating" }
+  - { id: c, text: "Longer methodology appendices" }
+  - { id: d, text: "Owner signatures on every page" }
+answer: [a]
+explanation:
+  correct: "Initial reports support factual review and authorizer decisions. Summary, traceability and limits must lead, evidence follows behind findings."
+  wrong:
+    b: "Volume without structure repeats the failure."
+    c: "Appendices do not fix missing decision framing."
+    d: "Signatures without readable findings create no response path."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

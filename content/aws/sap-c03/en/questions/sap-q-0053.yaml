@@ -1,0 +1,31 @@
+id: sap-q-0053
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Data residency rules approve Region A only. A compliant primary database exists in Region A, but nightly backups replicate to Region B vaults and logs ship to Region C."
+question: "What is wrong with the residency design?"
+options:
+  - { id: a, text: "The primary database Region alone determines residency for all copies" }
+  - { id: b, text: "Every copy location counts, so backup and log copies in unapproved Regions breach residency even with a compliant primary" }
+  - { id: c, text: "Backups are exempt from residency rules in all frameworks" }
+  - { id: d, text: "Logs never contain regulated data and need no placement control" }
+answer: [b]
+explanation:
+  correct: "Residency governs where data copies reside, including backups, replicas and logs, so each copy location must be approved and governed."
+  wrong:
+    a: "Residency statements that name only the primary hide non compliant copies."
+    c: "Backups containing regulated data remain regulated data wherever vaults sit."
+    d: "Logs can contain identifiers and request data, so their placement matters."
+sources:
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+    title: "What is AWS Backup (AWS)"
+    checked: 2026-12-10
+    expect: ["aws backup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

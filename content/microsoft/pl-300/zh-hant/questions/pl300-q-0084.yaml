@@ -1,0 +1,16 @@
+id: pl300-q-0084
+exam: pl-300
+lang: zh-hant
+scenario: "某工作區消耗大量容量資源，需要其效能與功能與已資助的容量綁定。"
+question: "下列哪項管理動作指派了該意圖？（請選一項。）"
+options:
+  - { id: a, text: "將工作區指派至預期的 Fabric 容量" }
+  - { id: b, text: "在容量報表上加書籤" }
+  - { id: c, text: "重新命名工作區" }
+  - { id: d, text: "啟用手機版面" }
+explanation:
+  correct: "工作區上的容量指派決定其項目可用的資源與功能。"
+  wrong:
+    b: "書籤是報表畫面，不指派任何容量。"
+    c: "更名不改變容量背書。"
+    d: "手機版面是 Desktop 中的呈現設計。"

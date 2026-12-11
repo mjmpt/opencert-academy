@@ -1,0 +1,16 @@
+id: sscp-q-0053
+exam: isc2-sscp
+lang: es
+scenario: "Un comercio conserva una lista de marketing durante 26 meses aunque su aviso prometía un año, y las direcciones de entrega se reutilizan para ofertas no relacionadas."
+question: "¿Qué deberes están implicados principalmente?"
+options:
+  - { id: a, text: "Deberes de refrigeración de servidores y garantía" }
+  - { id: b, text: "Registro de marca de la lista" }
+  - { id: c, text: "Programación de vacaciones del personal" }
+  - { id: d, text: "Limitación de finalidad, base jurídica y minimización de la retención" }
+explanation:
+  correct: "Los datos personales deben usarse para su finalidad declarada bajo una base jurídica y conservarse no más de lo necesario."
+  wrong:
+    a: "Los deberes de infraestructura no gobiernan la reutilización ni la conservación excesiva de datos personales."
+    b: "La ley de marca de la lista no autoriza los problemas declarados de tratamiento."
+    c: "La programación no se relaciona con los principios de datos personales."

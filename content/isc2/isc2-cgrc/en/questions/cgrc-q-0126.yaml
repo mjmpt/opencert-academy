@@ -1,0 +1,31 @@
+id: cgrc-q-0126
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Assessor dissent on telemetry retention and a vendor delivery history are omitted from a decision pack requesting conditions. The authorizer later finds both. What failed?"
+question: "Why must dissent and adverse history stay in decision packs?"
+options:
+  - { id: a, text: "Packs should present only majority views" }
+  - { id: b, text: "Authorizers rely on the whole picture, including assumptions" }
+  - { id: c, text: "Vendor history is commercially sensitive" }
+  - { id: d, text: "Dissent belongs in assessment files only" }
+answer: [b]
+explanation:
+  correct: "Selective presentation converts known risks into surprises and destroys trust in remaining claims. Complete packs record dissent and adverse facts for the decision."
+  wrong:
+    a: "Majority views still need recorded minority evidence."
+    c: "Sensitivity shapes handling, not omission from authorizers."
+    d: "Assessment files feed decisions, they do not replace them."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

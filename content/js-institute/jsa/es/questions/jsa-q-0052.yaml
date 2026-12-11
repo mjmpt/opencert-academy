@@ -1,0 +1,16 @@
+id: jsa-q-0052
+exam: jsa
+lang: es
+scenario: "El registro debe envolver una función sin repetir su cuerpo en cada característica."
+question: "¿Qué forma de orden superior encaja con un decorador?"
+options:
+  - { id: a, text: "Un bucle que llama la función muchas veces" }
+  - { id: b, text: "Un reemplazo de cadena realizado sobre el fuente de la función" }
+  - { id: c, text: "Un objeto que guarda solo el nombre de la función" }
+  - { id: d, text: "Una función que toma una función y devuelve una función nueva a su alrededor" }
+explanation:
+  correct: "Un decorador es una función de orden superior que acepta una función y devuelve una función que envuelve."
+  wrong:
+    a: "La repetición no es envolver, y no añade comportamiento alrededor de una llamada."
+    b: "Editar el texto fuente no es el patrón decorador."
+    c: "Un registro de nombre no añade comportamiento de llamada."

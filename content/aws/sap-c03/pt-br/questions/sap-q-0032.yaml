@@ -1,0 +1,16 @@
+id: sap-q-0032
+exam: sap-c03
+lang: pt-br
+scenario: "Uma API armazena sessões de usuários no banco de dados relacional. Leituras de sessão dominam as consultas, linhas expiram de forma desigual, e consultas de checkout ficam lentas quando o tráfego de sessões dispara."
+question: "Qual padrão de serviço se encaixa melhor no armazenamento de sessões?"
+options:
+  - { id: a, text: "Manter as sessões como linhas no mesmo banco de dados transacional" }
+  - { id: b, text: "Usar um armazenamento chave-valor como o DynamoDB, ou um cache como o ElastiCache, dimensionado para consultas de sessão por identificador" }
+  - { id: c, text: "Armazenar cada sessão como um objeto do S3, baixado a cada requisição" }
+  - { id: d, text: "Armazenar as sessões em arquivos locais, em cada instância de aplicativo" }
+explanation:
+  correct: "Consultas por chave primária, com expiração, se encaixam num armazenamento chave-valor ou cache projetado para acesso por identificador, removendo o tráfego de sessões do banco de dados transacional."
+  wrong:
+    a: "Manter as sessões no armazenamento transacional preserva a contenção descrita."
+    c: "Downloads de objetos a cada requisição adicionam latência e custo de requisições, inadequados para leituras de sessão."
+    d: "Arquivos locais quebram o escalonamento horizontal e perdem sessões na substituição de instância."

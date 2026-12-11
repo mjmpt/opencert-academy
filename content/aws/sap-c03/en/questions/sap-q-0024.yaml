@@ -1,0 +1,31 @@
+id: sap-q-0024
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Windows file server with Active Directory integrated SMB shares must be replaced. Editors need managed Windows file semantics, backup to AWS storage, and no self managed file server."
+question: "Which managed service fits the protocol requirement?"
+options:
+  - { id: a, text: "Amazon FSx for Windows File Server" }
+  - { id: b, text: "Amazon EBS volume mounted on one editor workstation" }
+  - { id: c, text: "S3 objects accessed as a Windows network share directly" }
+  - { id: d, text: "An EC2 instance running a file server bought with a larger instance type" }
+answer: [a]
+explanation:
+  correct: "FSx for Windows provides managed SMB file service with Active Directory integration and AWS backup integration for this protocol fit."
+  wrong:
+    b: "One block volume cannot serve as a shared Windows file server for editors."
+    c: "S3 has an object API and does not present native SMB share semantics directly."
+    d: "A self managed instance preserves the operational burden the requirement removes."
+sources:
+  - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/Welcome.html
+    title: "Amazon FSx for Windows File Server (AWS)"
+    checked: 2026-12-10
+    expect: ["fsx for windows"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

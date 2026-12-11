@@ -1,0 +1,16 @@
+id: pl300-q-0086
+exam: pl-300
+lang: de
+scenario: "Dynamische RLS gleicht jede angemeldete Person automatisch mit einer Territoriumszuordnungstabelle ab."
+question: "Vervollständigen Sie den Ausdruck: DimUserRegion[UserEmail] ist gleich ____() liefert die angemeldete Identität."
+options:
+  - { id: a, text: "CUSTOMDATA" }
+  - { id: b, text: "SELECTEDVALUE" }
+  - { id: c, text: "USERPRINCIPALNAME" }
+  - { id: d, text: "USERNAME" }
+explanation:
+  correct: "USERPRINCIPALNAME liefert die authentifizierte Benutzeridentität zurück, die verwendet wird, um die Zeile der Zuordnungstabelle für dynamische RLS abzugleichen."
+  wrong:
+    a: "CUSTOMDATA dient eingebetteten Szenarien mit benutzerdefinierten Identitäten statt dem üblichen Muster der Dienstzuordnung."
+    b: "SELECTEDVALUE liefert ein einzelnes ausgewähltes Mitglied zurück, nicht die angemeldete Person."
+    d: "USERNAME kann Identitäten im Domänenstil zurückliefern, die nicht zu den UPN-Zuordnungswerten des Dienstes passen."

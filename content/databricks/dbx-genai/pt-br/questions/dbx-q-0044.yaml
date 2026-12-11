@@ -1,0 +1,16 @@
+id: dbx-q-0044
+exam: dbx-genai
+lang: pt-br
+scenario: "Os primeiros resultados parecem relevantes por vocabulário, perdendo a entidade sobre a qual a pergunta pergunta."
+question: "Que vantagem a pontuação conjunta de consulta e trecho adiciona sobre embeddings separados?"
+options:
+  - { id: a, text: "Adicione um reclassificador quando o trecho que cobre nunca chega ao conjunto de candidatos" }
+  - { id: b, text: "Reclassifique um conjunto de candidatos com recall adequado por pontuação conjunta de consulta e trecho antes da montagem do prompt" }
+  - { id: c, text: "Amplie a recuperação de primeiro estágio sobre todo o corpus em vez de ordenar seus candidatos" }
+  - { id: d, text: "Envie cada candidato reclassificado ao prompt, independentemente do orçamento de contexto" }
+explanation:
+  correct: "A recuperação de primeiro estágio otimiza recall em escala, enquanto a reclassificação ordena uma lista curta de candidatos lendo consulta e trecho juntos. A reclassificação não pode inventar evidência que o primeiro estágio nunca retornou."
+  wrong:
+    a: "Ordenar candidatos não pode criar um trecho que cobre ausente do conjunto de candidatos."
+    c: "A busca em escala de corpus já alcançou recall, então a ordenação das posições do topo é a falha."
+    d: "Montagem de prompt sem limite desperdiça contexto e dilui a resposta com trechos de baixa classificação."

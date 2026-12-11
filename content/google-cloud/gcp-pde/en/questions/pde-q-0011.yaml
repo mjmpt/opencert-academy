@@ -1,0 +1,35 @@
+id: pde-q-0011
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company must exit a retired analytics tool. Three years of history sit in a proprietary format, schemas live in application code, and no other engine can read the files."
+question: "Which rebuild property most reduces future lock in?"
+options:
+  - { id: a, text: "Hardcoded warehouse paths inside every query" }
+  - { id: b, text: "Larger proprietary files for faster reads in the same tool" }
+  - { id: c, text: "Open columnar formats with documented versioned schemas beside the data" }
+  - { id: d, text: "Schema inference at read time to avoid contracts" }
+answer: [c]
+explanation:
+  correct: "Open formats plus explicit contracts let other engines read the same history and make exits a repointing exercise."
+  wrong:
+    a: "Hardcoded paths weld consumers to one location and engine."
+    b: "Staying in one proprietary tool preserves the exit problem."
+    d: "Inference guesses structure and breaks consumers on source change."
+sources:
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes in Cloud Storage (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["storage classes"]
+  - url: https://cloud.google.com/bigquery/docs/schemas
+    title: "Specifying a schema in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["schema"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

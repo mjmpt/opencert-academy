@@ -1,0 +1,16 @@
+id: sscp-q-0115
+exam: isc2-sscp
+lang: es
+scenario: "Las personas usuarias de oficina navegan por destinos arbitrarios, suben archivos sensibles a cualquier parte, y las aplicaciones públicas exponen servidores de origen directamente."
+question: "¿Qué par de proxies aborda la salida y la publicación?"
+options:
+  - { id: a, text: "Cerraduras de carga USB" }
+  - { id: b, text: "Proxy directo para salida aprobada y proxy inverso para aplicaciones publicadas" }
+  - { id: c, text: "Dos filtros de paquetes con reglas idénticas" }
+  - { id: d, text: "Salvapantallas de endpoint" }
+explanation:
+  correct: "Los proxies directos median el uso interno de salida, y los proxies inversos median la entrada pública a aplicaciones."
+  wrong:
+    a: "Las cerraduras de carga no inspeccionan el tráfico de red."
+    c: "Los filtros de paquetes idénticos no añaden política de aplicación en ninguna ruta."
+    d: "Las pantallas inactivas no gobiernan destinos ni orígenes de publicación."

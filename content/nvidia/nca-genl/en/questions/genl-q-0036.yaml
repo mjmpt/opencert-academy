@@ -1,0 +1,35 @@
+id: genl-q-0036
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A draft claims completion rose by twenty percent based on twelve completed trials out of fifteen starts. The senior analyst returns it for revision."
+question: "What revision is required?"
+options:
+  - { id: a, text: "Round the percentage more precisely so the claim looks firmer" }
+  - { id: b, text: "Remove the sample size because percentages already summarise performance" }
+  - { id: c, text: "Show started and completed counts beside the rate, add uncertainty, and run a sensitivity check with a matched window before recommending action" }
+  - { id: d, text: "Compare against a different month with even smaller counts to confirm the trend" }
+answer: [c]
+explanation:
+  correct: "Tiny samples produce dramatic percentages, so counts, intervals, and sensitivity checks must accompany any headline rate."
+  wrong:
+    a: "Precision of formatting does not add information to a very small sample."
+    b: "Hiding sample size invites the meeting to treat noise as a measured effect."
+    d: "A smaller comparison sample compounds uncertainty rather than confirming anything."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

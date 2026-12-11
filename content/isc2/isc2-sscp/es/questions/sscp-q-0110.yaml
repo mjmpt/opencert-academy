@@ -1,0 +1,16 @@
+id: sscp-q-0110
+exam: isc2-sscp
+lang: es
+scenario: "Los servidores de nómina pueden navegar por cualquier sitio de Internet y contactar direcciones externas arbitrarias durante sesiones de navegación."
+question: "¿Qué control de arquitectura falta?"
+options:
+  - { id: a, text: "Monitores mayores para servidores" }
+  - { id: b, text: "Cambiar el nombre de la VLAN del personal" }
+  - { id: c, text: "Reenvío entrante de puertos" }
+  - { id: d, text: "Filtrado de salida mediante rutas inspeccionadas aprobadas con límites de destino" }
+explanation:
+  correct: "Los servidores sensibles necesitan rutas controladas de salida para que el compromiso no pueda alcanzar libremente canales de comando o robo."
+  wrong:
+    a: "El hardware de pantalla no filtra destinos de salida."
+    b: "Cambiar nombres de zonas no restringe flujos."
+    c: "El reenvío entrante gobierna la entrada, no la salida iniciada por servidores."

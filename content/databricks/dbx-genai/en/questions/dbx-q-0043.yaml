@@ -1,0 +1,35 @@
+id: dbx-q-0043
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-2.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Labelled recall is strong, yet mediocre chunks sit above the covering passage in answers."
+question: "Which stage best repairs strong recall with poor top position quality?"
+options:
+  - { id: a, text: "Add a re-ranker when the covering passage never reaches the candidate set" }
+  - { id: b, text: "Enlarge first stage retrieval over the whole corpus instead of ordering its candidates" }
+  - { id: c, text: "Send every re-ranked candidate into the prompt regardless of context budget" }
+  - { id: d, text: "Re-rank a recall adequate candidate set with joint query passage scoring before prompt assembly" }
+answer: [d]
+explanation:
+  correct: "First stage retrieval optimises recall at scale, while re-ranking orders a short candidate list by reading query and passage together. Re-ranking cannot invent evidence the first stage never returned."
+  wrong:
+    a: "Ordering candidates cannot create a covering passage absent from the candidate set."
+    b: "Corpus scale search already achieved recall, so top position ordering is the fault."
+    c: "Unbounded prompt assembly wastes context and dilutes the answer with low ranked passages."
+sources:
+  - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+    title: "AI Search retrieval quality guide (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Search retrieval quality guide", "metadata filtering"]
+  - url: https://docs.databricks.com/aws/en/ai-search/ai-search
+    title: "Databricks AI Search (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Databricks AI Search", "Delta Sync Index"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

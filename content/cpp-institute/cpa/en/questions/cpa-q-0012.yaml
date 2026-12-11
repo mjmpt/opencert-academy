@@ -1,0 +1,31 @@
+id: cpa-q-0012
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A portability review rejects code that assumes exact sizes for platform types."
+question: "Which statement about type sizes is guaranteed by the standard on every implementation?"
+options:
+  - { id: a, text: "sizeof(char) is 4" }
+  - { id: b, text: "long is always 8 bytes" }
+  - { id: c, text: "sizeof(short) is at least sizeof(char)" }
+  - { id: d, text: "int is always 32 bits" }
+answer: [c]
+explanation:
+  correct: "The standard size ordering guarantees each wider integer type is at least as wide as the previous one."
+  wrong:
+    a: "sizeof(char) is exactly 1 by definition, not 4."
+    b: "The exact width of long beyond its minimum is implementation defined."
+    d: "int is guaranteed at least 16 bits; wider widths are implementation defined."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
+    title: "Built-in types (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Built-in types", "integral"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

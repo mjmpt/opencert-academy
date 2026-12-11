@@ -1,0 +1,31 @@
+id: encor-q-0091
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Junior operators authenticate successfully but must only run show commands. Senior engineers need full configuration rights with per command approval. The design uses TACACS+ for device administration authorization."
+question: "Which AAA separation matches the requirement?"
+options:
+  - { id: a, text: "Authentication login only, because successful login automatically grants the correct command set per user" }
+  - { id: b, text: "Privilege level assignment alone copied to every device, with no server authorization" }
+  - { id: c, text: "Accounting records that block denied commands after execution has already completed" }
+  - { id: d, text: "Authentication for identity plus TACACS+ command authorization sets for allowed privileged commands" }
+answer: [d]
+explanation:
+  correct: "Login proves identity. TACACS+ authorization can then approve or deny individual privileged commands based on the operator profile."
+  wrong:
+    a: "Login success without authorization method binding does not enforce a show only command set."
+    b: "Local privilege values matter, but the stated per user server sets require authorization integration beyond a copied level."
+    c: "Accounting records activity after execution. Authorization is the preventive gate for commands."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8907.txt
+    title: "RFC 8907, TACACS+ Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["TACACS+"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0104
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A scope error placed a system outside the boundary incorrectly. Correcting the scope note changes which findings apply. How is this handled?"
+question: "How should adjudicated scope errors be corrected?"
+options:
+  - { id: a, text: "Quietly editing the published scope" }
+  - { id: b, text: "Leaving findings on the wrong system" }
+  - { id: c, text: "Restarting the entire assessment always" }
+  - { id: d, text: "Through versioned scope correction with change notes and affected rating review" }
+answer: [d]
+explanation:
+  correct: "Scope facts drive applicability of results. Formal versioned correction with impact review keeps reliance coherent without discarding valid work."
+  wrong:
+    a: "Silent edits break the relied upon record."
+    b: "Wrong system findings mislead authorizers and owners."
+    c: "Full restart wastes valid evidence when correction suffices."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

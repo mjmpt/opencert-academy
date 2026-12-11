@@ -1,0 +1,16 @@
+id: pl300-q-0037
+exam: pl-300
+lang: pt-br
+scenario: "Uma coluna calculada chamada Total Sales foi pré-calculada por linha na atualização. O segmentador de Região não muda o cartão que a usa."
+question: "Qual correção está certa? (Escolha uma.)"
+options:
+  - { id: a, text: "Substituir o total em coluna por uma medida para que ela avalie dentro do contexto de filtro" }
+  - { id: b, text: "Adicionar a coluna a mais visuais" }
+  - { id: c, text: "Ativar a filtragem bidirecional" }
+  - { id: d, text: "Manter a coluna e ordenar o cartão" }
+explanation:
+  correct: "Totais que precisam respeitar segmentadores pertencem a medidas avaliadas no contexto de filtro, não a colunas armazenadas por linha."
+  wrong:
+    b: "Reutilizar a coluna espalha o mesmo problema de contexto para mais visuais."
+    c: "A filtragem bidirecional não pode fazer valores armazenados recalcular por fatia."
+    d: "Ordenar não faz uma coluna armazenada responder a filtros."

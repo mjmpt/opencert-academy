@@ -1,0 +1,35 @@
+id: dbx-q-0087
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.13]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A restricted user receives regional figures through the supervisor that tables deny directly."
+question: "Which permission design prevents restricted figure leakage through delegation?"
+options:
+  - { id: a, text: "Let the supervisor invent figures from document passages when tables are needed" }
+  - { id: b, text: "Route questions by vague specialist descriptions with no ownership rules" }
+  - { id: c, text: "Delegate table questions to a Genie specialist with resolved context and caller permissions" }
+  - { id: d, text: "Delegate under a privileged identity so table access becomes simpler" }
+answer: [c]
+explanation:
+  correct: "A Genie specialist owns governed data questions inside a multi agent design. Resolved context travels with each delegation, caller rights govern table access, and descriptions plus combination rules decide routing."
+  wrong:
+    a: "Document fluency cannot supply accurate governed figures the supervisor invents."
+    b: "Vague ownership sends data questions to document specialists and back again."
+    d: "Privileged delegation widens caller access and leaks restricted aggregates."
+sources:
+  - url: https://docs.databricks.com/aws/en/genie/
+    title: "Genie (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Genie"]
+  - url: https://docs.databricks.com/aws/en/agents/agent-bricks/multi-agent-supervisor
+    title: "Supervisor Agent for multi-agent systems (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Supervisor Agent", "MCP servers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

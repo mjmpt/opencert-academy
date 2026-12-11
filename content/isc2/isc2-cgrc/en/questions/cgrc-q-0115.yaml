@@ -1,0 +1,31 @@
+id: cgrc-q-0115
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A package claims interim daily reconciliation protects revenue, but no owner, staffing record or output evidence exists. How should review treat the claim?"
+question: "How should unsupported interim protection claims be handled?"
+options:
+  - { id: a, text: "Credit planned staffing at face value" }
+  - { id: b, text: "Ask operations to attest verbally" }
+  - { id: c, text: "Remove credit until operating evidence with an owner is attached" }
+  - { id: d, text: "Narrow findings instead" }
+answer: [c]
+explanation:
+  correct: "Authorizers credit operating protection with evidence. Unsupported claims must be repaired or withdrawn before decision."
+  wrong:
+    a: "Plans do not protect revenue."
+    b: "Verbal attestation lacks period proof."
+    d: "Narrowing findings hides the evidence gap."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

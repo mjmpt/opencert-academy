@@ -1,0 +1,16 @@
+id: pl300-q-0023
+exam: pl-300
+lang: de
+scenario: "Eine Analystin oder ein Analyst muss Faktzeilen prüfen, die keine übereinstimmende Dimensionszeile haben, ohne die Faktentabelle zu verändern."
+question: "Welche Verknüpfungsart listet nur nicht übereinstimmende Faktzeilen auf? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Full-Outer-Verknüpfung" }
+  - { id: b, text: "Inner-Verknüpfung" }
+  - { id: c, text: "Right-Outer-Verknüpfung" }
+  - { id: d, text: "Left-Anti-Verknüpfung" }
+explanation:
+  correct: "Eine Left-Anti-Verknüpfung liefert nur Zeilen der linken Tabelle ohne Übereinstimmung auf der rechten Seite zurück, was das Muster zur Prüfung verwaister Zeilen ist."
+  wrong:
+    a: "Full Outer behält Zeilen von beiden Seiten, einschließlich übereinstimmender Zeilen."
+    b: "Inner liefert nur Übereinstimmungen zurück, das Gegenteil des Prüfbedarfs."
+    c: "Right Outer behält alle Lookup-Zeilen und übereinstimmende Fakten, nicht verwaiste Fakten."

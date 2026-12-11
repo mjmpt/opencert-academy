@@ -1,0 +1,31 @@
+id: a86-q-0005
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fiber uplink between buildings uses single mode cable with multimode optics fitted at one end. The link repeatedly drops in warm weather."
+question: "Which action addresses the root cause?"
+options:
+  - { id: a, text: "Match fiber type and transceiver type at both ends" }
+  - { id: b, text: "Force the port to half duplex at both ends" }
+  - { id: c, text: "Raise the PoE budget on the access switch" }
+  - { id: d, text: "Increase the spanning tree priority on the core" }
+answer: [a]
+explanation:
+  correct: "Multimode optics on single mode fiber, or the reverse, create a marginal optical link, so matched fiber and optics at both ends are required."
+  wrong:
+    b: "This is a routed or switched fiber link, and duplex forcing does not fix an optical type mismatch."
+    c: "PoE power is unrelated to an optical uplink between buildings."
+    d: "Spanning tree priority changes topology roles, not light transmission in the fiber."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3bt/6749/
+    title: "IEEE 802.3bt, Power over Ethernet over 4 pairs (IEEE)"
+    checked: 2026-12-10
+    expect: ["Power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sap-q-0009
+exam: sap-c03
+lang: es
+scenario: "La empresa acumula 20,000 grabaciones de llamadas en cola. Se necesitan transcripciones en un día para muestreo de calidad, nadie espera de forma interactiva, y el coste por minuto a este volumen importa."
+question: "¿Qué patrón de procesamiento debe seleccionarse?"
+options:
+  - { id: a, text: "Llamadas síncronas a Transcribe desde un portátil analista, una grabación cada vez" }
+  - { id: b, text: "Trabajos por lotes de Transcribe sobre las grabaciones en S3 con resultados guardados junto al audio" }
+  - { id: c, text: "Transcripción en streaming en tiempo real para cada grabación mediante una interfaz de chat" }
+  - { id: d, text: "Transcripción manual por el equipo de calidad durante varias semanas" }
+explanation:
+  correct: "El procesamiento por lotes coincide con una cola atrasada con latencia relajada, corre a escala en S3, y guarda transcripciones para muestreo posterior sin patrones de coste interactivos."
+  wrong:
+    a: "Las llamadas síncronas una a una desde un portátil no escalan al trabajo atrasado ni a su plazo."
+    c: "El streaming en tiempo real está diseñado para audio en vivo, no para convertir trabajos atrasados sin conexión."
+    d: "La transcripción manual derrota el requisito de automatización y el plazo."

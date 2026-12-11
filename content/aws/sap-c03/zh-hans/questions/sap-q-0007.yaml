@@ -1,0 +1,16 @@
+id: sap-q-0007
+exam: sap-c03
+lang: zh-hans
+scenario: "支持经理希望每客户邮件标情感，分析人员在共享收件箱读信前突出任何个人标识符。"
+question: "Amazon Comprehend 哪组合解决两需求？"
+options:
+  - { id: a, text: "检测情感和个人可识别信息，然后共享副本中掩码标识符" }
+  - { id: b, text: "邮件文本转语音并存音频" }
+  - { id: c, text: "用 Rekognition 标签发件人头像" }
+  - { id: d, text: "调用 Polly 为分析人员朗读邮件" }
+explanation:
+  correct: "Comprehend 提供文本情感检测和个人数据检测，允更广共享前掩码。"
+  wrong:
+    b: "Transcribe 把语音转文本，与书面邮件标注无关。"
+    c: "图像标注不标邮件情感或个人标识符。"
+    d: "Polly 文本转语音，此处不增分类价值。"

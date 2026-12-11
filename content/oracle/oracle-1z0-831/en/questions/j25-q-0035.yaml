@@ -1,0 +1,35 @@
+id: j25-q-0035
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team annotates an interface with @FunctionalInterface. The interface declares one abstract method plus a default method and a static method."
+question: "Is the annotation satisfied by this declaration?"
+options:
+  - { id: a, text: "No, because static methods make an interface instantiable like a class" }
+  - { id: b, text: "No, because a functional interface may contain only the single abstract method" }
+  - { id: c, text: "Yes, but only when the default method is also annotated" }
+  - { id: d, text: "Yes, because exactly one abstract method sustains functional status beside any number of default or static methods" }
+answer: [d]
+explanation:
+  correct: "The rule counts abstract methods only. One abstract method plus defaults and statics still makes a functional interface, and the annotation compiles as a promise the compiler then enforces for future edits."
+  wrong:
+    a: "Static interface methods are callable helpers on the interface type and create no instances. Instantiability is unrelated to the count of abstract methods that defines the functional contract."
+    b: "Default and static methods do not count against the single abstract method rule. A functional interface may carry any number of default, static and private methods beside its one abstract method."
+    c: "Default methods carry no annotation obligation. The single abstract method is the whole criterion, and the annotation on the interface itself is the enforcement mechanism the scenario uses."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/FunctionalInterface.html
+    title: "FunctionalInterface (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["functionalinterface"]
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+    title: "Lambda Expressions (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["functional interface", "target type"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

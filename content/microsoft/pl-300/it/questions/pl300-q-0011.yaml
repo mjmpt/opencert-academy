@@ -1,0 +1,17 @@
+id: pl300-q-0011
+exam: pl-300
+lang: it
+scenario: "Una vista sulla distribuzione mostra un valore Region che contiene quasi ogni riga, e importi con una lunga coda dieci volte la mediana."
+question: "Quali due conclusioni di profilazione sono appropriate? (Ne scelga due.)"
+options:
+  - { id: a, text: "Fare la media degli importi e pubblicare senza notare lo sbilanciamento" }
+  - { id: b, text: "Rinominare la colonna Region per correggere la distribuzione" }
+  - { id: c, text: "Confermare con il proprietario dei dati se la categoria dominante e i grandi importi sono eventi aziendali reali" }
+  - { id: d, text: "Eliminare tutti i grandi importi come presunti errori prima di controllare" }
+  - { id: e, text: "Controllare se all'origine è stato scritto un valore predefinito nella colonna Region" }
+explanation:
+  correct: "Le categorie dominanti e i valori anomali necessitano di conferma rispetto al comportamento dell'origine e alla realtà aziendale prima di qualsiasi decisione di pulizia."
+  wrong:
+    a: "Fare la media senza notare lo sbilanciamento rappresenta erroneamente gli ordini tipici."
+    b: "Rinominare una colonna non cambia la distribuzione dei Suoi valori."
+    d: "Eliminare i grandi importi senza controllo può rimuovere vendite principali genuine."

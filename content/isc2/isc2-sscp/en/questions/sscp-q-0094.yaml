@@ -1,0 +1,31 @@
+id: sscp-q-0094
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A server presents only its leaf certificate. Clients cannot build a chain to a trusted root even though the leaf signature is valid in isolation."
+question: "What is missing operationally?"
+options:
+  - { id: a, text: "A second hostname on the certificate" }
+  - { id: b, text: "Daily password rotation" }
+  - { id: c, text: "A longer private key" }
+  - { id: d, text: "The intermediate certificates needed to complete the chain to a trusted root" }
+answer: [d]
+explanation:
+  correct: "Clients need the presented intermediates that link the leaf signature chain to trusted roots."
+  wrong:
+    a: "Additional names do not create issuer chain links."
+    b: "Rotation does not fix incomplete presentation."
+    c: "Key length does not supply missing chain links."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5280.txt
+    title: "RFC 5280, Internet X.509 PKI Certificate Profile (IETF)"
+    checked: 2026-12-10
+    expect: ["Public Key Infrastructure Certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

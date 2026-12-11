@@ -1,0 +1,16 @@
+id: sap-q-0111
+exam: sap-c03
+lang: es
+scenario: "Una automatización activada por alarma reinicia un servicio repetidamente. El despliegue subyacente es defectuoso, y los bucles de reinicio revuelven capacidad mientras los errores persisten."
+question: "¿Qué salvaguardas deben acotar esta ruta de autocuración?"
+options:
+  - { id: a, text: "Reinicios ilimitados hasta que la señal se despeje" }
+  - { id: b, text: "Límites de intentos con retroceso, topes de concurrencia, escalado a personas, y señales de reversión de despliegue que detengan la revuelta cuando el defecto es una liberación" }
+  - { id: c, text: "Derechos más amplios de administradora para el rol de automatización" }
+  - { id: d, text: "Retirar la alarma para que las personas operadoras dejen de ver el bucle" }
+explanation:
+  correct: "Los intentos acotados, el escalado y el emparejamiento con reversión distinguen fallos recuperables de liberaciones defectuosas que la autocuración no debe enmascarar."
+  wrong:
+    a: "Los bucles ilimitados amplifican la interrupción y queman capacidad."
+    c: "Los derechos más amplios aumentan el radio de explosión de una automatización defectuosa."
+    d: "Suprimir la alarma elimina la señal de detección que las personas operadoras necesitan."

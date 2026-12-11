@@ -1,0 +1,16 @@
+id: a86-q-0083
+exam: hpe6-a86
+lang: es
+scenario: "Un switch se sustituye durante un cambio y el registro de inventario aún enumera el número de serie, la dirección y el firmware antiguos durante dos periodos. La siguiente persona ingeniera trabaja dos veces desde el registro obsoleto."
+question: "¿Qué regla de gestión previene la recurrencia?"
+options:
+  - { id: a, text: "Auditar los registros una vez cada tres años" }
+  - { id: b, text: "Conservar los registros solo en el cuaderno personal de la instaladora" }
+  - { id: c, text: "Actualice el registro de inventario en el mismo cambio que sustituye el dispositivo, con la prueba de versión y resumen adjunta" }
+  - { id: d, text: "Confiar para siempre en los números de serie impresos en las órdenes de compra" }
+explanation:
+  correct: "Los registros son infraestructura cuando se actualizan por cambio. El inventario obsoleto causa directamente acciones equivocadas de direccionamiento y monitorización después."
+  wrong:
+    a: "Las auditorías trienales dejan años de decisiones operativas basadas en arqueología."
+    b: "Los cuadernos personales suspenden de inmediato la entrega y la cobertura por enfermedad."
+    d: "El papeleo de compra describe la intención en el momento de comprar, no el estado instalado años después."

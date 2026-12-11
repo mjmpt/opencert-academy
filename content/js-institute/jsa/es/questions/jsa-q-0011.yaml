@@ -1,0 +1,16 @@
+id: jsa-q-0011
+exam: jsa
+lang: es
+scenario: "Un método extraído a una variable se pasa a un temporizador y luego imprime valores undefined."
+question: "¿Cuál es la causa habitual cuando un método que usa `this` pierde su receptor?"
+options:
+  - { id: a, text: "`this` en un método siempre significa el objeto global" }
+  - { id: b, text: "Los métodos no pueden leer propiedades fijadas al crear el objeto" }
+  - { id: c, text: "El método se copió y se llamó sin su objeto, así que `this` no es el objeto" }
+  - { id: d, text: "El objeto quedó congelado al definir el método" }
+explanation:
+  correct: "Un método recibe `this` según cómo se llama. Separarlo del objeto elimina ese receptor."
+  wrong:
+    a: "`this` depende del sitio de llamada, y una llamada a método suministra el objeto como receptor."
+    b: "El método puede leer propiedades propias cuando se llama en el objeto; el fallo es la llamada separada."
+    d: "Definir un método no congela el objeto."

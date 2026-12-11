@@ -1,0 +1,16 @@
+id: pl300-q-0022
+exam: pl-300
+lang: zh-hant
+scenario: "在 M 中，合併步驟從相符的資料表新增巢狀查詢欄位，以供稍後展開。"
+question: "請補全函數名稱：Table.____ 透過鍵欄位聯結來建立該巢狀欄位。"
+options:
+  - { id: a, text: "Combine" }
+  - { id: b, text: "NestJoin" }
+  - { id: c, text: "Join" }
+  - { id: d, text: "Merge" }
+explanation:
+  correct: "Table.NestedJoin 會執行加入步驟，產生後續被展開的巢狀查詢資料行。"
+  wrong:
+    a: "Table.Combine 會附加資料表，而非依索引鍵加入。"
+    c: "Table.Join 直接將兩個資料表聯結成一個資料表；它不會建立此處要求的巢狀查詢欄位。"
+    d: "「合併查詢」是使用者介面的指令名稱，不是此處呼叫的 Table 函式。"

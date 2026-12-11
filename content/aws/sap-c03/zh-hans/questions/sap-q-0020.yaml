@@ -1,0 +1,16 @@
+id: sap-q-0020
+exam: sap-c03
+lang: zh-hans
+scenario: "四账户二十 VPC 需要分段路由到共享服务 VPC 和本地站点，开发 VPC 无法到达生产 VPC。"
+question: "哪中心设计提供跨账户传递分段路由？"
+options:
+  - { id: a, text: "每配对管理全网状 VPC 对等连接" }
+  - { id: b, text: "网络账户中转网关经 RAM 共享，按环境类分路由表" }
+  - { id: c, text: "全部跨 VPC 流量经公共互联网网关路由" }
+  - { id: d, text: "一扁平 VPC 直纳每工作负载" }
+explanation:
+  correct: "共享中转网关中心传递路由，路由表分段跨账户强制环境分离。"
+  wrong:
+    a: "对等不传递，全网状扩不到二十 VPC。"
+    c: "私有跨 VPC 流量公共互联网路由破坏隔离隐私。"
+    d: "一扁平 VPC 塌陷账户边界和分段。"

@@ -1,0 +1,31 @@
+id: encor-q-0072
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A remote SPAN session is configured from an access switch, but the analyzer on a distribution switch receives nothing. The dedicated RSPAN VLAN is blocked on an intervening trunk."
+question: "Which path element explains the failure?"
+options:
+  - { id: a, text: "Destination port saturation, because trunk blocking affects production forwarding only" }
+  - { id: b, text: "Source direction both, because RSPAN VLANs carry only received traffic by definition" }
+  - { id: c, text: "Flow exporter timeout, because mirrored frames age out at transit switches" }
+  - { id: d, text: "RSPAN VLAN carriage across trunks, because copies must cross every intervening trunk in that VLAN" }
+answer: [d]
+explanation:
+  correct: "RSPAN copies travel in a reserved VLAN over trunk links. A blocked VLAN breaks delivery to the remote destination even when the source session exists."
+  wrong:
+    a: "Destination saturation can drop copies, but the named trunk block is a delivery path fault before the destination."
+    b: "Direction selection controls source copies. Trunk VLAN carriage is a separate requirement."
+    c: "Flow exporters are not in the RSPAN copy path for mirrored frames."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3954.txt
+    title: "RFC 3954, Cisco Systems NetFlow Services Export Version 9 (IETF)"
+    checked: 2026-12-10
+    expect: ["NetFlow Services Export Version 9"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

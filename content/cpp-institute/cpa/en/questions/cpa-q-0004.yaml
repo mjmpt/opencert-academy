@@ -1,0 +1,31 @@
+id: cpa-q-0004
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A sensor average uses integer division and remainder on a negative correction value."
+question: "What does this program print?\n\n```cpp\n#include <iostream>\nint main() {\n    std::cout << -7 / 2 << std::endl;\n    std::cout << -7 % 2 << std::endl;\n    return 0;\n}\n```"
+options:
+  - { id: a, text: "-4 and 1" }
+  - { id: b, text: "-3 and -1" }
+  - { id: c, text: "3 and 1" }
+  - { id: d, text: "-3 and 1" }
+answer: [b]
+explanation:
+  correct: "Truncation toward zero gives -3, and the remainder takes the dividend sign, giving -1."
+  wrong:
+    a: "-4 and 1 would be floor division behaviour, but integer division truncates toward zero."
+    c: "3 and 1 are the positive results for 7, ignoring the negative operand sign rules."
+    d: "The quotient -3 is right, but the remainder follows the dividend sign and is -1, not 1."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
+    title: "C++ built-in operators, precedence, and associativity (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["precedence", "associativity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: a86-q-0072
+exam: hpe6-a86
+lang: es
+scenario: "Una auditoría de parque debe comparar la intención de VLAN permitidas en troncales en cincuenta switches frente al registro de VLAN sin leer configuraciones completas."
+question: "¿Qué patrón de salida es correcto?"
+options:
+  - { id: a, text: "show version en un switch extrapolado al parque" }
+  - { id: b, text: "Fotografías de luces de enlace por armario" }
+  - { id: c, text: "Conteos MAC solo desde el núcleo" }
+  - { id: d, text: "show running-config | include vlan trunk allowed en cada switch, comparado con el registro" }
+explanation:
+  correct: "Las líneas filtradas de troncal exponen la intención configurada por switch para una comparación directa con el registro, que es el patrón rápido de auditoría para la deriva del parque."
+  wrong:
+    a: "La salida de versión de un switch no demuestra nada sobre la intención troncal en los otros cuarenta y nueve."
+    b: "Las fotografías de indicadores no exponen la configuración de VLAN permitidas."
+    c: "Los conteos MAC del núcleo no pueden demostrar las listas de VLAN permitidas en troncales por switch."

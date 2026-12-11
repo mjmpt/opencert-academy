@@ -1,0 +1,16 @@
+id: pl300-q-0004
+exam: pl-300
+lang: de
+scenario: "Ein Bericht verwendet operative Werte in nahezu Echtzeit, die die Quelle in dem Moment widerspiegeln müssen, in dem ein Visual gerendert wird. Das Datenvolumen ist zu groß für einen Import."
+question: "Vervollständigen Sie den Modusnamen: Der Bericht verwendet ____-Speicherung, sodass jedes Visual die Quelle live abfragt."
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+explanation:
+  correct: "DirectQuery sendet die Abfrage des Visuals live an die Quelle, statt eine importierte Kopie zu lesen, was zu den Anforderungen an Aktualität und Umfang passt."
+  wrong:
+    a: "Import liest eine kopierte Momentaufnahme von der letzten Aktualisierung, nicht Live-Werte."
+    c: "Eine Live Connection präsentiert ein entferntes semantisches Modell, statt diese Quelle pro Visual abzufragen."
+    d: "Composite ist nicht der hier gefragte Name für den Live-Modus pro Tabelle."

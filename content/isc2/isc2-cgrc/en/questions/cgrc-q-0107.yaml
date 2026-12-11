@@ -1,0 +1,31 @@
+id: cgrc-q-0107
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two milestones slipped twice with no escalation. The items remain at working level. What mechanism should have fired?"
+question: "What mechanism responds to repeated milestone slips?"
+options:
+  - { id: a, text: "Longer slip tolerance" }
+  - { id: b, text: "Silent rescheduling in the tracker" }
+  - { id: c, text: "Aging thresholds escalating to authorizers for intervention or fresh acceptance" }
+  - { id: d, text: "Assessor reminders" }
+answer: [c]
+explanation:
+  correct: "Aging rules route stale risk decisions upward while choices remain. Silent slips transfer acceptance by neglect instead of decision."
+  wrong:
+    a: "Tolerance without escalation hides deterioration."
+    b: "Tracker edits do not accept risk legitimately."
+    d: "Reminders lack governance authority."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

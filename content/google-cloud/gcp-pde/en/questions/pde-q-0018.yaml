@@ -1,0 +1,35 @@
+id: pde-q-0018
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reporting migration switches readers to the new warehouse on Monday. By Wednesday finance finds silent differences that a comparison period would have caught."
+question: "Which safeguard was missing?"
+options:
+  - { id: a, text: "A larger weekend window" }
+  - { id: b, text: "Dual run comparing old and new outputs under real load before readers move" }
+  - { id: c, text: "Faster replication from source to target" }
+  - { id: d, text: "More application servers during cutover" }
+answer: [b]
+explanation:
+  correct: "Dual run produces both outputs for comparison under real load, surfacing divergence before readers depend on the new system."
+  wrong:
+    a: "A longer window does not compare outputs, it only adds time."
+    c: "Speed does not prove contents agree."
+    d: "Server count does not validate data equivalence."
+sources:
+  - url: https://cloud.google.com/storage-transfer-service/docs/overview
+    title: "Storage Transfer Service overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["transfer"]
+  - url: https://cloud.google.com/datastream/docs/overview
+    title: "Datastream overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Datastream"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

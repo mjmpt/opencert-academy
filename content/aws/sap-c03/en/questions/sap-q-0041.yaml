@@ -1,0 +1,30 @@
+id: sap-q-0041
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a multi select review, the team must identify policies that only cap permissions and never grant access by themselves. Select TWO."
+question: "Which two policy types are caps rather than grants?"
+options:
+  - { id: a, text: "Identity based policies attached to a role" }
+  - { id: b, text: "Service control policies attached to an organisation unit" }
+  - { id: c, text: "Resource based policies attached to an S3 bucket" }
+  - { id: d, text: "Permissions boundaries attached to a user or role" }
+answer: [b, d]
+explanation:
+  correct: "SCPs cap accounts in the organisation and permissions boundaries cap a principal, neither grants any action by itself."
+  wrong:
+    a: "Identity based policies grant permissions and are not caps."
+    c: "Resource based policies grant named principals access to the resource."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "Policy evaluation logic (AWS IAM)"
+    checked: 2026-12-10
+    expect: ["policy evaluation logic", "explicit deny"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

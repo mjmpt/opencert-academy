@@ -1,0 +1,35 @@
+id: pmle-q-0070
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A hiring model shows equal overall accuracy but lower pass rates for one group at the operating threshold. Recruiters also cannot explain rejections."
+question: "Where should the responsible AI assessment focus first?"
+options:
+  - { id: a, text: "A larger model to average away gaps" }
+  - { id: b, text: "Group error rates at the operating threshold, label and proxy audits, and explanation limits" }
+  - { id: c, text: "Attribution charts as proof of fairness" }
+  - { id: d, text: "Removing demographic measurement entirely" }
+answer: [b]
+explanation:
+  correct: "Bias can enter labels, samples, proxies and thresholds, and attributions alone cannot prove fairness, so mechanism audits come first."
+  wrong:
+    a: "Bigger models can faithfully learn distorted labels and thresholds."
+    c: "Attribution limits explicitly prevent fairness proof from explanations alone."
+    d: "Unmeasured groups cannot be audited for harm."
+sources:
+  - url: https://docs.cloud.google.com/gemini/platform/models/safety/responsible-ai
+    title: "Responsible AI (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Responsible AI"]
+  - url: https://docs.cloud.google.com/vertex-ai/docs/explainable-ai/overview
+    title: "Introduction to Vertex Explainable AI (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Vertex Explainable AI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

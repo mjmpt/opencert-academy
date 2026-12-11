@@ -1,0 +1,31 @@
+id: encor-q-0073
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The analyzer sits in another building across routed core links. The team needs mirrored traffic delivered over Layer 3 without reserving a capture VLAN across every trunk between buildings."
+question: "Which mirroring method fits the routed separation?"
+options:
+  - { id: a, text: "Local SPAN with a longer analyzer cable routed through the core as Ethernet" }
+  - { id: b, text: "ERSPAN encapsulating copied frames in GRE toward the remote analyzer over routed reachability" }
+  - { id: c, text: "BPDU guard on the analyzer port so copies arrive without flooding" }
+  - { id: d, text: "Static NAT for analyzer frames so routed cores treat copies as published servers" }
+answer: [b]
+explanation:
+  correct: "ERSPAN carries mirrored frames inside GRE IP packets across routed networks to a remote analyzer destination."
+  wrong:
+    a: "Local SPAN destination ports are on one switch. A cable through routed cores does not extend local mirroring."
+    c: "Guard features block unexpected BPDUs on edge ports. They do not create routed capture delivery."
+    d: "NAT translates routed endpoints. It does not encapsulate mirrored frames for remote analysis."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3176.txt
+    title: "RFC 3176, sFlow: A Method for Monitoring Traffic (IETF)"
+    checked: 2026-12-10
+    expect: ["sFlow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

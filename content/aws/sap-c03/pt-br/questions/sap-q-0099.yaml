@@ -1,0 +1,16 @@
+id: sap-q-0099
+exam: sap-c03
+lang: pt-br
+scenario: "Uma atualização de template para uma pilha com estado de banco de dados está prestes a ser aplicada. Ninguém pré-visualizou se ela atualiza no lugar, ou substitui a instância do banco de dados."
+question: "Qual operação de IaC deve preceder a aplicação em produção?"
+options:
+  - { id: a, text: "Criar um conjunto de mudanças e revisar as ações por recurso, com políticas de snapshot e de substituição decididas para recursos com estado" }
+  - { id: b, text: "Aplicar diretamente, porque a validação do template passou" }
+  - { id: c, text: "Excluir e recriar a pilha durante o horário comercial" }
+  - { id: d, text: "Desativar a reversão, para que a atualização comite mais rápido" }
+explanation:
+  correct: "Conjuntos de mudanças pré-visualizam o comportamento de substituição antes da execução, e políticas deliberadas de snapshot ou retenção protegem dados com estado durante as atualizações."
+  wrong:
+    b: "A validação de sintaxe não revela o impacto de substituição de recursos."
+    c: "Excluir e recriar arrisca caminhos de dados e indisponibilidade, sem revisão."
+    d: "Desativar a reversão remove proteção, sem abordar o risco de substituição."

@@ -1,0 +1,16 @@
+id: dbx-q-0002
+exam: dbx-genai
+lang: pt-br
+scenario: "Um ticket classificado retorna a palavra de categoria certa dentro de uma frase que também contém um pedido de desculpas e uma pergunta de acompanhamento."
+question: "Que mudança evita mais diretamente que prosa explicativa quebre o registro do ticket?"
+options:
+  - { id: a, text: "Especifique campos nomeados com valores permitidos e um objeto de exemplo, e depois valide a resposta em código" }
+  - { id: b, text: "Peça que o modelo tome cuidado e retorne um parágrafo curto que o fluxo consiga interpretar" }
+  - { id: c, text: "Liste os campos obrigatórios em prosa, sem exemplo e sem valores permitidos" }
+  - { id: d, text: "Aceite a explicação mais longa como resposta e remova a pontuação antes de analisar" }
+explanation:
+  correct: "Uma resposta formatada é um contrato com seu consumidor. Campos nomeados, valores enumerados, um exemplo concreto e validação em código tornam a conformidade testável, enquanto pedidos em prosa deixam a análise ao acaso."
+  wrong:
+    b: "Prosa curta convida o parser a adivinhar a estrutura pela redação, o que quebra na próxima resposta."
+    c: "Nomes de campos sem valores permitidos ainda permitem categorias inventadas e chaves extras."
+    d: "Explicações longas enterram o registro e remover pontuação não recupera campos ausentes."

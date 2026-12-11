@@ -1,0 +1,31 @@
+id: encor-q-0082
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A RESTCONF client needs to replace one interface resource and later delete a test interface. The URI path follows the YANG model tree for interfaces."
+question: "Which verb mapping is correct?"
+options:
+  - { id: a, text: "GET replaces resources and DELETE retrieves modeled state for one interface" }
+  - { id: b, text: "POST always deletes and PUT always reads interface resources in RESTCONF" }
+  - { id: c, text: "PUT replaces the addressed resource and DELETE removes the addressed resource, while GET reads it" }
+  - { id: d, text: "PATCH cannot modify modeled resources because RESTCONF is read only over HTTPS" }
+answer: [c]
+explanation:
+  correct: "RESTCONF maps HTTP verbs to resource operations. GET reads, PUT replaces, PATCH partially modifies and DELETE removes addressed modeled resources."
+  wrong:
+    a: "GET is the read verb. DELETE removes resources rather than retrieving state."
+    b: "POST semantics depend on the addressed collection or action. The named replace and delete operations are PUT and DELETE."
+    d: "RESTCONF supports write operations over HTTPS subject to authorization and datastore rules."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040.txt
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

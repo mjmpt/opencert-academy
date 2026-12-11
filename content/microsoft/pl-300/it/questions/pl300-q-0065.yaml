@@ -1,0 +1,16 @@
+id: pl300-q-0065
+exam: pl-300
+lang: it
+scenario: "Un elemento visivo deve permettere agli utenti di cambiare tra Sales, Quantity e Margin da uno slicer."
+question: "Completi il nome dello schema DAX: l'elenco di commutazione costruito con voci NAMEOF è un parametro ____."
+options:
+  - { id: a, text: "MeasureOnly" }
+  - { id: b, text: "SwitchList" }
+  - { id: c, text: "DynamicTable" }
+  - { id: d, text: "Field" }
+explanation:
+  correct: "Un parametro di campo contiene riferimenti NAMEOF a campi selezionabili e si lega a un elemento visivo in modo che uno slicer possa cambiarli."
+  wrong:
+    a: "MeasureOnly non è il nome del tipo di parametro di campo in Power BI."
+    b: "SwitchList non è il nome del parametro integrato."
+    c: "DynamicTable non è il nome della funzionalità dei parametri."

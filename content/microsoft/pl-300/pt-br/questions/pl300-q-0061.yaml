@@ -1,0 +1,16 @@
+id: pl300-q-0061
+exam: pl-300
+lang: pt-br
+scenario: "Um apresentador precisa mostrar a mesma página primeiro para todas as regiões e depois filtrada para o Oeste, sem duplicar a página."
+question: "Qual recurso apresenta os dois estados a partir de uma página? (Escolha uma.)"
+options:
+  - { id: a, text: "Uma segunda cópia de cada visual" }
+  - { id: b, text: "Um layout de telefone" }
+  - { id: c, text: "Uma linha constante" }
+  - { id: d, text: "Favoritos capturados para cada estado, acionados por botões" }
+explanation:
+  correct: "Favoritos armazenam o estado completo da página, então botões podem apresentar a mesma página sob filtros salvos diferentes."
+  wrong:
+    a: "Visuais duplicados bifurcam a manutenção e não são o padrão de favoritos."
+    b: "O layout de telefone rearranja visuais para telas pequenas em vez de apresentar estados."
+    c: "Linhas constantes são auxílios de referência de análise, não estados salvos de página."

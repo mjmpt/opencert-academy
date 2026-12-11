@@ -1,0 +1,15 @@
+id: pl300-q-0020
+exam: pl-300
+lang: ko
+scenario: "고객 조회에 일치가 없어도 Orders는 모든 행을 유지해야 합니다. 일치하지 않는 주문은 삭제가 아니라 검토가 필요합니다."
+question: "적합한 선택 두 가지는 무엇입니까? (두 개를 선택하십시오.)"
+options:
+  - { id: a, text: "Orders에서 Customers로 inner 결합" }
+  - { id: b, text: "Orders에서 Customers로 left outer 결합" }
+  - { id: c, text: "모델이 필요로 하는 고객 필드만 확장합니다" }
+  - { id: d, text: "확장 후 null 고객 행을 삭제합니다" }
+explanation:
+  correct: "left outer 결합은 모든 주문 행을 보존하고 필요한 조회 필드만 확장하면 null이 검토용으로 보이게 남으면서 팩트가 날씬하게 유지됩니다."
+  wrong:
+    a: "inner 결합은 고객 조회가 누락된 주문을 삭제합니다."
+    d: "null 행을 삭제하면 검토해야 할 매출이 제거됩니다."

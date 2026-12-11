@@ -1,0 +1,31 @@
+id: encor-q-0078
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A template variable for the management VLAN was typed incorrectly for one site group. The same error reaches every device in that group while other groups remain compliant."
+question: "Which central management risk does this illustrate?"
+options:
+  - { id: a, text: "Devices forward traffic independently, so templates can never affect more than one switch" }
+  - { id: b, text: "Manual CLI is always safer because errors never repeat across devices" }
+  - { id: c, text: "Central templates scale both correct settings and mistakes, requiring preview and pilot scopes" }
+  - { id: d, text: "Compliance checks prevent incorrect variables from being resolved at deployment time" }
+answer: [c]
+explanation:
+  correct: "Templated consistency magnifies the effect of a variable error across the scoped group. Preview diffs and pilot deployment limit blast radius before estate rollout."
+  wrong:
+    a: "Local forwarding continues from running state. The risk is that wrong state was consistently applied."
+    b: "Manual repetition also repeats errors, often less visibly. The issue is scope control for centralized pushes."
+    d: "Compliance detects drift after application. It does not correct a wrong variable during resolution by itself."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040.txt
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0018
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A leaver keeps a laptop for six months because returning equipment belongs to no checklist step."
+question: "Which lifecycle gate has failed?"
+options:
+  - { id: a, text: "Monthly antivirus signature updates" }
+  - { id: b, text: "Visitor badge printing at reception" }
+  - { id: c, text: "Procurement pricing of replacement laptops" }
+  - { id: d, text: "Recall tied to the leaver process with custodian handover recorded" }
+answer: [d]
+explanation:
+  correct: "Issue and recall hand offs need gates tied to leaving events so devices return or are formally reassigned."
+  wrong:
+    a: "Updates do not establish custody or return of the physical device."
+    b: "Reception badges do not track laptop custody after employment ends."
+    c: "Purchase pricing does not govern equipment recall at leaving."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

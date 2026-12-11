@@ -1,0 +1,31 @@
+id: cgrc-q-0140
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A patch within existing approved parameters is tested, recorded and updates the baseline version. No boundary or control duty changes. How is it handled?"
+question: "How should parameter internal changes be processed?"
+options:
+  - { id: a, text: "Full reassessment and authorizer approval" }
+  - { id: b, text: "Emergency retrospective review" }
+  - { id: c, text: "Denial pending next authorization" }
+  - { id: d, text: "Standard minor handling with records and baseline update" }
+answer: [d]
+explanation:
+  correct: "Minor changes follow standard records when parameters and duties remain intact. Proportional handling preserves rigor where consequences warrant it."
+  wrong:
+    a: "Full cycles for parameter work waste assurance capacity."
+    b: "Emergency paths require urgency criteria absent here."
+    c: "Denial punishes routine maintenance without risk basis."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management of Information Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

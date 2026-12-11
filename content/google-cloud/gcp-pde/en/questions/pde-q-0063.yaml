@@ -1,0 +1,35 @@
+id: pde-q-0063
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Under a slots edition, off peak utilisation is high but peak queues grow. A consultant proposes only partition pruning."
+question: "Which lever pair matches the pricing model?"
+options:
+  - { id: a, text: "Buy the largest commitment available immediately" }
+  - { id: b, text: "Delete reservations to return to chaos" }
+  - { id: c, text: "Right size slot reservations and assignments to measured peaks, while still removing waste queries" }
+  - { id: d, text: "Ignore slot utilisation and only reduce bytes scanned" }
+answer: [c]
+explanation:
+  correct: "Slot editions bill capacity over time, so reservation sizing per workload peak is primary, with waste removal keeping honest peaks small."
+  wrong:
+    a: "Maximum commitments before measuring peaks lock in waste."
+    b: "Removing reservations abandons workload control."
+    d: "Bytes scanned do not set slot capacity economics directly."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/slots
+    title: "Understand slots in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["slot"]
+  - url: https://cloud.google.com/bigquery/docs/best-practices-costs
+    title: "Estimate and control costs in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["cost"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

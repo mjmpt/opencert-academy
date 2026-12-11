@@ -1,0 +1,16 @@
+id: sscp-q-0136
+exam: isc2-sscp
+lang: es
+scenario: "Los escáneres de almacén se comparten entre turnos y portan sesiones residuales de clientes entre personas operadoras."
+question: "¿Qué modelo y rutina encajan?"
+options:
+  - { id: a, text: "Contenedor personal por escáner" }
+  - { id: b, text: "Perfil de quiosco de dispositivo compartido con fin de sesión y limpieza de datos en el traspaso entre turnos" }
+  - { id: c, text: "Navegación no gestionada para personas operadoras" }
+  - { id: d, text: "Borrado completo tras cada escaneo sin importar qué" }
+explanation:
+  correct: "Los dispositivos operativos compartidos necesitan perfiles bloqueados y una limpieza determinista en el traspaso entre usuarios."
+  wrong:
+    a: "Los contenedores personales individuales no coinciden con hardware compartido por turnos."
+    c: "La navegación no gestionada excede las funciones del escáner."
+    d: "Borrar tras cada transacción puede ser desproporcionado donde basta la limpieza de sesión."

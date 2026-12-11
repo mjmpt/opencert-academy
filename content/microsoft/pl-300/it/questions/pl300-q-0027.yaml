@@ -1,0 +1,17 @@
+id: pl300-q-0027
+exam: pl-300
+lang: it
+scenario: "L'aggiornamento di un dataset pubblicato non riesce ai passaggi di combinazione che funzionavano in Desktop. Le origini comprendono un warehouse e una condivisione di file."
+question: "Quali due controlli sono pertinenti? (Ne scelga due.)"
+options:
+  - { id: a, text: "I segnalibri vengono pubblicati con il report" }
+  - { id: b, text: "I titoli degli elementi visivi usano caratteri più piccoli" }
+  - { id: c, text: "I livelli di privacy sono impostati in modo che le origini possano essere combinate" }
+  - { id: d, text: "Credenziali del servizio e raggiungibilità tramite gateway per ciascuna origine" }
+  - { id: e, text: "La pagina del report ha un layout per telefono" }
+explanation:
+  correct: "Il comportamento di combinazione dipende dai livelli di privacy, e l'aggiornamento nel servizio dipende da credenziali e raggiungibilità tramite gateway che il successo in Desktop non prova."
+  wrong:
+    a: "I segnalibri archiviano viste e non influiscono sulla combinazione delle origini."
+    b: "Le scelte dei caratteri non influiscono sul comportamento delle credenziali o della privacy delle query."
+    e: "Il layout per telefono è presentazione, non correlato ai passaggi di combinazione dell'aggiornamento."

@@ -1,0 +1,31 @@
+id: cpa-q-0023
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A status enumeration assigns an explicit starting value and then jumps."
+question: "What integer value does Level::mid hold in this definition?\n\n```cpp\nenum class Level : int { low = 2, mid, high = 9 };\n```"
+options:
+  - { id: a, text: "2" }
+  - { id: b, text: "3" }
+  - { id: c, text: "9" }
+  - { id: d, text: "10" }
+answer: [b]
+explanation:
+  correct: "Enumerators without an explicit value continue from the previous value plus one, so mid is 3."
+  wrong:
+    a: "2 belongs to low, the explicitly assigned enumerator."
+    c: "9 belongs to high, which has an explicit value after mid."
+    d: "10 would follow high plus one, but mid is declared before high."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
+    title: "Built-in types (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Built-in types", "integral"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jncis-q-0076
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-9.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two equal speed links form one logical ae interface with LACP. One member link fails and traffic continues over the survivor with no routing change."
+question: "Which mechanism handled the failure?"
+options:
+  - { id: a, text: "VRRP mastership change" }
+  - { id: b, text: "Virtual Chassis mastership promotion" }
+  - { id: c, text: "BFD session expiry" }
+  - { id: d, text: "LAG member loss inside a bundle" }
+answer: [d]
+explanation:
+  correct: "A LAG presents member links as one logical interface. Losing a member reduces capacity and rehashes flows over survivors at Layer 2, with no gateway or routing protocol event required."
+  wrong:
+    a: "VRRP changes gateway mastership between routers, not bundle members."
+    b: "Virtual Chassis promotion replaces a failed member switch Routing Engine role."
+    c: "BFD signals routing protocols after detection; it does not carry the bundle traffic."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-ethernet-switches/topics/topic-map/switches-interface-aggregated.html
+    title: "Aggregated Ethernet Interfaces Overview (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Link Aggregation Group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

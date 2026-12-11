@@ -1,0 +1,16 @@
+id: sscp-q-0059
+exam: isc2-sscp
+lang: es
+scenario: "Un proveedor anuncia que un parche está corregido, el ticket se cierra, y un nuevo escaneo aún informa de la configuración explotable."
+question: "¿Qué debe ocurrir antes del cierre?"
+options:
+  - { id: a, text: "Elimine las credenciales del escáner para detener los informes" }
+  - { id: b, text: "Confíe en el anuncio del proveedor frente a la evidencia local" }
+  - { id: c, text: "Valide con evidencia de nuevo escaneo o prueba dirigida e investigue la discrepancia" }
+  - { id: d, text: "Vuelva a abrir las negociaciones de precios" }
+explanation:
+  correct: "El cierre exige evidencia local de verificación, y los hallazgos persistentes necesitan investigación de la discrepancia."
+  wrong:
+    a: "Retirar el acceso al escáner oculta el riesgo en lugar de corregirlo."
+    b: "La garantía del proveedor no prueba que este entorno esté remediado."
+    d: "Las conversaciones comerciales no confirman la remediación técnica."

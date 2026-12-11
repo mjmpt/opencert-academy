@@ -1,0 +1,31 @@
+id: sscp-q-0015
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A control standard cites a retired product, named owner left the firm, and the quarterly export comparison has not run for a year."
+question: "Which maintenance actions are needed first?"
+options:
+  - { id: a, text: "Transfer ownership to the auditor for independence" }
+  - { id: b, text: "Wait for the annual audit to rediscover the gaps" }
+  - { id: c, text: "Update the standard, assign a new owner, and restore evidence comparisons with review triggers" }
+  - { id: d, text: "Replace every control with new products immediately" }
+answer: [c]
+explanation:
+  correct: "Maintained controls need current standards, accountable owners and scheduled evidence checks triggered by change as well as calendar dates."
+  wrong:
+    a: "Auditors must stay independent and cannot own the controls they assess."
+    b: "Waiting repeats the neglect that let drift and orphaned ownership persist."
+    d: "Wholesale replacement ignores which controls still address valid requirements."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

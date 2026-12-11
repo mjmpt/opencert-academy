@@ -1,0 +1,17 @@
+id: pl300-q-0027
+exam: pl-300
+lang: de
+scenario: "Die Aktualisierung eines veröffentlichten Datasets schlägt an Kombinierschritten fehl, die in Desktop funktioniert haben. Die Quellen umfassen ein Warehouse und eine Dateifreigabe."
+question: "Welche zwei Prüfungen sind relevant? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Lesezeichen werden mit dem Bericht veröffentlicht" }
+  - { id: b, text: "Visual-Titel verwenden kleinere Schriftarten" }
+  - { id: c, text: "Datenschutzstufen sind so gesetzt, dass die Quellen kombiniert werden dürfen" }
+  - { id: d, text: "Dienst-Anmeldeinformationen und Gateway-Erreichbarkeit für jede Quelle" }
+  - { id: e, text: "Die Berichtsseite hat ein Telefon-Layout" }
+explanation:
+  correct: "Das Kombinationsverhalten hängt von Datenschutzstufen ab, und die Dienst-Aktualisierung hängt von Anmeldeinformationen und Gateway-Erreichbarkeit ab, die ein Erfolg in Desktop nicht beweist."
+  wrong:
+    a: "Lesezeichen speichern Ansichten und beeinflussen das Kombinieren von Quellen nicht."
+    b: "Schriftauswahlen beeinflussen das Verhalten bei Abfrage-Anmeldeinformationen oder Datenschutz nicht."
+    e: "Das Telefon-Layout ist Darstellung und steht in keiner Beziehung zu den Kombinierschritten der Aktualisierung."

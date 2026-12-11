@@ -1,0 +1,16 @@
+id: pl300-q-0044
+exam: pl-300
+lang: zh-hans
+scenario: "增长率比率卡片在用户筛选到上年无销售的地区时显示错误。"
+question: "哪项改变使卡片改为显示诚实空白？（选择一项。）"
+options:
+  - { id: a, text: "以斜杠运算符取代 DIVIDE" }
+  - { id: b, text: "使用 DIVIDE，并以 BLANK 作为缺失分母的替代结果" }
+  - { id: c, text: "在零处添加常量线" }
+  - { id: d, text: "以红色字体格式化卡片" }
+explanation:
+  correct: "当分母为空白或零时 DIVIDE 返回所选替代结果，空上下文因此显示空白而非错误。"
+  wrong:
+    a: "直接除法会对零分母呈现错误。"
+    c: "参考线是视觉辅助，不能修复度量值错误。"
+    d: "字体颜色掩盖不了底层错误值。"

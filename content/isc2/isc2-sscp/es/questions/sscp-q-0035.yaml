@@ -1,0 +1,16 @@
+id: sscp-q-0035
+exam: isc2-sscp
+lang: es
+scenario: "Las personas usuarias aprueban peticiones push inesperadas repetidamente hasta que una petición concede a un atacante acceso a sistemas de finanzas."
+question: "¿Qué control aborda mejor la fatiga de aprobación de quienes aprueban?"
+options:
+  - { id: a, text: "Lectores biométricos solo en recepción" }
+  - { id: b, text: "Más peticiones push hasta que los usuarios respondan con cuidado" }
+  - { id: c, text: "Peticiones con coincidencia numérica más contexto y alertas ante aprobaciones anómalas" }
+  - { id: d, text: "Contraseñas más largas para usuarios de finanzas" }
+explanation:
+  correct: "La coincidencia numérica fuerza la atención hacia el inicio genuino, apoyada por comprobaciones de contexto y alertas de anomalías."
+  wrong:
+    a: "La biometría en recepción no gobierna el comportamiento de aprobación remota."
+    b: "Más peticiones aumentan la fatiga y las aprobaciones accidentales."
+    d: "La longitud de contraseña no detiene a una persona usuaria que aprueba una sesión viva."

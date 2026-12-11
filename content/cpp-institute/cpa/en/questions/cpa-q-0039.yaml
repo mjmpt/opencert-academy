@@ -1,0 +1,31 @@
+id: cpa-q-0039
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A verdict helper returns at the first failed guard."
+question: "What value does verdict(4, 0) return?\n\n```cpp\nint verdict(int first, int second) {\n    if (first <= 0) return -1;\n    if (second <= 0) return -2;\n    return 7;\n}\n```"
+options:
+  - { id: a, text: "-1" }
+  - { id: b, text: "-2" }
+  - { id: c, text: "7" }
+  - { id: d, text: "0" }
+answer: [b]
+explanation:
+  correct: "The first guard passes, the second guard fails, and the first executed return delivers -2."
+  wrong:
+    a: "-1 belongs to the first guard, but first equal to 4 passes that test."
+    c: "7 is reached only when both guards pass, which the zero second argument prevents."
+    d: "0 is not the value of any return statement executed on this path."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

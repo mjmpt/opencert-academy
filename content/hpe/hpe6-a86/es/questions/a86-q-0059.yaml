@@ -1,0 +1,16 @@
+id: a86-q-0059
+exam: hpe6-a86
+lang: es
+scenario: "Las operadoras necesitan acceso a comandos show a diario, mientras solo dos ingenieras senior pueden cambiar la configuración. Se crean cuentas locales en un switch CX."
+question: "¿Qué patrón de cuentas es correcto?"
+options:
+  - { id: a, text: "Una cuenta compartida de administrador para todas" }
+  - { id: b, text: "Cuentas de auditora con derechos completos de configuración para las operadoras diarias" }
+  - { id: c, text: "Cuentas con nombre de operadora en el grupo operators más cuentas de administrador solo para las ingenieras senior" }
+  - { id: d, text: "Ninguna contraseña hasta la primera revisión de incidente" }
+explanation:
+  correct: "Los grupos de usuarios locales CX separan la autoridad: las operadoras ejecutan trabajo operativo y show, las administradoras cambian la configuración, y las auditoras leen registros. Las cuentas con nombre de menor privilegio coinciden con esos papeles."
+  wrong:
+    a: "Las credenciales compartidas de administrador destruyen la responsabilidad y superan el menor privilegio para las operadoras diarias."
+    b: "La autoridad de auditora se centra en la lectura y no incluye derechos completos de configuración."
+    d: "La administración sin contraseña deja el dispositivo abierto desde la instalación en adelante."

@@ -1,0 +1,31 @@
+id: a86-q-0039
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.11]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VLAN is defined and routed on the core, and access ports are correct in a new classroom. Hosts in that VLAN cannot reach the gateway through the closet uplink."
+question: "Which check identifies the trunk fault?"
+options:
+  - { id: a, text: "Raise the PoE priority on classroom ports" }
+  - { id: b, text: "Change the spanning tree mode to legacy timers" }
+  - { id: c, text: "Compare the trunk allowed list on the uplink with the VLAN registry" }
+  - { id: d, text: "Inspect the printer for a static address conflict" }
+answer: [c]
+explanation:
+  correct: "A trunk allowed list that omits the VLAN stops its frames at that trunk. Comparing allowed lists with the registry names the omission directly."
+  wrong:
+    a: "PoE priority affects power allocation order, not VLAN carriage across a trunk."
+    b: "Spanning tree mode does not remove a VLAN from an allowed list."
+    d: "A printer address conflict would not block every host in the classroom VLAN."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

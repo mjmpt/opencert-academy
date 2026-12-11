@@ -1,0 +1,16 @@
+id: pl300-q-0021
+exam: pl-300
+lang: zh-hant
+scenario: "合併展開之後，列數從 100000 筆訂單跳升至 340000 列。訂單被複製了。"
+question: "最可能的成因是什麼？（請選一項。）"
+options:
+  - { id: a, text: "Orders 資料表改用 DAX 度量值即可" }
+  - { id: b, text: "left outer join 一定會讓列數變三倍" }
+  - { id: c, text: "展開步驟需要選取更多資料行" }
+  - { id: d, text: "查詢表有重複索引鍵，因此展開會乘增事實列" }
+explanation:
+  correct: "展開帶有重複索引鍵的查詢表，會將每筆事實列匹配至多筆維度列並墊高結果。"
+  wrong:
+    a: "度量值選擇不會改變查詢中的列數。"
+    b: "left outer join 保留左列；成長表示右側有非唯一相符項。"
+    c: "選取更多欄位不會乘增列數。"

@@ -1,0 +1,31 @@
+id: a86-q-0084
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a monitoring password rotation, three switches vanish from dashboards for a month while classrooms report no faults. Credentials in the polling platform were never updated."
+question: "Which routine design prevents the blind spot?"
+options:
+  - { id: a, text: "Rotate passwords silently and discover gaps from complaints" }
+  - { id: b, text: "Disable polling for switches with changed passwords" }
+  - { id: c, text: "Check dashboards only during outages" }
+  - { id: d, text: "Rotate device credentials and monitoring platform secrets in the same checklist motion, with reachability proof afterwards" }
+answer: [d]
+explanation:
+  correct: "Credential rotation must update management consumers in the same motion, proved by polling reachability, or managed devices become invisible by procedure."
+  wrong:
+    a: "Silent rotation manufactures blind spots by design."
+    b: "Unpolled switches are unmanaged switches for the gap duration."
+    c: "Outage only dashboard checks forfeit trending and early warning."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-12-10
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

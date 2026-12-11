@@ -1,0 +1,17 @@
+id: pl300-q-0017
+exam: pl-300
+lang: fr
+scenario: "Le nettoyage a supprimé 18 pour cent des lignes d'une extraction de commandes. Personne n'a documenté pourquoi."
+question: "Quelles deux étapes de vérification devraient suivre ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Reprofiler les colonnes nettoyées pour confirmer que les nombres d'erreurs et de vides se sont améliorés" }
+  - { id: b, text: "Augmenter chaque total de 18 pour cent en compensation" }
+  - { id: c, text: "Publier d'abord et laisser les utilisateurs signaler les écarts" }
+  - { id: d, text: "Supprimer les étapes de nettoyage et livrer des données brutes" }
+  - { id: e, text: "Comparer les nombres de lignes et de clés avant et après le nettoyage par rapport à la source" }
+explanation:
+  correct: "Les nombres avant et après plus un reprofilage prouvent ce que le nettoyage a modifié et si l'amélioration prévue a réellement eu lieu."
+  wrong:
+    b: "Gonfler les totaux d'un pourcentage deviné masque la perte de données."
+    c: "Publier un nettoyage non vérifié exporte le risque vers les utilisateurs du rapport."
+    d: "Revenir aux données brutes réintroduit les erreurs et les doublons que le nettoyage traitait."

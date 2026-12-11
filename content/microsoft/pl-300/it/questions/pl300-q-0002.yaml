@@ -1,0 +1,17 @@
+id: pl300-q-0002
+exam: pl-300
+lang: it
+scenario: "Un team deve aggiornare report da un database nella rete locale per 40 utenti. L'aggiornamento deve sopravvivere all'applicazione di patch a qualsiasi singolo server."
+question: "Quali due azioni supportano un aggiornamento affidabile? (Ne scelga due.)"
+options:
+  - { id: a, text: "Archiviare le credenziali dell'origine dati nelle impostazioni del dataset pubblicato" }
+  - { id: b, text: "Modificare le credenziali entro ciascun file di report prima della pubblicazione" }
+  - { id: c, text: "Importare i dati manualmente ogni mattina da Desktop" }
+  - { id: d, text: "Usare la modalità gateway personal sul laptop dell'analista principale" }
+  - { id: e, text: "Installare il gateway standard su server affidabili e raggrupparli in un cluster" }
+explanation:
+  correct: "La modalità gateway standard supporta i cluster per la resilienza, e le credenziali pubblicate vengono gestite nelle impostazioni del dataset nel servizio."
+  wrong:
+    b: "I file di report non recano l'archivio di credenziali del servizio usato dall'aggiornamento pianificato."
+    c: "Le importazioni manuali del mattino non forniscono un aggiornamento pianificato affidabile per 40 utenti."
+    d: "La modalità personal dipende da una persona e da un computer, il che contraddice il requisito di resilienza."

@@ -1,0 +1,16 @@
+id: dbx-q-0169
+exam: dbx-genai
+lang: pt-br
+scenario: "Pontuações de correção caem após uma atualização de corpus enquanto especialistas dizem que respostas melhoraram."
+question: "Qual auditoria deve preceder culpar a aplicação por pontuações de correção caindo?"
+options:
+  - { id: a, text: "Execute juízes de correção por resposta esperada em tráfego ao vivo nu sem referências" }
+  - { id: b, text: "Proíba verdade de referência em toda parte e perca evidência profunda de correção offline" }
+  - { id: c, text: "Confie em pontuações de referências obsoletas após atualizações corretas de corpus mudarem a verdade" }
+  - { id: d, text: "Classifique juízes pela necessidade de referência, reservando juízes de resposta esperada para conjuntos rotulados" }
+explanation:
+  correct: "Juízes baseados em referência comparam saídas com respostas esperadas conhecidas. Juízes sem referência e baseados em código pontuam propriedades intrínsecas ao vivo, e verdade de referência obsoleta pode inverter resultados de outro modo corretos."
+  wrong:
+    a: "Sem referência não há alvo de comparação, então pontuações de correção viram impressões."
+    b: "Recusar referências em toda parte entrega a evidência pré-lançamento de qualidade mais profunda."
+    c: "Respostas esperadas obsoletas penalizam comportamento novo correto após fontes atualizarem."

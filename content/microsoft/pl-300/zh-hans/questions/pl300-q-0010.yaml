@@ -1,0 +1,16 @@
+id: pl300-q-0010
+exam: pl-300
+lang: zh-hans
+scenario: "剖析 Orders 查询显示 Amount 列有 12 个错误值，CustomerID 键列有 400 个空值。"
+question: "哪种应对与证据相符？（选择一项。）"
+options:
+  - { id: a, text: "隐藏两列并照常发布" }
+  - { id: b, text: "从模型中删除 Orders 表" }
+  - { id: c, text: "将每个错误替换为零并加载模型" }
+  - { id: d, text: "在关系前修复空键，并按数量与原因调查金额错误" }
+explanation:
+  correct: "空键值会破坏关系和联接，而少量错误应在选择补救前隔离并量化。"
+  wrong:
+    a: "隐藏列不会修复损坏的键或错误金额。"
+    b: "删除事实表会删掉报告要呈现的数据。"
+    c: "笼统替换零会掩盖金额问题，对空键毫无帮助。"

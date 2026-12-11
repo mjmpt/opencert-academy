@@ -1,0 +1,31 @@
+id: a86-q-0021
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer must push switch images and archive configurations to a server across an untrusted path. Available choices include FTP and SFTP."
+question: "Which choice is appropriate and why?"
+options:
+  - { id: a, text: "SFTP, because it runs over SSH on port 22 with authentication and encryption" }
+  - { id: b, text: "FTP, because it is faster and widely supported" }
+  - { id: c, text: "Telnet, because it encrypts session credentials by design" }
+  - { id: d, text: "TFTP over TCP port 23 for authenticated transfers" }
+answer: [a]
+explanation:
+  correct: "SFTP transfers files inside an SSH session with server authentication and encryption, making it the credited choice for configuration archives and images across untrusted paths."
+  wrong:
+    b: "FTP sends credentials and data in clear text and is unsuitable for sensitive transfers on untrusted paths."
+    c: "Telnet is clear text and does not encrypt credentials."
+    d: "TFTP typically uses UDP port 69 without authentication, and port 23 is Telnet."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc959.txt
+    title: "RFC 959, File Transfer Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["File Transfer Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

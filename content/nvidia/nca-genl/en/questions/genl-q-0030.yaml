@@ -1,0 +1,35 @@
+id: genl-q-0030
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.10]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A retention team can contact only the top 200 scored customers per week. A deep neural model improves global accuracy slightly over a simple baseline."
+question: "What evaluation matches the operational decision?"
+options:
+  - { id: a, text: "Global accuracy alone because the team acts on all scored customers equally" }
+  - { id: b, text: "Training loss, because lower loss guarantees a better contact list" }
+  - { id: c, text: "The largest model by default because capacity should help every metric" }
+  - { id: d, text: "Precision at the reachable contact depth, with segment failure analysis, compared against the simple baseline on the same budget" }
+answer: [d]
+explanation:
+  correct: "Teams act on ranked lists within a contact budget, so precision at that depth measures the decision actually made."
+  wrong:
+    a: "Global scores weight customers the team can never contact and ignore list quality at the operating point."
+    b: "Training loss describes optimisation progress, not precision in the weekly reachable list."
+    c: "Model size is a cost choice that must beat the baseline on the operational metric to justify itself."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

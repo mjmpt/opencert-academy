@@ -1,0 +1,31 @@
+id: encor-q-0100
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Malware traffic uses a permitted web port to reach a command channel. A port based ACL allows it because destination port 443 is approved for business browsing."
+question: "Which control concept addresses application abuse inside an allowed port?"
+options:
+  - { id: a, text: "Next generation firewall application and threat inspection identifying the application behavior beyond the port" }
+  - { id: b, text: "Larger ACL sequence numbers, because later permits override application payloads" }
+  - { id: c, text: "MACsec link encryption, because encrypted frames cannot carry unauthorized applications" }
+  - { id: d, text: "Interface descriptions, because naming a port changes its application classification" }
+answer: [a]
+explanation:
+  correct: "NGFW inspection evaluates application, user and threat context inside permitted flows instead of trusting the destination port alone."
+  wrong:
+    b: "Sequence order controls ACL matching. It does not add application inspection depth."
+    c: "Link encryption protects frames on a wire. It does not authorize application behavior inside the flow."
+    d: "Descriptions document intent for humans. They do not change policy inspection."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "RFC 8446, The Transport Layer Security Protocol Version 1.3 (IETF)"
+    checked: 2026-12-10
+    expect: ["Transport Layer Security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

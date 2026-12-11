@@ -1,0 +1,31 @@
+id: pmle-q-0076
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After launch, summary quality complaints rise following simultaneous prompt and model version changes. Evaluation exists only from launch day."
+question: "What continuous testing design separates the causes?"
+options:
+  - { id: a, text: "Annual offline evaluation on the launch set" }
+  - { id: b, text: "Versioned gold sets plus scheduled live scoring labelled by model, prompt and index versions" }
+  - { id: c, text: "Complaint counts only" }
+  - { id: d, text: "Bigger evaluation samples from the old prompt" }
+answer: [b]
+explanation:
+  correct: "Continuous evaluation with versioned sets and per version trends attributes quality movement to the axis that changed."
+  wrong:
+    a: "Stale launch evaluation cannot diagnose later changes."
+    c: "Complaints lag and lack controlled comparisons."
+    d: "More old prompt samples still test the wrong version."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+    title: "Model evaluation in Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Model evaluation in Gemini platform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

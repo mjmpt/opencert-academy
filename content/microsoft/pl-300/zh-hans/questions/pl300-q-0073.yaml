@@ -1,0 +1,16 @@
+id: pl300-q-0073
+exam: pl-300
+lang: zh-hans
+scenario: "少数大订单使均值偏斜时，为描述典型订单，DAX 提供中位数迭代器 ____。"
+question: "补全函数：Median Order Value 在事实行上使用 ____X。"
+options:
+  - { id: a, text: "MEDIANX" }
+  - { id: b, text: "AVERAGEX" }
+  - { id: c, text: "PERCENTILEX.INC" }
+  - { id: d, text: "MEDIAN" }
+explanation:
+  correct: "MEDIANX 迭代行评估表达式并返回中位数，比平均值更抗偏斜。"
+  wrong:
+    b: "AVERAGEX 返回均值，仍对大订单敏感。"
+    c: "PERCENTILEX.INC 返回所选百分位而非所问中位数。"
+    d: "MEDIAN 对单个列进行聚合；空格位置要求的是逐行迭代形式 MEDIANX。"

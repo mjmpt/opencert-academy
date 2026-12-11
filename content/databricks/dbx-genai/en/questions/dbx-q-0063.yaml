@@ -1,0 +1,35 @@
+id: dbx-q-0063
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Card numbers appear inside otherwise legitimate billing answers."
+question: "Which action best fits card numbers inside legitimate billing help?"
+options:
+  - { id: a, text: "Add one output safety filter and declare every attack path covered" }
+  - { id: b, text: "Tell the model in the prompt to ignore instructions hidden in documents" }
+  - { id: c, text: "Place managed and custom checks at input, retrieval, output, and tool boundaries with stated actions" }
+  - { id: d, text: "Block every sensitive pattern even where masking preserves legitimate help" }
+answer: [c]
+explanation:
+  correct: "Guardrails sit on trust boundaries. Managed checks cover unsafe content, jailbreaks, hallucinations, and sensitive data, while custom rules handle local harms such as codenames, each with a stated block or mask action."
+  wrong:
+    a: "An output filter misses injection that already steered retrieval and tool calls."
+    b: "Prompt wishes are the weakest single defence against document borne instructions."
+    d: "Blanket blocking breaks legitimate interactions that masking would keep safe and useful."
+sources:
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+    title: "Guardrails for AI services (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Guardrails for AI services"]
+  - url: https://docs.databricks.com/aws/en/ai-gateway/overview-serving-endpoints
+    title: "AI Gateway for serving endpoints (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Guardrails", "inference tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

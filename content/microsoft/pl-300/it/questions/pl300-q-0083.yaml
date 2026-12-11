@@ -1,0 +1,17 @@
+id: pl300-q-0083
+exam: pl-300
+lang: it
+scenario: "Un report promosso legge il database di test in produzione. La definizione del report è altrimenti corretta."
+question: "Quali due controlli affrontano la causa? (Ne scelga due.)"
+options:
+  - { id: a, text: "Rinominare il report con la parola Production" }
+  - { id: b, text: "Modificare il file del report dopo ogni promozione" }
+  - { id: c, text: "Regole di distribuzione che legano il server di produzione per fase" }
+  - { id: d, text: "Un controllo di fase che conferma i legami delle origini prima della distribuzione" }
+  - { id: e, text: "Una linea costante nella pagina iniziale" }
+explanation:
+  correct: "I valori ambientali appartengono alle regole di distribuzione verificate al cancello di fase, perciò la logica si promuove invariata mentre i legami si scambiano."
+  wrong:
+    a: "I titoli non reindirizzano le connessioni."
+    b: "Le modifiche dopo la promozione ricreano la deriva che le pipeline esistono per prevenire."
+    e: "Le linee di riferimento non cambiano i legami delle origini dati."

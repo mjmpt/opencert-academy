@@ -1,0 +1,31 @@
+id: jncis-q-0034
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "IP source guard is enabled with snooping bindings in place. A compromised host sends data packets using another host source IP from its port."
+question: "What does source guard do with those packets?"
+options:
+  - { id: a, text: "Accepts them because ARP already passed once" }
+  - { id: b, text: "Drops them because the source IP does not match the port binding" }
+  - { id: c, text: "Rewrites the source MAC to the bound value" }
+  - { id: d, text: "Raises the interface cost" }
+answer: [b]
+explanation:
+  correct: "Source guard polices data packets against DHCP snooping bindings per port. A source IP and MAC that do not match the binding for that interface are discarded, complementing DAI at ARP time."
+  wrong:
+    a: "Prior ARP success does not validate later data packet sources."
+    c: "Guard drops mismatches; it does not rewrite headers to fix them."
+    d: "Interface cost is an STP or OSPF setting, unrelated to source validation."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/example/port-security-protect-from-spoofing-els.html
+    title: "Example: Configuring IP Source Guard and Dynamic ARP Inspection (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["IP Source Guard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0160
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The authorization record still lists the retired platform as operating, compliance statements claim it, and monitoring alerts remain. Nobody closed the record. What formal step is missing?"
+question: "What formal closure prevents zombie systems?"
+options:
+  - { id: a, text: "Annual inventory recounts" }
+  - { id: b, text: "Vendor contract termination alone" }
+  - { id: c, text: "Successor system authorization" }
+  - { id: d, text: "Authorizer closure decision updating inventories, monitoring and statements" }
+answer: [d]
+explanation:
+  correct: "Formal closure retires risk acceptance and removes the system from relied upon inventories. Partial steps leave zombie claims across governance records."
+  wrong:
+    a: "Recounts find zombies without retiring them by decision."
+    b: "Contracts end commercial duties, not authorization status."
+    c: "Successor approval does not close predecessor records."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

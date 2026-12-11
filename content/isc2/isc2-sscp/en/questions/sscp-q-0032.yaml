@@ -1,0 +1,31 @@
+id: sscp-q-0032
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Badge logs show a 02:00 server room entry, while login records show no administrator inside. Camera footage is retained but clocks differ by nine minutes."
+question: "What should investigators do first?"
+options:
+  - { id: a, text: "Treat the badge entry as proven intrusion and close the case" }
+  - { id: b, text: "Synchronise time sources, preserve footage and correlate badge, login and camera evidence" }
+  - { id: c, text: "Delete badge logs because clocks disagree" }
+  - { id: d, text: "Ask staff to avoid night work until clocks improve" }
+answer: [b]
+explanation:
+  correct: "Correlating independent physical and logical evidence with aligned time bases establishes what happened."
+  wrong:
+    a: "A single badge event without corroboration does not prove intrusion or identity."
+    c: "Conflicting clocks are a reason to fix correlation, not delete evidence."
+    d: "Work restrictions do not investigate the unexplained entry."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

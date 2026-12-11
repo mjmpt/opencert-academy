@@ -1,0 +1,16 @@
+id: jsa-q-0042
+exam: jsa
+lang: es
+scenario: "Un proyecto necesita auxiliares de arreglo, pero debe evitar efectos globales secundarios."
+question: "¿Qué enfoque evita mutar prototypes incorporados?"
+options:
+  - { id: a, text: "Añadir auxiliares enumerables a `Array.prototype`" }
+  - { id: b, text: "Envolver arreglos en una clase dedicada o funciones auxiliares" }
+  - { id: c, text: "Sustituir `Array` por una función global propia" }
+  - { id: d, text: "Editar literales de objeto para que parezcan arreglos" }
+explanation:
+  correct: "La composición y las funciones auxiliares mantienen la extensión local al proyecto."
+  wrong:
+    a: "Las adiciones enumerables al prototype se filtran a bucles y otro código."
+    c: "Sustituir un global rompe código ajeno que espera el incorporado."
+    d: "Los literales de objeto no son arreglos, sea cual sea su forma."

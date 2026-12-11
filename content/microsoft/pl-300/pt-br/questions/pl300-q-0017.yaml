@@ -1,0 +1,17 @@
+id: pl300-q-0017
+exam: pl-300
+lang: pt-br
+scenario: "A limpeza removeu 18 por cento das linhas de uma extração de pedidos. Ninguém documentou o porquê."
+question: "Quais duas etapas de verificação devem seguir? (Escolha duas.)"
+options:
+  - { id: a, text: "Perfilar de novo as colunas limpas para confirmar que as contagens de erros e vazios melhoraram" }
+  - { id: b, text: "Aumentar cada total em 18 por cento para compensar" }
+  - { id: c, text: "Publicar primeiro e deixar os usuários relatarem divergências" }
+  - { id: d, text: "Remover as etapas de limpeza e enviar dados brutos" }
+  - { id: e, text: "Comparar contagens de linhas e chaves antes e depois da limpeza contra a fonte" }
+explanation:
+  correct: "Contagens de antes e depois mais um novo perfil provam o que a limpeza mudou e se a melhora pretendida realmente ocorreu."
+  wrong:
+    b: "Inflar totais com um percentual chutado esconde a perda de dados."
+    c: "Publicar limpeza não verificada exporta o risco para os usuários do relatório."
+    d: "Reverter para dados brutos reintroduz os erros e duplicidades que a limpeza tratou."

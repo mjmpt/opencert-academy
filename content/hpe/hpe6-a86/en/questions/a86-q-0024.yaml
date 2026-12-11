@@ -1,0 +1,31 @@
+id: a86-q-0024
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Voice calls develop jitter during the morning backup job even though average uplink utilisation stays near 40 percent. Bulk transfers dominate burst queues at the uplink."
+question: "Which QoS interpretation explains the symptom?"
+options:
+  - { id: a, text: "Average utilisation proves queues never form, so the fault must be in the phones" }
+  - { id: b, text: "QoS creates extra bandwidth during backup windows" }
+  - { id: c, text: "DSCP markings are ignored once frames enter the uplink" }
+  - { id: d, text: "Bursts queue voice behind bulk traffic, spending jitter and delay budgets even at modest average load" }
+answer: [d]
+explanation:
+  correct: "Queues form in bursts. Bulk traffic ahead of voice packets in egress queues adds delay variation that the phone jitter buffer cannot absorb."
+  wrong:
+    a: "Average load hides burst behaviour, and the backup correlation is meaningful evidence."
+    b: "QoS schedules existing bandwidth by class rather than creating new capacity."
+    c: "Consistent marking and queue policy are designed to survive each hop."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2474.txt
+    title: "RFC 2474, Definition of the Differentiated Services Field (IETF)"
+    checked: 2026-12-10
+    expect: ["Differentiated Services"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

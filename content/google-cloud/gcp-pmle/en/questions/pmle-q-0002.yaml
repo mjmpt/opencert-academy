@@ -1,0 +1,35 @@
+id: pmle-q-0002
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A churn training query includes a cancellation reason column that is filled only after a customer cancels. Offline metrics look excellent."
+question: "What is the primary fault in this design?"
+options:
+  - { id: a, text: "The model type should be linear regression" }
+  - { id: b, text: "The label column should be removed from the table" }
+  - { id: c, text: "ML.PREDICT cannot score tables with text columns" }
+  - { id: d, text: "The cancellation reason leaks the outcome into training" }
+answer: [d]
+explanation:
+  correct: "A feature recorded only after churn leaks the outcome, inflating offline metrics and failing at prediction time."
+  wrong:
+    a: "Model family does not fix a leaky feature."
+    b: "The label is needed for training, the post outcome feature is the problem."
+    c: "ML.PREDICT scoring is not the fault described."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model
+    title: "Create a machine learning model in BigQuery ML by using SQL (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Create a machine learning model in BigQuery ML by using SQL"]
+  - url: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create
+    title: "The CREATE MODEL statement (BigQuery)"
+    checked: 2026-12-10
+    expect: ["The CREATE MODEL statement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

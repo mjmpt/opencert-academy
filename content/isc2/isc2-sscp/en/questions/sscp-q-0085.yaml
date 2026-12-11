@@ -1,0 +1,31 @@
+id: sscp-q-0085
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A bureau needs a large salary file confidential over the internet, and both sides must exchange protection without meeting in person."
+question: "Which structure fits bulk transfer?"
+options:
+  - { id: a, text: "Hybrid exchange deriving a fresh symmetric key, then symmetric bulk encryption" }
+  - { id: b, text: "Hash the file and treat the fingerprint as secrecy" }
+  - { id: c, text: "Share one password by email to all staff" }
+  - { id: d, text: "Encrypt the whole file directly with public key operations only" }
+answer: [a]
+explanation:
+  correct: "Hybrid systems use asymmetric exchange for keys and symmetric encryption for efficient bulk confidentiality."
+  wrong:
+    b: "Hashes fingerprint but do not hide content."
+    c: "Shared emailed passwords expose the secret widely."
+    d: "Direct public key encryption is inefficient and size limited for whole files."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    title: "NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)"
+    checked: 2026-12-10
+    expect: ["Transitioning the Use of Cryptographic Algorithms and Key Lengths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

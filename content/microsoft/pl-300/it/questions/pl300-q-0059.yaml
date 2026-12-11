@@ -1,0 +1,16 @@
+id: pl300-q-0059
+exam: pl-300
+lang: it
+scenario: "Gli utenti citano un grafico come vendite in dollari singoli quando l'asse è stato costruito da una misura già divisa per 1000, senza unità nel titolo."
+question: "Migliore progettazione preventiva? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ordinamento decrescente" }
+  - { id: b, text: "Aggiungere più colori al grafico" }
+  - { id: c, text: "Denominare misura e titolo con unità come Sales in USD thousands" }
+  - { id: d, text: "Rimuovere l'asse" }
+explanation:
+  correct: "Le unità incorporate nei nomi delle misure e nei titoli viaggiano con esportazioni e screenshot, prevenendo letture errate della scala."
+  wrong:
+    a: "L'ordinamento cambia l'ordine, non l'interpretazione delle unità."
+    b: "I colori non comunicano la scala numerica."
+    d: "Rimuovere l'asse rimuove le prove di cui i lettori necessitano."

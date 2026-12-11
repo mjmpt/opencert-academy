@@ -1,0 +1,31 @@
+id: encor-q-0089
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A branch design requires local login during WAN outages. Lines point to a RADIUS method list ending in local, named accounts were tested before rollout and the AAA servers are unreachable during a planned drill."
+question: "Which login outcome and design reason are correct?"
+options:
+  - { id: a, text: "Local named accounts answer after server failure because local is the deliberate fallback in method order" }
+  - { id: b, text: "All logins fail because RADIUS groups always override the local keyword permanently" }
+  - { id: c, text: "Telnet becomes available as fallback transport when RADIUS servers time out" }
+  - { id: d, text: "Console access is required because VTY lines cannot reference local users" }
+answer: [a]
+explanation:
+  correct: "Method lists evaluate sources in order. When servers do not answer, the tested local fallback provides accountable login for the survivable branch design."
+  wrong:
+    b: "Local placement in the method list is meaningful precisely for server failure behavior."
+    c: "Transport input remains configured independently. Authentication fallback does not enable telnet."
+    d: "VTY lines can use local authentication through a method list when designed that way."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8907.txt
+    title: "RFC 8907, TACACS+ Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["TACACS+"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

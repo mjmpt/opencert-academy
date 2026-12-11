@@ -1,0 +1,16 @@
+id: sscp-q-0030
+exam: isc2-sscp
+lang: es
+scenario: "Una cámara sobre una puerta de servidor apunta a una pared desde que se movieron estanterías, y nadie probó la vista después."
+question: "¿Qué control operativo faltaba?"
+options:
+  - { id: a, text: "Almacenamiento de mayor resolución para las imágenes de la pared" }
+  - { id: b, text: "Guardias instruidos para vigilar la imagen de la pared" }
+  - { id: c, text: "Compra de una cámara con más funciones de zoom" }
+  - { id: d, text: "Pruebas periódicas de línea de visión y grabación tras cambios de sala, con hallazgos registrados" }
+explanation:
+  correct: "Las cámaras necesitan comprobaciones de colocación tras cambios físicos más grabaciones de prueba revisadas para seguir siendo controles de evidencia."
+  wrong:
+    a: "Guardar imágenes inútiles de una pared añade costo sin valor probatorio."
+    b: "Vigilar la vista equivocada no puede detectar eventos en la puerta."
+    c: "El zoom no corrige una cámara orientada a la superficie equivocada."

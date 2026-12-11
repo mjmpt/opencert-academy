@@ -1,0 +1,17 @@
+id: pl300-q-0036
+exam: pl-300
+lang: fr
+scenario: "Une extraction de dimension contient deux lignes pour la même clé produit avec des orthographes de catégorie différentes."
+question: "Quelles deux conséquences suivent si elle est chargée comme dimension ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Les filtres de catégorie deviennent ambigus pour ce produit" }
+  - { id: b, text: "Les relations se comportent comme si le côté un n'était pas unique" }
+  - { id: c, text: "Les totaux se réduisent automatiquement de moitié en compensation" }
+  - { id: d, text: "La table calendrier corrige les clés" }
+  - { id: e, text: "Les mesures cessent d'avoir besoin de relations" }
+explanation:
+  correct: "Les clés de dimension dupliquées brisent l'unicité, rendent les filtres ambigus et violent la cardinalité que les relations supposent."
+  wrong:
+    c: "Les totaux ne se réduisent pas automatiquement de moitié après des clés dupliquées."
+    d: "Une table calendrier n'a aucun lien avec les doublons de clés produit."
+    e: "Les mesures reposent toujours sur les relations pour respecter les filtres de dimension."

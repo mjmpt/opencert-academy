@@ -1,0 +1,31 @@
+id: sap-q-0061
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Support leadership wants sampled quality checks on a managed AI tagging service. Outputs for one document type degraded after an input format change and nobody noticed for weeks."
+question: "Which operating practice detects this class of failure?"
+options:
+  - { id: a, text: "Store model outputs with the service version, sample outputs for accuracy, track rejection rates by document type, and alarm on movement" }
+  - { id: b, text: "Assume managed services never change behaviour" }
+  - { id: c, text: "Delete raw outputs after each report to save storage" }
+  - { id: d, text: "Review outputs only during the annual audit" }
+answer: [a]
+explanation:
+  correct: "Versioned output storage plus sampled quality metrics by input class makes silent degradation visible within the operating cycle."
+  wrong:
+    b: "Managed service and input changes do change outputs, so assumption based operation misses failures."
+    c: "Deleting outputs removes the evidence needed to detect and reprocess quality regressions."
+    d: "Annual review is far slower than the failure described."
+sources:
+  - url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+    title: "What is Amazon Comprehend (AWS)"
+    checked: 2026-12-10
+    expect: ["comprehend"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

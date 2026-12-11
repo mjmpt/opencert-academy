@@ -1,0 +1,17 @@
+id: pl300-q-0006
+exam: pl-300
+lang: pt-br
+scenario: "Dez relatórios de departamento reconstruem as mesmas tabelas de warehouse com medidas levemente diferentes. Os totais derivam entre relatórios."
+question: "Quais duas ações de projeto reduzem a derivação? (Escolha duas.)"
+options:
+  - { id: a, text: "Centralizar as medidas compartilhadas no modelo semântico" }
+  - { id: b, text: "Copiar medidas entre arquivos à mão a cada mês" }
+  - { id: c, text: "Ativar filtros bidirecionais em cada arquivo" }
+  - { id: d, text: "Publicar um modelo semântico governado único e conectar os relatórios ao vivo" }
+  - { id: e, text: "Manter uma cópia importada separada em cada arquivo de relatório" }
+explanation:
+  correct: "Um modelo governado único com live connections centraliza tabelas e medidas, então os relatórios param de derivar uns dos outros."
+  wrong:
+    b: "Medidas copiadas à mão divergem na próxima edição."
+    c: "Filtros bidirecionais não centralizam definições e podem adicionar ambiguidade."
+    e: "Cópias importadas separadas por arquivo são a causa da derivação."

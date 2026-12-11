@@ -1,0 +1,35 @@
+id: genl-q-0003
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A first load report contains short test prompts only, and replicas, batching, and timeouts were all changed between runs. The senior engineer asks you to redo the evidence properly."
+question: "What should the corrected test plan do?"
+options:
+  - { id: a, text: "Freeze the model and prompt mix to resemble production traffic, then change one variable per run with conditions recorded for every step" }
+  - { id: b, text: "Keep changing settings between runs so the best combination emerges from the overall trend" }
+  - { id: c, text: "Use short prompts because they run faster and extrapolate results to long production prompts" }
+  - { id: d, text: "Report only average latency because percentiles complicate the capacity discussion" }
+answer: [a]
+explanation:
+  correct: "Comparability requires identical inputs and one changed variable per run, with measured conditions recorded so the senior engineer can rerun and defend the result."
+  wrong:
+    b: "Changing several settings at once makes attribution impossible, which is the defect in the first report."
+    c: "Short prompts hide memory pressure from long conversations and documents, so extrapolation would understate the bottleneck."
+    d: "Averages conceal the timeouts and waits that define the user experience at high load."
+sources:
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+  - url: https://docs.nvidia.com/deeplearning/tensorrt/latest/
+    title: "NVIDIA TensorRT Documentation (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["tensorrt", "inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

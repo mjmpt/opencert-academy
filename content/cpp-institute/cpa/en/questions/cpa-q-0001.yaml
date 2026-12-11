@@ -1,0 +1,31 @@
+id: cpa-q-0001
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A billing helper computes a fee in one expression and a reviewer questions the result."
+question: "What does this program print?\n\n```cpp\n#include <iostream>\nint main() {\n    int r = 2 + 3 * 4;\n    std::cout << r << std::endl;\n    return 0;\n}\n```"
+options:
+  - { id: a, text: "20" }
+  - { id: b, text: "14" }
+  - { id: c, text: "24" }
+  - { id: d, text: "9" }
+answer: [b]
+explanation:
+  correct: "Multiplication binds tighter, so the expression is 2 plus 12, which is 14."
+  wrong:
+    a: "20 would follow from grouping the addition first, but multiplication binds tighter than addition."
+    c: "24 would require multiplying the sum by 4, which no precedence rule here produces."
+    d: "9 would come from adding 2 and 3 and then adding 4, an operation sequence the expression does not contain."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
+    title: "C++ built-in operators, precedence, and associativity (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["precedence", "associativity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

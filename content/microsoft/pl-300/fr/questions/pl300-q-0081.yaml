@@ -1,0 +1,16 @@
+id: pl300-q-0081
+exam: pl-300
+lang: fr
+scenario: "Créer un conteneur adossé à un stade de pipeline de déploiement dans le service utilise un espace de travail ____."
+question: "Complétez le terme : chaque stade de pipeline affecte un ____ pour détenir ses éléments."
+options:
+  - { id: a, text: "dataset" }
+  - { id: b, text: "bookmark" }
+  - { id: c, text: "slicer" }
+  - { id: d, text: "workspace" }
+explanation:
+  correct: "Les stades de pipeline de déploiement affectent des espaces de travail, si bien que chaque stade détient son propre ensemble d'éléments déployés."
+  wrong:
+    a: "Un jeu de données est un élément dans un espace de travail, et non le conteneur du stade."
+    b: "Un signet est une vue enregistrée dans un rapport."
+    c: "Un segment est un filtre visuel, et non un conteneur de stade."

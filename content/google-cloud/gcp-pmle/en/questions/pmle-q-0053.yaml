@@ -1,0 +1,31 @@
+id: pmle-q-0053
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The autoscaling documentation baseline for dedicated resources requires a minimum replica count of at least one. A proposal assumes scale to zero as the default behaviour."
+question: "How should the design state the floor cost?"
+options:
+  - { id: a, text: "Assume zero cost whenever traffic is quiet by default" }
+  - { id: b, text: "Hide the floor in training cost" }
+  - { id: c, text: "State the minimum replica floor as always on cost, with scale to zero treated as a separate feature where supported" }
+  - { id: d, text: "Set minimum replicas to zero in dedicated resources without the separate feature" }
+answer: [c]
+explanation:
+  correct: "Dedicated resources keep at least one replica by default, so floor cost is real, and scale to zero is a distinct specification where supported."
+  wrong:
+    a: "Quiet traffic still bills the minimum capacity under the baseline rule."
+    b: "Misclassifying serving floor cost corrupts unit economics."
+    d: "The baseline dedicated resource rule requires at least one replica."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling
+    title: "Scale inference nodes by using autoscaling (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Scale inference nodes by using autoscaling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

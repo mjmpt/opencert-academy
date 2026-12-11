@@ -1,0 +1,31 @@
+id: sscp-q-0009
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A shop door sign warns that cameras monitor entrants, and most theft attempts stop at the entrance."
+question: "Which control category is the sign and visible camera primarily serving?"
+options:
+  - { id: a, text: "Detective, because it records every theft afterwards" }
+  - { id: b, text: "Deterrent, because visible presence discourages the attempt" }
+  - { id: c, text: "Recovery, because it restores trading after theft" }
+  - { id: d, text: "Corrective, because it repairs stolen stock" }
+answer: [b]
+explanation:
+  correct: "Deterrent controls discourage attempts before they start, unlike detective recording or corrective repair after damage."
+  wrong:
+    a: "Recording after an attempt is detective, while visible discouragement is the primary stated effect."
+    c: "Recovery restores service after an event rather than discouraging entry."
+    d: "The sign aims to prevent attempts, not repair stock after a theft."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

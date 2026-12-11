@@ -1,0 +1,16 @@
+id: pl300-q-0065
+exam: pl-300
+lang: zh-hans
+scenario: "一个视觉对象必须让用户从切片器切换 Sales、Quantity 和 Margin。"
+question: "补全 DAX 模式名称：以 NAMEOF 条目构建的切换列表是 ____ 参数。"
+options:
+  - { id: a, text: "MeasureOnly" }
+  - { id: b, text: "SwitchList" }
+  - { id: c, text: "DynamicTable" }
+  - { id: d, text: "Field" }
+explanation:
+  correct: "字段参数保存对可选取字段的 NAMEOF 引用，并绑定到视觉对象，使切片器可切换它们。"
+  wrong:
+    a: "MeasureOnly 不是 Power BI 中的字段参数类型名称。"
+    b: "SwitchList 不是内置参数名称。"
+    c: "DynamicTable 不是该参数功能名称。"

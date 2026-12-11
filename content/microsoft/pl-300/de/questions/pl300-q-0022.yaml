@@ -1,0 +1,16 @@
+id: pl300-q-0022
+exam: pl-300
+lang: de
+scenario: "In M fügt ein Zusammenführungsschritt eine verschachtelte Nachschlagespalte aus einer übereinstimmenden Tabelle hinzu, die später erweitert wird."
+question: "Vervollständigen Sie den Funktionsnamen: Table.____ erstellt diese verschachtelte Spalte durch eine Verknüpfung über Schlüsselspalten."
+options:
+  - { id: a, text: "Combine" }
+  - { id: b, text: "NestJoin" }
+  - { id: c, text: "Join" }
+  - { id: d, text: "Merge" }
+explanation:
+  correct: "Table.NestedJoin führt den Verknüpfungsschritt aus, der die verschachtelte Suchspalte erzeugt, die später erweitert wird."
+  wrong:
+    a: "Table.Combine hängt Tabellen an, statt über Schlüssel zu verknüpfen."
+    c: "Table.Join verknüpft zwei Tabellen direkt zu einer Tabelle; die hier gefragte verschachtelte Nachschlagespalte entsteht dadurch nicht."
+    d: "Merge Queries ist der Name des Befehls in der Benutzeroberfläche, nicht die hier aufgerufene Table-Funktion."

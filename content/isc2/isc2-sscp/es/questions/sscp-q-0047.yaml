@@ -1,0 +1,16 @@
+id: sscp-q-0047
+exam: isc2-sscp
+lang: es
+scenario: "Las pantallas de permisos parecen correctas, pero una persona bibliotecaria de una sucursal edita registros de otra mediante herencia de grupos anidados que nadie probó."
+question: "¿Qué práctica de administración faltaba?"
+options:
+  - { id: a, text: "Carpetas compartidas por comodidad" }
+  - { id: b, text: "Entradas de permisos más complejas" }
+  - { id: c, text: "Pruebas de acceso efectivo con cuentas representativas, incluidos casos denegados" }
+  - { id: d, text: "Periodos de vencimiento de excepciones más largos" }
+explanation:
+  correct: "Los permisos efectivos combinan anidamiento y herencia, por lo que las pruebas de usuario permitido y denegado deben demostrar el comportamiento."
+  wrong:
+    a: "Los recursos compartidos por comodidad saltan el modelo previsto."
+    b: "La complejidad sin pruebas oculta sorpresas de herencia."
+    d: "Las excepciones más largas empeoran la duración de la exposición."

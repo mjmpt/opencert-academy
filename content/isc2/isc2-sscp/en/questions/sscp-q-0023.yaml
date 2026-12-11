@@ -1,0 +1,31 @@
+id: sscp-q-0023
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A change is implemented and users say things feel normal, but nobody checks agreed success signals or updates diagrams."
+question: "How should the change be treated?"
+options:
+  - { id: a, text: "Repeated immediately with a second unrecorded change" }
+  - { id: b, text: "Closed successfully at implementation" }
+  - { id: c, text: "Unfinished until verification against intent and records updated at closure" }
+  - { id: d, text: "Rolled back automatically because verification was informal" }
+answer: [c]
+explanation:
+  correct: "Verification by named checks and closure updates convert implementation into a completed controlled change."
+  wrong:
+    a: "Repeating unrecorded changes compounds drift and risk."
+    b: "Feeling normal is not evidence the intended state and only that state was reached."
+    d: "Automatic rollback wastes a possibly correct change and ignores verification duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

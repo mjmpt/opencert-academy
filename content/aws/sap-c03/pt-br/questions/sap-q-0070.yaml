@@ -1,0 +1,16 @@
+id: sap-q-0070
+exam: sap-c03
+lang: pt-br
+scenario: "Um projeto central de inspeção força todos os fluxos por um firewall central. O tráfego para serviços da AWS, a partir de sub-redes privadas, paga agora processamento de trânsito, de firewall e de NAT, e tem desempenho ruim."
+question: "Como as classes de fluxo devem ser separadas?"
+options:
+  - { id: a, text: "Manter a inspeção central apenas para as classes de saída obrigatórias, e colocar o tráfego para serviços da AWS em endpoints de VPC locais à VPC" }
+  - { id: b, text: "Inspecionar centralmente cada fluxo, porque a consistência simplifica as auditorias" }
+  - { id: c, text: "Remover o firewall por completo, para economizar no processamento" }
+  - { id: d, text: "Rotear o tráfego para serviços da AWS pela internet pública, para contornar a inspeção" }
+explanation:
+  correct: "A classificação de fluxos mantém a inspeção exigida para as classes de saída, enquanto o tráfego de serviços em endpoints evita os pedágios de trânsito projetados para caminhos de internet."
+  wrong:
+    b: "A inspeção geral é o caminho acidental caro que o cenário descreve."
+    c: "Remover a inspeção obrigatória falha no requisito regulatório."
+    d: "O roteamento pela internet pública para tráfego de serviços quebra a privacidade e adiciona custo de saída."

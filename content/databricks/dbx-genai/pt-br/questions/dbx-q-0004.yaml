@@ -1,0 +1,16 @@
+id: dbx-q-0004
+exam: dbx-genai
+lang: pt-br
+scenario: "Um patrocinador pede resumo, busca em manuais, extração de campos e respostas redigidas a partir de uma única configuração de assistente."
+question: "Como os quatro pedidos do patrocinador devem ser mapeados antes do início da seleção de modelos?"
+options:
+  - { id: a, text: "Selecione uma configuração de modelo de chat para cobrir busca, embedding e extração juntas" }
+  - { id: b, text: "Atribua formatos de tarefa de geração, recuperação e extração a cada etapa antes de escolher modelos" }
+  - { id: c, text: "Compare marcas de modelos primeiro e deixe o formato da tarefa emergir dos resultados de demonstração" }
+  - { id: d, text: "Use uma tarefa de geração para embeddings porque texto gerado pode classificar trechos" }
+explanation:
+  correct: "O formato da tarefa segue o resultado de negócio e seu consumidor. Recuperação precisa de embeddings, redação precisa de geração e extração precisa de saída estruturada, então etapas devem ser atribuídas antes de modelos serem comparados."
+  wrong:
+    a: "Uma configuração não pode fornecer vetores de embedding e contratos de extração estruturada ao mesmo tempo."
+    c: "Comparação de marcas antes da definição da tarefa otimiza para um trabalho nunca especificado."
+    d: "Geração produz texto, e não os vetores contra os quais um recuperador compara embeddings de fragmentos."

@@ -1,0 +1,16 @@
+id: pl300-q-0074
+exam: pl-300
+lang: de
+scenario: "Key Influencers reiht Category und Region als die stärksten Korrelate eines Verkaufseinbruchs. Das Team möchte die Ursache der Führung verkünden."
+question: "Welcher Schritt sollte der Verkündung vorausgehen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Felder als Slicer hinzufügen und aufhören" }
+  - { id: b, text: "Den Screenshot der Reihung ohne Kontext per Mail senden" }
+  - { id: c, text: "Die Influencer-Reihung als bewiesene Ursache veröffentlichen" }
+  - { id: d, text: "Die Treiber in einem schlichten Diagramm unter identischen Filtern bestätigen und den Effekt bemessen" }
+explanation:
+  correct: "Erkundende Reihungen schlagen Hypothesen vor, sodass das Bestätigen in einem schlichten Diagramm mit übereinstimmenden Filtern und bemessenen Effekten den Schlussfolgerungen vorausgeht."
+  wrong:
+    a: "Slicer allein verifizieren die Größenordnung eines Treibers nicht."
+    b: "Ein kontextfreier Screenshot lädt zu der Fehllektüre ein, die die Prüfung bestraft."
+    c: "Assoziation in einem Influencer-Visual ist keine bewiesene Kausalität."

@@ -1,0 +1,31 @@
+id: a86-q-0029
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Logs from several switches cannot be correlated after an incident because switch clocks disagree and local buffers were lost on reboot."
+question: "Which management practices prevent this evidence loss?"
+options:
+  - { id: a, text: "Synchronise time with NTP and forward logs off the switch to a collector" }
+  - { id: b, text: "Use one shared password so logs are easy to read" }
+  - { id: c, text: "Disable logging to reduce switch load during incidents" }
+  - { id: d, text: "Set switch clocks manually once at installation" }
+answer: [a]
+explanation:
+  correct: "Common time from NTP and off device log collection preserve a comparable incident timeline that survives reboots."
+  wrong:
+    b: "Shared passwords harm accountability and do not preserve log evidence."
+    c: "Disabling logging removes the evidence entirely."
+    d: "Manual clocks drift and disagree between switches over time."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

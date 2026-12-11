@@ -1,0 +1,16 @@
+id: sscp-q-0046
+exam: isc2-sscp
+lang: es
+scenario: "Las personas auditoras pueden exportar listas de usuarias solo durante una ventana de auditoría, desde dispositivos gestionados, mientras las personas bibliotecarias editan registros de su sucursal por rol."
+question: "¿Qué diseño conviene mejor?"
+options:
+  - { id: a, text: "Etiquetas obligatorias sin sistema de roles" }
+  - { id: b, text: "Una cuenta compartida para todo el personal de la biblioteca" }
+  - { id: c, text: "Uso compartido discrecional por cada persona bibliotecaria" }
+  - { id: d, text: "Núcleo basado en roles con condiciones de atributos de ventana, dispositivo y sucursal" }
+explanation:
+  correct: "Los derechos laborales estables convienen a roles, mientras las condiciones de hora, dispositivo y sucursal convienen a adiciones basadas en atributos."
+  wrong:
+    a: "Las etiquetas solas no expresan la combinación declarada de rol y contexto."
+    b: "Las cuentas compartidas destruyen la atribución y el privilegio mínimo."
+    c: "El uso compartido por propietarias no puede forzar con fiabilidad ventanas de auditoría ni condiciones de dispositivo."

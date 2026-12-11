@@ -1,0 +1,31 @@
+id: cgrc-q-0022
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An assessor sees a diagram with one box labeled application. Operations mentions a contractor database and finance extracts none of the diagram shows. What must happen before assessment planning?"
+question: "What is required before planning this assessment?"
+options:
+  - { id: a, text: "Start testing the application box" }
+  - { id: b, text: "A defensible boundary with owned components, labeled flows and recorded exclusions" }
+  - { id: c, text: "Ask finance to stop extracts informally" }
+  - { id: d, text: "Let the assessor guess the scope" }
+answer: [b]
+explanation:
+  correct: "Assessment needs a scoped system description. Boundaries, components, flows and interconnections must be documented with owners and rationale first."
+  wrong:
+    a: "Testing an undefined scope wastes effort and misses dependencies."
+    c: "Informal stops do not govern flows that carry sensitive data."
+    d: "Guessing scope expands sampling and authorization risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cpa-q-0056
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two candidates take (int,int) and (double,double), and a mixed call offers one of each type."
+question: "What happens for pick(1, 2.0) with those two candidates?"
+options:
+  - { id: a, text: "The int candidate wins both arguments" }
+  - { id: b, text: "The double candidate wins both arguments" }
+  - { id: c, text: "The call is ambiguous and ill formed" }
+  - { id: d, text: "Selection defers to run time by value size" }
+answer: [c]
+explanation:
+  correct: "Each candidate is better in one argument and worse in the other, so no candidate beats every rival."
+  wrong:
+    a: "The double argument converts to int in that candidate while the int candidate loses the second argument comparison."
+    b: "The int argument converts to double in that candidate while it loses the first argument comparison."
+    d: "Overload resolution is entirely compile time and has no runtime tie break for ambiguous calls."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

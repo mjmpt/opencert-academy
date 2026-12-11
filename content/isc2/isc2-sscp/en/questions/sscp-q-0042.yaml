@@ -1,0 +1,31 @@
+id: sscp-q-0042
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An employee moves from sales to finance, gains payment rights, and keeps sales reporting tools indefinitely."
+question: "Which mover step is missing?"
+options:
+  - { id: a, text: "Share a team account during transition" }
+  - { id: b, text: "Wait for the next annual audit" }
+  - { id: c, text: "Grant new role access on a planned date with old role removal" }
+  - { id: d, text: "Delete the identity and recreate it manually" }
+answer: [c]
+explanation:
+  correct: "Movers need explicit grant and removal dates owned by both managers, plus transfer of owned items."
+  wrong:
+    a: "Shared accounts during transition destroy attribution."
+    b: "Annual waits leave conflicting rights pairings in place."
+    d: "Recreating identity loses audit continuity and still needs entitlement decisions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

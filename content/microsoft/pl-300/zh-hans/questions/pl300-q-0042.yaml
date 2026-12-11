@@ -1,0 +1,16 @@
+id: pl300-q-0042
+exam: pl-300
+lang: zh-hans
+scenario: "矩阵占比在总计行正确，但在按年分组的小计行错误。"
+question: "哪种函数最适合保留外部视觉对象筛选的分母？（选择一项。）"
+options:
+  - { id: a, text: "不带 CALCULATE 的 VALUES" }
+  - { id: b, text: "事实表上的 COUNTROWS" }
+  - { id: c, text: "地区维度上的 ALL" }
+  - { id: d, text: "相关分组上的 ALLSELECTED" }
+explanation:
+  correct: "ALLSELECTED 保留外部视觉对象级筛选同时忽略内部分组，与小计安全分母行为相符。"
+  wrong:
+    a: "VALUES 列出成员，不计算分母合计。"
+    b: "行计数不能提供占比需要的销售分母。"
+    c: "ALL 完全清除筛选并破坏小计上下文。"

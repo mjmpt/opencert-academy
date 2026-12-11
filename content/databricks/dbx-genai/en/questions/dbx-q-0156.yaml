@@ -1,0 +1,35 @@
+id: dbx-q-0156
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Correct answers arrive through a tool the safety design forbids."
+question: "Which scorer level catches right answers reached by forbidden paths?"
+options:
+  - { id: a, text: "Run the agent on labelled cases, capture MLflow traces, and score outcomes, trajectories, and steps" }
+  - { id: b, text: "Grade final answer text only and pass agents that reached answers by forbidden tools" }
+  - { id: c, text: "Evaluate saved answers without rerunning the agent or capturing step traces" }
+  - { id: d, text: "Judge each version on a different dataset and scorer set chosen per release" }
+answer: [a]
+explanation:
+  correct: "Agent evaluation needs traces because failures live in tool choices and arguments. Outcome, trajectory, and step scorers over captured traces gate versions on a fixed labelled set."
+  wrong:
+    b: "Forbidden paths hide behind lucky final text that outcome scoring cannot indict."
+    c: "Saved text contains no tool calls, arguments, or evidence spans for scorers to grade."
+    d: "Changing datasets or rulers between versions destroys comparability of scores."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview
+    title: "MLflow Tracing overview (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["MLflow Tracing"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: a86-q-0063
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A template block for desk ports is copied onto an uplink by mistake. The uplink later receives superior BPDUs during a topology change and stops forwarding building traffic."
+question: "Which edge setting caused the outage behaviour?"
+options:
+  - { id: a, text: "Loop protection exceeding its transmit interval" }
+  - { id: b, text: "LLDP neighbour discovery on the uplink" }
+  - { id: c, text: "Admin edge with BPDU guard applied to a port that must participate as an uplink" }
+  - { id: d, text: "Trunk native VLAN assignment on the lag interface" }
+answer: [c]
+explanation:
+  correct: "BPDU guard error disables a port receiving BPDUs. On an uplink that must carry topology BPDUs, the desk edge template becomes a building outage."
+  wrong:
+    a: "Loop instrumentation intervals do not disable ports for receiving legitimate topology BPDUs in this pattern."
+    b: "Neighbour discovery reports identity and does not stop forwarding."
+    d: "Native assignment affects untagged VLAN carriage, not BPDU participation."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, Station and Media Access Control Connectivity Discovery (LLDP) (IEEE)"
+    checked: 2026-12-10
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

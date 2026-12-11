@@ -1,0 +1,16 @@
+id: pl300-q-0087
+exam: pl-300
+lang: zh-hans
+scenario: "用户属于拒绝工资行的 Workers 角色，也属于允许全部工资行的 Managers 角色。该用户看到全部工资行。"
+question: "为什么？（选择一项。）"
+options:
+  - { id: a, text: "对象级安全自动覆盖行角色" }
+  - { id: b, text: "行级安全失败且须重建" }
+  - { id: c, text: "多个角色筛选相加为并集，允许角色主导并集结果" }
+  - { id: d, text: "工资表需要书签" }
+explanation:
+  correct: "RLS 筛选跨分配角色取并集而不是相交，允许全部的角色的成员因而暴露行。"
+  wrong:
+    a: "OLS 是分开的列层，不定义角色并集运算。"
+    b: "并集行为是设计的 RLS 语义，不是引擎失败。"
+    d: "书签不改变角色筛选组合。"

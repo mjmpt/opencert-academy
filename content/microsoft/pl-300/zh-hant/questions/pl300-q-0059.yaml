@@ -1,0 +1,16 @@
+id: pl300-q-0059
+exam: pl-300
+lang: zh-hant
+scenario: "使用者將圖表引用為單元美元銷售，但軸建構自已除以 1000 的度量值，且標題無單位。"
+question: "最佳預防設計為何？（請選一項。）"
+options:
+  - { id: a, text: "依遞減排序" }
+  - { id: b, text: "為圖表加入更多顏色" }
+  - { id: c, text: "度量值名稱與標題帶單位，例如 Sales in USD thousands" }
+  - { id: d, text: "移除軸" }
+explanation:
+  correct: "烘焙進度量值名稱與標題的單位會隨匯出與截圖旅行，預防規模誤讀。"
+  wrong:
+    a: "排序改變順序，不改變單位詮釋。"
+    b: "顏色無法傳達數字規模。"
+    d: "移除軸會移除讀者需要的證據。"

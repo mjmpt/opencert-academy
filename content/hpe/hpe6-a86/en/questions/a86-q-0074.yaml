@@ -1,0 +1,31 @@
+id: a86-q-0074
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A link shows up at 100 Mbps half duplex on a run designed for Gigabit full duplex. Late collisions and CRC errors climb under load."
+question: "Which fault pattern matches the evidence?"
+options:
+  - { id: a, text: "A missing default route on the host" }
+  - { id: b, text: "Duplex mismatch or marginal plant, with negotiation and counters proving the fault" }
+  - { id: c, text: "Application login failure above Layer 4" }
+  - { id: d, text: "DHCP scope exhaustion on the server" }
+answer: [b]
+explanation:
+  correct: "Wrong negotiated speed and duplex with climbing errors is a Layer 1 plant or negotiation fault. Auto negotiation at both ends plus plant repair is the cure."
+  wrong:
+    a: "Default routes operate after link negotiation succeeds and do not change duplex state."
+    c: "Application logins presuppose a healthy link and cannot set half duplex negotiation."
+    d: "Scope exhaustion affects address offers, not physical negotiation or collision counters."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

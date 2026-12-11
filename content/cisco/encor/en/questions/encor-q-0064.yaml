@@ -1,0 +1,31 @@
+id: encor-q-0064
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A branch application times out each afternoon. Ping succeeds with loss during the window, traceroute reaches the destination after a silent hop and interface counters show output drops with no CRC growth."
+question: "Which mechanism best fits the combined evidence?"
+options:
+  - { id: a, text: "Physical cable failure, because CRC absence proves congestion cannot occur" }
+  - { id: b, text: "DNS failure, because traceroute stars identify name resolution faults" }
+  - { id: c, text: "Egress congestion with queue drops during load, not a hard link failure" }
+  - { id: d, text: "Gateway protocol failure, because ping success proves first hop redundancy is broken" }
+answer: [c]
+explanation:
+  correct: "Loss under load plus output drops and clean physical counters point at queue congestion. Silent traceroute hops alone do not prove a break when the destination replies."
+  wrong:
+    a: "Cables can fail without CRC in every case, but drop counters and load timing support congestion as the mechanism."
+    b: "Traceroute reports IP hops. Name resolution is tested separately when addresses resolve but paths behave this way."
+    d: "Ping through the gateway succeeding argues against a total first hop failure as the primary cause."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411.txt
+    title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks (IETF)"
+    checked: 2026-12-10
+    expect: ["Simple Network Management Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

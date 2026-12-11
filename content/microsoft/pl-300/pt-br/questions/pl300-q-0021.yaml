@@ -1,0 +1,16 @@
+id: pl300-q-0021
+exam: pl-300
+lang: pt-br
+scenario: "Após uma expansão de merge, a contagem de linhas salta de 100000 pedidos para 340000 linhas. Os pedidos foram duplicados."
+question: "Qual é a causa mais provável? (Escolha uma.)"
+options:
+  - { id: a, text: "A tabela Orders precisa de uma medida DAX em vez disso" }
+  - { id: b, text: "Left outer joins sempre triplicam as contagens de linhas" }
+  - { id: c, text: "A etapa de expansão precisa de mais colunas selecionadas" }
+  - { id: d, text: "A tabela de consulta tem chaves duplicadas, então a expansão multiplica as linhas fato" }
+explanation:
+  correct: "Expandir uma consulta com chaves duplicadas combina cada linha fato com várias linhas de dimensão e infla o resultado."
+  wrong:
+    a: "A escolha da medida não muda contagens de linhas em uma consulta."
+    b: "Left outer joins preservam linhas da esquerda; o crescimento indica correspondências não únicas à direita."
+    c: "Selecionar mais campos não multiplica linhas."

@@ -1,0 +1,31 @@
+id: encor-q-0022
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During backups the voice class counts correctly but a priority queue without a rate guard receives mis-marked bulk packets and starves other classes. Default queue tail drops then affect interactive sessions."
+question: "Which paired design protects voice without starving other classes?"
+options:
+  - { id: a, text: "Remove the priority queue and let FIFO order decide during backup windows" }
+  - { id: b, text: "Give bulk traffic a larger bandwidth share than voice on every interface" }
+  - { id: c, text: "Police the priority voice class to its engineered rate while applying WRED or managed dropping to lower classes" }
+  - { id: d, text: "Set all classes to DSCP EF so queue order becomes unnecessary" }
+answer: [c]
+explanation:
+  correct: "Priority service needs a policer guard so only engineered voice volume can use the fast lane. Lower classes then receive managed queue behavior instead of unlimited starvation or synchronized tail loss."
+  wrong:
+    a: "FIFO abandons the low delay requirement for voice during the exact congestion that matters."
+    b: "Larger bulk shares worsen the starvation problem and contradict interactive traffic priority."
+    d: "Uniform EF marking destroys classification and removes the signal queue policy depends on."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2697.txt
+    title: "RFC 2697, A Single Rate Three Color Marker (IETF)"
+    checked: 2026-12-10
+    expect: ["Single Rate Three Color Marker"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

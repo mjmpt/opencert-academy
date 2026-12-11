@@ -1,0 +1,16 @@
+id: encor-q-0055
+exam: encor
+lang: ja
+scenario: "変換テーブル行は、プロトコル TCP、inside global 203.0.113.5 ポート 51001、inside local 10.60.1.20 ポート 51001、外側宛先を示します。フローはオフィス ホストから始まりました。"
+question: "アウトバウンド開始についてタプルをどう読むべきですか。"
+options:
+  - { id: a, text: "inside local ホスト 10.60.1.20 がアウトバウンド セッション向けに inside global 203.0.113.5 へ変換されます" }
+  - { id: b, text: "outside local がオフィス ホストであり、inside global がリモート ウェブ サーバー アドレスです" }
+  - { id: c, text: "203.0.113.5 で公開されたパブリック サーバーがオフィス ホストへの接続を開始しました" }
+  - { id: d, text: "NAT 行はルーティング方向を証明します。そのため inside と outside ネットワーク ラベルは互換です" }
+explanation:
+  correct: "アウトバウンド フローは inside local アドレスで始まり、外側に inside global アドレスとして現れます。タプルは戻りトラフィック向けにその変換を記録します。"
+  wrong:
+    b: "リモート宛先は outside global です。inside local は元のプライベート オフィス ホストのままです。"
+    c: "203.0.113.5 はこの行でオフィス送信者向け変換 inside global であり、インバウンドを開始する公開サーバーではありません。"
+    d: "Inside と outside ラベルが変換方向を定義します。それらを入れ替えるとパケットの物語が逆転します。"

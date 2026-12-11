@@ -1,0 +1,31 @@
+id: sscp-q-0030
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A camera over a server door has pointed at a wall since shelves were moved, and nobody tested the view afterward."
+question: "Which operational control was missing?"
+options:
+  - { id: a, text: "Higher resolution storage for the wall footage" }
+  - { id: b, text: "Guards instructed to watch the wall feed" }
+  - { id: c, text: "Camera purchase with more zoom features" }
+  - { id: d, text: "Periodic sight line and recording tests after room changes, with findings logged" }
+answer: [d]
+explanation:
+  correct: "Cameras need placement checks after physical changes plus reviewed test recordings to remain evidence controls."
+  wrong:
+    a: "Storing useless wall footage adds cost without evidence value."
+    b: "Watching the wrong view cannot detect door events."
+    c: "Zoom does not correct a camera aimed at the wrong surface."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

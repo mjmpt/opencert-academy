@@ -1,0 +1,17 @@
+id: pl300-q-0038
+exam: pl-300
+lang: pt-br
+scenario: "Um autor de relatório precisa decidir entre uma coluna armazenada e uma medida para um novo total."
+question: "Quais duas afirmações separam corretamente medidas de colunas calculadas? (Escolha duas.)"
+options:
+  - { id: a, text: "Colunas calculadas respondem a cada mudança de segmentador" }
+  - { id: b, text: "Medidas armazenam resultados para cada linha do modelo" }
+  - { id: c, text: "Colunas calculadas são mais baratas para tabelas fato grandes" }
+  - { id: d, text: "Colunas calculadas armazenam um valor por linha na atualização e ignoram segmentadores" }
+  - { id: e, text: "Medidas calculam em tempo de consulta dentro do contexto de filtro atual" }
+explanation:
+  correct: "Colunas são lógica armazenada por linha, enquanto medidas são lógica em tempo de consulta dentro do contexto de filtro, sem resultados armazenados."
+  wrong:
+    a: "Colunas armazenadas não podem responder a mudanças de segmentador."
+    b: "Medidas não armazenam resultados por linha."
+    c: "Colunas armazenadas adicionam tamanho do modelo e custo de atualização em fatos grandes."

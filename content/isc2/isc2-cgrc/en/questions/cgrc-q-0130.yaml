@@ -1,0 +1,31 @@
+id: cgrc-q-0130
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital customer plans renewal around a supplier statement claiming controls operate without conditions. Audit finds two conditioned findings. What reliance harm occurred?"
+question: "Why does overstated status harm customers?"
+options:
+  - { id: a, text: "Customers prefer simple statements" }
+  - { id: b, text: "Reliance decisions expect disclosed findings, protections and retest dates" }
+  - { id: c, text: "Findings under conditions are minor" }
+  - { id: d, text: "Statements are marketing documents" }
+answer: [b]
+explanation:
+  correct: "Customers contract, staff and answer regulators from supplier status. Concealed conditions convert manageable findings into trust and renewal failures."
+  wrong:
+    a: "Simplicity purchased by omission is misrepresentation."
+    c: "Conditioned findings affect reliance planning materially."
+    d: "Marketing documents still create legal exposure."
+sources:
+  - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline
+    title: "CGRC certification exam outline (ISC2)"
+    checked: 2026-12-10
+    expect: ["governance, risk and compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

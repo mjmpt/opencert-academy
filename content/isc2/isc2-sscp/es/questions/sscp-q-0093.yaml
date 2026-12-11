@@ -1,0 +1,16 @@
+id: sscp-q-0093
+exam: isc2-sscp
+lang: es
+scenario: "Un navegador advierte de que un certificado de portal está vencido y emitido para otro nombre. El personal hace clic para cumplir un plazo de pedidos."
+question: "¿Qué indican las advertencias?"
+options:
+  - { id: a, text: "Prueba de que el portal es más rápido que las alternativas" }
+  - { id: b, text: "Una cadena de confianza sana que no necesita propiedad" }
+  - { id: c, text: "Que el cifrado vuelve innecesarias las comprobaciones de identidad" }
+  - { id: d, text: "Fallos de validación en fechas y vínculo de nombre que deben resolverse, no sortearse" }
+explanation:
+  correct: "El vencimiento y el desajuste de nombre rompen la validación de certificados, por lo que el vínculo presentado no puede confiarse tal cual."
+  wrong:
+    a: "La rapidez no cura un fallo de validación."
+    b: "Los certificados vencidos con nombre erróneo no son una cadena sana."
+    c: "Cifrar sin identidad puede alcanzar a una persona impostora."

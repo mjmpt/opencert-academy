@@ -1,0 +1,35 @@
+id: j25-q-0049
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A pipeline filters accounts by region, then maps each survivor to an upper case label. The team counts how many times the label mapping function runs for north accounts among three total accounts with one north account."
+question: "How many label mappings run when a terminal collect drives the pipeline?"
+options:
+  - { id: a, text: "Three, once for every account in the source before filtering applies" }
+  - { id: b, text: "Zero, because intermediate operations never run without a terminal operation on the source list itself" }
+  - { id: c, text: "Two, because distinct accounts in the same region share one mapping" }
+  - { id: d, text: "One, once for the single north account that survives the filter" }
+answer: [d]
+explanation:
+  correct: "Laziness plus stage order means the collect terminal pulls elements through filter first, and only the surviving north account reaches the map stage. The label function therefore runs exactly once for this input."
+  wrong:
+    a: "Intermediate operations are lazy and ordered. The filter stage passes only matching accounts downstream, so the mapping function downstream of the filter never sees excluded accounts."
+    b: "A terminal operation does exist in the scenario, the collect call. Laziness defers evaluation until that terminal runs, after which the downstream stages execute for surviving elements."
+    c: "No sharing or memoisation of mapping results occurs between distinct elements. Each surviving account passes through the map stage once, and excluded accounts pass zero times."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/collections/streams/index.html
+    title: "Aggregate Operations (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["stream operations"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html
+    title: "Stream (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["intermediate operation", "terminal operation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

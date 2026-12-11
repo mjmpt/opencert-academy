@@ -1,0 +1,31 @@
+id: sscp-q-0051
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Tenant records face unlawful disclosure risk. Management proposes buying insurance and changing nothing in technical or procedural safeguards."
+question: "What is wrong with that treatment plan?"
+options:
+  - { id: a, text: "Controls cannot reduce disclosure likelihood" }
+  - { id: b, text: "Insurance is unavailable for privacy events" }
+  - { id: c, text: "Transfer shifts some financial consequence but accountability and prevention duties remain" }
+  - { id: d, text: "Insurance always eliminates residual risk" }
+answer: [c]
+explanation:
+  correct: "Transfer does not remove the duty to protect people and data or the need for mitigation controls."
+  wrong:
+    a: "Patching, access control and minimisation can reduce likelihood and impact."
+    b: "Cyber insurance products do exist for many privacy events."
+    d: "Residual risk remains after financial transfer."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "NIST SP 800-37 Rev. 2, Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["Risk Management Framework for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

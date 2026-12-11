@@ -1,0 +1,31 @@
+id: cgrc-q-0067
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A screenshot shows a setting but no system name, date, scope or collector. What metadata is missing for testability?"
+question: "What fields make an artifact testable evidence?"
+options:
+  - { id: a, text: "Higher image resolution" }
+  - { id: b, text: "Vendor branding on the page" }
+  - { id: c, text: "Scope, system, date, collector and period context" }
+  - { id: d, text: "Assessor initials added later" }
+answer: [c]
+explanation:
+  correct: "Metadata ties artifacts to systems and periods so claims can be examined and retested. Undated context free images cannot carry period assertions."
+  wrong:
+    a: "Clarity of pixels does not establish provenance."
+    b: "Branding adds no evidentiary value."
+    d: "Later initials cannot manufacture contemporaneous context."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

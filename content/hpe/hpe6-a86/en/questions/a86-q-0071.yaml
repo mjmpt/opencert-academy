@@ -1,0 +1,31 @@
+id: a86-q-0071
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Interface brief output shows a classroom port enabled, mode access, reason down with network loop detected, after loop protection engaged."
+question: "What does the output prove?"
+options:
+  - { id: a, text: "The port is shut down administratively with no reason recorded" }
+  - { id: b, text: "The port is forwarding normally at design speed" }
+  - { id: c, text: "Loop protection detected a loop and disabled the port, naming the reason in brief output" }
+  - { id: d, text: "The far device failed power negotiation" }
+answer: [c]
+explanation:
+  correct: "The brief down reason names loop detection as the cause. Loop protection disabled the port when its probe returned, which is the designed protective action."
+  wrong:
+    a: "Administrative shutdown is a different state and would not carry a loop detected reason."
+    b: "A down reason excludes normal forwarding at design speed."
+    d: "PoE negotiation state does not produce a loop detected interface reason."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792.txt
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

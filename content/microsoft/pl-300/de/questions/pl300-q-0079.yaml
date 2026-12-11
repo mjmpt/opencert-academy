@@ -1,0 +1,16 @@
+id: pl300-q-0079
+exam: pl-300
+lang: de
+scenario: "Reine Berichtkonsumentinnen und Berichtkonsumenten brauchen fertige Finanzberichte. Sie dürfen den Entwicklungs-Arbeitsbereich nicht betreten und keine Entwurfselemente sehen."
+question: "Welcher Verteilungsmechanismus passt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Aus Bequemlichkeit geteilte Admin-Rolle" }
+  - { id: b, text: "Viewer-Rolle im Arbeitsbereich für jede Konsumentin und jeden Konsumenten" }
+  - { id: c, text: "Eine App, die die fertigen Elemente an das Publikum veröffentlicht" }
+  - { id: d, text: "Ein Ordner-Link zum Arbeitsbereich" }
+explanation:
+  correct: "Apps verpacken kuratierte veröffentlichte Elemente für ein Publikum, ohne Eintritt in den Arbeitsbereich oder Sichtbarkeit von Entwürfen zu gewähren."
+  wrong:
+    a: "Admin-Rechte übersteigen Konsumentenbedürfnisse und -risiko weit."
+    b: "Der Viewer im Arbeitsbereich sieht alles im Container, einschließlich Entwürfe."
+    d: "Ordner-Links exponieren die Inhalte des Arbeitsbereichs, aus denen das Muster des Freigabevorfalls besteht."

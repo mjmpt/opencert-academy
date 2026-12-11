@@ -1,0 +1,16 @@
+id: pl300-q-0005
+exam: pl-300
+lang: fr
+scenario: "Finance a besoin des chiffres de clôture du matin à 08:00 chaque jour. Les valeurs n'ont pas besoin de changer entre les actualisations, et l'interaction sur la page doit sembler instantanée."
+question: "Quel mode de stockage répond le mieux à cette exigence ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Import avec actualisation planifiée avant 08:00" }
+  - { id: b, text: "Mode de passerelle personnel depuis un portable d'analyste" }
+  - { id: c, text: "Connexion directe à une copie de tableur" }
+  - { id: d, text: "DirectQuery vers l'entrepôt pour chaque visuel" }
+explanation:
+  correct: "Import stocke une copie au moment de l'actualisation, si bien qu'une actualisation planifiée du matin offre des interactions rapides sur des chiffres journaliers stables."
+  wrong:
+    b: "Le mode de passerelle personnel est un chemin de connexion, et non un mode de stockage adapté à une publication d'équipe."
+    c: "Une copie de tableur n'est ni un modèle gouverné ni une source fiable de clôture du matin."
+    d: "DirectQuery répondrait en direct mais rend la vitesse d'interaction dépendante de la charge de l'entrepôt pour des valeurs qui n'exigent qu'une fraîcheur journalière."

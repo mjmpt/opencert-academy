@@ -1,0 +1,16 @@
+id: pl300-q-0062
+exam: pl-300
+lang: ko
+scenario: "버튼이 보고서 페이지를 저장 뷰로 점프하게 합니다. Power BI Desktop에서 어떤 동작 유형을 사용합니까?"
+question: "문장을 완성하십시오. 버튼 동작은 ____ 동작입니다."
+options:
+  - { id: a, text: "Tooltip" }
+  - { id: b, text: "Q and A" }
+  - { id: c, text: "Bookmark" }
+  - { id: d, text: "Drillthrough" }
+explanation:
+  correct: "버튼의 북마크 동작은 안내 프레젠테이션을 위해 저장 북마크 상태로 탐색합니다."
+  wrong:
+    a: "도구 설명 페이지는 버튼 탐색이 아니라 호버에 나타납니다."
+    b: "Q&A는 버튼 상태가 아니라 타이핑 질문에서 시각 자료를 구축합니다."
+    d: "드릴스루 동작은 클릭한 항목을 세부 페이지로 나릅니다."

@@ -1,0 +1,16 @@
+id: pl300-q-0082
+exam: pl-300
+lang: it
+scenario: "Una correzione è stata modificata direttamente nel report di produzione venerdì. Entro lunedì la logica di test e produzione è divergente."
+question: "Quale progettazione del ciclo di vita previene la divergenza? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Modalità gateway personal per chi modifica" }
+  - { id: b, text: "Filtri bidirezionali in entrambe le copie" }
+  - { id: c, text: "Più segnalibri in produzione" }
+  - { id: d, text: "Pipeline di distribuzione che promuovono modifiche testate in avanti attraverso le fasi" }
+explanation:
+  correct: "Le pipeline sostituiscono le modifiche vive in produzione con la promozione per fasi, confrontando e testando le modifiche prima che raggiungano la produzione."
+  wrong:
+    a: "La modalità gateway influisce sui percorsi di connessione, non sul controllo delle modifiche."
+    b: "La direzione dei filtri non ferma la deriva delle modifiche."
+    c: "I segnalibri archiviano viste e non governano la promozione."

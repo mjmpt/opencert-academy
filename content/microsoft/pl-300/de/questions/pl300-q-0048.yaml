@@ -1,0 +1,17 @@
+id: pl300-q-0048
+exam: pl-300
+lang: de
+scenario: "Die Modellgröße beträgt 4 GB, und die Aktualisierung läuft oft in einen Timeout. Die Analyse zeigt eine vollständige Textspalte für Straßenadressen auf der Faktentabelle."
+question: "Welche zwei Heilmittel zielen auf die Ursache? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Beschreibenden Text von der Faktentabelle in Dimensionen verschieben und ungenutzte Spalten entfernen" }
+  - { id: b, text: "Die Adressspalte aus der Berichtsansicht ausblenden" }
+  - { id: c, text: "Ein Measure mit einem kürzeren Namen umschreiben" }
+  - { id: d, text: "Inkrementelle Aktualisierung für großen Faktenverlauf einschalten" }
+  - { id: e, text: "Lesezeichen hinzufügen, um die Aktualisierung zu beschleunigen" }
+explanation:
+  correct: "Die Verringerung von Kardinalität und ungenutzten Spalten verkleinert das Modell, und inkrementelle Aktualisierung begrenzt jeden Ladevorgang auf sich verändernde Partitionen."
+  wrong:
+    b: "Eine Spalte auszublenden verkleinert das importierte Modell nicht."
+    c: "Ein Measure umzubenennen verändert weder Datenvolumen noch Aktualisierungskosten."
+    e: "Lesezeichen speichern Ansichten und beeinflussen die Aktualisierungsverarbeitung nicht."

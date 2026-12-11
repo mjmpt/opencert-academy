@@ -1,0 +1,35 @@
+id: dbx-q-0141
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A document instruction causes an agent to send actions the user never requested."
+question: "Which defence must precede tool execution for document borne commands?"
+options:
+  - { id: a, text: "Deploy one input filter and declare document borne attacks covered by it" }
+  - { id: b, text: "Rely on a prompt instruction to ignore commands hidden in retrieved documents" }
+  - { id: c, text: "Match techniques to attack boundaries: input screening, source defence, tool validation, caller rights" }
+  - { id: d, text: "Screen wording only while retrieval runs under rights broader than the caller" }
+answer: [c]
+explanation:
+  correct: "Malicious input enters at distinct boundaries. User text needs screening, retrieved text must be treated as data with tool validation, and extraction attacks are permission faults with output checks as backstop."
+  wrong:
+    a: "Input screening cannot govern instructions arriving inside retrieved evidence."
+    b: "Prompt wishes do not validate tool arguments before harmful execution."
+    d: "Polite phrasing filters still leak forbidden data retrieved under excessive rights."
+sources:
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+    title: "Guardrails for AI services (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Guardrails for AI services"]
+  - url: https://docs.databricks.com/aws/en/ai-gateway/overview-serving-endpoints
+    title: "AI Gateway for serving endpoints (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Guardrails", "inference tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

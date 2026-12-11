@@ -1,0 +1,16 @@
+id: a86-q-0044
+exam: hpe6-a86
+lang: es
+scenario: "Un proveedor opera cuarenta armarios para tres clientes y debe demostrar configuración coherente y tiempo activo. Una técnica de un único sitio en otro parque prefiere control directo de un armario."
+question: "¿Qué emparejamiento de gestión encaja en ambos parques?"
+options:
+  - { id: a, text: "Ediciones manuales por CLI en todas partes para ambos parques" }
+  - { id: b, text: "Solo GUI web, sin conservar habilidades CLI en ninguna parte" }
+  - { id: c, text: "Ninguna herramienta de monitorización, porque las luces de enlace demuestran el tiempo activo" }
+  - { id: d, text: "Gestión de parque Central para el parque del proveedor y operación local por CLI o GUI web para el sitio único" }
+explanation:
+  correct: "La escala de parque necesita plantillas en la nube, monitorización y evidencia de conformidad, mientras un sitio único opera bien con control local por CLI o GUI. Las herramientas siguen al modelo operativo."
+  wrong:
+    a: "Las ediciones manuales en cuarenta armarios garantizan deriva y resultados no verificables."
+    b: "Eliminar la alfabetización en CLI elimina la interfaz diagnóstica de referencia."
+    c: "Las luces de enlace no pueden demostrar configuración, historial de tiempo activo ni tendencias de capacidad."

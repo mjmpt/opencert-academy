@@ -1,0 +1,31 @@
+id: cgrc-q-0045
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Workstations are encrypted, but joiner tickets lack approvals, logs are unreviewed and restores untested. Leadership asks why gaps remain after tool purchases. What explains it?"
+question: "Why do strong tools coexist with major program gaps?"
+options:
+  - { id: a, text: "Missing process controls in lifecycle, review and recovery families" }
+  - { id: b, text: "Encryption was the wrong tool" }
+  - { id: c, text: "Assessors dislike technical controls" }
+  - { id: d, text: "Budgets should buy more tools first" }
+answer: [a]
+explanation:
+  correct: "Control families form a chain. Technical settings without approvals, review duties and tested recovery fail as a program."
+  wrong:
+    b: "Encryption value is not the issue, missing family duties are."
+    c: "Assessments target outcomes across the chain."
+    d: "More tools before process owners repeat the imbalance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

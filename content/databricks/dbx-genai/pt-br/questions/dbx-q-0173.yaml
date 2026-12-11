@@ -1,0 +1,16 @@
+id: dbx-q-0173
+exam: dbx-genai
+lang: pt-br
+scenario: "Médias semanais escondem uma explosão em nível de minuto que violou limites do serviço."
+question: "Qual granularidade de sinal expõe corretamente o momento da violação de taxa?"
+options:
+  - { id: a, text: "Use tabelas de uso para atribuição, tabelas de inferência para payloads e limites de taxa por classe de identidade" }
+  - { id: b, text: "Responda perguntas de atribuição de tokens a partir de capturas de payload e anedotas" }
+  - { id: c, text: "Retenha payloads brutos de inferência indefinidamente sem disciplina de acesso ou mascaramento" }
+  - { id: d, text: "Defina um limite global único para executivos, trabalhos e notebooks descontrolados igualmente" }
+explanation:
+  correct: "O AI Gateway separa funções de acompanhamento. Tabelas de uso atribuem tokens, tabelas de inferência preservam payloads governados e limites de taxa limitam classes de identidade, com formas atuais verificadas na documentação do espaço de trabalho."
+  wrong:
+    b: "Anedotas de payload não podem totalizar nem atribuir gasto por serviço, chamador e causa."
+    c: "Retenção ilimitada de payload cria um arquivo de segredos com aparência governada."
+    d: "Limites globais punem explosões legítimas perdendo padrões de abuso específicos de identidade."

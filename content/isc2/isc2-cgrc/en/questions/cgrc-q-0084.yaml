@@ -1,0 +1,31 @@
+id: cgrc-q-0084
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A control is marked not applicable because the team believes no partner connections exist. Architecture shows two partner flows through the boundary. What failed?"
+question: "What proof does a not applicable claim require?"
+options:
+  - { id: a, text: "Team belief recorded in the plan" }
+  - { id: b, text: "Assessor willingness to help" }
+  - { id: c, text: "Vendor confirmation of no connections" }
+  - { id: d, text: "Scope evidence that the element is absent, tested against architecture" }
+answer: [d]
+explanation:
+  correct: "Exclusions carry the same proof burden as claims. Architecture contradicting absence defeats the designation and expands the assessed scope."
+  wrong:
+    a: "Belief is not scope evidence."
+    b: "Helpfulness cannot waive criteria."
+    c: "Vendor statements do not prove local architecture."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sap-q-0063
+exam: sap-c03
+lang: pt-br
+scenario: "O lote noturno sobe de 40 para 300 instâncias por três horas e tolera reinício a partir de pontos de controle. A linha de base web nunca deve ser interrompida."
+question: "Como os modelos de compra devem ser divididos entre as duas cargas?"
+options:
+  - { id: a, text: "Spot para a rajada em lote salvável, com pools diversificados, capacidade comprometida ou On-Demand para a linha de base web" }
+  - { id: b, text: "Spot para cada instância, incluindo a linha de base web" }
+  - { id: c, text: "Compromissos de três anos dimensionados para o pico noturno" }
+  - { id: d, text: "On-Demand para o lote, e Spot para a linha de base" }
+explanation:
+  correct: "O trabalho em rajada, tolerante à interrupção, atende-se com Spot e salvamento de pontos de controle, enquanto a linha de base ininterrupta pertence à capacidade comprometida ou On-Demand."
+  wrong:
+    b: "Tudo Spot expõe a linha de base a interrupções por retomada, que ela não consegue tolerar."
+    c: "Comprometer para o pico paga horas não usadas no resto do dia."
+    d: "A divisão está invertida, pondo o risco de interrupção na carga que o proíbe."

@@ -1,0 +1,16 @@
+id: pl300-q-0067
+exam: pl-300
+lang: fr
+scenario: "Le segment Region de la page un modifie aussi les totaux de la page trois, surprenant les auteurs qui attendaient un comportement local à la page."
+question: "Quel paramètre crée cette promesse entre pages ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Un paramètre de champ" }
+  - { id: b, text: "Un filtre d'exploration" }
+  - { id: c, text: "Un segment synchronisé limité à ces pages" }
+  - { id: d, text: "Un signet" }
+explanation:
+  correct: "Les segments synchronisés publient une sélection entre des pages choisies, si bien qu'un changement sur une page atteint les autres par conception."
+  wrong:
+    a: "Les paramètres de champ changent les champs plutôt que de synchroniser les sélections de filtres."
+    b: "Les filtres d'exploration limitent les pages de détail à un élément cliqué."
+    d: "Les signets stockent et rejouent des états enregistrés plutôt que de partager des sélections de segments."

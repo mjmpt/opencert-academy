@@ -1,0 +1,35 @@
+id: pmle-q-0073
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An explanations feature returns nearest neighbour records from training data to justify a decision shown to a customer."
+question: "What secondary risk must be assessed?"
+options:
+  - { id: a, text: "Neighbour examples can disclose other individuals data, requiring privacy review and controls" }
+  - { id: b, text: "No risk, explanations are always safe to display" }
+  - { id: c, text: "Only latency increases" }
+  - { id: d, text: "Only model size increases" }
+answer: [a]
+explanation:
+  correct: "Example based explanations and derived artefacts inherit sensitivity, so privacy controls must cover explanation outputs."
+  wrong:
+    b: "Displaying other records is a disclosure risk requiring review."
+    c: "Latency is secondary to the privacy exposure."
+    d: "Model size is unrelated to neighbour disclosure."
+sources:
+  - url: https://docs.cloud.google.com/vertex-ai/docs/explainable-ai/overview
+    title: "Introduction to Vertex Explainable AI (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Vertex Explainable AI"]
+  - url: https://docs.cloud.google.com/gemini/platform/models/safety/responsible-ai
+    title: "Responsible AI (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Responsible AI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

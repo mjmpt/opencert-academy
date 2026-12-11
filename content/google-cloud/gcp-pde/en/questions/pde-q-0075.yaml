@@ -1,0 +1,30 @@
+id: pde-q-0075
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Revenue numbers are wrong after a completed run. Suspects include a late file, duplicate load, and yesterday logic change."
+question: "What is the sound troubleshooting sequence?"
+options:
+  - { id: a, text: "Rerun everything immediately to see if it fixes itself" }
+  - { id: b, text: "Edit transform logic before isolating the stage" }
+  - { id: c, text: "Reconstruct the run timeline from job history and orchestrator logs" }
+  - { id: d, text: "Reconcile the partition against manifests and bisect landing, cleaned, and curated stages" }
+answer: [c, d]
+explanation:
+  correct: "Timeline evidence and stage reconciliation isolate the fault class before any repair is attempted."
+  wrong:
+    a: "Blind reruns destroy evidence and can duplicate the fault."
+    b: "Editing before isolation may fix the wrong stage."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/information-schema-intro
+    title: "Introduction to INFORMATION_SCHEMA (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["INFORMATION_SCHEMA"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

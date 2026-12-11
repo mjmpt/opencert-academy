@@ -1,0 +1,16 @@
+id: sscp-q-0116
+exam: isc2-sscp
+lang: es
+scenario: "Un dispositivo falla durante una actualización de pagos y el tráfico pasa sin inspección durante una semana porque el fallo abierto era un valor por defecto del proveedor que nadie eligió."
+question: "¿Qué registro de arquitectura faltaba?"
+options:
+  - { id: a, text: "El esquema de colores del dispositivo" }
+  - { id: b, text: "Comportamiento explícito de fallo abierto o cerrado por cruce, con aprobación y vencimiento de derivaciones" }
+  - { id: c, text: "Una redacción más larga del contrato de soporte" }
+  - { id: d, text: "Más etiquetas físicas de rack" }
+explanation:
+  correct: "El comportamiento ante fallos es una decisión de riesgo por ruta, que exige rutas aprobadas de derivación con responsables y vencimiento."
+  wrong:
+    a: "La apariencia no decide la pérdida de inspección durante caídas."
+    c: "La duración del contrato no especifica el comportamiento ante fallos de la ruta."
+    d: "Las etiquetas no autorizan ni acotan el riesgo de derivación."

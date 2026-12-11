@@ -1,0 +1,16 @@
+id: pl300-q-0067
+exam: pl-300
+lang: pt-br
+scenario: "O segmentador de Região da página um muda também os totais da página três, surpreendendo autores que esperavam comportamento local à página."
+question: "Qual configuração cria essa promessa entre páginas? (Escolha uma.)"
+options:
+  - { id: a, text: "Um parâmetro de campo" }
+  - { id: b, text: "Um filtro de detalhamento" }
+  - { id: c, text: "Um segmentador sincronizado limitado àquelas páginas" }
+  - { id: d, text: "Um favorito" }
+explanation:
+  correct: "Segmentadores sincronizados publicam uma seleção entre páginas escolhidas, então uma mudança em uma página alcança as outras por projeto."
+  wrong:
+    a: "Parâmetros de campo alternam campos em vez de sincronizar seleções de filtro."
+    b: "Filtros de detalhamento limitam páginas de detalhe a um item clicado."
+    d: "Favoritos armazenam e reproduzem estados salvos em vez de compartilhar seleções de segmentadores."

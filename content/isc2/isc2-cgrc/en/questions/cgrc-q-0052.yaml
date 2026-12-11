@@ -1,0 +1,31 @@
+id: cgrc-q-0052
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Detection tooling is scheduled before identity inventory and logging foundations exist across three systems. The vendor calls this agile sequencing. What is wrong?"
+question: "Why is detection before foundations poor sequencing?"
+options:
+  - { id: a, text: "Detection should always come last" }
+  - { id: b, text: "Foundations are optional overhead" }
+  - { id: c, text: "Vendors cannot sequence work" }
+  - { id: d, text: "Dependent controls cannot attribute or evidence without their foundations" }
+answer: [d]
+explanation:
+  correct: "Sequencing follows dependency. Detection needs identities, assets and logs to produce valuable, attributable signals."
+  wrong:
+    a: "Other sequencing constraints often matter more than detection order."
+    b: "Foundations enable later controls and evidence."
+    c: "Vendor sequencing advice serves sales as well as delivery."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

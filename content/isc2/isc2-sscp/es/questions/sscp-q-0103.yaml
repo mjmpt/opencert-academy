@@ -1,0 +1,16 @@
+id: sscp-q-0103
+exam: isc2-sscp
+lang: es
+scenario: "Las direcciones MAC de la pasarela cambian súbitamente, las personas usuarias ven advertencias de certificado, y el tráfico se desvía a través de un host desconocido."
+question: "¿Qué familia encaja mejor?"
+options:
+  - { id: a, text: "Los colores físicos de cables" }
+  - { id: b, text: "La programación pasiva de copias" }
+  - { id: c, text: "Suplantación o interceptación de intermediario que subvierte la confianza de la ruta" }
+  - { id: d, text: "La renovación rutinaria de concesiones DHCP" }
+explanation:
+  correct: "Los marcadores de suplantación de direcciones e interceptación muestran la confianza de la ruta subvertida entre partes legítimas."
+  wrong:
+    a: "Los colores de cables no afectan a la identidad criptográfica."
+    b: "Las copias programadas no alteran la identidad de la pasarela ni los certificados."
+    d: "Las concesiones normales no crean desvíos con advertencias a través de hosts desconocidos."

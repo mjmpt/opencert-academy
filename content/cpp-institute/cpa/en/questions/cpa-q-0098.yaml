@@ -1,0 +1,31 @@
+id: cpa-q-0098
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A const object and a mutable object each call a value() pair overloaded only by const qualification."
+question: "Which twin runs for the const object in a read context?"
+options:
+  - { id: a, text: "The non const twin, because it also matches" }
+  - { id: b, text: "The const twin" }
+  - { id: c, text: "No twin, the call is ambiguous" }
+  - { id: d, text: "The static twin" }
+answer: [b]
+explanation:
+  correct: "Const object arguments select the const qualified member overload for the implicit object."
+  wrong:
+    a: "Calling a non const member function on a const object is ill formed; resolution selects the const twin there."
+    c: "Const qualification distinguishes the twins and resolves the read call to the const form."
+    d: "No static value twin is declared in this overload pair, and static members have no implicit object constness to select."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0081
+exam: pl-300
+lang: pt-br
+scenario: "Criar um contêiner sustentando um estágio de pipeline de implantação no serviço usa uma área de trabalho ____."
+question: "Complete o termo: cada estágio do pipeline atribui uma ____ para guardar seus itens."
+options:
+  - { id: a, text: "dataset" }
+  - { id: b, text: "bookmark" }
+  - { id: c, text: "slicer" }
+  - { id: d, text: "workspace" }
+explanation:
+  correct: "Estágios de pipeline de implantação atribuem áreas de trabalho, então cada estágio guarda seu próprio conjunto de itens implantados."
+  wrong:
+    a: "Um dataset é um item dentro de uma área de trabalho, não o contêiner do estágio."
+    b: "Um bookmark é uma visão salva dentro de um relatório."
+    c: "Um slicer é um filtro visual, não um contêiner de estágio."

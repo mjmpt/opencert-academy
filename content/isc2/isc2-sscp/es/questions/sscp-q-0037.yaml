@@ -1,0 +1,16 @@
+id: sscp-q-0037
+exam: isc2-sscp
+lang: es
+scenario: "Contratistas inician sesión en un portal de planta con cuentas de su empresa de origen, y el portal asigna roles según grupos afirmados."
+question: "¿Qué modelo es este?"
+options:
+  - { id: a, text: "Federación, donde el proveedor de origen autentica y el portal autoriza" }
+  - { id: b, text: "Uso compartido de contraseñas gestionado por mensajeros" }
+  - { id: c, text: "Un sistema solo biométrico sin proveedor" }
+  - { id: d, text: "Cuentas locales repetidas en el portal" }
+explanation:
+  correct: "La federación separa las afirmaciones de autenticación en origen de las decisiones de autorización del servicio dependiente."
+  wrong:
+    b: "No se emite ninguna contraseña compartida a contratistas."
+    c: "La biometría no es el mecanismo descrito."
+    d: "El portal no repite cuentas locales de contraseña en este diseño."

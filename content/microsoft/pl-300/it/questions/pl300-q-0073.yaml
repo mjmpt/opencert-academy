@@ -1,0 +1,16 @@
+id: pl300-q-0073
+exam: pl-300
+lang: it
+scenario: "Per descrivere un ordine tipico quando pochi ordini grandi sbilanciano la media, il DAX offre l'iteratore della mediana ____."
+question: "Completi la funzione: Median Order Value usa ____X sulle righe dei fatti."
+options:
+  - { id: a, text: "MEDIANX" }
+  - { id: b, text: "AVERAGEX" }
+  - { id: c, text: "PERCENTILEX.INC" }
+  - { id: d, text: "MEDIAN" }
+explanation:
+  correct: "MEDIANX itera le righe valutando un'espressione e restituisce la mediana, resistendo allo sbilanciamento meglio di una media."
+  wrong:
+    b: "AVERAGEX restituisce una media, che resta sensibile agli ordini grandi."
+    c: "PERCENTILEX.INC restituisce un percentile scelto anziché la mediana richiesta."
+    d: "MEDIAN aggrega una singola colonna; lo spazio chiede la forma con iteratore riga per riga, MEDIANX."

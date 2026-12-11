@@ -1,0 +1,31 @@
+id: encor-q-0003
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A campus redesign must keep finance application traffic local in each building, route between buildings and prepare for controller based templates next year. The current flat design stretches every VLAN to the core and suffers slow convergence."
+question: "Which plan best matches the stated requirements?"
+options:
+  - { id: a, text: "Stretch all VLANs to one core, keep spanning tree as the only control and add templates later" }
+  - { id: b, text: "Move every gateway to the internet edge so local traffic leaves the building first" }
+  - { id: c, text: "Remove distribution devices and connect access switches in one large Layer 2 ring" }
+  - { id: d, text: "Use tiered roles with local gateways and routed building links now, and add fabric automation as a later layer on the same addressing plan" }
+answer: [d]
+explanation:
+  correct: "Tiered roles end broadcast domains locally and route between buildings. A later fabric controller can automate the same VLAN and policy intent without invalidating addressing and gateway decisions."
+  wrong:
+    a: "Stretching preserves the convergence and broadcast problems and reverses the required local routing."
+    b: "Local building traffic should not hairpin to an edge device. Egress choice belongs to wide area traffic."
+    c: "A large ring keeps one spanning tree domain and worsens fault scope and convergence."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323
+    title: "IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.1Q-2022"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0104
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Half open connection attempts exhaust a server connection table while legitimate users cannot connect. Bandwidth remains mostly free."
+question: "Which denial pattern and defence match?"
+options:
+  - { id: a, text: "Volumetric link flood needing more bandwidth" }
+  - { id: b, text: "Protocol exhaustion needing SYN protections, timeouts and connection limits" }
+  - { id: c, text: "Application printer failure needing toner" }
+  - { id: d, text: "DNS caching needing longer names" }
+answer: [b]
+explanation:
+  correct: "Connection state exhaustion at protocol layer needs protocol defences, not link capacity alone."
+  wrong:
+    a: "Link bandwidth is not the exhausted resource."
+    c: "Toner does not govern TCP connection tables."
+    d: "Name length does not restore half open connection capacity."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Intrusion Detection and Prevention Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

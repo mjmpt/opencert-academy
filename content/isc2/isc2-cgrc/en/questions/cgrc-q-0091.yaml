@@ -1,0 +1,31 @@
+id: cgrc-q-0091
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An authorizer asks for residual risk in plain language before reading findings. The report forces a search through ratings to infer posture. What report element answers directly?"
+question: "Which element states residual risk for decision makers?"
+options:
+  - { id: a, text: "A complete evidence appendix" }
+  - { id: b, text: "A glossary of control identifiers" }
+  - { id: c, text: "An executive summary naming major risks, posture and limitations" }
+  - { id: d, text: "A list of assessor credentials" }
+answer: [c]
+explanation:
+  correct: "Decision readers need harm and limits first. Summaries that state residual risk plainly support authorization while detail remains traceable behind them."
+  wrong:
+    a: "Appendices support, they do not frame decisions."
+    b: "Glossaries decode terms without stating risk."
+    d: "Credentials describe assessors, not system posture."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

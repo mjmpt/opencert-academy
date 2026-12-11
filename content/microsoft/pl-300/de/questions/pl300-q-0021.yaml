@@ -1,0 +1,16 @@
+id: pl300-q-0021
+exam: pl-300
+lang: de
+scenario: "Nach dem Erweitern eines Merge springt die Zeilenanzahl von 100000 Aufträgen auf 340000 Zeilen. Aufträge wurden verdoppelt."
+question: "Was ist die wahrscheinlichste Ursache? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Tabelle Orders benötigt stattdessen ein DAX-Measure" }
+  - { id: b, text: "Left-Outer-Verknüpfungen verdreifachen immer die Zeilenanzahlen" }
+  - { id: c, text: "Der Erweiterungsschritt benötigt mehr ausgewählte Spalten" }
+  - { id: d, text: "Die Lookup-Tabelle hat doppelte Schlüssel, sodass das Erweitern Faktzeilen vervielfacht" }
+explanation:
+  correct: "Das Erweitern einer Suche mit doppelten Schlüsseln gleicht jede Faktzeile mit mehreren Dimensionszeilen ab und bläht das Ergebnis auf."
+  wrong:
+    a: "Die Measure-Wahl verändert Zeilenanzahlen in einer Abfrage nicht."
+    b: "Left-Outer-Verknüpfungen bewahren linke Zeilen, Wachstum zeigt nicht eindeutige Übereinstimmungen auf der rechten Seite an."
+    c: "Mehr Felder auszuwählen vervielfacht Zeilen nicht."

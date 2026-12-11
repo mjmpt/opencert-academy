@@ -1,0 +1,16 @@
+id: sscp-q-0061
+exam: isc2-sscp
+lang: es
+scenario: "Los registros de firewall, servidores y endpoints se reenvían a una plataforma, pero las alertas se disparan en cada parche y las personas analistas ignoran la cola."
+question: "¿Qué elemento operativo es principalmente débil?"
+options:
+  - { id: a, text: "La responsabilidad de las detecciones, su ajuste y la disciplina de triaje de analistas" }
+  - { id: b, text: "La calidad del cable de red" }
+  - { id: c, text: "Las elecciones de color del panel" }
+  - { id: d, text: "La capacidad de almacenamiento de registros" }
+explanation:
+  correct: "La monitorización continua necesita detecciones ajustadas con responsable y triaje dotado de personal, no solo recopilación."
+  wrong:
+    b: "El cableado no explica el ruido de reglas ni el descuido de la cola."
+    c: "Las preferencias visuales no crean calidad de detección."
+    d: "La capacidad puede importar después, pero las alertas ruidosas ignoradas señalan un fallo de contenido y operaciones."

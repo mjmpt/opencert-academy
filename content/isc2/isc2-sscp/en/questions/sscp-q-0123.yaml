@@ -1,0 +1,31 @@
+id: sscp-q-0123
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Cameras begin contacting new overseas destinations and scanning neighbouring hosts at night, although no maintenance window exists."
+question: "How should this behaviour be treated?"
+options:
+  - { id: a, text: "Reason to exempt cameras from monitoring" }
+  - { id: b, text: "Normal vendor behaviour requiring no inquiry" }
+  - { id: c, text: "Behavioural monitoring anomaly from network telemetry, investigated against inventory and windows" }
+  - { id: d, text: "Proof agents must be installed immediately" }
+answer: [c]
+explanation:
+  correct: "Devices without endpoint agents are watched by destination, volume and schedule baselines, with anomalies investigated."
+  wrong:
+    a: "Exemption would remove the compensating visibility."
+    b: "Unexpected scanning and destinations are not assumed benign."
+    d: "Many constrained devices cannot run standard agents."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/213/final
+    title: "NIST SP 800-213, IoT Device Cybersecurity Guidance (NIST)"
+    checked: 2026-12-10
+    expect: ["IoT Device Cybersecurity Guidance for the Federal Government"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0070
+exam: pl-300
+lang: pt-br
+scenario: "Um gerente quer uma linha de meta em um milhão em um gráfico mensal de vendas, sem escrever uma medida reutilizável."
+question: "Qual recurso a adiciona mais rápido? (Escolha uma.)"
+options:
+  - { id: a, text: "Um favorito" }
+  - { id: b, text: "Um filtro de detalhamento" }
+  - { id: c, text: "Uma coluna calculada na tabela fato" }
+  - { id: d, text: "A linha constante do painel de análise" }
+explanation:
+  correct: "Linhas de referência do painel de análise, como uma meta constante, são auxílios visuais adicionados sem mudanças no modelo."
+  wrong:
+    a: "Favoritos armazenam estados de página em vez de desenhar linhas de referência."
+    b: "Filtros de detalhamento limitam páginas de detalhe e não desenham nada."
+    c: "Uma coluna armazenada no valor da meta inflaria o fato e ainda precisaria de lógica visual."

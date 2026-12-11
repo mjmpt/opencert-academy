@@ -1,0 +1,35 @@
+id: genl-q-0083
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team removes gender and ethnicity fields from training data, then declares the screening model bias free. Postcode and school name features remain."
+question: "Why is the declaration unsound?"
+options:
+  - { id: a, text: "Proxy features reconstruct protected characteristics, so outcomes must be audited per group rather than inferred from removed fields" }
+  - { id: b, text: "Declarations are sound because fairness law recognises deleted fields as sufficient" }
+  - { id: c, text: "Postcode features carry no social information in hiring contexts" }
+  - { id: d, text: "Bias can only enter through explicitly protected fields" }
+answer: [a]
+explanation:
+  correct: "Outcomes and proxies determine group impact, and field deletion alone rarely removes that impact."
+  wrong:
+    b: "Regulatory and ethical analysis follows effects and proxies, not a simple field checklist."
+    c: "Place and schooling strongly correlate with background, which is why they act as proxies."
+    d: "Labels, history, sampling, and language also introduce bias beyond protected fields."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/bias
+    title: "Bias Glossary Term (NIST CSRC)"
+    checked: 2026-12-10
+    expect: ["bias"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

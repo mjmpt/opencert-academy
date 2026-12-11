@@ -1,0 +1,16 @@
+id: sap-q-0022
+exam: sap-c03
+lang: pt-br
+scenario: "Um arquivo de 200 TB deve ir para o S3. O link fica ocupado durante o dia e calmo à noite, e a equipe precisa de verificação da transferência, em vez de cópia manual."
+question: "Qual padrão de serviço deve ser usado?"
+options:
+  - { id: a, text: "Cópias sem throttling durante o horário comercial, a partir das estações de trabalho dos editores" }
+  - { id: b, text: "AWS DataSync, com um cronograma noturno, throttling de largura de banda e verificação de integridade para o S3" }
+  - { id: c, text: "Enviar lotes do arquivo por e-mail para a equipe de nuvem" }
+  - { id: d, text: "Reconectar o arquivo por um site público de compartilhamento de arquivos" }
+explanation:
+  correct: "O DataSync agenda a movimentação em massa para janelas calmas, aplica throttling para proteger o tráfego diurno e verifica os dados transferidos."
+  wrong:
+    a: "Cópias diurnas sem throttling saturam o link que o cenário diz estar ocupado."
+    c: "O e-mail não consegue mover volumes de arquivo nem verificar a integridade nesta escala."
+    d: "Sites públicos de compartilhamento falham nos requisitos de confidencialidade e de verificação."

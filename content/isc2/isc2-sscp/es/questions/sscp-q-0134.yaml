@@ -1,0 +1,16 @@
+id: sscp-q-0134
+exam: isc2-sscp
+lang: es
+scenario: "Una persona que se marcha y usaba un teléfono personal conserva sesiones activas y documentos del contenedor semanas después de unirse a una competidora."
+question: "¿Qué acciones de salida se perdieron?"
+options:
+  - { id: a, text: "La copia de fotos privadas" }
+  - { id: b, text: "El reembolso de la compra móvil" }
+  - { id: c, text: "Borrado del contenedor, revocación de certificados y terminación de sesiones con confirmación" }
+  - { id: d, text: "El recordatorio del código del dispositivo" }
+explanation:
+  correct: "Los deberes de salida en dispositivos personales retiran los datos, certificados y sesiones del contenedor empresarial dejando intacto el contenido privado."
+  wrong:
+    a: "Las copias privadas están fuera de los deberes del contenedor empresarial."
+    b: "El reembolso no gobierna la separación de datos."
+    d: "Los recordatorios de código no revocan el acceso organizativo."

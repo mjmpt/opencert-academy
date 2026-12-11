@@ -1,0 +1,16 @@
+id: sap-q-0069
+exam: sap-c03
+lang: zh-hans
+scenario: "全球客户每日数千次下载同一 2 GB 软件发布。S3 源站出口主导转移账单，远方用户等待。"
+question: "哪设计同时降出口成本和延迟？"
+options:
+  - { id: a, text: "S3 直供下载更高转移优先级" }
+  - { id: b, text: "Amazon CloudFront 后缓存发布，S3 作源，缓存政策匹配版本可变性" }
+  - { id: c, text: "每发布手工把发布复制每 Region 存储桶" }
+  - { id: d, text: "提高 S3 请求率使下载更快完成" }
+explanation:
+  correct: "CloudFront 边缘缓存把重复源站出口转为用户附近缓存命中，对可分发内容同时削转移成本延迟。"
+  wrong:
+    a: "优先级待遇不减逐请求出口量。"
+    c: "手工逐 Region 复制运维重，仍更低效服务未缓存区域出口模式。"
+    d: "请求率限制恶化完成而非边缘缓存内容。"

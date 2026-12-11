@@ -1,0 +1,16 @@
+id: encor-q-0058
+exam: encor
+lang: ja
+scenario: "パートナー フィードは、多数受信者へ送る 1 既知送信元を持ちます。受信者は IGMPv3 送信元リストでその正確な送信元とグループに参加します。そのフィード向け rendezvous point は設定されていません。"
+question: "どのマルチキャスト モデルが設計に合いますか。"
+options:
+  - { id: a, text: "RP なしに既知送信元への最短経路ツリーを構築する Source Specific Multicast です" }
+  - { id: b, text: "join が機能する前に設定しなければならない RP を通じる PIM スパース モード共有ツリーです" }
+  - { id: c, text: "多数受信者が双方向ツリーを示唆するため、designated forwarder を通じる BIDIR PIM です" }
+  - { id: d, text: "1 送信元が先にドメイン間 RP peering を必要とするため、MSDP アクティブ送信元交換です" }
+explanation:
+  correct: "SSM は既知送信元アプリケーションに一致します。受信者は特定送信元とグループに参加し、ルーターは RP 登録なしにソース ツリーを構築します。"
+  wrong:
+    b: "RP を中心とするスパース モード any source 設計は、明示的な RP なし送信元固有要件に一致しません。"
+    c: "BIDIR は多数対多数共有ツリー パターンに役立ちます。1 既知送信元は SSM を示します。"
+    d: "MSDP は PIM スパース ドメインを接続します。モデルが意図的に RP を取り除く場所では不要です。"

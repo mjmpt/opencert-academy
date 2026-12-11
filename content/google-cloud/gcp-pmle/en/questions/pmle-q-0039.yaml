@@ -1,0 +1,35 @@
+id: pmle-q-0039
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A vision run takes two days on one accelerator. Profiling shows 92 percent device utilisation and 8 percent input wait. The dataset keeps growing."
+question: "Which scaling move fits the evidence first?"
+options:
+  - { id: a, text: "Fix the input path, which dominates the run" }
+  - { id: b, text: "Buy a larger notebook for exploration" }
+  - { id: c, text: "Trial data parallel distributed training with checkpoints and a quality comparison" }
+  - { id: d, text: "Add more logging inside the training loop" }
+answer: [c]
+explanation:
+  correct: "Compute bound evidence with a growing dataset supports data parallel workers, checkpointing and comparison against the single machine baseline."
+  wrong:
+    a: "Input wait is small, so the data path is not the governor."
+    b: "Notebook size does not scale the training job."
+    d: "Logging does not relieve compute saturation."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training
+    title: "Distributed training (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Distributed training"]
+  - url: https://docs.cloud.google.com/compute/docs/gpus
+    title: "GPU machine types (Compute Engine)"
+    checked: 2026-12-10
+    expect: ["GPU machine types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

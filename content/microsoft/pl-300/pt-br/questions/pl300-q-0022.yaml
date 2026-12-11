@@ -1,0 +1,16 @@
+id: pl300-q-0022
+exam: pl-300
+lang: pt-br
+scenario: "Em M, uma etapa Merge adiciona uma coluna de pesquisa aninhada de uma tabela correspondente, para expansão posterior."
+question: "Complete o nome da função: Table.____ cria essa coluna aninhada ao juntar pelas colunas-chave."
+options:
+  - { id: a, text: "Combine" }
+  - { id: b, text: "NestJoin" }
+  - { id: c, text: "Join" }
+  - { id: d, text: "Merge" }
+explanation:
+  correct: "Table.NestedJoin executa a etapa de junção que produz a coluna de consulta aninhada depois expandida."
+  wrong:
+    a: "Table.Combine anexa tabelas em vez de juntar por chaves."
+    c: "Table.Join junta duas tabelas diretamente em uma única tabela; ela não cria a coluna de pesquisa aninhada pedida aqui."
+    d: "Merge queries é o nome do comando da interface, não a função Table chamada aqui."

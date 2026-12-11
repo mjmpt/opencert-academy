@@ -1,0 +1,16 @@
+id: pl300-q-0085
+exam: pl-300
+lang: de
+scenario: "Territoriumsmanagerinnen und -manager für den Westen müssen in jedem Visual nur West-Zeilen sehen, erzwungen von der Engine."
+question: "Welcher Sicherheitsmechanismus passt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ein Lesezeichen für West" }
+  - { id: b, text: "Standardeinstellungen eines synchronisierten Slicers" }
+  - { id: c, text: "Die Ost-Zeilen in einem Tabellenvisual ausblenden" }
+  - { id: d, text: "Eine statische Rolle für die Sicherheit auf Zeilenebene, die Region auf West filtert" }
+explanation:
+  correct: "Rollen für die Sicherheit auf Zeilenebene wenden DAX-Filter an, die sichtbare Zeilen für zugewiesene Mitglieder bei jeder Abfrage einschränken."
+  wrong:
+    a: "Lesezeichen präsentieren gespeicherte Ansichten, erzwingen aber keine Zeilensicherheit."
+    b: "Slicer-Standardeinstellungen sind vom Benutzer einstellbare Präsentationswahlen."
+    c: "Zeilen in einem Visual auszublenden sichert andere Visuals oder Exporte nicht."

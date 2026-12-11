@@ -1,0 +1,17 @@
+id: pl300-q-0068
+exam: pl-300
+lang: pt-br
+scenario: "Uma revisão de lançamento de relatório cobre acessibilidade e visualização em telefone para executivos."
+question: "Quais duas escolhas de projeto sustentam relatórios acessíveis e amigáveis ao telefone? (Escolha duas.)"
+options:
+  - { id: a, text: "Carregar significado com rótulos de texto além da cor" }
+  - { id: b, text: "Projetar um layout vertical de telefone começando com cartões de destaque" }
+  - { id: c, text: "Codificar significado apenas em cor" }
+  - { id: d, text: "Publicar a tela larga de Desktop sem mudança para telefones" }
+  - { id: e, text: "Ordenar visuais para que a sequência de tabulação embaralhe a história" }
+explanation:
+  correct: "A codificação textual redundante atende leitores daltônicos, e um layout de telefone projetado coloca os valores de destaque primeiro em um fluxo vertical."
+  wrong:
+    c: "A cor sozinha exclui leitores que não distinguem os matizes."
+    d: "Telas largas sem mudança forçam rolagem em telefones."
+    e: "Ordem embaralhada quebra a navegação por teclado e por leitor de tela."

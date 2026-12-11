@@ -1,0 +1,31 @@
+id: encor-q-0093
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Guest packets arrive on Vlan90 toward a server VLAN. An engineer applies the guest filter outbound on Vlan90 and sees no hits for guest to server attempts, while office server access still works through other interfaces."
+question: "What placement error occurred?"
+options:
+  - { id: a, text: "Extended ACLs cannot be applied to VLAN interfaces at any direction on routers" }
+  - { id: b, text: "Logging statements suppress hit counters on outbound lists" }
+  - { id: c, text: "Inbound on Vlan90 sees arriving guest packets, while outbound on Vlan90 sees packets leaving toward guests" }
+  - { id: d, text: "Permit statements must always be placed outbound to count hits on routed interfaces" }
+answer: [c]
+explanation:
+  correct: "Direction decides packet visibility. Guest packets enter the router through Vlan90 inbound, so the inbound application is where the filter can see and count them."
+  wrong:
+    a: "Routed interfaces including SVIs can apply inbound or outbound ACLs subject to platform behavior."
+    b: "Logging affects syslog generation for matches. It does not explain zero visibility from wrong direction placement."
+    d: "Correct placement follows packet arrival and departure points, not a universal outbound rule."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8519.txt
+    title: "RFC 8519, YANG Data Model for Access Control Lists (IETF)"
+    checked: 2026-12-10
+    expect: ["Access Control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: a86-q-0078
+exam: hpe6-a86
+lang: es
+scenario: "Enlace, pertenencia a la VLAN, aprendizaje MAC y topología pasan todos para un host. El gateway del host responde al ping, pero un servidor de otra subred agota el tiempo."
+question: "¿Cómo debe concluir el recorrido conmutado?"
+options:
+  - { id: a, text: "Sustituir otra vez el cable del host porque la capa 1 sigue sin demostrarse" }
+  - { id: b, text: "El camino conmutado pasa hasta la frontera del gateway, así que continúe con el recorrido enrutado para los caminos de ida y vuelta" }
+  - { id: c, text: "Elevar la tasa de broadcast del puerto de acceso" }
+  - { id: d, text: "Desactivar loop protection en los puertos de escritorio" }
+explanation:
+  correct: "El éxito del gateway demuestra el camino conmutado. El fallo más allá del gateway pertenece al análisis de enrutamiento, camino de retorno o política en el método enrutado."
+  wrong:
+    a: "La capa 1 ya quedó demostrada por la evidencia de enlace y la alcanzabilidad del gateway a través del camino conmutado."
+    c: "Las tasas de broadcast no crean entrega enrutada hacia otra subred."
+    d: "Loop protection en el borde no guarda relación con la alcanzabilidad enrutada del servidor."

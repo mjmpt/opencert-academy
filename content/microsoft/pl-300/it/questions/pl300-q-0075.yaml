@@ -1,0 +1,17 @@
+id: pl300-q-0075
+exam: pl-300
+lang: it
+scenario: "Un responsabile clicca entro un albero di decomposizione dal totale aziendale a una regione, quindi categoria, quindi un prodotto che spiega la maggior parte di un calo."
+question: "Quali due abitudini di lettura contano? (Ne scelga due.)"
+options:
+  - { id: a, text: "Cambiare i filtri a metà percorso e confrontare i nodi tra contesti" }
+  - { id: b, text: "Trattare l'ordine del primo livello come prova di causalità" }
+  - { id: c, text: "Leggere ciascun nodo come quota del Suo genitore prima di eseguire il drill più in profondità" }
+  - { id: d, text: "Confermare una percentuale di un ramo minuscolo prima di trattarla come materiale" }
+  - { id: e, text: "Ignorare i valori dei nodi e leggere solo i colori" }
+explanation:
+  correct: "Le quote dei genitori mostrano la materialità durante il percorso, e i rami minuscoli necessitano di conferma prima che le loro percentuali guidino le decisioni."
+  wrong:
+    a: "Cambiare i filtri a metà percorso rompe la catena delle quote dei genitori."
+    b: "L'ordine dei livelli inquadra l'esplorazione e non prova la causa."
+    e: "I valori dei nodi e le quote recano le prove, non il solo colore."

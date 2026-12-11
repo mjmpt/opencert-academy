@@ -1,0 +1,16 @@
+id: dbx-q-0131
+exam: dbx-genai
+lang: pt-br
+scenario: "Comportamento de prompt muda após edições que ninguém reconstrói de notebooks ou slides."
+question: "Qual desenho de ciclo de vida controla melhor mudanças de prompt em produção?"
+options:
+  - { id: a, text: "Mantenha texto de prompt de produção em notebooks e decks de slides como sistema de registro" }
+  - { id: b, text: "Registre versões de prompt em um registro governado e carregue aliases de produção após portões de avaliação" }
+  - { id: c, text: "Codifique texto de prompt e números de versão dentro do código da aplicação" }
+  - { id: d, text: "Empurre edições de prompt ao vivo quando uma demonstração lê bem a revisores" }
+explanation:
+  correct: "Prompts se tornam versões governadas imutáveis com etiquetas e linhagem. Implantações carregam por alias de ambiente, promoção segue avaliação rotulada e versões substituídas aposentam para auditoria."
+  wrong:
+    a: "Texto em notebook não pode ser versionado, bloqueado, reproduzido nem revertido como artefato."
+    c: "Texto e números embutidos acoplam implantação a mudanças de código durante incidentes."
+    d: "Impressões de demonstração contornam a evidência de avaliação que a promoção exige."

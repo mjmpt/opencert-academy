@@ -1,0 +1,31 @@
+id: sscp-q-0041
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new starter receives a copy of a predecessor account with years of accumulated file shares and tools."
+question: "What provisioning practice went wrong?"
+options:
+  - { id: a, text: "Account copying that inherits stale entitlements unrelated to the new job" }
+  - { id: b, text: "Prompt leaver disablement from authoritative feeds" }
+  - { id: c, text: "Access recertification with dormant checks" }
+  - { id: d, text: "Role template provisioning with manager approval" }
+answer: [a]
+explanation:
+  correct: "Copying accounts imports accumulated rights, while templates grant only current role access with approvals."
+  wrong:
+    b: "Leaver feeding does not fix joiner entitlement inheritance."
+    c: "Reviews can clean later but do not excuse copying at issue."
+    d: "Templates are the correct alternative, not the failure described."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

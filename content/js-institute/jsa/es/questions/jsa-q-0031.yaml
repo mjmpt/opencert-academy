@@ -1,0 +1,16 @@
+id: jsa-q-0031
+exam: jsa
+lang: es
+scenario: "Los precios necesitan una lista nueva de etiquetas con el impuesto añadido, sin cambiar el arreglo original de precios."
+question: "¿Qué método de arreglo encaja con una transformación valor a valor en un arreglo nuevo?"
+options:
+  - { id: a, text: "`forEach` llamado como si devolviera la lista nueva" }
+  - { id: b, text: "`sort` llamado en la lista original en su sitio" }
+  - { id: c, text: "`map`" }
+  - { id: d, text: "`push` usado para añadir valores mapeados a mano" }
+explanation:
+  correct: "`map` devuelve un arreglo nuevo con el resultado del callback para cada elemento."
+  wrong:
+    a: "`forEach` ejecuta un callback, pero devuelve undefined, no una lista mapeada."
+    b: "`sort` muta el orden original y no transforma valores con impuesto."
+    d: "Insertar a mano con push funciona, pero no es el método de transformación descrito."

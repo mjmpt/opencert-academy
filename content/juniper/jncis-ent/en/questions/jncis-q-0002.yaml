@@ -1,0 +1,31 @@
+id: jncis-q-0002
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A host on VLAN employee sends to a quiet host in the same VLAN whose entry aged out. The frame reaches the quiet host, and every other port in employee also sees a copy."
+question: "Which behaviour produced that result?"
+options:
+  - { id: a, text: "Filtering to a learned port" }
+  - { id: b, text: "Flooding of an unknown unicast inside the VLAN" }
+  - { id: c, text: "Broadcast to ff:ff:ff:ff:ff:ff" }
+  - { id: d, text: "Routing through the IRB interface" }
+answer: [b]
+explanation:
+  correct: "An unknown unicast destination is flooded out of all VLAN ports except ingress until the destination replies and is learned. Reachability works, at the cost of copies on every port in the domain."
+  wrong:
+    a: "Filtering requires a known entry, which the aged out destination lacks."
+    c: "The destination was a unicast MAC, not the broadcast address."
+    d: "Same VLAN traffic stays at Layer 2 and never reaches the IRB."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

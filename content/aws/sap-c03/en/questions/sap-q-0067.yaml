@@ -1,0 +1,31 @@
+id: sap-q-0067
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Private subnet instances read and write S3 constantly. Their route table sends the default route through NAT gateways, and NAT processing charges are large."
+question: "Which path removes S3 traffic from NAT processing?"
+options:
+  - { id: a, text: "Add a gateway VPC endpoint for S3 to the private route tables" }
+  - { id: b, text: "Add an interface endpoint for S3 in every subnet" }
+  - { id: c, text: "Add more NAT gateways in each zone" }
+  - { id: d, text: "Route S3 traffic through the transit gateway hub" }
+answer: [a]
+explanation:
+  correct: "A gateway endpoint places S3 traffic on the AWS network through the route table with no endpoint hourly toll and no NAT traversal."
+  wrong:
+    b: "Interface endpoints are unnecessary here and add hourly plus processing charges for S3."
+    c: "More NAT gateways scale the expensive path instead of removing traffic from it."
+    d: "Hub routing adds transit processing for traffic that should stay on the service path."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+    title: "VPC endpoints and PrivateLink concepts (Amazon VPC)"
+    checked: 2026-12-10
+    expect: ["vpc endpoints", "privatelink"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

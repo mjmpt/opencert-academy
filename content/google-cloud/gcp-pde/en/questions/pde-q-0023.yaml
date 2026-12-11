@@ -1,0 +1,35 @@
+id: pde-q-0023
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer with no Spark experience needs a nightly managed batch job over landed files. A consultant proposes building and tuning a Spark cluster because Spark is powerful."
+question: "Which engine choice best fits the stated team?"
+options:
+  - { id: a, text: "Warehouse slots alone for parsing raw files" }
+  - { id: b, text: "Managed Spark clusters operated by the team from scratch" }
+  - { id: c, text: "Dataflow batch in the Beam model with managed workers" }
+  - { id: d, text: "Self managed Hadoop on virtual machines" }
+answer: [c]
+explanation:
+  correct: "Managed Dataflow batch removes cluster operations the team cannot staff, while Beam transforms fit file parsing and cleansing."
+  wrong:
+    a: "Warehouse capacity does not parse arbitrary files before landing."
+    b: "Spark power without operators creates an operations burden the stem excludes."
+    d: "Self managed Hadoop maximises the missing operations skill."
+sources:
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Cloud Dataflow overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Dataflow"]
+  - url: https://cloud.google.com/dataproc/docs/concepts
+    title: "Managed Service for Apache Spark concepts (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Apache Spark"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

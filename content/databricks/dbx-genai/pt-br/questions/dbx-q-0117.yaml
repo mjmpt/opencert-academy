@@ -1,0 +1,16 @@
+id: dbx-q-0117
+exam: dbx-genai
+lang: pt-br
+scenario: "Volume de corpus dobra enquanto documentos mudam a cada hora e o financeiro questiona a conta."
+question: "Qual revisão de configuração trata melhor crescimento, atualizações horárias, latência e custo?"
+options:
+  - { id: a, text: "Copie uma configuração de tutorial inalterada depois que o corpus dobrar" }
+  - { id: b, text: "Prometa atualidade em tempo real sobre um padrão de sincronização noturno" }
+  - { id: c, text: "Configure contagem, cadência de sincronização, capacidade de endpoint e direcionadores de custo juntos com trocas declaradas" }
+  - { id: d, text: "Corte filtros e colunas exigidos para reduzir a conta sem análise funcional" }
+explanation:
+  correct: "Contagem de embeddings, frequência de atualização, latência e custo interagem. Contagens vêm de volume de fragmentos e dimensão, padrões de sincronização combinam com cadência, capacidade protege orçamentos interativos e cada direcionador de custo, incluindo reconstruções, é listado."
+  wrong:
+    a: "Configurações de tutorial ignoram contagens, cadência e orçamentos atuais neste espaço de trabalho."
+    b: "Promessas de atualidade devem corresponder à janela de padrão de sincronização realmente configurada."
+    d: "Excluir função exigida não é configuração de custo, é corte de escopo."

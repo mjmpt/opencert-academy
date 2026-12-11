@@ -1,0 +1,35 @@
+id: genl-q-0031
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two summarizer candidates are compared. Sponsor A quotes average quality, sponsor B quotes the metric tied to rework costs, and each prefers a different model."
+question: "What should the analyst establish before scoring either candidate?"
+options:
+  - { id: a, text: "Agreement on the decision cost and primary metric, with the selection rule fixed before results are seen" }
+  - { id: b, text: "Whichever metric gives the preferred model the largest lead" }
+  - { id: c, text: "An average across every available metric so no sponsor can object" }
+  - { id: d, text: "No metric at all, because expert preference should settle the choice" }
+answer: [a]
+explanation:
+  correct: "Metrics express error costs, and choosing them after results turns comparison into advocacy, so the primary metric and rule must come first."
+  wrong:
+    b: "Post hoc metric shopping makes every candidate a winner on some number."
+    c: "Blanket averaging hides which errors matter and can crown a model that fails the costly case."
+    d: "Preference without a metric and rule cannot be reproduced or defended after a dispute."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

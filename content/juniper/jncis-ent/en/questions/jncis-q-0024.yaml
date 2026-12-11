@@ -1,0 +1,31 @@
+id: jncis-q-0024
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A superior BPDU arrives on a designated uplink port that must never lead to a new root. The port should stop forwarding data but keep hearing BPDUs."
+question: "Which feature matches?"
+options:
+  - { id: a, text: "Loop protection" }
+  - { id: b, text: "Storm control" }
+  - { id: c, text: "DHCP snooping" }
+  - { id: d, text: "Root protection" }
+answer: [d]
+explanation:
+  correct: "Root protection on a designated port blocks data forwarding and enters a prevented state when a superior BPDU arrives, keeping downstream switches from claiming root through that port."
+  wrong:
+    a: "Loop protection reacts to a port hearing its own BPDUs, a different trigger."
+    b: "Storm control bounds broadcast rates and does not judge BPDU superiority."
+    c: "DHCP snooping validates leases, not spanning tree elections."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
+    title: "Configuring RSTP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Rapid Spanning Tree Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

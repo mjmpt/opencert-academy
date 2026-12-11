@@ -1,0 +1,31 @@
+id: a86-q-0054
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customers require monthly uptime evidence for closets nobody visits. Link lights are mentioned in the current report."
+question: "Which monitoring pattern provides the evidence?"
+options:
+  - { id: a, text: "Daily trap messages alone with no polling archive" }
+  - { id: b, text: "SNMP polling history for reachability, counters and PoE state, with traps confirmed by polls for events" }
+  - { id: c, text: "Unaudited photographs of indicator lights" }
+  - { id: d, text: "Ping checks from memory without records" }
+answer: [b]
+explanation:
+  correct: "Polling archives supply continuous reachability, counter and PoE history for customer proof, while traps alert and are confirmed by polling."
+  wrong:
+    a: "Unacknowledged traps alone leave gaps whenever a message is lost."
+    c: "Photographs of lights prove a moment, not a month of uptime."
+    d: "Unrecorded checks cannot be evidenced to customers."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, An Architecture for Describing Simple Network Management Protocol Management Frameworks (IETF)"
+    checked: 2026-12-10
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0054
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A partner must initiate HTTPS connections to one published test server at 10.60.0.15. The edge router has one public address reserved for that server. Hundreds of office users also need outbound web access through PAT overload on a different public address."
+question: "Which translation assignment is correct?"
+options:
+  - { id: a, text: "Use PAT overload for the server so inbound partner sessions share the office pool by source port luck" }
+  - { id: b, text: "Use static NAT for the published server public address and PAT overload separately for office outbound users" }
+  - { id: c, text: "Use dynamic NAT pool mapping for the server and static routes for office users to bypass translation" }
+  - { id: d, text: "Disable NAT for the server because private addresses are routable across the partner network by default" }
+answer: [b]
+explanation:
+  correct: "A dedicated published host maps one inside local address to one inside global address with static NAT. Office outbound overload remains a separate PAT function."
+  wrong:
+    a: "Inbound initiation to one host needs a stable published mapping, not shared overload ambiguity."
+    c: "Dynamic pool translation is for changing inside sources. The server requirement is a fixed public identity."
+    d: "Private inside addresses are not routed across the partner public network without translation design."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3022.txt
+    title: "RFC 3022, Traditional IP Network Address Translator (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Address Translator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

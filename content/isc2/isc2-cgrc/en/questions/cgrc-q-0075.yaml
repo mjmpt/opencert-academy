@@ -1,0 +1,31 @@
+id: cgrc-q-0075
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Assessors arrive to find no test accounts, filtered evidence views and owners unaware of requests. What preparation item failed?"
+question: "What preparation failure wastes assessor arrival?"
+options:
+  - { id: a, text: "Insufficient assessor seniority" }
+  - { id: b, text: "Too much owner preparation" }
+  - { id: c, text: "Access provisioning and evidence logistics arranged before fieldwork" }
+  - { id: d, text: "Weak report templates" }
+answer: [c]
+explanation:
+  correct: "Provisioned access, inventoried evidence and briefed owners are preparation deliverables. Discovering logistics at arrival burns billable fieldwork days."
+  wrong:
+    a: "Seniority does not create accounts or evidence."
+    b: "Owner readiness is the point of preparation."
+    d: "Templates matter after evidence exists."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

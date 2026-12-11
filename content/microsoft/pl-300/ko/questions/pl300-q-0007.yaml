@@ -1,0 +1,16 @@
+id: pl300-q-0007
+exam: pl-300
+lang: ko
+scenario: "야간 웨어하우스 적재는 행을 Power BI로 복사하여 시각 자료가 다음 새로 고침까지 로컬 사본을 읽습니다."
+question: "빈칸에 스토리지 모드 이름을 채우십시오. ____ 모드는 새로 고침 시점에 데이터를 Power BI로 복사합니다."
+options:
+  - { id: a, text: "Push dataset" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Import" }
+  - { id: d, text: "Live connection" }
+explanation:
+  correct: "Import 모드는 새로 고침 시점에 데이터를 Power BI 열형 스토어에 복사하고, 그 후 시각 자료는 로컬 사본을 읽습니다."
+  wrong:
+    a: "푸시 데이터셋은 새로 고침 시 복사 모드가 아닌 가져오기 API 개념입니다."
+    b: "DirectQuery는 원본에 실시간으로 쿼리하고 새로 고침 시 전체 데이터를 복사하지 않습니다."
+    d: "라이브 연결은 원격 모델을 읽고 로컬 사본을 가져오지 않습니다."

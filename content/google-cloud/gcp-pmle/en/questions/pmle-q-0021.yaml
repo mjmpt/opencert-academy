@@ -1,0 +1,31 @@
+id: pmle-q-0021
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A hosted collaborative notebook service is needed for a team prototyping sprint under enterprise controls, with no personal virtual machines to provision."
+question: "Which environment description fits best?"
+options:
+  - { id: a, text: "Colab Enterprise managed collaborative notebooks" }
+  - { id: b, text: "A personal laptop notebook with local files" }
+  - { id: c, text: "A single shared training script with no exploration" }
+  - { id: d, text: "Batch prediction over notebook outputs" }
+answer: [a]
+explanation:
+  correct: "Colab Enterprise provides managed collaborative notebook sessions with enterprise controls for prototyping work."
+  wrong:
+    b: "Local personal notebooks sit outside project controls."
+    c: "A training script supports promotion, not collaborative exploration."
+    d: "Batch prediction serves models, it is not a notebook environment."
+sources:
+  - url: https://docs.cloud.google.com/colab/docs/introduction
+    title: "Introduction to Colab Enterprise (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Colab Enterprise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

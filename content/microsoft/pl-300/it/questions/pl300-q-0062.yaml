@@ -1,0 +1,16 @@
+id: pl300-q-0062
+exam: pl-300
+lang: it
+scenario: "Un pulsante che sposta una pagina di report a una vista salvata usa quale tipo di azione in Power BI Desktop?"
+question: "Completi la frase: l'azione del pulsante è un'azione ____."
+options:
+  - { id: a, text: "Tooltip" }
+  - { id: b, text: "Q and A" }
+  - { id: c, text: "Bookmark" }
+  - { id: d, text: "Drillthrough" }
+explanation:
+  correct: "Le azioni di segnalibro sui pulsanti navigano agli stati salvati dei segnalibri per la presentazione guidata."
+  wrong:
+    a: "Le pagine di suggerimento compaiono al passaggio del mouse anziché alla navigazione con pulsante."
+    b: "Q and A costruisce elementi visivi da domande digitate, non da stati di pulsanti."
+    d: "Le azioni di drillthrough recano un elemento cliccato in una pagina di dettaglio."

@@ -1,0 +1,31 @@
+id: sscp-q-0003
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A practitioner discovers last month's security report overstated backup test success, and project delivery depends on that report being accepted unchanged this week."
+question: "What does the ethics duty require?"
+options:
+  - { id: a, text: "Blame a junior technician in the report correction note" }
+  - { id: b, text: "Leave the report unchanged until the following audit" }
+  - { id: c, text: "Correct the report promptly to everyone who relied on it and record the change" }
+  - { id: d, text: "Quietly fix backups so the old statement becomes true later" }
+answer: [c]
+explanation:
+  correct: "Honesty and diligence require prompt correction to relying parties, with facts and records, even when the correction is unwelcome."
+  wrong:
+    a: "Blaming an individual distracts from factual correction and fair accountability."
+    b: "Waiting for the next audit leaves decision makers acting on false assurance."
+    d: "Future fixes do not make last month's statement true or correct the record relied upon."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics (ISC2)"
+    checked: 2026-12-10
+    expect: ["Code of Ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

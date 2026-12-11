@@ -1,0 +1,16 @@
+id: dbx-q-0021
+exam: dbx-genai
+lang: pt-br
+scenario: "Fragmentos recuperados respondem corretamente apenas quando um título guardado em outro lugar é fornecido manualmente."
+question: "Que defeito explica fragmentos que precisam de seu título fornecido separadamente para fazer sentido?"
+options:
+  - { id: a, text: "Divida cada documento em uma contagem fixa de caracteres, independentemente da estrutura" }
+  - { id: b, text: "Escolha o tamanho do fragmento de um padrão de tutorial e ignore limites de título" }
+  - { id: c, text: "Divida primeiro em títulos e unidades estruturais e depois aplique limites de tamanho medidos com metadados" }
+  - { id: d, text: "Mantenha documentos inteiros como fragmentos para nenhum contexto poder se perder" }
+explanation:
+  correct: "A estrutura cria limites significativos e limites de tamanho os refinam. Metadados de título mantêm o contexto governante anexado, enquanto divisão fixa corta frases e procedimentos arbitrariamente."
+  wrong:
+    a: "Contagens fixas cortam no meio da frase e deixam títulos órfãos dos parágrafos que governam."
+    b: "Padrões de tutorial ignoram a estrutura deste corpus e as restrições de modelo em uso."
+    d: "Documentos inteiros diluem embeddings e estouram orçamentos de prompt com texto irrelevante."

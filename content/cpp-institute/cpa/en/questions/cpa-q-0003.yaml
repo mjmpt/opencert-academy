@@ -1,0 +1,31 @@
+id: cpa-q-0003
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A trace exercise mixes subtraction, multiplication and addition in one stored expression."
+question: "What value is stored in result by this code?\n\n```cpp\nint result = 10-4 * 2 + 1;\n```"
+options:
+  - { id: a, text: "13" }
+  - { id: b, text: "18" }
+  - { id: c, text: "3" }
+  - { id: d, text: "9" }
+answer: [c]
+explanation:
+  correct: "Multiplication first gives 8, then 10-8+1 evaluates left to right to 3."
+  wrong:
+    a: "13 follows from evaluating left to right as (10-4)*2+1, ignoring that multiplication binds tighter."
+    b: "18 would group as (10-4)*(2+1), which no operator in the expression justifies."
+    d: "9 would follow from treating the multiplication step as an addition, giving 10-4+2+1, which precedence forbids."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
+    title: "C++ built-in operators, precedence, and associativity (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["precedence", "associativity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: a86-q-0014
+exam: hpe6-a86
+lang: es
+scenario: "Una subred usa la máscara 255.255.255.240 para un grupo pequeño de impresoras. El equipo necesita el conteo de hosts utilizables para planificar la capacidad."
+question: "¿Cuántas direcciones de host utilizables ofrece esta subred /28?"
+options:
+  - { id: a, text: "16 hosts utilizables" }
+  - { id: b, text: "14 hosts utilizables" }
+  - { id: c, text: "30 hosts utilizables" }
+  - { id: d, text: "254 hosts utilizables" }
+explanation:
+  correct: "Un bloque /28 contiene 16 direcciones en total. Retirar la dirección de red y la de broadcast deja 14 direcciones de host utilizables."
+  wrong:
+    a: "16 cuenta cada dirección, incluidas la de red y la de broadcast, que no pueden asignarse a hosts."
+    c: "30 hosts utilizables describe un bloque /27, no un bloque /28."
+    d: "254 hosts utilizables describe un bloque /24."

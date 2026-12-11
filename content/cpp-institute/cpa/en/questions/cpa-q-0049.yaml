@@ -1,0 +1,31 @@
+id: cpa-q-0049
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The same free function definition is copied into two source files of one program."
+question: "At which stage does the build most directly fail?"
+options:
+  - { id: a, text: "At compile time in each caller" }
+  - { id: b, text: "At link time with multiple definition errors" }
+  - { id: c, text: "At run time when the function is first called" }
+  - { id: d, text: "It builds and runs normally" }
+answer: [b]
+explanation:
+  correct: "The one definition rule allows exactly one definition in the program, and the linker reports duplicates."
+  wrong:
+    a: "Each file can compile against a declaration; duplication of the definition is a program level linkage problem."
+    c: "The program does not link into an executable, so the duplicated calls never reach a runtime stage."
+    d: "Two definitions of one function violate the one definition rule even though each file compiles alone."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

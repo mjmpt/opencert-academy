@@ -1,0 +1,31 @@
+id: encor-q-0008
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A new SD-WAN store cannot join the overlay. Existing tunnels at headquarters work, certificates on other edges are valid and the store LAN is healthy. The store firewall blocks the control transport used for controller connections and peer tunnel setup."
+question: "Which limitation explains the failure?"
+options:
+  - { id: a, text: "SD-WAN edges never need underlay IP reachability because tunnels create their own physical paths" }
+  - { id: b, text: "Controller certificates are irrelevant once a site inventory record exists" }
+  - { id: c, text: "OMP advertisements can substitute for missing underlay routes to controllers" }
+  - { id: d, text: "The underlay must first provide reachability and pass required transports before control connections and tunnels can form" }
+answer: [d]
+explanation:
+  correct: "Overlay joins depend on underlay reachability, DNS, firewall permissions and certificate trust. A blocked control transport prevents new joins even when the local LAN and headquarters overlay are healthy."
+  wrong:
+    a: "Tunnels ride on IP underlay paths. Physical and routed reachability to peers and controllers remain prerequisites."
+    b: "Certificate health remains part of controller authentication for joins and policy communication."
+    c: "OMP distributes overlay routes after control connections exist. It cannot replace missing underlay reachability."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301.txt
+    title: "RFC 4301, Security Architecture for the Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Security Architecture for the Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

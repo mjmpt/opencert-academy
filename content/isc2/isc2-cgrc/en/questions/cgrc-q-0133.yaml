@@ -1,0 +1,31 @@
+id: cgrc-q-0133
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regulator extract gives percentages without obligation mapping, criteria or assessment period. Supervisors request the underlying basis. What should the extract have contained?"
+question: "What obligation level detail do regulators need?"
+options:
+  - { id: a, text: "Mapped results with criteria, period, evidence references and limits" }
+  - { id: b, text: "Percentages without denominators" }
+  - { id: c, text: "General control maturity language" }
+  - { id: d, text: "Customer testimonials" }
+answer: [a]
+explanation:
+  correct: "Regulatory reliance needs obligation mapped results an examiner can reperform. Percentages without criteria invite the follow up the extract should have prevented."
+  wrong:
+    b: "Numbers without basis cannot be supervised."
+    c: "Maturity prose lacks obligation precision."
+    d: "Testimonials are not regulatory evidence."
+sources:
+  - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline
+    title: "CGRC certification exam outline (ISC2)"
+    checked: 2026-12-10
+    expect: ["governance, risk and compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

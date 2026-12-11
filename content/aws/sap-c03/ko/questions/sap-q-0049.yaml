@@ -1,0 +1,16 @@
+id: sap-q-0049
+exam: sap-c03
+lang: ko
+scenario: "보안 팀이 조직용 Security Hub와 GuardDuty를 매일 관리해야 합니다. 오늘 모든 동작은 관리 계정 루트 사용자를 요구합니다."
+question: "위임 일상 관리를 가능하게 하는 Organizations 기능은 무엇입니까?"
+options:
+  - { id: a, text: "모든 워크로드 계정에 FullAWSAccess SCP 연결합니다" }
+  - { id: b, text: "보안 계정을 해당 서비스 위임 관리자로 지정합니다" }
+  - { id: c, text: "관리 계정 비밀번호를 보안 팀과 공유합니다" }
+  - { id: d, text: "보안 팀이 각 계정 루트로 행동할 수 있게 SCP를 비활성화합니다" }
+explanation:
+  correct: "위임 관리자는 회원 계정에서 조직용 지정 서비스를 실행하여 관리 계정을 일상 운영 밖에 둡니다."
+  wrong:
+    a: "전체 액세스 SCP는 기본 천장 기준선이며 서비스 관리 위임 메커니즘 아닙니다."
+    c: "루트 자격 증명 공유는 책임과 제어 파괴합니다."
+    d: "액세스 얻으려고 SCP 가드레일 제거는 거버넌스 모델 뒤집습니다."

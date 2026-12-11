@@ -1,0 +1,31 @@
+id: cgrc-q-0009
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A policy document lists current firewall tool settings and changes every time the tool version changes. The board must approve each revision. What layering error is present?"
+question: "What is wrong with tool settings in executive policy?"
+options:
+  - { id: a, text: "Measurable tool rules belong in standards and procedures, not board policy" }
+  - { id: b, text: "Policies should never mention security" }
+  - { id: c, text: "Tool vendors should approve policies" }
+  - { id: d, text: "Board approval is unnecessary for security" }
+answer: [a]
+explanation:
+  correct: "Policies state intent and accountability and should outlive tool versions. Standards carry measurable rules and procedures carry execution steps."
+  wrong:
+    b: "Policies must address security intent and accountability."
+    c: "Vendors do not approve organization policy."
+    d: "Board approval is appropriate for policy, not for tool detail churn."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

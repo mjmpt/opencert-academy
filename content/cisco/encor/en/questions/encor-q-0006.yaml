@@ -1,0 +1,31 @@
+id: encor-q-0006
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A pharmacy chain deploys Catalyst SD-WAN at a pilot store. The store edge builds tunnels over broadband and LTE, while central components advertise headquarters segments. Store staff ask which part forwards card transactions."
+question: "Which component forwards payment packets through tunnels?"
+options:
+  - { id: a, text: "SD-WAN Manager forwards every transaction through the central controller data plane" }
+  - { id: b, text: "The store edge device forwards packets in tunnels while controllers distribute routes and policy" }
+  - { id: c, text: "The LTE provider forwards transactions after decrypting the overlay at its aggregation router" }
+  - { id: d, text: "OMP forwards packets between stores and controllers carry user payloads to headquarters" }
+answer: [b]
+explanation:
+  correct: "Edge devices form the data plane and forward encrypted tunnel traffic. Controllers and SD-WAN Manager distribute routes, tunnel reachability and policy without forwarding store payloads."
+  wrong:
+    a: "The manager is a management and control component. Branch forwarding stays at the edge data plane."
+    c: "The provider carries underlay packets and does not decrypt the customer overlay as part of normal transport."
+    d: "OMP advertises overlay reachability. It is a control protocol, not the packet forwarding path for transactions."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4364.txt
+    title: "RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)"
+    checked: 2026-12-10
+    expect: ["BGP/MPLS IP Virtual Private Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

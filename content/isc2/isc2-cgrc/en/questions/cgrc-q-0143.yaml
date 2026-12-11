@@ -1,0 +1,31 @@
+id: cgrc-q-0143
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A privacy regulation changed last year and never entered the obligation register. Monitoring continued against the old duties. What upkeep duty failed?"
+question: "Which ongoing duty maintains the obligation set?"
+options:
+  - { id: a, text: "Annual legal summaries filed centrally" }
+  - { id: b, text: "Customer questions as triggers" }
+  - { id: c, text: "Named obligation watching with applicability review on legal change" }
+  - { id: d, text: "Assessor discovery at audit" }
+answer: [c]
+explanation:
+  correct: "Registers need owners watching effective dates and routing changes into applicability reviews. Unwatched duties age silently into non compliance."
+  wrong:
+    a: "Filing without routing changes nothing."
+    b: "Customers are late and partial triggers."
+    d: "Audit discovery is the failure mode upkeep prevents."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

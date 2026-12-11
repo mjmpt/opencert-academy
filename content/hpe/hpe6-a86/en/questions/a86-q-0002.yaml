@@ -1,0 +1,31 @@
+id: a86-q-0002
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A laptop shows no link light after a desk move. The neighbouring laptop on the same switch works with a different lead."
+question: "Which check matches the suspected layer?"
+options:
+  - { id: a, text: "show ip route output for the gateway" }
+  - { id: b, text: "show interface output for link, speed and duplex" }
+  - { id: c, text: "Web page login to the switch GUI" }
+  - { id: d, text: "DNS resolution from the laptop" }
+answer: [b]
+explanation:
+  correct: "No link light is a Layer 1 symptom, and interface output proving link state, speed and duplex is the deciding evidence."
+  wrong:
+    a: "Routes are Layer 3 state and assume a working link exists first."
+    c: "GUI access proves management reachability, not the physical port state."
+    d: "Name resolution needs a working link and an IP address before it can be tested."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

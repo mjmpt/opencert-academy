@@ -1,0 +1,35 @@
+id: dbx-q-0024
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Answers cite navigation menus and a retired footer option that contradicts current policy."
+question: "Where should extraneous content be removed to stop citations of menus and footers?"
+options:
+  - { id: a, text: "Remove corpus wide boilerplate and navigational content during preparation, with a removal log" }
+  - { id: b, text: "Instruct the model at prompt time to ignore menus, footers, and stale banners" }
+  - { id: c, text: "Delete every repeated line, including repeated safety warnings, without review" }
+  - { id: d, text: "Exclude whole documents whenever any boilerplate appears in them" }
+answer: [a]
+explanation:
+  correct: "Boilerplate pollutes embeddings, rankings, and citations before generation begins. Preparation filtering based on corpus wide repetition, verified by inspecting grouped removals, protects retrieval without prompt wishes."
+  wrong:
+    b: "Prompt instructions cannot undo rankings and embeddings altered by junk content."
+    c: "Blind repetition deletion removes legitimate repeated warnings along with true boilerplate."
+    d: "Whole document exclusion discards current knowledge because a footer repeats across pages."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+    title: "Build an unstructured data pipeline for RAG (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["unstructured data pipeline for RAG"]
+  - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+    title: "AI Search retrieval quality guide (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Search retrieval quality guide", "metadata filtering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

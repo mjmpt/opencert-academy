@@ -1,0 +1,16 @@
+id: a86-q-0039
+exam: hpe6-a86
+lang: es
+scenario: "Una VLAN está definida y enrutada en el núcleo, y los puertos de acceso son correctos en un aula nueva. Los hosts de esa VLAN no pueden llegar al gateway a través del enlace ascendente del armario."
+question: "¿Qué comprobación identifica el fallo troncal?"
+options:
+  - { id: a, text: "Elevar la prioridad PoE en los puertos del aula" }
+  - { id: b, text: "Cambiar el modo de spanning tree a temporizadores heredados" }
+  - { id: c, text: "Compare la lista de VLAN permitidas en el enlace ascendente con el registro de VLAN" }
+  - { id: d, text: "Inspeccionar la impresora en busca de un conflicto de dirección estática" }
+explanation:
+  correct: "Una lista de VLAN permitidas en un troncal que omite la VLAN detiene sus tramas en ese troncal. Comparar las listas de permitidas con el registro nombra la omisión directamente."
+  wrong:
+    a: "La prioridad PoE afecta al orden de asignación de energía, no al transporte de VLAN por un troncal."
+    b: "El modo de spanning tree no elimina una VLAN de una lista de permitidas."
+    d: "Un conflicto de dirección de impresora no bloquearía cada host de la VLAN del aula."

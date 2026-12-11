@@ -1,0 +1,31 @@
+id: jncis-q-0056
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On a broadcast circuit, two routers have DIS priority 64 default. One has system ID ending 1001 and the other ending 1002."
+question: "Which router becomes DIS?"
+options:
+  - { id: a, text: "The router with the lower system ID" }
+  - { id: b, text: "The router with priority configured first" }
+  - { id: c, text: "The router with the lower IP address" }
+  - { id: d, text: "The router with the higher system ID at equal priority" }
+answer: [d]
+explanation:
+  correct: "DIS election uses circuit priority first, highest wins with default 64, then system ID as tie break, highest wins. Equal priorities therefore select the higher system ID router."
+  wrong:
+    a: "Lower system ID loses the tie break at equal priority."
+    b: "Configuration order does not enter DIS election."
+    c: "IP address is not the IS-IS DIS tie break; system ID is."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/isis-configuring-understanding.html
+    title: "Understanding IS-IS Configuration (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["IS-IS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

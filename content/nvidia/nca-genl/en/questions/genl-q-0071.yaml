@@ -1,0 +1,35 @@
+id: genl-q-0071
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A nightly script skips forty empty records silently. Tomorrow output counts look complete, and retrieval later misses a policy clause that staff believed was indexed."
+question: "What error policy defect caused the harm?"
+options:
+  - { id: a, text: "Silent skipping without logged reasons and summary counts, hiding missing content behind complete looking output" }
+  - { id: b, text: "Logging progress at boundaries, which distracted operators from real errors" }
+  - { id: c, text: "Small functions, which made the skip logic too easy to find" }
+  - { id: d, text: "Versioned output, which prevented duplicate indexing on reruns" }
+answer: [a]
+explanation:
+  correct: "Every skip needs a reason and a count in the summary, while structural failures should stop loudly."
+  wrong:
+    b: "Boundary logs are what make skips visible, not what hides them."
+    c: "Decomposing logic aids review and does not cause silent data loss."
+    d: "Safe reruns prevent duplication and are unrelated to missing records."
+sources:
+  - url: https://docs.python.org/3/library/index.html
+    title: "Python Standard Library (Python.org)"
+    checked: 2026-12-10
+    expect: ["python standard library"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

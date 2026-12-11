@@ -1,0 +1,93 @@
+---
+id: dbx-l-4.2
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.2]
+lang: en
+title: "Controlling access to resources from model serving endpoints"
+summary: "['Endpoint query permission controls who may invoke the application.', 'Downstream resources enforce their own privileges per identity.', 'A single powerful tunnel identity leaks restricted evidence.', 'Credentials belong in secret handling, never in code literals.', 'Denial tests with restricted callers prove the design.']"
+origin: ai-draft
+sources:
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
+    title: "Model Serving (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Model Serving"]
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+    title: "Guardrails for AI services (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Guardrails for AI services"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---
+## Scenario
+
+A served RAG application retrieves manual passages, calls Unity Catalog functions, and reads prompts from a governed location. Early deployment lets every caller use the endpoint identity directly, so a user who cannot open a restricted manual still receives its passages through the chain. The engineer must control endpoint access and downstream resource access separately, with caller rights preserved end to end.
+
+## What you need to know
+
+### Endpoint permission is the first gate
+
+Model Serving endpoints carry permissions that decide who may query the endpoint and who may manage it. Granting query permission is the deliberate act that lets a person or a service principal invoke the application. Manage level rights belong to a small operator set, because managing an endpoint can reroute or replace what callers receive. The gateway guidance makes the same point for guardrailed endpoints: restrict creation and manage rights, and grant other users only query permission on approved endpoints. Exam stems describing anyone in the workspace calling a sensitive endpoint are describing a missing first gate, and the fix starts with endpoint query permissions.
+
+### Downstream access needs its own identity decision
+
+Inside the chain, retrieval reads tables and indexes, tool calls execute governed functions, and prompt loading reads governed artefacts. Each downstream resource enforces its own privileges, so the design must state whose rights the chain runs under for each call. Running everything under a powerful endpoint identity collapses those checks into one permissive tunnel and creates the leakage in the scenario. Running under caller identity, or under a narrowly scoped service principal per resource, preserves the source permissions. The assessed habit is to name the identity per downstream call and test with a restricted caller. Prompt instructions about confidentiality cannot substitute for missing privileges.
+
+### Secrets and credentials stay out of application code
+
+Artefacts that call external models or third party APIs need credentials. Those values belong in governed secret handling and platform integrations, referenced by the serving configuration, never as literals in notebook code or model artefacts that travel between environments. A leaked literal in a registered model is copied with every version. The design states where each credential lives, which identity may read it, and how it rotates. Stems showing a key pasted into a chain cell are testing this discipline beside endpoint permissions. Correct options reference secret storage and scoped identities instead of embedding values in code.
+
+### Access control is tested with negative cases
+
+Permission design is proven by denial cases: a restricted user query that must refuse restricted passages, a caller without query permission that must fail at the endpoint, and a tool call outside the callers rights that must be blocked. Positive tests alone prove only that the happy path works for the developer who holds every privilege. Keep negative cases in the evaluation set with the same permanence as quality cases. In the exam, options that grant broad manage or query rights for convenience, or that share one powerful identity everywhere, fail the negative case reasoning. Least privilege per endpoint and per resource is the expected posture.
+
+## How it works in practice
+
+The example lists the access decisions a serving design must state per resource. The list is a review artefact: every row needs an identity and a denial test.
+
+```python
+ACCESS_PLAN = [
+    {'resource': 'serving endpoint', 'identity': 'approved callers', 'right': 'query only'},
+    {'resource': 'manual index', 'identity': 'caller rights', 'right': 'read permitted passages'},
+    {'resource': 'catalog functions', 'identity': 'caller rights', 'right': 'execute permitted functions'},
+    {'resource': 'external api key', 'identity': 'secret store', 'right': 'referenced, never literal'},
+]
+```
+
+Read the plan against the leakage scenario. The endpoint row alone would not have fixed anything, because approved callers still carried a tunnel identity into retrieval. The index and function rows preserve caller rights downstream, which is where the restricted manual leaked. The secret row prevents a different incident class entirely. In a design review, walk each row with a restricted test user and record the denial you observed. Exam questions compress this walk into one clause, such as a user seeing passages they cannot open directly. That clause means downstream identity is wrong, and the fix is per resource caller rights plus endpoint query discipline. A deployment artefact is only as reproducible as its least visible dependency. List the model, the embedding model, the index or table, the prompt, and every package version before you call an assembly finished. When a serving endpoint misbehaves, that list tells you which layer to test first, and it stops the common error of rebuilding the chain while the real fault sits in an outdated index. Store the list with the model version, not in a chat message. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. Permission reviews should include the break glass path explicitly. Emergency operator access to endpoints and resources is sometimes necessary during incidents, so the design states who may grant temporary rights, for how long, and how the temporary grant is logged and revoked. Unstated emergency paths become permanent broad grants made under stress and forgotten during recovery. Pair the temporary grant with expiry and an audit entry, then test that the expired grant really stops working. Exam scenarios occasionally hide excessive standing privileges behind incident urgency. The disciplined answer allows time boxed temporary grants with logging, while keeping standing rights narrow for endpoints, indexes, functions, and secret references under normal operation.
+
+### Comparison
+
+| Resource | Identity choice | Denial test that proves it |
+| --- | --- | --- |
+| Serving endpoint | Approved callers hold query only | Unauthorised caller fails at the endpoint |
+| Vector index and tables | Chain acts with caller rights | Restricted user receives no restricted passages |
+| Governed functions | Caller execute rights checked per call | Tool outside caller rights is blocked |
+| External credentials | Secret store reference | No literal key in code or artefacts |
+
+Endpoint permission without downstream identity discipline leaves a privileged tunnel through the chain.
+
+## Common pitfalls
+
+- Granting query or manage rights broadly because the workspace is internal.
+- Running retrieval and tools under one powerful endpoint identity for convenience.
+- Embedding API keys as literals in notebooks or registered artefacts.
+- Testing only with an administrator account that holds every privilege.
+- Assuming prompt instructions can enforce permissions that privileges should enforce.
+
+## Exam focus
+
+- Gate endpoint invocation with query permissions and restrict manage rights.
+- Preserve caller rights into indexes, tables, functions, and prompts downstream.
+- Reference secrets from governed storage instead of embedding literal credentials.
+- Prove access design with restricted user denial cases.
+
+## Summary
+
+- Endpoint query permission controls who may invoke the application.
+- Downstream resources enforce their own privileges per identity.
+- A single powerful tunnel identity leaks restricted evidence.
+- Credentials belong in secret handling, never in code literals.
+- Denial tests with restricted callers prove the design.

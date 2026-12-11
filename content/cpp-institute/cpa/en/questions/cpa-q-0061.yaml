@@ -1,0 +1,31 @@
+id: cpa-q-0061
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product helper returns 1 at n equal to 0 and otherwise multiplies by a call on n-1."
+question: "What does productTo(0) return from the base case?"
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "1" }
+  - { id: c, text: "A recursive call on -1" }
+  - { id: d, text: "Nothing, the function falls through" }
+answer: [b]
+explanation:
+  correct: "The base case answers directly with 1 and makes no recursive call."
+  wrong:
+    a: "0 would make every product zero; the multiplicative identity at the base is 1."
+    c: "The base test stops descent at zero before any call on -1 can occur."
+    d: "The base branch returns 1 explicitly on that path."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

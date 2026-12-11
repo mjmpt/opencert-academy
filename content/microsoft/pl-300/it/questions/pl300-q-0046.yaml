@@ -1,0 +1,16 @@
+id: pl300-q-0046
+exam: pl-300
+lang: it
+scenario: "Una pagina di report impiega più di un minuto per essere renderizzata. Il team ha indovinato le correzioni per settimane."
+question: "Qual è il primo passaggio professionale? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aggiungere più misure alla pagina" }
+  - { id: b, text: "Ripubblicare alla fine della giornata" }
+  - { id: c, text: "Abilitare il filtraggio bidirezionale ovunque" }
+  - { id: d, text: "Registrare la pagina in Performance Analyzer e ispezionare le durate per elemento visivo" }
+explanation:
+  correct: "Performance Analyzer classifica gli elementi visivi per tempo di query DAX e tempo di visualizzazione, sostituendo le congetture con prove."
+  wrong:
+    a: "Più misure aumentano il costo della pagina prima che il colpevole sia noto."
+    b: "Ripubblicare ripete le stesse query già lente."
+    c: "Il filtraggio bidirezionale cambia la propagazione e spesso aggiunge costo senza diagnosi."

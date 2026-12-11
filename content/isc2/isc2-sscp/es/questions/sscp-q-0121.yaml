@@ -1,0 +1,16 @@
+id: sscp-q-0121
+exam: isc2-sscp
+lang: es
+scenario: "Sensores de almacén, cámaras y lectores de credenciales se unen a la red de portátiles de oficina y pueden alcanzarse libremente entre sí."
+question: "¿Cuál es el principal riesgo de red IoT?"
+options:
+  - { id: a, text: "Dispositivos limitados, posiblemente con credenciales por defecto, ganan un alcance amplio hacia sistemas sensibles" }
+  - { id: b, text: "Los sensores consumen electricidad" }
+  - { id: c, text: "Las cámaras producen archivos grandes de vídeo" }
+  - { id: d, text: "Los dispositivos son demasiado pequeños para parchearlos individualmente" }
+explanation:
+  correct: "Los dispositivos limitados en redes planas convierten los valores por defecto débiles y las rutas en la nube en vías hacia sistemas organizativos."
+  wrong:
+    b: "El consumo eléctrico es un costo operativo, no el defecto de seguridad de red."
+    c: "El volumen importa para la capacidad, no para la confianza inherente en los sistemas de origen."
+    d: "El tamaño complica el parcheo pero la alcanzabilidad amplia es aquí el riesgo sistémico."

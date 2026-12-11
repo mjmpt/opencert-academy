@@ -1,0 +1,16 @@
+id: sscp-q-0140
+exam: isc2-sscp
+lang: es
+scenario: "Un plan de salida de la nube enumera nombres de proveedores pero no formatos de exportación, pruebas de restauración, dependencias DNS ni simulacro de recuperación raíz."
+question: "¿Qué elemento de resiliencia falta?"
+options:
+  - { id: a, text: "La confianza en el marketing del proveedor" }
+  - { id: b, text: "Evidencia comprobable de exportación, reconstrucción, recuperación de cuentas y dependencias contra objetivos" }
+  - { id: c, text: "Una retención más larga de facturas" }
+  - { id: d, text: "Más páginas públicas de estado" }
+explanation:
+  correct: "La salida y la recuperación necesitan exportación demostrada de datos, reconstrucción del servicio, recuperación del acceso a cuentas y evidencia cronometrada."
+  wrong:
+    a: "La confianza en la marca no prueba la portabilidad ni la recuperación."
+    c: "Las facturas gobiernan registros financieros, no la capacidad técnica de salida."
+    d: "Las páginas de estado observan la salud del proveedor sin recuperación del arrendatario."

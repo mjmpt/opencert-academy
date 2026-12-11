@@ -1,0 +1,31 @@
+id: cgrc-q-0012
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A program dashboard shows finding counts to leadership monthly, but no corrective actions follow and repeat findings grow. What is the program defect?"
+question: "What defect does a dashboard without corrective action show?"
+options:
+  - { id: a, text: "Too much transparency for leadership" }
+  - { id: b, text: "Insufficient dashboard tooling" }
+  - { id: c, text: "Findings should stay local to teams" }
+  - { id: d, text: "Metrics are reported without a decision or remediation path" }
+answer: [d]
+explanation:
+  correct: "Metrics earn value only when they trigger owned corrective action. Reporting numbers without that route teaches watching instead of fixing."
+  wrong:
+    a: "Transparency is not the defect, missing action is."
+    b: "Better charts still do not assign owners or close findings."
+    c: "Escalation of repeat findings is a governance function."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

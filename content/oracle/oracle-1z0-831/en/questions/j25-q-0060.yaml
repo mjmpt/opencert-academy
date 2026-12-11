@@ -1,0 +1,35 @@
+id: j25-q-0060
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A support reproduction file declares fields and helper methods with an instance main method and no class declaration at all. The engineer asks how the Java 25 launcher runs it."
+question: "Which launch form accepts the file as written?"
+options:
+  - { id: a, text: "java Diagnosis.java in source file mode, because compact source files run directly from the file name" }
+  - { id: b, text: "java --module Diagnosis, because compact files imply a module named by the file" }
+  - { id: c, text: "java -jar Diagnosis.java, because jar mode accepts source files as archives" }
+  - { id: d, text: "javac Diagnosis.java followed by java Diagnosis, because every source file must compile to a named class first" }
+answer: [a]
+explanation:
+  correct: "A compact source file synthesises an unnamed class from its fields and methods, and the launcher compiles and runs it when the java command names the .java file. No javac step and no static main are required for this entry point form."
+  wrong:
+    b: "Module launch names a module on the module path together with a main class or module descriptor rules. A compact source file declares no module and runs from the file name in source mode instead."
+    c: "Jar mode reads a jar archive manifest and launches its main class from archive contents. A plain source file is not an archive, so naming it under -jar fails before any compact source handling applies."
+    d: "That conventional sequence requires a named public class matching the file and a static entry point. The compact file declares neither, so the compiled class name launch the sequence expects does not exist for this shape."
+sources:
+  - url: https://openjdk.org/jeps/512
+    title: "JEP 512: Compact Source Files and Instance Main Methods (OpenJDK)"
+    checked: 2026-12-10
+    expect: ["compact source files", "instance main"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html
+    title: "java (Java SE 25 Tools)"
+    checked: 2026-12-10
+    expect: ["source-file mode"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

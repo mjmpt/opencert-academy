@@ -1,0 +1,16 @@
+id: sscp-q-0139
+exam: isc2-sscp
+lang: es
+scenario: "Las administraciones de la carga de trabajo pueden alterar o eliminar los únicos registros y copias en la nube guardados en su cuenta de producción durante un ransomware."
+question: "¿Qué principio de separación se incumplió?"
+options:
+  - { id: a, text: "Cifrar los datos almacenados" }
+  - { id: b, text: "Usar herramientas nativas de registro del proveedor" }
+  - { id: c, text: "Reenviar registros y copias a una cuenta de seguridad separada que las administraciones no puedan alterar en silencio" }
+  - { id: d, text: "Probar restauraciones en un laboratorio" }
+explanation:
+  correct: "La evidencia y las copias de recuperación deben sobrevivir al compromiso de las administraciones de producción mediante separación de cuentas e inmutabilidad."
+  wrong:
+    a: "Cifrar solo no detiene la eliminación autorizada por administradoras comprometidas."
+    b: "Las herramientas nativas son correctas cuando los destinos están protegidos."
+    d: "Las pruebas en laboratorio apoyan la recuperación pero no separan la custodia."

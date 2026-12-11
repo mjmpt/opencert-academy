@@ -1,0 +1,16 @@
+id: dbx-q-0071
+exam: dbx-genai
+lang: pt-br
+scenario: "Um pipeline mantém um limite de contexto do modelo anterior de embedding após uma troca."
+question: "Que falha decorre de codificar o limite do modelo anterior?"
+options:
+  - { id: a, text: "Incorpore o maior contexto disponível para cada fragmento, independentemente de documentos ou consultas" }
+  - { id: b, text: "Limite fragmentos incorporados pelo modelo de embedding, combine granularidade com consultas e verifique por classificação" }
+  - { id: c, text: "Codifique um limite de contexto de modelo em pipelines que podem depois trocar modelos de embedding" }
+  - { id: d, text: "Divida contratos em fragmentos de frase mesmo para perguntas amplas de síntese" }
+explanation:
+  correct: "O contexto de embedding é um limite específico de modelo unido à estrutura de documentos e à granularidade de consultas. Medição rotulada de classificação confirma a escolha, e estratégia de otimização muda qual limite é acessível."
+  wrong:
+    a: "Contexto máximo dilui fragmentos factuais curtos e desperdiça representação em texto irrelevante."
+    c: "Limites codificados de um modelo anterior representam silenciosamente fragmentos errados após uma troca."
+    d: "Fragmentos famintam perguntas de síntese do contexto governante de que precisam para responder."

@@ -1,0 +1,35 @@
+id: pmle-q-0049
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team needs scores for a stored customer table to feed a morning campaign, with model version and run time on every row."
+question: "Which output design fits?"
+options:
+  - { id: a, text: "Batch scoring into a versioned table carrying model version and scored_at" }
+  - { id: b, text: "Online calls from the campaign tool per customer with no record" }
+  - { id: c, text: "Ad hoc notebook scores pasted into a spreadsheet" }
+  - { id: d, text: "Endpoint responses logged only in application memory" }
+answer: [a]
+explanation:
+  correct: "Batch scoring writes retained, versioned outputs that downstream jobs join and auditors can reconstruct."
+  wrong:
+    b: "Unrecorded calls cannot support campaign joins or dispute review."
+    c: "Spreadsheet pasting breaks lineage and quality checks."
+    d: "Volatile memory logs vanish before disputes arise."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-batch-predictions
+    title: "Get batch inferences from a custom trained model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Get batch inferences from a custom trained model"]
+  - url: https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model
+    title: "Create a machine learning model in BigQuery ML by using SQL (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Create a machine learning model in BigQuery ML by using SQL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

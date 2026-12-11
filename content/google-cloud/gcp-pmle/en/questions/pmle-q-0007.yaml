@@ -1,0 +1,31 @@
+id: pmle-q-0007
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A support centre needs damage labels from photos of tenant property without collecting a labelled training set."
+question: "Which first step best fits, pending quality checks on real photos?"
+options:
+  - { id: a, text: "Train a custom image classifier for a quarter" }
+  - { id: b, text: "Build a conversational agent for photo intake" }
+  - { id: c, text: "Forecast damage volume from photos" }
+  - { id: d, text: "Call the Vision API and review returned labels with operations" }
+answer: [d]
+explanation:
+  correct: "A managed Vision API provides standard image annotations without a training project, and errors on real photos then justify custom work if needed."
+  wrong:
+    a: "Custom training before measuring the managed option wastes the quarter."
+    b: "Photo labelling is not a multi turn conversation problem."
+    c: "Forecasting volume does not label individual photos."
+sources:
+  - url: https://docs.cloud.google.com/vision/docs/drag-and-drop
+    title: "Try the Cloud Vision API (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Vision API"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

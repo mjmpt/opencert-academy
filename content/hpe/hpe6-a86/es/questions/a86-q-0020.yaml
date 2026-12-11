@@ -1,0 +1,16 @@
+id: a86-q-0020
+exam: hpe6-a86
+lang: es
+scenario: "Una comprobación de monitorización informa de que un servicio web en el puerto TCP 443 agota el tiempo desde los hosts de usuarias, mientras el ping ICMP al mismo servidor responde con normalidad."
+question: "¿Cuál es la mejor conclusión a partir de esta evidencia?"
+options:
+  - { id: a, text: "El puerto del switch de acceso debe estar inactivo" }
+  - { id: b, text: "La máscara de subred del host debe ser incorrecta" }
+  - { id: c, text: "La resolución ARP hacia el gateway ha fallado" }
+  - { id: d, text: "El enrutamiento de capa 3 funciona, así que investigue el filtrado de capa 4 o el estado del servicio en el puerto 443" }
+explanation:
+  correct: "El ping demuestra la alcanzabilidad enrutada de capa 3, así que un tiempo agotado TCP aísla el fallo al filtrado de transporte, el estado del servicio o el comportamiento de la aplicación en el puerto con nombre."
+  wrong:
+    a: "Un puerto de acceso inactivo bloquearía el ping tanto como la conexión web."
+    b: "Una máscara incorrecta perturbaría el uso del gateway y la alcanzabilidad por ping normalmente también fallaría."
+    c: "Un fallo ARP del gateway impediría que el tráfico enrutado, incluido el ping, saliera de la subred."

@@ -1,0 +1,16 @@
+id: a86-q-0008
+exam: hpe6-a86
+lang: es
+scenario: "Un switch recibe una trama cuya dirección MAC de destino nunca se aprendió para esa VLAN. El host de destino está en otro puerto de la misma VLAN."
+question: "¿Qué hace el switch con la trama?"
+options:
+  - { id: a, text: "Descarta la trama porque el destino es desconocido" }
+  - { id: b, text: "La reenvía solo por el puerto de entrada" }
+  - { id: c, text: "La enruta hacia la dirección del gateway predeterminado" }
+  - { id: d, text: "La inunda hacia todos los puertos de la VLAN excepto el puerto de entrada" }
+explanation:
+  correct: "Los destinos unicast desconocidos se inundan dentro de la VLAN hasta que la fuente de destino habla y el switch aprende su puerto."
+  wrong:
+    a: "Descartarla rompería el comportamiento normal de aprendizaje para hosts nuevos o silenciosos."
+    b: "Reenviarla solo de vuelta por el puerto de entrada no puede llegar a hosts de otros puertos."
+    c: "Un switch de capa 2 no enruta tramas desconocidas hacia un gateway."

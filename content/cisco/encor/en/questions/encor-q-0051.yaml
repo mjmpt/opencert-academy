@@ -1,0 +1,31 @@
+id: encor-q-0051
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Cisco only campus values summarization at chosen branch boundaries and DUAL feasible successor behavior learned by its team. The core also carries a multivendor OSPF domain in another company division."
+question: "Which comparison conclusion is balanced?"
+options:
+  - { id: a, text: "EIGRP summarization at interface boundaries and DUAL backup fit the Cisco campus needs, while OSPF areas fit the multivendor domain structure" }
+  - { id: b, text: "OSPF has feasible successors and EIGRP has LSAs flooding inside areas as its core mechanism" }
+  - { id: c, text: "EIGRP requires a backbone area 0 and OSPF summarization only works on physical interfaces anywhere" }
+  - { id: d, text: "Both protocols use identical metrics because interface bandwidth alone defines every cost" }
+answer: [a]
+explanation:
+  correct: "OSPF scales through areas and link state flooding. EIGRP scales through chosen summarization boundaries and DUAL successor behavior. The scenario hints map cleanly to those mechanisms."
+  wrong:
+    b: "Feasible successors belong to EIGRP DUAL. LSAs and areas belong to OSPF."
+    c: "Backbone areas belong to OSPF. EIGRP summarization is interface based at chosen boundaries."
+    d: "OSPF cost centers on bandwidth ratios. EIGRP wide metrics include delay and are not identical formulas."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7868.txt
+    title: "RFC 7868, Cisco EIGRP (IETF)"
+    checked: 2026-12-10
+    expect: ["Enhanced Interior Gateway Routing Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

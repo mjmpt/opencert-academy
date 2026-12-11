@@ -1,0 +1,31 @@
+id: sap-q-0090
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Static product content already serves successfully from two Regions through replicated buckets and a CDN. A proposal adds a new warm standby application tier for it."
+question: "What is the best DR assessment?"
+options:
+  - { id: a, text: "The existing replicated content service may already meet its objectives, so validate recovery behaviour before buying duplicate tiers" }
+  - { id: b, text: "Every workload needs a warm standby regardless of current posture" }
+  - { id: c, text: "CDN caching eliminates the need to test content recovery" }
+  - { id: d, text: "Object replication removes the need for DNS failover design" }
+answer: [a]
+explanation:
+  correct: "Existing multi Region content replication should be measured against its RTO and RPO first, avoiding duplicate tier spend where objectives are already met."
+  wrong:
+    b: "Blanket warm standby ignores workloads whose current design already satisfies objectives."
+    c: "Caching does not replace exercising origin recovery and replication lag."
+    d: "DNS and endpoint steering remain part of user facing recovery even with replicated objects."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+    title: "Replicating objects (Amazon S3)"
+    checked: 2026-12-10
+    expect: ["replication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

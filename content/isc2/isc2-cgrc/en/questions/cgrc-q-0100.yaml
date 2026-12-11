@@ -1,0 +1,31 @@
+id: cgrc-q-0100
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retrospective spreadsheet created after the period is offered as proof reviews operated during the period. What treatment is correct?"
+question: "How should retrospective records be treated in adjudication?"
+options:
+  - { id: a, text: "Rate the period satisfied from reconstructions" }
+  - { id: b, text: "Discard them entirely from the report" }
+  - { id: c, text: "Let owners choose the evidence class" }
+  - { id: d, text: "They support corrective plans, not past period ratings" }
+answer: [d]
+explanation:
+  correct: "Period ratings need period evidence. Late reconstructions can prove remediation intent and future process, not past operation."
+  wrong:
+    a: "Reconstruction rewards record manufacture over honest contemporaneous proof."
+    b: "Placement in corrective context is legitimate."
+    c: "Evidence classes follow creation timing and reliability rules."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

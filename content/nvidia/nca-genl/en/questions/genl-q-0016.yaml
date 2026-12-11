@@ -1,0 +1,35 @@
+id: genl-q-0016
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A legal pipeline must segment contracts into clauses, recognise parties and dates, and route each clause type before any LLM call is made."
+question: "Which capability fits the preparation stage?"
+options:
+  - { id: a, text: "NumPy alone, which can parse contract language structure without linguistic annotation" }
+  - { id: b, text: "A vector database used as the sole parser of clause grammar" }
+  - { id: c, text: "spaCy language annotation for tokens, sentences, parts of speech, and named entities that routing rules can consume" }
+  - { id: d, text: "An LLM prompted to perform every annotation step implicitly inside generation" }
+answer: [c]
+explanation:
+  correct: "Deterministic language annotation is the spaCy role in the pipeline, producing structure that routing and extraction can use reliably."
+  wrong:
+    a: "NumPy supplies array arithmetic, not linguistic parsing of sentences and entities."
+    b: "A vector database stores and searches embeddings, and does not parse clause structure."
+    d: "Generation can assist later stages, but implicit annotation inside generation is harder to validate than explicit pipeline output."
+sources:
+  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
+    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["embedding model", "vectors"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

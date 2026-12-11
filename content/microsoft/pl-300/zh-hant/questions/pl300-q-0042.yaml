@@ -1,0 +1,16 @@
+id: pl300-q-0042
+exam: pl-300
+lang: zh-hant
+scenario: "某矩陣佔比在總計列正確，但在依年份分組的小計列錯誤。"
+question: "下列哪個函式最適合保留外層視覺效果篩選的分母？（請選一項。）"
+options:
+  - { id: a, text: "未搭配 CALCULATE 的 VALUES" }
+  - { id: b, text: "事實資料表上的 COUNTROWS" }
+  - { id: c, text: "區域維度上的 ALL" }
+  - { id: d, text: "相關分組上的 ALLSELECTED" }
+explanation:
+  correct: "ALLSELECTED 保留外層視覺效果層級篩選，同時忽略內層分組，符合小計安全的分母行為。"
+  wrong:
+    a: "VALUES 列出成員，不會計算分母總計。"
+    b: "列數無法提供佔比需要的銷售分母。"
+    c: "ALL 完全清除篩選，會破壞小計內容。"

@@ -1,0 +1,31 @@
+id: jncis-q-0063
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Inside one AS, IBGP peers distribute external routes. A learner expects AS_PATH to gain the local AS number at each IBGP hop."
+question: "Which behaviour is correct for IBGP?"
+options:
+  - { id: a, text: "Each IBGP hop prepends the same AS number" }
+  - { id: b, text: "IBGP removes AS_PATH entirely" }
+  - { id: c, text: "AS_PATH is unchanged inside the AS; EBGP borders prepend their own AS" }
+  - { id: d, text: "IBGP peers must use different AS numbers" }
+answer: [c]
+explanation:
+  correct: "IBGP preserves AS_PATH within one AS. Only EBGP borders prepend their own AS number toward a neighbouring AS. IBGP speakers therefore need next hop reachability and loop avoidance designs such as full mesh or reflectors."
+  wrong:
+    a: "Repeated prepending of one AS inside itself would corrupt path length logic."
+    b: "AS_PATH is retained inside IBGP; removal would hide origin topology."
+    d: "IBGP by definition shares one AS number."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4271
+    title: "RFC 4271, A Border Gateway Protocol 4 (IETF)"
+    checked: 2026-12-10
+    expect: ["Border Gateway Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

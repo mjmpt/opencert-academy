@@ -1,0 +1,16 @@
+id: jsa-q-0049
+exam: jsa
+lang: es
+scenario: "Un contador de módulo debe ocultar su estado y exponer solo funciones de incrementar y leer."
+question: "¿Qué patrón crea estado privado con una API devuelta de inmediato?"
+options:
+  - { id: a, text: "Una IIFE que devuelve funciones que cierran sobre una variable local" }
+  - { id: b, text: "Una variable contadora global leída por cada script" }
+  - { id: c, text: "Una clase con un campo contador público y ningún método" }
+  - { id: d, text: "Un objeto JSON con un campo count" }
+explanation:
+  correct: "Una IIFE corre al instante y puede devolver funciones que cierran sobre su estado local."
+  wrong:
+    b: "Un global es compartido y legible por cualquier código."
+    c: "Un campo público es accesible desde fuera."
+    d: "JSON es texto de datos, no un closure con comportamiento."

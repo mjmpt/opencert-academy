@@ -1,0 +1,31 @@
+id: pde-q-0015
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A 4 TB order database must move to Google Cloud. Orders cannot stop except for one weekend, and the new system needs live order tables after cutover."
+question: "Which method fits the downtime budget?"
+options:
+  - { id: a, text: "Manual export of edited tables by the operations team" }
+  - { id: b, text: "One bulk file copy during the weekend with no delta plan" }
+  - { id: c, text: "Continuous replication with Database Migration Service, rehearsed cutover, and reconciliation checks" }
+  - { id: d, text: "Nightly full reloads for a month before switching readers" }
+answer: [c]
+explanation:
+  correct: "Managed continuous replication keeps the live source current so the weekend cutover gap is minutes, with validation proving agreement."
+  wrong:
+    a: "Manual table edits are slow, unaudited, and error prone at this scale."
+    b: "A bulk copy of a live database loses writes after the copy starts."
+    d: "Repeated full reloads do not solve the live cutover gap and strain the source."
+sources:
+  - url: https://cloud.google.com/database-migration-service/docs/overview
+    title: "Database Migration Service overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["migration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

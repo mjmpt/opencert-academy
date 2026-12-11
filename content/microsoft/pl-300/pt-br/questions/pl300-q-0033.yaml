@@ -1,0 +1,17 @@
+id: pl300-q-0033
+exam: pl-300
+lang: pt-br
+scenario: "Um relatório lento mostra filtros cruzando todo o modelo após a ativação da filtragem bidirecional em toda parte para corrigir um visual."
+question: "Quais duas correções são apropriadas? (Escolha duas.)"
+options:
+  - { id: a, text: "Justificar qualquer filtro bidirecional restante para uma necessidade declarada de muitos para muitos" }
+  - { id: b, text: "Habilitar a filtragem bidirecional em cada relação" }
+  - { id: c, text: "Substituir tabelas de dimensão por colunas de texto planas nos fatos" }
+  - { id: d, text: "Ocultar relações inativas para que ninguém as veja" }
+  - { id: e, text: "Retornar as relações ao padrão de direção única dimensão para fato" }
+explanation:
+  correct: "A filtragem em direção única é o padrão seguro da estrela, e a filtragem bidirecional deve ser uma exceção justificada em vez de uma configuração geral."
+  wrong:
+    b: "A filtragem bidirecional geral é a causa da propagação por todo o modelo."
+    c: "Colunas de texto nos fatos abandonam os caminhos de filtro da estrela."
+    d: "Ocultar relações não muda seu comportamento de filtro."

@@ -1,0 +1,16 @@
+id: sscp-q-0138
+exam: isc2-sscp
+lang: es
+scenario: "En un arrendatario de servicio de software se encuentran depósitos públicos de almacenamiento, claves raíz en hojas de cálculo y cambios silenciosos de firewall."
+question: "¿Qué deberes del cliente fallaron?"
+options:
+  - { id: a, text: "La refrigeración del centro de datos" }
+  - { id: b, text: "La emisión física de credenciales" }
+  - { id: c, text: "Los deberes del hipervisor del proveedor" }
+  - { id: d, text: "La configuración de identidad, exposición de almacenamiento y red del arrendatario pese a que el proveedor aloje la aplicación" }
+explanation:
+  correct: "Los servicios de software aún dejan los ajustes del arrendatario, los usuarios, los datos y las integraciones en el cliente."
+  wrong:
+    a: "La refrigeración no gobierna la configuración del arrendatario."
+    b: "Los sistemas de credenciales no fijan las políticas del arrendatario en la nube."
+    c: "La plataforma bajo la aplicación la opera el proveedor, no los depósitos ni las claves del arrendatario."

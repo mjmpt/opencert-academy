@@ -1,0 +1,16 @@
+id: sscp-q-0097
+exam: isc2-sscp
+lang: es
+scenario: "Un portátil de sucursal enlaza en la capa 1, aprende la MAC de una impresora en la VLAN equivocada, y no tiene ruta hacia una subred de servidores."
+question: "¿Qué diagnóstico por capas encaja?"
+options:
+  - { id: a, text: "El enlace físico funciona, la VLAN de conmutación es errónea, y falta el enrutamiento hacia la red de servidores" }
+  - { id: b, text: "DNS falló porque los nombres son largos" }
+  - { id: c, text: "La impresora necesita una bandeja de papel mayor" }
+  - { id: d, text: "Reinstale primero la aplicación" }
+explanation:
+  correct: "Cada síntoma se sitúa en una capa distinta: enlace probado, VLAN corregida y después enrutamiento de pasarela añadido."
+  wrong:
+    b: "La longitud de nombres no explica los síntomas de VLAN y subred."
+    c: "La capacidad de papel no afecta a la visibilidad en red."
+    d: "Las aplicaciones no pueden corregir VLAN erróneas ni rutas ausentes."

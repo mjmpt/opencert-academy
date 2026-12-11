@@ -1,0 +1,16 @@
+id: pl300-q-0063
+exam: pl-300
+lang: pt-br
+scenario: "Usuários clicam em um cliente em um gráfico de resumo e precisam das linhas de pedido apenas daquele cliente em uma página de detalhe."
+question: "Qual configuração entrega esse comportamento? (Escolha uma.)"
+options:
+  - { id: a, text: "Uma linha constante no total do cliente" }
+  - { id: b, text: "Um favorito chamado Customer Detail" }
+  - { id: c, text: "Uma página de detalhamento com filtro de detalhamento em Customer" }
+  - { id: d, text: "Um segmentador sincronizado entre todas as páginas" }
+explanation:
+  correct: "O detalhamento carrega o cliente clicado como contexto de filtro para a página de detalhe, onde o filtro configurado limita cada visual."
+  wrong:
+    a: "Linhas de referência não navegam nem filtram páginas de detalhe."
+    b: "Favoritos reproduzem estados salvos de página em vez do contexto do item clicado."
+    d: "Segmentadores sincronizados compartilham uma seleção, mas não carregam um item clicado ao detalhe."

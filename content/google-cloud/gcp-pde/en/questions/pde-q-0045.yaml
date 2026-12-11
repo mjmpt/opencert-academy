@@ -1,0 +1,31 @@
+id: pde-q-0045
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Each region defines customer differently, lands private copies of feeds, and produces irreconcilable totals for group reporting."
+question: "Which platform layer should own the shared customer definition?"
+options:
+  - { id: a, text: "Integration, conforming shared entities with named stewards" }
+  - { id: b, text: "Serving views created independently per region" }
+  - { id: c, text: "Dashboards, where each team filters as needed" }
+  - { id: d, text: "Landing, as immutable source evidence" }
+answer: [a]
+explanation:
+  correct: "Integration owns shared meaning such as customer, conformed once and consumed consistently downstream."
+  wrong:
+    b: "Independent serving views multiply regional dialects."
+    c: "Dashboard filters cannot reconcile conflicting definitions."
+    d: "Landing preserves evidence but does not define shared entities."
+sources:
+  - url: https://cloud.google.com/architecture/framework
+    title: "Google Cloud Well-Architected Framework"
+    checked: 2026-12-10
+    expect: ["well-architected framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

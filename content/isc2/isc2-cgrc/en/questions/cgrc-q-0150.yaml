@@ -1,0 +1,31 @@
+id: cgrc-q-0150
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The same approval quality finding appears in internal, customer and regulatory audits. Corrective actions from the first never spread to sibling systems. What propagation failed?"
+question: "What systemic step prevents repeat audit themes?"
+options:
+  - { id: a, text: "Closing each finding locally" }
+  - { id: b, text: "Root cause analysis with spread checks into the shared corrective register" }
+  - { id: c, text: "Preparing stronger narratives" }
+  - { id: d, text: "Scheduling audits farther apart" }
+answer: [b]
+explanation:
+  correct: "Root causes operate across systems and forums. Propagation into one corrective system fixes the theme once instead of paying per audit."
+  wrong:
+    a: "Local closure preserves sibling weaknesses."
+    c: "Narratives do not change approval processes."
+    d: "Spacing audits only spaces rediscovery."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

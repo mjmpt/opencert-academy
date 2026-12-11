@@ -1,0 +1,17 @@
+id: pl300-q-0006
+exam: pl-300
+lang: fr
+scenario: "Dix rapports départementaux reconstruisent les mêmes tables d'entrepôt avec des mesures légèrement différentes. Les totaux dérivent entre les rapports."
+question: "Quels deux gestes de conception réduisent la dérive ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Centraliser les mesures partagées dans le modèle sémantique" }
+  - { id: b, text: "Copier les mesures entre fichiers à la main chaque mois" }
+  - { id: c, text: "Activer les filtres bidirectionnels dans chaque fichier" }
+  - { id: d, text: "Publier un seul modèle sémantique gouverné et connecter les rapports en direct" }
+  - { id: e, text: "Garder une copie importée séparée dans chaque fichier de rapport" }
+explanation:
+  correct: "Un seul modèle gouverné avec des connexions directes centralise les tables et les mesures, si bien que les rapports cessent de diverger."
+  wrong:
+    b: "Des mesures copiées à la main divergent à la modification suivante."
+    c: "Les filtres bidirectionnels ne centralisent pas les définitions et peuvent ajouter de l'ambiguïté."
+    e: "Des copies importées séparées par fichier sont la cause de la dérive."

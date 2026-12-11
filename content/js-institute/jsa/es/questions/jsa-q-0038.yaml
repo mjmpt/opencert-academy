@@ -1,0 +1,16 @@
+id: jsa-q-0038
+exam: jsa
+lang: es
+scenario: "Una lista de resultados necesita cada número entero en una línea de registro."
+question: "Con la flag global, ¿qué devuelve `line.match(/\\d+/g)` para una línea con números?"
+options:
+  - { id: a, text: "Solo la primera coincidencia con grupos de captura" }
+  - { id: b, text: "Un arreglo de todas las coincidencias" }
+  - { id: c, text: "Un solo valor numérico" }
+  - { id: d, text: "null aunque existan coincidencias" }
+explanation:
+  correct: "Con `g`, match devuelve cada coincidencia como cadenas en un arreglo."
+  wrong:
+    a: "Los detalles de grupos de captura se devuelven sin `g`; con `g` se listan solo las coincidencias completas."
+    c: "Las coincidencias son cadenas, no un valor numérico."
+    d: "Cuando existen coincidencias el resultado es un arreglo, no null."

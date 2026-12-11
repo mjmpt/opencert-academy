@@ -1,0 +1,16 @@
+id: jsa-q-0037
+exam: jsa
+lang: es
+scenario: "Un validador construye un patrón desde una cadena suministrada por el usuario en ejecución."
+question: "¿Qué forma construye una expresión regular desde un patrón variable?"
+options:
+  - { id: a, text: "`new RegExp(pattern)`" }
+  - { id: b, text: "Un literal escrito con la variable entre barras" }
+  - { id: c, text: "Una cadena de plantilla usada directamente como patrón" }
+  - { id: d, text: "Llamar `pattern()` como función" }
+explanation:
+  correct: "El constructor RegExp acepta un patrón guardado en una variable."
+  wrong:
+    b: "Un literal es texto fijo; un nombre de variable entre barras se vuelve caracteres literales."
+    c: "Una cadena debe pasarse a RegExp o a un método de cadena que construya una."
+    d: "Una cadena de patrón no es llamable."

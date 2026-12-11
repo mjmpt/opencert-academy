@@ -1,0 +1,31 @@
+id: cpa-q-0025
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An average is computed from a double total and an int count, then stored into an int."
+question: "What value lands in stored by this code?\n\n```cpp\ndouble total = 9.0;\nint count = 2;\nint stored = total / count;\n```"
+options:
+  - { id: a, text: "4.5" }
+  - { id: b, text: "4" }
+  - { id: c, text: "5" }
+  - { id: d, text: "9" }
+answer: [b]
+explanation:
+  correct: "The division yields double 4.5, and storing into int truncates toward zero to 4."
+  wrong:
+    a: "4.5 is the double quotient before the store; the int target truncates that result."
+    c: "5 would require rounding, but floating to integer conversion truncates toward zero."
+    d: "9 is the dividend total, not the quotient stored after conversion."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/standard-conversions
+    title: "Standard conversions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Integral promotions", "usual arithmetic conversions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

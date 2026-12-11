@@ -1,0 +1,31 @@
+id: a86-q-0047
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two switches forward at line rate. One team can sample traffic flows, query counters and read neighbour tables, while the other can only inspect link lights during incidents."
+question: "How should this difference be treated in selection?"
+options:
+  - { id: a, text: "As irrelevant because steady state forwarding is identical" }
+  - { id: b, text: "As a reason to buy the model with more ports" }
+  - { id: c, text: "As a telemetry and visibility differentiator weighted with forwarding capability" }
+  - { id: d, text: "As proof that monitoring tools are optional in production" }
+answer: [c]
+explanation:
+  correct: "Visibility software decides diagnosis speed and capacity evidence. It is a legitimate selection differentiator alongside forwarding performance."
+  wrong:
+    a: "Identical good day forwarding hides different bad day diagnosis capability."
+    b: "Extra ports do not supply flow records or counter history."
+    d: "Production networks require evidence tooling for faults and capacity decisions."
+sources:
+  - url: https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6100-switch-series/p/1013114991
+    title: "HPE Networking CX6100 Switch Series (HPE)"
+    checked: 2026-12-10
+    expect: ["CX6100"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

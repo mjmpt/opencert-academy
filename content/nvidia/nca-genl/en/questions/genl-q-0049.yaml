@@ -1,0 +1,35 @@
+id: genl-q-0049
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A service passed tests on a workstation GPU. On the small target server, latency doubles and memory errors appear under load, with no configuration recorded during development."
+question: "What test plan defect is exposed?"
+options:
+  - { id: a, text: "Software property tests were used instead of exact text assertions" }
+  - { id: b, text: "Testing was done on non production hardware without recorded conditions, so capacity results never described the acceptance target" }
+  - { id: c, text: "A golden set existed with only three hundred cases" }
+  - { id: d, text: "Integration tests covered streaming timeouts and replica loss" }
+answer: [b]
+explanation:
+  correct: "Acceptance hardware is the configuration that counts, and unrecorded conditions make results irreproducible and non transferable."
+  wrong:
+    a: "Property based tests suit nondeterministic outputs and are not the defect in a capacity failure."
+    c: "Golden set size may limit coverage, but it does not explain doubled latency and memory errors on different hardware."
+    d: "Covering integration behaviour does not substitute for capacity testing on the target machine."
+sources:
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+  - url: https://docs.nvidia.com/deeplearning/tensorrt/latest/
+    title: "NVIDIA TensorRT Documentation (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["tensorrt", "inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

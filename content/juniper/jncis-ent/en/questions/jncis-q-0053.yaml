@@ -1,0 +1,35 @@
+id: jncis-q-0053
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A neighbour stalls in Exchange. Hello parameters match, areas match, and authentication matches. MTU on one side is 9000 and on the other 1500."
+question: "What is the most likely exchange fault?"
+options:
+  - { id: a, text: "ESF mismatch in Database Description packets caused by MTU differences" }
+  - { id: b, text: "DR priority zero on both routers" }
+  - { id: c, text: "Passive interface on the loopback" }
+  - { id: d, text: "Export policy metric type" }
+answer: [a]
+explanation:
+  correct: "ExStart and Exchange stall when Database Description packets exceed the smaller MTU or options mismatch. Aligning interface MTU or fixing the exchange path clears DD exchange; DR priority and passive loopbacks are later or unrelated concerns."
+  wrong:
+    b: "Priority zero excludes DR roles and does not stall DD exchange."
+    c: "A passive loopback correctly sends no hellos and does not stall transit exchange."
+    d: "Export metric type shapes external routes after databases synchronise."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-areas.html
+    title: "Configuring OSPF Areas (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["OSPF Areas"]
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-12-10
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

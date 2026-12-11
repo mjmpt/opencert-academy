@@ -1,0 +1,16 @@
+id: pl300-q-0013
+exam: pl-300
+lang: ko
+scenario: "금액이 통화 기호와 천 단위 구분자와 함께 도착하여 SUM 측정값이 빈 값을 반환합니다."
+question: "Power Query 아이디어를 완성하십시오. M 함수 ____로 기호를 먼저 제거하여 텍스트를 숫자로 구문 분석합니다."
+options:
+  - { id: a, text: "Table.RemoveColumns" }
+  - { id: b, text: "List.Remove" }
+  - { id: c, text: "Number.FromText" }
+  - { id: d, text: "Text.Remove" }
+explanation:
+  correct: "Text.Remove는 통화 기호와 구분자를 제거하여 이후 숫자 변환이 성공할 수 있게 합니다."
+  wrong:
+    a: "Table.RemoveColumns는 값 안 문자가 아니라 전체 열을 떨어뜨립니다."
+    b: "List.Remove는 텍스트 문자가 아니라 목록 항목을 제거합니다."
+    c: "Number.FromText는 먼저 기호를 제거하지 않고 텍스트를 변환합니다."

@@ -1,0 +1,16 @@
+id: pl300-q-0015
+exam: pl-300
+lang: de
+scenario: "Ein Merge auf RegionName liefert Nullwerte für Zeilen, die es in beiden Tabellen eindeutig gibt. Eine Seite führt nachlaufende Leerzeichen im Schlüssel."
+question: "Was ist die wahrscheinlichste Korrektur? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Eine berechnete Spalte hinzufügen, die die Nullwerte zählt" }
+  - { id: b, text: "Den Merge auf eine Inner-Verknüpfung umstellen" }
+  - { id: c, text: "Den Verknüpfungsschlüssel auf beiden Seiten vor dem Zusammenführen mit Trimm-Schritten bereinigen" }
+  - { id: d, text: "Aus der Suche weitere Spalten erweitern" }
+explanation:
+  correct: "Textschlüssel müssen exakt übereinstimmen, sodass das Trimmen beider Seiten der Verknüpfung die unsichtbare Abweichung entfernt, die die Nullwerte verursacht."
+  wrong:
+    a: "Das Zählen der Nullwerte misst den Schaden, ohne den Verknüpfungsschlüssel zu korrigieren."
+    b: "Eine Inner-Verknüpfung würde die nicht übereinstimmenden Zeilen löschen, statt den Schlüssel zu reparieren."
+    d: "Das Erweitern weiterer Felder korrigiert keine Schlüsselungleichheit."

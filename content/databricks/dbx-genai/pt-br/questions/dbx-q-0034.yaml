@@ -1,0 +1,16 @@
+id: dbx-q-0034
+exam: dbx-genai
+lang: pt-br
+scenario: "Respostas citam um post de marketing para um ponto normativo de política que o documento do dono declara de modo diferente."
+question: "Qual teste de admissão rejeita o post de marketing para esta pergunta de política?"
+options:
+  - { id: a, text: "Ingira primeiro cada documento alcançável e deixe a recuperação resolver a qualidade depois" }
+  - { id: b, text: "Admita qualquer documento cujo tema corresponda, independentemente de dono ou idade" }
+  - { id: c, text: "Deixe documentos contraditórios entrarem ambos e permita ao modelo reconciliá-los" }
+  - { id: d, text: "Admita fontes pelas perguntas exigidas, testando autoridade, atualidade e completude por documento" }
+explanation:
+  correct: "A admissão de fontes começa das perguntas exigidas. Filtros de autoridade, atualidade e completude mais uma verificação de cobertura mantêm fora do corpus material promocional, obsoleto e fragmentário cujas respostas devem ser confiáveis."
+  wrong:
+    a: "Ingestão sem filtro recupera blogs e rascunhos ao lado de política normativa como evidência igual."
+    b: "Correspondência apenas de tema admite afirmações de marketing e notas antigas que falham em autoridade ou atualidade."
+    c: "Fontes contraditórias forçam o modelo a inventar reconciliações entre política antiga e nova."

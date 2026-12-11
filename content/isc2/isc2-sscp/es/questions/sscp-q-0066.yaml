@@ -1,0 +1,16 @@
+id: sscp-q-0066
+exam: isc2-sscp
+lang: es
+scenario: "Una estación de trabajo de nómina emite balizas cada diez minutos hacia un destino raro durante la noche tras un inicio remoto, con un árbol de procesos desconocido."
+question: "¿Qué elemento de la cola merece la primera atención?"
+options:
+  - { id: a, text: "Las alertas rutinarias de estado de impresoras" }
+  - { id: b, text: "Un correo de hoja horaria corregida" }
+  - { id: c, text: "La descarga del informe del consejo por la gerencia" }
+  - { id: d, text: "El patrón nocturno de balizas de nómina" }
+explanation:
+  correct: "La criticidad del activo, el momento, la rareza y el contexto de proceso desconocido vuelven la baliza la pista de mayor prioridad."
+  wrong:
+    a: "El estado de impresoras tiene menor impacto y suele ser explicable."
+    b: "Las hojas horarias corregidas son actividad comercial normal."
+    c: "La descarga del consejo explicada lleva un contexto benigno fuerte."

@@ -1,0 +1,16 @@
+id: jsa-q-0045
+exam: jsa
+lang: es
+scenario: "Una función de saludo debe dar el nombre por defecto solo cuando no se pasa ningún valor."
+question: "¿Cuándo se aplica un valor de parámetro predeterminado?"
+options:
+  - { id: a, text: "Cuando el argumento es `undefined`" }
+  - { id: b, text: "Cuando el argumento es `null`" }
+  - { id: c, text: "Cuando el argumento es una cadena vacía" }
+  - { id: d, text: "Cuando el argumento es el número 0" }
+explanation:
+  correct: "Los predeterminados se activan con undefined, incluido un undefined pasado explícitamente."
+  wrong:
+    b: "Null es un valor real y no activa el predeterminado."
+    c: "Una cadena vacía es un valor pasado y se conserva."
+    d: "Cero es un valor pasado y se conserva."

@@ -1,0 +1,35 @@
+id: dbx-q-0061
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Length doubles after a tone edit although every fact remains correct."
+question: "Which measurement catches the hidden cost of the style adjustment?"
+options:
+  - { id: a, text: "Rewrite the entire prompt warmer and hope factual discipline survives the edit" }
+  - { id: b, text: "Describe the desired style with adjectives such as friendly and professional only" }
+  - { id: c, text: "Change tone, length, structure, and persona in one large prompt revision" }
+  - { id: d, text: "Hold grounding and refusal invariants fixed while adjusting presentation with a target example" }
+answer: [d]
+explanation:
+  correct: "Baseline to desired adjustment changes the presentation layer only. Invariants for grounding, citations, and refusal stay fixed, a target example specifies shape, and the same labelled set rescues facts beside style."
+  wrong:
+    a: "Wholesale rewrites commonly drop grounding instructions that protected factual accuracy."
+    b: "Style adjectives produce inconsistent shapes compared with a concrete target example."
+    c: "Bundled changes make regressions unattributable when facts move during a style edit."
+sources:
+  - url: https://docs.databricks.com/aws/en/large-language-models/ai-playground
+    title: "AI Playground (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Playground"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

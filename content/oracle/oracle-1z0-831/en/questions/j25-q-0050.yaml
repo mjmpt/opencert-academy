@@ -1,0 +1,31 @@
+id: j25-q-0050
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mailing list step needs every contact tag of every north account flattened into one sequence before duplicates are removed."
+question: "Which intermediate operation replaces each account with its tag stream and flattens the results?"
+options:
+  - { id: a, text: "map, because map returns a stream of streams that callers flatten manually" }
+  - { id: b, text: "filter, because filtering can expand one element into many by repetition" }
+  - { id: c, text: "flatMap, because it transforms each element into a stream and concatenates those streams in encounter order" }
+  - { id: d, text: "peek, because peek can emit additional elements downstream for debugging" }
+answer: [c]
+explanation:
+  correct: "flatMap applies a function returning a stream to each element and splices the returned streams end to end. North accounts therefore contribute their tags directly into the single output sequence for the distinct stage."
+  wrong:
+    a: "Map would produce a stream whose elements are the tag streams themselves, still nested one level deep. Flattening them into one element sequence is the specific job of flatMap, not of map."
+    b: "Filter only keeps or drops whole elements and can never change their count upward. Expansion of one account into several tag elements requires a transforming operation, not a predicate."
+    d: "Peek performs an observation action and passes elements through unchanged in count and identity. It neither transforms accounts nor flattens tag streams, and its purpose is diagnostics only."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/collections/streams/index.html
+    title: "Aggregate Operations (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["stream operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

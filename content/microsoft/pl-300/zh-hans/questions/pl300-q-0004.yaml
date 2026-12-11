@@ -1,0 +1,16 @@
+id: pl300-q-0004
+exam: pl-300
+lang: zh-hans
+scenario: "报告使用近实时运营值，必须反映视觉对象渲染时刻的源。数据量太大无法导入。"
+question: "补全模式名称：报告使用 ____ 存储，使每个视觉对象实时查询源。"
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+explanation:
+  correct: "DirectQuery 将视觉对象查询实时发送给源，而不是读取导入副本，这与新鲜度和规模要求相符。"
+  wrong:
+    a: "Import 读取上次刷新的复制快照，而不是实时值。"
+    c: "实时连接呈现远程语义模型，而不是按每个视觉对象查询此源。"
+    d: "Composite 不是此处所问的逐表实时模式名称。"

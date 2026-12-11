@@ -1,0 +1,16 @@
+id: pl300-q-0088
+exam: pl-300
+lang: de
+scenario: "HR-Gehalts-Spalten dürfen für allgemeine Berichtbenutzer überhaupt nicht existieren, während zugleich eine regionale Zeilenfilterung gilt."
+question: "Welche Schicht verbirgt ganze Spalten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Sicherheit auf Zeilenebene" }
+  - { id: b, text: "Sicherheit auf Objektebene" }
+  - { id: c, text: "Nur Sensitivity Labels" }
+  - { id: d, text: "Lesezeichen" }
+explanation:
+  correct: "Die Sicherheit auf Objektebene verweigert den Zugriff auf sensible Tabellen oder Spalten, sodass nicht autorisierte Benutzer sie nicht sehen können, als Ergänzung zu Zeilenfiltern."
+  wrong:
+    a: "RLS filtert Zeilen und exponiert dennoch Existenz und Werte der Spalte innerhalb erlaubter Zeilen."
+    c: "Bezeichnungen klassifizieren die Handhabung und entfernen keine Spalten aus einer Modellansicht."
+    d: "Lesezeichen speichern Ansichten und erzwingen keine Spaltensicherheit."

@@ -1,0 +1,31 @@
+id: cgrc-q-0155
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A legacy admissions system is powered off and the budget closes. Records remain on disk, accounts stay active and backups rotate forgotten. What phase was skipped?"
+question: "What governed phase follows switching hardware off?"
+options:
+  - { id: a, text: "Procurement disposal alone" }
+  - { id: b, text: "Network decommissioning tickets" }
+  - { id: c, text: "Approved decommissioning covering data, access, contracts and authorization closure" }
+  - { id: d, text: "Year end asset tagging" }
+answer: [c]
+explanation:
+  correct: "Retirement is a lifecycle phase with disposition, revocation and closure duties. Power off starts residual risk management, it does not complete it."
+  wrong:
+    a: "Asset disposal handles hardware, not data and trust."
+    b: "Network tickets miss records and authorization closure."
+    d: "Tags inventory equipment without governing data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

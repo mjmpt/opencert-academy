@@ -1,0 +1,16 @@
+id: dbx-q-0168
+exam: dbx-genai
+lang: pt-br
+scenario: "Pontuadores misturam correção com referências, relevância, segurança e verificações de estrutura de citações."
+question: "Quais juízes podem pontuar traces amostrados ao vivo sem referências rotuladas?"
+options:
+  - { id: a, text: "Classifique juízes pela necessidade de referência, reservando juízes de resposta esperada para conjuntos rotulados" }
+  - { id: b, text: "Execute juízes de correção por resposta esperada em tráfego ao vivo nu sem referências" }
+  - { id: c, text: "Proíba verdade de referência em toda parte e perca evidência profunda de correção offline" }
+  - { id: d, text: "Confie em pontuações de referências obsoletas após atualizações corretas de corpus mudarem a verdade" }
+explanation:
+  correct: "Juízes baseados em referência comparam saídas com respostas esperadas conhecidas. Juízes sem referência e baseados em código pontuam propriedades intrínsecas ao vivo, e verdade de referência obsoleta pode inverter resultados de outro modo corretos."
+  wrong:
+    b: "Sem referência não há alvo de comparação, então pontuações de correção viram impressões."
+    c: "Recusar referências em toda parte entrega a evidência pré-lançamento de qualidade mais profunda."
+    d: "Respostas esperadas obsoletas penalizam comportamento novo correto após fontes atualizarem."

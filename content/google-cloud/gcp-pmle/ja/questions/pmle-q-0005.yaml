@@ -1,0 +1,16 @@
+id: pmle-q-0005
+exam: gcp-pmle
+lang: ja
+scenario: "財務は BigQuery の確定見積もりから数値価格予測を求めています。final_price をターゲットとします。"
+question: "タスクに合う設定はどれですか。"
+options:
+  - { id: a, text: "final_price をラベルとする LOGISTIC_REG" }
+  - { id: b, text: "final_price に対する KMEANS クラスタリング" }
+  - { id: c, text: "見積もり行に対する AutoML 画像分類" }
+  - { id: d, text: "input_label_cols を final_price に設定した LINEAR_REG" }
+explanation:
+  correct: "数値ターゲットは、final_price を入力ラベル列として名付ける線形回帰を必要とします。"
+  wrong:
+    a: "ロジスティック回帰はカテゴリを予測し、数値価格は予測しません。"
+    b: "クラスタリングには学習する数値ターゲットがありません。"
+    c: "表形式見積もりは画像ではありません。"

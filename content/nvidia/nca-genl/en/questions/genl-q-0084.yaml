@@ -1,0 +1,35 @@
+id: genl-q-0084
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A screening tool shows a persistent false rejection gap for one group after data fixes. Options include per group thresholds, human review for rejects, or stopping consequential use."
+question: "How should an associate frame the decision?"
+options:
+  - { id: a, text: "Set per group thresholds quietly inside the scoring code" }
+  - { id: b, text: "Declare the gap acceptable because overall accuracy remains high" }
+  - { id: c, text: "Document residual gap and options with measured effects, require human oversight with override authority for consequential cases, and escalate threshold policy to senior and legal owners" }
+  - { id: d, text: "Stop measuring group outcomes so the decision becomes simpler" }
+answer: [c]
+explanation:
+  correct: "High stakes fairness balances need accountable policy owners, working human review, and honest residual risk records."
+  wrong:
+    a: "Covert threshold adjustments hide a policy choice that belongs to accountable decision makers."
+    b: "Overall accuracy can remain high while one group bears concentrated false rejection harm."
+    d: "Ending measurement removes the evidence needed to govern the tool responsibly."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/bias
+    title: "Bias Glossary Term (NIST CSRC)"
+    checked: 2026-12-10
+    expect: ["bias"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

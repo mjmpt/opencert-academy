@@ -1,0 +1,35 @@
+id: j25-q-0068
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-8.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Twenty workers each execute counter++ on a plain shared int field. Daily totals fall short of the true count by a different amount each day, and a reporting read sometimes shows stale totals."
+question: "Which two defects explain the symptoms, and which pairing repairs both?"
+options:
+  - { id: a, text: "Lost updates from non atomic increments and stale reads from missing visibility, repaired together by guarding the increment with a lock or an atomic variable" }
+  - { id: b, text: "Only atomicity, repaired by volatile because happened before edges come from volatile writes alone" }
+  - { id: c, text: "Only visibility, repaired by declaring the field volatile so increments become atomic" }
+  - { id: d, text: "Integer overflow in the counter type, repaired by widening the field to long" }
+answer: [a]
+explanation:
+  correct: "Increment is a three step read add store sequence that races between threads, losing updates, and unsynchronised writes carry no visibility guarantee for the reporting read. A synchronized guard or an AtomicInteger makes the compound update atomic and publishes the result, repairing both defects together."
+  wrong:
+    b: "Volatile writes do create visibility edges for the single written value. They do not make a read modify write compound atomic, so the variable shortfall cannot be explained or repaired by visibility alone."
+    c: "Volatile would publish writes reliably but leaves the read modify write sequence of increment non atomic, so lost updates persist. The shortfall symptom needs an atomicity repair, not publication alone."
+    d: "Overflow would produce a deterministic wrap at the type maximum, not a varying daily shortfall far below any limit. Widening changes range, not interleaving, so races and stale reads would continue unchanged."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/concurrency/sync.html
+    title: "Synchronized Methods (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["synchronized methods"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html
+    title: "AtomicInteger (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["class AtomicInteger"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

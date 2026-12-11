@@ -1,0 +1,35 @@
+id: genl-q-0021
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A research watchlist contains twelve emerging techniques. The team can pilot only one this quarter, tied to a summarizer latency problem."
+question: "What selection principle is soundest?"
+options:
+  - { id: a, text: "Pilot the most novel technique because novelty indicates future importance" }
+  - { id: b, text: "Choose the candidate whose claim matches the latency problem and fits the prompt and cost budget, then define the local test that would prove value" }
+  - { id: c, text: "Pilot the technique with the largest model because capacity always improves latency" }
+  - { id: d, text: "Defer reading until the technique appears in a marketing deck" }
+answer: [b]
+explanation:
+  correct: "Relevance to the concrete problem, budget fit, and a predefined local test turn reading into a funded decision."
+  wrong:
+    a: "Novelty alone does not connect a technique to latency, cost, or quality needs."
+    c: "Larger models usually cost more latency, so capacity is not a latency strategy by itself."
+    d: "Marketing visibility is not an evidence criterion for a technical pilot."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: a86-q-0068
+exam: hpe6-a86
+lang: es
+scenario: "Un switch de sucursal debe llegar a una red resumen de servidores 172.16.0.0/16 a través del siguiente salto del núcleo 10.10.0.2, más la predeterminada de internet mediante el mismo núcleo."
+question: "¿Qué patrón de rutas estáticas es correcto?"
+options:
+  - { id: a, text: "ip route 10.10.0.2 0.0.0.0/0 con las direcciones invertidas" }
+  - { id: b, text: "Crear SVI para 172.16.0.0/16 en cada puerto de acceso" }
+  - { id: c, text: "Confiar en el aprendizaje MAC para reenviar prefijos enrutados" }
+  - { id: d, text: "ip route 0.0.0.0/0 10.10.0.2 y ip route 172.16.0.0/16 10.10.0.2" }
+explanation:
+  correct: "La sintaxis de rutas estáticas CX nombra primero el prefijo y segundo el siguiente salto, tanto para la ruta predeterminada /0 como para el resumen 172.16 a través de la vecina del núcleo."
+  wrong:
+    a: "Los argumentos invertidos no forman el patrón de comando ip route de CX."
+    b: "Las SVI son gateways para VLAN locales, no para redes resumen remotas."
+    c: "El reenvío MAC permanece dentro de las VLAN y no puede entregar prefijos enrutados."

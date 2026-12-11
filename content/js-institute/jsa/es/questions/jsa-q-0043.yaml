@@ -1,0 +1,16 @@
+id: jsa-q-0043
+exam: jsa
+lang: es
+scenario: "Una actualización de biblioteca se rompe tras añadir una página un método con un nombre que la biblioteca introdujo después."
+question: "¿Por qué es peligrosa una colisión de nombres en el prototype?"
+options:
+  - { id: a, text: "Los prototypes rechazan nombres duplicados con un error" }
+  - { id: b, text: "Las colisiones solo importan para campos privados" }
+  - { id: c, text: "Las llamadas existentes pueden alcanzar en silencio la implementación nueva o la antigua" }
+  - { id: d, text: "El motor renombra automáticamente los métodos en conflicto" }
+explanation:
+  correct: "Un prototype compartido tiene una ranura por nombre, así que una definición posterior sustituye el comportamiento anterior."
+  wrong:
+    a: "JavaScript no lanza error ante una colisión de asignación al prototype."
+    b: "Los campos privados son separados de los métodos del prototype."
+    d: "No ocurre renombrado automático."

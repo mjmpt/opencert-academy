@@ -1,0 +1,31 @@
+id: jncis-q-0010
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A staff host uses 192.0.2.129 as its default gateway, which is the students VLAN gateway address, while its own VLAN gateway is 192.0.2.1. Local staff traffic works."
+question: "Why does off VLAN traffic fail for this host?"
+options:
+  - { id: a, text: "The IRB routes between subnets in one VLAN" }
+  - { id: b, text: "The host cannot ARP for a gateway outside its broadcast domain" }
+  - { id: c, text: "Spanning tree blocks the gateway port" }
+  - { id: d, text: "The MAC table has no entry for routed traffic" }
+answer: [b]
+explanation:
+  correct: "A host ARPs only for addresses inside its own broadcast domain. A gateway address from the students subnet is off VLAN at Layer 2, so resolution fails and all off VLAN traffic stops, while local traffic needs no gateway."
+  wrong:
+    a: "One VLAN normally maps to one subnet with one gateway in that subnet."
+    c: "STP state would affect local traffic as well."
+    d: "Routed traffic still needs local ARP for the correct gateway first."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

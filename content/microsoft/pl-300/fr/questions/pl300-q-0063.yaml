@@ -1,0 +1,16 @@
+id: pl300-q-0063
+exam: pl-300
+lang: fr
+scenario: "Les utilisateurs cliquent un client dans un graphique de résumé et ont besoin des lignes de commande de ce client seul sur une page de détail."
+question: "Quelle configuration fournit ce comportement ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Une ligne constante au total du client" }
+  - { id: b, text: "Un signet nommé Détail du client" }
+  - { id: c, text: "Une page d'exploration avec un filtre d'exploration sur Customer" }
+  - { id: d, text: "Un segment synchronisé entre toutes les pages" }
+explanation:
+  correct: "L'exploration porte le client cliqué comme contexte de filtre vers la page de détail, où le filtre configuré limite chaque visuel."
+  wrong:
+    a: "Les lignes de référence ne naviguent pas et ne filtrent pas les pages de détail."
+    b: "Les signets rejouent des états de page enregistrés plutôt que le contexte d'un élément cliqué."
+    d: "Les segments synchronisés partagent une sélection mais ne portent pas un élément cliqué vers le détail."

@@ -1,0 +1,16 @@
+id: sscp-q-0014
+exam: isc2-sscp
+lang: es
+scenario: "Una regla de firewall se cambió durante un incidente, el servicio se recuperó, y el cambio nunca se registró. Meses después nadie sabe por qué existe la regla."
+question: "¿Qué debe ocurrir en el mantenimiento de controles?"
+options:
+  - { id: a, text: "Elimine todas las reglas indocumentadas en horario laboral sin pruebas" }
+  - { id: b, text: "Pregunte a la persona de ingeniería original de memoria un año después cuando convenga" }
+  - { id: c, text: "Deje la regla porque no causa ninguna interrupción visible" }
+  - { id: d, text: "Documente con prontitud el cambio de emergencia, evalúe si permanece y actualice el registro" }
+explanation:
+  correct: "Los cambios de emergencia aún necesitan registros prontos, evaluación retrospectiva y líneas base actualizadas para que las reglas misteriosas no persistan por negligencia."
+  wrong:
+    a: "Una eliminación masiva sin pruebas podría romper flujos legítimos que la regla ahora apoye."
+    b: "La memoria un año después no es fiable y deja abierta la brecha."
+    c: "La persistencia silenciosa deja una exposición desconocida y derrota la trazabilidad de auditoría."

@@ -1,0 +1,31 @@
+id: pde-q-0002
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Valid analyst credentials are used from an external network to copy a protected BigQuery dataset into a personal project. IAM bindings for the analyst look correct for internal reporting."
+question: "Which control most directly prevents the copy?"
+options:
+  - { id: a, text: "Customer managed encryption keys on the dataset" }
+  - { id: b, text: "VPC Service Controls perimeter around the project holding the dataset" }
+  - { id: c, text: "A longer IAM Conditions window on the analyst role" }
+  - { id: d, text: "BigQuery table expiration on the copied dataset" }
+answer: [b]
+explanation:
+  correct: "VPC Service Controls blocks API exfiltration outside the perimeter even with valid credentials, which is the failure described."
+  wrong:
+    a: "Encryption protects data at rest but the authorized caller can still read plaintext through the API."
+    c: "Conditions narrow when access occurs, not from where data may leave the perimeter."
+    d: "Expiration cleans storage later and does nothing to stop the copy."
+sources:
+  - url: https://cloud.google.com/vpc-service-controls/docs/overview
+    title: "VPC Service Controls overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["VPC Service Controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

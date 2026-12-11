@@ -1,0 +1,31 @@
+id: encor-q-0097
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A dashboard holds a read scoped bearer token. GET interface state succeeds. The same token is used for a PUT interface change and the API returns authorization denied while audit logs record the dashboard identity."
+question: "Which API security separation is demonstrated?"
+options:
+  - { id: a, text: "Authentication failed, because any denied write proves the token identity is invalid" }
+  - { id: b, text: "TLS failed, because HTTPS success for GET cannot coexist with PUT denial" }
+  - { id: c, text: "Authentication succeeded, while authorization scope denied the write method for that resource" }
+  - { id: d, text: "API keys granted the GET, so bearer tokens only apply to firmware downloads" }
+answer: [c]
+explanation:
+  correct: "The token authenticated the client, and scope authorization allowed reads while denying writes. Authentication and authorization outcomes can differ per method and resource."
+  wrong:
+    a: "A successful GET with the same token proves authentication worked for the read operation."
+    b: "Transport succeeded for both calls. The differing outcome is method authorization."
+    d: "Bearer tokens are presented per request_header conventions across API operations, not confined to downloads."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6750.txt
+    title: "RFC 6750, OAuth 2.0 Bearer Token Usage (IETF)"
+    checked: 2026-12-10
+    expect: ["Bearer Token"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

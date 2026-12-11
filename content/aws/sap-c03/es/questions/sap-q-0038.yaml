@@ -1,0 +1,16 @@
+id: sap-q-0038
+exam: sap-c03
+lang: es
+scenario: "Antiguas personas contratistas conservaron acceso funcional semanas después de marcharse porque las cuentas se creaban manualmente por cuenta de AWS. La dirección quiere una sola acción de retirada para eliminar el acceso en todas partes."
+question: "¿Qué diseño ofrece control central de acceso humano?"
+options:
+  - { id: a, text: "IAM Identity Center conectado al proveedor corporativo de identidad con conjuntos de permisos por cuenta y puesto" }
+  - { id: b, text: "Un usuario de IAM por persona en cada cuenta, auditado trimestralmente" }
+  - { id: c, text: "Claves compartidas de administradora guardadas en una bóveda de equipo con registros de salida" }
+  - { id: d, text: "Credenciales del usuario raíz distribuidas a líderes de equipo" }
+explanation:
+  correct: "La federación con Identity Center autentica una vez mediante el proveedor y concede sesiones de conjunto de permisos por cuenta, así que desactivar la identidad del proveedor elimina el acceso centralmente."
+  wrong:
+    b: "Las personas usuarias manuales por cuenta recrean el retraso de retirada descrito."
+    c: "Los registros de salida de bóveda no impiden el mal uso mientras una clave está prestada."
+    d: "Distribuir el raíz es lo contrario del mínimo privilegio y la atribución."

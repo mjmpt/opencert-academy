@@ -1,0 +1,16 @@
+id: pl300-q-0018
+exam: pl-300
+lang: de
+scenario: "Eine Handvoll Testaufträge mit Beträgen von 1 sitzt im Produktionsauszug und verzerrt den Durchschnitt einer kleinen Kategorie."
+question: "Welche Behandlung ist am ehesten vertretbar? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Zeilen belassen und einem Visual eine Fußnote hinzufügen" }
+  - { id: b, text: "Die ganze Kategorie aus dem Modell löschen" }
+  - { id: c, text: "Alle Betragsfehler in jeder Spalte durch Null ersetzen" }
+  - { id: d, text: "Die Testzeilen mit einer angegebenen Regel herausfiltern und sie dokumentieren" }
+explanation:
+  correct: "Bekannte Testzeilen sollten durch eine ausdrückliche, dokumentierte Regel herausgefiltert werden, damit der Geltungsbereich ehrlich und prüfbar bleibt."
+  wrong:
+    a: "Eine Fußnote hindert die Zeilen nicht daran, Berechnungen überall zu verzerren."
+    b: "Eine echte Kategorie zu löschen entfernt legitime Geschäftsdaten."
+    c: "Pauschales Ersetzen überschreitet den Geltungsbereich der bekannten Testzeilen."

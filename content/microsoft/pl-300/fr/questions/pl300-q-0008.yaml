@@ -1,0 +1,16 @@
+id: pl300-q-0008
+exam: pl-300
+lang: fr
+scenario: "Un fichier Desktop actualise des données depuis un chemin local sans erreurs. Après publication, le même rapport montre des valeurs obsolètes et l'historique d'actualisation affiche des erreurs de chemin."
+question: "Quel est le meilleur diagnostic ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Les mesures sont fausses, si bien que les totaux restent obsolètes" }
+  - { id: b, text: "Desktop peut atteindre des chemins que le service ne peut pas atteindre, si bien que le chemin d'actualisation publié est défaillant" }
+  - { id: c, text: "Le canevas a besoin d'une mise en page téléphone avant que l'actualisation fonctionne" }
+  - { id: d, text: "Le rapport a besoin de plus de signets pour s'actualiser" }
+explanation:
+  correct: "La réussite locale dans Desktop ne prouve pas l'accessibilité du service ; l'actualisation publiée a besoin d'un chemin ou d'une passerelle que le service peut réellement utiliser."
+  wrong:
+    a: "La logique des mesures ne cause pas les erreurs de chemin de fichier dans l'historique d'actualisation."
+    c: "La mise en page téléphone affecte la présentation, et non l'exécution de l'actualisation."
+    d: "Les signets stockent des vues et n'affectent pas l'accessibilité de la source."

@@ -1,0 +1,35 @@
+id: jncis-q-0083
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-9.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "show system switchover reports GRES ready but NSR not ready on the backup Routing Engine. An ISSU window is scheduled."
+question: "What must be resolved before relying on transparent upgrade?"
+options:
+  - { id: a, text: "Nothing, GRES alone preserves adjacencies" }
+  - { id: b, text: "DIS priority on broadcast circuits" }
+  - { id: c, text: "NSR synchronisation state, because GRES alone does not preserve protocol sessions" }
+  - { id: d, text: "DHCP snooping trusted ports" }
+answer: [c]
+explanation:
+  correct: "GRES syncs kernel and forwarding state, while NSR runs rpd on the backup and synchronises protocol adjacencies. Unified ISSU needs the nonstop pieces verified ready; GRES ready with NSR not ready warns that sessions will renegotiate despite forwarding preservation."
+  wrong:
+    a: "Adjacency preservation is the NSR layer, not GRES alone."
+    b: "DIS priority belongs to IS-IS broadcast election."
+    d: "DHCP trust belongs to Layer 2 lease protection."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/gres-understanding.html
+    title: "Understanding Graceful Routing Switchover (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Graceful Routing Switchover"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/nonstop-active-routing-understanding.html
+    title: "Understanding Nonstop Active Routing (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Nonstop Active Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

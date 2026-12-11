@@ -1,0 +1,16 @@
+id: sscp-q-0064
+exam: isc2-sscp
+lang: es
+scenario: "Un equipo pequeño compra una biblioteca empresarial de reglas que requiere un ajuste constante que no puede atender, mientras detecciones básicas de alta fidelidad permanecen sin construir."
+question: "¿Qué ajuste de diseño encaja con la capacidad?"
+options:
+  - { id: a, text: "Añada más alimentaciones para aumentar la emoción" }
+  - { id: b, text: "Elija menos detecciones de mayor fidelidad con automatización, manuales y una rota de triaje" }
+  - { id: c, text: "Desactive todas las alertas hasta duplicar el personal" }
+  - { id: d, text: "Marque cada alerta como crítica para forzar la atención" }
+explanation:
+  correct: "El diseño de monitorización debe corresponder a la capacidad de análisis con contenido ajustado, enriquecimiento y disciplina de cola."
+  wrong:
+    a: "Más alimentaciones empeoran el ruido sin personal para operarlas."
+    c: "Desactivar la monitorización retira por completo la detección."
+    d: "La gravedad inflada destruye el significado de la cola."

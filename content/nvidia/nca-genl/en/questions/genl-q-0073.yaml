@@ -1,0 +1,35 @@
+id: genl-q-0073
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A discharge summarizer scores well on benchmarks, yet clinicians cannot tell who owns its errors, which groups get worse summaries, or how to override it."
+question: "Which statement best frames the trustworthiness problem?"
+options:
+  - { id: a, text: "The model is trustworthy because benchmark scores are strong" }
+  - { id: b, text: "Trustworthiness is a property of the deployed system in context, covering fairness, transparency, privacy, safety, and accountable human oversight with evidence" }
+  - { id: c, text: "The vendor cloud region determines trustworthiness for clinical use" }
+  - { id: d, text: "Clinician override habits are outside the system boundary and irrelevant" }
+answer: [b]
+explanation:
+  correct: "Benchmarks measure a task in isolation, while deployment adds people, permissions, groups, and consequences that principles govern."
+  wrong:
+    a: "Strong task scores coexist with unfair, opaque, or unaccountable deployment every day."
+    c: "Infrastructure location does not supply fairness measurement, explanations, or ownership."
+    d: "Override paths are part of accountability design and cannot be treated as external behaviour."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+  - url: https://www.nvidia.com/en-us/ai-trust-center/
+    title: "AI Trust Center (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["responsible ai", "ai trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

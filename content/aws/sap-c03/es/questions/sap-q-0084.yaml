@@ -1,0 +1,16 @@
+id: sap-q-0084
+exam: sap-c03
+lang: es
+scenario: "La planificación de olas enumera servidores en orden alfabético. La primera ola falla después porque los servicios de autenticación y supervisión de los que depende aún no se movieron."
+question: "¿Cómo deben secuenciarse las olas?"
+options:
+  - { id: a, text: "Alfabéticamente por equidad entre equipos" }
+  - { id: b, text: "Por orden de dependencias desde el mapeo de descubrimiento, con servicios compartidos y capacidades de landing zone aterrizando antes que las cargas dependientes" }
+  - { id: c, text: "Eligiendo primero los servidores mayores para despejar el riesgo pronto" }
+  - { id: d, text: "Aleatoriamente para evitar preferencias de equipos" }
+explanation:
+  correct: "El mapeo de dependencias secuencia fundamentos compartidos antes que las cargas que los consumen, que es la disciplina central de planificación de olas."
+  wrong:
+    a: "El orden alfabético no codifica lógica técnica de dependencias."
+    c: "Los mayores primero ignora que las cargas grandes pueden depender de servicios compartidos sin mover."
+    d: "La secuencia aleatoria reproduce el fallo por azar."

@@ -1,0 +1,16 @@
+id: a86-q-0003
+exam: hpe6-a86
+lang: es
+scenario: "El ping a un servidor tiene éxito desde un host, pero el inicio de sesión de la aplicación en ese servidor falla por tiempo agotado. El servidor está en otra subred."
+question: "¿Qué indica este patrón de evidencia?"
+options:
+  - { id: a, text: "Una ruta predeterminada ausente en el switch de acceso" }
+  - { id: b, text: "Un puerto de acceso muerto en el switch del host" }
+  - { id: c, text: "Un problema en capa 4 o por encima, como un puerto de servicio bloqueado" }
+  - { id: d, text: "Un fallo de capa 3 en el primer salto de router" }
+explanation:
+  correct: "Un ping enrutado correcto demuestra la entrega de capa 3, así que un inicio de sesión fallido apunta a puertos de transporte, resolución de nombres o a la propia aplicación."
+  wrong:
+    a: "El ping cruzó subredes con éxito, así que el enrutamiento básico hacia el servidor funciona."
+    b: "El host tiene claramente enlace y reenvío de capa 2 para que el ping salga y regrese."
+    d: "La capa 3 ya entregó paquetes en ambos sentidos para el intercambio de ping."

@@ -1,0 +1,16 @@
+id: pl300-q-0041
+exam: pl-300
+lang: pt-br
+scenario: "Uma medida precisa dos nomes distintos de região visíveis sob os filtros atuais para um rótulo diagnóstico."
+question: "Complete a chamada: CONCATENATEX(____(DimCustomer[Region]), DimCustomer[Region]) lê os membros visíveis."
+options:
+  - { id: a, text: "ALL" }
+  - { id: b, text: "CALCULATE" }
+  - { id: c, text: "SUM" }
+  - { id: d, text: "VALUES" }
+explanation:
+  correct: "VALUES retorna os valores distintos visíveis da coluna no contexto atual, o que combina com o padrão diagnóstico."
+  wrong:
+    a: "ALL retorna cada valor independentemente dos filtros, não apenas membros visíveis."
+    b: "CALCULATE modifica o contexto em vez de listar membros visíveis."
+    c: "SUM agrega números e não pode listar nomes de região."

@@ -1,0 +1,16 @@
+id: pl300-q-0061
+exam: pl-300
+lang: fr
+scenario: "Un présentateur doit montrer la même page d'abord pour toutes les régions puis filtrée sur West, sans dupliquer la page."
+question: "Quelle fonctionnalité présente les deux états à partir d'une seule page ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Une seconde copie de chaque visuel" }
+  - { id: b, text: "Une mise en page téléphone" }
+  - { id: c, text: "Une ligne constante" }
+  - { id: d, text: "Des signets capturés pour chaque état, déclenchés par des boutons" }
+explanation:
+  correct: "Les signets stockent l'état complet de la page, si bien que des boutons peuvent présenter la même page sous différents filtres enregistrés."
+  wrong:
+    a: "Des visuels dupliqués bifurquent la maintenance et ne sont pas le motif de signet."
+    b: "La mise en page téléphone réarrange les visuels pour les petits écrans plutôt que de présenter des états."
+    c: "Les lignes constantes sont des aides analytiques de référence, et non des états de page enregistrés."

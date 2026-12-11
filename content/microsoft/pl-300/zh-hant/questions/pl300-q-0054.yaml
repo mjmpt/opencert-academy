@@ -1,0 +1,16 @@
+id: pl300-q-0054
+exam: pl-300
+lang: zh-hant
+scenario: "某度量值必須安全地以銷售金額除折扣金額。"
+question: "請補全 DAX 呼叫：Avg Discount 等於 ____(SUM(FactOrders[DiscountAmount]), SUM(FactOrders[Amount]))"
+options:
+  - { id: a, text: "SAFE_DIVIDE" }
+  - { id: b, text: "RATIO" }
+  - { id: c, text: "DIVIDE" }
+  - { id: d, text: "DIVIDES" }
+explanation:
+  correct: "DIVIDE 執行相除，並在分母缺失時傳回空白替代結果。"
+  wrong:
+    a: "SAFE_DIVIDE 不是 DAX 函式名稱。"
+    b: "RATIO 不是 DAX 的相除函式。"
+    d: "DIVIDES 不是 DAX 函式名稱。"

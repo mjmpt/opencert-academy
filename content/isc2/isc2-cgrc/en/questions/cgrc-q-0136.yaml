@@ -1,0 +1,31 @@
+id: cgrc-q-0136
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A critical exploited flaw is patched overnight through emergency handling. No retrospective analysis occurs for months. What duty was breached?"
+question: "What retrospective duty follows emergency changes?"
+options:
+  - { id: a, text: "No duties during emergencies" }
+  - { id: b, text: "Analysis only at annual review" }
+  - { id: c, text: "Vendor confirmation suffices" }
+  - { id: d, text: "Impact analysis, baseline and evidence updates inside a defined window" }
+answer: [d]
+explanation:
+  correct: "Expedited paths compress timing without deleting analysis. Retrospective review restores documentation, testing and authorizer visibility promptly."
+  wrong:
+    a: "Urgency changes sequence, not obligations."
+    b: "Annual waits leave authorization describing the old system."
+    c: "Vendor words do not assess local impact."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management of Information Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

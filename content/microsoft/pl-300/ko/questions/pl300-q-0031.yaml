@@ -1,0 +1,16 @@
+id: pl300-q-0031
+exam: pl-300
+lang: ko
+scenario: "DAX에서 팩트 금액 열을 합산하는 측정값은 함수 ____로 씁니다."
+question: "측정값을 완성하십시오. Total Sales는 합산 함수 이름 SUM을 사용하여 ____(FactOrders[Amount])와 같습니다."
+options:
+  - { id: a, text: "CountRows" }
+  - { id: b, text: "SUM" }
+  - { id: c, text: "TOTAL" }
+  - { id: d, text: "AGGREGATE" }
+explanation:
+  correct: "SUM은 현재 필터 컨텍스트 안에서 Amount 열을 집계하여 합계를 만듭니다."
+  wrong:
+    a: "COUNTROWS는 금액 합산이 아니라 행을 셉니다."
+    c: "TOTAL은 열 합산용 DAX 집계 함수가 아닙니다."
+    d: "AGGREGATE는 이 측정값 패턴에 사용하는 함수 이름이 아닙니다."

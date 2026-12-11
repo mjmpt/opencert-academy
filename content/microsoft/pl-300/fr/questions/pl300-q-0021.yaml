@@ -1,0 +1,16 @@
+id: pl300-q-0021
+exam: pl-300
+lang: fr
+scenario: "Après le développement d'une fusion, le nombre de lignes saute de 100000 commandes à 340000 lignes. Les commandes ont été dupliquées."
+question: "Quelle est la cause la plus probable ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La table Orders a besoin d'une mesure DAX à la place" }
+  - { id: b, text: "Les jointures left outer triplent toujours les nombres de lignes" }
+  - { id: c, text: "L'étape de développement a besoin de plus de colonnes sélectionnées" }
+  - { id: d, text: "La table de recherche a des clés dupliquées, si bien que le développement multiplie les lignes de faits" }
+explanation:
+  correct: "Développer une recherche avec des clés dupliquées fait correspondre chaque ligne de fait à plusieurs lignes de dimension et gonfle le résultat."
+  wrong:
+    a: "Le choix de la mesure ne modifie pas les nombres de lignes dans une requête."
+    b: "Les jointures left outer préservent les lignes gauches ; la croissance indique des concordances non uniques à droite."
+    c: "Sélectionner plus de champs ne multiplie pas les lignes."

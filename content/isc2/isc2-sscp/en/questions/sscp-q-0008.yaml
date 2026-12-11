@@ -1,0 +1,31 @@
+id: sscp-q-0008
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A billing clerk needs invoice screens daily but also holds payroll export rights granted for a past project two years ago."
+question: "What does least privilege require now?"
+options:
+  - { id: a, text: "Keep export rights because removal takes effort" }
+  - { id: b, text: "Remove payroll export rights and keep only current invoice access" }
+  - { id: c, text: "Grant wider rights so future projects need no requests" }
+  - { id: d, text: "Share the clerk account with payroll staff to save reviews" }
+answer: [b]
+explanation:
+  correct: "Access should match current duties for the shortest useful time, so stale payroll rights should be removed."
+  wrong:
+    a: "Effort does not justify standing access to sensitive exports beyond current duties."
+    c: "Widening rights increases harm from mistakes and compromise without a present need."
+    d: "Shared accounts destroy accountability and widen payroll access further."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/confidentiality
+    title: "NIST glossary, confidentiality (NIST)"
+    checked: 2026-12-10
+    expect: ["confidentiality"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

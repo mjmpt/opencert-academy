@@ -1,0 +1,31 @@
+id: sscp-q-0021
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator opens a partner database port for the weekend with no record, expiry or rollback note."
+question: "Which change practice is missing most critically?"
+options:
+  - { id: a, text: "A faster keyboard for rule entry" }
+  - { id: b, text: "A supplier lunch after the opening" }
+  - { id: c, text: "A larger monitor for the firewall console" }
+  - { id: d, text: "Assessment, scoped approval, testing and expiry with rollback" }
+answer: [d]
+explanation:
+  correct: "Network openings need assessed scope, approval fit for risk, testing, expiry, rollback and records."
+  wrong:
+    a: "Input speed does not bound exposure or provide recovery from a bad opening."
+    b: "Hospitality does not control the technical or procedural risk of the change."
+    c: "Display size does not supply approval, testing or rollback discipline."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

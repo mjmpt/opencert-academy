@@ -1,0 +1,16 @@
+id: sscp-q-0131
+exam: isc2-sscp
+lang: es
+scenario: "Han robado un portátil con exportaciones de clientes. Puede reconectarse después, y la notificación del custodio se retrasó un día."
+question: "¿Qué secuencia de respuesta es la más completa?"
+options:
+  - { id: a, text: "Pida a la red del ladrón que lo devuelva" }
+  - { id: b, text: "Espere la confirmación del borrado como única acción" }
+  - { id: c, text: "Notifique con prontitud, revoque sesiones y certificados, evalúe clase de datos y cifrado, ponga en cola el bloqueo o borrado y monitorice los inicios de sesión" }
+  - { id: d, text: "Compre una sustitución y cierre el ticket" }
+explanation:
+  correct: "La respuesta a pérdidas combina revocación oportuna y evaluación de la exposición con comandos de dispositivo que pueden depender de la reconexión."
+  wrong:
+    a: "Las apelaciones no son un control de contención."
+    b: "El borrado solo ignora las credenciales expuestas y el daño de la notificación retrasada."
+    d: "La sustitución no contiene la exposición de cuentas ni de datos."

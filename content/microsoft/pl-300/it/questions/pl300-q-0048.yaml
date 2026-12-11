@@ -1,0 +1,17 @@
+id: pl300-q-0048
+exam: pl-300
+lang: it
+scenario: "La dimensione del modello è di 4 GB e l'aggiornamento va spesso in timeout. L'analisi mostra una colonna di testo con indirizzi stradali completi sulla tabella dei fatti."
+question: "Quali due rimedi attaccano la causa? (Ne scelga due.)"
+options:
+  - { id: a, text: "Spostare il testo descrittivo fuori dalla tabella dei fatti nelle dimensioni e rimuovere le colonne inutilizzate" }
+  - { id: b, text: "Nascondere la colonna degli indirizzi dalla vista del report" }
+  - { id: c, text: "Riscrivere una misura con un nome più corto" }
+  - { id: d, text: "Abilitare l'aggiornamento incrementale per la grande cronologia dei fatti" }
+  - { id: e, text: "Aggiungere segnalibri per accelerare l'aggiornamento" }
+explanation:
+  correct: "Ridurre cardinalità e colonne inutilizzate riduce il modello, e l'aggiornamento incrementale limita ogni caricamento alle partizioni in cambiamento."
+  wrong:
+    b: "Nascondere una colonna non riduce il modello importato."
+    c: "Rinominare una misura non cambia il volume dei dati né il costo di aggiornamento."
+    e: "I segnalibri archiviano viste e non influiscono sull'elaborazione dell'aggiornamento."

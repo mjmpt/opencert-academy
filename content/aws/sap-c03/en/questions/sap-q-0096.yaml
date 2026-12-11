@@ -1,0 +1,31 @@
+id: sap-q-0096
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Production was patched by hand during an incident. Staging now differs from production in ways nobody can list, and rebuilding production is not possible from records."
+question: "Which IaC practice prevents this class of drift?"
+options:
+  - { id: a, text: "Document console changes in a wiki after each incident" }
+  - { id: b, text: "Manage resources through reviewed parameterised templates in version control, with scheduled drift detection" }
+  - { id: c, text: "Snapshot production servers monthly as the rebuild method" }
+  - { id: d, text: "Freeze production changes permanently" }
+answer: [b]
+explanation:
+  correct: "Templates under review with parameterised environments make production reproducible, and drift detection exposes manual patches as defects to correct."
+  wrong:
+    a: "Wiki documentation written afterwards misses unrecorded changes and cannot rebuild reliably."
+    c: "Server snapshots preserve snowflakes rather than declared infrastructure and drift silently."
+    d: "Freezing change does not remove existing drift or enable rebuild."
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+    title: "What is CloudFormation (AWS)"
+    checked: 2026-12-10
+    expect: ["cloudformation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

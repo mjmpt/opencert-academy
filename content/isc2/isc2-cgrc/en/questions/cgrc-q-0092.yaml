@@ -1,0 +1,31 @@
+id: cgrc-q-0092
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Owners accept five findings. The draft plan lists team responsibility and fix soon dates with no resources. What elements are missing?"
+question: "What makes a corrective plan credible to an authorizer?"
+options:
+  - { id: a, text: "Team ownership and soon dates" }
+  - { id: b, text: "Vendor delivery estimates alone" }
+  - { id: c, text: "Finding counts by severity" }
+  - { id: d, text: "Named owners, dated dependency checked milestones, resources and interim protection" }
+answer: [d]
+explanation:
+  correct: "Credible plans assign accountability and feasible schedules with protection during remediation. Vague collective intentions cannot be tracked or enforced."
+  wrong:
+    a: "Collective ownership diffuses the duty that matters."
+    b: "Estimates without owners and resources still float."
+    c: "Counts do not constitute a plan."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

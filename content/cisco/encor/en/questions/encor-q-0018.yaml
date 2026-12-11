@@ -1,0 +1,31 @@
+id: encor-q-0018
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A phone marks CoS 5 on the access VLAN. The access switch does not trust CoS, the distribution router reads DSCP only and voice arrives at the WAN with DSCP 0 during the busy hour."
+question: "Which configuration relationship is missing?"
+options:
+  - { id: a, text: "A larger physical link, because CoS 5 cannot cross a trunk without added bandwidth" }
+  - { id: b, text: "CoS to DSCP mapping or trust action at the boundary where Layer 2 markings become Layer 3 policy inputs" }
+  - { id: c, text: "An OSPF area change, because DSCP values are reset at every area border" }
+  - { id: d, text: "Phone firmware, because CoS marking always guarantees DSCP EF on routers" }
+answer: [b]
+explanation:
+  correct: "Layer 2 priority must be trusted and mapped into the DSCP field the Layer 3 policy reads. Without that conversion the voice signal is lost at the boundary."
+  wrong:
+    a: "Capacity may matter later, but the observed DSCP 0 proves a marking loss before queueing decisions."
+    c: "OSPF areas carry routes and do not rewrite packet DSCP fields at borders."
+    d: "Firmware marking is present as CoS 5. The network boundary failed to honor and map the value."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2474.txt
+    title: "RFC 2474, Definition of the Differentiated Services Field (IETF)"
+    checked: 2026-12-10
+    expect: ["Differentiated Services Field"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

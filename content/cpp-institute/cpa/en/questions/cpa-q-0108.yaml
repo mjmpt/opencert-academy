@@ -1,0 +1,31 @@
+id: cpa-q-0108
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A free total helper is declared friend inside a measurement class with private units."
+question: "Why can totalUnits read left.units and right.units directly?"
+options:
+  - { id: a, text: "Free functions always access class privates" }
+  - { id: b, text: "The friend grant names totalUnits inside the class" }
+  - { id: c, text: "Parameters passed by reference gain access" }
+  - { id: d, text: "Main grants access by calling it first" }
+answer: [b]
+explanation:
+  correct: "Declaring the function a friend grants it member level access to private and protected members."
+  wrong:
+    a: "Access follows declarations, and an undeclared free function would be rejected at the private member names."
+    c: "Reference parameters do not confer access; the friend declaration in the class does."
+    d: "Call sites confer no access rights; the class declaration is the grant site."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
+    title: "Constructors (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["member initializer list", "explicit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

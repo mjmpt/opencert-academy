@@ -1,0 +1,31 @@
+id: sap-q-0044
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a suspected ransomware event, an operator disables the production KMS key used by RDS and S3. The application immediately cannot read its data."
+question: "Why did disabling the key cause this outage?"
+options:
+  - { id: a, text: "KMS keys cannot be disabled while any grant exists anywhere" }
+  - { id: b, text: "Disabling a KMS key makes cryptographic operations with that key unavailable until it is re-enabled" }
+  - { id: c, text: "RDS automatically falls back to plaintext storage when KMS is disabled" }
+  - { id: d, text: "S3 deletes objects whose keys are disabled" }
+answer: [b]
+explanation:
+  correct: "A disabled key cannot decrypt data keys, so dependent services lose access to encrypted data until the key is re-enabled by an authorised principal."
+  wrong:
+    a: "Existing grants do not prevent key disablement, which is a governed key administration action."
+    c: "Services do not silently fall back to plaintext when encryption keys are unavailable."
+    d: "Objects are inaccessible rather than automatically deleted by key disablement."
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+    title: "AWS Key Management Service (AWS)"
+    checked: 2026-12-10
+    expect: ["aws key management service", "aws kms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0043
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A troubleshooting ticket moves from user complaint to a fix without interface, trunk, EtherChannel or spanning tree checks. The next action proposed is changing the server default gateway IP address."
+question: "Which troubleshooting order is correct?"
+options:
+  - { id: a, text: "Link and trunk state, EtherChannel state, spanning tree roles, then MAC, ARP and gateway reachability" }
+  - { id: b, text: "Gateway address first, because Layer 3 changes reveal Layer 2 paths automatically" }
+  - { id: c, text: "Application port first, because server services prove switch delivery paths" }
+  - { id: d, text: "Spanning tree root change first, because every Layer 2 fault requires a new root" }
+answer: [a]
+explanation:
+  correct: "Layer 2 delivery must be proven before IP conclusions. Trunk, bundle and RSTP checks isolate the forwarding path that gateway tests depend on."
+  wrong:
+    b: "Changing a gateway without delivery evidence can break working configuration and hide the real fault."
+    c: "Application success is an end result. It cannot isolate trunk or bundle faults by itself."
+    d: "Root changes are disruptive and unjustified until role output proves a spanning tree problem."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323
+    title: "IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.1Q-2022"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

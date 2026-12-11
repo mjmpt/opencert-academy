@@ -1,0 +1,16 @@
+id: sscp-q-0001
+exam: isc2-sscp
+lang: es
+scenario: "Una gerencia de una clínica pide a un profesional que copie datos de citas de pacientes a una unidad personal para la facturación del fin de semana y que mantenga la copia en silencio."
+question: "¿Qué respuesta sigue mejor los deberes de ética profesional?"
+options:
+  - { id: a, text: "Rechace la copia, ofrezca el acceso remoto aprobado y registre la decisión" }
+  - { id: b, text: "Haga la copia pero elimínela tras el fin de semana sin decirlo a nadie" }
+  - { id: c, text: "Pida a un colega que haga la copia para que la responsabilidad quede difusa" }
+  - { id: d, text: "Haga la copia porque la gerencia prima sobre las reglas de privacidad" }
+explanation:
+  correct: "La confidencialidad y la honestidad con el cliente priman sobre la conveniencia, y una alternativa conforme documentada permite que continúe la facturación legítima."
+  wrong:
+    b: "Eliminar la copia después no deshace la divulgación no autorizada ni el ocultamiento."
+    c: "Pasar la tarea a un colega extiende la brecha y oculta la responsabilidad."
+    d: "La autoridad gerencial no anula los deberes de proteger los datos del cliente y decir la verdad."

@@ -1,0 +1,35 @@
+id: dbx-q-0033
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The corpus mixes current manuals with blog posts, old release notes, and personal files."
+question: "Which admission process best fits the support assistant question set?"
+options:
+  - { id: a, text: "Ingest every reachable document first and let retrieval sort quality out later" }
+  - { id: b, text: "Admit any document whose topic matches, regardless of owner or age" }
+  - { id: c, text: "Admit sources by required questions, testing authority, currency, and completeness per document" }
+  - { id: d, text: "Let contradicting documents both enter and allow the model to reconcile them" }
+answer: [c]
+explanation:
+  correct: "Source admission starts from required questions. Authority, currency, and completeness filters plus a coverage check keep promotional, stale, and fragmentary material out of a corpus whose answers must be trustworthy."
+  wrong:
+    a: "Unfiltered ingestion retrieves blogs and drafts beside normative policy as equal evidence."
+    b: "Topic match alone admits marketing claims and old notes that fail authority or currency."
+    d: "Contradictory sources force the model to invent reconciliations between old and new policy."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+    title: "Build an unstructured data pipeline for RAG (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["unstructured data pipeline for RAG"]
+  - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+    title: "RAG on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["retrieval-augmented generation", "Delta Lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

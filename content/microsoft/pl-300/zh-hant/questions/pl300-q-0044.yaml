@@ -1,0 +1,16 @@
+id: pl300-q-0044
+exam: pl-300
+lang: zh-hant
+scenario: "當使用者篩選至沒有前年銷售的區域時，成長比率卡片顯示錯誤。"
+question: "下列哪項變更能讓卡片改顯示誠實的空白？（請選一項。）"
+options:
+  - { id: a, text: "以斜線運算子取代 DIVIDE" }
+  - { id: b, text: "使用 DIVIDE 並以 BLANK 作為分母缺失時的替代結果" }
+  - { id: c, text: "在零處加上定值線" }
+  - { id: d, text: "以紅字格式化卡片" }
+explanation:
+  correct: "當分母空白或為零時，DIVIDE 會傳回所選的替代結果，因此空內容顯示空白而非錯誤。"
+  wrong:
+    a: "直接相除會在零分母時浮現錯誤。"
+    c: "參考線是視覺效果輔助，無法修正度量值錯誤。"
+    d: "字型顏色掩蓋不了底層錯誤值。"

@@ -1,0 +1,17 @@
+id: pl300-q-0075
+exam: pl-300
+lang: de
+scenario: "Eine Managerin oder ein Manager klickt in einem Zerlegungsbaum von der Unternehmensgesamtsumme zu einer Region, dann zu einer Kategorie und dann zu einem Produkt, das den größten Teil eines Einbruchs erklärt."
+question: "Welche zwei Lesegewohnheiten zählen? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Filter mitten im Durchlauf wechseln und Knoten über Kontexte hinweg vergleichen" }
+  - { id: b, text: "Die Reihenfolge der ersten Ebene als Beweis für Kausalität behandeln" }
+  - { id: c, text: "Jeden Knoten als Anteil seines Elternknotens lesen, bevor tiefer gebohrt wird" }
+  - { id: d, text: "Einen Prozentsatz eines winzigen Zweigs bestätigen, bevor er als wesentlich behandelt wird" }
+  - { id: e, text: "Knotenwerte ignorieren und nur Farben lesen" }
+explanation:
+  correct: "Elternanteile zeigen die Wesentlichkeit während des Durchlaufs, und winzige Zweige brauchen Bestätigung, bevor ihre Prozentsätze Entscheidungen treiben."
+  wrong:
+    a: "Filter mitten im Durchlauf zu wechseln bricht die Elternanteils-Kette."
+    b: "Die Ebenenreihenfolge rahmt die Erkundung und beweist keine Ursache."
+    e: "Knotenwerte und Anteile tragen den Beweis, nicht die Farbe allein."

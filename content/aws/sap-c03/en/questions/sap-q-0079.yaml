@@ -1,0 +1,31 @@
+id: sap-q-0079
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Objects are transitioned to a cold class at thirty days, then retrieved heavily at day thirty five. Retrieval fees now exceed the storage savings."
+question: "What went wrong in lifecycle design?"
+options:
+  - { id: a, text: "The transition used too large a bucket prefix" }
+  - { id: b, text: "Lifecycle transitions ignored actual access patterns and minimum duration or retrieval economics, moving still active data to a costly retrieval class" }
+  - { id: c, text: "S3 Standard should never be used for any object" }
+  - { id: d, text: "Versioning must be disabled before lifecycle rules work" }
+answer: [b]
+explanation:
+  correct: "Lifecycle rules need measured access ages and total cost arithmetic including retrieval fees and minimum durations, not guessed schedules."
+  wrong:
+    a: "Prefix size is not the governing economics in the failure described."
+    c: "Standard remains correct for genuinely hot data in the same estate."
+    d: "Versioning operates independently of lifecycle transition design."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Understanding and managing Amazon S3 storage classes (AWS)"
+    checked: 2026-12-10
+    expect: ["storage class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0047
+exam: pl-300
+lang: fr
+scenario: "Performance Analyzer montre des temps de requête DAX rapides mais un temps d'affichage de visuel très élevé sur une matrice dense."
+question: "Où la latence est-elle concentrée ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La table calendrier n'a pas de marque" }
+  - { id: b, text: "La logique de mesure scanne la table de faits" }
+  - { id: c, text: "Le rendu et la mise en page de nombreuses lignes de visuel" }
+  - { id: d, text: "Les informations d'identification de la passerelle expirent" }
+explanation:
+  correct: "Un temps d'affichage élevé avec des requêtes rapides pointe vers le coût de rendu du visuel, par exemple trop de lignes à mettre en page."
+  wrong:
+    a: "Les marques de table de dates affectent l'intelligence temporelle, et non la durée d'affichage."
+    b: "Le scan des faits apparaîtrait comme une durée de requête DAX élevée."
+    d: "Les problèmes d'informations d'identification font échouer l'actualisation plutôt que de ralentir le rendu."

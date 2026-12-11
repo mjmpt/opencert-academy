@@ -1,0 +1,35 @@
+id: pmle-q-0015
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Defaults occur in three percent of applications. A model reports 97 percent accuracy while catching almost no defaults."
+question: "What should the team review first?"
+options:
+  - { id: a, text: "Switch to a larger model architecture" }
+  - { id: b, text: "Use metrics that reflect the rare class cost, such as recall at the operating flag rate" }
+  - { id: c, text: "Increase training epochs until accuracy rises" }
+  - { id: d, text: "Remove the label column from evaluation" }
+answer: [b]
+explanation:
+  correct: "With a rare positive class, accuracy rewards majority predictions, so recall and cost at the operating point judge usefulness."
+  wrong:
+    a: "Architecture does not fix a misleading headline metric."
+    c: "More epochs on the same target optimise the wrong objective."
+    d: "Removing the label destroys the ability to measure default detection."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["BigQuery overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+    title: "Model evaluation in Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Model evaluation in Gemini platform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

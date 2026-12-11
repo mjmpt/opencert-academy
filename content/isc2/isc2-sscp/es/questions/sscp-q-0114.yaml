@@ -1,0 +1,16 @@
+id: sscp-q-0114
+exam: isc2-sscp
+lang: es
+scenario: "Un sensor de intrusión alerta a analistas, mientras un sistema de prevención en línea puede descartar el tráfico hostil coincidente pero causó interrupciones de pagos tras una actualización defectuosa."
+question: "¿Cómo debe operarse la prevención?"
+options:
+  - { id: a, text: "Desactive la detección para evitar actualizaciones" }
+  - { id: b, text: "Marque el tráfico de pagos como patrones hostiles confiables" }
+  - { id: c, text: "Derive la prevención de forma permanente tras cualquier fallo" }
+  - { id: d, text: "Escalone las actualizaciones de firmas con pruebas y reversión, registrando cualquier derivación con vencimiento" }
+explanation:
+  correct: "Los sistemas en línea necesitan control de cambios por etapas y excepciones de derivación acotadas en el tiempo, no una retirada permanente."
+  wrong:
+    a: "Las alertas de detección siguen siendo valiosas para investigaciones."
+    b: "Confiar en patrones hostiles derrota el propósito de prevención."
+    c: "La derivación permanente retira en silencio el valor de control comprado."

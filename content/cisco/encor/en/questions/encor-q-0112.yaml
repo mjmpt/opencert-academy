@@ -1,0 +1,31 @@
+id: encor-q-0112
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Three tools scrape terminal output from routers and break when prompts and interface names change after upgrades. The team proposes NETCONF and RESTCONF access to modeled interface data."
+question: "Which YANG benefit is central to the proposal?"
+options:
+  - { id: a, text: "A schema describes named modeled data independent of XML or JSON encoding and terminal layout" }
+  - { id: b, text: "YANG encrypts screen scrapes so prompts become stable across releases" }
+  - { id: c, text: "YANG replaces routing protocols by advertising interface leaves as routes" }
+  - { id: d, text: "YANG guarantees every valid payload expresses correct operational intent" }
+answer: [a]
+explanation:
+  correct: "YANG models data structure and constraints separately from encoding. Clients address modeled nodes instead of fragile human terminal text."
+  wrong:
+    b: "YANG is a modeling language, not encryption for scraped output."
+    c: "YANG describes management data. Routing protocols still exchange reachability separately."
+    d: "Schema validity does not prove intent correctness. Engineers still choose proper values."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7950.txt
+    title: "RFC 7950, The YANG 1.1 Data Modeling Language (IETF)"
+    checked: 2026-12-10
+    expect: ["YANG 1.1"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: pl300-q-0057
+exam: pl-300
+lang: pt-br
+scenario: "Uma matriz está toda vermelha este mês e toda verde no mês passado, embora os valores tenham se mexido pouco. As escalas de cor usam limites automáticos."
+question: "Quais duas práticas de formatação estabilizam o significado? (Escolha duas.)"
+options:
+  - { id: a, text: "Aplicar escalas dentro de uma coluna de medida de cada vez" }
+  - { id: b, text: "Remover títulos para que as cores se destaquem" }
+  - { id: c, text: "Alargar a tabela com mais colunas" }
+  - { id: d, text: "Deixar os limites flutuarem mensalmente para contraste" }
+  - { id: e, text: "Fixar limites mínimo e máximo para a escala de cor" }
+explanation:
+  correct: "Limites fixos mantêm a cor comparável ao longo do tempo, e escalas por coluna impedem que unidades diferentes sejam comparadas por matiz."
+  wrong:
+    b: "Remover títulos remove o contexto de que as cores precisam."
+    c: "Mais colunas não estabilizam os limites da escala."
+    d: "Limites flutuantes são a causa declarada da oscilação enganosa de cor."

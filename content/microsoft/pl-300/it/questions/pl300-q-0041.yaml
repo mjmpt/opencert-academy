@@ -1,0 +1,16 @@
+id: pl300-q-0041
+exam: pl-300
+lang: it
+scenario: "Una misura necessita dei nomi distinti delle regioni visibili sotto i filtri correnti per un'etichetta diagnostica."
+question: "Completi la chiamata: CONCATENATEX(____(DimCustomer[Region]), DimCustomer[Region]) legge i membri visibili."
+options:
+  - { id: a, text: "ALL" }
+  - { id: b, text: "CALCULATE" }
+  - { id: c, text: "SUM" }
+  - { id: d, text: "VALUES" }
+explanation:
+  correct: "VALUES restituisce i valori visibili distinti della colonna nel contesto corrente, il che si conviene allo schema diagnostico."
+  wrong:
+    a: "ALL restituisce ogni valore indipendentemente dai filtri, non solo i membri visibili."
+    b: "CALCULATE modifica il contesto anziché elencare i membri visibili."
+    c: "SUM aggrega numeri e non può elencare nomi di regioni."

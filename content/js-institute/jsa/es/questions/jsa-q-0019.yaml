@@ -1,0 +1,16 @@
+id: jsa-q-0019
+exam: jsa
+lang: es
+scenario: "Un contador en los tickets debe compartirlo toda la clase, no guardarse en cada ticket."
+question: "¿Cómo se declara un método de clase compartido?"
+options:
+  - { id: a, text: "Como un método normal de instancia llamado en un ticket" }
+  - { id: b, text: "Como un campo público inicializado por ticket" }
+  - { id: c, text: "Con `static` dentro de la clase, llamado en la propia clase" }
+  - { id: d, text: "Como un campo privado solo dentro del constructor" }
+explanation:
+  correct: "Los miembros estáticos pertenecen a la clase y se llaman mediante el nombre de la clase."
+  wrong:
+    a: "Un método de instancia corre mediante una instancia y puede diferir por instancia."
+    b: "Un campo es almacenamiento por instancia, no un método estático."
+    d: "Un campo privado es almacenamiento, no un método compartido."

@@ -1,0 +1,16 @@
+id: pl300-q-0082
+exam: pl-300
+lang: de
+scenario: "Eine Korrektur wurde am Freitag direkt im Produktionsbericht bearbeitet. Bis Montag sind Test- und Produktionslogik auseinandergewachsen."
+question: "Welches Lifecycle-Design verhindert die Divergenz? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Personal-Gateway-Modus für die bearbeitende Person" }
+  - { id: b, text: "Bidirektionale Filter in beiden Kopien" }
+  - { id: c, text: "Weitere Lesezeichen in der Produktion" }
+  - { id: d, text: "Bereitstellungspipelines, die getestete Änderungen durch Stufen nach vorn befördern" }
+explanation:
+  correct: "Pipelines ersetzen Live-Bearbeitungen in der Produktion durch gestufte Beförderung und vergleichen und testen Änderungen, bevor sie die Produktion erreichen."
+  wrong:
+    a: "Der Gateway-Modus beeinflusst Verbindungspfade, keine Änderungskontrolle."
+    b: "Die Filterrichtung stoppt keine Bearbeitungsdrift."
+    c: "Lesezeichen speichern Ansichten und regeln keine Beförderung."

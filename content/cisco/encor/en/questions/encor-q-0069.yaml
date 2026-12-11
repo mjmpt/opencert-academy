@@ -1,0 +1,31 @@
+id: encor-q-0069
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A custom flow record collects source, destination, destination port, bytes and output interface as keys and non keys appropriate to the design. An engineer applies the monitor inbound on the WAN interface and finds no egress backup server records during saturation."
+question: "What is the likely monitoring mistake?"
+options:
+  - { id: a, text: "Active timeout is too short, so backup records expire before they can be created" }
+  - { id: b, text: "Monitor direction is input while the investigation needs output direction records for the saturating egress" }
+  - { id: c, text: "Exporter UDP port numbers create reverse direction conversations automatically" }
+  - { id: d, text: "Non key byte counters cannot count outbound traffic on any interface" }
+answer: [b]
+explanation:
+  correct: "Flow direction determines the observed path. Egress saturation evidence requires output direction monitoring on the interface where backups leave."
+  wrong:
+    a: "Short active timeout splits long flows into more records. It does not remove the monitored direction entirely."
+    c: "Exporter transport carries records to the collector. It does not reverse monitored interface direction."
+    d: "Byte counters measure traffic in the monitored direction when records and application points are configured correctly."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011.txt
+    title: "RFC 7011, IP Flow Information Export (IETF)"
+    checked: 2026-12-10
+    expect: ["IP Flow Information eXport"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

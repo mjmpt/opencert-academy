@@ -1,0 +1,35 @@
+id: genl-q-0065
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A model fits on a GPU with one request in a demo. At fifty concurrent long conversations, memory errors begin and queues explode."
+question: "What sizing error does this expose?"
+options:
+  - { id: a, text: "The GPU was too new, because newer accelerators handle cache pressure internally" }
+  - { id: b, text: "Capacity was sized for demo load instead of peak cache growth, ignoring key value cache expansion with concurrency and sequence length" }
+  - { id: c, text: "The prompts were too polite, causing longer compliant answers" }
+  - { id: d, text: "The vector index shared the GPU and consumed model memory by design" }
+answer: [b]
+explanation:
+  correct: "Memory needs weights plus cache at peak batch and length, so demo fit says little about launch capacity."
+  wrong:
+    a: "Cache growth is a workload property across hardware generations, not a newness defect."
+    c: "Politeness does not drive memory exhaustion at a fixed concurrency step."
+    d: "Indexes normally live in their own store and are not the explanation for serving memory errors."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/
+    title: "AI Inference Microservices, NVIDIA NIM (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["inference microservices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

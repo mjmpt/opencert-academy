@@ -1,0 +1,16 @@
+id: a86-q-0064
+exam: hpe6-a86
+lang: es
+scenario: "Un enlace ascendente LACP de dos miembros debe transportar las VLAN 20 y 99 con la 99 sin etiquetar. Los miembros son los puertos físicos 49 y 50 del switch de acceso."
+question: "¿Qué forma de configuración es correcta?"
+options:
+  - { id: a, text: "Configure listas de permitidas distintas en cada puerto miembro y ninguna política en la interfaz lag" }
+  - { id: b, text: "Hacer un miembro enrutado y el otro troncal para repartir la carga" }
+  - { id: c, text: "Fijar la VLAN nativa 20 en el lag y permitir solo tráfico del personal sin etiquetar" }
+  - { id: d, text: "Configure nativa de troncal y listas de permitidas en la interfaz lag, fije lacp mode active allí, y añada los miembros con el comando lag" }
+explanation:
+  correct: "La política LAG vive en la interfaz lag: nativa de troncal, lista de permitidas y modo LACP activo, con los puertos físicos que se unen mediante el comando de miembro lag."
+  wrong:
+    a: "La política troncal por miembro fragmenta el enlace lógico que el diseño pretende presentar como un agregado."
+    b: "Un miembro enrutado no puede unirse a un troncal LAG conmutado en este patrón."
+    c: "La nativa 99 no transporta tráfico de usuarias en el diseño, y la VLAN del personal 20 va etiquetada en el troncal."

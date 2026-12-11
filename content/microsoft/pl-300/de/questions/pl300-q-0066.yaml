@@ -1,0 +1,16 @@
+id: pl300-q-0066
+exam: pl-300
+lang: de
+scenario: "Nach einer Measure-Umbenennung scheitert ein durch Parameter gesteuertes Visual still. Die Parameterdefinition zeigt weiterhin auf den alten Measure-Namen."
+question: "Was sind Ursache und Korrektur? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Seite benötigt ein Telefon-Layout" }
+  - { id: b, text: "Filter benötigen eine bidirektionale Ausbreitung" }
+  - { id: c, text: "Der Slicer muss mit weiteren Seiten synchronisiert werden" }
+  - { id: d, text: "NAMEOF-Verweise im Parameter zeigen auf das umbenannte Measure, aktualisieren Sie also das Parameter-DAX" }
+explanation:
+  correct: "Feldparameter verweisen per NAMEOF auf echte Felder, sodass Umbenennungen eine Aktualisierung der Parameterdefinition verlangen."
+  wrong:
+    a: "Das Layout korrigiert keine Bindungen von Measure-Namen."
+    b: "Die Filterrichtung aktualisiert keine Parameter-Verweise."
+    c: "Der Synchronisationsumfang repariert keine defekten Feldverweise."

@@ -1,0 +1,35 @@
+id: j25-q-0052
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A dashboard groups orders by region with groupingBy and then prints the resulting map keys in the order the screen requires, noticing the order changes between runs."
+question: "Which form of the grouping collector guarantees the displayed key order?"
+options:
+  - { id: a, text: "groupingBy with counting downstream, because counts sort the keys as a side effect" }
+  - { id: b, text: "The two argument groupingBy form, because hash maps iterate in classifier order" }
+  - { id: c, text: "partitioningBy with the region predicate, because boolean keys always iterate sorted" }
+  - { id: d, text: "The three argument groupingBy form with a TreeMap supplier, so keys are stored in sorted order" }
+answer: [d]
+explanation:
+  correct: "Supplying the map factory changes the result map implementation. A TreeMap supplier stores region keys in natural sorted order, so printing the grouped counts displays east, north and south deterministically."
+  wrong:
+    a: "Downstream collectors decide the per group value shape, counting in this case, and have no effect on key ordering. Order comes from the map implementation the supplier creates, not from the downstream fold."
+    b: "The standard groupingBy supplier creates a hash map whose iteration order is unspecified. Classifier encounter order is not a promise the collector makes to display code."
+    c: "Partitioning produces only true and false keys, which cannot represent three regions at all. The two key guarantee belongs to the partitioning contract and does not apply to a multi region grouping requirement."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html
+    title: "Collectors (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["groupingby", "partitioningby"]
+  - url: https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html
+    title: "Reduction (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["reduction operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

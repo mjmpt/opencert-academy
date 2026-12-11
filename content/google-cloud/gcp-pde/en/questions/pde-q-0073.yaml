@@ -1,0 +1,35 @@
+id: pde-q-0073
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Workers remain healthy while no data lands for six hours. Finance presents stale numbers because no alert fired."
+question: "Which monitoring design catches the failure?"
+options:
+  - { id: a, text: "Freshness and completeness metrics per pipeline with absent data alerts tied to publish promises" }
+  - { id: b, text: "More infrastructure dashboards without data signals" }
+  - { id: c, text: "A daily email listing finished jobs only" }
+  - { id: d, text: "CPU alerts on workers only" }
+answer: [a]
+explanation:
+  correct: "Promise based freshness, completeness, and absence alerts detect silent stalls that healthy infrastructure hides."
+  wrong:
+    b: "Dashboards without promise metrics still miss missing data."
+    c: "Daily success lists arrive after consumer harm occurs."
+    d: "Healthy idle workers are exactly the false green in the stem."
+sources:
+  - url: https://cloud.google.com/monitoring/docs/monitoring-overview
+    title: "Cloud Monitoring overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Monitoring"]
+  - url: https://cloud.google.com/logging/docs/overview
+    title: "Cloud Logging overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Logging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

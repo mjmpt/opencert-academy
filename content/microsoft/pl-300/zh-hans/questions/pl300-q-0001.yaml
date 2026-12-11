@@ -1,0 +1,16 @@
+id: pl300-q-0001
+exam: pl-300
+lang: zh-hans
+scenario: "仪表板工单称已发布的报告在分析人员笔记本电脑上可用，但计划刷新每晚都失败。源是公司网络上的 SQL Server。"
+question: "刷新路径中最可能缺失的是什么？（选择一项。）"
+options:
+  - { id: a, text: "安装在公司网络内可达服务器上的 on-premises data gateway" }
+  - { id: b, text: "到分析人员笔记本电脑上报告文件的实时连接" }
+  - { id: c, text: "报告画布更大的页面尺寸" }
+  - { id: d, text: "与源时区办公时间相匹配的计划刷新时间" }
+explanation:
+  correct: "Power BI 服务无法直达本地 SQL Server，因此网络内的网关必须向源中继刷新流量。"
+  wrong:
+    b: "实时连接指向语义模型，不是笔记本电脑上的报告文件。"
+    c: "画布尺寸影响布局，不影响服务能否到达源。"
+    d: "刷新时序无法产生到本地网络源的网络可达性。"

@@ -1,0 +1,31 @@
+id: a86-q-0078
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Link, VLAN membership, MAC learning and topology all pass for a host. The host gateway answers ping, but a server in another subnet times out."
+question: "How should the switched walk conclude?"
+options:
+  - { id: a, text: "Replace the host cable again because Layer 1 is unproven" }
+  - { id: b, text: "The switched path passes to the gateway boundary, so continue with the routed walk for forward and return paths" }
+  - { id: c, text: "Raise the access port broadcast rate" }
+  - { id: d, text: "Disable loop protection on desk ports" }
+answer: [b]
+explanation:
+  correct: "Gateway success proves the switched path. Failure beyond the gateway belongs to routing, return path or policy analysis in the routed method."
+  wrong:
+    a: "Layer 1 was already proven by link evidence and gateway reachability through the switched path."
+    c: "Broadcast rates do not create routed delivery to another subnet."
+    d: "Loop protection at the edge is unrelated to routed server reachability."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

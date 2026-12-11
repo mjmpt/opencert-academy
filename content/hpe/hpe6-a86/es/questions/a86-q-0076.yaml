@@ -1,0 +1,16 @@
+id: a86-q-0076
+exam: hpe6-a86
+lang: es
+scenario: "Tras una renovación del núcleo, el tráfico de acceso toma un camino inesperado a través de un switch de armario que nunca se previó como raíz. Los enlaces ascendentes aún reenvían."
+question: "¿Qué salida demuestra el fallo de topología?"
+options:
+  - { id: a, text: "show version solo con el número de versión" }
+  - { id: b, text: "show ip route solo con la entrada predeterminada" }
+  - { id: c, text: "show power-over-ethernet brief con la asignación" }
+  - { id: d, text: "show spanning-tree que confirma la identidad inesperada de la raíz y los papeles de puerto" }
+explanation:
+  correct: "La identidad de la raíz y los papeles de puerto en la salida de spanning tree demuestran si se formó la topología diseñada o si un switch no previsto se volvió raíz."
+  wrong:
+    a: "El estado de versión no revela los resultados de la elección de topología."
+    b: "Una ruta predeterminada demuestra la intención de capa 3, no la ubicación de la raíz de capa 2."
+    c: "La asignación PoE no identifica los papeles de spanning tree."

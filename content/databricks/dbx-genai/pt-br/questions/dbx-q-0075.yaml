@@ -1,0 +1,16 @@
+id: dbx-q-0075
+exam: dbx-genai
+lang: pt-br
+scenario: "O Modelo X lidera em qualidade, o Modelo Y vence em formato e latência e o Modelo Z é o mais barato com falhas de segurança."
+question: "Qual seleção de modelo decorre do painel completo de experimento?"
+options:
+  - { id: a, text: "Selecione o vencedor por maior pontuador de qualidade independentemente de falhas de segurança e latência" }
+  - { id: b, text: "Compare modelos avaliados sob prompts e evidência diferentes como se pontuações fossem justas" }
+  - { id: c, text: "Aplique limites de segurança, formato e latência ao painel de métricas e depois classifique qualidade entre sobreviventes" }
+  - { id: d, text: "Trate custo mais barato como limite rígido que anula falhas de segurança" }
+explanation:
+  correct: "A seleção em experimento é filtragem por limites sobre um painel. Contratos rígidos da aplicação eliminam candidatos primeiro, configurações idênticas tornam pontuações comparáveis e o registro nomeia métricas decisórias."
+  wrong:
+    a: "Uma liderança em qualidade não pode anular falhas de segurança ou violações de latência no mesmo painel."
+    b: "Entradas e configurações descompassadas produzem números de marketing, e não evidência comparável."
+    d: "Custo é preferência entre sobreviventes seguros, nunca licença para falhar em limites de segurança."

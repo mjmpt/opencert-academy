@@ -1,0 +1,34 @@
+id: pmle-q-0018
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A damage photo import contains duplicates of the same vehicle and only a few total loss examples among many minor damage photos."
+question: "Which two dataset actions are most important before training?"
+options:
+  - { id: a, text: "Randomly split files and judge only overall accuracy" }
+  - { id: b, text: "Train longer until overall accuracy is high" }
+  - { id: c, text: "Split by vehicle or claim so duplicates do not span train and test" }
+  - { id: d, text: "Review per class counts and errors, especially for total loss" }
+answer: [c, d]
+explanation:
+  correct: "Group aware splits prevent duplicate inflation, and per class review exposes rare costly class failures hidden by overall accuracy."
+  wrong:
+    a: "Random file splits leak duplicates across the boundary and overall accuracy hides the rare class."
+    b: "Longer training does not fix split leakage or class specific failure."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/datasets/overview
+    title: "Overview of creating managed datasets on Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Overview of creating managed datasets"]
+  - url: https://docs.cloud.google.com/storage/docs/buckets
+    title: "About Cloud Storage buckets (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["About Cloud Storage buckets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

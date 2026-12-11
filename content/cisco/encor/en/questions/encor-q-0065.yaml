@@ -1,0 +1,31 @@
+id: encor-q-0065
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Syslog shows an OSPF neighbor down message followed ninety seconds later by neighbor up on the same interface. Interface counters show no physical errors during the window and users report a brief stall between the messages."
+question: "How should the timeline be interpreted?"
+options:
+  - { id: a, text: "The up message caused the down message because newer logs explain earlier events" }
+  - { id: b, text: "Severity selects the root cause, so informational messages can be ignored" }
+  - { id: c, text: "SNMP traps are required before syslog timestamps can be correlated" }
+  - { id: d, text: "A routing adjacency interruption occurred between the events and aligns with the user stall" }
+answer: [d]
+explanation:
+  correct: "Synchronized syslog timestamps bracket the adjacency loss. The interval between down and up messages matches the reported stall window."
+  wrong:
+    a: "Timeline causality runs forward. Later recovery messages do not cause earlier failures."
+    b: "Severity prioritizes attention. It does not erase an adjacency event that matches user impact."
+    c: "Syslog correlation depends on synchronized clocks and message content. SNMP is complementary evidence, not a prerequisite gate."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424.txt
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Syslog Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

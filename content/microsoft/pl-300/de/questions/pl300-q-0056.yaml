@@ -1,0 +1,16 @@
+id: pl300-q-0056
+exam: pl-300
+lang: de
+scenario: "Eine Karte zeigt 1.2 ohne Einheit, und die Besprechung gibt sie als 1.2 Tausend statt als 1.2 Millionen wieder."
+question: "Welche Formatierungsentscheidung ist fehlgeschlagen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Das Measure benötigt eine Kalenderbeziehung" }
+  - { id: b, text: "Zahlenformat und Einheiten wurden nicht so gesetzt, dass die Skala klar erscheint" }
+  - { id: c, text: "Die Seite benötigt weitere Slicer" }
+  - { id: d, text: "Das Diagramm benötigt eine Trendlinie" }
+explanation:
+  correct: "Fehlende Einheiten und Präzision in Zahlenformaten verursachen tausendfältige Fehllektüren, wenn Werte über die Seite hinaus reisen."
+  wrong:
+    a: "Kalenderbeziehungen steuern keine angezeigten Skaleneinheiten."
+    c: "Slicer filtern Zeilen und setzen keine Zahlenskala."
+    d: "Trendlinien helfen der Richtung und korrigieren keine Einheitenanzeige."

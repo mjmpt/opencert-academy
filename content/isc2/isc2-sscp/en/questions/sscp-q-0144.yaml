@@ -1,0 +1,31 @@
+id: sscp-q-0144
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A studio cannot prove client guests are isolated because template owners, snapshot access and host patch state are unrecorded."
+question: "What evidence would answer isolation questions?"
+options:
+  - { id: a, text: "Architecture diagrams without records" }
+  - { id: b, text: "Layer records for host patching and admin access, guest owners and templates, snapshot custody and deletion" }
+  - { id: c, text: "Guest desktop backgrounds" }
+  - { id: d, text: "Longer host uptime statistics" }
+answer: [b]
+explanation:
+  correct: "Isolation claims need owned evidence at hypervisor, guest, snapshot and management layers."
+  wrong:
+    a: "Unrecorded diagrams assert rather than prove separation."
+    c: "Backgrounds are unrelated to tenant isolation."
+    d: "Uptime alone does not show patch or access discipline."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/b/final
+    title: "NIST SP 800-125B, Secure Virtual Network Configuration for VM Protection (NIST)"
+    checked: 2026-12-10
+    expect: ["Secure Virtual Network Configuration for Virtual Machine (VM) Protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

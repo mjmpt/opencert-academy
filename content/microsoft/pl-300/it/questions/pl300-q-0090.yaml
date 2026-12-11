@@ -1,0 +1,16 @@
+id: pl300-q-0090
+exam: pl-300
+lang: it
+scenario: "Gli utenti si fidano di un report fratello non certificato più che del modello finanziario governato, e copie obsolete circolano."
+question: "Quale routine di governance affronta fiducia e attualità? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aggiungere filtri bidirezionali al modello certificato" }
+  - { id: b, text: "Pubblicare più copie tra le aree di lavoro" }
+  - { id: c, text: "Certificare il modello governato e ritirare o ricertificare gli elementi obsoleti tramite revisioni dell'utilizzo" }
+  - { id: d, text: "Rinominare ogni report in modo che inizi con Finance" }
+explanation:
+  correct: "La certificazione di approvazione guida gli utenti ai contenuti affidabili, e il ritiro basato sull'utilizzo rimuove i concorrenti obsoleti."
+  wrong:
+    a: "La direzione dei filtri non comunica lo stato di approvazione."
+    b: "Più copie moltiplicano il problema della circolazione."
+    d: "La sola denominazione non segna la fiducia né rimuove copie obsolete."

@@ -1,0 +1,31 @@
+id: jncis-q-0048
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A branch area is configured stub at the ABR. The branch has one exit to headquarters and no internal redistribution. Type 5 external LSAs flood the rest of the OSPF domain but must not enter the branch."
+question: "What fits the branch design?"
+options:
+  - { id: a, text: "Normal area with type 5 flooding" }
+  - { id: b, text: "Extending the backbone into the branch" }
+  - { id: c, text: "Making the branch totally disconnected" }
+  - { id: d, text: "Stub area relying on the ABR summary default" }
+answer: [d]
+explanation:
+  correct: "A stub area blocks type 5 externals at the ABR and provides a default summary, which suits a single exit branch with no internal ASBR injecting routes. NSSA would be needed only if an internal ASBR had to inject type 7 routes."
+  wrong:
+    a: "Normal areas flood type 5 LSAs branch wide, the opposite of the requirement."
+    b: "Backbone extension changes topology and still floods externals normally."
+    c: "Disconnecting the branch removes all OSPF reachability."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-areas.html
+    title: "Configuring OSPF Areas (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["OSPF Areas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

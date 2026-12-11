@@ -1,0 +1,16 @@
+id: sap-q-0023
+exam: sap-c03
+lang: pt-br
+scenario: "Um produtor quer transcodificação em nuvem sobre 50 TB de filmagens novas. Enviar as filmagens brutas à nuvem para processamento e devolver intermediários consome a maior parte da capacidade semanal do link."
+question: "Qual redesenho de posicionamento reduz a movimentação repetida em rede ampla?"
+options:
+  - { id: a, text: "Aumentar a prioridade diurna do link para o tráfego de transcodificação" }
+  - { id: b, text: "Armazenar a cópia no S3, uma vez, na AWS, e executar a transcodificação ao lado dessa cópia, devolvendo apenas os derivados concluídos" }
+  - { id: c, text: "Transcodificar repetidamente no local e enviar cada versão intermediária" }
+  - { id: d, text: "Comprimir os intermediários com arquivos de vídeo maiores, para economizar viagens" }
+explanation:
+  correct: "Mover o processamento até os dados evita a movimentação repetida de arquivos brutos e intermediários, deixando apenas os derivados concluídos atravessarem o link."
+  wrong:
+    a: "O agendamento por prioridade não remove o volume que deve atravessar o link."
+    c: "A transcodificação repetida no local, mais uploads, preserva o padrão caro de movimentação."
+    d: "Arquivos maiores aumentam o volume de transferência em vez de reduzir viagens."

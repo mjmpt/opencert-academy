@@ -1,0 +1,31 @@
+id: jncis-q-0052
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Routes redistributed from static into OSPF appear area wide, including lab prefixes that should never leave the router. The export policy currently has a single accept term with no from match."
+question: "What is the correct policy fix?"
+options:
+  - { id: a, text: "Add stub to the backbone area" }
+  - { id: b, text: "Raise hello time on area interfaces" }
+  - { id: c, text: "Change DR priority to zero on the ASBR" }
+  - { id: d, text: "Restrict the export policy terms to the intended protocol and prefixes" }
+answer: [d]
+explanation:
+  correct: "A bare accept term redistributes everything the protocol offers it. Restrictive terms matching protocol static and intended route filters, followed by the intended action and a final reject, bound external LSAs to the design."
+  wrong:
+    a: "Stub is an area type for a branch area, not a redistribution filter on the backbone."
+    b: "Hello time affects neighbour liveness, not which routes are exported."
+    c: "DR priority affects broadcast election, not export contents."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-areas.html
+    title: "Configuring OSPF Areas (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["OSPF Areas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

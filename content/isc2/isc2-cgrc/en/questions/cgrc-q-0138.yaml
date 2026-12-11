@@ -1,0 +1,31 @@
+id: cgrc-q-0138
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An identity upgrade changes privileged workflows assessed last year. Evidence pointers still target the old platform. What must change records carry?"
+question: "What updates must significant change records carry?"
+options:
+  - { id: a, text: "Release notes from the vendor" }
+  - { id: b, text: "Revised parameters, retest evidence, risk statements and evidence pointers" }
+  - { id: c, text: "New ticket numbers only" }
+  - { id: d, text: "Analyst recollections" }
+answer: [b]
+explanation:
+  correct: "Change closure requires the record chain to reflect implemented state. Vendor notes inform analysis, local evidence proves it."
+  wrong:
+    a: "Release notes describe product changes, not local assessment."
+    c: "Numbers organize work without updating claims."
+    d: "Recollection cannot replace retest evidence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sap-q-0112
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A queue consumer stalls during a provider outage. Orders should accumulate safely, intake should continue, and processing should resume without duplicate side effects afterwards."
+question: "Which resilient pattern fits the outage behaviour?"
+options:
+  - { id: a, text: "Reject orders at intake until the provider returns" }
+  - { id: b, text: "Queue orders with idempotent consumers, scale consumers within bounded limits, and route repeated failures to a dead letter queue for inspection" }
+  - { id: c, text: "Process orders synchronized in the request path with no timeout" }
+  - { id: d, text: "Delete queued orders daily to keep queues short" }
+answer: [b]
+explanation:
+  correct: "Queueing preserves intake during downstream outage, idempotent consumers make resumed processing safe, and dead letter handling isolates poison work."
+  wrong:
+    a: "Rejecting intake loses orders the design should preserve through the outage."
+    c: "Synchronous processing without timeouts cascades the provider hang into checkout."
+    d: "Deleting queued orders destroys business work to satisfy a cosmetic metric."
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon Simple Queue Service (AWS)"
+    checked: 2026-12-10
+    expect: ["simple queue service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

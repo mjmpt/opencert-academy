@@ -1,0 +1,31 @@
+id: encor-q-0040
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An EtherChannel summary shows one member in use and the second suspended. The suspended port logs an LACP mode mismatch after a template copied static channel mode to one side."
+question: "Which negotiation pairing caused the suspension?"
+options:
+  - { id: a, text: "Static on mode on one end paired with LACP negotiation on the other, so members cannot form one bundle" }
+  - { id: b, text: "Active LACP paired with passive LACP, because passive ports never negotiate at all" }
+  - { id: c, text: "Two ports with identical speed and trunk settings, because bundles require different settings per member" }
+  - { id: d, text: "Spanning tree portfast on an access port, because edge ports suspend channel members" }
+answer: [a]
+explanation:
+  correct: "Channel members must agree on mode and settings. Static on expects a static peer, while LACP expects negotiation behavior from the other end."
+  wrong:
+    b: "Active with passive is a valid LACP pairing that forms a bundle when settings match."
+    c: "Identical member settings are required for a stable bundle, not a suspension cause."
+    d: "Portfast applies to host edge treatment and does not suspend EtherChannel negotiation."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

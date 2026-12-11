@@ -1,0 +1,17 @@
+id: pl300-q-0027
+exam: pl-300
+lang: pt-br
+scenario: "A atualização de um dataset publicado falha em etapas de combinação que funcionavam no Desktop. As fontes abrangem um warehouse e um compartilhamento de arquivos."
+question: "Quais duas verificações são relevantes? (Escolha duas.)"
+options:
+  - { id: a, text: "Os favoritos estão publicados com o relatório" }
+  - { id: b, text: "Os títulos dos visuais usam fontes menores" }
+  - { id: c, text: "Os níveis de privacidade estão definidos para que as fontes possam ser combinadas" }
+  - { id: d, text: "Credenciais do serviço e acessibilidade por gateway para cada fonte" }
+  - { id: e, text: "A página do relatório tem um layout de telefone" }
+explanation:
+  correct: "O comportamento de combinação depende dos níveis de privacidade, e a atualização no serviço depende de credenciais e acessibilidade por gateway que o sucesso no Desktop não prova."
+  wrong:
+    a: "Favoritos armazenam visões e não afetam a combinação de fontes."
+    b: "Escolhas de fonte não afetam credenciais de consulta nem comportamento de privacidade."
+    e: "O layout de telefone é apresentação, sem relação com etapas de combinação da atualização."

@@ -1,0 +1,16 @@
+id: jsa-q-0004
+exam: jsa
+lang: es
+scenario: "Un nombre de campo de ciudad llega como variable desde un cuadro de selección y debe escribirse en un objeto de usuario."
+question: "¿Qué línea escribe la propiedad cuyo nombre guarda la variable `key`?"
+options:
+  - { id: a, text: "`user.key = value;` cuando la variable debe controlar el nombre" }
+  - { id: b, text: "`user.\"?key\" = value;` como nombre con punto entrecomillado" }
+  - { id: c, text: "`value[key] = user;` con destino y fuente intercambiados" }
+  - { id: d, text: "`user[key] = value;`" }
+explanation:
+  correct: "La notación con corchetes evalúa la variable y usa su valor como nombre de propiedad."
+  wrong:
+    a: "La notación con punto usa siempre el texto literal tras el punto, aquí las palabras `key`."
+    b: "Un nombre entrecomillado tras un punto no es sintaxis de propiedad válida."
+    c: "Esta línea escribe sobre el valor en lugar de sobre el objeto de usuario."

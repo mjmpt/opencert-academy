@@ -1,0 +1,31 @@
+id: sscp-q-0044
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Human resources records departures reliably, yet tickets depend on managers forwarding emails before accounts are disabled."
+question: "What should replace email forwarding?"
+options:
+  - { id: a, text: "More urgent email subject lines" }
+  - { id: b, text: "An authoritative feed driving disablement and revocation within defined times" }
+  - { id: c, text: "Guards checking badges only" }
+  - { id: d, text: "Monthly password changes for leavers" }
+answer: [b]
+explanation:
+  correct: "Authoritative source feeds remove memory from leaver events and make disablement timely and auditable."
+  wrong:
+    a: "Urgency wording does not create a reliable event path."
+    c: "Badge checks do not disable logical accounts or sessions."
+    d: "Departed users should not be changing passwords."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

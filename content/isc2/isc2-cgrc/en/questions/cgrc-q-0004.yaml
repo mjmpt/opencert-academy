@@ -1,0 +1,31 @@
+id: cgrc-q-0004
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An enterprise statement says the company accepts moderate risk in business tools but almost none for unauthorized disclosure of customer records. What does the second clause describe?"
+question: "What does the near zero statement for record disclosure describe?"
+options:
+  - { id: a, text: "Enterprise risk appetite in general" }
+  - { id: b, text: "A control implementation milestone" }
+  - { id: c, text: "Insurance transfer terms" }
+  - { id: d, text: "Risk tolerance for a specific harm type" }
+answer: [d]
+explanation:
+  correct: "Appetite is the broad willingness to accept risk. Tolerance narrows it to measurable limits for a process, system or harm type."
+  wrong:
+    a: "Appetite is the broader statement, tolerance is the specific limit."
+    b: "Milestones schedule work, they do not set acceptable harm levels."
+    c: "Transfer terms allocate cost after an event, they do not define tolerance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/39/final
+    title: "SP 800-39, Managing Information Security Risk (NIST)"
+    checked: 2026-12-10
+    expect: ["managing information security risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

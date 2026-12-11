@@ -1,0 +1,16 @@
+id: sap-q-0005
+exam: sap-c03
+lang: es
+scenario: "Un nivel web guarda sesiones de inicio de sesión e imágenes subidas en discos locales. El grupo de Auto Scaling no puede sustituir instancias limpiamente porque las usuarias pierden sus sesiones, y se evita escalar horizontalmente por miedo a subidas huérfanas."
+question: "¿Qué debe cambiar antes de poder añadir y sustituir instancias libremente?"
+options:
+  - { id: a, text: "Mover las sesiones a un almacén compartido y las subidas a almacenamiento de objetos para que las instancias no conserven estado local" }
+  - { id: b, text: "Activar sesiones persistentes en el balanceador para cada usuaria" }
+  - { id: c, text: "Adjuntar un único volumen compartido grande de bloques a cada instancia" }
+  - { id: d, text: "Programar la sustitución de instancias solo durante ventanas nocturnas de mantenimiento" }
+explanation:
+  correct: "Las instancias sin estado escalan horizontalmente cuando los datos de sesión viven en un almacén compartido y los archivos viven en almacenamiento de objetos, así que cualquier instancia sana puede atender cualquier solicitud."
+  wrong:
+    b: "Las sesiones persistentes consagran el problema de estado local y debilitan la sustitución libre."
+    c: "Un único volumen compartido de bloques no ofrece la semántica de archivos ni el modelo de escalado que el nivel necesita."
+    d: "Las ventanas nocturnas de sustitución no eliminan el problema de pérdida de estado durante eventos de escalado."

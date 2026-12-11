@@ -1,0 +1,35 @@
+id: j25-q-0004
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer writes byte limit = 100; int wider = limit + 100; and later asks why assigning the sum back to a byte needs an explicit cast while limit += 100 compiled."
+question: "Which statement about these assignments is correct?"
+options:
+  - { id: a, text: "Both forms compile without a cast because byte arithmetic always yields byte results" }
+  - { id: b, text: "limit += 100 compiles through a hidden cast, while byte wider2 = limit + 100 fails because the int sum needs an explicit narrowing cast" }
+  - { id: c, text: "limit += 100 fails to compile for the same reason as the plain assignment" }
+  - { id: d, text: "byte wider2 = limit + 100 compiles because the constant 100 fits in a byte" }
+answer: [b]
+explanation:
+  correct: "Compound assignment includes an implicit cast back to the variable type, so limit += 100 compiles and may wrap. Plain assignment of an int expression to a byte is a lossy conversion and requires an explicit cast, except for a constant that fits."
+  wrong:
+    a: "Binary numeric promotion widens byte operands to int, so limit + 100 has type int and cannot be assigned to a byte without a narrowing cast."
+    c: "The two forms differ precisely in the hidden cast. Compound assignment casts the result back to byte automatically, so it compiles even though the plain assignment does not."
+    d: "The constant exception applies to a constant expression assigned directly, not to limit + 100, whose type is int because promotion widens the byte operand before the addition."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
+    title: "Primitive Data Types (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["primitive data types"]
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html
+    title: "Operators (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["operator precedence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

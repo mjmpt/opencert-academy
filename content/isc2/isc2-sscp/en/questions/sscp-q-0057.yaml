@@ -1,0 +1,31 @@
+id: sscp-q-0057
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A scan reports a medium flaw on an internet facing payment server with a public exploit, and a higher scored flaw on an isolated training laptop."
+question: "Which should be remediated first?"
+options:
+  - { id: a, text: "The payment server because exploitability, exposure and value combine" }
+  - { id: b, text: "Neither until the annual audit" }
+  - { id: c, text: "Both at once on production without rings" }
+  - { id: d, text: "The training laptop because its score is highest" }
+answer: [a]
+explanation:
+  correct: "Context decides priority, and exploited exposure on a critical asset outranks an isolated higher score."
+  wrong:
+    b: "Waiting leaves a known exploitable critical path open."
+    c: "Simultaneous unringed deployment risks availability across the estate."
+    d: "Severity alone ignores exposure, exploitability and asset value."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-12-10
+    expect: ["Technical Guide to Information Security Testing and Assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

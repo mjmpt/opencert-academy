@@ -1,0 +1,35 @@
+id: pde-q-0031
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A parser change drops a billing field. The defect is found a week later from undercounted invoices, with no comparison run before release."
+question: "Which rollout practice would have caught the defect in advance?"
+options:
+  - { id: a, text: "Ask the author to inspect sample output manually" }
+  - { id: b, text: "Immediate full reader switch on release night" }
+  - { id: c, text: "Shadow the new parser on live inputs, compare outputs, then switch readers gradually" }
+  - { id: d, text: "Release on Friday afternoon to allow weekend observation" }
+answer: [c]
+explanation:
+  correct: "Shadowing compares new and old outputs on live traffic while readers stay safe, surfacing field differences within hours."
+  wrong:
+    a: "Manual samples miss rare fields that live traffic contains."
+    b: "Full switch exposes every consumer before evidence exists."
+    d: "Weekend release timing does not compare outputs."
+sources:
+  - url: https://cloud.google.com/deploy/docs/overview
+    title: "Cloud Deploy overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Deploy"]
+  - url: https://cloud.google.com/architecture/framework/operational-excellence
+    title: "Well-Architected Framework: operational excellence pillar (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["operational excellence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

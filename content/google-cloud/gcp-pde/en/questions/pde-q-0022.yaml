@@ -1,0 +1,30 @@
+id: pde-q-0022
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance discovers a pricing bug affecting one week. The pipeline parameters are hardcoded and appends output rows, so history cannot be repaired safely."
+question: "What pipeline properties should have been designed for repair?"
+options:
+  - { id: a, text: "Append only outputs with no deduplication key" }
+  - { id: b, text: "Date range parameters with idempotent partition writes" }
+  - { id: c, text: "A correction horizon protecting closed periods" }
+  - { id: d, text: "Hardcoded dates edited during the incident" }
+answer: [b, c]
+explanation:
+  correct: "Ranged idempotent reruns plus a protected horizon make backfills routine repairs instead of risky reloads."
+  wrong:
+    a: "Append only outputs duplicate rows on every repair attempt."
+    d: "Hardcoded incident edits are untested and unrecorded."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/schemas
+    title: "Specifying a schema in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["schema"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

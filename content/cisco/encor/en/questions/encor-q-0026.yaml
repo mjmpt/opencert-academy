@@ -1,0 +1,31 @@
+id: encor-q-0026
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A classroom team resets ten student routers before each session. Instructors clone a tested template, attach adapters to lab port groups, power on guests and verify routes. One student router boots with a perfect configuration but reaches no peer."
+question: "Which check comes first after confirming the guest powered on?"
+options:
+  - { id: a, text: "Rebuild the routing protocol from scratch inside the guest operating system" }
+  - { id: b, text: "Replace the physical host NIC and all uplink cables before checking adapters" }
+  - { id: c, text: "Confirm virtual adapter attachment to the correct port group and VLAN" }
+  - { id: d, text: "Disable snapshots on the template so cloned guests stop inheriting settings" }
+answer: [c]
+explanation:
+  correct: "Cloned guests inherit configuration, while adapter placement is per deployment. Verifying port group attachment proves frame delivery before guest protocol work begins."
+  wrong:
+    a: "Rebuilding guest routing assumes delivery works. The symptom pattern points at attachment first."
+    b: "Physical hardware replacement is premature when virtual attachment can explain isolated guest failure."
+    d: "Snapshots and clones are the reset mechanism. Removing them breaks the classroom workflow."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/architecture
+    title: "Hyper-V architecture (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["hypervisor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

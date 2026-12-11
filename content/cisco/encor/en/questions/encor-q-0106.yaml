@@ -1,0 +1,32 @@
+id: encor-q-0106
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.1]
+type: fill
+accept: ["status[host]"]
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A device status dictionary maps hostnames to state strings. A function receives host in assignment form host = SW2 and must retrieve the mapped state value from the dictionary named status."
+question: "Type the dictionary access expression for the state of host."
+options:
+  - { id: a, text: "status[host]" }
+  - { id: b, text: "status.host" }
+  - { id: c, text: "status(host)" }
+  - { id: d, text: "host[status]" }
+answer: [a]
+explanation:
+  correct: "Dictionary values are retrieved with bracket key access. status[host] returns the state string mapped to the hostname key."
+  wrong:
+    b: "Dot access is attribute syntax, not dictionary key lookup for this structure."
+    c: "Parentheses invoke a callable. They do not perform dictionary key access here."
+    d: "Reversing key and container looks up a status key inside the wrong mapping object."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python documentation)"
+    checked: 2026-12-10
+    expect: ["defining functions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0056
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Operators bypass a new approval workflow daily because it cannot be completed during clinic peaks. The program counts rollout as complete. What signal is being ignored?"
+question: "What does routine operator bypass signal?"
+options:
+  - { id: a, text: "Operator indiscipline to punish first" }
+  - { id: b, text: "Proof the workflow launched successfully" }
+  - { id: c, text: "A need for stricter monitoring only" }
+  - { id: d, text: "Unworkable design requiring workflow redesign and retraining" }
+answer: [d]
+explanation:
+  correct: "Workarounds are design feedback. Controls operations cannot execute will be bypassed into ineffectiveness, whatever rollout metrics claim."
+  wrong:
+    a: "Blame without redesign preserves the unworkable workflow."
+    b: "Launch completion is not operating effectiveness."
+    c: "Monitoring bypass while ignoring cause treats symptom as disease."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

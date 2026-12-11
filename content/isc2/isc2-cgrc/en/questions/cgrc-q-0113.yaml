@@ -1,0 +1,31 @@
+id: cgrc-q-0113
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An authorization package summary lists seven open findings while the assessment report shows nine. The authorizer office returns it in a day. What review should have caught this?"
+question: "What pre submission review catches cross document contradictions?"
+options:
+  - { id: a, text: "Consistency checks of counts, ratings, limits and claims across package documents" }
+  - { id: b, text: "Longer executive summaries" }
+  - { id: c, text: "More attachments in the binder" }
+  - { id: d, text: "Faster submission timelines" }
+answer: [a]
+explanation:
+  correct: "Packages are integrated decision records. Summary claims must reconcile to underlying reports before authorizers find the drifts."
+  wrong:
+    b: "Length does not reconcile facts."
+    c: "Attachments without integration multiply contradictions."
+    d: "Speed before review caused the return."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

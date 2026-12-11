@@ -1,0 +1,31 @@
+id: a86-q-0050
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A closet design stacks six CX 6100 class switches as one logical device and must survive one stacking link failure without isolating members."
+question: "Which topology and role description is correct?"
+options:
+  - { id: a, text: "Chain topology with no standby member" }
+  - { id: b, text: "Ring topology with conductor and standby roles protecting against single link or member failure" }
+  - { id: c, text: "Independent switches with per box gateways" }
+  - { id: d, text: "Hub links between members for stacking" }
+answer: [b]
+explanation:
+  correct: "Ring VSF topologies protect against single link and member failures, operating with conductor and standby roles as one logical device within the supported member range."
+  wrong:
+    a: "A chain can split on a single link failure and still needs a standby design."
+    c: "Per box gateways abandon the single logical device requirement."
+    d: "Stacking links use designated high speed ports, not hub behaviour."
+sources:
+  - url: https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6000-switch-series/p/1014098570
+    title: "HPE Networking CX 6000 Switch Series (HPE)"
+    checked: 2026-12-10
+    expect: ["CX 6000"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

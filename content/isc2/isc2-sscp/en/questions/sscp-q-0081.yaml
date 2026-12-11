@@ -1,0 +1,31 @@
+id: sscp-q-0081
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A message must stay unreadable to network observers, arrive unchanged, and prove which server sent it."
+question: "Which services are being requested in order?"
+options:
+  - { id: a, text: "Confidentiality, integrity and authenticity" }
+  - { id: b, text: "Rotation, custody and retirement" }
+  - { id: c, text: "Compression, caching and routing" }
+  - { id: d, text: "Availability, usability and branding" }
+answer: [a]
+explanation:
+  correct: "Encryption hides content, integrity mechanisms detect alteration, and authenticated identity proves origin."
+  wrong:
+    b: "Key lifecycle terms do not name the communication services."
+    c: "Performance mechanisms do not provide the stated protections."
+    d: "Availability is not directly provided by these three operations."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    title: "NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)"
+    checked: 2026-12-10
+    expect: ["Transitioning the Use of Cryptographic Algorithms and Key Lengths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0028
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new finance clerk starts Monday and will approve supplier bank changes on Wednesday."
+question: "Which training timing is defensible?"
+options:
+  - { id: a, text: "Annual generic course next quarter" }
+  - { id: b, text: "Role based payment validation practice before handling bank changes" }
+  - { id: c, text: "Wall posters in the finance office only" }
+  - { id: d, text: "Training only after the first fraud incident" }
+answer: [b]
+explanation:
+  correct: "Role specific training must precede duties that carry fraud risk, supported by baseline awareness for all staff."
+  wrong:
+    a: "Waiting a quarter leaves the highest risk duties untrained."
+    c: "Posters are awareness aids, not practised skill for validation steps."
+    d: "Training after loss accepts preventable harm as the trigger."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0117
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A compliance report expands from 200 to 900 switches. The new report still lists exactly the first 100 devices from the initial query and misses the rest without errors."
+question: "Which integration fault explains the unchanged count?"
+options:
+  - { id: a, text: "Token expiry at page boundaries, because first pages never require authentication renewal" }
+  - { id: b, text: "Assurance health values capped device collections at one hundred records" }
+  - { id: c, text: "Pagination was not advanced beyond the first page, so the client treated a partial collection as complete" }
+  - { id: d, text: "Template variables limited inventory responses to pilot group devices only" }
+answer: [c]
+explanation:
+  correct: "Paginated APIs return bounded pages. Clients must advance offsets or cursors until collection exhaustion and record filters in report provenance."
+  wrong:
+    a: "Expiry errors return authentication failures rather than silently repeating a first page count."
+    b: "Health scores do not cap inventory collection page size."
+    d: "Template variables affect deployment intent. They do not explain an inventory reader stopping after page one."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6241.txt
+    title: "RFC 6241, Network Configuration Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sscp-q-0084
+exam: isc2-sscp
+lang: es
+scenario: "Las reglas de pago y los contratos con clientes exigen cifrado probado para rutas de tarjetas, algoritmos aprobados y evidencia de gestión de claves, mientras un proyecto propone un cifrador casero."
+question: "¿Qué respuesta sigue los requisitos?"
+options:
+  - { id: a, text: "Acepte el cifrador porque el personal lo entiende" }
+  - { id: b, text: "Rechace el diseño casero, especifique mecanismos aprobados y exija evidencia de custodia" }
+  - { id: c, text: "Cifre solo los nombres de archivo" }
+  - { id: d, text: "Confíe en el marketing del proveedor para el cumplimiento" }
+explanation:
+  correct: "La criptografía impuesta debe usar mecanismos estándar aprobados con evidencia comprobable de custodia y configuración."
+  wrong:
+    a: "La familiaridad no vuelve seguro ni conforme a la criptografía a medida."
+    c: "Los nombres de archivo no son la ruta protegida de datos de tarjetas."
+    d: "El marketing no satisface los deberes contractuales de evidencia."

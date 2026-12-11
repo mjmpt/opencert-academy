@@ -1,0 +1,31 @@
+id: cgrc-q-0025
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A research cluster scores confidentiality harm for grant data as severe, with sponsor and funding consequences named by owners. Public course outage harm is serious but recoverable. What does the worksheet provide?"
+question: "What do owner signed harm statements provide?"
+options:
+  - { id: a, text: "Impact justification by information type for each security objective" }
+  - { id: b, text: "Proof controls currently work" }
+  - { id: c, text: "A budget for new tooling" }
+  - { id: d, text: "Permission to skip categorization" }
+answer: [a]
+explanation:
+  correct: "Harm statements ground impact levels in mission consequences per information type. They justify baseline selection an authorizer can defend."
+  wrong:
+    b: "Categorization ignores current control strength by design."
+    c: "Budgets follow categorization, not the reverse."
+    d: "Worksheets are the categorization record, not exemptions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

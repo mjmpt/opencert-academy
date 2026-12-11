@@ -1,0 +1,16 @@
+id: pl300-q-0014
+exam: pl-300
+lang: zh-hant
+scenario: "載入兩個來源系統之後，切片器將 North、north 與 NORTH 顯示為獨立項目。"
+question: "下列哪項清理順序能處理成因？（請選一項。）"
+options:
+  - { id: a, text: "新增一個加總三種拼法的度量值" }
+  - { id: b, text: "在視覺效果中隱藏其中兩個切片器項目" }
+  - { id: c, text: "將切片器按字母排序，讓變體靠在一起" }
+  - { id: d, text: "在 Power Query 中修剪並標準化大小寫，再取代已知變體" }
+explanation:
+  correct: "分組類別需要一致的文字值，由會在重新整理時重複的 Power Query 步驟建立，含修剪、大小寫與變體取代。"
+  wrong:
+    a: "DAX 無法修復切片器與分組所需的類別同一性。"
+    b: "隱藏項目會藏起那些拼法之下的有效銷售。"
+    c: "排序不會合併相異的文字值。"

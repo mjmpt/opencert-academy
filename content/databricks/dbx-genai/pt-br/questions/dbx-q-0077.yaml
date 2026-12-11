@@ -1,0 +1,16 @@
+id: dbx-q-0077
+exam: dbx-genai
+lang: pt-br
+scenario: "Revisores coroam o pontuador máximo enquanto o painel também mostra falhas repetidas de segurança."
+question: "Que erro de raciocínio seleciona um modelo com falhas de segurança a partir de uma liderança de qualidade?"
+options:
+  - { id: a, text: "Aplique limites de segurança, formato e latência ao painel de métricas e depois classifique qualidade entre sobreviventes" }
+  - { id: b, text: "Selecione o vencedor por maior pontuador de qualidade independentemente de falhas de segurança e latência" }
+  - { id: c, text: "Compare modelos avaliados sob prompts e evidência diferentes como se pontuações fossem justas" }
+  - { id: d, text: "Trate custo mais barato como limite rígido que anula falhas de segurança" }
+explanation:
+  correct: "A seleção em experimento é filtragem por limites sobre um painel. Contratos rígidos da aplicação eliminam candidatos primeiro, configurações idênticas tornam pontuações comparáveis e o registro nomeia métricas decisórias."
+  wrong:
+    b: "Uma liderança em qualidade não pode anular falhas de segurança ou violações de latência no mesmo painel."
+    c: "Entradas e configurações descompassadas produzem números de marketing, e não evidência comparável."
+    d: "Custo é preferência entre sobreviventes seguros, nunca licença para falhar em limites de segurança."

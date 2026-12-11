@@ -1,0 +1,16 @@
+id: pl300-q-0008
+exam: pl-300
+lang: it
+scenario: "Un file di Desktop aggiorna dati da un percorso locale senza errori. Dopo la pubblicazione, lo stesso report mostra valori non aggiornati e la cronologia degli aggiornamenti mostra errori di percorso."
+question: "Qual è la diagnosi migliore? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Le misure sono errate, perciò i totali restano non aggiornati" }
+  - { id: b, text: "Desktop può raggiungere percorsi che il servizio non può raggiungere, perciò il percorso di aggiornamento pubblicato è guasto" }
+  - { id: c, text: "La tela necessita di un layout per telefono prima che l'aggiornamento funzioni" }
+  - { id: d, text: "Il report necessita di più segnalibri per aggiornarsi" }
+explanation:
+  correct: "Il successo locale in Desktop non prova la raggiungibilità nel servizio; l'aggiornamento pubblicato necessita di un percorso o di un gateway che il servizio possa effettivamente usare."
+  wrong:
+    a: "La logica delle misure non causa errori di percorso di file nella cronologia degli aggiornamenti."
+    c: "Il layout per telefono influisce sulla presentazione, non sull'esecuzione dell'aggiornamento."
+    d: "I segnalibri archiviano viste e non influiscono sulla raggiungibilità dell'origine."

@@ -1,0 +1,35 @@
+id: genl-q-0033
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Model B beats Model A by a small margin on thirty judged cases and costs three times more per call. Latency and budget ceilings were agreed in advance."
+question: "What decision follows from a pre-agreed selection rule?"
+options:
+  - { id: a, text: "Choose Model B because any positive margin wins regardless of cost" }
+  - { id: b, text: "Choose the cheaper model if the margin sits inside judge and sampling noise and the costly candidate breaches the agreed cost logic" }
+  - { id: c, text: "Run more judges until Model B margin becomes significant" }
+  - { id: d, text: "Report only the winning margin and omit cost from the decision record" }
+answer: [b]
+explanation:
+  correct: "Pre-agreed rules price the margin against noise, cost, and latency ceilings, which is how rational selection proceeds."
+  wrong:
+    a: "A margin inside noise does not outweigh triple unit cost under the agreed rule."
+    c: "Adding judges until significance appears manufactures the desired answer instead of measuring it."
+    d: "Omitting cost hides a decision input the rule explicitly included."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

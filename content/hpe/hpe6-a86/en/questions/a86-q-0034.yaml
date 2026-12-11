@@ -1,0 +1,31 @@
+id: a86-q-0034
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two switches must join four uplink links into one logical trunk that survives a single member failure. Both ends support an automatic negotiation protocol for aggregate identity."
+question: "Which configuration matches the requirement?"
+options:
+  - { id: a, text: "Static groups configured manually with no negotiation on either end" }
+  - { id: b, text: "LACP active mode on the lag interface with member ports added at both ends" }
+  - { id: c, text: "Four independent routed ports with separate gateways" }
+  - { id: d, text: "Half duplex links with spanning tree blocked on all but one" }
+answer: [b]
+explanation:
+  correct: "LACP active lets both ends advertise actor and partner identity and synchronise group membership, after which the lag carries trunk policy as one logical link."
+  wrong:
+    a: "Static groups can work by manual agreement, but the stem describes automatic negotiation identity exchange."
+    c: "Separate routed ports do not form one logical trunk surviving as an aggregate."
+    d: "Half duplex and blocked paths waste three links instead of aggregating them."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AX/6768/
+    title: "IEEE 802.1AX, Link Aggregation (IEEE)"
+    checked: 2026-12-10
+    expect: ["Link Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

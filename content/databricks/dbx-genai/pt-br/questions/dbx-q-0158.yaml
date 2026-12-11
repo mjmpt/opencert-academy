@@ -1,0 +1,16 @@
+id: dbx-q-0158
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma proposta de avaliação pontua respostas finais salvas sem reexecução do agente nem traces."
+question: "Qual sequência aplica corretamente pontuação do MLflow a traces de agentes?"
+options:
+  - { id: a, text: "Execute o agente em casos rotulados, capture traces do MLflow e pontue desfechos, trajetórias e etapas" }
+  - { id: b, text: "Avalie apenas o texto final da resposta e aprove agentes que alcançaram respostas por ferramentas proibidas" }
+  - { id: c, text: "Avalie respostas salvas sem reexecutar o agente nem capturar traces de etapas" }
+  - { id: d, text: "Julgue cada versão em um conjunto de dados e conjunto de pontuadores diferente escolhido por lançamento" }
+explanation:
+  correct: "A avaliação de agentes precisa de traces porque falhas vivem em escolhas e argumentos de ferramentas. Pontuadores de desfecho, trajetória e etapa sobre traces capturados bloqueiam versões em um conjunto rotulado fixo."
+  wrong:
+    b: "Caminhos proibidos se escondem atrás de texto final sortudo que a pontuação de desfecho não pode acusar."
+    c: "Texto salvo não contém chamadas de ferramentas, argumentos nem spans de evidência para pontuadores avaliarem."
+    d: "Mudar conjuntos de dados ou réguas entre versões destrói a comparabilidade das pontuações."

@@ -1,0 +1,35 @@
+id: j25-q-0051
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A pipeline ends with forEach printing labels, and a reviewer asks which change produces a materialised list of sorted labels instead."
+question: "Which terminal operation choice builds the list result?"
+options:
+  - { id: a, text: "count, because counting materialises elements into a list first" }
+  - { id: b, text: "collect(Collectors.toList()), because collectors build result containers from the pipeline" }
+  - { id: c, text: "forEach with an added list.add call inside the lambda" }
+  - { id: d, text: "peek with a sort call appended after the pipeline text" }
+answer: [b]
+explanation:
+  correct: "A collector terminal drives the pipeline and accumulates elements into the requested container shape. Collecting to a list after the sorted stage materialises the ordered labels the screen needs, unlike forEach which only performs an action and returns nothing."
+  wrong:
+    a: "Count returns only how many elements survived the stages and discards their values. No list of labels is produced, so the screen requirement remains unmet."
+    c: "Side effect accumulation inside forEach works sequentially but is the pattern collectors replace, and it breaks under parallel execution. The question asks for the terminal operation that builds the result, which is collect."
+    d: "Peek is an intermediate observation operation, not a terminal builder, and sort belongs inside the pipeline as the sorted stage. Chaining peek after a terminal action has no stream left to operate on."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html
+    title: "Stream (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["intermediate operation", "terminal operation"]
+  - url: https://docs.oracle.com/javase/tutorial/collections/streams/index.html
+    title: "Aggregate Operations (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["stream operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

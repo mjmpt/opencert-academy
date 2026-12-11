@@ -1,0 +1,17 @@
+id: pl300-q-0033
+exam: pl-300
+lang: it
+scenario: "Un report lento mostra filtri che attraversano l'intero modello dopo che il filtraggio bidirezionale è stato abilitato ovunque per correggere un elemento visivo."
+question: "Quali due correzioni sono appropriate? (Ne scelga due.)"
+options:
+  - { id: a, text: "Giustificare qualsiasi filtro bidirezionale residuo per una necessità molti a molti dichiarata" }
+  - { id: b, text: "Abilitare il filtraggio bidirezionale su ogni relazione" }
+  - { id: c, text: "Sostituire le tabelle delle dimensioni con colonne di testo piatte sui fatti" }
+  - { id: d, text: "Nascondere le relazioni inattive in modo che nessuno le veda" }
+  - { id: e, text: "Riportare le relazioni alla direzione singola dimensione verso fatto per impostazione predefinita" }
+explanation:
+  correct: "Il filtraggio a direzione singola è il valore predefinito sicuro della stella, e il filtraggio bidirezionale dovrebbe essere un'eccezione giustificata anziché un'impostazione globale."
+  wrong:
+    b: "Il filtraggio bidirezionale globale è la causa della propagazione in tutto il modello."
+    c: "Le colonne di testo sui fatti abbandonano i percorsi di filtro della stella."
+    d: "Nascondere le relazioni non cambia il loro comportamento di filtro."

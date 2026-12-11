@@ -1,0 +1,16 @@
+id: pl300-q-0086
+exam: pl-300
+lang: fr
+scenario: "La sécurité dynamique au niveau des lignes fait automatiquement correspondre chaque utilisateur connecté à une table de correspondance de territoires."
+question: "Complétez l'expression : DimUserRegion[UserEmail] égale ____() renvoie l'identité connectée."
+options:
+  - { id: a, text: "CUSTOMDATA" }
+  - { id: b, text: "SELECTEDVALUE" }
+  - { id: c, text: "USERPRINCIPALNAME" }
+  - { id: d, text: "USERNAME" }
+explanation:
+  correct: "USERPRINCIPALNAME renvoie l'identité authentifiée de l'utilisateur utilisée pour faire correspondre la ligne de la table de correspondance pour la sécurité dynamique au niveau des lignes."
+  wrong:
+    a: "CUSTOMDATA sert des scénarios d'identité personnalisée intégrée plutôt que le motif standard de correspondance du service."
+    b: "SELECTEDVALUE renvoie un seul membre sélectionné, et non l'utilisateur connecté."
+    d: "USERNAME peut renvoyer des identités de style domaine qui ne correspondent pas aux valeurs d'UPN du service dans la correspondance."

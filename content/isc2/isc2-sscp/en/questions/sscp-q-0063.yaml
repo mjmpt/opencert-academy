@@ -1,0 +1,31 @@
+id: sscp-q-0063
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A platform shows healthy totals while four endpoint agents have been silent for weeks on sensitive hosts."
+question: "Which operational check failed?"
+options:
+  - { id: a, text: "Certificate expiry monitoring" }
+  - { id: b, text: "Analyst keyboard ergonomics" }
+  - { id: c, text: "Feed health and coverage reconciliation against discovered assets, with silent host investigation" }
+  - { id: d, text: "Firewall rule count review" }
+answer: [c]
+explanation:
+  correct: "Monitoring operations must watch the watchers through coverage and forwarding health per source."
+  wrong:
+    a: "Certificate dates are a separate platform concern."
+    b: "Ergonomics does not explain missing endpoint telemetry."
+    d: "Rule counts do not prove agent reporting coverage."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "NIST SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Computer Security Log Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

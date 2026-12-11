@@ -1,0 +1,16 @@
+id: pl300-q-0041
+exam: pl-300
+lang: ko
+scenario: "측정값에는 진단 레이블을 위해 현재 필터 아래 보이는 서로 다른 지역 이름이 필요합니다."
+question: "호출을 완성하십시오. CONCATENATEX(____(DimCustomer[Region]), DimCustomer[Region])는 보이는 구성원을 읽습니다."
+options:
+  - { id: a, text: "ALL" }
+  - { id: b, text: "CALCULATE" }
+  - { id: c, text: "SUM" }
+  - { id: d, text: "VALUES" }
+explanation:
+  correct: "VALUES는 현재 컨텍스트에서 열의 서로 다른 보이는 값을 반환하는데, 이는 진단 패턴에 맞습니다."
+  wrong:
+    a: "ALL은 보이는 구성원이 아니라 필터와 무관하게 모든 값을 반환합니다."
+    b: "CALCULATE는 보이는 구성원을 나열하는 것이 아니라 컨텍스트를 수정합니다."
+    c: "SUM은 숫자를 집계하며 지역 이름을 나열할 수 없습니다."

@@ -1,0 +1,17 @@
+id: pl300-q-0089
+exam: pl-300
+lang: pt-br
+scenario: "Um modelo financeiro foi compartilhado por link de pasta e alcançou um contratado não pretendido."
+question: "Quais duas camadas de governança teriam ajudado no momento da decisão? (Escolha duas.)"
+options:
+  - { id: a, text: "Públicos de menor privilégio na área de trabalho e no aplicativo em vez de links de pasta" }
+  - { id: b, text: "Um tamanho de tela maior" }
+  - { id: c, text: "Mais favoritos no relatório" }
+  - { id: d, text: "Uma linha de previsão na página de capa" }
+  - { id: e, text: "Um rótulo de confidencialidade Confidencial tornando as regras de tratamento visíveis" }
+explanation:
+  correct: "Rótulos de classificação sinalizam o tratamento sensível, e públicos com escopo substituem links amplos que criaram a exposição."
+  wrong:
+    b: "O tamanho da tela não afeta classificação nem acesso."
+    c: "Favoritos não governam quem recebe o conteúdo."
+    d: "Previsões não controlam distribuição nem classificação."

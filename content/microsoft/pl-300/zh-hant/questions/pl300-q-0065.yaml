@@ -1,0 +1,16 @@
+id: pl300-q-0065
+exam: pl-300
+lang: zh-hant
+scenario: "某個視覺效果必須讓使用者由切片器在 Sales、Quantity 與 Margin 之間切換。"
+question: "請補全 DAX 模式名稱：以 NAMEOF 項目建置的切換清單是 ____ 參數。"
+options:
+  - { id: a, text: "MeasureOnly" }
+  - { id: b, text: "SwitchList" }
+  - { id: c, text: "DynamicTable" }
+  - { id: d, text: "Field" }
+explanation:
+  correct: "欄位參數持有可選欄位的 NAMEOF 參照，並綁定至視覺效果，讓切片器能切換它們。"
+  wrong:
+    a: "MeasureOnly 不是 Power BI 中的欄位參數類型名稱。"
+    b: "SwitchList 不是內建參數名稱。"
+    c: "DynamicTable 不是參數功能名稱。"

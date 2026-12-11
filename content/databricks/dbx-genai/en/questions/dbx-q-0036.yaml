@@ -1,0 +1,35 @@
+id: dbx-q-0036
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Correct passages exist in the corpus but rarely appear near the top of results."
+question: "Which evaluation design isolates whether retrieval or generation causes the failures?"
+options:
+  - { id: a, text: "Measure ranking on a labelled set with acceptable passages, and classify misses by stage" }
+  - { id: b, text: "Score final answer fluency and upgrade the chat model when answers disappoint" }
+  - { id: c, text: "Change the labelled questions between experiments so each design faces friendlier tests" }
+  - { id: d, text: "Report one satisfaction average without inspecting individual ranked results" }
+answer: [a]
+explanation:
+  correct: "Retrieval must be measured separately from generation. Labelled questions with acceptable passage identifiers, fixed across experiments, plus miss classification reveal which stage repairs which failure."
+  wrong:
+    b: "Answer fluency mixes retrieval and generation faults, leading to upgrades at the wrong layer."
+    c: "Moving questions between experiments makes every comparison meaningless."
+    d: "Averages hide systematic misses that inspection of individual rankings exposes by class."
+sources:
+  - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+    title: "AI Search retrieval quality guide (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Search retrieval quality guide", "metadata filtering"]
+  - url: https://docs.databricks.com/aws/en/ai-search/ai-search
+    title: "Databricks AI Search (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Databricks AI Search", "Delta Sync Index"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

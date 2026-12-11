@@ -1,0 +1,31 @@
+id: cpa-q-0032
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sentinel loop adds readings until a zero value appears in the array."
+question: "What total and final index result from this loop?\n\n```cpp\nint values[4] = {4, 0, 9, 9};\nint index = 0;\nint total = 0;\nwhile (index < 4 && values[index] != 0) {\n    total += values[index];\n    ++index;\n}\n```"
+options:
+  - { id: a, text: "Total 22, index 4" }
+  - { id: b, text: "Total 4, index 1" }
+  - { id: c, text: "Total 4, index 0" }
+  - { id: d, text: "Total 0, index 1" }
+answer: [b]
+explanation:
+  correct: "Index 0 adds 4, index moves to 1, the zero at index 1 fails the test, and the loop stops."
+  wrong:
+    a: "22 would add the readings after the sentinel, but the loop stops when the zero test fails."
+    c: "The index advances inside the body after the first addition, so it cannot still be 0."
+    d: "The value at index 0 is processed before the sentinel test fails at index 1."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp
+    title: "Expressions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Expressions", "precedence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

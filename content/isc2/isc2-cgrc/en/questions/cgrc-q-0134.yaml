@@ -1,0 +1,31 @@
+id: cgrc-q-0134
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Developers add a partner data feed carrying personal data, operations upgrades identity, and a vendor ships a major release in one quarter with no impact analyses. What discipline is missing?"
+question: "What protects the authorization basis during concurrent changes?"
+options:
+  - { id: a, text: "Faster deployment pipelines" }
+  - { id: b, text: "Security impact analysis before implementation with categorization and routing" }
+  - { id: c, text: "Vendor release acceptance alone" }
+  - { id: d, text: "Post incident change reviews" }
+answer: [b]
+explanation:
+  correct: "Changes alter boundary, controls and evidence the authorization rests on. Pre implementation analysis decides testing, documentation and approval level."
+  wrong:
+    a: "Speed without analysis converts unknowns into incident discovery."
+    c: "Vendor acceptance does not assess local authorization impact."
+    d: "Reviews after incidents are too late for prevention."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management of Information Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

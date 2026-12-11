@@ -1,0 +1,31 @@
+id: sscp-q-0112
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Public servers are directly reachable at origin addresses although a reverse proxy was bought to hide and protect them."
+question: "What architectural bypass exists?"
+options:
+  - { id: a, text: "Proxy TLS termination" }
+  - { id: b, text: "Attackers and clients can bypass proxy limits by reaching origins directly" }
+  - { id: c, text: "Load balancer health checks" }
+  - { id: d, text: "Certificate renewal automation" }
+answer: [b]
+explanation:
+  correct: "Published origins must be reachable only through the controlled entry point, with direct paths denied."
+  wrong:
+    a: "TLS termination is the intended proxy role, not the bypass."
+    c: "Health checks do not create public origin exposure."
+    d: "Renewal automation does not block direct access."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

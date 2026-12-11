@@ -1,0 +1,16 @@
+id: sap-q-0064
+exam: sap-c03
+lang: es
+scenario: "Un equipo propone un compromiso de tres años para instancias medidas con un 12 por ciento de utilización de CPU. La propuesta afirma que el porcentaje de descuento solo prueba el ahorro."
+question: "¿Qué debe ocurrir antes de cualquier compra de compromiso?"
+options:
+  - { id: a, text: "Comprar de inmediato porque los descuentos siempre reducen el coste total" }
+  - { id: b, text: "Dimensionar correctamente primero las instancias desde datos de utilización, porque comprometer instancias sobredimensionadas descuenta desperdicio en lugar de eliminarlo" }
+  - { id: c, text: "Aumentar los tamaños de instancia para que mejore la utilización del compromiso" }
+  - { id: d, text: "Comprometer en otra Region para mejorar el porcentaje" }
+explanation:
+  correct: "El dimensionamiento correcto elimina el desperdicio antes del compromiso, y los cálculos de cobertura sobre la forma corregida determinan si un compromiso con descuento realmente ahorra dinero."
+  wrong:
+    a: "Descontar desperdicio sobredimensionado puede fijar un mayor coste total durante el plazo."
+    c: "Agrandar instancias para ajustar una compra empeora el desperdicio por diseño."
+    d: "Cambiar de Region no corrige la elección de instancias sobredimensionadas."

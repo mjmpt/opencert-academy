@@ -1,0 +1,31 @@
+id: cgrc-q-0047
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After approval, engineers quietly edit the tailored control set locally to ease delivery. Assessors later test a different set than approved. What discipline was broken?"
+question: "What governs changes to the approved control set?"
+options:
+  - { id: a, text: "Engineer discretion during delivery" }
+  - { id: b, text: "Assessor flexibility to accept edits" }
+  - { id: c, text: "Change control with impact review and versioned approval" }
+  - { id: d, text: "Schedule authority to amend silently" }
+answer: [c]
+explanation:
+  correct: "The approved set is the assessment target under version control. Post approval edits follow change handling or every later claim loses its basis."
+  wrong:
+    a: "Delivery convenience does not amend approved requirements."
+    b: "Flexibility cannot retroactively approve untested changes."
+    d: "Silent edits are exactly what change control prevents."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

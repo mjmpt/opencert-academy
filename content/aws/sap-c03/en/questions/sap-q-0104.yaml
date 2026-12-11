@@ -1,0 +1,31 @@
+id: sap-q-0104
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Database schema migrations ship with application code. Teams want code rollback to remain a viable safety path after a bad release."
+question: "Which schema practice supports rollback?"
+options:
+  - { id: a, text: "Destructive schema changes in the same release that drops old columns immediately" }
+  - { id: b, text: "Backward compatible expand and contract migrations so prior code can run against the interim schema during rollback windows" }
+  - { id: c, text: "Manual production schema edits during the incident" }
+  - { id: d, text: "Coupling rollback to full database restore for every release" }
+answer: [b]
+explanation:
+  correct: "Expand and contract changes keep old and new code compatible through the rollout, so traffic rollback does not strand code against an incompatible schema."
+  wrong:
+    a: "Immediate destruction of old structures makes prior code fail after rollback."
+    c: "Manual incident editing bypasses review and repeatability."
+    d: "Restore based rollback imposes data loss and downtime disproportionate to code rollback."
+sources:
+  - url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+    title: "What is AWS CodePipeline (AWS)"
+    checked: 2026-12-10
+    expect: ["codepipeline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

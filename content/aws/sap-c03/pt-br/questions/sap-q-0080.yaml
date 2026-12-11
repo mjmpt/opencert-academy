@@ -1,0 +1,16 @@
+id: sap-q-0080
+exam: sap-c03
+lang: pt-br
+scenario: "Bancos de dados de desenvolvimento rodam vinte e quatro horas por dia, no tamanho de produção, o mês inteiro, embora os desenvolvedores os usem apenas em dias úteis."
+question: "Qual padrão de custo se encaixa em bancos de dados de não produção?"
+options:
+  - { id: a, text: "Instâncias em tamanho de produção, rodando continuamente, por padrão" }
+  - { id: b, text: "Formatos menores, com cronogramas de ligar e desligar fora do horário de trabalho, e atualização por snapshots em vez de réplicas permanentes" }
+  - { id: c, text: "Clusters Multi AZ de produção, duplicados exatamente para desenvolvimento" }
+  - { id: d, text: "Nenhum backup para dados de desenvolvimento, sob nenhuma regra de retenção" }
+explanation:
+  correct: "Formatos dimensionados corretamente e cronogramas alinham o custo de não produção ao uso real, enquanto a atualização por snapshots substitui a capacidade duplicada permanente, onde apropriado."
+  wrong:
+    a: "O dimensionamento contínuo de produção paga taxas de produção por horas ociosas de desenvolvimento."
+    c: "Duplicar a topologia de produção em desenvolvimento dobra o padrão de desperdício."
+    d: "Abandonar por completo as regras de retenção arrisca pontos de recuperação de desenvolvimento necessários."

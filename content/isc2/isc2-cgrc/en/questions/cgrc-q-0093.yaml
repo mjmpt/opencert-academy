@@ -1,0 +1,31 @@
+id: cgrc-q-0093
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One accepted risk has a fix scheduled next year and no compensating control operating meanwhile. What must the plan add for the exposure window?"
+question: "What carries risk during a long remediation window?"
+options:
+  - { id: a, text: "Operating interim compensating controls with effectiveness evidence duties" }
+  - { id: b, text: "A firmer fix date" }
+  - { id: c, text: "Future tool purchase orders" }
+  - { id: d, text: "Executive awareness of the risk" }
+answer: [a]
+explanation:
+  correct: "Interim protection operates today while permanent fixes complete. Dates and purchases describe the future, exposure continues in the present."
+  wrong:
+    b: "Dates do not reduce current exposure."
+    c: "Orders are procurement state, not protection."
+    d: "Awareness without measures leaves risk unmanaged."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

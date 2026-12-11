@@ -1,0 +1,16 @@
+id: pl300-q-0087
+exam: pl-300
+lang: pt-br
+scenario: "Um usuário pertence a um papel Workers que nega linhas de folha de pagamento e a um papel Managers que permite todas as linhas de folha. O usuário vê todas as linhas de folha."
+question: "Por quê? (Escolha uma.)"
+options:
+  - { id: a, text: "A segurança em nível de objeto substitui papéis de linha automaticamente" }
+  - { id: b, text: "A segurança em nível de linha falhou e precisa ser reconstruída" }
+  - { id: c, text: "Filtros de vários papéis se combinam de forma aditiva como união, então o papel de permissão governa o resultado da união" }
+  - { id: d, text: "A tabela de folha precisa de um favorito" }
+explanation:
+  correct: "Filtros de RLS fazem união entre papéis atribuídos em vez de interseção, então a participação em um papel que permite tudo expõe as linhas."
+  wrong:
+    a: "O OLS é uma camada separada de colunas e não define a matemática de união de papéis."
+    b: "O comportamento de união é semântica projetada do RLS, não uma falha do mecanismo."
+    d: "Favoritos não mudam a combinação de filtros de papel."

@@ -1,0 +1,31 @@
+id: cgrc-q-0015
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A medical software firm sells to hospitals, insurers and a federal agency. Sales wants one compliance badge for every product. What must the compliance lead do first?"
+question: "What is the first step before claiming compliance coverage?"
+options:
+  - { id: a, text: "Buy the most comprehensive framework badge" }
+  - { id: b, text: "Map every framework to one control list" }
+  - { id: c, text: "Determine applicability per product flow, data type, jurisdiction and contract" }
+  - { id: d, text: "Ask sales which badge customers prefer" }
+answer: [c]
+explanation:
+  correct: "Applicability comes before effort. Duties attach to specific flows and customer types, and a single badge overclaims products it does not cover."
+  wrong:
+    a: "Purchasing a framework does not create applicability."
+    b: "A merged list hides partial coverage and impossible clauses."
+    d: "Customer preference does not determine legal duties."
+sources:
+  - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline
+    title: "CGRC certification exam outline (ISC2)"
+    checked: 2026-12-10
+    expect: ["governance, risk and compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

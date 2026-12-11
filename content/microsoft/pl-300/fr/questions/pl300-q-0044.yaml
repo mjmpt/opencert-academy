@@ -1,0 +1,16 @@
+id: pl300-q-0044
+exam: pl-300
+lang: fr
+scenario: "Une carte de ratio de croissance affiche une erreur lorsque l'utilisateur filtre sur une région sans ventes de l'année précédente."
+question: "Quel changement fait plutôt afficher un vide honnête à la carte ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Remplacer DIVIDE par l'opérateur slash" }
+  - { id: b, text: "Utiliser DIVIDE avec BLANK comme résultat alternatif pour un dénominateur manquant" }
+  - { id: c, text: "Ajouter une ligne constante à zéro" }
+  - { id: d, text: "Formater la carte en police rouge" }
+explanation:
+  correct: "DIVIDE renvoie le résultat alternatif choisi lorsque le dénominateur est vide ou nul, si bien que les contextes vides montrent un vide plutôt qu'une erreur."
+  wrong:
+    a: "La division ordinaire fait remonter des erreurs pour des dénominateurs nuls."
+    c: "Une ligne de référence est une aide visuelle et ne corrige pas les erreurs de mesures."
+    d: "La couleur de police ne masque rien de la valeur d'erreur sous-jacente."

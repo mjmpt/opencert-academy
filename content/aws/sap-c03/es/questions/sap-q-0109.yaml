@@ -1,0 +1,16 @@
+id: sap-q-0109
+exam: sap-c03
+lang: es
+scenario: "Los equipos buscan personas ante incumplimientos de utilización del host mientras los objetivos mensuales de clientes pasan sin notarse. Las liberaciones se envían hasta agotar el presupuesto de errores sin una señal gobernante."
+question: "¿Qué modelo de alertas alinea las operaciones con los resultados de usuarias?"
+options:
+  - { id: a, text: "Buscar personas ante cada cruce de umbral de infraestructura" }
+  - { id: b, text: "Definir SLO por servicio, alarmar ante quema multiventana del presupuesto de errores enrutada a responsables con runbooks, y someter liberaciones a puertas según el presupuesto restante" }
+  - { id: c, text: "Revisar la disponibilidad trimestralmente y buscar personas ante tendencias" }
+  - { id: d, text: "Subir umbrales hasta que cesen las búsquedas" }
+explanation:
+  correct: "Las alertas de tasa de quema SLO miden la experiencia de usuaria frente al presupuesto, enrutan señales accionables a responsables, y vuelven la confiabilidad una gobernadora de liberaciones."
+  wrong:
+    a: "Las búsquedas por infraestructura se disparan sin contexto de impacto en clientes y crean ruido."
+    c: "La revisión trimestral no puede gobernar decisiones de liberación dentro de la ventana de presupuesto."
+    d: "Subir umbrales para silenciar búsquedas oculta el daño a usuarias en lugar de medirlo."

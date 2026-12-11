@@ -1,0 +1,31 @@
+id: cgrc-q-0023
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A claims platform exports nightly extracts to a shared file server. The export path is absent from the system description. Why does this matter?"
+question: "Why must export flows appear in the description?"
+options:
+  - { id: a, text: "Exports are files, not system components" }
+  - { id: b, text: "Finance ownership removes security scope" }
+  - { id: c, text: "Flows determine where protections must operate and be tested" }
+  - { id: d, text: "Nightly timing makes exposure negligible" }
+answer: [c]
+explanation:
+  correct: "Sensitive data in motion needs defined protections. Hidden flows bypass controls and assessment, whatever the medium carrying them."
+  wrong:
+    a: "Files can carry the same regulated data as databases."
+    b: "Ownership by finance does not remove protection duties."
+    d: "Timing does not reduce sensitivity of the data moved."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0005
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An exam style diagram shows access switches under two distribution switches, distribution switches under twin core switches and VLAN gateways on the distribution layer. A stem detail states that core devices should forward transit quickly and not inspect every user flow."
+question: "Which role assignment matches the diagram and detail?"
+options:
+  - { id: a, text: "Three tier design: access connects hosts, distribution owns gateways and policy, core provides fast transit between distribution blocks" }
+  - { id: b, text: "Two tier design because twin core switches count as one tier regardless of distribution roles" }
+  - { id: c, text: "Fabric design because any diagram with core switches implies a controller and policy matrix" }
+  - { id: d, text: "Cloud design because routed distribution links prove direct internet breakout at every access switch" }
+answer: [a]
+explanation:
+  correct: "The named layers and gateway ownership define a three tier campus. Core transit speed is protected by keeping detailed user policy at distribution."
+  wrong:
+    b: "Collapsed core means combined roles. Separated distribution and core layers are the definition of the three tier pattern here."
+    c: "No controller, fabric roles or policy labels are described. Switch count alone does not make a fabric."
+    d: "No cloud egress or internet breakout detail is present. Routed building links are standard tier behavior."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

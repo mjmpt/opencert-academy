@@ -1,0 +1,16 @@
+id: sap-q-0020
+exam: sap-c03
+lang: es
+scenario: "Veinte VPC en cuatro cuentas necesitan enrutamiento segmentado hacia una VPC de servicios compartidos y hacia sitios locales, con VPC de desarrollo incapaces de llegar a VPC de producción."
+question: "¿Qué diseño central ofrece enrutamiento transitivo segmentado entre cuentas?"
+options:
+  - { id: a, text: "Una malla completa de conexiones de peering de VPC gestionada por par" }
+  - { id: b, text: "Un transit gateway en una cuenta de red compartido mediante RAM, con tablas de rutas separadas por clase de entorno" }
+  - { id: c, text: "Enrutar todo el tráfico entre VPC mediante un internet gateway público" }
+  - { id: d, text: "Una sola VPC plana que contenga cada carga directamente" }
+explanation:
+  correct: "Un centro transit gateway compartido enruta transitivamente, y la segmentación por tablas de rutas impone separación de entornos entre cuentas."
+  wrong:
+    a: "El peering no es transitivo y una malla completa no escala a veinte VPC."
+    c: "El enrutamiento por internet público para tráfico privado entre VPC rompe aislamiento y privacidad."
+    d: "Una sola VPC plana colapsa límites de cuenta y segmentación."

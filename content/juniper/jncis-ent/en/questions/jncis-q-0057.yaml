@@ -1,0 +1,35 @@
+id: jncis-q-0057
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A prefix appears in the Level 2 LSDB TLV output on one router but no installed IS-IS route exists. SPF runs and the adjacency is full at Level 2."
+question: "Where should troubleshooting start?"
+options:
+  - { id: a, text: "Whether policy, level, or metric handling rejects installation after flooding succeeded" }
+  - { id: b, text: "DR election timers" }
+  - { id: c, text: "NET area address creation" }
+  - { id: d, text: "DIS pseudonode priority" }
+answer: [a]
+explanation:
+  correct: "LSDB presence with route absence separates flooding from installation. Adjacency and database layers already pass, so policy rejection, level handling, or metric based selection at installation is the next suspect."
+  wrong:
+    b: "IS-IS uses DIS, not DR timers, and broadcast election already produced a working adjacency."
+    c: "NET creation precedes adjacency; full adjacency proves identity works."
+    d: "DIS priority affects pseudonode origination, not installation of a flooded prefix."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/isis-configuring-understanding.html
+    title: "Understanding IS-IS Configuration (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["IS-IS"]
+  - url: https://www.rfc-editor.org/rfc/rfc5305
+    title: "RFC 5305, IS-IS Extensions for Traffic Engineering (IETF)"
+    checked: 2026-12-10
+    expect: ["IS-IS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

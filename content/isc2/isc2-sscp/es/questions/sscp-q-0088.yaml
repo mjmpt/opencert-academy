@@ -1,0 +1,16 @@
+id: sscp-q-0088
+exam: isc2-sscp
+lang: es
+scenario: "Personas analistas verifican que una actualización descargada no cambió comparando una huella SHA 256 publicada."
+question: "¿Qué servicio presta la huella?"
+options:
+  - { id: a, text: "Confidencialidad del contenido de la actualización" }
+  - { id: b, text: "Detección de integridad cuando la huella calculada coincide con la referencia confiable" }
+  - { id: c, text: "Prueba de origen sin confiar en la fuente de la huella" }
+  - { id: d, text: "Seguridad del almacenamiento de contraseñas" }
+explanation:
+  correct: "Los hashes dan huella a los datos para comprobaciones de integridad frente a un valor esperado confiable."
+  wrong:
+    a: "Las huellas no prestan protección de secreto para el contenido."
+    c: "La confianza en la fuente de referencia aún importa para la autenticidad."
+    d: "Los hashes rápidos no convienen para guardar contraseñas."

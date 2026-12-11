@@ -1,0 +1,31 @@
+id: sscp-q-0087
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A payment instruction must prove origin so the sender cannot later deny approval, beyond shared secret protection."
+question: "Which mechanism provides that proof?"
+options:
+  - { id: a, text: "TLS encryption to any responding server" }
+  - { id: b, text: "A shared message authentication secret held by both parties" }
+  - { id: c, text: "A digital signature verified with the signer public key" }
+  - { id: d, text: "A file hash published without a key" }
+answer: [c]
+explanation:
+  correct: "Signatures bind origin and integrity to a private key holder verifiable by others, supporting non repudiation."
+  wrong:
+    a: "Channel encryption alone does not prove instruction origin for later disputes."
+    b: "Any shared secret holder could forge the code, defeating denial resistance."
+    d: "An unauthenticated hash proves alteration only against a trusted reference."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    title: "NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)"
+    checked: 2026-12-10
+    expect: ["Transitioning the Use of Cryptographic Algorithms and Key Lengths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

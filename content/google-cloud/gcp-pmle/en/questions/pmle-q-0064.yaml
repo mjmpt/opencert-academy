@@ -1,0 +1,35 @@
+id: pmle-q-0064
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A promotion campaign two weeks before the monthly retrain changes ordering patterns and model quality decays."
+question: "Which retraining design catches the gap before the calendar date?"
+options:
+  - { id: a, text: "Schedule as the freshness floor plus sustained drift and fresh label performance triggers through the same gates" }
+  - { id: b, text: "Calendar retraining only, since schedules are sufficient" }
+  - { id: c, text: "Daily retraining with automatic promotion" }
+  - { id: d, text: "Retrain only after customer complaints accumulate" }
+answer: [a]
+explanation:
+  correct: "Layered triggers combine cadence with evidence from drift and matured labels, while gates retain promotion authority."
+  wrong:
+    b: "Calendar alone misses regime changes between runs."
+    c: "Daily automatic promotion churns versions and bypasses evidence discipline."
+    d: "Complaints are lagging harm signals, not a trigger design."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview
+    title: "Introduction to Model Monitoring (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Introduction to Model Monitoring"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
+    title: "Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini Enterprise Agent Platform Pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

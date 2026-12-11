@@ -1,0 +1,35 @@
+id: pmle-q-0061
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Overlapping scheduled and event triggers promote the same monthly window twice, creating duplicate registry versions."
+question: "Which control prevents the duplicate promotion?"
+options:
+  - { id: a, text: "Faster training workers" }
+  - { id: b, text: "Longer model names" }
+  - { id: c, text: "Run identity tied to the business data window with idempotent promotion" }
+  - { id: d, text: "Two approvers racing to click" }
+answer: [c]
+explanation:
+  correct: "Idempotency keys per data window ensure one promotion record per window, with duplicates returning the existing run."
+  wrong:
+    a: "Speed does not deduplicate promotions."
+    b: "Naming does not enforce single promotion semantics."
+    d: "Racing approvers increase duplicate risk without a key."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
+    title: "Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini Enterprise Agent Platform Pipelines"]
+  - url: https://docs.cloud.google.com/scheduler/docs/overview
+    title: "About Cloud Scheduler (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["About Cloud Scheduler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

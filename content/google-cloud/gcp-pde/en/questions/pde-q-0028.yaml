@@ -1,0 +1,31 @@
+id: pde-q-0028
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A scheduled load failed transiently and the orchestrator retries it. The retry appends the same day slice again, doubling the data."
+question: "Which task property was missing?"
+options:
+  - { id: a, text: "Longer sensor timeouts" }
+  - { id: b, text: "Additional downstream tasks" }
+  - { id: c, text: "More retries per task" }
+  - { id: d, text: "Idempotent writes per logical date, such as partition overwrite or keyed merge" }
+answer: [d]
+explanation:
+  correct: "Idempotency per logical date makes retries and backfills leave the slice unchanged when repeated."
+  wrong:
+    a: "Sensor timing does not affect write semantics."
+    b: "Downstream tasks cannot undo duplicated upstream writes."
+    c: "More retries multiply the duplicate appends."
+sources:
+  - url: https://cloud.google.com/composer/docs/composer-3/composer-overview
+    title: "Cloud Composer overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Composer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

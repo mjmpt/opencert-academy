@@ -1,0 +1,31 @@
+id: cgrc-q-0120
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A benefits portal has three major findings, daily manual reconciliation operating, and no legacy fallback for the payment cycle. What posture statement is needed?"
+question: "What must a posture statement contain for this decision?"
+options:
+  - { id: a, text: "Finding count and severity labels" }
+  - { id: b, text: "A recommendation to proceed alone" }
+  - { id: c, text: "Insurance coverage amounts" }
+  - { id: d, text: "Exposure, operating protection, trajectory, delay harm and dated conditions" }
+answer: [d]
+explanation:
+  correct: "Posture combines harm and protection operating today with trajectory and the cost of delay. Counts alone cannot support the payment cycle decision."
+  wrong:
+    a: "Labels without context hide protection and alternatives."
+    b: "Recommendations need the evidence picture behind them."
+    c: "Insurance pays after harm, it does not state posture."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

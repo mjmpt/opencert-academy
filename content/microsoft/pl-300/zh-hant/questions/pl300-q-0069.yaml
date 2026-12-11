@@ -1,0 +1,16 @@
+id: pl300-q-0069
+exam: pl-300
+lang: zh-hant
+scenario: "已發佈的書籤巡覽在作者電腦上可運作，但讀者的按鈕卻像是壞掉了。"
+question: "最可能的成因是什麼？（請選一項。）"
+options:
+  - { id: a, text: "缺少手機版面" }
+  - { id: b, text: "度量值需要 DIVIDE" }
+  - { id: c, text: "行事曆需要階層" }
+  - { id: d, text: "書籤是個人書籤，從未隨報表發佈" }
+explanation:
+  correct: "只有已發佈書籤會隨報表旅行；個人書籤停留在作者帳戶中。"
+  wrong:
+    a: "手機版面影響小螢幕排列，不影響書籤可用性。"
+    b: "DIVIDE 保護比率，不會發佈書籤。"
+    c: "階層影響鑽取，不影響按鈕操作。"

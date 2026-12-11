@@ -1,0 +1,16 @@
+id: pl300-q-0003
+exam: pl-300
+lang: zh-hans
+scenario: "文件夹每天接收一份列相同的 CSV 导出。报告必须追加所有文件。"
+question: "哪种连接方法适合此源？（选择一项。）"
+options:
+  - { id: a, text: "到上周报告的实时连接" }
+  - { id: b, text: "指向文件夹路径的 Web 连接器" }
+  - { id: c, text: "追加每日文件的文件夹连接器" }
+  - { id: d, text: "到 CSV 文件的 DirectQuery" }
+explanation:
+  correct: "文件夹连接器从稳定路径读取文件，可将相同形状的导出追加为一张表。"
+  wrong:
+    a: "实时连接重用语义模型，不摄入新文件。"
+    b: "Web 连接器获取 Web 端点，而非本地文件夹文件。"
+    d: "DirectQuery 适用于数据库式源，而非文件夹 CSV 追加。"

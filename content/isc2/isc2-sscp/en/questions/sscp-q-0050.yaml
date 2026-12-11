@@ -1,0 +1,31 @@
+id: sscp-q-0050
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One ransomware event would cost 200000 in recovery and downtime. Experts estimate a 0.25 yearly probability. A control package costing 18000 yearly would halve risk."
+question: "Which calculation best supports the decision?"
+options:
+  - { id: a, text: "Probability and single loss cannot be combined in any model" }
+  - { id: b, text: "Insurance price alone gives the expected yearly loss" }
+  - { id: c, text: "Expected yearly loss is 50000 before controls and about 25000 after, leaving residual expected loss above package cost" }
+  - { id: d, text: "Expected yearly loss is 800000, proving any spend is justified" }
+answer: [c]
+explanation:
+  correct: "Single loss multiplied by yearly rate gives 50000 expected yearly loss; halving the rate leaves about 25000, still a material benefit against 18000 cost."
+  wrong:
+    a: "Simple expected loss models are precisely used for such cost comparisons."
+    b: "Insurance premiums reflect insurer factors, not a direct organisational expected loss."
+    d: "Multiplying 200000 by 0.25 gives 50000, not 800000."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "NIST SP 800-37 Rev. 2, Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["Risk Management Framework for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

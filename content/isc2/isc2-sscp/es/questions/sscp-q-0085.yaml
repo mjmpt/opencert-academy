@@ -1,0 +1,16 @@
+id: sscp-q-0085
+exam: isc2-sscp
+lang: es
+scenario: "Una oficina externa necesita un archivo salarial grande en modo confidencial por Internet, y ambos lados deben intercambiar protección sin reunirse en persona."
+question: "¿Qué estructura conviene a la transferencia masiva?"
+options:
+  - { id: a, text: "Intercambio híbrido que deriva una clave simétrica fresca y después cifrado simétrico masivo" }
+  - { id: b, text: "Aplique hash al archivo y trate la huella como secreto" }
+  - { id: c, text: "Comparta una contraseña por correo con todo el personal" }
+  - { id: d, text: "Cifre el archivo completo directamente solo con operaciones de clave pública" }
+explanation:
+  correct: "Los sistemas híbridos usan intercambio asimétrico para claves y cifrado simétrico para una confidencialidad masiva eficiente."
+  wrong:
+    b: "Los hashes dan huella pero no ocultan el contenido."
+    c: "Las contraseñas compartidas enviadas por correo exponen el secreto ampliamente."
+    d: "El cifrado directo con clave pública es ineficiente y está limitado en tamaño para archivos completos."

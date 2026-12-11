@@ -1,0 +1,35 @@
+id: jncis-q-0075
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-8.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Sized pings across the inner tunnel link fail at 1400 bytes but pass at 1200 bytes, while routing adjacencies over the tunnel are full. Border counters show protocol 47 leaving correctly."
+question: "What is the remaining fault?"
+options:
+  - { id: a, text: "Dead peer keepalives expiring early" }
+  - { id: b, text: "DIS election on the tunnel segment" }
+  - { id: c, text: "Encapsulation MTU budget, with inner MTU above the effective tunnel capacity" }
+  - { id: d, text: "Local preference on imported routes" }
+answer: [c]
+explanation:
+  correct: "Full inner routing with correct protocol 47 encapsulation isolates payload size. The effective inner MTU is path MTU minus GRE overhead, so packets above the budget fragment or drop while small pings and hellos pass."
+  wrong:
+    a: "Keepalive expiry marks interfaces down and breaks adjacencies, contrary to full OSPF or IS-IS state."
+    b: "DIS election belongs to IS-IS broadcast circuits, not tunnel payload sizing."
+    d: "Local preference is a BGP selection attribute after forwarding works."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-encryption/topics/topic-map/configuring-gre-tunnel-interfaces.html
+    title: "Configuring GRE Tunnel Interfaces (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Configuring GRE Tunnel Interfaces"]
+  - url: https://www.rfc-editor.org/rfc/rfc2003
+    title: "RFC 2003, IP Encapsulation within IP (IETF)"
+    checked: 2026-12-10
+    expect: ["IP Encapsulation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

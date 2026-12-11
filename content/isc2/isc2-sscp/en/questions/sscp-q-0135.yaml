@@ -1,0 +1,31 @@
+id: sscp-q-0135
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Enrolled phones pass checks on day one, then drift unpatched and jailbroken but keep finance tokens for months."
+question: "What continuous mobile control is missing?"
+options:
+  - { id: a, text: "Longer container retention for leavers" }
+  - { id: b, text: "Stronger enrolment passwords" }
+  - { id: c, text: "Health based conditional access checking patch, encryption and jailbreak state before token issuance" }
+  - { id: d, text: "Larger phone screens" }
+answer: [c]
+explanation:
+  correct: "Mobile trust must be rechecked continuously, with access stepped up or denied when device health fails."
+  wrong:
+    a: "Longer leaver retention increases exposure."
+    b: "Enrolment credentials do not detect later compromise state."
+    d: "Hardware size does not affect token trust."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+    title: "NIST SP 800-124 Rev. 2, Guidelines for Managing Mobile Device Security (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines for Managing the Security of Mobile Devices in the Enterprise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

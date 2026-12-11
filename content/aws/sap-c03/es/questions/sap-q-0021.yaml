@@ -1,0 +1,16 @@
+id: sap-q-0021
+exam: sap-c03
+lang: es
+scenario: "Las personas editoras de estudio editan proyectos grandes de video en instalaciones locales y necesitan velocidad local, mientras finanzas exige que los mismos archivos estén protegidos en almacenamiento en la nube. Los proyectos cambian a diario y las descargas desde almacenamiento en la nube se sienten lentas."
+question: "¿Qué patrón híbrido de almacenamiento encaja?"
+options:
+  - { id: a, text: "Mover toda la edición a recursos compartidos montados en la nube sin caché local" }
+  - { id: b, text: "AWS File Gateway con una caché local dimensionada para proyectos activos y subida asíncrona a S3" }
+  - { id: c, text: "Copiar proyectos a S3 cada noche y editar desde copias enviadas por correo" }
+  - { id: d, text: "Sustituir las máquinas de edición solo por discos locales mayores" }
+explanation:
+  correct: "File Gateway presenta recursos compartidos locales de archivos respaldados por S3, guardando datos de trabajo en caché local para velocidad mientras el contenido nuevo sube asincrónicamente para durabilidad."
+  wrong:
+    a: "Un diseño sin caché hace que cada operación atraviese la WAN hasta la copia en la nube."
+    c: "Las copias nocturnas rompen la colaboración y pierden el trabajo del mismo día de la copia protegida."
+    d: "Los discos locales mayores por sí solos no ofrecen protección fuera del sitio."

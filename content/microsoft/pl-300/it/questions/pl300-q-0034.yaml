@@ -1,0 +1,16 @@
+id: pl300-q-0034
+exam: pl-300
+lang: it
+scenario: "I nuovi autori di report continuano a scegliere colonne chiave di supporto e tabelle di staging da un riquadro dei campi ingombrato."
+question: "Quale passaggio di completamento del modello aiuta di più? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ordinare i campi alfabeticamente" }
+  - { id: b, text: "Pubblicare le tabelle di staging come report" }
+  - { id: c, text: "Aggiungere più elementi visivi in modo che gli autori restino nella pagina" }
+  - { id: d, text: "Rinominare i campi in linguaggio aziendale, aggiungere descrizioni e nascondere chiavi e supporti dalla vista del report" }
+explanation:
+  correct: "Denominazione pulita, descrizioni e interni nascosti rendono affidabile il riquadro dei campi e riducono la selezione di campi sbagliati."
+  wrong:
+    a: "L'ordinamento alfabetico lascia nomi criptici e supporti visibili."
+    b: "Pubblicare le tabelle di staging espone gli interni ai pubblici."
+    c: "Più elementi visivi non correggono gli errori di selezione dei campi."

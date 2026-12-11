@@ -1,0 +1,31 @@
+id: sscp-q-0031
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a fire alarm, staff evacuate past server racks while a manager asks responders to grab backup drives before leaving."
+question: "What priority must govern physical incident decisions?"
+options:
+  - { id: a, text: "Return for laptops once flames are visible" }
+  - { id: b, text: "Backup drives first because recovery depends on them" }
+  - { id: c, text: "Life safety and evacuation first, then containment and evidence after people are safe" }
+  - { id: d, text: "Server shutdown at all costs before evacuation" }
+answer: [c]
+explanation:
+  correct: "Safety of people outranks asset protection in every physical incident decision."
+  wrong:
+    a: "Re entry for devices violates evacuation discipline."
+    b: "Equipment recovery never justifies delaying evacuation or entering hazards."
+    d: "Shutting systems must not delay life safety actions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

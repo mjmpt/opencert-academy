@@ -1,0 +1,16 @@
+id: pl300-q-0035
+exam: pl-300
+lang: de
+scenario: "Das Drillen von Jahr zu Quartal zu Monat erfordert manuelle Bauten über mehrere Felder auf jedem Visual, und Monatsnamen erscheinen in falscher Reihenfolge."
+question: "Welche Modellmerkmale adressieren beide Symptome? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Denormalisierter Jahr- und Monatstext auf jeder Faktzeile" }
+  - { id: b, text: "Eine Datumshierarchie plus Monatsattribute, die in einer Kalendertabelle nach Monatsnummer sortiert sind" }
+  - { id: c, text: "Alphabetisch auf der Faktentabelle sortierte Textmonatsspalten" }
+  - { id: d, text: "Weitere Lesezeichen auf jeder Seite" }
+explanation:
+  correct: "Hierarchien kodieren Drillpfade, und ein Kalender mit Sortierung nach Monatsnummer präsentiert Monate chronologisch."
+  wrong:
+    a: "Wiederholter Text auf Fakten gibt das Kalendermodell auf."
+    c: "Alphabetische Textsortierung stellt April vor Januar und lebt auf der falschen Tabelle."
+    d: "Lesezeichen speichern Ansichten statt Drillstruktur."

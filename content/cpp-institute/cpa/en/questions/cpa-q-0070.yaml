@@ -1,0 +1,31 @@
+id: cpa-q-0070
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An object-like macro holds a literal used in an initialisation."
+question: "What value does base hold after int base = BASE_VALUE; when BASE_VALUE is defined as 40?"
+options:
+  - { id: a, text: "The macro variable value at run time" }
+  - { id: b, text: "40" }
+  - { id: c, text: "An uninitialised value" }
+  - { id: d, text: "A compile error for the unknown name" }
+answer: [b]
+explanation:
+  correct: "Textual replacement gives the literal 40 in the declaration, so base initialises to 40."
+  wrong:
+    a: "Macros do not exist as run time variables; the token sequence 40 replaces the name before parsing."
+    c: "The replaced literal initialises base deterministically."
+    d: "The macro name is replaced during preprocessing, so no unknown identifier reaches the compiler."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
+    title: "Preprocessor directives (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Preprocessor directives", "#define"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

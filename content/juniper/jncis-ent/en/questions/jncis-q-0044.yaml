@@ -1,0 +1,31 @@
+id: jncis-q-0044
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Bulk traffic from 198.51.100.0/24 must exit through a steering instance while other traffic uses the main table. An input filter on ge-0/0/1.0 matches the source and selects the steering routing instance."
+question: "Which verification proves steering is occurring?"
+options:
+  - { id: a, text: "show ospf neighbor state" }
+  - { id: b, text: "show route martian output" }
+  - { id: c, text: "show lacp interfaces state" }
+  - { id: d, text: "Filter counters for the matching term in show firewall filter" }
+answer: [d]
+explanation:
+  correct: "FBF proof is filter processing: counters on the matching term rise for steered packets, and the steering instance table shows its own routes. Neighbour, martian, and LACP reads answer different layers."
+  wrong:
+    a: "OSPF neighbour state proves adjacency, not filter steering."
+    b: "Martian output proves reserved range handling, not FBF matches."
+    c: "LACP proves bundle membership, not packet steering."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/example/logical-systems-filter-based-forwarding.html
+    title: "Example: Configuring Filter-Based Forwarding on Logical Systems (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Filter-Based Forwarding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

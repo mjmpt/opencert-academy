@@ -1,0 +1,16 @@
+id: sap-q-0068
+exam: sap-c03
+lang: zh-hans
+scenario: "私有应用服务器仅需出站互联网打 OS 补丁和下载包。无入站互联网访问意图。"
+question: "哪设备从私有子网提供此仅出站路径？"
+options:
+  - { id: a, text: "直接附加私有路由互联网网关" }
+  - { id: b, text: "同区公共子网 NAT 网关" }
+  - { id: c, text: "私有子网 Gateway Load Balancer" }
+  - { id: d, text: "到公共 VPC 对等连接" }
+explanation:
+  correct: "NAT 网关把出站发起私有连接翻译到互联网并回回复，不暴露实例入站发起。"
+  wrong:
+    a: "互联网网关路由使子网变公共，违设计。"
+    c: "Gateway Load Balancer 插入设备，不提供 NAT 出口翻译。"
+    d: "到公共 VPC 对等本身不提供受控互联网出口。"

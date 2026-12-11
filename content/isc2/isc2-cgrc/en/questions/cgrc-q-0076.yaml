@@ -1,0 +1,31 @@
+id: cgrc-q-0076
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A readiness review is skipped because known evidence gaps might embarrass the program. Fieldwork finds them at maximum cost. What decision was avoided?"
+question: "What go or no go decision should readiness review record?"
+options:
+  - { id: a, text: "Whether to hold any review" }
+  - { id: b, text: "Assessor lunch scheduling" }
+  - { id: c, text: "Report formatting standards" }
+  - { id: d, text: "Accepted gaps, expanded sampling consequences and remediation options" }
+answer: [d]
+explanation:
+  correct: "Readiness reviews record gaps and consequences while options remain. Skipping discovery scheduling does not remove gaps, only timing advantage."
+  wrong:
+    a: "Review existence is the mechanism, not the decision."
+    b: "Logistics matter after readiness judgments."
+    c: "Formatting follows findings, not preparation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

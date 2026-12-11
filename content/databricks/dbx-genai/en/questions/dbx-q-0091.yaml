@@ -1,0 +1,35 @@
+id: dbx-q-0091
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Every caller can invoke the endpoint, and restricted manuals leak through retrieval to unauthorised users."
+question: "Which access design fixes invocation and downstream leakage together?"
+options:
+  - { id: a, text: "Give every workspace user manage rights on the endpoint for operational convenience" }
+  - { id: b, text: "Run retrieval and tools under one powerful endpoint identity for all callers" }
+  - { id: c, text: "Embed external API keys as literals in chain code for simple configuration" }
+  - { id: d, text: "Grant endpoint query rights narrowly and preserve caller rights into downstream governed resources" }
+answer: [d]
+explanation:
+  correct: "Endpoint permission gates invocation, while downstream privileges govern indexes, tables, and functions. Caller rights preserved per resource prevent a privileged tunnel, and secrets live in governed storage."
+  wrong:
+    a: "Broad manage rights let callers replace what approved users receive from the endpoint."
+    b: "A tunnel identity retrieves restricted passages its callers could never open directly."
+    c: "Literal keys travel with code and artefacts into every environment and version."
+sources:
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
+    title: "Model Serving (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Model Serving"]
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+    title: "Guardrails for AI services (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Guardrails for AI services"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

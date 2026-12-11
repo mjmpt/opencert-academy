@@ -1,0 +1,16 @@
+id: jsa-q-0047
+exam: jsa
+lang: es
+scenario: "Una llamada debe pasar los elementos de un arreglo existente como argumentos separados a un auxiliar de máximo."
+question: "¿Qué sintaxis expande un arreglo en una llamada?"
+options:
+  - { id: a, text: "`Math.max(values)` con el arreglo como un solo argumento" }
+  - { id: b, text: "`Math.max(*values)` con un marcador de estrella" }
+  - { id: c, text: "`Math.max(...values)`" }
+  - { id: d, text: "`Math.max(...values.toString())` como forma spread" }
+explanation:
+  correct: "Spread expande los elementos del arreglo en posiciones separadas de argumento."
+  wrong:
+    a: "Sin spread, todo el arreglo es un argumento y el resultado no es el elemento máximo."
+    b: "El marcador spread son tres puntos, no una estrella."
+    d: "Expandir una cadena expande caracteres, entrada incorrecta aquí."

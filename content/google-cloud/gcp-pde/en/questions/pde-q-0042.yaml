@@ -1,0 +1,34 @@
+id: pde-q-0042
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Spark jobs slow to a crawl reading millions of tiny CSV files, while intermediates bill at hot storage rates for a year."
+question: "Which lake improvements address speed and cost together?"
+options:
+  - { id: a, text: "Keep tiny files hot indefinitely for convenience" }
+  - { id: b, text: "Compact cleaned data into columnar Parquet files partitioned by event date" }
+  - { id: c, text: "Apply lifecycle rules cooling intermediates and expiring test objects" }
+  - { id: d, text: "Add more Spark workers only" }
+answer: [b, c]
+explanation:
+  correct: "Columnar compaction with date layout speeds engines, and lifecycle rules align storage class cost with age per zone."
+  wrong:
+    a: "Hot indefinite retention is the accumulating cost in the stem."
+    d: "Workers cannot fix listing overhead from millions of tiny files efficiently."
+sources:
+  - url: https://cloud.google.com/storage/docs/lifecycle
+    title: "Object lifecycle management (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["lifecycle"]
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes in Cloud Storage (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["storage classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

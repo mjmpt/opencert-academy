@@ -1,0 +1,16 @@
+id: pl300-q-0022
+exam: pl-300
+lang: ko
+scenario: "M에서는 Merge 단계에서 일치하는 테이블의 중첩 조회 열을 추가하고 나중에 확장합니다."
+question: "함수 이름을 완성하세요. Table.____은(는) 키 열로 조인하여 해당 중첩 열을 만듭니다."
+options:
+  - { id: a, text: "Combine" }
+  - { id: b, text: "NestJoin" }
+  - { id: c, text: "Join" }
+  - { id: d, text: "Merge" }
+explanation:
+  correct: "Table.NestedJoin은 나중에 확장할 중첩 조회 열을 만드는 결합 단계를 수행합니다."
+  wrong:
+    a: "Table.Combine은 키 결합이 아니라 테이블을 추가합니다."
+    c: "Table.Join은 두 테이블을 하나의 테이블로 직접 조인합니다. 여기에서 요구하는 중첩 조회 열은 만들지 않습니다."
+    d: "쿼리 병합은 UI 명령 이름이며 여기서 호출하는 Table 함수가 아닙니다."

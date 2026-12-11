@@ -1,0 +1,16 @@
+id: sap-q-0107
+exam: sap-c03
+lang: zh-hans
+scenario: "应用服务器事故中 Auto Scaling 替换，带走本地日志。调查员事后无法重构请求。"
+question: "应用日志按设计须发往何处？"
+options:
+  - { id: a, text: "幸存办公室服务器文件" }
+  - { id: b, text: "中心 CloudWatch Logs 带结构字段和关联标识，按调查需要保留" }
+  - { id: c, text: "何处都不发，因为指标完全替代日志" }
+  - { id: d, text: "下一实例启动模板用户数据" }
+explanation:
+  correct: "中心日志发在实例替换后存续，使可能带关联标识跨机队结构查询。"
+  wrong:
+    a: "办公室服务器文件依赖手工收集，漏替换实例。"
+    c: "指标汇总行为不能重构单个请求事件。"
+    d: "用户数据是引导脚本位非日志存储。"

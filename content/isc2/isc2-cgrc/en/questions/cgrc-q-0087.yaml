@@ -1,0 +1,31 @@
+id: cgrc-q-0087
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Sampling covered one of four sites and two of four quarters, stated only in a footnote. The authorizer reads enterprise wide assurance into the ratings. What structural defect occurred?"
+question: "Why did assurance limits mislead the authorizer?"
+options:
+  - { id: a, text: "Sampling was too large" }
+  - { id: b, text: "Authorizers should ignore footnotes" }
+  - { id: c, text: "Limitations were not prominent in report structure" }
+  - { id: d, text: "Ratings need fewer limitations" }
+answer: [c]
+explanation:
+  correct: "Limitations define the assurance actually delivered. Prominent placement in summary and results prevents overreliance on sampled findings."
+  wrong:
+    a: "The defect is disclosure placement, not sample size."
+    b: "Burying limits does not transfer responsibility fairly."
+    d: "Fewer limits would worsen the overreliance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

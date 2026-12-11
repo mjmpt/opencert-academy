@@ -1,0 +1,31 @@
+id: cgrc-q-0027
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A diagram draws unlabeled arrows between the portal, a reporting service and a payment processor. Protections cannot be placed. What description element is missing?"
+question: "What missing element prevents correct protection placement?"
+options:
+  - { id: a, text: "More server counts in the inventory" }
+  - { id: b, text: "A higher impact categorization" }
+  - { id: c, text: "A flow register with data type, direction, protocol and protections per flow" }
+  - { id: d, text: "A vendor logo on the diagram" }
+answer: [c]
+explanation:
+  correct: "Unlabeled lines force guessing about sensitivity and trust crossings. A flow register places encryption, authentication and logging where the data actually moves."
+  wrong:
+    a: "Counts do not describe exposure paths."
+    b: "Higher impact raises rigor without fixing the missing flows."
+    d: "Logos communicate nothing about data movement."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

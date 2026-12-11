@@ -1,0 +1,31 @@
+id: encor-q-0084
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two automation systems push interface changes to the same router in the same window. Edits interleave and the final description matches neither change plan, with no error from either client."
+question: "Which NETCONF protection was missing?"
+options:
+  - { id: a, text: "Lock discipline on the datastore so writers serialize edits and conflicts surface deliberately" }
+  - { id: b, text: "Larger candidate timeouts, because longer locks merge conflicting edits automatically" }
+  - { id: c, text: "RESTCONF GET operations, because reads prevent simultaneous writers from editing" }
+  - { id: d, text: "Physical console priority, because NETCONF writers ignore datastore state by design" }
+answer: [a]
+explanation:
+  correct: "NETCONF locks serialize configuration writers. Without lock discipline, interleaved edits can produce an unintended merged result without clear errors."
+  wrong:
+    b: "Longer lock holding worsens contention. It does not merge intent safely by itself."
+    c: "Reads do not serialize writers. Locking is the datastore coordination mechanism."
+    d: "Console access does not replace NETCONF datastore locking for API writers."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040.txt
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

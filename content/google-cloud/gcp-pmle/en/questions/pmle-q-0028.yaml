@@ -1,0 +1,35 @@
+id: pmle-q-0028
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tuning series stops improving the held out metric beyond noise, yet the team keeps launching trials."
+question: "What does disciplined experiment management recommend?"
+options:
+  - { id: a, text: "Delete losing runs to reduce clutter" }
+  - { id: b, text: "Rename all runs as final candidates" }
+  - { id: c, text: "Keep the losing run records and redirect effort to data or features" }
+  - { id: d, text: "Increase trial count until a winner appears by chance" }
+answer: [c]
+explanation:
+  correct: "Flat returns signal a stop rule, and retained losing records prevent repeat experiments while effort moves to data improvements."
+  wrong:
+    a: "Deleting history guarantees repeated failed experiments."
+    b: "Renaming hides the exploration state reviewers need."
+    d: "More trials on a flat curve buy noise winners at real cost."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments
+    title: "Introduction to Gemini platform Experiments (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini platform Experiments"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/run-training-job-experiments
+    title: "Run training job with experiment tracking (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Run training job with experiment tracking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

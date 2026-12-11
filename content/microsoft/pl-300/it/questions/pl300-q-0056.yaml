@@ -1,0 +1,16 @@
+id: pl300-q-0056
+exam: pl-300
+lang: it
+scenario: "Una scheda mostra 1.2 senza unità, e la riunione la rilegge come 1.2 migliaia anziché 1.2 milioni."
+question: "Quale decisione di formattazione è fallita? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La misura necessita di una relazione di calendario" }
+  - { id: b, text: "Il formato numerico e le unità non sono stati impostati per mostrare la scala chiaramente" }
+  - { id: c, text: "La pagina necessita di più slicer" }
+  - { id: d, text: "Il grafico necessita di una linea di tendenza" }
+explanation:
+  correct: "Unità e precisione mancanti nei formati numerici causano letture errate di mille volte quando i valori viaggiano oltre la pagina."
+  wrong:
+    a: "Le relazioni di calendario non controllano le unità di scala visualizzate."
+    c: "Gli slicer filtrano le righe e non impostano la scala numerica."
+    d: "Le linee di tendenza aiutano la direzione e non correggono la visualizzazione delle unità."

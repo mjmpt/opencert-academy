@@ -1,0 +1,31 @@
+id: sscp-q-0025
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "All staff completed an annual online course, yet invoice fraud succeeds because nobody remembers how to report payment change emails."
+question: "What programme gap explains the failure?"
+options:
+  - { id: a, text: "Awareness was not reinforced and finance lacked role based practised training" }
+  - { id: b, text: "Staff need longer lectures each year" }
+  - { id: c, text: "The fraud emails were too realistic to mention in training" }
+  - { id: d, text: "Course completions were recorded in the wrong portal" }
+answer: [a]
+explanation:
+  correct: "Generic completion did not build a memorable reporting habit for all staff or rehearsed validation steps for finance."
+  wrong:
+    b: "Longer annual lectures repeat the same decay pattern without role practice or metrics."
+    c: "Realistic local examples should be used in practice, not avoided."
+    d: "Portal location does not explain behaviour failure under realistic messages."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

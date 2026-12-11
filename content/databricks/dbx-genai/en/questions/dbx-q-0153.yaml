@@ -1,0 +1,35 @@
+id: dbx-q-0153
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Interactive users suffer tail latency although average response time looks healthy."
+question: "Which measurement view exposes the interactive tail problem?"
+options:
+  - { id: a, text: "Copy one dashboard template and averaged satisfaction widget to every deployment" }
+  - { id: b, text: "Report average latency for interactive services and token volume alone for quality" }
+  - { id: c, text: "Match live metrics to each deployment promise, decisions, percentiles, and sampled quality" }
+  - { id: d, text: "Monitor every possible signal by default with no decision or owner attached" }
+answer: [c]
+explanation:
+  correct: "Key metrics follow scenario promises. Public chat needs tail latency and sampled quality, batch services need completion and failure signals, and every metric needs a decision and owner."
+  wrong:
+    a: "Shared templates blind each scenario to the failures its own promise cares about."
+    b: "Averages hide tail pain and volume never measures whether answers stayed correct."
+    d: "Unowned signal floods produce dashboards nobody acts on during incidents."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+    title: "Set up production monitoring (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["production monitoring"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

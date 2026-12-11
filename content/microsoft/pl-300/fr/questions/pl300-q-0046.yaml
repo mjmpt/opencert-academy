@@ -1,0 +1,16 @@
+id: pl300-q-0046
+exam: pl-300
+lang: fr
+scenario: "Une page de rapport met plus d'une minute à s'afficher. L'équipe a deviné les corrections pendant des semaines."
+question: "Quelle est la première étape professionnelle ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Ajouter plus de mesures à la page" }
+  - { id: b, text: "Republier en fin de journée" }
+  - { id: c, text: "Activer le filtrage bidirectionnel partout" }
+  - { id: d, text: "Enregistrer la page dans Performance Analyzer et inspecter les durées par visuel" }
+explanation:
+  correct: "Performance Analyzer classe les visuels par temps de requête DAX et temps d'affichage, en remplaçant les conjectures par des preuves."
+  wrong:
+    a: "Plus de mesures augmentent le coût de la page avant que le fautif soit connu."
+    b: "Republier répète les mêmes requêtes déjà lentes."
+    c: "Le filtrage bidirectionnel modifie la propagation et ajoute souvent un coût sans diagnostic."

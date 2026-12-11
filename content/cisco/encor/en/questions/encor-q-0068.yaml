@@ -1,0 +1,31 @@
+id: encor-q-0068
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Flexible NetFlow deployment has a record and monitor defined, but a collector receives nothing. Local cache entries are growing on the WAN interface, pointing to an exporter destination that routes nowhere."
+question: "Which chain block isolates the fault?"
+options:
+  - { id: a, text: "Flow record key fields, because growing cache entries prove the destination is wrong" }
+  - { id: b, text: "Interface direction, because cache growth means input monitoring was applied outbound" }
+  - { id: c, text: "Active timeout value, because long flows would eventually create collector records silently" }
+  - { id: d, text: "Exporter destination or transport path, because local creation works while collector delivery fails" }
+answer: [d]
+explanation:
+  correct: "Growing local cache with collector silence separates record creation from export delivery. Destination, routing, ACL or transport on the exporter path is the fault family."
+  wrong:
+    a: "Key fields shape aggregation. They do not explain a destination that receives no exported records while cache grows."
+    b: "Direction affects which traffic enters the cache. Growth in the monitored direction rules out a pure direction absence."
+    c: "Timeouts age entries periodically. They do not make a reachable collector permanently silent by themselves."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3954.txt
+    title: "RFC 3954, Cisco Systems NetFlow Services Export Version 9 (IETF)"
+    checked: 2026-12-10
+    expect: ["NetFlow Services Export Version 9"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

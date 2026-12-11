@@ -1,0 +1,31 @@
+id: sap-q-0020
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Twenty VPCs in four accounts need segmented routing to a shared services VPC and to on premises sites, with development VPCs unable to reach production VPCs."
+question: "Which hub design provides transitive segmented routing across accounts?"
+options:
+  - { id: a, text: "A full mesh of VPC peering connections managed per pair" }
+  - { id: b, text: "A transit gateway in a network account shared through RAM, with separate route tables per environment class" }
+  - { id: c, text: "Routing all inter VPC traffic through a public internet gateway" }
+  - { id: d, text: "One flat VPC containing every workload directly" }
+answer: [b]
+explanation:
+  correct: "A shared transit gateway hub routes transitively, and route table segmentation enforces environment separation across accounts."
+  wrong:
+    a: "Peering is not transitive and a full mesh does not scale to twenty VPCs."
+    c: "Public internet routing for private inter VPC traffic breaks isolation and privacy."
+    d: "One flat VPC collapses account boundaries and segmentation."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+    title: "How AWS Transit Gateway works (Amazon VPC)"
+    checked: 2026-12-10
+    expect: ["transit gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

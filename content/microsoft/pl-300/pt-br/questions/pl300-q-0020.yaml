@@ -1,0 +1,15 @@
+id: pl300-q-0020
+exam: pl-300
+lang: pt-br
+scenario: "Orders precisa manter cada linha mesmo quando a consulta de cliente não tem correspondência. Pedidos sem correspondência precisam de revisão, não de exclusão."
+question: "Quais duas escolhas combinam? (Escolha duas.)"
+options:
+  - { id: a, text: "Inner join de Orders para Customers" }
+  - { id: b, text: "Left outer join de Orders para Customers" }
+  - { id: c, text: "Expandir apenas os campos de cliente de que o modelo precisa" }
+  - { id: d, text: "Excluir linhas de cliente nulas após expandir" }
+explanation:
+  correct: "Um left outer join preserva todas as linhas de pedido, e expandir apenas os campos de consulta necessários mantém o fato enxuto enquanto os nulos ficam visíveis para revisão."
+  wrong:
+    a: "Um inner join exclui pedidos cuja consulta de cliente falha."
+    d: "Excluir linhas nulas remove receita que precisa ser revisada."

@@ -1,0 +1,16 @@
+id: sscp-q-0039
+exam: isc2-sscp
+lang: es
+scenario: "Se propone una confianza federada de mantenimiento para sistemas de finanzas porque la tecnología de inicio funciona bien para tickets de planta."
+question: "¿Por qué debe rechazarse esa ampliación tal como está formulada?"
+options:
+  - { id: a, text: "Los proveedores de origen no pueden afirmar grupos con fiabilidad en ningún lugar" }
+  - { id: b, text: "La federación nunca funciona entre organizaciones" }
+  - { id: c, text: "La confianza debe limitarse por servicio y rol, y finanzas necesita una aprobación de riesgo y un mapeo separados" }
+  - { id: d, text: "A los usuarios de finanzas no les gustan estéticamente los portales" }
+explanation:
+  correct: "Cada servicio dependiente necesita un mapeo limitado de reclamaciones, roles de privilegio mínimo y decisiones de riesgo apropiadas para sus datos."
+  wrong:
+    a: "Las afirmaciones pueden ser fiables cuando los metadatos y contratos son sólidos."
+    b: "La federación funciona cuando está limitada y gobernada correctamente."
+    d: "La preferencia del usuario no es aquí la objeción de seguridad."

@@ -1,0 +1,31 @@
+id: sscp-q-0088
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts verify a downloaded update has not changed by comparing a published SHA 256 fingerprint."
+question: "What service does the fingerprint provide?"
+options:
+  - { id: a, text: "Confidentiality of the update contents" }
+  - { id: b, text: "Integrity detection when the computed fingerprint matches the trusted reference" }
+  - { id: c, text: "Origin proof without trusting the fingerprint source" }
+  - { id: d, text: "Password storage safety" }
+answer: [b]
+explanation:
+  correct: "Hashes fingerprint data for integrity checks against a trusted expected value."
+  wrong:
+    a: "Fingerprints reveal no secrecy protection for contents."
+    c: "Trust in the reference source still matters for authenticity."
+    d: "Fast hashes are unsuitable for password storage."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    title: "NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)"
+    checked: 2026-12-10
+    expect: ["Transitioning the Use of Cryptographic Algorithms and Key Lengths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

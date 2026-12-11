@@ -1,0 +1,16 @@
+id: encor-q-0049
+exam: encor
+lang: ja
+scenario: "EIGRP ルーターが successor 次ホップを失います。feasible successor が存在します。隣接機器の reported distance が現在の feasible distance より低いためです。バックアップ経路はほぼ即座に有効になります。"
+question: "どの DUAL 概念が速いローカル切り替えを説明しますか。"
+options:
+  - { id: a, text: "サマリーが即座にバックアップ ルートをインストールするため、OSPF エリア境界サマライゼーションです" }
+  - { id: b, text: "プロバイダー属性が feasible 次ホップに印を付けるため、BGP コミュニティです" }
+  - { id: c, text: "スパニングツリーがレイヤ3 バックアップを事前計算するため、loop guard 状態です" }
+  - { id: d, text: "feasible successor により満たされた feasibility 条件であり、ネットワーク クエリを回避します" }
+explanation:
+  correct: "DUAL は、feasible successor の reported distance が feasible distance より低いときに、ローカルで feasible successor へ切り替えることができます。その条件ではアクティブ クエリは不要です。"
+  wrong:
+    a: "OSPF 仕組みは EIGRP successor や feasible distance に名前を付けません。"
+    b: "BGP 属性はドメイン間ポリシーを制御します。DUAL バックアップ選択を支配しません。"
+    c: "スパニングツリー guard はレイヤ2 ポートを保護します。EIGRP feasible successor は計算しません。"

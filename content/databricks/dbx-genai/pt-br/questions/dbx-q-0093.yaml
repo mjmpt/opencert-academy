@@ -1,0 +1,16 @@
+id: dbx-q-0093
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma chave de provedor externo está em uma célula de notebook copiada para documentos compartilhados."
+question: "Como a credencial externa deve ser tratada no desenho de serviço?"
+options:
+  - { id: a, text: "Conceda a cada usuário do espaço de trabalho direitos manage sobre o endpoint por conveniência operacional" }
+  - { id: b, text: "Execute recuperação e ferramentas sob uma única identidade poderosa de endpoint para todos os chamadores" }
+  - { id: c, text: "Conceda direitos estreitos de consulta ao endpoint e preserve direitos de chamadores em recursos governados a jusante" }
+  - { id: d, text: "Embuta chaves externas de API como literais em código de cadeia para configuração simples" }
+explanation:
+  correct: "Permissão de endpoint bloqueia invocação, enquanto privilégios a jusante governam índices, tabelas e funções. Direitos de chamadores preservados por recurso evitam um túnel privilegiado, e segredos vivem em armazenamento governado."
+  wrong:
+    a: "Direitos amplos de manage permitem a chamadores substituir o que usuários aprovados recebem do endpoint."
+    b: "Uma identidade túnel recupera trechos restritos que seus chamadores nunca poderiam abrir diretamente."
+    d: "Chaves literais viajam com código e artefatos para cada ambiente e versão."

@@ -1,0 +1,35 @@
+id: genl-q-0068
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fine tuning job idles at zero utilisation for six hours after a stalled checkpoint write. No alert fires because the process still exists."
+question: "Which signal and response belong in the runbook?"
+options:
+  - { id: a, text: "Restart the cluster from scratch immediately without logs" }
+  - { id: b, text: "Wait for the scheduled morning review to mention the stall" }
+  - { id: c, text: "Checkpoint age and utilisation heartbeats, with a safe pause or inspect action and escalation to the senior engineer at the agreed threshold" }
+  - { id: d, text: "Lower all alert thresholds to zero so every metric pages continuously" }
+answer: [c]
+explanation:
+  correct: "Staleness and utilisation signals catch silent stalls, and runbooks define safe actions plus escalation evidence in advance."
+  wrong:
+    a: "Blind restarts destroy checkpoint and log evidence needed to understand the stall."
+    b: "Morning reviews are far too slow for wasted accelerator hours and blocked experiments."
+    d: "Zero thresholds create alert noise that trains teams to ignore the channel."
+sources:
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+  - url: https://docs.python.org/3/library/index.html
+    title: "Python Standard Library (Python.org)"
+    checked: 2026-12-10
+    expect: ["python standard library"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

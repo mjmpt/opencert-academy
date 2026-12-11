@@ -1,0 +1,31 @@
+id: pde-q-0043
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two rival clickstream tables claim authority, schemas carry no business descriptions, and AI tools invent joins. Owners are blank in every inventory."
+question: "Which governance layer resolves the confusion?"
+options:
+  - { id: a, text: "Anonymous publication of both tables as authoritative" }
+  - { id: b, text: "Search keywords added by each analyst locally" }
+  - { id: c, text: "Catalog entries in Knowledge Catalog with owners, descriptions, and classifications for curated assets" }
+  - { id: d, text: "A larger bucket with more naming conventions" }
+answer: [c]
+explanation:
+  correct: "Catalog stewardship with ownership and meaning identifies the authoritative asset and grounds consumers and tools."
+  wrong:
+    a: "Dual authority preserves the conflict."
+    b: "Local keywords do not govern a shared estate."
+    d: "Naming rules do not assign authority or business meaning."
+sources:
+  - url: https://cloud.google.com/dataplex/docs/introduction
+    title: "Knowledge Catalog introduction (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Knowledge Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

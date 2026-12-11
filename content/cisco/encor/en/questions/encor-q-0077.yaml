@@ -1,0 +1,31 @@
+id: encor-q-0077
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team pushes an SSH hardening template to twelve pilot switches through Catalyst Center. The controller reports success on all twelve, then an engineer verifies VTY transport input ssh on one device."
+question: "Why verify on the device after a successful controller result?"
+options:
+  - { id: a, text: "Controller success replaces device state, so local verification can never add evidence" }
+  - { id: b, text: "Templates express intent and commit results, while running device state is the operational proof" }
+  - { id: c, text: "SSH settings exist only in the controller database and never reach switches" }
+  - { id: d, text: "Compliance views forward user traffic and therefore prove VTY configuration automatically" }
+answer: [b]
+explanation:
+  correct: "Controller workflows apply and report/configuration intent. The device running configuration remains the authoritative proof of live state."
+  wrong:
+    a: "A commit report is useful evidence, but local state can differ through exceptions, failures or manual edits."
+    c: "Templates resolve and push device configuration. SSH policy lives in device running state after application."
+    d: "Dashboards aggregate telemetry. They do not substitute for reading the configured line state."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6241.txt
+    title: "RFC 6241, Network Configuration Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

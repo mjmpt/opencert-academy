@@ -1,0 +1,35 @@
+id: j25-q-0021
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A class declares one explicit constructor taking a member identifier. Later code tries to create the class with the no argument form the compiler used to supply."
+question: "Why does the no argument creation now fail?"
+options:
+  - { id: a, text: "The default constructor was removed because declaring any constructor suppresses the compiler supplied one" }
+  - { id: b, text: "The class became abstract when the first constructor was declared" }
+  - { id: c, text: "The identifier constructor is private by default and blocks other forms" }
+  - { id: d, text: "No argument constructors are illegal once a class has fields" }
+answer: [a]
+explanation:
+  correct: "The compiler supplies a no argument default constructor only when the class declares no constructors at all. Declaring the identifier constructor removes the default, so callers must use the declared form or the class must declare a no argument constructor explicitly."
+  wrong:
+    b: "Declaring a constructor does not make a class abstract. Instantiation fails only for the specific no argument call shape, while the declared constructor form still creates objects normally."
+    c: "A declared constructor without a modifier has package access and does not block sibling constructors. Other constructor forms can coexist through overloading, including an explicitly declared no argument one."
+    d: "A no argument constructor is ordinary code and compiles beside fields without difficulty. The failure comes from the suppression rule for generated constructors, not from any ban involving fields."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html
+    title: "Providing Constructors for Your Classes (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["providing constructors"]
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html
+    title: "Classes (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["class declarations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

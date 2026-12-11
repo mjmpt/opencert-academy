@@ -1,0 +1,31 @@
+id: sscp-q-0014
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall rule was changed during an incident, the service recovered, and the change was never recorded. Months later nobody knows why the rule exists."
+question: "What should happen under control maintenance?"
+options:
+  - { id: a, text: "Delete all undocumented rules during business hours without testing" }
+  - { id: b, text: "Ask the original engineer from memory a year later when convenient" }
+  - { id: c, text: "Leave the rule because it causes no visible outage" }
+  - { id: d, text: "Document the emergency change promptly, assess whether it stays, and update the record" }
+answer: [d]
+explanation:
+  correct: "Emergency changes still need prompt records, retrospective assessment and updated baselines so mystery rules do not persist by neglect."
+  wrong:
+    a: "Untested mass deletion could break legitimate flows the rule may now support."
+    b: "Memory a year later is unreliable and leaves the gap open."
+    c: "Silent persistence leaves unknown exposure and defeats audit traceability."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

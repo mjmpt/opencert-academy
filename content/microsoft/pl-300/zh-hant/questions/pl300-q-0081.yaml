@@ -1,0 +1,16 @@
+id: pl300-q-0081
+exam: pl-300
+lang: zh-hant
+scenario: "在服務中建立部署管線階段所用的容器，使用 ____ 工作區。"
+question: "請補全術語：每個管線階段指派一 ____ 來容納其項目。"
+options:
+  - { id: a, text: "dataset" }
+  - { id: b, text: "bookmark" }
+  - { id: c, text: "slicer" }
+  - { id: d, text: "workspace" }
+explanation:
+  correct: "部署管線階段指派工作區，因此每個階段持有自己的一組已部署項目。"
+  wrong:
+    a: "資料集是工作區內的項目，不是階段容器。"
+    b: "書籤是報表內的已儲存畫面。"
+    c: "切片器是視覺效果篩選，不是階段容器。"

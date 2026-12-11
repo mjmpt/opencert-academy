@@ -1,0 +1,31 @@
+id: a86-q-0083
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A switch is replaced during a change and the inventory record still lists the old serial, address and firmware for two terms. The next engineer works from the stale record twice."
+question: "Which management rule prevents the recurrence?"
+options:
+  - { id: a, text: "Audit records once every three years" }
+  - { id: b, text: "Keep records in the installer personal notebook only" }
+  - { id: c, text: "Update the inventory record in the same change that replaces the device, with version and brief proof attached" }
+  - { id: d, text: "Trust serial numbers printed on purchase orders forever" }
+answer: [c]
+explanation:
+  correct: "Records are infrastructure when updated per change. Stale inventory directly causes wrong addressing and monitoring actions later."
+  wrong:
+    a: "Triennial audits leave years of operational decisions based on archaeology."
+    b: "Personal notebooks fail handover and sickness cover immediately."
+    d: "Purchase paperwork describes intent at buying time, not installed state years later."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

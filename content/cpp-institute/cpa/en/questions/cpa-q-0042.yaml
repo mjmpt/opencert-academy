@@ -1,0 +1,31 @@
+id: cpa-q-0042
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A loader throws before completing its try block and handlers follow."
+question: "What prints after a throw of runtime_error from the first statement in the try block?"
+options:
+  - { id: a, text: "Statements after the throw in the try block still run" }
+  - { id: b, text: "The matching runtime_error handler runs and later try statements are skipped" }
+  - { id: c, text: "The catch-all handler always runs first" }
+  - { id: d, text: "The program terminates whenever any handler exists" }
+answer: [b]
+explanation:
+  correct: "Exceptions transfer to the first matching catch handler, and the rest of the try block does not run for that throw."
+  wrong:
+    a: "A throw transfers control out of the try block at once, skipping the remaining statements in that block."
+    c: "Handlers are tested in written order and the first match wins; catch-all must be last."
+    d: "Termination follows only when no matching handler is found on the propagation path."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/try-throw-and-catch-statements-cpp
+    title: "try, throw, and catch Statements (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["try block", "catch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

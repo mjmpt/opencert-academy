@@ -1,0 +1,31 @@
+id: cpa-q-0085
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A calibration field is private and main tries to write it directly."
+question: "What happens when main contains sensor.calibration = 5 for a private calibration member?"
+options:
+  - { id: a, text: "It compiles because main created the object" }
+  - { id: b, text: "It is a compile error outside the class interface" }
+  - { id: c, text: "It compiles and bypasses invariants by design" }
+  - { id: d, text: "It becomes a friend automatically" }
+answer: [b]
+explanation:
+  correct: "Private members are reachable only inside the class and its friends, so outside code must use a member function."
+  wrong:
+    a: "Access depends on the member section and the accessing scope, not on which scope created the object."
+    c: "Private access is precisely the mechanism that prevents direct outside writes from bypassing the interface."
+    d: "Friendship requires an explicit friend declaration in the class; creating an object grants nothing."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
+    title: "Constructors (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["member initializer list", "explicit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

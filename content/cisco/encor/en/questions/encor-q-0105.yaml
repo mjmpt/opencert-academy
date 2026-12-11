@@ -1,0 +1,31 @@
+id: encor-q-0105
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script defines a function collect_device that returns a dictionary, then loops over hostnames and prints the function result for each host. One host dictionary has status down and the conditional alert branch executes for that host only."
+question: "Which components control the output behavior?"
+options:
+  - { id: a, text: "Loop iteration, dictionary key access, function return value and conditional branch on status" }
+  - { id: b, text: "Import order alone, because functions run when defined without call sites" }
+  - { id: c, text: "String formatting, because formatted text changes dictionary contents during iteration" }
+  - { id: d, text: "File permissions, because print output depends on script ownership" }
+answer: [a]
+explanation:
+  correct: "Execution traces through the loop, retrieves each host value, calls the function with that host and branches on the returned status for output."
+  wrong:
+    b: "Functions execute when called. Import presence does not invoke collect_device by itself."
+    c: "Formatting presents values. It does not mutate the source dictionary during the loop."
+    d: "Permissions can block execution in production, but the described logic fault is structural tracing."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python documentation)"
+    checked: 2026-12-10
+    expect: ["defining functions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

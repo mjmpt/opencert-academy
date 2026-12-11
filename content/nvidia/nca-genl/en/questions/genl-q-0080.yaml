@@ -1,0 +1,35 @@
+id: genl-q-0080
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Input and output rails are configured in NeMo Guardrails. After tuning, legitimate refund questions are refused at a rising rate while unsafe probes still slip through occasionally."
+question: "What must be measured before calling the rails successful?"
+options:
+  - { id: a, text: "Only the block rate, because more refusals mean more safety" }
+  - { id: b, text: "Only user complaints, because silent wrong refusals do not matter" }
+  - { id: c, text: "Both error types, harmful content missed and legitimate requests wrongly refused, monitored per audience and language with decisions logged" }
+  - { id: d, text: "Rail presence in the architecture diagram, because deployment equals effectiveness" }
+answer: [c]
+explanation:
+  correct: "Rails are controls requiring regression evidence on false refusals and missed blocks, versioned like other software."
+  wrong:
+    a: "Block rate rising through over refusal punishes users and invites workarounds around the control."
+    b: "Silent refusals erode trust and task completion even when nobody complains aloud."
+    d: "A diagram entry proves installation, not measured behaviour against probes and legitimate traffic."
+sources:
+  - url: https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview
+    title: "NVIDIA NeMo Guardrails Library Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["guardrails", "safety"]
+  - url: https://www.nvidia.com/en-us/ai-trust-center/
+    title: "AI Trust Center (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["responsible ai", "ai trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

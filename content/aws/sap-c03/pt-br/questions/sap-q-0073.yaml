@@ -1,0 +1,16 @@
+id: sap-q-0073
+exam: sap-c03
+lang: pt-br
+scenario: "Um balanceador de carga sandbox roda ocioso por semanas, aprofundando o gasto antes da revisão mensal. O financeiro quer correção dentro do próprio mês em que ocorre."
+question: "Qual combinação alcança controle dentro do mês?"
+options:
+  - { id: a, text: "AWS Budgets por conta e tag, com alertas de limite, mais monitores de detecção de anomalias roteados aos donos" }
+  - { id: b, text: "Um único orçamento organizacional, revisto no fim do mês" }
+  - { id: c, text: "Reuniões trimestrais de reconciliação de faturas" }
+  - { id: d, text: "Desativar permanentemente balanceadores de carga em contas sandbox" }
+explanation:
+  correct: "Orçamentos delimitados, com limites de previsão, e detecção de anomalias, expõem as fugas aos donos, enquanto a remediação dentro do período ainda é possível."
+  wrong:
+    b: "Uma única revisão no fim do mês descobre o desperdício depois que o dinheiro foi gasto."
+    c: "Reuniões trimestrais são mais lentas do que o próprio ciclo de faturamento."
+    d: "Desativar balanceadores sandbox quebra testes legítimos e pune o comportamento errado."

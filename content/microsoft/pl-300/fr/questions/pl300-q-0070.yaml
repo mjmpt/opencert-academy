@@ -1,0 +1,16 @@
+id: pl300-q-0070
+exam: pl-300
+lang: fr
+scenario: "Un responsable veut une ligne d'objectif à un million sur un graphique de ventes mensuelles, sans écrire une mesure réutilisable."
+question: "Quelle fonctionnalité l'ajoute le plus vite ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Un signet" }
+  - { id: b, text: "Un filtre d'exploration" }
+  - { id: c, text: "Une colonne calculée sur la table de faits" }
+  - { id: d, text: "La ligne constante du volet analytique" }
+explanation:
+  correct: "Les lignes de référence du volet analytique telles qu'un objectif constant sont des aides visuelles ajoutées sans changements du modèle."
+  wrong:
+    a: "Les signets stockent des états de page plutôt que de dessiner des lignes de référence."
+    b: "Les filtres d'exploration limitent les pages de détail et ne dessinent rien."
+    c: "Une colonne stockée à la valeur cible gonflerait le fait et exigerait toujours une logique visuelle."

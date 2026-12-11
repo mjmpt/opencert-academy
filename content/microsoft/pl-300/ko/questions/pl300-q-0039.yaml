@@ -1,0 +1,16 @@
+id: pl300-q-0039
+exam: pl-300
+lang: ko
+scenario: "전체 대비 점유율 측정값은 분모에서 Region 슬라이서를 무시해야 하지만 Year 슬라이서는 유지해야 합니다."
+question: "패턴을 완성하십시오. CALCULATE(SUM(FactOrders[Amount]), ____(DimCustomer[Region]))"
+options:
+  - { id: a, text: "SELECTEDVALUE" }
+  - { id: b, text: "ALL" }
+  - { id: c, text: "VALUES" }
+  - { id: d, text: "FILTER" }
+explanation:
+  correct: "Region 열에 대한 ALL은 CALCULATE 안에서 그 열 필터만 지우고 Year 같은 다른 슬라이서는 활성이게 남깁니다."
+  wrong:
+    a: "SELECTEDVALUE는 필터를 지우는 것이 아니라 선택된 값 하나를 반환합니다."
+    c: "VALUES는 필터를 지우는 것이 아니라 보이는 구성원을 반환합니다."
+    d: "FILTER는 필터링된 테이블을 반환하며 여기서 필터 지우기 패턴이 아닙니다."

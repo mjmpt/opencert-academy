@@ -1,0 +1,16 @@
+id: pl300-q-0065
+exam: pl-300
+lang: de
+scenario: "Ein Visual muss Benutzern erlauben, über einen Slicer zwischen Sales, Quantity und Margin umzuschalten."
+question: "Vervollständigen Sie den Namen des DAX-Musters: Die mit NAMEOF-Einträgen gebaute Umschaltliste ist ein ____-Parameter."
+options:
+  - { id: a, text: "MeasureOnly" }
+  - { id: b, text: "SwitchList" }
+  - { id: c, text: "DynamicTable" }
+  - { id: d, text: "Field" }
+explanation:
+  correct: "Ein Feldparameter hält NAMEOF-Verweise auf auswählbare Felder und bindet an ein Visual, sodass ein Slicer sie umschalten kann."
+  wrong:
+    a: "MeasureOnly ist nicht der Typname für Feldparameter in Power BI."
+    b: "SwitchList ist nicht der eingebaute Parametername."
+    c: "DynamicTable ist nicht der Name der Parameterfunktion."

@@ -1,0 +1,16 @@
+id: sap-q-0019
+exam: sap-c03
+lang: pt-br
+scenario: "O software de controle de fábrica deve continuar rodando durante uma interrupção de WAN de vários dias. A análise pode esperar pelo link, mas o controle local não pode."
+question: "Qual padrão de posicionamento atende ao requisito de operação local?"
+options:
+  - { id: a, text: "Mover o software de controle para uma Region distante e aceitar a interrupção durante a perda da WAN" }
+  - { id: b, text: "Rodar a carga de controle localmente, opcionalmente em AWS Outposts sob gerenciamento em nuvem, com replicação em nuvem para os dados de análise" }
+  - { id: c, text: "Parar o software de controle durante interrupções e reiniciá-lo manualmente depois" }
+  - { id: d, text: "Hospedar o software de controle em um servidor público de sites" }
+explanation:
+  correct: "A operação local, com gerenciamento opcional pelo Outposts, mantém o controle rodando sem a WAN, enquanto a replicação de dados ainda alcança a análise em nuvem quando o link retornar."
+  wrong:
+    a: "A hospedagem distante torna o controle local dependente do próprio link que falha."
+    c: "Parar as funções de controle durante interrupções viola o requisito de continuidade."
+    d: "A hospedagem pública não tem relação com o requisito e introduz exposição inaceitável."

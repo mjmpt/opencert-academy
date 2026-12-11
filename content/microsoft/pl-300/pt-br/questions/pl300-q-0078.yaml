@@ -1,0 +1,17 @@
+id: pl300-q-0078
+exam: pl-300
+lang: pt-br
+scenario: "As partes interessadas citam médias para cada pergunta em uma reunião de direção."
+question: "Quais duas combinações de estatística para pergunta estão corretas? (Escolha duas.)"
+options:
+  - { id: a, text: "Tamanho típico do pedido sob distorção pede uma soma de todos os pedidos" }
+  - { id: b, text: "Perguntas de faixa futura pedem apenas uma linha constante" }
+  - { id: c, text: "Perguntas de nível de serviço pedem apenas a média" }
+  - { id: d, text: "Tamanho típico do pedido sob distorção pede uma mediana" }
+  - { id: e, text: "Perguntas de dispersão e de nível de serviço pedem um percentil" }
+explanation:
+  correct: "Medianas descrevem valores típicos sob distorção, e percentis respondem a perguntas de dispersão e de limiar que as médias escondem."
+  wrong:
+    a: "Uma soma geral responde a perguntas de total, não ao tamanho típico do pedido."
+    b: "Faixas futuras vêm de previsões com faixas, não de linhas constantes."
+    c: "Médias escondem o comportamento da cauda do qual os níveis de serviço dependem."

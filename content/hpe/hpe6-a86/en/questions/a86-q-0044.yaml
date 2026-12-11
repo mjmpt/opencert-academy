@@ -1,0 +1,31 @@
+id: a86-q-0044
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A provider operates forty closets for three customers and must prove consistent configuration and uptime. A single site technician in another estate prefers hands on control of one closet."
+question: "Which management pairing fits both estates?"
+options:
+  - { id: a, text: "CLI hand edits everywhere for both estates" }
+  - { id: b, text: "Web GUI only, with no CLI skills retained anywhere" }
+  - { id: c, text: "No monitoring tools, because link lights prove uptime" }
+  - { id: d, text: "Central fleet management for the provider estate and local CLI or web GUI operation for the single site" }
+answer: [d]
+explanation:
+  correct: "Fleet scale needs cloud templates, monitoring and conformance evidence, while a single site operates well with local CLI or GUI control. Tooling follows operating model."
+  wrong:
+    a: "Hand edits across forty closets guarantee drift and unverifiable results."
+    b: "Removing CLI literacy removes the reference diagnostic interface."
+    c: "Link lights cannot prove configuration, uptime history or capacity trends."
+sources:
+  - url: https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6100-switch-series/p/1013114991
+    title: "HPE Networking CX6100 Switch Series (HPE)"
+    checked: 2026-12-10
+    expect: ["CX6100"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

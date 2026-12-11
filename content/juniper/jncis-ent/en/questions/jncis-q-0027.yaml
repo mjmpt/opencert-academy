@@ -1,0 +1,35 @@
+id: jncis-q-0027
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A desk port connects a phone with a built in switch and a PC, giving three learned MAC addresses. Security sets interface-mac-limit 3 with drop-and-log. A visitor hub then adds a fourth source."
+question: "What is the expected result for the fourth source?"
+options:
+  - { id: a, text: "All desk traffic stops until the limit is raised" }
+  - { id: b, text: "The port becomes a trunk" }
+  - { id: c, text: "Frames from the fourth source are dropped and logged; existing sources keep working" }
+  - { id: d, text: "The first three entries age out immediately" }
+answer: [c]
+explanation:
+  correct: "MAC limiting with a drop action contains excess sources while preserving allowed entries. Drop-and-log makes the violation visible in counters and logs. Shutdown would be a different packet action with a harsher availability cost."
+  wrong:
+    a: "That describes a shutdown action, not drop-and-log."
+    b: "Port mode does not change on a MAC limit hit."
+    d: "Entries age by timer, not by a limit hit."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/layer-2-understanding.html
+    title: "Layer 2 Networking (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Layer 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dbx-q-0122
+exam: dbx-genai
+lang: pt-br
+scenario: "Preferências de uma interação surgem sem serem pedidas em conversas posteriores sem relação."
+question: "Qual falha de escopo explica carregamento indesejado de preferências entre conversas?"
+options:
+  - { id: a, text: "Guarde estado de sessão e memória durável como registros governados com chave, com retenção e caminhos de exclusão" }
+  - { id: b, text: "Mantenha estado intermediário apenas em texto de prompt entre reinicializações e novas tentativas" }
+  - { id: c, text: "Mescle transcrições de sessão e preferências de longo prazo em uma única loja indiferenciada" }
+  - { id: d, text: "Anexe resultados de etapas sob nova tentativa para etapas posteriores lerem duplicadas como atuais" }
+explanation:
+  correct: "Sessões delimitam uma interação e memória persiste entre conversas sob consentimento. Lojas estruturadas com chave sobrevivem a reinicializações, apoiam retomada idempotente e carregam disciplina de retenção mais exclusão."
+  wrong:
+    b: "Texto de prompt é uma renderização, então reinicializações e novas tentativas corrompem estado guardado apenas ali."
+    c: "Escopos mesclados vazam contexto de trabalho para memória durável e perdem limites de sessão."
+    d: "Anexar sob nova tentativa duplica resultados intermediários que leitores não distinguem."

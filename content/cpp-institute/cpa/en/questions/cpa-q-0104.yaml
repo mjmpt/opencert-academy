@@ -1,0 +1,31 @@
+id: cpa-q-0104
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A base pointer actually holding a pure base object is static_cast down to a derived pointer and a derived only member is called."
+question: "What is wrong with this recovery pattern?"
+options:
+  - { id: a, text: "Nothing, static_cast verifies the dynamic type" }
+  - { id: b, text: "The cast compiles but the derived call is undefined behaviour since no derived part exists" }
+  - { id: c, text: "The cast is ill formed for related types" }
+  - { id: d, text: "dynamic_cast would behave identically" }
+answer: [b]
+explanation:
+  correct: "A blind downcast can fabricate a derived handle to a pure base object, leaving derived member calls without a valid object."
+  wrong:
+    a: "static_cast performs no run time dynamic type verification for the downcast."
+    c: "Downcasts between related class types are expressible with static_cast, which is why the safety burden falls on the programmer."
+    d: "dynamic_cast would return nullptr for this mismatch and allow a guarded branch instead of an invalid call."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator
+    title: "dynamic_cast Operator (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["dynamic_cast", "downcast"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

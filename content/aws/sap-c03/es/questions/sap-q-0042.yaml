@@ -1,0 +1,16 @@
+id: sap-q-0042
+exam: sap-c03
+lang: es
+scenario: "Una aplicación cifra registros con una clave de datos, luego cifra esa clave de datos con una clave KMS. Una persona auditora pregunta por qué rotar la clave KMS no exige recifrar cada registro."
+question: "¿Qué mecanismo explica el diseño?"
+options:
+  - { id: a, text: "Cifrado en sobre: solo las claves de datos se recifran bajo el material nuevo de la clave maestra, los registros permanecen cifrados bajo sus claves de datos" }
+  - { id: b, text: "KMS descifra y recifra automáticamente cada objeto cada noche" }
+  - { id: c, text: "Los registros nunca se cifraron, solo sus nombres de archivo" }
+  - { id: d, text: "La rotación elimina claves viejas de datos para que los registros se vuelvan ilegibles por diseño" }
+explanation:
+  correct: "El cifrado en sobre envuelve claves de datos en lugar de datos masivos, así que la rotación de la clave maestra reenvuelve claves de datos sin tocar cada carga útil de registro."
+  wrong:
+    b: "La rotación KMS no descifra cada noche datos de clientes en reposo de forma masiva."
+    c: "Los registros mismos se cifran con claves de datos en cifrado en sobre."
+    d: "Eliminar claves de datos destruiría el acceso, lo contrario de la intención de la rotación."

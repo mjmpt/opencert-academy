@@ -1,0 +1,17 @@
+id: pl300-q-0080
+exam: pl-300
+lang: fr
+scenario: "Un prestataire a ouvert du contenu financier après l'envoi d'un lien de dossier pour une revue rapide. Le nettoyage commence."
+question: "Quelles deux premières actions appartiennent au nettoyage ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Révoquer le lien de dossier exposé" }
+  - { id: b, text: "Revoir les rôles d'espace de travail et les partages d'éléments pour les accès involontaires" }
+  - { id: c, text: "Renommer le titre du rapport" }
+  - { id: d, text: "Ajouter plus de signets pour le prestataire" }
+  - { id: e, text: "Réécrire les mesures pour masquer les valeurs financières" }
+explanation:
+  correct: "Arrêter le chemin d'exposition et auditer qui d'autre détient un accès involontaire précèdent les changements cosmétiques ou de mesures."
+  wrong:
+    c: "Renommer ne modifie pas qui peut atteindre le contenu."
+    d: "Les signets ne contrôlent pas l'accès du public."
+    e: "Les réécritures de mesures ne réparent pas les chemins de partage."

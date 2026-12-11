@@ -1,0 +1,35 @@
+id: genl-q-0004
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retailer analysis finds late deliveries associated with lower repeat purchase rates. The senior analyst asks you to assess the pattern before the team acts on it."
+question: "What is the correct next step?"
+options:
+  - { id: a, text: "Announce the cause already identified and extend the delivery promise for all orders" }
+  - { id: b, text: "Mine more associations from the same unprepared tables until a stronger pattern appears" }
+  - { id: c, text: "Validate the association on a later holdout period and check confounders such as a carrier change or stock shortage in the same window" }
+  - { id: d, text: "Report only the statistical significance because the effect size is secondary detail" }
+answer: [c]
+explanation:
+  correct: "A pattern becomes an insight only after holdout validation and confounder checks, with effect size reported next to any significance measure."
+  wrong:
+    a: "The association may share a third cause, so announcing a cause now risks acting on a coincidence."
+    b: "More mining on unprepared data manufactures patterns from duplicates, test accounts, and mixed timezones."
+    d: "A tiny effect can be statistically real while remaining commercially irrelevant, so size must be reported."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

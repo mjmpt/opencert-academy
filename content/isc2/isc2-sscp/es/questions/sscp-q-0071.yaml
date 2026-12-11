@@ -1,0 +1,16 @@
+id: sscp-q-0071
+exam: isc2-sscp
+lang: es
+scenario: "El correo está comprometido durante la respuesta al ransomware, pero quienes responden siguen coordinando correcciones dentro de las mismas cuentas de buzón."
+question: "¿Qué brecha de preparación queda expuesta?"
+options:
+  - { id: a, text: "La numeración lenta de tickets" }
+  - { id: b, text: "Demasiadas listas impresas de contactos" }
+  - { id: c, text: "Ningún canal preparado de comunicación fuera de banda para incidentes" }
+  - { id: d, text: "Memoria insuficiente en servidores" }
+explanation:
+  correct: "La preparación incluye rutas alternativas de comunicación cuando el correo principal no puede confiarse."
+  wrong:
+    a: "Los números de ticket no restauran una comunicación confiable."
+    b: "Las listas impresas ayudan a los contactos pero no sustituyen un canal confiable."
+    d: "La memoria no explica una coordinación comprometida."

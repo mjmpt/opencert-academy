@@ -1,0 +1,31 @@
+id: sscp-q-0017
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance records show laptops purchased, network scans show fewer devices, and a storage cage holds unlabelled drives."
+question: "What should the asset process do next?"
+options:
+  - { id: a, text: "Reconcile purchases, discovery and physical counts into one owned register" }
+  - { id: b, text: "Dispose of the cage contents without labelling questions" }
+  - { id: c, text: "Ask users which laptops they remember seeing" }
+  - { id: d, text: "Trust finance totals as the complete inventory" }
+answer: [a]
+explanation:
+  correct: "Reconciliation across finance, discovery and physical views finds unknown and missing assets that any single source misses."
+  wrong:
+    b: "Unlabelled drives may hold regulated data and need classification before disposal."
+    c: "Memory checks are incomplete substitutes for systematic reconciliation."
+    d: "Purchase records alone miss arrivals, loans, losses and unregistered devices."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

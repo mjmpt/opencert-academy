@@ -1,0 +1,16 @@
+id: sap-q-0035
+exam: sap-c03
+lang: pt-br
+scenario: "Relatórios de fim de mês rodam contra a primária de pedidos e deixam o checkout lento. Os relatórios toleram dados com minutos de idade, enquanto as gravações de checkout devem ver dados atuais."
+question: "Como a carga de leitura deve ser separada?"
+options:
+  - { id: a, text: "Apontar os relatórios para uma réplica de leitura, replicada de forma assíncrona, ou para uma cópia em warehouse, mantendo as gravações na primária" }
+  - { id: b, text: "Apontar as gravações de checkout para a réplica de leitura, por equilíbrio" }
+  - { id: c, text: "Rodar os relatórios na primária, com bloqueios de maior prioridade" }
+  - { id: d, text: "Copiar o banco de dados inteiro para notebooks, para relatórios" }
+explanation:
+  correct: "Uma réplica assíncrona ou warehouse atende aos relatórios sem concorrer com as gravações transacionais, aceitando o atraso medido para a atualidade dos relatórios."
+  wrong:
+    b: "Réplicas não aceitam o fluxo de gravações neste padrão, para equilibrar o checkout."
+    c: "Bloqueios de prioridade na primária ainda fazem relatórios e checkout compartilharem o mesmo recurso."
+    d: "Cópias em notebooks são descontroladas, desatualizadas e um risco de governança."

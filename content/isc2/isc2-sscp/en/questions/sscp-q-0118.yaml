@@ -1,0 +1,31 @@
+id: sscp-q-0118
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A stronger unknown clinic network appears in the car park, and traced cabling leads to a waiting room wall port."
+question: "Which wireless problem is indicated?"
+options:
+  - { id: a, text: "Guest portal branding" }
+  - { id: b, text: "Normal roaming between authorised points" }
+  - { id: c, text: "Enterprise authentication working correctly" }
+  - { id: d, text: "Rogue access point on a wired uplink mimicking the clinic name" }
+answer: [d]
+explanation:
+  correct: "Unauthorised radios on live ports can mimic trusted names and bridge attackers into internal networks."
+  wrong:
+    a: "Portal branding does not explain a physical uplink."
+    b: "Authorised roaming uses inventoried access points."
+    c: "Correct enterprise authentication does not create unknown traced rogue hardware."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

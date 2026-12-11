@@ -1,0 +1,35 @@
+id: dbx-q-0002
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A classified ticket returns the right category word inside a sentence that also contains an apology and a follow up question."
+question: "What change most directly prevents explanatory prose from breaking the ticket record?"
+options:
+  - { id: a, text: "Specify named fields with allowed values and one example object, then validate the reply in code" }
+  - { id: b, text: "Ask the model to be careful and return a short paragraph the workflow can interpret" }
+  - { id: c, text: "List the required fields in prose with no example and no allowed values" }
+  - { id: d, text: "Accept the longest explanation as the answer and strip punctuation before parsing" }
+answer: [a]
+explanation:
+  correct: "A formatted response is a contract with its consumer. Named fields, enumerated values, a concrete example, and code validation make compliance testable, while prose requests leave parsing to chance."
+  wrong:
+    b: "Short prose invites the parser to guess structure from wording, which breaks on the next reply."
+    c: "Field names without allowed values still permit invented categories and extra keys."
+    d: "Long explanations bury the record and punctuation stripping cannot recover missing fields."
+sources:
+  - url: https://docs.databricks.com/aws/en/large-language-models/ai-playground
+    title: "AI Playground (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Playground"]
+  - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+    title: "RAG on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["retrieval-augmented generation", "Delta Lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

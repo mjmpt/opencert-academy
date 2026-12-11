@@ -1,0 +1,16 @@
+id: a86-q-0009
+exam: hpe6-a86
+lang: es
+scenario: "Dos hosts tienen enlaces perfectos y puertos de switch correctos pero están en VLAN distintas sin ninguna ruta de gateway configurada en ninguna parte."
+question: "¿Cuál es el resultado esperado?"
+options:
+  - { id: a, text: "No pueden comunicarse hasta que exista un gateway y una ruta de capa 3" }
+  - { id: b, text: "Se comunican porque el switch reenvía por dirección MAC" }
+  - { id: c, text: "Se comunican porque ambos enlaces están activos y en dúplex completo" }
+  - { id: d, text: "Se comunican mediante inundación broadcast entre VLAN" }
+explanation:
+  correct: "Un switch reenvía solo dentro de una VLAN. La entrega entre VLAN requiere un router o una interfaz de switch de capa 3 que actúe como gateway con una ruta."
+  wrong:
+    b: "El reenvío MAC permanece dentro de una VLAN y nunca cruza la frontera por sí solo."
+    c: "El estado del enlace y el dúplex demuestran solo la capa 1, no la entrega enrutada."
+    d: "Los broadcasts quedan contenidos por las fronteras de VLAN y no cruzan routers."

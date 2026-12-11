@@ -1,0 +1,16 @@
+id: dbx-q-0121
+exam: dbx-genai
+lang: pt-br
+scenario: "Um trabalhador reiniciado perde resultados de ferramentas no meio da conversa e repete etapas concluídas."
+question: "Qual desenho de estado sobrevive melhor a reinicializações durante trabalho em várias etapas?"
+options:
+  - { id: a, text: "Mantenha estado intermediário apenas em texto de prompt entre reinicializações e novas tentativas" }
+  - { id: b, text: "Mescle transcrições de sessão e preferências de longo prazo em uma única loja indiferenciada" }
+  - { id: c, text: "Anexe resultados de etapas sob nova tentativa para etapas posteriores lerem duplicadas como atuais" }
+  - { id: d, text: "Guarde estado de sessão e memória durável como registros governados com chave, com retenção e caminhos de exclusão" }
+explanation:
+  correct: "Sessões delimitam uma interação e memória persiste entre conversas sob consentimento. Lojas estruturadas com chave sobrevivem a reinicializações, apoiam retomada idempotente e carregam disciplina de retenção mais exclusão."
+  wrong:
+    a: "Texto de prompt é uma renderização, então reinicializações e novas tentativas corrompem estado guardado apenas ali."
+    b: "Escopos mesclados vazam contexto de trabalho para memória durável e perdem limites de sessão."
+    c: "Anexar sob nova tentativa duplica resultados intermediários que leitores não distinguem."

@@ -1,0 +1,31 @@
+id: cgrc-q-0008
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Three reviewers ask for the same account review evidence in three different formats in one quarter. What program design best avoids repeated collection?"
+question: "What design avoids collecting the same evidence three times?"
+options:
+  - { id: a, text: "Create a separate binder for each reviewer" }
+  - { id: b, text: "Ask each team to keep personal copies" }
+  - { id: c, text: "Delay two reviews until audits finish" }
+  - { id: d, text: "Collect once from operational systems and reuse scoped extracts" }
+answer: [d]
+explanation:
+  correct: "One requirements register with standardized evidence templates lets operational records serve several audiences through scoped extracts."
+  wrong:
+    a: "Separate binders multiply inconsistency and effort."
+    b: "Personal copies create retrieval and currency failures."
+    c: "Delay worsens audit timing without fixing the evidence process."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

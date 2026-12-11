@@ -1,0 +1,16 @@
+id: pl300-q-0045
+exam: pl-300
+lang: fr
+scenario: "Une longue mesure de ventes contre objectif répète le même CALCULATE trois fois et les réviseurs refusent de l'éditer."
+question: "Quelle amélioration préserve les résultats tout en facilitant la revue ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Utiliser VAR pour nommer des résultats intermédiaires tels que ActualSales et TargetSales dans une seule mesure" }
+  - { id: b, text: "Déplacer le calcul dans une colonne calculée" }
+  - { id: c, text: "Remplacer DIVIDE par une imbrication manuelle" }
+  - { id: d, text: "Diviser la mesure en trois mesures aux noms plus courts" }
+explanation:
+  correct: "VAR nomme les résultats intermédiaires une fois, évite les répétitions et rend la logique auditable sans modifier l'évaluation."
+  wrong:
+    b: "Une colonne stockée ignorerait le contexte de filtre et briserait la comparaison."
+    c: "Une imbrication plus profonde aggrave le problème de lisibilité."
+    d: "Diviser peut fonctionner mais la correction directe de lisibilité demandée est des variables nommées dans la mesure."

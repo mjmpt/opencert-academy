@@ -1,0 +1,16 @@
+id: pl300-q-0012
+exam: pl-300
+lang: pt-br
+scenario: "Os totais estão inflados após o carregamento. O perfil mostra que a chave candidata CustomerID se repete na extração da dimensão de cliente."
+question: "O que deve acontecer antes da modelagem? (Escolha uma.)"
+options:
+  - { id: a, text: "Criar uma relação muitos para muitos para absorver duplicidades" }
+  - { id: b, text: "Remover duplicidades pela chave candidata completa no Power Query" }
+  - { id: c, text: "Adicionar as duplicidades juntas em uma medida" }
+  - { id: d, text: "Ocultar a tabela de dimensão da visão de relatório" }
+explanation:
+  correct: "Membros duplicados de dimensão quebram a promessa de uma linha por chave, então a deduplicação pela chave completa precisa acontecer na consulta."
+  wrong:
+    a: "O tratamento muitos para muitos não repara uma dimensão que deveria guardar uma linha por membro."
+    c: "Somar duplicidades em DAX mascara um defeito de carregamento."
+    d: "Ocultar a tabela deixa as chaves duplicadas no modelo."

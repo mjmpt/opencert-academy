@@ -1,0 +1,31 @@
+id: encor-q-0001
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A single building retailer grows from 80 to 300 users in one wiring block. Office, warehouse scanners and guests share one campus network with a collapsed core and local VLAN gateways. The design board asks which classic tier model fits the site today."
+question: "Which design statement is correct for this site?"
+options:
+  - { id: a, text: "A three tier design is required because any site over 100 users must separate distribution and core" }
+  - { id: b, text: "A two tier design with a collapsed core fits because roles can combine at this scale" }
+  - { id: c, text: "Fabric controllers must replace all switching because VLAN count exceeds 20" }
+  - { id: d, text: "The gateway for each VLAN should move to access switches to remove the core" }
+answer: [b]
+explanation:
+  correct: "A collapsed core combines core and distribution roles for a small site, keeping hops low and operation simple while VLANs still terminate at defined gateways."
+  wrong:
+    a: "User count alone does not force a distribution layer. Role separation must follow building count, uplink design and failure needs."
+    c: "A fabric controller is an SD-Access design choice, not a requirement imposed by VLAN count at a site of this scale."
+    d: "Gateways belong on the devices chosen to own VLAN Layer 3 boundaries. Moving them to every access switch is a separate routed access design, not a requirement here."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323
+    title: "IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.1Q-2022"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

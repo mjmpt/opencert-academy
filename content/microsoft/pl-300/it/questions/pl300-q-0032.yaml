@@ -1,0 +1,16 @@
+id: pl300-q-0032
+exam: pl-300
+lang: it
+scenario: "OrderDateID ha una relazione attiva con DimDate. Anche ShipDateID è in relazione con DimDate, e entrambi gli slicer sulle date influenzano ogni misura in modo imprevedibile."
+question: "Quale progettazione è la più disciplinata? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Attivare entrambe le relazioni e abilitare il filtraggio bidirezionale" }
+  - { id: b, text: "Mantenere un percorso data attivo e attivare il percorso della data di spedizione entro misure specifiche con USERELATIONSHIP" }
+  - { id: c, text: "Eliminare la tabella calendario" }
+  - { id: d, text: "Unire le date di spedizione sul testo del nome del mese" }
+explanation:
+  correct: "Un percorso attivo evita l'ambiguità, e USERELATIONSHIP entro una misura richiama deliberatamente il percorso alternativo della data di spedizione."
+  wrong:
+    a: "Due percorsi attivi ambigui più il filtraggio bidirezionale rendono i risultati imprevedibili."
+    c: "Eliminare il calendario rimuove gli attributi data condivisi necessari alle misure."
+    d: "Unire sui nomi dei mesi perde la granularità giornaliera e il filtraggio esatto delle date."

@@ -1,0 +1,16 @@
+id: sscp-q-0026
+exam: isc2-sscp
+lang: es
+scenario: "Se introduce una simulación de phishing. Las gerencias proponen publicar los nombres de cada persona empleada que haga clic."
+question: "¿Qué enfoque mejora mejor la notificación con el tiempo?"
+options:
+  - { id: a, text: "Detenga las simulaciones porque cualquier clic es vergonzoso" }
+  - { id: b, text: "Cuente solo los inicios de sesión a cursos como métrica de éxito" }
+  - { id: c, text: "Publique los nombres de quienes hacen clic para crear presión" }
+  - { id: d, text: "Coachee en privado, elogie las notificaciones rápidas y use ejemplos locales anonimizados" }
+explanation:
+  correct: "El coaching privado más el reconocimiento de la notificación construyen el comportamiento de notificar, mientras la vergüenza pública enseña ocultamiento."
+  wrong:
+    a: "Las simulaciones con un manejo justo aportan evidencia conductual útil."
+    b: "Los inicios de sesión miden exposición, no rapidez de notificación ni comportamiento repetido."
+    c: "Nombrar públicamente desalienta la notificación honesta y oculta clics futuros."

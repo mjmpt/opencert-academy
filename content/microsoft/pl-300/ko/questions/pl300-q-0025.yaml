@@ -1,0 +1,16 @@
+id: pl300-q-0025
+exam: pl-300
+lang: ko
+scenario: "증분 새로 고침에는 예약된 이름을 가진 Power Query 날짜 매개 변수 두 개가 필요합니다."
+question: "첫 번째 매개 변수 이름을 정확히 입력하십시오. ____Start"
+options:
+  - { id: a, text: "Window" }
+  - { id: b, text: "Refresh" }
+  - { id: c, text: "Slice" }
+  - { id: d, text: "Range" }
+explanation:
+  correct: "RangeStart는 증분 새로 고침 정책이 요구하는 대소문자를 구분하는 예약 이름 두 개 중 하나입니다."
+  wrong:
+    a: "WindowStart는 예약 매개 변수 이름이 아닙니다."
+    b: "RefreshStart는 예약 매개 변수 이름이 아닙니다."
+    c: "SliceStart는 예약 매개 변수 이름이 아닙니다."

@@ -1,0 +1,16 @@
+id: sscp-q-0022
+exam: isc2-sscp
+lang: es
+scenario: "Los restablecimientos rutinarios de contraseña según política están preaprobados, la sustitución de un router central necesita aprobación individual, y cerrar un puerto durante una explotación activa no puede esperar."
+question: "¿Cómo deben clasificarse?"
+options:
+  - { id: a, text: "Todos estándar porque los cambios ocurren a menudo" }
+  - { id: b, text: "Todos normales porque el papeleo es uniforme" }
+  - { id: c, text: "Todos emergencia porque el personal está ocupado" }
+  - { id: d, text: "Cambios estándar, normal y de emergencia respectivamente" }
+explanation:
+  correct: "La clasificación sigue riesgo y urgencia: lo repetible de bajo riesgo, lo evaluado individualmente y las vías de daño urgente difieren."
+  wrong:
+    a: "La frecuencia no vuelve la sustitución central de bajo riesgo ni preaprobada."
+    b: "El papeleo uniforme ignora la aprobación ajustada que exige cada nivel de riesgo."
+    c: "Estar ocupado por sí solo no vuelve emergencia cada cambio."

@@ -1,0 +1,31 @@
+id: pde-q-0020
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A partner API cannot send notifications, so files must be discovered by checking a share every fifteen minutes. A new internal source can push events immediately."
+question: "How should triggers be assigned?"
+options:
+  - { id: a, text: "Schedule both by clock with no readiness check" }
+  - { id: b, text: "Poll both sources constantly regardless of cost" }
+  - { id: c, text: "Poll the push capable source and push only when the partner upgrades" }
+  - { id: d, text: "Poll the legacy share on its interval and use push events for the internal source" }
+answer: [d]
+explanation:
+  correct: "Polling is the fallback for sources that cannot announce themselves, while push gives the capable source low latency and loose coupling."
+  wrong:
+    a: "Clock schedules start before inputs necessarily exist."
+    b: "Constant polling wastes calls and still needs readiness logic."
+    c: "Polling a push capable source adds latency for no benefit."
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Pub/Sub"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

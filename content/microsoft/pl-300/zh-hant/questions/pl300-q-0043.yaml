@@ -1,0 +1,17 @@
+id: pl300-q-0043
+exam: pl-300
+lang: zh-hant
+scenario: "前年銷售必須尊重目前的區域篩選，但將日期篩選回移一年。"
+question: "下列哪兩項要素為必需？（請選兩項。）"
+options:
+  - { id: a, text: "每日重新整理的已儲存前年資料行" }
+  - { id: b, text: "行事曆上的雙向篩選" }
+  - { id: c, text: "標記為日期資料表的連續日期資料表" }
+  - { id: d, text: "搭配 SAMEPERIODLASTYEAR 等日期位移函式的 CALCULATE" }
+  - { id: e, text: "按字母排序的文字月份資料行" }
+explanation:
+  correct: "時間智能需要標記過的連續行事曆，CALCULATE 則在度量值內套用日期位移。"
+  wrong:
+    a: "已儲存的前年資料行凍結逐列值，並忽略日期篩選內容。"
+    b: "雙向行事曆篩選不是前年度量值的先決條件。"
+    e: "文字月份無法驅動可靠的日期位移。"

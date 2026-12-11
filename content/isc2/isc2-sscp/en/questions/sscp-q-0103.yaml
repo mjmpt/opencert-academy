@@ -1,0 +1,31 @@
+id: sscp-q-0103
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Gateway MAC addresses change suddenly, users see certificate warnings, and traffic detours through an unknown host."
+question: "Which family fits best?"
+options:
+  - { id: a, text: "Physical cable colours" }
+  - { id: b, text: "Passive backup scheduling" }
+  - { id: c, text: "Spoofing or man in the middle interception subverting path trust" }
+  - { id: d, text: "Routine DHCP lease renewal" }
+answer: [c]
+explanation:
+  correct: "Address impersonation and interception markers show path trust being subverted between legitimate parties."
+  wrong:
+    a: "Cable colours do not affect cryptographic identity."
+    b: "Scheduled backups do not alter gateway identity or certificates."
+    d: "Normal leases do not create warning detours through unknown hosts."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Intrusion Detection and Prevention Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

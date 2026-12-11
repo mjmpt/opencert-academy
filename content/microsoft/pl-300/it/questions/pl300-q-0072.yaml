@@ -1,0 +1,16 @@
+id: pl300-q-0072
+exam: pl-300
+lang: it
+scenario: "Un giorno supera di molto lo schema in una serie altrimenti liscia di ricavi giornalieri durante una promozione nota."
+question: "Quale funzionalità segnala il punto per l'indagine? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Il rilevamento delle anomalie sull'elemento visivo di serie temporale" }
+  - { id: b, text: "Una linea costante al valore del picco" }
+  - { id: c, text: "Un grafico a torta dei giorni della settimana" }
+  - { id: d, text: "L'ordinamento dell'asse in modo decrescente" }
+explanation:
+  correct: "Il rilevamento delle anomalie evidenzia i punti che deviano dallo schema atteso in modo che l'analista possa indagare cause come la promozione."
+  wrong:
+    b: "Le linee costanti segnano obiettivi, non deviazioni."
+    c: "Le torte per giorno della settimana non valutano lo schema della serie temporale."
+    d: "L'ordinamento decrescente distrugge l'ordine temporale necessario al rilevamento delle anomalie."

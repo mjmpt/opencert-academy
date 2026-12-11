@@ -1,0 +1,31 @@
+id: cpa-q-0007
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A retry log stores the yielded value of a postfix increment in a named variable."
+question: "What does this program print?\n\n```cpp\n#include <iostream>\nint main() {\n    int count = 3;\n    int shown = count++;\n    std::cout << shown << std::endl;\n    std::cout << count << std::endl;\n    return 0;\n}\n```"
+options:
+  - { id: a, text: "4 then 4" }
+  - { id: b, text: "3 then 3" }
+  - { id: c, text: "3 then 4" }
+  - { id: d, text: "4 then 3" }
+answer: [c]
+explanation:
+  correct: "Postfix increment yields the old value 3 into shown and then stores 4 in count."
+  wrong:
+    a: "4 then 4 would be prefix behaviour; postfix yields the old value before changing the variable."
+    b: "count does change after the postfix statement, so the second print cannot still be 3."
+    d: "Neither print matches postfix semantics in that order; the old value is yielded first."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
+    title: "C++ built-in operators, precedence, and associativity (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["precedence", "associativity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0014
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An exam stem describes endpoint identifiers that stay stable while locators change after a workload move, plus a mapping database consulted instead of flooding ARP across sites. The stem also names Catalyst Center roles and SGT policy in the same campus."
+question: "Which interpretation is correct?"
+options:
+  - { id: a, text: "The identity to location idea resembles LISP, while the campus product behavior described is SD-Access with fabric roles and group policy" }
+  - { id: b, text: "The stem describes classic spanning tree because any stable address requires a stretched VLAN" }
+  - { id: c, text: "The mapping database is DNS, so hosts resolve fabric policy through name lookups" }
+  - { id: d, text: "VXLAN flood and learn alone provides SGT policy and border node migration behavior" }
+answer: [a]
+explanation:
+  correct: "SD-Access uses control plane mapping principles similar in spirit to LISP separation. The named campus roles, virtual networks and SGT policy identify the SD-Access product behavior."
+  wrong:
+    b: "Stable addressing through mapping avoids stretching. Spanning tree alone does not provide a mapping database."
+    c: "Fabric mapping resolves endpoint locations for switching infrastructure. It is not host DNS resolution."
+    d: "Basic VXLAN learning does not supply campus group policy or staged traditional border interoperation."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6830.txt
+    title: "RFC 6830, The Locator/ID Separation Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Locator/ID Separation Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

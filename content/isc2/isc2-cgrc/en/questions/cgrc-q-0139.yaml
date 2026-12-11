@@ -1,0 +1,31 @@
+id: cgrc-q-0139
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Teams reclassify every change as minor during a busy quarter because significant handling threatens dates. The authorizer later finds boundary changes unreviewed. What governance failure occurred?"
+question: "Why is universal minor categorization a governance failure?"
+options:
+  - { id: a, text: "Efficient triage under load" }
+  - { id: b, text: "Trust in engineering judgment" }
+  - { id: c, text: "Categorization criteria are overridden by schedule pressure" }
+  - { id: d, text: "Minor changes are most common" }
+answer: [c]
+explanation:
+  correct: "Criteria published in advance exist to resist momentary pressure. Reclassification by deadline converts authorization control into scheduling convenience."
+  wrong:
+    a: "Triage that ignores criteria is not efficiency."
+    b: "Judgment operates inside criteria and records."
+    d: "Frequency does not justify misclassifying significant items."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

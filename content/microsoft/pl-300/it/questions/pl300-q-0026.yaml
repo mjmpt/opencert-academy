@@ -1,0 +1,16 @@
+id: pl300-q-0026
+exam: pl-300
+lang: it
+scenario: "Un modello mostra molte tabelle di staging di supporto nel riquadro dei campi. Le query successive dipendono da quei supporti."
+question: "Quale impostazione delle query pulisce il riquadro senza rompere le dipendenze? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Nascondere le tabelle solo nella vista del modello" }
+  - { id: b, text: "Rinominare i supporti con un trattino basso iniziale" }
+  - { id: c, text: "Eliminare ogni query di staging" }
+  - { id: d, text: "Disabilitare il caricamento per le query di staging mantenendo i riferimenti" }
+explanation:
+  correct: "Disabilitare il caricamento mantiene le query di staging fuori dal modello mentre le query di riferimento a valle continuano a usarle."
+  wrong:
+    a: "Nascondere influisce sulla presentazione, ma i supporti caricati occupano comunque il modello."
+    b: "La rinominazione non cambia il comportamento di caricamento."
+    c: "Eliminare i supporti rompe le query che fanno riferimento ad essi."

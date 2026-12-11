@@ -1,0 +1,16 @@
+id: pl300-q-0031
+exam: pl-300
+lang: zh-hans
+scenario: "在 DAX 中，对事实金额列求和的度量值用函数 ____ 编写。"
+question: "补全度量值：Total Sales 等于 ____(FactOrders[Amount])，使用求和函数名 SUM。"
+options:
+  - { id: a, text: "CountRows" }
+  - { id: b, text: "SUM" }
+  - { id: c, text: "TOTAL" }
+  - { id: d, text: "AGGREGATE" }
+explanation:
+  correct: "SUM 在当前筛选上下文内聚合 Amount 列以产生合计。"
+  wrong:
+    a: "COUNTROWS 计数行，而不是对金额求和。"
+    c: "TOTAL 不是列求和的 DAX 聚合函数。"
+    d: "AGGREGATE 不是此度量值模式中使用的函数名。"

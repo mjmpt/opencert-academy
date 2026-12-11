@@ -1,0 +1,31 @@
+id: sap-q-0038
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Former contractors retained working access weeks after leaving because accounts were created manually per AWS account. Leadership wants one deprovisioning action to remove access everywhere."
+question: "Which design provides central human access control?"
+options:
+  - { id: a, text: "IAM Identity Center connected to the corporate identity provider with permission sets per account and job" }
+  - { id: b, text: "One IAM user per person in every account, audited quarterly" }
+  - { id: c, text: "Shared administrator keys stored in a team vault with checkout logs" }
+  - { id: d, text: "Root user credentials distributed to team leads" }
+answer: [a]
+explanation:
+  correct: "Identity Center federation authenticates once through the provider and grants permission set sessions per account, so disabling the provider identity removes access centrally."
+  wrong:
+    b: "Manual per account users recreate the deprovisioning lag described."
+    c: "Vault checkout logs do not prevent misuse while a key is checked out."
+    d: "Root distribution is the opposite of least privilege and attribution."
+sources:
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+    title: "What is IAM Identity Center (AWS)"
+    checked: 2026-12-10
+    expect: ["iam identity center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

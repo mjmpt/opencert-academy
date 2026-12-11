@@ -1,0 +1,16 @@
+id: pl300-q-0058
+exam: pl-300
+lang: it
+scenario: "Una domanda chiede come la composizione delle vendite si divida tra quattro categorie di prodotto entro ciascun trimestre."
+question: "Quale elemento visivo presenta meglio la composizione preservando la dimensione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Grafico a dispersione di prezzo rispetto a quantità" }
+  - { id: b, text: "Scheda per le vendite totali dell'azienda" }
+  - { id: c, text: "Barra impilata per trimestre e categoria" }
+  - { id: d, text: "Grafico a torta con quattordici porzioni per trimestre" }
+explanation:
+  correct: "Le barre impilate mostrano la composizione parte-intero tra i trimestri mentre la lunghezza delle barre preserva la magnitudine."
+  wrong:
+    a: "La dispersione risponde a domande di relazione, non di composizione."
+    b: "Una scheda del totale aziendale non mostra alcuna divisione per categoria."
+    d: "Quattordici porzioni per trimestre sopraffanno una torta e nascondono il confronto tra trimestri."

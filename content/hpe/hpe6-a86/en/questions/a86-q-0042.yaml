@@ -1,0 +1,31 @@
+id: a86-q-0042
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A quiet reading room needs twelve wired points, a fanless unit, and simple local operation without stacking or dynamic routing."
+question: "Which selection rationale is correct?"
+options:
+  - { id: a, text: "Choose any 48 port model because port count guarantees quiet operation" }
+  - { id: b, text: "Choose the model by fanless form factor and entry access role, then confirm uplinks and PoE on the exact SKU" }
+  - { id: c, text: "Choose a modular core chassis so growth is possible" }
+  - { id: d, text: "Choose by the lowest price per port without checking role" }
+answer: [b]
+explanation:
+  correct: "Role first selection matches the fanless entry access requirement, with exact uplink and PoE facts confirmed on the selected SKU datasheet."
+  wrong:
+    a: "Moderate port count alone says nothing about fan noise or physical form factor."
+    c: "A modular core chassis fits core roles and budgets, not a small quiet reading room requirement."
+    d: "Price per port without role, power and uplink checks produces unverifiable proposals."
+sources:
+  - url: https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6100-switch-series/p/1013114991
+    title: "HPE Networking CX6100 Switch Series (HPE)"
+    checked: 2026-12-10
+    expect: ["CX6100"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

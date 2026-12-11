@@ -1,0 +1,16 @@
+id: pl300-q-0084
+exam: pl-300
+lang: pt-br
+scenario: "Uma área de trabalho consumindo grandes recursos de capacidade precisa de seu desempenho e recursos vinculados à capacidade financiada."
+question: "Qual ação de administrador atribui essa intenção? (Escolha uma.)"
+options:
+  - { id: a, text: "Atribuir a área de trabalho à capacidade Fabric pretendida" }
+  - { id: b, text: "Adicionar um favorito ao relatório de capacidade" }
+  - { id: c, text: "Renomear a área de trabalho" }
+  - { id: d, text: "Habilitar um layout de telefone" }
+explanation:
+  correct: "A atribuição de capacidade na área de trabalho determina os recursos e recursos disponíveis aos seus itens."
+  wrong:
+    b: "Favoritos são visões de relatório e não atribuem capacidade."
+    c: "Renomear não muda o suporte de capacidade."
+    d: "O layout de telefone é projeto de apresentação no Desktop."

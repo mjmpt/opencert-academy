@@ -1,0 +1,31 @@
+id: cpa-q-0062
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A countdown helper prints its argument before the recursive call."
+question: "What sequence prints for countdown(3) with the print before the recursive call and a silent base at zero?"
+options:
+  - { id: a, text: "1 2 3" }
+  - { id: b, text: "3 2 1" }
+  - { id: c, text: "3 2 1 0" }
+  - { id: d, text: "3 only" }
+answer: [b]
+explanation:
+  correct: "Prints run on descent in call order 3, then 2, then 1, and the zero activation prints nothing."
+  wrong:
+    a: "1 2 3 would follow from printing after the recursive call during unwinding."
+    c: "The base activation at zero returns before any print statement in that activation."
+    d: "Each positive activation prints before delegating, so three values print."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

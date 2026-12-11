@@ -1,0 +1,16 @@
+id: pl300-q-0037
+exam: pl-300
+lang: it
+scenario: "Una colonna calcolata etichettata Total Sales è stata precalcolata per riga all'aggiornamento. Lo slicer Region non cambia la scheda che la usa."
+question: "Quale correzione è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Sostituire il totale di colonna con una misura in modo che venga valutata entro il contesto di filtro" }
+  - { id: b, text: "Aggiungere la colonna a più elementi visivi" }
+  - { id: c, text: "Attivare il filtraggio bidirezionale" }
+  - { id: d, text: "Mantenere la colonna e ordinare la scheda" }
+explanation:
+  correct: "I totali che devono rispettare gli slicer appartengono a misure valutate nel contesto di filtro, non a colonne archiviate per riga."
+  wrong:
+    b: "Riutilizzare la colonna diffonde lo stesso problema di contesto a più elementi visivi."
+    c: "Il filtraggio bidirezionale non può far ricalcolare valori archiviati per porzione."
+    d: "L'ordinamento non rende una colonna archiviata reattiva ai filtri."

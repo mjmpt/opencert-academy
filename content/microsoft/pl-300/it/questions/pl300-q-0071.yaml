@@ -1,0 +1,17 @@
+id: pl300-q-0071
+exam: pl-300
+lang: it
+scenario: "Una linea di previsione viene citata in una riunione come numero esatto del prossimo trimestre. La banda di confidenza è ampia e la cronologia è di sei settimane."
+question: "Quali due risposte sono professionali? (Ne scelga due.)"
+options:
+  - { id: a, text: "Estendere la previsione a cinque anni per apparire certi" }
+  - { id: b, text: "Rimuovere la banda in modo che la diapositiva appaia più pulita" }
+  - { id: c, text: "Citare la previsione come intervallo con il Suo orizzonte e la Sua banda" }
+  - { id: d, text: "Segnalare che sei settimane sono una cronologia debole per la previsione stagionale" }
+  - { id: e, text: "Pubblicare il valore della linea centrale come obiettivo impegnato" }
+explanation:
+  correct: "Una previsione onesta riporta l'intervallo e riconosce la debolezza della cronologia, anziché presentare un centro modellato come una promessa."
+  wrong:
+    a: "Orizzonti più lunghi allargano l'incertezza anziché rimuoverla."
+    b: "Nascondere la banda nasconde l'incertezza che i lettori devono giudicare."
+    e: "La linea centrale è una proiezione, non un impegno."

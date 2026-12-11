@@ -1,0 +1,31 @@
+id: sap-q-0018
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Plant operators and office staff need one sign in with MFA for AWS accounts, while a factory application must call AWS without a stored long lived key on the factory server."
+question: "Which identity design is correct?"
+options:
+  - { id: a, text: "Create one IAM user per person per account with keys stored on the factory server" }
+  - { id: b, text: "Federate people through IAM Identity Center connected to the corporate provider, and give the factory application an IAM role with temporary credentials" }
+  - { id: c, text: "Share the account root credentials with plant operators" }
+  - { id: d, text: "Disable MFA for factory accounts because the network is private" }
+answer: [b]
+explanation:
+  correct: "Identity Center federation gives central MFA backed human access, and workload roles provide temporary credentials without long lived keys on premises."
+  wrong:
+    a: "Per account keys multiply credential sprawl and leak risk."
+    c: "Root sharing destroys accountability and grants unrestricted access."
+    d: "Private networks do not replace MFA for human access."
+sources:
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+    title: "What is IAM Identity Center (AWS)"
+    checked: 2026-12-10
+    expect: ["iam identity center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

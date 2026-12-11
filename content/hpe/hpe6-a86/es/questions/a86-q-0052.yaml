@@ -1,0 +1,16 @@
+id: a86-q-0052
+exam: hpe6-a86
+lang: es
+scenario: "Un fallo del núcleo de campus dejaría sin servicio cada edificio. El equipo de diseño debate fuentes de alimentación redundantes y piezas modulares con facilidad de servicio frente a la simplicidad del acceso fijo."
+question: "¿Qué principio selecciona el patrón de hardware?"
+options:
+  - { id: a, text: "El hardware de redundancia sigue al radio de impacto del fallo, así que los papeles de núcleo justifican fuentes redundantes y piezas con facilidad de servicio" }
+  - { id: b, text: "Los switches fijos son siempre más fiables porque tienen menos piezas" }
+  - { id: c, text: "Las fuentes redundantes eliminan la necesidad de copias de seguridad de configuración" }
+  - { id: d, text: "Cada armario necesita hardware de núcleo idéntico sin importar el impacto" }
+explanation:
+  correct: "El impacto del fallo selecciona la redundancia: el radio de impacto de todo el sitio justifica energía redundante y facilidad de servicio modular, mientras los armarios pequeños toleran diseños fijos más sencillos."
+  wrong:
+    b: "El conteo de piezas por sí solo no determina el encaje por papel ni el impacto del fallo."
+    c: "La redundancia de energía no conserva la evidencia de configuración ni el estado de vuelta atrás."
+    d: "El hardware idéntico en todas partes desperdicia presupuesto y aun así cubre mal los riesgos del núcleo."

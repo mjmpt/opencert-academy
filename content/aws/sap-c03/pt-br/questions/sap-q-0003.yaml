@@ -1,0 +1,16 @@
+id: sap-q-0003
+exam: sap-c03
+lang: pt-br
+scenario: "Um portal deve sobreviver à falha de uma Availability Zone, sem reconstrução manual, e deve ser recuperável em uma segunda Region dentro de metas combinadas, testadas duas vezes por ano. O orçamento não suporta dobrar permanentemente a capacidade de produção na segunda Region."
+question: "Qual projeto atende aos dois requisitos ao menor custo estável?"
+options:
+  - { id: a, text: "Produção ativa-ativa nas duas Regions, com gravações síncronas no banco de dados entre Regions" }
+  - { id: b, text: "Um projeto de Region única, com backups noturnos copiados para a segunda Region e nenhum template de implantação" }
+  - { id: c, text: "Produção Multi AZ na Region primária, com templates de infraestrutura e backups testados implantáveis na segunda Region" }
+  - { id: d, text: "Um standby de segunda Region construído e corrigido à mão uma vez por ano" }
+explanation:
+  correct: "O posicionamento Multi AZ atende à falha de zona, enquanto templates, mais backups testados, permitem uma reconstrução cronometrada na segunda Region sem pagar por um ambiente de produção permanentemente duplicado."
+  wrong:
+    a: "O ativo-ativo atende a metas mais apertadas do que as declaradas, e dobra o custo corrente, mais a complexidade da replicação."
+    b: "Backups sem templates e sem testes de restauração não conseguem comprovar a meta de tempo de recuperação."
+    d: "Um standby anual construído à mão deriva da produção e não tem tempo de implantação comprovado."

@@ -1,0 +1,31 @@
+id: encor-q-0114
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A model defines mtu as an integer leaf with a range constraint and a default. A client sends a value outside the range through RESTCONF and receives a model validation error before device application logic runs."
+question: "Which benefit was demonstrated?"
+options:
+  - { id: a, text: "Transport encryption rejected the payload because integer ranges are cipher parameters" }
+  - { id: b, text: "Schema validation against modeled constraints rejected an invalid leaf value early" }
+  - { id: c, text: "NETCONF locks created the range, because locks define leaf types in YANG" }
+  - { id: d, text: "Default values guarantee that invalid client values become valid without errors" }
+answer: [b]
+explanation:
+  correct: "YANG types and ranges constrain instances. Validation can reject out of range data against the schema before operational application."
+  wrong:
+    a: "TLS protects transport. Range validation is a data model property."
+    c: "Locks coordinate writers. Leaf ranges are defined in the model schema."
+    d: "Defaults apply when values are omitted under model rules. They do not silently repair explicit invalid values."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6241.txt
+    title: "RFC 6241, Network Configuration Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

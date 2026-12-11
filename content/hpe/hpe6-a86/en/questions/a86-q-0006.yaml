@@ -1,0 +1,31 @@
+id: a86-q-0006
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A 24 port PoE switch already powers seven wireless access points and one camera at full Class 4 draw. An eighth access point is patched in, its link comes up for data, and PoE power is denied."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The switch has too few free ports for eight devices" }
+  - { id: b, text: "The total PoE budget in watts is exhausted" }
+  - { id: c, text: "The access point needs a static IP address" }
+  - { id: d, text: "The uplink LAG hash is dropping power negotiation" }
+answer: [b]
+explanation:
+  correct: "PoE is budgeted in watts across the switch. The powered devices already allocated consume the budget, so the next device is denied power while its data link can still come up."
+  wrong:
+    a: "Free ports exist in the scenario, and PoE denial is a watt allocation result rather than a port count result."
+    c: "An IP address affects network identity after powering, not whether DC power is supplied."
+    d: "Link aggregation hashing has no role in PoE class negotiation."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

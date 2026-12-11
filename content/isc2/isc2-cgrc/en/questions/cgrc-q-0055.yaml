@@ -1,0 +1,31 @@
+id: cgrc-q-0055
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A strategy reserves no capacity for findings discovered during implementation testing. The first assessment expands scope and the plan collapses. What was omitted?"
+question: "What reserve does delivery planning require?"
+options:
+  - { id: a, text: "Extra licenses for every tool" }
+  - { id: b, text: "A larger launch announcement" }
+  - { id: c, text: "Capacity for assessment findings and corrective work during delivery" }
+  - { id: d, text: "Duplicate project plans" }
+answer: [c]
+explanation:
+  correct: "Implementation discovers gaps. Reserving staff and schedule for corrective work keeps findings from becoming crisis replans."
+  wrong:
+    a: "Licenses do not fix process defects found in testing."
+    b: "Announcements do not create delivery capacity."
+    d: "Duplicate plans increase confusion without reserves."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

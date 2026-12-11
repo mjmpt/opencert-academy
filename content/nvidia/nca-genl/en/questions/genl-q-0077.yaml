@@ -1,0 +1,35 @@
+id: genl-q-0077
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer withdraws consent for training use. The team deletes the raw transcript but vectors, caches, backups, and a cleaned extract remain."
+question: "What has failed?"
+options:
+  - { id: a, text: "Consent itself, because withdrawal is optional once training has value" }
+  - { id: b, text: "Deletion propagation, because withdrawal must reach indexes, caches, extracts, and backups under a documented expiry and owner" }
+  - { id: c, text: "Minimisation, because the transcript should never have existed" }
+  - { id: d, text: "Retention, because backups must be kept forever for audit symmetry" }
+answer: [b]
+explanation:
+  correct: "Revocable consent requires deletion machinery across every copy, with tested propagation and named owners."
+  wrong:
+    a: "Withdrawal rights do not vanish because the data became useful."
+    c: "Collection for the original service purpose had a basis, while incomplete deletion breaks the new promise."
+    d: "Documented backup expiry is defensible, whereas indefinite retention contradicts withdrawal."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/privacy
+    title: "Privacy Glossary Term (NIST CSRC)"
+    checked: 2026-12-10
+    expect: ["privacy"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

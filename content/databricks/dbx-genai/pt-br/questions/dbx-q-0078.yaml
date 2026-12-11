@@ -1,0 +1,16 @@
+id: dbx-q-0078
+exam: dbx-genai
+lang: pt-br
+scenario: "Um agente chama ferramentas de forma inconsistente diante da mesma pergunta e ninguém reconstrói o porquê."
+question: "Qual regime de desenvolvimento se encaixa melhor no agente que usa ferramentas antes do lançamento?"
+options:
+  - { id: a, text: "Construa o agente sem tracing e depure a partir de respostas finais depois que o ajuste terminar" }
+  - { id: b, text: "Reescreva a lógica do agente para implantação em vez de servir o contrato de entrada testado" }
+  - { id: c, text: "Trace execuções do agente desde o dia um, sirva atrás de um contrato de entrada e promova versões registradas" }
+  - { id: d, text: "Avalie apenas texto final porque traces complicam o ciclo de desenvolvimento" }
+explanation:
+  correct: "Código agêntico ramifica dinamicamente, então traces do MLflow registram etapas de modelo e ferramentas para depuração e avaliação. Um contrato de entrada serve notebooks e endpoints, e versões registradas carregam a promoção."
+  wrong:
+    a: "Texto final não pode explicar escolhas erradas de ferramentas, argumentos ruins ou etapas puladas."
+    b: "Reescrever para implantação descarta o comportamento testado e convida deriva de serviço."
+    d: "Pontuação apenas de texto perde falhas de trajetória que traces e pontuadores existem para expor."

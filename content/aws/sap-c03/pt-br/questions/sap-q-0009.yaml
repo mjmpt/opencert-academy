@@ -1,0 +1,16 @@
+id: sap-q-0009
+exam: sap-c03
+lang: pt-br
+scenario: "A empresa guarda um estoque de 20.000 gravações de chamadas. As transcrições são necessárias em um dia, para amostragem de qualidade, ninguém está esperando interativamente, e o custo por minuto neste volume importa."
+question: "Qual padrão de processamento deve ser selecionado?"
+options:
+  - { id: a, text: "Chamadas síncronas do Transcribe a partir do notebook de um analista, uma gravação por vez" }
+  - { id: b, text: "Trabalhos em lote do Transcribe sobre as gravações no S3, com resultados armazenados ao lado do áudio" }
+  - { id: c, text: "Transcrição em streaming em tempo real para cada gravação, por uma interface de chat" }
+  - { id: d, text: "Transcrição manual pela equipe de qualidade ao longo de várias semanas" }
+explanation:
+  correct: "O processamento em lote corresponde a um estoque com latência relaxada, roda em escala no S3, e armazena as transcrições para amostragem posterior, sem padrões de custo interativos."
+  wrong:
+    a: "Chamadas síncronas uma a uma, a partir do notebook, não escalam para o estoque nem para o prazo dele."
+    c: "O streaming em tempo real é projetado para áudio ao vivo, e não para a conversão offline de estoque."
+    d: "A transcrição manual derrota o requisito de automação e o prazo."

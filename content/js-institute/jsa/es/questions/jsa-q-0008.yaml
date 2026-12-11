@@ -1,0 +1,16 @@
+id: jsa-q-0008
+exam: jsa
+lang: es
+scenario: "Un borrador guardado debe copiarse para que ediciones posteriores a etiquetas anidadas no puedan afectar a la versión guardada."
+question: "¿Qué enfoque encaja, con datos planos seguros para JSON?"
+options:
+  - { id: a, text: "`{ ...draft }` descrito como copia profunda" }
+  - { id: b, text: "`Object.assign({}, draft)` descrito como copia profunda" }
+  - { id: c, text: "Asignar `copy = draft` con un nuevo nombre de variable" }
+  - { id: d, text: "`structuredClone(draft)` para una copia profunda" }
+explanation:
+  correct: "`structuredClone` copia objetos y arreglos anidados recursivamente, así que la copia es independiente."
+  wrong:
+    a: "Spread y assign son superficiales, así que los valores anidados permanecen compartidos."
+    b: "Un segundo nombre de variable sigue apuntando al mismo objeto."
+    c: "Ninguno de los dos enfoques copia valores anidados recursivamente."

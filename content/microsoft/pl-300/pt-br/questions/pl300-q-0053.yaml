@@ -1,0 +1,16 @@
+id: pl300-q-0053
+exam: pl-300
+lang: pt-br
+scenario: "Uma coluna percentual somada por padrão faz um visual de taxa de desconto exceder 100 por cento."
+question: "Qual é a correção durável? (Escolha uma.)"
+options:
+  - { id: a, text: "Usar uma medida de razão construída com DIVIDE para que a lógica viaje a cada visual" }
+  - { id: b, text: "Ordenar o visual de forma decrescente" }
+  - { id: c, text: "Mudar a paleta de cores do gráfico" }
+  - { id: d, text: "Reduzir o tamanho da fonte no visual" }
+explanation:
+  correct: "Medidas de razão carregam a lógica correta de agregação para cada visual, enquanto somas padrão de coluna corrompem colunas percentuais."
+  wrong:
+    b: "Ordenar muda a ordem, não os valores percentuais somados."
+    c: "A paleta muda apenas a apresentação."
+    d: "O tamanho da fonte não muda a lógica de agregação."

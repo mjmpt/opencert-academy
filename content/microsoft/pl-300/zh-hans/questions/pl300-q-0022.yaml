@@ -1,0 +1,16 @@
+id: pl300-q-0022
+exam: pl-300
+lang: zh-hans
+scenario: "在 M 中，合并步骤从匹配的表中添加一个嵌套查找列，供以后展开。"
+question: "请补全函数名：Table.____ 通过按键列联接来创建该嵌套列。"
+options:
+  - { id: a, text: "Combine" }
+  - { id: b, text: "NestJoin" }
+  - { id: c, text: "Join" }
+  - { id: d, text: "Merge" }
+explanation:
+  correct: "Table.NestedJoin 执行产生嵌套查找列、随后被展开的联接步骤。"
+  wrong:
+    a: "Table.Combine 是追加表，而不是按键联接。"
+    c: "Table.Join 将两个表直接联接成一个表；它不会创建此处要求的嵌套查找列。"
+    d: "Merge queries 是界面命令名，不是此处调用的 Table 函数。"

@@ -1,0 +1,16 @@
+id: pl300-q-0018
+exam: pl-300
+lang: it
+scenario: "Una manciata di ordini di test con importi pari a 1 si trova nell'estratto di produzione e distorce la media di una piccola categoria."
+question: "Quale gestione è la più difendibile? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Lasciare le righe e aggiungere una nota a un elemento visivo" }
+  - { id: b, text: "Eliminare l'intera categoria dal modello" }
+  - { id: c, text: "Sostituire tutti gli errori sugli importi con zero in ogni colonna" }
+  - { id: d, text: "Filtrare le righe di test con una regola dichiarata e documentarla" }
+explanation:
+  correct: "Le righe di test note dovrebbero essere filtrate con una regola esplicita e documentata in modo che l'ambito resti onesto e sottoponibile a verifica."
+  wrong:
+    a: "Una nota non impedisce alle righe di distorcere i calcoli ovunque."
+    b: "Eliminare una categoria reale rimuove dati aziendali legittimi."
+    c: "La sostituzione generalizzata supera l'ambito delle righe di test note."

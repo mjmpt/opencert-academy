@@ -1,0 +1,16 @@
+id: sap-q-0017
+exam: sap-c03
+lang: pt-br
+scenario: "O roteamento híbrido falha quando o primeiro transit gateway é anexado, porque a rede no local e duas VPCs usam intervalos sobrepostos de endereços privados."
+question: "Qual é a correção certa?"
+options:
+  - { id: a, text: "Ativar um MTU maior no transit gateway, para permitir sobreposições" }
+  - { id: b, text: "Renumerar um dos lados para uma alocação planejada de CIDR não sobreposto, antes de construir rotas de peering ou de transit" }
+  - { id: c, text: "Rotear intervalos sobrepostos por um balanceador de carga público" }
+  - { id: d, text: "Ignorar as sobreposições, porque o NAT as traduzirá automaticamente" }
+explanation:
+  correct: "Roteadores não conseguem distinguir prefixos idênticos em redes diferentes, então o planejamento de CIDR não sobreposto deve preceder as anexações híbridas."
+  wrong:
+    a: "O MTU afeta o tamanho do pacote, e não a ambiguidade de prefixos."
+    c: "O balanceamento público não repara sobreposições de roteamento privado entre redes."
+    d: "A tradução NAT para caminhos híbridos roteados de VPC não é automática e não resolve a rejeição da anexação."

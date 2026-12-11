@@ -1,0 +1,31 @@
+id: cgrc-q-0077
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A plan fixes sample size at ten for every control regardless of variance, history or impact. A reviewer calls this consistent. What is the defect?"
+question: "What is wrong with one fixed sample size for all controls?"
+options:
+  - { id: a, text: "Size must be justified from population, risk, variance and period claims" }
+  - { id: b, text: "Consistency is always a defect" }
+  - { id: c, text: "Larger samples are illegal" }
+  - { id: d, text: "Random selection forbids fixed numbers" }
+answer: [a]
+explanation:
+  correct: "Justified sampling reasons from claim risk. Ritual numbers copied across unlike controls signal planning by habit rather than analysis."
+  wrong:
+    b: "Consistency of reasoning is good, uniform size is not."
+    c: "Larger samples cost effort but require justification."
+    d: "Random elements strengthen, not forbid, planned sizes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

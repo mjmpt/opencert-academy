@@ -1,0 +1,16 @@
+id: pl300-q-0088
+exam: pl-300
+lang: it
+scenario: "Le colonne salariali HR non devono esistere affatto per gli utenti generali dei report, mentre si applica anche il filtraggio regionale delle righe."
+question: "Quale livello nasconde intere colonne? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Sicurezza a livello di riga" }
+  - { id: b, text: "Sicurezza a livello di oggetto" }
+  - { id: c, text: "Le sole etichette di riservatezza" }
+  - { id: d, text: "Segnalibri" }
+explanation:
+  correct: "La sicurezza a livello di oggetto nega l'accesso a tabelle o colonne sensibili in modo che gli utenti non autorizzati non possano vederle, completando i filtri di riga."
+  wrong:
+    a: "La RLS filtra le righe ed espone comunque l'esistenza delle colonne e i valori entro le righe consentite."
+    c: "Le etichette classificano la gestione e non rimuovono le colonne dalla vista del modello."
+    d: "I segnalibri archiviano viste e non impongono alcuna sicurezza sulle colonne."

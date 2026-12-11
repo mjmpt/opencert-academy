@@ -1,0 +1,16 @@
+id: sap-q-0002
+exam: sap-c03
+lang: pt-br
+scenario: "Depois de uma interrupção, os investigadores descobrem que não há alarmes no portal, uma mudança manual causou a falha, e o mesmo erro recorreu porque ninguém revisou o incidente. A revisão do projeto deve atribuir cada achado a um pilar dono."
+question: "Qual pilar do Well-Architected cobre principalmente esse conjunto de achados?"
+options:
+  - { id: a, text: "Cost Optimization, porque servidores ociosos desperdiçam dinheiro" }
+  - { id: b, text: "Sustainability, porque o hardware foi substituído cedo" }
+  - { id: c, text: "Operational Excellence, porque faltam monitoramento, mudanças pequenas e reversíveis e aprendizado com falhas" }
+  - { id: d, text: "Performance Efficiency, porque os servidores estavam subdimensionados para dezembro" }
+explanation:
+  correct: "O Operational Excellence cobre executar e monitorar sistemas, fazer mudanças pequenas e reversíveis, e aprender com eventos operacionais, exatamente as lacunas descritas."
+  wrong:
+    a: "O desperdício de custo é real, mas não é o pilar para falhas de monitoramento e de aprendizado com incidentes."
+    b: "A vida útil do hardware é uma preocupação de sustentabilidade, e não a causa de alarmes ausentes e erros repetidos de mudança."
+    d: "O dimensionamento para picos é um tópico de desempenho, mas não explica o monitoramento ausente e os erros repetidos de mudança manual."

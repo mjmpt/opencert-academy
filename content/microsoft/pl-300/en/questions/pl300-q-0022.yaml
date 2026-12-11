@@ -7,8 +7,8 @@ fold_case: false
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "In M, joining two tables on keys inside a query uses the function ____."
-question: "Complete the function name: Table.____ joins rows by key columns."
+scenario: "In M, a Merge step adds a nested lookup column from a matching table, for later expansion."
+question: "Complete the function name: Table.____ creates that nested column by joining on key columns."
 options:
   - { id: a, text: "Combine" }
   - { id: b, text: "NestJoin" }
@@ -19,13 +19,13 @@ explanation:
   correct: "Table.NestedJoin performs the join step that produces the nested lookup column later expanded."
   wrong:
     a: "Table.Combine appends tables rather than joining on keys."
-    c: "There is no Table.Join function in the M library pattern shown."
+    c: "Table.Join joins two tables directly into one table; it does not create the nested lookup column asked for here."
     d: "Merge queries is the UI command name, not the Table function called here."
 sources:
-  - url: https://learn.microsoft.com/en-us/powerquery-m/table-join
-    title: "Table.Join Power Query M (Microsoft Learn)"
-    checked: 2026-12-09
-    expect: ["Table.Join", "Joins"]
+  - url: https://learn.microsoft.com/en-us/powerquery-m/table-nestedjoin
+    title: "Table.NestedJoin Power Query M (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Table.NestedJoin", "Joins"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

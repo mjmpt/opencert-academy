@@ -1,0 +1,31 @@
+id: cgrc-q-0057
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A claims portal leaves default administrator credentials active during testing and applies its baseline by hand when remembered. Penetration testing finds logging disabled. What implementation shift is needed?"
+question: "What shift fixes manual and default credential failures?"
+options:
+  - { id: a, text: "Build controls into pipelines and golden images with secret management" }
+  - { id: b, text: "Remind engineers more often" }
+  - { id: c, text: "Add a baseline document to the wiki" }
+  - { id: d, text: "Test each server manually at launch" }
+answer: [a]
+explanation:
+  correct: "Built in controls remove memory from delivery. Pipeline enforced baselines, removed defaults and managed secrets prevent the defect class."
+  wrong:
+    b: "Reminders do not scale against manual process failure."
+    c: "Documents without enforcement already failed here."
+    d: "Manual launch tests miss systemic pipeline gaps."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management of Information Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dbx-q-0010
+exam: dbx-genai
+lang: pt-br
+scenario: "A gestão de produtos aprova um assistente que responde a partir de manuais atuais, cita fontes e recusa perguntas descobertas."
+question: "Qual artefato captura melhor o objetivo aprovado antes do início do desenvolvimento?"
+options:
+  - { id: a, text: "Faça lista curta de modelos e prompts e depois infira entradas e saídas das demonstrações de fabricantes" }
+  - { id: b, text: "Descreva fontes de conhecimento em detalhe e deixe o comportamento de recusa a critério do modelo" }
+  - { id: c, text: "Declare o objetivo de negócio em uma frase e comece a construir imediatamente" }
+  - { id: d, text: "Escreva listas de entradas, saídas e recusas com consumidor e verificação para cada saída" }
+explanation:
+  correct: "Objetivos de negócio se tornam construíveis quando traduzidos para o que o pipeline pode usar, o que deve produzir e quando deve recusar. Verificações anexadas às saídas tornam a aceitação testável antes da escolha de ferramentas."
+  wrong:
+    a: "Listas curtas de modelos não podem ser julgadas até que entradas, saídas e recusas definam o trabalho."
+    b: "Recusas não descritas se tornam suposições do modelo em perguntas fora do corpus."
+    c: "Uma frase de objetivo sem listas deixa evidência, citações e abstenção sem desenho."

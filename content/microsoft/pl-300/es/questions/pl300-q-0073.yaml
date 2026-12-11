@@ -13,4 +13,4 @@ explanation:
   wrong:
     b: "AVERAGEX devuelve una media, que sigue siendo sensible a los pedidos grandes."
     c: "PERCENTILEX.INC devuelve un percentil elegido en lugar de la mediana solicitada."
-    d: "MEDIAN funciona sobre una columna de valores; en este patrón se solicita la forma de iterador en la posición del espacio en blanco."
+    d: "MEDIAN agrega una sola columna; la posición del espacio en blanco pide la forma de iterador fila por fila, MEDIANX."

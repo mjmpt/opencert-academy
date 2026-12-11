@@ -1,0 +1,31 @@
+id: sscp-q-0078
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Replication mirrors production faithfully, including ransomware encryption arriving at 02:00. No offline immutable copy exists."
+question: "What recovery weakness follows?"
+options:
+  - { id: a, text: "Backups should be deleted nightly" }
+  - { id: b, text: "RTO should exceed RPO always" }
+  - { id: c, text: "Replication is too slow for small data" }
+  - { id: d, text: "Replicated corruption destroys the only recovery copies, needing immutable or air gapped protection" }
+answer: [d]
+explanation:
+  correct: "Fast replication propagates damage as efficiently as good data unless an isolated clean copy exists."
+  wrong:
+    a: "Nightly deletion destroys recovery options."
+    b: "Objectives are set by impact, not a universal ordering rule."
+    c: "Replication speed is not the core failure here."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-12-10
+    expect: ["Contingency Planning Guide for Federal Information Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

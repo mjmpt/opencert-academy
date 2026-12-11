@@ -1,0 +1,16 @@
+id: sscp-q-0113
+exam: isc2-sscp
+lang: es
+scenario: "Un portal recibe una inundación de peticiones HTTP malformadas contra su aplicación, mientras el filtrado de paquetes de red las deja pasar como tráfico web válido."
+question: "¿Qué especialización de dispositivo encaja con la amenaza?"
+options:
+  - { id: a, text: "Firewall de aplicaciones web frente a la aplicación HTTP" }
+  - { id: b, text: "Estudio de puntos de acceso fraudulentos" }
+  - { id: c, text: "Certificación de cables" }
+  - { id: d, text: "Política de bloqueo de pantalla del host" }
+explanation:
+  correct: "Los ataques HTTP en la capa de aplicación necesitan inspección de aplicaciones web más allá de reglas de paquetes y puertos."
+  wrong:
+    b: "Los estudios de radio no filtran la entrada de aplicación."
+    c: "La calidad de cables no detecta ataques HTTP."
+    d: "El bloqueo de pantalla no inspecciona peticiones web."

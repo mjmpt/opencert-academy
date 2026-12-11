@@ -1,0 +1,31 @@
+id: cgrc-q-0097
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An interim manual review operates weekly but nobody records its results. The authorizer cannot credit it. What is missing?"
+question: "What makes interim protection creditable?"
+options:
+  - { id: a, text: "Evidence of operation with owner and effectiveness duties" }
+  - { id: b, text: "A plan to operate it someday" }
+  - { id: c, text: "Higher review frequency alone" }
+  - { id: d, text: "Vendor tooling for manual work" }
+answer: [a]
+explanation:
+  correct: "Protection counts when it operates observably. Records of performance let authorizers and assessors credit exposure reduction."
+  wrong:
+    b: "Intentions do not protect or prove."
+    c: "Frequency without records still cannot be credited."
+    d: "Tools do not substitute for evidenced operation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0003
+exam: pl-300
+lang: pt-br
+scenario: "Uma pasta recebe uma exportação CSV por dia com colunas idênticas. O relatório precisa anexar todos os arquivos."
+question: "Qual abordagem de conexão combina com esta fonte? (Escolha uma.)"
+options:
+  - { id: a, text: "Live connection para o relatório da semana passada" }
+  - { id: b, text: "Conector web apontado para o caminho da pasta" }
+  - { id: c, text: "Conector de pasta que anexa os arquivos diários" }
+  - { id: d, text: "DirectQuery para os arquivos CSV" }
+explanation:
+  correct: "Um conector de pasta lê arquivos de um caminho estável e pode anexar exportações com o mesmo formato em uma única tabela."
+  wrong:
+    a: "Live connection reaproveita um modelo semântico, ela não ingere arquivos novos."
+    b: "Um conector web busca um endpoint web, não uma pasta local de arquivos."
+    d: "DirectQuery se aplica a fontes em estilo de banco de dados, não a anexações de CSV de pasta."

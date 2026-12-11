@@ -1,0 +1,31 @@
+id: encor-q-0031
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer verifies a new OPS VRF. The output shows the scanner route in the global table and a successful global ping to the scanner. OPS users still fail because their VLAN interface belongs to another VRF with no scanner route."
+question: "Which verification error occurred?"
+options:
+  - { id: a, text: "Ping succeeded, so VRF assignment cannot affect user traffic from the VLAN" }
+  - { id: b, text: "The global table is always preferred when a VRF route exists indirectly" }
+  - { id: c, text: "Scanner routes prove OPS isolation because global routes leak automatically" }
+  - { id: d, text: "Verification must read the route and ping inside the OPS VRF attached to the user interface" }
+answer: [d]
+explanation:
+  correct: "Forwarding follows the interface VRF table. Global table evidence does not prove tenant path behavior for OPS attached interfaces."
+  wrong:
+    a: "Interface VRF assignment decides the lookup table for arriving packets."
+    b: "Tables are selected by interface attachment, not by preference across all tables on the box."
+    c: "Global knowledge does not imply tenant reachability. Isolation is the point of separate tables."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

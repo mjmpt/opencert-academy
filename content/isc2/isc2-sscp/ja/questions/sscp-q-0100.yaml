@@ -1,0 +1,16 @@
+id: sscp-q-0100
+exam: isc2-sscp
+lang: ja
+scenario: "サーバーへの IP アドレス ping は働きますが、サーバー名での ping はサブネット全体で失敗します。DHCP リースは正しく見えます。"
+question: "どの支援サービスが疑わしいですか。"
+options:
+  - { id: a, text: "物理ケーブル" }
+  - { id: b, text: "DNS 名前解決" }
+  - { id: c, text: "TCP 再送" }
+  - { id: d, text: "IP 経路向けサブネットマスク演算" }
+explanation:
+  correct: "アドレス到達可能性は働きますが、名前翻訳が失敗するため、DNS サービスまたはリゾルバ設定が指されています。"
+  wrong:
+    a: "ケーブルでは IP ping も壊れます。"
+    c: "TCP は示された基本的な名前照会失敗には要りません。"
+    d: "成功した IP 経路はアドレッシング基礎が働くことを示します。"

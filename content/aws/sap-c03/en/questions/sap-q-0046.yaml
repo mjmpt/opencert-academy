@@ -1,0 +1,31 @@
+id: sap-q-0046
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A portal needs a publicly trusted TLS certificate on its load balancer with automatic renewal and no per server certificate files."
+question: "Which service provides managed certificates for AWS load balancers?"
+options:
+  - { id: a, text: "AWS Certificate Manager" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS CloudHSM" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+answer: [a]
+explanation:
+  correct: "ACM provisions and renews certificates for load balancers and distributions after domain validation, removing manual file handling."
+  wrong:
+    b: "Secrets Manager stores secret values and rotates credentials, it does not issue TLS certificates for listeners."
+    c: "CloudHSM provides dedicated hardware key custody, not managed public TLS issuance."
+    d: "Route 53 Resolver handles DNS resolution, not certificate lifecycle."
+sources:
+  - url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+    title: "What is AWS Certificate Manager (AWS)"
+    checked: 2026-12-10
+    expect: ["certificate manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

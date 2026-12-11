@@ -1,0 +1,31 @@
+id: cgrc-q-0109
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A long remediation needs protection today. The plan offers the eventual fix date as interim coverage. What should replace that claim?"
+question: "What protects risk during long remediation windows?"
+options:
+  - { id: a, text: "Operating interim controls with owners, evidence and review duties" }
+  - { id: b, text: "Fix dates presented confidently" }
+  - { id: c, text: "Future purchase orders" }
+  - { id: d, text: "Risk statements without measures" }
+answer: [a]
+explanation:
+  correct: "Exposure persists until fixes operate. Interim controls reduce harm now and give authorizers a truthful window picture."
+  wrong:
+    b: "Dates do not intercept current harm."
+    c: "Purchases are milestones, not protections."
+    d: "Statements without measures describe, not reduce, risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

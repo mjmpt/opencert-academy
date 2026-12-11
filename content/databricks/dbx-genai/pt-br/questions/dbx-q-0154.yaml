@@ -1,0 +1,16 @@
+id: dbx-q-0154
+exam: dbx-genai
+lang: pt-br
+scenario: "Um trabalho em lote perde sua janela da manhã sem sinal monitorado de conclusão."
+question: "Quais métricas em lote protegem a promessa de conclusão da manhã?"
+options:
+  - { id: a, text: "Copie um modelo de dashboard e widget médio de satisfação para cada implantação" }
+  - { id: b, text: "Relate latência média para serviços interativos e volume de tokens sozinho para qualidade" }
+  - { id: c, text: "Monitore cada sinal possível por padrão sem decisão nem dono anexados" }
+  - { id: d, text: "Combine métricas ao vivo com promessa, decisões, percentis e qualidade amostrada de cada implantação" }
+explanation:
+  correct: "Métricas-chave seguem promessas do cenário. Chat público precisa de latência de cauda e qualidade amostrada, serviços em lote precisam de sinais de conclusão e falha, e cada métrica precisa de decisão e dono."
+  wrong:
+    a: "Modelos compartilhados cegam cada cenário para as falhas de que sua própria promessa se importa."
+    b: "Médias escondem dor de cauda e volume nunca mede se respostas permaneceram corretas."
+    c: "Inundações de sinais sem dono produzem dashboards nos quais ninguém age durante incidentes."

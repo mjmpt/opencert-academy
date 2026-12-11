@@ -1,0 +1,31 @@
+id: sscp-q-0108
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Incident era firewall openings remain two years later, with no owners, hit counts or expiry reviews."
+question: "Which lifecycle practice is needed?"
+options:
+  - { id: a, text: "Keep openings because removal is risky without review" }
+  - { id: b, text: "Review rules by owner, purpose, hits and expiry, testing before removal" }
+  - { id: c, text: "Expand logging indefinitely" }
+  - { id: d, text: "Accept auditor findings without changes" }
+answer: [b]
+explanation:
+  correct: "Rule review prunes stale exposure while tests protect legitimate flows that still need paths."
+  wrong:
+    a: "Unreviewed openings persist as unknown standing risk."
+    c: "Logging alone does not retire dangerous rules."
+    d: "Findings require remediation, not passive acceptance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

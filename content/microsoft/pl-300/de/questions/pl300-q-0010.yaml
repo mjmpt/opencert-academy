@@ -1,0 +1,16 @@
+id: pl300-q-0010
+exam: pl-300
+lang: de
+scenario: "Die Profilierung einer Orders-Abfrage zeigt, die Spalte Amount hat 12 Fehlerwerte und die Schlüssespalte CustomerID hat 400 leere Werte."
+question: "Welche Reaktion passt zum Beweis? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Beide Spalten ausblenden und trotzdem veröffentlichen" }
+  - { id: b, text: "Die Tabelle Orders aus dem Modell löschen" }
+  - { id: c, text: "Jeden Fehler durch Null ersetzen und das Modell laden" }
+  - { id: d, text: "Leere Schlüssel vor den Beziehungen korrigieren und die Betragsfehler nach Anzahl und Ursache untersuchen" }
+explanation:
+  correct: "Leere Schlüsselwerte brechen Beziehungen und Verknüpfungen, während eine kleine Fehleranzahl isoliert und bemessen werden sollte, bevor ein Heilmittel gewählt wird."
+  wrong:
+    a: "Das Ausblenden von Spalten repariert weder defekte Schlüssel noch falsche Beträge."
+    b: "Das Löschen der Faktentabelle entfernt die Daten, die der Bericht zeigen soll."
+    c: "Pauschales Ersetzen durch Null versteckt das Betragsproblem und tut nichts für die leeren Schlüssel."

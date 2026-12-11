@@ -1,0 +1,31 @@
+id: cgrc-q-0032
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A determination document lists duties but has no owner, version or review triggers. A processor change later alters card flows unnoticed. What was missing?"
+question: "What missing discipline let the processor change escape review?"
+options:
+  - { id: a, text: "More control requirements in the catalog" }
+  - { id: b, text: "Higher assessment sampling" }
+  - { id: c, text: "A second legal review" }
+  - { id: d, text: "Version control with named change triggers and an accountable owner" }
+answer: [d]
+explanation:
+  correct: "Determinations need ownership and triggers tied to processor, contract, data and rule changes. Unowned documents age into false assurance."
+  wrong:
+    a: "Catalog size does not maintain the determination."
+    b: "Sampling tests controls, not document currency."
+    c: "Review without triggers still misses the change event."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

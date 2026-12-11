@@ -1,0 +1,16 @@
+id: sap-q-0101
+exam: sap-c03
+lang: es
+scenario: "Las liberaciones se construyen en un portátil y se suben manualmente. Nadie puede indicar qué construcción corre en producción ni revertir más rápido que restaurar una copia del servidor."
+question: "¿Qué base de canalización corrige la procedencia y la reversión?"
+options:
+  - { id: a, text: "Ventanas mayores de carga los viernes con dos personas operadoras" }
+  - { id: b, text: "Integración continua que construye una vez un artefacto versionado, promovido sin cambios mediante etapas hasta producción con historial de despliegues" }
+  - { id: c, text: "Snapshots de servidor tomados antes de cada carga" }
+  - { id: d, text: "Un inicio compartido de producción para la persona operadora de liberaciones" }
+explanation:
+  correct: "CI construye un único artefacto versionado probado y CD promueve ese artefacto idéntico con despliegues trazables y rutas diseñadas de reversión."
+  wrong:
+    a: "Las ventanas manuales más largas no crean procedencia ni reversión rápida."
+    c: "Los snapshots son una reversión lenta de infraestructura y pierden cambios de estado de aplicación."
+    d: "Los inicios compartidos empeoran la responsabilidad sobre las liberaciones."

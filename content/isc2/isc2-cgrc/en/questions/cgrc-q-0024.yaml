@@ -1,0 +1,31 @@
+id: cgrc-q-0024
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team claims separation between public teaching systems and unpublished grant data with one moderate rating for the platform. Identity, storage and backups are in fact shared. What follows categorization correctly?"
+question: "How should the mixed platform be categorized?"
+options:
+  - { id: a, text: "Use the largest volume workload rating" }
+  - { id: b, text: "Accept asserted separation without evidence" }
+  - { id: c, text: "Lower impact because controls are weak" }
+  - { id: d, text: "Apply the high water mark unless separation is evidenced in architecture" }
+answer: [d]
+explanation:
+  correct: "Mixed systems take the highest impact information type unless real separation exists. Shared identity, storage and backup layers contradict asserted separation."
+  wrong:
+    a: "Volume does not set impact, harm does."
+    b: "Assertions need architecture evidence at shared layers."
+    c: "Current control strength never lowers potential impact."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

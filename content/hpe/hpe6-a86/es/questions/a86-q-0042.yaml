@@ -1,0 +1,16 @@
+id: a86-q-0042
+exam: hpe6-a86
+lang: es
+scenario: "Una sala de lectura tranquila necesita doce puntos cableados, una unidad sin ventilador, y operación local sencilla sin stacking ni enrutamiento dinámico."
+question: "¿Qué justificación de selección es correcta?"
+options:
+  - { id: a, text: "Elegir cualquier modelo de 48 puertos porque el conteo de puertos garantiza operación silenciosa" }
+  - { id: b, text: "Elija el modelo por factor de forma sin ventilador y papel de acceso de entrada, después confirme enlaces ascendentes y PoE en el SKU exacto" }
+  - { id: c, text: "Elegir un chasis modular de núcleo para que el crecimiento sea posible" }
+  - { id: d, text: "Elegir por el precio más bajo por puerto sin comprobar el papel" }
+explanation:
+  correct: "La selección primero por papel coincide con el requisito de acceso de entrada sin ventilador, con los datos exactos de enlaces ascendentes y PoE confirmados en la ficha del SKU elegido."
+  wrong:
+    a: "El conteo moderado de puertos por sí solo no dice nada sobre el ruido del ventilador ni el factor de forma físico."
+    c: "Un chasis modular de núcleo encaja con papeles y presupuestos de núcleo, no con un requisito de sala de lectura pequeña y tranquila."
+    d: "El precio por puerto sin comprobaciones de papel, energía y enlaces ascendentes produce propuestas no verificables."

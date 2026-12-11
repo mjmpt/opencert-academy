@@ -1,0 +1,16 @@
+id: sap-q-0045
+exam: sap-c03
+lang: es
+scenario: "Una carga en la cuenta A debe descifrar objetos cifrados en la cuenta B con una clave KMS administrada por el cliente. Se están diseñando la política de clave e IAM."
+question: "¿Qué debe permitirse para que el descifrado entre cuentas funcione?"
+options:
+  - { id: a, text: "Solo una política de IAM en la cuenta A basta en todos los casos" }
+  - { id: b, text: "Tanto la política de clave KMS en la cuenta B como una política de IAM en la cuenta A que permita la operación de descifrado sobre esa clave" }
+  - { id: c, text: "Solo la política de clave en la cuenta B, sin exigir nunca una política de identidad del llamante" }
+  - { id: d, text: "Acceso público de descifrado sobre la clave para el prefijo concreto de objetos" }
+explanation:
+  correct: "El uso de KMS entre cuentas exige en general permiso en ambos lados, la política de clave que concede al principal externo y la política de identidad del llamante que permite la operación."
+  wrong:
+    a: "IAM del llamante por sí solo no puede conceder el uso de una clave cuya política no permite al principal externo."
+    c: "La política de clave sola omite el permiso de identidad del lado llamante exigido en este patrón."
+    d: "El descifrado público expondría datos a cualquier principal y falla el mínimo privilegio."

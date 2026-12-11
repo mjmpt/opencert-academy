@@ -1,0 +1,16 @@
+id: jsa-q-0009
+exam: jsa
+lang: es
+scenario: "Un objeto de carrito expone un nombre para mostrar construido desde campos de nombre y apellido."
+question: "¿Cómo leen quienes llaman un getter definido con `get`?"
+options:
+  - { id: a, text: "Como una propiedad, como `cart.label`, sin paréntesis" }
+  - { id: b, text: "Como una llamada a método, como `cart.label()`" }
+  - { id: c, text: "Solo mediante `Object.keys(cart)`" }
+  - { id: d, text: "Llamando al propio objeto como función" }
+explanation:
+  correct: "Un getter se ejecuta cuando se lee la propiedad, y quien llama usa la sintaxis normal de propiedad."
+  wrong:
+    b: "Los getters se acceden como propiedades de datos, no como métodos."
+    c: "Keys lista el nombre; no ejecuta el getter para producir el texto de visualización."
+    d: "Un objeto con un getter no es llamable."

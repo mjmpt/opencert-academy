@@ -1,0 +1,31 @@
+id: cgrc-q-0144
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Training completion is one hundred percent, while sampled approval tickets contain repeated errors explained by an unusable workflow. What proves competence is missing?"
+question: "What evidence shows training effectiveness beyond completion?"
+options:
+  - { id: a, text: "Completion certificates" }
+  - { id: b, text: "Attendance rosters" }
+  - { id: c, text: "Course satisfaction scores" }
+  - { id: d, text: "Sampled work quality and interview explanations tied to coaching" }
+answer: [d]
+explanation:
+  correct: "Competence appears in executed work. Sampling errors and coaching causes converts training from attendance ritual into control evidence."
+  wrong:
+    a: "Certificates prove presence, not capability."
+    b: "Rosters repeat attendance logic."
+    c: "Satisfaction measures experience, not execution."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pde-q-0019
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Live viewing counters must stay minutes behind broadcast, while royalty reports close monthly from files that land on the first day."
+question: "Which processing assignment fits both feeds?"
+options:
+  - { id: a, text: "Batch everything on one nightly job to simplify operations" }
+  - { id: b, text: "Batch the live counters nightly and stream the royalty files" }
+  - { id: c, text: "Stream live counters through Pub/Sub and batch royalty files on a schedule with freshness checks" }
+  - { id: d, text: "Stream everything because streaming is always preferable" }
+answer: [c]
+explanation:
+  correct: "Latency budgets decide the style per feed: push streaming for live counters and scheduled batch for monthly close."
+  wrong:
+    a: "One nightly batch misses the live decision window entirely."
+    b: "The styles are reversed, leaving live counters a day stale."
+    d: "Always on streaming for monthly work wastes capacity."
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Pub/Sub"]
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Cloud Dataflow overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Dataflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

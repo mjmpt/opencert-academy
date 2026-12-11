@@ -1,0 +1,17 @@
+id: pl300-q-0060
+exam: pl-300
+lang: it
+scenario: "Una lista di controllo per la revisione abbina le domande degli interessati alle famiglie di grafici prima di costruire le pagine."
+question: "Quali due scelte abbinano correttamente una domanda aziendale a una famiglia visiva? (Ne scelga due.)"
+options:
+  - { id: a, text: "Quale categoria è la più grande richiede un grafico a barre" }
+  - { id: b, text: "Come si muovono i valori nel tempo richiede un grafico a linee" }
+  - { id: c, text: "Come sono correlati prezzo e volume richiede un elemento visivo a scheda" }
+  - { id: d, text: "Come si disperdono i valori richiede un grafico a torta" }
+  - { id: e, text: "Quale ordine è stato cliccato richiede una linea di previsione" }
+explanation:
+  correct: "Il confronto si conviene alle barre e la tendenza alle linee su asse temporale, mentre le domande di relazione e distribuzione necessitano delle loro famiglie."
+  wrong:
+    c: "Le domande di relazione necessitano di grafici a dispersione, non di una singola scheda."
+    d: "Le domande di distribuzione necessitano di istogrammi, non di torte."
+    e: "Il dettaglio dell'ordine cliccato appartiene al drillthrough, non alla previsione."

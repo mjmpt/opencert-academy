@@ -1,0 +1,16 @@
+id: pl300-q-0040
+exam: pl-300
+lang: zh-hans
+scenario: "地区占比度量值分母对整个客户维度使用 ALL。季度占比现在也忽略 Year 切片器。"
+question: "出了什么错？（选择一项。）"
+options:
+  - { id: a, text: "表上的 ALL 清除了流经该维度的年份相关筛选，超出预期范围" }
+  - { id: b, text: "分子需要 VALUES 代替 SUM" }
+  - { id: c, text: "DIVIDE 应替换为斜杠运算符" }
+  - { id: d, text: "应删除日历表" }
+explanation:
+  correct: "清除整张表删除的筛选多于度量值意欲忽略的单个 Region 列。"
+  wrong:
+    b: "分子求和正确；分母范围是缺陷。"
+    c: "运算符选择解释不了年份筛选被清除。"
+    d: "日历与维度范围的 ALL 无关。"

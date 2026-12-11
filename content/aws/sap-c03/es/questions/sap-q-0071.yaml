@@ -1,0 +1,16 @@
+id: sap-q-0071
+exam: sap-c03
+lang: es
+scenario: "Una revisión de diseño de VPC necesita el tipo de endpoint para S3 y DynamoDB que funciona mediante tablas de rutas sin cargos horarios de endpoint."
+question: "¿Qué tipo de endpoint se inserta mediante una entrada de tabla de rutas y sirve Amazon S3 y DynamoDB sin cargos horarios de endpoint?"
+options:
+  - { id: a, text: "Gateway VPC endpoint" }
+  - { id: b, text: "Interface VPC endpoint" }
+  - { id: c, text: "NAT gateway" }
+  - { id: d, text: "Transit gateway attachment" }
+explanation:
+  correct: "Los gateway endpoints usan entradas de tabla de rutas para S3 y DynamoDB y no llevan el patrón de cargo por hora de endpoint de los endpoints de interfaz."
+  wrong:
+    b: "Los endpoints de interfaz crean interfaces de red con cargos horarios y de procesamiento."
+    c: "Los NAT gateways ofrecen traducción de egress, no enrutamiento a endpoints de servicio."
+    d: "Los adjuntos transit enrutan entre redes, no rutas de gateway a servicios."

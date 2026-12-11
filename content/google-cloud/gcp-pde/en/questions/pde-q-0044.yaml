@@ -1,0 +1,31 @@
+id: pde-q-0044
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A lake table shows a green freshness badge after its source feed failed. The badge is updated by the producing team manually each morning."
+question: "What is wrong with the quality signal?"
+options:
+  - { id: a, text: "Freshness badges should be removed from all assets" }
+  - { id: b, text: "Quality belongs only in monthly warehouse reviews" }
+  - { id: c, text: "Nothing, producer claims are sufficient for freshness" }
+  - { id: d, text: "Signals must come from executed checks on completeness and freshness, gating curated promotion" }
+answer: [d]
+explanation:
+  correct: "Trust signals derive from executed checks published beside the asset, with promotion gated on their results."
+  wrong:
+    a: "Removing signals hides quality rather than fixing its source."
+    b: "Monthly reviews are too late to protect daily consumers."
+    c: "Manual claims can stay green through real failures, as described."
+sources:
+  - url: https://cloud.google.com/dataplex/docs/introduction
+    title: "Knowledge Catalog introduction (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Knowledge Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

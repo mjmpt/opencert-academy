@@ -1,0 +1,35 @@
+id: pmle-q-0041
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tabular boosting job finishes on CPU in an hour. The team requests scarce GPUs by request order alone."
+question: "What evidence should decide the accelerator request?"
+options:
+  - { id: a, text: "Request order and team seniority" }
+  - { id: b, text: "Model size in a slide deck" }
+  - { id: c, text: "The hourly price of the GPU shape" }
+  - { id: d, text: "A trial showing device utilisation, step time gain and cost per finished run" }
+answer: [d]
+explanation:
+  correct: "Hardware allocation needs workload evidence: utilisation trials, memory fit and cost per finished run for the requested shape."
+  wrong:
+    a: "Queue position does not prove accelerator fit."
+    b: "Deck size claims do not measure bottleneck or gain."
+    c: "Hourly price without utilisation and duration misstates realised cost."
+sources:
+  - url: https://docs.cloud.google.com/compute/docs/gpus
+    title: "GPU machine types (Compute Engine)"
+    checked: 2026-12-10
+    expect: ["GPU machine types"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview
+    title: "Serverless training overview (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Serverless training overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

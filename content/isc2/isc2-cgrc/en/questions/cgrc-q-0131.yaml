@@ -1,0 +1,31 @@
+id: cgrc-q-0131
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A public summary removes product version and assessment period from a scoped claim for brevity. Readers infer company wide certification. What repair applies?"
+question: "How should public compliance summaries stay accurate?"
+options:
+  - { id: a, text: "Shorter claims without qualifiers" }
+  - { id: b, text: "Broader logos for confidence" }
+  - { id: c, text: "Keep scope and period qualifiers attached to every claim" }
+  - { id: d, text: "Footnote exclusions in small print" }
+answer: [c]
+explanation:
+  correct: "Qualifiers are part of the claim truth. Removing them generalizes narrow results into false broad assurance, footnotes notwithstanding."
+  wrong:
+    a: "Brevity does not license overclaiming."
+    b: "Logos amplify scope confusion."
+    d: "Buried exclusions do not cure headline scope."
+sources:
+  - url: https://www.cisecurity.org/controls/v8
+    title: "CIS Critical Security Controls Version 8 (CIS)"
+    checked: 2026-12-10
+    expect: ["cis controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0121
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Warehouse sensors, cameras and badge readers join the office laptop network and can reach each other freely."
+question: "What is the principal IoT network risk?"
+options:
+  - { id: a, text: "Constrained, possibly default credential devices gain broad reach into sensitive systems" }
+  - { id: b, text: "Sensors consume electricity" }
+  - { id: c, text: "Cameras produce large video files" }
+  - { id: d, text: "Devices are too small to patch individually" }
+answer: [a]
+explanation:
+  correct: "Limited devices on flat networks turn weak defaults and cloud paths into routes toward organisational systems."
+  wrong:
+    b: "Power use is an operational cost, not the network security flaw."
+    c: "Volume matters for capacity, not inherent trust in source systems."
+    d: "Size complicates patching but broad reachability is the systemic risk here."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/213/final
+    title: "NIST SP 800-213, IoT Device Cybersecurity Guidance (NIST)"
+    checked: 2026-12-10
+    expect: ["IoT Device Cybersecurity Guidance for the Federal Government"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

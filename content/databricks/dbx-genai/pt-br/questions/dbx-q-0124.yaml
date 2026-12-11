@@ -1,0 +1,16 @@
+id: dbx-q-0124
+exam: dbx-genai
+lang: pt-br
+scenario: "Um índice atualizado à mão serve resultados meio reconstruídos enquanto uma edição de prompt ao vivo é lançada sem avaliação."
+question: "Qual desenho de pipeline governa melhor mudanças de índice, prompt e componentes?"
+options:
+  - { id: a, text: "Atualize índices e prompts de produção à mão durante janelas de lançamento" }
+  - { id: b, text: "Bloqueie sincronizações de índice, promoção de prompt e testes de componentes em um pipeline com rollback ensaiado" }
+  - { id: c, text: "Teste apenas comportamento montado de agente sem fixtures de componentes" }
+  - { id: d, text: "Promova modelo, prompt e índice independentemente porque cada equipe é dona de sua peça" }
+explanation:
+  correct: "Etapas de pipeline verificam índices por testes rápidos de recuperação, avaliam candidatos de prompt antes do movimento de alias, testam componentes com fixtures e promovem conjuntos coerentes de versões com rollback ensaiado."
+  wrong:
+    a: "Edições manuais contornam verificações de prontidão, portões de avaliação e registros de promoção."
+    c: "Testar apenas montado não consegue localizar se recuperação, ferramentas ou parsers falharam."
+    d: "Promoção independente mistura código novo com prompts e índices antigos em conjuntos incoerentes."

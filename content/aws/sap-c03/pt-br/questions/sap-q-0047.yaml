@@ -1,0 +1,16 @@
+id: sap-q-0047
+exam: sap-c03
+lang: pt-br
+scenario: "Um administrador de conta de carga desativa a configuração de logging da conta. A organização descobre a lacuna um mês depois, durante uma amostragem de auditoria."
+question: "Qual projeto preventivo, mais detectivo, impede e detecta isso?"
+options:
+  - { id: a, text: "Uma sequência de verificações trimestrais manuais de contas pela equipe de plataforma" }
+  - { id: b, text: "Uma SCP negando a adulteração do logging fora da função de segurança, uma trilha organizacional para o arquivo de logs, e regras do Config avaliando o status da trilha" }
+  - { id: c, text: "Uma instrução em wiki dizendo aos administradores para não desativar o logging" }
+  - { id: d, text: "Alertas de faturamento na conta de arquivo de logs" }
+explanation:
+  correct: "SCPs impedem a adulteração por principais de carga, a trilha organizacional delegada mantém a evidência fora da conta, e o Config detecta qualquer deriva residual."
+  wrong:
+    a: "Verificações manuais trimestrais chegam depois que a lacuna de evidência se abriu."
+    c: "Instruções sem imposição não param administradores comprometidos ou descuidados."
+    d: "Alertas de faturamento medem custo, e não o estado da configuração de logging."

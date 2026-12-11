@@ -1,0 +1,31 @@
+id: jncis-q-0050
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "show ospf neighbor shows Down on an interface enabled in area 0.0.0.1. The far side sends hellos with area 0.0.0.2 and a different dead timer."
+question: "What is the first fix?"
+options:
+  - { id: a, text: "Raise DR priority on this side" }
+  - { id: b, text: "Align area ID and hello or dead timers between neighbours" }
+  - { id: c, text: "Set interface cost 10 on both sides" }
+  - { id: d, text: "Add an export policy for statics" }
+answer: [b]
+explanation:
+  correct: "Hello matching requires the same area, subnet, timers, and authentication where applicable. A neighbour that never leaves Down is failing hello acceptance, and alignment of those fields comes before cost or policy work."
+  wrong:
+    a: "DR priority matters only after a 2-Way-capable adjacency exists on a broadcast segment."
+    c: "Cost steers SPF after adjacencies form; it does not create them."
+    d: "Export policy shapes redistributed routes and does not fix hello matching."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-areas.html
+    title: "Configuring OSPF Areas (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["OSPF Areas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

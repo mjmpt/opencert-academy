@@ -1,0 +1,31 @@
+id: sap-q-0019
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Factory control software must keep running during a WAN outage lasting days. Analytics can wait for the link, but local control cannot."
+question: "Which placement pattern meets the local operation requirement?"
+options:
+  - { id: a, text: "Move control software to a distant Region and accept outage during WAN loss" }
+  - { id: b, text: "Run the control workload locally, optionally on AWS Outposts under cloud management, with cloud replication for analytics data" }
+  - { id: c, text: "Stop control software during outages and restart it manually afterwards" }
+  - { id: d, text: "Host control software on a public website server" }
+answer: [b]
+explanation:
+  correct: "Local operation with optional Outposts management keeps control running without the WAN, while data replication still reaches cloud analytics when the link returns."
+  wrong:
+    a: "Distant hosting makes local control dependent on the very link that fails."
+    c: "Stopping control functions during outages violates the continuity requirement."
+    d: "Public hosting is unrelated and introduces unacceptable exposure."
+sources:
+  - url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+    title: "What is AWS Outposts (AWS)"
+    checked: 2026-12-10
+    expect: ["outposts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

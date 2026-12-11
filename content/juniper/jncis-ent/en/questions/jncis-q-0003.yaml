@@ -1,0 +1,35 @@
+id: jncis-q-0003
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "show interfaces ge-0/0/3 extensive shows rising CRC errors and input drops on a port whose host never appears in the MAC table."
+question: "What is the correct first conclusion?"
+options:
+  - { id: a, text: "The VLAN aging time is too short" }
+  - { id: b, text: "A MAC limit is blocking the host" }
+  - { id: c, text: "Frames are being dropped before learning due to link errors" }
+  - { id: d, text: "The host is in the voice VLAN" }
+answer: [c]
+explanation:
+  correct: "Error counters outrank table theory. Frames with FCS errors are dropped on ingress, so the source is never learned. Cabling, optics, or duplex faults are investigated before table tuning."
+  wrong:
+    a: "Aging removes idle entries; this host never appears while active."
+    b: "A limit refusal is selective and logged; rising CRC errors point at the physical link."
+    d: "Voice VLAN membership would still learn the source MAC."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/layer-2-understanding.html
+    title: "Layer 2 Networking (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Layer 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

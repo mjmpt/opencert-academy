@@ -1,0 +1,16 @@
+id: sap-q-0091
+exam: sap-c03
+lang: pt-br
+scenario: "O tráfego anômalo de um tenant consome a capacidade compartilhada da API e degrada cada cliente. A plataforma hoje tem um único pool compartilhado, sem limites por tenant."
+question: "Qual padrão de isolamento limita o vizinho ruidoso?"
+options:
+  - { id: a, text: "Elevar a capacidade total indefinidamente" }
+  - { id: b, text: "Anteparos por tenant, com capacidade reservada, limites de taxa e cotas por cliente, sobre dependências compartilhadas" }
+  - { id: c, text: "Reiniciar o serviço compartilhado quando um tenant se comporta mal" }
+  - { id: d, text: "Mover o tenant ruidoso para um endpoint público fora da plataforma" }
+explanation:
+  correct: "Anteparos, reservas e limites por tenant contêm a falha ou sobrecarga de um tenant, para que a capacidade compartilhada dos outros sobreviva."
+  wrong:
+    a: "A capacidade ilimitada eleva o custo sem limitar o comportamento do tenant."
+    c: "Reinicializações punem todos os tenants e não mudam o consumo por tenant."
+    d: "Exilar tenants sem um padrão governado quebra o projeto de tenancy."

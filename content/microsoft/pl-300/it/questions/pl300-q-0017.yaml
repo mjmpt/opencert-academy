@@ -1,0 +1,17 @@
+id: pl300-q-0017
+exam: pl-300
+lang: it
+scenario: "La pulizia ha rimosso il 18 percento delle righe da un estratto di ordini. Nessuno ha documentato perché."
+question: "Quali due passaggi di verifica dovrebbero seguire? (Ne scelga due.)"
+options:
+  - { id: a, text: "Profilare di nuovo le colonne pulite per confermare che i conteggi di errori e vuoti siano migliorati" }
+  - { id: b, text: "Aumentare ogni totale del 18 percento per compensare" }
+  - { id: c, text: "Pubblicare per primi e lasciare che gli utenti segnalino le discrepanze" }
+  - { id: d, text: "Rimuovere i passaggi di pulizia e distribuire dati grezzi" }
+  - { id: e, text: "Confrontare i conteggi di righe e chiavi prima e dopo la pulizia rispetto all'origine" }
+explanation:
+  correct: "I conteggi prima e dopo più la riprofilazione provano che cosa ha cambiato la pulizia e se il miglioramento inteso è effettivamente avvenuto."
+  wrong:
+    b: "Gonfiare i totali di una percentuale indovinata nasconde la perdita di dati."
+    c: "Pubblicare una pulizia non verificata esporta il rischio agli utenti del report."
+    d: "Tornare ai dati grezzi reintroduce gli errori e i duplicati affrontati dalla pulizia."

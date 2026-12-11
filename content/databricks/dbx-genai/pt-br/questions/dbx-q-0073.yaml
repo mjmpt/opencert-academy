@@ -1,0 +1,16 @@
+id: dbx-q-0073
+exam: dbx-genai
+lang: pt-br
+scenario: "A entrada precisa mais barata proíbe uso comercial em seus termos de cartão."
+question: "Quais fatos do cartão devem eliminar entradas antes de qualquer execução de benchmark?"
+options:
+  - { id: a, text: "Classifique entradas por precisão de manchete e leia termos de licença depois da seleção" }
+  - { id: b, text: "Presuma suporte multilíngue a partir de uma resposta plausível de demonstração em um idioma" }
+  - { id: c, text: "Escolha a entrada mais baixada mesmo quando seu cartão mostra uma versão substituída" }
+  - { id: d, text: "Filtre entradas de hub por licença, limites, idiomas e escopo de tarefa de cartões antes da avaliação" }
+explanation:
+  correct: "Cartões de modelo fornecem filtros rígidos. Licença, limites de entrada, idiomas, tarefas pretendidas, versão e proveniência eliminam entradas antes de orçamento de avaliação ser gasto em sobreviventes."
+  wrong:
+    a: "Precisão não pode curar uma licença que proíbe a implantação comercial pretendida."
+    b: "Plausibilidade de demonstração não estabelece suporte documentado de idioma para a aplicação."
+    c: "Contagens de download não atualizam uma entrada substituída nem suas correções ausentes."

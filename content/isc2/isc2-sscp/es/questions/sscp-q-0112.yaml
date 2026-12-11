@@ -1,0 +1,16 @@
+id: sscp-q-0112
+exam: isc2-sscp
+lang: es
+scenario: "Los servidores públicos son directamente alcanzables en direcciones de origen aunque se compró un proxy inverso para ocultarlos y protegerlos."
+question: "¿Qué derivación arquitectónica existe?"
+options:
+  - { id: a, text: "La terminación TLS del proxy" }
+  - { id: b, text: "Atacantes y clientes pueden saltar los límites del proxy alcanzando los orígenes directamente" }
+  - { id: c, text: "Las comprobaciones de salud del balanceador de carga" }
+  - { id: d, text: "La automatización de renovación de certificados" }
+explanation:
+  correct: "Los orígenes publicados deben ser alcanzables solo a través del punto controlado de entrada, con las rutas directas denegadas."
+  wrong:
+    a: "Terminar TLS es el papel previsto del proxy, no la derivación."
+    c: "Las comprobaciones de salud no crean exposición pública del origen."
+    d: "La automatización de renovación no bloquea el acceso directo."
