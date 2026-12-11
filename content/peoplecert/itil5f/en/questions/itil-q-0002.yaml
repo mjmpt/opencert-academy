@@ -1,0 +1,37 @@
+---
+id: itil-q-0002
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A clinic portal lets patients book appointments, yet booking still fails at peak times because the identity check behind it times out. A report blames the portal team for poor utility."
+question: "Why is that diagnosis wrong?"
+options:
+  - { id: a, text: "Utility means uptime, so the portal team owns the failure" }
+  - { id: b, text: "Utility is only about appearance, so the identity check is irrelevant" }
+  - { id: c, text: "Utility covers what the service enables for the consumer, so a dependent check that blocks booking reduces the utility of the whole service offering" }
+  - { id: d, text: "Warranty failures never affect utility" }
+answer: [c]
+explanation:
+  correct: "Utility is about fitness for the consumer outcome. A supporting check that blocks the outcome reduces utility even when the portal screens look correct."
+  wrong:
+    a: "Uptime belongs to warranty. Utility asks whether the consumer can achieve the outcome."
+    b: "Utility is practical fitness, not presentation. The blocked check directly limits what consumers can do."
+    d: "Poor assurance (warranty) limits real utility because the outcome cannot be achieved reliably."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

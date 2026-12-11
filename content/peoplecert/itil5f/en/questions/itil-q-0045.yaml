@@ -1,0 +1,37 @@
+---
+id: itil-q-0045
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A supplier, an internal platform team, and a consumer group each optimise their own KPI. End to end checkout still fails because nobody owns the connected outcome."
+question: "Which guiding principle addresses this directly?"
+options:
+  - { id: a, text: "Keep it simple and practical" }
+  - { id: b, text: "Think and work holistically" }
+  - { id: c, text: "Start where you are" }
+  - { id: d, text: "Progress iteratively with feedback" }
+answer: [b]
+explanation:
+  correct: "Think and work holistically means manage the whole connected system and its outcomes, not local optima that break the chain."
+  wrong:
+    a: "Simplicity does not assign system ownership."
+    c: "Starting point assessment does not connect the three parties objectives."
+    d: "Feedback helps learning, but the direct remedy is holistic ownership of the end to end outcome."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

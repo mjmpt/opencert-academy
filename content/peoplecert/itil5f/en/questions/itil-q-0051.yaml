@@ -1,0 +1,37 @@
+---
+id: itil-q-0051
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring tool reports a disk filling on one server. An hour later users cannot log in, which opens a ticket. A third item links the login failure to a faulty update last week."
+question: "Which sequence names the three items correctly?"
+options:
+  - { id: a, text: "Problem, incident, event" }
+  - { id: b, text: "Event, incident, problem" }
+  - { id: c, text: "Incident, event, known error" }
+  - { id: d, text: "Change, release, test" }
+answer: [b]
+explanation:
+  correct: "The disk signal is an event. Users losing login is an incident. The underlying faulty update cause is the problem under investigation."
+  wrong:
+    a: "From the user perspective the sequence starts with the observed signal, then impact, then cause investigation."
+    c: "A known error is recorded after problem analysis. The scenario has not reached that point."
+    d: "No change or release activity is described."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

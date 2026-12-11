@@ -55,6 +55,12 @@ var AllowedSourceDomains = []string{
 	"nvidia.com", "databricks.com", "mist.com",
 	// Linux+ and PenTest+ tool documentation.
 	"gnu.org", "freedesktop.org", "systemd.io", "nmap.org", "kali.org", "metasploit.com",
+	// Expansion round 2026-12-11: PeopleCert (ITIL), PMI (PMP), SAP (S/4HANA),
+	// Red Hat (RHCSA), Linux Foundation and CNCF (CKA), ServiceNow and Salesforce.
+	"peoplecert.org", "itil.com", "pmi.org", "sap.com", "redhat.com",
+	"linuxfoundation.org", "cncf.io", "servicenow.com", "salesforce.com",
+	// CKA lesson sources: Helm docs and the Gateway API reference under sigs.k8s.io.
+	"helm.sh", "gateway-api.sigs.k8s.io",
 }
 
 // ContentLanguages are the languages a content file may be written in. Course

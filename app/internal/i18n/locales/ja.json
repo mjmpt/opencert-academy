@@ -505,6 +505,7 @@
   "role.dev": "ソフトウェア開発者",
   "role.dev_p": "コードを書いてリリースする仕事です。まず仕事で使う言語の入門試験、次にアソシエイト試験を受け、アプリをクラウドで動かすならクラウドや AI の開発者試験を加えます。",
   "domain.development": "プログラミング",
+  "domain.business": "ビジネス",
   "paths.legend_adj": "隣接分野",
   "paths.legend_course": "このサイトのレッスンと模擬試験",
   "paths.pick_role": "職種",

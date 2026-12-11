@@ -505,6 +505,7 @@
   "role.dev": "软件开发人员",
   "role.dev_p": "您编写并交付代码。先从工作中使用的语言的入门考试开始，再考助理级考试；当应用运行在云上时，再加一门云或 AI 开发人员考试。",
   "domain.development": "编程",
+  "domain.business": "商业",
   "paths.legend_adj": "相邻领域",
   "paths.legend_course": "本站的课程与模拟考试",
   "paths.pick_role": "您的职位",

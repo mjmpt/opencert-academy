@@ -1,0 +1,37 @@
+---
+id: itil-q-0030
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Discovery produces a rich insight report, but design starts from a vendor demo instead of the findings. Six months later the service solves a problem users never reported."
+question: "Which lifecycle discipline was broken?"
+options:
+  - { id: a, text: "Discover outputs must inform design. Skipping that link solves assumed problems instead of discovered outcomes" }
+  - { id: b, text: "Build should always precede discover" }
+  - { id: c, text: "Design quality is independent of discovery findings" }
+  - { id: d, text: "User reports are irrelevant to lifecycle activities" }
+answer: [b]
+explanation:
+  correct: "Discover feeds design. When the link breaks, effort targets invented problems and outcomes disappoint."
+  wrong:
+    a: "Building before understanding demand inverts the lifecycle logic."
+    c: "Design depends on discovered evidence, even though activities iterate."
+    d: "User evidence is central input to discovery and design."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

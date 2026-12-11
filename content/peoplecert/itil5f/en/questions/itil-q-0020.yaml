@@ -1,0 +1,37 @@
+---
+id: itil-q-0020
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital digitises bedside handovers. The software works, yet nurses keep paper notes because the devices share one login and the new steps add four minutes per patient."
+question: "Which dimensions are constraining the outcome?"
+options:
+  - { id: a, text: "Information and technology only, because software is involved" }
+  - { id: b, text: "Organisations and people (shared login, workload) and value streams and processes (added steps), not technology alone" }
+  - { id: c, text: "Partners and suppliers, because the vendor delivered the software" }
+  - { id: d, text: "No dimension is involved because the software passed its tests" }
+answer: [b]
+explanation:
+  correct: "Shared logins and added workload sit in organisations and people. Reworked steps sit in value streams and processes. Technology passing tests does not guarantee outcomes."
+  wrong:
+    a: "The technology functions. Behaviour and process design block the value."
+    c: "The supplier delivered working software. The constraint is local adoption and workflow design."
+    d: "Testing proves the artefact. Dimensions explain why a working artefact still fails in use."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

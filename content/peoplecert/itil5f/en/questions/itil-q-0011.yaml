@@ -1,0 +1,37 @@
+---
+id: itil-q-0011
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A transport provider reports that 400 buses ran on schedule. Riders report that buses arrive but are too crowded to use at peak times."
+question: "Which pairing fits these facts?"
+options:
+  - { id: a, text: "Output is the outcome, so the provider has delivered value" }
+  - { id: b, text: "The 400 scheduled buses are outputs, while riders reaching their destination comfortably is the outcome they value" }
+  - { id: c, text: "Value exists whenever outputs are counted" }
+  - { id: d, text: "Crowding is a cost with no relation to value" }
+answer: [b]
+explanation:
+  correct: "Outputs are products of activity. Outcomes are the results consumers experience, and value is judged against those outcomes."
+  wrong:
+    a: "Scheduled buses describe production. Rider outcomes decide whether value was created."
+    c: "Counting outputs without outcomes can reward activity that consumers do not value."
+    d: "Crowding reduces the outcome and therefore the value received. It is not a side issue."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

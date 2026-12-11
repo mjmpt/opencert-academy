@@ -1,0 +1,37 @@
+---
+id: itil-q-0009
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A facilities provider grants a client access to booking systems, hands over printed passes at reception, and runs training sessions for site staff. A reviewer must classify each element."
+question: "Which classification is correct?"
+options:
+  - { id: a, text: "All three are internal tools with no service meaning" }
+  - { id: b, text: "Access to resources, transfer of goods, and service actions are the three interaction types a service offering can combine" }
+  - { id: c, text: "Training is outside any service offering by definition" }
+  - { id: d, text: "Printed passes are the service itself" }
+answer: [b]
+explanation:
+  correct: "Service interactions combine service actions, transfer of goods, and access to resources. The scenario contains one of each."
+  wrong:
+    a: "Each element participates in the service relationship. None is meaningless."
+    c: "Training is a service action when it is part of what the provider does for the consumer."
+    d: "A pass is a good transferred during the interaction. The service is the value enabled, not the card."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

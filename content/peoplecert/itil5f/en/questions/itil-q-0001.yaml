@@ -1,0 +1,37 @@
+---
+id: itil-q-0001
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new analyst writes that the payment app is the service, the server room is the service, and uptime alone proves value. The service owner asks for corrected definitions before a workshop."
+question: "Which set of definitions is correct?"
+options:
+  - { id: a, text: "The app itself is the service, facilities are the service, and uptime proves value" }
+  - { id: b, text: "A service provides value by enabling outcomes, utility describes what it enables, and warranty covers how it performs" }
+  - { id: c, text: "A product is an outcome, a service is a tool, and value needs no consumer" }
+  - { id: d, text: "Utility replaces warranty when performance matters most" }
+answer: [b]
+explanation:
+  correct: "A service enables outcomes. Utility covers the fitness for purpose, and warranty covers assurance of performance."
+  wrong:
+    a: "An application is a product or resource that supports a service. It is not the service itself, and uptime speaks to warranty rather than proving value alone."
+    c: "Outcomes belong to consumers. Products bundle resources for a service, and value always involves a consumer judging the outcome."
+    d: "Utility and warranty both matter. Strong performance without useful function still fails the consumer."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: itil-q-0025
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team insists the lifecycle means discover must finish before design starts, design before build, and build before operate, with no returns to earlier activities."
+question: "Which correction reflects ITIL (Version 5)?"
+options:
+  - { id: a, text: "The team is right. The lifecycle is a strict waterfall" }
+  - { id: b, text: "Lifecycle activities are iterative and not sequential. Work can loop back as learning arrives, and activities overlap in practice" }
+  - { id: c, text: "The lifecycle applies only after go live" }
+  - { id: d, text: "Iteration means activities have no purpose at all" }
+answer: [b]
+explanation:
+  correct: "The product and service lifecycle lists discover, design, acquire, build, transition, operate, deliver, and support. Activities iterate rather than marching in a fixed sequence."
+  wrong:
+    a: "A rigid waterfall ignores feedback from operation and consumers that routinely reshapes design and build."
+    c: "The lifecycle covers creation through retirement of products and services, not only life after launch."
+    d: "Each activity has a defined purpose. Iteration changes sequencing, not purpose."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

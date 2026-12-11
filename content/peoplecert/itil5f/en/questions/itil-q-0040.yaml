@@ -1,0 +1,37 @@
+---
+id: itil-q-0040
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Leadership proposes removing continual improvement from the value system diagram to save space, arguing projects already handle learning."
+question: "Why is the removal wrong?"
+options:
+  - { id: a, text: "Diagrams may never change" }
+  - { id: b, text: "Continual improvement is a permanent component that feeds learning back into governance, chain activities, and practices. Projects alone cannot carry that loop" }
+  - { id: c, text: "Improvement is a supplier responsibility only" }
+  - { id: d, text: "The value system is only the value chain renamed" }
+answer: [b]
+explanation:
+  correct: "Continual improvement keeps every component learning from evidence, including after projects close. Removing it breaks organisational learning."
+  wrong:
+    a: "The issue is function, not graphic preservation. A permanent learning loop needs a permanent home."
+    c: "Improvement is everybody business inside the provider system, coordinated by owners."
+    d: "The value chain is one component of five. The system is wider."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

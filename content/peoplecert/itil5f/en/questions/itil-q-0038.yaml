@@ -1,0 +1,37 @@
+---
+id: itil-q-0038
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A workshop lists the value system as guiding principles, governance, the value chain, management practices, and continual improvement. A participant asks what holds them together."
+question: "Which statement describes the ITIL Value System?"
+options:
+  - { id: a, text: "It is a software tool that automates service management" }
+  - { id: b, text: "It shows how the five components work together to respond to opportunity and demand and create value" }
+  - { id: c, text: "It replaces the lifecycle entirely" }
+  - { id: d, text: "It applies only to suppliers" }
+answer: [b]
+explanation:
+  correct: "The ITIL Value System integrates guiding principles, governance, value chain activities, management practices, and continual improvement to turn opportunity and demand into value."
+  wrong:
+    a: "The value system is a model of how components interact. Tools support it but do not constitute it."
+    c: "The lifecycle tracks an offering over time. The value system is the wider operating model around all offerings."
+    d: "Providers, consumers, and partners all operate within the system."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

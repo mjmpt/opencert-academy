@@ -1,0 +1,37 @@
+---
+id: itil-q-0026
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Halfway through operation, consumer feedback shows a feature harming the outcome it was meant to help. The team sends the issue back for redesign and rebuild."
+question: "How is this loop described in lifecycle terms?"
+options:
+  - { id: a, text: "A lifecycle failure, because operation must be final" }
+  - { id: b, text: "Normal iterative use of the lifecycle, where operate and support learning feeds discover, design, and build again" }
+  - { id: c, text: "A project management defect with no lifecycle meaning" }
+  - { id: d, text: "Proof that the lifecycle activities were unnecessary" }
+answer: [b]
+explanation:
+  correct: "Feedback loops are expected. Operating evidence reshapes discovery and design, which is how the lifecycle creates continual value."
+  wrong:
+    a: "Returning to earlier activities is designed behaviour, not failure."
+    c: "The loop is a lifecycle mechanism. It keeps products aligned to outcomes as conditions change."
+    d: "Later learning depends on earlier activities having clear purposes and outputs."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

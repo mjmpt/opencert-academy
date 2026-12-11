@@ -1,0 +1,37 @@
+---
+id: itil-q-0028
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A university finds students abandoning enrolment because course information is scattered. A team is chartered to understand demand, pain points, and possible offers before any design work."
+question: "Which lifecycle activity are they performing?"
+options:
+  - { id: a, text: "Build" }
+  - { id: b, text: "Discover" }
+  - { id: c, text: "Transition" }
+  - { id: d, text: "Support" }
+answer: [b]
+explanation:
+  correct: "Discover identifies demand, problems, and opportunities, and shapes early propositions before design commits resources."
+  wrong:
+    a: "Nothing is built yet. The team is investigating demand and outcomes."
+    c: "Transition moves tested offerings into live use. No offering exists yet."
+    d: "Support helps consumers use live services. The enrolment problem is pre design discovery."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

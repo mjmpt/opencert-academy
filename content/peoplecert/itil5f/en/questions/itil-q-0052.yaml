@@ -1,0 +1,37 @@
+---
+id: itil-q-0052
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A recurring printing failure is traced to a driver bug. The cause is documented, a workaround is published, and a permanent fix awaits the next vendor release."
+question: "What is the documented cause called at this point?"
+options:
+  - { id: a, text: "An incident" }
+  - { id: b, text: "A problem" }
+  - { id: c, text: "A known error" }
+  - { id: d, text: "A disaster" }
+answer: [c]
+explanation:
+  correct: "Once a problem is investigated and its cause documented with a workaround, the record is a known error until the permanent fix lands."
+  wrong:
+    a: "Each printing failure is an incident. The documented underlying cause is the known error."
+    b: "Problem is the investigation into incidents. Known error is the state after root cause is recorded."
+    d: "Disaster describes extreme disruption. The scenario is a contained recurring fault."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

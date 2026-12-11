@@ -1,0 +1,37 @@
+---
+id: itil-q-0073
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Units of a bank want to widen AI use. Capability assessment shows strong tooling but weak data quality rules and no sampled accuracy practice."
+question: "What does the AI capability model direct?"
+options:
+  - { id: a, text: "Proceed everywhere because tooling is strong" }
+  - { id: b, text: "Fix the weakest capability elements (data rules and quality sampling) before widening scope" }
+  - { id: c, text: "Ban AI until every element is perfect" }
+  - { id: d, text: "Assess only the technology dimension" }
+answer: [b]
+explanation:
+  correct: "Capability assessment finds the weakest element. Widening use before fixing data and measurement scales unmanaged risk."
+  wrong:
+    a: "Strong tooling cannot compensate for uncontrolled data and unmeasured output."
+    c: "Proportional sequencing beats both recklessness and blanket bans."
+    d: "Capability spans accountability, data, tooling, skills, and measurement together."
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

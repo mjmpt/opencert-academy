@@ -1,0 +1,37 @@
+---
+id: itil-q-0049
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An incident involving a new supplier breaches two contracts. The review finds no escalation thresholds, so each team waited for someone else to decide."
+question: "Which governance improvement addresses the root cause?"
+options:
+  - { id: a, text: "Add more dashboards" }
+  - { id: b, text: "Define governance structures, decision rights, escalation paths, and thresholds in advance, using organisational process assets" }
+  - { id: c, text: "Train staff to be braver" }
+  - { id: d, text: "Remove supplier involvement from decisions" }
+answer: [b]
+explanation:
+  correct: "The failure is missing governance design: who decides, when issues escalate, and at what thresholds. Dashboards and courage do not substitute for decision rights."
+  wrong:
+    a: "Visibility without decision rights leaves everyone informed and nobody accountable."
+    c: "Individual bravery is unreliable. Escalation paths make escalation normal procedure."
+    d: "Supplier input is needed. Governance assigns how decisions bind all parties."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

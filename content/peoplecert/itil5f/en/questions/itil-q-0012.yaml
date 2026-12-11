@@ -1,0 +1,37 @@
+---
+id: itil-q-0012
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two suppliers offer the same help desk. One is cheaper but needs three extra staff from the buyer. The other costs more and needs none. Finance compares sticker prices only."
+question: "What is missing from the finance comparison?"
+options:
+  - { id: a, text: "Nothing. Price alone determines value" }
+  - { id: b, text: "Cost must include the resources the consumer expends to use the service, weighed against outcomes, risks, utility, warranty, experience, and sustainability" }
+  - { id: c, text: "Value co-creation means the buyer should not count its own costs" }
+  - { id: d, text: "Risk belongs only to the supplier" }
+answer: [b]
+explanation:
+  correct: "Value balances outcomes against total cost and risk for both parties. Consumer effort and risk exposure are part of the value picture."
+  wrong:
+    a: "Sticker price ignores consumer cost, risk, and outcome quality, so it can select the worse value."
+    c: "Co-creation means both parties contribute resources and judge value. Buyer costs count."
+    d: "Consumers carry risks such as disruption and data loss even when a supplier operates the service."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

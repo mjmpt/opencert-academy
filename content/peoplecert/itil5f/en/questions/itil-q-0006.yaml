@@ -1,0 +1,37 @@
+---
+id: itil-q-0006
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manufacturer announces a digital strategy, a mission statement, and a transformation programme in the same week. Staff use the three phrases interchangeably in meetings."
+question: "Which pairing is correct?"
+options:
+  - { id: a, text: "Strategy is a slogan, mission is a budget, transformation is routine operations" }
+  - { id: b, text: "Mission states enduring purpose, vision describes the aspired future state, and transformation is a managed change to the business as usual way of working" }
+  - { id: c, text: "Business as usual means permanent transformation" }
+  - { id: d, text: "Leadership terms belong only to the board pack" }
+answer: [b]
+explanation:
+  correct: "Mission and vision anchor purpose and direction. Transformation is a significant managed change away from business as usual."
+  wrong:
+    a: "Budget belongs to financial planning. Routine operations are business as usual, the opposite of a transformation programme."
+    c: "Business as usual is the steady operation that transformation changes."
+    d: "Strategy and leadership language guides decisions at every level, not only in board documents."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

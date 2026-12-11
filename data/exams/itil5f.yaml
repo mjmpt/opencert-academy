@@ -1,0 +1,78 @@
+# PeopleCert ITIL Foundation (Version 5). Facts read on the PeopleCert certification page, the PeopleCert ITIL FAQ and the ITIL (Version 5) Foundation syllabus v5.0 (February 2026) on 2026-12-11. ITIL 4 modules are planned for sunset on 31 December 2027 (PeopleCert FAQ).
+# Only syllabus category titles, weights and objective titles are stored here. Lessons explain the content in our own words.
+exams:
+  - id: itil5f
+    vendor: PeopleCert
+    name: "ITIL Foundation (Version 5)"
+    code: "ITIL Foundation (Version 5)"
+    version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+    target_for_content: true
+    version_notes: "Content is built for ITIL Foundation (Version 5) only. ITIL 4 Foundation remains on sale until the planned sunset on 31 December 2027, and ITIL 4 certificates remain valid prerequisites for higher ITIL (Version 5) modules (PeopleCert FAQ, read 2026-12-11)."
+    exam_languages: [en, fr, de, it, ja, pt-br, zh-hans]
+    language_notes: "PeopleCert lists English, Chinese, French, German, Italian, Japanese and Portuguese (Brazil) for this exam. The page says Chinese without a variant; recorded here as zh-hans pending vendor confirmation. Only English content ships in this round."
+    question_count: "40"
+    question_types: [multiple choice]
+    duration_minutes: 60
+    passing_score: "65% (26 of 40)"
+    aliases: ["ITIL 5 Foundation", "ITIL Version 5 Foundation", "ITIL Foundation V5"]
+    practice: { questions: 40, minutes: 60, scale_min: 0, scale_max: 100, pass: 65, percent: true }
+    price_usd: "690 (exam voucher bundle price shown on the PeopleCert page read 2026-12-11; varies by store)"
+    retirement: "not stated"
+    checked: 2026-12-11
+    notes: "Closed book multiple choice. Category weights are from the syllabus v5.0 exam specification table."
+    sources:
+      - https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+      - https://www.peoplecert.org/help-and-support/faq-itil
+      - https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    domains:
+      - id: itil-1
+        name: "Key ITIL Terms and Definitions"
+        weight: "30%"
+        objectives:
+          - { id: itil-1.1, name: "Define product and service management concepts" }
+          - { id: itil-1.2, name: "Explain experience, strategy and transformation terms" }
+          - { id: itil-1.3, name: "Explain service offerings and service interactions" }
+          - { id: itil-1.4, name: "Explain value and value co-creation" }
+          - { id: itil-1.5, name: "Explain service relationships and stakeholder roles" }
+      - id: itil-2
+        name: "The ITIL Four Dimensions of Product and Service Management"
+        weight: "10%"
+        objectives:
+          - { id: itil-2.1, name: "Explain the four dimensions and the holistic approach" }
+          - { id: itil-2.2, name: "Analyze internal and external factors that influence the four dimensions" }
+      - id: itil-3
+        name: "The ITIL Product and Service Lifecycle"
+        weight: "10%"
+        objectives:
+          - { id: itil-3.1, name: "Explain the lifecycle and its iterative use" }
+          - { id: itil-3.2, name: "Explain the discover and design activities" }
+          - { id: itil-3.3, name: "Explain the acquire and build activities" }
+          - { id: itil-3.4, name: "Explain the transition, operate, deliver and support activities" }
+      - id: itil-4
+        name: "The ITIL Value System"
+        weight: "40%"
+        objectives:
+          - { id: itil-4.1, name: "Explain the ITIL Value System components and purpose" }
+          - { id: itil-4.2, name: "Apply the seven guiding principles and their interaction" }
+          - { id: itil-4.3, name: "Explain governance and its enabling activities" }
+          - { id: itil-4.4, name: "Explain value chain terms, activities and metrics" }
+          - { id: itil-4.5, name: "Explain management practices and practice guides" }
+          - { id: itil-4.6, name: "Explain the continual improvement model and its role" }
+      - id: itil-5
+        name: "Value Stream Identification, Mapping and Management"
+        weight: "5%"
+        objectives:
+          - { id: itil-5.1, name: "Define core and enabling value streams and complexity thinking" }
+          - { id: itil-5.2, name: "Explain the purpose and elements of value stream mapping and management" }
+      - id: itil-6
+        name: "ITIL and AI"
+        weight: "2.5%"
+        objectives:
+          - { id: itil-6.1, name: "Explain AI terms and how AI assists lifecycle work and automation" }
+          - { id: itil-6.2, name: "Explain AI governance and the AI capability model" }
+      - id: itil-7
+        name: "ITIL and Other Frameworks"
+        weight: "2.5%"
+        objectives:
+          - { id: itil-7.1, name: "Explain how ITIL and DevOps complement each other" }
+          - { id: itil-7.2, name: "Explain how ITIL and PRINCE2 complement each other" }

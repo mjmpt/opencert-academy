@@ -1,0 +1,41 @@
+---
+id: itil-q-0057
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.5]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A metrics template asks for the term covering measures that show whether a practice succeeds, alongside the raw measures themselves."
+question: "Type the term paired with metric in practice success factors: ____"
+options:
+  - { id: a, text: "Critical success factor" }
+  - { id: b, text: "Incident" }
+  - { id: c, text: "Prototype" }
+  - { id: d, text: "Warranty" }
+answer: [a]
+accept:
+  - "Critical success factor"
+  - "CSF"
+fold_case: true
+explanation:
+  correct: "A metric is a measurement. A critical success factor is the condition or measure that indicates practice objectives are being achieved."
+  wrong:
+    b: "An incident is an operational failure event, not a success measure."
+    c: "A prototype proves a design. It is not a practice metric term."
+    d: "Warranty concerns service assurance. The paired term with metric is critical success factor."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

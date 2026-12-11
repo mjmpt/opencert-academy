@@ -1,0 +1,37 @@
+---
+id: itil-q-0014
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A provider raises service levels, adds features, and reports rising value. Six months later users avoid the service and prefer spreadsheets, citing confusing screens and lost trust after two outages."
+question: "Why did value fall while features and levels rose?"
+options:
+  - { id: a, text: "Value always rises with features and levels" }
+  - { id: b, text: "Value is co-created as experienced. Poor experience and weak warranty (remember outages) reduce value even when utility grows" }
+  - { id: c, text: "Users who avoid a service still co-create full value" }
+  - { id: d, text: "Trust and experience are marketing concerns outside value" }
+answer: [b]
+explanation:
+  correct: "Value co-creation depends on experienced outcomes, utility, warranty, experience, and trust. Confusing design and outages can outweigh added features."
+  wrong:
+    a: "More features can even reduce value when they complicate the outcome consumers want."
+    c: "Avoidance signals that co-creation has broken down. Consumers vote with their behaviour."
+    d: "Experience and trust are core value components in ITIL (Version 5), not decoration."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---
