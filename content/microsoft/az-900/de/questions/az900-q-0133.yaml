@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Entwickler muss Ressourcen in einer Ressourcengruppe erstellen und verwalten, darf aber anderen keinen Zugriff gewaehren."
 question: "Welche integrierte Rolle auf dieser Ressourcengruppenebene passt?"
 options:
-  - { id: a, text: "Mitwirkender (Contributor)" }
-  - { id: b, text: "Besitzer (Owner)" }
-  - { id: c, text: "Leser (Reader)" }
-  - { id: d, text: "Benutzerzugriffsadministrator (User Access Administrator)" }
+  - { id: a, text: "Benutzerzugriffsadministrator (User Access Administrator)" }
+  - { id: b, text: "Leser (Reader)" }
+  - { id: c, text: "Besitzer (Owner)" }
+  - { id: d, text: "Mitwirkender (Contributor)" }
 explanation:
   correct: "Mitwirkende koennen Ressourcen verwalten, aber keine Rollen zuweisen."
   wrong:
-    b: "Kann Zugriff gewaehren."
-    c: "Kann Ressourcen nicht aendern."
-    d: "Verwaltet ausschliesslich den Zugriff."
+    a: "Verwaltet ausschliesslich den Zugriff."
+    b: "Kann Ressourcen nicht aendern."
+    c: "Kann Zugriff gewaehren."

@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-4.1]
 lang: en
 title: "Implementation strategy: resourcing, funding, timeline and effectiveness"
-summary: "['Implementation strategy manages dependencies, people and money together.', 'Foundational controls enable later risk reduction.', 'Sustainment cost decides long term viability.', 'Effectiveness metrics verify controls operate after launch.', 'Honest date options protect authorizer decisions.']"
+summary: "Implementation strategy manages dependencies, people and money together. Foundational controls enable later risk reduction. Sustainment cost decides long term viability. Effectiveness metrics verify controls operate after launch. Honest date options protect authorizer decisions."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

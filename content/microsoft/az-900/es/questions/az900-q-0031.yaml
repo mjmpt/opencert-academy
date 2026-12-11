@@ -8,15 +8,15 @@ scenario: >
 question: >
   ¿Qué servicio puede examinar y clasificar los datos de todas esas fuentes?
 options:
-  - { id: a, text: "Microsoft Purview" }
+  - { id: a, text: "Azure Monitor" }
   - { id: b, text: "Azure Policy" }
   - { id: c, text: "Bloqueos de recursos" }
-  - { id: d, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
 explanation:
   correct: >
     Microsoft Purview crea un mapa de datos examinando fuentes en Azure, en local y en
     otras nubes, y clasifica datos confidenciales como los documentos de identidad.
   wrong:
+    a: "Azure Monitor recopila métricas y registros de rendimiento y estado, no clasificación de datos."
     b: "Azure Policy comprueba la configuración de los recursos, como las regiones o SKU permitidos. No mira dentro de los datos."
     c: "Los bloqueos de recursos impiden eliminar o cambiar recursos. No descubren datos."
-    d: "Azure Monitor recopila métricas y registros de rendimiento y estado, no clasificación de datos."

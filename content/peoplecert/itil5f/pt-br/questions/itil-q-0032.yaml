@@ -6,11 +6,11 @@ question: "Qual fronteira de atividade explica a falha? (Escolha uma.)"
 options:
   - { id: a, text: "Construir estava completa, então feeds de dados são apenas uma preocupação operacional" }
   - { id: b, text: "Adquirir estava incompleto. Construir pode montar apenas o que adquirir assegurou conforme a especificação do desenho" }
-  - { id: c, text: "Desenhar é dona da aquisição, então construir é inocente" }
-  - { id: d, text: "Os testes deveriam ter inventado o feed ausente" }
+  - { id: c, text: "Os testes deveriam ter inventado o feed ausente" }
+  - { id: d, text: "Desenhar é dona da aquisição, então construir é inocente" }
 explanation:
   correct: "Adquirir assegura componentes ao desenho. Construir monta o que adquirir fornece. Um feed ausente é uma lacuna de adquirir que surge em construir."
   wrong:
     a: "Feeds de dados são componentes especificados no desenho. Eles pertencem ao planejamento de adquirir antes de construir."
-    c: "Desenhar especifica. Adquirir obtém. Construir monta. Culpe a passagem quebrada, e não um único estágio."
-    d: "Testes verificam frente à especificação. Eles não podem conjurar componentes ausentes."
+    c: "Testes verificam frente à especificação. Eles não podem conjurar componentes ausentes."
+    d: "Desenhar especifica. Adquirir obtém. Construir monta. Culpe a passagem quebrada, e não um único estágio."

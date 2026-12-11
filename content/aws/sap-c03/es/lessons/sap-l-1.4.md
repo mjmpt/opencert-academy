@@ -3,7 +3,7 @@ id: sap-l-1.4
 exam: sap-c03
 lang: es
 title: "Diseño de arquitectura de red VPC: CIDR, subredes y enrutamiento"
-summary: "['Una subred es pública solo cuando su tabla de rutas llega a un internet gateway.', 'La asignación CIDR repetible por zona evita fallos de crecimiento y solape.', 'Los NAT gateways son zonales, así que los niveles privados necesitan uno por zona usada.', 'Los niveles de datos pertenecen a rutas sin ninguna vía a internet.', 'Las tablas de rutas, no los nombres, deciden adónde va realmente el tráfico.']"
+summary: "Una subred es pública solo cuando su tabla de rutas llega a un internet gateway. La asignación CIDR repetible por zona evita fallos de crecimiento y solape. Los NAT gateways son zonales, así que los niveles privados necesitan uno por zona usada. Los niveles de datos pertenecen a rutas sin ninguna vía a internet. Las tablas de rutas, no los nombres, deciden adónde va realmente el tráfico."
 ---
 
 ## Escenario

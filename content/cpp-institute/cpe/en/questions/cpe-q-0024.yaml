@@ -10,15 +10,15 @@ scenario: "A developer includes <iostream> and <iomanip> and runs: double price 
 question: "What is printed to standard output?"
 options:
   - { id: a, text: "12.5" }
-  - { id: b, text: "12.50" }
-  - { id: c, text: "13" }
+  - { id: b, text: "13" }
+  - { id: c, text: "12.50" }
   - { id: d, text: "1.2e+01" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "With std::fixed active, std::setprecision(2) formats the value with exactly 2 digits after the decimal point, producing 12.50."
   wrong:
     a: "12.5 is printed when std::fixed and std::setprecision(2) are not used."
-    c: "13 would only occur with std::fixed << std::setprecision(0)."
+    b: "13 would only occur with std::fixed << std::setprecision(0)."
     d: "1.2e+01 is scientific notation, which std::fixed explicitly disables."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/iomanip

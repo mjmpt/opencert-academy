@@ -3,7 +3,7 @@ id: sap-l-4.2b
 exam: sap-c03
 lang: es
 title: "Implementación de recuperación ante desastres: conmutación DNS, datos entre Regions y runbooks de recuperación"
-summary: "['El TTL DNS decide con qué rapidez los clientes respetan la conmutación.', 'Las comprobaciones de estado deben sondear preparación real, no apertura de puertos.', 'Promover sin cercar arriesga datos de cerebro dividido.', 'Los runbooks bajo control de cambios ganan a la recuperación improvisada.', 'El regreso a la Region primaria forma parte del diseño.']"
+summary: "El TTL DNS decide con qué rapidez los clientes respetan la conmutación. Las comprobaciones de estado deben sondear preparación real, no apertura de puertos. Promover sin cercar arriesga datos de cerebro dividido. Los runbooks bajo control de cambios ganan a la recuperación improvisada. El regreso a la Region primaria forma parte del diseño."
 ---
 
 ## Escenario

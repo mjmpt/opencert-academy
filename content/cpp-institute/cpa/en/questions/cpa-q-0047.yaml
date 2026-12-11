@@ -9,17 +9,17 @@ lang: en
 scenario: "A header modernisation replaces a removed dynamic exception specification."
 question: "What happened to a specification naming explicit exception types, such as throw(int, std::runtime_error), in current C++?"
 options:
-  - { id: a, text: "It remains the preferred modern spelling" }
-  - { id: b, text: "It is checked fully at compile time today" }
-  - { id: c, text: "It was removed, so contracts are documented and the empty promise uses noexcept" }
-  - { id: d, text: "It converts silently to catch-all handlers" }
-answer: [c]
+  - { id: a, text: "It is checked fully at compile time today" }
+  - { id: b, text: "It was removed, so contracts are documented and the empty promise uses noexcept" }
+  - { id: c, text: "It converts silently to catch-all handlers" }
+  - { id: d, text: "It remains the preferred modern spelling" }
+answer: [b]
 explanation:
   correct: "Current code documents thrown types for callers and writes noexcept for the no-escape promise."
   wrong:
-    a: "Named dynamic specifications were removed in C++17; they are not the modern spelling."
-    b: "The old dynamic form was a run time contract, and the named form no longer exists in current standard C++."
-    d: "Specifications never converted to handlers; handlers are written by callers according to contracts."
+    a: "The old dynamic form was a run time contract, and the named form no longer exists in current standard C++."
+    c: "Specifications never converted to handlers; handlers are written by callers according to contracts."
+    d: "Named dynamic specifications were removed in C++17; they are not the modern spelling."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/try-throw-and-catch-statements-cpp
     title: "try, throw, and catch Statements (Microsoft Learn)"

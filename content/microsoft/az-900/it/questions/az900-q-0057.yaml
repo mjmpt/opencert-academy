@@ -8,16 +8,16 @@ scenario: >
 question: >
   Qual è il modo più rapido per eseguire i comandi?
 options:
-  - { id: a, text: "Azure Cloud Shell nel browser" }
+  - { id: a, text: "Aprire Azure Advisor" }
   - { id: b, text: "Installare Azure CLI sul computer preso in prestito" }
   - { id: c, text: "Creare un modello ARM e attendere la successiva finestra di distribuzione" }
-  - { id: d, text: "Aprire Azure Advisor" }
+  - { id: d, text: "Azure Cloud Shell nel browser" }
 explanation:
   correct: >
     Azure Cloud Shell è una shell basata su browser, già autenticata, con Bash o
     PowerShell e gli strumenti Azure CLI e Azure PowerShell preinstallati. Non
     è necessario installare nulla sulla macchina locale.
   wrong:
+    a: Advisor mostra raccomandazioni. Non esegue comandi.
     b: Lo scenario indica che non è possibile installare software su quel computer.
     c: Un modello distribuisce le risorse. Non è un modo rapido per eseguire un comando occasionale.
-    d: Advisor mostra raccomandazioni. Non esegue comandi.

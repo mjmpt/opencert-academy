@@ -9,17 +9,17 @@ lang: en
 scenario: "A mask constant is written in hexadecimal with an unsigned suffix."
 question: "What decimal value does the literal 0xffu denote?"
 options:
-  - { id: a, text: "15" }
-  - { id: b, text: "255" }
+  - { id: a, text: "255" }
+  - { id: b, text: "31" }
   - { id: c, text: "256" }
-  - { id: d, text: "31" }
-answer: [b]
+  - { id: d, text: "15" }
+answer: [a]
 explanation:
   correct: "0xff is fifteen times sixteen plus fifteen, which is 255, and the u suffix marks it unsigned."
   wrong:
-    a: "15 is the value of the single hex digit f, but 0xff has two digit positions."
+    b: "31 would follow from treating the literal as binary, but 0x selects hexadecimal."
     c: "256 would be one more than the maximum two digit hex value ff."
-    d: "31 would follow from treating the literal as binary, but 0x selects hexadecimal."
+    d: "15 is the value of the single hex digit f, but 0xff has two digit positions."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"

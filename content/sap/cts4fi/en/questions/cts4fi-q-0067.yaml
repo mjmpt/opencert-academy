@@ -11,16 +11,16 @@ scenario: "A proposal run finishes with no ledger postings yet."
 question: "Which statement describes this stage correctly?"
 options:
   - { id: a, text: "Payments already left the bank account" }
-  - { id: b, text: "Items are selected and grouped for review, with execution still pending" }
-  - { id: c, text: "Vendor items are cleared permanently" }
-  - { id: d, text: "Exceptions were deleted automatically" }
-answer: [b]
+  - { id: b, text: "Exceptions were deleted automatically" }
+  - { id: c, text: "Items are selected and grouped for review, with execution still pending" }
+  - { id: d, text: "Vendor items are cleared permanently" }
+answer: [c]
 explanation:
   correct: "Proposals lock selected items for review while posting occurs only at execution."
   wrong:
     a: "Bank settlement follows execution and value dating."
-    c: "Clearing documents arise at execution, not proposal generation."
-    d: "Exceptions remain listed for accountant handling."
+    b: "Exceptions remain listed for accountant handling."
+    d: "Clearing documents arise at execution, not proposal generation."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
     title: "Configuring the Payment Program (SAP Learning)"

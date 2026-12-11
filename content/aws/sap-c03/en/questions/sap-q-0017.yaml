@@ -9,16 +9,16 @@ lang: en
 scenario: "Hybrid routing fails when the first transit gateway is attached because the on premises network and two VPCs use overlapping private address ranges."
 question: "What is the correct remedy?"
 options:
-  - { id: a, text: "Enable larger MTU on the transit gateway to allow overlaps" }
-  - { id: b, text: "Renumber one side to a planned non overlapping CIDR allocation before building peering or transit routes" }
-  - { id: c, text: "Route overlapping ranges through a public load balancer" }
+  - { id: a, text: "Route overlapping ranges through a public load balancer" }
+  - { id: b, text: "Enable larger MTU on the transit gateway to allow overlaps" }
+  - { id: c, text: "Renumber one side to a planned non overlapping CIDR allocation before building peering or transit routes" }
   - { id: d, text: "Ignore overlaps because NAT will translate them automatically" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Routers cannot distinguish identical prefixes in different networks, so non overlapping CIDR planning must precede hybrid attachments."
   wrong:
-    a: "MTU affects packet size, not prefix ambiguity."
-    c: "Public load balancing does not repair private routing overlaps between networks."
+    a: "Public load balancing does not repair private routing overlaps between networks."
+    b: "MTU affects packet size, not prefix ambiguity."
     d: "NAT translation for routed VPC hybrid paths is not automatic and does not solve attachment rejection."
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html

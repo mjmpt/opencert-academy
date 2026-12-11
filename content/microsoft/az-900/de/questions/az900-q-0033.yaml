@@ -9,8 +9,8 @@ scenario: >
 question: >
   Was sollten Sie verwenden?
 options:
-  - { id: a, text: "ARM-Vorlagen oder Bicep-Dateien (Infrastructure as Code)" }
-  - { id: b, text: "Ressourcensperren" }
+  - { id: a, text: "Ressourcensperren" }
+  - { id: b, text: "ARM-Vorlagen oder Bicep-Dateien (Infrastructure as Code)" }
   - { id: c, text: "Azure Advisor-Empfehlungen" }
   - { id: d, text: "Tags auf jeder Ressource" }
 explanation:
@@ -18,6 +18,6 @@ explanation:
     ARM-Vorlagen und Bicep deklarieren die gewünschten Ressourcen in einer Datei.
     Azure Resource Manager stellt sie auf konsistente und wiederholbare Weise bereit.
   wrong:
-    b: Sperren verhindern das Löschen oder Ändern. Sie erstellen keine Umgebungen.
+    a: Sperren verhindern das Löschen oder Ändern. Sie erstellen keine Umgebungen.
     c: Advisor schlägt Verbesserungen für vorhandene Ressourcen vor; es stellt nichts bereit.
     d: Tags kennzeichnen Ressourcen für Kosten und Organisation. Sie beschreiben oder bereitstellen keine Infrastruktur.

@@ -5,12 +5,12 @@ scenario: "Kontraktor pertahanan harus menyimpan beban kerja rahasia pada perang
 question: "Model awan mana yang paling cocok?"
 options:
   - { id: a, text: "Public cloud" }
-  - { id: b, text: "Private cloud" }
+  - { id: b, text: "Serverless public cloud" }
   - { id: c, text: "SaaS saja" }
-  - { id: d, text: "Serverless public cloud" }
+  - { id: d, text: "Private cloud" }
 explanation:
   correct: "Private cloud digunakan oleh satu organisasi dan memberikan kontrol paling besar atas perangkat keras."
   wrong:
     a: "Perangkat keras dibagikan dan dijalankan oleh penyedia."
+    b: "Masih berupa perangkat keras penyedia yang dibagikan."
     c: "Jenis pengiriman, bukan model penyebaran, dan dijalankan penyedia."
-    d: "Masih berupa perangkat keras penyedia yang dibagikan."

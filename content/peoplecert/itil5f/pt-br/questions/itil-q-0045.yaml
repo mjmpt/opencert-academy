@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um fornecedor, uma equipe interna de plataforma e um grupo de consumidores otimizam cada um seu próprio KPI. A finalização da compra de ponta a ponta ainda falha porque ninguém é dono do resultado conectado."
 question: "Qual princípio orientador trata disso diretamente? (Escolha uma.)"
 options:
-  - { id: a, text: "Mantenha simples e prático" }
-  - { id: b, text: "Pense e trabalhe de forma holística" }
-  - { id: c, text: "Comece onde você está" }
-  - { id: d, text: "Avance iterativamente com retorno" }
+  - { id: a, text: "Avance iterativamente com retorno" }
+  - { id: b, text: "Comece onde você está" }
+  - { id: c, text: "Pense e trabalhe de forma holística" }
+  - { id: d, text: "Mantenha simples e prático" }
 explanation:
   correct: "Pense e trabalhe de forma holística significa gerenciar o sistema conectado completo e seus resultados, e não ótimos locais que quebram a cadeia."
   wrong:
-    a: "A simplicidade não atribui propriedade do sistema."
-    c: "A avaliação do ponto de partida não conecta os objetivos das três partes."
-    d: "O retorno ajuda o aprendizado, mas o remédio direto é a propriedade holística do resultado de ponta a ponta."
+    a: "O retorno ajuda o aprendizado, mas o remédio direto é a propriedade holística do resultado de ponta a ponta."
+    b: "A avaliação do ponto de partida não conecta os objetivos das três partes."
+    d: "A simplicidade não atribui propriedade do sistema."

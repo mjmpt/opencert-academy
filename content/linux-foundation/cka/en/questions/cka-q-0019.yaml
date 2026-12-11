@@ -10,17 +10,17 @@ lang: en
 scenario: "kubectl shows pods failing to start while kubelet reports runtime errors naming the socket."
 question: "Which inspection reveals runtime truth directly?"
 options:
-  - { id: a, text: "kubectl top pods" }
-  - { id: b, text: "crictl images and crictl pods on the node" }
-  - { id: c, text: "kubectl get storageclasses" }
-  - { id: d, text: "nslookup from a client pod" }
-answer: [b]
+  - { id: a, text: "crictl images and crictl pods on the node" }
+  - { id: b, text: "nslookup from a client pod" }
+  - { id: c, text: "kubectl top pods" }
+  - { id: d, text: "kubectl get storageclasses" }
+answer: [a]
 explanation:
   correct: "crictl queries the container runtime directly through CRI, bypassing kubelet reporting layers."
   wrong:
-    a: "Top reports usage metrics, not runtime object state."
-    c: "StorageClasses describe provisioning drivers unrelated to runtime sockets."
-    d: "DNS checks test name resolution, not container runtimes."
+    b: "DNS checks test name resolution, not container runtimes."
+    c: "Top reports usage metrics, not runtime object state."
+    d: "StorageClasses describe provisioning drivers unrelated to runtime sockets."
 sources:
   - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
     title: "Cluster Networking (Kubernetes)"

@@ -9,17 +9,17 @@ lang: en
 scenario: "A conditional selects a value while the unused branch contains an assignment side effect."
 question: "Type the value printed for marker. The code is int marker = 0; int picked = true ? 5 : (marker = 9); std::cout << marker;"
 options:
-  - { id: a, text: "9" }
+  - { id: a, text: "0" }
   - { id: b, text: "5" }
-  - { id: c, text: "0" }
-  - { id: d, text: "14" }
-answer: [c]
+  - { id: c, text: "14" }
+  - { id: d, text: "9" }
+answer: [a]
 explanation:
   correct: "Only one branch evaluates, so the assignment in the false branch never runs and marker stays 0."
   wrong:
-    a: "9 is the value assigned inside the false branch, but that branch never evaluates when the condition is true."
     b: "5 is the selected result stored in picked, not the value printed for marker."
-    d: "14 would add both branch outcomes, but a conditional evaluates exactly one result operand."
+    c: "14 would add both branch outcomes, but a conditional evaluates exactly one result operand."
+    d: "9 is the value assigned inside the false branch, but that branch never evaluates when the condition is true."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/conditional-operator-q
     title: "Conditional Operator (Microsoft Learn)"

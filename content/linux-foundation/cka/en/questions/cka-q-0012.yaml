@@ -10,19 +10,19 @@ lang: en
 scenario: "The supported upgrade path from the current version must be shown before applying."
 question: "Type the kubeadm command form displaying the upgrade plan: ____"
 options:
-  - { id: a, text: "kubeadm upgrade plan" }
-  - { id: b, text: "kubeadm version upgrade" }
+  - { id: a, text: "kubectl upgrade version" }
+  - { id: b, text: "kubeadm upgrade plan" }
   - { id: c, text: "kubeadm plan upgrade" }
-  - { id: d, text: "kubectl upgrade version" }
-answer: [a]
+  - { id: d, text: "kubeadm version upgrade" }
+answer: [b]
 accept:
   - "kubeadm upgrade plan"
 explanation:
   correct: "kubeadm upgrade plan lists supported paths from the current version before any apply."
   wrong:
-    b: "kubeadm version reports versions rather than upgrade paths in this form."
+    a: "kubectl has no cluster version upgrade planning command here."
     c: "plan upgrade word order is not the kubeadm subcommand form."
-    d: "kubectl has no cluster version upgrade planning command here."
+    d: "kubeadm version reports versions rather than upgrade paths in this form."
 sources:
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
     title: "High-availability kubeadm (Kubernetes)"

@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Os administradores recebem direitos de administrador só durante a hora em que precisam deles para uma mudança."
 question: "Qual princípio do Zero Trust está sendo aplicado?"
 options:
-  - { id: a, text: "Verificar explicitamente" }
+  - { id: a, text: "Assumir a violação" }
   - { id: b, text: "Usar o acesso de menor privilégio" }
-  - { id: c, text: "Assumir a violação" }
-  - { id: d, text: "Modelo baseado em consumo" }
+  - { id: c, text: "Modelo baseado em consumo" }
+  - { id: d, text: "Verificar explicitamente" }
 explanation:
   correct: "O menor privilégio inclui o acesso just-in-time e just-enough."
   wrong:
-    a: "Trata de autenticar com todos os sinais."
-    c: "Trata de limitar o alcance do dano e detectar ameaças."
-    d: "É um modelo de preço."
+    a: "Trata de limitar o alcance do dano e detectar ameaças."
+    c: "É um modelo de preço."
+    d: "Trata de autenticar com todos os sinais."

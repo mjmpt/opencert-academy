@@ -4,13 +4,13 @@ lang: it
 scenario: "Un servizio di bureau passa dalla gestione transazionale dei ticket a workshop congiunti di pianificazione e obiettivi condivisi di esito con il suo cliente. La revisione chiede come è cambiata la relazione."
 question: "Quale descrizione si adatta?"
 options:
-  - { id: a, text: "Resta una relazione di base perché i ticket esistono ancora" }
+  - { id: a, text: "Il tipo di relazione non influisce mai sul valore" }
   - { id: b, text: "È diventata più collaborativa, con pianificazione congiunta e responsabilità condivisa per esiti oltre la semplice fornitura del servizio" }
-  - { id: c, text: "Collaborazione significa che il cliente ora gestisce il servizio da solo" }
-  - { id: d, text: "Il tipo di relazione non influisce mai sul valore" }
+  - { id: c, text: "Resta una relazione di base perché i ticket esistono ancora" }
+  - { id: d, text: "Collaborazione significa che il cliente ora gestisce il servizio da solo" }
 explanation:
   correct: "Le relazioni vanno da di base a cooperativa a collaborativa. Pianificazione congiunta e obiettivi condivisi di esito segnano l'estremo collaborativo."
   wrong:
-    a: "La gestione dei ticket può esistere in qualsiasi tipo di relazione. Il modello di pianificazione e responsabilità decide la classificazione."
-    c: "La collaborazione condivide la responsabilità. Non trasferisce per default la gestione al cliente."
-    d: "La profondità della relazione influisce direttamente su fiducia, miglioramento e co-creazione del valore."
+    a: "La profondità della relazione influisce direttamente su fiducia, miglioramento e co-creazione del valore."
+    c: "La gestione dei ticket può esistere in qualsiasi tipo di relazione. Il modello di pianificazione e responsabilità decide la classificazione."
+    d: "La collaborazione condivide la responsabilità. Non trasferisce per default la gestione al cliente."

@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "VPC A 与中心 VPC 对等，中心与 VPC B 对等。A 工作负载无法经中心到达 B，两端路由表对等路由正确。"
 question: "什么解释故障？"
 options:
-  - { id: a, text: "对等连接不支持经中介 VPC 传递路由" }
-  - { id: b, text: "中心 VPC 需要更大 CIDR 块" }
+  - { id: a, text: "中心 VPC 需要更大 CIDR 块" }
+  - { id: b, text: "对等要求两 VPC 共享一路由表" }
   - { id: c, text: "安全组默认仅 C 区阻传递流量" }
-  - { id: d, text: "对等要求两 VPC 共享一路由表" }
+  - { id: d, text: "对等连接不支持经中介 VPC 传递路由" }
 explanation:
   correct: "VPC 对等是无传递路由直接配对链路，A 到中心和中心到 B 不创造 A 到 B 可达性。"
   wrong:
-    b: "CIDR 尺寸不改变对等传递规则。"
+    a: "CIDR 尺寸不改变对等传递规则。"
+    b: "对等设计中每 VPC 管理自有路由表。"
     c: "故障是路由模型限制，非区专用安全组效应。"
-    d: "对等设计中每 VPC 管理自有路由表。"

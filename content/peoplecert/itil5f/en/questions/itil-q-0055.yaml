@@ -10,17 +10,17 @@ lang: en
 scenario: "A workshop participant asks which group continual improvement, change enablement, and incident management belong to in ITIL (Version 5)."
 question: "Which classification is correct?"
 options:
-  - { id: a, text: "They are tools, not practices" }
-  - { id: b, text: "They are management practices, grouped as general management practices and product and service management practices" }
-  - { id: c, text: "They are value chain activities and cannot be practices" }
-  - { id: d, text: "They belong only to suppliers" }
-answer: [b]
+  - { id: a, text: "They are management practices, grouped as general management practices and product and service management practices" }
+  - { id: b, text: "They are value chain activities and cannot be practices" }
+  - { id: c, text: "They belong only to suppliers" }
+  - { id: d, text: "They are tools, not practices" }
+answer: [a]
 explanation:
   correct: "Management practices are organisational capabilities for performing service management work. ITIL (Version 5) groups them as general management practices and product and service management practices."
   wrong:
-    a: "Tools support practices. The named items are practices themselves."
-    c: "Value chain activities use practices. The categories are distinct components of the value system."
-    d: "Practices are provider capabilities, applied with partners where relevant."
+    b: "Value chain activities use practices. The categories are distinct components of the value system."
+    c: "Practices are provider capabilities, applied with partners where relevant."
+    d: "Tools support practices. The named items are practices themselves."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

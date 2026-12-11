@@ -6,11 +6,11 @@ question: "¿Qué pilar de Well-Architected cubre principalmente este conjunto d
 options:
   - { id: a, text: "Cost Optimization, porque los servidores inactivos desperdician dinero" }
   - { id: b, text: "Sustainability, porque el hardware se sustituyó pronto" }
-  - { id: c, text: "Operational Excellence, porque faltan supervisión, cambios pequeños reversibles y aprendizaje de fallos" }
-  - { id: d, text: "Performance Efficiency, porque los servidores quedaron cortos para diciembre" }
+  - { id: c, text: "Performance Efficiency, porque los servidores quedaron cortos para diciembre" }
+  - { id: d, text: "Operational Excellence, porque faltan supervisión, cambios pequeños reversibles y aprendizaje de fallos" }
 explanation:
   correct: "Operational Excellence cubre ejecutar y supervisar sistemas, hacer cambios pequeños reversibles y aprender de eventos operativos, exactamente los huecos descritos."
   wrong:
     a: "El desperdicio de coste es real, pero no es el pilar de los fallos de supervisión ni de aprendizaje de incidentes."
     b: "La vida útil del hardware es una preocupación de sostenibilidad, no la causa de alarmas ausentes ni de errores manuales repetidos."
-    d: "Dimensionar para picos es un tema de rendimiento, pero no explica la supervisión ausente ni los errores manuales repetidos de cambio."
+    c: "Dimensionar para picos es un tema de rendimiento, pero no explica la supervisión ausente ni los errores manuales repetidos de cambio."

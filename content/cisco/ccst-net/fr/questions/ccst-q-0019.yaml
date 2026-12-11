@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un PC affiche 192.168.10.77 avec le masque 255.255.255.0. Le technicien a besoin de l'adresse réseau."
 question: "Quel réseau contient cet hôte ?"
 options:
-  - { id: a, text: "192.168.10.0/24" }
-  - { id: b, text: "192.168.0.0/16 comme seul réseau possible" }
+  - { id: a, text: "192.168.0.0/16 comme seul réseau possible" }
+  - { id: b, text: "192.168.10.0/24" }
   - { id: c, text: "192.168.10.77/32 uniquement en route d'hôte" }
   - { id: d, text: "192.168.77.0/24" }
 explanation:
   correct: "Avec un masque /24, les trois premiers octets forment le réseau, ce qui donne 192.168.10.0/24."
   wrong:
-    b: "Le masque /24 indiqué définit le réseau, pas une classe par défaut en /16."
+    a: "Le masque /24 indiqué définit le réseau, pas une classe par défaut en /16."
     c: "Un /32 serait une route vers un hôte unique et contredit le masque fourni."
     d: "Les octets sont réorganisés de manière incorrecte dans cette option."

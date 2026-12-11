@@ -4,13 +4,13 @@ lang: fr
 scenario: "Le trafic d'un site de billetterie est multiplié par dix le jour de la mise en vente des billets de concert."
 question: "Quel avantage du cloud permet de gérer cette situation ?"
 options:
-  - { id: a, text: "Prévisibilité des coûts" }
-  - { id: b, text: "Gouvernance" }
-  - { id: c, text: "Gérabilité" }
-  - { id: d, text: "Évolutivité (Scalability)" }
+  - { id: a, text: "Gouvernance" }
+  - { id: b, text: "Gérabilité" }
+  - { id: c, text: "Évolutivité (Scalability)" }
+  - { id: d, text: "Prévisibilité des coûts" }
 explanation:
   correct: "L'évolutivité ajoute ou supprime des ressources pour répondre à la demande."
   wrong:
-    a: "Ne concerne pas la gestion de la charge."
-    b: "Concerne les règles et la conformité."
-    c: "Concerne la gestion des ressources."
+    a: "Concerne les règles et la conformité."
+    b: "Concerne la gestion des ressources."
+    d: "Ne concerne pas la gestion de la charge."

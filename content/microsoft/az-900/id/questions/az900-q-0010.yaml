@@ -8,12 +8,12 @@ question: >
 options:
   - { id: a, text: "Azure VPN Gateway dengan koneksi site-to-site" }
   - { id: b, text: "Azure ExpressRoute" }
-  - { id: c, text: "Virtual network peering" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Virtual network peering" }
 explanation:
   correct: >
     ExpressRoute menyediakan koneksi privat antara jaringan on-premises dan layanan cloud Microsoft melalui penyedia konektivitas. Lalu lintas tidak melintasi internet publik.
   wrong:
     a: VPN site-to-site mengenkripsi lalu lintas, tetapi terowongan tersebut tetap berjalan melalui internet publik.
-    c: Peering menghubungkan virtual network Azure satu sama lain, bukan pusat data on-premises ke Azure.
-    d: Azure DNS menyelesaikan nama. Ini tidak membawa lalu lintas bank.
+    c: Azure DNS menyelesaikan nama. Ini tidak membawa lalu lintas bank.
+    d: Peering menghubungkan virtual network Azure satu sama lain, bukan pusat data on-premises ke Azure.

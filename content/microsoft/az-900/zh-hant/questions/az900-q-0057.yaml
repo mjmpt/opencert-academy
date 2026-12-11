@@ -6,14 +6,14 @@ scenario: >
 question: >
   執行命令的最快方法是什麼？
 options:
-  - { id: a, text: "瀏覽器中的 Azure Cloud Shell" }
+  - { id: a, text: "開啟 Azure Advisor" }
   - { id: b, text: "在借來的電腦上安裝 Azure CLI" }
   - { id: c, text: "建立 ARM 範本並等待下一個部署視窗" }
-  - { id: d, text: "開啟 Azure Advisor" }
+  - { id: d, text: "瀏覽器中的 Azure Cloud Shell" }
 explanation:
   correct: >
     Azure Cloud Shell 是以瀏覽器為基礎的 Shell，已經過驗證，並預先安裝了 Bash 或 PowerShell 以及 Azure CLI 和 Azure PowerShell。本機機器上不需要安裝任何東西。
   wrong:
+    a: Advisor 顯示建議，它不執行命令。
     b: 情境指出她無法在該電腦上安裝軟體。
     c: 範本用於部署資源，這不是執行一次性命令的快速方法。
-    d: Advisor 顯示建議，它不執行命令。

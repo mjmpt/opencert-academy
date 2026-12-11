@@ -8,15 +8,15 @@ scenario: >
 question: >
   Qual tipo de serviço de nuvem se encaixa melhor?
 options:
-  - { id: a, text: "Infraestrutura como serviço (IaaS)" }
-  - { id: b, text: "Plataforma como serviço (PaaS)" }
-  - { id: c, text: "Software como serviço (SaaS)" }
-  - { id: d, text: "Uma nuvem privada" }
+  - { id: a, text: "Plataforma como serviço (PaaS)" }
+  - { id: b, text: "Uma nuvem privada" }
+  - { id: c, text: "Infraestrutura como serviço (IaaS)" }
+  - { id: d, text: "Software como serviço (SaaS)" }
 explanation:
   correct: >
     O SaaS entrega uma aplicação pronta, como o e-mail e as reuniões do Microsoft
     365, em que os usuários simplesmente entram. O provedor cuida de todo o resto.
   wrong:
-    a: "IaaS significaria instalar e atualizar servidores de e-mail em VMs, o que a equipe não consegue fazer."
-    b: "PaaS serve para rodar o seu próprio código em uma plataforma gerenciada, não para contratar e-mail pronto."
-    d: "Uma nuvem privada é um modelo de implantação, e exigiria o maior esforço de gerenciamento interno."
+    a: "PaaS serve para rodar o seu próprio código em uma plataforma gerenciada, não para contratar e-mail pronto."
+    b: "Uma nuvem privada é um modelo de implantação, e exigiria o maior esforço de gerenciamento interno."
+    c: "IaaS significaria instalar e atualizar servidores de e-mail em VMs, o que a equipe não consegue fazer."

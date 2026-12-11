@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "技术人员必须把设备配置安全地传输到服务器。获准的工具运行在 SSH 内，使用 TCP 端口 22。"
 question: "填写空格，写出这里使用的基于 SSH 的文件传输协议名称：____"
 options:
-  - { id: a, text: "SFTP" }
+  - { id: a, text: "TFTP" }
   - { id: b, text: "FTP" }
-  - { id: c, text: "TFTP" }
+  - { id: c, text: "SFTP" }
   - { id: d, text: "HTTP" }
 explanation:
   correct: "SFTP 运行在 SSH 之上，使用端口 22，并加密凭据和文件数据。"
   wrong:
+    a: "TFTP 使用 UDP 端口 69，无身份验证也无加密。"
     b: "FTP 是端口 21 上的明文 TCP 文件传输，不提供 SSH 加密。"
-    c: "TFTP 使用 UDP 端口 69，无身份验证也无加密。"
     d: "HTTP 传输 Web 内容，不是 SSH 文件传输系统。"

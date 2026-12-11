@@ -9,17 +9,17 @@ lang: en
 scenario: "A badge reader reports events, a camera streams video, and both have small embedded interfaces with vendor consoles."
 question: "Which endpoint class contains both devices?"
 options:
-  - { id: a, text: "IoT devices" }
-  - { id: b, text: "General purpose laptops" }
-  - { id: c, text: "Large servers" }
-  - { id: d, text: "Desktop printers" }
-answer: [a]
+  - { id: a, text: "General purpose laptops" }
+  - { id: b, text: "IoT devices" }
+  - { id: c, text: "Desktop printers" }
+  - { id: d, text: "Large servers" }
+answer: [b]
 explanation:
   correct: "Sensors, cameras, badges, and control devices with narrow network functions are IoT endpoints."
   wrong:
-    b: "Laptops are general purpose user computers with rich local diagnostics."
-    c: "Servers host shared services for many clients."
-    d: "Printers accept print jobs and are not the class for badges or cameras."
+    a: "Laptops are general purpose user computers with rich local diagnostics."
+    c: "Printers accept print jobs and are not the class for badges or cameras."
+    d: "Servers host shared services for many clients."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

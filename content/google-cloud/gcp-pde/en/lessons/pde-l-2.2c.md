@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-2.2]
 lang: en
 title: "Building orchestration: Composer DAGs, sensors and idempotent tasks"
-summary: "['DAG edges state the true dependency structure of the flow.', 'Sensors convert variable arrival times into safe start conditions.', 'Idempotency per logical date makes retries and backfills safe.', 'Retry policy should match transient versus permanent failures.', 'The orchestrator moves references, storage systems move data.']"
+summary: "DAG edges state the true dependency structure of the flow. Sensors convert variable arrival times into safe start conditions. Idempotency per logical date makes retries and backfills safe. Retry policy should match transient versus permanent failures. The orchestrator moves references, storage systems move data."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/composer/docs/composer-3/composer-overview

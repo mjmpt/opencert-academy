@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-6.6]
 lang: en
 title: "Constructing EEM applets for device local automation"
-summary: "['EEM applets bind device local events to ordered actions on IOS XE.', 'Event arguments narrow triggers to the exact interface or pattern intended.', 'Action order and safety limits prevent loops and unintended state changes.', 'Controlled trigger tests prove history, counters and resulting configuration.', 'Local applets complement central controllers during shared fate outages.']"
+summary: "EEM applets bind device local events to ordered actions on IOS XE. Event arguments narrow triggers to the exact interface or pattern intended. Action order and safety limits prevent loops and unintended state changes. Controlled trigger tests prove history, counters and resulting configuration. Local applets complement central controllers during shared fate outages."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc6241.txt

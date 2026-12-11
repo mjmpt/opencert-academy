@@ -9,16 +9,16 @@ lang: en
 scenario: "A label helper exists in an int form and a string form."
 question: "Which signature difference makes label(5) and label(text) overloads rather than duplicates?"
 options:
-  - { id: a, text: "Different return types alone" }
-  - { id: b, text: "Different parameter types" }
-  - { id: c, text: "Different function bodies" }
+  - { id: a, text: "Different parameter types" }
+  - { id: b, text: "Different function bodies" }
+  - { id: c, text: "Different return types alone" }
   - { id: d, text: "Different default values" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Overloads share a name and differ by parameter type list, so int and string forms coexist."
   wrong:
-    a: "Return type never selects or distinguishes overloads on its own."
-    c: "Bodies can differ in any two functions; overload legality is decided by the declarations."
+    b: "Bodies can differ in any two functions; overload legality is decided by the declarations."
+    c: "Return type never selects or distinguishes overloads on its own."
     d: "Defaults do not distinguish overload candidates by themselves."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp

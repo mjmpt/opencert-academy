@@ -15,19 +15,19 @@ scenario: >
 question: >
   What should the company apply to the production network resource group?
 options:
-  - { id: a, text: "A CanNotDelete resource lock" }
-  - { id: b, text: "A ReadOnly resource lock" }
-  - { id: c, text: "A tag named environment=production" }
-  - { id: d, text: "An Azure Advisor recommendation" }
-answer: [a]
+  - { id: a, text: "A tag named environment=production" }
+  - { id: b, text: "A CanNotDelete resource lock" }
+  - { id: c, text: "An Azure Advisor recommendation" }
+  - { id: d, text: "A ReadOnly resource lock" }
+answer: [b]
 explanation:
   correct: >
     A CanNotDelete lock lets authorized users read and modify a resource but not
     delete it. A lock on a resource group is inherited by the resources in it.
   wrong:
-    b: ReadOnly also blocks changes, so the team could not add a subnet.
-    c: A tag is a label for organizing and reporting. It does not block anything.
-    d: Advisor gives recommendations. It does not prevent deletion.
+    a: A tag is a label for organizing and reporting. It does not block anything.
+    c: Advisor gives recommendations. It does not prevent deletion.
+    d: ReadOnly also blocks changes, so the team could not add a subnet.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources

@@ -9,15 +9,15 @@ lang: en
 scenario: "Finance wants to split the Azure bill by department."
 question: "What should be applied to resources?"
 options:
-  - { id: a, text: "Resource locks" }
-  - { id: b, text: "Tags such as Department=Sales" }
+  - { id: a, text: "Tags such as Department=Sales" }
+  - { id: b, text: "Resource locks" }
   - { id: c, text: "Availability zones" }
   - { id: d, text: "Private endpoints" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Tags are name and value pairs that cost analysis can group by."
   wrong:
-    a: "No reporting effect."
+    b: "No reporting effect."
     c: "Resilience."
     d: "Networking."
 sources:

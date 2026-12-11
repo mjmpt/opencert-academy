@@ -10,17 +10,17 @@ lang: en
 scenario: "Pods fail across one node while same workloads succeed elsewhere and events show network plugin errors."
 question: "How should containment proceed while diagnosis runs?"
 options:
-  - { id: a, text: "Delete the Deployment immediately" }
-  - { id: b, text: "Cordon the node to stop new placements into broken networking" }
-  - { id: c, text: "Raise pod CPU limits cluster wide" }
-  - { id: d, text: "Apply default deny NetworkPolicies everywhere" }
-answer: [b]
+  - { id: a, text: "Apply default deny NetworkPolicies everywhere" }
+  - { id: b, text: "Delete the Deployment immediately" }
+  - { id: c, text: "Cordon the node to stop new placements into broken networking" }
+  - { id: d, text: "Raise pod CPU limits cluster wide" }
+answer: [c]
 explanation:
   correct: "Cordoning is the containment operation that halts new scheduling onto a faulty node during repair."
   wrong:
-    a: "Deleting workloads destroys service for a node scoped fault."
-    c: "Limits do not repair CNI programming on the node."
-    d: "Blanket policies add unrelated changes during diagnosis."
+    a: "Blanket policies add unrelated changes during diagnosis."
+    b: "Deleting workloads destroys service for a node scoped fault."
+    d: "Limits do not repair CNI programming on the node."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"

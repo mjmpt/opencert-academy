@@ -10,18 +10,18 @@ lang: en
 scenario: "You are reading a user's full name (which may contain spaces) from std::cin into a std::string variable."
 question: "Fill in the blank to read an entire line, including spaces, up to the newline character:\n\n```cpp\nstd::string fullName;\nstd::____(std::cin, fullName);\n```"
 options:
-  - { id: a, text: "getline" }
-  - { id: b, text: "readline" }
-  - { id: c, text: "get" }
-  - { id: d, text: "read" }
+  - { id: a, text: "read" }
+  - { id: b, text: "getline" }
+  - { id: c, text: "readline" }
+  - { id: d, text: "get" }
 answer:
-  - a
+  - b
 explanation:
   correct: "std::getline(std::cin, fullName) from <string> reads characters including spaces until a newline is encountered, discarding the newline."
   wrong:
-    b: "std::readline does not exist in the C++ standard library."
-    c: "std::cin.get is a member function on the stream (not std::get) and does not take std::cin as its first argument."
-    d: "std::read does not exist in the C++ standard library for reading into a std::string."
+    a: "std::read does not exist in the C++ standard library for reading into a std::string."
+    c: "std::readline does not exist in the C++ standard library."
+    d: "std::cin.get is a member function on the stream (not std::get) and does not take std::cin as its first argument."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/string
     title: "<string> | Microsoft Learn"

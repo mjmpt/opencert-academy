@@ -7,11 +7,11 @@ question: "Quelle activité du cycle de vie est-ce, et qu'est-ce qui manque si l
 options:
   - { id: a, text: "Acquérir. Rien ne manque" }
   - { id: b, text: "Concevoir. Sans mesures, les activités ultérieures ne peuvent pas prouver si les résultats ont été atteints" }
-  - { id: c, text: "Exploiter. Les mesures appartiennent seulement au marketing" }
-  - { id: d, text: "Fournir. La conception n'a pas besoin de plan" }
+  - { id: c, text: "Fournir. La conception n'a pas besoin de plan" }
+  - { id: d, text: "Exploiter. Les mesures appartiennent seulement au marketing" }
 explanation:
   correct: "La conception transforme la demande découverte en une offre spécifiée avec des structures, des flux et des mesures. Les mesures relient l'exploitation ultérieure à l'intention."
   wrong:
     a: "L'achat de composantes vient plus tard. Le travail de plan relève de la conception."
-    c: "L'exploitation fait tourner le service. Le scénario est une spécification avant le lancement."
-    d: "La fourniture remet la valeur aux consommateurs. Le scénario précède toute offre réelle."
+    c: "La fourniture remet la valeur aux consommateurs. Le scénario précède toute offre réelle."
+    d: "L'exploitation fait tourner le service. Le scénario est une spécification avant le lancement."

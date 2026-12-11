@@ -7,13 +7,13 @@ question: >
   Manfaat cloud manakah yang ia andalkan?
 options:
   - { id: a, text: "Cost predictability" }
-  - { id: b, text: "Elasticity" }
+  - { id: b, text: "Management in the cloud" }
   - { id: c, text: "Geo-distribution" }
-  - { id: d, text: "Management in the cloud" }
+  - { id: d, text: "Elasticity" }
 explanation:
   correct: >
     Prediktabilitas dalam cloud memiliki dua sisi: kinerja dan biaya. Prediktabilitas biaya berarti Anda dapat memperkirakan pengeluaran dengan alat seperti kalkulator harga dan melacaknya dengan Cost Management dan anggaran.
   wrong:
-    b: Elasticity adalah penskalaan otomatis dengan permintaan. Ini mengubah kapasitas, bukan kemampuan untuk memprakirakan anggaran.
+    b: Management in the cloud adalah tentang alat yang digunakan untuk bekerja dengan sumber daya, seperti portal dan CLI.
     c: Geo-distribution adalah tentang berjalan di beberapa region dekat dengan pengguna.
-    d: Management in the cloud adalah tentang alat yang digunakan untuk bekerja dengan sumber daya, seperti portal dan CLI.
+    d: Elasticity adalah penskalaan otomatis dengan permintaan. Ini mengubah kapasitas, bukan kemampuan untuk memprakirakan anggaran.

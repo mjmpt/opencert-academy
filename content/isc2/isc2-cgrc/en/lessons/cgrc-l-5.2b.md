@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-5.2]
 lang: en
 title: "Assessment evidence evaluation and finding severity"
-summary: "['Ratings follow requirement elements and evidence strength.', 'Contemporaneous system records outweigh reconstructions.', 'Severity informs response after facts are established.', 'Exclusions need the same proof rigor as claims.', 'Calibration keeps ratings consistent across assessors.']"
+summary: "Ratings follow requirement elements and evidence strength. Contemporaneous system records outweigh reconstructions. Severity informs response after facts are established. Exclusions need the same proof rigor as claims. Calibration keeps ratings consistent across assessors."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

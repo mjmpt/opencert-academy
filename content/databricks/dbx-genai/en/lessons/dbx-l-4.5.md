@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.5]
 lang: en
 title: "Registering a model to Unity Catalog using MLflow"
-summary: "['Unity Catalog registration publishes models as governed assets.', 'Versions and aliases make promotion and rollback clean operations.', 'Catalog placement and privileges govern the model lifecycle.', 'Lineage ties production behaviour to producing evidence.', 'Run artefacts are development output, registered versions are releases.']"
+summary: "Unity Catalog registration publishes models as governed assets. Versions and aliases make promotion and rollback clean operations. Catalog placement and privileges govern the model lifecycle. Lineage ties production behaviour to producing evidence. Run artefacts are development output, registered versions are releases."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow/models/

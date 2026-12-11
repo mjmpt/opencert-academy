@@ -3,7 +3,7 @@ id: sscp-l-7.4
 exam: isc2-sscp
 lang: es
 title: "Configuración de seguridad en la nube y responsabilidad compartida"
-summary: "['La responsabilidad en la nube se divide por modelo de servicio: los proveedores aseguran la plataforma y los clientes aseguran datos y configuración.', 'La configuración de identidad, red y almacenamiento son los puntos habituales de fallo del lado del cliente.', 'Los registros nativos y las herramientas de postura deben alimentar la monitorización porque las acciones en la nube no dejan rastros locales.', 'Las elecciones de cifrado, custodia de claves y aislamiento de red difieren por servicio del proveedor.', 'Los planes de salida y recuperación necesitan datos exportables, restauraciones probadas y diseño de recuperación de cuentas.']"
+summary: "La responsabilidad en la nube se divide por modelo de servicio: los proveedores aseguran la plataforma y los clientes aseguran datos y configuración. La configuración de identidad, red y almacenamiento son los puntos habituales de fallo del lado del cliente. Los registros nativos y las herramientas de postura deben alimentar la monitorización porque las acciones en la nube no dejan rastros locales. Las elecciones de cifrado, custodia de claves y aislamiento de red difieren por servicio del proveedor. Los planes de salida y recuperación necesitan datos exportables, restauraciones probadas y diseño de recuperación de cuentas."
 ---
 
 ## Escenario

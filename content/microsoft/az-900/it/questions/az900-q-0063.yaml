@@ -4,13 +4,13 @@ lang: it
 scenario: "Un manager richiede una definizione concisa di cloud computing per una diapositiva del consiglio di amministrazione."
 question: "Quale definizione risulta essere la più accurata?"
 options:
-  - { id: a, text: "Hosting di server in un rack di colocation preso in affitto" }
-  - { id: b, text: "Qualsiasi software venduto con una licenza annuale" }
-  - { id: c, text: "Erogazione di servizi di calcolo come server, archiviazione, database e reti tramite Internet, pagati in base all'effettivo utilizzo" }
-  - { id: d, text: "Esecuzione di macchine virtuali sul proprio hypervisor" }
+  - { id: a, text: "Erogazione di servizi di calcolo come server, archiviazione, database e reti tramite Internet, pagati in base all'effettivo utilizzo" }
+  - { id: b, text: "Hosting di server in un rack di colocation preso in affitto" }
+  - { id: c, text: "Esecuzione di macchine virtuali sul proprio hypervisor" }
+  - { id: d, text: "Qualsiasi software venduto con una licenza annuale" }
 explanation:
   correct: "Il cloud computing consiste nell'erogazione di servizi di calcolo tramite Internet, solitamente con prezzi basati sul consumo."
   wrong:
-    a: "Il cliente continua ad acquistare e gestire l'hardware."
-    b: "Modello di licensing, non erogazione di calcolo."
-    d: "Si tratta di virtualizzazione locale (on-premises)."
+    b: "Il cliente continua ad acquistare e gestire l'hardware."
+    c: "Si tratta di virtualizzazione locale (on-premises)."
+    d: "Modello di licensing, non erogazione di calcolo."

@@ -16,9 +16,9 @@ question: >
   Which service should the company use?
 options:
   - { id: a, text: "Microsoft Entra Domain Services" }
-  - { id: b, text: "Microsoft Entra Conditional Access" }
-  - { id: c, text: "Azure role-based access control" }
-  - { id: d, text: "Microsoft Entra B2B collaboration" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Entra B2B collaboration" }
+  - { id: d, text: "Microsoft Entra Conditional Access" }
 answer: [a]
 explanation:
   correct: >
@@ -26,9 +26,9 @@ explanation:
     domain join, Group Policy, LDAP and Kerberos or NTLM authentication, without
     running your own domain controllers.
   wrong:
-    b: Conditional Access sets sign-in conditions. It does not provide a domain or Kerberos.
-    c: Azure RBAC controls who can manage Azure resources. It is not a domain service.
-    d: B2B collaboration invites external users as guests. It does not join servers to a domain.
+    b: Azure RBAC controls who can manage Azure resources. It is not a domain service.
+    c: B2B collaboration invites external users as guests. It does not join servers to a domain.
+    d: Conditional Access sets sign-in conditions. It does not provide a domain or Kerberos.
 sources:
   - url: https://learn.microsoft.com/en-us/entra/identity/domain-services/overview
     title: What is Microsoft Entra Domain Services? (Microsoft Learn)

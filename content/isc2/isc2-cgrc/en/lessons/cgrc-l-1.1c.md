@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-1.1]
 lang: en
 title: "Security and privacy concepts: CIA, privacy principles and data protection duties"
-summary: "['Security properties can trade off against each other and must be balanced explicitly.', 'Privacy governs purpose, minimization, transparency and retention.', 'Classification determines handling rules across the data lifecycle.', 'Copies inherit sensitivity unless properly transformed.', 'Security and privacy owners must jointly approve conflicting requirements.']"
+summary: "Security properties can trade off against each other and must be balanced explicitly. Privacy governs purpose, minimization, transparency and retention. Classification determines handling rules across the data lifecycle. Copies inherit sensitivity unless properly transformed. Security and privacy owners must jointly approve conflicting requirements."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/12/r1/final

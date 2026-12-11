@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-5.5]
 lang: en
 title: "IPv6 addressing essentials"
-summary: "['IPv6 uses 128 bits in eight hex groups.', 'Leading zeros drop and one :: may compress zero runs.', 'Link local fe80::/10 stays on one link.', 'SLAAC builds global addresses from advertisements.', 'Multicast and Neighbor Discovery replace broadcast and ARP.']"
+summary: "IPv6 uses 128 bits in eight hex groups. Leading zeros drop and one :: may compress zero runs. Link local fe80::/10 stays on one link. SLAAC builds global addresses from advertisements. Multicast and Neighbor Discovery replace broadcast and ARP."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8200.txt

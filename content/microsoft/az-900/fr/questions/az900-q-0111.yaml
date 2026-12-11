@@ -5,12 +5,12 @@ scenario: "Un formateur compare les points de terminaison publics et privés."
 question: "Quelle affirmation est correcte ?"
 options:
   - { id: a, text: "Un point de terminaison public est accessible sur Internet ; un point de terminaison privé utilise une adresse IP privée au sein d'un réseau virtuel" }
-  - { id: b, text: "Les deux sont uniquement accessibles depuis Internet" }
-  - { id: c, text: "Les points de terminaison privés sont réservés aux machines virtuelles" }
+  - { id: b, text: "Les points de terminaison privés sont réservés aux machines virtuelles" }
+  - { id: c, text: "Les deux sont uniquement accessibles depuis Internet" }
   - { id: d, text: "Les points de terminaison publics ne peuvent pas utiliser HTTPS" }
 explanation:
   correct: "Les points de terminaison privés intègrent les services PaaS dans votre réseau virtuel avec une adresse IP privée."
   wrong:
-    b: "Les points de terminaison privés ne le sont pas."
-    c: "Ils concernent également les services PaaS."
+    b: "Ils concernent également les services PaaS."
+    c: "Les points de terminaison privés ne le sont pas."
     d: "Ils le peuvent."

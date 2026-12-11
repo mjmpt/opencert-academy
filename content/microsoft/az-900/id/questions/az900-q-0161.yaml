@@ -5,12 +5,12 @@ scenario: "Advisor merekomendasikan untuk mematikan VM yang rata-rata penggunaan
 question: "Kategori Advisor manakah ini?"
 options:
   - { id: a, text: "Cost" }
-  - { id: b, text: "Reliability" }
-  - { id: c, text: "Security" }
-  - { id: d, text: "Operational excellence" }
+  - { id: b, text: "Security" }
+  - { id: c, text: "Operational excellence" }
+  - { id: d, text: "Reliability" }
 explanation:
   correct: "Right-sizing atau mematikan sumber daya yang kurang digunakan adalah rekomendasi cost."
   wrong:
-    b: "Tentang kontinuitas."
-    c: "Tentang ancaman."
-    d: "Tentang efisiensi proses."
+    b: "Tentang ancaman."
+    c: "Tentang efisiensi proses."
+    d: "Tentang kontinuitas."

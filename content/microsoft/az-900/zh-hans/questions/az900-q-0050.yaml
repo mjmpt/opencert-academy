@@ -5,12 +5,12 @@ scenario: "某公司将旧的 HR 应用程序迁移到 Azure 虚拟机。该应�
 question: "该公司应当使用哪个服务？"
 options:
   - { id: a, text: "Microsoft Entra Domain Services" }
-  - { id: b, text: "Microsoft Entra Conditional Access" }
-  - { id: c, text: "Azure role-based access control" }
-  - { id: d, text: "Microsoft Entra B2B collaboration" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Entra B2B collaboration" }
+  - { id: d, text: "Microsoft Entra Conditional Access" }
 explanation:
   correct: "Microsoft Entra Domain Services 提供托管域服务，例如域加入、组策略、LDAP 以及 Kerberos 或 NTLM 身份验证，而无需运行您自己的域控制器。"
   wrong:
-    b: "Conditional Access 设置登录条件。它不提供域或 Kerberos。"
-    c: "Azure RBAC 控制谁可以管理 Azure 资源。它不是域服务。"
-    d: "B2B collaboration 将外部用户邀请为来宾。它不将服务器加入域。"
+    b: "Azure RBAC 控制谁可以管理 Azure 资源。它不是域服务。"
+    c: "B2B collaboration 将外部用户邀请为来宾。它不将服务器加入域。"
+    d: "Conditional Access 设置登录条件。它不提供域或 Kerberos。"

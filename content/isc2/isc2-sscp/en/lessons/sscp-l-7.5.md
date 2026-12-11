@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-7.5]
 lang: en
 title: "Secure virtual environments and container platforms"
-summary: "['Hypervisors must isolate tenants while hosts, images and networks need hardening.', 'Virtual machine sprawl and snapshot exposure create hidden attack and data paths.', 'Container security adds image provenance, runtime limits and orchestrator separation.', 'Management planes for virtualisation are critical assets requiring strong authentication.', 'Lifecycle controls cover image approval, patching, migration and verified deletion.']"
+summary: "Hypervisors must isolate tenants while hosts, images and networks need hardening. Virtual machine sprawl and snapshot exposure create hidden attack and data paths. Container security adds image provenance, runtime limits and orchestrator separation. Management planes for virtualisation are critical assets requiring strong authentication. Lifecycle controls cover image approval, patching, migration and verified deletion."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/125/b/final

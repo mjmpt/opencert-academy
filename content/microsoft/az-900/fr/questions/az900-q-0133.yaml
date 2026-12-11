@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un développeur doit créer et gérer des ressources dans un groupe de ressources, mais ne doit pas accorder l'accès à d'autres personnes."
 question: "Quel rôle intégré au niveau de ce groupe de ressources convient ?"
 options:
-  - { id: a, text: "Contributor (Collaborateur)" }
-  - { id: b, text: "Owner (Propriétaire)" }
-  - { id: c, text: "Reader (Lecteur)" }
-  - { id: d, text: "User Access Administrator (Administrateur de l'accès utilisateur)" }
+  - { id: a, text: "User Access Administrator (Administrateur de l'accès utilisateur)" }
+  - { id: b, text: "Reader (Lecteur)" }
+  - { id: c, text: "Owner (Propriétaire)" }
+  - { id: d, text: "Contributor (Collaborateur)" }
 explanation:
   correct: "Le rôle Collaborateur (Contributor) peut gérer les ressources mais ne peut pas attribuer de rôles."
   wrong:
-    b: "Peut accorder l'accès."
-    c: "Ne peut pas modifier les ressources."
-    d: "Gère uniquement les accès."
+    a: "Gère uniquement les accès."
+    b: "Ne peut pas modifier les ressources."
+    c: "Peut accorder l'accès."

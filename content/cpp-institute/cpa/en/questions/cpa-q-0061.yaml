@@ -9,16 +9,16 @@ lang: en
 scenario: "A product helper returns 1 at n equal to 0 and otherwise multiplies by a call on n-1."
 question: "What does productTo(0) return from the base case?"
 options:
-  - { id: a, text: "0" }
-  - { id: b, text: "1" }
-  - { id: c, text: "A recursive call on -1" }
+  - { id: a, text: "1" }
+  - { id: b, text: "A recursive call on -1" }
+  - { id: c, text: "0" }
   - { id: d, text: "Nothing, the function falls through" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "The base case answers directly with 1 and makes no recursive call."
   wrong:
-    a: "0 would make every product zero; the multiplicative identity at the base is 1."
-    c: "The base test stops descent at zero before any call on -1 can occur."
+    b: "The base test stops descent at zero before any call on -1 can occur."
+    c: "0 would make every product zero; the multiplicative identity at the base is 1."
     d: "The base branch returns 1 explicitly on that path."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp

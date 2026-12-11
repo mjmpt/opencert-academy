@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Strom führt einen Kredit vom Erstkontakt bis zur Entscheidung. Ein zweiter Strom liefert Identitätsdaten und Bureau Scores an den ersten. Ein dritter Strom schult das Personal, das beide betreibt."
 question: "Welche Einstufung ist korrekt?"
 options:
-  - { id: a, text: "Alle drei sind Kernströme" }
-  - { id: b, text: "Die Kreditbearbeitung ist der Kernstrom. Die Lieferung von Identitätsdaten ist ein ermöglichender Strom. Personal Schulung ist ebenfalls ermöglichend" }
-  - { id: c, text: "Ermöglichende Ströme wirken sich niemals auf Kernergebnisse aus" }
-  - { id: d, text: "Schulung liegt außerhalb jedes Wertstroms" }
+  - { id: a, text: "Schulung liegt außerhalb jedes Wertstroms" }
+  - { id: b, text: "Ermöglichende Ströme wirken sich niemals auf Kernergebnisse aus" }
+  - { id: c, text: "Die Kreditbearbeitung ist der Kernstrom. Die Lieferung von Identitätsdaten ist ein ermöglichender Strom. Personal Schulung ist ebenfalls ermöglichend" }
+  - { id: d, text: "Alle drei sind Kernströme" }
 explanation:
   correct: "Kernströme liefern das Konsumentenergebnis. Ermöglichende Ströme liefern Fähigkeiten, von denen Kernströme abhängen, einschließlich Daten und Personalentwicklung."
   wrong:
-    a: "Nur der Kreditstrom erzeugt direkt das Konsumentenergebnis."
-    c: "Ermöglichende Ströme setzen häufig die Kapazitäts- und Qualitätsdecke für Kernströme."
-    d: "Die Entwicklung der Belegschaftsfähigkeit unterstützt Kernströme und gehört zur Stromanalyse."
+    a: "Die Entwicklung der Belegschaftsfähigkeit unterstützt Kernströme und gehört zur Stromanalyse."
+    b: "Ermöglichende Ströme setzen häufig die Kapazitäts- und Qualitätsdecke für Kernströme."
+    d: "Nur der Kreditstrom erzeugt direkt das Konsumentenergebnis."

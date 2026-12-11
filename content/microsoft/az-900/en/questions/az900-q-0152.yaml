@@ -9,17 +9,17 @@ lang: en
 scenario: "An admin creates a VM in the portal and later changes it with Azure PowerShell."
 question: "Why does this work?"
 options:
-  - { id: a, text: "The portal exports a script automatically" }
-  - { id: b, text: "PowerShell copies the VM" }
+  - { id: a, text: "PowerShell copies the VM" }
+  - { id: b, text: "VMs created in the portal are read-only elsewhere" }
   - { id: c, text: "Both tools send requests through Azure Resource Manager" }
-  - { id: d, text: "VMs created in the portal are read-only elsewhere" }
+  - { id: d, text: "The portal exports a script automatically" }
 answer: [c]
 explanation:
   correct: "All tools use the same ARM management layer, so results are consistent across tools."
   wrong:
-    a: "Not the reason."
-    b: "No."
-    d: "False."
+    a: "No."
+    b: "False."
+    d: "Not the reason."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
     title: "What is Azure Resource Manager? (Microsoft Learn)"

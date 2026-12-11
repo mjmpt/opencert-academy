@@ -10,17 +10,17 @@ lang: en
 scenario: "An accountant tries to post a manual adjustment directly to a vendor reconciliation account."
 question: "How does the system respond?"
 options:
-  - { id: a, text: "It posts normally when the period is open" }
-  - { id: b, text: "It posts normally if the amount is small" }
-  - { id: c, text: "It posts normally with a suitable posting key" }
+  - { id: a, text: "It posts normally with a suitable posting key" }
+  - { id: b, text: "It posts normally when the period is open" }
+  - { id: c, text: "It posts normally if the amount is small" }
   - { id: d, text: "It refuses, because reconciliation balances must come from subledger documents" }
 answer: [d]
 explanation:
   correct: "Reconciliation accounts receive values indirectly through vendor, customer, and asset subledger flows, and direct postings are refused by design."
   wrong:
-    a: "Period openness does not override reconciliation account protection."
-    b: "Amount size does not change the protected account type rule."
-    c: "Posting keys cannot authorise direct entry to reconciliation accounts."
+    a: "Posting keys cannot authorise direct entry to reconciliation accounts."
+    b: "Period openness does not override reconciliation account protection."
+    c: "Amount size does not change the protected account type rule."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
     title: "Configuring Header and Line Items of FI Documents (SAP Learning)"

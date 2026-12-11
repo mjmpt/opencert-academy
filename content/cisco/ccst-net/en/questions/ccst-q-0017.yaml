@@ -10,16 +10,16 @@ scenario: "A scenario lists 172.32.5.10 as a supposed private address for a bran
 question: "Why is that classification wrong?"
 options:
   - { id: a, text: "The 172.16.0.0/12 private block ends at 172.31.255.255" }
-  - { id: b, text: "Private ranges must start with 192 only" }
-  - { id: c, text: "172 addresses are always loopback" }
-  - { id: d, text: "Public addresses cannot be used on LANs" }
+  - { id: b, text: "172 addresses are always loopback" }
+  - { id: c, text: "Public addresses cannot be used on LANs" }
+  - { id: d, text: "Private ranges must start with 192 only" }
 answer: [a]
 explanation:
   correct: "RFC 1918 allocates 172.16.0.0 to 172.31.255.255 as private, so 172.32 falls outside that block."
   wrong:
-    b: "10.0.0.0/8 and 192.168.0.0/16 are also private blocks."
-    c: "Loopback space is 127.0.0.0/8, not the 172.16 block."
-    d: "Organisations may assign public addresses internally by design choice, which is uncommon but not impossible."
+    b: "Loopback space is 127.0.0.0/8, not the 172.16 block."
+    c: "Organisations may assign public addresses internally by design choice, which is uncommon but not impossible."
+    d: "10.0.0.0/8 and 192.168.0.0/16 are also private blocks."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc1918.txt
     title: "Address Allocation for Private Internets (RFC 1918)"

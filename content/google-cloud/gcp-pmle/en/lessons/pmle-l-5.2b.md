@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-5.2]
 lang: en
 title: "Retraining data freshness: windows, labels and backfills"
-summary: "['Labels must mature before rows enter training.', 'Backfills respect feature availability dates.', 'Serving parity checks catch migration recoding.', 'Validation gates protect training inputs.', 'Freshness SLAs belong to data owners.']"
+summary: "Labels must mature before rows enter training. Backfills respect feature availability dates. Serving parity checks catch migration recoding. Validation gates protect training inputs. Freshness SLAs belong to data owners."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/partitioned-tables

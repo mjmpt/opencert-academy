@@ -3,14 +3,14 @@ exam: az-900
 lang: fr
 scenario: "Un formateur décrit le fonctionnement de l'accès conditionnel."
 options:
-  - { id: a, text: "Il analyse le stockage à la recherche de données sensibles" }
+  - { id: a, text: "Il remplace les mots de passe par des balises" }
   - { id: b, text: "Il évalue des signaux tels que l'utilisateur, l'emplacement, l'appareil et l'application, puis autorise, exige davantage de vérifications ou bloque" }
-  - { id: c, text: "Il fixe les prix des ressources" }
-  - { id: d, text: "Il remplace les mots de passe par des balises" }
+  - { id: c, text: "Il analyse le stockage à la recherche de données sensibles" }
+  - { id: d, text: "Il fixe les prix des ressources" }
 question: "Quelle description est correcte ?"
 explanation:
   correct: "Les stratégies d'accès conditionnel sont des règles de type si-alors basées sur les signaux de connexion."
   wrong:
-    a: "Il s'agit de Purview."
-    c: "Sans rapport."
-    d: "Aberrant."
+    a: "Aberrant."
+    c: "Il s'agit de Purview."
+    d: "Sans rapport."

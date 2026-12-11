@@ -13,20 +13,20 @@ scenario: >
 question: >
   What should the team configure in Azure Monitor?
 options:
-  - { id: a, text: "A metric alert rule that uses an action group" }
-  - { id: b, text: "A resource lock on the checkout VMs" }
-  - { id: c, text: "An Azure Advisor recommendation" }
-  - { id: d, text: "A tag named alert=cpu on the VMs" }
-answer: [a]
+  - { id: a, text: "An Azure Advisor recommendation" }
+  - { id: b, text: "A tag named alert=cpu on the VMs" }
+  - { id: c, text: "A resource lock on the checkout VMs" }
+  - { id: d, text: "A metric alert rule that uses an action group" }
+answer: [d]
 explanation:
   correct: >
     Azure Monitor alerts evaluate rules on metrics or logs. When the rule fires,
     an action group sends the notifications, such as SMS and email, or starts an
     automated action.
   wrong:
-    b: A lock prevents deletion or changes. It does not watch CPU.
-    c: Advisor gives periodic recommendations, not real-time notifications.
-    d: A tag is a label. It does not trigger notifications by itself.
+    a: Advisor gives periodic recommendations, not real-time notifications.
+    b: A tag is a label. It does not trigger notifications by itself.
+    c: A lock prevents deletion or changes. It does not watch CPU.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview
     title: What are Azure Monitor alerts? (Microsoft Learn)

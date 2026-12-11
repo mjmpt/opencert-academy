@@ -4,13 +4,13 @@ lang: fr
 scenario: "Le personnel doit se connecter une seule fois le matin et accéder à sa messagerie, à l'application RH et au système de tickets sans demandes supplémentaires."
 question: "Quelle fonctionnalité correspond à ce besoin ?"
 options:
-  - { id: a, text: "Authentification multifacteur" }
-  - { id: b, text: "Authentification unique (SSO)" }
-  - { id: c, text: "Verrous de ressources" }
-  - { id: d, text: "Azure Advisor" }
+  - { id: a, text: "Verrous de ressources" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Authentification multifacteur" }
+  - { id: d, text: "Authentification unique (SSO)" }
 explanation:
   correct: "L'authentification unique (SSO) permet à une seule connexion d'accorder l'accès à de nombreuses applications."
   wrong:
-    a: "Ajoute des facteurs, ne réduit pas les invites."
-    c: "Sans rapport."
-    d: "Sans rapport."
+    a: "Sans rapport."
+    b: "Sans rapport."
+    c: "Ajoute des facteurs, ne réduit pas les invites."

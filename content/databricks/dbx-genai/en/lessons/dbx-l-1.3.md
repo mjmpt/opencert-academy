@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-1.3]
 lang: en
 title: "Selecting chain components for desired inputs and outputs"
-summary: "['A chain is a sequence of stages, each with an input shape and an output shape.', 'Work backwards from the desired final output to find the stages that must exist.', 'Retrieval must precede prompt construction when evidence belongs in the prompt.', 'Validation and parsing after the model call are chain stages, not afterthoughts.', 'Diagnose by testing one stage with a fixed input at a time.']"
+summary: "A chain is a sequence of stages, each with an input shape and an output shape. Work backwards from the desired final output to find the stages that must exist. Retrieval must precede prompt construction when evidence belongs in the prompt. Validation and parsing after the model call are chain stages, not afterthoughts. Diagnose by testing one stage with a fixed input at a time."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation

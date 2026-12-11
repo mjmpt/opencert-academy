@@ -3,7 +3,7 @@ id: dbx-l-6.1
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar tamanho e arquitetura de LLM a partir de métricas quantitativas de avaliação"
-summary: "['A seleção de tamanho de modelo é filtragem por limites sobre um painel quantitativo.', 'Falhas graves eliminam candidatos independentemente de liderança em qualidade.', 'Recursos de arquitetura devem ser exercitados pela carga real para justificar custo.', 'Qualidade e custo decidem apenas entre sobreviventes aos limites.', 'O registro declara métricas decisórias para mudanças futuras poderem reabrir a escolha.']"
+summary: "A seleção de tamanho de modelo é filtragem por limites sobre um painel quantitativo. Falhas graves eliminam candidatos independentemente de liderança em qualidade. Recursos de arquitetura devem ser exercitados pela carga real para justificar custo. Qualidade e custo decidem apenas entre sobreviventes aos limites. O registro declara métricas decisórias para mudanças futuras poderem reabrir a escolha."
 ---
 ## Cenário
 

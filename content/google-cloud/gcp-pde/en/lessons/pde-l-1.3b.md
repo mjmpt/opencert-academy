@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-1.3]
 lang: en
 title: "Portable pipelines: separating logic from platform and testing with local data"
-summary: "['Portable models carry logic; runners still differ at the edges.', 'Adapters absorb platform facts so transforms stay neutral.', 'Shared deterministic tests travel with the logic to every runner.', 'Infrastructure as code makes the landing zone reproducible.', 'One logic codebase replaces a fork per client or platform.']"
+summary: "Portable models carry logic; runners still differ at the edges. Adapters absorb platform facts so transforms stay neutral. Shared deterministic tests travel with the logic to every runner. Infrastructure as code makes the landing zone reproducible. One logic codebase replaces a fork per client or platform."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/dataflow/model/programming-model

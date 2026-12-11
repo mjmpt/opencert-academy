@@ -5,12 +5,12 @@ scenario: "安全架构师向新员工解释公司的设计：“如果攻击者
 question: "架构师描述的是哪种方法？"
 options:
   - { id: a, text: "纵深防御" }
-  - { id: b, text: "共同责任模型" }
+  - { id: b, text: "单点登录" }
   - { id: c, text: "基于消耗的模型" }
-  - { id: d, text: "单点登录" }
+  - { id: d, text: "共同责任模型" }
 explanation:
   correct: "Defense in depth 使用多层保护（例如边界、网络、计算、应用程序和数据），以便如果一层被突破，下一层仍然可以保护数据。"
   wrong:
-    b: "The shared responsibility model 在微软和客户之间划分职责。这不是分层安全设计。"
+    b: "Single sign-on 是一项身份功能，而不是分层设计。"
     c: "The consumption-based model 关于为您使用的内容付费。"
-    d: "Single sign-on 是一项身份功能，而不是分层设计。"
+    d: "The shared responsibility model 在微软和客户之间划分职责。这不是分层安全设计。"

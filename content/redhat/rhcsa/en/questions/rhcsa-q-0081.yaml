@@ -11,15 +11,15 @@ scenario: "An offline server must install a vendor RPM delivered on media with d
 question: "Which dnf form fits?"
 options:
   - { id: a, text: "dnf install ./patch.rpm" }
-  - { id: b, text: "cp patch.rpm /usr/bin" }
-  - { id: c, text: "rpm --import patch.rpm" }
+  - { id: b, text: "rpm --import patch.rpm" }
+  - { id: c, text: "cp patch.rpm /usr/bin" }
   - { id: d, text: "dnf download patch.rpm" }
 answer: [a]
 explanation:
   correct: "Installing by local file path lets dnf resolve dependencies from repositories while verifying the package."
   wrong:
-    b: "Copying an RPM into /usr/bin does not install it."
-    c: "--import adds signing keys. It does not install the package file."
+    b: "--import adds signing keys. It does not install the package file."
+    c: "Copying an RPM into /usr/bin does not install it."
     d: "download fetches without installing."
 sources:
   - url: https://man7.org/linux/man-pages/man8/dnf.8.html

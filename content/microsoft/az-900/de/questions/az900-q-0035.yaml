@@ -8,15 +8,15 @@ question: >
   Welche Aussage beschreibt Cloud Computing am besten?
 options:
   - { id: a, text: "Die Bereitstellung von Computerdiensten wie Servern, Speicher und Datenbanken über das Internet" }
-  - { id: b, text: "Kauf neuerer Server und Platzierung in einem gemieteten Rack" }
+  - { id: b, text: "Ausführen jeder Anwendung in einem Webbrowser, ohne Server irgendwo" }
   - { id: c, text: "Ersetzen aller Server durch Laptops, die Dateien miteinander synchronisieren" }
-  - { id: d, text: "Ausführen jeder Anwendung in einem Webbrowser, ohne Server irgendwo" }
+  - { id: d, text: "Kauf neuerer Server und Platzierung in einem gemieteten Rack" }
 explanation:
   correct: >
     Cloud Computing ist die Bereitstellung von Computerdiensten über das Internet: Server, Speicher,
     Datenbanken, Netzwerke, Software und Analysen. Der Anbieter besitzt und betreibt die Hardware,
     und Sie nutzen sie bei Bedarf.
   wrong:
-    b: Das Anmieten von Rack-Platz für von Ihnen gekaufte Server ist Colocation. Sie kaufen und betreiben die Hardware weiterhin selbst.
+    b: Cloud-Dienste laufen nach wie vor auf Servern. Sie besitzen oder verwalten sie lediglich nicht selbst.
     c: Laptops, die Dateien synchronisieren, bieten keine Server, Datenbanken oder andere Dienste der Cloud.
-    d: Cloud-Dienste laufen nach wie vor auf Servern. Sie besitzen oder verwalten sie lediglich nicht selbst.
+    d: Das Anmieten von Rack-Platz für von Ihnen gekaufte Server ist Colocation. Sie kaufen und betreiben die Hardware weiterhin selbst.

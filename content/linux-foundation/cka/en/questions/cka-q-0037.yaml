@@ -12,15 +12,15 @@ question: "Which HPA behaviour field addresses scale down churn?"
 options:
   - { id: a, text: "maxReplicas increase" }
   - { id: b, text: "Scale down stabilisation window in behaviour specification" }
-  - { id: c, text: "Higher CPU target percentage only" }
-  - { id: d, text: "Removing minReplicas entirely" }
+  - { id: c, text: "Removing minReplicas entirely" }
+  - { id: d, text: "Higher CPU target percentage only" }
 answer: [b]
 explanation:
   correct: "Stabilisation delays scale down decisions so transient dips do not shrink the fleet repeatedly."
   wrong:
     a: "Raising the cap permits wider flapping amplitudes."
-    c: "Target changes shift equilibrium but do not add temporal damping."
-    d: "Removing the floor risks availability during trough rendering flap worse."
+    c: "Removing the floor risks availability during trough rendering flap worse."
+    d: "Target changes shift equilibrium but do not add temporal damping."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

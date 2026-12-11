@@ -9,15 +9,15 @@ lang: en
 scenario: "Developers want to deploy web code without managing OS patches or web server software."
 question: "Which service type fits?"
 options:
-  - { id: a, text: "PaaS" }
-  - { id: b, text: "IaaS" }
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
   - { id: c, text: "On-premises" }
   - { id: d, text: "SaaS" }
-answer: [a]
+answer: [b]
 explanation:
   correct: "PaaS provides a managed platform where you deploy code and the provider runs the OS and middleware."
   wrong:
-    b: "They would manage the OS."
+    a: "They would manage the OS."
     c: "They would manage everything."
     d: "A finished app, not a platform for their code."
 sources:

@@ -4,13 +4,13 @@ lang: es
 scenario: "Una subred necesita 60 hosts utilizables. El técnico elige 6 bits de host. Se requiere el valor de la máscara /26 en el último octeto."
 question: "Complete el espacio en blanco con la máscara decimal punteada para un /26: ____"
 options:
-  - { id: a, text: "255.255.255.192" }
-  - { id: b, text: "255.255.255.128" }
+  - { id: a, text: "255.255.255.0" }
+  - { id: b, text: "255.255.255.192" }
   - { id: c, text: "255.255.255.224" }
-  - { id: d, text: "255.255.255.0" }
+  - { id: d, text: "255.255.255.128" }
 explanation:
   correct: "Un /26 deja 6 bits de host y la máscara de su último octeto es 192, lo que proporciona 62 hosts utilizables."
   wrong:
-    b: "255.255.255.128 es un /25 con 126 hosts utilizables."
+    a: "255.255.255.0 es un /24 con 254 hosts utilizables."
     c: "255.255.255.224 es un /27 con 30 hosts utilizables."
-    d: "255.255.255.0 es un /24 con 254 hosts utilizables."
+    d: "255.255.255.128 es un /25 con 126 hosts utilizables."

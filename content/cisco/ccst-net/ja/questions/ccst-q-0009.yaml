@@ -5,12 +5,12 @@ scenario: "ノート PC が Bluetooth ヘッドセットを接続し、オフィ
 question: "この状況における Bluetooth と Wi-Fi の組み合わせとして正しいものはどれですか？"
 options:
   - { id: a, text: "Bluetooth は PAN で、Wi-Fi は WLAN である" }
-  - { id: b, text: "Bluetooth は WAN で、Wi-Fi は MAN である" }
+  - { id: b, text: "どちらも CAN リンクである" }
   - { id: c, text: "Bluetooth は WLAN で、Wi-Fi は PAN である" }
-  - { id: d, text: "どちらも CAN リンクである" }
+  - { id: d, text: "Bluetooth は WAN で、Wi-Fi は MAN である" }
 explanation:
   correct: "Bluetooth はユーザーの身の回りのパーソナルな範囲をカバーし、Wi-Fi は拠点内でのワイヤレス LAN アクセスを提供します。"
   wrong:
-    b: "この組み合わせではどちらのテクノロジも範囲の定義と一致していません。"
+    b: "CAN は 1 つのキャンパス内の複数ビルを接続するものであり、これらの近距離リンクを指すものではありません。"
     c: "2 つのテクノロジの範囲が入れ替わっています。"
-    d: "CAN は 1 つのキャンパス内の複数ビルを接続するものであり、これらの近距離リンクを指すものではありません。"
+    d: "この組み合わせではどちらのテクノロジも範囲の定義と一致していません。"

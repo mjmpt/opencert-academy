@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une équipe utilise Azure SQL Database."
 question: "Quelle tâche incombe toujours à l'équipe ?"
 options:
-  - { id: a, text: "L'installation des mises à jour du moteur de base de données" }
-  - { id: b, text: "Le remplacement des disques défaillants" }
-  - { id: c, text: "L'application de correctifs au système d'exploitation du serveur" }
-  - { id: d, text: "La conception du schéma et le contrôle des accès aux données" }
+  - { id: a, text: "La conception du schéma et le contrôle des accès aux données" }
+  - { id: b, text: "L'application de correctifs au système d'exploitation du serveur" }
+  - { id: c, text: "Le remplacement des disques défaillants" }
+  - { id: d, text: "L'installation des mises à jour du moteur de base de données" }
 explanation:
   correct: "En PaaS, le client conserve la responsabilité des données, des accès et de la conception des applications."
   wrong:
-    a: "Géré par Azure en PaaS."
     b: "Tâche du fournisseur."
     c: "Tâche du fournisseur."
+    d: "Géré par Azure en PaaS."

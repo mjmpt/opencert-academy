@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Os engenheiros precisam poder mudar as configurações de um banco de dados de produção, mas nunca apagá-lo por engano."
 question: "Qual bloqueio se encaixa?"
 options:
-  - { id: a, text: "CanNotDelete" }
+  - { id: a, text: "Nenhum bloqueio, usar tags" }
   - { id: b, text: "ReadOnly" }
-  - { id: c, text: "Nenhum bloqueio, usar tags" }
-  - { id: d, text: "Um orçamento" }
+  - { id: c, text: "Um orçamento" }
+  - { id: d, text: "CanNotDelete" }
 explanation:
   correct: "O CanNotDelete permite leituras e mudanças, mas bloqueia a exclusão."
   wrong:
+    a: "As tags não protegem."
     b: "Também bloqueia as mudanças."
-    c: "As tags não protegem."
-    d: "Controle de custos."
+    c: "Controle de custos."

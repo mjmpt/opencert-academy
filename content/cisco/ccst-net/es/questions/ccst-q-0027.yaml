@@ -4,12 +4,12 @@ lang: es
 scenario: "Un nuevo rack necesita enlaces entre edificios a distancias superiores a los límites del cobre, además de tomas de escritorio dentro de las salas."
 question: "¿Qué dos opciones de medios son apropiadas? (Elija dos.)"
 options:
-  - { id: a, text: "Fibra para tendidos entre edificios más allá del alcance del cobre" }
-  - { id: b, text: "Par trenzado con clasificación Cat para tomas de escritorio dentro de la sala" }
-  - { id: c, text: "Cable coaxial de televisión como tomas Ethernet de escritorio" }
-  - { id: d, text: "Cables RJ-11 para enlaces ascendentes de switch" }
+  - { id: a, text: "Cable coaxial de televisión como tomas Ethernet de escritorio" }
+  - { id: b, text: "Fibra para tendidos entre edificios más allá del alcance del cobre" }
+  - { id: c, text: "Cables RJ-11 para enlaces ascendentes de switch" }
+  - { id: d, text: "Par trenzado con clasificación Cat para tomas de escritorio dentro de la sala" }
 explanation:
   correct: "La fibra sirve para rutas largas entre edificios y el par trenzado con RJ-45 sirve para tomas Ethernet dentro de la sala."
   wrong:
-    c: "El cable coaxial de televisión no es un medio moderno para tomas Ethernet de escritorio."
-    d: "Los cables telefónicos RJ-11 no deben utilizarse para enlaces ascendentes de switch."
+    a: "El cable coaxial de televisión no es un medio moderno para tomas Ethernet de escritorio."
+    c: "Los cables telefónicos RJ-11 no deben utilizarse para enlaces ascendentes de switch."

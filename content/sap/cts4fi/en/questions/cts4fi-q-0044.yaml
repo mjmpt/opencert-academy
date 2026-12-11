@@ -11,15 +11,15 @@ scenario: "A known insolvent customer exceeds any age band percentage expectatio
 question: "Which treatment exceeds flat-rate logic appropriately?"
 options:
   - { id: a, text: "Raise the portfolio key for all customers" }
-  - { id: b, text: "Individual specific judgement or write-off handling with evidence" }
-  - { id: c, text: "Remove the customer from all ageing reports" }
+  - { id: b, text: "Remove the customer from all ageing reports" }
+  - { id: c, text: "Individual specific judgement or write-off handling with evidence" }
   - { id: d, text: "Post a vendor credit memo" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Known specific risks need individual assessment beyond portfolio age rates."
   wrong:
     a: "Portfolio rate hikes punish healthy segments inaccurately."
-    c: "Hiding ageing exposure violates reporting honesty."
+    b: "Hiding ageing exposure violates reporting honesty."
     d: "Vendor memos concern payables, not receivable losses."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments

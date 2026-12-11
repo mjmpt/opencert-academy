@@ -12,8 +12,8 @@ question: "Type the kubectl logs flag retrieving previous container output: ____
 options:
   - { id: a, text: "--previous" }
   - { id: b, text: "--last-logs" }
-  - { id: c, text: "--before-restart" }
-  - { id: d, text: "--prior" }
+  - { id: c, text: "--prior" }
+  - { id: d, text: "--before-restart" }
 answer: [a]
 accept:
   - "--previous"
@@ -21,8 +21,8 @@ explanation:
   correct: "--previous selects logs from the previous container instance for crashloop diagnosis."
   wrong:
     b: "--last-logs is not the previous instance flag form."
-    c: "--before-restart is not a kubectl logs flag here."
-    d: "--prior is not the accepted flag spelling."
+    c: "--prior is not the accepted flag spelling."
+    d: "--before-restart is not a kubectl logs flag here."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"

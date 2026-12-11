@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Unternehmen muss sicherstellen, dass jede neue Ressource automatisch Unternehmensstandards und regulatorische Regeln erfüllt."
 question: "Welcher Cloud-Vorteil ist dies?"
 options:
-  - { id: a, text: "Skalierbarkeit" }
-  - { id: b, text: "Hohe Verfügbarkeit" }
-  - { id: c, text: "Governance" }
-  - { id: d, text: "Elastizität" }
+  - { id: a, text: "Hohe Verfügbarkeit" }
+  - { id: b, text: "Elastizität" }
+  - { id: c, text: "Skalierbarkeit" }
+  - { id: d, text: "Governance" }
 explanation:
   correct: "Cloud-Governance-Funktionen wie Vorlagen und Richtlinien helfen dabei, Bereitstellungen an Standards und Compliance-Regeln anzupassen."
   wrong:
-    a: "Betrifft Kapazität."
-    b: "Betrifft Betriebszeit."
-    d: "Betrifft die automatische Kapazitätsänderung."
+    a: "Betrifft Betriebszeit."
+    b: "Betrifft die automatische Kapazitätsänderung."
+    c: "Betrifft Kapazität."

@@ -4,13 +4,13 @@ lang: ko
 scenario: "협력 업체의 계약직 직원들이 자사 계정을 사용하여 하나의 SharePoint 사이트에 접근해야 합니다."
 question: "무엇을 사용해야 합니까?"
 options:
-  - { id: a, text: "공용 일반 계정" }
-  - { id: b, text: "새로운 정직원 계정" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "게스트 사용자를 이용한 B2B 협업" }
+  - { id: a, text: "게스트 사용자를 이용한 B2B 협업" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "새로운 정직원 계정" }
+  - { id: d, text: "공용 일반 계정" }
 explanation:
   correct: "외부 ID B2B 협업을 통해 파트너가 자신의 자격 증명으로 로그인할 수 있습니다."
   wrong:
-    a: "안전하지 않고 추적할 수 없습니다."
-    b: "불필요한 오버헤드가 발생합니다."
-    c: "서버용입니다."
+    b: "서버용입니다."
+    c: "불필요한 오버헤드가 발생합니다."
+    d: "안전하지 않고 추적할 수 없습니다."

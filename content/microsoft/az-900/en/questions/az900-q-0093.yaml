@@ -10,15 +10,15 @@ scenario: "A customer asks if they can choose which Azure datacenter building th
 question: "What is true?"
 options:
   - { id: a, text: "Yes, by datacenter name in the portal" }
-  - { id: b, text: "Yes, by calling Microsoft support" }
-  - { id: c, text: "No, customers choose a region (and optionally a zone), not a specific datacenter" }
+  - { id: b, text: "No, customers choose a region (and optionally a zone), not a specific datacenter" }
+  - { id: c, text: "Yes, by calling Microsoft support" }
   - { id: d, text: "No, Azure picks the region too" }
-answer: [c]
+answer: [b]
 explanation:
   correct: "Datacenters are not directly selectable; they are grouped into regions and zones."
   wrong:
     a: "Not exposed."
-    b: "Not offered."
+    c: "Not offered."
     d: "Customers pick the region."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure

@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-3.3]
 lang: en
 title: "Training throughput, bottlenecks and cost per experiment"
-summary: "['The slowest stage governs training throughput.', 'Utilisation exposes rented idle capacity.', 'Cost per experiment budgets tuning honestly.', 'Some throughput fixes leave the model unchanged.', 'Saturation at high utilisation ends tuning.']"
+summary: "The slowest stage governs training throughput. Utilisation exposes rented idle capacity. Cost per experiment budgets tuning honestly. Some throughput fixes leave the model unchanged. Saturation at high utilisation ends tuning."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training

@@ -5,12 +5,12 @@ scenario: "Una regla de permiso específica para un recurso compartido de servid
 question: "¿Qué principio de reglas explica el fallo?"
 options:
   - { id: a, text: "Prevalece la primera regla coincidente, por lo que la denegación amplia anterior eclipsa el permiso" }
-  - { id: b, text: "La denegación implícita siempre permite un flujo" }
+  - { id: b, text: "Las líneas de registro nunca identifican reglas" }
   - { id: c, text: "Los firewalls con estado ignoran el orden de las reglas" }
-  - { id: d, text: "Las líneas de registro nunca identifican reglas" }
+  - { id: d, text: "La denegación implícita siempre permite un flujo" }
 explanation:
   correct: "La evaluación ordenada se detiene en la primera coincidencia, por lo que la posición importa tanto como la intención de permitir."
   wrong:
-    b: "La denegación implícita rechaza el tráfico sin coincidencia al final de la lista."
+    b: "Los registros de sesión suelen registrar la regla decisiva para un flujo."
     c: "La inspección con estado sigue aplicando una política ordenada para los nuevos flujos."
-    d: "Los registros de sesión suelen registrar la regla decisiva para un flujo."
+    d: "La denegación implícita rechaza el tráfico sin coincidencia al final de la lista."

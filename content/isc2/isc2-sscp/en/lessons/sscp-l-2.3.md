@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-2.3]
 lang: en
 title: "Identity management lifecycle from joiner to leaver"
-summary: "['Identity lifecycle covers request, approval, provisioning, changes, review and removal.', 'Joiner, mover and leaver events drive account and access changes within defined times.', 'Human resources and contract records are authoritative sources for identity changes.', 'Access reviews remove rights that roles no longer need, including dormant entitlements.', 'Service and shared accounts need owners, vaulting and rotation like human identities.']"
+summary: "Identity lifecycle covers request, approval, provisioning, changes, review and removal. Joiner, mover and leaver events drive account and access changes within defined times. Human resources and contract records are authoritative sources for identity changes. Access reviews remove rights that roles no longer need, including dormant entitlements. Service and shared accounts need owners, vaulting and rotation like human identities."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/63/b/final

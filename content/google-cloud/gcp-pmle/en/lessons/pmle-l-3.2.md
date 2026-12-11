@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-3.2]
 lang: en
 title: "Custom training jobs on the Agent Platform"
-summary: "['Custom jobs run bespoke training as managed runs.', 'Staging buckets hold code and artefacts.', 'Service accounts follow least privilege.', 'Experiment linkage preserves the run record.', 'Registration gates deployment of outputs.']"
+summary: "Custom jobs run bespoke training as managed runs. Staging buckets hold code and artefacts. Service accounts follow least privilege. Experiment linkage preserves the run record. Registration gates deployment of outputs."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview

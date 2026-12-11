@@ -10,9 +10,9 @@ question: >
   Qual camada de acesso de blob se encaixa?
 options:
   - { id: a, text: "Hot" }
-  - { id: b, text: "Cool" }
+  - { id: b, text: "Archive" }
   - { id: c, text: "Cold" }
-  - { id: d, text: "Archive" }
+  - { id: d, text: "Cool" }
 explanation:
   correct: >
     A camada archive tem o menor custo de armazenamento e serve para dados guardados
@@ -20,5 +20,5 @@ explanation:
     pode levar horas, e o escritório pode esperar dias.
   wrong:
     a: "Hot tem o maior custo de armazenamento e serve para dados lidos com frequência."
-    b: "Cool é mais barata que hot, mas custa mais para armazenar que archive. Serve para dados lidos de vez em quando."
     c: "Cold custa mais para armazenar que archive. Serve para dados pouco lidos que precisam ficar online."
+    d: "Cool é mais barata que hot, mas custa mais para armazenar que archive. Serve para dados lidos de vez em quando."

@@ -8,16 +8,16 @@ scenario: >
 question: >
   ¿Qué tipo de servicio en la nube encaja mejor?
 options:
-  - { id: a, text: "Infraestructura como servicio (IaaS)" }
-  - { id: b, text: "Plataforma como servicio (PaaS)" }
-  - { id: c, text: "Software como servicio (SaaS)" }
-  - { id: d, text: "Una nube privada" }
+  - { id: a, text: "Plataforma como servicio (PaaS)" }
+  - { id: b, text: "Una nube privada" }
+  - { id: c, text: "Infraestructura como servicio (IaaS)" }
+  - { id: d, text: "Software como servicio (SaaS)" }
 explanation:
   correct: >
     SaaS entrega una aplicación terminada, como el correo y las reuniones de Microsoft
     365, en la que los usuarios inician sesión. El proveedor se encarga de todo lo
     demás.
   wrong:
-    a: "IaaS supondría instalar y actualizar servidores de correo en VM, algo que el equipo no puede hacer."
-    b: "PaaS sirve para ejecutar su propio código en una plataforma administrada, no para contratar correo terminado."
-    d: "Una nube privada es un modelo de implementación y exigiría la mayor gestión interna."
+    a: "PaaS sirve para ejecutar su propio código en una plataforma administrada, no para contratar correo terminado."
+    b: "Una nube privada es un modelo de implementación y exigiría la mayor gestión interna."
+    c: "IaaS supondría instalar y actualizar servidores de correo en VM, algo que el equipo no puede hacer."

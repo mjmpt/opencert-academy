@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "某企業註冊使用 Microsoft 365 來處理電子郵件與文件。"
 question: "這屬於哪一種服務類型？"
 options:
-  - { id: a, text: "IaaS" }
+  - { id: a, text: "私有雲 (Private cloud)" }
   - { id: b, text: "PaaS" }
-  - { id: c, text: "SaaS" }
-  - { id: d, text: "私有雲 (Private cloud)" }
+  - { id: c, text: "IaaS" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "SaaS 提供由供應商管理的完整應用程式。"
   wrong:
-    a: "沒有需要管理的虛擬機器。"
+    a: "這是一種部署模型。"
     b: "沒有程式碼平臺。"
-    d: "這是一種部署模型。"
+    c: "沒有需要管理的虛擬機器。"

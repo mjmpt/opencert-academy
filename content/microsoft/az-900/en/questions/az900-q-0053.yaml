@@ -14,20 +14,20 @@ scenario: >
 question: >
   Which statement is correct?
 options:
-  - { id: a, text: "Data going out of Azure is billed, while data coming into Azure is generally free" }
-  - { id: b, text: "Data coming into Azure is billed, while data going out is free" }
-  - { id: c, text: "All network traffic is included in the price of the storage account" }
-  - { id: d, text: "Traffic is billed only when it crosses an availability zone" }
-answer: [a]
+  - { id: a, text: "All network traffic is included in the price of the storage account" }
+  - { id: b, text: "Traffic is billed only when it crosses an availability zone" }
+  - { id: c, text: "Data coming into Azure is billed, while data going out is free" }
+  - { id: d, text: "Data going out of Azure is billed, while data coming into Azure is generally free" }
+answer: [d]
 explanation:
   correct: >
     Network traffic is one of the factors that affect cost. Inbound data transfer
     is generally free, while outbound data transfer out of Azure is billed. Here the
     40 TB of downloads drive the bandwidth cost.
   wrong:
-    b: It is the other way round. Ingress is generally free and egress is billed.
-    c: Storage capacity and data transfer are billed separately.
-    d: Some traffic between zones and regions is billed, but outbound internet traffic is the main charge here.
+    a: Storage capacity and data transfer are billed separately.
+    b: Some traffic between zones and regions is billed, but outbound internet traffic is the main charge here.
+    c: It is the other way round. Ingress is generally free and egress is billed.
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure
     title: "Describe cost management in Azure (Microsoft Learn training module)"

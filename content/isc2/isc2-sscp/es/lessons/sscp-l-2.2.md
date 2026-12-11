@@ -3,7 +3,7 @@ id: sscp-l-2.2
 exam: isc2-sscp
 lang: es
 title: "Arquitecturas de confianza entre redes y federación"
-summary: "['Las arquitecturas de confianza deciden qué identidades externas aceptará un sistema y en qué condiciones.', 'El inicio de sesión único concentra comodidad y riesgo en una sesión autenticada.', 'La federación permite que un socio afirme la identidad mientras el servicio dependiente aplica su propia autorización.', 'La confianza debe estar limitada en alcance, limitada en tiempo y revocable, con señales acordadas para incidentes.', 'La sincronización de directorios y el acceso de invitados necesitan control de ciclo de vida como cualquier otra vía de identidad.']"
+summary: "Las arquitecturas de confianza deciden qué identidades externas aceptará un sistema y en qué condiciones. El inicio de sesión único concentra comodidad y riesgo en una sesión autenticada. La federación permite que un socio afirme la identidad mientras el servicio dependiente aplica su propia autorización. La confianza debe estar limitada en alcance, limitada en tiempo y revocable, con señales acordadas para incidentes. La sincronización de directorios y el acceso de invitados necesitan control de ciclo de vida como cualquier otra vía de identidad."
 ---
 
 ## Escenario

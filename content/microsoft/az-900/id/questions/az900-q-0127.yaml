@@ -5,12 +5,12 @@ scenario: "Aplikasi lama yang dipindahkan ke Azure VM memerlukan domain join, LD
 question: "Apa yang harus mereka gunakan?"
 options:
   - { id: a, text: "Conditional Access" }
-  - { id: b, text: "Entra B2B" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure RBAC" }
+  - { id: b, text: "Azure RBAC" }
+  - { id: c, text: "Entra B2B" }
+  - { id: d, text: "Microsoft Entra Domain Services" }
 explanation:
   correct: "Entra Domain Services menyediakan domain terkelola dengan fitur AD klasik."
   wrong:
     a: "Kebijakan masuk (sign-in)."
-    b: "Pengguna eksternal."
-    d: "Izin sumber daya."
+    b: "Izin sumber daya."
+    c: "Pengguna eksternal."

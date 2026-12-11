@@ -5,12 +5,12 @@ scenario: "Un PC envoie un ping à sa passerelle et à une imprimante du même s
 question: "Quel service est isolé par ce comportement ?"
 options:
   - { id: a, text: "La résolution de noms DNS" }
-  - { id: b, text: "L'attribution d'adresses DHCP" }
-  - { id: c, text: "La continuité physique du câble" }
-  - { id: d, text: "La commutation sur le LAN" }
+  - { id: b, text: "La continuité physique du câble" }
+  - { id: c, text: "La commutation sur le LAN" }
+  - { id: d, text: "L'attribution d'adresses DHCP" }
 explanation:
   correct: "Le succès par adresse combiné à l'échec par nom isole la résolution de noms, après vérification de la connectivité IP locale et routée vers la cible numérique."
   wrong:
     a: "DHCP a déjà fourni une adresse utilisable qui a permis d'atteindre les hôtes."
-    c: "La continuité du câble est prouvée par les réponses aux adresses."
-    d: "La commutation locale vers l'imprimante prouve que l'acheminement sur le LAN fonctionne."
+    b: "La continuité du câble est prouvée par les réponses aux adresses."
+    c: "La commutation locale vers l'imprimante prouve que l'acheminement sur le LAN fonctionne."

@@ -15,10 +15,10 @@ question: >
   What should the administrator do?
 options:
   - { id: a, text: "Assign the Owner role to the contractor at the subscription scope" }
-  - { id: b, text: "Assign the Virtual Machine Contributor role to the contractor at the rg-warehouse scope" }
-  - { id: c, text: "Create an Azure Policy that allows the contractor to change VMs" }
-  - { id: d, text: "Put a ReadOnly lock on every other resource group" }
-answer: [b]
+  - { id: b, text: "Create an Azure Policy that allows the contractor to change VMs" }
+  - { id: c, text: "Put a ReadOnly lock on every other resource group" }
+  - { id: d, text: "Assign the Virtual Machine Contributor role to the contractor at the rg-warehouse scope" }
+answer: [d]
 explanation:
   correct: >
     Azure role-based access control grants a role at a scope. A role assigned at a
@@ -26,8 +26,8 @@ explanation:
     Contributor lets the contractor manage VMs without full control.
   wrong:
     a: Owner at the subscription gives full control of everything in it, the opposite of least privilege.
-    c: Azure Policy evaluates resource properties. It does not grant people access.
-    d: Locks restrict everyone, including the company's own admins, and grant the contractor nothing.
+    b: Azure Policy evaluates resource properties. It does not grant people access.
+    c: Locks restrict everyone, including the company's own admins, and grant the contractor nothing.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/role-based-access-control/overview

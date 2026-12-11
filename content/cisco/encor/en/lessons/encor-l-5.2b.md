@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-5.2]
 lang: en
 title: "Control plane policing: protecting device management and routing processes"
-summary: "['Control plane traffic is addressed to the device processor for management and routing.', 'CoPP classifies that traffic and polices each class by engineered rates.', 'Policy attachment under control-plane distinguishes CoPP from interface QoS.', 'Routing and management classes need allocations that survive legitimate bursts.', 'Drop counters per class prove protection without starving adjacency protocols.']"
+summary: "Control plane traffic is addressed to the device processor for management and routing. CoPP classifies that traffic and polices each class by engineered rates. Policy attachment under control-plane distinguishes CoPP from interface QoS. Routing and management classes need allocations that survive legitimate bursts. Drop counters per class prove protection without starving adjacency protocols."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc2474.txt

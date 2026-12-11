@@ -4,13 +4,13 @@ lang: it
 scenario: "Una piccola impresa non dispone di personale per applicare patch ai server e difendersi dagli attacchi di rete."
 question: "Quale vantaggio della sicurezza nel cloud risulta più utile?"
 options:
-  - { id: a, text: "Il provider si assume la responsabilità dei dati dell'azienda" }
-  - { id: b, text: "I servizi PaaS e SaaS trasferiscono la gestione delle patch al provider, che offre inoltre protezioni integrate come la protezione contro gli attacchi DDoS" }
-  - { id: c, text: "La sicurezza non è più necessaria nel cloud" }
-  - { id: d, text: "Le risorse cloud non possono essere attaccate" }
+  - { id: a, text: "I servizi PaaS e SaaS trasferiscono la gestione delle patch al provider, che offre inoltre protezioni integrate come la protezione contro gli attacchi DDoS" }
+  - { id: b, text: "Le risorse cloud non possono essere attaccate" }
+  - { id: c, text: "Il provider si assume la responsabilità dei dati dell'azienda" }
+  - { id: d, text: "La sicurezza non è più necessaria nel cloud" }
 explanation:
   correct: "Con PaaS e SaaS il provider applica patch a una porzione maggiore dello stack e il cloud offre strumenti di sicurezza integrati."
   wrong:
-    a: "I dati rimangono di responsabilità del cliente."
-    c: "La sicurezza è sempre condivisa."
-    d: "Possono essere attaccate."
+    b: "Possono essere attaccate."
+    c: "I dati rimangono di responsabilità del cliente."
+    d: "La sicurezza è sempre condivisa."

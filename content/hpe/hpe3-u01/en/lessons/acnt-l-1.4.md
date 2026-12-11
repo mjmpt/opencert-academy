@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-1.4]
 lang: en
 title: "Numbering systems and conversions"
-summary: "['Binary weights 128 down to 1 build every octet.', 'Slash prefixes count one bits in the mask.', 'Subnet step sizes are powers of two derived from the interesting octet.', 'Hex packs four bits per digit, two digits per octet.', 'Write the bit row, operate, then read the answer back.']"
+summary: "Binary weights 128 down to 1 build every octet. Slash prefixes count one bits in the mask. Subnet step sizes are powers of two derived from the interesting octet. Hex packs four bits per digit, two digits per octet. Write the bit row, operate, then read the answer back."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc1918.txt

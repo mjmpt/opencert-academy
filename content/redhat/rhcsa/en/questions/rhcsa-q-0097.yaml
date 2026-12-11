@@ -10,19 +10,19 @@ lang: en
 scenario: "A new operations engineer needs a login account with bash shell and a home directory, supplementary group ops."
 question: "Type the useradd form creating account opseng with bash shell, home directory, and ops group: ____"
 options:
-  - { id: a, text: "useradd -m -s /bin/bash -G ops opseng" }
-  - { id: b, text: "useradd opseng -d /bin/bash" }
-  - { id: c, text: "adduser opseng ops" }
-  - { id: d, text: "createuser -m opseng" }
-answer: [a]
+  - { id: a, text: "adduser opseng ops" }
+  - { id: b, text: "createuser -m opseng" }
+  - { id: c, text: "useradd -m -s /bin/bash -G ops opseng" }
+  - { id: d, text: "useradd opseng -d /bin/bash" }
+answer: [c]
 accept:
   - "useradd -m -s /bin/bash -G ops opseng"
 explanation:
   correct: "useradd with -m, -s shell, and -G supplementary group creates the complete account structure in one operation."
   wrong:
-    b: "-d sets the home path value. /bin/bash as a home path is wrong, and no shell is set."
-    c: "adduser is not the RHEL useradd form requested here."
-    d: "createuser is not the RHEL account creation command."
+    a: "adduser is not the RHEL useradd form requested here."
+    b: "createuser is not the RHEL account creation command."
+    d: "-d sets the home path value. /bin/bash as a home path is wrong, and no shell is set."
 sources:
   - url: https://man7.org/linux/man-pages/man8/useradd.8.html
     title: "useradd manual page (man7.org)"

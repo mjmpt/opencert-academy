@@ -4,13 +4,13 @@ lang: it
 scenario: "Un'azienda ha una rete virtuale in West Europe per il livello Web e un'altra in North Europe per i database. Le VM Web devono raggiungere i database tramite indirizzo IP privato e il traffico non deve attraversare Internet pubblico."
 question: "Cosa dovrebbe configurare l'azienda?"
 options:
-  - { id: a, text: "Global virtual network peering tra le due VNet" }
-  - { id: b, text: "Zone Azure DNS in entrambe le aree" }
-  - { id: c, text: "Un indirizzo IP pubblico su ciascuna VM di database" }
-  - { id: d, text: "Un management group contenente entrambe le VNet" }
+  - { id: a, text: "Un indirizzo IP pubblico su ciascuna VM di database" }
+  - { id: b, text: "Un management group contenente entrambe le VNet" }
+  - { id: c, text: "Global virtual network peering tra le due VNet" }
+  - { id: d, text: "Zone Azure DNS in entrambe le aree" }
 explanation:
   correct: "Il virtual network peering collega due VNet in modo che le loro risorse comunichino tramite IP privato. Il peering tra aree geografiche è chiamato peering globale (global peering) e il traffico viaggia sulla rete backbone di Microsoft."
   wrong:
-    b: Azure DNS risolve i nomi. Non collega due reti.
-    c: Gli indirizzi IP pubblici invierebbero il traffico su Internet, che è ciò che l'azienda vuole evitare.
-    d: "I management group contengono sottoscrizioni per la governance. Non collegano reti."
+    a: Gli indirizzi IP pubblici invierebbero il traffico su Internet, che è ciò che l'azienda vuole evitare.
+    b: "I management group contengono sottoscrizioni per la governance. Non collegano reti."
+    d: Azure DNS risolve i nomi. Non collega due reti.

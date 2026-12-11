@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.1]
 lang: en
 title: "Optimizing resources: rightsizing compute and scheduling work to off peak"
-summary: "['Rhythm analysis reveals where capacity is wasted.', 'Bounded autoscaling absorbs variance inside a budget.', 'Off peak scheduling moves deferrable work without harming decisions.', 'Preemptible discounts require rerun tolerance and idempotency.', 'Prove savings with worker hours and unchanged deadlines.']"
+summary: "Rhythm analysis reveals where capacity is wasted. Bounded autoscaling absorbs variance inside a budget. Off peak scheduling moves deferrable work without harming decisions. Preemptible discounts require rerun tolerance and idempotency. Prove savings with worker hours and unchanged deadlines."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/dataproc/docs/concepts

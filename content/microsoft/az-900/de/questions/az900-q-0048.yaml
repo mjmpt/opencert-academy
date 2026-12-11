@@ -8,15 +8,15 @@ scenario: >
 question: >
   Welcher Azure-Speicherdienst passt am besten?
 options:
-  - { id: a, text: "Azure Files" }
-  - { id: b, text: "Azure Queue Storage" }
-  - { id: c, text: "Azure Table Storage" }
+  - { id: a, text: "Azure Table Storage" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queue Storage" }
   - { id: d, text: "Azure Disk Storage" }
 explanation:
   correct: >
     Azure Files bietet vollständig verwaltete Dateifreigaben, die Clients über SMB oder NFS einbinden,
     genau wie eine Freigabe auf einem Dateiserver, einschließlich als zugeordnetes Laufwerk unter Windows.
   wrong:
-    b: Queue Storage hält Nachrichten zwischen Teilen einer Anwendung, keine Benutzerdateien.
-    c: Table Storage hält NoSQL-Schlüssel- und Attributdaten, keine Dateien und Ordner.
+    a: Table Storage hält NoSQL-Schlüssel- und Attributdaten, keine Dateien und Ordner.
+    c: Queue Storage hält Nachrichten zwischen Teilen einer Anwendung, keine Benutzerdateien.
     d: Verwaltete Datenträger werden an eine einzelne VM angeschlossen. Ein freigegebenes Laufwerk würde dennoch einen Server benötigen.

@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.3]
 lang: en
 title: "Applying the ternary conditional operator"
-summary: "['The conditional operator tests one condition and evaluates exactly one of its two result operands.', 'Its associativity is right to left, which supports chained alternatives without extra nesting at the start.', 'The result type is a common type derived from the second and third operands.', 'Only one branch runs, so side effects in the unused branch never happen.', 'Long chains are clearer as if statements when branches carry several statements.']"
+summary: "The conditional operator tests one condition and evaluates exactly one of its two result operands. Its associativity is right to left, which supports chained alternatives without extra nesting at the start. The result type is a common type derived from the second and third operands. Only one branch runs, so side effects in the unused branch never happen. Long chains are clearer as if statements when branches carry several statements."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

@@ -5,12 +5,12 @@ scenario: "Un endpoint generativo desplegado para una prueba recibe tráfico abu
 question: "¿Qué controles acotan el abuso de coste en el endpoint del modelo?"
 options:
   - { id: a, text: "Autenticación por inquilino, limitación y alarmas de uso en la capa API, con derechos de invocación IAM limitados al modelo" }
-  - { id: b, text: "Invocación pública ilimitada con revisión de la factura tras el mes" }
-  - { id: c, text: "Subir la ventana de contexto del modelo para absorber abuso" }
+  - { id: b, text: "Subir la ventana de contexto del modelo para absorber abuso" }
+  - { id: c, text: "Invocación pública ilimitada con revisión de la factura tras el mes" }
   - { id: d, text: "Desactivar CloudTrail para las API de invocación" }
 explanation:
   correct: "Los limitadores autenticados por inquilino, las alarmas de gasto y los permisos limitados de invocación acotan la velocidad de abuso antes de que llegue la factura mensual."
   wrong:
-    b: "La invocación pública ilimitada invita exactamente a la quema descrita."
-    c: "Un contexto mayor sube el coste por solicitud y empeora la economía del abuso."
+    b: "Un contexto mayor sube el coste por solicitud y empeora la economía del abuso."
+    c: "La invocación pública ilimitada invita exactamente a la quema descrita."
     d: "Desactivar el registro de auditoría elimina la evidencia necesaria para atribuir el abuso."

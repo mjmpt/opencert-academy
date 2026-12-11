@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "工厂控制软件须在数天 WAN 中断期间持续运行。分析可等链路，但本地控制不能。"
 question: "哪放置模式满足本地运行要求？"
 options:
-  - { id: a, text: "控制软件移到远方 Region，WAN 丢失时接受中断" }
-  - { id: b, text: "控制工作负载本地运行，可选云管理 AWS Outposts，分析数据复制云" }
+  - { id: a, text: "控制工作负载本地运行，可选云管理 AWS Outposts，分析数据复制云" }
+  - { id: b, text: "控制软件移到远方 Region，WAN 丢失时接受中断" }
   - { id: c, text: "中断期间停控制软件，事后手工重启" }
   - { id: d, text: "公共网站服务器托管控制软件" }
 explanation:
   correct: "可选 Outposts 管理本地运行使控制在无 WAN 时运行，链路恢复时数据复制仍达云分析。"
   wrong:
-    a: "远方托管使本地控制依赖正失败的链路。"
+    b: "远方托管使本地控制依赖正失败的链路。"
     c: "中断中停控制功能违连续性要求。"
     d: "公共托管无关并引入不可接受暴露。"

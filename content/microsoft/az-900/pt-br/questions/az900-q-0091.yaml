@@ -5,12 +5,12 @@ scenario: "Um app precisa sobreviver à falha de um datacenter da sua região se
 question: "O que o arquiteto deve usar?"
 options:
   - { id: a, text: "Uma única VM com discos premium" }
-  - { id: b, text: "Instâncias distribuídas entre zonas de disponibilidade" }
+  - { id: b, text: "Um tamanho de VM maior" }
   - { id: c, text: "Um bloqueio de recurso" }
-  - { id: d, text: "Um tamanho de VM maior" }
+  - { id: d, text: "Instâncias distribuídas entre zonas de disponibilidade" }
 explanation:
   correct: "As zonas de disponibilidade são datacenters separados numa região, com energia, refrigeração e rede independentes."
   wrong:
     a: "Um único datacenter."
+    b: "Continua num único local."
     c: "Impede a exclusão, não as quedas."
-    d: "Continua num único local."

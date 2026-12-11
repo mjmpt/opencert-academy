@@ -10,17 +10,17 @@ lang: en
 scenario: "A CI service account must be able to delete pods in production but not delete namespaces."
 question: "Which check proves the effective permission before rollout?"
 options:
-  - { id: a, text: "Reading the Role YAML intentions only" }
-  - { id: b, text: "kubectl auth can-i delete pods as the CI service account in production" }
-  - { id: c, text: "Listing all ClusterRoleBindings cluster wide" }
-  - { id: d, text: "Checking the pod spec serviceAccountName field alone" }
-answer: [b]
+  - { id: a, text: "Checking the pod spec serviceAccountName field alone" }
+  - { id: b, text: "Reading the Role YAML intentions only" }
+  - { id: c, text: "kubectl auth can-i delete pods as the CI service account in production" }
+  - { id: d, text: "Listing all ClusterRoleBindings cluster wide" }
+answer: [c]
 explanation:
   correct: "auth can-i evaluates effective permission for the named subject, proving the allowed verb in scope."
   wrong:
-    a: "YAML intentions miss aggregation and inherited grants that change effective access."
-    c: "Listing bindings shows grants exist but not the evaluated answer for the subject."
-    d: "Pod spec names an identity without proving its permissions."
+    a: "Pod spec names an identity without proving its permissions."
+    b: "YAML intentions miss aggregation and inherited grants that change effective access."
+    d: "Listing bindings shows grants exist but not the evaluated answer for the subject."
 sources:
   - url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
     title: "RBAC (Kubernetes)"

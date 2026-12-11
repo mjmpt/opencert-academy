@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Entwicklungsteam möchte sich nur auf den Code für eine neue Web-API konzentrieren und die Skalierung für sich geregelt wissen."
 question: "Welcher Diensttyp passt am besten?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "On-premises" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "On-premises" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "PaaS eignet sich für die Entwicklung, bei der die Plattform vom Anbieter verwaltet wird."
   wrong:
-    a: "Sie müssten VMs verwalten."
-    b: "Sie erstellen eine eigene Anwendung."
-    d: "Der größte Aufwand."
+    a: "Sie erstellen eine eigene Anwendung."
+    b: "Der größte Aufwand."
+    d: "Sie müssten VMs verwalten."

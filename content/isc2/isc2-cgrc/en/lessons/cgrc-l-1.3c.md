@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-1.3]
 lang: en
 title: "Standards in practice: NIST, ISO and CIS guidance for CGRC work"
-summary: "['NIST parts divide catalog, baseline, assessment and process work.', 'ISO/IEC 27001 certifies a scoped management system, not a marketing claim.', 'CIS Controls help sequence implementation inside binding duties.', 'Adoption route determines enforceability and penalties.', 'One evidence base should serve several mapped audiences.']"
+summary: "NIST parts divide catalog, baseline, assessment and process work. ISO/IEC 27001 certifies a scoped management system, not a marketing claim. CIS Controls help sequence implementation inside binding duties. Adoption route determines enforceability and penalties. One evidence base should serve several mapped audiences."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/b/final

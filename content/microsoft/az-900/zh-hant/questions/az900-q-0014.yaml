@@ -7,13 +7,13 @@ question: >
   管理員應該怎麼做？
 options:
   - { id: a, text: "在訂用帳戶範圍將「擁有者」(Owner) 角色指派給承包商" }
-  - { id: b, text: "在 rg-warehouse 範圍將「虛擬機器貢獻者」(Virtual Machine Contributor) 角色指派給承包商" }
-  - { id: c, text: "建立一個允許承包商變更 VM 的 Azure 原則 (Azure Policy)" }
-  - { id: d, text: "在其他所有資源群組上放置「唯讀」(ReadOnly) 鎖定" }
+  - { id: b, text: "建立一個允許承包商變更 VM 的 Azure 原則 (Azure Policy)" }
+  - { id: c, text: "在其他所有資源群組上放置「唯讀」(ReadOnly) 鎖定" }
+  - { id: d, text: "在 rg-warehouse 範圍將「虛擬機器貢獻者」(Virtual Machine Contributor) 角色指派給承包商" }
 explanation:
   correct: >
     Azure 角色型存取控制 (Azure RBAC) 會在特定範圍授予角色。在資源群組上指派的角色僅適用於該群組及其資源。「虛擬機器貢獻者」可讓承包商管理 VM，而無需擁有完整控制權。
   wrong:
     a: 在訂用帳戶層級的擁有者會賦予其中所有內容的完整控制權，這與最低授權原則完全相反。
-    c: Azure 原則會評估資源屬性。它不會授予人員存取權。
-    d: 鎖定會限制所有人 (包括公司自己的管理員)，且不會授予承包商任何權限。
+    b: Azure 原則會評估資源屬性。它不會授予人員存取權。
+    c: 鎖定會限制所有人 (包括公司自己的管理員)，且不會授予承包商任何權限。

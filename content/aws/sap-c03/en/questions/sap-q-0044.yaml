@@ -9,16 +9,16 @@ lang: en
 scenario: "During a suspected ransomware event, an operator disables the production KMS key used by RDS and S3. The application immediately cannot read its data."
 question: "Why did disabling the key cause this outage?"
 options:
-  - { id: a, text: "KMS keys cannot be disabled while any grant exists anywhere" }
-  - { id: b, text: "Disabling a KMS key makes cryptographic operations with that key unavailable until it is re-enabled" }
-  - { id: c, text: "RDS automatically falls back to plaintext storage when KMS is disabled" }
+  - { id: a, text: "Disabling a KMS key makes cryptographic operations with that key unavailable until it is re-enabled" }
+  - { id: b, text: "RDS automatically falls back to plaintext storage when KMS is disabled" }
+  - { id: c, text: "KMS keys cannot be disabled while any grant exists anywhere" }
   - { id: d, text: "S3 deletes objects whose keys are disabled" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "A disabled key cannot decrypt data keys, so dependent services lose access to encrypted data until the key is re-enabled by an authorised principal."
   wrong:
-    a: "Existing grants do not prevent key disablement, which is a governed key administration action."
-    c: "Services do not silently fall back to plaintext when encryption keys are unavailable."
+    b: "Services do not silently fall back to plaintext when encryption keys are unavailable."
+    c: "Existing grants do not prevent key disablement, which is a governed key administration action."
     d: "Objects are inaccessible rather than automatically deleted by key disablement."
 sources:
   - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html

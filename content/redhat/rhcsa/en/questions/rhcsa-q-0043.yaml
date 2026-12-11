@@ -10,17 +10,17 @@ lang: en
 scenario: "A service was restarted, yet clients still reach a stale process on the same port from before the deploy."
 question: "Which verification exposes the impostor?"
 options:
-  - { id: a, text: "systemctl status alone" }
-  - { id: b, text: "ss -tlnp showing the listening PID, compared with the unit main PID" }
-  - { id: c, text: "curl the homepage logo" }
-  - { id: d, text: "Restart harder with kill -9" }
-answer: [b]
+  - { id: a, text: "curl the homepage logo" }
+  - { id: b, text: "Restart harder with kill -9" }
+  - { id: c, text: "ss -tlnp showing the listening PID, compared with the unit main PID" }
+  - { id: d, text: "systemctl status alone" }
+answer: [c]
 explanation:
   correct: "Socket ownership names the actual listening process. A mismatch with the unit main PID proves a stale or foreign process holds the port."
   wrong:
-    a: "Unit status reports the unit, not who owns the socket."
-    c: "Content checks do not identify process ownership."
-    d: "Force killing blindly may hit the new service or unrelated work."
+    a: "Content checks do not identify process ownership."
+    b: "Force killing blindly may hit the new service or unrelated work."
+    d: "Unit status reports the unit, not who owns the socket."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

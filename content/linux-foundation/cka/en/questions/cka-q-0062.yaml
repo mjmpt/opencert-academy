@@ -10,16 +10,16 @@ lang: en
 scenario: "Ingress objects exist for three hosts but no traffic routes at all."
 question: "Which component is missing?"
 options:
-  - { id: a, text: "CoreDNS records for internal names" }
+  - { id: a, text: "A metrics server for annotations" }
   - { id: b, text: "An ingress controller watching Ingresses and programming its proxy" }
-  - { id: c, text: "A metrics server for annotations" }
+  - { id: c, text: "CoreDNS records for internal names" }
   - { id: d, text: "Headless Services for backends" }
 answer: [b]
 explanation:
   correct: "Ingress resources are inert declarations until a controller implements them in its data plane."
   wrong:
-    a: "Internal DNS naming is separate from external edge routing."
-    c: "Metrics do not programme proxy routes."
+    a: "Metrics do not programme proxy routes."
+    c: "Internal DNS naming is separate from external edge routing."
     d: "Headless discovery patterns do not substitute for edge controllers."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/ingress/

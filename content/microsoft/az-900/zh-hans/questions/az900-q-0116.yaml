@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "审计日志必须保存七年且几乎从不读取；当读取时，允许有几个小时的延迟。"
 question: "哪种访问层的存储成本最低？"
 options:
-  - { id: a, text: "热 (Hot)" }
-  - { id: b, text: "归档 (Archive)" }
+  - { id: a, text: "高级 (Premium)" }
+  - { id: b, text: "热 (Hot)" }
   - { id: c, text: "冷 (Cool)" }
-  - { id: d, text: "高级 (Premium)" }
+  - { id: d, text: "归档 (Archive)" }
 explanation:
   correct: "归档层具有最低的存储成本，但它是离线的，需要进行重新水合 (rehydration)。"
   wrong:
-    a: "存储成本最高。"
+    a: "用于高性能场景。"
+    b: "存储成本最高。"
     c: "比热层便宜，但不是最便宜的。"
-    d: "用于高性能场景。"

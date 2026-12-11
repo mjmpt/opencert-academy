@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un détaillant lance un nouveau service. Le plan couvre le logiciel et les contrats fournisseurs en détail, mais ne dit rien des compétences du personnel, des incitations ou des étapes du nouveau processus."
 question: "Quel défaut cela montre-t-il au regard des quatre dimensions ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Aucun défaut. La technologie et les partenaires sont les dimensions qui comptent" }
-  - { id: b, text: "Le plan ignore les organisations et les personnes et les flux de valeur et les processus, donc il ne peut pas livrer le service de façon holistique" }
-  - { id: c, text: "Les quatre dimensions s'appliquent seulement aux grandes entreprises" }
-  - { id: d, text: "Les préoccupations liées aux personnes et aux processus relèvent des RH, jamais de la conception de service" }
+  - { id: a, text: "Les quatre dimensions s'appliquent seulement aux grandes entreprises" }
+  - { id: b, text: "Aucun défaut. La technologie et les partenaires sont les dimensions qui comptent" }
+  - { id: c, text: "Les préoccupations liées aux personnes et aux processus relèvent des RH, jamais de la conception de service" }
+  - { id: d, text: "Le plan ignore les organisations et les personnes et les flux de valeur et les processus, donc il ne peut pas livrer le service de façon holistique" }
 explanation:
   correct: "Les quatre dimensions sont les organisations et les personnes, les partenaires et les fournisseurs, l'information et la technologie, et les flux de valeur et les processus. Un service viable traite les quatre."
   wrong:
-    a: "Le logiciel et les contrats couvrent seulement deux dimensions. Les deux manquantes expliquent de nombreux échecs de lancement."
-    c: "La fourniture holistique est l'objet du modèle des dimensions quelle que soit la taille de l'organisation."
-    d: "Les compétences, la culture et la conception des processus déterminent si la technologie produit des résultats. Ce sont des préoccupations centrales de service."
+    a: "La fourniture holistique est l'objet du modèle des dimensions quelle que soit la taille de l'organisation."
+    b: "Le logiciel et les contrats couvrent seulement deux dimensions. Les deux manquantes expliquent de nombreux échecs de lancement."
+    c: "Les compétences, la culture et la conception des processus déterminent si la technologie produit des résultats. Ce sont des préoccupations centrales de service."

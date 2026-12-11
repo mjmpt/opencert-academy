@@ -9,17 +9,17 @@ lang: en
 scenario: "A web tier stores login sessions and uploaded images on local disks. The Auto Scaling group cannot replace instances cleanly because users lose sessions, and scaling out is avoided for fear of orphaned uploads."
 question: "What must change before instances can be freely added and replaced?"
 options:
-  - { id: a, text: "Move sessions to a shared store and uploads to object storage so instances hold no local state" }
-  - { id: b, text: "Enable sticky sessions on the load balancer for every user" }
-  - { id: c, text: "Attach one large shared block volume to every instance" }
-  - { id: d, text: "Schedule instance replacement only during nightly maintenance windows" }
-answer: [a]
+  - { id: a, text: "Attach one large shared block volume to every instance" }
+  - { id: b, text: "Schedule instance replacement only during nightly maintenance windows" }
+  - { id: c, text: "Enable sticky sessions on the load balancer for every user" }
+  - { id: d, text: "Move sessions to a shared store and uploads to object storage so instances hold no local state" }
+answer: [d]
 explanation:
   correct: "Stateless instances scale horizontally when session data lives in a shared store and files live in object storage, so any healthy instance can serve any request."
   wrong:
-    b: "Sticky sessions enshrine the local state problem and weaken free replacement."
-    c: "A single shared block volume does not provide the file semantics or scaling model the tier needs."
-    d: "Nightly replacement windows do not remove the state loss problem during scaling events."
+    a: "A single shared block volume does not provide the file semantics or scaling model the tier needs."
+    b: "Nightly replacement windows do not remove the state loss problem during scaling events."
+    c: "Sticky sessions enshrine the local state problem and weaken free replacement."
 sources:
   - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
     title: "Amazon EC2 Auto Scaling (AWS)"

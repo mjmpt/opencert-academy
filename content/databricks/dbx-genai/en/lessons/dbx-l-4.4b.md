@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.4]
 lang: en
 title: "RAG artefact elements in depth: flavour, signature, and package logging"
-summary: "['Inferred signatures record accidents unless reviewers correct them.', 'Flavour decides how custom predict logic is packaged and served.', 'Dependencies are curated imports at tested versions.', 'Input examples become contract tests replayed on deployment.', 'Clean environment loading is the proof of artefact completeness.']"
+summary: "Inferred signatures record accidents unless reviewers correct them. Flavour decides how custom predict logic is packaged and served. Dependencies are curated imports at tested versions. Input examples become contract tests replayed on deployment. Clean environment loading is the proof of artefact completeness."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models

@@ -9,17 +9,17 @@ lang: en
 scenario: "A team uses Azure SQL Database."
 question: "Which task stays with the team?"
 options:
-  - { id: a, text: "Installing database engine updates" }
-  - { id: b, text: "Replacing failed disks" }
-  - { id: c, text: "Patching the server OS" }
-  - { id: d, text: "Designing the schema and controlling who can access the data" }
-answer: [d]
+  - { id: a, text: "Designing the schema and controlling who can access the data" }
+  - { id: b, text: "Patching the server OS" }
+  - { id: c, text: "Replacing failed disks" }
+  - { id: d, text: "Installing database engine updates" }
+answer: [a]
 explanation:
   correct: "In PaaS the customer still owns data, access and application design."
   wrong:
-    a: "Managed by Azure in PaaS."
     b: "Provider's job."
     c: "Provider's job."
+    d: "Managed by Azure in PaaS."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
     title: "Shared responsibility in the cloud (Microsoft Learn)"

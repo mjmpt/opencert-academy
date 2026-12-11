@@ -10,19 +10,19 @@ lang: en
 scenario: "The https service must be opened permanently in the internal zone."
 question: "Type the firewall-cmd form adding https permanently to internal: ____"
 options:
-  - { id: a, text: "firewall-cmd --zone=internal --add-service=https" }
-  - { id: b, text: "firewall-cmd --permanent --zone=internal --add-service=https" }
-  - { id: c, text: "firewall-cmd --add-service=https --permanent-only" }
-  - { id: d, text: "firewall-cmd --zone=internal https open" }
-answer: [b]
+  - { id: a, text: "firewall-cmd --add-service=https --permanent-only" }
+  - { id: b, text: "firewall-cmd --zone=internal https open" }
+  - { id: c, text: "firewall-cmd --permanent --zone=internal --add-service=https" }
+  - { id: d, text: "firewall-cmd --zone=internal --add-service=https" }
+answer: [c]
 accept:
   - "firewall-cmd --permanent --zone=internal --add-service=https"
 explanation:
   correct: "The --permanent flag writes persistent configuration. Reload then activates it."
   wrong:
-    a: "Without --permanent the rule is runtime only."
-    c: "--permanent-only is not the flag form."
-    d: "That word order is not firewall-cmd syntax for this operation."
+    a: "--permanent-only is not the flag form."
+    b: "That word order is not firewall-cmd syntax for this operation."
+    d: "Without --permanent the rule is runtime only."
 sources:
   - url: https://firewalld.org/documentation/man-pages/firewall-cmd.html
     title: "firewall-cmd manual (firewalld.org)"

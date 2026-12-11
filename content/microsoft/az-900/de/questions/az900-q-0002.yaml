@@ -4,14 +4,14 @@ lang: de
 scenario: "Eine Anwaltskanzlei ersetzt ihren lokalen E-Mail-Server durch Microsoft 365, ein Software-as-a-Service-Angebot (SaaS). Der geschäftsführende Partner fragt, welche Aufgaben nach dem Wechsel bei der Kanzlei verbleiben."
 question: "Welche zwei Verantwortlichkeiten verbleiben bei der Kanzlei? Wählen Sie zwei aus."
 options:
-  - { id: a, text: "Physische Sicherheit des Rechenzentrums" }
-  - { id: b, text: "Die im Dienst gespeicherten Informationen und Daten" }
-  - { id: c, text: "Benutzerkonten und Identitäten" }
-  - { id: d, text: "Patchen des Betriebssystems des E-Mail-Servers" }
-  - { id: e, text: "Wartung der Netzwerk-Switches" }
+  - { id: a, text: "Die im Dienst gespeicherten Informationen und Daten" }
+  - { id: b, text: "Physische Sicherheit des Rechenzentrums" }
+  - { id: c, text: "Wartung der Netzwerk-Switches" }
+  - { id: d, text: "Benutzerkonten und Identitäten" }
+  - { id: e, text: "Patchen des Betriebssystems des E-Mail-Servers" }
 explanation:
   correct: "Unabhängig vom Diensttyp behält der Kunde stets die Verantwortung für seine Informationen und Daten, seine Geräte sowie seine Konten und Identitäten."
   wrong:
-    a: Die physische Sicherheit des Rechenzentrums ist immer Aufgabe von Microsoft.
-    d: Bei SaaS betreibt und patcht der Anbieter das Betriebssystem.
-    e: Netzwerk-Hardware im Rechenzentrum gehört dem Anbieter.
+    b: Die physische Sicherheit des Rechenzentrums ist immer Aufgabe von Microsoft.
+    c: Netzwerk-Hardware im Rechenzentrum gehört dem Anbieter.
+    e: Bei SaaS betreibt und patcht der Anbieter das Betriebssystem.

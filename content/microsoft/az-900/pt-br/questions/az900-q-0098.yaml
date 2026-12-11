@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma empresa quer faturas separadas para suas divisões de varejo e de atacado no Azure."
 question: "Qual é a forma mais simples?"
 options:
-  - { id: a, text: "Bloqueios de recursos separados" }
-  - { id: b, text: "Assinaturas separadas para cada divisão" }
-  - { id: c, text: "Zonas de disponibilidade separadas" }
-  - { id: d, text: "Tenants do Entra ID separados para cada VM" }
+  - { id: a, text: "Zonas de disponibilidade separadas" }
+  - { id: b, text: "Tenants do Entra ID separados para cada VM" }
+  - { id: c, text: "Assinaturas separadas para cada divisão" }
+  - { id: d, text: "Bloqueios de recursos separados" }
 explanation:
   correct: "As assinaturas são um limite de cobrança; cada uma tem sua própria fatura e seus relatórios de custo."
   wrong:
-    a: "Os bloqueios não afetam a cobrança."
-    c: "É resiliência física, não cobrança."
-    d: "Desnecessário e no nível errado."
+    a: "É resiliência física, não cobrança."
+    b: "Desnecessário e no nível errado."
+    d: "Os bloqueios não afetam a cobrança."

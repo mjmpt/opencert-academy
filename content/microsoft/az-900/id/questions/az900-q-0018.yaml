@@ -6,14 +6,14 @@ scenario: >
 question: >
   Apa cara paling sederhana untuk memungkinkan hal ini?
 options:
-  - { id: a, text: "Menerapkan tag seperti department=sales pada setiap sumber daya" }
-  - { id: b, text: "Memindahkan setiap sumber daya ke dalam satu resource group" }
+  - { id: a, text: "Menerapkan kunci ReadOnly per departemen" }
+  - { id: b, text: "Menerapkan tag seperti department=sales pada setiap sumber daya" }
   - { id: c, text: "Membuat region Azure terpisah untuk setiap departemen" }
-  - { id: d, text: "Menerapkan kunci ReadOnly per departemen" }
+  - { id: d, text: "Memindahkan setiap sumber daya ke dalam satu resource group" }
 explanation:
   correct: >
     Tag adalah pasangan nama dan nilai pada sumber daya. Cost Management dapat mengelompokkan dan memfilter biaya berdasarkan tag, di berbagai resource group dan langganan.
   wrong:
-    b: Satu resource group mencampur semua departemen menjadi satu, yang membuat perincian menjadi lebih sulit.
+    a: Kunci mencegah perubahan. Kunci tidak berperan dalam pelaporan biaya.
     c: Pelanggan tidak dapat membuat region Azure.
-    d: Kunci mencegah perubahan. Kunci tidak berperan dalam pelaporan biaya.
+    d: Satu resource group mencampur semua departemen menjadi satu, yang membuat perincian menjadi lebih sulit.

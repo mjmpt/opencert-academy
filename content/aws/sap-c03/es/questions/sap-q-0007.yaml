@@ -4,13 +4,13 @@ lang: es
 scenario: "Las personas responsables de soporte quieren que cada correo de cliente se etiquete con sentimiento y con cualquier identificador personal resaltado antes de que el personal analista lea el mensaje en una bandeja compartida."
 question: "¿Qué combinación de Amazon Comprehend aborda ambas necesidades?"
 options:
-  - { id: a, text: "Detectar sentimiento y detectar información personal identificable, luego enmascarar identificadores en la copia compartida" }
-  - { id: b, text: "Transcribir el texto del correo a voz y guardar el audio" }
-  - { id: c, text: "Usar Rekognition para etiquetar la foto de perfil de la remitente" }
-  - { id: d, text: "Llamar Polly para leer el correo en voz alta al personal analista" }
+  - { id: a, text: "Usar Rekognition para etiquetar la foto de perfil de la remitente" }
+  - { id: b, text: "Llamar Polly para leer el correo en voz alta al personal analista" }
+  - { id: c, text: "Transcribir el texto del correo a voz y guardar el audio" }
+  - { id: d, text: "Detectar sentimiento y detectar información personal identificable, luego enmascarar identificadores en la copia compartida" }
 explanation:
   correct: "Comprehend ofrece detección de sentimiento y detección de datos personales en texto, lo que permite enmascarar antes de compartir ampliamente."
   wrong:
-    b: "Transcribe convierte voz a texto y no guarda relación con etiquetar correos escritos."
-    c: "El etiquetado de imágenes no etiqueta sentimiento de correos ni identificadores personales."
-    d: "Polly convierte texto a voz y no añade valor de clasificación aquí."
+    a: "El etiquetado de imágenes no etiqueta sentimiento de correos ni identificadores personales."
+    b: "Polly convierte texto a voz y no añade valor de clasificación aquí."
+    c: "Transcribe convierte voz a texto y no guarda relación con etiquetar correos escritos."

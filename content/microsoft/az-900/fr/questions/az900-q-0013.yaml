@@ -7,13 +7,13 @@ question: >
   Quel niveau d'accès aux objets blob convient le mieux ?
 options:
   - { id: a, text: "Accès chaud (Hot)" }
-  - { id: b, text: "Accès froid (Cool)" }
+  - { id: b, text: "Archive" }
   - { id: c, text: "Accès très froid (Cold)" }
-  - { id: d, text: "Archive" }
+  - { id: d, text: "Accès froid (Cool)" }
 explanation:
   correct: >
     Le niveau archive offre le coût de stockage le plus bas et convient aux données conservées pendant une longue période et lues rarement. La lecture d'un objet blob archivé nécessite une réhydratation, ce qui peut prendre des heures, et le cabinet peut se permettre d'attendre plusieurs jours.
   wrong:
     a: Le niveau chaud a le coût de stockage le plus élevé et convient aux données lues fréquemment.
-    b: Le niveau froid est moins cher que le chaud mais coûte plus cher à stocker que l'archive. Il convient aux données lues occasionnellement.
     c: Le niveau très froid coûte plus cher à stocker que l'archive. Il convient aux données rarement lues qui doivent rester en ligne.
+    d: Le niveau froid est moins cher que le chaud mais coûte plus cher à stocker que l'archive. Il convient aux données lues occasionnellement.

@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.2]
 lang: en
 title: "Bitwise operators, compound assignment and increment/decrement"
-summary: "['Bitwise operators act on the binary representation of integer operands.', 'Shifts move bits within the operand width and can create overflow in signed types.', 'Compound assignment stores the combined result back into the left operand.', 'Prefix increment changes the value before yielding it and postfix increment yields the old value first.', 'Increment inside a larger expression needs a separate statement for safe tracing.']"
+summary: "Bitwise operators act on the binary representation of integer operands. Shifts move bits within the operand width and can create overflow in signed types. Compound assignment stores the combined result back into the left operand. Prefix increment changes the value before yielding it and postfix increment yields the old value first. Increment inside a larger expression needs a separate statement for safe tracing."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

@@ -3,7 +3,7 @@ id: dbx-l-2.5
 exam: dbx-genai
 lang: pt-br
 title: "Identificar documentos de origem que fornecem conhecimento necessário e qualidade"
-summary: "['A seleção de fontes começa das perguntas exigidas, e não dos arquivos disponíveis.', 'Autoridade, atualidade e completude são testes separados de admissão.', 'Fontes contraditórias devem ser resolvidas antes da ingestão, e não pelo modelo.', 'O registro de fontes registra donos, datas, cobertura e motivos de exclusão.', 'Lacunas de cobertura encontradas na seleção são lacunas baratas.']"
+summary: "A seleção de fontes começa das perguntas exigidas, e não dos arquivos disponíveis. Autoridade, atualidade e completude são testes separados de admissão. Fontes contraditórias devem ser resolvidas antes da ingestão, e não pelo modelo. O registro de fontes registra donos, datas, cobertura e motivos de exclusão. Lacunas de cobertura encontradas na seleção são lacunas baratas."
 ---
 ## Cenário
 

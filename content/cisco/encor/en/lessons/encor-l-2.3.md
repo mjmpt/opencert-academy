@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-2.3]
 lang: en
 title: "LISP network virtualization: separating identity from location"
-summary: "['LISP separates endpoint identity from endpoint location.', 'EIDs stay stable while RLOCs point to the current site.', 'Tunnel routers encapsulate traffic toward the resolved locator.', 'Mapping registration and cache freshness control remote delivery.', 'Address stability is gained without stretching broadcast domains.']"
+summary: "LISP separates endpoint identity from endpoint location. EIDs stay stable while RLOCs point to the current site. Tunnel routers encapsulate traffic toward the resolved locator. Mapping registration and cache freshness control remote delivery. Address stability is gained without stretching broadcast domains."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc6830.txt

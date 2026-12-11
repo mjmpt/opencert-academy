@@ -4,13 +4,13 @@ lang: es
 scenario: "Un sistema de ingresos debe salir del centro de datos en una fecha fija de arrendamiento. Su código es estable, el dolor de escalado es moderado, y un movimiento de base de datos administrada se entiende bien."
 question: "¿Qué selección de patrón es más defendible?"
 options:
-  - { id: a, text: "Refactorizar la aplicación en microservicios antes de la fecha de arrendamiento sin atender la preparación" }
+  - { id: a, text: "Recomprar un producto SaaS sin análisis de huecos de encaje" }
   - { id: b, text: "Rehostear con un replatform planeado de la base de datos a un servicio administrado, registrando partidas de backlog de optimización" }
-  - { id: c, text: "Recomprar un producto SaaS sin análisis de huecos de encaje" }
+  - { id: c, text: "Refactorizar la aplicación en microservicios antes de la fecha de arrendamiento sin atender la preparación" }
   - { id: d, text: "Retener indefinidamente en el centro de datos que cierra" }
 explanation:
   correct: "Rehostear cumpliendo el plazo con un replatform dirigido de la base de datos equilibra certeza de salida frente a valor claro de servicio administrado, aplazando explícitamente un refactor más profundo."
   wrong:
-    a: "Un refactor forzado antes de una fecha dura de arrendamiento arriesga perder por completo la salida."
-    c: "Recomprar sin análisis de encaje puede fallar requisitos de negocio."
+    a: "Recomprar sin análisis de encaje puede fallar requisitos de negocio."
+    c: "Un refactor forzado antes de una fecha dura de arrendamiento arriesga perder por completo la salida."
     d: "La retención indefinida choca con la restricción de salida del centro de datos."

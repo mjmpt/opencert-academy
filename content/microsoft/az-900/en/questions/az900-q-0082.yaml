@@ -9,17 +9,17 @@ lang: en
 scenario: "A company lifts an old application and its Windows Server VM to Azure unchanged and keeps patching the OS itself."
 question: "Which service type is this?"
 options:
-  - { id: a, text: "SaaS" }
+  - { id: a, text: "Serverless" }
   - { id: b, text: "IaaS" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "Serverless" }
+  - { id: d, text: "SaaS" }
 answer: [b]
 explanation:
   correct: "IaaS gives the most control: the customer manages the OS, runtime and apps on virtual infrastructure."
   wrong:
-    a: "The provider would run the app."
+    a: "No VMs to manage."
     c: "The provider would manage the OS."
-    d: "No VMs to manage."
+    d: "The provider would run the app."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/
     title: "Describe cloud service types (Microsoft Learn training module)"

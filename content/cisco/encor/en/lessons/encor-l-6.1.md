@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-6.1]
 lang: en
 title: "Interpreting basic Python components and scripts for network automation"
-summary: "['Variables hold typed values that change through ordered execution.', 'Lists and dictionaries model device inventories and status data.', 'Indentation defines loop, conditional and function blocks in Python.', 'Functions return values only when called with matching arguments.', 'Line by line tracing predicts output more reliably than intent guessing.']"
+summary: "Variables hold typed values that change through ordered execution. Lists and dictionaries model device inventories and status data. Indentation defines loop, conditional and function blocks in Python. Functions return values only when called with matching arguments. Line by line tracing predicts output more reliably than intent guessing."
 origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/introduction.html

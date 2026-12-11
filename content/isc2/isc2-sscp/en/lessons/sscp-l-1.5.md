@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-1.5]
 lang: en
 title: "Asset management lifecycle for hardware, software and data"
-summary: "['Asset registers connect each item to an owner, location, value and lifecycle state.', 'Discovery finds unknown devices, while classification marks what data must be protected.', 'Lifecycle stages run from procurement and issue through maintenance to verified disposal.', 'Software assets need licence and patch state, not only a name in a spreadsheet.', 'Disposal must remove data and access rights, with a certificate or record as evidence.']"
+summary: "Asset registers connect each item to an owner, location, value and lifecycle state. Discovery finds unknown devices, while classification marks what data must be protected. Lifecycle stages run from procurement and issue through maintenance to verified disposal. Software assets need licence and patch state, not only a name in a spreadsheet. Disposal must remove data and access rights, with a certificate or record as evidence."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

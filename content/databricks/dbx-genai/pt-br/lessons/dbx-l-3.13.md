@@ -3,7 +3,7 @@ id: dbx-l-3.13
 exam: dbx-genai
 lang: pt-br
 title: "Habilitar sistemas multiagente a recuperar dados por Genie e APIs conversacionais"
-summary: "['Especialistas Genie atendem perguntas governadas de dados dentro de um sistema multiagente.', 'Interfaces conversacionais são contratos de ferramenta entre supervisor e especialista.', 'Contexto resolvido viaja com cada pergunta delegada.', 'A delegação deve preservar direitos de quem chama sobre tabelas governadas.', 'Descrições e regras de combinação decidem roteamento e tratamento de discordância.']"
+summary: "Especialistas Genie atendem perguntas governadas de dados dentro de um sistema multiagente. Interfaces conversacionais são contratos de ferramenta entre supervisor e especialista. Contexto resolvido viaja com cada pergunta delegada. A delegação deve preservar direitos de quem chama sobre tabelas governadas. Descrições e regras de combinação decidem roteamento e tratamento de discordância."
 ---
 ## Cenário
 

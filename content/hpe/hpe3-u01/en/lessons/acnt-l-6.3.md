@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-6.3]
 lang: en
 title: "Antennas and transmit power"
-summary: "['Omni antennas serve surrounding areas from ceilings.', 'Directional antennas concentrate energy toward a target.', 'Gain reshapes energy; transmit power sets loudness.', 'Oversized cells create one way links and interference.', 'Design pattern, power and channel as one decision.']"
+summary: "Omni antennas serve surrounding areas from ceilings. Directional antennas concentrate energy toward a target. Gain reshapes energy; transmit power sets loudness. Oversized cells create one way links and interference. Design pattern, power and channel as one decision."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.11/7028/

@@ -9,13 +9,13 @@ question: >
 options:
   - { id: a, text: "带有站点到站点连接的 Azure VPN Gateway" }
   - { id: b, text: "Azure ExpressRoute" }
-  - { id: c, text: "虚拟网络对等互连" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "虚拟网络对等互连" }
 explanation:
   correct: >
     ExpressRoute 通过连接提供商在本地网络与 Microsoft 云服务之间提供私有连接。
     流量不会穿过公共互联网。
   wrong:
     a: 站点到站点 VPN 加密流量，但隧道仍然通过公共互联网运行。
-    c: 对等互连将 Azure 虚拟网络彼此连接，而不是将本地数据中心连接到 Azure。
-    d: Azure DNS 解析名称。它不承载银行的流量。
+    c: Azure DNS 解析名称。它不承载银行的流量。
+    d: 对等互连将 Azure 虚拟网络彼此连接，而不是将本地数据中心连接到 Azure。

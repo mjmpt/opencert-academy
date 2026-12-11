@@ -3,7 +3,7 @@ id: dbx-l-1.2
 exam: dbx-genai
 lang: pt-br
 title: "Combinar tarefas de modelo com requisitos de negócio"
-summary: "['Nomeie o formato da tarefa e o consumidor da saída antes de nomear qualquer modelo.', 'Tarefas de geração, embedding e extração falham de modos diferentes e precisam de testes diferentes.', 'Fatos de latência e volume em um cenário são critérios de seleção de tarefa.', 'Um aplicativo comumente compõe vários formatos de tarefa em sequência.', 'Uma configuração única para cada pedido costuma ter desempenho pior em etapas de recuperação e extração.']"
+summary: "Nomeie o formato da tarefa e o consumidor da saída antes de nomear qualquer modelo. Tarefas de geração, embedding e extração falham de modos diferentes e precisam de testes diferentes. Fatos de latência e volume em um cenário são critérios de seleção de tarefa. Um aplicativo comumente compõe vários formatos de tarefa em sequência. Uma configuração única para cada pedido costuma ter desempenho pior em etapas de recuperação e extração."
 ---
 ## Cenário
 

@@ -7,13 +7,13 @@ question: >
   Fitur mana dari Azure Monitor yang paling sesuai?
 options:
   - { id: a, text: "Application Insights" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Resource Health" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Resource Health" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: >
     Application Insights memantau kinerja aplikasi: tingkat permintaan, waktu respons, tingkat kegagalan, dependensi seperti panggilan database, dan pengecualian (exceptions).
   wrong:
-    b: Service Health melaporkan insiden dan pemeliharaan platform Azure, bukan perilaku aplikasi Anda.
-    c: Advisor memberikan rekomendasi konfigurasi, bukan telemetri tingkat permintaan.
-    d: Resource Health menunjukkan apakah sumber daya Azure tersedia, bukan halaman mana dari aplikasi Anda yang gagal.
+    b: Advisor memberikan rekomendasi konfigurasi, bukan telemetri tingkat permintaan.
+    c: Resource Health menunjukkan apakah sumber daya Azure tersedia, bukan halaman mana dari aplikasi Anda yang gagal.
+    d: Service Health melaporkan insiden dan pemeliharaan platform Azure, bukan perilaku aplikasi Anda.

@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-1.3]
 lang: en
 title: "Security controls: categories, types and selection"
-summary: "['Controls are selected to reduce risk to an acceptable level for a specific asset.', 'Categories describe purpose: preventive, detective, corrective, deterrent, recovery and compensating.', 'Types describe implementation: technical, administrative, physical and logical.', 'A compensating control offsets a missing control while a permanent fix is built.', 'Control selection weighs effectiveness, cost, usability and coverage of the attack path.']"
+summary: "Controls are selected to reduce risk to an acceptable level for a specific asset. Categories describe purpose: preventive, detective, corrective, deterrent, recovery and compensating. Types describe implementation: technical, administrative, physical and logical. A compensating control offsets a missing control while a permanent fix is built. Control selection weighs effectiveness, cost, usability and coverage of the attack path."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

@@ -14,19 +14,19 @@ scenario: >
 question: >
   What should the team create?
 options:
-  - { id: a, text: "An Azure Policy initiative" }
-  - { id: b, text: "A management group for each policy" }
+  - { id: a, text: "A CanNotDelete lock" }
+  - { id: b, text: "An Azure Policy initiative" }
   - { id: c, text: "A custom RBAC role" }
-  - { id: d, text: "A CanNotDelete lock" }
-answer: [a]
+  - { id: d, text: "A management group for each policy" }
+answer: [b]
 explanation:
   correct: >
     An initiative is a collection of policy definitions grouped toward one goal.
     You assign it once, and the compliance view tracks all its policies together.
   wrong:
-    b: Management groups organize subscriptions. One per policy would add work, not reduce it.
+    a: A lock prevents deletion. It does not evaluate encryption, regions or tags.
     c: A custom role controls what people may do, not which rules resources must follow.
-    d: A lock prevents deletion. It does not evaluate encryption, regions or tags.
+    d: Management groups organize subscriptions. One per policy would add work, not reduce it.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/governance/policy/overview
     title: What is Azure Policy? (Microsoft Learn)

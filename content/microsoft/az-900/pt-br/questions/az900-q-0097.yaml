@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um administrador quer colocar um grupo de recursos dentro de outro."
 question: "O que é verdade?"
 options:
-  - { id: a, text: "O aninhamento é permitido até seis níveis" }
+  - { id: a, text: "Os grupos de recursos não podem ser aninhados" }
   - { id: b, text: "O aninhamento só é permitido dentro de uma região" }
-  - { id: c, text: "Os grupos de recursos não podem ser aninhados" }
-  - { id: d, text: "O aninhamento exige uma assinatura premium" }
+  - { id: c, text: "O aninhamento exige uma assinatura premium" }
+  - { id: d, text: "O aninhamento é permitido até seis níveis" }
 explanation:
   correct: "Um recurso pertence a um único grupo de recursos, e os grupos de recursos não podem conter outros grupos de recursos."
   wrong:
-    a: "Isso vale para os grupos de gerenciamento."
     b: "Não há nenhum aninhamento."
-    d: "Não é um recurso."
+    c: "Não é um recurso."
+    d: "Isso vale para os grupos de gerenciamento."

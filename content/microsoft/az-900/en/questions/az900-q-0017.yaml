@@ -15,9 +15,9 @@ question: >
   Which service should enforce this?
 options:
   - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Azure role-based access control" }
+  - { id: b, text: "Azure Service Health" }
   - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: d, text: "Azure role-based access control" }
 answer: [a]
 explanation:
   correct: >
@@ -25,9 +25,9 @@ explanation:
     deny effect rejects create requests in regions that are not allowed, and the
     compliance view lists existing resources that break the rule.
   wrong:
-    b: RBAC controls who can act on resources, not which regions resources may use.
+    b: Service Health reports Azure incidents and maintenance. It enforces nothing.
     c: Defender for Cloud assesses security posture and threats. It is not the tool for region rules.
-    d: Service Health reports Azure incidents and maintenance. It enforces nothing.
+    d: RBAC controls who can act on resources, not which regions resources may use.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/governance/policy/overview

@@ -3,7 +3,7 @@ id: dbx-l-6.5
 exam: dbx-genai
 lang: pt-br
 title: "Usar recursos do Databricks para controlar custos de LLM"
-summary: "['O controle de custo começa com atribuição por causa e identidade.', 'Disciplina de contexto, histórico e profundidade reduz tokens de prompt com segurança.', 'Tempestades de novas tentativas sinalizam defeitos de confiabilidade que multiplicam gasto.', 'Limites de taxa contêm explosões por identidade sem punir usuários legítimos.', 'Métricas de verificação provam que cada alavanca tratou sua causa atribuída.']"
+summary: "O controle de custo começa com atribuição por causa e identidade. Disciplina de contexto, histórico e profundidade reduz tokens de prompt com segurança. Tempestades de novas tentativas sinalizam defeitos de confiabilidade que multiplicam gasto. Limites de taxa contêm explosões por identidade sem punir usuários legítimos. Métricas de verificação provam que cada alavanca tratou sua causa atribuída."
 ---
 ## Cenário
 

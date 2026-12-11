@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "O ping remoto fica silencioso e o traceroute para na borda de um provedor, mas a aplicação HTTPS abre normalmente a partir do mesmo PC."
 question: "Qual conclusão melhor se ajusta às evidências?"
 options:
-  - { id: a, text: "A filtragem de eco ICMP é provável enquanto o tráfego roteado de serviço passa" }
-  - { id: b, text: "O PC não tem gateway" }
-  - { id: c, text: "O servidor web está fora do ar" }
-  - { id: d, text: "O DNS deve estar errado" }
+  - { id: a, text: "O servidor web está fora do ar" }
+  - { id: b, text: "O DNS deve estar errado" }
+  - { id: c, text: "O PC não tem gateway" }
+  - { id: d, text: "A filtragem de eco ICMP é provável enquanto o tráfego roteado de serviço passa" }
 explanation:
   correct: "O HTTPS funcionando comprova a alcançabilidade roteada da aplicação, enquanto o silêncio do eco normalmente reflete política de ICMP."
   wrong:
-    b: "O tráfego pelo gateway funciona porque o HTTPS sai por ele."
-    c: "Uma aplicação em funcionamento contradiz a indisponibilidade do servidor para esse serviço."
-    d: "O HTTPS por nome funcionando descarta uma falha geral de DNS neste teste."
+    a: "Uma aplicação em funcionamento contradiz a indisponibilidade do servidor para esse serviço."
+    b: "O HTTPS por nome funcionando descarta uma falha geral de DNS neste teste."
+    c: "O tráfego pelo gateway funciona porque o HTTPS sai por ele."

@@ -9,17 +9,17 @@ lang: en
 scenario: "A small business lacks staff to patch servers and protect against network attacks."
 question: "Which cloud security benefit helps most?"
 options:
-  - { id: a, text: "The provider takes over responsibility for the business's data" }
-  - { id: b, text: "PaaS and SaaS move patching to the provider, and the provider offers built-in protections such as DDoS protection" }
-  - { id: c, text: "Security is no longer needed in the cloud" }
-  - { id: d, text: "Cloud resources cannot be attacked" }
-answer: [b]
+  - { id: a, text: "PaaS and SaaS move patching to the provider, and the provider offers built-in protections such as DDoS protection" }
+  - { id: b, text: "Cloud resources cannot be attacked" }
+  - { id: c, text: "The provider takes over responsibility for the business's data" }
+  - { id: d, text: "Security is no longer needed in the cloud" }
+answer: [a]
 explanation:
   correct: "With PaaS and SaaS the provider patches more of the stack, and the cloud offers platform security tools."
   wrong:
-    a: "Data stays the customer's responsibility."
-    c: "Security is always shared."
-    d: "They can."
+    b: "They can."
+    c: "Data stays the customer's responsibility."
+    d: "Security is always shared."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
     title: "Shared responsibility in the cloud (Microsoft Learn)"

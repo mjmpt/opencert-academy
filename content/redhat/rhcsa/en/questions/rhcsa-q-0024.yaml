@@ -10,19 +10,19 @@ lang: en
 scenario: "A pilot application and its now-unused runtime must both be removed cleanly."
 question: "Type the flatpak option that removes unused runtimes: ____"
 options:
-  - { id: a, text: "--unused" }
-  - { id: b, text: "--all" }
-  - { id: c, text: "--force" }
-  - { id: d, text: "--user" }
-answer: [a]
+  - { id: a, text: "--all" }
+  - { id: b, text: "--user" }
+  - { id: c, text: "--unused" }
+  - { id: d, text: "--force" }
+answer: [c]
 accept:
   - "--unused"
 explanation:
   correct: "flatpak uninstall --unused removes runtimes no installed application requires."
   wrong:
-    b: "--all targets everything in scope, not unused detection."
-    c: "--force is not the unused-runtime mechanism."
-    d: "--user selects installation scope rather than unused cleanup."
+    a: "--all targets everything in scope, not unused detection."
+    b: "--user selects installation scope rather than unused cleanup."
+    d: "--force is not the unused-runtime mechanism."
 sources:
   - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
     title: "RHCSA exam EX200 (Red Hat)"

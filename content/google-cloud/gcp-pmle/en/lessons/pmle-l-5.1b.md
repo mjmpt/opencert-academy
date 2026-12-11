@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-5.1]
 lang: en
 title: "Building pipelines with Agent Platform Pipelines components"
-summary: "['Pipelines compose single job components by artefacts.', 'Parameters carry versions and thresholds between tasks.', 'Definitions are versioned production code.', 'Reuse requires declared inputs for safety.', 'Tests prove gates block before production does.']"
+summary: "Pipelines compose single job components by artefacts. Parameters carry versions and thresholds between tasks. Definitions are versioned production code. Reuse requires declared inputs for safety. Tests prove gates block before production does."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction

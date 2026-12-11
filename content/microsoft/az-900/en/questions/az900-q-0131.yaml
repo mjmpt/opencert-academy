@@ -9,17 +9,17 @@ lang: en
 scenario: "Sign-ins from outside the office network must require MFA, but not sign-ins from inside."
 question: "Which feature makes this decision?"
 options:
-  - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Resource Health" }
-  - { id: c, text: "Conditional Access" }
-  - { id: d, text: "Storage firewall" }
-answer: [c]
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Storage firewall" }
+  - { id: d, text: "Resource Health" }
+answer: [a]
 explanation:
   correct: "Conditional Access uses signals such as location to require MFA or block."
   wrong:
-    a: "Governs resources."
-    b: "Resource status."
-    d: "Protects storage."
+    b: "Governs resources."
+    c: "Protects storage."
+    d: "Resource status."
 sources:
   - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
     title: "What is Conditional Access? (Microsoft Learn)"

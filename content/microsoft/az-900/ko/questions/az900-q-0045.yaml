@@ -6,14 +6,14 @@ scenario: >
 question: >
   어떤 서비스가 가장 적합합니까?
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "두 개의 VM이 있는 가용성 집합" }
+  - { id: c, text: "두 개의 VM이 있는 가용성 집합" }
+  - { id: d, text: "Azure Container Instances" }
 explanation:
   correct: >
     Azure Container Instances는 서버나 오케스트레이터를 관리하지 않고 온디맨드로 컨테이너를 실행합니다. 간단하고 격리된 컨테이너 및 작업에 적합하며, 컨테이너가 실행되는 동안 비용을 지불합니다.
   wrong:
+    a: Azure Virtual Desktop은 사용자에게 데스크톱과 앱을 제공합니다. 배치 컨테이너를 실행하지 않습니다.
     b: AKS는 클러스터 전체에서 많은 컨테이너를 오케스트레이션합니다. 이 단일 작업에 필요한 것보다 과합니다.
-    c: Azure Virtual Desktop은 사용자에게 데스크톱과 앱을 제공합니다. 배치 컨테이너를 실행하지 않습니다.
-    d: 가용성 집합의 VM은 하루 종일 관리하고 비용을 지불해야 합니다.
+    c: 가용성 집합의 VM은 하루 종일 관리하고 비용을 지불해야 합니다.

@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um desenvolvedor precisa criar e gerenciar recursos num grupo de recursos, mas não pode conceder acesso a outras pessoas."
 question: "Qual função interna nesse grupo de recursos se encaixa?"
 options:
-  - { id: a, text: "Contributor" }
-  - { id: b, text: "Owner" }
-  - { id: c, text: "Reader" }
-  - { id: d, text: "User Access Administrator" }
+  - { id: a, text: "User Access Administrator" }
+  - { id: b, text: "Reader" }
+  - { id: c, text: "Owner" }
+  - { id: d, text: "Contributor" }
 explanation:
   correct: "O Contributor pode gerenciar os recursos, mas não pode atribuir funções."
   wrong:
-    b: "Pode conceder acesso."
-    c: "Não pode alterar os recursos."
-    d: "Só gerencia o acesso."
+    a: "Só gerencia o acesso."
+    b: "Não pode alterar os recursos."
+    c: "Pode conceder acesso."

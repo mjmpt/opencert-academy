@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um varejista tem um sistema local estável, mas precisa de capacidade extra no Azure durante o pico das festas de fim de ano."
 question: "Qual modelo suporta esse padrão de \"expandir para a nuvem\"?"
 options:
-  - { id: a, text: "Nuvem híbrida" }
-  - { id: b, text: "Só nuvem privada" }
+  - { id: a, text: "Só nuvem privada" }
+  - { id: b, text: "Local, com mais servidores comprados para o pico" }
   - { id: c, text: "Só nuvem pública" }
-  - { id: d, text: "Local, com mais servidores comprados para o pico" }
+  - { id: d, text: "Nuvem híbrida" }
 explanation:
   correct: "A nuvem híbrida permite que sistemas locais usem a capacidade da nuvem pública quando a demanda sobe."
   wrong:
-    b: "Não dá acesso a capacidade pública extra."
+    a: "Não dá acesso a capacidade pública extra."
+    b: "É gasto de capital, não um modelo de nuvem."
     c: "O sistema base continua local."
-    d: "É gasto de capital, não um modelo de nuvem."

@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Está planejada a montagem de uma pequena pilha de switches. Energia, uplinks e enlaces de acesso precisam de atenção sem surpresas de indisponibilidade."
 question: "Quais duas escolhas de sequenciamento são sólidas? (Escolha duas.)"
 options:
-  - { id: a, text: "Energizar os dispositivos centrais primeiro e verificar a inicialização antes de conectar as portas de acesso" }
-  - { id: b, text: "Etiquetar ambas as pontas dos cabos e registrar o mapa de portas" }
-  - { id: c, text: "Conectar tudo de uma vez para economizar tempo" }
-  - { id: d, text: "Remover cabos de empilhamento para organizar o rack" }
+  - { id: a, text: "Conectar tudo de uma vez para economizar tempo" }
+  - { id: b, text: "Remover cabos de empilhamento para organizar o rack" }
+  - { id: c, text: "Etiquetar ambas as pontas dos cabos e registrar o mapa de portas" }
+  - { id: d, text: "Energizar os dispositivos centrais primeiro e verificar a inicialização antes de conectar as portas de acesso" }
 explanation:
   correct: "Restauração ordenada de energia com verificação e etiquetagem completa resultam em uma montagem que pode ser auditada e expandida."
   wrong:
-    c: "Conectar tudo em lote elimina etapas de verificação e esconde falhas."
-    d: "Remover cabos de empilhamento quebra a redundância projetada."
+    a: "Conectar tudo em lote elimina etapas de verificação e esconde falhas."
+    b: "Remover cabos de empilhamento quebra a redundância projetada."

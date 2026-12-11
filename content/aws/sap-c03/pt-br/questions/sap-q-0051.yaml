@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Cargas de produção rodam na conta de gerenciamento da organização, porque as equipes a acham conveniente e sem restrições."
 question: "Por que isso é um defeito de governança?"
 options:
-  - { id: a, text: "A conta de gerenciamento oferece menos Regions do que contas membro" }
-  - { id: b, text: "O usuário root dela contorna a maioria das restrições de SCP, então as cargas ali escapam das barreiras aplicadas às contas membro" }
+  - { id: a, text: "A conta de gerenciamento cobra mais pelo EC2" }
+  - { id: b, text: "A conta de gerenciamento oferece menos Regions do que contas membro" }
   - { id: c, text: "Contas membro não podem hospedar cargas de produção" }
-  - { id: d, text: "A conta de gerenciamento cobra mais pelo EC2" }
+  - { id: d, text: "O usuário root dela contorna a maioria das restrições de SCP, então as cargas ali escapam das barreiras aplicadas às contas membro" }
 explanation:
   correct: "SCPs em geral não restringem a conta de gerenciamento da mesma forma, então colocar cargas ali remove as barreiras preventivas por projeto."
   wrong:
-    a: "A disponibilidade de Regions não é a diferença de governança descrita."
+    a: "Diferenças de preço não orientam este risco de governança."
+    b: "A disponibilidade de Regions não é a diferença de governança descrita."
     c: "Contas membro são a sede pretendida para cargas de produção, sob barreiras."
-    d: "Diferenças de preço não orientam este risco de governança."

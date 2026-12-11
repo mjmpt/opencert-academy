@@ -6,12 +6,12 @@ scenario: "La découverte produit un rapport riche d'enseignements, mais la conc
 question: "Quelle discipline du cycle de vie a été brisée ? (Choisissez une réponse.)"
 options:
   - { id: a, text: "Les extrants de découvrir doivent informer la conception. Sauter ce lien résout des problèmes supposés au lieu de résultats découverts" }
-  - { id: b, text: "Construire doit toujours précéder découvrir" }
-  - { id: c, text: "La qualité de la conception est indépendante des conclusions de la découverte" }
-  - { id: d, text: "Les signalements des utilisateurs sont sans rapport avec les activités du cycle de vie" }
+  - { id: b, text: "La qualité de la conception est indépendante des conclusions de la découverte" }
+  - { id: c, text: "Les signalements des utilisateurs sont sans rapport avec les activités du cycle de vie" }
+  - { id: d, text: "Construire doit toujours précéder découvrir" }
 explanation:
   correct: "Découvrir alimente la conception. Lorsque le lien se brise, l'effort cible des problèmes inventés et les résultats déçoivent."
   wrong:
-    b: "Construire avant de comprendre la demande inverse la logique du cycle de vie."
-    c: "La conception dépend de la preuve découverte, même si les activités itèrent."
-    d: "La preuve des utilisateurs est un intrant central de la découverte et de la conception."
+    b: "La conception dépend de la preuve découverte, même si les activités itèrent."
+    c: "La preuve des utilisateurs est un intrant central de la découverte et de la conception."
+    d: "Construire avant de comprendre la demande inverse la logique du cycle de vie."

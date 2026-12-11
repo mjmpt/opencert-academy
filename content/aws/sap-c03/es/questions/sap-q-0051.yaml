@@ -4,13 +4,13 @@ lang: es
 scenario: "Las cargas de producción corren en la cuenta de gestión de la organización porque los equipos la hallan conveniente y sin restricciones."
 question: "¿Por qué es esto un defecto de gobernanza?"
 options:
-  - { id: a, text: "La cuenta de gestión ofrece menos Regions que las cuentas miembro" }
-  - { id: b, text: "Su usuario raíz elude la mayoría de restricciones SCP, así que las cargas allí escapan las barandillas aplicadas a cuentas miembro" }
+  - { id: a, text: "La cuenta de gestión cobra más por EC2" }
+  - { id: b, text: "La cuenta de gestión ofrece menos Regions que las cuentas miembro" }
   - { id: c, text: "Las cuentas miembro no pueden alojar cargas de producción" }
-  - { id: d, text: "La cuenta de gestión cobra más por EC2" }
+  - { id: d, text: "Su usuario raíz elude la mayoría de restricciones SCP, así que las cargas allí escapan las barandillas aplicadas a cuentas miembro" }
 explanation:
   correct: "Las SCP en general no constriñen la cuenta de gestión de la misma manera, así que colocar cargas allí retira las barandillas preventivas por diseño."
   wrong:
-    a: "La disponibilidad de Regions no es la diferencia gobernante descrita."
+    a: "Las diferencias de precios no impulsan este riesgo de gobernanza."
+    b: "La disponibilidad de Regions no es la diferencia gobernante descrita."
     c: "Las cuentas miembro son el hogar previsto para cargas de producción bajo barandillas."
-    d: "Las diferencias de precios no impulsan este riesgo de gobernanza."

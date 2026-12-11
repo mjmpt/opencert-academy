@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.2]
 lang: en
 title: "Arithmetic, relational, logical and short-circuit operators"
-summary: "['Integer division truncates toward zero and the remainder operator follows the dividend sign.', 'Relational and equality operators yield bool values and bind looser than arithmetic operators.', 'Logical AND and logical OR short-circuit, so the right operand runs only when needed.', 'Compound assignment forms combine an operation with a store and evaluate the left operand once in intent.', 'Side effects belong in their own statements when the tested value would become ambiguous.']"
+summary: "Integer division truncates toward zero and the remainder operator follows the dividend sign. Relational and equality operators yield bool values and bind looser than arithmetic operators. Logical AND and logical OR short-circuit, so the right operand runs only when needed. Compound assignment forms combine an operation with a store and evaluate the left operand once in intent. Side effects belong in their own statements when the tested value would become ambiguous."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

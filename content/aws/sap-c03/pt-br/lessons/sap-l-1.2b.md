@@ -3,7 +3,7 @@ id: sap-l-1.2b
 exam: sap-c03
 lang: pt-br
 title: "Arquiteturas de IA generativa com Amazon Bedrock: recuperação, ferramentas e escolha de modelo"
-summary: "['O Bedrock oferece uma API unificada para modelos de base de terceiros.', 'A recuperação fornece fatos da empresa e citações que o modelo sozinho não tem.', 'Chamadas de ferramenta são propostas pelo modelo, mas validadas e executadas pelo seu código.', 'Conjuntos de avaliação detectam regressões em precisão, citação e comportamento de recusa.', 'A filtragem por tenant deve acontecer no momento da recuperação, antes que o contexto chegue ao modelo.']"
+summary: "O Bedrock oferece uma API unificada para modelos de base de terceiros. A recuperação fornece fatos da empresa e citações que o modelo sozinho não tem. Chamadas de ferramenta são propostas pelo modelo, mas validadas e executadas pelo seu código. Conjuntos de avaliação detectam regressões em precisão, citação e comportamento de recusa. A filtragem por tenant deve acontecer no momento da recuperação, antes que o contexto chegue ao modelo."
 ---
 
 ## Cenário

@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "开发人员绝不能接触生产环境资源。"
 question: "哪种边界能够最清晰地分隔访问权限？"
 options:
-  - { id: a, text: "设置 Environment=Prod 标记" }
-  - { id: b, text: "使用更大的虚拟机" }
-  - { id: c, text: "使用单个共享订阅" }
-  - { id: d, text: "为生产环境和开发环境使用不同的订阅，并分配不同的角色" }
+  - { id: a, text: "使用更大的虚拟机" }
+  - { id: b, text: "使用单个共享订阅" }
+  - { id: c, text: "为生产环境和开发环境使用不同的订阅，并分配不同的角色" }
+  - { id: d, text: "设置 Environment=Prod 标记" }
 explanation:
   correct: "订阅既是访问控制边界，也是计费边界。"
   wrong:
-    a: "标记不会限制访问权限。"
-    b: "与此无关。"
-    c: "将两者混合在一起了。"
+    a: "与此无关。"
+    b: "将两者混合在一起了。"
+    d: "标记不会限制访问权限。"

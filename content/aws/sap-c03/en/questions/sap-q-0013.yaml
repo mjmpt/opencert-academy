@@ -9,17 +9,17 @@ lang: en
 scenario: "Chat costs doubled after a change stuffed whole manuals into every prompt. Answers did not improve, and latency rose noticeably for users."
 question: "Which correction follows retrieval design practice?"
 options:
-  - { id: a, text: "Increase the context window so even larger manuals fit" }
-  - { id: b, text: "Retrieve only the top matching chunks per question and keep context scoped to the query" }
-  - { id: c, text: "Switch every question to the largest available model" }
-  - { id: d, text: "Prepend the full conversation history to every request regardless of relevance" }
-answer: [b]
+  - { id: a, text: "Switch every question to the largest available model" }
+  - { id: b, text: "Prepend the full conversation history to every request regardless of relevance" }
+  - { id: c, text: "Increase the context window so even larger manuals fit" }
+  - { id: d, text: "Retrieve only the top matching chunks per question and keep context scoped to the query" }
+answer: [d]
 explanation:
   correct: "Scoped retrieval sends only relevant passages, cutting token cost and latency while keeping the useful context close to the question."
   wrong:
-    a: "A larger window raises the ceiling for waste rather than removing irrelevant tokens."
-    c: "The largest model raises per token cost and latency without fixing context relevance."
-    d: "Full history repeats irrelevant content on every turn and compounds the cost problem."
+    a: "The largest model raises per token cost and latency without fixing context relevance."
+    b: "Full history repeats irrelevant content on every turn and compounds the cost problem."
+    c: "A larger window raises the ceiling for waste rather than removing irrelevant tokens."
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
     title: "Amazon Bedrock overview (AWS)"

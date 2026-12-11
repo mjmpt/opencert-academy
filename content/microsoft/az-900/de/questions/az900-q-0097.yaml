@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Administrator moechte eine Ressourcengruppe in eine andere verschieben."
 question: "Was ist korrekt?"
 options:
-  - { id: a, text: "Das Verschachteln ist bis zu sechs Ebenen zulaessig" }
+  - { id: a, text: "Ressourcengruppen koennen nicht verschachtelt werden" }
   - { id: b, text: "Das Verschachteln ist nur innerhalb einer Region zulaessig" }
-  - { id: c, text: "Ressourcengruppen koennen nicht verschachtelt werden" }
-  - { id: d, text: "Das Verschachteln erfordert ein Premium-Abonnement" }
-answer: [c]
+  - { id: c, text: "Das Verschachteln erfordert ein Premium-Abonnement" }
+  - { id: d, text: "Das Verschachteln ist bis zu sechs Ebenen zulaessig" }
+answer: [a]
 explanation:
   correct: "Eine Ressource gehoert zu genau einer Ressourcengruppe, und Ressourcengruppen koennen keine anderen Ressourcengruppen enthalten."
   wrong:
-    a: "Das gilt fuer Verwaltungsgruppen."
     b: "Es gibt ueberhaupt keine Verschachtelung."
-    d: "Kein Feature."
+    c: "Kein Feature."
+    d: "Das gilt fuer Verwaltungsgruppen."

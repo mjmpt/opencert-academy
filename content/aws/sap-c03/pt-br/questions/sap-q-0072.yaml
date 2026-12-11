@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "O financeiro recebe uma única fatura combinada, de quarenta contas. As equipes estimam a própria parte por opinião, e recursos sem tag não podem ser atribuídos de modo algum."
 question: "Qual fundamento torna o rateio possível?"
 options:
-  - { id: a, text: "Taxonomia imposta de tags, por políticas de tags do Organizations, com ativação para alocação de custos, mais linhas do CUR carregando tags por recurso" }
-  - { id: b, text: "Uma planilha mensal em que as equipes autorrelatam estimativas" }
-  - { id: c, text: "Agrupar a fatura apenas por serviço no Cost Explorer" }
-  - { id: d, text: "Uma conta por meta da empresa, sem tags" }
+  - { id: a, text: "Agrupar a fatura apenas por serviço no Cost Explorer" }
+  - { id: b, text: "Uma conta por meta da empresa, sem tags" }
+  - { id: c, text: "Uma planilha mensal em que as equipes autorrelatam estimativas" }
+  - { id: d, text: "Taxonomia imposta de tags, por políticas de tags do Organizations, com ativação para alocação de custos, mais linhas do CUR carregando tags por recurso" }
 explanation:
   correct: "Tags impostas, ativadas para alocação e carregadas nas linhas do CUR, atribuem cada cobrança a um dono e produto, a partir dos próprios dados."
   wrong:
-    b: "Estimativas autorrelatadas não podem ser reconciliadas com as linhas, e convidam à disputa."
-    c: "O agrupamento por serviço mostra o que foi comprado, e não quem é dono do custo."
-    d: "A proliferação de contas, sem tags, ainda deixa recursos sem atribuição."
+    a: "O agrupamento por serviço mostra o que foi comprado, e não quem é dono do custo."
+    b: "A proliferação de contas, sem tags, ainda deixa recursos sem atribuição."
+    c: "Estimativas autorrelatadas não podem ser reconciliadas com as linhas, e convidam à disputa."

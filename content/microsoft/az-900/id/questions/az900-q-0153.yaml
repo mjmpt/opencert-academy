@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang admin yang menggunakan laptop pinjaman memerlukan baris perintah dengan Azure CLI yang sudah masuk, tanpa menginstal apa pun."
 question: "Apa yang harus mereka gunakan?"
 options:
-  - { id: a, text: "Azure Cloud Shell" }
-  - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "Azure Data Box" }
+  - { id: b, text: "Storage Explorer" }
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Cloud Shell adalah shell berbasis browser dengan Bash atau PowerShell serta alat yang siap pakai dan sudah diautentikasi."
   wrong:
-    b: "Manajemen hibrid."
-    c: "Transfer offline."
-    d: "Aplikasi desktop yang harus diinstal."
+    a: "Transfer offline."
+    b: "Aplikasi desktop yang harus diinstal."
+    d: "Manajemen hibrid."

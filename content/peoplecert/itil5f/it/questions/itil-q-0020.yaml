@@ -5,12 +5,12 @@ scenario: "Un ospedale digitalizza le consegne al letto del paziente. Il softwar
 question: "Quali dimensioni stanno vincolando l'esito?"
 options:
   - { id: a, text: "Informazioni e tecnologia soltanto, perché è coinvolto software" }
-  - { id: b, text: "Organizzazioni e persone (login condiviso, carico di lavoro) e value stream e processi (passaggi aggiunti), non la sola tecnologia" }
-  - { id: c, text: "Partner e fornitori, perché il fornitore ha consegnato il software" }
+  - { id: b, text: "Partner e fornitori, perché il fornitore ha consegnato il software" }
+  - { id: c, text: "Organizzazioni e persone (login condiviso, carico di lavoro) e value stream e processi (passaggi aggiunti), non la sola tecnologia" }
   - { id: d, text: "Nessuna dimensione è coinvolta perché il software ha superato i test" }
 explanation:
   correct: "Login condivisi e carico di lavoro aggiunto siedono in organizzazioni e persone. Passaggi rilavorati siedono in value stream e processi. Il superamento dei test tecnologici non garantisce gli esiti."
   wrong:
     a: "La tecnologia funziona. Comportamento e progettazione dei processi bloccano il valore."
-    c: "Il fornitore ha consegnato software funzionante. Il vincolo è adozione locale e progettazione del flusso."
+    b: "Il fornitore ha consegnato software funzionante. Il vincolo è adozione locale e progettazione del flusso."
     d: "I test provano l'artefatto. Le dimensioni spiegano perché un artefatto funzionante fallisce comunque nell'uso."

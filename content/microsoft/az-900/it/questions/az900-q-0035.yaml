@@ -5,12 +5,12 @@ scenario: "Il proprietario di una catena di panifici sente che il partner IT vuo
 question: "Quale affermazione descrive meglio il cloud computing?"
 options:
   - { id: a, text: "L'erogazione di servizi di calcolo, come server, archiviazione e database, tramite Internet" }
-  - { id: b, text: "Acquistare server più recenti e posizionarli in un rack a noleggio" }
+  - { id: b, text: "Eseguire ogni applicazione in un browser Web, senza server da nessuna parte" }
   - { id: c, text: "Sostituire tutti i server con laptop che sincronizzano i file tra loro" }
-  - { id: d, text: "Eseguire ogni applicazione in un browser Web, senza server da nessuna parte" }
+  - { id: d, text: "Acquistare server più recenti e posizionarli in un rack a noleggio" }
 explanation:
   correct: "Il cloud computing è l'erogazione di servizi di calcolo tramite Internet: server, archiviazione, database, rete, software e analisi. Il fornitore possiede e gestisce l'hardware e l'utente lo utilizza su richiesta."
   wrong:
-    b: Noleggiare spazio rack per i server acquistati è il colocation. Si acquista e si gestisce comunque l'hardware.
+    b: "I servizi cloud sono comunque eseguiti su server. Semplicemente non si possiedono né si gestiscono."
     c: I laptop che sincronizzano i file non forniscono server, database o gli altri servizi offerti dal cloud.
-    d: "I servizi cloud sono comunque eseguiti su server. Semplicemente non si possiedono né si gestiscono."
+    d: Noleggiare spazio rack per i server acquistati è il colocation. Si acquista e si gestisce comunque l'hardware.

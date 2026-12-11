@@ -3,7 +3,7 @@ id: dbx-l-3.1b
 exam: dbx-genai
 lang: pt-br
 title: "Componentes LangChain no Databricks na prática"
-summary: "['Wrappers de chat da plataforma chamam endpoints nomeados do Databricks sem código de pedido espalhado.', 'Componentes recuperadores dão um único dono aos parâmetros de índice.', 'O autologging do MLflow produz evidência de spans para diagnóstico de cadeias.', 'Modelos de prompt e parsers mantêm a cola do framework fina e testável.', 'Credenciais pertencem a mecanismos da plataforma, nunca a literais em notebooks.']"
+summary: "Wrappers de chat da plataforma chamam endpoints nomeados do Databricks sem código de pedido espalhado. Componentes recuperadores dão um único dono aos parâmetros de índice. O autologging do MLflow produz evidência de spans para diagnóstico de cadeias. Modelos de prompt e parsers mantêm a cola do framework fina e testável. Credenciais pertencem a mecanismos da plataforma, nunca a literais em notebooks."
 ---
 ## Cenário
 

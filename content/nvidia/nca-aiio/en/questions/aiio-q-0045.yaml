@@ -6,8 +6,8 @@ type: multi
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "placeholder scenario"
-question: "placeholder? (Choose two.)"
+scenario: "Training jobs run with links up everywhere, yet collective operations stall and tail latency swings wildly between runs. The fabric team is asked to define how the network will be run, not just cabled."
+question: "Which two items define a working AI fabric policy? (Choose two.)"
 options:
   - { id: a, text: "A loss and congestion policy configured end to end" }
   - { id: b, text: "A promise that link up proves job health" }
@@ -15,7 +15,7 @@ options:
   - { id: d, text: "Default settings left unchanged on every host" }
 answer: [a, c]
 explanation:
-  correct: "placeholder correct"
+  correct: "A loss and congestion policy configured end to end and tail latency and bandwidth budgets for collective patterns define how the fabric must behave. Link state proves negotiation only, and unchanged defaults rarely align across adapters and switches."
   wrong:
     b: "Link state proves negotiation only, not job level fabric health."
     d: "Defaults rarely align across adapters and switches for AI traffic."

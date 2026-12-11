@@ -4,14 +4,14 @@ lang: de
 scenario: "Eine VM wurde geloescht, aber die Kosten auf der Rechnung laufen weiter."
 question: "Was ist die wahrscheinlichste Ursache?"
 options:
-  - { id: a, text: "Geloeschte VMs werden 30 Tage lang weiter berechnet" }
-  - { id: b, text: "Die Region berechnet eine Gebuehr" }
-  - { id: c, text: "Zugehoerige Ressourcen wie verwaltete Datentraeger oder die oeffentliche IP-Adresse wurden nicht geloescht" }
-  - { id: d, text: "Das Abonnement wurde hochgestuft" }
-answer: [c]
+  - { id: a, text: "Die Region berechnet eine Gebuehr" }
+  - { id: b, text: "Geloeschte VMs werden 30 Tage lang weiter berechnet" }
+  - { id: c, text: "Das Abonnement wurde hochgestuft" }
+  - { id: d, text: "Zugehoerige Ressourcen wie verwaltete Datentraeger oder die oeffentliche IP-Adresse wurden nicht geloescht" }
+answer: [d]
 explanation:
   correct: "Datentraeger, IP-Adressen und andere VM-Ressourcen sind separat und werden so lange berechnet, bis sie geloescht werden."
   wrong:
-    a: "So funktioniert die VM-Abrechnung nicht."
-    b: "Gibt es nicht."
-    d: "Unrelevant."
+    a: "Gibt es nicht."
+    b: "So funktioniert die VM-Abrechnung nicht."
+    c: "Unrelevant."

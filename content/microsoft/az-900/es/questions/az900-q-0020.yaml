@@ -9,8 +9,8 @@ question: >
   ¿Dónde debe mirar primero el equipo?
 options:
   - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "La calculadora de precios de Azure" }
+  - { id: b, text: "La calculadora de precios de Azure" }
+  - { id: c, text: "Azure Advisor" }
   - { id: d, text: "El cumplimiento de Azure Policy" }
 explanation:
   correct: >
@@ -18,6 +18,6 @@ explanation:
     mantenimientos planificados y los avisos de estado de los servicios y regiones
     que usa, y puede enviar alertas.
   wrong:
-    b: "Advisor da recomendaciones de buenas prácticas, no el estado de incidencias en curso."
-    c: "La calculadora de precios estima costes. No tiene información de estado."
+    b: "La calculadora de precios estima costes. No tiene información de estado."
+    c: "Advisor da recomendaciones de buenas prácticas, no el estado de incidencias en curso."
     d: "El cumplimiento de directivas muestra qué recursos incumplen sus reglas, no caídas de Azure."

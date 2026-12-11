@@ -3,7 +3,7 @@ id: sap-l-3.1
 exam: sap-c03
 lang: es
 title: "Diseño según modelos de precios de AWS para cómputo: On-Demand, Reserved, Savings Plans y Spot"
-summary: "['On-Demand compra flexibilidad; los compromisos compran líneas base con descuento.', 'Spot solo es seguro donde la interrupción está diseñada.', 'Savings Plans comprometen dólares de cómputo; Reserved Instances comprometen formas.', 'El dimensionamiento correcto debe preceder al compromiso o los descuentos fijan el desperdicio.', 'La cobertura y el desperdicio son métricas recurrentes de gobernanza.']"
+summary: "On-Demand compra flexibilidad; los compromisos compran líneas base con descuento. Spot solo es seguro donde la interrupción está diseñada. Savings Plans comprometen dólares de cómputo; Reserved Instances comprometen formas. El dimensionamiento correcto debe preceder al compromiso o los descuentos fijan el desperdicio. La cobertura y el desperdicio son métricas recurrentes de gobernanza."
 ---
 
 ## Escenario

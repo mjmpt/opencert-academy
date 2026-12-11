@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-2.2]
 lang: en
 title: "Tailoring the required baseline: overlays, parameters and documented deviations"
-summary: "['Tailoring sets values and adds context, preserving the duty.', 'Deviations need approval, compensation and expiry.', 'Parameters must be measurable for assessment.', 'Overlays trace to risk or binding obligations.', 'Tailoring records stay current through monitoring reviews.']"
+summary: "Tailoring sets values and adds context, preserving the duty. Deviations need approval, compensation and expiry. Parameters must be measurable for assessment. Overlays trace to risk or binding obligations. Tailoring records stay current through monitoring reviews."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/b/final

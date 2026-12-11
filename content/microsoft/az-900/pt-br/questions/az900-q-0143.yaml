@@ -5,12 +5,12 @@ scenario: "Uma equipe financeira quer um email quando uma assinatura atingir 80%
 question: "O que ela deve configurar?"
 options:
   - { id: a, text: "Um bloqueio de recurso" }
-  - { id: b, text: "Uma tag" }
+  - { id: b, text: "Azure Arc" }
   - { id: c, text: "Um orçamento com um limite de alerta no Cost Management" }
-  - { id: d, text: "Azure Arc" }
+  - { id: d, text: "Uma tag" }
 explanation:
   correct: "Os orçamentos do Cost Management geram alertas nos limites que você define."
   wrong:
     a: "Impede a exclusão."
-    b: "Rotula os recursos."
-    d: "Gerenciamento híbrido."
+    b: "Gerenciamento híbrido."
+    d: "Rotula os recursos."

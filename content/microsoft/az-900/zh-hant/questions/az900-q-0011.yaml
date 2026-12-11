@@ -7,13 +7,13 @@ question: >
   該團隊應該使用下列哪一個選項？
 options:
   - { id: a, text: "可用性設定集 (Availability set)" }
-  - { id: b, text: "Azure 虛擬機器擴展集 (Virtual Machine Scale Sets)" }
-  - { id: c, text: "Azure 虛擬桌面 (Azure Virtual Desktop)" }
-  - { id: d, text: "為每個現有 VM 使用較大的 VM 尺寸" }
+  - { id: b, text: "Azure 虛擬桌面 (Azure Virtual Desktop)" }
+  - { id: c, text: "為每個現有 VM 使用較大的 VM 尺寸" }
+  - { id: d, text: "Azure 虛擬機器擴展集 (Virtual Machine Scale Sets)" }
 explanation:
   correct: >
     虛擬機器擴展集可管理一組具有負載平衡功能的 VM，並能根據需求或排程自動增加或減少執行個體數量。
   wrong:
     a: 可用性設定集會將 VM 分散跨越容錯網域和更新網域，但它不會新增或移除 VM。
-    c: Azure 虛擬桌面會向使用者提供桌面與應用程式。它不會調整 API 階層的規模。
-    d: 調整大小會讓每個 VM 變得更大。它不會新增執行個體，且需要重新開機。
+    b: Azure 虛擬桌面會向使用者提供桌面與應用程式。它不會調整 API 階層的規模。
+    c: 調整大小會讓每個 VM 變得更大。它不會新增執行個體，且需要重新開機。

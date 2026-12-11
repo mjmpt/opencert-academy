@@ -5,12 +5,12 @@ scenario: "財務チームは、サブスクリプションの月額支出上限
 question: "何を構成する必要がありますか。"
 options:
   - { id: a, text: "リソースロック" }
-  - { id: b, text: "タグ" }
+  - { id: b, text: "Azure Arc" }
   - { id: c, text: "Cost Managementでのアラートしきい値を持つ予算（Budget）" }
-  - { id: d, text: "Azure Arc" }
+  - { id: d, text: "タグ" }
 explanation:
   correct: "Cost Managementの予算機能では、設定したしきい値でアラートを発生させることができます。"
   wrong:
     a: "削除を防止します。"
-    b: "リソースにラベル付けします。"
-    d: "ハイブリッド管理です。"
+    b: "ハイブリッド管理です。"
+    d: "リソースにラベル付けします。"

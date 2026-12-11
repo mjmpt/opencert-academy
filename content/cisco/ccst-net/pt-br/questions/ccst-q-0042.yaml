@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um uplink de fibra óptica permanece apagado. Os módulos instalados são LC multimodo em uma ponta e peças monomodo são encontradas na caixa de sobressalentes."
 question: "Qual regra de manuseio evita o erro provável?"
 options:
-  - { id: a, text: "Combinar o modo da fibra e o tipo de conector nas duas pontas e manter a polaridade correta" }
-  - { id: b, text: "Qualquer cordão LC funciona com qualquer módulo" }
-  - { id: c, text: "Dobrar a fibra com força para encurtar o percurso" }
-  - { id: d, text: "Tocar as faces dos conectores para testar a limpeza" }
+  - { id: a, text: "Qualquer cordão LC funciona com qualquer módulo" }
+  - { id: b, text: "Dobrar a fibra com força para encurtar o percurso" }
+  - { id: c, text: "Tocar as faces dos conectores para testar a limpeza" }
+  - { id: d, text: "Combinar o modo da fibra e o tipo de conector nas duas pontas e manter a polaridade correta" }
 explanation:
   correct: "Modo, conector e polaridade devem concordar de ponta a ponta para que um enlace de fibra transporte luz corretamente."
   wrong:
-    b: "O formato LC por si só não garante compatibilidade de modo."
-    c: "Dobras acentuadas causam perda de sinal e podem danificar a fibra."
-    d: "As faces dos conectores devem permanecer limpas e sem contato com a oleosidade da pele."
+    a: "O formato LC por si só não garante compatibilidade de modo."
+    b: "Dobras acentuadas causam perda de sinal e podem danificar a fibra."
+    c: "As faces dos conectores devem permanecer limpas e sem contato com a oleosidade da pele."

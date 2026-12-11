@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Unternehmen moechte getrennte Abrechnungen fuer seine Einzelhandels- und Grosshandelssparten in Azure."
 question: "Was ist der einfachste Weg?"
 options:
-  - { id: a, text: "Getrennte Ressourcensperren" }
-  - { id: b, text: "Getrennte Abonnements fuer jede Sparte" }
-  - { id: c, text: "Getrennte Verfuegbarkeitszonen" }
-  - { id: d, text: "Getrennte Entra ID-Mandanten fuer jede VM" }
-answer: [b]
+  - { id: a, text: "Getrennte Verfuegbarkeitszonen" }
+  - { id: b, text: "Getrennte Entra ID-Mandanten fuer jede VM" }
+  - { id: c, text: "Getrennte Abonnements fuer jede Sparte" }
+  - { id: d, text: "Getrennte Ressourcensperren" }
+answer: [c]
 explanation:
   correct: "Abonnements stellen eine Abrechnungsgrenze dar; jedes erhaelt eine eigene Rechnung und eigene Kostenberichte."
   wrong:
-    a: "Sperren haben keine Auswirkung auf die Abrechnung."
-    c: "Physikalische Ausfallsicherheit, keine Abrechnung."
-    d: "Unnoetig und falsche Ebene."
+    a: "Physikalische Ausfallsicherheit, keine Abrechnung."
+    b: "Unnoetig und falsche Ebene."
+    d: "Sperren haben keine Auswirkung auf die Abrechnung."

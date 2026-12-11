@@ -4,13 +4,13 @@ lang: ar
 scenario: "يريد مسؤول تطبيق سطح مكتب مجاني لتصفح حاويات الكائنات وتحميل مجلد باستخدام واجهة مستسوم رسومية (GUI)."
 question: "ما هي الأداة المناسبة؟"
 options:
-  - { id: a, text: "AzCopy" }
-  - { id: b, text: "Azure File Sync" }
-  - { id: c, text: "Azure Storage Explorer" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Storage Explorer" }
+  - { id: c, text: "AzCopy" }
+  - { id: d, text: "Azure File Sync" }
 explanation:
   correct: "تعد Storage Explorer أداة رسومية لإدارة بيانات التخزين."
   wrong:
-    a: "أداة سطر أوامر."
-    b: "مزامنة الخوادم."
-    d: "ترحيل أحمال العمل."
+    a: "ترحيل أحمال العمل."
+    c: "أداة سطر أوامر."
+    d: "مزامنة الخوادم."

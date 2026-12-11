@@ -11,16 +11,16 @@ scenario: "kubectl commands hang while existing pods keep running normally."
 question: "Which component probe should be checked first?"
 options:
   - { id: a, text: "Scheduler binding events only" }
-  - { id: b, text: "API server health endpoints /healthz and /readyz" }
-  - { id: c, text: "Ingress controller pod logs" }
-  - { id: d, text: "Metrics server top output" }
-answer: [b]
+  - { id: b, text: "Ingress controller pod logs" }
+  - { id: c, text: "Metrics server top output" }
+  - { id: d, text: "API server health endpoints /healthz and /readyz" }
+answer: [d]
 explanation:
   correct: "Hanging kubectl access localises to API responsiveness through its health endpoints before deeper component theories."
   wrong:
     a: "Scheduler faults pend new pods while kubectl reads still work."
-    c: "Edge logs cannot explain control plane API hangs."
-    d: "Metrics availability does not gate kubectl responsiveness."
+    b: "Edge logs cannot explain control plane API hangs."
+    c: "Metrics availability does not gate kubectl responsiveness."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"

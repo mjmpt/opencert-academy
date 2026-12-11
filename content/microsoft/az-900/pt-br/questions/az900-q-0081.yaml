@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um web app substitui automaticamente uma instância com falha e envia um alerta à equipe, sem nenhum passo manual."
 question: "Qual parte da capacidade de gerenciamento isso mostra?"
 options:
-  - { id: a, text: "Gerenciamento na nuvem pelo portal" }
+  - { id: a, text: "Preço baseado em consumo" }
   - { id: b, text: "Governança com políticas" }
-  - { id: c, text: "Preço baseado em consumo" }
+  - { id: c, text: "Gerenciamento na nuvem pelo portal" }
   - { id: d, text: "Gerenciamento da nuvem: monitoramento automático e autorrecuperação" }
 explanation:
   correct: "O gerenciamento da nuvem inclui o autoscale, a substituição de recursos com falha e os alertas sobre métricas."
   wrong:
-    a: "É o uso manual de ferramentas."
+    a: "Trata do custo."
     b: "Trata da conformidade."
-    c: "Trata do custo."
+    c: "É o uso manual de ferramentas."

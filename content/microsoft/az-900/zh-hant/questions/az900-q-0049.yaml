@@ -6,14 +6,14 @@ scenario: >
 question: >
   哪一項服務能滿足這些需求？
 options:
-  - { id: a, text: "具備雲端分層的 Azure File Sync" }
-  - { id: b, text: "從每個校區執行一次的 AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: a, text: "Azure Storage Explorer" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "從每個校區執行一次的 AzCopy" }
+  - { id: d, text: "具備雲端分層的 Azure File Sync" }
 explanation:
   correct: >
     Azure File Sync 使 Windows 檔案伺服器與 Azure 檔案共用保持同步。雲端分層將經常使用的檔案保留在本地伺服器上，其餘檔案僅留在 Azure 中，同時使用者可保留熟悉的伺服器。
   wrong:
-    b: AzCopy 可複製資料，但一次性複製無法讓三台伺服器保持同步。
-    c: Data Box 離線運送資料一次，之後不會使伺服器保持同步。
-    d: Storage Explorer是用於管理儲存體的圖形工具，它不會同步檔案伺服器。
+    a: Storage Explorer是用於管理儲存體的圖形工具，它不會同步檔案伺服器。
+    b: Data Box 離線運送資料一次，之後不會使伺服器保持同步。
+    c: AzCopy 可複製資料，但一次性複製無法讓三台伺服器保持同步。

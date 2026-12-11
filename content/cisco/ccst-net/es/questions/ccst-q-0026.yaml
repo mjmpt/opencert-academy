@@ -4,13 +4,13 @@ lang: es
 scenario: "Un enlace gigabit de escritorio negocia solo 100 Mbit/s después de que un cable resulta aplastado debajo de una silla. Mover la PC no ayuda."
 question: "¿Qué explicación sobre el cable se ajusta mejor a la caída de velocidad?"
 options:
-  - { id: a, text: "Los teléfonos IP siempre limitan todo enlace de escritorio a 100 Mbit/s" }
+  - { id: a, text: "Los puertos del switch ignoran la categoría del cable y el estado de los pares" }
   - { id: b, text: "Los pares dañados pueden forzar el retroceso desde la señalización gigabit de cuatro pares" }
-  - { id: c, text: "Los puertos del switch ignoran la categoría del cable y el estado de los pares" }
-  - { id: d, text: "La polaridad de la fibra afecta la velocidad del enlace de cobre" }
+  - { id: c, text: "La polaridad de la fibra afecta la velocidad del enlace de cobre" }
+  - { id: d, text: "Los teléfonos IP siempre limitan todo enlace de escritorio a 100 Mbit/s" }
 explanation:
   correct: "La señalización gigabit utiliza cuatro pares, por lo que el daño por aplastamiento en un par puede forzar el retroceso al funcionamiento a 100 Mbit/s."
   wrong:
-    a: "La presencia de un teléfono no impone un límite universal de 100 Mbit/s en los enlaces de escritorio."
-    c: "La velocidad negociada refleja el estado del cable y los límites de categoría."
-    d: "La polaridad de la fibra no cumple ninguna función en un enlace de cobre."
+    a: "La velocidad negociada refleja el estado del cable y los límites de categoría."
+    c: "La polaridad de la fibra no cumple ninguna función en un enlace de cobre."
+    d: "La presencia de un teléfono no impone un límite universal de 100 Mbit/s en los enlaces de escritorio."

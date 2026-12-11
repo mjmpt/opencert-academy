@@ -4,13 +4,13 @@ lang: it
 scenario: "Un blob viene spostato nel livello cool e cancellato dopo 10 giorni."
 question: "Quali conseguenze si ripercuotono sulla fatturazione?"
 options:
-  - { id: a, text: "Nessun costo extra; il livello cool non prevede periodi minimi" }
-  - { id: b, text: "Il blob viene ripristinato automaticamente" }
+  - { id: a, text: "Il blob viene ripristinato automaticamente" }
+  - { id: b, text: "Nessun costo extra; il livello cool non prevede periodi minimi" }
   - { id: c, text: "Si applica un costo di eliminazione anticipata per i giorni rimanenti del periodo minimo di 30 giorni" }
   - { id: d, text: "L'account viene convertito automaticamente nel livello hot" }
 explanation:
   correct: "I livelli cool, cold e archive prevedono periodi minimi di conservazione rispettivamente di 30, 90 e 180 giorni, con costi in caso di eliminazione anticipata."
   wrong:
-    a: "Il livello cool prevede un periodo minimo."
-    b: "Non è una regola di fatturazione."
+    a: "Non è una regola di fatturazione."
+    b: "Il livello cool prevede un periodo minimo."
     d: "Non è così che funzionano i livelli."

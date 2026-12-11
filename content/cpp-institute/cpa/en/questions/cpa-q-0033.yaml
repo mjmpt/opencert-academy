@@ -10,15 +10,15 @@ scenario: "Nested branches without braces decide whether a fee is charged."
 question: "With a true and b false, which statement runs?\n\n```cpp\nif (a)\n    if (b)\n        chargePremium();\nelse\n    chargeStandard();\n```"
 options:
   - { id: a, text: "chargePremium only" }
-  - { id: b, text: "chargeStandard only" }
-  - { id: c, text: "Both calls" }
+  - { id: b, text: "Both calls" }
+  - { id: c, text: "chargeStandard only" }
   - { id: d, text: "Neither call" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "The else binds to the nearest unmatched if, which is the inner if (b), so a false b selects chargeStandard."
   wrong:
     a: "chargePremium requires b true inside the outer branch, but b is false."
-    c: "The branches are alternatives under the if structure; both bodies cannot run for one evaluation."
+    b: "The branches are alternatives under the if structure; both bodies cannot run for one evaluation."
     d: "The outer condition a is true and the inner else path selects chargeStandard."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp

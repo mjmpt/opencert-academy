@@ -9,17 +9,17 @@ lang: en
 scenario: "Three environments need the same network and database design with different CIDR ranges, instance sizes and compliance tags. Copying templates per environment has already caused divergence."
 question: "Which template design avoids forked environment templates?"
 options:
-  - { id: a, text: "One parameterised template set per layer, with environment values supplied as parameters and secrets referenced from a secrets store" }
+  - { id: a, text: "Hard coded production values with staging edits applied in the console" }
   - { id: b, text: "One template per environment edited independently by each team" }
   - { id: c, text: "Console creation per environment from a checklist" }
-  - { id: d, text: "Hard coded production values with staging edits applied in the console" }
-answer: [a]
+  - { id: d, text: "One parameterised template set per layer, with environment values supplied as parameters and secrets referenced from a secrets store" }
+answer: [d]
 explanation:
   correct: "Parameterisation carries environment variation while module logic stays shared, preventing fork divergence and keeping secrets out of templates."
   wrong:
+    a: "Hard coded values plus console edits guarantee production and staging differences."
     b: "Independent per environment templates diverge as soon as edits land unevenly."
     c: "Console checklists recreate manual drift per environment."
-    d: "Hard coded values plus console edits guarantee production and staging differences."
 sources:
   - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
     title: "What is CloudFormation (AWS)"

@@ -9,17 +9,17 @@ lang: en
 scenario: "A derived class inherits publicly from a base with a public read operation."
 question: "From outside code through the derived type, what access does the inherited read operation have?"
 options:
-  - { id: a, text: "Private, because inheritance hides base members" }
-  - { id: b, text: "Public, preserved by public inheritance" }
-  - { id: c, text: "Protected in every derived class" }
-  - { id: d, text: "Inaccessible because base subobjects are private" }
-answer: [b]
+  - { id: a, text: "Protected in every derived class" }
+  - { id: b, text: "Private, because inheritance hides base members" }
+  - { id: c, text: "Inaccessible because base subobjects are private" }
+  - { id: d, text: "Public, preserved by public inheritance" }
+answer: [d]
 explanation:
   correct: "Public inheritance transforms inherited members identity wise, so public base members stay public in the derived interface."
   wrong:
-    a: "Hiding by name in derived scope is separate from access transformation; public inheritance preserves public access."
-    c: "Protected is the outcome under protected inheritance, not under the public specifier asked here."
-    d: "The base subobject is part of the derived object, and public inherited members remain reachable through the derived type."
+    a: "Protected is the outcome under protected inheritance, not under the public specifier asked here."
+    b: "Hiding by name in derived scope is separate from access transformation; public inheritance preserves public access."
+    c: "The base subobject is part of the derived object, and public inherited members remain reachable through the derived type."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/inheritance-cpp
     title: "Inheritance (Microsoft Learn)"

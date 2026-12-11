@@ -15,16 +15,16 @@ scenario: |
 question: Fill in the blank with the `std::vector` member function name that performs bounds checking.
 options:
   - { id: a, text: "at" }
-  - { id: b, text: "get" }
-  - { id: c, text: "operator[]" }
+  - { id: b, text: "operator[]" }
+  - { id: c, text: "get" }
   - { id: d, text: "back" }
 answer:
   - a
 explanation:
   correct: "`std::vector::at(idx)` checks whether `idx < size()` and throws `std::out_of_range` if the index is invalid."
   wrong:
-    b: "`std::vector` does not have a `get()` member function."
-    c: "`operator[]` (used as `scores[idx]`) performs no bounds checking and causes undefined behavior when `idx` is out of range."
+    b: "`operator[]` (used as `scores[idx]`) performs no bounds checking and causes undefined behavior when `idx` is out of range."
+    c: "`std::vector` does not have a `get()` member function."
     d: "`back()` returns a reference to the last element and takes no index argument."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class

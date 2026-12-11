@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-4.2]
 lang: en
 title: "Scaling online serving with autoscaling and replica bounds"
-summary: "['Autoscaling operates between min and max replicas.', 'Dedicated resources keep a minimum of one by default.', 'Maximums must fit quota for the shape and region.', 'Targets come from the measured latency knee.', 'Warmup time needs a surge plan.']"
+summary: "Autoscaling operates between min and max replicas. Dedicated resources keep a minimum of one by default. Maximums must fit quota for the shape and region. Targets come from the measured latency knee. Warmup time needs a surge plan."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling

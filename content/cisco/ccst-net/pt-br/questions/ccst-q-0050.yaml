@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um PC é movido para uma nova tomada de rede na parede na mesma VLAN. Minutos depois, o tráfego funciona sem alterações do administrador."
 question: "Qual mecanismo provavelmente restabeleceu o encaminhamento?"
 options:
-  - { id: a, text: "O próximo quadro de saída reaprendeu o MAC na nova porta" }
-  - { id: b, text: "O switch reiniciou automaticamente" }
-  - { id: c, text: "Um trunk de VLAN foi criado" }
-  - { id: d, text: "O DHCP mudou a sub-rede" }
+  - { id: a, text: "O DHCP mudou a sub-rede" }
+  - { id: b, text: "O próximo quadro de saída reaprendeu o MAC na nova porta" }
+  - { id: c, text: "O switch reiniciou automaticamente" }
+  - { id: d, text: "Um trunk de VLAN foi criado" }
 explanation:
   correct: "O aprendizado de origem atualiza a porta de um dispositivo movido no seu próximo quadro transmitido."
   wrong:
-    b: "Nenhuma reinicialização é necessária para o comportamento normal de reaprendizado."
-    c: "Movimentações na mesma VLAN não exigem alteração de trunk."
-    d: "Uma mudança de sub-rede quebraria o endereçamento em vez de corrigi-lo silenciosamente."
+    a: "Uma mudança de sub-rede quebraria o endereçamento em vez de corrigi-lo silenciosamente."
+    c: "Nenhuma reinicialização é necessária para o comportamento normal de reaprendizado."
+    d: "Movimentações na mesma VLAN não exigem alteração de trunk."

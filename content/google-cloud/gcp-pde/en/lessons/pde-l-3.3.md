@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-3.3]
 lang: en
 title: "Using a data lake: Cloud Storage layout, zones and file formats"
-summary: "['Object prefixes are the lake layout and the billing boundary.', 'Zones encode trust from immutable raw evidence to curated data.', 'Columnar compaction makes cleaned zones readable by many engines.', 'Lifecycle rules cool and expire data by zone automatically.', 'Landing jobs enforce conventions so humans do not improvise them.']"
+summary: "Object prefixes are the lake layout and the billing boundary. Zones encode trust from immutable raw evidence to curated data. Columnar compaction makes cleaned zones readable by many engines. Lifecycle rules cool and expire data by zone automatically. Landing jobs enforce conventions so humans do not improvise them."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/storage/docs/storage-classes

@@ -10,16 +10,16 @@ scenario: "A command-line tool includes <cstdlib> and needs to return the standa
 question: "Complete the return statement: return ____;"
 options:
   - { id: a, text: "EXIT_FAILURE" }
-  - { id: b, text: "EXIT_SUCCESS" }
-  - { id: c, text: "exit_failure" }
-  - { id: d, text: "NULL" }
+  - { id: b, text: "NULL" }
+  - { id: c, text: "EXIT_SUCCESS" }
+  - { id: d, text: "exit_failure" }
 answer: [a]
 explanation:
   correct: "EXIT_FAILURE is the uppercase macro defined in <cstdlib> that represents a non-zero failure exit status."
   wrong:
-    b: "EXIT_SUCCESS indicates successful execution (0), not an error."
-    c: "C++ macros are case-sensitive; exit_failure is not defined in <cstdlib>."
-    d: "NULL is a null pointer constant, not an exit status macro."
+    b: "NULL is a null pointer constant, not an exit status macro."
+    c: "EXIT_SUCCESS indicates successful execution (0), not an error."
+    d: "C++ macros are case-sensitive; exit_failure is not defined in <cstdlib>."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
     title: "main function and command-line arguments (Microsoft Learn C++)"

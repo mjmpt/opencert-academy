@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-4.1]
 lang: en
 title: "Safe rollout: traffic splits, rolling deployment and rollback"
-summary: "['Traffic splits allocate live traffic by version.', 'Slice rules must keep segments comparable.', 'Predeclared signals gate each ramp step.', 'Registered versions make rollback repeatable.', 'Rehearsal turns rollback into an operation.']"
+summary: "Traffic splits allocate live traffic by version. Slice rules must keep segments comparable. Predeclared signals gate each ramp step. Registered versions make rollback repeatable. Rehearsal turns rollback into an operation."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api

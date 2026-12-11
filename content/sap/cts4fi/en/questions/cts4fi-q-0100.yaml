@@ -10,17 +10,17 @@ lang: en
 scenario: "Consultants consumed services in March but the supplier invoice arrives in April."
 question: "Which posting places the cost in the correct period?"
 options:
-  - { id: a, text: "Waiting for the April invoice and expensing it then" }
-  - { id: b, text: "An accrual recognising the consumed services in March" }
-  - { id: c, text: "A deferral shifting a prepaid amount into March" }
-  - { id: d, text: "Locking March so the cost falls into April" }
-answer: [b]
+  - { id: a, text: "An accrual recognising the consumed services in March" }
+  - { id: b, text: "Waiting for the April invoice and expensing it then" }
+  - { id: c, text: "Locking March so the cost falls into April" }
+  - { id: d, text: "A deferral shifting a prepaid amount into March" }
+answer: [a]
 explanation:
   correct: "Accrual postings recognise expenses in the period they belong to regardless of invoice timing, with reversal discipline when the invoice arrives."
   wrong:
-    a: "Invoice timing must not move consumption into the wrong period."
-    c: "Deferrals shift prepaid or received amounts, the opposite timing problem."
-    d: "Locking periods protects finished truth and must follow accruals."
+    b: "Invoice timing must not move consumption into the wrong period."
+    c: "Locking periods protects finished truth and must follow accruals."
+    d: "Deferrals shift prepaid or received amounts, the opposite timing problem."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
     title: "Configuring Header and Line Items of FI Documents (SAP Learning)"

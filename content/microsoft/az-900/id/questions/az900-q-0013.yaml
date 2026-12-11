@@ -7,13 +7,13 @@ question: >
   Tier akses blob manakah yang sesuai?
 options:
   - { id: a, text: "Hot" }
-  - { id: b, text: "Cool" }
+  - { id: b, text: "Archive" }
   - { id: c, text: "Cold" }
-  - { id: d, text: "Archive" }
+  - { id: d, text: "Cool" }
 explanation:
   correct: >
     Tier archive memiliki biaya penyimpanan terendah dan cocok untuk data yang disimpan dalam waktu lama dan jarang dibaca. Membaca blob yang di-archive memerlukan rehidrasi, yang dapat memakan waktu berjam-jam, dan perusahaan dapat menunggu selama beberapa hari.
   wrong:
     a: Hot memiliki biaya penyimpanan tertinggi dan cocok untuk data yang sering dibaca.
-    b: Cool lebih murah daripada hot tetapi lebih mahal untuk disimpan daripada archive. Ini cocok untuk data yang jarang dibaca.
     c: Cold lebih mahal untuk disimpan daripada archive. Ini cocok untuk data yang jarang dibaca tetapi harus tetap online.
+    d: Cool lebih murah daripada hot tetapi lebih mahal untuk disimpan daripada archive. Ini cocok untuk data yang jarang dibaca.

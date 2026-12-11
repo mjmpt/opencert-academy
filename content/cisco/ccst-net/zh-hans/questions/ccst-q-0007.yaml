@@ -5,12 +5,12 @@ scenario: "商店收银机与同一栋楼内的刷卡终端通信，未经过路
 question: "两个范围应如何命名？"
 options:
   - { id: a, text: "商店流量是 LAN 流量，仓库流量跨越 WAN 路径" }
-  - { id: b, text: "两者都是 PAN 流量" }
-  - { id: c, text: "两者都只是 MAN 流量" }
-  - { id: d, text: "商店流量是 WAN，仓库流量是 PAN" }
+  - { id: b, text: "两者都只是 MAN 流量" }
+  - { id: c, text: "商店流量是 WAN，仓库流量是 PAN" }
+  - { id: d, text: "两者都是 PAN 流量" }
 explanation:
   correct: "同一栋由同一方管理的建筑构成 LAN，而跨城镇的运营商或 VPN 可达属于 WAN 范围。"
   wrong:
-    b: "PAN 只覆盖一个人周围的数米范围，不覆盖商店系统。"
-    c: "MAN 是城市网络服务，不表示商店内的 LAN。"
-    d: "该选项颠倒了两个范围。"
+    b: "MAN 是城市网络服务，不表示商店内的 LAN。"
+    c: "该选项颠倒了两个范围。"
+    d: "PAN 只覆盖一个人周围的数米范围，不覆盖商店系统。"

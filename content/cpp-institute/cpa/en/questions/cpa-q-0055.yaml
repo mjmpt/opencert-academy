@@ -9,17 +9,17 @@ lang: en
 scenario: "A show helper takes a value and an optional width with a default in its declaration."
 question: "Which call is legal under int show declaration int show(int value, int width = 8);?"
 options:
-  - { id: a, text: "show()" }
-  - { id: b, text: "show(3)" }
-  - { id: c, text: "show(width = 8)" }
-  - { id: d, text: "show(3, 4, 5)" }
-answer: [b]
+  - { id: a, text: "show(3, 4, 5)" }
+  - { id: b, text: "show()" }
+  - { id: c, text: "show(3)" }
+  - { id: d, text: "show(width = 8)" }
+answer: [c]
 explanation:
   correct: "One argument is supplied and the trailing width default 8 fills the omitted parameter."
   wrong:
-    a: "value has no default, so a zero argument call cannot complete the parameter list."
-    c: "Positional calls cannot skip the first parameter by naming a default for a later one in this form."
-    d: "Three arguments exceed the two parameter list, defaults notwithstanding."
+    a: "Three arguments exceed the two parameter list, defaults notwithstanding."
+    b: "value has no default, so a zero argument call cannot complete the parameter list."
+    d: "Positional calls cannot skip the first parameter by naming a default for a later one in this form."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"

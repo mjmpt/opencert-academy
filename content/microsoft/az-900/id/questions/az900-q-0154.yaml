@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang admin dengan banyak skrip Windows PowerShell yang ada ingin mengelola Azure dengan gaya yang sama."
 question: "Alat manakah yang sesuai?"
 options:
-  - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Azure portal" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Azure PowerShell (modul Az)" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure CLI" }
+  - { id: c, text: "Azure PowerShell (modul Az)" }
+  - { id: d, text: "Azure portal" }
 explanation:
   correct: "Azure PowerShell menyediakan cmdlet berformat verb-noun untuk Azure."
   wrong:
-    a: "Berfungsi, tetapi menggunakan perintah az, bukan cmdlet."
-    b: "Tidak menggunakan skrip."
-    c: "Rekomendasi."
+    a: "Rekomendasi."
+    b: "Berfungsi, tetapi menggunakan perintah az, bukan cmdlet."
+    d: "Tidak menggunakan skrip."

@@ -9,17 +9,17 @@ lang: en
 scenario: "A company with 30 subscriptions wants one policy applied to all of them at once."
 question: "Where should the policy be assigned?"
 options:
-  - { id: a, text: "A management group that contains the subscriptions" }
+  - { id: a, text: "An availability zone" }
   - { id: b, text: "Each resource separately" }
-  - { id: c, text: "A resource group" }
-  - { id: d, text: "An availability zone" }
-answer: [a]
+  - { id: c, text: "A management group that contains the subscriptions" }
+  - { id: d, text: "A resource group" }
+answer: [c]
 explanation:
   correct: "Policies and roles on a management group are inherited by all subscriptions under it."
   wrong:
+    a: "Not a management scope."
     b: "Too much work."
-    c: "Covers one group only."
-    d: "Not a management scope."
+    d: "Covers one group only."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/governance/management-groups/overview
     title: "What are Azure management groups? (Microsoft Learn)"

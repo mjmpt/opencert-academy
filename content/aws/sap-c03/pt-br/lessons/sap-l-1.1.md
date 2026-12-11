@@ -3,7 +3,7 @@ id: sap-l-1.1
 exam: sap-c03
 lang: pt-br
 title: "Projetar arquiteturas pensadas para a nuvem: princípios e o Well-Architected Framework"
-summary: "['O projeto em nuvem substitui a capacidade fixa de pico por capacidade elástica que acompanha a demanda.', 'Camadas sem estado, verificações de integridade e várias Availability Zones tornam suportável a falha de um componente.', 'Os pilares do Well-Architected estruturam a revisão em operações, segurança, confiabilidade, desempenho, custo e sustentabilidade.', 'Backups só contam quando uma restauração foi testada e cronometrada.', 'Infrastructure as code torna a reconstrução em uma segunda Region um procedimento, e não um projeto.']"
+summary: "O projeto em nuvem substitui a capacidade fixa de pico por capacidade elástica que acompanha a demanda. Camadas sem estado, verificações de integridade e várias Availability Zones tornam suportável a falha de um componente. Os pilares do Well-Architected estruturam a revisão em operações, segurança, confiabilidade, desempenho, custo e sustentabilidade. Backups só contam quando uma restauração foi testada e cronometrada. Infrastructure as code torna a reconstrução em uma segunda Region um procedimento, e não um projeto."
 ---
 
 ## Cenário

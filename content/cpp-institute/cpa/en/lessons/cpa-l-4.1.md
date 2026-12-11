@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-4.1]
 lang: en
 title: "Declaring and initialising pointers to variables, objects, functions and aggregates"
-summary: "['A pointer variable stores the address of an object of a compatible type.', 'Initialisation with the address operator binds the pointer to a live object.', 'nullptr is the typed null value for a pointer with no pointee.', 'Arrays decay to pointers to their first element in most expressions.', 'Function pointers store function addresses and are called through the pointer.']"
+summary: "A pointer variable stores the address of an object of a compatible type. Initialisation with the address operator binds the pointer to a live object. nullptr is the typed null value for a pointer with no pointee. Arrays decay to pointers to their first element in most expressions. Function pointers store function addresses and are called through the pointer."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

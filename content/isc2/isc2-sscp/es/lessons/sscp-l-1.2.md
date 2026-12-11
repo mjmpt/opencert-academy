@@ -3,7 +3,7 @@ id: sscp-l-1.2
 exam: isc2-sscp
 lang: es
 title: "Conceptos centrales de seguridad: CIA, amenazas y defensa en profundidad"
-summary: "['La confidencialidad, la integridad y la disponibilidad describen qué debe proteger un control.', 'Las amenazas explotan vulnerabilidades, y el riesgo combina probabilidad con impacto.', 'La defensa en profundidad superpone controles independientes para que un solo fallo no abra la ruta.', 'El privilegio mínimo y la separación de funciones limitan lo que puede hacer cualquier identidad.', 'Las decisiones de seguridad equilibran la protección frente a la usabilidad, el costo y el trabajo legítimo.']"
+summary: "La confidencialidad, la integridad y la disponibilidad describen qué debe proteger un control. Las amenazas explotan vulnerabilidades, y el riesgo combina probabilidad con impacto. La defensa en profundidad superpone controles independientes para que un solo fallo no abra la ruta. El privilegio mínimo y la separación de funciones limitan lo que puede hacer cualquier identidad. Las decisiones de seguridad equilibran la protección frente a la usabilidad, el costo y el trabajo legítimo."
 ---
 
 ## Escenario

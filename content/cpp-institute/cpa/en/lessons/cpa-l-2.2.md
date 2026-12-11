@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-2.2]
 lang: en
 title: "Multiple selection with switch, case and default"
-summary: "['A switch tests one controlling value against constant case labels.', 'Execution falls through case groups until a break or another exit intervenes.', 'The default label handles every value that matches no case.', 'Case labels must be compile time constants and must be unique in one switch.', 'A switch on a scoped enum is exhaustive in intent when every enumerator is covered.']"
+summary: "A switch tests one controlling value against constant case labels. Execution falls through case groups until a break or another exit intervenes. The default label handles every value that matches no case. Case labels must be compile time constants and must be unique in one switch. A switch on a scoped enum is exhaustive in intent when every enumerator is covered."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

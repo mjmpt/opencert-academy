@@ -4,12 +4,12 @@ lang: fr
 scenario: "Un lecteur de codes-barres d'entrepôt est lent dans une allée. Les barres de signal semblent élevées. La cellule dessert de nombreux clients."
 question: "Quels deux éléments de preuve aident le plus à diagnostiquer la cellule ? (Choisissez-en deux.)"
 options:
-  - { id: a, text: "Utilisation du canal et comportement des retransmissions" }
-  - { id: b, text: "Débit négocié et bande du client" }
-  - { id: c, text: "Niveau de toner de l'imprimante" }
-  - { id: d, text: "Historique de position des chaises de bureau" }
+  - { id: a, text: "Niveau de toner de l'imprimante" }
+  - { id: b, text: "Historique de position des chaises de bureau" }
+  - { id: c, text: "Débit négocié et bande du client" }
+  - { id: d, text: "Utilisation du canal et comportement des retransmissions" }
 explanation:
   correct: "L'utilisation du canal, les retransmissions, la bande et le débit négocié révèlent une pression sur le temps d'antenne partagé que les barres de signal masquent."
   wrong:
-    c: "Le niveau de toner est sans rapport avec les performances radio."
-    d: "L'historique des chaises ne mesure ni le spectre ni les capacités du client."
+    a: "Le niveau de toner est sans rapport avec les performances radio."
+    b: "L'historique des chaises ne mesure ni le spectre ni les capacités du client."

@@ -3,7 +3,7 @@ id: sap-l-5.3
 exam: sap-c03
 lang: es
 title: "Diseño de soluciones de observabilidad y supervisión: métricas, logs, trazas y SLO"
-summary: "['Los síntomas ganan a las constantes de infraestructura para buscar personas.', 'Los logs deben sobrevivir a las instancias que los produjeron.', 'Las trazas localizan la dependencia que las métricas solo sospechan.', 'Los presupuestos de errores convierten la confiabilidad en gobernadora de liberaciones.', 'Las señales de observabilidad son arquitectura tasada como cualquier carga.']"
+summary: "Los síntomas ganan a las constantes de infraestructura para buscar personas. Los logs deben sobrevivir a las instancias que los produjeron. Las trazas localizan la dependencia que las métricas solo sospechan. Los presupuestos de errores convierten la confiabilidad en gobernadora de liberaciones. Las señales de observabilidad son arquitectura tasada como cualquier carga."
 ---
 
 ## Escenario

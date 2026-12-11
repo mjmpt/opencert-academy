@@ -4,13 +4,13 @@ lang: es
 scenario: "Un traceroute muestra saltos que responden, luego asteriscos y después el destino respondiendo en el salto final."
 question: "¿Cómo deben interpretarse los asteriscos?"
 options:
-  - { id: a, text: "Las respuestas de diagnóstico intermedias fueron filtradas o no respondidas mientras el reenvío continuaba" }
-  - { id: b, text: "Se demuestra que el salto silencioso está inactivo" }
-  - { id: c, text: "El destino es inalcanzable" }
-  - { id: d, text: "Se demuestran bucles de enrutamiento" }
+  - { id: a, text: "El destino es inalcanzable" }
+  - { id: b, text: "Se demuestran bucles de enrutamiento" }
+  - { id: c, text: "Se demuestra que el salto silencioso está inactivo" }
+  - { id: d, text: "Las respuestas de diagnóstico intermedias fueron filtradas o no respondidas mientras el reenvío continuaba" }
 explanation:
   correct: "Los saltos posteriores que responden demuestran que las sondas se reenviaron más allá del salto silencioso, por lo que los asteriscos registran diagnósticos sin respuesta."
   wrong:
-    b: "Un salto de reenvío realmente inactivo no podría pasar sondas a los saltos siguientes."
-    c: "Las respuestas del destino final demuestran la accesibilidad para esas sondas."
-    d: "Los bucles requieren patrones de saltos repetidos, no rondas silenciosas aisladas."
+    a: "Las respuestas del destino final demuestran la accesibilidad para esas sondas."
+    b: "Los bucles requieren patrones de saltos repetidos, no rondas silenciosas aisladas."
+    c: "Un salto de reenvío realmente inactivo no podría pasar sondas a los saltos siguientes."

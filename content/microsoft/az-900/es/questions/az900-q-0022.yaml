@@ -9,8 +9,8 @@ question: >
   ¿Qué opción de precios encaja mejor?
 options:
   - { id: a, text: "Pago por uso" }
-  - { id: b, text: "Una reserva a tres años" }
-  - { id: c, text: "Precio spot" }
+  - { id: b, text: "Precio spot" }
+  - { id: c, text: "Una reserva a tres años" }
   - { id: d, text: "Una cuenta gratuita" }
 explanation:
   correct: >
@@ -18,5 +18,5 @@ explanation:
     Una VM que funciona todo el tiempo durante años es el caso típico.
   wrong:
     a: "El pago por uso no tiene compromiso, lo que también significa que no tiene descuento por compromiso."
-    c: "La capacidad spot puede retirarse con poco aviso, lo que no sirve para una base de datos que debe seguir activa."
+    b: "La capacidad spot puede retirarse con poco aviso, lo que no sirve para una base de datos que debe seguir activa."
     d: "Una cuenta gratuita da créditos y servicios limitados durante poco tiempo, no uso de producción a largo plazo."

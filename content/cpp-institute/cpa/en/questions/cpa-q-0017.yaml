@@ -10,16 +10,16 @@ scenario: "A log formatter extracts a two character field from a short code stri
 question: "What string does substr return for this code?\n\n```cpp\nstd::string code = \"abcdef\";\nstd::string field = code.substr(2, 2);\n```"
 options:
   - { id: a, text: "bc" }
-  - { id: b, text: "cd" }
-  - { id: c, text: "cdef" }
-  - { id: d, text: "bcd" }
-answer: [b]
+  - { id: b, text: "cdef" }
+  - { id: c, text: "bcd" }
+  - { id: d, text: "cd" }
+answer: [d]
 explanation:
   correct: "Position 2 is c in zero based indexing, and length 2 selects c and d."
   wrong:
     a: "bc starts at index 1, but substr positions count from zero and pos 2 starts at c."
-    c: "cdef takes four characters, but the length argument 2 limits the result to two characters."
-    d: "bcd starts one position too early and takes three characters instead of two."
+    b: "cdef takes four characters, but the length argument 2 limits the result to two characters."
+    c: "bcd starts one position too early and takes three characters instead of two."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/basic-concepts-cpp
     title: "Basic Concepts (Microsoft Learn)"

@@ -4,13 +4,13 @@ lang: ja
 scenario: "データ チームには、毎晩 1 回ファイルを変換し、約 20 分間実行されるコンテナー イメージがあります。仮想マシンを管理したり、Kubernetes などのオーケストレーターを設定したりせずに、それを Azure で実行したいと考えています。"
 question: "どのサービスが最も適していますか。"
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "2 つの VM を持つ可用性セット" }
+  - { id: c, text: "2 つの VM を持つ可用性セット" }
+  - { id: d, text: "Azure Container Instances" }
 explanation:
   correct: "Azure Container Instances は、サーバーやオーケストレーターを管理することなく、オンデマンドでコンテナーを実行します。シンプルで独立したコンテナーやジョブに適しており、コンテナーの実行中に支払います。"
   wrong:
+    a: "Azure Virtual Desktop は、デスクトップとアプリをユーザーに配信します。バッチ コンテナーを実行するわけではありません。"
     b: "AKS は、クラスター全体で多くのコンテナーをオーケストレートします。この 1 つのジョブに必要な量を超えています。"
-    c: "Azure Virtual Desktop は、デスクトップとアプリをユーザーに配信します。バッチ コンテナーを実行するわけではありません。"
-    d: "可用性セット内の VM は、一日中管理および支払いを行う必要があります。"
+    c: "可用性セット内の VM は、一日中管理および支払いを行う必要があります。"

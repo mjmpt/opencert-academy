@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.2]
 lang: en
 title: "Certificates, secrets and encryption in transit: ACM, Secrets Manager and TLS"
-summary: "['ACM removes manual certificate renewal on AWS resources.', 'Secrets Manager rotates credentials and applications fetch them at runtime.', 'Rotation only works when clients refresh credentials reliably.', 'Encryption in transit must cover internal segments, not only the edge.', 'Parameter Store suits configuration, Secrets Manager suits rotating credentials.']"
+summary: "ACM removes manual certificate renewal on AWS resources. Secrets Manager rotates credentials and applications fetch them at runtime. Rotation only works when clients refresh credentials reliably. Encryption in transit must cover internal segments, not only the edge. Parameter Store suits configuration, Secrets Manager suits rotating credentials."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html

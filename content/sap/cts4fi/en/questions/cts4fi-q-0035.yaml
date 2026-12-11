@@ -11,16 +11,16 @@ scenario: "A transaction remains open forever because its clearing balance never
 question: "Which clearing definition has been violated?"
 options:
   - { id: a, text: "Documents need header plus line items" }
-  - { id: b, text: "Clearing carries out a posting so the item group resulting balance is zero" }
+  - { id: b, text: "Reconciliation accounts accept subledger postings" }
   - { id: c, text: "Parked documents require completion later" }
-  - { id: d, text: "Reconciliation accounts accept subledger postings" }
-answer: [b]
+  - { id: d, text: "Clearing carries out a posting so the item group resulting balance is zero" }
+answer: [d]
 explanation:
   correct: "Clearing completes when selected items offset to zero balance through clearing postings."
   wrong:
     a: "Structure rules govern composition, not clearing completion."
+    b: "Reconciliation integrity is related but distinct from zero balance completion."
     c: "Parking is a pre posting state."
-    d: "Reconciliation integrity is related but distinct from zero balance completion."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

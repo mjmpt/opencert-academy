@@ -5,12 +5,12 @@ scenario: "中断期间到交换机的所有网络路径都失败。技术人员
 question: "哪种访问方法仍可用？"
 options:
   - { id: a, text: "独立于 IP 可达性的控制台访问" }
-  - { id: b, text: "经故障网络的 SSH" }
-  - { id: c, text: "经故障 WAN 的云仪表盘" }
+  - { id: b, text: "经故障 WAN 的云仪表盘" }
+  - { id: c, text: "经故障网络的 SSH" }
   - { id: d, text: "经故障网关的 Telnet" }
 explanation:
   correct: "控制台访问是本地带外的，所以网络路径失效时仍可用。"
   wrong:
-    b: "SSH 需要中断已去掉的 IP 可达性。"
-    c: "云管理需要已故障的 WAN 路径。"
+    b: "云管理需要已故障的 WAN 路径。"
+    c: "SSH 需要中断已去掉的 IP 可达性。"
     d: "Telnet 也需要网络可达性且无加密。"

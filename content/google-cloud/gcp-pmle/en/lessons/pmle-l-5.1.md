@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-5.1]
 lang: en
 title: "End to end ML pipeline architecture: stages, artefacts and gates"
-summary: "['Pipelines chain lifecycle stages as contracts.', 'Artefacts carry versions between stages.', 'Evaluation gates hold promotion authority.', 'Triggers need idempotent run identity.', 'Failure behaviour is part of the design.']"
+summary: "Pipelines chain lifecycle stages as contracts. Artefacts carry versions between stages. Evaluation gates hold promotion authority. Triggers need idempotent run identity. Failure behaviour is part of the design."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction

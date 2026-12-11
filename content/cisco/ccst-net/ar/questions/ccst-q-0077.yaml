@@ -4,13 +4,13 @@ lang: "ar"
 scenario: "يلزم الحصول بسرعة على ملخص منافذ مبدل Cisco: العنوان والحالة والبروتوكول لكل واجهة."
 question: "املأ الفراغ باسم أمر Cisco IOS: ____"
 options:
-  - { id: a, text: "show ip interface brief" }
-  - { id: b, text: "show version" }
-  - { id: c, text: "show cdp neighbors" }
-  - { id: d, text: "show ip route" }
+  - { id: a, text: "show version" }
+  - { id: b, text: "show ip route" }
+  - { id: c, text: "show ip interface brief" }
+  - { id: d, text: "show cdp neighbors" }
 explanation:
   correct: "يعطي الأمر show ip interface brief ملخص التشغيل بسطر واحد لكل واجهة."
   wrong:
-    b: "يعرض الأمر show version الهوية والبرمجيات ومدة التشغيل."
-    c: "يسرد الأمر show cdp neighbors الأجهزة المجاورة المكتشفة."
-    d: "يطبع الأمر show ip route إدخالات جدول التوجيه."
+    a: "يعرض الأمر show version الهوية والبرمجيات ومدة التشغيل."
+    b: "يطبع الأمر show ip route إدخالات جدول التوجيه."
+    d: "يسرد الأمر show cdp neighbors الأجهزة المجاورة المكتشفة."

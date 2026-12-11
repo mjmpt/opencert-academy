@@ -4,13 +4,13 @@ lang: id
 scenario: "Tim keamanan mengadopsi model yang tidak pernah mempercayai suatu permintaan hanya karena permintaan tersebut berasal dari jaringan internal."
 question: "Model manakah ini?"
 options:
-  - { id: a, text: "Defense in depth saja" }
-  - { id: b, text: "Perimeter security" }
-  - { id: c, text: "Zero Trust" }
+  - { id: a, text: "Zero Trust" }
+  - { id: b, text: "Defense in depth saja" }
+  - { id: c, text: "Perimeter security" }
   - { id: d, text: "Shared responsibility" }
 explanation:
   correct: "Zero Trust memverifikasi setiap permintaan secara eksplisit alih-alih mempercayai lokasi jaringan."
   wrong:
-    a: "Lapisan, bukan prinsip spesifik ini."
-    b: "Mempercayai bagian dalam."
+    b: "Lapisan, bukan prinsip spesifik ini."
+    c: "Mempercayai bagian dalam."
     d: "Membagi tugas dengan penyedia."

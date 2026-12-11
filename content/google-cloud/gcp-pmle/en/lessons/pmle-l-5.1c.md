@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-5.1]
 lang: en
 title: "Pipeline artefacts, conditions and promotion control"
-summary: "['Artefact identities make pipeline flows auditable.', 'Conditions enforce evaluation and comparability policy.', 'Promotion consumes registry versions explicitly.', 'Idempotency absorbs duplicate triggers.', 'Human gates target consequence, not routine.']"
+summary: "Artefact identities make pipeline flows auditable. Conditions enforce evaluation and comparability policy. Promotion consumes registry versions explicitly. Idempotency absorbs duplicate triggers. Human gates target consequence, not routine."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction

@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-1.2]
 lang: en
 title: "Exactly once thinking without magic: deduplication, checkpoints and dead letter handling"
-summary: "['Redelivery after failure makes duplicates a normal case, not an anomaly.', 'Idempotent writes turn at least once delivery into once only effects.', 'Durable state and checkpoints carry streaming jobs across restarts.', 'Deduplication windows must outlast late and replayed data.', 'Dead letter destinations keep bad records visible and repairable.']"
+summary: "Redelivery after failure makes duplicates a normal case, not an anomaly. Idempotent writes turn at least once delivery into once only effects. Durable state and checkpoints carry streaming jobs across restarts. Deduplication windows must outlast late and replayed data. Dead letter destinations keep bad records visible and repairable."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/pubsub/docs/overview

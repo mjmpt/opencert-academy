@@ -5,11 +5,11 @@ scenario: "Un technicien doit escalader un flux applicatif bloqué vers un admin
 question: "Quels deux éléments rendent l'escalade exploitable ? (Choisissez deux réponses.)"
 options:
   - { id: a, text: "Le tuple source, destination, protocole, port, direction et horodatage" }
-  - { id: b, text: "La ligne de journal du pare-feu pour le flux exact lorsqu'elle est disponible" }
-  - { id: c, text: "Une affirmation générale indiquant que le réseau est lent" }
-  - { id: d, text: "Une demande d'autorisation any-any sans date d'expiration" }
+  - { id: b, text: "Une demande d'autorisation any-any sans date d'expiration" }
+  - { id: c, text: "La ligne de journal du pare-feu pour le flux exact lorsqu'elle est disponible" }
+  - { id: d, text: "Une affirmation générale indiquant que le réseau est lent" }
 explanation:
   correct: "Des tuples précis et des preuves de journal permettent d'identifier la règle décisive ou son absence sur le chemin du pare-feu."
   wrong:
-    c: "Une lenteur générale ne donne à l'administrateur aucun flux à localiser."
-    d: "Des autorisations larges et permanentes enfreignent le principe du moindre privilège et la discipline de gestion des changements."
+    b: "Des autorisations larges et permanentes enfreignent le principe du moindre privilège et la discipline de gestion des changements."
+    d: "Une lenteur générale ne donne à l'administrateur aucun flux à localiser."

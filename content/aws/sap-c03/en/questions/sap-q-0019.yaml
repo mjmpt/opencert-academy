@@ -9,15 +9,15 @@ lang: en
 scenario: "Factory control software must keep running during a WAN outage lasting days. Analytics can wait for the link, but local control cannot."
 question: "Which placement pattern meets the local operation requirement?"
 options:
-  - { id: a, text: "Move control software to a distant Region and accept outage during WAN loss" }
-  - { id: b, text: "Run the control workload locally, optionally on AWS Outposts under cloud management, with cloud replication for analytics data" }
+  - { id: a, text: "Run the control workload locally, optionally on AWS Outposts under cloud management, with cloud replication for analytics data" }
+  - { id: b, text: "Move control software to a distant Region and accept outage during WAN loss" }
   - { id: c, text: "Stop control software during outages and restart it manually afterwards" }
   - { id: d, text: "Host control software on a public website server" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Local operation with optional Outposts management keeps control running without the WAN, while data replication still reaches cloud analytics when the link returns."
   wrong:
-    a: "Distant hosting makes local control dependent on the very link that fails."
+    b: "Distant hosting makes local control dependent on the very link that fails."
     c: "Stopping control functions during outages violates the continuity requirement."
     d: "Public hosting is unrelated and introduces unacceptable exposure."
 sources:

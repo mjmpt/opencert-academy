@@ -10,17 +10,17 @@ lang: en
 scenario: "Teardown attempts vgremove while logical volumes still exist. The command refuses."
 question: "What does the refusal teach?"
 options:
-  - { id: a, text: "The group is corrupt and must be forced" }
+  - { id: a, text: "LVM removal always needs --force" }
   - { id: b, text: "Layer order is enforced: logical volumes must be deleted before the group can be removed" }
-  - { id: c, text: "LVM removal always needs --force" }
-  - { id: d, text: "Physical volumes must be removed first" }
+  - { id: c, text: "Physical volumes must be removed first" }
+  - { id: d, text: "The group is corrupt and must be forced" }
 answer: [b]
 explanation:
   correct: "Removal runs in reverse construction order. Refusals name the layer still holding state."
   wrong:
-    a: "Refusal is protection working, not corruption."
-    c: "Force would still face allocated extents and mounted filesystems."
-    d: "PV removal comes after group removal in teardown order."
+    a: "Force would still face allocated extents and mounted filesystems."
+    c: "PV removal comes after group removal in teardown order."
+    d: "Refusal is protection working, not corruption."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lvm.8.html
     title: "lvm manual page (man7.org)"

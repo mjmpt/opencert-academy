@@ -12,15 +12,15 @@ question: "What must happen before reuse?"
 options:
   - { id: a, text: "Automatic rebinding to the next claim" }
   - { id: b, text: "Attended data decision and handling because the old claim reference persists" }
-  - { id: c, text: "Deleting the StorageClass" }
-  - { id: d, text: "Restarting kubelet on all nodes" }
+  - { id: c, text: "Restarting kubelet on all nodes" }
+  - { id: d, text: "Deleting the StorageClass" }
 answer: [b]
 explanation:
   correct: "Released PVs retain data and prior claim references until operators verify contents and clear them deliberately."
   wrong:
     a: "Retain semantics block automatic rebinding precisely to protect data."
-    c: "Class deletion does not clear Released volume handling duties."
-    d: "Kubelet restarts do not alter PV lifecycle state."
+    c: "Kubelet restarts do not alter PV lifecycle state."
+    d: "Class deletion does not clear Released volume handling duties."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
     title: "Persistent Volumes (Kubernetes)"

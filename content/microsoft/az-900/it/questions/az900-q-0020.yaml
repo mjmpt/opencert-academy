@@ -5,12 +5,12 @@ scenario: "Gli utenti di un'app di prenotazione di viaggi segnalano errori luned
 question: "Dove dovrebbe guardare prima il team?"
 options:
   - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Il calcolatore dei prezzi di Azure (pricing calculator)" }
+  - { id: b, text: "Il calcolatore dei prezzi di Azure (pricing calculator)" }
+  - { id: c, text: "Azure Advisor" }
   - { id: d, text: "La conformità di Azure Policy" }
 explanation:
   correct: "Azure Service Health offre una vista personalizzata degli incidenti di servizio, della manutenzione pianificata e dei consigli sullo stato per i servizi e le aree utilizzati, e può inviare avvisi."
   wrong:
-    b: Advisor fornisce raccomandazioni sulle best practice, non lo stato degli incidenti in tempo reale.
-    c: Il calcolatore dei prezzi stima i costi. Non contiene informazioni sullo stato di salute.
+    b: Il calcolatore dei prezzi stima i costi. Non contiene informazioni sullo stato di salute.
+    c: Advisor fornisce raccomandazioni sulle best practice, non lo stato degli incidenti in tempo reale.
     d: "La conformità ai criteri mostra quali risorse violano le regole, non le interruzioni di Azure."

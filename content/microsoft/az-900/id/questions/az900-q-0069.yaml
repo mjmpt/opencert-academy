@@ -4,13 +4,13 @@ lang: id
 scenario: "Pengecer memiliki sistem lokal yang stabil tetapi membutuhkan kapasitas tambahan di Azure selama puncak liburan."
 question: "Model mana yang mendukung pola \"lonjakan ke awan\" (burst to the cloud) ini?"
 options:
-  - { id: a, text: "Hybrid cloud" }
-  - { id: b, text: "Private cloud saja" }
+  - { id: a, text: "Private cloud saja" }
+  - { id: b, text: "On-premises dengan lebih banyak server yang dibeli untuk puncak" }
   - { id: c, text: "Public cloud saja" }
-  - { id: d, text: "On-premises dengan lebih banyak server yang dibeli untuk puncak" }
+  - { id: d, text: "Hybrid cloud" }
 explanation:
   correct: "Hybrid cloud memungkinkan sistem lokal menggunakan kapasitas awan publik saat permintaan meningkat."
   wrong:
-    b: "Tidak ada akses ke kapasitas publik tambahan."
+    a: "Tidak ada akses ke kapasitas publik tambahan."
+    b: "Pengeluaran modal, bukan model awan."
     c: "Sistem dasar tetap berada di tempat."
-    d: "Pengeluaran modal, bukan model awan."

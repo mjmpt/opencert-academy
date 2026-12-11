@@ -5,13 +5,13 @@ lang: fr
 scenario: "Pendant la transition, les contrôles de préparation trouvent un personnel de support non formé et aucune répétition de retour en arrière. Le comité de publication doit décider."
 question: "Quelle décision suit la logique du cycle de vie ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Procéder, car la transition est une formalité" }
+  - { id: a, text: "Déplacer les lacunes vers le support et espérer que les consommateurs ne remarquent rien" }
   - { id: b, text: "Retarder ou limiter la transition jusqu'à la fermeture des lacunes de préparation, car l'objet de la transition est une introduction sûre en usage réel" }
-  - { id: c, text: "Déplacer les lacunes vers le support et espérer que les consommateurs ne remarquent rien" }
-  - { id: d, text: "Annuler plutôt les activités d'exploitation et de fourniture" }
+  - { id: c, text: "Annuler plutôt les activités d'exploitation et de fourniture" }
+  - { id: d, text: "Procéder, car la transition est une formalité" }
 explanation:
   correct: "La transition existe pour introduire les offres en sécurité. Un support non formé et un retour en arrière non répété sont exactement les risques que les contrôles de transition existent pour attraper."
   wrong:
-    a: "La pensée formalité convertit la transition en un changement de date et exporte le risque vers les consommateurs."
-    c: "Le support hérite des lacunes si la transition les laisse passer. C'est le mode d'échec que la transition prévient."
-    d: "L'exploitation et la fourniture sont l'objet du service. La préparation les protège."
+    a: "Le support hérite des lacunes si la transition les laisse passer. C'est le mode d'échec que la transition prévient."
+    c: "L'exploitation et la fourniture sont l'objet du service. La préparation les protège."
+    d: "La pensée formalité convertit la transition en un changement de date et exporte le risque vers les consommateurs."

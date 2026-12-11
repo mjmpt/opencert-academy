@@ -12,18 +12,18 @@ scenario: >
 question: >
   Why should you prefer `const std::string&` when the function only reads title?
 options:
-  - { id: a, text: "It avoids copying the string, prevents accidental mutation, and allows passing string literals or temporaries" }
+  - { id: a, text: "std::string& cannot be used inside void functions" }
   - { id: b, text: "It allows the function to accept nullptr directly without checking" }
   - { id: c, text: "It forces the compiler to allocate title on the heap" }
-  - { id: d, text: "std::string& cannot be used inside void functions" }
-answer: [a]
+  - { id: d, text: "It avoids copying the string, prevents accidental mutation, and allows passing string literals or temporaries" }
+answer: [d]
 explanation:
   correct: >
     A const reference (const T&) binds without copying, guarantees read-only access, and can bind to both variables (lvalues) and literals or temporary strings (rvalues), whereas a non-const T& cannot bind to temporaries.
   wrong:
+    a: Non-const references are completely valid in void functions when mutation is intended.
     b: References cannot be null; pointers (const std::string*) are used when nullptr must be accepted.
     c: Reference parameters do not force heap allocation.
-    d: Non-const references are completely valid in void functions when mutation is intended.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/references-cpp

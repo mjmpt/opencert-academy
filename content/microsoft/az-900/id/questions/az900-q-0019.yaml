@@ -7,13 +7,13 @@ question: >
   Layanan Azure mana yang memberikan rekomendasi yang dipersonalisasi untuk mengurangi biaya ini?
 options:
   - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: >
     Azure Advisor menganalisis konfigurasi dan penggunaan sumber daya Anda serta memberikan rekomendasi, termasuk rekomendasi biaya seperti mengubah ukuran atau mematikan VM yang kurang dimanfaatkan.
   wrong:
-    b: Service Health melaporkan insiden dan pemeliharaan terencana Azure, bukan penghematan biaya.
-    c: Azure Arc memperluas manajemen Azure ke sumber daya di luar Azure.
-    d: Microsoft Purview menangani tata kelola dan kepatuhan data, bukan ukuran VM.
+    b: Azure Arc memperluas manajemen Azure ke sumber daya di luar Azure.
+    c: Microsoft Purview menangani tata kelola dan kepatuhan data, bukan ukuran VM.
+    d: Service Health melaporkan insiden dan pemeliharaan terencana Azure, bukan penghematan biaya.

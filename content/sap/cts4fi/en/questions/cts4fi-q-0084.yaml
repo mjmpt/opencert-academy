@@ -11,16 +11,16 @@ scenario: "Depreciation expense spikes unexpectedly after the month end run post
 question: "Which analysis should the accountant perform first?"
 options:
   - { id: a, text: "Trace the spike to capitalization date errors, life changes, or missed retirements and reconcile run totals to subledger values" }
-  - { id: b, text: "Accept the spike because batch runs cannot contain calculation faults" }
-  - { id: c, text: "Change account determination so the spike lands on another account" }
-  - { id: d, text: "Reverse the whole run without examining the run log" }
+  - { id: b, text: "Change account determination so the spike lands on another account" }
+  - { id: c, text: "Reverse the whole run without examining the run log" }
+  - { id: d, text: "Accept the spike because batch runs cannot contain calculation faults" }
 answer: [a]
 explanation:
   correct: "Run analysis compares totals against expectations and traces spikes to date errors, life changes, or missed retirements before reconciliation to the subledger."
   wrong:
-    b: "Batch calculation faults are common, which is why test runs and logs exist."
-    c: "Moving accounts hides consumption errors instead of correcting asset data."
-    d: "Reversal without analysis repeats the fault in the next run."
+    b: "Moving accounts hides consumption errors instead of correcting asset data."
+    c: "Reversal without analysis repeats the fault in the next run."
+    d: "Batch calculation faults are common, which is why test runs and logs exist."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

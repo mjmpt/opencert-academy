@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un bureau a besoin de plus de canaux et de débits plus élevés dans des salles de réunion. Les murs sont proches et les clients prennent en charge les bandes modernes."
 question: "Quelle stratégie de bande Wi-Fi convient le mieux à des salles denses ?"
 options:
-  - { id: a, text: "5 GHz ou 6 GHz pour la capacité à plus courte portée" }
+  - { id: a, text: "Utiliser des canaux coaxiaux de télévision" }
   - { id: b, text: "2,4 GHz uniquement pour obtenir le nombre maximal de canaux" }
   - { id: c, text: "Désactiver le 5 GHz pour réduire les interférences" }
-  - { id: d, text: "Utiliser des canaux coaxiaux de télévision" }
+  - { id: d, text: "5 GHz ou 6 GHz pour la capacité à plus courte portée" }
 explanation:
   correct: "Les bandes supérieures offrent davantage de canaux et une plus grande capacité pour une couverture dense de proximité."
   wrong:
+    a: "Les concepts de canaux de télévision ne configurent pas les cellules Wi-Fi."
     b: "La bande 2,4 GHz dispose de peu de canaux sans chevauchement malgré une portée plus longue."
     c: "Désactiver la bande la plus riche supprime la capacité dont les salles ont besoin."
-    d: "Les concepts de canaux de télévision ne configurent pas les cellules Wi-Fi."

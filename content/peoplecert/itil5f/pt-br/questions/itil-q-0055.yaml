@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um participante de workshop pergunta a que grupo pertencem melhoria contínua, habilitação de mudanças e gerenciamento de incidentes no ITIL (Version 5)."
 question: "Qual classificação está correta? (Escolha uma.)"
 options:
-  - { id: a, text: "São ferramentas, e não práticas" }
-  - { id: b, text: "São práticas de gerenciamento, agrupadas como práticas gerais de gerenciamento e práticas de gerenciamento de produto e serviço" }
-  - { id: c, text: "São atividades da cadeia de valor e não podem ser práticas" }
-  - { id: d, text: "Pertencem apenas a fornecedores" }
+  - { id: a, text: "São práticas de gerenciamento, agrupadas como práticas gerais de gerenciamento e práticas de gerenciamento de produto e serviço" }
+  - { id: b, text: "São atividades da cadeia de valor e não podem ser práticas" }
+  - { id: c, text: "Pertencem apenas a fornecedores" }
+  - { id: d, text: "São ferramentas, e não práticas" }
 explanation:
   correct: "Práticas de gerenciamento são capacidades organizacionais para executar o trabalho de gerenciamento de serviços. O ITIL (Version 5) as agrupa como práticas gerais de gerenciamento e práticas de gerenciamento de produto e serviço."
   wrong:
-    a: "Ferramentas apoiam práticas. Os itens nomeados são as próprias práticas."
-    c: "Atividades da cadeia de valor usam práticas. As categorias são componentes distintos do sistema de valor."
-    d: "Práticas são capacidades do provedor, aplicadas com parceiros onde relevante."
+    b: "Atividades da cadeia de valor usam práticas. As categorias são componentes distintos do sistema de valor."
+    c: "Práticas são capacidades do provedor, aplicadas com parceiros onde relevante."
+    d: "Ferramentas apoiam práticas. Os itens nomeados são as próprias práticas."

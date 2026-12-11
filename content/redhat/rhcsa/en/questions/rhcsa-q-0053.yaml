@@ -10,18 +10,18 @@ lang: en
 scenario: "An fstab entry must reference a filesystem by UUID instead of a shifting device name."
 question: "Type the device specification form using the UUID value UUUU: ____"
 options:
-  - { id: a, text: "UUID=UUUU" }
-  - { id: b, text: "DEVICE=UUUU" }
-  - { id: c, text: "LABEL=UUUU" }
+  - { id: a, text: "LABEL=UUUU" }
+  - { id: b, text: "UUID=UUUU" }
+  - { id: c, text: "DEVICE=UUUU" }
   - { id: d, text: "UID=UUUU" }
-answer: [a]
+answer: [b]
 accept:
   - "UUID=UUUU"
 explanation:
   correct: "UUID= is the fstab device specification keyword matching blkid output values."
   wrong:
-    b: "DEVICE is not an fstab specification keyword."
-    c: "LABEL= expects the filesystem label value, not its UUID."
+    a: "LABEL= expects the filesystem label value, not its UUID."
+    c: "DEVICE is not an fstab specification keyword."
     d: "UID identifies users. It has no fstab meaning here."
 sources:
   - url: https://man7.org/linux/man-pages/man5/fstab.5.html

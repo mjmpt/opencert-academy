@@ -10,15 +10,15 @@ question: >
   Qual abordagem o arquiteto está descrevendo?
 options:
   - { id: a, text: "Defesa em profundidade" }
-  - { id: b, text: "O modelo de responsabilidade compartilhada" }
+  - { id: b, text: "Logon único" }
   - { id: c, text: "O modelo baseado em consumo" }
-  - { id: d, text: "Logon único" }
+  - { id: d, text: "O modelo de responsabilidade compartilhada" }
 explanation:
   correct: >
     A defesa em profundidade usa várias camadas de proteção, como perímetro, rede,
     computação, aplicação e dados, para que, se uma camada for violada, a próxima
     ainda proteja os dados.
   wrong:
-    b: "O modelo de responsabilidade compartilhada divide tarefas entre a Microsoft e o cliente. Não é um desenho de segurança em camadas."
+    b: "O logon único é um recurso de identidade, não um desenho em camadas."
     c: "O modelo baseado em consumo trata de pagar pelo que você usa."
-    d: "O logon único é um recurso de identidade, não um desenho em camadas."
+    d: "O modelo de responsabilidade compartilhada divide tarefas entre a Microsoft e o cliente. Não é um desenho de segurança em camadas."

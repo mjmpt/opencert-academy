@@ -3,7 +3,7 @@ id: dbx-l-1.6
 exam: dbx-genai
 lang: pt-br
 title: "Escolher construtores Agent Bricks para um problema"
-summary: "['Knowledge Assistant responde conversacionalmente a partir de um corpus com citações.', 'Um supervisor coordena subagentes especializados e ferramentas sob um único coordenador.', 'Information Extraction retorna campos estruturados contra um esquema definido.', 'Formato da saída, necessidades de coordenação e necessidades de esquema decidem o construtor.', 'A documentação atual rotula alguns construtores como legados, o que o planejamento deve respeitar.']"
+summary: "Knowledge Assistant responde conversacionalmente a partir de um corpus com citações. Um supervisor coordena subagentes especializados e ferramentas sob um único coordenador. Information Extraction retorna campos estruturados contra um esquema definido. Formato da saída, necessidades de coordenação e necessidades de esquema decidem o construtor. A documentação atual rotula alguns construtores como legados, o que o planejamento deve respeitar."
 ---
 ## Cenário
 

@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-1.1]
 lang: en
 title: "Networking, LAN and WAN basics"
-summary: "['A network joins hosts with protocols so they can share services and connections.', 'A LAN is a short, owned, switched local network.', 'A WAN joins distant LANs over carrier links using routing.', 'Switches forward by MAC address inside a LAN; routers forward by IP address between networks.', 'Boundary ownership decides who fixes a fault: the organisation or the carrier.']"
+summary: "A network joins hosts with protocols so they can share services and connections. A LAN is a short, owned, switched local network. A WAN joins distant LANs over carrier links using routing. Switches forward by MAC address inside a LAN; routers forward by IP address between networks. Boundary ownership decides who fixes a fault: the organisation or the carrier."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.3/6047/

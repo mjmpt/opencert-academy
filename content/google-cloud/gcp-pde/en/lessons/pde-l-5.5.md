@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.5]
 lang: en
 title: "Awareness of failures: alert quality and incident response for data"
-summary: "['Awareness is signal quality, not alert volume.', 'Severity tiers match response intensity to consumer harm.', 'Runbooks make night response procedural instead of heroic.', 'Consumer communication is part of incident duty.', 'Reviews that fix systems prevent recurrence classes.']"
+summary: "Awareness is signal quality, not alert volume. Severity tiers match response intensity to consumer harm. Runbooks make night response procedural instead of heroic. Consumer communication is part of incident duty. Reviews that fix systems prevent recurrence classes."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/monitoring/docs/monitoring-overview

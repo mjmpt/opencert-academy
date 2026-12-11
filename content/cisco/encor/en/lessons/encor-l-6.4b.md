@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-6.4]
 lang: en
 title: "SD-WAN Manager APIs compared with Catalyst Center APIs"
-summary: "['Catalyst Center manages campus estates and SD-WAN Manager manages WAN overlays.', 'JSON similarity hides different identifier meanings across resource families.', 'Campus writes alter device configuration while WAN writes alter path policy.', 'Verification uses compliance and assurance signals or tunnel and OMP signals.', 'Shared API hygiene patterns transfer even when resources do not.']"
+summary: "Catalyst Center manages campus estates and SD-WAN Manager manages WAN overlays. JSON similarity hides different identifier meanings across resource families. Campus writes alter device configuration while WAN writes alter path policy. Verification uses compliance and assurance signals or tunnel and OMP signals. Shared API hygiene patterns transfer even when resources do not."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8040.txt

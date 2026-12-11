@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-7.2]
 lang: en
 title: "Ongoing compliance activities: monitoring, reviews and requirement upkeep"
-summary: "['Monitoring earns value when thresholds trigger action.', 'Reviews must test outcomes, not attendance.', 'Obligation upkeep keeps duties current over the period.', 'Training follows sampled failures and improves execution.', 'Ongoing findings feed the same corrective tracking as audits.']"
+summary: "Monitoring earns value when thresholds trigger action. Reviews must test outcomes, not attendance. Obligation upkeep keeps duties current over the period. Training follows sampled failures and improves execution. Ongoing findings feed the same corrective tracking as audits."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/137/final

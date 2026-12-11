@@ -7,13 +7,13 @@ question: >
   Apa yang harus dikonfigurasi oleh administrator?
 options:
   - { id: a, text: "Anggaran (budget) dengan kondisi peringatan (alert conditions) di Microsoft Cost Management" }
-  - { id: b, text: "Kunci ReadOnly pada langganan" }
-  - { id: c, text: "Azure Policy yang menolak ukuran VM yang mahal" }
-  - { id: d, text: "Perkiraan di kalkulator harga" }
+  - { id: b, text: "Azure Policy yang menolak ukuran VM yang mahal" }
+  - { id: c, text: "Perkiraan di kalkulator harga" }
+  - { id: d, text: "Kunci ReadOnly pada langganan" }
 explanation:
   correct: >
     Anggaran dalam Cost Management melacak pengeluaran untuk suatu cakupan dan mengirimkan peringatan saat biaya aktual atau prakiraan melewati ambang batas yang Anda tetapkan, seperti 80 dan 100 persen.
   wrong:
-    b: Kunci ReadOnly memblokir perubahan pada sumber daya. Ini tidak mengawasi pengeluaran.
-    c: Kebijakan dapat membatasi apa yang dibuat, tetapi tidak mengirimkan peringatan pengeluaran.
-    d: Kalkulator harga memperkirakan biaya sebelum penyebaran. Ini tidak melacak pengeluaran aktual.
+    b: Kebijakan dapat membatasi apa yang dibuat, tetapi tidak mengirimkan peringatan pengeluaran.
+    c: Kalkulator harga memperkirakan biaya sebelum penyebaran. Ini tidak melacak pengeluaran aktual.
+    d: Kunci ReadOnly memblokir perubahan pada sumber daya. Ini tidak mengawasi pengeluaran.

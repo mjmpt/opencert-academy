@@ -10,17 +10,17 @@ lang: en
 scenario: "A Deployment rollout stalls and kubectl rollout status times out."
 question: "What is the best first evidence source?"
 options:
-  - { id: a, text: "The ingress logs at the edge" }
-  - { id: b, text: "Deployment conditions plus pod events showing probe or pull failures" }
+  - { id: a, text: "Deployment conditions plus pod events showing probe or pull failures" }
+  - { id: b, text: "StorageClass parameters for the pods" }
   - { id: c, text: "Node CPU utilisation from top nodes" }
-  - { id: d, text: "StorageClass parameters for the pods" }
-answer: [b]
+  - { id: d, text: "The ingress logs at the edge" }
+answer: [a]
 explanation:
   correct: "Stalled rollouts record progress conditions and pod level causes in events and describe output."
   wrong:
-    a: "Edge logs show traffic effects after pods fail, not rollout causes."
+    b: "Storage classes matter only if volume events appear in pod causes."
     c: "Node utilisation rarely explains a specific rollout stall first."
-    d: "Storage classes matter only if volume events appear in pod causes."
+    d: "Edge logs show traffic effects after pods fail, not rollout causes."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

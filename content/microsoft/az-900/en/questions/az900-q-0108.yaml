@@ -9,17 +9,17 @@ lang: en
 scenario: "A VM was deleted, but costs continue on the bill."
 question: "What is the most likely cause?"
 options:
-  - { id: a, text: "Deleted VMs keep billing for 30 days" }
-  - { id: b, text: "The region charges a fee" }
-  - { id: c, text: "Related resources such as managed disks or the public IP were not deleted" }
-  - { id: d, text: "The subscription was upgraded" }
-answer: [c]
+  - { id: a, text: "The region charges a fee" }
+  - { id: b, text: "Deleted VMs keep billing for 30 days" }
+  - { id: c, text: "The subscription was upgraded" }
+  - { id: d, text: "Related resources such as managed disks or the public IP were not deleted" }
+answer: [d]
 explanation:
   correct: "Disks, IP addresses and other VM resources are separate and keep billing until deleted."
   wrong:
-    a: "Not how VM billing works."
-    b: "Not a thing."
-    d: "Unrelated."
+    a: "Not a thing."
+    b: "Not how VM billing works."
+    c: "Unrelated."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/
     title: "Describe Azure compute and networking services (Microsoft Learn training module)"

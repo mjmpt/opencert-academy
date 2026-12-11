@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "学生询问启用可用性区域的 Azure 区域有多少个可用性区域。"
 question: "正确答案是什么？"
 options:
-  - { id: a, text: "最少三个" }
-  - { id: b, text: "正好一个" }
-  - { id: c, text: "正好两个" }
+  - { id: a, text: "正好一个" }
+  - { id: b, text: "正好两个" }
+  - { id: c, text: "最少三个" }
   - { id: d, text: "始终十个" }
 explanation:
   correct: "启用区域的区域至少有三个独立的可用性区域。"
   wrong:
-    b: "那样就没有区域冗余了。"
-    c: "太少。"
+    a: "那样就没有区域冗余了。"
+    b: "太少。"
     d: "没有这样的规则。"

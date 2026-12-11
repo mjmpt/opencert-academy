@@ -10,16 +10,16 @@ scenario: "A CLI application needs to print an error message to the unbuffered s
 question: "Complete the output statement: std::____ << \"Error: invalid input\" << std::endl;"
 options:
   - { id: a, text: "cerr" }
-  - { id: b, text: "cout" }
-  - { id: c, text: "cin" }
-  - { id: d, text: "CERR" }
+  - { id: b, text: "cin" }
+  - { id: c, text: "CERR" }
+  - { id: d, text: "cout" }
 answer: [a]
 explanation:
   correct: "std::cerr is the unbuffered standard error stream in <iostream>."
   wrong:
-    b: "std::cout writes to buffered standard output, which is affected when stdout is redirected."
-    c: "std::cin is the standard input stream and uses >>, not <<."
-    d: "C++ identifiers are case-sensitive; CERR does not exist in namespace std."
+    b: "std::cin is the standard input stream and uses >>, not <<."
+    c: "C++ identifiers are case-sensitive; CERR does not exist in namespace std."
+    d: "std::cout writes to buffered standard output, which is affected when stdout is redirected."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/iostream
     title: "iostream (Microsoft Learn C++)"

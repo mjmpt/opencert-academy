@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma ferramenta rascunha resumos de chamados para agentes. Outro sistema planeja reparos em múltiplas etapas e invoca ferramentas por conta própria. Um gerente chama ambos de IA agêntica."
 question: "Qual correção está certa? (Escolha uma.)"
 options:
-  - { id: a, text: "Ambos são agênticos porque ambos usam IA" }
+  - { id: a, text: "Agêntico significa totalmente sem supervisão em todos os casos" }
   - { id: b, text: "Rascunhar resumos é IA generativa que apoia pessoas. Planejar e executar ações em múltiplas etapas com ferramentas é IA agêntica" }
   - { id: c, text: "Resumir é trabalho humano, nunca IA" }
-  - { id: d, text: "Agêntico significa totalmente sem supervisão em todos os casos" }
+  - { id: d, text: "Ambos são agênticos porque ambos usam IA" }
 explanation:
   correct: "IA generativa produz conteúdo. IA agêntica persegue objetivos por ações encadeadas e uso de ferramentas, com níveis de supervisão ainda variando conforme o desenho."
   wrong:
-    a: "O termo guarda-chuva AI cobre ambos. As capacidades específicas diferem e a governança difere com elas."
+    a: "Agentes podem operar sob controle humano forte. Autonomia é um espectro, e não a definição."
     c: "O apoio ao resumo é um uso generativo padrão."
-    d: "Agentes podem operar sob controle humano forte. Autonomia é um espectro, e não a definição."
+    d: "O termo guarda-chuva AI cobre ambos. As capacidades específicas diferem e a governança difere com elas."

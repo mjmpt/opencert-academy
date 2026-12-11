@@ -9,17 +9,17 @@ lang: en
 scenario: "An admin creates a VM in the portal."
 question: "Which resources are typically created alongside it?"
 options:
-  - { id: a, text: "A disk, a network interface and a virtual network (with subnet), and often a public IP and NSG" }
-  - { id: b, text: "Only the VM, nothing else" }
+  - { id: a, text: "Only the VM, nothing else" }
+  - { id: b, text: "A new Entra ID tenant" }
   - { id: c, text: "A management group" }
-  - { id: d, text: "A new Entra ID tenant" }
-answer: [a]
+  - { id: d, text: "A disk, a network interface and a virtual network (with subnet), and often a public IP and NSG" }
+answer: [d]
 explanation:
   correct: "A VM needs storage (disks) and networking (NIC, virtual network, subnet), plus optional public IP and NSG."
   wrong:
-    b: "A VM needs supporting resources."
+    a: "A VM needs supporting resources."
+    b: "Not created per VM."
     c: "Not created per VM."
-    d: "Not created per VM."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/
     title: "Describe Azure compute and networking services (Microsoft Learn training module)"

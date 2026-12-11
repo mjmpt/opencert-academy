@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "一张工单模板要求分析人员写出表示服务使消费者能够做什么的术语，与之相对的是服务多么可靠地做到这一点。"
 question: "请填写表示服务使消费者能够做什么的术语：____"
 options:
-  - { id: a, text: "Warranty" }
-  - { id: b, text: "Utility" }
-  - { id: c, text: "Output" }
-  - { id: d, text: "Sponsor" }
+  - { id: a, text: "Output" }
+  - { id: b, text: "Sponsor" }
+  - { id: c, text: "Warranty" }
+  - { id: d, text: "Utility" }
 explanation:
   correct: "效用描述与服务所实现的内容及其消除的约束相联系的适配性。"
   wrong:
-    a: "保证描述绩效的保障，而不是所实现的内容。"
-    c: "产出是所生产的有形或无形交付物。问题要求的是实现的质量。"
-    d: "发起人是授权投资的角色。它不是服务质量。"
+    a: "产出是所生产的有形或无形交付物。问题要求的是实现的质量。"
+    b: "发起人是授权投资的角色。它不是服务质量。"
+    c: "保证描述绩效的保障，而不是所实现的内容。"

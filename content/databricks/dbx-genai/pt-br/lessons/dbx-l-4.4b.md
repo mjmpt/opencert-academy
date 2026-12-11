@@ -3,7 +3,7 @@ id: dbx-l-4.4b
 exam: dbx-genai
 lang: pt-br
 title: "Elementos de artefato RAG em profundidade: flavour, assinatura e registro de pacote"
-summary: "['Assinaturas inferidas registram acidentes, a menos que revisores as corrijam.', 'Flavour decide como lógica personalizada de predict é empacotada e servida.', 'Dependências são importações curadas em versões testadas.', 'Exemplos de entrada se tornam testes de contrato repetidos na implantação.', 'Carregamento em ambiente limpo é a prova de completude do artefato.']"
+summary: "Assinaturas inferidas registram acidentes, a menos que revisores as corrijam. Flavour decide como lógica personalizada de predict é empacotada e servida. Dependências são importações curadas em versões testadas. Exemplos de entrada se tornam testes de contrato repetidos na implantação. Carregamento em ambiente limpo é a prova de completude do artefato."
 ---
 ## Cenário
 

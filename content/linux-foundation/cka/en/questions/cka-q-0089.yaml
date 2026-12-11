@@ -11,16 +11,16 @@ scenario: "Control plane pods in kube-system have no Deployment owners."
 question: "Why do they differ from workload pods?"
 options:
   - { id: a, text: "They run outside kubelet management by systemd only" }
-  - { id: b, text: "They are static pods defined by kubelet node manifests in /etc/kubernetes/manifests" }
-  - { id: c, text: "They are Jobs recreated by controllers" }
-  - { id: d, text: "They run on a separate management cluster" }
-answer: [b]
+  - { id: b, text: "They are Jobs recreated by controllers" }
+  - { id: c, text: "They run on a separate management cluster" }
+  - { id: d, text: "They are static pods defined by kubelet node manifests in /etc/kubernetes/manifests" }
+answer: [d]
 explanation:
   correct: "kubeadm control plane components run as kubelet static mirror pods from node manifest files."
   wrong:
     a: "Kubelet manages static pods directly on control plane nodes."
-    c: "Jobs do not define long lived control components here."
-    d: "Static pods live in the same cluster kube-system namespace."
+    b: "Jobs do not define long lived control components here."
+    c: "Static pods live in the same cluster kube-system namespace."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"

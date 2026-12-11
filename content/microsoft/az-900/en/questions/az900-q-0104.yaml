@@ -10,16 +10,16 @@ scenario: "A team wants to package an app with its dependencies and run it the s
 question: "Which compute type fits?"
 options:
   - { id: a, text: "A full virtual machine" }
-  - { id: b, text: "A physical server" }
-  - { id: c, text: "Containers" }
-  - { id: d, text: "Azure Virtual Desktop" }
-answer: [c]
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "A physical server" }
+  - { id: d, text: "Containers" }
+answer: [d]
 explanation:
   correct: "Containers package an app and its dependencies, are lightweight and start quickly."
   wrong:
     a: "Slower to start and heavier."
-    b: "Not portable."
-    d: "A desktop service."
+    b: "A desktop service."
+    c: "Not portable."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/
     title: "Describe Azure compute and networking services (Microsoft Learn training module)"

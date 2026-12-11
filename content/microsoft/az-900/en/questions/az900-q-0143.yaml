@@ -10,16 +10,16 @@ scenario: "A finance team wants an email when a subscription reaches 80% of its 
 question: "What should they configure?"
 options:
   - { id: a, text: "A resource lock" }
-  - { id: b, text: "A tag" }
+  - { id: b, text: "Azure Arc" }
   - { id: c, text: "A budget with an alert threshold in Cost Management" }
-  - { id: d, text: "Azure Arc" }
+  - { id: d, text: "A tag" }
 answer: [c]
 explanation:
   correct: "Budgets in Cost Management raise alerts at thresholds you set."
   wrong:
     a: "Prevents deletion."
-    b: "Labels resources."
-    d: "Hybrid management."
+    b: "Hybrid management."
+    d: "Labels resources."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/overview-cost-management
     title: "What is Microsoft Cost Management? (Microsoft Learn)"

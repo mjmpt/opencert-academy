@@ -6,14 +6,14 @@ scenario: >
 question: >
   團隊應該新增什麼？
 options:
-  - { id: a, text: "虛擬網路中資料庫的私人端點 (Private endpoint)" }
-  - { id: b, text: "每個 VM 上的公用 IP 位址" }
+  - { id: a, text: "每個 VM 上的公用 IP 位址" }
+  - { id: b, text: "具備對等互連的第二個虛擬網路" }
   - { id: c, text: "Azure DNS" }
-  - { id: d, text: "具備對等互連的第二個虛擬網路" }
+  - { id: d, text: "虛擬網路中資料庫的私人端點 (Private endpoint)" }
 explanation:
   correct: >
     私人端點透過 Azure Private Link 為 VNet 內的資料庫提供私人 IP 位址。流量會停留在 Microsoft 網路中，且可以停用公用存取。
   wrong:
-    b: VM 上的公用 IP 位址會增加網際網路暴露風險，與需求完全相反。
+    a: VM 上的公用 IP 位址會增加網際網路暴露風險，與需求完全相反。
+    b: 對等互連會連線兩個虛擬網路。它不會為 PaaS 資料庫提供私人位址。
     c: Azure DNS 託管 DNS 區域；它不會建立通往資料庫的私人路徑。
-    d: 對等互連會連線兩個虛擬網路。它不會為 PaaS 資料庫提供私人位址。

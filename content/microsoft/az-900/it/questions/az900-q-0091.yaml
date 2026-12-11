@@ -5,12 +5,12 @@ scenario: "Un'applicazione deve sopravvivere al guasto di un datacenter nella pr
 question: "Cosa dovrebbe utilizzare l'architetto?"
 options:
   - { id: a, text: "Una singola VM con dischi Premium" }
-  - { id: b, text: "Istanze distribuite tra le zone di disponibilità" }
+  - { id: b, text: "Una dimensione di VM maggiore" }
   - { id: c, text: "Un blocco di risorsa" }
-  - { id: d, text: "Una dimensione di VM maggiore" }
+  - { id: d, text: "Istanze distribuite tra le zone di disponibilità" }
 explanation:
   correct: "Le zone di disponibilità sono datacenter separati in un'area geografica con alimentazione, raffreddamento e reti indipendenti."
   wrong:
     a: "Un solo datacenter."
+    b: "Sempre una sola posizione."
     c: "Impedisce l'eliminazione, non le interruzioni."
-    d: "Sempre una sola posizione."

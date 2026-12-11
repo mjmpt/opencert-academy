@@ -10,15 +10,15 @@ scenario: "A parser reads a device address written with a leading zero."
 question: "Type the decimal value of the integer literal 0177."
 options:
   - { id: a, text: "177" }
-  - { id: b, text: "127" }
-  - { id: c, text: "175" }
+  - { id: b, text: "175" }
+  - { id: c, text: "127" }
   - { id: d, text: "255" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "0177 is octal: 1*64 plus 7*8 plus 7 equals 127 in decimal."
   wrong:
     a: "177 treats the leading zero as decoration, but a leading zero selects octal."
-    c: "175 is not the octal value of 0177 under base eight computation."
+    b: "175 is not the octal value of 0177 under base eight computation."
     d: "255 is the value of 0xff, not of the octal literal 0177."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp

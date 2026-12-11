@@ -6,14 +6,14 @@ scenario: >
 question: >
   Opsi penetapan harga manakah yang paling sesuai?
 options:
-  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: a, text: "Azure Hybrid Benefit" }
   - { id: b, text: "Reservasi tiga tahun" }
   - { id: c, text: "Pay-as-you-go VMs tanpa diskon" }
-  - { id: d, text: "Azure Hybrid Benefit" }
+  - { id: d, text: "Azure Spot Virtual Machines" }
 explanation:
   correct: >
     Spot VM menggunakan kapasitas Azure cadangan dengan diskon besar. Azure dapat mencabutnya (evict) saat membutuhkan kapasitas tersebut kembali, sehingga cocok untuk pekerjaan yang dapat diinterupsi seperti pekerjaan batch dan rendering yang dapat dimulai ulang.
   wrong:
+    a: Azure Hybrid Benefit menggunakan kembali lisensi Windows Server atau SQL Server yang ada. Tidak ada dalam skenario yang menyebutkan lisensi.
     b: Reservasi cocok untuk VM yang berjalan sepanjang waktu selama bertahun-tahun, bukan pekerjaan semalam.
     c: Pay-as-you-go berfungsi, tetapi biayanya lebih mahal daripada spot untuk pekerjaan yang dapat diinterupsi.
-    d: Azure Hybrid Benefit menggunakan kembali lisensi Windows Server atau SQL Server yang ada. Tidak ada dalam skenario yang menyebutkan lisensi.

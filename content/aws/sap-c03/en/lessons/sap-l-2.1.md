@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.1]
 lang: en
 title: "Design identity security architectures: principals, federation and least privilege"
-summary: "['People federate, workloads assume roles, keys are exceptions.', 'Temporary credentials expire and limit leak damage.', 'Permission sets map jobs to accounts centrally.', 'Boundaries stop delegated administrators from minting excess rights.', 'Unused access found by Access Analyzer should be removed, not filed.']"
+summary: "People federate, workloads assume roles, keys are exceptions. Temporary credentials expire and limit leak damage. Permission sets map jobs to accounts centrally. Boundaries stop delegated administrators from minting excess rights. Unused access found by Access Analyzer should be removed, not filed."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html

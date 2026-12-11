@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-3.2]
 lang: en
 title: "AOS-CX CLI contexts and basic configuration"
-summary: "['AOS-CX scopes commands by context.', 'Config contexts change settings; manager context verifies with show.', 'Every change deserves a proving show command.', 'Build in order: name, VLANs, ports, routing, then save.', 'Descriptions and LLDP tables make ports identifiable.']"
+summary: "AOS-CX scopes commands by context. Config contexts change settings; manager context verifies with show. Every change deserves a proving show command. Build in order: name, VLANs, ports, routing, then save. Descriptions and LLDP tables make ports identifiable."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.1AB/6047/

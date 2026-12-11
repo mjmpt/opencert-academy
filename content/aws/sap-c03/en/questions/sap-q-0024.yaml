@@ -11,15 +11,15 @@ question: "Which managed service fits the protocol requirement?"
 options:
   - { id: a, text: "Amazon FSx for Windows File Server" }
   - { id: b, text: "Amazon EBS volume mounted on one editor workstation" }
-  - { id: c, text: "S3 objects accessed as a Windows network share directly" }
-  - { id: d, text: "An EC2 instance running a file server bought with a larger instance type" }
+  - { id: c, text: "An EC2 instance running a file server bought with a larger instance type" }
+  - { id: d, text: "S3 objects accessed as a Windows network share directly" }
 answer: [a]
 explanation:
   correct: "FSx for Windows provides managed SMB file service with Active Directory integration and AWS backup integration for this protocol fit."
   wrong:
     b: "One block volume cannot serve as a shared Windows file server for editors."
-    c: "S3 has an object API and does not present native SMB share semantics directly."
-    d: "A self managed instance preserves the operational burden the requirement removes."
+    c: "A self managed instance preserves the operational burden the requirement removes."
+    d: "S3 has an object API and does not present native SMB share semantics directly."
 sources:
   - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/Welcome.html
     title: "Amazon FSx for Windows File Server (AWS)"

@@ -3,7 +3,7 @@ id: dbx-l-4.5
 exam: dbx-genai
 lang: pt-br
 title: "Registrar um modelo no Unity Catalog usando MLflow"
-summary: "['Registro no Unity Catalog publica modelos como ativos governados.', 'Versões e aliases tornam promoção e rollback operações limpas.', 'Colocação em catálogo e privilégios governam o ciclo de vida do modelo.', 'Linhagem liga comportamento de produção a evidência produtora.', 'Artefatos de execução são saída de desenvolvimento, versões registradas são lançamentos.']"
+summary: "Registro no Unity Catalog publica modelos como ativos governados. Versões e aliases tornam promoção e rollback operações limpas. Colocação em catálogo e privilégios governam o ciclo de vida do modelo. Linhagem liga comportamento de produção a evidência produtora. Artefatos de execução são saída de desenvolvimento, versões registradas são lançamentos."
 ---
 ## Cenário
 

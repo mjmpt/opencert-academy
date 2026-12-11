@@ -13,16 +13,16 @@ question: >
   Which TWO for-loop headers iterate over all 5 valid elements of items without an off-by-one error?
 options:
   - { id: a, text: "for (int i = 0; i < 5; ++i)" }
-  - { id: b, text: "for (int i = 0; i <= 5; ++i)" }
-  - { id: c, text: "for (int i = 1; i <= 5; ++i)" }
-  - { id: d, text: "for (int i = 0; i <= 4; ++i)" }
-answer: [a, d]
+  - { id: b, text: "for (int i = 0; i <= 4; ++i)" }
+  - { id: c, text: "for (int i = 0; i <= 5; ++i)" }
+  - { id: d, text: "for (int i = 1; i <= 5; ++i)" }
+answer: [a, b]
 explanation:
   correct: >
     A 5-element array has valid indices 0, 1, 2, 3, and 4. Both i = 0; i < 5 and i = 0; i <= 4 visit exactly those five indices.
   wrong:
-    b: i <= 5 accesses items[5], which is one element past the end of the array (undefined behavior).
-    c: Starting at i = 1 skips items[0] and accesses items[5] out of bounds.
+    c: i <= 5 accesses items[5], which is one element past the end of the array (undefined behavior).
+    d: Starting at i = 1 skips items[0] and accesses items[5] out of bounds.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/for-statement-cpp

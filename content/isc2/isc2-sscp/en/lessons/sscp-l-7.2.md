@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-7.2]
 lang: en
 title: "Endpoint device security: hardening, detection and control"
-summary: "['Endpoint security combines hardening, patching, anti malware, host firewall and encryption.', 'Detection and response tooling observes process behaviour and supports isolation.', 'Application control and least privilege reduce what endpoints can execute.', 'Configuration baselines and compliance checks catch drift across fleets.', 'Lost or stolen endpoints need remote lock, wipe and credential revocation paths.']"
+summary: "Endpoint security combines hardening, patching, anti malware, host firewall and encryption. Detection and response tooling observes process behaviour and supports isolation. Application control and least privilege reduce what endpoints can execute. Configuration baselines and compliance checks catch drift across fleets. Lost or stolen endpoints need remote lock, wipe and credential revocation paths."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final

@@ -6,11 +6,11 @@ question: "Cosa dovrebbe usare il rivenditore?"
 options:
   - { id: a, text: "Posizionare le VM in diverse zone di disponibilità nell'area" }
   - { id: b, text: "Spostare entrambe le VM in un'area sovrana" }
-  - { id: c, text: "Inserire entrambe le VM in un nuovo resource group" }
-  - { id: d, text: "Aggiungere un blocco di risorse a entrambe le VM" }
+  - { id: c, text: "Aggiungere un blocco di risorse a entrambe le VM" }
+  - { id: d, text: "Inserire entrambe le VM in un nuovo resource group" }
 explanation:
   correct: "Le zone di disponibilità sono posizioni fisicamente separate all'interno di un'area, ciascuna con alimentazione, raffreddamento e rete indipendenti. Le VM in zone diverse sopravvivono alla perdita di un datacenter senza lasciare l'area."
   wrong:
     b: Le aree sovrane soddisfano specifiche esigenze di conformità. Non distribuiscono le VM tra edifici.
-    c: Un resource group è un contenitore di gestione e non dice nulla sulla posizione fisica.
-    d: Un blocco di risorse impedisce l'eliminazione o le modifiche. Non protegge da un guasto della struttura.
+    c: Un blocco di risorse impedisce l'eliminazione o le modifiche. Non protegge da un guasto della struttura.
+    d: Un resource group è un contenitore di gestione e non dice nulla sulla posizione fisica.

@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Web-Frontend muss Bestellauftraege an einen Hintergrundarbeiter uebergeben, ohne darauf zu warten."
 question: "Welcher Speicherdienst passt?"
 options:
-  - { id: a, text: "Azure Disks" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Blobs der Archivstufe" }
-answer: [c]
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queues" }
+  - { id: c, text: "Blobs der Archivstufe" }
+  - { id: d, text: "Azure Disks" }
+answer: [b]
 explanation:
   correct: "Queue Storage speichert Nachrichten, damit Komponenten asynchron arbeiten koennen."
   wrong:
-    a: "Blockspeicher fuer VMs."
-    b: "Dateifreigaben."
-    d: "Offlinespeicher."
+    a: "Dateifreigaben."
+    c: "Offlinespeicher."
+    d: "Blockspeicher fuer VMs."

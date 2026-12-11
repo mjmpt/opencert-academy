@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.4]
 lang: en
 title: "Choosing the basic elements needed to create a RAG application artefact"
-summary: "['Six elements complete a RAG artefact: flavour, embedding, retriever, dependencies, examples, signature.', 'Flavour and signature form the serving contract clients rely on.', 'Embedding model and retriever must stay bound to the same vector space.', 'Dependencies and examples make the artefact reproducible elsewhere.', 'A missing element maps directly to a serving failure class.']"
+summary: "Six elements complete a RAG artefact: flavour, embedding, retriever, dependencies, examples, signature. Flavour and signature form the serving contract clients rely on. Embedding model and retriever must stay bound to the same vector space. Dependencies and examples make the artefact reproducible elsewhere. A missing element maps directly to a serving failure class."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow/models/

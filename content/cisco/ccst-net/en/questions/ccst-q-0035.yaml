@@ -11,15 +11,15 @@ question: "Which interpretation is correct?"
 options:
   - { id: a, text: "Association succeeded but DHCP did not assign a usable address" }
   - { id: b, text: "DNS is proven broken" }
-  - { id: c, text: "The wireless password is wrong" }
-  - { id: d, text: "The server certificate expired" }
+  - { id: c, text: "The server certificate expired" }
+  - { id: d, text: "The wireless password is wrong" }
 answer: [a]
 explanation:
   correct: "A 169.254 fallback appears after Wi-Fi association when DHCP lease acquisition fails."
   wrong:
     b: "DNS cannot be judged until a real address and gateway exist."
-    c: "A wrong password would normally block association before fallback addressing."
-    d: "Certificate state is downstream of basic addressing."
+    c: "Certificate state is downstream of basic addressing."
+    d: "A wrong password would normally block association before fallback addressing."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
     title: "ipconfig (Windows Commands)"

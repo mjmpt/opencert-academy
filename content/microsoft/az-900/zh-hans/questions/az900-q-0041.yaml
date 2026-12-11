@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某架构师正在为欧洲 Azure 区域中的应用程序设计灾难恢复。她希望将辅助副本放在 Azure 链接到主区域的区域中，以便不会同时将计划中的平台更新应用于这两个区域。"
 question: "她正在使用哪个 Azure 概念？"
 options:
-  - { id: a, text: "Region pairs" }
-  - { id: b, text: "Availability sets" }
-  - { id: c, text: "Sovereign regions" }
-  - { id: d, text: "Management groups" }
+  - { id: a, text: "Sovereign regions" }
+  - { id: b, text: "Region pairs" }
+  - { id: c, text: "Management groups" }
+  - { id: d, text: "Availability sets" }
 explanation:
   correct: "许多 Azure 区域与同一地理位置中的另一个区域配对。计划中的更新一次会向一对区域中的一个区域推出，某些服务使用该对进行复制和恢复。"
   wrong:
-    b: "Availability sets 在一个数据中心内分散 VM。它们不连接两个区域。"
-    c: "Sovereign regions 是用于特定合规性需求（例如政府使用）的隔离 Azure 实例。"
-    d: "Management groups 组织用于治理的订阅。它们与物理区域无关。"
+    a: "Sovereign regions 是用于特定合规性需求（例如政府使用）的隔离 Azure 实例。"
+    c: "Management groups 组织用于治理的订阅。它们与物理区域无关。"
+    d: "Availability sets 在一个数据中心内分散 VM。它们不连接两个区域。"

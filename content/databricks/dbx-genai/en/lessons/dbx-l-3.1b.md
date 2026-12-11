@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.1]
 lang: en
 title: "LangChain components on Databricks in practice"
-summary: "['Platform chat wrappers call named Databricks endpoints without scattered request code.', 'Retriever components give index parameters a single owner.', 'MLflow autologging produces span evidence for chain diagnosis.', 'Prompt templates and parsers keep framework glue thin and testable.', 'Credentials belong to platform mechanisms, never notebook literals.']"
+summary: "Platform chat wrappers call named Databricks endpoints without scattered request code. Retriever components give index parameters a single owner. MLflow autologging produces span evidence for chain diagnosis. Prompt templates and parsers keep framework glue thin and testable. Credentials belong to platform mechanisms, never notebook literals."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview

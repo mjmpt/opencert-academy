@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang analis ingin melihat bagaimana aliran data dari database sumber melalui pipeline ke dalam dashboard."
 question: "Kemampuan Purview manakah yang menunjukkan hal ini?"
 options:
-  - { id: a, text: "Resource locks" }
-  - { id: b, text: "Data lineage" }
+  - { id: a, text: "Pricing calculator" }
+  - { id: b, text: "Resource locks" }
   - { id: c, text: "Secure score" }
-  - { id: d, text: "Pricing calculator" }
+  - { id: d, text: "Data lineage" }
 explanation:
   correct: "Lineage di Purview menunjukkan dari mana data berasal dan bagaimana data tersebut berpindah."
   wrong:
-    a: "Tidak terkait."
+    a: "Estimasi biaya."
+    b: "Tidak terkait."
     c: "Defender for Cloud."
-    d: "Estimasi biaya."

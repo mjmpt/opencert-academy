@@ -8,8 +8,8 @@ scenario: >
 question: >
   ¿Qué debe usar?
 options:
-  - { id: a, text: "Plantillas de ARM o archivos Bicep (infraestructura como código)" }
-  - { id: b, text: "Bloqueos de recursos" }
+  - { id: a, text: "Bloqueos de recursos" }
+  - { id: b, text: "Plantillas de ARM o archivos Bicep (infraestructura como código)" }
   - { id: c, text: "Recomendaciones de Azure Advisor" }
   - { id: d, text: "Etiquetas en cada recurso" }
 explanation:
@@ -17,6 +17,6 @@ explanation:
     Las plantillas de ARM y Bicep declaran en un archivo los recursos que quiere.
     Azure Resource Manager los despliega de forma coherente y repetible.
   wrong:
-    b: "Los bloqueos impiden eliminar o cambiar. No crean entornos."
+    a: "Los bloqueos impiden eliminar o cambiar. No crean entornos."
     c: "Advisor sugiere mejoras para recursos existentes; no despliega nada."
     d: "Las etiquetas marcan recursos para costes y organización. No describen ni despliegan infraestructura."

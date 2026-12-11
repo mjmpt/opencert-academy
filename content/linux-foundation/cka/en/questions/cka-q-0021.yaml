@@ -11,16 +11,16 @@ scenario: "kubectl get applications must work for a new platform.example.com App
 question: "What must be installed first?"
 options:
   - { id: a, text: "An ingress controller accepting the kind" }
-  - { id: b, text: "A CustomResourceDefinition registering group, kind, plural, scope, and versions" }
-  - { id: c, text: "A Deployment named applications" }
-  - { id: d, text: "A ServiceAccount with cluster-admin outside the namespace" }
-answer: [b]
+  - { id: b, text: "A ServiceAccount with cluster-admin outside the namespace" }
+  - { id: c, text: "A CustomResourceDefinition registering group, kind, plural, scope, and versions" }
+  - { id: d, text: "A Deployment named applications" }
+answer: [c]
 explanation:
   correct: "The CRD registers the kind with the API server, after which kubectl treats instances as native objects."
   wrong:
     a: "Ingress routing does not register API kinds."
-    c: "Deployments run controllers but cannot create API types."
-    d: "Service accounts authenticate callers rather than defining kinds."
+    b: "Service accounts authenticate callers rather than defining kinds."
+    d: "Deployments run controllers but cannot create API types."
 sources:
   - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
     title: "CustomResourceDefinitions (Kubernetes)"

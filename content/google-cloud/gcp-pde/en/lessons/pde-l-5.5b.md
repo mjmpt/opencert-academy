@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.5]
 lang: en
 title: "Mitigating failure impact: retries, fallbacks, replay and graceful degradation"
-summary: "['Bounded retries keep outages from becoming quota storms.', 'Retained inputs turn recovery into controlled replay.', 'Last good fallbacks must carry honest freshness labels.', 'Degradation levels belong in consumer contracts.', 'Communication mitigates human impact alongside technical layers.']"
+summary: "Bounded retries keep outages from becoming quota storms. Retained inputs turn recovery into controlled replay. Last good fallbacks must carry honest freshness labels. Degradation levels belong in consumer contracts. Communication mitigates human impact alongside technical layers."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/architecture/framework/reliability

@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-3.2]
 lang: en
 title: "Legal and regulatory duties, privacy and jurisdiction"
-summary: "['Laws and regulations set duties that contracts and policies must then implement.', 'Personal data needs a lawful basis, purpose limits, accuracy and protected handling.', 'Jurisdiction decides which laws apply to data, devices and people in each place.', 'Retention, breach notification and evidence duties continue after an incident ends.', 'Legal advice owns interpretation, while practitioners implement and evidence controls.']"
+summary: "Laws and regulations set duties that contracts and policies must then implement. Personal data needs a lawful basis, purpose limits, accuracy and protected handling. Jurisdiction decides which laws apply to data, devices and people in each place. Retention, breach notification and evidence duties continue after an incident ends. Legal advice owns interpretation, while practitioners implement and evidence controls."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

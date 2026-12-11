@@ -5,12 +5,12 @@ scenario: "Una estación de trabajo Linux debe enumerar sus direcciones antes de
 question: "Complete el espacio en blanco con el comando de Linux que enumera las direcciones de interfaz: ____"
 options:
   - { id: a, text: "ip address show" }
-  - { id: b, text: "ifconfig" }
-  - { id: c, text: "ipconfig" }
-  - { id: d, text: "ping" }
+  - { id: b, text: "ipconfig" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "ifconfig" }
 explanation:
   correct: "ip address show enumera las interfaces, las direcciones y el estado del enlace en Linux."
   wrong:
-    b: "ifconfig es la herramienta de interfaz más antigua y puede no estar presente en instalaciones modernas."
-    c: "ipconfig es el comando de direcciones de Windows."
-    d: "ping prueba la accesibilidad mediante eco en lugar de enumerar direcciones."
+    b: "ipconfig es el comando de direcciones de Windows."
+    c: "ping prueba la accesibilidad mediante eco en lugar de enumerar direcciones."
+    d: "ifconfig es la herramienta de interfaz más antigua y puede no estar presente en instalaciones modernas."

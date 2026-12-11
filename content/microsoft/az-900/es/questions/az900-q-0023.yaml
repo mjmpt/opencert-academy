@@ -8,14 +8,14 @@ question: >
   ¿Qué ventaja de la nube ilustran estas herramientas?
 options:
   - { id: a, text: "Administración en la nube" }
-  - { id: b, text: "Administración de la nube" }
+  - { id: b, text: "Distribución geográfica" }
   - { id: c, text: "Elasticidad" }
-  - { id: d, text: "Distribución geográfica" }
+  - { id: d, text: "Administración de la nube" }
 explanation:
   correct: >
     La administración en la nube trata de cómo trabaja con sus recursos en la nube:
     el portal web, la línea de comandos, las API y PowerShell.
   wrong:
-    b: "La administración de la nube trata de gestionar los propios recursos, como el escalado automático, las plantillas y la supervisión del estado."
+    b: "La distribución geográfica trata de desplegar en varias regiones, no de las herramientas que se usan."
     c: "La elasticidad es el escalado automático según la demanda, no un conjunto de herramientas de administración."
-    d: "La distribución geográfica trata de desplegar en varias regiones, no de las herramientas que se usan."
+    d: "La administración de la nube trata de gestionar los propios recursos, como el escalado automático, las plantillas y la supervisión del estado."

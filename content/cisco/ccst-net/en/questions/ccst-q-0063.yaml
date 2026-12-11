@@ -9,16 +9,16 @@ lang: en
 scenario: "Remote staff need private access to office servers across home internet connections. Direct exposure is forbidden by policy."
 question: "Which two designs satisfy the requirement? (Choose two.)"
 options:
-  - { id: a, text: "Remote access VPN with individual authentication" }
-  - { id: b, text: "Hardened jump host reached through approved secure paths" }
-  - { id: c, text: "Open RDP port 3389 to the whole internet" }
-  - { id: d, text: "Shared telnet accounts on every device" }
-answer: [a, b]
+  - { id: a, text: "Open RDP port 3389 to the whole internet" }
+  - { id: b, text: "Shared telnet accounts on every device" }
+  - { id: c, text: "Remote access VPN with individual authentication" }
+  - { id: d, text: "Hardened jump host reached through approved secure paths" }
+answer: [c, d]
 explanation:
   correct: "VPN access and jump host mediation give authenticated private paths without exposing desktop protocols to the internet."
   wrong:
-    c: "Direct internet RDP exposure is a repeated ransomware and brute force risk."
-    d: "Shared clear text accounts fail authentication and confidentiality goals."
+    a: "Direct internet RDP exposure is a repeated ransomware and brute force risk."
+    b: "Shared clear text accounts fail authentication and confidentiality goals."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc4251.txt
     title: "SSH Protocol Architecture (RFC 4251)"

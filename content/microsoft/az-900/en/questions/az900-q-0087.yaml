@@ -9,17 +9,17 @@ lang: en
 scenario: "A company compares IaaS, PaaS and SaaS for a CRM."
 question: "Which option gives the least management effort and the least control?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "On-premises" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "On-premises" }
-answer: [b]
+  - { id: d, text: "IaaS" }
+answer: [a]
 explanation:
   correct: "SaaS has the least customer management and the least flexibility."
   wrong:
-    a: "Most control and most effort."
+    b: "Most effort of all."
     c: "Middle ground."
-    d: "Most effort of all."
+    d: "Most control and most effort."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/
     title: "Describe cloud service types (Microsoft Learn training module)"

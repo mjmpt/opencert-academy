@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Um novo rack precisa de enlaces entre prédios em distâncias além dos limites do cobre, além de pontos de mesa dentro das salas."
 question: "Quais duas escolhas de meio físico são apropriadas? (Escolha duas.)"
 options:
-  - { id: a, text: "Fibra óptica para trechos entre prédios além do alcance do cobre" }
-  - { id: b, text: "Par trançado com classificação Cat para pontos de mesa dentro das salas" }
-  - { id: c, text: "Cabo coaxial de televisão como pontos de mesa Ethernet" }
-  - { id: d, text: "Cabos RJ-11 para uplinks de switch" }
+  - { id: a, text: "Cabo coaxial de televisão como pontos de mesa Ethernet" }
+  - { id: b, text: "Fibra óptica para trechos entre prédios além do alcance do cobre" }
+  - { id: c, text: "Cabos RJ-11 para uplinks de switch" }
+  - { id: d, text: "Par trançado com classificação Cat para pontos de mesa dentro das salas" }
 explanation:
   correct: "A fibra atende caminhos longos entre prédios, e o par trançado com RJ-45 atende pontos Ethernet dentro das salas."
   wrong:
-    c: "Cabo coaxial de televisão não é um meio físico moderno para pontos de mesa Ethernet."
-    d: "Cabos telefônicos RJ-11 não devem ser usados em uplinks de switch."
+    a: "Cabo coaxial de televisão não é um meio físico moderno para pontos de mesa Ethernet."
+    c: "Cabos telefônicos RJ-11 não devem ser usados em uplinks de switch."

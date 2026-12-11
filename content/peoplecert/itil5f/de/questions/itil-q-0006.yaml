@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Hersteller kündigt in derselben Woche eine digitale Strategie, eine Missionserklärung und ein Transformationsprogramm an. Mitarbeitende verwenden die drei Wortlaute in Besprechungen austauschbar."
 question: "Welche Zuordnung ist korrekt?"
 options:
-  - { id: a, text: "Strategie ist eine Parole, Mission ist ein Budget, Transformation ist routinemäßiger Betrieb" }
-  - { id: b, text: "Mission nennt den dauerhaften Zweck, Vision beschreibt den angestrebten künftigen Zustand, und Transformation ist eine verwaltete Änderung der üblichen Arbeitsweise" }
+  - { id: a, text: "Führungsbegriffe gehören nur in die Vorstandspackung" }
+  - { id: b, text: "Strategie ist eine Parole, Mission ist ein Budget, Transformation ist routinemäßiger Betrieb" }
   - { id: c, text: "Üblicher Betrieb bedeutet dauerhafte Transformation" }
-  - { id: d, text: "Führungsbegriffe gehören nur in die Vorstandspackung" }
+  - { id: d, text: "Mission nennt den dauerhaften Zweck, Vision beschreibt den angestrebten künftigen Zustand, und Transformation ist eine verwaltete Änderung der üblichen Arbeitsweise" }
 explanation:
   correct: "Mission und Vision verankern Zweck und Richtung. Transformation ist eine wesentliche verwaltete Änderung weg vom üblichen Betrieb."
   wrong:
-    a: "Das Budget gehört zur Finanzplanung. Routinemäßiger Betrieb ist der übliche Betrieb, das Gegenteil eines Transformationsprogramms."
+    a: "Die Sprache von Strategie und Führung leitet Entscheidungen auf jeder Ebene und nicht nur in Vorstandsdokumenten."
+    b: "Das Budget gehört zur Finanzplanung. Routinemäßiger Betrieb ist der übliche Betrieb, das Gegenteil eines Transformationsprogramms."
     c: "Der übliche Betrieb ist der stabile Betrieb, den Transformation verändert."
-    d: "Die Sprache von Strategie und Führung leitet Entscheidungen auf jeder Ebene und nicht nur in Vorstandsdokumenten."

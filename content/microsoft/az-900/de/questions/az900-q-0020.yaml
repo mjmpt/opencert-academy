@@ -5,12 +5,12 @@ scenario: "Benutzer einer Reisebuchungs-App melden an einem Montagmorgen Fehler.
 question: "Wo sollte das Team zuerst nachsehen?"
 options:
   - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Der Azure-Preisrechner" }
+  - { id: b, text: "Der Azure-Preisrechner" }
+  - { id: c, text: "Azure Advisor" }
   - { id: d, text: "Azure Policy-Compliance" }
 explanation:
   correct: "Azure Service Health bietet eine personalisierte Ansicht von Dienstvorfällen, geplanter Wartung und Integritätsberatungen für die von Ihnen genutzten Dienste und Regionen und kann Benachrichtigungen senden."
   wrong:
-    b: Advisor gibt Best-Practice-Empfehlungen ab, keinen Live-Vorfallstatus.
-    c: Der Preisrechner schätzt Kosten. Er enthält keine Informationen zur Systemintegrität.
+    b: Der Preisrechner schätzt Kosten. Er enthält keine Informationen zur Systemintegrität.
+    c: Advisor gibt Best-Practice-Empfehlungen ab, keinen Live-Vorfallstatus.
     d: Die Richtlinien-Compliance zeigt, welche Ressourcen gegen Ihre Regeln verstoßen, nicht Azure-Ausfälle.

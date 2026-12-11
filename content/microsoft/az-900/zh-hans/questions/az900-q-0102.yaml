@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "培训师从上到下列出了 Azure 层次结构。"
 question: "哪个顺序是正确的？"
 options:
-  - { id: a, text: "资源组、订阅、管理组、资源" }
-  - { id: b, text: "管理组、订阅、资源组、资源" }
+  - { id: a, text: "管理组、订阅、资源组、资源" }
+  - { id: b, text: "资源组、订阅、管理组、资源" }
   - { id: c, text: "订阅、管理组、资源、资源组" }
   - { id: d, text: "资源、资源组、管理组、订阅" }
 explanation:
   correct: "管理组包含订阅，订阅包含资源组，资源组包含资源。"
   wrong:
-    a: "顺序颠倒了。"
+    b: "顺序颠倒了。"
     c: "顺序错误。"
     d: "顺序错误。"

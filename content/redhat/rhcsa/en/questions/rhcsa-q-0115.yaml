@@ -10,17 +10,17 @@ lang: en
 scenario: "Interactive shells create safe 640 files, but cron jobs create 644 reports with the same script."
 question: "Which environment fact explains the difference?"
 options:
-  - { id: a, text: "Cron ignores file permissions" }
+  - { id: a, text: "SELinux relabels cron output world readable" }
   - { id: b, text: "Cron starts with a bare environment and default umask 022 unless the script sets its own" }
-  - { id: c, text: "Users differ between shell and cron by necessity" }
-  - { id: d, text: "SELinux relabels cron output world readable" }
+  - { id: c, text: "Cron ignores file permissions" }
+  - { id: d, text: "Users differ between shell and cron by necessity" }
 answer: [b]
 explanation:
   correct: "Scheduled contexts do not inherit interactive shell startup umask settings. Scripts handling sensitive output set umask explicitly."
   wrong:
-    a: "Cron respects modes. Defaults differ by invocation path."
-    c: "Same user can run both contexts with different inherited settings."
-    d: "Labels do not alter Unix mode bits this way."
+    a: "Labels do not alter Unix mode bits this way."
+    c: "Cron respects modes. Defaults differ by invocation path."
+    d: "Same user can run both contexts with different inherited settings."
 sources:
   - url: https://man7.org/linux/man-pages/man1/chmod.1.html
     title: "chmod manual page (man7.org)"

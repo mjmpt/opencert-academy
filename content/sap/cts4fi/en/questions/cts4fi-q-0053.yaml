@@ -10,17 +10,17 @@ lang: en
 scenario: "A customer pays part of an invoice and disputes the remainder."
 question: "Which clearing outcome keeps the disputed remainder collectible?"
 options:
-  - { id: a, text: "Difference document closing the whole item" }
-  - { id: b, text: "Residual open item for the disputed remainder" }
-  - { id: c, text: "Full clearing regardless of amount received" }
-  - { id: d, text: "Write-off of the total invoice" }
-answer: [b]
+  - { id: a, text: "Residual open item for the disputed remainder" }
+  - { id: b, text: "Full clearing regardless of amount received" }
+  - { id: c, text: "Write-off of the total invoice" }
+  - { id: d, text: "Difference document closing the whole item" }
+answer: [a]
 explanation:
   correct: "Residual items keep unpaid remainders open for follow up while paid portions close."
   wrong:
-    a: "Difference documents close accepted deductions finally."
-    c: "Full clearing exceeds cash received and falsifies balances."
-    d: "Write-offs recognise final losses, not active disputes."
+    b: "Full clearing exceeds cash received and falsifies balances."
+    c: "Write-offs recognise final losses, not active disputes."
+    d: "Difference documents close accepted deductions finally."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

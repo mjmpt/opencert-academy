@@ -19,17 +19,17 @@ question: >
   What value is stored in result?
 options:
   - { id: a, text: "6" }
-  - { id: b, text: "7" }
-  - { id: c, text: "6.4" }
-  - { id: d, text: "5" }
+  - { id: b, text: "5" }
+  - { id: c, text: "7" }
+  - { id: d, text: "6.4" }
 answer: [a]
 explanation:
   correct: >
     a + b evaluates to 6.4 (double). Because truncateSum returns int, 6.4 is implicitly converted to int by truncating the fractional part, returning 6.
   wrong:
-    b: Implicit conversion from double to int truncates toward zero rather than rounding to nearest.
-    c: result has type int, and truncateSum returns int, so .4 is discarded.
-    d: Addition happens in double (2.6 + 3.8 = 6.4) before the return conversion to int, not before adding.
+    b: Addition happens in double (2.6 + 3.8 = 6.4) before the return conversion to int, not before adding.
+    c: Implicit conversion from double to int truncates toward zero rather than rounding to nearest.
+    d: result has type int, and truncateSum returns int, so .4 is discarded.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/return-statement-cpp

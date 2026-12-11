@@ -4,12 +4,12 @@ lang: es
 scenario: "En una revisión de diseño, las personas candidatas deben seleccionar DOS afirmaciones verdaderas sobre estrategias de DR. Seleccione dos."
 question: "¿Qué dos afirmaciones son correctas?"
 options:
-  - { id: a, text: "Pilot light mantiene listo un núcleo mínimo para que los sistemas escalen durante la recuperación" }
-  - { id: b, text: "Backup and restore logra el RTO más estrecho de las cuatro estrategias" }
-  - { id: c, text: "Warm standby ejecuta continuamente una copia funcional reducida" }
-  - { id: d, text: "Active active es la estrategia más barata para cada carga" }
+  - { id: a, text: "Backup and restore logra el RTO más estrecho de las cuatro estrategias" }
+  - { id: b, text: "Warm standby ejecuta continuamente una copia funcional reducida" }
+  - { id: c, text: "Active active es la estrategia más barata para cada carga" }
+  - { id: d, text: "Pilot light mantiene listo un núcleo mínimo para que los sistemas escalen durante la recuperación" }
 explanation:
   correct: "Pilot light prepara un núcleo mínimo para escalar en la recuperación, y warm standby mantiene una copia funcional reducida con coste estable."
   wrong:
-    b: "Backup and restore tiene el perfil de tiempo de recuperación más laxo, no el más estrecho."
-    d: "Active active es la postura corriente más cara, elegida solo para objetivos casi cero."
+    a: "Backup and restore tiene el perfil de tiempo de recuperación más laxo, no el más estrecho."
+    c: "Active active es la postura corriente más cara, elegida solo para objetivos casi cero."

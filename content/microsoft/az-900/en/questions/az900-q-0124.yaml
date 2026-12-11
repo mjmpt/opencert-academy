@@ -9,17 +9,17 @@ lang: en
 scenario: "An IT manager wants to discover on-premises servers, assess their readiness and cost for Azure, then migrate them."
 question: "Which service is the central hub for this?"
 options:
-  - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Migrate" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Azure Policy" }
-answer: [b]
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure Arc" }
+answer: [a]
 explanation:
   correct: "Azure Migrate provides discovery, assessment and migration tools in one place."
   wrong:
-    a: "Recommendations for existing Azure resources."
-    c: "Manages resources outside Azure without moving them."
-    d: "Governance rules."
+    b: "Recommendations for existing Azure resources."
+    c: "Governance rules."
+    d: "Manages resources outside Azure without moving them."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/
     title: "Describe Azure storage services (Microsoft Learn training module)"

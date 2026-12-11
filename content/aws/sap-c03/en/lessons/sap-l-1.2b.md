@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.2]
 lang: en
 title: "Generative AI architectures with Amazon Bedrock: retrieval, tools and model choice"
-summary: "['Bedrock gives a unified API to third party foundation models.', 'Retrieval supplies company facts and citations that the model alone does not have.', 'Tool calls are proposed by the model but validated and executed by your code.', 'Evaluation sets catch regressions in accuracy, citation and refusal behaviour.', 'Tenant filtering must happen at retrieval time, before context reaches the model.']"
+summary: "Bedrock gives a unified API to third party foundation models. Retrieval supplies company facts and citations that the model alone does not have. Tool calls are proposed by the model but validated and executed by your code. Evaluation sets catch regressions in accuracy, citation and refusal behaviour. Tenant filtering must happen at retrieval time, before context reaches the model."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html

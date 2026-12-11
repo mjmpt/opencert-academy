@@ -9,15 +9,15 @@ lang: en
 scenario: "A drawing shows every desk cabled to one central switch. The technician must name the physical cabling shape."
 question: "Which physical topology is shown by desks all cabled into one central switch?"
 options:
-  - { id: a, text: "Star topology" }
-  - { id: b, text: "Bus topology with terminators" }
+  - { id: a, text: "Bus topology with terminators" }
+  - { id: b, text: "Star topology" }
   - { id: c, text: "Ring topology" }
   - { id: d, text: "Full mesh topology" }
-answer: [a]
+answer: [b]
 explanation:
   correct: "Cables radiating from a central switch form a star physical topology, the normal office pattern."
   wrong:
-    b: "A bus uses one shared cable run with terminators, not home runs to a switch."
+    a: "A bus uses one shared cable run with terminators, not home runs to a switch."
     c: "A ring passes traffic around a loop of devices."
     d: "A full mesh connects every pair with separate links."
 sources:

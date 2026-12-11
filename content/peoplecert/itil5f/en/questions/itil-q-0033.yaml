@@ -11,16 +11,16 @@ scenario: "A manager proposes skipping acquire by letting builders buy tools wit
 question: "What lifecycle governance is lost?"
 options:
   - { id: a, text: "Nothing. Acquire is bureaucracy" }
-  - { id: b, text: "Acquire governs obtaining capabilities to specification, including supplier, security, and cost control. Skipping it trades small speed for uncontrolled risk" }
-  - { id: c, text: "Build includes procurement law expertise in every team" }
-  - { id: d, text: "Security review belongs only to operate" }
-answer: [b]
+  - { id: b, text: "Security review belongs only to operate" }
+  - { id: c, text: "Acquire governs obtaining capabilities to specification, including supplier, security, and cost control. Skipping it trades small speed for uncontrolled risk" }
+  - { id: d, text: "Build includes procurement law expertise in every team" }
+answer: [c]
 explanation:
   correct: "Acquire exists to obtain the right capabilities under control. Removing it fragments spend and bypasses supplier and security governance."
   wrong:
     a: "Team card purchasing hides total cost and skips supplier due diligence."
-    c: "Procurement and supplier governance are acquire responsibilities, not builder side tasks."
-    d: "Security requirements are set in design and enforced when capabilities are acquired and built."
+    b: "Security requirements are set in design and enforced when capabilities are acquired and built."
+    d: "Procurement and supplier governance are acquire responsibilities, not builder side tasks."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

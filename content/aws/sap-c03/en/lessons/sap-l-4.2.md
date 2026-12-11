@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-4.2]
 lang: en
 title: "Design disaster recovery architectures: RTO, RPO and the four DR strategies"
-summary: "['RTO bounds downtime, RPO bounds data loss.', 'Cheaper strategies trade longer recovery for lower running cost.', 'Pilot light, warm standby and active active form a cost spectrum.', 'Lag measurement sets the honest RPO.', 'Untested DR is assumed DR, which is no DR at all.']"
+summary: "RTO bounds downtime, RPO bounds data loss. Cheaper strategies trade longer recovery for lower running cost. Pilot light, warm standby and active active form a cost spectrum. Lag measurement sets the honest RPO. Untested DR is assumed DR, which is no DR at all."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html

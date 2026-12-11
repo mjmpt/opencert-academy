@@ -3,7 +3,7 @@ id: dbx-l-6.8
 exam: dbx-genai
 lang: pt-br
 title: "Usar o AI Gateway para acompanhar implantações de LLM e agentes"
-summary: "['As funções do AI Gateway acompanham uso, payloads e limites de volume por serviço.', 'Tabelas de uso atribuem tokens a serviços, chamadores e cargas.', 'Tabelas de inferência preservam payloads governados para investigação de incidentes.', 'A limitação de taxa contém explosões e trabalhos descontrolados por classe de identidade.', 'A documentação atual de gateway decide tabelas e comportamentos exatos por espaço de trabalho.']"
+summary: "As funções do AI Gateway acompanham uso, payloads e limites de volume por serviço. Tabelas de uso atribuem tokens a serviços, chamadores e cargas. Tabelas de inferência preservam payloads governados para investigação de incidentes. A limitação de taxa contém explosões e trabalhos descontrolados por classe de identidade. A documentação atual de gateway decide tabelas e comportamentos exatos por espaço de trabalho."
 ---
 ## Cenário
 

@@ -5,12 +5,12 @@ scenario: "IP 网络宕机时交换机管理员需要访问。按型号设计有
 question: "哪个端口提供恢复路径？"
 options:
   - { id: a, text: "用于带外 CLI 访问的控制台端口" }
-  - { id: b, text: "SFP 流量模块笼" }
+  - { id: b, text: "假设的打印机 USB 主机接口" }
   - { id: c, text: "PoE 接入端口" }
-  - { id: d, text: "假设的打印机 USB 主机接口" }
+  - { id: d, text: "SFP 流量模块笼" }
 explanation:
   correct: "控制台访问独立于网络编址和路由状态到达 CLI。"
   wrong:
-    b: "SFP 笼承载流量模块，不是本地恢复会话。"
+    b: "USB 接口按型号策略服务镜像和文件，不假设为本场景的控制台会话。"
     c: "PoE 接入端口承载终端流量和电源。"
-    d: "USB 接口按型号策略服务镜像和文件，不假设为本场景的控制台会话。"
+    d: "SFP 笼承载流量模块，不是本地恢复会话。"

@@ -10,17 +10,17 @@ lang: en
 scenario: "A team automates a monthly report that nobody reads, using a complex robot, while a one page summary would satisfy the sponsor."
 question: "Which principle is violated most directly?"
 options:
-  - { id: a, text: "Collaborate and promote visibility" }
-  - { id: b, text: "Keep it simple and practical" }
-  - { id: c, text: "Focus on value never applies to reports" }
-  - { id: d, text: "Start where you are forbids automation" }
-answer: [b]
+  - { id: a, text: "Focus on value never applies to reports" }
+  - { id: b, text: "Collaborate and promote visibility" }
+  - { id: c, text: "Start where you are forbids automation" }
+  - { id: d, text: "Keep it simple and practical" }
+answer: [d]
 explanation:
   correct: "Keep it simple and practical demands the least complex solution that meets the need, proportionate to value."
   wrong:
-    a: "Collaboration is fine. The defect is overengineering a low value artefact."
-    c: "Value focus would also question the report. The direct principle for the overcomplex solution is simplicity."
-    d: "Starting where you are permits automation when the current state assessment supports it."
+    a: "Value focus would also question the report. The direct principle for the overcomplex solution is simplicity."
+    b: "Collaboration is fine. The defect is overengineering a low value artefact."
+    c: "Starting where you are permits automation when the current state assessment supports it."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

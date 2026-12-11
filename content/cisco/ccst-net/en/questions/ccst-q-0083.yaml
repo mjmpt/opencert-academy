@@ -9,17 +9,17 @@ lang: en
 scenario: "Two browser tabs talk to one web server at 203.0.113.10 port 443 at the same time without disturbing each other."
 question: "What distinguishes the two conversations at transport level?"
 options:
-  - { id: a, text: "Different source ports paired with the server endpoint" }
-  - { id: b, text: "Different server IP addresses" }
-  - { id: c, text: "Different Ethernet frames only" }
-  - { id: d, text: "Different HTTP methods by necessity" }
-answer: [a]
+  - { id: a, text: "Different server IP addresses" }
+  - { id: b, text: "Different source ports paired with the server endpoint" }
+  - { id: c, text: "Different HTTP methods by necessity" }
+  - { id: d, text: "Different Ethernet frames only" }
+answer: [b]
 explanation:
   correct: "Source port values distinguish simultaneous client conversations to the same server address and service port."
   wrong:
-    b: "Both tabs address the same server IP in this scenario."
-    c: "Link frames are rebuilt locally and do not define the end to end conversation identity."
-    d: "Tabs can use the same methods while source ports separate flows."
+    a: "Both tabs address the same server IP in this scenario."
+    c: "Tabs can use the same methods while source ports separate flows."
+    d: "Link frames are rebuilt locally and do not define the end to end conversation identity."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc9293.txt
     title: "Transmission Control Protocol (RFC 9293)"

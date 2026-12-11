@@ -10,16 +10,16 @@ scenario: "A share fails after a move. The technician changes the cable, the IP 
 question: "Why is the fix still a methodology failure?"
 options:
   - { id: a, text: "Three variables changed at once, so cause cannot be identified for recurrence" }
-  - { id: b, text: "Fixes must never restore service" }
-  - { id: c, text: "Documentation is optional after success" }
-  - { id: d, text: "Users should not verify their own task" }
+  - { id: b, text: "Users should not verify their own task" }
+  - { id: c, text: "Fixes must never restore service" }
+  - { id: d, text: "Documentation is optional after success" }
 answer: [a]
 explanation:
   correct: "Changing several variables at once restores service without proving which change mattered."
   wrong:
-    b: "Restoring service is the goal, but evidence discipline still applies."
-    c: "Documentation records the test history that prevents repeat diagnosis."
-    d: "User verification of the original task is the correct closure step."
+    b: "User verification of the original task is the correct closure step."
+    c: "Restoring service is the goal, but evidence discipline still applies."
+    d: "Documentation records the test history that prevents repeat diagnosis."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
     title: "ipconfig (Windows Commands)"

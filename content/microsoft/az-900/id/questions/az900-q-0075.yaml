@@ -4,13 +4,13 @@ lang: id
 scenario: "Lalu lintas situs tiket tumbuh sepuluh kali lipat pada hari penjualan tiket konser dibuka."
 question: "Manfaat awan manakah yang menangani hal ini?"
 options:
-  - { id: a, text: "Prediktabilitas biaya" }
-  - { id: b, text: "Tata kelola (governance)" }
-  - { id: c, text: "Kemampuan pengelolaan (manageability)" }
-  - { id: d, text: "Skalabilitas" }
+  - { id: a, text: "Tata kelola (governance)" }
+  - { id: b, text: "Kemampuan pengelolaan (manageability)" }
+  - { id: c, text: "Skalabilitas" }
+  - { id: d, text: "Prediktabilitas biaya" }
 explanation:
   correct: "Skalabilitas menambahkan atau menghapus sumber daya agar sesuai dengan permintaan."
   wrong:
-    a: "Bukan tentang menangani beban."
-    b: "Tentang aturan dan kepatuhan."
-    c: "Tentang bagaimana sumber daya dikelola."
+    a: "Tentang aturan dan kepatuhan."
+    b: "Tentang bagaimana sumber daya dikelola."
+    d: "Bukan tentang menangani beban."

@@ -11,16 +11,16 @@ scenario: "A new asset class exists, but the first acquisition posting fails wit
 question: "Which customizing is missing for the class?"
 options:
   - { id: a, text: "Fiscal year variant assignment to the class" }
-  - { id: b, text: "Number range interval for acquisition documents" }
-  - { id: c, text: "Account determination assigning balance sheet and depreciation accounts per class" }
-  - { id: d, text: "House bank ranking for asset payments" }
-answer: [c]
+  - { id: b, text: "Account determination assigning balance sheet and depreciation accounts per class" }
+  - { id: c, text: "House bank ranking for asset payments" }
+  - { id: d, text: "Number range interval for acquisition documents" }
+answer: [b]
 explanation:
   correct: "Account determination assigns balance sheet, depreciation, and gain or loss accounts per asset class and transaction, so postings land in FI through configured assignments."
   wrong:
     a: "Variants assign to company codes and govern periods, not posting accounts."
-    b: "Number ranges propose document numbers and do not supply G/L accounts."
-    d: "Bank rankings govern payment origins, not asset posting accounts."
+    c: "Bank rankings govern payment origins, not asset posting accounts."
+    d: "Number ranges propose document numbers and do not supply G/L accounts."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

@@ -14,18 +14,18 @@ scenario: |
   ```
 question: Fill in the blank with the `std::vector` member function name that returns a pointer to the underlying array.
 options:
-  - { id: a, text: "data" }
-  - { id: b, text: "front" }
-  - { id: c, text: "begin" }
-  - { id: d, text: "capacity" }
+  - { id: a, text: "begin" }
+  - { id: b, text: "capacity" }
+  - { id: c, text: "front" }
+  - { id: d, text: "data" }
 answer:
-  - a
+  - d
 explanation:
   correct: "`readings.data()` returns `const double*` (or `double*` for a non-const vector) pointing to the contiguous storage of `readings`, and it is safe to call even if `readings` is empty."
   wrong:
-    b: "`front()` returns a `double&` reference to the first element, not a pointer, and is undefined behavior on an empty vector."
-    c: "`begin()` returns a `std::vector<double>::iterator`, which is not guaranteed to be a raw `double*`."
-    d: "`capacity()` returns a `std::size_t` count of allocated slots, not a pointer."
+    a: "`begin()` returns a `std::vector<double>::iterator`, which is not guaranteed to be a raw `double*`."
+    b: "`capacity()` returns a `std::size_t` count of allocated slots, not a pointer."
+    c: "`front()` returns a `double&` reference to the first element, not a pointer, and is undefined behavior on an empty vector."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: Microsoft Learn vector class reference

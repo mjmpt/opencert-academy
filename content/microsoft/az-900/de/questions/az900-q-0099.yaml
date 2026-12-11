@@ -4,14 +4,14 @@ lang: de
 scenario: "Entwickler duerfen unter keinen Umstaenden Zugriff auf Produktionsressourcen haben."
 question: "Welche Grenze traegt am deutlichsten dazu bei, den Zugriff zu trennen?"
 options:
-  - { id: a, text: "Ein Tag Environment=Prod" }
-  - { id: b, text: "Eine groessere VM" }
-  - { id: c, text: "Ein einzelnes gemeinsames Abonnement" }
-  - { id: d, text: "Getrennte Abonnements fuer Produktion und Entwicklung mit unterschiedlichen Rollenzuweisungen" }
-answer: [d]
+  - { id: a, text: "Eine groessere VM" }
+  - { id: b, text: "Ein einzelnes gemeinsames Abonnement" }
+  - { id: c, text: "Getrennte Abonnements fuer Produktion und Entwicklung mit unterschiedlichen Rollenzuweisungen" }
+  - { id: d, text: "Ein Tag Environment=Prod" }
+answer: [c]
 explanation:
   correct: "Abonnements sind sowohl eine Zugriffskontrollgrenze als auch eine Abrechnungsgrenze."
   wrong:
-    a: "Tags schraenken den Zugriff nicht ein."
-    b: "Unrelevant."
-    c: "Vermischt beides."
+    a: "Unrelevant."
+    b: "Vermischt beides."
+    d: "Tags schraenken den Zugriff nicht ein."

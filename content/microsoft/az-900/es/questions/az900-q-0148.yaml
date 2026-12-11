@@ -5,12 +5,12 @@ scenario: "Los recursos solo pueden crearse en dos regiones de la UE; cualquier 
 question: "¿Qué debe usarse?"
 options:
   - { id: a, text: "Un bloqueo CanNotDelete" }
-  - { id: b, text: "Una etiqueta" }
-  - { id: c, text: "Azure Policy con la definición de ubicaciones permitidas y el efecto Deny" }
-  - { id: d, text: "El rol Reader de Azure RBAC" }
+  - { id: b, text: "El rol Reader de Azure RBAC" }
+  - { id: c, text: "Una etiqueta" }
+  - { id: d, text: "Azure Policy con la definición de ubicaciones permitidas y el efecto Deny" }
 explanation:
   correct: "Azure Policy puede denegar los recursos que incumplen reglas como las ubicaciones permitidas."
   wrong:
     a: "Solo impide el borrado."
-    b: "No bloquea."
-    d: "Bloquea todos los cambios, no solo las regiones."
+    b: "Bloquea todos los cambios, no solo las regiones."
+    c: "No bloquea."

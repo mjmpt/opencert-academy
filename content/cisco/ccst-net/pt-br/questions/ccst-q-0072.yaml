@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Uma isca de fatura bem elaborada coleta credenciais. A equipe pergunta o que preserva evidências e contém o risco primeiro."
 question: "Quais duas primeiras ações estão corretas? (Escolha duas.)"
 options:
-  - { id: a, text: "Reportar pelo caminho aprovado de phishing e preservar cabeçalhos e horários" }
-  - { id: b, text: "Conter a suspeita de comprometimento sob orientação de segurança e redefinir credenciais expostas pelos caminhos aprovados" }
+  - { id: a, text: "Conter a suspeita de comprometimento sob orientação de segurança e redefinir credenciais expostas pelos caminhos aprovados" }
+  - { id: b, text: "Encaminhar as credenciais ao remetente para verificação" }
   - { id: c, text: "Excluir a mensagem e todos os logs do gateway imediatamente" }
-  - { id: d, text: "Encaminhar as credenciais ao remetente para verificação" }
+  - { id: d, text: "Reportar pelo caminho aprovado de phishing e preservar cabeçalhos e horários" }
 explanation:
   correct: "O reporte preserva os cabeçalhos para remoção, e a contenção orientada junto com redefinições aprovadas limitam o uso indevido da conta."
   wrong:
+    b: "Enviar credenciais para o endereço de um invasor faz a isca ter sucesso."
     c: "Excluir evidências destrói o material de investigação."
-    d: "Enviar credenciais para o endereço de um invasor faz a isca ter sucesso."

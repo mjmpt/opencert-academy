@@ -11,16 +11,16 @@ scenario: "chronyd is configured and synchronised today. Next month the clock dr
 question: "Which persistence gap explains recurrence?"
 options:
   - { id: a, text: "The chronyd service was never enabled at boot" }
-  - { id: b, text: "Timezone is wrong" }
-  - { id: c, text: "RTC battery failed" }
-  - { id: d, text: "NTP sources changed names" }
+  - { id: b, text: "RTC battery failed" }
+  - { id: c, text: "NTP sources changed names" }
+  - { id: d, text: "Timezone is wrong" }
 answer: [a]
 explanation:
   correct: "Runtime success without enablement evaporates at reboot. Boot persistence is the missing quadrant, as with all services."
   wrong:
-    b: "Timezone affects display zone, not sync drift across reboots."
-    c: "Hardware battery failure is possible but the scenario pattern is enablement."
-    d: "Source names unchanged implies config persisted. Daemon enablement is the gap."
+    b: "Hardware battery failure is possible but the scenario pattern is enablement."
+    c: "Source names unchanged implies config persisted. Daemon enablement is the gap."
+    d: "Timezone affects display zone, not sync drift across reboots."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

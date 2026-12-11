@@ -3,7 +3,7 @@ id: dbx-l-3.9
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar modelos de um hub ou marketplace usando metadados e cartões de modelo"
-summary: "['Cartões de modelo fornecem fatos de licença, limites, idioma e tarefa para filtragem.', 'Falhas de direitos eliminam entradas antes de precisão ser considerada.', 'Limites e tarefas pretendidas devem corresponder ao trabalho da aplicação.', 'Versão e proveniência são entradas de risco de seleção a registrar.', 'O orçamento de avaliação é gasto apenas em sobreviventes de cartão.']"
+summary: "Cartões de modelo fornecem fatos de licença, limites, idioma e tarefa para filtragem. Falhas de direitos eliminam entradas antes de precisão ser considerada. Limites e tarefas pretendidas devem corresponder ao trabalho da aplicação. Versão e proveniência são entradas de risco de seleção a registrar. O orçamento de avaliação é gasto apenas em sobreviventes de cartão."
 ---
 ## Cenário
 

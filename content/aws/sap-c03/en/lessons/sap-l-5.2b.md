@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-5.2]
 lang: en
 title: "DevSecOps pipelines: scanning, signing, policy gates and secrets handling"
-summary: "['Earliest actionable stage owns each check.', 'A committed secret is rotated, not just removed from the latest commit.', 'Private registries and signing protect build inputs.', 'Runtime guardrails backstop pipeline gates, not replace them.', 'Exceptions need owners and expiry dates.']"
+summary: "Earliest actionable stage owns each check. A committed secret is rotated, not just removed from the latest commit. Private registries and signing protect build inputs. Runtime guardrails backstop pipeline gates, not replace them. Exceptions need owners and expiry dates."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html

@@ -4,13 +4,13 @@ lang: it
 scenario: "Un frontend web deve delegare lavori di elaborazione ordini a un worker in background senza attendere il completamento."
 question: "Quale servizio di archiviazione è adatto?"
 options:
-  - { id: a, text: "Azure Disks" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Blob nel livello di archiviazione Archive" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queues" }
+  - { id: c, text: "Blob nel livello di archiviazione Archive" }
+  - { id: d, text: "Azure Disks" }
 explanation:
   correct: "Queue Storage memorizza messaggi per consentire ai componenti di lavorare in modo asincrono."
   wrong:
-    a: "Archiviazione a blocchi per le VM."
-    b: "Condivisioni di file."
-    d: "Archiviazione offline."
+    a: "Condivisioni di file."
+    c: "Archiviazione offline."
+    d: "Archiviazione a blocchi per le VM."

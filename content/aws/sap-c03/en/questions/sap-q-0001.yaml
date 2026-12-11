@@ -9,17 +9,17 @@ lang: en
 scenario: "A retail portal runs on two servers sized for December peaks. Traffic surges in December, hardware sits idle for ten months, and one disk failure took the catalogue offline for a day."
 question: "Which redesign best applies cloud design principles to this workload?"
 options:
-  - { id: a, text: "Keep the two servers and add a larger disk for the catalogue volume" }
-  - { id: b, text: "Replace the servers with a load balancer and an Auto Scaling group across two Availability Zones, with managed database backups" }
-  - { id: c, text: "Move both servers unchanged to single EC2 instances and buy larger instances for December" }
-  - { id: d, text: "Add a second office server and synchronize files between sites every night" }
-answer: [b]
+  - { id: a, text: "Move both servers unchanged to single EC2 instances and buy larger instances for December" }
+  - { id: b, text: "Add a second office server and synchronize files between sites every night" }
+  - { id: c, text: "Replace the servers with a load balancer and an Auto Scaling group across two Availability Zones, with managed database backups" }
+  - { id: d, text: "Keep the two servers and add a larger disk for the catalogue volume" }
+answer: [c]
 explanation:
   correct: "Elastic, stateless tiers behind a load balancer scale for peaks and contract afterwards, and placement across zones plus managed backups removes the single disk failure mode."
   wrong:
-    a: "A larger disk improves one server but keeps fixed peak capacity and a single failure domain."
-    c: "Lift and shift to single instances preserves fixed sizing and single points of failure."
-    d: "File synchronization between two servers does not provide elastic scaling or tested recovery."
+    a: "Lift and shift to single instances preserves fixed sizing and single points of failure."
+    b: "File synchronization between two servers does not provide elastic scaling or tested recovery."
+    d: "A larger disk improves one server but keeps fixed peak capacity and a single failure domain."
 sources:
   - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
     title: "AWS Well-Architected Framework (AWS)"

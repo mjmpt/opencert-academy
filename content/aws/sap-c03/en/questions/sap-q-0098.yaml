@@ -9,17 +9,17 @@ lang: en
 scenario: "A baseline logging and network template must exist correctly in forty accounts. Engineers currently deploy it manually account by account with inconsistent results."
 question: "Which CloudFormation pattern deploys baselines at estate scale?"
 options:
-  - { id: a, text: "CloudFormation StackSets administered centrally with staged percentage rollout and scoped target roles" }
-  - { id: b, text: "Forty manually created stacks from console sessions" }
-  - { id: c, text: "One stack in the management account that reaches into member accounts without roles" }
-  - { id: d, text: "Emailing templates to account owners for self service application" }
-answer: [a]
+  - { id: a, text: "Forty manually created stacks from console sessions" }
+  - { id: b, text: "One stack in the management account that reaches into member accounts without roles" }
+  - { id: c, text: "Emailing templates to account owners for self service application" }
+  - { id: d, text: "CloudFormation StackSets administered centrally with staged percentage rollout and scoped target roles" }
+answer: [d]
 explanation:
   correct: "StackSets fan a governed template out across accounts and Regions from a central administration point, with rollout control bounding defect blast radius."
   wrong:
-    b: "Manual per account stacks reproduce inconsistent baselines."
-    c: "A management stack without target account roles cannot provision member resources."
-    d: "Emailed templates depend on inconsistent local execution."
+    a: "Manual per account stacks reproduce inconsistent baselines."
+    b: "A management stack without target account roles cannot provision member resources."
+    c: "Emailed templates depend on inconsistent local execution."
 sources:
   - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
     title: "CloudFormation StackSets concepts (AWS)"

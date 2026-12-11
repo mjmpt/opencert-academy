@@ -10,15 +10,15 @@ lang: en
 scenario: "ClusterIP curl fails from pods on one node and succeeds from other nodes."
 question: "Which component state is localised to the failing node?"
 options:
-  - { id: a, text: "CoreDNS zone data cluster wide" }
-  - { id: b, text: "kube-proxy programming state on that node" }
+  - { id: a, text: "kube-proxy programming state on that node" }
+  - { id: b, text: "CoreDNS zone data cluster wide" }
   - { id: c, text: "Service selector labels in the API object" }
   - { id: d, text: "Ingress TLS Secrets namespace placement" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Node scoped ClusterIP failure with working DNS and backends implicates per node kube-proxy forwarding state."
   wrong:
-    a: "Zone data is cluster wide and would fail everywhere."
+    b: "Zone data is cluster wide and would fail everywhere."
     c: "Selectors are API objects shared cluster wide."
     d: "TLS Secret placement affects edge termination, not internal ClusterIP paths."
 sources:

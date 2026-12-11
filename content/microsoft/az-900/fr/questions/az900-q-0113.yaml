@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un frontal web doit déléguer des tâches de commande à un travailleur d'arrière-plan sans attendre la fin de son exécution."
 question: "Quel service de stockage convient ?"
 options:
-  - { id: a, text: "Azure Disks" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Niveau Archive pour les objets blob" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queues" }
+  - { id: c, text: "Niveau Archive pour les objets blob" }
+  - { id: d, text: "Azure Disks" }
 explanation:
   correct: "Queue Storage stocke les messages afin que les composants puissent fonctionner de manière asynchrone."
   wrong:
-    a: "Stockage par blocs pour machines virtuelles."
-    b: "Partages de fichiers."
-    d: "Stockage hors ligne."
+    a: "Partages de fichiers."
+    c: "Stockage hors ligne."
+    d: "Stockage par blocs pour machines virtuelles."

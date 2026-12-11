@@ -4,12 +4,12 @@ lang: es
 scenario: "Una PC de usuario conectada a un puerto de la VLAN de impresoras recibe direccionamiento del ámbito de impresoras y no puede acceder a los recursos compartidos de oficina."
 question: "¿Qué dos hechos de diseño explican el síntoma? (Elija dos.)"
 options:
-  - { id: a, text: "Los puertos de acceso pertenecen a un único dominio de difusión de VLAN" }
+  - { id: a, text: "El aprendizaje MAC asigna direcciones IP" }
   - { id: b, text: "Se necesitan routers o dispositivos de capa 3 entre VLAN" }
   - { id: c, text: "Los switches enrutan cada puerto de acceso hacia Internet" }
-  - { id: d, text: "El aprendizaje MAC asigna direcciones IP" }
+  - { id: d, text: "Los puertos de acceso pertenecen a un único dominio de difusión de VLAN" }
 explanation:
   correct: "Una pertenencia incorrecta a la VLAN sitúa a la PC en el ámbito de difusión y direccionamiento equivocado, separado de los recursos de usuario por la política de enrutamiento."
   wrong:
+    a: "DHCP asigna direcciones; el aprendizaje MAC reenvía tramas."
     c: "Los switches de acceso no enrutan todos los puertos hacia Internet de forma predeterminada."
-    d: "DHCP asigna direcciones; el aprendizaje MAC reenvía tramas."

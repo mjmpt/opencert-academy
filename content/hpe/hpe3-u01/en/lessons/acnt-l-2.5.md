@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-2.5]
 lang: en
 title: "Core services: DHCP, DNS, HTTP, SSH, FTP, LLDP, ICMP"
-summary: "['DHCP lends addresses with mask, gateway and DNS options.', 'DNS turns names into records, usually over UDP port 53.', 'HTTPS, SSH and FTP add TLS, encryption or separate data channels.', 'ICMP reports errors and answers echo tests.', 'LLDP announces neighbours on the local link only.']"
+summary: "DHCP lends addresses with mask, gateway and DNS options. DNS turns names into records, usually over UDP port 53. HTTPS, SSH and FTP add TLS, encryption or separate data channels. ICMP reports errors and answers echo tests. LLDP announces neighbours on the local link only."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc2131.txt

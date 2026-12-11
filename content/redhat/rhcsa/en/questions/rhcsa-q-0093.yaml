@@ -10,17 +10,17 @@ lang: en
 scenario: "A connection profile works when raised manually but never activates at boot."
 question: "Which profile flag explains the behaviour?"
 options:
-  - { id: a, text: "connection.autoconnect is no" }
-  - { id: b, text: "The profile has no UUID" }
-  - { id: c, text: "The device lacks a driver" }
-  - { id: d, text: "IPv6 is disabled" }
-answer: [a]
+  - { id: a, text: "The device lacks a driver" }
+  - { id: b, text: "IPv6 is disabled" }
+  - { id: c, text: "The profile has no UUID" }
+  - { id: d, text: "connection.autoconnect is no" }
+answer: [d]
 explanation:
   correct: "Autoconnect no keeps the profile dormant at boot until manually raised, regardless of its addressing quality."
   wrong:
-    b: "Profiles without UUIDs are invalid differently. Manual activation would not work cleanly."
-    c: "Missing drivers prevent manual activation too."
-    d: "IPv6 state does not govern IPv4 profile activation here."
+    a: "Missing drivers prevent manual activation too."
+    b: "IPv6 state does not govern IPv4 profile activation here."
+    c: "Profiles without UUIDs are invalid differently. Manual activation would not work cleanly."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

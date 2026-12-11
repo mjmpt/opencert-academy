@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-1.1]
 lang: en
 title: "AutoML on the Agent Platform: managed datasets for tabular, image and text models"
-summary: "['AutoML automates architecture search for standard tasks.', 'Managed datasets are required for AutoML training.', 'Annotation shape selects the training objective.', 'Evaluation review precedes registration and deployment.', 'Registry versions make rollback a deliberate choice.']"
+summary: "AutoML automates architecture search for standard tasks. Managed datasets are required for AutoML training. Annotation shape selects the training objective. Evaluation review precedes registration and deployment. Registry versions make rollback a deliberate choice."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview

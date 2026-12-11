@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-3.2]
 lang: en
 title: "Selecting and tailoring controls from the baseline"
-summary: "['Baseline first, then overlays and parameters, then approval.', 'Tailoring rationale must trace to risk, obligation or context.', 'Weakening a duty is a deviation, not a parameter choice.', 'Dependencies between controls shape coherent selection.', 'Selection records live and change under control.']"
+summary: "Baseline first, then overlays and parameters, then approval. Tailoring rationale must trace to risk, obligation or context. Weakening a duty is a deviation, not a parameter choice. Dependencies between controls shape coherent selection. Selection records live and change under control."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/b/final

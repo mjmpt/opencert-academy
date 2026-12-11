@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-1.1]
 lang: en
 title: "BigQuery ML with SQL: CREATE MODEL, evaluation and prediction"
-summary: "['BigQuery ML trains models from SQL over BigQuery tables.', 'CREATE MODEL options set model type and label columns.', 'ML.EVALUATE tests the model on held out rows.', 'ML.PREDICT scores tables and returns probabilities.', 'Later period evaluation gives a more honest estimate.']"
+summary: "BigQuery ML trains models from SQL over BigQuery tables. CREATE MODEL options set model type and label columns. ML.EVALUATE tests the model on held out rows. ML.PREDICT scores tables and returns probabilities. Later period evaluation gives a more honest estimate."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model

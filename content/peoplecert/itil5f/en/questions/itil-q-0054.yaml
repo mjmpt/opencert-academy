@@ -11,16 +11,16 @@ scenario: "A pipeline rebuilds, tests, and promotes a payroll change daily, with
 question: "Which terms describe this pattern?"
 options:
   - { id: a, text: "Manual release and quarterly test" }
-  - { id: b, text: "Continuous integration, continuous delivery, and continuous deployment practices" }
-  - { id: c, text: "Disaster recovery only" }
-  - { id: d, text: "Operating model design" }
-answer: [b]
+  - { id: b, text: "Operating model design" }
+  - { id: c, text: "Continuous integration, continuous delivery, and continuous deployment practices" }
+  - { id: d, text: "Disaster recovery only" }
+answer: [c]
 explanation:
   correct: "CI, CD, and deployment automation describe frequent, evidenced, automated movement from build to live environments."
   wrong:
     a: "Daily automated pipelines are the opposite of manual quarterly ceremonies."
-    c: "Disaster recovery concerns restoration after major disruption, not routine delivery cadence."
-    d: "Operating model design is a governance topic. It does not name the pipeline pattern."
+    b: "Operating model design is a governance topic. It does not name the pipeline pattern."
+    d: "Disaster recovery concerns restoration after major disruption, not routine delivery cadence."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

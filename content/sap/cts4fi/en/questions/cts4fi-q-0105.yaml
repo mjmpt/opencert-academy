@@ -10,17 +10,17 @@ lang: en
 scenario: "After carryforward the controller checks why individual expense accounts show no new year opening balance."
 question: "Which treatment explains this correctly?"
 options:
-  - { id: a, text: "Expense accounts each roll forward like balance sheet accounts" }
-  - { id: b, text: "Expense balances are deleted without presentation anywhere" }
-  - { id: c, text: "Customer balances replaced expense balances in carryforward" }
+  - { id: a, text: "Customer balances replaced expense balances in carryforward" }
+  - { id: b, text: "Expense accounts each roll forward like balance sheet accounts" }
+  - { id: c, text: "Expense balances are deleted without presentation anywhere" }
   - { id: d, text: "Profit and loss accounts close into retained earnings presentation" }
 answer: [d]
 explanation:
   correct: "Profit and loss accounts close into retained earnings presentation per statement structure rather than carrying individual balances forward."
   wrong:
-    a: "Individual P and L balances do not roll into the new year."
-    b: "Closing presentation preserves results in retained earnings, not deletion."
-    c: "Carryforward scope details do not substitute P and L closing logic."
+    a: "Carryforward scope details do not substitute P and L closing logic."
+    b: "Individual P and L balances do not roll into the new year."
+    c: "Closing presentation preserves results in retained earnings, not deletion."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
     title: "Configuring Header and Line Items of FI Documents (SAP Learning)"

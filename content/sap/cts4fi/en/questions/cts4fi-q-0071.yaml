@@ -10,17 +10,17 @@ lang: en
 scenario: "Bank subaccounts contain outgoing payments until value dates pass."
 question: "What completes their purpose?"
 options:
-  - { id: a, text: "Statement reconciliation matching subaccount flows to bank truth" }
-  - { id: b, text: "Deleting subaccount postings at month end" }
-  - { id: c, text: "Converting subaccounts to house banks" }
-  - { id: d, text: "Raising payment method limits" }
-answer: [a]
+  - { id: a, text: "Converting subaccounts to house banks" }
+  - { id: b, text: "Statement reconciliation matching subaccount flows to bank truth" }
+  - { id: c, text: "Raising payment method limits" }
+  - { id: d, text: "Deleting subaccount postings at month end" }
+answer: [b]
 explanation:
   correct: "Bank statement reconciliation settles subaccount origins against actual bank movements at value date."
   wrong:
-    b: "Subaccount history is reconciliation evidence retained."
-    c: "House banks model relationships above account level."
-    d: "Limits govern run inclusion, not settlement proof."
+    a: "House banks model relationships above account level."
+    c: "Limits govern run inclusion, not settlement proof."
+    d: "Subaccount history is reconciliation evidence retained."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
     title: "Configuring the Payment Program (SAP Learning)"

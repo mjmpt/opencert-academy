@@ -7,11 +7,11 @@ question: "Comment cette gouvernance doit-elle être caractérisée ? (Choisisse
 options:
   - { id: a, text: "Comme un bloqueur sans rôle dans le système de valeur" }
   - { id: b, text: "Comme une gouvernance habilitante : des seuils clairs et une preuve permettent au travail de procéder en sécurité à grande vitesse à l'intérieur d'un appétit convenu pour le risque" }
-  - { id: c, text: "Comme une gouvernance supprimée, puisqu'aucun humain n'a touché chaque lettre" }
-  - { id: d, text: "Comme un principe directeur" }
+  - { id: c, text: "Comme un principe directeur" }
+  - { id: d, text: "Comme une gouvernance supprimée, puisqu'aucun humain n'a touché chaque lettre" }
 explanation:
   correct: "La gouvernance permet en fixant les conditions dans lesquelles le travail procède. Des seuils plus un échantillonnage remplacent l'approbation par élément par une autonomie contrôlée."
   wrong:
     a: "Une gouvernance qui fixe des garde-fous praticables crée de la vitesse avec de la sécurité. Bloquer est un échec de conception, et non le concept."
-    c: "L'échantillonnage et les seuils sont la gouvernance en fonctionnement. L'absence de toucher par élément est la conception qui fonctionne."
-    d: "Les principes guident le jugement. La gouvernance formalise des politiques et des seuils."
+    c: "Les principes guident le jugement. La gouvernance formalise des politiques et des seuils."
+    d: "L'échantillonnage et les seuils sont la gouvernance en fonctionnement. L'absence de toucher par élément est la conception qui fonctionne."

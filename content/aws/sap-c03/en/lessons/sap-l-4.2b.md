@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-4.2]
 lang: en
 title: "Disaster recovery implementation: DNS failover, cross Region data and recovery runbooks"
-summary: "['DNS TTL decides how fast clients honour failover.', 'Health checks must probe real readiness, not port openness.', 'Promotion without fencing risks split brain data.', 'Runbooks under change control beat improvised recovery.', 'Return to the primary Region is part of the design.']"
+summary: "DNS TTL decides how fast clients honour failover. Health checks must probe real readiness, not port openness. Promotion without fencing risks split brain data. Runbooks under change control beat improvised recovery. Return to the primary Region is part of the design."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html

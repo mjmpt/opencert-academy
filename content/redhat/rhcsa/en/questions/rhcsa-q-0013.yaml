@@ -10,17 +10,17 @@ lang: en
 scenario: "A file shows mode -rwxr-x--- in ls -l output."
 question: "Which access does the group class have?"
 options:
-  - { id: a, text: "Read, write, and execute" }
-  - { id: b, text: "Read and execute only" }
+  - { id: a, text: "Read and execute only" }
+  - { id: b, text: "Write only" }
   - { id: c, text: "No access" }
-  - { id: d, text: "Write only" }
-answer: [b]
+  - { id: d, text: "Read, write, and execute" }
+answer: [a]
 explanation:
   correct: "The middle triplet r-x grants group read and execute. Write is absent for group."
   wrong:
-    a: "Write belongs to the owner triplet rwx in this listing."
+    b: "Group write would appear as w in the middle triplet."
     c: "Others triplet --- has no access. Group has r-x."
-    d: "Group write would appear as w in the middle triplet."
+    d: "Write belongs to the owner triplet rwx in this listing."
 sources:
   - url: https://man7.org/linux/man-pages/man1/chmod.1.html
     title: "chmod manual page (man7.org)"

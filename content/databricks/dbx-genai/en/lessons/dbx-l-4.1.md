@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.1]
 lang: en
 title: "Coding a chain as a pyfunc model with pre and post processing"
-summary: "['A pyfunc model turns notebook chain logic into a servable artefact.', 'Pre processing resolves context deterministically in code.', 'Post processing enforces the output contract before clients see results.', 'Signatures and dependencies make serving reproducible.', 'Each stage is unit testable without spending model calls.']"
+summary: "A pyfunc model turns notebook chain logic into a servable artefact. Pre processing resolves context deterministically in code. Post processing enforces the output contract before clients see results. Signatures and dependencies make serving reproducible. Each stage is unit testable without spending model calls."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models

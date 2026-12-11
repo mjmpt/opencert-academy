@@ -5,12 +5,12 @@ scenario: "Engenheiros de plataforma precisam de preços efetivos por recurso, a
 question: "Qual fonte de dados fornece detalhe por linha, com descontos aplicados?"
 options:
   - { id: a, text: "Relatórios de Custo e Uso (Cost and Usage Reports), entregues para um bucket S3 central e consultáveis com o Athena" }
-  - { id: b, text: "A página web de marketing de preços" }
-  - { id: c, text: "Metadados das instâncias, de cada servidor" }
-  - { id: d, text: "Eventos de gerenciamento do CloudTrail, isoladamente" }
+  - { id: b, text: "Metadados das instâncias, de cada servidor" }
+  - { id: c, text: "Eventos de gerenciamento do CloudTrail, isoladamente" }
+  - { id: d, text: "A página web de marketing de preços" }
 explanation:
   correct: "As linhas do CUR carregam identificadores de recurso, tags, uso e descontos aplicáveis, permitindo consultas de preço efetivo por recurso."
   wrong:
-    b: "Páginas de preço listam taxas de catálogo, e não o consumo por recurso da conta, após descontos."
-    c: "Os metadados da instância descrevem um servidor em execução, e não itens faturados."
-    d: "O CloudTrail registra a atividade de API, e não itens de custo com elementos de preço."
+    b: "Os metadados da instância descrevem um servidor em execução, e não itens faturados."
+    c: "O CloudTrail registra a atividade de API, e não itens de custo com elementos de preço."
+    d: "Páginas de preço listam taxas de catálogo, e não o consumo por recurso da conta, após descontos."

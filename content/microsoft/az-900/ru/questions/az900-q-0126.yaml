@@ -4,13 +4,13 @@ lang: ru
 scenario: "Компания хочет использовать облачную службу для хранения пользователей и групп и выполнения их входа в Microsoft 365 и приложения SaaS."
 question: "Какая служба подходит?"
 options:
-  - { id: a, text: "Microsoft Entra ID" }
+  - { id: a, text: "Azure Policy" }
   - { id: b, text: "Azure Key Vault" }
-  - { id: c, text: "Azure Policy" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Microsoft Entra ID" }
 explanation:
   correct: "Microsoft Entra ID представляет собой облачную службу управления удостоверениями и доступом от Microsoft."
   wrong:
+    a: "Правила для ресурсов."
     b: "Хранит секреты."
-    c: "Правила для ресурсов."
-    d: "Разрешение имен."
+    c: "Разрешение имен."

@@ -4,13 +4,13 @@ lang: fr
 scenario: "Les connexions provenant de l'extérieur du réseau de bureau doivent exiger l'authentification multifacteur (MFA), mais pas celles provenant de l'intérieur."
 question: "Quelle fonctionnalité prend cette décision ?"
 options:
-  - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Resource Health" }
-  - { id: c, text: "Accès conditionnel" }
-  - { id: d, text: "Pare-feu de stockage" }
+  - { id: a, text: "Accès conditionnel" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Pare-feu de stockage" }
+  - { id: d, text: "Resource Health" }
 explanation:
   correct: "L'accès conditionnel utilise des signaux tels que l'emplacement pour exiger la MFA ou bloquer l'accès."
   wrong:
-    a: "Gère les ressources."
-    b: "État des ressources."
-    d: "Protège le stockage."
+    b: "Gère les ressources."
+    c: "Protège le stockage."
+    d: "État des ressources."

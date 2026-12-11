@@ -5,12 +5,12 @@ scenario: "Uma ferramenta de monitoramento relata um disco enchendo em um servid
 question: "Qual sequência nomeia os três itens corretamente? (Escolha uma.)"
 options:
   - { id: a, text: "Problema, incidente, evento" }
-  - { id: b, text: "Evento, incidente, problema" }
-  - { id: c, text: "Incidente, evento, erro conhecido" }
-  - { id: d, text: "Mudança, publicação, teste" }
+  - { id: b, text: "Mudança, publicação, teste" }
+  - { id: c, text: "Evento, incidente, problema" }
+  - { id: d, text: "Incidente, evento, erro conhecido" }
 explanation:
   correct: "O sinal de disco é um evento. Usuários perderem o login é um incidente. A causa subjacente da atualização defeituosa é o problema em investigação."
   wrong:
     a: "Da perspectiva do usuário, a sequência começa com o sinal observado, depois o impacto, depois a investigação da causa."
-    c: "Um erro conhecido é registrado após a análise do problema. O cenário não chegou a esse ponto."
-    d: "Nenhuma atividade de mudança ou publicação é descrita."
+    b: "Nenhuma atividade de mudança ou publicação é descrita."
+    d: "Um erro conhecido é registrado após a análise do problema. O cenário não chegou a esse ponto."

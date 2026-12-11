@@ -10,17 +10,17 @@ lang: en
 scenario: "Instances of a CRD are rejected at apply for missing required fields."
 question: "Which CRD feature produces this behaviour?"
 options:
-  - { id: a, text: "reclaimPolicy on the definition" }
+  - { id: a, text: "Namespaced scope selection" }
   - { id: b, text: "OpenAPIV3 structural schema validation per version" }
   - { id: c, text: "The storage version flag alone" }
-  - { id: d, text: "Namespaced scope selection" }
+  - { id: d, text: "reclaimPolicy on the definition" }
 answer: [b]
 explanation:
   correct: "Structural schema validation rejects malformed instances at the API boundary before controllers consume them."
   wrong:
-    a: "Reclaim policy governs instance deletion consequences, not field validation."
+    a: "Scope decides namespace placement, not required fields."
     c: "Storage version selects stored representation and does not itself validate fields."
-    d: "Scope decides namespace placement, not required fields."
+    d: "Reclaim policy governs instance deletion consequences, not field validation."
 sources:
   - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
     title: "CustomResourceDefinitions (Kubernetes)"

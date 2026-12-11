@@ -10,17 +10,17 @@ lang: en
 scenario: "A pod should stop receiving Service traffic while its dependency is down but keep running."
 question: "Which probe role fits?"
 options:
-  - { id: a, text: "Liveness probe restarting the container" }
-  - { id: b, text: "Readiness probe removing endpoints until healthy" }
+  - { id: a, text: "No probe because traffic follows pod existence" }
+  - { id: b, text: "Liveness probe restarting the container" }
   - { id: c, text: "Startup probe delaying bootstrap checks" }
-  - { id: d, text: "No probe because traffic follows pod existence" }
-answer: [b]
+  - { id: d, text: "Readiness probe removing endpoints until healthy" }
+answer: [d]
 explanation:
   correct: "Readiness failures remove Service endpoints while the container continues running toward recovery."
   wrong:
-    a: "Liveness restarts containers, exceeding the keep-running requirement."
+    a: "Endpoints follow readiness state, not mere pod existence."
+    b: "Liveness restarts containers, exceeding the keep-running requirement."
     c: "Startup gates other probes during bootstrap only."
-    d: "Endpoints follow readiness state, not mere pod existence."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

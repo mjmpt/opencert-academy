@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-1.1]
 lang: en
 title: "Compliance evidence: audit logs, policy guardrails and access reviews"
-summary: "['Admin Activity logs show changes; Data Access logs show reads and writes.', 'Data Access logging must be enabled deliberately for regulated data.', 'Organization policies prevent risky calls before they succeed.', 'Scheduled reviews remove grants that drift over time.', 'Evidence must survive in a sink outside the owners reach.']"
+summary: "Admin Activity logs show changes; Data Access logs show reads and writes. Data Access logging must be enabled deliberately for regulated data. Organization policies prevent risky calls before they succeed. Scheduled reviews remove grants that drift over time. Evidence must survive in a sink outside the owners reach."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/logging/docs/audit

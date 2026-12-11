@@ -5,12 +5,12 @@ scenario: "Um compartilhamento falha após uma mudança. O técnico troca o cabo
 question: "Por que a correção ainda é uma falha de metodologia?"
 options:
   - { id: a, text: "Três variáveis foram alteradas ao mesmo tempo, então a causa não pode ser identificada em caso de recorrência" }
-  - { id: b, text: "Correções nunca devem restaurar o serviço" }
-  - { id: c, text: "A documentação é opcional após o sucesso" }
-  - { id: d, text: "Usuários não devem verificar sua própria tarefa" }
+  - { id: b, text: "Usuários não devem verificar sua própria tarefa" }
+  - { id: c, text: "Correções nunca devem restaurar o serviço" }
+  - { id: d, text: "A documentação é opcional após o sucesso" }
 explanation:
   correct: "Alterar várias variáveis de uma vez restaura o serviço sem provar qual mudança fez diferença."
   wrong:
-    b: "Restaurar o serviço é o objetivo, mas a disciplina com evidências continua valendo."
-    c: "A documentação registra o histórico de testes que evita diagnósticos repetidos."
-    d: "A verificação da tarefa original pelo usuário é a etapa correta de encerramento."
+    b: "A verificação da tarefa original pelo usuário é a etapa correta de encerramento."
+    c: "Restaurar o serviço é o objetivo, mas a disciplina com evidências continua valendo."
+    d: "A documentação registra o histórico de testes que evita diagnósticos repetidos."

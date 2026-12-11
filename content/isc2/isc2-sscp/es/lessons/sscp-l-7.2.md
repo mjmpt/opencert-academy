@@ -3,7 +3,7 @@ id: sscp-l-7.2
 exam: isc2-sscp
 lang: es
 title: "Seguridad de dispositivos endpoint: reforzado, detección y control"
-summary: "['La seguridad de endpoints combina reforzado, parcheo, anti-malware, firewall de host y cifrado.', 'Las herramientas de detección y respuesta observan el comportamiento de procesos y apoyan el aislamiento.', 'El control de aplicaciones y el privilegio mínimo reducen lo que los endpoints pueden ejecutar.', 'Las líneas base de configuración y las comprobaciones de cumplimiento atrapan la deriva en flotas.', 'Los endpoints perdidos o robados necesitan vías de bloqueo remoto, borrado y revocación de credenciales.']"
+summary: "La seguridad de endpoints combina reforzado, parcheo, anti-malware, firewall de host y cifrado. Las herramientas de detección y respuesta observan el comportamiento de procesos y apoyan el aislamiento. El control de aplicaciones y el privilegio mínimo reducen lo que los endpoints pueden ejecutar. Las líneas base de configuración y las comprobaciones de cumplimiento atrapan la deriva en flotas. Los endpoints perdidos o robados necesitan vías de bloqueo remoto, borrado y revocación de credenciales."
 ---
 
 ## Escenario

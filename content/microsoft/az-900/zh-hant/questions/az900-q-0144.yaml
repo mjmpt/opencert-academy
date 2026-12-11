@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "財務部門希望按部門拆分 Azure 帳單。"
 question: "應該對資源套用什麼？"
 options:
-  - { id: a, text: "資源鎖定" }
-  - { id: b, text: "標籤，例如 Department=Sales" }
+  - { id: a, text: "標籤，例如 Department=Sales" }
+  - { id: b, text: "資源鎖定" }
   - { id: c, text: "可用性區域" }
   - { id: d, text: "私人端點" }
 explanation:
   correct: "標籤是名稱與值對，成本分析可以據此進行分組。"
   wrong:
-    a: "沒有報告效果。"
+    b: "沒有報告效果。"
     c: "彈性與韌性。"
     d: "網路功能。"

@@ -4,13 +4,13 @@ lang: ja
 scenario: "1 人のエンジニアが Azure ポータルでストレージ アカウントを作成し、別のエンジニアが Azure PowerShell で作成し、3 人目のエンジニアが Bicep ファイルで作成しました。3 つのリクエストはいずれも、同じ RBAC アクセス許可と Azure Policy ルールに対して照合されます。"
 question: "3 つのリクエストすべてを受信して処理する Azure サービスはどれですか。"
 options:
-  - { id: a, text: "Azure Resource Manager" }
-  - { id: b, text: "Azure Monitor" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure Resource Manager" }
+  - { id: d, text: "Azure Monitor" }
 explanation:
   correct: "Azure Resource Manager は、Azure のデプロイおよび管理レイヤーです。ポータル、PowerShell、CLI、REST API、テンプレートはすべてリクエストをここに送信するため、どのツールを使用しても結果とアクセス チェックが一貫します。"
   wrong:
-    b: "Azure Monitor はメトリックとログを収集します。デプロイ リクエストを処理するわけではありません。"
-    c: "Domain Services は管理対象ドメイン機能を提供しますが、リソースのデプロイは行いません。"
-    d: "Service Health は Azure のインシデントに関するレポートを作成します。リクエストを処理するわけではありません。"
+    a: "Service Health は Azure のインシデントに関するレポートを作成します。リクエストを処理するわけではありません。"
+    b: "Domain Services は管理対象ドメイン機能を提供しますが、リソースのデプロイは行いません。"
+    d: "Azure Monitor はメトリックとログを収集します。デプロイ リクエストを処理するわけではありません。"

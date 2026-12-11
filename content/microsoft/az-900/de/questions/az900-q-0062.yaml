@@ -8,15 +8,15 @@ scenario: >
 question: >
   Wo sollte der Administrator nachsehen?
 options:
-  - { id: a, text: "Resource Health für diese VM" }
-  - { id: b, text: "Die öffentliche Azure-Statusseite" }
-  - { id: c, text: "Azure Advisor-Kostenempfehlungen" }
-  - { id: d, text: "Microsoft Purview-Datenzuordnung" }
+  - { id: a, text: "Microsoft Purview-Datenzuordnung" }
+  - { id: b, text: "Resource Health für diese VM" }
+  - { id: c, text: "Die öffentliche Azure-Statusseite" }
+  - { id: d, text: "Azure Advisor-Kostenempfehlungen" }
 explanation:
   correct: >
     Resource Health, ein Teil von Azure Service Health, zeigt den aktuellen und vergangenen Zustand
     Ihrer einzelnen Ressourcen wie einer VM, einschließlich durch die Plattform verursachter Ereignisse.
   wrong:
-    b: Die Statusseite zeigt breite Vorfälle über Regionen hinweg, nicht den Zustand einer Ihrer VMs.
-    c: Kostenempfehlungen drehen sich um Ausgaben, nicht um Verfügbarkeitsereignisse.
-    d: Die Purview-Datenzuordnung beschreibt Datenquellen und deren Klassifizierung, nicht den VM-Zustand.
+    a: Die Purview-Datenzuordnung beschreibt Datenquellen und deren Klassifizierung, nicht den VM-Zustand.
+    c: Die Statusseite zeigt breite Vorfälle über Regionen hinweg, nicht den Zustand einer Ihrer VMs.
+    d: Kostenempfehlungen drehen sich um Ausgaben, nicht um Verfügbarkeitsereignisse.

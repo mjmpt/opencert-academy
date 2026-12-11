@@ -3,7 +3,7 @@ id: dbx-l-2.7
 exam: dbx-genai
 lang: pt-br
 title: "Desenhar estratégias avançadas de fragmentação para sistemas de recuperação"
-summary: "['Estratégias avançadas de fragmentação reparam cada uma uma falha estrutural nomeada.', 'Desenhos pai-filho combinam em texto pequeno e respondem a partir de contexto maior.', 'Títulos, cláusulas e etapas são sinais para o divisor usar primeiro.', 'Agrupamento semântico é reserva para texto sem estrutura utilizável.', 'Nenhuma estratégia entra sem vencer a linha de base no conjunto rotulado.']"
+summary: "Estratégias avançadas de fragmentação reparam cada uma uma falha estrutural nomeada. Desenhos pai-filho combinam em texto pequeno e respondem a partir de contexto maior. Títulos, cláusulas e etapas são sinais para o divisor usar primeiro. Agrupamento semântico é reserva para texto sem estrutura utilizável. Nenhuma estratégia entra sem vencer a linha de base no conjunto rotulado."
 ---
 ## Cenário
 

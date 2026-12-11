@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-5.2]
 lang: en
 title: "Infrastructure ACLs: filtering traffic with ordered statements"
-summary: "['ACL evaluation stops at the first matching statement in list order.', 'Standard ACLs match source only and extended ACLs match service fields.', 'Inbound and outbound placement decide which packets a list can see.', 'Implicit deny drops unmatched traffic unless an explicit log deny ends the list.', 'Hit counters prove order and placement against live test flows.']"
+summary: "ACL evaluation stops at the first matching statement in list order. Standard ACLs match source only and extended ACLs match service fields. Inbound and outbound placement decide which packets a list can see. Implicit deny drops unmatched traffic unless an explicit log deny ends the list. Hit counters prove order and placement against live test flows."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8519.txt

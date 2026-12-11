@@ -6,11 +6,11 @@ question: "Qual serviço gerenciado se encaixa no requisito de protocolo?"
 options:
   - { id: a, text: "Amazon FSx para Windows File Server" }
   - { id: b, text: "Um volume Amazon EBS montado em uma estação de trabalho de editor" }
-  - { id: c, text: "Objetos do S3 acessados diretamente como um compartilhamento de rede Windows" }
-  - { id: d, text: "Uma instância EC2 rodando um servidor de arquivos, comprada com um tipo maior de instância" }
+  - { id: c, text: "Uma instância EC2 rodando um servidor de arquivos, comprada com um tipo maior de instância" }
+  - { id: d, text: "Objetos do S3 acessados diretamente como um compartilhamento de rede Windows" }
 explanation:
   correct: "O FSx para Windows oferece serviço gerenciado de arquivos SMB, com integração ao Active Directory e integração de backup na AWS, para este encaixe de protocolo."
   wrong:
     b: "Um único volume em bloco não pode servir como servidor de arquivos Windows compartilhado para editores."
-    c: "O S3 tem uma API de objetos e não apresenta diretamente semântica nativa de compartilhamento SMB."
-    d: "Uma instância autogerenciada preserva o fardo operacional que o requisito remove."
+    c: "Uma instância autogerenciada preserva o fardo operacional que o requisito remove."
+    d: "O S3 tem uma API de objetos e não apresenta diretamente semântica nativa de compartilhamento SMB."

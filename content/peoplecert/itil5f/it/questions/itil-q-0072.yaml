@@ -5,12 +5,12 @@ scenario: "Un regolatore chiede come è controllata la redazione AI delle letter
 question: "Quale concetto ITIL (Version 5) dimostra questo?"
 options:
   - { id: a, text: "Solo mappatura dei value stream" }
-  - { id: b, text: "Governance dell'AI: responsabilità, politiche, livelli di rischio ed evidenze che indirizzano l'uso dell'AI dentro la governance" }
-  - { id: c, text: "Un principio guida senza ruolo di governance" }
+  - { id: b, text: "Un principio guida senza ruolo di governance" }
+  - { id: c, text: "Governance dell'AI: responsabilità, politiche, livelli di rischio ed evidenze che indirizzano l'uso dell'AI dentro la governance" }
   - { id: d, text: "Solo gestione dei fornitori" }
 explanation:
   correct: "La governance dell'AI indirizza e controlla l'uso dell'AI attraverso responsabilità, politiche basate sul rischio ed evidenze, integrate con la governance organizzativa."
   wrong:
     a: "La mappatura mostra il flusso. Non governa livelli di rischio o responsabilità."
-    c: "I principi informano il giudizio. Registri e livelli sono meccanismi di governance."
+    b: "I principi informano il giudizio. Registri e livelli sono meccanismi di governance."
     d: "I controlli sui fornitori contano per i provider di modelli, ma anche i casi d'uso interni richiedono governance."

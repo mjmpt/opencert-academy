@@ -3,7 +3,7 @@ id: sscp-l-6.4
 exam: isc2-sscp
 lang: es
 title: "Arquitectura de seguridad de redes: zonas, acceso remoto y rutas seguras"
-summary: "['La arquitectura de seguridad de redes sitúa controles a lo largo de las rutas entre zonas de confianza.', 'El acceso remoto debe autenticar usuarios y dispositivos antes de alcanzar servicios internos.', 'Las rutas de gestión necesitan protección separada porque controlan todas las demás rutas.', 'El filtrado de salida limita el robo de datos y las rutas de comando de malware desde dentro.', 'La arquitectura registra flujos, responsables y comportamiento ante fallos para cada cruce.']"
+summary: "La arquitectura de seguridad de redes sitúa controles a lo largo de las rutas entre zonas de confianza. El acceso remoto debe autenticar usuarios y dispositivos antes de alcanzar servicios internos. Las rutas de gestión necesitan protección separada porque controlan todas las demás rutas. El filtrado de salida limita el robo de datos y las rutas de comando de malware desde dentro. La arquitectura registra flujos, responsables y comportamiento ante fallos para cada cruce."
 ---
 
 ## Escenario

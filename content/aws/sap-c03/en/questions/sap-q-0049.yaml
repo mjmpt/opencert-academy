@@ -9,17 +9,17 @@ lang: en
 scenario: "A security team needs to administer Security Hub and GuardDuty for the organisation daily. Today every action requires the management account root user."
 question: "Which Organizations feature enables delegated daily administration?"
 options:
-  - { id: a, text: "Attach the FullAWSAccess SCP to every workload account" }
-  - { id: b, text: "Designate the security account as delegated administrator for those services" }
-  - { id: c, text: "Share the management account password with the security team" }
-  - { id: d, text: "Disable SCPs so the security team can act in each account as root" }
-answer: [b]
+  - { id: a, text: "Share the management account password with the security team" }
+  - { id: b, text: "Disable SCPs so the security team can act in each account as root" }
+  - { id: c, text: "Designate the security account as delegated administrator for those services" }
+  - { id: d, text: "Attach the FullAWSAccess SCP to every workload account" }
+answer: [c]
 explanation:
   correct: "Delegated administrators run designated services for the organisation from a member account, keeping the management account out of daily operations."
   wrong:
-    a: "A full access SCP is the default ceiling baseline, not a delegation mechanism for service administration."
-    c: "Sharing root credentials destroys accountability and control."
-    d: "Removing SCP guardrails to gain access inverts the governance model."
+    a: "Sharing root credentials destroys accountability and control."
+    b: "Removing SCP guardrails to gain access inverts the governance model."
+    d: "A full access SCP is the default ceiling baseline, not a delegation mechanism for service administration."
 sources:
   - url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
     title: "AWS Organizations (AWS)"

@@ -9,17 +9,17 @@ lang: en
 scenario: "A caller tries to store the result of a reporting routine into an int variable."
 question: "The routine is declared void report(int). Which use is ill formed?"
 options:
-  - { id: a, text: "report(3); as a statement" }
+  - { id: a, text: "A bare return inside the void body" }
   - { id: b, text: "int stored = report(3);" }
-  - { id: c, text: "report(3); inside a branch block" }
-  - { id: d, text: "A bare return inside the void body" }
+  - { id: c, text: "report(3); as a statement" }
+  - { id: d, text: "report(3); inside a branch block" }
 answer: [b]
 explanation:
   correct: "A void function delivers no value, so storing its result has no value to convert."
   wrong:
-    a: "A void call as a statement is the normal and legal use of a void function."
-    c: "A void call inside a block as a statement is well formed."
-    d: "Bare return is the legal early exit form for a void function."
+    a: "Bare return is the legal early exit form for a void function."
+    c: "A void call as a statement is the normal and legal use of a void function."
+    d: "A void call inside a block as a statement is well formed."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"

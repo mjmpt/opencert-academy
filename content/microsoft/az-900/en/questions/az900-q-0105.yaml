@@ -9,16 +9,16 @@ lang: en
 scenario: "A web tier must add VMs automatically when CPU is high and remove them when it drops, using identical VMs."
 question: "What should be used?"
 options:
-  - { id: a, text: "An availability set" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "An availability set" }
   - { id: d, text: "A single larger VM" }
 answer: [b]
 explanation:
   correct: "Scale sets manage a group of identical, load-balanced VMs that scale automatically."
   wrong:
-    a: "Spreads VMs, does not autoscale."
-    c: "Desktops for users."
+    a: "Desktops for users."
+    c: "Spreads VMs, does not autoscale."
     d: "No horizontal scaling."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview

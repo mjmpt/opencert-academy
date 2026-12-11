@@ -4,13 +4,13 @@ lang: es
 scenario: "Un regulador exige evidencia de actividad de API retenida durante un año en un bucket que las personas administradoras de carga no puedan alterar, incluso tras un compromiso de cuenta."
 question: "¿Qué diseño de registro satisface el requisito de evidencia?"
 options:
-  - { id: a, text: "Un trail en cada cuenta de carga con entrega a un bucket en la misma cuenta" }
-  - { id: b, text: "Un trail de organización desde la cuenta delegada de archivo de registros a S3 con validación de logs, denegaciones SCP ante manipulación, y retención Object Lock" }
-  - { id: c, text: "CloudWatch Logs solo en servidores de aplicación que Auto Scaling sustituye" }
-  - { id: d, text: "Capturas de consola exportadas mensualmente por correo" }
+  - { id: a, text: "Un trail de organización desde la cuenta delegada de archivo de registros a S3 con validación de logs, denegaciones SCP ante manipulación, y retención Object Lock" }
+  - { id: b, text: "Capturas de consola exportadas mensualmente por correo" }
+  - { id: c, text: "Un trail en cada cuenta de carga con entrega a un bucket en la misma cuenta" }
+  - { id: d, text: "CloudWatch Logs solo en servidores de aplicación que Auto Scaling sustituye" }
 explanation:
   correct: "El registro delegado central con validación de integridad, denegaciones ante manipulación y retención inmutable preserva evidencia fuera del alcance de las cuentas supervisadas."
   wrong:
-    a: "Los trails en la misma cuenta pueden detenerse o alterarse por personas administradoras de cuenta bajo investigación."
-    c: "Los logs de servidor son registros de aplicación, no el rastro de auditoría de API, y desaparecen con las instancias."
-    d: "Las capturas no son evidencia completa ni evidente ante manipulación."
+    b: "Las capturas no son evidencia completa ni evidente ante manipulación."
+    c: "Los trails en la misma cuenta pueden detenerse o alterarse por personas administradoras de cuenta bajo investigación."
+    d: "Los logs de servidor son registros de aplicación, no el rastro de auditoría de API, y desaparecen con las instancias."

@@ -9,17 +9,17 @@ lang: en
 scenario: "Customers worldwide download the same 2 GB software release thousands of times daily. Origin egress from S3 dominates the transfer bill and distant users wait."
 question: "Which design reduces both egress cost and latency?"
 options:
-  - { id: a, text: "Serve downloads directly from S3 with higher transfer priority" }
+  - { id: a, text: "Raise S3 request rates so downloads complete faster" }
   - { id: b, text: "Cache the release behind Amazon CloudFront with S3 as origin and cache policies matched to version mutability" }
-  - { id: c, text: "Replicate the release to a bucket in every Region manually each release" }
-  - { id: d, text: "Raise S3 request rates so downloads complete faster" }
+  - { id: c, text: "Serve downloads directly from S3 with higher transfer priority" }
+  - { id: d, text: "Replicate the release to a bucket in every Region manually each release" }
 answer: [b]
 explanation:
   correct: "CloudFront edge caching converts repeated origin egress into cache hits near users, cutting both transfer cost and latency for distributable content."
   wrong:
-    a: "Priority treatment does not reduce per request egress volume."
-    c: "Manual per Region replication is operationally heavy and still serves uncached regional egress patterns less efficiently."
-    d: "Request rate limits worsen completion rather than caching content at the edge."
+    a: "Request rate limits worsen completion rather than caching content at the edge."
+    c: "Priority treatment does not reduce per request egress volume."
+    d: "Manual per Region replication is operationally heavy and still serves uncached regional egress patterns less efficiently."
 sources:
   - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
     title: "What is Amazon CloudFront (AWS)"

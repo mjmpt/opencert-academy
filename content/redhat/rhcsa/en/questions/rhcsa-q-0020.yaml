@@ -11,15 +11,15 @@ scenario: "A repository hygiene review finds test repositories enabled in produc
 question: "Which two corrections are appropriate? (Select two.)"
 options:
   - { id: a, text: "Disable test repositories unless a task explicitly enables them" }
-  - { id: b, text: "Keep GPG checking enabled for all repositories including corporate mirrors" }
+  - { id: b, text: "Remove signing keys to simplify updates" }
   - { id: c, text: "Point production at the test repository for fresher packages" }
-  - { id: d, text: "Remove signing keys to simplify updates" }
-answer: [a, b]
+  - { id: d, text: "Keep GPG checking enabled for all repositories including corporate mirrors" }
+answer: [a, d]
 explanation:
   correct: "Disabling test repos by default and keeping GPG checks on preserves the trust chain. Production on test repos and unsigned packages both break it."
   wrong:
+    b: "Removing signing removes tamper evidence."
     c: "Test repositories in production import instability by design."
-    d: "Removing signing removes tamper evidence."
 sources:
   - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
     title: "RHCSA exam EX200 (Red Hat)"

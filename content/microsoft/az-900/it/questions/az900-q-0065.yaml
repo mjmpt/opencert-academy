@@ -5,12 +5,12 @@ scenario: "Un'azienda sposta la propria applicazione HR da VM di Azure a un prod
 question: "Nell'ambito del modello di responsabilità condivisa, quale responsabilità rimane sempre in capo all'azienda?"
 options:
   - { id: a, text: "L'applicazione delle patch al sistema operativo" }
-  - { id: b, text: "La sicurezza fisica del datacenter" }
-  - { id: c, text: "La manutenzione del codice dell'applicazione" }
+  - { id: b, text: "La manutenzione del codice dell'applicazione" }
+  - { id: c, text: "La sicurezza fisica del datacenter" }
   - { id: d, text: "I dati, i dispositivi, gli account e le identità che utilizza" }
 explanation:
   correct: "Informazioni, dati, dispositivi, account e identità rimangono di competenza del cliente in ogni modello."
   wrong:
     a: "Il provider SaaS gestisce il sistema operativo."
-    b: "È sempre compito del provider."
-    c: "Il provider SaaS gestisce l'applicazione."
+    b: "Il provider SaaS gestisce l'applicazione."
+    c: "È sempre compito del provider."

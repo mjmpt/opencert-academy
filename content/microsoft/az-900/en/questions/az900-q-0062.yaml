@@ -14,20 +14,20 @@ scenario: >
 question: >
   Where should the administrator look?
 options:
-  - { id: a, text: "Resource Health for that VM" }
-  - { id: b, text: "The public Azure status page" }
-  - { id: c, text: "Azure Advisor cost recommendations" }
-  - { id: d, text: "Microsoft Purview data map" }
-answer: [a]
+  - { id: a, text: "Microsoft Purview data map" }
+  - { id: b, text: "Resource Health for that VM" }
+  - { id: c, text: "The public Azure status page" }
+  - { id: d, text: "Azure Advisor cost recommendations" }
+answer: [b]
 explanation:
   correct: >
     Resource Health, part of Azure Service Health, shows the current and past
     health of your individual resources, such as one VM, including events caused by
     the platform.
   wrong:
-    b: The status page shows wide incidents across regions, not the health of one of your VMs.
-    c: Cost recommendations are about spending, not availability events.
-    d: The Purview data map describes data sources and their classification, not VM health.
+    a: The Purview data map describes data sources and their classification, not VM health.
+    c: The status page shows wide incidents across regions, not the health of one of your VMs.
+    d: Cost recommendations are about spending, not availability events.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/service-health/resource-health-overview
     title: Resource Health overview (Microsoft Learn)

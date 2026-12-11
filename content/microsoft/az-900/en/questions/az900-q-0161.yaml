@@ -10,16 +10,16 @@ scenario: "Advisor recommends shutting down a VM that has averaged 2% CPU for tw
 question: "Which Advisor category is this?"
 options:
   - { id: a, text: "Cost" }
-  - { id: b, text: "Reliability" }
-  - { id: c, text: "Security" }
-  - { id: d, text: "Operational excellence" }
+  - { id: b, text: "Security" }
+  - { id: c, text: "Operational excellence" }
+  - { id: d, text: "Reliability" }
 answer: [a]
 explanation:
   correct: "Right-sizing or shutting down underused resources is a cost recommendation."
   wrong:
-    b: "About continuity."
-    c: "About threats."
-    d: "About process efficiency."
+    b: "About threats."
+    c: "About process efficiency."
+    d: "About continuity."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/advisor/advisor-overview
     title: "Introduction to Azure Advisor (Microsoft Learn)"

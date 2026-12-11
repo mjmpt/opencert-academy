@@ -5,12 +5,12 @@ scenario: "資源只能在兩個歐盟區域中建立；任何其他區域都必
 question: "應該使用什麼？"
 options:
   - { id: a, text: "CanNotDelete 鎖定" }
-  - { id: b, text: "標籤" }
-  - { id: c, text: "具有允許位置定義與 Deny 效果的 Azure Policy" }
-  - { id: d, text: "Azure RBAC 讀者角色" }
+  - { id: b, text: "Azure RBAC 讀者角色" }
+  - { id: c, text: "標籤" }
+  - { id: d, text: "具有允許位置定義與 Deny 效果的 Azure Policy" }
 explanation:
   correct: "Azure Policy 可以拒絕違反允許位置等規則的資源。"
   wrong:
     a: "僅防止刪除。"
-    b: "不會進行封鎖。"
-    d: "封鎖所有變更，而不僅僅是區域。"
+    b: "封鎖所有變更，而不僅僅是區域。"
+    c: "不會進行封鎖。"

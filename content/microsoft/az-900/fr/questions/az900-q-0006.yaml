@@ -6,14 +6,14 @@ scenario: >
 question: >
   Comment appelle-t-on ce type de mise à l'échelle ?
 options:
-  - { id: a, text: "La mise à l'échelle verticale, en augmentant la puissance de calcul et la mémoire de chaque serveur" }
-  - { id: b, text: "La mise à l'échelle horizontale, en ajoutant d'autres instances de serveur" }
+  - { id: a, text: "La mise à l'échelle horizontale, en ajoutant d'autres instances de serveur" }
+  - { id: b, text: "La mise à l'échelle verticale, en augmentant la puissance de calcul et la mémoire de chaque serveur" }
   - { id: c, text: "La géoréplication, en copiant le site vers une autre région" }
   - { id: d, text: "La haute disponibilité, en plaçant les serveurs dans des zones de disponibilité" }
 explanation:
   correct: >
     Ajouter ou supprimer des instances pour répondre à la demande correspond à la mise à l'échelle horizontale, également appelée mise à l'échelle vers l'extérieur et vers l'intérieur. C'est l'un des avantages du cloud en matière d'évolutivité.
   wrong:
-    a: La mise à l'échelle verticale modifie la taille de chaque serveur, et non le nombre de serveurs.
+    b: La mise à l'échelle verticale modifie la taille de chaque serveur, et non le nombre de serveurs.
     c: La copie vers une autre région concerne la résilience et la latence, et non la gestion d'un pic de deux heures.
     d: Les zones de disponibilité protègent contre la panne d'un centre de données. Elles n'ajoutent pas de capacité lors d'un pic de charge.

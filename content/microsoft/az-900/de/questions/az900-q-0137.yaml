@@ -5,12 +5,12 @@ scenario: "Ein Team fuegt Netzwerksicherheitsgruppen (NSGs) hinzu, um den Datenv
 question: "Zu welcher Schicht der Tiefenverteidigung (Defense in depth) gehört dies?"
 options:
   - { id: a, text: "Netzwerk" }
-  - { id: b, text: "Physische Sicherheit" }
-  - { id: c, text: "Daten" }
-  - { id: d, text: "Anwendung" }
+  - { id: b, text: "Daten" }
+  - { id: c, text: "Anwendung" }
+  - { id: d, text: "Physische Sicherheit" }
 explanation:
   correct: "Die Netzwerkschicht begrenzt die Kommunikation zwischen Ressourcen."
   wrong:
-    b: "Rechenzentrumsgebaeude."
-    c: "Schuetzt die Daten selbst."
-    d: "Sicherer Code."
+    b: "Schuetzt die Daten selbst."
+    c: "Sicherer Code."
+    d: "Rechenzentrumsgebaeude."

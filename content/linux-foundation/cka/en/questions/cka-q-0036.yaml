@@ -11,16 +11,16 @@ scenario: "Container CPU requests were never set, yet HPA targets look configure
 question: "Why will utilisation scaling misbehave?"
 options:
   - { id: a, text: "HPA uses node capacity instead of requests automatically" }
-  - { id: b, text: "CPU utilisation is usage divided by requests, so missing requests break the calculation" }
+  - { id: b, text: "Limit values replace requests in utilisation maths" }
   - { id: c, text: "Metrics server invents default requests correctly" }
-  - { id: d, text: "Limit values replace requests in utilisation maths" }
-answer: [b]
+  - { id: d, text: "CPU utilisation is usage divided by requests, so missing requests break the calculation" }
+answer: [d]
 explanation:
   correct: "Utilisation percentages compute against requests. Without requests there is no denominator and targets stay unknown or meaningless."
   wrong:
     a: "Node capacity is not the utilisation denominator for pod metrics."
+    b: "Limits cap usage but do not form the utilisation base."
     c: "No default request invention rescues missing container requests."
-    d: "Limits cap usage but do not form the utilisation base."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

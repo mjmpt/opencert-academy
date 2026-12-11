@@ -6,11 +6,11 @@ question: "Quelle interprétation est correcte ?"
 options:
   - { id: a, text: "L'association a réussi mais DHCP n'a pas attribué d'adresse utilisable" }
   - { id: b, text: "Il est prouvé que DNS est en panne" }
-  - { id: c, text: "Le mot de passe sans fil est incorrect" }
-  - { id: d, text: "Le certificat du serveur a expiré" }
+  - { id: c, text: "Le certificat du serveur a expiré" }
+  - { id: d, text: "Le mot de passe sans fil est incorrect" }
 explanation:
   correct: "Une adresse de secours 169.254 apparaît après l'association Wi-Fi lorsque l'obtention du bail DHCP échoue."
   wrong:
     b: "Le DNS ne peut pas être évalué tant qu'une adresse réelle et une passerelle n'existent pas."
-    c: "Un mot de passe erroné bloquerait normalement l'association avant l'attribution d'une adresse de secours."
-    d: "L'état du certificat se situe en aval de l'adressage de base."
+    c: "L'état du certificat se situe en aval de l'adressage de base."
+    d: "Un mot de passe erroné bloquerait normalement l'association avant l'attribution d'une adresse de secours."

@@ -3,7 +3,7 @@ id: dbx-l-5.1
 exam: dbx-genai
 lang: pt-br
 title: "Usar técnicas de mascaramento como guardrails para atingir um objetivo de desempenho"
-summary: "['O mascaramento substitui valores sensíveis estruturados enquanto as interações continuam.', 'O bloqueio continua correto para pedidos inseguros e acertos de segredos personalizados.', 'Verificações de padrão tratam formatos de cartão e identificador de forma determinística.', 'O mascaramento deve preceder registro e armazenamento, e não seguir a exibição.', 'Amostras acionadas e de falso positivo provam o objetivo de desempenho.']"
+summary: "O mascaramento substitui valores sensíveis estruturados enquanto as interações continuam. O bloqueio continua correto para pedidos inseguros e acertos de segredos personalizados. Verificações de padrão tratam formatos de cartão e identificador de forma determinística. O mascaramento deve preceder registro e armazenamento, e não seguir a exibição. Amostras acionadas e de falso positivo provam o objetivo de desempenho."
 ---
 ## Cenário
 

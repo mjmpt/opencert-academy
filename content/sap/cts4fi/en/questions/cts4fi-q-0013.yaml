@@ -11,15 +11,15 @@ scenario: "A document type created for travel expenses is usable in a new compan
 question: "At which level are document types defined?"
 options:
   - { id: a, text: "Company code level per subsidiary" }
-  - { id: b, text: "Client level, valid for all company codes" }
-  - { id: c, text: "Controlling area level" }
+  - { id: b, text: "Controlling area level" }
+  - { id: c, text: "Client level, valid for all company codes" }
   - { id: d, text: "Fiscal year variant level" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Document types are defined at client level and therefore valid across all company codes in the client."
   wrong:
     a: "Number ranges are company code level, types themselves are not."
-    c: "Controlling areas organise CO structures only."
+    b: "Controlling areas organise CO structures only."
     d: "Fiscal variants govern periods, not type definitions."
 sources:
   - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting

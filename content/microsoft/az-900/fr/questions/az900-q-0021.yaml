@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel modèle de cloud le groupe hospitalier utilise-t-il ?
 options:
-  - { id: a, text: "Cloud public" }
-  - { id: b, text: "Cloud privé" }
-  - { id: c, text: "Cloud hybride" }
-  - { id: d, text: "Cloud communautaire" }
+  - { id: a, text: "Cloud privé" }
+  - { id: b, text: "Cloud hybride" }
+  - { id: c, text: "Cloud communautaire" }
+  - { id: d, text: "Cloud public" }
 explanation:
   correct: >
     Un cloud hybride combine un environnement privé, ici le propre centre de données de l'hôpital, avec le cloud public, connectés de manière à ce que les charges de travail puissent fonctionner ensemble.
   wrong:
-    a: Une partie de la charge de travail reste dans le propre centre de données de l'hôpital, il ne s'agit donc pas uniquement d'un cloud public.
-    b: Le site de réservation s'exécute dans Azure, qui est un cloud public, il ne s'agit donc pas uniquement d'un cloud privé.
-    d: Le cloud communautaire ne fait pas partie des modèles du programme de l'examen AZ-900, et rien dans le scénario ne décrit une configuration communautaire partagée.
+    a: Le site de réservation s'exécute dans Azure, qui est un cloud public, il ne s'agit donc pas uniquement d'un cloud privé.
+    c: Le cloud communautaire ne fait pas partie des modèles du programme de l'examen AZ-900, et rien dans le scénario ne décrit une configuration communautaire partagée.
+    d: Une partie de la charge de travail reste dans le propre centre de données de l'hôpital, il ne s'agit donc pas uniquement d'un cloud public.

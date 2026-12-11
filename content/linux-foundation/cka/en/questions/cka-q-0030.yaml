@@ -10,19 +10,19 @@ lang: en
 scenario: "A literal key must be added when creating a ConfigMap named app-config."
 question: "Type the kubectl create configmap literal flag form for LOG_LEVEL=INFO: ____"
 options:
-  - { id: a, text: "--from-literal=LOG_LEVEL=INFO" }
+  - { id: a, text: "--set LOG_LEVEL=INFO" }
   - { id: b, text: "--from-file=LOG_LEVEL=INFO" }
-  - { id: c, text: "--literal LOG_LEVEL INFO" }
-  - { id: d, text: "--set LOG_LEVEL=INFO" }
-answer: [a]
+  - { id: c, text: "--from-literal=LOG_LEVEL=INFO" }
+  - { id: d, text: "--literal LOG_LEVEL INFO" }
+answer: [c]
 accept:
   - "--from-literal=LOG_LEVEL=INFO"
 explanation:
   correct: "create configmap --from-literal=KEY=VALUE sets literal keys directly."
   wrong:
+    a: "--set is not the create configmap flag form here."
     b: "--from-file expects a file path whose base name becomes the key."
-    c: "--literal separates key and value incorrectly for this command grammar."
-    d: "--set is not the create configmap flag form here."
+    d: "--literal separates key and value incorrectly for this command grammar."
 sources:
   - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
     title: "ConfigMaps (Kubernetes)"

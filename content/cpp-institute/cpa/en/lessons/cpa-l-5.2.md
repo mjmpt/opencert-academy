@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.2]
 lang: en
 title: "Classes, access specifiers, scope resolution and the this pointer"
-summary: "['A class bundles data members and member functions under one type name.', 'Access specifiers public, protected and private gate each member section.', 'The scope resolution operator qualifies member names outside the class definition.', 'The this pointer designates the object on which a member function runs.', 'Static members belong to the class rather than to any one object.']"
+summary: "A class bundles data members and member functions under one type name. Access specifiers public, protected and private gate each member section. The scope resolution operator qualifies member names outside the class definition. The this pointer designates the object on which a member function runs. Static members belong to the class rather than to any one object."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

@@ -9,17 +9,17 @@ lang: en
 scenario: "An end pointer is formed four elements past an array begin pointer and the span is computed."
 question: "Type the span value. The code is int* end = begin + 4; long span = end-begin; std::cout << span;"
 options:
-  - { id: a, text: "4" }
-  - { id: b, text: "16" }
-  - { id: c, text: "0" }
-  - { id: d, text: "5" }
-answer: [a]
+  - { id: a, text: "5" }
+  - { id: b, text: "0" }
+  - { id: c, text: "4" }
+  - { id: d, text: "16" }
+answer: [c]
 explanation:
   correct: "Both pointers designate positions in one array object, so the difference is the element index gap 4."
   wrong:
-    b: "16 would be a byte distance for four byte ints; pointer difference counts elements, not bytes."
-    c: "0 would mean begin and end designate the same position, but end is formed four elements later."
-    d: "5 would count the sentinel as an element; the index gap from 0 to the one past end position 4 is 4."
+    a: "5 would count the sentinel as an element; the index gap from 0 to the one past end position 4 is 4."
+    b: "0 would mean begin and end designate the same position, but end is formed four elements later."
+    d: "16 would be a byte distance for four byte ints; pointer difference counts elements, not bytes."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"

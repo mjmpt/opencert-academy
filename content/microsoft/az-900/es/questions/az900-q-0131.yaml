@@ -4,13 +4,13 @@ lang: es
 scenario: "Los inicios de sesión desde fuera de la red de la oficina deben exigir MFA, pero los de adentro no."
 question: "¿Qué función toma esta decisión?"
 options:
-  - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Resource Health" }
-  - { id: c, text: "Acceso condicional" }
-  - { id: d, text: "Firewall del almacenamiento" }
+  - { id: a, text: "Acceso condicional" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Firewall del almacenamiento" }
+  - { id: d, text: "Resource Health" }
 explanation:
   correct: "El Acceso condicional usa señales como la ubicación para exigir MFA o bloquear."
   wrong:
-    a: "Gobierna los recursos."
-    b: "Estado de los recursos."
-    d: "Protege el almacenamiento."
+    b: "Gobierna los recursos."
+    c: "Protege el almacenamiento."
+    d: "Estado de los recursos."

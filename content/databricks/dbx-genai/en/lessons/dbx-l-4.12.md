@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.12]
 lang: en
 title: "Applying CI and CD practices to indexes, prompts, and agent components"
-summary: "['Index changes are verified pipeline events, not hand edits.', 'Prompt aliases move only after candidate evaluation passes thresholds.', 'Component fixtures locate failures before assembled tests judge them.', 'Model, prompt, and index versions promote as one coherent set.', 'Rollback by alias or version is rehearsed before release day.']"
+summary: "Index changes are verified pipeline events, not hand edits. Prompt aliases move only after candidate evaluation passes thresholds. Component fixtures locate failures before assembled tests judge them. Model, prompt, and index versions promote as one coherent set. Rollback by alias or version is rehearsed before release day."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry

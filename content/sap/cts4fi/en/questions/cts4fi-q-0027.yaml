@@ -11,16 +11,16 @@ scenario: "AP suspects a duplicate invoice has arrived by email and portal."
 question: "Which protective state keeps it out of the next payment run?"
 options:
   - { id: a, text: "Parking after posting balances" }
-  - { id: b, text: "Payment block on the posted invoice until clarified" }
-  - { id: c, text: "Higher payment terms discount" }
-  - { id: d, text: "Value adjustment key assignment" }
-answer: [b]
+  - { id: b, text: "Value adjustment key assignment" }
+  - { id: c, text: "Payment block on the posted invoice until clarified" }
+  - { id: d, text: "Higher payment terms discount" }
+answer: [c]
 explanation:
   correct: "Payment blocks exclude items from payment proposals while causes are investigated."
   wrong:
     a: "Parking applies before posting, not as a post posting payment guard here."
-    c: "Discount terms affect amounts, not payment eligibility."
-    d: "Valuation keys address doubtful receivables, not payable blocks."
+    b: "Valuation keys address doubtful receivables, not payable blocks."
+    d: "Discount terms affect amounts, not payment eligibility."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

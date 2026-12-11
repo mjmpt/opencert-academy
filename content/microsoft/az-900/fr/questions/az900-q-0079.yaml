@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une petite entreprise manque de personnel pour appliquer des correctifs aux serveurs et se protéger contre les attaques réseau."
 question: "Quel avantage de sécurité du cloud est le plus utile ?"
 options:
-  - { id: a, text: "Le fournisseur prend en charge la responsabilité des données de l'entreprise" }
-  - { id: b, text: "PaaS et SaaS transfèrent la gestion des correctifs au fournisseur, et celui-ci offre des protections intégrées telles que la protection contre les attaques par déni de service (DDoS)" }
-  - { id: c, text: "La sécurité n'est plus nécessaire dans le cloud" }
-  - { id: d, text: "Les ressources cloud ne peuvent pas être attaquées" }
+  - { id: a, text: "PaaS et SaaS transfèrent la gestion des correctifs au fournisseur, et celui-ci offre des protections intégrées telles que la protection contre les attaques par déni de service (DDoS)" }
+  - { id: b, text: "Les ressources cloud ne peuvent pas être attaquées" }
+  - { id: c, text: "Le fournisseur prend en charge la responsabilité des données de l'entreprise" }
+  - { id: d, text: "La sécurité n'est plus nécessaire dans le cloud" }
 explanation:
   correct: "Avec PaaS et SaaS, le fournisseur gère une plus grande partie de la pile et le cloud propose des outils de sécurité de plateforme."
   wrong:
-    a: "Les données restent sous la responsabilité du client."
-    c: "La sécurité est toujours partagée."
-    d: "Elles le peuvent."
+    b: "Elles le peuvent."
+    c: "Les données restent sous la responsabilité du client."
+    d: "La sécurité est toujours partagée."

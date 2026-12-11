@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "O painel frontal de um switch exibe PWR verde fixo e SYS verde fixo. Uma porta ocupada está completamente apagada e o PC conectado não mostra enlace."
 question: "O que as evidências combinadas indicam?"
 options:
-  - { id: a, text: "A alimentação e o sistema estão saudáveis, enquanto o caminho dessa porta está sem enlace" }
-  - { id: b, text: "Todo o switch falhou no POST" }
-  - { id: c, text: "As configurações IP do PC estão erradas" }
-  - { id: d, text: "O switch ainda está inicializando" }
+  - { id: a, text: "Todo o switch falhou no POST" }
+  - { id: b, text: "As configurações IP do PC estão erradas" }
+  - { id: c, text: "O switch ainda está inicializando" }
+  - { id: d, text: "A alimentação e o sistema estão saudáveis, enquanto o caminho dessa porta está sem enlace" }
 explanation:
   correct: "Luzes fixas de energia e sistema descartam falha geral no equipamento, enquanto uma porta apagada nas duas pontas localiza o problema no cabo de manobra, no trecho ou no caminho da porta."
   wrong:
-    b: "A indicação verde fixa de sistema acompanha uma inicialização bem-sucedida em modelos comuns."
-    c: "Configurações IP não podem ser avaliadas enquanto não existir enlace físico."
-    d: "A conclusão da inicialização é indicada pelo estado fixo de sistema descrito."
+    a: "A indicação verde fixa de sistema acompanha uma inicialização bem-sucedida em modelos comuns."
+    b: "Configurações IP não podem ser avaliadas enquanto não existir enlace físico."
+    c: "A conclusão da inicialização é indicada pelo estado fixo de sistema descrito."

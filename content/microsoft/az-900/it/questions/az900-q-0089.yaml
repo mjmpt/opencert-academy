@@ -4,13 +4,13 @@ lang: it
 scenario: "Un team di sviluppo desidera concentrarsi esclusivamente sul codice per una nuova API Web e fare in modo che la scalabilità sia gestita per loro."
 question: "Quale tipo di servizio risulta più idoneo?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "In sede (on-premises)" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "In sede (on-premises)" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "PaaS è adatto allo sviluppo in cui la piattaforma è gestita dal provider."
   wrong:
-    a: "Dovrebbero gestire le VM."
-    b: "Stanno realizzando la propria applicazione."
-    d: "Il livello di lavoro più elevato."
+    a: "Stanno realizzando la propria applicazione."
+    b: "Il livello di lavoro più elevato."
+    d: "Dovrebbero gestire le VM."

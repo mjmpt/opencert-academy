@@ -3,7 +3,7 @@ id: sap-l-2.1b
 exam: sap-c03
 lang: pt-br
 title: "Avaliação de políticas, limites e políticas de controle de serviço em profundidade"
-summary: "['A negação explícita sempre vence qualquer permissão.', 'Limites e SCPs limitam permissões, nunca as concedem.', 'O acesso entre contas geralmente precisa de permissões dos dois lados.', 'Condições podem transformar uma permissão correspondente em uma negação.', 'Barreiras precisam de testes e caminhos de exceção protegidos.']"
+summary: "A negação explícita sempre vence qualquer permissão. Limites e SCPs limitam permissões, nunca as concedem. O acesso entre contas geralmente precisa de permissões dos dois lados. Condições podem transformar uma permissão correspondente em uma negação. Barreiras precisam de testes e caminhos de exceção protegidos."
 ---
 
 ## Cenário

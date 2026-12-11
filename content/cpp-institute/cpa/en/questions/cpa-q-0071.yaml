@@ -9,17 +9,17 @@ lang: en
 scenario: "A square macro with a parenthesised body is applied to a postfix increment argument."
 question: "Type the final counter value. The code is int counter = 3; int moved = SQUARE(counter++); with SQUARE(x) defined as ((x) * (x))."
 options:
-  - { id: a, text: "4" }
-  - { id: b, text: "5" }
+  - { id: a, text: "5" }
+  - { id: b, text: "6" }
   - { id: c, text: "3" }
-  - { id: d, text: "6" }
-answer: [b]
+  - { id: d, text: "4" }
+answer: [a]
 explanation:
   correct: "Expansion pastes counter++ twice, so counter increments twice from 3 to a final 5."
   wrong:
-    a: "4 would follow from evaluating the argument once as a function call would; the macro pastes it twice."
+    b: "6 would require three increment evaluations, but the body mentions the parameter twice."
     c: "3 is the starting value before either pasted increment runs."
-    d: "6 would require three increment evaluations, but the body mentions the parameter twice."
+    d: "4 would follow from evaluating the argument once as a function call would; the macro pastes it twice."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
     title: "Preprocessor directives (Microsoft Learn)"

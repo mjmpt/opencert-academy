@@ -3,7 +3,7 @@ id: dbx-l-3.1
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar LangChain e ferramentas similares para uma aplicação de IA generativa"
-summary: "['A seleção de framework começa de um inventário de componentes, e não de familiaridade.', 'Integração com a plataforma e suporte a tracing são critérios de seleção no Databricks.', 'Fluxos fixos precisam de cadeias, enquanto escolha dinâmica de ferramentas precisa de um runtime de agente.', 'Propriedade de dependências e teste de atualizações pertencem à decisão.', 'Chamadas escritas à mão continuam certas para superfícies de chamada muito pequenas.']"
+summary: "A seleção de framework começa de um inventário de componentes, e não de familiaridade. Integração com a plataforma e suporte a tracing são critérios de seleção no Databricks. Fluxos fixos precisam de cadeias, enquanto escolha dinâmica de ferramentas precisa de um runtime de agente. Propriedade de dependências e teste de atualizações pertencem à decisão. Chamadas escritas à mão continuam certas para superfícies de chamada muito pequenas."
 ---
 ## Cenário
 

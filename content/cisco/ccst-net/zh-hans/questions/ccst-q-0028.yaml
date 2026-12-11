@@ -6,11 +6,11 @@ question: "哪组技术与行为配对正确？"
 options:
   - { id: a, text: "Wi-Fi 是受干扰影响的 LAN 无线服务，蜂窝是运营商 WAN 移动服务" }
   - { id: b, text: "Wi-Fi 是 WAN，蜂窝是 PAN" }
-  - { id: c, text: "微波对有线 Ethernet 影响最大" }
-  - { id: d, text: "蜂窝是有线 LAN 服务" }
+  - { id: c, text: "蜂窝是有线 LAN 服务" }
+  - { id: d, text: "微波对有线 Ethernet 影响最大" }
 explanation:
   correct: "Wi-Fi 与家用电器共用 2.4 GHz 频谱，而蜂窝提供广域运营商移动服务。"
   wrong:
     b: "范围被颠倒且错误。"
-    c: "屏蔽的导引铜缆基本不受微波泄漏影响。"
-    d: "蜂窝经无线电从运营商基站到达，不是建筑线缆。"
+    c: "蜂窝经无线电从运营商基站到达，不是建筑线缆。"
+    d: "屏蔽的导引铜缆基本不受微波泄漏影响。"

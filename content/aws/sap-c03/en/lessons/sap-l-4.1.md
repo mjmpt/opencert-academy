@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-4.1]
 lang: en
 title: "Design migration strategies by using AWS frameworks: MAP, the 7 Rs and readiness assessment"
-summary: "['MAP phases assessment, mobilisation and migration with funded gates.', 'Patterns range from retire and rehost to refactor per application.', 'Dependency mapping decides wave order.', 'A pilot wave proves machinery before scale.', 'Retiring applications is the cheapest migration.']"
+summary: "MAP phases assessment, mobilisation and migration with funded gates. Patterns range from retire and rehost to refactor per application. Dependency mapping decides wave order. A pilot wave proves machinery before scale. Retiring applications is the cheapest migration."
 origin: ai-draft
 sources:
   - url: https://aws.amazon.com/migration-acceleration-program/

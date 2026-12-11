@@ -12,8 +12,8 @@ question: "Type the stream type: ____"
 options:
   - { id: a, text: "Core value stream" }
   - { id: b, text: "Enabling value stream" }
-  - { id: c, text: "Operating model" }
-  - { id: d, text: "Service offering" }
+  - { id: c, text: "Service offering" }
+  - { id: d, text: "Operating model" }
 answer: [b]
 accept:
   - "Enabling value stream"
@@ -22,8 +22,8 @@ explanation:
   correct: "An enabling value stream supports core value streams, for example by supplying data, infrastructure, or skills."
   wrong:
     a: "A core stream delivers the consumer outcome directly."
-    c: "An operating model describes how an organisation is structured and works."
-    d: "A service offering is what consumers receive. The supporting stream is enabling."
+    c: "A service offering is what consumers receive. The supporting stream is enabling."
+    d: "An operating model describes how an organisation is structured and works."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

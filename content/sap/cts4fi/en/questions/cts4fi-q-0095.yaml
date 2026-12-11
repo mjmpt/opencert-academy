@@ -10,17 +10,17 @@ lang: en
 scenario: "Tax area values for a machine drift away from book area values with no transaction explaining the gap."
 question: "Which area design element was neglected?"
 options:
-  - { id: a, text: "Deleting the tax area so only book values remain" }
-  - { id: b, text: "Transfer relationships governing how posting values ripple between areas" }
-  - { id: c, text: "Treating each area as fully independent with no transfer rules" }
-  - { id: d, text: "Assigning a posting indicator without checking area purposes" }
-answer: [b]
+  - { id: a, text: "Treating each area as fully independent with no transfer rules" }
+  - { id: b, text: "Assigning a posting indicator without checking area purposes" }
+  - { id: c, text: "Deleting the tax area so only book values remain" }
+  - { id: d, text: "Transfer relationships governing how posting values ripple between areas" }
+answer: [d]
 explanation:
   correct: "Area definitions specify how posting values and depreciation terms transfer between areas, keeping valuations consistent as acquisitions and retirements ripple through."
   wrong:
-    a: "Removing tax valuation loses a required valuation purpose."
-    c: "Independent drift without transfer rules produces inconsistent histories."
-    d: "Indicators matter, but unexplained drift points to missing transfer design."
+    a: "Independent drift without transfer rules produces inconsistent histories."
+    b: "Indicators matter, but unexplained drift points to missing transfer design."
+    c: "Removing tax valuation loses a required valuation purpose."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
     title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"

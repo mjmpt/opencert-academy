@@ -10,19 +10,19 @@ lang: en
 scenario: "Exactly one version of a CRD must store data while others convert."
 question: "Type the versions list field marking the storage version: ____"
 options:
-  - { id: a, text: "storage: true" }
-  - { id: b, text: "stored: true" }
-  - { id: c, text: "primary: true" }
-  - { id: d, text: "versionType: storage" }
-answer: [a]
+  - { id: a, text: "stored: true" }
+  - { id: b, text: "storage: true" }
+  - { id: c, text: "versionType: storage" }
+  - { id: d, text: "primary: true" }
+answer: [b]
 accept:
   - "storage: true"
 explanation:
   correct: "Each version entry sets storage true on exactly one served version that persists data."
   wrong:
-    b: "stored is not the CRD version field name here."
-    c: "primary is not the marker for the storage version."
-    d: "versionType does not select the storage version in CRD schema."
+    a: "stored is not the CRD version field name here."
+    c: "versionType does not select the storage version in CRD schema."
+    d: "primary is not the marker for the storage version."
 sources:
   - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
     title: "CustomResourceDefinitions (Kubernetes)"

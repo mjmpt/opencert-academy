@@ -11,17 +11,17 @@ scenario: "A developer tries to concatenate string literals and std::string vari
 question: "Which statement fails to compile in C++17?"
 options:
   - { id: a, text: "std::string s = \"Hello\" + \"World\";" }
-  - { id: b, text: "std::string s = std::string(\"Hello\") + \"World\";" }
-  - { id: c, text: "std::string a = \"Hello\"; std::string s = a + \"World\";" }
-  - { id: d, text: "std::string a = \"Hello\"; a += \"World\";" }
+  - { id: b, text: "std::string a = \"Hello\"; std::string s = a + \"World\";" }
+  - { id: c, text: "std::string a = \"Hello\"; a += \"World\";" }
+  - { id: d, text: "std::string s = std::string(\"Hello\") + \"World\";" }
 answer:
   - a
 explanation:
   correct: "Both \"Hello\" and \"World\" are C-style string literals (const char arrays that decay to const char*), and C++ does not allow adding two pointers with +."
   wrong:
-    b: "The left operand is a std::string, so std::string's overloaded operator+ is called and compiles cleanly."
-    c: "a is a std::string, so a + \"World\" calls std::string's operator+."
-    d: "a += \"World\" uses std::string's overloaded operator+=, which accepts a const char*."
+    b: "a is a std::string, so a + \"World\" calls std::string's operator+."
+    c: "a += \"World\" uses std::string's overloaded operator+=, which accepts a const char*."
+    d: "The left operand is a std::string, so std::string's overloaded operator+ is called and compiles cleanly."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/basic-string-class
     title: "basic_string class | Microsoft Learn"

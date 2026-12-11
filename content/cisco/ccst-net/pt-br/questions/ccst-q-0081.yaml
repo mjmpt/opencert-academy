@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um plano aloca 10.20.0.128/26 para o suporte com hosts utilizáveis de .129 a .190. O setor de vendas já ocupa 10.20.0.0/25."
 question: "Qual afirmação de verificação está correta?"
 options:
-  - { id: a, text: "O bloco do suporte começa em um múltiplo de 64 e termina antes do espaço não alocado além de .191" }
+  - { id: a, text: "O intervalo utilizável deve incluir .128 e .191 como hosts" }
   - { id: b, text: "O bloco do suporte se sobrepõe ao broadcast de vendas em .127" }
   - { id: c, text: "Misturar /25 e /26 em um mesmo bloco pai é sempre inválido" }
-  - { id: d, text: "O intervalo utilizável deve incluir .128 e .191 como hosts" }
+  - { id: d, text: "O bloco do suporte começa em um múltiplo de 64 e termina antes do espaço não alocado além de .191" }
 explanation:
   correct: "Um tamanho de bloco /26 de 64 alinha .128 como início de rede, com broadcast .191 e hosts utilizáveis entre eles."
   wrong:
+    a: "Endereços de rede e de broadcast não são hosts utilizáveis comuns."
     b: "O broadcast do /25 de vendas é .127, então o /26 começa de forma limpa após ele nesta alocação."
     c: "Alocações de tamanho variável são válidas quando os limites se alinham e os intervalos não se sobrepõem."
-    d: "Endereços de rede e de broadcast não são hosts utilizáveis comuns."

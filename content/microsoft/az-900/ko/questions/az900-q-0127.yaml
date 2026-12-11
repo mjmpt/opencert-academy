@@ -5,12 +5,12 @@ scenario: "Azure VM으로 이전한 레거시 앱에 도메인 조인, LDAP 및 
 question: "무엇을 사용해야 합니까?"
 options:
   - { id: a, text: "조건부 액세스" }
-  - { id: b, text: "Entra B2B" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure RBAC" }
+  - { id: b, text: "Azure RBAC" }
+  - { id: c, text: "Entra B2B" }
+  - { id: d, text: "Microsoft Entra Domain Services" }
 explanation:
   correct: "Entra Domain Services는 클래식 AD 기능이 포함된 관리형 도메인을 제공합니다."
   wrong:
     a: "로그인 정책입니다."
-    b: "외부 사용자용입니다."
-    d: "리소스 권한용입니다."
+    b: "리소스 권한용입니다."
+    c: "외부 사용자용입니다."

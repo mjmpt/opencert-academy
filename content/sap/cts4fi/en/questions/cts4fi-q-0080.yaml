@@ -10,17 +10,17 @@ lang: en
 scenario: "Accountants want to review depreciation calculations before any amount reaches the ledger."
 question: "What does the planned phase of a depreciation run do?"
 options:
-  - { id: a, text: "Posts depreciation documents immediately for the period" }
-  - { id: b, text: "Calculates without ledger effect so logs can be reviewed first" }
-  - { id: c, text: "Closes the posting period automatically after calculation" }
-  - { id: d, text: "Determines gain and loss on asset retirements" }
-answer: [b]
+  - { id: a, text: "Determines gain and loss on asset retirements" }
+  - { id: b, text: "Posts depreciation documents immediately for the period" }
+  - { id: c, text: "Calculates without ledger effect so logs can be reviewed first" }
+  - { id: d, text: "Closes the posting period automatically after calculation" }
+answer: [c]
 explanation:
   correct: "Planned runs calculate values that can be reviewed and repeated without ledger effects, exposing faults before posting."
   wrong:
-    a: "Posting phases create documents, which planned runs deliberately avoid."
-    c: "Period closing is a separate general ledger activity from run calculation."
-    d: "Gain and loss determination belongs to retirement postings."
+    a: "Gain and loss determination belongs to retirement postings."
+    b: "Posting phases create documents, which planned runs deliberately avoid."
+    d: "Period closing is a separate general ledger activity from run calculation."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

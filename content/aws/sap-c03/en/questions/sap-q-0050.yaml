@@ -9,17 +9,17 @@ lang: en
 scenario: "Finance cannot allocate shared NAT gateway and transit gateway costs because no tagging standard exists and each team invented keys."
 question: "Which governance mechanism enforces a common tag taxonomy?"
 options:
-  - { id: a, text: "An Organizations tag policy constraining allowed keys and values, applied with account vending baselines" }
-  - { id: b, text: "A monthly email reminder with example tags" }
-  - { id: c, text: "Cost Explorer grouping by service only" }
-  - { id: d, text: "Renaming accounts after their largest resource" }
-answer: [a]
+  - { id: a, text: "Renaming accounts after their largest resource" }
+  - { id: b, text: "An Organizations tag policy constraining allowed keys and values, applied with account vending baselines" }
+  - { id: c, text: "A monthly email reminder with example tags" }
+  - { id: d, text: "Cost Explorer grouping by service only" }
+answer: [b]
 explanation:
   correct: "Tag policies in Organizations constrain keys and values organisation wide, and vending applies them before untagged resources accumulate."
   wrong:
-    b: "Reminders without enforcement produce inconsistent tagging as seen."
-    c: "Service grouping cannot allocate shared costs to owning teams."
-    d: "Account names do not tag individual resources for CUR allocation."
+    a: "Account names do not tag individual resources for CUR allocation."
+    c: "Reminders without enforcement produce inconsistent tagging as seen."
+    d: "Service grouping cannot allocate shared costs to owning teams."
 sources:
   - url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
     title: "AWS Organizations (AWS)"

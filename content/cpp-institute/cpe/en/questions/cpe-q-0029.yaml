@@ -18,18 +18,18 @@ scenario: >
 question: >
   What are the contents of nums after this loop completes?
 options:
-  - { id: a, text: "{4, 8, 12}" }
+  - { id: a, text: "{2, 8, 12}" }
   - { id: b, text: "{2, 4, 6}" }
-  - { id: c, text: "{2, 8, 12}" }
-  - { id: d, text: "Compilation error: x cannot be modified" }
+  - { id: c, text: "Compilation error: x cannot be modified" }
+  - { id: d, text: "{4, 8, 12}" }
 answer: [b]
 explanation:
   correct: >
     Because x is declared by value (int x), each iteration copies an array element into x. Multiplying x by 2 modifies only the local copy, leaving nums unchanged at {2, 4, 6}. A reference (int& x) is required to mutate the elements in place.
   wrong:
-    a: "Mutating the array elements requires a reference variable (for (int& x : nums)), not a value copy."
-    c: All three elements are copied by value, so none of them are modified.
-    d: Modifying a non-const value loop variable x is legal C++; it simply does not affect the underlying array.
+    a: All three elements are copied by value, so none of them are modified.
+    c: Modifying a non-const value loop variable x is legal C++; it simply does not affect the underlying array.
+    d: "Mutating the array elements requires a reference variable (for (int& x : nums)), not a value copy."
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/for-statement-cpp

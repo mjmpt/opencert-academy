@@ -9,16 +9,16 @@ scenario: >
 question: >
   Cosa dovrebbe creare il team?
 options:
-  - { id: a, text: "Un'iniziativa di Azure Policy" }
-  - { id: b, text: "Un gruppo di gestione per ogni criterio" }
+  - { id: a, text: "Un blocco CanNotDelete" }
+  - { id: b, text: "Un'iniziativa di Azure Policy" }
   - { id: c, text: "Un ruolo RBAC personalizzato" }
-  - { id: d, text: "Un blocco CanNotDelete" }
+  - { id: d, text: "Un gruppo di gestione per ogni criterio" }
 explanation:
   correct: >
     Un'iniziativa è una raccolta di definizioni di criteri raggruppate verso un unico
     obiettivo. Viene assegnata una sola volta e la vista di conformità monitora
     tutti i criteri correlati insieme.
   wrong:
-    b: I gruppi di gestione organizzano le sottoscrizioni. Uno per ogni criterio aumenterebbe il lavoro anziché ridurlo.
+    a: Un blocco impedisce l'eliminazione. Non valuta crittografia, aree geografiche o tag.
     c: Un ruolo personalizzato controlla le azioni che le persone possono compiere, non le regole a cui le risorse devono attenersi.
-    d: Un blocco impedisce l'eliminazione. Non valuta crittografia, aree geografiche o tag.
+    d: I gruppi di gestione organizzano le sottoscrizioni. Uno per ogni criterio aumenterebbe il lavoro anziché ridurlo.

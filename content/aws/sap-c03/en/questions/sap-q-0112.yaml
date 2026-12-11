@@ -9,17 +9,17 @@ lang: en
 scenario: "A queue consumer stalls during a provider outage. Orders should accumulate safely, intake should continue, and processing should resume without duplicate side effects afterwards."
 question: "Which resilient pattern fits the outage behaviour?"
 options:
-  - { id: a, text: "Reject orders at intake until the provider returns" }
+  - { id: a, text: "Process orders synchronized in the request path with no timeout" }
   - { id: b, text: "Queue orders with idempotent consumers, scale consumers within bounded limits, and route repeated failures to a dead letter queue for inspection" }
-  - { id: c, text: "Process orders synchronized in the request path with no timeout" }
-  - { id: d, text: "Delete queued orders daily to keep queues short" }
+  - { id: c, text: "Delete queued orders daily to keep queues short" }
+  - { id: d, text: "Reject orders at intake until the provider returns" }
 answer: [b]
 explanation:
   correct: "Queueing preserves intake during downstream outage, idempotent consumers make resumed processing safe, and dead letter handling isolates poison work."
   wrong:
-    a: "Rejecting intake loses orders the design should preserve through the outage."
-    c: "Synchronous processing without timeouts cascades the provider hang into checkout."
-    d: "Deleting queued orders destroys business work to satisfy a cosmetic metric."
+    a: "Synchronous processing without timeouts cascades the provider hang into checkout."
+    c: "Deleting queued orders destroys business work to satisfy a cosmetic metric."
+    d: "Rejecting intake loses orders the design should preserve through the outage."
 sources:
   - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
     title: "What is Amazon Simple Queue Service (AWS)"

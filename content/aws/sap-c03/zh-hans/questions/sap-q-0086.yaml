@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "报表系统容忍一天内恢复，数据丢失至最后每夜备份。现无待机基础设施。"
 question: "哪 DR 策略适合此目标？"
 options:
-  - { id: a, text: "两 Region 多站点活跃活跃" }
+  - { id: a, text: "Pilot light 全应用层始终运行" }
   - { id: b, text: "Warm standby 持续复制" }
   - { id: c, text: "备份恢复经测试恢复满足天级目标" }
-  - { id: d, text: "Pilot light 全应用层始终运行" }
+  - { id: d, text: "两 Region 多站点活跃活跃" }
 explanation:
   correct: "长恢复容忍和备份界数据丢失匹配最便宜策略备份恢复，计时恢复演练证明。"
   wrong:
-    a: "活跃活跃近复制生产成本远超所述目标。"
+    a: "全运行层描述超目标 warm 或 active 模式。"
     b: "Warm standby 为工作负载不要求恢复速度付持续复制成本。"
-    d: "全运行层描述超目标 warm 或 active 模式。"
+    d: "活跃活跃近复制生产成本远超所述目标。"

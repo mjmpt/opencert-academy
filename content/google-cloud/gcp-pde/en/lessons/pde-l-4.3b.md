@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-4.3]
 lang: en
 title: "Sharing data outside and across clouds: contracts, expiry and stream sharing"
-summary: "['Referenced listings keep external data under publisher revocation.', 'Transformation and minimisation precede any external publication.', 'Stream sharing delivers live events with central control.', 'Expiry dates encode contract ends as technical facts.', 'Audit logs evidence partner reads for contract files.']"
+summary: "Referenced listings keep external data under publisher revocation. Transformation and minimisation precede any external publication. Stream sharing delivers live events with central control. Expiry dates encode contract ends as technical facts. Audit logs evidence partner reads for contract files."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/bigquery/docs/analytics-hub-manage-exchanges

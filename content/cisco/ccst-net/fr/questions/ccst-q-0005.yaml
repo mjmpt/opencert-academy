@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un appel vocal semble saccadé alors qu'un test de vitesse dans le navigateur indique un débit descendant élevé. Les temps de ping oscillent entre 8 ms et 140 ms."
 question: "Quelle métrique supplémentaire explique le mieux la voix saccadée ?"
 options:
-  - { id: a, text: "La gigue correspondant à la variation du délai" }
+  - { id: a, text: "Un débit amélioré" }
   - { id: b, text: "Une bande passante de lien plus élevée" }
-  - { id: c, text: "Une taille de paquet plus petite" }
-  - { id: d, text: "Un débit amélioré" }
+  - { id: c, text: "La gigue correspondant à la variation du délai" }
+  - { id: d, text: "Une taille de paquet plus petite" }
 explanation:
   correct: "Un délai qui oscille correspond à la gigue, ce qui dégrade la voix interactive même lorsque le débit global reste élevé."
   wrong:
+    a: "Le test de vitesse suggère déjà que le débit n'est pas le facteur limitant signalé."
     b: "Une bande passante élevée n'explique pas les variations temporelles et le test montre déjà une capacité suffisante."
-    c: "La taille des paquets ne décrit pas les variations de délai entre paquets successifs."
-    d: "Le test de vitesse suggère déjà que le débit n'est pas le facteur limitant signalé."
+    d: "La taille des paquets ne décrit pas les variations de délai entre paquets successifs."

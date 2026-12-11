@@ -3,7 +3,7 @@ id: sap-l-4.2
 exam: sap-c03
 lang: zh-hans
 title: "设计灾难恢复架构：RTO、RPO 与四种 DR 策略"
-summary: "['RTO 界定停机，RPO 界定数据丢失。', '更便宜策略以更长恢复换更低运行成本。', 'Pilot light、warm standby 和 active active 组成成本光谱。', '滞后测量设定诚实 RPO。', '未测 DR 是假定 DR，等于没有 DR。']"
+summary: "RTO 界定停机，RPO 界定数据丢失。 更便宜策略以更长恢复换更低运行成本。 Pilot light、warm standby 和 active active 组成成本光谱。 滞后测量设定诚实 RPO。 未测 DR 是假定 DR，等于没有 DR。"
 ---
 
 ## 场景

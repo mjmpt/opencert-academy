@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-1.3]
 lang: en
 title: "Flexibility and portability: open formats, schema discipline and loose coupling"
-summary: "['Open columnar formats let more than one engine read the same history.', 'Schemas belong beside the data, versioned like code.', 'Interfaces between stages are what make engines replaceable.', 'Parameters carry environment facts, code carries logic.', 'Portability is decided at design time, not during the exit.']"
+summary: "Open columnar formats let more than one engine read the same history. Schemas belong beside the data, versioned like code. Interfaces between stages are what make engines replaceable. Parameters carry environment facts, code carries logic. Portability is decided at design time, not during the exit."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/storage/docs/storage-classes

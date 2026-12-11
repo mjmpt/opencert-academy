@@ -10,17 +10,17 @@ lang: en
 scenario: "A manufacturer announces a digital strategy, a mission statement, and a transformation programme in the same week. Staff use the three phrases interchangeably in meetings."
 question: "Which pairing is correct?"
 options:
-  - { id: a, text: "Strategy is a slogan, mission is a budget, transformation is routine operations" }
-  - { id: b, text: "Mission states enduring purpose, vision describes the aspired future state, and transformation is a managed change to the business as usual way of working" }
+  - { id: a, text: "Leadership terms belong only to the board pack" }
+  - { id: b, text: "Strategy is a slogan, mission is a budget, transformation is routine operations" }
   - { id: c, text: "Business as usual means permanent transformation" }
-  - { id: d, text: "Leadership terms belong only to the board pack" }
-answer: [b]
+  - { id: d, text: "Mission states enduring purpose, vision describes the aspired future state, and transformation is a managed change to the business as usual way of working" }
+answer: [d]
 explanation:
   correct: "Mission and vision anchor purpose and direction. Transformation is a significant managed change away from business as usual."
   wrong:
-    a: "Budget belongs to financial planning. Routine operations are business as usual, the opposite of a transformation programme."
+    a: "Strategy and leadership language guides decisions at every level, not only in board documents."
+    b: "Budget belongs to financial planning. Routine operations are business as usual, the opposite of a transformation programme."
     c: "Business as usual is the steady operation that transformation changes."
-    d: "Strategy and leadership language guides decisions at every level, not only in board documents."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

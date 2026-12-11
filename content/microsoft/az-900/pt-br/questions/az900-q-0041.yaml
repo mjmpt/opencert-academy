@@ -9,16 +9,16 @@ scenario: >
 question: >
   Qual conceito do Azure ela está usando?
 options:
-  - { id: a, text: "Pares de regiões" }
-  - { id: b, text: "Availability sets" }
-  - { id: c, text: "Regiões soberanas" }
-  - { id: d, text: "Grupos de gerenciamento" }
+  - { id: a, text: "Regiões soberanas" }
+  - { id: b, text: "Pares de regiões" }
+  - { id: c, text: "Grupos de gerenciamento" }
+  - { id: d, text: "Availability sets" }
 explanation:
   correct: >
     Muitas regiões do Azure formam par com outra região na mesma geografia. As
     atualizações planejadas são aplicadas a uma região do par por vez, e alguns
     serviços usam o par para replicação e recuperação.
   wrong:
-    b: "Availability sets distribuem VMs dentro de um datacenter. Eles não ligam duas regiões."
-    c: "Regiões soberanas são instâncias isoladas do Azure para necessidades específicas de conformidade, como uso governamental."
-    d: "Grupos de gerenciamento organizam assinaturas para governança. Não têm relação com regiões físicas."
+    a: "Regiões soberanas são instâncias isoladas do Azure para necessidades específicas de conformidade, como uso governamental."
+    c: "Grupos de gerenciamento organizam assinaturas para governança. Não têm relação com regiões físicas."
+    d: "Availability sets distribuem VMs dentro de um datacenter. Eles não ligam duas regiões."

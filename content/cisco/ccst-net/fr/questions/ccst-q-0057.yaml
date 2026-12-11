@@ -4,12 +4,12 @@ lang: fr
 scenario: "Une enquête sur un blocage réseau nécessite des preuves qu'un second analyste pourra rouvrir et vérifier la semaine suivante."
 question: "Quelles deux pratiques préservent la valeur probante ? (Choisissez deux réponses.)"
 options:
-  - { id: a, text: "Enregistrer le fichier de capture avec l'interface, l'heure, les filtres et l'action utilisateur consignés" }
-  - { id: b, text: "Reproduire l'action défaillante d'origine pendant la fenêtre de capture" }
-  - { id: c, text: "Envoyer uniquement un résumé oral du nombre de paquets" }
+  - { id: a, text: "Envoyer uniquement un résumé oral du nombre de paquets" }
+  - { id: b, text: "Enregistrer le fichier de capture avec l'interface, l'heure, les filtres et l'action utilisateur consignés" }
+  - { id: c, text: "Reproduire l'action défaillante d'origine pendant la fenêtre de capture" }
   - { id: d, text: "Conserver la capture uniquement sur un disque personnel" }
 explanation:
   correct: "Des fichiers enregistrés accompagnés du contexte et de pannes reproduites permettent un refiltrage et une vérification indépendants."
   wrong:
-    c: "Les résumés oraux ne peuvent pas être refiltrés ni audités."
+    a: "Les résumés oraux ne peuvent pas être refiltrés ni audités."
     d: "Le stockage personnel enfreint les règles de gestion des preuves et de conservation."

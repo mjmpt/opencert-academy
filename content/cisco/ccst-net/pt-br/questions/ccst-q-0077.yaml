@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "É necessário um resumo rápido das portas de um switch Cisco com endereço, estado e protocolo por interface."
 question: "Preencha a lacuna com o nome do comando Cisco IOS: ____"
 options:
-  - { id: a, text: "show ip interface brief" }
-  - { id: b, text: "show version" }
-  - { id: c, text: "show cdp neighbors" }
-  - { id: d, text: "show ip route" }
+  - { id: a, text: "show version" }
+  - { id: b, text: "show ip route" }
+  - { id: c, text: "show ip interface brief" }
+  - { id: d, text: "show cdp neighbors" }
 explanation:
   correct: "show ip interface brief fornece o resumo operacional de uma linha por interface."
   wrong:
-    b: "show version informa identidade, software e tempo de atividade."
-    c: "show cdp neighbors lista dispositivos adjacentes descobertos."
-    d: "show ip route imprime entradas da tabela de encaminhamento."
+    a: "show version informa identidade, software e tempo de atividade."
+    b: "show ip route imprime entradas da tabela de encaminhamento."
+    d: "show cdp neighbors lista dispositivos adjacentes descobertos."

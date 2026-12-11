@@ -5,12 +5,12 @@ scenario: "Um login é bem-sucedido, mas o acesso a um compartilhamento restrito
 question: "Qual elemento de AAA recusou o compartilhamento?"
 options:
   - { id: a, text: "A autorização controla o que o usuário autenticado pode acessar" }
-  - { id: b, text: "A contabilização causou a recusa" }
-  - { id: c, text: "A autenticação falhou apesar do login bem-sucedido" }
+  - { id: b, text: "A autenticação falhou apesar do login bem-sucedido" }
+  - { id: c, text: "A contabilização causou a recusa" }
   - { id: d, text: "A criptografia bloqueou o compartilhamento" }
 explanation:
   correct: "A identidade foi comprovada pelo login e, depois, as permissões decidiram o acesso, o que é autorização."
   wrong:
-    b: "A contabilização registra eventos após o ocorrido e não concede acesso."
-    c: "O login bem-sucedido comprova que a autenticação passou para aquela entrada."
+    b: "O login bem-sucedido comprova que a autenticação passou para aquela entrada."
+    c: "A contabilização registra eventos após o ocorrido e não concede acesso."
     d: "A criptografia protege o transporte e não define permissões de compartilhamento."

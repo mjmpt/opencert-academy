@@ -8,16 +8,16 @@ scenario: >
 question: >
   Welcher Dienst erfüllt diese Anforderungen?
 options:
-  - { id: a, text: "Azure File Sync mit Cloudtiering" }
-  - { id: b, text: "AzCopy einmalig von jedem Standort aus ausgeführt" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: a, text: "Azure Storage Explorer" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "AzCopy einmalig von jedem Standort aus ausgeführt" }
+  - { id: d, text: "Azure File Sync mit Cloudtiering" }
 explanation:
   correct: >
     Azure File Sync hält Windows-Dateiserver mit einer Azure-Dateifreigabe synchron. Cloudtiering hält
     häufig verwendete Dateien auf dem lokalen Server und belässt den Rest nur in Azure, während Benutzer
     den vertrauten Server behalten.
   wrong:
-    b: AzCopy kopiert Daten, aber eine einmalige Kopie hält drei Server nicht synchron.
-    c: Data Box versendet Daten einmalig offline. Es hält Server danach nicht synchron.
-    d: Storage Explorer ist ein grafisches Tool zur Verwaltung von Speicher. Es synchronisiert keine Dateiserver.
+    a: Storage Explorer ist ein grafisches Tool zur Verwaltung von Speicher. Es synchronisiert keine Dateiserver.
+    b: Data Box versendet Daten einmalig offline. Es hält Server danach nicht synchron.
+    c: AzCopy kopiert Daten, aber eine einmalige Kopie hält drei Server nicht synchron.

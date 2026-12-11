@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "保險公司希望其理賠應用程式在資料中心故障時能夠使用第二個區域自動恢復。"
 question: "這描述了哪一項雲端好處？"
 options:
-  - { id: a, text: "彈性 (Elasticity)" }
-  - { id: b, text: "可靠性 (Reliability)" }
-  - { id: c, text: "以使用量為基礎的定價" }
-  - { id: d, text: "可管理性" }
+  - { id: a, text: "以使用量為基礎的定價" }
+  - { id: b, text: "可管理性" }
+  - { id: c, text: "彈性 (Elasticity)" }
+  - { id: d, text: "可靠性 (Reliability)" }
 explanation:
   correct: "可靠性是系統從故障中恢復並持續運作的能力。"
   wrong:
-    a: "關於調整負載。"
-    c: "這是成本模型。"
-    d: "關於管理工具。"
+    a: "這是成本模型。"
+    b: "關於管理工具。"
+    c: "關於調整負載。"

@@ -11,16 +11,16 @@ scenario: "A machine wears out gradually through normal use over its useful life
 question: "Which depreciation kind describes this planned reduction?"
 options:
   - { id: a, text: "Special tax depreciation from concession percentages" }
-  - { id: b, text: "Unplanned depreciation from an impairment event" }
+  - { id: b, text: "Ordinary depreciation from planned wear and tear" }
   - { id: c, text: "Unit of production depreciation from usage quantity" }
-  - { id: d, text: "Ordinary depreciation from planned wear and tear" }
-answer: [d]
+  - { id: d, text: "Unplanned depreciation from an impairment event" }
+answer: [b]
 explanation:
   correct: "Ordinary depreciation is the planned reduction from normal wear and tear, typically the book valuation method over useful life."
   wrong:
     a: "Special depreciation follows tax concession rules rather than ordinary wear."
-    b: "Unplanned depreciation reacts to unusual circumstances such as damage."
     c: "Unit of production charges by output quantity consumed."
+    d: "Unplanned depreciation reacts to unusual circumstances such as damage."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
     title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"

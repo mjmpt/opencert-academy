@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-4.1]
 lang: en
 title: "Visualization performance and trust: caching, extracts and metric governance"
-summary: "['Result caching absorbs synchronized dashboard opens.', 'Certified extracts stop spreadsheets forking the truth.', 'Trust comes from owners, freshness, and checkable definitions.', 'Dashboard security must match warehouse column sensitivity.', 'Peak open load is a caching problem before it is a capacity problem.']"
+summary: "Result caching absorbs synchronized dashboard opens. Certified extracts stop spreadsheets forking the truth. Trust comes from owners, freshness, and checkable definitions. Dashboard security must match warehouse column sensitivity. Peak open load is a caching problem before it is a capacity problem."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/bigquery/docs/views-intro

@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-2.1]
 lang: en
 title: "Loop control: do while, break, continue and goto"
-summary: "['A do while loop runs its body once before the first test.', 'break exits the innermost enclosing loop or switch immediately.', 'continue skips to the next iteration test of the innermost loop.', 'goto transfers control to a labelled statement and is kept for error exits.', 'Nested loops each need their own control decision because break affects only the innermost.']"
+summary: "A do while loop runs its body once before the first test. break exits the innermost enclosing loop or switch immediately. continue skips to the next iteration test of the innermost loop. goto transfers control to a labelled statement and is kept for error exits. Nested loops each need their own control decision because break affects only the innermost."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

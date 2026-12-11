@@ -4,13 +4,13 @@ lang: ar
 scenario: "يعتقد مدير أن Azure Arc ستقوم بنقل مجموعات Kubernetes الخاصة بـ AWS إلى داخل Azure."
 question: "ما هو الصحيح؟"
 options:
-  - { id: a, text: "تقوم Arc بترحيل المجموعات إلى AKS" }
+  - { id: a, text: "تدير Arc المجموعات في أماكن تشغيلها باستخدام أدوات Azure" }
   - { id: b, text: "تعمل Arc محلياً فقط" }
-  - { id: c, text: "تدير Arc المجموعات في أماكن تشغيلها باستخدام أدوات Azure" }
+  - { id: c, text: "تقوم Arc بترحيل المجموعات إلى AKS" }
   - { id: d, text: "تدعم Arc خوادم Windows فقط" }
 explanation:
   correct: "تقوم Arc بتمديد إدارة Azure لتشمل الموارد في السحب الأخرى وعلى الأجهزة المحلية دون نقلها."
   wrong:
-    a: "لا تقوم بالترحيل."
     b: "وهي تغطي السحب الأخرى أيضاً."
+    c: "لا تقوم بالترحيل."
     d: "وهي تدعم Linux وKubernetes أيضاً."

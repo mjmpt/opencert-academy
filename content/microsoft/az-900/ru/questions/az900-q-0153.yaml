@@ -4,13 +4,13 @@ lang: ru
 scenario: "Администратору на чужом ноутбуке требуется командная строка с уже выполненным входом в Azure CLI, без установки какого-либо программного обеспечения."
 question: "Что следует использовать?"
 options:
-  - { id: a, text: "Azure Cloud Shell" }
-  - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "Azure Data Box" }
+  - { id: b, text: "Storage Explorer" }
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Cloud Shell представляет собой браузерную оболочку с Bash или PowerShell и готовыми инструментами с предварительной аутентификацией."
   wrong:
-    b: "Гибридное управление."
-    c: "Автономная передача данных."
-    d: "Настольное приложение для установки."
+    a: "Автономная передача данных."
+    b: "Настольное приложение для установки."
+    d: "Гибридное управление."

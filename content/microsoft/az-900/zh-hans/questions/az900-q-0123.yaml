@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "公司必须将 70 TB 的数据从互联网连接缓慢的站点迁移到 Azure。"
 question: "最佳选择是什么？"
 options:
-  - { id: a, text: "通过现有链路使用 AzCopy" }
-  - { id: b, text: "通过存储资源管理器上传" }
-  - { id: c, text: "使用 Azure 文件同步" }
+  - { id: a, text: "使用 Azure 文件同步" }
+  - { id: b, text: "通过现有链路使用 AzCopy" }
+  - { id: c, text: "通过存储资源管理器上传" }
   - { id: d, text: "Azure 数据盒 (Azure Data Box)" }
 explanation:
   correct: "数据盒通过寄送物理设备来离线迁移大量数据。"
   wrong:
-    a: "需要几周甚至更长时间。"
-    b: "使用相同的链路，速度依然很慢。"
-    c: "仍然需要通过网络。"
+    a: "仍然需要通过网络。"
+    b: "需要几周甚至更长时间。"
+    c: "使用相同的链路，速度依然很慢。"

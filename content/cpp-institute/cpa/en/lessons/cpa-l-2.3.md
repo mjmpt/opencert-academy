@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-2.3]
 lang: en
 title: "The return statement as a function exit"
-summary: "['return ends a value returning function and supplies the result to the caller.', 'A bare return ends a void function and may appear as an early guard exit.', 'Execution after a return in the same block is unreachable.', 'Local objects are destroyed on return, in reverse order of construction.', 'Falling off the end of a value returning function is undefined behaviour.']"
+summary: "return ends a value returning function and supplies the result to the caller. A bare return ends a void function and may appear as an early guard exit. Execution after a return in the same block is unreachable. Local objects are destroyed on return, in reverse order of construction. Falling off the end of a value returning function is undefined behaviour."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

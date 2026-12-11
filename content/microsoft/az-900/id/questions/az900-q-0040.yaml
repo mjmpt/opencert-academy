@@ -6,14 +6,14 @@ scenario: >
 question: >
   Apa yang diterbitkan oleh Microsoft untuk menyatakan komitmen tersebut bagi setiap layanan?
 options:
-  - { id: a, text: "A service level agreement (SLA)" }
-  - { id: b, text: "Rekomendasi Azure Advisor" }
-  - { id: c, text: "Resource lock" }
-  - { id: d, text: "Perkiraan kalkulator harga" }
+  - { id: a, text: "Resource lock" }
+  - { id: b, text: "Perkiraan kalkulator harga" }
+  - { id: c, text: "A service level agreement (SLA)" }
+  - { id: d, text: "Rekomendasi Azure Advisor" }
 explanation:
   correct: >
     Service level agreement menyatakan uptime yang komit diberikan oleh Microsoft untuk suatu layanan, seperti 99,9 persen atau lebih tinggi, dan kredit layanan jika terlewat. Desain high availability bertujuan untuk memenuhi atau melampauinya.
   wrong:
-    b: Advisor memberikan rekomendasi tentang sumber daya Anda. Ini bukan komitmen kontraktual.
-    c: Resource lock mencegah penghapusan atau perubahan. Kunci ini tidak menyatakan apa pun tentang uptime.
-    d: Kalkulator harga memperkirakan biaya, bukan ketersediaan.
+    a: Resource lock mencegah penghapusan atau perubahan. Kunci ini tidak menyatakan apa pun tentang uptime.
+    b: Kalkulator harga memperkirakan biaya, bukan ketersediaan.
+    d: Advisor memberikan rekomendasi tentang sumber daya Anda. Ini bukan komitmen kontraktual.

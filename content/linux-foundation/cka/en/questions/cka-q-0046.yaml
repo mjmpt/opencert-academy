@@ -10,17 +10,17 @@ lang: en
 scenario: "A client hardcodes a pod IP and breaks after every deployment."
 question: "Which stable identity should clients use instead?"
 options:
-  - { id: a, text: "NodePort on the worker node" }
-  - { id: b, text: "Service DNS name backed by endpoints" }
-  - { id: c, text: "Container name inside the pod" }
-  - { id: d, text: "Pod hostname returned by the node" }
-answer: [b]
+  - { id: a, text: "Pod hostname returned by the node" }
+  - { id: b, text: "Container name inside the pod" }
+  - { id: c, text: "Service DNS name backed by endpoints" }
+  - { id: d, text: "NodePort on the worker node" }
+answer: [c]
 explanation:
   correct: "Service DNS names remain stable across pod recreations while pod IPs change freely."
   wrong:
-    a: "NodePorts expose Services but clients should address the Service abstraction."
-    c: "Container names are pod internal structure, not discovery identities."
-    d: "Node hostnames identify machines, not workload endpoints."
+    a: "Node hostnames identify machines, not workload endpoints."
+    b: "Container names are pod internal structure, not discovery identities."
+    d: "NodePorts expose Services but clients should address the Service abstraction."
 sources:
   - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
     title: "Cluster Networking (Kubernetes)"

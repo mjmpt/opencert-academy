@@ -17,18 +17,18 @@ scenario: |
   ```
 question: Fill in the blank with the C++ operator that frees an array allocated with `new[]`.
 options:
-  - { id: a, text: "delete[]" }
+  - { id: a, text: "remove[]" }
   - { id: b, text: "delete" }
   - { id: c, text: "free" }
-  - { id: d, text: "remove[]" }
+  - { id: d, text: "delete[]" }
 answer:
-  - a
+  - d
 explanation:
   correct: "Memory allocated with `new[]` must be released with `delete[]` so that the array allocator and element destructors are handled properly."
   wrong:
+    a: "`remove[]` is not a C++ deallocation operator."
     b: "Using plain `delete` on an array allocated with `new[]` causes undefined behavior."
     c: "`free` is the C library function paired with `malloc`, never with C++ `new[]`."
-    d: "`remove[]` is not a C++ deallocation operator."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/new-and-delete-operators
     title: Microsoft Learn new and delete operators reference

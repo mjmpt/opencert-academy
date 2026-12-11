@@ -4,13 +4,13 @@ lang: fr
 scenario: "Les administrateurs obtiennent des droits d'administration uniquement pour l'heure nécessaire à l'exécution d'une modification."
 question: "Quel principe de Zero Trust est appliqué ?"
 options:
-  - { id: a, text: "Vérifier explicitement" }
+  - { id: a, text: "Partir du principe de violation" }
   - { id: b, text: "Utiliser l'accès avec privilèges minimums" }
-  - { id: c, text: "Partir du principe de violation" }
-  - { id: d, text: "Modèle basé sur la consommation" }
+  - { id: c, text: "Modèle basé sur la consommation" }
+  - { id: d, text: "Vérifier explicitement" }
 explanation:
   correct: "Les privilèges minimums incluent l'accès juste à temps (Just-In-Time) et juste assez (Just-Enough)."
   wrong:
-    a: "Concerne l'authentification avec tous les signaux."
-    c: "Concerne la limitation de l'impact et la détection des menaces."
-    d: "Modèle de tarification."
+    a: "Concerne la limitation de l'impact et la détection des menaces."
+    c: "Modèle de tarification."
+    d: "Concerne l'authentification avec tous les signaux."

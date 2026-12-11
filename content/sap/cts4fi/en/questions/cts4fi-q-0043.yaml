@@ -10,17 +10,17 @@ lang: en
 scenario: "The system posts adjustment at key date and reversal one day later."
 question: "Why is automatic reversal useful?"
 options:
-  - { id: a, text: "It cancels the valuation permanently the next day" }
-  - { id: b, text: "It keeps point in time valuation correct without lingering allowances or manual cleanup" }
-  - { id: c, text: "It doubles the allowance for safety" }
-  - { id: d, text: "It posts write offs automatically" }
-answer: [b]
+  - { id: a, text: "It doubles the allowance for safety" }
+  - { id: b, text: "It posts write offs automatically" }
+  - { id: c, text: "It cancels the valuation permanently the next day" }
+  - { id: d, text: "It keeps point in time valuation correct without lingering allowances or manual cleanup" }
+answer: [d]
 explanation:
   correct: "Next day reversal cleans the temporary valuation while preserving key date reporting accuracy."
   wrong:
-    a: "Reversal timing serves period correctness, next runs recalculate fresh needs."
-    c: "Doubling would misstate allowances."
-    d: "Write offs are separate final loss documents."
+    a: "Doubling would misstate allowances."
+    b: "Write offs are separate final loss documents."
+    c: "Reversal timing serves period correctness, next runs recalculate fresh needs."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

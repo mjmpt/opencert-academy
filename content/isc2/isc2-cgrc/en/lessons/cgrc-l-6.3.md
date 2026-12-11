@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-6.3]
 lang: en
 title: "Documenting system compliance status for customers, regulators and leadership"
-summary: "['Compliance statements are scoped, dated and criteria bound.', 'One record feeds tiered audience extracts with identical facts.', 'Open findings and conditions are documented honestly.', 'Change triggers keep status current between cycles.', 'Scope discipline prevents marketing from overstating results.']"
+summary: "Compliance statements are scoped, dated and criteria bound. One record feeds tiered audience extracts with identical facts. Open findings and conditions are documented honestly. Change triggers keep status current between cycles. Scope discipline prevents marketing from overstating results."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

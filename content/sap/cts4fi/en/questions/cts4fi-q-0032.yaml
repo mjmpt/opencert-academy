@@ -10,17 +10,17 @@ lang: en
 scenario: "Down payments made to vendors appear apart from trade payables in statements."
 question: "Which mechanism routed them there?"
 options:
-  - { id: a, text: "Reconciliation account direct posting" }
+  - { id: a, text: "Value adjustment keys on vendors" }
   - { id: b, text: "Special G/L indicator routing to dedicated advances accounts" }
   - { id: c, text: "Payment block flags on invoices" }
-  - { id: d, text: "Value adjustment keys on vendors" }
+  - { id: d, text: "Reconciliation account direct posting" }
 answer: [b]
 explanation:
   correct: "Special G/L indicators segregate down payments and similar flows into dedicated accounts by design."
   wrong:
-    a: "Direct postings to reconciliation accounts are refused generally."
+    a: "Valuation keys address receivable allowances."
     c: "Blocks govern payment eligibility, not statement routing."
-    d: "Valuation keys address receivable allowances."
+    d: "Direct postings to reconciliation accounts are refused generally."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

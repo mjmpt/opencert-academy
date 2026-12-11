@@ -5,12 +5,12 @@ scenario: "Un sito di notizie esegue la sua API su identiche Windows VM dietro u
 question: "Quale opzione dovrebbe utilizzare il team?"
 options:
   - { id: a, text: "Un availability set" }
-  - { id: b, text: "Azure Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Una dimensione di VM più grande per ciascuna VM esistente" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Una dimensione di VM più grande per ciascuna VM esistente" }
+  - { id: d, text: "Azure Virtual Machine Scale Sets" }
 explanation:
   correct: "I Virtual Machine Scale Sets gestiscono un gruppo di VM bilanciate nel carico e possono aumentare o diminuire automaticamente il numero di istanze, in base alla domanda o a una pianificazione."
   wrong:
     a: Un availability set distribuisce le VM tra domini di errore e di aggiornamento, ma non aggiunge o rimuove VM.
-    c: Azure Virtual Desktop fornisce desktop e app agli utenti. Non scala un livello di API.
-    d: "Il ridimensionamento rende ogni VM più grande. Non aggiunge istanze e richiede un riavvio."
+    b: Azure Virtual Desktop fornisce desktop e app agli utenti. Non scala un livello di API.
+    c: "Il ridimensionamento rende ogni VM più grande. Non aggiunge istanze e richiede un riavvio."

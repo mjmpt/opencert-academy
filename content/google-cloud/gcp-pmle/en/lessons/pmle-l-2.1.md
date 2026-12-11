@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-2.1]
 lang: en
 title: "Exploring data for ML in BigQuery: schema, distributions and point in time joins"
-summary: "['Exploration starts with grain, schema and completeness.', 'Label rates decide which metrics are meaningful.', 'Missingness has causes that change the fix.', 'Point in time joins prevent future leakage.', 'Cost discipline applies to exploration queries.']"
+summary: "Exploration starts with grain, schema and completeness. Label rates decide which metrics are meaningful. Missingness has causes that change the fix. Point in time joins prevent future leakage. Cost discipline applies to exploration queries."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/introduction

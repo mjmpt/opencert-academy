@@ -10,15 +10,15 @@ scenario: "A device packs status flags into one integer and clears one flag with
 question: "What value does flags hold after this code runs?\n\n```cpp\nint flags = 0;\nflags |= 4;\nflags |= 1;\nflags &= ~4;\n```"
 options:
   - { id: a, text: "5" }
-  - { id: b, text: "4" }
-  - { id: c, text: "1" }
+  - { id: b, text: "1" }
+  - { id: c, text: "4" }
   - { id: d, text: "0" }
-answer: [c]
+answer: [b]
 explanation:
   correct: "Setting bits 4 and 1 gives 5, and clearing the 4 bit with the complemented mask leaves 1."
   wrong:
     a: "5 is the value before the clear step; clearing the 4 bit leaves only the 1 bit."
-    b: "4 would mean the 1 bit was cleared instead, but the clear mask targets the 4 bit."
+    c: "4 would mean the 1 bit was cleared instead, but the clear mask targets the 4 bit."
     d: "0 would require clearing both bits; the AND with the complemented 4 mask preserves the 1 bit."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity

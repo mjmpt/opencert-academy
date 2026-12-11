@@ -9,15 +9,15 @@ question: >
   ¿Qué afirmación describe mejor la computación en la nube?
 options:
   - { id: a, text: "La entrega de servicios informáticos, como servidores, almacenamiento y bases de datos, a través de internet" }
-  - { id: b, text: "Comprar servidores más nuevos y ponerlos en un rack alquilado" }
+  - { id: b, text: "Ejecutar todas las aplicaciones en un navegador, sin servidores en ninguna parte" }
   - { id: c, text: "Sustituir todos los servidores por portátiles que sincronizan archivos entre sí" }
-  - { id: d, text: "Ejecutar todas las aplicaciones en un navegador, sin servidores en ninguna parte" }
+  - { id: d, text: "Comprar servidores más nuevos y ponerlos en un rack alquilado" }
 explanation:
   correct: >
     La computación en la nube es la entrega de servicios informáticos a través de
     internet: servidores, almacenamiento, bases de datos, redes, software y análisis.
     El proveedor es dueño del hardware y lo opera, y usted lo usa según la demanda.
   wrong:
-    b: "Alquilar espacio en un rack para servidores que compras es colocation. Sigue comprando y operando el hardware."
+    b: "Los servicios en la nube siguen ejecutándose en servidores. Simplemente no son suyos ni los gestiona."
     c: "Los portátiles que sincronizan archivos no ofrecen servidores, bases de datos ni el resto de servicios de la nube."
-    d: "Los servicios en la nube siguen ejecutándose en servidores. Simplemente no son suyos ni los gestiona."
+    d: "Alquilar espacio en un rack para servidores que compras es colocation. Sigue comprando y operando el hardware."

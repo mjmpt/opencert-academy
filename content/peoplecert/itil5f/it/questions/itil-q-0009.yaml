@@ -4,13 +4,13 @@ lang: it
 scenario: "Un provider di strutture concede a un cliente l'accesso ai sistemi di prenotazione, consegna pass stampati alla reception ed esegue sessioni di formazione per il personale del sito. Un revisore deve classificare ogni elemento."
 question: "Quale classificazione è corretta?"
 options:
-  - { id: a, text: "Tutti e tre sono strumenti interni senza significato di servizio" }
-  - { id: b, text: "Accesso alle risorse, trasferimento di beni e azioni di servizio sono i tre tipi di interazione che un'offerta di servizio può combinare" }
-  - { id: c, text: "La formazione è fuori da qualsiasi offerta di servizio per definizione" }
-  - { id: d, text: "I pass stampati sono il servizio stesso" }
+  - { id: a, text: "La formazione è fuori da qualsiasi offerta di servizio per definizione" }
+  - { id: b, text: "I pass stampati sono il servizio stesso" }
+  - { id: c, text: "Tutti e tre sono strumenti interni senza significato di servizio" }
+  - { id: d, text: "Accesso alle risorse, trasferimento di beni e azioni di servizio sono i tre tipi di interazione che un'offerta di servizio può combinare" }
 explanation:
   correct: "Le interazioni di servizio combinano azioni di servizio, trasferimento di beni e accesso a risorse. Lo scenario ne contiene una di ciascuna."
   wrong:
-    a: "Ogni elemento partecipa alla relazione di servizio. Nessuno è privo di significato."
-    c: "La formazione è un'azione di servizio quando fa parte di ciò che il provider fa per il consumatore."
-    d: "Un pass è un bene trasferito durante l'interazione. Il servizio è il valore abilitato, non la card."
+    a: "La formazione è un'azione di servizio quando fa parte di ciò che il provider fa per il consumatore."
+    b: "Un pass è un bene trasferito durante l'interazione. Il servizio è il valore abilitato, non la card."
+    c: "Ogni elemento partecipa alla relazione di servizio. Nessuno è privo di significato."

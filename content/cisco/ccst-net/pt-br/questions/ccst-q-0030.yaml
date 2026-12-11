@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Um leitor de códigos do depósito está lento em um corredor. As barras de sinal parecem fortes. A célula atende muitos clientes."
 question: "Quais dois itens de evidência mais ajudam a diagnosticar a célula? (Escolha duas.)"
 options:
-  - { id: a, text: "Utilização do canal e comportamento de retransmissões" }
-  - { id: b, text: "Taxa negociada e banda do cliente" }
-  - { id: c, text: "Nível de toner da impressora" }
-  - { id: d, text: "Histórico de posição das cadeiras do escritório" }
+  - { id: a, text: "Nível de toner da impressora" }
+  - { id: b, text: "Histórico de posição das cadeiras do escritório" }
+  - { id: c, text: "Taxa negociada e banda do cliente" }
+  - { id: d, text: "Utilização do canal e comportamento de retransmissões" }
 explanation:
   correct: "Utilização, retransmissões, banda e taxa negociada revelam a pressão no tempo de antena compartilhado que as barras de sinal escondem."
   wrong:
-    c: "O nível de toner não tem relação com o desempenho de rádio."
-    d: "O histórico das cadeiras não mede espectro nem capacidade do cliente."
+    a: "O nível de toner não tem relação com o desempenho de rádio."
+    b: "O histórico das cadeiras não mede espectro nem capacidade do cliente."

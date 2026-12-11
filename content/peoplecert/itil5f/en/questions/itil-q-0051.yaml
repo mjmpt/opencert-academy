@@ -11,16 +11,16 @@ scenario: "A monitoring tool reports a disk filling on one server. An hour later
 question: "Which sequence names the three items correctly?"
 options:
   - { id: a, text: "Problem, incident, event" }
-  - { id: b, text: "Event, incident, problem" }
-  - { id: c, text: "Incident, event, known error" }
-  - { id: d, text: "Change, release, test" }
-answer: [b]
+  - { id: b, text: "Change, release, test" }
+  - { id: c, text: "Event, incident, problem" }
+  - { id: d, text: "Incident, event, known error" }
+answer: [c]
 explanation:
   correct: "The disk signal is an event. Users losing login is an incident. The underlying faulty update cause is the problem under investigation."
   wrong:
     a: "From the user perspective the sequence starts with the observed signal, then impact, then cause investigation."
-    c: "A known error is recorded after problem analysis. The scenario has not reached that point."
-    d: "No change or release activity is described."
+    b: "No change or release activity is described."
+    d: "A known error is recorded after problem analysis. The scenario has not reached that point."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

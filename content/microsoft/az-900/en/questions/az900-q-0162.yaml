@@ -9,17 +9,17 @@ lang: en
 scenario: "The ops team wants an alert when Microsoft announces planned maintenance for services they use in their regions."
 question: "What should they configure?"
 options:
-  - { id: a, text: "An Advisor recommendation" }
-  - { id: b, text: "A tag" }
+  - { id: a, text: "A tag" }
+  - { id: b, text: "A Service Health alert" }
   - { id: c, text: "A Log Analytics query on app logs" }
-  - { id: d, text: "A Service Health alert" }
-answer: [d]
+  - { id: d, text: "An Advisor recommendation" }
+answer: [b]
 explanation:
   correct: "Service Health covers service issues, planned maintenance and advisories, with alerts."
   wrong:
-    a: "Not an alert for maintenance."
-    b: "Labels only."
+    a: "Labels only."
     c: "App telemetry, not Azure announcements."
+    d: "Not an alert for maintenance."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/service-health/overview
     title: "Azure Service Health overview (Microsoft Learn)"

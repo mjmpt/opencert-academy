@@ -5,12 +5,12 @@ scenario: "Um incidente envolvendo um novo fornecedor viola dois contratos. A re
 question: "Qual melhoria de governança trata a causa raiz? (Escolha uma.)"
 options:
   - { id: a, text: "Adicionar mais painéis" }
-  - { id: b, text: "Definir antecipadamente estruturas de governança, direitos de decisão, caminhos de escalonamento e limiares, usando ativos de processo organizacionais" }
+  - { id: b, text: "Remover o fornecedor das decisões" }
   - { id: c, text: "Treinar a equipe para ser mais corajosa" }
-  - { id: d, text: "Remover o fornecedor das decisões" }
+  - { id: d, text: "Definir antecipadamente estruturas de governança, direitos de decisão, caminhos de escalonamento e limiares, usando ativos de processo organizacionais" }
 explanation:
   correct: "A falha é desenho ausente de governança: quem decide, quando os problemas escalam e em quais limiares. Painéis e coragem não substituem direitos de decisão."
   wrong:
     a: "Visibilidade sem direitos de decisão deixa todos informados e ninguém responsável."
+    b: "A entrada do fornecedor é necessária. A governança define como as decisões vinculam todas as partes."
     c: "A coragem individual é não confiável. Caminhos de escalonamento tornam o escalonamento um procedimento normal."
-    d: "A entrada do fornecedor é necessária. A governança define como as decisões vinculam todas as partes."

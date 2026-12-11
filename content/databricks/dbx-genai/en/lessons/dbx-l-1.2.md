@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-1.2]
 lang: en
 title: "Matching model tasks to business requirements"
-summary: "['Name the task shape and the output consumer before naming any model.', 'Generation, embedding, and extraction tasks fail in different ways and need different tests.', 'Latency and volume facts in a scenario are task selection criteria.', 'One application commonly composes several task shapes in sequence.', 'A single setting for every request usually underperforms on retrieval and extraction stages.']"
+summary: "Name the task shape and the output consumer before naming any model. Generation, embedding, and extraction tasks fail in different ways and need different tests. Latency and volume facts in a scenario are task selection criteria. One application commonly composes several task shapes in sequence. A single setting for every request usually underperforms on retrieval and extraction stages."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis

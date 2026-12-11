@@ -10,17 +10,17 @@ lang: en
 scenario: "During transition, readiness checks find untrained support staff and no rollback rehearsal. The release board must decide."
 question: "Which decision follows lifecycle logic?"
 options:
-  - { id: a, text: "Proceed, because transition is a formality" }
+  - { id: a, text: "Move the gaps to support and hope consumers do not notice" }
   - { id: b, text: "Delay or limit transition until readiness gaps close, since transition purpose is safe introduction into live use" }
-  - { id: c, text: "Move the gaps to support and hope consumers do not notice" }
-  - { id: d, text: "Cancel operate and deliver activities instead" }
+  - { id: c, text: "Cancel operate and deliver activities instead" }
+  - { id: d, text: "Proceed, because transition is a formality" }
 answer: [b]
 explanation:
   correct: "Transition exists to introduce offerings safely. Untrained support and unrehearsed rollback are exactly the risks transition checks exist to catch."
   wrong:
-    a: "Formality thinking converts transition into a date change and exports risk to consumers."
-    c: "Support inherits the gaps if transition waves them through. That is the failure mode transition prevents."
-    d: "Operation and delivery are the point of the service. Readiness protects them."
+    a: "Support inherits the gaps if transition waves them through. That is the failure mode transition prevents."
+    c: "Operation and delivery are the point of the service. Readiness protects them."
+    d: "Formality thinking converts transition into a date change and exports risk to consumers."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

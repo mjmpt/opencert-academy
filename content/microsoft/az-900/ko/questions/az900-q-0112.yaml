@@ -4,13 +4,13 @@ lang: ko
 scenario: "엔지니어링 PC들이 SMB를 사용하여 Azure의 네트워크 드라이브를 매핑해야 합니다."
 question: "어떤 스토리지 서비스가 적합합니까?"
 options:
-  - { id: a, text: "Azure Blobs" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Azure Tables" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Tables" }
+  - { id: c, text: "Azure Blobs" }
+  - { id: d, text: "Azure Queues" }
 explanation:
   correct: "Azure Files는 SMB 및 NFS를 통한 관리형 파일 공유를 제공합니다."
   wrong:
-    a: "HTTPS를 통한 객체 스토리지입니다."
-    c: "메시지용입니다."
-    d: "NoSQL 레코드용입니다."
+    b: "NoSQL 레코드용입니다."
+    c: "HTTPS를 통한 객체 스토리지입니다."
+    d: "메시지용입니다."

@@ -4,13 +4,13 @@ lang: it
 scenario: "Un'azienda desidera applicare Azure Policy e Azure Monitor ai server fisici presenti nelle sue filiali."
 question: "Quale servizio rende possibile questa operazione?"
 options:
-  - { id: a, text: "Azure Migrate" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
   - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure Arc estende la gestione di Azure ai server esterni ad Azure."
   wrong:
-    a: "Sposta i server in Azure."
-    c: "Desktop."
+    a: "Desktop."
+    c: "Sposta i server in Azure."
     d: "Trasferimento dati."

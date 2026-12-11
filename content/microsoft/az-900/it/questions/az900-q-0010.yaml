@@ -6,11 +6,11 @@ question: "Quale servizio di Azure soddisfa il requisito?"
 options:
   - { id: a, text: "Azure VPN Gateway con una connessione site-to-site" }
   - { id: b, text: "Azure ExpressRoute" }
-  - { id: c, text: "Virtual network peering" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Virtual network peering" }
 explanation:
   correct: "ExpressRoute fornisce una connessione privata tra le reti locali e i servizi cloud Microsoft tramite un provider di connettività. Il traffico non attraversa Internet pubblico."
   wrong:
     a: Una VPN site-to-site crittografa il traffico, ma il tunnel viene comunque eseguito su Internet pubblico.
-    c: Il peering collega le reti virtuali di Azure tra loro, non un datacenter locale ad Azure.
-    d: Azure DNS risolve i nomi. Non trasporta il traffico della banca.
+    c: Azure DNS risolve i nomi. Non trasporta il traffico della banca.
+    d: Il peering collega le reti virtuali di Azure tra loro, non un datacenter locale ad Azure.

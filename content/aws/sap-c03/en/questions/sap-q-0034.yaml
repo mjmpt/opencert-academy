@@ -10,15 +10,15 @@ scenario: "Users need full text search over product descriptions with relevance 
 question: "Which purpose built service fits the search pattern?"
 options:
   - { id: a, text: "Amazon OpenSearch Service for inverted index full text search" }
-  - { id: b, text: "A larger RDS instance for the same table scans" }
-  - { id: c, text: "S3 storage class transitions for the product text" }
+  - { id: b, text: "S3 storage class transitions for the product text" }
+  - { id: c, text: "A larger RDS instance for the same table scans" }
   - { id: d, text: "ElastiCache with no index change" }
 answer: [a]
 explanation:
   correct: "OpenSearch builds inverted indexes for full text search and relevance ranking, which relational scans cannot match efficiently."
   wrong:
-    b: "Scaling the scanned table does not create index based relevance search."
-    c: "Storage classes change object storage cost, not text indexing behaviour."
+    b: "Storage classes change object storage cost, not text indexing behaviour."
+    c: "Scaling the scanned table does not create index based relevance search."
     d: "A cache without an index still needs the underlying slow query to miss or hit."
 sources:
   - url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html

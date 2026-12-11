@@ -10,16 +10,16 @@ lang: en
 scenario: "Document type design for a vendor expense channel is reviewed."
 question: "Which two properties encode channel integrity? (Select two.)"
 options:
-  - { id: a, text: "Allowed account types restricted to vendor and G/L" }
-  - { id: b, text: "Cust/vend check enabled for single party documents" }
-  - { id: c, text: "Fiscal year variant assigned to the type" }
-  - { id: d, text: "House bank ranked first in determination" }
-answer: [a, b]
+  - { id: a, text: "Fiscal year variant assigned to the type" }
+  - { id: b, text: "Allowed account types restricted to vendor and G/L" }
+  - { id: c, text: "House bank ranked first in determination" }
+  - { id: d, text: "Cust/vend check enabled for single party documents" }
+answer: [b, d]
 explanation:
   correct: "Account type restrictions and single party checks are type level integrity controls enforced at entry."
   wrong:
-    c: "Fiscal variants assign to company codes, not document types."
-    d: "Bank determination ranks payment origins at run time."
+    a: "Fiscal variants assign to company codes, not document types."
+    c: "Bank determination ranks payment origins at run time."
 sources:
   - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
     title: "Explaining Document Types in FI (SAP Learning)"

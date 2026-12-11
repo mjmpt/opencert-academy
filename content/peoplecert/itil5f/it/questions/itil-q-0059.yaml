@@ -5,12 +5,12 @@ scenario: "Un team lancia una correzione e dichiara il miglioramento completo. N
 question: "Quale sequenza del modello è stata saltata?"
 options:
   - { id: a, text: "Visione e stato corrente, stato obiettivo, piano, esecuzione e controllo con misure reali" }
-  - { id: b, text: "Solo scoprire, progettare, acquisire e costruire" }
-  - { id: c, text: "Pianificare, migliorare, coinvolgere, progettare e supportare" }
+  - { id: b, text: "Pianificare, migliorare, coinvolgere, progettare e supportare" }
+  - { id: c, text: "Solo scoprire, progettare, acquisire e costruire" }
   - { id: d, text: "Evento, incidente, problema ed errore noto" }
 explanation:
   correct: "Il modello di miglioramento continuo parte da visione e stato corrente, definisce un obiettivo, pianifica ed esegue azioni, poi controlla i risultati reali rispetto alla baseline."
   wrong:
-    b: "Queste sono attività del ciclo di vita. La disciplina mancante è la sequenza del modello di miglioramento."
-    c: "Queste sono attività della value chain, non i passaggi del miglioramento."
+    b: "Queste sono attività della value chain, non i passaggi del miglioramento."
+    c: "Queste sono attività del ciclo di vita. La disciplina mancante è la sequenza del modello di miglioramento."
     d: "Questi termini descrivono record di fallimento, non il miglioramento."

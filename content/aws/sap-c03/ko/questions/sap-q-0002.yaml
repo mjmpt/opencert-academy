@@ -6,11 +6,11 @@ question: "어떤 Well-Architected 기둥이 이 조사 결과 집합을 주로 
 options:
   - { id: a, text: "Cost Optimization, 유휴 서버가 돈을 낭비하기 때문입니다" }
   - { id: b, text: "Sustainability, 하드웨어를 일찍 교체했기 때문입니다" }
-  - { id: c, text: "Operational Excellence, 모니터링, 작고 되돌릴 수 있는 변경, 장애 학습이 없기 때문입니다" }
-  - { id: d, text: "Performance Efficiency, 서버가 12월에 비해 작았기 때문입니다" }
+  - { id: c, text: "Performance Efficiency, 서버가 12월에 비해 작았기 때문입니다" }
+  - { id: d, text: "Operational Excellence, 모니터링, 작고 되돌릴 수 있는 변경, 장애 학습이 없기 때문입니다" }
 explanation:
   correct: "Operational Excellence는 시스템 실행과 모니터링, 작고 되돌릴 수 있는 변경 만들기, 운영 이벤트에서 학습을 커버합니다. 설명한 틈과 정확히 같습니다."
   wrong:
     a: "비용 낭비는 실재하지만 모니터링과 사고 학습 실패 기둥은 아닙니다."
     b: "하드웨어 수명은 지속 가능성 관심사이며 알람 누락과 반복 변경 오류 원인이 아닙니다."
-    d: "피크 크기 조정은 성능 주제이지만 모니터링 부재와 반복 수동 변경 실수를 설명하지 않습니다."
+    c: "피크 크기 조정은 성능 주제이지만 모니터링 부재와 반복 수동 변경 실수를 설명하지 않습니다."

@@ -5,12 +5,12 @@ scenario: "تريز شركة استضافة تطبيق ويب .NET مع ميزة
 question: "ما هو خيار الاستضافة المناسب؟"
 options:
   - { id: a, text: "جهاز ظاهري (VM) مع خدمة IIS" }
-  - { id: b, text: "خدمة Azure App Service" }
-  - { id: c, text: "خدمة Azure Virtual Desktop" }
-  - { id: d, text: "خدمة Azure Data Box" }
+  - { id: b, text: "خدمة Azure Virtual Desktop" }
+  - { id: c, text: "خدمة Azure Data Box" }
+  - { id: d, text: "خدمة Azure App Service" }
 explanation:
   correct: "تُعد App Service منصة PaaS مُدارة لتطبيقات الويب وواجهات برمجة التطبيقات."
   wrong:
     a: "يقوم العميل بتصحيح نظام التشغيل بنفسه."
-    c: "مخصص لسطح المكتب."
-    d: "مخصص لنقل البيانات."
+    b: "مخصص لسطح المكتب."
+    c: "مخصص لنقل البيانات."

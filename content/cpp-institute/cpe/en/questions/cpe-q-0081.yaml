@@ -11,17 +11,17 @@ scenario: "You construct a std::string using the fill constructor, append a suff
 question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string s(4, 'x');\n    s.append(\"yz\");\n    std::cout << s.length() << \" \" << s.at(4) << \" \" << std::boolalpha << s.empty() << \"\\n\";\n    return 0;\n}\n```"
 options:
   - { id: a, text: "6 y false" }
-  - { id: b, text: "6 z false" }
-  - { id: c, text: "5 y false" }
-  - { id: d, text: "6 y true" }
+  - { id: b, text: "5 y false" }
+  - { id: c, text: "6 y true" }
+  - { id: d, text: "6 z false" }
 answer:
   - a
 explanation:
   correct: "s(4, 'x') creates \"xxxx\" (length 4). Appending \"yz\" produces \"xxxxyz\" (length 6). Index 4 is 'y' (indices 0..3 are 'x'), and s.empty() is false."
   wrong:
-    b: "'z' is at index 5, not index 4."
-    c: "The combined length of 4 'x' characters plus \"yz\" is 6, not 5."
-    d: "s.empty() returns false because the string has 6 characters."
+    b: "The combined length of 4 'x' characters plus \"yz\" is 6, not 5."
+    c: "s.empty() returns false because the string has 6 characters."
+    d: "'z' is at index 5, not index 4."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/basic-string-class
     title: "basic_string class | Microsoft Learn"

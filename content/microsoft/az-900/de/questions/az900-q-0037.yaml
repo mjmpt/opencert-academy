@@ -8,16 +8,16 @@ scenario: >
 question: >
   Welcher Cloud-Vorteil adressiert diesen Bedarf?
 options:
-  - { id: a, text: "Sicherheit und Governance durch überall angewendete Vorlagen und Richtlinien" }
+  - { id: a, text: "Skalierbarkeit durch Skalierungsgruppen" }
   - { id: b, text: "Hohe Verfügbarkeit durch Verfügbarkeitszonen" }
-  - { id: c, text: "Skalierbarkeit durch Skalierungsgruppen" }
-  - { id: d, text: "Das verbrauchsbasierte Modell durch Pay-as-you-go-Preise" }
+  - { id: c, text: "Das verbrauchsbasierte Modell durch Pay-as-you-go-Preise" }
+  - { id: d, text: "Sicherheit und Governance durch überall angewendete Vorlagen und Richtlinien" }
 explanation:
   correct: >
     In der Cloud können Sie Standards einmal definieren und auf jede Bereitstellung anwenden.
     Vorlagen stellen Ressourcen jedes Mal auf dieselbe Weise bereit, und Richtlinien blockieren
     oder melden Einstellungen, die gegen Unternehmensregeln verstoßen.
   wrong:
+    a: Skalierungsgruppen fügen VM-Instanzen hinzu und entfernen sie. Sie prüfen nicht, ob Einstellungen Unternehmensregeln befolgen.
     b: Verfügbarkeitszonen halten einen Dienst bei einem Rechenzentrumsausfall am Laufen. Sie erzwingen keine Einstellungen.
-    c: Skalierungsgruppen fügen VM-Instanzen hinzu und entfernen sie. Sie prüfen nicht, ob Einstellungen Unternehmensregeln befolgen.
-    d: Pay-as-you-go ändert die Art der Bezahlung, nicht ob Bereitstellungen Sicherheitsstandards erfüllen.
+    c: Pay-as-you-go ändert die Art der Bezahlung, nicht ob Bereitstellungen Sicherheitsstandards erfüllen.

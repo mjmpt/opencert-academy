@@ -5,13 +5,13 @@ scenario: "신규 관리자가 리소스를 생성하고 대시보드를 빌드�
 question: "어떤 도구가 적합합니까?"
 options:
   - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Azure Portal" }
-  - { id: c, text: "ARM 템플릿 JSON" }
-  - { id: d, text: "AzCopy" }
-answer: [b]
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Azure Portal" }
+  - { id: d, text: "ARM 템플릿 JSON" }
+answer: [c]
 explanation:
   correct: "Azure Portal은 대시보드가 포함된 웹 기반 그래픽 콘솔입니다."
   wrong:
     a: "명령줄 도구입니다."
-    c: "코드입니다."
-    d: "데이터 복사 도구입니다."
+    b: "데이터 복사 도구입니다."
+    d: "코드입니다."

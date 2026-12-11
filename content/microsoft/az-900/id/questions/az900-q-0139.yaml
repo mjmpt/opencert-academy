@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang CISO menginginkan skor postur keamanan Azure beserta rekomendasi yang diprioritaskan."
 question: "Layanan manakah yang menyediakan ini?"
 options:
-  - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Monitor alerts" }
-  - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Azure Monitor alerts" }
+  - { id: b, text: "Microsoft Defender for Cloud" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Defender for Cloud menampilkan secure score dan rekomendasi keamanan."
   wrong:
-    a: "Kesehatan platform."
-    b: "Peringatan metrik dan log."
-    d: "Migrasi."
+    a: "Peringatan metrik dan log."
+    c: "Migrasi."
+    d: "Kesehatan platform."

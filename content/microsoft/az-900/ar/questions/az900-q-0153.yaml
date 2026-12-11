@@ -4,13 +4,13 @@ lang: ar
 scenario: "يحتاج مسؤول على جهاز كمبيوتر محمول مستعار إلى سطر أوامر مع Azure CLI مسجل دخوله مسبقاً، دون تثبيت أي شيء."
 question: "ما الذي يجب عليه استخدامه؟"
 options:
-  - { id: a, text: "Azure Cloud Shell" }
-  - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "Azure Data Box" }
+  - { id: b, text: "Storage Explorer" }
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Cloud Shell هو غلاف في المتصفح مع أدوات Bash أو PowerShell جاهزة وموثقة مسبقاً."
   wrong:
-    b: "الإدارة الهجينة."
-    c: "نقل غير متصل."
-    d: "تطبيق سطح مكتب يلزم تثبيته."
+    a: "نقل غير متصل."
+    b: "تطبيق سطح مكتب يلزم تثبيته."
+    d: "الإدارة الهجينة."

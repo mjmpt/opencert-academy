@@ -10,17 +10,17 @@ lang: en
 scenario: "A single database pod needs one writer on a cloud block disk."
 question: "Which access mode declaration fits?"
 options:
-  - { id: a, text: "ReadWriteMany for concurrent writers" }
+  - { id: a, text: "ReadOnlyMany for shared readers" }
   - { id: b, text: "ReadWriteOnce for single pod mounting" }
-  - { id: c, text: "ReadOnlyMany for shared readers" }
-  - { id: d, text: "No access modes because block volumes ignore them" }
+  - { id: c, text: "No access modes because block volumes ignore them" }
+  - { id: d, text: "ReadWriteMany for concurrent writers" }
 answer: [b]
 explanation:
   correct: "ReadWriteOnce matches single attach block semantics for one mounting pod at a time."
   wrong:
-    a: "Concurrent writers exceed block attach physics."
-    c: "ReadOnlyMany denies the database its write access."
-    d: "Binding checks modes regardless of backend type."
+    a: "ReadOnlyMany denies the database its write access."
+    c: "Binding checks modes regardless of backend type."
+    d: "Concurrent writers exceed block attach physics."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
     title: "Persistent Volumes (Kubernetes)"

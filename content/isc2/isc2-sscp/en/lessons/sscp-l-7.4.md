@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-7.4]
 lang: en
 title: "Cloud security configuration and shared responsibility"
-summary: "['Cloud responsibility splits by service model, with providers securing the platform and customers securing data and configuration.', 'Identity, network and storage configuration are the usual customer side failure points.', 'Native logs and posture tools must feed monitoring because cloud actions leave no local traces.', 'Encryption, key custody and network isolation choices differ by provider service.', 'Exit and recovery plans need exportable data, tested restores and account recovery design.']"
+summary: "Cloud responsibility splits by service model, with providers securing the platform and customers securing data and configuration. Identity, network and storage configuration are the usual customer side failure points. Native logs and posture tools must feed monitoring because cloud actions leave no local traces. Encryption, key custody and network isolation choices differ by provider service. Exit and recovery plans need exportable data, tested restores and account recovery design."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/146/final

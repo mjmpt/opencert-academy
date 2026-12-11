@@ -4,13 +4,13 @@ lang: it
 scenario: "Un formatore elenca le tre componenti di un'assegnazione di ruolo in Azure."
 question: "Quale combinazione è corretta?"
 options:
-  - { id: a, text: "Regione, zona e data center" }
-  - { id: b, text: "Tag, blocco e criterio" }
-  - { id: c, text: "Budget, avviso e previsione" }
+  - { id: a, text: "Tag, blocco e criterio" }
+  - { id: b, text: "Budget, avviso e previsione" }
+  - { id: c, text: "Regione, zona e data center" }
   - { id: d, text: "Entità di sicurezza, definizione del ruolo e ambito (scope)" }
 explanation:
   correct: "Un'assegnazione di ruolo collega chi (entità di sicurezza) a cosa (ruolo) e dove (ambito)."
   wrong:
-    a: "Infrastruttura fisica."
-    b: "Strumenti di governance."
-    c: "Strumenti di costo."
+    a: "Strumenti di governance."
+    b: "Strumenti di costo."
+    c: "Infrastruttura fisica."

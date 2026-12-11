@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma equipe automatiza um relatório mensal que ninguém lê, usando um robô complexo, enquanto um resumo de uma página satisfaria o patrocinador."
 question: "Qual princípio é violado mais diretamente? (Escolha uma.)"
 options:
-  - { id: a, text: "Colabore e promova visibilidade" }
-  - { id: b, text: "Mantenha simples e prático" }
-  - { id: c, text: "Foque no valor nunca se aplica a relatórios" }
-  - { id: d, text: "Comece onde você está proíbe automação" }
+  - { id: a, text: "Foque no valor nunca se aplica a relatórios" }
+  - { id: b, text: "Colabore e promova visibilidade" }
+  - { id: c, text: "Comece onde você está proíbe automação" }
+  - { id: d, text: "Mantenha simples e prático" }
 explanation:
   correct: "Mantenha simples e prático exige a solução menos complexa que atende à necessidade, proporcional ao valor."
   wrong:
-    a: "A colaboração está bem. O defeito é superdimensionar um artefato de baixo valor."
-    c: "O foco no valor também questionaria o relatório. O princípio direto para a solução excessivamente complexa é a simplicidade."
-    d: "Comece onde você está permite automação quando a avaliação do estado atual a sustenta."
+    a: "O foco no valor também questionaria o relatório. O princípio direto para a solução excessivamente complexa é a simplicidade."
+    b: "A colaboração está bem. O defeito é superdimensionar um artefato de baixo valor."
+    c: "Comece onde você está permite automação quando a avaliação do estado atual a sustenta."

@@ -9,16 +9,16 @@ lang: en
 scenario: "A security team adopts a model that never trusts a request just because it comes from the internal network."
 question: "Which model is this?"
 options:
-  - { id: a, text: "Defense in depth only" }
-  - { id: b, text: "Perimeter security" }
-  - { id: c, text: "Zero Trust" }
+  - { id: a, text: "Zero Trust" }
+  - { id: b, text: "Defense in depth only" }
+  - { id: c, text: "Perimeter security" }
   - { id: d, text: "Shared responsibility" }
-answer: [c]
+answer: [a]
 explanation:
   correct: "Zero Trust verifies every request explicitly instead of trusting the network location."
   wrong:
-    a: "Layers, not this specific principle."
-    b: "Trusts the inside."
+    b: "Layers, not this specific principle."
+    c: "Trusts the inside."
     d: "Splits duties with the provider."
 sources:
   - url: https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview

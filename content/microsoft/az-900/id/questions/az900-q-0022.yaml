@@ -7,13 +7,13 @@ question: >
   Opsi penetapan harga manakah yang paling sesuai?
 options:
   - { id: a, text: "Pay-as-you-go" }
-  - { id: b, text: "Reservasi dengan jangka waktu tiga tahun" }
-  - { id: c, text: "Spot pricing" }
+  - { id: b, text: "Spot pricing" }
+  - { id: c, text: "Reservasi dengan jangka waktu tiga tahun" }
   - { id: d, text: "Akun gratis (free account)" }
 explanation:
   correct: >
     Reservasi memberikan harga yang lebih rendah sebagai imbalan atas komitmen satu tahun atau tiga tahun. VM yang berjalan sepanjang waktu selama bertahun-tahun adalah kasus tipikal untuk hal ini.
   wrong:
     a: Pay-as-you-go tidak memiliki komitmen, yang juga berarti tidak ada diskon komitmen.
-    c: Kapasitas spot dapat dicabut (evicted) dalam waktu singkat, yang tidak cocok untuk database yang harus terus aktif.
+    b: Kapasitas spot dapat dicabut (evicted) dalam waktu singkat, yang tidak cocok untuk database yang harus terus aktif.
     d: Akun gratis memberikan kredit terbatas dan layanan untuk waktu singkat, bukan penggunaan produksi jangka panjang.

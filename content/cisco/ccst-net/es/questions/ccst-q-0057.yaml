@@ -4,12 +4,12 @@ lang: es
 scenario: "Una investigación sobre una pausa requiere evidencia que un segundo analista pueda volver a abrir y verificar la próxima semana."
 question: "¿Qué dos prácticas preservan el valor probatorio? (Elija dos.)"
 options:
-  - { id: a, text: "Guardar el archivo de captura con la interfaz, la hora, los filtros y la acción del usuario registrados" }
-  - { id: b, text: "Reproducir la acción original que falla dentro de la ventana de captura" }
-  - { id: c, text: "Enviar solo un resumen verbal de los conteos de paquetes" }
+  - { id: a, text: "Enviar solo un resumen verbal de los conteos de paquetes" }
+  - { id: b, text: "Guardar el archivo de captura con la interfaz, la hora, los filtros y la acción del usuario registrados" }
+  - { id: c, text: "Reproducir la acción original que falla dentro de la ventana de captura" }
   - { id: d, text: "Conservar la captura únicamente en una unidad personal" }
 explanation:
   correct: "Los archivos guardados con contexto y fallas reproducidas permiten volver a filtrar y verificar de forma independiente."
   wrong:
-    c: "Los resúmenes verbales no se pueden volver a filtrar ni auditar."
+    a: "Los resúmenes verbales no se pueden volver a filtrar ni auditar."
     d: "El almacenamiento personal incumple el manejo de evidencias y la política de retención."

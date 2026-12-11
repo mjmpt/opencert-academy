@@ -3,7 +3,7 @@ id: sscp-l-2.4
 exam: isc2-sscp
 lang: es
 title: "Modelos de control de acceso y administración"
-summary: "['El control de acceso decide quién puede realizar qué acciones sobre qué objetos y en qué condiciones.', 'Los modelos discrecional, obligatorio, por roles y basado en atributos asignan la autoridad de forma distinta.', 'Los permisos necesitan privilegio mínimo, permiso por defecto solo dentro de un rol y revisión periódica.', 'Las listas de acceso y las políticas deben probarse desde el lado de la persona usuaria, no solo leerse como configuración.', 'El acceso denegado necesita una vía de petición más rápida que compartir cuentas o archivos.']"
+summary: "El control de acceso decide quién puede realizar qué acciones sobre qué objetos y en qué condiciones. Los modelos discrecional, obligatorio, por roles y basado en atributos asignan la autoridad de forma distinta. Los permisos necesitan privilegio mínimo, permiso por defecto solo dentro de un rol y revisión periódica. Las listas de acceso y las políticas deben probarse desde el lado de la persona usuaria, no solo leerse como configuración. El acceso denegado necesita una vía de petición más rápida que compartir cuentas o archivos."
 ---
 
 ## Escenario

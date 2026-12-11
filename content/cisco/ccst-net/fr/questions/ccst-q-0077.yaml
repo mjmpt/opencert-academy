@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un résumé rapide des ports d'un commutateur Cisco est nécessaire : adresse, état et protocole par interface."
 question: "Complétez le blanc avec le nom de la commande Cisco IOS : ____"
 options:
-  - { id: a, text: "show ip interface brief" }
-  - { id: b, text: "show version" }
-  - { id: c, text: "show cdp neighbors" }
-  - { id: d, text: "show ip route" }
+  - { id: a, text: "show version" }
+  - { id: b, text: "show ip route" }
+  - { id: c, text: "show ip interface brief" }
+  - { id: d, text: "show cdp neighbors" }
 explanation:
   correct: "show ip interface brief fournit le résumé opérationnel d'une ligne par interface."
   wrong:
-    b: "show version indique l'identité, le logiciel et l'uptime."
-    c: "show cdp neighbors répertorie les équipements adjacents découverts."
-    d: "show ip route affiche les entrées de la table de routage."
+    a: "show version indique l'identité, le logiciel et l'uptime."
+    b: "show ip route affiche les entrées de la table de routage."
+    d: "show cdp neighbors répertorie les équipements adjacents découverts."

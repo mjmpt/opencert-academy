@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "公司必須確保每個新資源都能自動符合企業標準與法規要求。"
 question: "這是哪一項雲端好處？"
 options:
-  - { id: a, text: "可擴展性" }
-  - { id: b, text: "高可用性 (High availability)" }
-  - { id: c, text: "治理 (Governance)" }
-  - { id: d, text: "彈性" }
+  - { id: a, text: "高可用性 (High availability)" }
+  - { id: b, text: "彈性" }
+  - { id: c, text: "可擴展性" }
+  - { id: d, text: "治理 (Governance)" }
 explanation:
   correct: "雲端治理功能（例如範本與原則）有助於部署符合標準和合規性規則。"
   wrong:
-    a: "關於容量。"
-    b: "關於正常運行時間。"
-    d: "關於容量自動變更。"
+    a: "關於正常運行時間。"
+    b: "關於容量自動變更。"
+    c: "關於容量。"

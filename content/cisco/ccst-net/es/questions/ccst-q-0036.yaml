@@ -4,13 +4,13 @@ lang: es
 scenario: "Un iPhone accede al correo de la oficina con datos celulares pero falla en el Wi-Fi de la oficina. Los teléfonos Android en el mismo Wi-Fi funcionan."
 question: "¿Qué conclusión de alcance es mejor?"
 options:
-  - { id: a, text: "El fallo sigue al perfil inalámbrico o a la configuración del cliente en el iPhone" }
-  - { id: b, text: "Los servidores de la oficina están caídos" }
-  - { id: c, text: "Todos los dispositivos móviles carecen de soporte" }
-  - { id: d, text: "La red celular demuestra que el Wi-Fi está en buen estado" }
+  - { id: a, text: "Todos los dispositivos móviles carecen de soporte" }
+  - { id: b, text: "El fallo sigue al perfil inalámbrico o a la configuración del cliente en el iPhone" }
+  - { id: c, text: "La red celular demuestra que el Wi-Fi está en buen estado" }
+  - { id: d, text: "Los servidores de la oficina están caídos" }
 explanation:
   correct: "El funcionamiento de otros clientes en el mismo Wi-Fi aísla el fallo al perfil de este dispositivo, sus certificados, el manejo de direcciones privadas o su configuración."
   wrong:
-    b: "La salud del servidor queda demostrada porque otros clientes alcanzan los servicios."
-    c: "El éxito de Android en la misma red contradice una afirmación generalizada."
-    d: "La red celular omite el Wi-Fi de la oficina y no demuestra nada sobre su estado para este cliente."
+    a: "El éxito de Android en la misma red contradice una afirmación generalizada."
+    c: "La red celular omite el Wi-Fi de la oficina y no demuestra nada sobre su estado para este cliente."
+    d: "La salud del servidor queda demostrada porque otros clientes alcanzan los servicios."

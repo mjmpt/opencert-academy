@@ -5,12 +5,12 @@ scenario: "O Advisor recomenda desligar uma VM que teve uso médio de CPU de 2% 
 question: "Qual categoria do Advisor é essa?"
 options:
   - { id: a, text: "Custo" }
-  - { id: b, text: "Confiabilidade" }
-  - { id: c, text: "Segurança" }
-  - { id: d, text: "Excelência operacional" }
+  - { id: b, text: "Segurança" }
+  - { id: c, text: "Excelência operacional" }
+  - { id: d, text: "Confiabilidade" }
 explanation:
   correct: "Redimensionar ou desligar recursos pouco usados é uma recomendação de custo."
   wrong:
-    b: "Trata da continuidade."
-    c: "Trata das ameaças."
-    d: "Trata da eficiência dos processos."
+    b: "Trata das ameaças."
+    c: "Trata da eficiência dos processos."
+    d: "Trata da continuidade."

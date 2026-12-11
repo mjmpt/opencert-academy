@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-4.3]
 lang: en
 title: "Pointer arithmetic and pointer comparisons"
-summary: "['Pointer arithmetic steps between elements of one array object.', 'Adding an integer to a pointer offsets the element index by that amount.', 'Subtracting pointers in one array yields an element count difference.', 'Relational comparisons are defined within one array object including its end.', 'Equality comparisons test whether two pointers designate the same element.']"
+summary: "Pointer arithmetic steps between elements of one array object. Adding an integer to a pointer offsets the element index by that amount. Subtracting pointers in one array yields an element count difference. Relational comparisons are defined within one array object including its end. Equality comparisons test whether two pointers designate the same element."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

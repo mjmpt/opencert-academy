@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-1.2]
 lang: en
 title: "Extracting insights from large datasets with data mining"
-summary: "['Data mining discovers patterns; people validate them against business context.', 'Preparation decides quality: dedupe, unify labels and units, exclude test and bot records, and document filters.', 'Techniques differ by question: classification, clustering, association, anomaly, and trend analysis are not interchangeable.', 'A pattern becomes an insight after holdout validation, confounder checks, and effect size reporting.', 'For LLM work, mined patterns feed retrieval content, features, and evaluation examples.']"
+summary: "Data mining discovers patterns; people validate them against business context. Preparation decides quality: dedupe, unify labels and units, exclude test and bot records, and document filters. Techniques differ by question: classification, clustering, association, anomaly, and trend analysis are not interchangeable. A pattern becomes an insight after holdout validation, confounder checks, and effect size reporting. For LLM work, mined patterns feed retrieval content, features, and evaluation examples."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/deeplearning/frameworks/

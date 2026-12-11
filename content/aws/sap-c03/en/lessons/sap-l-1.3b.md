@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.3]
 lang: en
 title: "Hybrid data and workload placement: storage gateway, DataSync and edge operation"
-summary: "['File Gateway keeps local speed with S3 durability through caching.', 'DataSync scheduling and throttling make constrained links usable for bulk movement.', 'Processing should move to the data, not the data to the processing.', 'Edge placement trades elasticity for latency and autonomy.', 'Cache size and upload lag are the user experience metrics for gateway designs.']"
+summary: "File Gateway keeps local speed with S3 durability through caching. DataSync scheduling and throttling make constrained links usable for bulk movement. Processing should move to the data, not the data to the processing. Edge placement trades elasticity for latency and autonomy. Cache size and upload lag are the user experience metrics for gateway designs."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/storagegateway/latest/userguide/Welcome.html

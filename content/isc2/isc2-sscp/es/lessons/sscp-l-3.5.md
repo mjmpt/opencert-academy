@@ -3,7 +3,7 @@ id: sscp-l-3.5
 exam: isc2-sscp
 lang: es
 title: "Análisis de resultados de monitorización y caza de amenazas"
-summary: "['El análisis separa la señal del ruido corroborando alertas entre fuentes independientes.', 'El triaje pondera a la vez criticidad del activo, contexto del usuario, rareza e impacto potencial.', 'La caza parte de hipótesis sobre el comportamiento del atacante y las pone a prueba contra la telemetría.', 'Las cronologías construidas desde registros sincronizados convierten eventos dispersos en una historia defendible.', 'Toda investigación termina con disposición, lecciones y mejoras de detección registradas.']"
+summary: "El análisis separa la señal del ruido corroborando alertas entre fuentes independientes. El triaje pondera a la vez criticidad del activo, contexto del usuario, rareza e impacto potencial. La caza parte de hipótesis sobre el comportamiento del atacante y las pone a prueba contra la telemetría. Las cronologías construidas desde registros sincronizados convierten eventos dispersos en una historia defendible. Toda investigación termina con disposición, lecciones y mejoras de detección registradas."
 ---
 
 ## Escenario

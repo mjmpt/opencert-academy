@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un technicien Windows doit révéler les sauts routés vers un serveur distant."
 question: "Complétez le blanc avec la commande Windows de découverte de chemin : ____"
 options:
-  - { id: a, text: "tracert" }
+  - { id: a, text: "ipconfig" }
   - { id: b, text: "ping" }
   - { id: c, text: "nslookup" }
-  - { id: d, text: "ipconfig" }
+  - { id: d, text: "tracert" }
 explanation:
   correct: "tracert découvre les sauts routés à l'aide de sondes de type ICMP sous Windows."
   wrong:
+    a: "ipconfig affiche la configuration d'adressage locale."
     b: "ping teste l'accessibilité par echo vers des cibles sans liste de sauts."
     c: "nslookup interroge les serveurs DNS pour obtenir des enregistrements."
-    d: "ipconfig affiche la configuration d'adressage locale."

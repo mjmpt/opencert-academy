@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-4.3]
 lang: en
 title: "Resilient operations: capacity headroom, working backups and continuity procedures"
-summary: "['Headroom is sized by the failure it must survive.', 'A restore exercise converts backup policy into recovery evidence.', 'Access prepared in advance decides incident speed.', 'Backup deletion rights are a security boundary.', 'Continuity procedures are operations, not documents.']"
+summary: "Headroom is sized by the failure it must survive. A restore exercise converts backup policy into recovery evidence. Access prepared in advance decides incident speed. Backup deletion rights are a security boundary. Continuity procedures are operations, not documents."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html

@@ -6,11 +6,11 @@ question: "Qual configuração de captura melhor limita o tráfego gravado?"
 options:
   - { id: a, text: "Filtro de captura para o host do servidor aplicado antes da gravação" }
   - { id: b, text: "Filtro de exibição escolhido após uma semana de gravação" }
-  - { id: c, text: "Captura promíscua de todo o prédio por um mês" }
-  - { id: d, text: "Captura de tela apenas da lista de pacotes" }
+  - { id: c, text: "Captura de tela apenas da lista de pacotes" }
+  - { id: d, text: "Captura promíscua de todo o prédio por um mês" }
 explanation:
   correct: "Um filtro de captura por host grava somente a conversa relevante e mantém a evidência gerenciável."
   wrong:
     b: "Gravar tudo primeiro desperdiça armazenamento e pode perder a janela do problema."
-    c: "Capturas longas e indiscriminadas violam a privacidade e a praticidade."
-    d: "Capturas de tela não podem ser refiltradas nem auditadas depois."
+    c: "Capturas de tela não podem ser refiltradas nem auditadas depois."
+    d: "Capturas longas e indiscriminadas violam a privacidade e a praticidade."

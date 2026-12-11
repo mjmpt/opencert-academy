@@ -8,10 +8,10 @@ question: >
   ¿Qué dos opciones son métodos de inicio de sesión sin contraseña? Elija dos.
 options:
   - { id: a, text: "Windows Hello for Business" }
-  - { id: b, text: "Llaves de seguridad FIDO2" }
-  - { id: c, text: "Una contraseña más larga que cambia cada 30 días" }
-  - { id: d, text: "Restablecimiento de contraseña de autoservicio" }
-  - { id: e, text: "Preguntas de seguridad" }
+  - { id: b, text: "Preguntas de seguridad" }
+  - { id: c, text: "Restablecimiento de contraseña de autoservicio" }
+  - { id: d, text: "Una contraseña más larga que cambia cada 30 días" }
+  - { id: e, text: "Llaves de seguridad FIDO2" }
 explanation:
   correct: >
     Los métodos sin contraseña sustituyen la contraseña por algo que el usuario tiene,
@@ -19,6 +19,6 @@ explanation:
     Windows Hello for Business y las llaves de seguridad FIDO2 son opciones sin
     contraseña de Microsoft Entra ID.
   wrong:
-    c: "Una contraseña más larga sigue siendo una contraseña y se puede seguir robando con phishing."
-    d: "El restablecimiento de autoservicio ayuda a cambiar la contraseña. No la elimina."
-    e: "Las preguntas de seguridad son un factor de conocimiento débil, no un método sin contraseña."
+    b: "Las preguntas de seguridad son un factor de conocimiento débil, no un método sin contraseña."
+    c: "El restablecimiento de autoservicio ayuda a cambiar la contraseña. No la elimina."
+    d: "Una contraseña más larga sigue siendo una contraseña y se puede seguir robando con phishing."

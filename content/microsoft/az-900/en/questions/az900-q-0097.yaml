@@ -9,17 +9,17 @@ lang: en
 scenario: "An admin wants to put one resource group inside another."
 question: "What is true?"
 options:
-  - { id: a, text: "Nesting is allowed up to six levels" }
+  - { id: a, text: "Resource groups cannot be nested" }
   - { id: b, text: "Nesting is allowed only within one region" }
-  - { id: c, text: "Resource groups cannot be nested" }
-  - { id: d, text: "Nesting requires a premium subscription" }
-answer: [c]
+  - { id: c, text: "Nesting requires a premium subscription" }
+  - { id: d, text: "Nesting is allowed up to six levels" }
+answer: [a]
 explanation:
   correct: "A resource belongs to one resource group, and resource groups cannot contain other resource groups."
   wrong:
-    a: "That is management groups."
     b: "No nesting at all."
-    d: "Not a feature."
+    c: "Not a feature."
+    d: "That is management groups."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
     title: "What is Azure Resource Manager? (Microsoft Learn)"

@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Softwareanbieter zerlegt Features in wählbare Module. Eine Käuferin beziehungsweise ein Käufer fügt ein Supportmodul hinzu, aber nicht das Hostingmodul, und beschuldigt dann den Anbieter, wenn das Hosting scheitert."
 question: "Welche Aussage erklärt das Verantwortungsproblem?"
 options:
-  - { id: a, text: "Entbündelung beseitigt jede Verantwortung des Anbieters" }
-  - { id: b, text: "Werden Teile eines Angebots getrennt beschafft, wird die Servicebeziehung komplex und die Ergebnisverantwortung muss über die Anbieter hinweg ausdrücklich gesteuert werden" }
-  - { id: c, text: "Die Käuferin beziehungsweise der Käufer besitzt Ergebnisse allein, sobald Module wählbar sind" }
-  - { id: d, text: "Serviceangebote erfordern per Definition einen einzigen Anbieter" }
+  - { id: a, text: "Serviceangebote erfordern per Definition einen einzigen Anbieter" }
+  - { id: b, text: "Die Käuferin beziehungsweise der Käufer besitzt Ergebnisse allein, sobald Module wählbar sind" }
+  - { id: c, text: "Werden Teile eines Angebots getrennt beschafft, wird die Servicebeziehung komplex und die Ergebnisverantwortung muss über die Anbieter hinweg ausdrücklich gesteuert werden" }
+  - { id: d, text: "Entbündelung beseitigt jede Verantwortung des Anbieters" }
 explanation:
   correct: "Wählbare Bestandteile verteilen die Bereitstellung auf Parteien. Die Ergebnisverantwortung braucht dann eine ausdrückliche Steuerung über die beteiligten Anbieter hinweg."
   wrong:
-    a: "Wählbare Module erhöhen den Bedarf an klarer Verantwortung. Sie beseitigen sie nicht."
-    c: "Die Käuferin beziehungsweise der Käufer besitzt ihren beziehungsweise seinen Teil der Beziehung, aber die Verantwortlichkeiten der Anbieter für ihre Teile bleiben bestehen."
-    d: "Angebote können Ressourcen mehrerer Anbieter verbinden. Governance macht das gangbar."
+    a: "Angebote können Ressourcen mehrerer Anbieter verbinden. Governance macht das gangbar."
+    b: "Die Käuferin beziehungsweise der Käufer besitzt ihren beziehungsweise seinen Teil der Beziehung, aber die Verantwortlichkeiten der Anbieter für ihre Teile bleiben bestehen."
+    d: "Wählbare Module erhöhen den Bedarf an klarer Verantwortung. Sie beseitigen sie nicht."

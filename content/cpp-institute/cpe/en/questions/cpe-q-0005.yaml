@@ -9,16 +9,16 @@ lang: en
 scenario: "A C++ program needs to store a single-precision floating-point literal without creating a double."
 question: "Complete the declaration so the literal itself has type float: float ratio = 0.75____;"
 options:
-  - { id: a, text: "f" }
-  - { id: b, text: "d" }
-  - { id: c, text: "l" }
+  - { id: a, text: "d" }
+  - { id: b, text: "l" }
+  - { id: c, text: "f" }
   - { id: d, text: "u" }
-answer: [a]
+answer: [c]
 explanation:
   correct: "Appending the f (or F) suffix to a floating-point literal gives it type float instead of double."
   wrong:
-    b: "d is not a valid C++ floating-point literal suffix."
-    c: "l (or L) gives a floating-point literal the type long double, not float."
+    a: "d is not a valid C++ floating-point literal suffix."
+    b: "l (or L) gives a floating-point literal the type long double, not float."
     d: "u is an unsigned suffix for integer literals, not floating-point literals."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp

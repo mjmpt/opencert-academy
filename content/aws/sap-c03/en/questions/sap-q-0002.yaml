@@ -11,15 +11,15 @@ question: "Which Well-Architected pillar primarily covers this set of findings?"
 options:
   - { id: a, text: "Cost Optimization, because idle servers waste money" }
   - { id: b, text: "Sustainability, because hardware was replaced early" }
-  - { id: c, text: "Operational Excellence, because monitoring, small reversible changes and learning from failure are missing" }
-  - { id: d, text: "Performance Efficiency, because the servers were undersized for December" }
-answer: [c]
+  - { id: c, text: "Performance Efficiency, because the servers were undersized for December" }
+  - { id: d, text: "Operational Excellence, because monitoring, small reversible changes and learning from failure are missing" }
+answer: [d]
 explanation:
   correct: "Operational Excellence covers running and monitoring systems, making small reversible changes, and learning from operational events, exactly the gaps described."
   wrong:
     a: "Cost waste is real but it is not the pillar for monitoring and incident learning failures."
     b: "Hardware lifetime is a sustainability concern, not the cause of missing alarms and repeated change errors."
-    d: "Sizing for peaks is a performance topic, but it does not explain absent monitoring and repeated manual change mistakes."
+    c: "Sizing for peaks is a performance topic, but it does not explain absent monitoring and repeated manual change mistakes."
 sources:
   - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
     title: "AWS Well-Architected Framework (AWS)"

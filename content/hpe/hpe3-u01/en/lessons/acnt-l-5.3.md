@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-5.3]
 lang: en
 title: "IP routing basics"
-summary: "['Routers forward by longest prefix match, hop by hop.', 'Connected routes cover attached subnets automatically.', 'Static routes suit small networks and default gateways.', 'No matching route means a dropped packet.', 'Read the entry for the failing destination first.']"
+summary: "Routers forward by longest prefix match, hop by hop. Connected routes cover attached subnets automatically. Static routes suit small networks and default gateways. No matching route means a dropped packet. Read the entry for the failing destination first."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc791.txt

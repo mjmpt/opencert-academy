@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-4.1]
 lang: en
 title: "Conditional debugs and safe evidence collection on production devices"
-summary: "['Conditional debugs limit internal evidence to one peer, interface or flow.', 'Hypothesis first filtering protects production processors during collection.', 'Syslog, SNMP and captures often answer before a debug is justified.', 'Every debug plan needs a recorded stop command and closeout check.', 'Ticket evidence includes filter, window, finding line and undebug proof.']"
+summary: "Conditional debugs limit internal evidence to one peer, interface or flow. Hypothesis first filtering protects production processors during collection. Syslog, SNMP and captures often answer before a debug is justified. Every debug plan needs a recorded stop command and closeout check. Ticket evidence includes filter, window, finding line and undebug proof."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc5424.txt

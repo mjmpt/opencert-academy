@@ -6,11 +6,11 @@ question: "Qual tipo de despesa o modelo de consumo da nuvem usa principalmente?
 options:
   - { id: a, text: "Despesa de capital (CapEx)" }
   - { id: b, text: "Depreciação de hardware próprio" }
-  - { id: c, text: "Despesa operacional (OpEx)" }
-  - { id: d, text: "Manutenção adiada" }
+  - { id: c, text: "Manutenção adiada" }
+  - { id: d, text: "Despesa operacional (OpEx)" }
 explanation:
   correct: "Os serviços de nuvem baseados em consumo são despesa operacional, paga conforme o uso."
   wrong:
     a: "Gasto antecipado em ativos físicos."
     b: "Vale para ativos comprados."
-    d: "Não é um modelo de despesa."
+    c: "Não é um modelo de despesa."

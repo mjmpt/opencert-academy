@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "生产路由器必须从办公室 LAN 管理。需要安全的加密命令访问。"
 question: "应选择哪种访问方法？"
 options:
-  - { id: a, text: "TCP 端口 22 上的 SSH" }
-  - { id: b, text: "TCP 端口 23 上的 Telnet" }
-  - { id: c, text: "明文 FTP 会话" }
-  - { id: d, text: "默认未验证的 HTTP 设备页面" }
+  - { id: a, text: "默认未验证的 HTTP 设备页面" }
+  - { id: b, text: "TCP 端口 22 上的 SSH" }
+  - { id: c, text: "TCP 端口 23 上的 Telnet" }
+  - { id: d, text: "明文 FTP 会话" }
 explanation:
   correct: "SSH 提供加密验证命令访问，是标准生产路径。"
   wrong:
-    b: "Telnet 明文发送凭据和命令。"
-    c: "FTP 传输文件，不提供安全管理。"
-    d: "明文管理页面会暴露会话，除非设计和 TLS 保护。"
+    a: "明文管理页面会暴露会话，除非设计和 TLS 保护。"
+    c: "Telnet 明文发送凭据和命令。"
+    d: "FTP 传输文件，不提供安全管理。"

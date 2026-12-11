@@ -11,15 +11,15 @@ question: "What happens to that copy initialisation?"
 options:
   - { id: a, text: "It compiles by implicit conversion" }
   - { id: b, text: "It is ill formed; direct initialisation remains allowed" }
-  - { id: c, text: "It compiles but stores a default value" }
-  - { id: d, text: "It calls the copy constructor instead" }
+  - { id: c, text: "It calls the copy constructor instead" }
+  - { id: d, text: "It compiles but stores a default value" }
 answer: [b]
 explanation:
   correct: "explicit blocks the implicit conversion path while Measurement direct(5) direct construction stays legal."
   wrong:
     a: "Explicit forbids using the one argument constructor as an implicit conversion in copy initialisation."
-    c: "No conversion object is created by the ill formed spelling, so no default stored value results."
-    d: "An int argument cannot select the copy constructor, whose parameter is a Measurement reference."
+    c: "An int argument cannot select the copy constructor, whose parameter is a Measurement reference."
+    d: "No conversion object is created by the ill formed spelling, so no default stored value results."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
     title: "Constructors (Microsoft Learn)"

@@ -4,12 +4,12 @@ lang: fr
 scenario: "Une nouvelle baie nécessite des liaisons entre bâtiments à des distances dépassant les limites du cuivre ainsi que des dessertes de postes à l'intérieur des salles."
 question: "Quels deux choix de support sont appropriés ? (Choisissez deux réponses.)"
 options:
-  - { id: a, text: "De la fibre optique pour les liaisons entre bâtiments au-delà de la portée du cuivre" }
-  - { id: b, text: "De la paire torsadée de catégorie adaptée pour les dessertes de postes en salle" }
-  - { id: c, text: "Du câble coaxial de télévision comme dessertes Ethernet de bureau" }
-  - { id: d, text: "Des cordons RJ-11 pour les liaisons montantes de commutateurs" }
+  - { id: a, text: "Du câble coaxial de télévision comme dessertes Ethernet de bureau" }
+  - { id: b, text: "De la fibre optique pour les liaisons entre bâtiments au-delà de la portée du cuivre" }
+  - { id: c, text: "Des cordons RJ-11 pour les liaisons montantes de commutateurs" }
+  - { id: d, text: "De la paire torsadée de catégorie adaptée pour les dessertes de postes en salle" }
 explanation:
   correct: "La fibre optique convient aux longues liaisons entre bâtiments, et la paire torsadée avec RJ-45 convient aux dessertes Ethernet dans les salles."
   wrong:
-    c: "Le câble coaxial de télévision n'est pas un support moderne pour les dessertes Ethernet de bureau."
-    d: "Les cordons téléphoniques RJ-11 ne doivent pas servir pour les liaisons montantes de commutateurs."
+    a: "Le câble coaxial de télévision n'est pas un support moderne pour les dessertes Ethernet de bureau."
+    c: "Les cordons téléphoniques RJ-11 ne doivent pas servir pour les liaisons montantes de commutateurs."

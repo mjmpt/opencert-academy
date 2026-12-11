@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Einzelhändler führt einen neuen Service ein. Der Plan deckt Software und Lieferantenverträge im Detail ab, sagt aber nichts zu Fähigkeiten von Beschäftigten, Anreizen oder zu den Schritten des neuen Prozesses."
 question: "Welchen Fehler zeigt dies gegenüber den vier Dimensionen?"
 options:
-  - { id: a, text: "Keinen Fehler. Technologie und Partner sind die Dimensionen, die zählen" }
-  - { id: b, text: "Der Plan ignoriert Organisationen und Menschen sowie Wertströme und Prozesse, sodass er den Service nicht ganzheitlich liefern kann" }
-  - { id: c, text: "Die vier Dimensionen gelten nur für große Unternehmen" }
-  - { id: d, text: "Bedenken zu Menschen und Prozessen gehören zum Personalbereich und niemals zur Servicegestaltung" }
+  - { id: a, text: "Die vier Dimensionen gelten nur für große Unternehmen" }
+  - { id: b, text: "Keinen Fehler. Technologie und Partner sind die Dimensionen, die zählen" }
+  - { id: c, text: "Bedenken zu Menschen und Prozessen gehören zum Personalbereich und niemals zur Servicegestaltung" }
+  - { id: d, text: "Der Plan ignoriert Organisationen und Menschen sowie Wertströme und Prozesse, sodass er den Service nicht ganzheitlich liefern kann" }
 explanation:
   correct: "Die vier Dimensionen sind Organisationen und Menschen, Partner und Lieferanten, Informationen und Technologie sowie Wertströme und Prozesse. Ein gangbarer Service behandelt alle vier."
   wrong:
-    a: "Software und Verträge decken nur zwei Dimensionen ab. Die fehlenden zwei erklären viele Einführungsfehler."
-    c: "Ganzheitliche Lieferung ist der Punkt des Modells der Dimensionen in jeder Organisationsgröße."
-    d: "Fähigkeiten, Kultur und Prozessgestaltung bestimmen, ob Technologie Ergebnisse erzeugt. Sie sind Kernthemen des Services."
+    a: "Ganzheitliche Lieferung ist der Punkt des Modells der Dimensionen in jeder Organisationsgröße."
+    b: "Software und Verträge decken nur zwei Dimensionen ab. Die fehlenden zwei erklären viele Einführungsfehler."
+    c: "Fähigkeiten, Kultur und Prozessgestaltung bestimmen, ob Technologie Ergebnisse erzeugt. Sie sind Kernthemen des Services."

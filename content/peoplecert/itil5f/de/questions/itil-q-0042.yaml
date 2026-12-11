@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Team gestaltet ein Formular von Grund auf neu, obwohl ein funktionierender bestehender Prozess existiert, weil die neue Führungskraft neue Werkzeuge bevorzugt. Benutzerinnen und Benutzer verlieren Monate angesammelter Abkürzungen."
 question: "Welches Leitprinzip wird verletzt?"
 options:
-  - { id: a, text: "Fokus auf Wert" }
-  - { id: b, text: "Beginnen Sie, wo Sie sind" }
-  - { id: c, text: "Denken und arbeiten Sie ganzheitlich" }
-  - { id: d, text: "Halten Sie es einfach und praktisch" }
+  - { id: a, text: "Denken und arbeiten Sie ganzheitlich" }
+  - { id: b, text: "Halten Sie es einfach und praktisch" }
+  - { id: c, text: "Beginnen Sie, wo Sie sind" }
+  - { id: d, text: "Fokus auf Wert" }
 explanation:
   correct: "Beginnen Sie, wo Sie sind, bedeutet, die aktuelle Realität und Fähigkeiten zu bewerten und darauf zu bauen, statt sie für Neuheit zu verwerfen."
   wrong:
-    a: "Fokus auf Wert fragt, wessen Ergebnis zählt. Das Szenario handelt vom Verwerfen eines funktionierenden Ausgangspunkts."
-    c: "Ganzheitliches Denken zählt, aber die direkte Verletzung ist, die Vermögenswerte des Istzustands zu ignorieren."
-    d: "Einfachheit ist relevant, dennoch ist der benannte Fehler, eine funktionierende Basis unnötig zu ersetzen."
+    a: "Ganzheitliches Denken zählt, aber die direkte Verletzung ist, die Vermögenswerte des Istzustands zu ignorieren."
+    b: "Einfachheit ist relevant, dennoch ist der benannte Fehler, eine funktionierende Basis unnötig zu ersetzen."
+    d: "Fokus auf Wert fragt, wessen Ergebnis zählt. Das Szenario handelt vom Verwerfen eines funktionierenden Ausgangspunkts."

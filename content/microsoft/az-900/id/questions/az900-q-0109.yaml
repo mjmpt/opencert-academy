@@ -5,12 +5,12 @@ scenario: "Sebuah perusahaan ingin mengosting aplikasi web .NET dengan fitur aut
 question: "Opsi hosting manakah yang sesuai?"
 options:
   - { id: a, text: "Sebuah VM dengan IIS" }
-  - { id: b, text: "Azure App Service" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Azure Data Box" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure App Service" }
 explanation:
   correct: "App Service adalah platform PaaS terkelola untuk aplikasi web dan API."
   wrong:
     a: "Pelanggan melakukan patching pada OS."
-    c: "Desktop."
-    d: "Transfer data."
+    b: "Desktop."
+    c: "Transfer data."

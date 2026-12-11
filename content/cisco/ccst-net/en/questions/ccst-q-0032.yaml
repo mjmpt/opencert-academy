@@ -9,17 +9,17 @@ lang: en
 scenario: "An IP phone shows no dial tone. The desk PC beside it has network access through the same drop area via a separate switch port."
 question: "What is the best first endpoint specific check?"
 options:
-  - { id: a, text: "Phone registration, VLAN, and PoE state" }
-  - { id: b, text: "Browser cache on the PC" }
-  - { id: c, text: "Printer spooler queue" }
-  - { id: d, text: "Server disk health" }
-answer: [a]
+  - { id: a, text: "Printer spooler queue" }
+  - { id: b, text: "Phone registration, VLAN, and PoE state" }
+  - { id: c, text: "Server disk health" }
+  - { id: d, text: "Browser cache on the PC" }
+answer: [b]
 explanation:
   correct: "Phones depend on voice VLAN membership, call control registration, and often PoE delivery in addition to data connectivity."
   wrong:
-    b: "PC browsing does not prove phone registration or power."
-    c: "Print queues are unrelated to voice endpoints."
-    d: "One phone fault does not start with shared server disks."
+    a: "Print queues are unrelated to voice endpoints."
+    c: "One phone fault does not start with shared server disks."
+    d: "PC browsing does not prove phone registration or power."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

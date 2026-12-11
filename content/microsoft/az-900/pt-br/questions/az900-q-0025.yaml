@@ -8,16 +8,16 @@ scenario: >
 question: >
   O que a equipe deve adicionar?
 options:
-  - { id: a, text: "Um endpoint privado para o banco na rede virtual" }
-  - { id: b, text: "Um endereço IP público em cada VM" }
+  - { id: a, text: "Um endereço IP público em cada VM" }
+  - { id: b, text: "Uma segunda rede virtual com peering" }
   - { id: c, text: "Azure DNS" }
-  - { id: d, text: "Uma segunda rede virtual com peering" }
+  - { id: d, text: "Um endpoint privado para o banco na rede virtual" }
 explanation:
   correct: >
     Um endpoint privado dá ao banco um endereço IP privado dentro da VNet por meio
     do Azure Private Link. O tráfego fica na rede da Microsoft e o acesso público
     pode ser desativado.
   wrong:
-    b: "IPs públicos nas VMs aumentariam a exposição à internet, o oposto do requisito."
+    a: "IPs públicos nas VMs aumentariam a exposição à internet, o oposto do requisito."
+    b: "O peering conecta duas redes virtuais. Ele não dá um endereço privado a um banco PaaS."
     c: "O Azure DNS hospeda zonas DNS; ele não cria um caminho privado até o banco."
-    d: "O peering conecta duas redes virtuais. Ele não dá um endereço privado a um banco PaaS."

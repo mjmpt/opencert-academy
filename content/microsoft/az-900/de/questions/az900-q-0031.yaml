@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Datenschutzbeauftragter bittet um eine Liste aller Speicherorte, an denen Kundensteuernummern oder Steuer-IDs gespeichert sind: Azure SQL-Datenbanken, ein Speicherkonto, ein lokaler SQL Server und ein Amazon S3-Bucket."
 question: "Welcher Dienst kann die Daten in all diesen Quellen scannen und klassifizieren?"
 options:
-  - { id: a, text: "Microsoft Purview" }
+  - { id: a, text: "Azure Monitor" }
   - { id: b, text: "Azure Policy" }
   - { id: c, text: "Ressourcensperren" }
-  - { id: d, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
 explanation:
   correct: "Microsoft Purview erstellt eine Datenlandkarte (Data Map) durch das Scannen von Quellen in Azure, lokal und in anderen Clouds und klassifiziert sensible Daten wie nationale IDs."
   wrong:
+    a: Azure Monitor sammelt Metriken und Protokolle zu Leistung und Integrität, keine Datenklassifizierung.
     b: Azure Policy überprüft Ressourceneinstellungen wie zulässige Regionen oder SKUs. Sie schaut nicht in die Daten hinein.
     c: Ressourcensperren verhindern das Löschen oder Ändern von Ressourcen. Sie entdecken keine Daten.
-    d: Azure Monitor sammelt Metriken und Protokolle zu Leistung und Integrität, keine Datenklassifizierung.

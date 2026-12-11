@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.7]
 lang: en
 title: "Identifying evaluation judges that require ground truth"
-summary: "['Reference based judges compare outputs with known expected answers.', 'Reference free judges score intrinsic properties without expected answers.', 'Code scorers validate structures and trajectories deterministically.', 'Stale ground truth can invert scores on correct new behaviour.', 'Hybrid sets match judge classes to offline and live phase needs.']"
+summary: "Reference based judges compare outputs with known expected answers. Reference free judges score intrinsic properties without expected answers. Code scorers validate structures and trajectories deterministically. Stale ground truth can invert scores on correct new behaviour. Hybrid sets match judge classes to offline and live phase needs."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/

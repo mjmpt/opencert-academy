@@ -3,7 +3,7 @@ id: sap-l-3.2b
 exam: sap-c03
 lang: pt-br
 title: "Padrões de arquitetura de custo de rede: saída centralizada, inspeção e posicionamento de endpoints"
-summary: "['A centralização geral cobra de todo fluxo uma inspeção de que poucos precisam.', 'Endpoints de gateway são o caminho correto e barato para S3 e DynamoDB.', 'Endpoints de interface custam por hora, por zona, mais processamento.', 'A classificação de fluxos é a habilidade central da arquitetura de custo de rede.', 'A atribuição de custos prova se as regras de projeto sobreviveram ao uso.']"
+summary: "A centralização geral cobra de todo fluxo uma inspeção de que poucos precisam. Endpoints de gateway são o caminho correto e barato para S3 e DynamoDB. Endpoints de interface custam por hora, por zona, mais processamento. A classificação de fluxos é a habilidade central da arquitetura de custo de rede. A atribuição de custos prova se as regras de projeto sobreviveram ao uso."
 ---
 
 ## Cenário

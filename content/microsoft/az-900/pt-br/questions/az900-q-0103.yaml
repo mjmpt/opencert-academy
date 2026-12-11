@@ -5,12 +5,12 @@ scenario: "Uma função Reader é atribuída numa assinatura."
 question: "Onde ela se aplica?"
 options:
   - { id: a, text: "À assinatura e a todos os grupos de recursos e recursos dentro dela" }
-  - { id: b, text: "Só ao objeto da assinatura" }
-  - { id: c, text: "Só aos recursos novos" }
+  - { id: b, text: "Só aos recursos novos" }
+  - { id: c, text: "Só ao objeto da assinatura" }
   - { id: d, text: "Ao grupo de gerenciamento pai" }
 explanation:
   correct: "As atribuições de função e de política descem pela hierarquia para todos os escopos filhos."
   wrong:
-    b: "As atribuições são herdadas para baixo."
-    c: "Vale também para os existentes."
+    b: "Vale também para os existentes."
+    c: "As atribuições são herdadas para baixo."
     d: "A herança não sobe."

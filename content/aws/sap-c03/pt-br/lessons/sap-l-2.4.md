@@ -3,7 +3,7 @@ id: sap-l-2.4
 exam: sap-c03
 lang: pt-br
 title: "Projetar arquiteturas para atender a requisitos de conformidade: logging, residência e evidência"
-summary: "['Trilhas centrais sobrevivem ao comprometimento da conta de carga.', 'Prevenção, detecção e evidência são três camadas separadas.', 'A residência inclui toda cópia dos dados, e não só a primária.', 'Eventos de dados são delimitados a armazenamentos sensíveis para controlar o custo.', 'A retenção deve cobrir a janela de auditoria ou a evidência desaparece.']"
+summary: "Trilhas centrais sobrevivem ao comprometimento da conta de carga. Prevenção, detecção e evidência são três camadas separadas. A residência inclui toda cópia dos dados, e não só a primária. Eventos de dados são delimitados a armazenamentos sensíveis para controlar o custo. A retenção deve cobrir a janela de auditoria ou a evidência desaparece."
 ---
 
 ## Cenário

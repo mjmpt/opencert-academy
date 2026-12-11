@@ -10,17 +10,17 @@ lang: en
 scenario: "An operations copilot predicts failures and auto-applies restarts. Predictions are often wrong and restarts sometimes loop. Engineers propose keeping full automation because it is faster."
 question: "Which lifecycle guardrail set is correct?"
 options:
-  - { id: a, text: "Remove humans from restart decisions entirely" }
+  - { id: a, text: "Measure only restart speed" }
   - { id: b, text: "Thresholds by confidence and impact, review queues for uncertain cases, audit trails, sampled accuracy, and a kill switch owned by a named person" }
-  - { id: c, text: "Measure only restart speed" }
-  - { id: d, text: "Let the copilot grade its own predictions" }
+  - { id: c, text: "Let the copilot grade its own predictions" }
+  - { id: d, text: "Remove humans from restart decisions entirely" }
 answer: [b]
 explanation:
   correct: "AI assists embedded in operate and support need guardrails proportionate to impact: thresholds, review, audit, sampled quality, and override ownership."
   wrong:
-    a: "Full automation of looping, error prone actions exports model errors into live service at machine speed."
-    c: "Speed without accuracy and impact measures rewards harmful action."
-    d: "Self grading cannot detect systematic model error. Independent sampling is required."
+    a: "Speed without accuracy and impact measures rewards harmful action."
+    c: "Self grading cannot detect systematic model error. Independent sampling is required."
+    d: "Full automation of looping, error prone actions exports model errors into live service at machine speed."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

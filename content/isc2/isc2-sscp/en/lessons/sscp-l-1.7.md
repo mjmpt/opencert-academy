@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-1.7]
 lang: en
 title: "Security awareness and training programmes"
-summary: "['Awareness reaches all staff with short essential messages, while training builds job skills.', 'Phishing resistance improves with reporting paths and practice, not blame after a click.', 'Programmes target the risks each role actually faces and repeat in small doses.', 'Metrics track reporting rate, completion and repeat errors, not attendance alone.', 'New starters, leavers and role changers trigger timely updates to training and access.']"
+summary: "Awareness reaches all staff with short essential messages, while training builds job skills. Phishing resistance improves with reporting paths and practice, not blame after a click. Programmes target the risks each role actually faces and repeat in small doses. Metrics track reporting rate, completion and repeat errors, not attendance alone. New starters, leavers and role changers trigger timely updates to training and access."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

@@ -8,14 +8,14 @@ question: >
   管理员应该做什么？
 options:
   - { id: a, text: "在订阅范围向承包商分配 Owner 角色" }
-  - { id: b, text: "在 rg-warehouse 范围向承包商分配 Virtual Machine Contributor 角色" }
-  - { id: c, text: "创建一个允许承包商更改虚拟机的 Azure Policy" }
-  - { id: d, text: "在所有其他资源组上放置 ReadOnly 锁" }
+  - { id: b, text: "创建一个允许承包商更改虚拟机的 Azure Policy" }
+  - { id: c, text: "在所有其他资源组上放置 ReadOnly 锁" }
+  - { id: d, text: "在 rg-warehouse 范围向承包商分配 Virtual Machine Contributor 角色" }
 explanation:
   correct: >
     Azure 基于角色的访问控制在某个范围授予角色。在资源组分配的角色仅适用于该组及其资源。
     Virtual Machine Contributor 允许承包商在没有完全控制权的情况下管理虚拟机。
   wrong:
     a: 订阅上的 Owner 授予对其中所有内容的全权控制，这与最小权限原则背道而驰。
-    c: Azure Policy 评估资源属性。它不授予人员访问权限。
-    d: 锁限制所有人（包括公司自己的管理员），并且不授予承包商任何权限。
+    b: Azure Policy 评估资源属性。它不授予人员访问权限。
+    c: 锁限制所有人（包括公司自己的管理员），并且不授予承包商任何权限。

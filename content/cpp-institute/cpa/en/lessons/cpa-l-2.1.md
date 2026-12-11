@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-2.1]
 lang: en
 title: "Conditionals and loops: if, else, while and for"
-summary: "['An if statement runs its branch only when the condition converts to true.', 'An else branch belongs to the nearest unmatched if in the dangling else rule.', 'A while loop tests before each iteration and a for loop packages test, step and body.', 'Zero iterations are possible in while and for loops when the first test fails.', 'Nested blocks define scope for variables declared inside the branch or loop body.']"
+summary: "An if statement runs its branch only when the condition converts to true. An else branch belongs to the nearest unmatched if in the dangling else rule. A while loop tests before each iteration and a for loop packages test, step and body. Zero iterations are possible in while and for loops when the first test fails. Nested blocks define scope for variables declared inside the branch or loop body."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

@@ -3,7 +3,7 @@ id: sscp-l-6.3
 exam: isc2-sscp
 lang: es
 title: "Control de acceso a la red: ACL, segmentación y admisión"
-summary: "['El control de acceso a la red decide qué dispositivos y usuarios pueden comunicarse, dónde y cuándo.', 'Las ACL filtran el tráfico por dirección, puerto y protocolo en puntos de aplicación definidos.', 'La segmentación limita el radio de explosión separando zonas con niveles de confianza distintos.', 'La admisión al estilo 802.1X autentica dispositivos antes de conceder acceso a la red.', 'Las reglas necesitan responsables, revisiones, registro y pruebas como cualquier otro control de seguridad.']"
+summary: "El control de acceso a la red decide qué dispositivos y usuarios pueden comunicarse, dónde y cuándo. Las ACL filtran el tráfico por dirección, puerto y protocolo en puntos de aplicación definidos. La segmentación limita el radio de explosión separando zonas con niveles de confianza distintos. La admisión al estilo 802.1X autentica dispositivos antes de conceder acceso a la red. Las reglas necesitan responsables, revisiones, registro y pruebas como cualquier otro control de seguridad."
 ---
 
 ## Escenario

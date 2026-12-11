@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um aplicativo criptografa registros com uma chave de dados e depois criptografa essa chave de dados com uma chave KMS. Um auditor pergunta por que rotacionar a chave KMS não exige recriptografar cada registro."
 question: "Qual mecanismo explica o projeto?"
 options:
-  - { id: a, text: "Criptografia em envelope: apenas as chaves de dados são recriptografadas sob o novo material de chave mestra, os registros permanecem criptografados sob as chaves de dados deles" }
+  - { id: a, text: "Os registros nunca foram criptografados, apenas os nomes de arquivo deles foram" }
   - { id: b, text: "O KMS descriptografa e recriptografa automaticamente cada objeto, todas as noites" }
-  - { id: c, text: "Os registros nunca foram criptografados, apenas os nomes de arquivo deles foram" }
-  - { id: d, text: "A rotação exclui as chaves antigas de dados, para que os registros fiquem ilegíveis por projeto" }
+  - { id: c, text: "A rotação exclui as chaves antigas de dados, para que os registros fiquem ilegíveis por projeto" }
+  - { id: d, text: "Criptografia em envelope: apenas as chaves de dados são recriptografadas sob o novo material de chave mestra, os registros permanecem criptografados sob as chaves de dados deles" }
 explanation:
   correct: "A criptografia em envelope embrulha chaves de dados, em vez dos dados em massa, então a rotação da chave mestra reembrulha as chaves de dados sem tocar em cada carga útil de registro."
   wrong:
+    a: "Os próprios registros são criptografados com chaves de dados na criptografia em envelope."
     b: "A rotação do KMS não descriptografa os dados do cliente em repouso, todas as noites, neste modo em massa."
-    c: "Os próprios registros são criptografados com chaves de dados na criptografia em envelope."
-    d: "Excluir chaves de dados destruiria o acesso, o oposto da intenção da rotação."
+    c: "Excluir chaves de dados destruiria o acesso, o oposto da intenção da rotação."

@@ -6,8 +6,8 @@ type: multi
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "placeholder scenario"
-question: "placeholder? (Choose two.)"
+scenario: "A cluster design review covers GPU to GPU traffic, collective scaling and storage delivery. The architects must decide where NVLink domains end and which fabric carries sensitive collectives."
+question: "Which two fabric statements are correct? (Choose two.)"
 options:
   - { id: a, text: "NVLink domains reduce traffic that must cross the network fabric" }
   - { id: b, text: "InfiniBand is chosen as a coherent fabric system for sensitive collectives" }
@@ -15,7 +15,7 @@ options:
   - { id: d, text: "More switches always remove the need for topology design" }
 answer: [a, b]
 explanation:
-  correct: "placeholder correct"
+  correct: "NVLink domains reduce traffic that must cross the network fabric, and InfiniBand is chosen as a coherent fabric system for sensitive collectives. Storage traffic still needs its own bandwidth budget, and more switches do not remove topology design."
   wrong:
     c: "Storage delivery can bound jobs and needs its own plane budget."
     d: "Topology still decides path lengths and collective behaviour."

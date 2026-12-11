@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-6.3]
 lang: en
 title: "Network access control: ACLs, segmentation and admission"
-summary: "['Network access control decides which devices and users may communicate, where and when.', 'ACLs filter traffic by address, port and protocol at defined enforcement points.', 'Segmentation limits blast radius by separating zones with different trust levels.', '802.1X style admission authenticates devices before granting network access.', 'Rules need owners, reviews, logging and tests like any other security control.']"
+summary: "Network access control decides which devices and users may communicate, where and when. ACLs filter traffic by address, port and protocol at defined enforcement points. Segmentation limits blast radius by separating zones with different trust levels. 802.1X style admission authenticates devices before granting network access. Rules need owners, reviews, logging and tests like any other security control."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final

@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Team automatisiert einen monatlichen Bericht, den niemand liest, mit einem komplexen Roboter, während eine einseitige Zusammenfassung den Sponsor zufriedenstellen würde."
 question: "Welches Prinzip wird am direktesten verletzt?"
 options:
-  - { id: a, text: "Kollaborieren und Sichtbarkeit fördern" }
-  - { id: b, text: "Halten Sie es einfach und praktisch" }
-  - { id: c, text: "Fokus auf Wert gilt niemals für Berichte" }
-  - { id: d, text: "Beginnen Sie, wo Sie sind, verbietet Automatisierung" }
+  - { id: a, text: "Fokus auf Wert gilt niemals für Berichte" }
+  - { id: b, text: "Kollaborieren und Sichtbarkeit fördern" }
+  - { id: c, text: "Beginnen Sie, wo Sie sind, verbietet Automatisierung" }
+  - { id: d, text: "Halten Sie es einfach und praktisch" }
 explanation:
   correct: "Halten Sie es einfach und praktisch verlangt die am wenigsten komplexe Lösung, die den Bedarf erfüllt, verhältnismäßig zum Wert."
   wrong:
-    a: "Die Zusammenarbeit ist in Ordnung. Der Fehler ist die Überengineering eines geringwertigen Artefakts."
-    c: "Der Fokus auf Wert würde den Bericht ebenfalls hinterfragen. Das direkte Prinzip für die überkomplexe Lösung ist Einfachheit."
-    d: "Beginnen Sie, wo Sie sind, erlaubt Automatisierung, wenn die Bewertung des Istzustands sie stützt."
+    a: "Der Fokus auf Wert würde den Bericht ebenfalls hinterfragen. Das direkte Prinzip für die überkomplexe Lösung ist Einfachheit."
+    b: "Die Zusammenarbeit ist in Ordnung. Der Fehler ist die Überengineering eines geringwertigen Artefakts."
+    c: "Beginnen Sie, wo Sie sind, erlaubt Automatisierung, wenn die Bewertung des Istzustands sie stützt."

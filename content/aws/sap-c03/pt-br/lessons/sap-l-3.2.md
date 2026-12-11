@@ -3,7 +3,7 @@ id: sap-l-3.2
 exam: sap-c03
 lang: pt-br
 title: "Otimizar custos de transferência de dados e de rede: caminhos de saída, NAT e endpoints"
-summary: "['O caminho decide o preço mais do que o volume isoladamente.', 'Endpoints de gateway mantêm o tráfego do S3 fora dos caminhos NAT e de internet.', 'O NAT cobra por hora mais por GB processado.', 'O CloudFront converte saídas repetidas em acertos de cache na borda.', 'Fluxos entre AZs e entre Regions carregam os próprios medidores de transferência.']"
+summary: "O caminho decide o preço mais do que o volume isoladamente. Endpoints de gateway mantêm o tráfego do S3 fora dos caminhos NAT e de internet. O NAT cobra por hora mais por GB processado. O CloudFront converte saídas repetidas em acertos de cache na borda. Fluxos entre AZs e entre Regions carregam os próprios medidores de transferência."
 ---
 
 ## Cenário

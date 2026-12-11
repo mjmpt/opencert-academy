@@ -5,12 +5,12 @@ scenario: "Un formatore confronta gli endpoint pubblici e privati."
 question: "Quale affermazione è corretta?"
 options:
   - { id: a, text: "Un endpoint pubblico è raggiungibile tramite internet; un endpoint privato utilizza un IP privato all'interno di una rete virtuale" }
-  - { id: b, text: "Entrambi sono raggiungibili solo da internet" }
-  - { id: c, text: "Gli endpoint privati sono destinati esclusivamente alle VM" }
+  - { id: b, text: "Gli endpoint privati sono destinati esclusivamente alle VM" }
+  - { id: c, text: "Entrambi sono raggiungibili solo da internet" }
   - { id: d, text: "Gli endpoint pubblici non possono utilizzare HTTPS" }
 explanation:
   correct: "Gli endpoint privati integrano i servizi PaaS nella rete virtuale con un indirizzo IP privato."
   wrong:
-    b: "Gli endpoint privati non lo sono."
-    c: "Sono destinati anche ai servizi PaaS."
+    b: "Sono destinati anche ai servizi PaaS."
+    c: "Gli endpoint privati non lo sono."
     d: "Possono utilizzarlo."

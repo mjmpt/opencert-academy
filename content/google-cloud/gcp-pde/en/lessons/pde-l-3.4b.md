@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-3.4]
 lang: en
 title: "Data platform governance: catalog, lineage, policy tags and ownership"
-summary: "['Ownership routes incidents, access, and lifecycle decisions.', 'Lineage turns impact analysis into a graph query.', 'Policy tags make column sensitivity enforceable per audience.', 'Governance by product scales, governance by patrol does not.', 'Evidence stored beside assets satisfies audits without archaeology.']"
+summary: "Ownership routes incidents, access, and lifecycle decisions. Lineage turns impact analysis into a graph query. Policy tags make column sensitivity enforceable per audience. Governance by product scales, governance by patrol does not. Evidence stored beside assets satisfies audits without archaeology."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/dataplex/docs/introduction

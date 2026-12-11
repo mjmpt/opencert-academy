@@ -11,15 +11,15 @@ scenario: "Blocked duplicate invoices appear in proposal review."
 question: "What should the accountant do with them knowingly?"
 options:
   - { id: a, text: "Release all blocks to speed execution" }
-  - { id: b, text: "Leave valid blocks excluded and investigate causes before payment" }
-  - { id: c, text: "Increase their discount percentages" }
+  - { id: b, text: "Increase their discount percentages" }
+  - { id: c, text: "Leave valid blocks excluded and investigate causes before payment" }
   - { id: d, text: "Convert blocks to value adjustments" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Payment blocks are investigation signals and excluded until authorised release after cause resolution."
   wrong:
     a: "Blind release pays suspected duplicates."
-    c: "Discounts change amounts, not eligibility."
+    b: "Discounts change amounts, not eligibility."
     d: "Adjustments estimate receivable losses on the customer side."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program

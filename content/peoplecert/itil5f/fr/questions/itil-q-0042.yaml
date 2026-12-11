@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une équipe refond un formulaire à partir de zéro malgré un processus existant qui fonctionne, car le nouveau manager préfère de nouveaux outils. Les utilisateurs perdent des mois de raccourcis accumulés."
 question: "Quel principe directeur est enfreint ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Se concentrer sur la valeur" }
-  - { id: b, text: "Commencer là où vous êtes" }
-  - { id: c, text: "Penser et travailler de façon holistique" }
-  - { id: d, text: "Garder les choses simples et pratiques" }
+  - { id: a, text: "Penser et travailler de façon holistique" }
+  - { id: b, text: "Garder les choses simples et pratiques" }
+  - { id: c, text: "Commencer là où vous êtes" }
+  - { id: d, text: "Se concentrer sur la valeur" }
 explanation:
   correct: "Commencer là où vous êtes signifie évaluer la réalité et les capacités actuelles et construire dessus au lieu de les écarter pour de la nouveauté."
   wrong:
-    a: "Se concentrer sur la valeur demande quel résultat compte. Le scénario porte sur l'abandon d'un point de départ fonctionnel."
-    c: "La pensée holistique compte, mais la violation directe est d'ignorer les actifs de l'état actuel."
-    d: "La simplicité est pertinente, pourtant l'erreur nommée est de remplacer inutilement une base fonctionnelle."
+    a: "La pensée holistique compte, mais la violation directe est d'ignorer les actifs de l'état actuel."
+    b: "La simplicité est pertinente, pourtant l'erreur nommée est de remplacer inutilement une base fonctionnelle."
+    d: "Se concentrer sur la valeur demande quel résultat compte. Le scénario porte sur l'abandon d'un point de départ fonctionnel."

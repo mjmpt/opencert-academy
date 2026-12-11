@@ -4,13 +4,13 @@ lang: es
 scenario: "Un diagrama muestra cada escritorio cableado hacia un único switch central. El técnico debe nombrar la forma física del cableado."
 question: "¿Qué topología física muestran los escritorios cableados todos a un único switch central?"
 options:
-  - { id: a, text: "Topología en estrella" }
-  - { id: b, text: "Topología en bus con terminadores" }
+  - { id: a, text: "Topología en bus con terminadores" }
+  - { id: b, text: "Topología en estrella" }
   - { id: c, text: "Topología en anillo" }
   - { id: d, text: "Topología de malla completa" }
 explanation:
   correct: "Los cables que irradian desde un switch central forman una topología física en estrella, el patrón habitual de oficina."
   wrong:
-    b: "Un bus utiliza un único tendido de cable compartido con terminadores, no cables directos hacia un switch."
+    a: "Un bus utiliza un único tendido de cable compartido con terminadores, no cables directos hacia un switch."
     c: "Un anillo pasa el tráfico alrededor de un bucle de dispositivos."
     d: "Una malla completa conecta cada par de dispositivos con enlaces separados."

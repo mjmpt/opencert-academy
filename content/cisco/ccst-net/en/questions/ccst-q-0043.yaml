@@ -10,16 +10,16 @@ scenario: "A switch admin needs access while the IP network is down. A blue cons
 question: "Which port provides the recovery path?"
 options:
   - { id: a, text: "Console port for out of band CLI access" }
-  - { id: b, text: "SFP traffic cage" }
+  - { id: b, text: "Printer USB host socket assumption" }
   - { id: c, text: "PoE access port" }
-  - { id: d, text: "Printer USB host socket assumption" }
+  - { id: d, text: "SFP traffic cage" }
 answer: [a]
 explanation:
   correct: "Console access reaches the CLI independent of network addressing and routing state."
   wrong:
-    b: "SFP cages carry traffic modules, not local recovery sessions."
+    b: "USB sockets serve images and files by model policy, not assumed console sessions in this scenario."
     c: "PoE access ports carry endpoint traffic and power."
-    d: "USB sockets serve images and files by model policy, not assumed console sessions in this scenario."
+    d: "SFP cages carry traffic modules, not local recovery sessions."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

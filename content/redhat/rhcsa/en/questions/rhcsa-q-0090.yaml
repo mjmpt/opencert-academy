@@ -10,19 +10,19 @@ lang: en
 scenario: "The static hostname must persist across reboots as appserver1.example.com."
 question: "Type the hostnamectl command setting the static hostname: ____"
 options:
-  - { id: a, text: "hostname appserver1.example.com" }
-  - { id: b, text: "hostnamectl set-hostname appserver1.example.com" }
-  - { id: c, text: "echo appserver1 > /etc/hostname" }
-  - { id: d, text: "set-hostname appserver1.example.com" }
-answer: [b]
+  - { id: a, text: "hostnamectl set-hostname appserver1.example.com" }
+  - { id: b, text: "echo appserver1 > /etc/hostname" }
+  - { id: c, text: "set-hostname appserver1.example.com" }
+  - { id: d, text: "hostname appserver1.example.com" }
+answer: [a]
 accept:
   - "hostnamectl set-hostname appserver1.example.com"
 explanation:
   correct: "hostnamectl set-hostname writes /etc/hostname persistently and updates the running hostname coherently."
   wrong:
-    a: "hostname alone changes runtime only without persistence."
-    c: "Echoing into /etc/hostname bypasses hostnamectl validation and coherence."
-    d: "set-hostname without the tool name is not a command here."
+    b: "Echoing into /etc/hostname bypasses hostnamectl validation and coherence."
+    c: "set-hostname without the tool name is not a command here."
+    d: "hostname alone changes runtime only without persistence."
 sources:
   - url: https://man7.org/linux/man-pages/man8/ip.8.html
     title: "ip manual page (man7.org)"

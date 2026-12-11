@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-2.1]
 lang: en
 title: "Applying a chunking strategy for document structure and model constraints"
-summary: "['Chunk boundaries decide which evidence can be retrieved together.', 'Document structure creates boundaries and size limits refine them.', 'Metadata restores heading context and supports filtering and citations.', 'Sample sizes in examples are starting points to test, not vendor defaults.', 'Read boundary chunks before trusting any splitting rule.']"
+summary: "Chunk boundaries decide which evidence can be retrieved together. Document structure creates boundaries and size limits refine them. Metadata restores heading context and supports filtering and citations. Sample sizes in examples are starting points to test, not vendor defaults. Read boundary chunks before trusting any splitting rule."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag

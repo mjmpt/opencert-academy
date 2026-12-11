@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-6.1]
 lang: en
 title: "Networking fundamentals: layers, addressing and switching"
-summary: "['Layered models separate physical transport, framing, routing and application services.', 'IP addressing and subnetting decide which hosts share a local network and which need routing.', 'Switches forward by MAC address within a broadcast domain, routers forward by IP between networks.', 'Name, address and time services such as DNS, DHCP and NTP make networks usable.', 'Packet captures and address plans turn vague connectivity complaints into located faults.']"
+summary: "Layered models separate physical transport, framing, routing and application services. IP addressing and subnetting decide which hosts share a local network and which need routing. Switches forward by MAC address within a broadcast domain, routers forward by IP between networks. Name, address and time services such as DNS, DHCP and NTP make networks usable. Packet captures and address plans turn vague connectivity complaints into located faults."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc791.txt

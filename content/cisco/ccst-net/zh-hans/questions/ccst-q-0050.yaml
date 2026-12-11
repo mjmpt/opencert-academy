@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "PC 搬到同一 VLAN 的新墙点。数分钟后流量恢复，无需管理员变更。"
 question: "哪种机制最可能恢复了转发？"
 options:
-  - { id: a, text: "下一出站帧在新端口重新学习了 MAC" }
-  - { id: b, text: "交换机自动重启" }
-  - { id: c, text: "创建了 VLAN 主干" }
-  - { id: d, text: "DHCP 改变了子网" }
+  - { id: a, text: "DHCP 改变了子网" }
+  - { id: b, text: "下一出站帧在新端口重新学习了 MAC" }
+  - { id: c, text: "交换机自动重启" }
+  - { id: d, text: "创建了 VLAN 主干" }
 explanation:
   correct: "源学习在设备下一发送帧时更新其端口。"
   wrong:
-    b: "正常重学习行为无需重启。"
-    c: "同一 VLAN 搬动无需主干变更。"
-    d: "子网变更会破坏编址，不会悄无声息地修复。"
+    a: "子网变更会破坏编址，不会悄无声息地修复。"
+    c: "正常重学习行为无需重启。"
+    d: "同一 VLAN 搬动无需主干变更。"

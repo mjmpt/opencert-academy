@@ -11,15 +11,15 @@ scenario: "A change window produced DNS failures plus a unreachable Service plus
 question: "Which two methods best disentangle the bundled faults? (Select two.)"
 options:
   - { id: a, text: "Table each symptom against DNS, slices, policies, and placement evidence" }
-  - { id: b, text: "Repeat probes from client pods on different nodes" }
-  - { id: c, text: "Restart every workload in the window at once" }
-  - { id: d, text: "Assume one cause until the slowest fix lands" }
-answer: [a, b]
+  - { id: b, text: "Restart every workload in the window at once" }
+  - { id: c, text: "Assume one cause until the slowest fix lands" }
+  - { id: d, text: "Repeat probes from client pods on different nodes" }
+answer: [a, d]
 explanation:
   correct: "Evidence matrices separate independent faults per symptom while placement repetition scopes node local causes."
   wrong:
-    c: "Mass restarts destroy diagnostic state without localising causes."
-    d: "Single cause insistence misses bundled independent faults."
+    b: "Mass restarts destroy diagnostic state without localising causes."
+    c: "Single cause insistence misses bundled independent faults."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/
     title: "Service (Kubernetes)"

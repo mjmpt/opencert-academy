@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "笔记本电脑显示地址 169.254.12.8，且只有到本地链路的路由。各处 Web 访问都失败。"
 question: "最可能造成该地址的服务故障是什么？"
 options:
-  - { id: a, text: "DHCP 未分配租约" }
-  - { id: b, text: "DNS 记录过期" }
-  - { id: c, text: "NTP 时钟漂移" }
-  - { id: d, text: "HTTPS 证书过期" }
+  - { id: a, text: "NTP 时钟漂移" }
+  - { id: b, text: "HTTPS 证书过期" }
+  - { id: c, text: "DNS 记录过期" }
+  - { id: d, text: "DHCP 未分配租约" }
 explanation:
   correct: "169.254 链路本地回退地址出现在 IPv4 Windows 系统上 DHCP 分配失败时。"
   wrong:
-    b: "DNS 故障影响名称，不影响所示数字地址的分配。"
-    c: "时钟漂移影响证书和日志，本身不会妨碍获取租约。"
-    d: "证书过期影响安全 Web 身份，不影响本地编址。"
+    a: "时钟漂移影响证书和日志，本身不会妨碍获取租约。"
+    b: "证书过期影响安全 Web 身份，不影响本地编址。"
+    c: "DNS 故障影响名称，不影响所示数字地址的分配。"

@@ -9,17 +9,17 @@ lang: en
 scenario: "A branch file server should keep a local cache while the master copy of the share lives in Azure, synced both ways."
 question: "Which tool fits?"
 options:
-  - { id: a, text: "Azure File Sync" }
-  - { id: b, text: "AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
-answer: [a]
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Storage Explorer" }
+  - { id: d, text: "Azure Data Box" }
+answer: [b]
 explanation:
   correct: "Azure File Sync syncs Windows Server with an Azure file share and can tier cold files to the cloud."
   wrong:
-    b: "One-way copy per run."
-    c: "Offline transfer."
-    d: "Manual GUI tool."
+    a: "One-way copy per run."
+    c: "Manual GUI tool."
+    d: "Offline transfer."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/
     title: "Describe Azure storage services (Microsoft Learn training module)"

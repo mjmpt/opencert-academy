@@ -4,14 +4,14 @@ lang: ko
 scenario: "재무 부서에서 부서별로 Azure 청구서를 나누고자 합니다."
 question: "리소스에 무엇을 적용해야 합니까?"
 options:
-  - { id: a, text: "리소스 잠금" }
-  - { id: b, text: "Department=Sales와 같은 태그" }
+  - { id: a, text: "Department=Sales와 같은 태그" }
+  - { id: b, text: "리소스 잠금" }
   - { id: c, text: "가용성 영역" }
   - { id: d, text: "프라이빗 엔드포인트" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "태그는 비용 분석에서 기준으로 그룹화할 수 있는 이름과 값의 쌍입니다."
   wrong:
-    a: "보고서에 영향을 주지 않습니다."
+    b: "보고서에 영향을 주지 않습니다."
     c: "복원력 관련입니다."
     d: "네트워킹 관련입니다."

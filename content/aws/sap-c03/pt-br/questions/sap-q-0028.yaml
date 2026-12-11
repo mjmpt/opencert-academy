@@ -5,12 +5,12 @@ scenario: "Um banco de dados aceita conexões de qualquer grupo de segurança da
 question: "Qual regra de grupo de segurança expressa a segmentação pretendida?"
 options:
   - { id: a, text: "Permitir a porta do banco de dados a partir de 0.0.0.0/0 no grupo de segurança do banco de dados" }
-  - { id: b, text: "Permitir a porta do banco de dados apenas a partir do grupo de segurança da camada de aplicativo, no grupo de segurança do banco de dados" }
-  - { id: c, text: "Permitir todas as portas, a partir do CIDR da VPC, em cada grupo de segurança" }
-  - { id: d, text: "Desativar o grupo de segurança do banco de dados e confiar no posicionamento da sub-rede" }
+  - { id: b, text: "Permitir todas as portas, a partir do CIDR da VPC, em cada grupo de segurança" }
+  - { id: c, text: "Desativar o grupo de segurança do banco de dados e confiar no posicionamento da sub-rede" }
+  - { id: d, text: "Permitir a porta do banco de dados apenas a partir do grupo de segurança da camada de aplicativo, no grupo de segurança do banco de dados" }
 explanation:
   correct: "Referenciar o grupo de segurança do aplicativo delimita o acesso ao banco de dados exatamente à camada pretendida, seguindo a segmentação por privilégio mínimo."
   wrong:
     a: "O acesso aberto da internet contradiz o projeto da camada privada de dados."
-    c: "Todas as portas a partir do CIDR da VPC recria a rede plana dentro da VPC."
-    d: "Remover o grupo remove por completo o firewall com estado da camada."
+    b: "Todas as portas a partir do CIDR da VPC recria a rede plana dentro da VPC."
+    c: "Remover o grupo remove por completo o firewall com estado da camada."

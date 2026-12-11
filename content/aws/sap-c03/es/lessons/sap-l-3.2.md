@@ -3,7 +3,7 @@ id: sap-l-3.2
 exam: sap-c03
 lang: es
 title: "Optimización de costes de transferencia de datos y de red: rutas de egress, NAT y endpoints"
-summary: "['La ruta decide el precio más que el volumen por sí solo.', 'Los gateway endpoints mantienen el tráfico a S3 fuera de rutas NAT e internet.', 'NAT cobra por hora más por GB procesado.', 'CloudFront convierte el egress repetido en aciertos de caché en el borde.', 'Los flujos entre zonas y entre Regions llevan sus propios medidores de transferencia.']"
+summary: "La ruta decide el precio más que el volumen por sí solo. Los gateway endpoints mantienen el tráfico a S3 fuera de rutas NAT e internet. NAT cobra por hora más por GB procesado. CloudFront convierte el egress repetido en aciertos de caché en el borde. Los flujos entre zonas y entre Regions llevan sus propios medidores de transferencia."
 ---
 
 ## Escenario

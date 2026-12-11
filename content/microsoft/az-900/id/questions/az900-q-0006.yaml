@@ -6,14 +6,14 @@ scenario: >
 question: >
   Apakah nama dari penskalaan semacam ini?
 options:
-  - { id: a, text: "Scaling up, dengan memberikan lebih banyak CPU dan memori pada setiap server" }
-  - { id: b, text: "Scaling out, dengan menambahkan lebih banyak instans server" }
+  - { id: a, text: "Scaling out, dengan menambahkan lebih banyak instans server" }
+  - { id: b, text: "Scaling up, dengan memberikan lebih banyak CPU dan memori pada setiap server" }
   - { id: c, text: "Geo-replication, dengan menyalin situs ke region lain" }
   - { id: d, text: "High availability, dengan menempatkan server di availability zones" }
 explanation:
   correct: >
     Menambah atau menghapus instans agar sesuai dengan permintaan adalah penskalaan horizontal, yang juga disebut scaling out dan in. Ini adalah salah satu manfaat skalabilitas dari cloud.
   wrong:
-    a: Scaling up (penskalaan vertikal) mengubah ukuran setiap server, bukan jumlah server.
+    b: Scaling up (penskalaan vertikal) mengubah ukuran setiap server, bukan jumlah server.
     c: Menyalin ke region lain berkaitan dengan ketahanan dan latensi, bukan untuk menangani lonjakan dua jam.
     d: Availability zones melindungi dari kegagalan pusat data. Zona tersebut tidak menambah kapasitas selama lonjakan beban.

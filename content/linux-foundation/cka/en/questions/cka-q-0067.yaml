@@ -10,19 +10,19 @@ lang: en
 scenario: "CoreDNS configuration must be inspected after pods began CrashLooping."
 question: "Type the ConfigMap name holding the Corefile in kube-system: ____"
 options:
-  - { id: a, text: "coredns" }
-  - { id: b, text: "kube-dns" }
+  - { id: a, text: "kube-dns" }
+  - { id: b, text: "dns-config" }
   - { id: c, text: "corefile" }
-  - { id: d, text: "dns-config" }
-answer: [a]
+  - { id: d, text: "coredns" }
+answer: [d]
 accept:
   - "coredns"
 explanation:
   correct: "The coredns ConfigMap in kube-system stores the Corefile server block."
   wrong:
-    b: "kube-dns is the Service name paired with CoreDNS, not the ConfigMap holding Corefile."
+    a: "kube-dns is the Service name paired with CoreDNS, not the ConfigMap holding Corefile."
+    b: "dns-config is not the standard ConfigMap name here."
     c: "corefile describes content rather than the object name."
-    d: "dns-config is not the standard ConfigMap name here."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/
     title: "Service (Kubernetes)"

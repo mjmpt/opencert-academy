@@ -4,13 +4,13 @@ lang: es
 scenario: "La factura en la nube crece principalmente desde una base de datos SQL Server pesada en licencias, procesamiento NAT y transferencia de datos, mientras los descuentos de instancias EC2 ya cubren el cómputo. La revisión propone más compromisos EC2."
 question: "¿Qué análisis aborda la factura real?"
 options:
-  - { id: a, text: "Descomponer el gasto por medidor de servicio desde informes de coste, luego evaluar elecciones de motor conscientes de licencias, rutas de transferencia y volumen NAT junto a la cobertura de cómputo" }
-  - { id: b, text: "Comprar compromisos EC2 mayores hasta que el porcentaje total de descuento parezca sano" }
+  - { id: a, text: "Comprar compromisos EC2 mayores hasta que el porcentaje total de descuento parezca sano" }
+  - { id: b, text: "Descomponer el gasto por medidor de servicio desde informes de coste, luego evaluar elecciones de motor conscientes de licencias, rutas de transferencia y volumen NAT junto a la cobertura de cómputo" }
   - { id: c, text: "Mover cada carga a sin servidor sin análisis de volumen" }
   - { id: d, text: "Revisar solo el total mezclado de la cuenta mensualmente" }
 explanation:
   correct: "La descomposición por medidor halla los impulsores de licencias, transferencia y procesamiento, y cada medidor tiene su propia palanca de diseño más allá de los compromisos EC2."
   wrong:
-    b: "Más descuento de cómputo no reduce los medidores de licencias o transferencia que dominan la factura."
+    a: "Más descuento de cómputo no reduce los medidores de licencias o transferencia que dominan la factura."
     c: "La migración ciega a sin servidor ignora la economía de cruce por volumen de solicitudes."
     d: "Los totales mezclados ocultan los medidores donde se necesita actuar."

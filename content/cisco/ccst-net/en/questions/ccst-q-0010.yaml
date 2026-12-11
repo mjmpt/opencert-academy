@@ -9,17 +9,17 @@ lang: en
 scenario: "A school reads hosted email in a browser. The provider patches the mail application and operates its databases."
 question: "Which service model is described?"
 options:
-  - { id: a, text: "SaaS" }
+  - { id: a, text: "IaaS" }
   - { id: b, text: "PaaS" }
-  - { id: c, text: "IaaS" }
-  - { id: d, text: "On premises email server" }
-answer: [a]
+  - { id: c, text: "On premises email server" }
+  - { id: d, text: "SaaS" }
+answer: [d]
 explanation:
   correct: "Finished email delivered by the provider is software as a service."
   wrong:
+    a: "IaaS rents virtual hardware for the customer to manage."
     b: "PaaS provides a runtime for customer code, not finished email."
-    c: "IaaS rents virtual hardware for the customer to manage."
-    d: "An on premises server would be operated inside the school."
+    c: "An on premises server would be operated inside the school."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8446.txt
     title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"

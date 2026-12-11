@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-5.2]
 lang: en
 title: "Conducting the assessment: fieldwork, findings discipline and daily control"
-summary: "['Fieldwork converts plan into requirement level judgments.', 'Evidence, not explanation, sustains claims.', 'Daily communication prevents surprise disputes.', 'Precise findings enable corrective action and retest.', 'Independence survives pressure through escalation records.']"
+summary: "Fieldwork converts plan into requirement level judgments. Evidence, not explanation, sustains claims. Daily communication prevents surprise disputes. Precise findings enable corrective action and retest. Independence survives pressure through escalation records."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

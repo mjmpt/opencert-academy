@@ -10,17 +10,17 @@ lang: en
 scenario: "A Service DNS name resolves but connections fail immediately."
 question: "Which next layer test separates endpoints from backends?"
 options:
-  - { id: a, text: "List endpoint slices, then curl a pod IP directly" }
-  - { id: b, text: "Restart the ingress controller" }
-  - { id: c, text: "Increase HPA maxReplicas" }
-  - { id: d, text: "Change the StorageClass default" }
-answer: [a]
+  - { id: a, text: "Change the StorageClass default" }
+  - { id: b, text: "Increase HPA maxReplicas" }
+  - { id: c, text: "List endpoint slices, then curl a pod IP directly" }
+  - { id: d, text: "Restart the ingress controller" }
+answer: [c]
 explanation:
   correct: "Endpoint slices verify forwarding targets while direct pod IP curl proves backend reachability independent of Service machinery."
   wrong:
-    b: "Edge restarts do not diagnose internal endpoint or backend layers."
-    c: "Scaling does not fix selector or port forwarding faults."
-    d: "Storage defaults are unrelated to connection paths."
+    a: "Storage defaults are unrelated to connection paths."
+    b: "Scaling does not fix selector or port forwarding faults."
+    d: "Edge restarts do not diagnose internal endpoint or backend layers."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/
     title: "Service (Kubernetes)"

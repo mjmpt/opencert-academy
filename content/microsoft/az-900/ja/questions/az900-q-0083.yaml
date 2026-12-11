@@ -4,13 +4,13 @@ lang: ja
 scenario: "IaaS環境において、VMのオペレーティングシステムにセキュリティパッチを適用する必要があります。"
 question: "誰がパッチを適用しますか。"
 options:
-  - { id: a, text: "Microsoft" }
+  - { id: a, text: "顧客" }
   - { id: b, text: "ハードウェアベンダー" }
-  - { id: c, text: "顧客" }
-  - { id: d, text: "誰も適用しない。すべてのVMでパッチは自動的に行われる" }
+  - { id: c, text: "誰も適用しない。すべてのVMでパッチは自動的に行われる" }
+  - { id: d, text: "Microsoft" }
 explanation:
   correct: "IaaSでは、ゲストオペレーティングシステムの責任は顧客にあります。"
   wrong:
-    a: "IaaSにおいてMicrosoftはハードウェアを管理しますが、ゲストOSは管理しません。"
     b: "関与しません。"
-    d: "IaaSではデフォルトでは行われません。"
+    c: "IaaSではデフォルトでは行われません。"
+    d: "IaaSにおいてMicrosoftはハードウェアを管理しますが、ゲストOSは管理しません。"

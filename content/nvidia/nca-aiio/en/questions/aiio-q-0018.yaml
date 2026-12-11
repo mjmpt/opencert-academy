@@ -6,8 +6,8 @@ type: multi
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "placeholder scenario"
-question: "placeholder? (Choose two.)"
+scenario: "A data centre team is choosing between a validated DGX appliance and building an HGX based cluster from components. The board asks what each route implies for integration work and performance."
+question: "Which two statements about the routes are correct? (Choose two.)"
 options:
   - { id: a, text: "DGX appliances provide a validated integrated training platform" }
   - { id: b, text: "HGX boards require the buyer to accept more integration responsibility" }
@@ -15,7 +15,7 @@ options:
   - { id: d, text: "Networking products are optional accessories with no effect on training" }
 answer: [a, b]
 explanation:
-  correct: "placeholder correct"
+  correct: "DGX appliances provide a validated integrated training platform, while HGX boards shift more integration responsibility to the buyer. DPUs offload infrastructure services rather than training networks, and undersized networking stalls collectives, so fabric is not an optional accessory."
   wrong:
     c: "DPUs offload infrastructure services; training math remains on GPUs."
     d: "Undersized fabric stalls collectives and wastes accelerator capacity."

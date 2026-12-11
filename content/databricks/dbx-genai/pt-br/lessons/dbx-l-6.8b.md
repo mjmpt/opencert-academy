@@ -3,7 +3,7 @@ id: dbx-l-6.8b
 exam: dbx-genai
 lang: pt-br
 title: "Acompanhamento com AI Gateway em profundidade: perguntas de uso, perguntas de payload e limites"
-summary: "['Perguntas de uso, payload e limites precisam de evidência diferente de gateway.', 'Revisões de atribuição fatiam por serviço, chamador, causa e tempo.', 'Revisões de payload são delimitadas, governadas e rotuladas por defeito.', 'Revisões de limites usam janelas de pico, nunca médias semanais.', 'Cada achado sai com um dono e uma alavanca nomeada.']"
+summary: "Perguntas de uso, payload e limites precisam de evidência diferente de gateway. Revisões de atribuição fatiam por serviço, chamador, causa e tempo. Revisões de payload são delimitadas, governadas e rotuladas por defeito. Revisões de limites usam janelas de pico, nunca médias semanais. Cada achado sai com um dono e uma alavanca nomeada."
 ---
 ## Cenário
 

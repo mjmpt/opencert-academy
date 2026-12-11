@@ -10,16 +10,16 @@ scenario: "A company wants to host a .NET web app with built-in autoscale, deplo
 question: "Which hosting option fits?"
 options:
   - { id: a, text: "A VM with IIS" }
-  - { id: b, text: "Azure App Service" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Azure Data Box" }
-answer: [b]
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure App Service" }
+answer: [d]
 explanation:
   correct: "App Service is a managed PaaS platform for web apps and APIs."
   wrong:
     a: "The customer patches the OS."
-    c: "Desktops."
-    d: "Data transfer."
+    b: "Desktops."
+    c: "Data transfer."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/app-service/overview
     title: "App Service overview (Microsoft Learn)"

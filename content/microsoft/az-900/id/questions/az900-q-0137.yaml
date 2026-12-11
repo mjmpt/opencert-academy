@@ -5,12 +5,12 @@ scenario: "Tim menambahkan network security group untuk membatasi lalu lintas an
 question: "Lapisan defense-in-depth manakah ini?"
 options:
   - { id: a, text: "Network" }
-  - { id: b, text: "Physical security" }
-  - { id: c, text: "Data" }
-  - { id: d, text: "Application" }
+  - { id: b, text: "Data" }
+  - { id: c, text: "Application" }
+  - { id: d, text: "Physical security" }
 explanation:
   correct: "Lapisan jaringan (network) membatasi komunikasi antar sumber daya."
   wrong:
-    b: "Gedung datacenter."
-    c: "Melindungi data itu sendiri."
-    d: "Kode yang aman."
+    b: "Melindungi data itu sendiri."
+    c: "Kode yang aman."
+    d: "Gedung datacenter."

@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "工程師必須能夠變更生產資料庫上的設定，但絕對不能因失誤而刪除它。"
 question: "哪一個鎖定符合需求？"
 options:
-  - { id: a, text: "CanNotDelete" }
+  - { id: a, text: "不使用鎖定，改用標籤" }
   - { id: b, text: "ReadOnly" }
-  - { id: c, text: "不使用鎖定，改用標籤" }
-  - { id: d, text: "預算" }
+  - { id: c, text: "預算" }
+  - { id: d, text: "CanNotDelete" }
 explanation:
   correct: "CanNotDelete 允許讀取與變更，但會封鎖刪除。"
   wrong:
+    a: "標籤沒有保護作用。"
     b: "同時也會封鎖變更。"
-    c: "標籤沒有保護作用。"
-    d: "成本控制。"
+    c: "成本控制。"

@@ -10,17 +10,17 @@ lang: en
 scenario: "A production line builds a custom rig in-house over several weeks."
 question: "How does this asset reach capitalisation?"
 options:
-  - { id: a, text: "Costs accumulate through production orders and settle into the asset" }
+  - { id: a, text: "A legacy data transfer loads it as an opening asset" }
   - { id: b, text: "A vendor invoice proposed from a purchase order capitalises it" }
-  - { id: c, text: "A manual expense posting to a regular G/L account creates it" }
-  - { id: d, text: "A legacy data transfer loads it as an opening asset" }
-answer: [a]
+  - { id: c, text: "Costs accumulate through production orders and settle into the asset" }
+  - { id: d, text: "A manual expense posting to a regular G/L account creates it" }
+answer: [c]
 explanation:
   correct: "Acquisition from in-house production is the capitalization of goods produced by the enterprise, with costs settling from production orders into assets."
   wrong:
+    a: "Legacy transfer loads pre-existing assets at go live, not current production."
     b: "Vendor integration applies to purchased assets, not own production."
-    c: "Expense posting without an asset record would miss capitalisation entirely."
-    d: "Legacy transfer loads pre-existing assets at go live, not current production."
+    d: "Expense posting without an asset record would miss capitalisation entirely."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

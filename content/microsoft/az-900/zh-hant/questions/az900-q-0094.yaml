@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "某講師描述 Azure 最小的實體建構區塊。"
 question: "那是什麼？"
 options:
-  - { id: a, text: "區域對 (Region pair)" }
-  - { id: b, text: "地理位置 (Geography)" }
-  - { id: c, text: "管理群組 (Management group)" }
+  - { id: a, text: "管理群組 (Management group)" }
+  - { id: b, text: "區域對 (Region pair)" }
+  - { id: c, text: "地理位置 (Geography)" }
   - { id: d, text: "包含伺服器機架、電力、冷卻與網路的資料中心" }
 explanation:
   correct: "Azure 是由資料中心所建構，並被分組為可用性區域與區域。"
   wrong:
-    a: "由兩個區域組成。"
-    b: "包含多個區域。"
-    c: "這是邏輯容器。"
+    a: "這是邏輯容器。"
+    b: "由兩個區域組成。"
+    c: "包含多個區域。"

@@ -5,12 +5,12 @@ scenario: "Un direttore finanziario deve presentare al consiglio di amministrazi
 question: "Su quale vantaggio del cloud sta facendo affidamento?"
 options:
   - { id: a, text: "Cost predictability" }
-  - { id: b, text: "Elasticity" }
+  - { id: b, text: "Management in the cloud" }
   - { id: c, text: "Geo-distribution" }
-  - { id: d, text: "Management in the cloud" }
+  - { id: d, text: "Elasticity" }
 explanation:
   correct: "La prevedibilità nel cloud ha due lati: prestazioni e costi. La prevedibilità dei costi significa che è possibile prevedere la spesa con strumenti come il calcolatore dei prezzi e monitorarla con Cost Management e i budget."
   wrong:
-    b: L'elasticità è il ridimensionamento automatico con la domanda. Modifica la capacità, non la capacità di prevedere un budget.
+    b: "La gestione nel cloud riguarda gli strumenti utilizzati per lavorare con le risorse, come il portale e la CLI."
     c: La geodistribuzione riguarda l'esecuzione in più aree vicine agli utenti.
-    d: "La gestione nel cloud riguarda gli strumenti utilizzati per lavorare con le risorse, come il portale e la CLI."
+    d: L'elasticità è il ridimensionamento automatico con la domanda. Modifica la capacità, non la capacità di prevedere un budget.

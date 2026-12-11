@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-4.1]
 lang: en
 title: "Batch prediction for large offline scoring jobs"
-summary: "['Batch prediction scores stored data asynchronously.', 'Outputs land in versioned tables or files.', 'Completion and quality checks gate consumption.', 'Batch and online can share one model version.', 'Feature definitions must match across paths.']"
+summary: "Batch prediction scores stored data asynchronously. Outputs land in versioned tables or files. Completion and quality checks gate consumption. Batch and online can share one model version. Feature definitions must match across paths."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-batch-predictions

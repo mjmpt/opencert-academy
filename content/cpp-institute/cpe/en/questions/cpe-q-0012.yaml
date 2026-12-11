@@ -9,16 +9,16 @@ lang: en
 scenario: "A developer wants to check if an integer x is strictly between 1 and 10, and also update a running sum."
 question: "Which two expressions or statements are valid and behave as intended? (Choose two.)"
 options:
-  - { id: a, text: "if (1 < x && x < 10)" }
-  - { id: b, text: "if (1 < x < 10)" }
-  - { id: c, text: "sum += value;" }
-  - { id: d, text: "double r = 5.5 % 2.0;" }
-answer: [a, c]
+  - { id: a, text: "if (1 < x < 10)" }
+  - { id: b, text: "double r = 5.5 % 2.0;" }
+  - { id: c, text: "if (1 < x && x < 10)" }
+  - { id: d, text: "sum += value;" }
+answer: [c, d]
 explanation:
   correct: "(1 < x && x < 10) properly checks both bounds using logical AND, and sum += value; adds value to sum in place."
   wrong:
-    b: "1 < x < 10 compares (1 < x) (0 or 1) against 10, which is always true."
-    d: "The modulo operator % cannot be used with floating-point operands."
+    a: "1 < x < 10 compares (1 < x) (0 or 1) against 10, which is always true."
+    b: "The modulo operator % cannot be used with floating-point operands."
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer (C++ Institute)"

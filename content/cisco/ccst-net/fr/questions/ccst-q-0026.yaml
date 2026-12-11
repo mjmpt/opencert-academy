@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une liaison de bureau gigabit ne négocie plus qu'à 100 Mbit/s après qu'un cordon a été écrasé sous une chaise. Déplacer le PC ne résout pas le problème."
 question: "Quelle explication liée au câble correspond le mieux à cette chute de débit ?"
 options:
-  - { id: a, text: "Les téléphones IP brident toujours chaque liaison de bureau à 100 Mbit/s" }
+  - { id: a, text: "Les ports de commutateur ignorent la catégorie de câble et l'état des paires" }
   - { id: b, text: "Des paires endommagées peuvent forcer un repli depuis la signalisation gigabit sur quatre paires" }
-  - { id: c, text: "Les ports de commutateur ignorent la catégorie de câble et l'état des paires" }
-  - { id: d, text: "La polarité de la fibre affecte la vitesse d'un lien cuivre" }
+  - { id: c, text: "La polarité de la fibre affecte la vitesse d'un lien cuivre" }
+  - { id: d, text: "Les téléphones IP brident toujours chaque liaison de bureau à 100 Mbit/s" }
 explanation:
   correct: "La signalisation gigabit utilise quatre paires ; l'endommagement d'une paire écrasée peut donc forcer un repli vers un fonctionnement à 100 Mbit/s."
   wrong:
-    a: "La présence d'un téléphone n'impose pas de limite universelle à 100 Mbit/s sur les liaisons de bureau."
-    c: "La vitesse négociée reflète l'état du câble et les limites de sa catégorie."
-    d: "La polarité de la fibre n'a aucun rôle sur un lien en cuivre."
+    a: "La vitesse négociée reflète l'état du câble et les limites de sa catégorie."
+    c: "La polarité de la fibre n'a aucun rôle sur un lien en cuivre."
+    d: "La présence d'un téléphone n'impose pas de limite universelle à 100 Mbit/s sur les liaisons de bureau."

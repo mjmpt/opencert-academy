@@ -4,13 +4,13 @@ lang: de
 scenario: "Eine Beratung definiert die vier Dimensionen als Menschen, Prozess, Technologie und Partner und weist dann jede Dimension einer getrennten Abteilung ohne gemeinsame Prüfungen zu."
 question: "Was ist falsch an dieser Umsetzung?"
 options:
-  - { id: a, text: "Nichts. Trennung garantiert Fokus" }
+  - { id: a, text: "Dimensionen sollten nur von Lieferanten verwaltet werden" }
   - { id: b, text: "Die Dimensionsnamen sind ungefähr richtig, aber der ganzheitliche Punkt ist gemeinsame Optimierung über die Dimensionen hinweg, die getrennte Verantwortung ohne gemeinsame Prüfung besiegt" }
   - { id: c, text: "Die vier Dimensionen sind Menschen, Planet, Gewinn und Politik" }
-  - { id: d, text: "Dimensionen sollten nur von Lieferanten verwaltet werden" }
+  - { id: d, text: "Nichts. Trennung garantiert Fokus" }
 explanation:
   correct: "Die Dimensionen müssen gemeinsam betrachtet und als Ganzes optimiert werden. Siloverantwortung stellt die Fehler wieder her, die das Modell verhindern soll."
   wrong:
-    a: "Getrennter Fokus ohne gemeinsame Zielkonfliktsentscheidungen lässt jede Dimension lokal gewinnen, während der Service insgesamt verliert."
+    a: "Dimensionen spannen Anbieter, Konsumenten und Partner auf. Keine einzelne Partei besitzt das ganze Bild allein."
     c: "Menschen, Planet und Gewinn ist eine Rahmung der Nachhaltigkeit. Sie ist nicht die Liste der vier ITIL Dimensionen."
-    d: "Dimensionen spannen Anbieter, Konsumenten und Partner auf. Keine einzelne Partei besitzt das ganze Bild allein."
+    d: "Getrennter Fokus ohne gemeinsame Zielkonfliktsentscheidungen lässt jede Dimension lokal gewinnen, während der Service insgesamt verliert."

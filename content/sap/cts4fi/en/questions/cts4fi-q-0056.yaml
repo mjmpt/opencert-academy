@@ -10,17 +10,17 @@ lang: en
 scenario: "Reminders are sent for an invoice the customer paid yesterday."
 question: "Which hygiene failure caused the false dunning?"
 options:
-  - { id: a, text: "Invoice was too large for the customer" }
-  - { id: b, text: "Receipt was not cleared against the open item before dunning selection" }
-  - { id: c, text: "Valuation key rates were too low" }
-  - { id: d, text: "Fiscal variant had special periods" }
-answer: [b]
+  - { id: a, text: "Receipt was not cleared against the open item before dunning selection" }
+  - { id: b, text: "Invoice was too large for the customer" }
+  - { id: c, text: "Fiscal variant had special periods" }
+  - { id: d, text: "Valuation key rates were too low" }
+answer: [a]
 explanation:
   correct: "Uncleared receipts leave items looking overdue to dunning selections despite cash received."
   wrong:
-    a: "Size does not create false overdue states."
-    c: "Valuation rates estimate loss and do not drive reminder selection."
-    d: "Period calendars do not alter payment allocation."
+    b: "Size does not create false overdue states."
+    c: "Period calendars do not alter payment allocation."
+    d: "Valuation rates estimate loss and do not drive reminder selection."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

@@ -9,17 +9,17 @@ lang: en
 scenario: "A company runs workloads in Azure, AWS and its own datacenter and wants one security posture view."
 question: "What is true about Defender for Cloud?"
 options:
-  - { id: a, text: "It works only in Azure" }
-  - { id: b, text: "It can cover Azure, AWS, Google Cloud and on-premises machines" }
-  - { id: c, text: "It requires moving all workloads to Azure" }
-  - { id: d, text: "It only monitors costs" }
-answer: [b]
+  - { id: a, text: "It requires moving all workloads to Azure" }
+  - { id: b, text: "It only monitors costs" }
+  - { id: c, text: "It works only in Azure" }
+  - { id: d, text: "It can cover Azure, AWS, Google Cloud and on-premises machines" }
+answer: [d]
 explanation:
   correct: "Defender for Cloud supports multicloud and hybrid resources, including through Azure Arc."
   wrong:
-    a: "It also connects to other clouds."
-    c: "No."
-    d: "It is a security service."
+    a: "No."
+    b: "It is a security service."
+    c: "It also connects to other clouds."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
     title: "What is Microsoft Defender for Cloud? (Microsoft Learn)"

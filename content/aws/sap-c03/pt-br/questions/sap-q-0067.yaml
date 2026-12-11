@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Instâncias em sub-redes privadas leem e gravam no S3 constantemente. A tabela de rotas delas envia a rota padrão pelos NAT gateways, e as cobranças de processamento NAT são grandes."
 question: "Qual caminho remove o tráfego do S3 do processamento NAT?"
 options:
-  - { id: a, text: "Adicionar um endpoint de VPC de gateway para o S3 às tabelas de rotas privadas" }
+  - { id: a, text: "Adicionar mais NAT gateways em cada zona" }
   - { id: b, text: "Adicionar um endpoint de interface para o S3 em cada sub-rede" }
-  - { id: c, text: "Adicionar mais NAT gateways em cada zona" }
+  - { id: c, text: "Adicionar um endpoint de VPC de gateway para o S3 às tabelas de rotas privadas" }
   - { id: d, text: "Rotear o tráfego do S3 pelo hub do transit gateway" }
 explanation:
   correct: "Um endpoint de gateway coloca o tráfego do S3 na rede da AWS, pela tabela de rotas, sem pedágio horário de endpoint e sem travessia pelo NAT."
   wrong:
+    a: "Mais NAT gateways escalam o caminho caro em vez de remover o tráfego dele."
     b: "Endpoints de interface são desnecessários aqui e adicionam cobranças horárias mais de processamento para o S3."
-    c: "Mais NAT gateways escalam o caminho caro em vez de remover o tráfego dele."
     d: "O roteamento central adiciona processamento de trânsito a um tráfego que deveria ficar no caminho do serviço."

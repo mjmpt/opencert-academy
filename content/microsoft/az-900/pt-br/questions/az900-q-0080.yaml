@@ -5,12 +5,12 @@ scenario: "Um administrador quer implantar e gerenciar recursos pelo portal, pel
 question: "Qual benefício da nuvem é esse?"
 options:
   - { id: a, text: "Capacidade de gerenciamento" }
-  - { id: b, text: "Confiabilidade" }
+  - { id: b, text: "Escalabilidade" }
   - { id: c, text: "Previsibilidade" }
-  - { id: d, text: "Escalabilidade" }
+  - { id: d, text: "Confiabilidade" }
 explanation:
   correct: "A capacidade de gerenciamento cobre o gerenciamento da nuvem (escala, monitoramento, templates) e o gerenciamento na nuvem (portal, CLI, APIs)."
   wrong:
-    b: "Trata da recuperação de falhas."
+    b: "Trata da capacidade."
     c: "Trata da previsão."
-    d: "Trata da capacidade."
+    d: "Trata da recuperação de falhas."

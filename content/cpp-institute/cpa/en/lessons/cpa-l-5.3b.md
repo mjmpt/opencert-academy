@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.3]
 lang: en
 title: "Copy and explicit constructors with ownership discipline"
-summary: "['A copy constructor initialises a new object from an existing object of the same type.', 'The compiler generated copy copies members by value and can share owned pointers dangerously.', 'The explicit keyword forbids implicit single argument conversions to the class type.', 'A user declared destructor or copy operation should prompt a deliberate copy policy.', 'Return by value and pass by value invoke copy or move construction paths.']"
+summary: "A copy constructor initialises a new object from an existing object of the same type. The compiler generated copy copies members by value and can share owned pointers dangerously. The explicit keyword forbids implicit single argument conversions to the class type. A user declared destructor or copy operation should prompt a deliberate copy policy. Return by value and pass by value invoke copy or move construction paths."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

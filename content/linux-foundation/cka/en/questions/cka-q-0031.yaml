@@ -10,17 +10,17 @@ lang: en
 scenario: "Pods must restart automatically whenever a ConfigMap changes under GitOps."
 question: "Which mechanism wires ConfigMap changes to rollouts?"
 options:
-  - { id: a, text: "Annotating the Deployment pod template with a checksum of the ConfigMap content" }
-  - { id: b, text: "Setting the ConfigMap immutable so updates fail" }
+  - { id: a, text: "Increasing ConfigMap replication in etcd" }
+  - { id: b, text: "Annotating the Deployment pod template with a checksum of the ConfigMap content" }
   - { id: c, text: "Mounting the ConfigMap as a Secret instead" }
-  - { id: d, text: "Increasing ConfigMap replication in etcd" }
-answer: [a]
+  - { id: d, text: "Setting the ConfigMap immutable so updates fail" }
+answer: [b]
 explanation:
   correct: "Template checksum annotations change the pod template on ConfigMap edits, triggering rolling restarts."
   wrong:
-    b: "Immutability prevents updates rather than wiring restarts to them."
+    a: "Etcd replication has no relation to pod template change detection."
     c: "Secret mounting changes data type handling, not rollout triggers."
-    d: "Etcd replication has no relation to pod template change detection."
+    d: "Immutability prevents updates rather than wiring restarts to them."
 sources:
   - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
     title: "ConfigMaps (Kubernetes)"

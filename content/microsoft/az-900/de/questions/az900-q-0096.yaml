@@ -6,11 +6,11 @@ question: "Wie sollten sie organisiert werden?"
 options:
   - { id: a, text: "In einer Ressourcengruppe, die auf einmal gelöscht werden kann" }
   - { id: b, text: "In drei Abonnements (Subscriptions)" }
-  - { id: c, text: "In einer Verwaltungsgruppe (Management Group)" }
-  - { id: d, text: "Mit einer ReadOnly-Sperre" }
+  - { id: c, text: "Mit einer ReadOnly-Sperre" }
+  - { id: d, text: "In einer Verwaltungsgruppe (Management Group)" }
 explanation:
   correct: "Ressourcen mit demselben Lebenszyklus gehören in eine Ressourcengruppe; das Löschen der Gruppe löscht alle darin enthaltenen Ressourcen."
   wrong:
     b: "Zu kompliziert."
-    c: "Enthält Abonnements, keine Ressourcen."
-    d: "Verhindert das Löschen."
+    c: "Verhindert das Löschen."
+    d: "Enthält Abonnements, keine Ressourcen."

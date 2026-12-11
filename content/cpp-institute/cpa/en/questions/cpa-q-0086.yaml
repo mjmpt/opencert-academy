@@ -9,17 +9,17 @@ lang: en
 scenario: "A logger calls read through a base pointer holding two different derived objects."
 question: "Read is virtual in the base and overridden differently in each derived class. What determines which read body runs?"
 options:
-  - { id: a, text: "The static type of the pointer variable at the call site" }
-  - { id: b, text: "The assignment order of the pointers" }
-  - { id: c, text: "The dynamic type of the pointee object" }
-  - { id: d, text: "The first override declared in the program" }
-answer: [c]
+  - { id: a, text: "The assignment order of the pointers" }
+  - { id: b, text: "The dynamic type of the pointee object" }
+  - { id: c, text: "The first override declared in the program" }
+  - { id: d, text: "The static type of the pointer variable at the call site" }
+answer: [b]
 explanation:
   correct: "Virtual calls through a base handle execute the override belonging to the actual derived object."
   wrong:
-    a: "The static base type selects visible functions, while virtual dispatch selects the body by dynamic object type."
-    b: "Assignment order does not participate in dispatch; the complete object behind each pointer does."
-    d: "Declaration order across classes does not choose dispatch; each object carries its dynamic type."
+    a: "Assignment order does not participate in dispatch; the complete object behind each pointer does."
+    c: "Declaration order across classes does not choose dispatch; each object carries its dynamic type."
+    d: "The static base type selects visible functions, while virtual dispatch selects the body by dynamic object type."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions
     title: "Virtual Functions (Microsoft Learn)"

@@ -5,12 +5,12 @@ scenario: "팀이 애플리케이션과 그 종속성을 패키징하여 노트�
 question: "어떤 컴퓨팅 유형이 적합합니까?"
 options:
   - { id: a, text: "전체 가상 머신" }
-  - { id: b, text: "물리적 서버" }
-  - { id: c, text: "컨테이너" }
-  - { id: d, text: "Azure Virtual Desktop" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "물리적 서버" }
+  - { id: d, text: "컨테이너" }
 explanation:
   correct: "컨테이너는 앱과 종속성을 패키징하며, 가볍고 빠르게 시작됩니다."
   wrong:
     a: "시작하는 데 시간이 더 걸리고 무겁습니다."
-    b: "이동성이 없습니다."
-    d: "데스크톱 서비스입니다."
+    b: "데스크톱 서비스입니다."
+    c: "이동성이 없습니다."

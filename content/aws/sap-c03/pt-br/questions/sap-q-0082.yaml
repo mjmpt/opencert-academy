@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "A avaliação encontra doze ferramentas redundantes de relatórios, que atendem aos mesmos cinco usuários, sem função única de negócio."
 question: "Qual padrão de migração se aplica a esses sistemas?"
 options:
-  - { id: a, text: "Refatorar cada ferramenta num microsserviço serverless" }
-  - { id: b, text: "Aposentar as ferramentas redundantes e consolidar a necessidade sobrevivente" }
+  - { id: a, text: "Relocalizar as ferramentas num novo rack de data center" }
+  - { id: b, text: "Refatorar cada ferramenta num microsserviço serverless" }
   - { id: c, text: "Re-hospedar as doze sem alterações, para preservar cada recurso" }
-  - { id: d, text: "Relocalizar as ferramentas num novo rack de data center" }
+  - { id: d, text: "Aposentar as ferramentas redundantes e consolidar a necessidade sobrevivente" }
 explanation:
   correct: "A aposentadoria remove sistemas redundantes descobertos na avaliação, encolhendo ondas e custo corrente, sem gasto de migração."
   wrong:
-    a: "Refatorar ferramentas redundantes investe em sistemas de que o negócio não precisa."
+    a: "Relocalizar racks não aborda a meta do programa de saída."
+    b: "Refatorar ferramentas redundantes investe em sistemas de que o negócio não precisa."
     c: "Re-hospedar as doze preserva o desperdício no ambiente em nuvem."
-    d: "Relocalizar racks não aborda a meta do programa de saída."

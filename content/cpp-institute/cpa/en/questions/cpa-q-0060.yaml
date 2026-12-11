@@ -9,17 +9,17 @@ lang: en
 scenario: "A recorder receives a pointer parameter and reassigns it locally before returning."
 question: "When record(int* slot) assigns slot = nullptr inside the body, what happens to the caller pointer variable handle?"
 options:
-  - { id: a, text: "handle also becomes nullptr" }
-  - { id: b, text: "handle is unchanged" }
-  - { id: c, text: "The pointee is deleted" }
-  - { id: d, text: "The call is ill formed" }
-answer: [b]
+  - { id: a, text: "The call is ill formed" }
+  - { id: b, text: "The pointee is deleted" }
+  - { id: c, text: "handle also becomes nullptr" }
+  - { id: d, text: "handle is unchanged" }
+answer: [d]
 explanation:
   correct: "Pointer parameters are copies of the address; reseating the copy leaves the caller pointer variable intact."
   wrong:
-    a: "The callee assignment changes only its private copy of the address value, not the caller handle variable."
-    c: "Assigning nullptr to a pointer copy releases nothing and destroys no object."
-    d: "Assigning to a pointer parameter variable inside the body is ordinary assignment to that local object."
+    a: "Assigning to a pointer parameter variable inside the body is ordinary assignment to that local object."
+    b: "Assigning nullptr to a pointer copy releases nothing and destroys no object."
+    c: "The callee assignment changes only its private copy of the address value, not the caller handle variable."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"

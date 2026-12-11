@@ -10,16 +10,16 @@ lang: en
 scenario: "A transport provider reports that 400 buses ran on schedule. Riders report that buses arrive but are too crowded to use at peak times."
 question: "Which pairing fits these facts?"
 options:
-  - { id: a, text: "Output is the outcome, so the provider has delivered value" }
-  - { id: b, text: "The 400 scheduled buses are outputs, while riders reaching their destination comfortably is the outcome they value" }
-  - { id: c, text: "Value exists whenever outputs are counted" }
+  - { id: a, text: "The 400 scheduled buses are outputs, while riders reaching their destination comfortably is the outcome they value" }
+  - { id: b, text: "Value exists whenever outputs are counted" }
+  - { id: c, text: "Output is the outcome, so the provider has delivered value" }
   - { id: d, text: "Crowding is a cost with no relation to value" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Outputs are products of activity. Outcomes are the results consumers experience, and value is judged against those outcomes."
   wrong:
-    a: "Scheduled buses describe production. Rider outcomes decide whether value was created."
-    c: "Counting outputs without outcomes can reward activity that consumers do not value."
+    b: "Counting outputs without outcomes can reward activity that consumers do not value."
+    c: "Scheduled buses describe production. Rider outcomes decide whether value was created."
     d: "Crowding reduces the outcome and therefore the value received. It is not a side issue."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154

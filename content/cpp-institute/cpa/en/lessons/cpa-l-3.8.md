@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-3.8]
 lang: en
 title: "Macros: parameterised and non-parameterised expansion"
-summary: "['A non-parameterised macro replaces its name with a fixed token sequence.', 'A parameterised macro substitutes argument token sequences into its body.', 'Expansion is textual and happens before parsing and type checking.', 'Arguments are evaluated each time the macro body mentions the parameter text.', 'const, inline functions and templates replace macros for typed code.']"
+summary: "A non-parameterised macro replaces its name with a fixed token sequence. A parameterised macro substitutes argument token sequences into its body. Expansion is textual and happens before parsing and type checking. Arguments are evaluated each time the macro body mentions the parameter text. const, inline functions and templates replace macros for typed code."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

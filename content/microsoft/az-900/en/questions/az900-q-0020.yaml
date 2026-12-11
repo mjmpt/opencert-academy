@@ -15,8 +15,8 @@ question: >
   Where should the team look first?
 options:
   - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "The Azure pricing calculator" }
+  - { id: b, text: "The Azure pricing calculator" }
+  - { id: c, text: "Azure Advisor" }
   - { id: d, text: "Azure Policy compliance" }
 answer: [a]
 explanation:
@@ -25,8 +25,8 @@ explanation:
     maintenance and health advisories for the services and regions you use, and
     can send alerts.
   wrong:
-    b: Advisor gives best practice recommendations, not live incident status.
-    c: The pricing calculator estimates costs. It has no health information.
+    b: The pricing calculator estimates costs. It has no health information.
+    c: Advisor gives best practice recommendations, not live incident status.
     d: Policy compliance shows which resources break your rules, not Azure outages.
 
 sources:

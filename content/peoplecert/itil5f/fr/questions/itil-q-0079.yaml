@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une revue de porte d'étape doit décider s'il faut continuer un projet de changement de service. La preuve montre une formation incomplète et des rotations de support non pourvues, alors que les jalons de construction sont verts."
 question: "Quelle décision suit ensemble la logique PRINCE2 et ITIL ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Continuer, puisque la construction est verte" }
-  - { id: b, text: "Escalader à l'intérieur des tolérances ou mettre en pause à la porte, car la préparation opérationnelle fait partie de la fourniture d'un changement de service viable" }
-  - { id: c, text: "Transférer les risques en silence à l'équipe de service" }
+  - { id: a, text: "Transférer les risques en silence à l'équipe de service" }
+  - { id: b, text: "Continuer, puisque la construction est verte" }
+  - { id: c, text: "Escalader à l'intérieur des tolérances ou mettre en pause à la porte, car la préparation opérationnelle fait partie de la fourniture d'un changement de service viable" }
   - { id: d, text: "Couper le travail de préparation pour protéger la date" }
 explanation:
   correct: "La gouvernance par étapes existe pour arrêter ou corriger le travail sur la preuve. La préparation détermine si la transition réussira, donc une construction verte seule ne peut pas justifier la continuation."
   wrong:
-    a: "La couleur d'un jalon ignore les risques de mise en service que les portes d'étape existent pour attraper."
-    c: "Un transfert silencieux de risques exporte les défauts du projet dans les opérations."
+    a: "Un transfert silencieux de risques exporte les défauts du projet dans les opérations."
+    b: "La couleur d'un jalon ignore les risques de mise en service que les portes d'étape existent pour attraper."
     d: "Couper la préparation protège une date en sacrifiant le résultat."

@@ -3,7 +3,7 @@ id: dbx-l-4.9
 exam: dbx-genai
 lang: pt-br
 title: "Identificar cargas de inferência em lote e aplicar ai_query corretamente"
-summary: "['Inferência em lote aplica modelos a tabelas dentro de uma janela de conclusão.', 'ai_query invoca endpoints governados por expressão SQL por linha.', 'Chamadas estilo fundação usam o endpoint e formato de pedido documentados.', 'Amostragem, custo, permissões e registro de falhas completam o desenho.', 'Chat interativo e lote durante a noite são formatos diferentes de carga.']"
+summary: "Inferência em lote aplica modelos a tabelas dentro de uma janela de conclusão. ai_query invoca endpoints governados por expressão SQL por linha. Chamadas estilo fundação usam o endpoint e formato de pedido documentados. Amostragem, custo, permissões e registro de falhas completam o desenho. Chat interativo e lote durante a noite são formatos diferentes de carga."
 ---
 ## Cenário
 

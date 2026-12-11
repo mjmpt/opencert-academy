@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma empresa precisa levar 70 TB para o Azure a partir de um local com um link de internet lento."
 question: "Qual é a melhor opção?"
 options:
-  - { id: a, text: "AzCopy pelo link existente" }
-  - { id: b, text: "Envios pelo Storage Explorer" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "AzCopy pelo link existente" }
+  - { id: c, text: "Envios pelo Storage Explorer" }
   - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "O Data Box envia um dispositivo físico para mover grandes volumes de dados offline."
   wrong:
-    a: "Semanas ou mais."
-    b: "Mesmo link, mais lento."
-    c: "Continua usando a rede."
+    a: "Continua usando a rede."
+    b: "Semanas ou mais."
+    c: "Mesmo link, mais lento."

@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um front end web precisa repassar trabalhos de pedidos a um worker em segundo plano sem esperar por ele."
 question: "Qual serviço de armazenamento se encaixa?"
 options:
-  - { id: a, text: "Azure Disks" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Blobs na camada Archive" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queues" }
+  - { id: c, text: "Blobs na camada Archive" }
+  - { id: d, text: "Azure Disks" }
 explanation:
   correct: "O Queue Storage guarda mensagens para que os componentes trabalhem de forma assíncrona."
   wrong:
-    a: "Armazenamento em bloco para VMs."
-    b: "Compartilhamentos de arquivos."
-    d: "Armazenamento offline."
+    a: "Compartilhamentos de arquivos."
+    c: "Armazenamento offline."
+    d: "Armazenamento em bloco para VMs."

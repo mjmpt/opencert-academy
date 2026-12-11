@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel avantage du cloud répond à ce besoin ?
 options:
-  - { id: a, text: "La sécurité et la gouvernance, grâce à des modèles et des stratégies appliqués partout" }
+  - { id: a, text: "L'évolutivité, grâce aux groupes de machines virtuelles identiques" }
   - { id: b, text: "La haute disponibilité, grâce aux zones de disponibilité" }
-  - { id: c, text: "L'évolutivité, grâce aux groupes de machines virtuelles identiques" }
-  - { id: d, text: "Le modèle basé sur la consommation, grâce à la tarification au paiement à l'utilisation" }
+  - { id: c, text: "Le modèle basé sur la consommation, grâce à la tarification au paiement à l'utilisation" }
+  - { id: d, text: "La sécurité et la gouvernance, grâce à des modèles et des stratégies appliqués partout" }
 explanation:
   correct: >
     Le cloud vous permet de définir des normes une seule fois et de les appliquer à chaque déploiement. Les modèles déploient les ressources de la même manière à chaque fois, et les stratégies bloquent ou signalent les paramètres qui enfreignent les règles de l'entreprise.
   wrong:
+    a: Les groupes de machines virtuelles identiques ajoutent et suppriment des instances de machines virtuelles. Ils ne vérifient pas si les paramètres suivent les règles de l'entreprise.
     b: Les zones de disponibilité maintiennent un service en marche en cas de panne d'un centre de données. Elles n'appliquent pas de paramètres.
-    c: Les groupes de machines virtuelles identiques ajoutent et suppriment des instances de machines virtuelles. Ils ne vérifient pas si les paramètres suivent les règles de l'entreprise.
-    d: Le paiement à l'utilisation modifie la façon dont vous payez, et non si les déploiements respectent les normes de sécurité.
+    c: Le paiement à l'utilisation modifie la façon dont vous payez, et non si les déploiements respectent les normes de sécurité.

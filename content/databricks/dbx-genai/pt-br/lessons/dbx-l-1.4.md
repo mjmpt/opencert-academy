@@ -3,7 +3,7 @@ id: dbx-l-1.4
 exam: dbx-genai
 lang: pt-br
 title: "Traduzir objetivos de negócio em entradas e saídas de pipeline"
-summary: "['Objetivos de negócio se tornam três listas: entradas, saídas e condições de recusa.', 'Toda saída precisa de um consumidor e de uma verificação que prove sua correção.', 'Entrada em tempo de execução, entrada de conhecimento e dados de controle pertencem a classes separadas.', 'O entregável é uma descrição a partir da qual outro engenheiro possa construir sem nova entrevista com o patrocinador.', 'Escolhas de ferramentas e modelo são julgadas pelas listas, nunca antes delas.']"
+summary: "Objetivos de negócio se tornam três listas: entradas, saídas e condições de recusa. Toda saída precisa de um consumidor e de uma verificação que prove sua correção. Entrada em tempo de execução, entrada de conhecimento e dados de controle pertencem a classes separadas. O entregável é uma descrição a partir da qual outro engenheiro possa construir sem nova entrevista com o patrocinador. Escolhas de ferramentas e modelo são julgadas pelas listas, nunca antes delas."
 ---
 ## Cenário
 

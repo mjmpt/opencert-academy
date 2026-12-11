@@ -5,12 +5,12 @@ scenario: "Una vecchia applicazione spostata su una VM di Azure richiede l'aggiu
 question: "Cosa dovrebbero utilizzare?"
 options:
   - { id: a, text: "Accesso condizionale" }
-  - { id: b, text: "Entra B2B" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure RBAC" }
+  - { id: b, text: "Azure RBAC" }
+  - { id: c, text: "Entra B2B" }
+  - { id: d, text: "Microsoft Entra Domain Services" }
 explanation:
   correct: "Entra Domain Services fornisce un dominio gestito con funzionalità di Active Directory classiche."
   wrong:
     a: "Criteri di accesso."
-    b: "Utenti esterni."
-    d: "Autorizzazioni per le risorse."
+    b: "Autorizzazioni per le risorse."
+    c: "Utenti esterni."

@@ -13,19 +13,19 @@ scenario: >
 question: >
   Which cloud characteristic addresses the finance lead's concern?
 options:
-  - { id: a, text: "The consumption-based model, which turns up-front capital spending into operational spending" }
-  - { id: b, text: "Region pairs, which halve the cost of a second datacenter" }
-  - { id: c, text: "Reserved capacity bought for three years in advance" }
+  - { id: a, text: "Region pairs, which halve the cost of a second datacenter" }
+  - { id: b, text: "Reserved capacity bought for three years in advance" }
+  - { id: c, text: "The consumption-based model, which turns up-front capital spending into operational spending" }
   - { id: d, text: "A private cloud built in the startup's own office" }
-answer: [a]
+answer: [c]
 explanation:
   correct: >
     With the consumption-based model you pay for the resources you use, with no
     up-front hardware purchase. Spending becomes an operational expense that falls
     when usage falls.
   wrong:
-    b: Region pairs are about resilience and update order, not about avoiding a hardware purchase.
-    c: A three-year commitment is the kind of up-front obligation the finance lead wants to avoid.
+    a: Region pairs are about resilience and update order, not about avoiding a hardware purchase.
+    b: A three-year commitment is the kind of up-front obligation the finance lead wants to avoid.
     d: A private cloud on premises needs the hardware purchase the startup cannot afford.
 
 sources:

@@ -14,20 +14,20 @@ scenario: >
 question: >
   Which two responsibilities stay with the law firm? Choose two.
 options:
-  - { id: a, text: "Physical security of the datacenter" }
-  - { id: b, text: "The information and data stored in the service" }
-  - { id: c, text: "User accounts and identities" }
-  - { id: d, text: "Patching the mail server operating system" }
-  - { id: e, text: "Maintaining the network switches" }
-answer: [b, c]
+  - { id: a, text: "The information and data stored in the service" }
+  - { id: b, text: "Physical security of the datacenter" }
+  - { id: c, text: "Maintaining the network switches" }
+  - { id: d, text: "User accounts and identities" }
+  - { id: e, text: "Patching the mail server operating system" }
+answer: [a, d]
 explanation:
   correct: >
     Whatever the service type, the customer always keeps responsibility for its
     information and data, its devices, and its accounts and identities.
   wrong:
-    a: Physical security of the datacenter is always Microsoft's job.
-    d: In SaaS the provider runs and patches the operating system.
-    e: Network hardware in the datacenter belongs to the provider.
+    b: Physical security of the datacenter is always Microsoft's job.
+    c: Network hardware in the datacenter belongs to the provider.
+    e: In SaaS the provider runs and patches the operating system.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility

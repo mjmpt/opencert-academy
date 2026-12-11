@@ -12,15 +12,15 @@ question: "Which complementary correction is needed?"
 options:
   - { id: a, text: "Measure development alone, harder" }
   - { id: b, text: "Shared service objectives and operability in the definition of done, with incident and problem feedback into the backlog" }
-  - { id: c, text: "Transfer all operations staff into development" }
-  - { id: d, text: "Stop measuring incidents to reduce conflict" }
+  - { id: c, text: "Stop measuring incidents to reduce conflict" }
+  - { id: d, text: "Transfer all operations staff into development" }
 answer: [b]
 explanation:
   correct: "Complementarity requires joint objectives, operability built into delivery, and failure feedback loops into product work."
   wrong:
     a: "Local metrics caused the wall. Hardening one side deepens it."
-    c: "Boundary movement without shared objectives changes little."
-    d: "Hiding incident data destroys the feedback both frameworks need."
+    c: "Hiding incident data destroys the feedback both frameworks need."
+    d: "Boundary movement without shared objectives changes little."
 sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil
     title: "ITIL FAQ (PeopleCert)"

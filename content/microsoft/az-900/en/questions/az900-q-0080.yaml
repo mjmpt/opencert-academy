@@ -10,16 +10,16 @@ scenario: "An admin wants to deploy and manage resources from the portal, CLI, A
 question: "Which cloud benefit is this?"
 options:
   - { id: a, text: "Manageability" }
-  - { id: b, text: "Reliability" }
+  - { id: b, text: "Scalability" }
   - { id: c, text: "Predictability" }
-  - { id: d, text: "Scalability" }
+  - { id: d, text: "Reliability" }
 answer: [a]
 explanation:
   correct: "Manageability covers management of the cloud (scaling, monitoring, templates) and management in the cloud (portal, CLI, APIs)."
   wrong:
-    b: "About recovery from failure."
+    b: "About capacity."
     c: "About forecasting."
-    d: "About capacity."
+    d: "About recovery from failure."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
     title: "Describe the benefits of using cloud services (Microsoft Learn training module)"

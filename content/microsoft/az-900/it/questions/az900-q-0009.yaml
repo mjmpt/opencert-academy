@@ -4,13 +4,13 @@ lang: it
 scenario: "Un gruppo manifatturiero ha 40 sottoscrizioni di Azure, una per stabilimento. La sicurezza vuole le stesse regole di accesso e criteri su ogni sottoscrizione, comprese quelle create l'anno prossimo, senza doverle assegnare 40 volte."
 question: "Dove dovrebbero essere assegnate le regole?"
 options:
-  - { id: a, text: "Su ciascun resource group in ogni sottoscrizione" }
-  - { id: b, text: "Su un management group che contiene tutte le sottoscrizioni degli stabilimenti" }
-  - { id: c, text: " sugli account di archiviazione di ciascuno stabilimento" }
+  - { id: a, text: "Su un management group che contiene tutte le sottoscrizioni degli stabilimenti" }
+  - { id: b, text: " sugli account di archiviazione di ciascuno stabilimento" }
+  - { id: c, text: "Su ciascun resource group in ogni sottoscrizione" }
   - { id: d, text: "Su una singola sottoscrizione, che poi le applica alle altre 39" }
 explanation:
   correct: "I management group si trovano sopra le sottoscrizioni. L'accesso e i criteri assegnati a un management group vengono ereditati da ogni sottoscrizione in esso contenuta, comprese le sottoscrizioni aggiunte successivamente."
   wrong:
-    a: L'assegnazione su ogni resource group è il lavoro ripetuto che la sicurezza vuole evitare.
-    c: Gli account di archiviazione sono risorse individuali. Le regole applicate lì non raggiungono nient'altro.
+    b: Gli account di archiviazione sono risorse individuali. Le regole applicate lì non raggiungono nient'altro.
+    c: L'assegnazione su ogni resource group è il lavoro ripetuto che la sicurezza vuole evitare.
     d: Le sottoscrizioni non passano assegnazioni ad altre sottoscrizioni. L'ereditarietà scorre solo verso il basso.

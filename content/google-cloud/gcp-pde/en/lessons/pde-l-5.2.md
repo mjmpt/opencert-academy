@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.2]
 lang: en
 title: "Designing automation and repeatability: infrastructure as code with Terraform"
-summary: "['Declarative configuration makes environments reproducible.', 'Remote locked state is production data requiring protection.', 'Versioned modules converge patterns across projects.', 'Variables carry environment facts, modules carry patterns.', 'Reviewed plans and drift checks keep reality honest.']"
+summary: "Declarative configuration makes environments reproducible. Remote locked state is production data requiring protection. Versioned modules converge patterns across projects. Variables carry environment facts, modules carry patterns. Reviewed plans and drift checks keep reality honest."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/docs/terraform/terraform-overview

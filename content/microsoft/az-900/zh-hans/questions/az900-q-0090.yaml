@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "美国联邦机构需要一个由经过筛查的美国人员运营且与公共云隔离的 Azure 环境。"
 question: "它应该使用什么？"
 options:
-  - { id: a, text: "美国的一个区域对" }
-  - { id: b, text: "可用性区域" }
+  - { id: a, text: "Azure Government" }
+  - { id: b, text: "美国的一个区域对" }
   - { id: c, text: "由世纪互联运营的 Azure" }
-  - { id: d, text: "Azure Government" }
+  - { id: d, text: "可用性区域" }
 explanation:
   correct: "Azure Government 是专为美国政府机构及其合作伙伴打造的主权云。"
   wrong:
-    a: "仍然是公共 Azure。"
-    b: "在公共区域内。"
+    b: "仍然是公共 Azure。"
     c: "用于中国。"
+    d: "在公共区域内。"

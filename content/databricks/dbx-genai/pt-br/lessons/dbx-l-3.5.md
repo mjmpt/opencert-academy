@@ -3,7 +3,7 @@ id: dbx-l-3.5
 exam: dbx-genai
 lang: pt-br
 title: "Criar prompts que ajustam respostas de uma linha de base a uma saída desejada"
-summary: "['O ajuste de linha de base a desejado muda a apresentação, e não o contrato da tarefa.', 'Invariantes de fundamentação e recusa permanecem fixos entre versões de prompt.', 'Um exemplo alvo especifica o formato desejado melhor do que adjetivos de estilo.', 'Uma variável de cada vez mantém regressões atribuíveis.', 'Fatos e apresentação são pontuados separadamente no mesmo conjunto rotulado.']"
+summary: "O ajuste de linha de base a desejado muda a apresentação, e não o contrato da tarefa. Invariantes de fundamentação e recusa permanecem fixos entre versões de prompt. Um exemplo alvo especifica o formato desejado melhor do que adjetivos de estilo. Uma variável de cada vez mantém regressões atribuíveis. Fatos e apresentação são pontuados separadamente no mesmo conjunto rotulado."
 ---
 ## Cenário
 

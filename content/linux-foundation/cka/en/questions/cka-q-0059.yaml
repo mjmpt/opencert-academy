@@ -10,18 +10,18 @@ lang: en
 scenario: "A canary HTTPRoute must send ten percent of traffic to the new backend version."
 question: "Type the backend weight value for the canary backend: ____"
 options:
-  - { id: a, text: "weight: 10" }
-  - { id: b, text: "weight: 90" }
-  - { id: c, text: "weight: 0.1" }
+  - { id: a, text: "weight: 0.1" }
+  - { id: b, text: "weight: 10" }
+  - { id: c, text: "weight: 90" }
   - { id: d, text: "percent: 10" }
-answer: [a]
+answer: [b]
 accept:
   - "weight: 10"
 explanation:
   correct: "Gateway API weights are integers summing across backends, so a ten percent canary carries weight 10 beside 90 stable."
   wrong:
-    b: "90 is the stable majority share, not the canary slice asked."
-    c: "Fractional 0.1 is not integer weight grammar here."
+    a: "Fractional 0.1 is not integer weight grammar here."
+    c: "90 is the stable majority share, not the canary slice asked."
     d: "percent is not the backendRefs weight field name."
 sources:
   - url: https://gateway-api.sigs.k8s.io/

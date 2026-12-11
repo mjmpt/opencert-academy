@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-1.5]
 lang: en
 title: "Defining and ordering tools for multi-stage reasoning"
-summary: "['Multi-stage reasoning is a set of contracted tools in dependency order.', 'A stage that needs a value must run after the stage that produces that value.', 'Structured handoffs preserve identifiers and prevent paraphrase drift.', 'Drafting and acting come last, after evidence and checks are complete.', 'One leap model call is the failure mode this design pattern avoids.']"
+summary: "Multi-stage reasoning is a set of contracted tools in dependency order. A stage that needs a value must run after the stage that produces that value. Structured handoffs preserve identifiers and prevent paraphrase drift. Drafting and acting come last, after evidence and checks are complete. One leap model call is the failure mode this design pattern avoids."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/

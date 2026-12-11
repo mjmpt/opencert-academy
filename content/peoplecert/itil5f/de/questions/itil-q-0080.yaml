@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Nutzenfall nahm 30 Prozent Einsparung an Bearbeitungszeit an. Zu Beginn des Projekts wurde keine Baseline aufgezeichnet, sodass die Prüfung nach dem Projekt die Behauptung nicht testen kann."
 question: "Welche Lehre aus dem Lebenszyklus muss erfasst werden?"
 options:
-  - { id: a, text: "Baselines gehören nur zu Finanzprüfungen" }
-  - { id: b, text: "Projekte müssen zu Beginn Baselines zu Serviceergebnissen aufzeichnen, sodass der Betrieb in ITIL und kontinuierliche Verbesserung Nutzen nach der Übergabe beweisen können" }
-  - { id: c, text: "Nutzen wird angenommen und niemals gemessen" }
+  - { id: a, text: "Projekte müssen zu Beginn Baselines zu Serviceergebnissen aufzeichnen, sodass der Betrieb in ITIL und kontinuierliche Verbesserung Nutzen nach der Übergabe beweisen können" }
+  - { id: b, text: "Nutzen wird angenommen und niemals gemessen" }
+  - { id: c, text: "Baselines gehören nur zu Finanzprüfungen" }
   - { id: d, text: "Der PRINCE2 Abschluss ersetzt die Nutzenprüfung" }
 explanation:
   correct: "Nutzenbeweis braucht eine Vorher Baseline, die in den Servicebetrieb übernommen wird. Ohne sie können Abschlussmeinungen nicht zu Belegen werden."
   wrong:
-    a: "Baselines sind Ergebnisbelege für laufende Serviceentscheidungen und nicht nur Prüfungsartefakte."
-    c: "Angenommene Nutzen sind die Art, wie schwache Fälle überleben. Messung ist die Korrektur."
+    b: "Angenommene Nutzen sind die Art, wie schwache Fälle überleben. Messung ist die Korrektur."
+    c: "Baselines sind Ergebnisbelege für laufende Serviceentscheidungen und nicht nur Prüfungsartefakte."
     d: "Der Abschluss überträgt die Verantwortung. Die Nutzenprüfung danach testet den Fall."

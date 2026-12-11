@@ -4,13 +4,13 @@ lang: ja
 scenario: "ある Linux 運用チームは、すべてのオートメーションを Bash スクリプトとして記述しています。Linux、macOS、Windows で実行でき、それらのスクリプトに自然に組み込める Azure 用のコマンドライン ツールを求めています。"
 question: "どのツールが最も自然な選択肢ですか。"
 options:
-  - { id: a, text: "az で始まるコマンドを使用する Azure CLI" }
-  - { id: b, text: "Azure ポータル" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure ポータル" }
+  - { id: d, text: "az で始まるコマンドを使用する Azure CLI" }
 explanation:
   correct: "Azure CLI はクロスプラットフォームのコマンドライン ツールです。その az コマンドは、Bash スクリプトに直接組み込むことができます。Azure PowerShell でも同じタスクを実行できますが、CLI は Bash チームにとって自然な選択肢です。"
   wrong:
-    b: "ポータルはグラフィカルな Web コンソールであり、スクリプト ツールではありません。"
-    c: "Azure Arc は、Azure 外のサーバーを Azure 管理下に持ち込みます。コマンドライン ツールではありません。"
-    d: "Purview はデータをガバナンスします。リソース管理のスクリプト作成には使用されません。"
+    a: "Purview はデータをガバナンスします。リソース管理のスクリプト作成には使用されません。"
+    b: "Azure Arc は、Azure 外のサーバーを Azure 管理下に持ち込みます。コマンドライン ツールではありません。"
+    c: "ポータルはグラフィカルな Web コンソールであり、スクリプト ツールではありません。"

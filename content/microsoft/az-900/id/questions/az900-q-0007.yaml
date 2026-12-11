@@ -8,12 +8,12 @@ question: >
 options:
   - { id: a, text: "Menempatkan VM di availability zones yang berbeda dalam region tersebut" }
   - { id: b, text: "Memindahkan kedua VM ke sovereign region" }
-  - { id: c, text: "Menempatkan kedua VM dalam resource group baru" }
-  - { id: d, text: "Menambahkan resource lock ke kedua VM" }
+  - { id: c, text: "Menambahkan resource lock ke kedua VM" }
+  - { id: d, text: "Menempatkan kedua VM dalam resource group baru" }
 explanation:
   correct: >
     Availability zones adalah lokasi terpisah secara fisik dalam suatu region, masing-masing dengan daya, pendinginan, dan jaringan yang independen. VM di zona berbeda dapat bertahan dari kehilangan satu pusat data tanpa meninggalkan region.
   wrong:
     b: Sovereign region melayani kebutuhan kepatuhan tertentu. Region tersebut tidak menyebarkan VM di beberapa gedung.
-    c: Resource group adalah wadah manajemen dan tidak menyatakan apa pun tentang penempatan fisik.
-    d: Resource lock mencegah penghapusan atau perubahan. Ini tidak melindungi terhadap kegagalan fasilitas.
+    c: Resource lock mencegah penghapusan atau perubahan. Ini tidak melindungi terhadap kegagalan fasilitas.
+    d: Resource group adalah wadah manajemen dan tidak menyatakan apa pun tentang penempatan fisik.

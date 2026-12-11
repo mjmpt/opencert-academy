@@ -5,12 +5,12 @@ scenario: "Une ancienne application migrée vers une machine virtuelle Azure né
 question: "Que devez-vous utiliser ?"
 options:
   - { id: a, text: "Accès conditionnel" }
-  - { id: b, text: "Entra B2B" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure RBAC" }
+  - { id: b, text: "Azure RBAC" }
+  - { id: c, text: "Entra B2B" }
+  - { id: d, text: "Microsoft Entra Domain Services" }
 explanation:
   correct: "Entra Domain Services fournit un domaine géré doté des fonctionnalités classiques d'AD."
   wrong:
     a: "Stratégies de connexion."
-    b: "Utilisateurs externes."
-    d: "Autorisations sur les ressources."
+    b: "Autorisations sur les ressources."
+    c: "Utilisateurs externes."

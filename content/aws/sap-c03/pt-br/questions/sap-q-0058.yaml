@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Dois tenants usam um único assistente. Um tenant fornece um prompt que faz a recuperação devolver uma passagem de um manual de outro tenant, e o modelo a cita."
 question: "Onde o isolamento falhou, e onde ele deve ser corrigido?"
 options:
-  - { id: a, text: "No balanceador de carga, adicionando sessões fixas" }
-  - { id: b, text: "Na filtragem da recuperação e na construção do contexto, delimitando a recuperação e os caches por tenant, antes que o contexto chegue ao modelo" }
-  - { id: c, text: "No cronograma de backup do banco de dados" }
+  - { id: a, text: "Na filtragem da recuperação e na construção do contexto, delimitando a recuperação e os caches por tenant, antes que o contexto chegue ao modelo" }
+  - { id: b, text: "No cronograma de backup do banco de dados" }
+  - { id: c, text: "No balanceador de carga, adicionando sessões fixas" }
   - { id: d, text: "Na ordenação do grupo de regras do WAF" }
 explanation:
   correct: "O isolamento entre tenants para sistemas generativos vive nos filtros de recuperação, nas chaves de cache e na montagem do prompt, porque qualquer passagem colocada no contexto pode ser citada."
   wrong:
-    a: "Sessões fixas não controlam quais documentos a recuperação devolve."
-    c: "O cronograma de backups não tem relação com o vazamento na construção do contexto."
+    b: "O cronograma de backups não tem relação com o vazamento na construção do contexto."
+    c: "Sessões fixas não controlam quais documentos a recuperação devolve."
     d: "A ordenação do WAF não delimita a recuperação de documentos por tenant."

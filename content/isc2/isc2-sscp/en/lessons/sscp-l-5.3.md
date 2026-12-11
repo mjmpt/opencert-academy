@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-5.3]
 lang: en
 title: "Secure protocols: TLS, IPsec, SSH and authenticated channels"
-summary: "['Secure protocols combine authentication, key exchange, encryption and integrity for channels.', 'TLS protects application sessions, IPsec protects network packets, and SSH protects remote administration.', 'Configuration floors matter more than negotiation features left open to downgrade.', 'Certificate validation and endpoint identity decide whether encryption reaches the right party.', 'Protocol health needs monitoring for obsolete versions, weak suites and expired certificates.']"
+summary: "Secure protocols combine authentication, key exchange, encryption and integrity for channels. TLS protects application sessions, IPsec protects network packets, and SSH protects remote administration. Configuration floors matter more than negotiation features left open to downgrade. Certificate validation and endpoint identity decide whether encryption reaches the right party. Protocol health needs monitoring for obsolete versions, weak suites and expired certificates."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/52/r2/final

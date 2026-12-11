@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-5.1]
 lang: en
 title: "Preparing for assessment: scope, plans and assessor independence"
-summary: "['Preparation converts assessment into a managed engagement.', 'Scope must match boundary and tailored control claims.', 'Independence safeguards credibility of findings.', 'Access and evidence logistics decide efficiency.', 'Readiness decisions surface gaps before testing.']"
+summary: "Preparation converts assessment into a managed engagement. Scope must match boundary and tailored control claims. Independence safeguards credibility of findings. Access and evidence logistics decide efficiency. Readiness decisions surface gaps before testing."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

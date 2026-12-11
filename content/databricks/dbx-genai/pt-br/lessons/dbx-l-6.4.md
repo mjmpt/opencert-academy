@@ -3,7 +3,7 @@ id: dbx-l-6.4
 exam: dbx-genai
 lang: pt-br
 title: "Usar registro de inferência para avaliar desempenho de aplicação RAG implantada"
-summary: "['O registro de inferência registra pedidos ao vivo, evidência e respostas por versão.', 'Identificadores recuperados separam falhas de atualidade de falhas de geração.', 'Pontuadores amostrados sobre registros produzem tendências comparáveis de qualidade em produção.', 'Campos de registro ausentes limitam a capacidade de diagnóstico durante incidentes.', 'O alinhamento a eventos de mudança atribui regressões a lançamentos ou atualizações.']"
+summary: "O registro de inferência registra pedidos ao vivo, evidência e respostas por versão. Identificadores recuperados separam falhas de atualidade de falhas de geração. Pontuadores amostrados sobre registros produzem tendências comparáveis de qualidade em produção. Campos de registro ausentes limitam a capacidade de diagnóstico durante incidentes. O alinhamento a eventos de mudança atribui regressões a lançamentos ou atualizações."
 ---
 ## Cenário
 

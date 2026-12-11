@@ -3,7 +3,7 @@ id: sap-l-2.2b
 exam: sap-c03
 lang: es
 title: "Certificados, secretos y cifrado en tránsito: ACM, Secrets Manager y TLS"
-summary: "['ACM elimina la renovación manual de certificados en recursos de AWS.', 'Secrets Manager rota credenciales y las aplicaciones las obtienen en tiempo de ejecución.', 'La rotación solo funciona cuando los clientes refrescan credenciales de forma fiable.', 'El cifrado en tránsito debe cubrir segmentos internos, no solo el borde.', 'Parameter Store encaja en configuración; Secrets Manager encaja en credenciales rotativas.']"
+summary: "ACM elimina la renovación manual de certificados en recursos de AWS. Secrets Manager rota credenciales y las aplicaciones las obtienen en tiempo de ejecución. La rotación solo funciona cuando los clientes refrescan credenciales de forma fiable. El cifrado en tránsito debe cubrir segmentos internos, no solo el borde. Parameter Store encaja en configuración; Secrets Manager encaja en credenciales rotativas."
 ---
 
 ## Escenario

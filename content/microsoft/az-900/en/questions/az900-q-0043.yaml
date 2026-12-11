@@ -14,20 +14,20 @@ scenario: >
 question: >
   What is the simplest way to separate billing and access between the divisions?
 options:
-  - { id: a, text: "Create a separate subscription for each division" }
-  - { id: b, text: "Create one resource group per division in a shared subscription" }
-  - { id: c, text: "Deploy each division in a different region" }
-  - { id: d, text: "Apply a different tag to each division's resources" }
-answer: [a]
+  - { id: a, text: "Apply a different tag to each division's resources" }
+  - { id: b, text: "Create a separate subscription for each division" }
+  - { id: c, text: "Create one resource group per division in a shared subscription" }
+  - { id: d, text: "Deploy each division in a different region" }
+answer: [b]
 explanation:
   correct: >
     A subscription is both a billing boundary and an access control boundary.
     Separate subscriptions give each division its own invoice and its own
     administrators.
   wrong:
-    b: Resource groups help with access, but costs still land on one subscription invoice.
-    c: Regions are physical locations. They do not create separate invoices or access boundaries.
-    d: Tags can split cost reports, but they do not create separate invoices or block access.
+    a: Tags can split cost reports, but they do not create separate invoices or block access.
+    c: Resource groups help with access, but costs still land on one subscription invoice.
+    d: Regions are physical locations. They do not create separate invoices or access boundaries.
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure
     title: "Describe the core architectural components of Azure (Microsoft Learn training module)"

@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.6]
 lang: en
 title: "Implementing LLM guardrails to prevent negative outcomes"
-summary: "['Guardrails sit on trust boundaries where untrusted content enters or leaves.', 'Managed Databricks checks cover common AI risks without custom code.', 'Sensitive structured data can be masked while other risks are blocked.', 'Retrieved documents can carry injection and need source side defence.', 'Every guardrail row needs a stated action and trigger tests.']"
+summary: "Guardrails sit on trust boundaries where untrusted content enters or leaves. Managed Databricks checks cover common AI risks without custom code. Sensitive structured data can be masked while other risks are blocked. Retrieved documents can carry injection and need source side defence. Every guardrail row needs a stated action and trigger tests."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies

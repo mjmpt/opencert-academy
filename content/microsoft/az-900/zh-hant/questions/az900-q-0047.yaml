@@ -6,14 +6,14 @@ scenario: >
 question: >
   哪一種連線類型適合？
 options:
-  - { id: a, text: "透過 Azure VPN Gateway 的點對site VPN" }
-  - { id: b, text: "透過 Azure VPN Gateway 的站對site VPN" }
-  - { id: c, text: "Azure ExpressRoute" }
-  - { id: d, text: "虛擬網路對等互連" }
+  - { id: a, text: "Azure ExpressRoute" }
+  - { id: b, text: "虛擬網路對等互連" }
+  - { id: c, text: "透過 Azure VPN Gateway 的點對site VPN" }
+  - { id: d, text: "透過 Azure VPN Gateway 的站對site VPN" }
 explanation:
   correct: >
     點對站 VPN 可建立從單一裝置到 Azure 虛擬網路的加密通道。它適合個別的遠端使用者，且不需要內部部署 VPN 裝置。
   wrong:
-    b: 站對站透過內部部署 VPN 裝置（例如辦公室防火牆）連接整個網路。
-    c: ExpressRoute 是透過連線提供者的私有電路，遠超過一台筆記型電腦的需求。
-    d: 對等互連將 Azure 虛擬網路彼此連接，而不是將筆記型電腦連接到 Azure。
+    a: ExpressRoute 是透過連線提供者的私有電路，遠超過一台筆記型電腦的需求。
+    b: 對等互連將 Azure 虛擬網路彼此連接，而不是將筆記型電腦連接到 Azure。
+    d: 站對站透過內部部署 VPN 裝置（例如辦公室防火牆）連接整個網路。

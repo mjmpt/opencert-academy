@@ -3,7 +3,7 @@ id: dbx-l-4.6
 exam: dbx-genai
 lang: pt-br
 title: "Criar e consultar um índice Vector Search"
-summary: "['AI Search, anteriormente Vector Search, serve índices gerenciados sobre tabelas de origem.', 'Parâmetros de criação vinculam origem, chaves, embeddings e comportamento de sincronização.', 'Delta Sync mantém índices alinhados a tabelas governadas de fragmentos.', 'Parâmetros de consulta expressam filtros, colunas e profundidade medida em tempo de execução.', 'Índices são dependências versionadas da aplicação, e não estruturas de fundo.']"
+summary: "AI Search, anteriormente Vector Search, serve índices gerenciados sobre tabelas de origem. Parâmetros de criação vinculam origem, chaves, embeddings e comportamento de sincronização. Delta Sync mantém índices alinhados a tabelas governadas de fragmentos. Parâmetros de consulta expressam filtros, colunas e profundidade medida em tempo de execução. Índices são dependências versionadas da aplicação, e não estruturas de fundo."
 ---
 ## Cenário
 

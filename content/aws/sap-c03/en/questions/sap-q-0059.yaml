@@ -10,15 +10,15 @@ scenario: "A generative endpoint deployed for a pilot receives abusive traffic t
 question: "Which controls bound cost abuse at the model endpoint?"
 options:
   - { id: a, text: "Per tenant authentication, throttling and usage alarms in the API layer, with IAM scoped model invocation rights" }
-  - { id: b, text: "Unlimited public invocation with post month bill review" }
-  - { id: c, text: "Raising the model context window to absorb abuse" }
+  - { id: b, text: "Raising the model context window to absorb abuse" }
+  - { id: c, text: "Unlimited public invocation with post month bill review" }
   - { id: d, text: "Disabling CloudTrail for invocation APIs" }
 answer: [a]
 explanation:
   correct: "Authenticated per tenant throttles, spend alarms and scoped invocation permissions bound abuse velocity before the monthly bill arrives."
   wrong:
-    b: "Public unlimited invocation invites exactly the burn described."
-    c: "A larger context raises per request cost and worsens abuse economics."
+    b: "A larger context raises per request cost and worsens abuse economics."
+    c: "Public unlimited invocation invites exactly the burn described."
     d: "Disabling audit logging removes the evidence needed to attribute abuse."
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html

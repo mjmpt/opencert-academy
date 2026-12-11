@@ -9,15 +9,15 @@ scenario: >
 question: >
   Como a equipe deve organizar os recursos desde o início?
 options:
-  - { id: a, text: "Colocar todos os recursos do projeto em um grupo de recursos e depois excluir o grupo" }
-  - { id: b, text: "Colocar os recursos na mesma região e depois excluir a região" }
-  - { id: c, text: "Aplicar a mesma marca aos recursos e depois excluir a marca" }
-  - { id: d, text: "Criar um grupo de gerenciamento para o projeto e depois excluir o grupo de gerenciamento" }
+  - { id: a, text: "Criar um grupo de gerenciamento para o projeto e depois excluir o grupo de gerenciamento" }
+  - { id: b, text: "Aplicar a mesma marca aos recursos e depois excluir a marca" }
+  - { id: c, text: "Colocar todos os recursos do projeto em um grupo de recursos e depois excluir o grupo" }
+  - { id: d, text: "Colocar os recursos na mesma região e depois excluir a região" }
 explanation:
   correct: >
     Um grupo de recursos reúne recursos com o mesmo ciclo de vida. Excluir um grupo
     de recursos exclui todos os recursos dentro dele.
   wrong:
-    b: "Não é possível excluir uma região do Azure, e recursos de outros clientes estão nela."
-    c: "Excluir uma marca remove só o rótulo. Os recursos continuam."
-    d: "Grupos de gerenciamento contêm assinaturas, não recursos individuais, e excluir um não exclui recursos."
+    a: "Grupos de gerenciamento contêm assinaturas, não recursos individuais, e excluir um não exclui recursos."
+    b: "Excluir uma marca remove só o rótulo. Os recursos continuam."
+    d: "Não é possível excluir uma região do Azure, e recursos de outros clientes estão nela."

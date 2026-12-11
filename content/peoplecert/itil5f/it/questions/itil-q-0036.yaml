@@ -4,13 +4,13 @@ lang: it
 scenario: "Dopo il go live, il team dichiara il ciclo di vita finito all'erogazione. Un anno dopo nessuno possiede le idee di miglioramento dai ticket di supporto."
 question: "Quale errore del ciclo di vita è mostrato?"
 options:
-  - { id: a, text: "Nessuno. L'erogazione chiude il ciclo di vita" }
+  - { id: a, text: "Il miglioramento appartiene solo al progetto originale" }
   - { id: b, text: "Esercire, erogare e supportare continuano il ciclo di vita e alimentano il miglioramento. Fermarsi all'erogazione abbandona il ciclo di apprendimento" }
   - { id: c, text: "I ticket di supporto sono irrilevanti per le attività del ciclo di vita" }
-  - { id: d, text: "Il miglioramento appartiene solo al progetto originale" }
+  - { id: d, text: "Nessuno. L'erogazione chiude il ciclo di vita" }
 explanation:
   correct: "I servizi continuano attraverso esercire, erogare e supportare, generando evidenze per miglioramento continuo e infine riprogettazione o ritiro."
   wrong:
-    a: "L'erogazione è un passaggio a valore continuo, non la fine della responsabilità."
+    a: "Il miglioramento è un componente permanente del sistema di valore, non una fase di progetto."
     c: "Le evidenze di supporto sono input primario del ciclo di vita per miglioramento e riscoperta."
-    d: "Il miglioramento è un componente permanente del sistema di valore, non una fase di progetto."
+    d: "L'erogazione è un passaggio a valore continuo, non la fine della responsabilità."

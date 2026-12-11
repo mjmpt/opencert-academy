@@ -10,17 +10,17 @@ lang: en
 scenario: "After go live, the team declares the lifecycle finished at delivery. A year later nobody owns improvement ideas from support tickets."
 question: "Which lifecycle error is shown?"
 options:
-  - { id: a, text: "None. Delivery ends the lifecycle" }
+  - { id: a, text: "Improvement belongs only to the original project" }
   - { id: b, text: "Operate, deliver, and support continue the lifecycle and feed improvement. Stopping at delivery abandons the learning loop" }
   - { id: c, text: "Support tickets are irrelevant to lifecycle activities" }
-  - { id: d, text: "Improvement belongs only to the original project" }
+  - { id: d, text: "None. Delivery ends the lifecycle" }
 answer: [b]
 explanation:
   correct: "Services continue through operate, deliver, and support, generating evidence for continual improvement and eventual redesign or retirement."
   wrong:
-    a: "Delivery is a handover into ongoing value, not the end of responsibility."
+    a: "Improvement is a permanent value system component, not a project phase."
     c: "Support evidence is prime lifecycle input for improvement and rediscovery."
-    d: "Improvement is a permanent value system component, not a project phase."
+    d: "Delivery is a handover into ongoing value, not the end of responsibility."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

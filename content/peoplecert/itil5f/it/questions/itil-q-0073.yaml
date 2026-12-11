@@ -5,12 +5,12 @@ scenario: "Le unità di una banca vogliono allargare l'uso dell'AI. La valutazio
 question: "Cosa indica il modello di capacità AI?"
 options:
   - { id: a, text: "Procedere ovunque perché lo strumentario è forte" }
-  - { id: b, text: "Correggere prima gli elementi più deboli (regole sui dati e campionamento della qualità) prima di allargare l'ambito" }
+  - { id: b, text: "Valutare solo la dimensione tecnologia" }
   - { id: c, text: "Vietare l'AI finché ogni elemento non è perfetto" }
-  - { id: d, text: "Valutare solo la dimensione tecnologia" }
+  - { id: d, text: "Correggere prima gli elementi più deboli (regole sui dati e campionamento della qualità) prima di allargare l'ambito" }
 explanation:
   correct: "La valutazione delle capacità trova l'elemento più debole. Allargare l'uso prima di correggere dati e misurazione scala rischio non gestito."
   wrong:
     a: "Uno strumentario forte non può compensare dati incontrollati e output non misurati."
+    b: "La capacità abbraccia insieme responsabilità, dati, strumentario, competenze e misurazione."
     c: "Il sequenziamento proporzionato batte sia la sconsideratezza sia i divieti totali."
-    d: "La capacità abbraccia insieme responsabilità, dati, strumentario, competenze e misurazione."

@@ -10,16 +10,16 @@ lang: en
 scenario: "A key-only rollout checklist is being executed."
 question: "Which two checks best protect the rollout? (Select two.)"
 options:
-  - { id: a, text: "Verify sshd -T effective authentication settings after changes" }
+  - { id: a, text: "Store private keys in the shared project directory" }
   - { id: b, text: "Prove BatchMode key logins for every administrator before disabling passwords" }
-  - { id: c, text: "Share one private key across the team for simplicity" }
-  - { id: d, text: "Store private keys in the shared project directory" }
-answer: [a, b]
+  - { id: c, text: "Verify sshd -T effective authentication settings after changes" }
+  - { id: d, text: "Share one private key across the team for simplicity" }
+answer: [b, c]
 explanation:
   correct: "Effective config verification plus per-user BatchMode proof makes rollout safe. Shared private keys destroy accountability and secrecy."
   wrong:
-    c: "Shared keys erase per-user attribution and invite theft."
-    d: "Shared directories expose identity material to the whole team."
+    a: "Shared directories expose identity material to the whole team."
+    d: "Shared keys erase per-user attribution and invite theft."
 sources:
   - url: https://man7.org/linux/man-pages/man1/ssh.1.html
     title: "ssh manual page (man7.org)"

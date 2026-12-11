@@ -5,12 +5,12 @@ scenario: "Uma falha recorrente de impressão é rastreada até um bug de driver
 question: "Como a causa documentada é chamada neste ponto? (Escolha uma.)"
 options:
   - { id: a, text: "Um incidente" }
-  - { id: b, text: "Um problema" }
-  - { id: c, text: "Um erro conhecido" }
-  - { id: d, text: "Um desastre" }
+  - { id: b, text: "Um erro conhecido" }
+  - { id: c, text: "Um desastre" }
+  - { id: d, text: "Um problema" }
 explanation:
   correct: "Assim que um problema é investigado e sua causa é documentada com uma gambiarra, o registro é um erro conhecido até que a correção permanente chegue."
   wrong:
     a: "Cada falha de impressão é um incidente. A causa subjacente documentada é o erro conhecido."
-    b: "Problema é a investigação dos incidentes. Erro conhecido é o estado depois que a causa raiz é registrada."
-    d: "Desastre descreve interrupção extrema. O cenário é uma falha recorrente contida."
+    c: "Desastre descreve interrupção extrema. O cenário é uma falha recorrente contida."
+    d: "Problema é a investigação dos incidentes. Erro conhecido é o estado depois que a causa raiz é registrada."

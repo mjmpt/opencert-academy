@@ -5,12 +5,12 @@ scenario: "新米管理者が、ブラウザベースのグラフィカルな方
 question: "どのツールが適していますか。"
 options:
   - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Azureポータル" }
-  - { id: c, text: "ARMテンプレートのJSON" }
-  - { id: d, text: "AzCopy" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Azureポータル" }
+  - { id: d, text: "ARMテンプレートのJSON" }
 explanation:
   correct: "Azureポータルは、ダッシュボードを備えたWebベースのグラフィカルコンソールです。"
   wrong:
     a: "コマンドラインツールです。"
-    c: "コードです。"
-    d: "データコピー用です。"
+    b: "データコピー用です。"
+    d: "コードです。"

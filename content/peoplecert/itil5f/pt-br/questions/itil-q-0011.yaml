@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um provedor de transporte relata que 400 ônibus circularam no horário. Passageiros relatam que os ônibus chegam, mas estão lotados demais para uso em horários de pico."
 question: "Qual combinação se encaixa nesses fatos? (Escolha uma.)"
 options:
-  - { id: a, text: "Saída é o resultado, então o provedor entregou valor" }
-  - { id: b, text: "Os 400 ônibus no horário são saídas, enquanto passageiros chegarem ao destino com conforto é o resultado que eles valorizam" }
-  - { id: c, text: "Valor existe sempre que saídas são contadas" }
+  - { id: a, text: "Os 400 ônibus no horário são saídas, enquanto passageiros chegarem ao destino com conforto é o resultado que eles valorizam" }
+  - { id: b, text: "Valor existe sempre que saídas são contadas" }
+  - { id: c, text: "Saída é o resultado, então o provedor entregou valor" }
   - { id: d, text: "Lotação é um custo sem relação com o valor" }
 explanation:
   correct: "Saídas são produtos da atividade. Resultados são os efeitos que os consumidores vivenciam, e o valor é julgado frente a esses resultados."
   wrong:
-    a: "Ônibus no horário descrevem produção. Resultados dos passageiros decidem se o valor foi criado."
-    c: "Contar saídas sem resultados pode recompensar atividade que os consumidores não valorizam."
+    b: "Contar saídas sem resultados pode recompensar atividade que os consumidores não valorizam."
+    c: "Ônibus no horário descrevem produção. Resultados dos passageiros decidem se o valor foi criado."
     d: "A lotação reduz o resultado e, portanto, o valor recebido. Ela não é um assunto paralelo."

@@ -10,15 +10,15 @@ lang: en
 scenario: "A service must never start even if pulled by dependencies during an incident freeze."
 question: "Which systemctl state enforces that?"
 options:
-  - { id: a, text: "disable" }
-  - { id: b, text: "mask" }
+  - { id: a, text: "mask" }
+  - { id: b, text: "disable" }
   - { id: c, text: "stop" }
   - { id: d, text: "reload" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Mask links the unit to /dev/null, hard-blocking starts from any source until unmasked."
   wrong:
-    a: "Disable only removes boot persistence. Dependencies can still start it."
+    b: "Disable only removes boot persistence. Dependencies can still start it."
     c: "Stop is runtime only. Boot or dependencies restart it."
     d: "Reload refreshes configuration of a running unit."
 sources:

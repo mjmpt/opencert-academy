@@ -9,17 +9,17 @@ lang: en
 scenario: "A team is told their new function app is \"serverless\"."
 question: "What does that mean?"
 options:
-  - { id: a, text: "The code runs without any servers at all" }
-  - { id: b, text: "The code must run on-premises" }
-  - { id: c, text: "The provider manages the servers and scaling, and you are billed for execution" }
-  - { id: d, text: "The app cannot scale" }
-answer: [c]
+  - { id: a, text: "The app cannot scale" }
+  - { id: b, text: "The code runs without any servers at all" }
+  - { id: c, text: "The code must run on-premises" }
+  - { id: d, text: "The provider manages the servers and scaling, and you are billed for execution" }
+answer: [d]
 explanation:
   correct: "In serverless computing the provider runs and scales the infrastructure; you focus on code."
   wrong:
-    a: "Servers exist; the provider manages them."
-    b: "Unrelated."
-    d: "Serverless scales automatically."
+    a: "Serverless scales automatically."
+    b: "Servers exist; the provider manages them."
+    c: "Unrelated."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview
     title: "Azure Functions overview (Microsoft Learn)"

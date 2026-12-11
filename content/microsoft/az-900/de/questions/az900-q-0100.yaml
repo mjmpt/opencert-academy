@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Unternehmen mit 30 Abonnements moechte eine Richtlinie auf alle gleichzeitig anwenden."
 question: "Wo sollte die Richtlinie zugewiesen werden?"
 options:
-  - { id: a, text: "Einer Verwaltungsgruppe, die die Abonnements enthaelt" }
+  - { id: a, text: "Einer Verfuegbarkeitszone" }
   - { id: b, text: "Jeder Ressource einzeln" }
-  - { id: c, text: "Einer Ressourcengruppe" }
-  - { id: d, text: "Einer Verfuegbarkeitszone" }
-answer: [a]
+  - { id: c, text: "Einer Verwaltungsgruppe, die die Abonnements enthaelt" }
+  - { id: d, text: "Einer Ressourcengruppe" }
+answer: [c]
 explanation:
   correct: "Richtlinien und Rollen fuer eine Verwaltungsgruppe werden von allen darunter liegenden Abonnements geerbt."
   wrong:
+    a: "Kein Verwaltungsumfang."
     b: "Zu viel Aufwand."
-    c: "Deckt nur eine Gruppe ab."
-    d: "Kein Verwaltungsumfang."
+    d: "Deckt nur eine Gruppe ab."

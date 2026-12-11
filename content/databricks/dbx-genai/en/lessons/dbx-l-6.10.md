@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.10]
 lang: en
 title: "Incorporating SME feedback to improve agent performance"
-summary: "['SME feedback improves agents only as labelled dataset cases.', 'Defect classes route fixes to owning components and owners.', 'Expert disagreement signals missing policy or source decisions.', 'Release gates over SME cases prove fixes and stop recurrence.', 'Monitoring harvests new expert failures into the same loop.']"
+summary: "SME feedback improves agents only as labelled dataset cases. Defect classes route fixes to owning components and owners. Expert disagreement signals missing policy or source decisions. Release gates over SME cases prove fixes and stop recurrence. Monitoring harvests new expert failures into the same loop."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring

@@ -4,13 +4,13 @@ lang: fr
 scenario: "L'équipe d'astreinte d'une boutique en ligne souhaite recevoir un message texte et un e-mail chaque fois que l'utilisation moyenne du processeur des machines virtuelles de paiement reste supérieure à 90 pour cent pendant 10 minutes."
 question: "Que doit configurer l'équipe dans Azure Monitor ?"
 options:
-  - { id: a, text: "Une règle d'alerte de métrique qui utilise un groupe d'actions" }
-  - { id: b, text: "Un verrou de ressource sur les machines virtuelles de paiement" }
-  - { id: c, text: "Une recommandation Azure Advisor" }
-  - { id: d, text: "Une étiquette nommée alert=cpu sur les machines virtuelles" }
+  - { id: a, text: "Une recommandation Azure Advisor" }
+  - { id: b, text: "Une étiquette nommée alert=cpu sur les machines virtuelles" }
+  - { id: c, text: "Un verrou de ressource sur les machines virtuelles de paiement" }
+  - { id: d, text: "Une règle d'alerte de métrique qui utilise un groupe d'actions" }
 explanation:
   correct: "Les alertes Azure Monitor évaluent des règles sur des métriques ou des journaux. Lorsque la règle se déclenche, un groupe d'actions envoie les notifications, telles que des SMS et des e-mails, ou lance une action automatisée."
   wrong:
-    b: "Un verrou empêche la suppression ou les modifications, il ne surveille pas le processeur."
-    c: "Azure Advisor fournit des recommandations périodiques et non des notifications en temps réel."
-    d: "Une étiquette est un libellé, elle ne déclenche pas de notifications par elle-même."
+    a: "Azure Advisor fournit des recommandations périodiques et non des notifications en temps réel."
+    b: "Une étiquette est un libellé, elle ne déclenche pas de notifications par elle-même."
+    c: "Un verrou empêche la suppression ou les modifications, il ne surveille pas le processeur."

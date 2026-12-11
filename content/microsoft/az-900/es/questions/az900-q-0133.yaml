@@ -4,13 +4,13 @@ lang: es
 scenario: "Un desarrollador debe crear y administrar recursos en un grupo de recursos, pero no debe otorgar acceso a otros."
 question: "¿Qué rol integrado en ese grupo de recursos encaja?"
 options:
-  - { id: a, text: "Contributor" }
-  - { id: b, text: "Owner" }
-  - { id: c, text: "Reader" }
-  - { id: d, text: "User Access Administrator" }
+  - { id: a, text: "User Access Administrator" }
+  - { id: b, text: "Reader" }
+  - { id: c, text: "Owner" }
+  - { id: d, text: "Contributor" }
 explanation:
   correct: "Contributor puede administrar los recursos, pero no puede asignar roles."
   wrong:
-    b: "Puede otorgar acceso."
-    c: "No puede cambiar los recursos."
-    d: "Solo administra el acceso."
+    a: "Solo administra el acceso."
+    b: "No puede cambiar los recursos."
+    c: "Puede otorgar acceso."

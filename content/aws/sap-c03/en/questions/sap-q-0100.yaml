@@ -10,16 +10,16 @@ scenario: "Drift detection reports weekly differences because incident responder
 question: "Which operating correction closes the drift loop?"
 options:
   - { id: a, text: "Ignore drift reports below a count threshold" }
-  - { id: b, text: "Restrict routine production console mutation by IAM, and require each emergency console change to be codified in the template or reverted with a follow up task" }
-  - { id: c, text: "Disable drift detection so reports stop" }
-  - { id: d, text: "Transfer stack ownership to the incident responders laptop" }
-answer: [b]
+  - { id: b, text: "Transfer stack ownership to the incident responders laptop" }
+  - { id: c, text: "Restrict routine production console mutation by IAM, and require each emergency console change to be codified in the template or reverted with a follow up task" }
+  - { id: d, text: "Disable drift detection so reports stop" }
+answer: [c]
 explanation:
   correct: "Pipeline only mutation plus a codify or revert duty after emergencies keeps templates authoritative and drift meaningful."
   wrong:
     a: "Threshold ignoring institutionalises drift as normal operation."
-    c: "Disabling detection hides the exact failure the scenario reports."
-    d: "Laptop ownership moves the source of truth further from review."
+    b: "Laptop ownership moves the source of truth further from review."
+    d: "Disabling detection hides the exact failure the scenario reports."
 sources:
   - url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
     title: "AWS Config (AWS)"

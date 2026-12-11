@@ -10,16 +10,16 @@ scenario: "A mixed signed and unsigned comparison is traced for a report."
 question: "What bool value does this comparison produce?\n\n```cpp\nbool result = (-1 < 1u);\n```"
 options:
   - { id: a, text: "true" }
-  - { id: b, text: "false" }
-  - { id: c, text: "A compile error" }
-  - { id: d, text: "Implementation defined true" }
-answer: [b]
+  - { id: b, text: "Implementation defined true" }
+  - { id: c, text: "false" }
+  - { id: d, text: "A compile error" }
+answer: [c]
 explanation:
   correct: "Both operands convert to unsigned int, -1 becomes a huge unsigned value, and that value is not less than 1u."
   wrong:
     a: "true would require -1 to stay signed in the comparison, but the usual conversions convert it to unsigned int with a huge value."
-    c: "Mixed signed and unsigned arithmetic comparison is well formed; the conversions are defined."
-    d: "The conversion result here is defined by the usual arithmetic conversions, not left as a portable true outcome."
+    b: "The conversion result here is defined by the usual arithmetic conversions, not left as a portable true outcome."
+    d: "Mixed signed and unsigned arithmetic comparison is well formed; the conversions are defined."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/sizeof-operator
     title: "sizeof Operator (Microsoft Learn)"

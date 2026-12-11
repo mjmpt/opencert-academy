@@ -6,11 +6,11 @@ question: "Qual associação de tecnologias e comportamentos está correta?"
 options:
   - { id: a, text: "Wi-Fi é um serviço de rádio LAN sujeito a interferência; celular é mobilidade WAN de operadora" }
   - { id: b, text: "Wi-Fi é WAN e celular é PAN" }
-  - { id: c, text: "Micro-ondas afetam mais a rede Ethernet cabeada" }
-  - { id: d, text: "Celular é um serviço LAN cabeado" }
+  - { id: c, text: "Celular é um serviço LAN cabeado" }
+  - { id: d, text: "Micro-ondas afetam mais a rede Ethernet cabeada" }
 explanation:
   correct: "O Wi-Fi compartilha o espectro de 2.4 GHz com eletrodomésticos, enquanto a rede celular oferece mobilidade de operadora em área ampla."
   wrong:
     b: "Os escopos estão invertidos e incorretos."
-    c: "Cabos de cobre guiados e blindados são em grande parte isolados contra vazamentos de micro-ondas."
-    d: "O sinal celular chega por rádio a partir das células da operadora, não pelos cabos do prédio."
+    c: "O sinal celular chega por rádio a partir das células da operadora, não pelos cabos do prédio."
+    d: "Cabos de cobre guiados e blindados são em grande parte isolados contra vazamentos de micro-ondas."

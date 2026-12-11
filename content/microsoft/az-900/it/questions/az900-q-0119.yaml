@@ -4,13 +4,13 @@ lang: it
 scenario: "Un amministratore tenta di assegnare a un account di archiviazione il nome \"Finance-Data-2026\"."
 question: "Per quale motivo l'operazione fallisce?"
 options:
-  - { id: a, text: "I nomi devono iniziare con il prefisso \"st\"" }
+  - { id: a, text: "I nomi consentono solo lettere minuscole e numeri, da 3 a 24 caratteri, ed devono essere unici in tutto Azure" }
   - { id: b, text: "I nomi devono superare i 30 caratteri di lunghezza" }
   - { id: c, text: "I nomi possono contenere esclusivamente lettere maiuscole" }
-  - { id: d, text: "I nomi consentono solo lettere minuscole e numeri, da 3 a 24 caratteri, ed devono essere unici in tutto Azure" }
+  - { id: d, text: "I nomi devono iniziare con il prefisso \"st\"" }
 explanation:
   correct: "I nomi degli account di archiviazione devono essere composti da 3 a 24 caratteri tra lettere minuscole e numeri ed essere univoci a livello globale."
   wrong:
-    a: "È una convenzione, non una regola."
     b: "Il limite massimo è 24 caratteri."
     c: "Esattamente il contrario."
+    d: "È una convenzione, non una regola."

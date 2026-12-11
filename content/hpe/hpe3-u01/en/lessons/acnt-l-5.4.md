@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-5.4]
 lang: en
 title: "Inter-VLAN routing"
-summary: "['VLANs never cross at layer 2 by design.', 'A router function with an interface per VLAN enables crossing.', 'Router on a stick uses subinterfaces on a trunk.', 'Multilayer switches use routed VLAN interfaces.', 'Verify triples, gateways, routes, then cross VLAN ping.']"
+summary: "VLANs never cross at layer 2 by design. A router function with an interface per VLAN enables crossing. Router on a stick uses subinterfaces on a trunk. Multilayer switches use routed VLAN interfaces. Verify triples, gateways, routes, then cross VLAN ping."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.1Q/6047/

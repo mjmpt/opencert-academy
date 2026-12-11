@@ -6,14 +6,14 @@ scenario: >
 question: >
   管理員應該在哪裡查看？
 options:
-  - { id: a, text: "該虛擬機器的 Resource Health" }
-  - { id: b, text: "公開的 Azure 狀態頁面" }
-  - { id: c, text: "Azure Advisor 成本建議" }
-  - { id: d, text: "Microsoft Purview 資料對應" }
+  - { id: a, text: "Microsoft Purview 資料對應" }
+  - { id: b, text: "該虛擬機器的 Resource Health" }
+  - { id: c, text: "公開的 Azure 狀態頁面" }
+  - { id: d, text: "Azure Advisor 成本建議" }
 explanation:
   correct: >
     Resource Health 是 Azure Service Health 的一部分，會顯示您個別資源（例如單一虛擬機器）目前與過去的健康情況，包含由平台所引起的事件。
   wrong:
-    b: 狀態頁面會顯示跨區域的大規模突發事件，而不是您其中一個虛擬機器的健康情況。
-    c: 成本建議與支出有關，而非可用性事件。
-    d: Purview 資料對應會描述資料來源及其分類，而非虛擬機器健康情況。
+    a: Purview 資料對應會描述資料來源及其分類，而非虛擬機器健康情況。
+    c: 狀態頁面會顯示跨區域的大規模突發事件，而不是您其中一個虛擬機器的健康情況。
+    d: 成本建議與支出有關，而非可用性事件。

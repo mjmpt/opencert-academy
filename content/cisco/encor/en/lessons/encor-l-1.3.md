@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-1.3]
 lang: en
 title: "Cisco SD-Access working principles: fabric control and data planes"
-summary: "['SD-Access separates endpoint location, forwarding and policy decisions.', 'Edge nodes attach endpoints while border nodes connect traditional networks.', 'Virtual networks segment traffic and group tags label policy identity.', 'The control plane mapping replaces flooding for endpoint discovery.', 'Staged migration keeps legacy VLANs reachable through routed borders.']"
+summary: "SD-Access separates endpoint location, forwarding and policy decisions. Edge nodes attach endpoints while border nodes connect traditional networks. Virtual networks segment traffic and group tags label policy identity. The control plane mapping replaces flooding for endpoint discovery. Staged migration keeps legacy VLANs reachable through routed borders."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc7348.txt

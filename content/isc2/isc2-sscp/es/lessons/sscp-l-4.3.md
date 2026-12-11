@@ -3,7 +3,7 @@ id: sscp-l-4.3
 exam: isc2-sscp
 lang: es
 title: "Planificación de continuidad del negocio y recuperación ante desastres"
-summary: "['La continuidad del negocio mantiene en marcha las funciones esenciales, mientras la recuperación ante desastres restaura los sistemas tras el daño.', 'Los objetivos de tiempo de recuperación y de punto de recuperación cuantifican qué rapidez y qué actualidad debe tener la recuperación.', 'Las copias de seguridad, la replicación y los sitios alternativos deben probarse con restauraciones reales, no suponerse.', 'Los planes asignan responsables, dependencias, deberes de comunicación y soluciones manuales provisionales.', 'Los ejercicios antes de los desastres revelan dependencias ausentes y listas de contactos obsoletas.']"
+summary: "La continuidad del negocio mantiene en marcha las funciones esenciales, mientras la recuperación ante desastres restaura los sistemas tras el daño. Los objetivos de tiempo de recuperación y de punto de recuperación cuantifican qué rapidez y qué actualidad debe tener la recuperación. Las copias de seguridad, la replicación y los sitios alternativos deben probarse con restauraciones reales, no suponerse. Los planes asignan responsables, dependencias, deberes de comunicación y soluciones manuales provisionales. Los ejercicios antes de los desastres revelan dependencias ausentes y listas de contactos obsoletas."
 ---
 
 ## Escenario

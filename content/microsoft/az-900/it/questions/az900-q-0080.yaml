@@ -5,12 +5,12 @@ scenario: "Un amministratore desidera distribuire e gestire le risorse dal porta
 question: "Quale vantaggio del cloud rappresenta questo scenario?"
 options:
   - { id: a, text: "Gestibilità" }
-  - { id: b, text: "Affidabilità" }
+  - { id: b, text: "Scalabilità" }
   - { id: c, text: "Prevedibilità" }
-  - { id: d, text: "Scalabilità" }
+  - { id: d, text: "Affidabilità" }
 explanation:
   correct: "La gestibilità comprende la gestione del cloud (scalabilità, monitoraggio, modelli) e la gestione nel cloud (portale, CLI, API)."
   wrong:
-    b: "Riguarda il ripristino in seguito a guasti."
+    b: "Riguarda la capacità."
     c: "Riguarda la previsione."
-    d: "Riguarda la capacità."
+    d: "Riguarda il ripristino in seguito a guasti."

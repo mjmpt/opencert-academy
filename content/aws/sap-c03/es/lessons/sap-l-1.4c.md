@@ -3,7 +3,7 @@ id: sap-l-1.4c
 exam: sap-c03
 lang: es
 title: "Conectividad a escala: Transit Gateway, PrivateLink y diseño hub and spoke"
-summary: "['Transit Gateway es un router central con tablas de rutas segmentadas.', 'El peering conecta solo pares y nunca enruta de forma transitiva.', 'PrivateLink ofrece acceso privado proveedor consumidor mediante endpoints.', 'Los gateway endpoints sirven S3 y DynamoDB mediante tablas de rutas.', 'El diseño de tablas de rutas decide quién puede llegar a quién en una red central.']"
+summary: "Transit Gateway es un router central con tablas de rutas segmentadas. El peering conecta solo pares y nunca enruta de forma transitiva. PrivateLink ofrece acceso privado proveedor consumidor mediante endpoints. Los gateway endpoints sirven S3 y DynamoDB mediante tablas de rutas. El diseño de tablas de rutas decide quién puede llegar a quién en una red central."
 ---
 
 ## Escenario

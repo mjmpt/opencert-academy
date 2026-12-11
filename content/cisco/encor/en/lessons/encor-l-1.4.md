@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-1.4]
 lang: en
 title: "Interpreting QoS configurations: classification and marking"
-summary: "['Classification groups packets through class maps and policy actions.', 'DSCP marks at Layer 3 and CoS marks at Layer 2 within VLAN tags.', 'Trust settings decide whose markings survive each boundary.', 'A defined policy does nothing until a service policy applies it.', 'Counters confirm whether the intended class actually carries voice.']"
+summary: "Classification groups packets through class maps and policy actions. DSCP marks at Layer 3 and CoS marks at Layer 2 within VLAN tags. Trust settings decide whose markings survive each boundary. A defined policy does nothing until a service policy applies it. Counters confirm whether the intended class actually carries voice."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc2474.txt

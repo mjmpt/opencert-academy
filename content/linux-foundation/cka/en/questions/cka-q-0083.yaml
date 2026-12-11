@@ -10,16 +10,16 @@ lang: en
 scenario: "A node reports Ready Unknown after kubelet stopped reporting."
 question: "Which first host evidence source explains mechanism?"
 options:
-  - { id: a, text: "Pod application logs" }
-  - { id: b, text: "kubelet journal on the node" }
-  - { id: c, text: "Ingress access logs" }
+  - { id: a, text: "Ingress access logs" }
+  - { id: b, text: "Pod application logs" }
+  - { id: c, text: "kubelet journal on the node" }
   - { id: d, text: "StorageClass parameter maps" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Kubelet journal records runtime, CNI, certificate, and reporting faults on the affected node directly."
   wrong:
-    a: "Application logs show workload effects after node reporting fails."
-    c: "Edge logs cannot diagnose node agent failures."
+    a: "Edge logs cannot diagnose node agent failures."
+    b: "Application logs show workload effects after node reporting fails."
     d: "Provisioner parameters are cluster objects unrelated to kubelet reporting."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/

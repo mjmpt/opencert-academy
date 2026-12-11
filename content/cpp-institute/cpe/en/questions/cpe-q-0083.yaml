@@ -10,16 +10,16 @@ lang: en
 scenario: "You are searching for a character in a std::string using find() and want to handle the case where the character is absent."
 question: "Fill in the blank with the constant returned by std::string::find() when no match is found:\n\n```cpp\nstd::size_t pos = line.find(':');\nif (pos == std::string::____) {\n    std::cout << \"Separator not found\\n\";\n}\n```"
 options:
-  - { id: a, text: "npos" }
-  - { id: b, text: "not_found" }
+  - { id: a, text: "not_found" }
+  - { id: b, text: "npos" }
   - { id: c, text: "end" }
   - { id: d, text: "null" }
 answer:
-  - a
+  - b
 explanation:
   correct: "std::string::find() returns std::string::npos when the target character or substring is not present."
   wrong:
-    b: "not_found is not a member constant of std::string."
+    a: "not_found is not a member constant of std::string."
     c: "end() is a member function returning an iterator past the last character, not the return value of find()."
     d: "null is not a C++ standard library constant on std::string."
 sources:

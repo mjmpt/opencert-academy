@@ -9,17 +9,17 @@ lang: en
 scenario: "An admin wants a free desktop app to browse blob containers and upload a folder with a GUI."
 question: "Which tool fits?"
 options:
-  - { id: a, text: "AzCopy" }
-  - { id: b, text: "Azure File Sync" }
-  - { id: c, text: "Azure Storage Explorer" }
-  - { id: d, text: "Azure Migrate" }
-answer: [c]
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Storage Explorer" }
+  - { id: c, text: "AzCopy" }
+  - { id: d, text: "Azure File Sync" }
+answer: [b]
 explanation:
   correct: "Storage Explorer is a graphical tool for managing storage data."
   wrong:
-    a: "Command line."
-    b: "Server sync."
-    d: "Workload migration."
+    a: "Workload migration."
+    c: "Command line."
+    d: "Server sync."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/
     title: "Describe Azure storage services (Microsoft Learn training module)"

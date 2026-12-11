@@ -11,15 +11,15 @@ scenario: "A custom expense type allows a customer line into a vendor invoice do
 question: "Which typed guardrail was left unrestricted?"
 options:
   - { id: a, text: "Number range interval assignment" }
-  - { id: b, text: "Account types allowed limited to vendor and G/L accounts" }
-  - { id: c, text: "Fiscal year variant periods" }
+  - { id: b, text: "Fiscal year variant periods" }
+  - { id: c, text: "Account types allowed limited to vendor and G/L accounts" }
   - { id: d, text: "Document splitting classification" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Account types allowed restrict posting combinations so customer lines cannot enter vendor documents."
   wrong:
     a: "Intervals assign numbers without line validation."
-    c: "Variants govern posting dates only."
+    b: "Variants govern posting dates only."
     d: "Splitting classification governs ledger distribution."
 sources:
   - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting

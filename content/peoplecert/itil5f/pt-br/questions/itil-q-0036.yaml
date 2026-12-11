@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Após a entrada em produção, a equipe declara o ciclo de vida terminado na entrega. Um ano depois, ninguém é dono das ideias de melhoria vindas de chamados de suporte."
 question: "Qual erro de ciclo de vida é mostrado? (Escolha uma.)"
 options:
-  - { id: a, text: "Nenhum. A entrega encerra o ciclo de vida" }
+  - { id: a, text: "Melhoria pertence apenas ao projeto original" }
   - { id: b, text: "Operar, entregar e dar suporte continuam o ciclo de vida e alimentam a melhoria. Parar na entrega abandona o ciclo de aprendizado" }
   - { id: c, text: "Chamados de suporte são irrelevantes para as atividades do ciclo de vida" }
-  - { id: d, text: "Melhoria pertence apenas ao projeto original" }
+  - { id: d, text: "Nenhum. A entrega encerra o ciclo de vida" }
 explanation:
   correct: "Serviços continuam por operar, entregar e dar suporte, gerando evidência para melhoria contínua e eventual redesenho ou encerramento."
   wrong:
-    a: "Entrega é uma passagem para o valor contínuo, e não o fim da responsabilidade."
+    a: "Melhoria é um componente permanente do sistema de valor, e não uma fase de projeto."
     c: "A evidência de suporte é entrada principal do ciclo de vida para melhoria e redescoberta."
-    d: "Melhoria é um componente permanente do sistema de valor, e não uma fase de projeto."
+    d: "Entrega é uma passagem para o valor contínuo, e não o fim da responsabilidade."

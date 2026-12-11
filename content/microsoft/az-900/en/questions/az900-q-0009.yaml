@@ -14,19 +14,19 @@ scenario: >
 question: >
   Where should the rules be assigned?
 options:
-  - { id: a, text: "On each resource group in every subscription" }
-  - { id: b, text: "On a management group that contains all factory subscriptions" }
-  - { id: c, text: "On the storage accounts of each factory" }
+  - { id: a, text: "On a management group that contains all factory subscriptions" }
+  - { id: b, text: "On the storage accounts of each factory" }
+  - { id: c, text: "On each resource group in every subscription" }
   - { id: d, text: "On a single subscription, which then applies them to the other 39" }
-answer: [b]
+answer: [a]
 explanation:
   correct: >
     Management groups sit above subscriptions. Access and policy assigned to a
     management group are inherited by every subscription in it, including
     subscriptions added later.
   wrong:
-    a: Assigning on every resource group is the repeated work security wants to avoid.
-    c: Storage accounts are individual resources. Rules there do not reach anything else.
+    b: Storage accounts are individual resources. Rules there do not reach anything else.
+    c: Assigning on every resource group is the repeated work security wants to avoid.
     d: Subscriptions do not pass assignments to other subscriptions. Inheritance only flows downward.
 
 sources:

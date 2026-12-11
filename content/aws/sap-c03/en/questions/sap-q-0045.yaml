@@ -10,16 +10,16 @@ scenario: "A workload in account A must decrypt objects encrypted in account B w
 question: "What must be allowed for cross account decrypt to work?"
 options:
   - { id: a, text: "Only an IAM policy in account A is sufficient in all cases" }
-  - { id: b, text: "Both the KMS key policy in account B and an IAM policy in account A allowing the decrypt operation on that key" }
+  - { id: b, text: "Public decrypt access on the key for the specific object prefix" }
   - { id: c, text: "Only the key policy in account B, with no caller identity policy ever required" }
-  - { id: d, text: "Public decrypt access on the key for the specific object prefix" }
-answer: [b]
+  - { id: d, text: "Both the KMS key policy in account B and an IAM policy in account A allowing the decrypt operation on that key" }
+answer: [d]
 explanation:
   correct: "Cross account KMS use generally requires allow on both sides, the key policy granting the external principal and the caller identity policy allowing the operation."
   wrong:
     a: "Caller IAM alone cannot grant use of a key whose policy does not allow the external principal."
+    b: "Public decrypt would expose data to any principal and fails least privilege."
     c: "Key policy alone omits the caller side identity permission required in this pattern."
-    d: "Public decrypt would expose data to any principal and fails least privilege."
 sources:
   - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
     title: "AWS Key Management Service (AWS)"

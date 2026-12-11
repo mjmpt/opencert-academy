@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "薪资系统的一个特定虚拟机昨晚有 20 分钟无法访问。Azure 状态显示没有发生事件。管理员希望了解平台是否报告了该特定虚拟机的问题，以及何时报告的。"
 question: "管理员应当在哪里查看？"
 options:
-  - { id: a, text: "该虚拟机的 Resource Health" }
-  - { id: b, text: "公共 Azure 状态页" }
-  - { id: c, text: "Azure Advisor 成本建议" }
-  - { id: d, text: "Microsoft Purview 数据映射" }
+  - { id: a, text: "Microsoft Purview 数据映射" }
+  - { id: b, text: "该虚拟机的 Resource Health" }
+  - { id: c, text: "公共 Azure 状态页" }
+  - { id: d, text: "Azure Advisor 成本建议" }
 explanation:
   correct: "Resource Health（Azure Service Health 的一部分）显示单个资源（例如一台虚拟机）当前和过去的健康状况，包括平台引起的事件。"
   wrong:
-    b: "状态页面显示跨区域的大范围事件，而不是您的虚拟机之一的健康状况。"
-    c: "成本建议与支出有关，而不是可用性事件。"
-    d: "Purview 数据映射描述数据源及其分类，而不是虚拟机健康状况。"
+    a: "Purview 数据映射描述数据源及其分类，而不是虚拟机健康状况。"
+    c: "状态页面显示跨区域的大范围事件，而不是您的虚拟机之一的健康状况。"
+    d: "成本建议与支出有关，而不是可用性事件。"

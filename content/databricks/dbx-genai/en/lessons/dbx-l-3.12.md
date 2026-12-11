@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.12]
 lang: en
 title: "Comparing evaluation and monitoring phases of the GenAI lifecycle"
-summary: "['Evaluation proves a version on labelled data before release.', 'Monitoring watches shipped behaviour under uncontrolled live traffic.', 'Offline proof expires when the corpus, traffic, or world changes.', 'Shared scorers keep phase results comparable without merging them.', 'Monitoring discoveries become the next evaluation dataset.']"
+summary: "Evaluation proves a version on labelled data before release. Monitoring watches shipped behaviour under uncontrolled live traffic. Offline proof expires when the corpus, traffic, or world changes. Shared scorers keep phase results comparable without merging them. Monitoring discoveries become the next evaluation dataset."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/

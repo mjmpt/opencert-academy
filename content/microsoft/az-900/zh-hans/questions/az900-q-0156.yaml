@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "一位经理认为 Azure Arc 会将他们的 AWS Kubernetes 群集迁移到 Azure 中。"
 question: "以下哪项是正确的？"
 options:
-  - { id: a, text: "Arc 将群集迁移到 AKS" }
+  - { id: a, text: "Arc 使用 Azure 工具在群集运行的位置管理它们" }
   - { id: b, text: "Arc 仅在本地运行" }
-  - { id: c, text: "Arc 使用 Azure 工具在群集运行的位置管理它们" }
+  - { id: c, text: "Arc 将群集迁移到 AKS" }
   - { id: d, text: "Arc 仅支持 Windows 服务器" }
 explanation:
   correct: "Arc 将 Azure 管理扩展到其他云和本地的资源，而无需迁移它们。"
   wrong:
-    a: "它不进行迁移。"
     b: "它还涵盖其他云。"
+    c: "它不进行迁移。"
     d: "它也支持 Linux 和 Kubernetes。"

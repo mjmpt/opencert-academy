@@ -10,17 +10,17 @@ lang: en
 scenario: "Workers must enrol after control plane initialisation."
 question: "Type the command workers run to join, beginning the join form: ____"
 options:
-  - { id: a, text: "kubeadm join <endpoint>" }
-  - { id: b, text: "kubectl join node" }
+  - { id: a, text: "kubectl join node" }
+  - { id: b, text: "kubeadm join <endpoint>" }
   - { id: c, text: "kubeadm init --worker" }
   - { id: d, text: "kubelet join cluster" }
-answer: [a]
+answer: [b]
 accept:
   - "kubeadm join"
 explanation:
   correct: "Workers run kubeadm join with endpoint, token, and CA hash printed by init or token create."
   wrong:
-    b: "kubectl has no node join command for kubeadm enrolment."
+    a: "kubectl has no node join command for kubeadm enrolment."
     c: "kubeadm init bootstraps control planes, not worker enrolment."
     d: "kubelet is configured by join, not invoked as a join command."
 sources:

@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-1.3]
 lang: en
 title: "Building LLM use cases: RAG, chatbots, and summarizers"
-summary: "['RAG grounds answers in retrieved documents; chatbots sustain dialogue; summarizers compress long input to a defined output.', 'RAG quality is set by corpus currency, chunking, metadata, and the embedding model before generation starts.', 'Chatbot design centres on history management, system instructions, and tool boundaries.', 'Summarizers need an output schema and tests that required elements survive compression.', 'Real products combine shapes, and each stage needs its own evaluation.']"
+summary: "RAG grounds answers in retrieved documents; chatbots sustain dialogue; summarizers compress long input to a defined output. RAG quality is set by corpus currency, chunking, metadata, and the embedding model before generation starts. Chatbot design centres on history management, system instructions, and tool boundaries. Summarizers need an output schema and tests that required elements survive compression. Real products combine shapes, and each stage needs its own evaluation."
 origin: ai-draft
 sources:
   - url: https://www.nvidia.com/en-us/glossary/retrieval-augmented-generation/

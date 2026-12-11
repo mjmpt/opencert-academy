@@ -5,12 +5,12 @@ scenario: "Un technicien brasse du cuivre dans les deux moitiés d'une paire de 
 question: "Pourquoi un seul chemin fonctionnera-t-il ?"
 options:
   - { id: a, text: "Les conceptions à double usage activent soit la prise cuivre soit le logement fibre, mais pas les deux" }
-  - { id: b, text: "Les commutateurs interdisent les ports adjacents" }
+  - { id: b, text: "Les fiches RJ-45 endommagent les logements SFP" }
   - { id: c, text: "Le PoE désactive les logements fibre" }
-  - { id: d, text: "Les fiches RJ-45 endommagent les logements SFP" }
+  - { id: d, text: "Les commutateurs interdisent les ports adjacents" }
 explanation:
   correct: "Les paires de ports à double usage partagent un seul port logique entre une prise cuivre et un logement fibre."
   wrong:
-    b: "Les ports ordinaires adjacents fonctionnent indépendamment."
+    b: "Des fiches adaptées dans des prises adaptées n'endommagent pas les logements."
     c: "La fourniture PoE ne contrôle pas la logique d'activation du double usage."
-    d: "Des fiches adaptées dans des prises adaptées n'endommagent pas les logements."
+    d: "Les ports ordinaires adjacents fonctionnent indépendamment."

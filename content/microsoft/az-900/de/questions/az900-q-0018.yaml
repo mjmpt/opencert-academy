@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Medienunternehmen betreibt Ressourcen für seine Vertriebs-, Redaktions- und HR-Abteilungen. Die Ressourcen jeder Abteilung sind auf mehrere Ressourcengruppen verteilt. Die Finanzabteilung wünscht einen monatlichen Kostenbericht, aufgeschlüsselt nach Abteilung."
 question: "Was ist der einfachste Weg, dies zu ermöglichen?"
 options:
-  - { id: a, text: "Ein Tag wie department=sales auf jede Ressource anwenden" }
-  - { id: b, text: "Jede Ressource in eine einzige Ressourcengruppe verschieben" }
+  - { id: a, text: "Eine schreibgeschützte Sperre pro Abteilung anbringen" }
+  - { id: b, text: "Ein Tag wie department=sales auf jede Ressource anwenden" }
   - { id: c, text: "Für jede Abteilung eine eigene Azure-Region erstellen" }
-  - { id: d, text: "Eine schreibgeschützte Sperre pro Abteilung anbringen" }
+  - { id: d, text: "Jede Ressource in eine einzige Ressourcengruppe verschieben" }
 explanation:
   correct: "Tags sind Name-Wert-Paare für Ressourcen. Cost Management kann Kosten nach Tag über Ressourcengruppen und Abonnements hinweg gruppieren und filtern."
   wrong:
-    b: Eine Ressourcengruppe mischt alle Abteilungen zusammen, was die Aufschlüsselung erschwert.
+    a: Sperren verhindern Änderungen. Sie spielen bei der Kostenberichterstattung keine Rolle.
     c: Kunden können keine Azure-Regionen erstellen.
-    d: Sperren verhindern Änderungen. Sie spielen bei der Kostenberichterstattung keine Rolle.
+    d: Eine Ressourcengruppe mischt alle Abteilungen zusammen, was die Aufschlüsselung erschwert.

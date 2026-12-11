@@ -10,16 +10,16 @@ scenario: "200 call centre staff need Windows desktops they can reach from home,
 question: "Which service fits?"
 options:
   - { id: a, text: "Virtual Machine Scale Sets" }
-  - { id: b, text: "Availability sets" }
-  - { id: c, text: "Azure Functions" }
-  - { id: d, text: "Azure Virtual Desktop with Windows multi-session" }
-answer: [d]
+  - { id: b, text: "Azure Virtual Desktop with Windows multi-session" }
+  - { id: c, text: "Availability sets" }
+  - { id: d, text: "Azure Functions" }
+answer: [b]
 explanation:
   correct: "Azure Virtual Desktop delivers virtual desktops and apps, including Windows multi-session."
   wrong:
     a: "Server workloads."
-    b: "Resilience for VMs."
-    c: "Serverless code."
+    c: "Resilience for VMs."
+    d: "Serverless code."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/virtual-desktop/overview
     title: "What is Azure Virtual Desktop? (Microsoft Learn)"

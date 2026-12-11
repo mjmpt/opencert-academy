@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Administrator moechte eine kostenlose Desktop-App, um Blob-Container zu durchsuchen und einen Ordner ueber eine grafische Benutzeroberflaeche hochzuladen."
 question: "Welches Tool passt?"
 options:
-  - { id: a, text: "AzCopy" }
-  - { id: b, text: "Azure File Sync" }
-  - { id: c, text: "Azure Storage Explorer" }
-  - { id: d, text: "Azure Migrate" }
-answer: [c]
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Storage Explorer" }
+  - { id: c, text: "AzCopy" }
+  - { id: d, text: "Azure File Sync" }
+answer: [b]
 explanation:
   correct: "Storage Explorer ist ein grafisches Tool zur Verwaltung von Speicherdaten."
   wrong:
-    a: "Befehlszeile."
-    b: "Server-Sync."
-    d: "Workload-Migration."
+    a: "Workload-Migration."
+    c: "Befehlszeile."
+    d: "Server-Sync."

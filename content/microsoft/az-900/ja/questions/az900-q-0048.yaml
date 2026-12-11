@@ -4,13 +4,13 @@ lang: ja
 scenario: "エンジニアリング会社のスタッフは、Windows PC 上のマップされたネットワーク ドライブからプロジェクト フォルダーを開きます。同社はファイル サーバーを廃止し、パッチを適用するサーバーなしで、同じドライブ文字のエクスペリエンスを維持したいと考えています。"
 question: "どの Azure ストレージ サービスが最も適していますか。"
 options:
-  - { id: a, text: "Azure Files" }
-  - { id: b, text: "Azure Queue Storage" }
-  - { id: c, text: "Azure Table Storage" }
+  - { id: a, text: "Azure Table Storage" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queue Storage" }
   - { id: d, text: "Azure Disk Storage" }
 explanation:
   correct: "Azure Files は、ファイル サーバー上の共有と同様に、SMB または NFS を介してクライアントがマウントする完全に管理されたファイル共有を提供します (Windows 上のマウントされたドライブとしても機能します)。"
   wrong:
-    b: "Queue Storage は、ユーザー ファイルではなく、アプリケーションの部分間でのメッセージを保持します。"
-    c: "Table Storage は、ファイルやフォルダーではなく、NoSQL のキーと属性のデータを保持します。"
+    a: "Table Storage は、ファイルやフォルダーではなく、NoSQL のキーと属性のデータを保持します。"
+    c: "Queue Storage は、ユーザー ファイルではなく、アプリケーションの部分間でのメッセージを保持します。"
     d: "管理ディスクは単一の VM にアタッチされます。共有ドライブでは依然として実行するサーバーが必要になります。"

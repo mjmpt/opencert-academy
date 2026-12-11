@@ -3,14 +3,14 @@ exam: az-900
 lang: fr
 scenario: "Un niveau Web doit ajouter automatiquement des machines virtuelles lorsque l'utilisation du processeur est élevée et les supprimer lorsqu'elle baisse, en utilisant des machines virtuelles identiques."
 options:
-  - { id: a, text: "Un ensemble à haute disponibilité (Availability set)" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Un ensemble à haute disponibilité (Availability set)" }
   - { id: d, text: "Une machine virtuelle unique plus grande" }
 question: "Que faut-il utiliser ?"
 explanation:
   correct: "Les groupes de machines virtuelles identiques (Scale sets) gèrent un groupe de machines virtuelles identiques et équilibrées en charge qui s'adaptent automatiquement."
   wrong:
-    a: "Répartit les machines virtuelles, ne fait pas de mise à l'échelle automatique."
-    c: "Bureaux pour les utilisateurs."
+    a: "Bureaux pour les utilisateurs."
+    c: "Répartit les machines virtuelles, ne fait pas de mise à l'échelle automatique."
     d: "Pas de mise à l'échelle horizontale."

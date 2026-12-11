@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-3.4]
 lang: en
 title: "Evaluating technologies: cost, portability, and fit"
-summary: "['Technology choices are weighted scorecards agreed before trials, not deck contests.', 'Portability prices the cost of changing your mind: interfaces, formats, and lock in points.', 'Cost models include idle capacity and engineering time, tested at multiple volumes.', 'Hosted wins spiky low volume; self-hosting wins steady high volume; hybrids exist.', 'Supervised trials produce auditable evidence for a senior decision.']"
+summary: "Technology choices are weighted scorecards agreed before trials, not deck contests. Portability prices the cost of changing your mind: interfaces, formats, and lock in points. Cost models include idle capacity and engineering time, tested at multiple volumes. Hosted wins spiky low volume; self-hosting wins steady high volume; hybrids exist. Supervised trials produce auditable evidence for a senior decision."
 origin: ai-draft
 sources:
   - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/

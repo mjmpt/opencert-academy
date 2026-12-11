@@ -10,17 +10,17 @@ lang: en
 scenario: "Leadership proposes removing continual improvement from the value system diagram to save space, arguing projects already handle learning."
 question: "Why is the removal wrong?"
 options:
-  - { id: a, text: "Diagrams may never change" }
+  - { id: a, text: "The value system is only the value chain renamed" }
   - { id: b, text: "Continual improvement is a permanent component that feeds learning back into governance, chain activities, and practices. Projects alone cannot carry that loop" }
-  - { id: c, text: "Improvement is a supplier responsibility only" }
-  - { id: d, text: "The value system is only the value chain renamed" }
+  - { id: c, text: "Diagrams may never change" }
+  - { id: d, text: "Improvement is a supplier responsibility only" }
 answer: [b]
 explanation:
   correct: "Continual improvement keeps every component learning from evidence, including after projects close. Removing it breaks organisational learning."
   wrong:
-    a: "The issue is function, not graphic preservation. A permanent learning loop needs a permanent home."
-    c: "Improvement is everybody business inside the provider system, coordinated by owners."
-    d: "The value chain is one component of five. The system is wider."
+    a: "The value chain is one component of five. The system is wider."
+    c: "The issue is function, not graphic preservation. A permanent learning loop needs a permanent home."
+    d: "Improvement is everybody business inside the provider system, coordinated by owners."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

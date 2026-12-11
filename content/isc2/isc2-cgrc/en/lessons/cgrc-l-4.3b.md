@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-4.3]
 lang: en
 title: "Evidence quality: sufficient, appropriate and retrievable"
-summary: "['Operating effectiveness needs period evidence, not snapshots.', 'Evidence must be sufficient, appropriate, reliable and retrievable.', 'System generated records outweigh manual reconstruction.', 'Metadata turns artifacts into testable evidence.', 'Retention balances audit needs with privacy duties.']"
+summary: "Operating effectiveness needs period evidence, not snapshots. Evidence must be sufficient, appropriate, reliable and retrievable. System generated records outweigh manual reconstruction. Metadata turns artifacts into testable evidence. Retention balances audit needs with privacy duties."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

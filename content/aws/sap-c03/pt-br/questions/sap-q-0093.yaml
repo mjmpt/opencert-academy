@@ -5,12 +5,12 @@ scenario: "Um provedor posterior de pagamentos trava, sem devolver erros. Thread
 question: "Quais proteções de quem chama impedem a falha em cascata?"
 options:
   - { id: a, text: "Novas tentativas a cada segundo, sem backoff, até o provedor responder" }
-  - { id: b, text: "Tempos limite nas chamadas a dependências, novas tentativas limitadas, com backoff e jitter, e circuit breakers que falham rápido durante o resfriamento" }
-  - { id: c, text: "Pools maiores de threads, sem nenhuma política de tempo limite" }
+  - { id: b, text: "Pools maiores de threads, sem nenhuma política de tempo limite" }
+  - { id: c, text: "Tempos limite nas chamadas a dependências, novas tentativas limitadas, com backoff e jitter, e circuit breakers que falham rápido durante o resfriamento" }
   - { id: d, text: "Remover as verificações de integridade, para que o tráfego continue fluindo até a dependência travada" }
 explanation:
   correct: "Tempos limite, novas tentativas limitadas, com backoff, e circuit breakers protegem os recursos de quem chama, e a dependência em dificuldade, da amplificação por novas tentativas."
   wrong:
     a: "Novas tentativas imediatas amplificam a carga sobre uma dependência já travada."
-    c: "Pools maiores, sem tempos limite, apenas adiam o esgotamento."
+    b: "Pools maiores, sem tempos limite, apenas adiam o esgotamento."
     d: "Remover as verificações de integridade envia mais tráfego para a falha."

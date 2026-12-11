@@ -4,13 +4,13 @@ lang: ko
 scenario: "회사가 인터넷 회선이 느린 사이트에서 70 TB의 데이터를 Azure로 이동해야 합니다."
 question: "가장 좋은 옵션은 무엇입니까?"
 options:
-  - { id: a, text: "기존 회선을 통한 AzCopy" }
-  - { id: b, text: "Storage Explorer 업로드" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "기존 회선을 통한 AzCopy" }
+  - { id: c, text: "Storage Explorer 업로드" }
   - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Data Box는 대용량 데이터를 오프라인으로 이동하기 위해 물리적 디바이스를 배송합니다."
   wrong:
-    a: "몇 주 이상 소요됩니다."
-    b: "동일한 회선을 사용하므로 느립니다."
-    c: "여전히 네트워크를 사용합니다."
+    a: "여전히 네트워크를 사용합니다."
+    b: "몇 주 이상 소요됩니다."
+    c: "동일한 회선을 사용하므로 느립니다."

@@ -5,12 +5,12 @@ scenario: "Un appaltatore si unisce a un'azienda di vendita al dettaglio per ott
 question: "Cosa dovrebbe fare l'amministratore?"
 options:
   - { id: a, text: "Assegnare il ruolo Owner all'appaltatore nell'ambito della sottoscrizione" }
-  - { id: b, text: "Assegnare il ruolo Virtual Machine Contributor all'appaltatore nell'ambito di rg-warehouse" }
-  - { id: c, text: "Creare un criterio di Azure (Azure Policy) che consenta all'appaltatore di modificare le VM" }
-  - { id: d, text: "Inserire un blocco ReadOnly su ogni altro resource group" }
+  - { id: b, text: "Creare un criterio di Azure (Azure Policy) che consenta all'appaltatore di modificare le VM" }
+  - { id: c, text: "Inserire un blocco ReadOnly su ogni altro resource group" }
+  - { id: d, text: "Assegnare il ruolo Virtual Machine Contributor all'appaltatore nell'ambito di rg-warehouse" }
 explanation:
   correct: "Il controllo degli accessi in base al ruolo di Azure (Azure RBAC) concede un ruolo a un determinato ambito. Un ruolo assegnato a un resource group si applica solo a quel gruppo e alle sue risorse. Virtual Machine Contributor consente all'appaltatore di gestire le VM senza un controllo completo."
   wrong:
     a: Owner sulla sottoscrizione offre il controllo completo di tutto ciò che vi si trova, l'opposto del minimo privilegio.
-    c: Azure Policy valuta le proprietà delle risorse. Non concede l'accesso alle persone.
-    d: "I blocchi limitano chiunque, inclusi gli amministratori dell'azienda, e non concedono nulla all'appaltatore."
+    b: Azure Policy valuta le proprietà delle risorse. Non concede l'accesso alle persone.
+    c: "I blocchi limitano chiunque, inclusi gli amministratori dell'azienda, e non concedono nulla all'appaltatore."

@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.2]
 lang: en
 title: "Controlling access to resources from model serving endpoints"
-summary: "['Endpoint query permission controls who may invoke the application.', 'Downstream resources enforce their own privileges per identity.', 'A single powerful tunnel identity leaks restricted evidence.', 'Credentials belong in secret handling, never in code literals.', 'Denial tests with restricted callers prove the design.']"
+summary: "Endpoint query permission controls who may invoke the application. Downstream resources enforce their own privileges per identity. A single powerful tunnel identity leaks restricted evidence. Credentials belong in secret handling, never in code literals. Denial tests with restricted callers prove the design."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/

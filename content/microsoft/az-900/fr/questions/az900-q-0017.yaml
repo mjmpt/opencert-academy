@@ -7,13 +7,13 @@ question: >
   Quel service doit appliquer cette règle ?
 options:
   - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Le contrôle d'accès en fonction du rôle Azure (Azure RBAC)" }
+  - { id: b, text: "Azure Service Health" }
   - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: d, text: "Le contrôle d'accès en fonction du rôle Azure (Azure RBAC)" }
 explanation:
   correct: >
     Azure Policy évalue les ressources par rapport à des règles. Une stratégie de localisation avec l'effet de refus (deny) rejette les requêtes de création dans les régions non autorisées, et la vue de conformité répertorie les ressources existantes qui enfreignent la règle.
   wrong:
-    b: RBAC contrôle qui peut agir sur les ressources, et non les régions que les ressources peuvent utiliser.
+    b: Service Health signale les incidents et la maintenance d'Azure. Il n'applique aucune règle.
     c: Defender for Cloud évalue la posture de sécurité et les menaces. Ce n'est pas l'outil pour les règles de région.
-    d: Service Health signale les incidents et la maintenance d'Azure. Il n'applique aucune règle.
+    d: RBAC contrôle qui peut agir sur les ressources, et non les régions que les ressources peuvent utiliser.

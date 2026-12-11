@@ -8,16 +8,16 @@ scenario: >
 question: >
   ¿Qué servicio de Azure debe ejecutar el script?
 options:
-  - { id: a, text: "Azure Functions" }
-  - { id: b, text: "Una máquina virtual encendida todo el día" }
-  - { id: c, text: "Azure Virtual Machine Scale Sets" }
-  - { id: d, text: "Azure ExpressRoute" }
+  - { id: a, text: "Azure Virtual Machine Scale Sets" }
+  - { id: b, text: "Azure Functions" }
+  - { id: c, text: "Azure ExpressRoute" }
+  - { id: d, text: "Una máquina virtual encendida todo el día" }
 explanation:
   correct: >
     Azure Functions es un servicio de proceso sin servidor. El código se ejecuta en
     respuesta a un evento, como un blob nuevo, y en el plan de consumo paga por
     ejecución y no por servidores ociosos.
   wrong:
-    b: "Una VM encendida todo el día factura proceso aunque no llegue ningún formulario."
-    c: "Los conjuntos de escalado añaden y quitan VM, pero sigue habiendo al menos una VM que pagar y gestionar."
-    d: "ExpressRoute es una conexión de red privada, no un lugar donde ejecutar código."
+    a: "Los conjuntos de escalado añaden y quitan VM, pero sigue habiendo al menos una VM que pagar y gestionar."
+    c: "ExpressRoute es una conexión de red privada, no un lugar donde ejecutar código."
+    d: "Una VM encendida todo el día factura proceso aunque no llegue ningún formulario."

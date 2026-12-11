@@ -5,12 +5,12 @@ scenario: "旅行予約アプリのユーザーが月曜日の朝にエラーを
 question: "チームは最初にどこを確認すべきですか。"
 options:
   - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Azure料金計算ツール" }
+  - { id: b, text: "Azure料金計算ツール" }
+  - { id: c, text: "Azure Advisor" }
   - { id: d, text: "Azure Policyのコンプライアンス" }
 explanation:
   correct: "Azure Service Healthは、使用しているサービスとリージョンに対するサービスインシデント、計画メンテナンス、およびヘルスアドバイザリのパーソナライズされたビューを提供し、アラートを送信できます。"
   wrong:
-    b: "Advisorはベストプラクティスの推奨事項を提供するものであり、ライブのインシデントステータスではありません。"
-    c: "料金計算ツールはコストを推定するものであり、ヘルス情報はありません。"
+    b: "料金計算ツールはコストを推定するものであり、ヘルス情報はありません。"
+    c: "Advisorはベストプラクティスの推奨事項を提供するものであり、ライブのインシデントステータスではありません。"
     d: "Policyのコンプライアンスは、Azureの障害ではなく、どのリソースがルールに違反しているかを示します。"

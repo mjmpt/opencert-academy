@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.7]
 lang: en
 title: "Declaring and manipulating arrays and vectors"
-summary: "['A built in array has a fixed size fixed at declaration and stores elements contiguously.', 'A std::vector owns dynamic storage and tracks its size at run time.', 'Indexing starts at zero and the last valid index is size minus one.', 'Range based for visits elements by value unless the loop variable is a reference.', 'Aggregate initialisation fills elements in order and zero fills omitted trailing elements.']"
+summary: "A built in array has a fixed size fixed at declaration and stores elements contiguously. A std::vector owns dynamic storage and tracks its size at run time. Indexing starts at zero and the last valid index is size minus one. Range based for visits elements by value unless the loop variable is a reference. Aggregate initialisation fills elements in order and zero fills omitted trailing elements."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

@@ -3,7 +3,7 @@ id: sap-l-4.3b
 exam: sap-c03
 lang: pt-br
 title: "Operações resilientes: margem de capacidade, backups funcionais e procedimentos de continuidade"
-summary: "['A margem é dimensionada pela falha que ela deve sobreviver.', 'Um exercício de restauração converte a política de backup em evidência de recuperação.', 'O acesso preparado com antecedência decide a velocidade do incidente.', 'Direitos de exclusão de backup são uma fronteira de segurança.', 'Procedimentos de continuidade são operações, e não documentos.']"
+summary: "A margem é dimensionada pela falha que ela deve sobreviver. Um exercício de restauração converte a política de backup em evidência de recuperação. O acesso preparado com antecedência decide a velocidade do incidente. Direitos de exclusão de backup são uma fronteira de segurança. Procedimentos de continuidade são operações, e não documentos."
 ---
 
 ## Cenário

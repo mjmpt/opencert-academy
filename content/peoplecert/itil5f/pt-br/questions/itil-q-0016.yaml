@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um serviço de bureau passa do tratamento transacional de chamados para workshops conjuntos de planejamento e metas compartilhadas de resultado com seu cliente. A revisão pergunta como a relação mudou."
 question: "Qual descrição se encaixa? (Escolha uma.)"
 options:
-  - { id: a, text: "Continua uma relação básica porque chamados ainda existem" }
+  - { id: a, text: "O tipo de relação nunca afeta o valor" }
   - { id: b, text: "Tornou-se mais colaborativa, com planejamento conjunto e responsabilidade compartilhada por resultados além da simples provisão de serviço" }
-  - { id: c, text: "Colaboração significa que o cliente agora opera o serviço sozinho" }
-  - { id: d, text: "O tipo de relação nunca afeta o valor" }
+  - { id: c, text: "Continua uma relação básica porque chamados ainda existem" }
+  - { id: d, text: "Colaboração significa que o cliente agora opera o serviço sozinho" }
 explanation:
   correct: "Relações variam de básica a cooperativa a colaborativa. Planejamento conjunto e metas compartilhadas de resultado marcam o extremo colaborativo."
   wrong:
-    a: "O tratamento de chamados pode existir dentro de qualquer tipo de relação. O padrão de planejamento e responsabilidade decide a classificação."
-    c: "Colaboração compartilha responsabilidade. Ela não transfere a operação para o cliente por padrão."
-    d: "A profundidade da relação afeta diretamente confiança, melhoria e cocriação de valor."
+    a: "A profundidade da relação afeta diretamente confiança, melhoria e cocriação de valor."
+    c: "O tratamento de chamados pode existir dentro de qualquer tipo de relação. O padrão de planejamento e responsabilidade decide a classificação."
+    d: "Colaboração compartilha responsabilidade. Ela não transfere a operação para o cliente por padrão."

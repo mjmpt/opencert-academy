@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma equipe mapeia superbamente o fluxo de pacientes em janeiro. Em junho, a restrição se moveu para a farmácia, mas os fundos de melhoria ainda miram o antigo gargalo."
 question: "Qual disciplina ausente explica isso? (Escolha uma.)"
 options:
-  - { id: a, text: "O mapeamento era desnecessário" }
-  - { id: b, text: "Gerenciamento de fluxos de valor: revisão contínua de métricas de fluxo e ajuste à medida que restrições migram" }
-  - { id: c, text: "Mapas devem ser redesenhados apenas a cada cinco anos" }
-  - { id: d, text: "Restrições nunca se movem" }
+  - { id: a, text: "Restrições nunca se movem" }
+  - { id: b, text: "Mapas devem ser redesenhados apenas a cada cinco anos" }
+  - { id: c, text: "Gerenciamento de fluxos de valor: revisão contínua de métricas de fluxo e ajuste à medida que restrições migram" }
+  - { id: d, text: "O mapeamento era desnecessário" }
 explanation:
   correct: "O gerenciamento mantém o fluxo revisado e reequilibrado. O mapeamento isolado fica obsoleto à medida que demanda e capacidade mudam."
   wrong:
-    a: "O mapa de janeiro era valioso. Seu mau uso foi a falha em gerenciar a partir dele."
-    c: "A cadência de revisão deve corresponder à velocidade com que o fluxo muda, tipicamente muito mais frequentemente do que anos."
-    d: "Restrições móveis são normais. O gerenciamento existe exatamente para isso."
+    a: "Restrições móveis são normais. O gerenciamento existe exatamente para isso."
+    b: "A cadência de revisão deve corresponder à velocidade com que o fluxo muda, tipicamente muito mais frequentemente do que anos."
+    d: "O mapa de janeiro era valioso. Seu mau uso foi a falha em gerenciar a partir dele."

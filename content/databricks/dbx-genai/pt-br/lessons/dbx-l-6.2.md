@@ -3,7 +3,7 @@ id: dbx-l-6.2
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar métricas-chave para monitorar em um cenário específico de implantação de LLM"
-summary: "['Métricas de monitoramento combinam com promessas e decisões de implantação.', 'Qualidade de produção amostrada usa pontuadores de avaliação em traces ao vivo.', 'Métricas de latência de cauda e conclusão em lote protegem promessas específicas do cenário.', 'Custo é acompanhado na unidade em que cada carga é consumida.', 'Sinais de deriva acionam ciclos de avaliação por donos nomeados.']"
+summary: "Métricas de monitoramento combinam com promessas e decisões de implantação. Qualidade de produção amostrada usa pontuadores de avaliação em traces ao vivo. Métricas de latência de cauda e conclusão em lote protegem promessas específicas do cenário. Custo é acompanhado na unidade em que cada carga é consumida. Sinais de deriva acionam ciclos de avaliação por donos nomeados."
 ---
 ## Cenário
 

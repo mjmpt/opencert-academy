@@ -8,11 +8,11 @@ question: >
   Quais dois recursos, criados com a VM e cobrados separadamente, podem continuar
   gerando cobranças? Escolha dois.
 options:
-  - { id: a, text: "O disco gerenciado do sistema operacional" }
-  - { id: b, text: "Um endereço IP público" }
-  - { id: c, text: "O tamanho da VM, que é cobrado mesmo depois da exclusão" }
-  - { id: d, text: "A região do Azure" }
-  - { id: e, text: "A própria assinatura, que tem uma taxa mensal fixa" }
+  - { id: a, text: "O tamanho da VM, que é cobrado mesmo depois da exclusão" }
+  - { id: b, text: "A própria assinatura, que tem uma taxa mensal fixa" }
+  - { id: c, text: "Um endereço IP público" }
+  - { id: d, text: "O disco gerenciado do sistema operacional" }
+  - { id: e, text: "A região do Azure" }
 explanation:
   correct: >
     Uma VM depende de outros recursos: discos, uma interface de rede em uma rede
@@ -20,6 +20,6 @@ explanation:
     criação, excluir a VM pode deixar o disco e o IP público para trás, e os dois
     continuam cobrando até serem excluídos também.
   wrong:
-    c: "As cobranças de computação de um tamanho de VM param quando a VM é excluída ou desalocada."
-    d: "Uma região é um local, não um recurso cobrado."
-    e: "Assinaturas pay-as-you-go não têm taxa mensal fixa. Você paga pelos recursos dentro delas."
+    a: "As cobranças de computação de um tamanho de VM param quando a VM é excluída ou desalocada."
+    b: "Assinaturas pay-as-you-go não têm taxa mensal fixa. Você paga pelos recursos dentro delas."
+    e: "Uma região é um local, não um recurso cobrado."

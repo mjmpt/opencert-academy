@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-3.4]
 lang: en
 title: "Optimizing storage and database costs: lifecycles, classes and engine economics"
-summary: "['Storage class price alone never decides total cost.', 'Lifecycle rules must respect minimum charge durations.', 'Orphaned snapshots and volumes are pure waste.', 'Aurora I/O optimized trades storage price for zero I/O fees.', 'DynamoDB billing mode follows traffic predictability.']"
+summary: "Storage class price alone never decides total cost. Lifecycle rules must respect minimum charge durations. Orphaned snapshots and volumes are pure waste. Aurora I/O optimized trades storage price for zero I/O fees. DynamoDB billing mode follows traffic predictability."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html

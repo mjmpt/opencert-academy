@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-5.1]
 lang: en
 title: "Using masking techniques as guardrails to meet a performance objective"
-summary: "['Masking replaces structured sensitive values while interactions continue.', 'Blocking remains right for unsafe requests and custom secret hits.', 'Pattern checks handle card and identifier formats deterministically.', 'Masking must precede logging and storage, not follow display.', 'Triggered and false positive samples prove the performance objective.']"
+summary: "Masking replaces structured sensitive values while interactions continue. Blocking remains right for unsafe requests and custom secret hits. Pattern checks handle card and identifier formats deterministically. Masking must precede logging and storage, not follow display. Triggered and false positive samples prove the performance objective."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies

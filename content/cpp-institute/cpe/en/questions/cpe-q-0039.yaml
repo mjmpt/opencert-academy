@@ -18,18 +18,18 @@ question: >
           break;
   }
 options:
-  - { id: a, text: "default" }
-  - { id: b, text: "else" }
-  - { id: c, text: "other" }
-  - { id: d, text: "fallback" }
-answer: [a]
+  - { id: a, text: "else" }
+  - { id: b, text: "fallback" }
+  - { id: c, text: "default" }
+  - { id: d, text: "other" }
+answer: [c]
 explanation:
   correct: >
     The default keyword defines the fallback label in a switch statement when none of the case constants match.
   wrong:
-    b: else is used with if statements, not inside switch.
-    c: other is not a C++ keyword.
-    d: fallback is not a C++ keyword.
+    a: else is used with if statements, not inside switch.
+    b: fallback is not a C++ keyword.
+    d: other is not a C++ keyword.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/switch-statement-cpp

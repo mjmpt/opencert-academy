@@ -9,16 +9,16 @@ lang: en
 scenario: "A technician wants directional evidence between a clinic and a branch office. A browser speed test gave one blended result."
 question: "Which two actions give controlled directional throughput evidence? (Choose two.)"
 options:
-  - { id: a, text: "Run Iperf toward the branch peer" }
-  - { id: b, text: "Run Iperf in reverse direction and compare" }
-  - { id: c, text: "Change the branch server during testing" }
-  - { id: d, text: "Use one ping as a throughput measure" }
-answer: [a, b]
+  - { id: a, text: "Change the branch server during testing" }
+  - { id: b, text: "Use one ping as a throughput measure" }
+  - { id: c, text: "Run Iperf in reverse direction and compare" }
+  - { id: d, text: "Run Iperf toward the branch peer" }
+answer: [c, d]
 explanation:
   correct: "Iperf tests in both directions between named peers provide controlled directional throughput evidence."
   wrong:
-    c: "Changing the peer mid test destroys comparability of results."
-    d: "Ping measures echo timing and loss, not achieved transfer rate."
+    a: "Changing the peer mid test destroys comparability of results."
+    b: "Ping measures echo timing and loss, not achieved transfer rate."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc768.txt
     title: "User Datagram Protocol (RFC 768)"

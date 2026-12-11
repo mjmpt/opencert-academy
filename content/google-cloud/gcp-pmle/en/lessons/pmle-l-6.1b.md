@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-6.1]
 lang: en
 title: "Responsible AI risks: fairness, explainability, privacy and safety"
-summary: "['Bias enters through data, labels, features and thresholds.', 'Fairness criteria are policy choices with trade offs.', 'Attributions explain samples, not fairness itself.', 'Privacy covers features, logs and explanations.', 'Findings become owned register controls.']"
+summary: "Bias enters through data, labels, features and thresholds. Fairness criteria are policy choices with trade offs. Attributions explain samples, not fairness itself. Privacy covers features, logs and explanations. Findings become owned register controls."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini/platform/models/safety/responsible-ai

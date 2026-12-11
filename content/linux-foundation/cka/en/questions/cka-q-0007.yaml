@@ -10,17 +10,17 @@ lang: en
 scenario: "The control plane node stays NotReady after a clean kubeadm init."
 question: "Which missing component most likely explains the state?"
 options:
-  - { id: a, text: "A missing ingress controller" }
-  - { id: b, text: "No CNI plugin installed yet, so pod networking is absent" }
-  - { id: c, text: "Too few etcd members" }
-  - { id: d, text: "The admin kubeconfig permissions restrict the operator" }
-answer: [b]
+  - { id: a, text: "Too few etcd members" }
+  - { id: b, text: "The admin kubeconfig permissions restrict the operator" }
+  - { id: c, text: "No CNI plugin installed yet, so pod networking is absent" }
+  - { id: d, text: "A missing ingress controller" }
+answer: [c]
 explanation:
   correct: "Nodes remain NotReady until CNI provides pod networking, so installs expect this state before CNI deployment."
   wrong:
-    a: "Ingress controllers route external traffic and do not gate node readiness."
-    c: "Single control plane etcd runs stacked and does not block initial readiness this way."
-    d: "Kubeconfig permissions affect operator access, not node condition reporting."
+    a: "Single control plane etcd runs stacked and does not block initial readiness this way."
+    b: "Kubeconfig permissions affect operator access, not node condition reporting."
+    d: "Ingress controllers route external traffic and do not gate node readiness."
 sources:
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
     title: "Installing kubeadm (Kubernetes)"

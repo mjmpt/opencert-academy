@@ -6,14 +6,14 @@ scenario: >
 question: >
   Que doit appliquer l'entreprise au groupe de ressources du réseau de production ?
 options:
-  - { id: a, text: "Un verrou de ressource CanNotDelete" }
-  - { id: b, text: "Un verrou de ressource ReadOnly" }
-  - { id: c, text: "Une balise nommée environment=production" }
-  - { id: d, text: "Une recommandation Azure Advisor" }
+  - { id: a, text: "Une balise nommée environment=production" }
+  - { id: b, text: "Un verrou de ressource CanNotDelete" }
+  - { id: c, text: "Une recommandation Azure Advisor" }
+  - { id: d, text: "Un verrou de ressource ReadOnly" }
 explanation:
   correct: >
     Un verrou CanNotDelete permet aux utilisateurs autorisés de lire et de modifier une ressource mais pas de la supprimer. Un verrou sur un groupe de ressources est hérité par les ressources qu'il contient.
   wrong:
-    b: Le verrou ReadOnly bloque également les modifications, de sorte que l'équipe ne pourrait pas ajouter de sous-réseau.
-    c: Une balise est une étiquette d'organisation et de reporting. Elle ne bloque rien.
-    d: Advisor fournit des recommandations. Il n'empêche pas la suppression.
+    a: Une balise est une étiquette d'organisation et de reporting. Elle ne bloque rien.
+    c: Advisor fournit des recommandations. Il n'empêche pas la suppression.
+    d: Le verrou ReadOnly bloque également les modifications, de sorte que l'équipe ne pourrait pas ajouter de sous-réseau.

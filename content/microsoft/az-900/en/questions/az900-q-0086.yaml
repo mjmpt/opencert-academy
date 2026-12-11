@@ -9,17 +9,17 @@ lang: en
 scenario: "A firm signs up for Microsoft 365 for email and documents."
 question: "Which service type is this?"
 options:
-  - { id: a, text: "IaaS" }
+  - { id: a, text: "Private cloud" }
   - { id: b, text: "PaaS" }
-  - { id: c, text: "SaaS" }
-  - { id: d, text: "Private cloud" }
-answer: [c]
+  - { id: c, text: "IaaS" }
+  - { id: d, text: "SaaS" }
+answer: [d]
 explanation:
   correct: "SaaS delivers a complete application managed by the provider."
   wrong:
-    a: "No VMs to manage."
+    a: "A deployment model."
     b: "No code platform."
-    d: "A deployment model."
+    c: "No VMs to manage."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/
     title: "Describe cloud service types (Microsoft Learn training module)"

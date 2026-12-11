@@ -9,16 +9,16 @@ lang: en
 scenario: "A status enumeration assigns an explicit starting value and then jumps."
 question: "What integer value does Level::mid hold in this definition?\n\n```cpp\nenum class Level : int { low = 2, mid, high = 9 };\n```"
 options:
-  - { id: a, text: "2" }
-  - { id: b, text: "3" }
-  - { id: c, text: "9" }
+  - { id: a, text: "9" }
+  - { id: b, text: "2" }
+  - { id: c, text: "3" }
   - { id: d, text: "10" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Enumerators without an explicit value continue from the previous value plus one, so mid is 3."
   wrong:
-    a: "2 belongs to low, the explicitly assigned enumerator."
-    c: "9 belongs to high, which has an explicit value after mid."
+    a: "9 belongs to high, which has an explicit value after mid."
+    b: "2 belongs to low, the explicitly assigned enumerator."
     d: "10 would follow high plus one, but mid is declared before high."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp

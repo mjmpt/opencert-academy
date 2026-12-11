@@ -5,12 +5,12 @@ scenario: "Ein Krankenhaus digitalisiert Übergaben am Krankenbett. Die Software
 question: "Welche Dimensionen schränken das Ergebnis ein?"
 options:
   - { id: a, text: "Nur Informationen und Technologie, weil Software beteiligt ist" }
-  - { id: b, text: "Organisationen und Menschen (gemeinsame Anmeldung, Arbeitslast) und Wertströme und Prozesse (hinzugefügte Schritte), nicht Technologie allein" }
-  - { id: c, text: "Partner und Lieferanten, weil der Anbieter die Software lieferte" }
+  - { id: b, text: "Partner und Lieferanten, weil der Anbieter die Software lieferte" }
+  - { id: c, text: "Organisationen und Menschen (gemeinsame Anmeldung, Arbeitslast) und Wertströme und Prozesse (hinzugefügte Schritte), nicht Technologie allein" }
   - { id: d, text: "Keine Dimension ist beteiligt, weil die Software ihre Tests bestand" }
 explanation:
   correct: "Gemeinsame Anmeldungen und hinzugefügte Arbeitslast sitzen in Organisationen und Menschen. Überarbeitete Schritte sitzen in Wertströmen und Prozessen. Dass Technologie Tests besteht, garantiert keine Ergebnisse."
   wrong:
     a: "Die Technologie funktioniert. Verhalten und Prozessgestaltung blockieren den Wert."
-    c: "Der Lieferant lieferte funktionsfähige Software. Die Einschränkung ist lokale Einführung und Arbeitsablaufgestaltung."
+    b: "Der Lieferant lieferte funktionsfähige Software. Die Einschränkung ist lokale Einführung und Arbeitsablaufgestaltung."
     d: "Tests beweisen das Artefakt. Dimensionen erklären, warum ein funktionierendes Artefakt in der Nutzung dennoch scheitert."

@@ -4,14 +4,14 @@ lang: de
 scenario: "Engineering-PCs muessen ein Netzlaufwerk in Azure ueber SMB einbinden."
 question: "Welcher Speicherdienst passt?"
 options:
-  - { id: a, text: "Azure Blobs" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Azure Tables" }
-answer: [b]
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Tables" }
+  - { id: c, text: "Azure Blobs" }
+  - { id: d, text: "Azure Queues" }
+answer: [a]
 explanation:
   correct: "Azure Files bietet verwaltete Dateifreigaben ueber SMB und NFS."
   wrong:
-    a: "Objektspeicher ueber HTTPS."
-    c: "Nachrichten."
-    d: "NoSQL-Datensaetze."
+    b: "NoSQL-Datensaetze."
+    c: "Objektspeicher ueber HTTPS."
+    d: "Nachrichten."

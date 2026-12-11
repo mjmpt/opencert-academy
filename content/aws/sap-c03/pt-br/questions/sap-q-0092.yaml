@@ -6,11 +6,11 @@ question: "Qual projeto de entrega limita o raio de impacto da mudança?"
 options:
   - { id: a, text: "Promoção mais rápida, para que o defeito alcance todos os usuários antes das janelas de detecção" }
   - { id: b, text: "Entrega progressiva por contas e Regions canário, com reversão automática diante de sinais de orçamento de erros" }
-  - { id: c, text: "Promoção manual de sexta-feira, pelo gerente de liberações" }
-  - { id: d, text: "Mudanças diretas pelo console, em produção, durante incidentes" }
+  - { id: c, text: "Mudanças diretas pelo console, em produção, durante incidentes" }
+  - { id: d, text: "Promoção manual de sexta-feira, pelo gerente de liberações" }
 explanation:
   correct: "A promoção delimitada por canário, com reversão conduzida por sinais, contém uma mudança defeituosa num raio de impacto limitado, enquanto a evidência se acumula."
   wrong:
     a: "A promoção rápida em todo o ambiente maximiza o raio de impacto do defeito."
-    c: "O momento manual não limita o escopo nem automatiza a reversão."
-    d: "Mudanças pelo console contornam os controles do pipeline que tornam a reversão sistemática."
+    c: "Mudanças pelo console contornam os controles do pipeline que tornam a reversão sistemática."
+    d: "O momento manual não limita o escopo nem automatiza a reversão."

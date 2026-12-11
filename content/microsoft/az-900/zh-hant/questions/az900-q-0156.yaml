@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "經理認為 Azure Arc 會將其 AWS Kubernetes 叢集移至 Azure。"
 question: "下列何者正確？"
 options:
-  - { id: a, text: "Arc 會將叢集移轉至 AKS" }
+  - { id: a, text: "Arc 會使用 Azure 工具管理正在其原本位置執行的叢集" }
   - { id: b, text: "Arc 僅適用於內部部署" }
-  - { id: c, text: "Arc 會使用 Azure 工具管理正在其原本位置執行的叢集" }
+  - { id: c, text: "Arc 會將叢集移轉至 AKS" }
   - { id: d, text: "Arc 僅支援 Windows 伺服器" }
 explanation:
   correct: "Arc 將 Azure 管理功能延伸至其他雲端與內部部署中的資源，而無需移動它們。"
   wrong:
-    a: "它不會進行移轉。"
     b: "它也涵蓋其他雲端。"
+    c: "它不會進行移轉。"
     d: "它也支援 Linux 與 Kubernetes。"

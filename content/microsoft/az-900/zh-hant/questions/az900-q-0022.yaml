@@ -7,13 +7,13 @@ question: >
   哪一個定價選項最適合？
 options:
   - { id: a, text: "隨用隨付 (Pay-as-you-go)" }
-  - { id: b, text: "三年期的保留執行個體 (Reservation)" }
-  - { id: c, text: "Spot 定價" }
+  - { id: b, text: "Spot 定價" }
+  - { id: c, text: "三年期的保留執行個體 (Reservation)" }
   - { id: d, text: "免費帳戶" }
 explanation:
   correct: >
     保留執行個體以一年期或三年期的承諾為條件提供較低的價格。全天候執行多年的 VM 正是典型的適用情況。
   wrong:
     a: 隨用隨付沒有任何承諾，這也意味著沒有承諾折扣。
-    c: Spot 容量可能會在短時間通知下遭到收回，這不適合必須保持運作的資料庫。
+    b: Spot 容量可能會在短時間通知下遭到收回，這不適合必須保持運作的資料庫。
     d: 免費帳戶提供有限的點數與短期的服務，不適用於長期的生產環境。

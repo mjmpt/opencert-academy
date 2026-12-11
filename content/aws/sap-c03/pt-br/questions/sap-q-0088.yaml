@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Em uma revisão de projeto, candidatos devem selecionar DUAS afirmações verdadeiras sobre estratégias de DR. Selecione duas."
 question: "Quais duas afirmações estão corretas?"
 options:
-  - { id: a, text: "O pilot light mantém um núcleo mínimo pronto, para que os sistemas escalem durante a recuperação" }
-  - { id: b, text: "O backup e restauração alcança o RTO mais apertado das quatro estratégias" }
-  - { id: c, text: "O standby morno roda continuamente uma cópia funcional reduzida" }
-  - { id: d, text: "O ativo-ativo é a estratégia mais barata para cada carga" }
+  - { id: a, text: "O backup e restauração alcança o RTO mais apertado das quatro estratégias" }
+  - { id: b, text: "O standby morno roda continuamente uma cópia funcional reduzida" }
+  - { id: c, text: "O ativo-ativo é a estratégia mais barata para cada carga" }
+  - { id: d, text: "O pilot light mantém um núcleo mínimo pronto, para que os sistemas escalem durante a recuperação" }
 explanation:
   correct: "O pilot light prepara um núcleo mínimo para escalonamento na recuperação, e o standby morno mantém uma cópia funcional reduzida, a um custo estável."
   wrong:
-    b: "O backup e restauração tem o perfil mais frouxo de tempo de recuperação, e não o mais apertado."
-    d: "O ativo-ativo é a postura corrente mais cara, escolhida apenas para objetivos de quase zero."
+    a: "O backup e restauração tem o perfil mais frouxo de tempo de recuperação, e não o mais apertado."
+    c: "O ativo-ativo é a postura corrente mais cara, escolhida apenas para objetivos de quase zero."

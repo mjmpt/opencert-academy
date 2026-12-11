@@ -4,14 +4,14 @@ lang: ko
 scenario: "분석가는 소스 데이터베이스에서 파이프라인을 통해 대시보드로 데이터가 흐르는 방식을 확인하고자 합니다."
 question: "이를 보여주는 Purview 기능은 무엇입니까?"
 options:
-  - { id: a, text: "리소스 잠금" }
-  - { id: b, text: "데이터 계보 (Data lineage)" }
+  - { id: a, text: "가격 계산기" }
+  - { id: b, text: "리소스 잠금" }
   - { id: c, text: "보안 점수" }
-  - { id: d, text: "가격 계산기" }
-answer: [b]
+  - { id: d, text: "데이터 계보 (Data lineage)" }
+answer: [d]
 explanation:
   correct: "Purview의 계보는 데이터의 출처와 이동 경로를 보여줍니다."
   wrong:
-    a: "관련이 없습니다."
+    a: "비용 추정 도구입니다."
+    b: "관련이 없습니다."
     c: "Defender for Cloud의 기능입니다."
-    d: "비용 추정 도구입니다."

@@ -3,7 +3,7 @@ id: sscp-l-2.1
 exam: isc2-sscp
 lang: es
 title: "Métodos de autenticación y sus fortalezas"
-summary: "['La autenticación prueba una afirmación de identidad mediante conocimiento, posesión, inherencia o contexto.', 'La autenticación multifactor combina factores independientes para que un solo robo no baste.', 'La política de contraseñas y la limitación de ritmo frenan el adivinaje, mientras los gestores de contraseñas apoyan secretos únicos.', 'La biometría y los tokens necesitan un diseño de respaldo que no debilite en silencio todo el sistema.', 'Los registros de autenticación y el comportamiento de bloqueo revelan ataques contra cuentas.']"
+summary: "La autenticación prueba una afirmación de identidad mediante conocimiento, posesión, inherencia o contexto. La autenticación multifactor combina factores independientes para que un solo robo no baste. La política de contraseñas y la limitación de ritmo frenan el adivinaje, mientras los gestores de contraseñas apoyan secretos únicos. La biometría y los tokens necesitan un diseño de respaldo que no debilite en silencio todo el sistema. Los registros de autenticación y el comportamiento de bloqueo revelan ataques contra cuentas."
 ---
 
 ## Escenario

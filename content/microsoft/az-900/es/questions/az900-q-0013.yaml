@@ -10,9 +10,9 @@ question: >
   ¿Qué nivel de acceso de blobs encaja?
 options:
   - { id: a, text: "Hot" }
-  - { id: b, text: "Cool" }
+  - { id: b, text: "Archive" }
   - { id: c, text: "Cold" }
-  - { id: d, text: "Archive" }
+  - { id: d, text: "Cool" }
 explanation:
   correct: >
     El nivel archive tiene el menor coste de almacenamiento y es adecuado para datos
@@ -20,5 +20,5 @@ explanation:
     rehidratarlo, lo que puede tardar horas, y la asesoría puede esperar días.
   wrong:
     a: "Hot tiene el mayor coste de almacenamiento y es para datos que se leen a menudo."
-    b: "Cool es más barato que hot, pero cuesta más almacenar que archive. Es para datos que se leen de vez en cuando."
     c: "Cold cuesta más almacenar que archive. Es para datos poco leídos que deben seguir en línea."
+    d: "Cool es más barato que hot, pero cuesta más almacenar que archive. Es para datos que se leen de vez en cuando."

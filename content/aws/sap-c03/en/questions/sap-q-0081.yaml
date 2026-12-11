@@ -9,17 +9,17 @@ lang: en
 scenario: "A retailer must exit its data centre in eighteen months. The programme proposes rewriting all eighty applications in cloud native patterns before any movement."
 question: "Which MAP based strategy corrects the programme?"
 options:
-  - { id: a, text: "Assess the portfolio, assign a pattern per application from the 7 Rs, mobilise the landing zone, pilot waves, then execute funded waves" }
-  - { id: b, text: "Rewrite everything first because replatforming delays value" }
-  - { id: c, text: "Replicate all servers immediately and discover dependencies during cutover" }
-  - { id: d, text: "Retire every application older than five years" }
-answer: [a]
+  - { id: a, text: "Replicate all servers immediately and discover dependencies during cutover" }
+  - { id: b, text: "Retire every application older than five years" }
+  - { id: c, text: "Rewrite everything first because replatforming delays value" }
+  - { id: d, text: "Assess the portfolio, assign a pattern per application from the 7 Rs, mobilise the landing zone, pilot waves, then execute funded waves" }
+answer: [d]
 explanation:
   correct: "MAP phases assessment evidence, mobilisation readiness and wave execution, with pattern selection per application matching deadline, differentiation and dependency reality."
   wrong:
-    b: "Rewrite everything maximises risk and delay against a fixed exit deadline."
-    c: "Replication before discovery repeats the wave failure mode at estate scale."
-    d: "Age based retirement discards business systems without assessment."
+    a: "Replication before discovery repeats the wave failure mode at estate scale."
+    b: "Age based retirement discards business systems without assessment."
+    c: "Rewrite everything maximises risk and delay against a fixed exit deadline."
 sources:
   - url: https://aws.amazon.com/migration-acceleration-program/
     title: "AWS Migration Acceleration Program (AWS)"

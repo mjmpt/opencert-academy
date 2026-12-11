@@ -9,17 +9,17 @@ lang: en
 scenario: "An outbound request creates state at a home firewall. Replies return without any inbound port forwarding."
 question: "Which firewall property explains the replies?"
 options:
-  - { id: a, text: "Stateful inspection admits packets matching the permitted conversation" }
-  - { id: b, text: "Implicit deny disappears for all traffic" }
-  - { id: c, text: "NAT encrypts return packets by itself" }
-  - { id: d, text: "Inbound and outbound rules are identical in every design" }
-answer: [a]
+  - { id: a, text: "Implicit deny disappears for all traffic" }
+  - { id: b, text: "Inbound and outbound rules are identical in every design" }
+  - { id: c, text: "Stateful inspection admits packets matching the permitted conversation" }
+  - { id: d, text: "NAT encrypts return packets by itself" }
+answer: [c]
 explanation:
   correct: "Conversation state tracks the permitted outbound flow and admits matching replies."
   wrong:
-    b: "Implicit deny still drops unsolicited unmatched inbound traffic."
-    c: "NAT translates addresses and ports but does not by itself define permission policy."
-    d: "Inbound policy is normally narrower than outbound client policy by design."
+    a: "Implicit deny still drops unsolicited unmatched inbound traffic."
+    b: "Inbound policy is normally narrower than outbound client policy by design."
+    d: "NAT translates addresses and ports but does not by itself define permission policy."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8446.txt
     title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"

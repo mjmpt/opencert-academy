@@ -9,17 +9,17 @@ lang: en
 scenario: "An architect lists benefits of infrastructure as code."
 question: "Which is a benefit?"
 options:
-  - { id: a, text: "It removes the need for access control" }
+  - { id: a, text: "It stops policies from applying" }
   - { id: b, text: "It makes every deployment free" }
-  - { id: c, text: "It stops policies from applying" }
+  - { id: c, text: "It removes the need for access control" }
   - { id: d, text: "Repeatable, consistent deployments under version control" }
 answer: [d]
 explanation:
   correct: "IaC gives repeatability, consistency and change history."
   wrong:
-    a: "ARM still applies RBAC."
+    a: "Policies still apply."
     b: "Resources still cost money."
-    c: "Policies still apply."
+    c: "ARM still applies RBAC."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
     title: "What are ARM templates? (Microsoft Learn)"

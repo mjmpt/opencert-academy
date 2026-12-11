@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-1.2]
 lang: en
 title: "Core security concepts: CIA, threats and defense in depth"
-summary: "['Confidentiality, integrity and availability describe what a control must protect.', 'Threats exploit vulnerabilities, and risk combines likelihood with impact.', 'Defense in depth layers independent controls so one failure does not open the path.', 'Least privilege and separation of duties limit what any one identity can do.', 'Security decisions balance protection against usability, cost and legitimate work.']"
+summary: "Confidentiality, integrity and availability describe what a control must protect. Threats exploit vulnerabilities, and risk combines likelihood with impact. Defense in depth layers independent controls so one failure does not open the path. Least privilege and separation of duties limit what any one identity can do. Security decisions balance protection against usability, cost and legitimate work."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/glossary/term/confidentiality

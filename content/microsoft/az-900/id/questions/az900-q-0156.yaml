@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang manajer berpikir Azure Arc akan memindahkan kluster Kubernetes AWS mereka ke dalam Azure."
 question: "Manakah pernyataan yang benar?"
 options:
-  - { id: a, text: "Arc memigrasikan kluster ke AKS" }
+  - { id: a, text: "Arc mengelola kluster di tempat mereka berjalan, menggunakan alat Azure" }
   - { id: b, text: "Arc hanya bekerja secara on-premises" }
-  - { id: c, text: "Arc mengelola kluster di tempat mereka berjalan, menggunakan alat Azure" }
+  - { id: c, text: "Arc memigrasikan kluster ke AKS" }
   - { id: d, text: "Arc hanya mendukung server Windows" }
 explanation:
   correct: "Arc memperluas manajemen Azure ke sumber daya di cloud lain dan on-premises tanpa memindahkannya."
   wrong:
-    a: "Layanan ini tidak memigrasikan."
     b: "Layanan ini juga mencakup cloud lain."
+    c: "Layanan ini tidak memigrasikan."
     d: "Layanan ini juga mendukung Linux dan Kubernetes."

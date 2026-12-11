@@ -9,17 +9,17 @@ lang: en
 scenario: "A team wants to replace the underlying Bedrock model. Marketing claims suggest better quality, but nobody has measured the effect on citations, refusals or harmful output."
 question: "What is the correct promotion process?"
 options:
-  - { id: a, text: "Promote immediately and monitor user complaints for a week" }
-  - { id: b, text: "Run a fixed evaluation set covering accuracy, citation, refusal and safety cases on staging, compare with the incumbent, and keep the prior configuration for rollback" }
-  - { id: c, text: "Ask the model itself which version it prefers" }
-  - { id: d, text: "Replace the model only in the prompt text so rollback is a documentation change" }
-answer: [b]
+  - { id: a, text: "Replace the model only in the prompt text so rollback is a documentation change" }
+  - { id: b, text: "Ask the model itself which version it prefers" }
+  - { id: c, text: "Promote immediately and monitor user complaints for a week" }
+  - { id: d, text: "Run a fixed evaluation set covering accuracy, citation, refusal and safety cases on staging, compare with the incumbent, and keep the prior configuration for rollback" }
+answer: [d]
 explanation:
   correct: "A fixed evaluation set makes model change measurable, and retaining the prior configuration gives a tested rollback path."
   wrong:
-    a: "Complaint monitoring detects harm after customers experience it and lacks controlled comparisons."
-    c: "Model self preference is not an evaluation method."
-    d: "Changing prompt text without version control still lacks measurement and a tested rollback."
+    a: "Changing prompt text without version control still lacks measurement and a tested rollback."
+    b: "Model self preference is not an evaluation method."
+    c: "Complaint monitoring detects harm after customers experience it and lacks controlled comparisons."
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
     title: "Amazon Bedrock overview (AWS)"

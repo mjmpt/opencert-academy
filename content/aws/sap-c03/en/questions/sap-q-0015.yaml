@@ -9,17 +9,17 @@ lang: en
 scenario: "Different teams need to swap foundation models without rebuilding the application, log which model produced each answer, and route simple questions cheaply."
 question: "Which Bedrock design pattern provides this?"
 options:
-  - { id: a, text: "Hard code one model identifier in every Lambda function and prompt" }
-  - { id: b, text: "Reference models through configuration, log model and guardrail version per answer, and route by question class" }
-  - { id: c, text: "Fork the codebase per model provider" }
-  - { id: d, text: "Store model choice only in a wiki page for operators" }
-answer: [b]
+  - { id: a, text: "Reference models through configuration, log model and guardrail version per answer, and route by question class" }
+  - { id: b, text: "Store model choice only in a wiki page for operators" }
+  - { id: c, text: "Hard code one model identifier in every Lambda function and prompt" }
+  - { id: d, text: "Fork the codebase per model provider" }
+answer: [a]
 explanation:
   correct: "Configuration referenced models with per answer version logging and class based routing give portability, auditability and cost control."
   wrong:
-    a: "Hard coded identifiers scatter change across functions and break version logging discipline."
-    c: "Per provider forks duplicate the application for a configuration level decision."
-    d: "A wiki record cannot route traffic or prove which model answered a given request."
+    b: "A wiki record cannot route traffic or prove which model answered a given request."
+    c: "Hard coded identifiers scatter change across functions and break version logging discipline."
+    d: "Per provider forks duplicate the application for a configuration level decision."
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
     title: "Amazon Bedrock overview (AWS)"

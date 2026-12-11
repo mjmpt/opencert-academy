@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un modèle de ticket demande à l'analyste de nommer le terme qui désigne ce qu'un service permet à un consommateur de faire, par opposition à la fiabilité avec laquelle il le fait."
 question: "Tapez le terme qui désigne ce que le service permet au consommateur de faire : ____"
 options:
-  - { id: a, text: "Warranty" }
-  - { id: b, text: "Utility" }
-  - { id: c, text: "Output" }
-  - { id: d, text: "Sponsor" }
+  - { id: a, text: "Output" }
+  - { id: b, text: "Sponsor" }
+  - { id: c, text: "Warranty" }
+  - { id: d, text: "Utility" }
 explanation:
   correct: "L'utilité décrit l'adéquation liée à ce que le service permet et aux contraintes qu'il supprime."
   wrong:
-    a: "La garantie décrit l'assurance de performance, et non ce qui est permis."
-    c: "Un extrant est un livrable tangible ou intangible produit. La question demande la qualité habilitante."
-    d: "Un parrain est un rôle qui autorise un investissement. Ce n'est pas une qualité de service."
+    a: "Un extrant est un livrable tangible ou intangible produit. La question demande la qualité habilitante."
+    b: "Un parrain est un rôle qui autorise un investissement. Ce n'est pas une qualité de service."
+    c: "La garantie décrit l'assurance de performance, et non ce qui est permis."

@@ -9,15 +9,15 @@ lang: en
 scenario: "A tag CostCenter=4410 is set on a resource group, but its VMs do not show the tag."
 question: "Why?"
 options:
-  - { id: a, text: "Tags are not inherited by resources automatically" }
-  - { id: b, text: "VMs cannot have tags" }
+  - { id: a, text: "VMs cannot have tags" }
+  - { id: b, text: "Tags are not inherited by resources automatically" }
   - { id: c, text: "Tags only work on subscriptions" }
   - { id: d, text: "The tag value must be text, not numbers" }
-answer: [a]
+answer: [b]
 explanation:
   correct: "Tags do not inherit by default; Azure Policy can add or inherit them."
   wrong:
-    b: "They can."
+    a: "They can."
     c: "They work on resources and groups too."
     d: "Numbers are fine."
 sources:

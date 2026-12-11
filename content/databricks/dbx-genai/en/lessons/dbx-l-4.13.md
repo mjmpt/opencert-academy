@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.13]
 lang: en
 title: "Integrating managed, external, and custom MCP servers by application needs"
-summary: "['MCP integrations are hosting class decisions per capability.', 'Managed servers cover platform native tools with governed access.', 'External servers need connection, credential, and allow list discipline.', 'Custom servers earn their cost only for genuinely internal capabilities.', 'Every integration states identity, tool scope, and failure behaviour.']"
+summary: "MCP integrations are hosting class decisions per capability. Managed servers cover platform native tools with governed access. External servers need connection, credential, and allow list discipline. Custom servers earn their cost only for genuinely internal capabilities. Every integration states identity, tool scope, and failure behaviour."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/mcp-tools

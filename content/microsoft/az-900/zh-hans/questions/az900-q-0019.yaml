@@ -8,14 +8,14 @@ question: >
   哪个 Azure 服务提供个性化建议来降低此成本？
 options:
   - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: >
     Azure Advisor 分析您的资源配置和使用情况并提供建议，包括成本建议，
     例如调整大小或关闭利用率过低的虚拟机。
   wrong:
-    b: Service Health 报告 Azure 事件和计划维护，而不是成本节约。
-    c: Azure Arc 将 Azure 管理扩展到 Azure 之外的资源。
-    d: Microsoft Purview 处理数据治理和合规性，而不是虚拟机大小调整。
+    b: Azure Arc 将 Azure 管理扩展到 Azure 之外的资源。
+    c: Microsoft Purview 处理数据治理和合规性，而不是虚拟机大小调整。
+    d: Service Health 报告 Azure 事件和计划维护，而不是成本节约。

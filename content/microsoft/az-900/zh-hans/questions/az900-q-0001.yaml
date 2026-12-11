@@ -7,15 +7,15 @@ scenario: >
 question: >
   谁负责安装此更新？
 options:
-  - { id: a, text: "Microsoft，因为该虚拟机运行在 Azure 数据中心内" }
-  - { id: b, text: "该公司，因为 IaaS 虚拟机的来宾操作系统是客户的工作" }
-  - { id: c, text: "Microsoft，因为默认情况下 Azure 会自动为每个虚拟机打补丁" }
-  - { id: d, text: "提供物理主机的硬件供应商" }
+  - { id: a, text: "该公司，因为 IaaS 虚拟机的来宾操作系统是客户的工作" }
+  - { id: b, text: "提供物理主机的硬件供应商" }
+  - { id: c, text: "Microsoft，因为该虚拟机运行在 Azure 数据中心内" }
+  - { id: d, text: "Microsoft，因为默认情况下 Azure 会自动为每个虚拟机打补丁" }
 explanation:
   correct: >
     虚拟机是基础设施即服务 (IaaS)。在 IaaS 中，Microsoft 运行物理主机、网络和数据中心，
     而客户管理来宾操作系统，包括更新。
   wrong:
-    a: Microsoft 拥有物理层，而不是 IaaS 虚拟机内部的操作系统。
-    c: Azure 提供更新工具，但为虚拟机的来宾 OS 打补丁仍然是客户的责任。
-    d: 客户在 Azure 中与硬件供应商没有关系。Microsoft 拥有物理主机。
+    b: 客户在 Azure 中与硬件供应商没有关系。Microsoft 拥有物理主机。
+    c: Microsoft 拥有物理层，而不是 IaaS 虚拟机内部的操作系统。
+    d: Azure 提供更新工具，但为虚拟机的来宾 OS 打补丁仍然是客户的责任。

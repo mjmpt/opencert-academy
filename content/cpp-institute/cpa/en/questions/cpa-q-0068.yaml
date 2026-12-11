@@ -9,17 +9,17 @@ lang: en
 scenario: "A numeric test uses a macro name that was never defined."
 question: "How does #if FEATURE_OFF evaluate when FEATURE_OFF has no definition?"
 options:
-  - { id: a, text: "As a compile error for the unknown name" }
-  - { id: b, text: "As true because the name is absent" }
-  - { id: c, text: "As zero, so the group is skipped" }
-  - { id: d, text: "As the defined operator result" }
-answer: [c]
+  - { id: a, text: "As the defined operator result" }
+  - { id: b, text: "As zero, so the group is skipped" }
+  - { id: c, text: "As true because the name is absent" }
+  - { id: d, text: "As a compile error for the unknown name" }
+answer: [b]
 explanation:
   correct: "Undefined macro names in a #if expression evaluate to 0, which selects the false outcome."
   wrong:
-    a: "Identifiers in #if that are not defined macros evaluate to zero rather than erroring."
-    b: "Absence is the ifndef outcome; a bare #if name reads as zero and is false."
-    d: "defined is a separate operator form and is not written in this bare test."
+    a: "defined is a separate operator form and is not written in this bare test."
+    c: "Absence is the ifndef outcome; a bare #if name reads as zero and is false."
+    d: "Identifiers in #if that are not defined macros evaluate to zero rather than erroring."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
     title: "Preprocessor directives (Microsoft Learn)"

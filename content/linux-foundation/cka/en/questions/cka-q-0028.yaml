@@ -10,16 +10,16 @@ lang: en
 scenario: "A Deployment selector is edited after pods already exist under different labels."
 question: "What breaks?"
 options:
-  - { id: a, text: "Nothing because selectors are advisory" }
-  - { id: b, text: "The Deployment cannot adopt pods whose labels do not match the selector" }
-  - { id: c, text: "ReplicaSets automatically relabel pods to match" }
+  - { id: a, text: "The Deployment cannot adopt pods whose labels do not match the selector" }
+  - { id: b, text: "ReplicaSets automatically relabel pods to match" }
+  - { id: c, text: "Nothing because selectors are advisory" }
   - { id: d, text: "Only the Service loses endpoints" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Deployment selectors are immutable in effect and must match template labels for the controller to own pods."
   wrong:
-    a: "Selectors define ownership precisely, not advisory hints."
-    c: "Controllers never relabel running pods to satisfy selectors."
+    b: "Controllers never relabel running pods to satisfy selectors."
+    c: "Selectors define ownership precisely, not advisory hints."
     d: "Endpoint loss is a downstream symptom while ownership failure is primary."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/

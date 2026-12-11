@@ -3,7 +3,7 @@ id: sscp-l-7.3
 exam: isc2-sscp
 lang: es
 title: "Gestión y administración de dispositivos móviles"
-summary: "['Las flotas móviles necesitan inscripción, modelos de propiedad, líneas base de política y control de ciclo de vida.', 'La separación en contenedores protege los datos organizativos en dispositivos personales usados para trabajar.', 'El cifrado, los códigos y el borrado remoto abordan la pérdida, mientras los controles de aplicaciones limitan la fuga de datos.', 'El acceso a la red de dispositivos móviles necesita autenticación con certificados y alcanzabilidad limitada.', 'Los procesos de salida y cambio de rol deben retirar con prontitud el acceso organizativo.']"
+summary: "Las flotas móviles necesitan inscripción, modelos de propiedad, líneas base de política y control de ciclo de vida. La separación en contenedores protege los datos organizativos en dispositivos personales usados para trabajar. El cifrado, los códigos y el borrado remoto abordan la pérdida, mientras los controles de aplicaciones limitan la fuga de datos. El acceso a la red de dispositivos móviles necesita autenticación con certificados y alcanzabilidad limitada. Los procesos de salida y cambio de rol deben retirar con prontitud el acceso organizativo."
 ---
 
 ## Escenario

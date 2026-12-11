@@ -9,17 +9,17 @@ lang: en
 scenario: "Private application servers need outbound internet only for operating system patches and package downloads. No inbound internet access is intended."
 question: "Which device provides this outbound only path from private subnets?"
 options:
-  - { id: a, text: "An internet gateway attached directly to the private route table" }
-  - { id: b, text: "A NAT gateway in a public subnet of the same zone" }
-  - { id: c, text: "A Gateway Load Balancer in the private subnet" }
-  - { id: d, text: "A VPC peering connection to a public VPC" }
-answer: [b]
+  - { id: a, text: "A VPC peering connection to a public VPC" }
+  - { id: b, text: "An internet gateway attached directly to the private route table" }
+  - { id: c, text: "A NAT gateway in a public subnet of the same zone" }
+  - { id: d, text: "A Gateway Load Balancer in the private subnet" }
+answer: [c]
 explanation:
   correct: "NAT gateways translate outbound initiated private connections to the internet and return replies, without exposing inbound initiation to instances."
   wrong:
-    a: "An internet gateway route would make the subnet public, contrary to the design."
-    c: "Gateway Load Balancers insert appliances and do not provide NAT egress translation."
-    d: "Peering to a public VPC does not by itself provide controlled internet egress."
+    a: "Peering to a public VPC does not by itself provide controlled internet egress."
+    b: "An internet gateway route would make the subnet public, contrary to the design."
+    d: "Gateway Load Balancers insert appliances and do not provide NAT egress translation."
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
     title: "NAT gateways (Amazon VPC)"

@@ -8,16 +8,16 @@ scenario: >
 question: >
   ¿Qué dos responsabilidades siguen siendo del bufete? Elija dos.
 options:
-  - { id: a, text: "La seguridad física del centro de datos" }
-  - { id: b, text: "La información y los datos guardados en el servicio" }
-  - { id: c, text: "Las cuentas y las identidades de los usuarios" }
-  - { id: d, text: "Actualizar el sistema operativo del servidor de correo" }
-  - { id: e, text: "Mantener los conmutadores de red" }
+  - { id: a, text: "La información y los datos guardados en el servicio" }
+  - { id: b, text: "La seguridad física del centro de datos" }
+  - { id: c, text: "Mantener los conmutadores de red" }
+  - { id: d, text: "Las cuentas y las identidades de los usuarios" }
+  - { id: e, text: "Actualizar el sistema operativo del servidor de correo" }
 explanation:
   correct: >
     Sea cual sea el tipo de servicio, el cliente siempre conserva la responsabilidad
     de su información y sus datos, sus dispositivos y sus cuentas e identidades.
   wrong:
-    a: "La seguridad física del centro de datos siempre es de Microsoft."
-    d: "En SaaS, el proveedor opera y actualiza el sistema operativo."
-    e: "El hardware de red del centro de datos pertenece al proveedor."
+    b: "La seguridad física del centro de datos siempre es de Microsoft."
+    c: "El hardware de red del centro de datos pertenece al proveedor."
+    e: "En SaaS, el proveedor opera y actualiza el sistema operativo."

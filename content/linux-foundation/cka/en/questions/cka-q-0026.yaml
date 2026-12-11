@@ -10,19 +10,19 @@ lang: en
 scenario: "Rollout progress for a Deployment must be watched until convergence."
 question: "Type the kubectl rollout command form watching deployment api: ____"
 options:
-  - { id: a, text: "kubectl rollout status deployment/api" }
-  - { id: b, text: "kubectl rollout watch deployment/api" }
-  - { id: c, text: "kubectl rollout describe api" }
-  - { id: d, text: "kubectl rollout progress api" }
-answer: [a]
+  - { id: a, text: "kubectl rollout watch deployment/api" }
+  - { id: b, text: "kubectl rollout status deployment/api" }
+  - { id: c, text: "kubectl rollout progress api" }
+  - { id: d, text: "kubectl rollout describe api" }
+answer: [b]
 accept:
   - "kubectl rollout status deployment/api"
 explanation:
   correct: "rollout status reports progress and blocks until convergence or progress deadline failure."
   wrong:
-    b: "rollout watch is not the status watching subcommand form."
-    c: "rollout describe does not exist as the progress watching command here."
-    d: "rollout progress is not a kubectl rollout subcommand."
+    a: "rollout watch is not the status watching subcommand form."
+    c: "rollout progress is not a kubectl rollout subcommand."
+    d: "rollout describe does not exist as the progress watching command here."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

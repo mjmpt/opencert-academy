@@ -4,13 +4,13 @@ lang: id
 scenario: "PC teknik harus memetakan network drive di Azure menggunakan SMB."
 question: "Layanan penyimpanan manakah yang sesuai?"
 options:
-  - { id: a, text: "Azure Blobs" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Azure Tables" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Tables" }
+  - { id: c, text: "Azure Blobs" }
+  - { id: d, text: "Azure Queues" }
 explanation:
   correct: "Azure Files menawarkan file share terkelola melalui SMB dan NFS."
   wrong:
-    a: "Penyimpanan objek melalui HTTPS."
-    c: "Pesan."
-    d: "Catatan NoSQL."
+    b: "Catatan NoSQL."
+    c: "Penyimpanan objek melalui HTTPS."
+    d: "Pesan."

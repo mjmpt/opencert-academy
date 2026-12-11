@@ -5,12 +5,12 @@ scenario: "Un architetto della sicurezza spiega il progetto dell'azienda al nuov
 question: "Quale approccio sta descrivendo l'architetto?"
 options:
   - { id: a, text: "Defense in depth" }
-  - { id: b, text: "Il modello di responsabilità condivisa" }
+  - { id: b, text: "Single sign-on" }
   - { id: c, text: "Il modello basato sui consumi" }
-  - { id: d, text: "Single sign-on" }
+  - { id: d, text: "Il modello di responsabilità condivisa" }
 explanation:
   correct: "La difesa in profondità (defense in depth) utilizza diversi livelli di protezione, come il perimetro, la rete, il calcolo, l'applicazione e i dati, in modo che se un livello viene violato, quello successivo continui a proteggere i dati."
   wrong:
-    b: Il modello di responsabilità condivisa suddivide i compiti tra Microsoft e il cliente. Non è un design di sicurezza multilivello.
+    b: "Il single sign-on è una funzionalità di identità, non un design multilivello."
     c: Il modello basato sui consumi riguarda il pagamento di ciò che si usa.
-    d: "Il single sign-on è una funzionalità di identità, non un design multilivello."
+    d: Il modello di responsabilità condivisa suddivide i compiti tra Microsoft e il cliente. Non è un design di sicurezza multilivello.

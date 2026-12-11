@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-3.2]
 lang: en
 title: "Hyperparameter tuning and metric driven training decisions"
-summary: "['Tuning searches defined settings within a budget.', 'The promotion metric must match the business decision.', 'Untouched data guards against tuning overfitting.', 'Study winners still pass the promotion gate.', 'Stop rules protect training budget.']"
+summary: "Tuning searches defined settings within a budget. The promotion metric must match the business decision. Untouched data guards against tuning overfitting. Study winners still pass the promotion gate. Stop rules protect training budget."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/hyperparameter-tuning-overview

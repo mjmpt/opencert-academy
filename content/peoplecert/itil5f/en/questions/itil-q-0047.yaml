@@ -10,17 +10,17 @@ lang: en
 scenario: "A new analyst describes governance as the department that approves purchases. The service owner corrects the definition for a workshop."
 question: "Which definition is correct?"
 options:
-  - { id: a, text: "Governance is a purchasing department" }
-  - { id: b, text: "Governance is the means by which an organisation directs and controls activities, setting policies, accountabilities, and thresholds within which work happens" }
+  - { id: a, text: "Governance applies only to suppliers" }
+  - { id: b, text: "Governance is a purchasing department" }
   - { id: c, text: "Governance means micromanaging every task" }
-  - { id: d, text: "Governance applies only to suppliers" }
-answer: [b]
+  - { id: d, text: "Governance is the means by which an organisation directs and controls activities, setting policies, accountabilities, and thresholds within which work happens" }
+answer: [d]
 explanation:
   correct: "Governance directs and controls: policies, accountabilities, decision rights, and escalation thresholds. It enables work inside guardrails rather than performing every task."
   wrong:
-    a: "Purchasing is one governed activity. It is not the definition."
+    a: "Governance covers the whole organisation and its partners."
+    b: "Purchasing is one governed activity. It is not the definition."
     c: "Control by exception is the opposite of micromanagement."
-    d: "Governance covers the whole organisation and its partners."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

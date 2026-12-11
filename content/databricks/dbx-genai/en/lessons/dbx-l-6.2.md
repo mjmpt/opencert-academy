@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.2]
 lang: en
 title: "Selecting key metrics to monitor for a specific LLM deployment scenario"
-summary: "['Monitoring metrics match deployment promises and decisions.', 'Sampled production quality uses evaluation scorers on live traces.', 'Tail latency and batch completion metrics protect scenario specific promises.', 'Cost is tracked in the unit each workload is consumed by.', 'Drift signals trigger evaluation cycles through named owners.']"
+summary: "Monitoring metrics match deployment promises and decisions. Sampled production quality uses evaluation scorers on live traces. Tail latency and batch completion metrics protect scenario specific promises. Cost is tracked in the unit each workload is consumed by. Drift signals trigger evaluation cycles through named owners."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring

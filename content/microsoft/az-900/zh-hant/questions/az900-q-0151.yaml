@@ -5,12 +5,12 @@ scenario: "新管理員想要一個以圖形化、網頁為基礎的方式來建
 question: "哪一項工具符合需求？"
 options:
   - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Azure 入口網站 (Azure portal)" }
-  - { id: c, text: "ARM 範本 JSON" }
-  - { id: d, text: "AzCopy" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Azure 入口網站 (Azure portal)" }
+  - { id: d, text: "ARM 範本 JSON" }
 explanation:
   correct: "Azure 入口網站是具備儀表板的網頁式圖形主控台。"
   wrong:
     a: "命令列。"
-    c: "程式碼。"
-    d: "資料複製。"
+    b: "資料複製。"
+    d: "程式碼。"

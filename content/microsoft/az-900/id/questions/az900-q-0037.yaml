@@ -6,14 +6,14 @@ scenario: >
 question: >
   Manfaat cloud manakah yang mengatasi kebutuhan ini?
 options:
-  - { id: a, text: "Security and governance, melalui template dan kebijakan yang diterapkan di mana-mana" }
+  - { id: a, text: "Scalability, melalui scale sets" }
   - { id: b, text: "High availability, melalui availability zones" }
-  - { id: c, text: "Scalability, melalui scale sets" }
-  - { id: d, text: "Model berbasis konsumsi, melalui penetapan harga pay-as-you-go" }
+  - { id: c, text: "Model berbasis konsumsi, melalui penetapan harga pay-as-you-go" }
+  - { id: d, text: "Security and governance, melalui template dan kebijakan yang diterapkan di mana-mana" }
 explanation:
   correct: >
     Cloud memungkinkan Anda menentukan standar sekali dan menerapkannya pada setiap penyebaran. Template menyebarkan sumber daya dengan cara yang sama setiap saat, dan kebijakan memblokir atau melaporkan pengaturan yang melanggar aturan perusahaan.
   wrong:
+    a: Scale sets menambah dan menghapus instans VM. Scale sets tidak memeriksa apakah pengaturan mengikuti aturan perusahaan.
     b: Availability zones menjaga layanan tetap berjalan melalui kegagalan pusat data. Zona tersebut tidak menegakkan pengaturan.
-    c: Scale sets menambah dan menghapus instans VM. Scale sets tidak memeriksa apakah pengaturan mengikuti aturan perusahaan.
-    d: Pay-as-you-go mengubah cara Anda membayar, bukan apakah penyebaran memenuhi standar keamanan.
+    c: Pay-as-you-go mengubah cara Anda membayar, bukan apakah penyebaran memenuhi standar keamanan.

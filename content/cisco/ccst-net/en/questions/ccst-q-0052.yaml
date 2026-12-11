@@ -9,17 +9,17 @@ lang: en
 scenario: "A caller says the network is down. No device, error, or timing is recorded yet."
 question: "What is the best first help desk action?"
 options:
-  - { id: a, text: "Identify the exact failing task, user, device, and error text" }
+  - { id: a, text: "Close the ticket as user error" }
   - { id: b, text: "Replace the core switch immediately" }
-  - { id: c, text: "Reboot every server in the building" }
-  - { id: d, text: "Close the ticket as user error" }
-answer: [a]
+  - { id: c, text: "Identify the exact failing task, user, device, and error text" }
+  - { id: d, text: "Reboot every server in the building" }
+answer: [c]
 explanation:
   correct: "Precise problem identification creates a testable ticket before theories or changes begin."
   wrong:
+    a: "Blame without evidence damages trust and misses real faults."
     b: "Hardware replacement without scope evidence wastes parts and time."
-    c: "Mass reboots destroy evidence and risk other services."
-    d: "Blame without evidence damages trust and misses real faults."
+    d: "Mass reboots destroy evidence and risk other services."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

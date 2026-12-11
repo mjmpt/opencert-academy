@@ -12,16 +12,16 @@ question: "What does the following C++17 program print?\n\n```cpp\n#include <ios
 options:
   - { id: a, text: "bcd abXY" }
   - { id: b, text: "bc abXYef" }
-  - { id: c, text: "bcd abXYf" }
-  - { id: d, text: "abc abXY" }
+  - { id: c, text: "abc abXY" }
+  - { id: d, text: "bcd abXYf" }
 answer:
   - a
 explanation:
   correct: "s.substr(1, 3) extracts 3 characters starting at index 1, giving \"bcd\" without modifying s. Then s.replace(2, 2, \"XY\") turns \"abcdef\" into \"abXYef\", and s.erase(4, 2) removes 2 characters at index 4 (\"ef\"), leaving \"abXY\"."
   wrong:
     b: "The second argument of substr is a character count (3), not an end index, and erase(4, 2) removes \"ef\"."
-    c: "erase(4, 2) removes 2 characters starting at index 4 (both 'e' and 'f'), not just 1."
-    d: "substr(1, 3) starts at index 1 ('b'), not index 0 ('a')."
+    c: "substr(1, 3) starts at index 1 ('b'), not index 0 ('a')."
+    d: "erase(4, 2) removes 2 characters starting at index 4 (both 'e' and 'f'), not just 1."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/basic-string-class
     title: "basic_string class | Microsoft Learn"

@@ -10,17 +10,17 @@ lang: en
 scenario: "A PVC remains Pending with provisioner parameter errors in events."
 question: "Which StorageClass field most likely needs correction?"
 options:
-  - { id: a, text: "reclaimPolicy value" }
-  - { id: b, text: "parameters passed to the CSI driver" }
-  - { id: c, text: "metadata namespace field" }
-  - { id: d, text: "allowVolumeExpansion flag" }
-answer: [b]
+  - { id: a, text: "allowVolumeExpansion flag" }
+  - { id: b, text: "metadata namespace field" }
+  - { id: c, text: "reclaimPolicy value" }
+  - { id: d, text: "parameters passed to the CSI driver" }
+answer: [d]
 explanation:
   correct: "Provisioner events name invalid driver parameters, the parameters map referencing driver options."
   wrong:
-    a: "Reclaim policy acts after claim deletion, not at provisioning."
-    c: "StorageClasses are cluster scoped without namespace fields."
-    d: "Expansion flags govern resizing, not initial creation."
+    a: "Expansion flags govern resizing, not initial creation."
+    b: "StorageClasses are cluster scoped without namespace fields."
+    c: "Reclaim policy acts after claim deletion, not at provisioning."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
     title: "Storage Classes (Kubernetes)"

@@ -11,16 +11,16 @@ scenario: "A payment was allocated to the wrong vendor invoices by mistake."
 question: "Which auditable correction reopens the items?"
 options:
   - { id: a, text: "Delete the clearing document" }
-  - { id: b, text: "Reset clearing through reversal so items reopen with history preserved" }
-  - { id: c, text: "Edit vendor balances directly" }
-  - { id: d, text: "Post a new payment duplicating the amount" }
-answer: [b]
+  - { id: b, text: "Edit vendor balances directly" }
+  - { id: c, text: "Post a new payment duplicating the amount" }
+  - { id: d, text: "Reset clearing through reversal so items reopen with history preserved" }
+answer: [d]
 explanation:
   correct: "Reset clearing reverses allocation auditable, reopening items for correct reclearing."
   wrong:
     a: "Deletion destroys audit history the system intentionally retains."
-    c: "Direct balance edits bypass document integrity."
-    d: "Duplicate payments create new errors instead of correcting allocation."
+    b: "Direct balance edits bypass document integrity."
+    c: "Duplicate payments create new errors instead of correcting allocation."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

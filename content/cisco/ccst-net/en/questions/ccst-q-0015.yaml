@@ -11,16 +11,16 @@ lang: en
 scenario: "A technician must transfer device configs securely to a server. The approved tool runs inside SSH on TCP port 22."
 question: "Fill the blank with the SSH based file transfer protocol name used here: ____"
 options:
-  - { id: a, text: "SFTP" }
+  - { id: a, text: "TFTP" }
   - { id: b, text: "FTP" }
-  - { id: c, text: "TFTP" }
+  - { id: c, text: "SFTP" }
   - { id: d, text: "HTTP" }
-answer: [a]
+answer: [c]
 explanation:
   correct: "SFTP runs over SSH on port 22 and encrypts credentials and file data."
   wrong:
+    a: "TFTP uses UDP port 69 without authentication or encryption."
     b: "FTP is plain TCP file transfer on port 21 and does not provide SSH encryption."
-    c: "TFTP uses UDP port 69 without authentication or encryption."
     d: "HTTP transfers web content and is not the SSH file transfer system."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc959.txt

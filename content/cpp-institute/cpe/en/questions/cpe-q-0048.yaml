@@ -12,17 +12,17 @@ scenario: >
 question: >
   Which call correctly passes counter to clearIfPresent?
 options:
-  - { id: a, text: "clearIfPresent(counter);" }
-  - { id: b, text: "clearIfPresent(&counter);" }
-  - { id: c, text: "clearIfPresent(*counter);" }
+  - { id: a, text: "clearIfPresent(*counter);" }
+  - { id: b, text: "clearIfPresent(counter);" }
+  - { id: c, text: "clearIfPresent(&counter);" }
   - { id: d, text: "clearIfPresent(int& counter);" }
-answer: [b]
+answer: [c]
 explanation:
   correct: >
     clearIfPresent expects an int* (pointer to int). Using the address-of operator (&counter) passes the memory address of counter.
   wrong:
-    a: Passing counter directly provides an int, which cannot implicitly convert to int*.
-    c: "*counter attempts to dereference an int, which is a compilation error."
+    a: "*counter attempts to dereference an int, which is a compilation error."
+    b: Passing counter directly provides an int, which cannot implicitly convert to int*.
     d: Type declarations are not written inside function call arguments.
 
 sources:

@@ -4,13 +4,13 @@ lang: es
 scenario: "Dos inquilinos usan un asistente. Un inquilino aporta un prompt que hace que la recuperación devuelva un pasaje de otro manual de inquilino, y el modelo lo cita."
 question: "¿Dónde falló el aislamiento y dónde debe corregirse?"
 options:
-  - { id: a, text: "En el balanceador de carga, añadiendo sesiones persistentes" }
-  - { id: b, text: "En el filtrado de recuperación y la construcción del contexto, limitando recuperación y cachés por inquilino antes de que el contexto llegue al modelo" }
-  - { id: c, text: "En la programación de copias de la base de datos" }
+  - { id: a, text: "En el filtrado de recuperación y la construcción del contexto, limitando recuperación y cachés por inquilino antes de que el contexto llegue al modelo" }
+  - { id: b, text: "En la programación de copias de la base de datos" }
+  - { id: c, text: "En el balanceador de carga, añadiendo sesiones persistentes" }
   - { id: d, text: "En el orden de grupos de reglas WAF" }
 explanation:
   correct: "El aislamiento por inquilino para sistemas generativos reside en filtros de recuperación, claves de caché y ensamblaje del prompt, porque cualquier pasaje colocado en contexto puede citarse."
   wrong:
-    a: "Las sesiones persistentes no controlan qué documentos devuelve la recuperación."
-    c: "La programación de copias no guarda relación con la fuga en la construcción del contexto."
+    b: "La programación de copias no guarda relación con la fuga en la construcción del contexto."
+    c: "Las sesiones persistentes no controlan qué documentos devuelve la recuperación."
     d: "El orden WAF no limita por inquilino la recuperación de documentos."

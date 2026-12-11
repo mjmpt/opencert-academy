@@ -9,17 +9,17 @@ lang: en
 scenario: "A setter parameter shares the member name count."
 question: "Type the keyword that must prefix the member in this->count = count; to store the parameter into the object. Answer with the single keyword before the arrow."
 options:
-  - { id: a, text: "this" }
-  - { id: b, text: "self" }
-  - { id: c, text: "current" }
-  - { id: d, text: "obj" }
-answer: [a]
+  - { id: a, text: "current" }
+  - { id: b, text: "obj" }
+  - { id: c, text: "self" }
+  - { id: d, text: "this" }
+answer: [d]
 explanation:
   correct: "this designates the current object, so this->count selects the member and the right side count is the parameter."
   wrong:
-    b: "C++ has no self keyword for the current object; the implicit object pointer is named this."
-    c: "current is not a C++ keyword in this role and would be an ordinary identifier."
-    d: "obj is an ordinary identifier spelling, not the keyword naming the implicit object pointer."
+    a: "current is not a C++ keyword in this role and would be an ordinary identifier."
+    b: "obj is an ordinary identifier spelling, not the keyword naming the implicit object pointer."
+    c: "C++ has no self keyword for the current object; the implicit object pointer is named this."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
     title: "Constructors (Microsoft Learn)"

@@ -4,13 +4,13 @@ lang: es
 scenario: "Un equipo de seguridad necesita administrar Security Hub y GuardDuty para la organización a diario. Hoy cada acción exige el usuario raíz de la cuenta de gestión."
 question: "¿Qué función de Organizations habilita la administración delegada diaria?"
 options:
-  - { id: a, text: "Adjuntar la SCP FullAWSAccess a cada cuenta de carga" }
-  - { id: b, text: "Designar la cuenta de seguridad como administradora delegada de esos servicios" }
-  - { id: c, text: "Compartir la contraseña de la cuenta de gestión con el equipo de seguridad" }
-  - { id: d, text: "Desactivar las SCP para que el equipo de seguridad actúe en cada cuenta como raíz" }
+  - { id: a, text: "Compartir la contraseña de la cuenta de gestión con el equipo de seguridad" }
+  - { id: b, text: "Desactivar las SCP para que el equipo de seguridad actúe en cada cuenta como raíz" }
+  - { id: c, text: "Designar la cuenta de seguridad como administradora delegada de esos servicios" }
+  - { id: d, text: "Adjuntar la SCP FullAWSAccess a cada cuenta de carga" }
 explanation:
   correct: "Las administradoras delegadas ejecutan servicios designados para la organización desde una cuenta miembro, manteniendo la cuenta de gestión fuera de las operaciones diarias."
   wrong:
-    a: "Una SCP de acceso completo es la línea base por defecto de techo, no un mecanismo de delegación para administración de servicios."
-    c: "Compartir credenciales raíz destruye la responsabilidad y el control."
-    d: "Retirar barandillas SCP para ganar acceso invierte el modelo de gobernanza."
+    a: "Compartir credenciales raíz destruye la responsabilidad y el control."
+    b: "Retirar barandillas SCP para ganar acceso invierte el modelo de gobernanza."
+    d: "Una SCP de acceso completo es la línea base por defecto de techo, no un mecanismo de delegación para administración de servicios."

@@ -8,16 +8,16 @@ scenario: >
 question: >
   ¿Dónde debe mirar el administrador?
 options:
-  - { id: a, text: "En Resource Health de esa VM" }
-  - { id: b, text: "En la página pública de estado de Azure" }
-  - { id: c, text: "En las recomendaciones de coste de Azure Advisor" }
-  - { id: d, text: "En el mapa de datos de Microsoft Purview" }
+  - { id: a, text: "En el mapa de datos de Microsoft Purview" }
+  - { id: b, text: "En Resource Health de esa VM" }
+  - { id: c, text: "En la página pública de estado de Azure" }
+  - { id: d, text: "En las recomendaciones de coste de Azure Advisor" }
 explanation:
   correct: >
     Resource Health, parte de Azure Service Health, muestra el estado actual y pasado
     de sus recursos individuales, como una VM, incluidos los eventos causados por la
     plataforma.
   wrong:
-    b: "La página de estado muestra incidencias amplias entre regiones, no el estado de una de sus VM."
-    c: "Las recomendaciones de coste tratan del gasto, no de eventos de disponibilidad."
-    d: "El mapa de datos de Purview describe fuentes de datos y su clasificación, no el estado de las VM."
+    a: "El mapa de datos de Purview describe fuentes de datos y su clasificación, no el estado de las VM."
+    c: "La página de estado muestra incidencias amplias entre regiones, no el estado de una de sus VM."
+    d: "Las recomendaciones de coste tratan del gasto, no de eventos de disponibilidad."

@@ -4,13 +4,13 @@ lang: it
 scenario: "I log di controllo devono essere conservati per sette anni e non vengono quasi mai letti; eventuali ritardi di ore nella lettura sono accettabili."
 question: "Quale livello di accesso risulta più economico per l'archiviazione?"
 options:
-  - { id: a, text: "Hot" }
-  - { id: b, text: "Archive" }
+  - { id: a, text: "Premium" }
+  - { id: b, text: "Hot" }
   - { id: c, text: "Cool" }
-  - { id: d, text: "Premium" }
+  - { id: d, text: "Archive" }
 explanation:
   correct: "Il livello Archive offre il costo di archiviazione più basso, ma i dati sono offline e richiedono la reidratazione."
   wrong:
-    a: "Costo di archiviazione più elevato."
+    a: "Progettato per le prestazioni."
+    b: "Costo di archiviazione più elevato."
     c: "Più economico di Hot, ma non il più economico."
-    d: "Progettato per le prestazioni."

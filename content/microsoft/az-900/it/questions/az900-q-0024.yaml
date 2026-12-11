@@ -4,13 +4,13 @@ lang: it
 scenario: "Un nuovo team di vendita di 15 persone ha bisogno di posta elettronica, calendari e riunioni video la prossima settimana. L'azienda non ha personale IT per installare o gestire i server."
 question: "Quale tipo di servizio cloud si adatta meglio?"
 options:
-  - { id: a, text: "Infrastructure as a service (IaaS)" }
-  - { id: b, text: "Platform as a service (PaaS)" }
-  - { id: c, text: "Software as a service (SaaS)" }
-  - { id: d, text: "Un private cloud" }
+  - { id: a, text: "Platform as a service (PaaS)" }
+  - { id: b, text: "Un private cloud" }
+  - { id: c, text: "Infrastructure as a service (IaaS)" }
+  - { id: d, text: "Software as a service (SaaS)" }
 explanation:
   correct: "Il SaaS fornisce un'applicazione completa, come la posta e le riunioni di Microsoft 365, a cui gli utenti accedono. Il fornitore gestisce tutto il resto."
   wrong:
-    a: IaaS significherebbe installare e aggiornare server di posta su VM, cosa che il team non può fare.
-    b: PaaS serve per eseguire il proprio codice su una piattaforma gestita, non per acquistare posta elettronica pronta all'uso.
-    d: Un private cloud è un modello di distribuzione e richiederebbe la massima gestione interna.
+    a: PaaS serve per eseguire il proprio codice su una piattaforma gestita, non per acquistare posta elettronica pronta all'uso.
+    b: Un private cloud è un modello di distribuzione e richiederebbe la massima gestione interna.
+    c: IaaS significherebbe installare e aggiornare server di posta su VM, cosa che il team non può fare.

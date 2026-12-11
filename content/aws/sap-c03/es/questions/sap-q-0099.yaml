@@ -6,11 +6,11 @@ question: "¿Qué operación IaC debe preceder la aplicación en producción?"
 options:
   - { id: a, text: "Crear un conjunto de cambios y revisar acciones por recurso, con políticas de snapshot y sustitución decididas para recursos con estado" }
   - { id: b, text: "Aplicar directo porque la validación de la plantilla pasó" }
-  - { id: c, text: "Eliminar y recrear la pila durante horario laboral" }
-  - { id: d, text: "Desactivar la reversión para que la actualización se comprometa más rápido" }
+  - { id: c, text: "Desactivar la reversión para que la actualización se comprometa más rápido" }
+  - { id: d, text: "Eliminar y recrear la pila durante horario laboral" }
 explanation:
   correct: "Los conjuntos de cambios previsualizan el comportamiento de sustitución antes de ejecutar, y las políticas deliberadas de snapshot o retención protegen los datos con estado durante las actualizaciones."
   wrong:
     b: "La validación de sintaxis no revela el impacto de sustitución de recursos."
-    c: "Eliminar y recrear arriesga rutas de datos y tiempo de inactividad sin revisión."
-    d: "Desactivar la reversión retira protección sin abordar el riesgo de sustitución."
+    c: "Desactivar la reversión retira protección sin abordar el riesgo de sustitución."
+    d: "Eliminar y recrear arriesga rutas de datos y tiempo de inactividad sin revisión."

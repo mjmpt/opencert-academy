@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.4]
 lang: en
 title: "Connectivity at scale: Transit Gateway, PrivateLink and hub and spoke design"
-summary: "['Transit Gateway is a hub router with segmented route tables.', 'Peering connects pairs only and never routes transitively.', 'PrivateLink gives private provider consumer access through endpoints.', 'Gateway endpoints serve S3 and DynamoDB through route tables.', 'Route table design decides who can reach whom in a hub network.']"
+summary: "Transit Gateway is a hub router with segmented route tables. Peering connects pairs only and never routes transitively. PrivateLink gives private provider consumer access through endpoints. Gateway endpoints serve S3 and DynamoDB through route tables. Route table design decides who can reach whom in a hub network."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html

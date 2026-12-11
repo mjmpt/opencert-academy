@@ -4,13 +4,13 @@ lang: it
 scenario: "Un nuovo analista descrive la governance come il reparto che approva gli acquisti. Il responsabile del servizio corregge la definizione per un workshop."
 question: "Quale definizione è corretta?"
 options:
-  - { id: a, text: "La governance è un reparto acquisti" }
-  - { id: b, text: "La governance è il mezzo con cui un'organizzazione indirizza e controlla le attività, fissando politiche, responsabilità e soglie entro cui avviene il lavoro" }
+  - { id: a, text: "La governance si applica solo ai fornitori" }
+  - { id: b, text: "La governance è un reparto acquisti" }
   - { id: c, text: "Governance significa micromanagement di ogni attività" }
-  - { id: d, text: "La governance si applica solo ai fornitori" }
+  - { id: d, text: "La governance è il mezzo con cui un'organizzazione indirizza e controlla le attività, fissando politiche, responsabilità e soglie entro cui avviene il lavoro" }
 explanation:
   correct: "La governance indirizza e controlla: politiche, responsabilità, diritti decisionali e soglie di escalation. Abilita il lavoro dentro guardrail invece di eseguire ogni attività."
   wrong:
-    a: "Gli acquisti sono un'attività governata. Non sono la definizione."
+    a: "La governance copre l'intera organizzazione e i suoi partner."
+    b: "Gli acquisti sono un'attività governata. Non sono la definizione."
     c: "Il controllo per eccezione è l'opposto del micromanagement."
-    d: "La governance copre l'intera organizzazione e i suoi partner."

@@ -10,16 +10,16 @@ scenario: "A const object and a mutable object each call a value() pair overload
 question: "Which twin runs for the const object in a read context?"
 options:
   - { id: a, text: "The non const twin, because it also matches" }
-  - { id: b, text: "The const twin" }
-  - { id: c, text: "No twin, the call is ambiguous" }
-  - { id: d, text: "The static twin" }
-answer: [b]
+  - { id: b, text: "The static twin" }
+  - { id: c, text: "The const twin" }
+  - { id: d, text: "No twin, the call is ambiguous" }
+answer: [c]
 explanation:
   correct: "Const object arguments select the const qualified member overload for the implicit object."
   wrong:
     a: "Calling a non const member function on a const object is ill formed; resolution selects the const twin there."
-    c: "Const qualification distinguishes the twins and resolves the read call to the const form."
-    d: "No static value twin is declared in this overload pair, and static members have no implicit object constness to select."
+    b: "No static value twin is declared in this overload pair, and static members have no implicit object constness to select."
+    d: "Const qualification distinguishes the twins and resolves the read call to the const form."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"

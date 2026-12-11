@@ -10,15 +10,15 @@ scenario: "Development and production share one customer managed KMS key for sen
 question: "Which key design corrects the separation failure?"
 options:
   - { id: a, text: "Separate customer managed keys per environment and data class, with key policies granting decrypt only to the consuming service roles" }
-  - { id: b, text: "Keep one shared key but rotate it monthly" }
-  - { id: c, text: "Move the shared key to an alias with a shorter name" }
+  - { id: b, text: "Move the shared key to an alias with a shorter name" }
+  - { id: c, text: "Keep one shared key but rotate it monthly" }
   - { id: d, text: "Disable the shared key during development hours" }
 answer: [a]
 explanation:
   correct: "Per environment and class keys isolate compromise and policy scope, with decrypt grants limited to the roles that need each environment data."
   wrong:
-    b: "Rotation of a shared key does not restore environment separation."
-    c: "Aliases are naming conveniences and do not change access scope."
+    b: "Aliases are naming conveniences and do not change access scope."
+    c: "Rotation of a shared key does not restore environment separation."
     d: "Scheduled disabling breaks production availability without fixing shared access."
 sources:
   - url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html

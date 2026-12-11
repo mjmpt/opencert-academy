@@ -4,13 +4,13 @@ lang: it
 scenario: "Un servizio provato deve entrare nell'uso reale con personale formato, controlli di prontezza e un piano di ritorno indietro. Una settimana dopo iniziano esercizio quotidiano e aiuto ai consumatori."
 question: "Quali attività avvengono in quale ordine?"
 options:
-  - { id: a, text: "Esercire prima, poi transizione quando è comodo" }
-  - { id: b, text: "Transizione nell'uso reale, poi esercire, erogare e supportare in servizio continuo" }
+  - { id: a, text: "Solo erogare, poiché esercire è opzionale" }
+  - { id: b, text: "Esercire prima, poi transizione quando è comodo" }
   - { id: c, text: "Supportare sostituisce interamente la transizione" }
-  - { id: d, text: "Solo erogare, poiché esercire è opzionale" }
+  - { id: d, text: "Transizione nell'uso reale, poi esercire, erogare e supportare in servizio continuo" }
 explanation:
   correct: "La transizione introduce l'offerta provata nell'ambiente reale. Esercire, erogare e supportare sostengono poi il valore."
   wrong:
-    a: "Esercire prima della prontezza invita a incidenti reali evitabili."
+    a: "Introdurre, eseguire e aiutare i consumatori sono scopi distinti. Tutti e tre sono necessari."
+    b: "Esercire prima della prontezza invita a incidenti reali evitabili."
     c: "Supportare è un'attività continua dopo la transizione, non un sostituto dell'introduzione controllata."
-    d: "Introdurre, eseguire e aiutare i consumatori sono scopi distinti. Tutti e tre sono necessari."

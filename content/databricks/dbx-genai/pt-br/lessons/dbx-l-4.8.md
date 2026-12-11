@@ -3,7 +3,7 @@ id: dbx-l-4.8
 exam: dbx-genai
 lang: pt-br
 title: "Conceitos-chave e componentes do Mosaic AI Vector Search"
-summary: "['AI Search foi anteriormente Vector Search e compartilha um único modelo de componentes.', 'Endpoints servem consultas, enquanto índices guardam vetores e colunas sincronizadas.', 'Propriedade de embedding molda custo, reconstruções e deveres de mudança de modelo.', 'Comportamento de sincronização decide quão fresca permanece evidência recuperada.', 'Tabelas governadas de origem permanecem a fonte da verdade de conteúdo.']"
+summary: "AI Search foi anteriormente Vector Search e compartilha um único modelo de componentes. Endpoints servem consultas, enquanto índices guardam vetores e colunas sincronizadas. Propriedade de embedding molda custo, reconstruções e deveres de mudança de modelo. Comportamento de sincronização decide quão fresca permanece evidência recuperada. Tabelas governadas de origem permanecem a fonte da verdade de conteúdo."
 ---
 ## Cenário
 

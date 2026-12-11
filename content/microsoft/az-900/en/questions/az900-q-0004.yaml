@@ -13,19 +13,19 @@ scenario: >
 question: >
   Which service type fits this requirement?
 options:
-  - { id: a, text: "Infrastructure as a service, using a Windows virtual machine" }
-  - { id: b, text: "Platform as a service, using Azure App Service" }
-  - { id: c, text: "On-premises hosting on a server in the agency's office" }
-  - { id: d, text: "Infrastructure as a service, using Azure Virtual Desktop" }
-answer: [b]
+  - { id: a, text: "Platform as a service, using Azure App Service" }
+  - { id: b, text: "Infrastructure as a service, using Azure Virtual Desktop" }
+  - { id: c, text: "Infrastructure as a service, using a Windows virtual machine" }
+  - { id: d, text: "On-premises hosting on a server in the agency's office" }
+answer: [a]
 explanation:
   correct: >
     Platform as a service runs the operating system and runtime for you. Azure
     App Service hosts web apps without the customer managing the underlying OS.
   wrong:
-    a: A VM is IaaS, so the developers would install and patch the operating system.
-    c: On-premises hosting leaves every layer, including the OS, with the agency.
-    d: Azure Virtual Desktop delivers desktops to users. It is not a way to host a web app.
+    b: Azure Virtual Desktop delivers desktops to users. It is not a way to host a web app.
+    c: A VM is IaaS, so the developers would install and patch the operating system.
+    d: On-premises hosting leaves every layer, including the OS, with the agency.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/app-service/overview

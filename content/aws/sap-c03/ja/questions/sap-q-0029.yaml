@@ -5,12 +5,12 @@ scenario: "Web アプリケーションは URL パスによる異なるサービ
 question: "正しいロードバランサー組み合わせはどれですか？"
 options:
   - { id: a, text: "Web パスと WAF 向け Application Load Balancer、TCP テレメトリ向け Network Load Balancer" }
-  - { id: b, text: "HTTP パス向け Network Load Balancer、生 TCP 向け Application Load Balancer" }
-  - { id: c, text: "両ワークロード向け Classic Load Balancer" }
-  - { id: d, text: "ロードバランサーなし。各インスタンス上のパブリック IP" }
+  - { id: b, text: "両ワークロード向け Classic Load Balancer" }
+  - { id: c, text: "ロードバランサーなし。各インスタンス上のパブリック IP" }
+  - { id: d, text: "HTTP パス向け Network Load Balancer、生 TCP 向け Application Load Balancer" }
 explanation:
   correct: "ALB はレイヤー 7 で HTTP 認識ルーティングと WAF 関連付けを行い、NLB はレイヤー 4 スケールでテレメトリフロー向け TCP を転送します。"
   wrong:
-    b: "組み合わせがレイヤーを入れ替え、Web 向けパスルーティングと TCP 向け HTTP セマンティクスを失います。"
-    c: "Classic Load Balancer には、これらのニーズ向けモダンパスルーティングと現在の機能サポートが欠けます。"
-    d: "パブリックインスタンスはヘルスチェック、ゾーン分散、中央証明書処理を失います。"
+    b: "Classic Load Balancer には、これらのニーズ向けモダンパスルーティングと現在の機能サポートが欠けます。"
+    c: "パブリックインスタンスはヘルスチェック、ゾーン分散、中央証明書処理を失います。"
+    d: "組み合わせがレイヤーを入れ替え、Web 向けパスルーティングと TCP 向け HTTP セマンティクスを失います。"

@@ -3,7 +3,7 @@ id: sap-l-5.2b
 exam: sap-c03
 lang: es
 title: "Canalizaciones DevSecOps: escaneo, firma, puertas de política y tratamiento de secretos"
-summary: "['La etapa accionable más temprana es dueña de cada comprobación.', 'Un secreto subido en un commit se rota, no solo se retira del último commit.', 'Los registros privados y la firma protegen las entradas de construcción.', 'Las barandillas en tiempo de ejecución respaldan las puertas de canalización, no las sustituyen.', 'Las excepciones necesitan responsables y fechas de caducidad.']"
+summary: "La etapa accionable más temprana es dueña de cada comprobación. Un secreto subido en un commit se rota, no solo se retira del último commit. Los registros privados y la firma protegen las entradas de construcción. Las barandillas en tiempo de ejecución respaldan las puertas de canalización, no las sustituyen. Las excepciones necesitan responsables y fechas de caducidad."
 ---
 
 ## Escenario

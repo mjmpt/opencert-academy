@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma universidade descobre alunos abandonando a matrícula porque as informações dos cursos estão dispersas. Uma equipe é criada para entender demanda, pontos de dor e ofertas possíveis antes de qualquer trabalho de desenho."
 question: "Qual atividade do ciclo de vida eles estão executando? (Escolha uma.)"
 options:
-  - { id: a, text: "Construir" }
-  - { id: b, text: "Descobrir" }
-  - { id: c, text: "Transição" }
-  - { id: d, text: "Suporte" }
+  - { id: a, text: "Suporte" }
+  - { id: b, text: "Transição" }
+  - { id: c, text: "Descobrir" }
+  - { id: d, text: "Construir" }
 explanation:
   correct: "Descobrir identifica demanda, problemas e oportunidades, e molda proposições iniciais antes que o desenho comprometa recursos."
   wrong:
-    a: "Nada foi construído ainda. A equipe está investigando demanda e resultados."
-    c: "Transição move ofertas testadas para o uso real. Nenhuma oferta existe ainda."
-    d: "Suporte ajuda consumidores a usar serviços reais. O problema de matrícula é descoberta anterior ao desenho."
+    a: "Suporte ajuda consumidores a usar serviços reais. O problema de matrícula é descoberta anterior ao desenho."
+    b: "Transição move ofertas testadas para o uso real. Nenhuma oferta existe ainda."
+    d: "Nada foi construído ainda. A equipe está investigando demanda e resultados."

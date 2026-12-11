@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.4]
 lang: en
 title: "Augmenting prompts with user context from key fields, terms, and intents"
-summary: "['Elliptical questions need resolved fields before retrieval or generation.', 'Fields, terms, and intent are the three augmentation sources.', 'Labelled facts and entitlement filters belong in the augmented prompt.', 'Unresolved references trigger clarification, never a model guess.', 'Cross user context leakage is an augmentation design failure.']"
+summary: "Elliptical questions need resolved fields before retrieval or generation. Fields, terms, and intent are the three augmentation sources. Labelled facts and entitlement filters belong in the augmented prompt. Unresolved references trigger clarification, never a model guess. Cross user context leakage is an augmentation design failure."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation

@@ -5,13 +5,13 @@ scenario: "Ein Unternehmen moechte eine .NET-Web-App mit integrierter automatisc
 question: "Welche Hosting-Option passt?"
 options:
   - { id: a, text: "Eine VM mit IIS" }
-  - { id: b, text: "Azure App Service" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Azure Data Box" }
-answer: [b]
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure App Service" }
+answer: [d]
 explanation:
   correct: "App Service ist eine verwaltete PaaS-Plattform fuer Web-Apps und APIs."
   wrong:
     a: "Der Kunde patcht das Betriebssystem selbst."
-    c: "Desktops."
-    d: "Datenübertragung."
+    b: "Desktops."
+    c: "Datenübertragung."

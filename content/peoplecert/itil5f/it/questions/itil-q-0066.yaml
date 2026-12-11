@@ -4,13 +4,13 @@ lang: it
 scenario: "Un grafico al muro mostra dodici passaggi in un processo di dimissione ma non registra tempi, code, responsabili o conteggi di fallimento. I leader discutono le priorità dalle opinioni."
 question: "Cosa manca al grafico?"
 options:
-  - { id: a, text: "Solo la codifica a colori" }
-  - { id: b, text: "Gli elementi di una mappa di value stream: passaggi con responsabili, tempi di lavoro e attesa, code, passaggi di consegna, rilavorazioni e misure di esito" }
+  - { id: a, text: "Più passaggi" }
+  - { id: b, text: "Solo la codifica a colori" }
   - { id: c, text: "Un logo di certificazione" }
-  - { id: d, text: "Più passaggi" }
+  - { id: d, text: "Gli elementi di una mappa di value stream: passaggi con responsabili, tempi di lavoro e attesa, code, passaggi di consegna, rilavorazioni e misure di esito" }
 explanation:
   correct: "Una mappa utile misura il flusso. I soli passaggi non possono mostrare dove il tempo si accumula o quale vincolo correggere."
   wrong:
-    a: "La presentazione non crea qualità decisionale. Gli elementi misurati sì."
+    a: "Più caselle senza misure approfondiscono la confusione."
+    b: "La presentazione non crea qualità decisionale. Gli elementi misurati sì."
     c: "I loghi non conferiscono valore analitico."
-    d: "Più caselle senza misure approfondiscono la confusione."

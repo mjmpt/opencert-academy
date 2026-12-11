@@ -10,18 +10,18 @@ lang: en
 scenario: "You are reviewing a header file that defines a plain data record using the struct keyword without any access specifiers."
 question: "What is the default access level for members declared inside a C++ struct when no access specifier is written?"
 options:
-  - { id: a, text: "public" }
-  - { id: b, text: "private" }
-  - { id: c, text: "protected" }
-  - { id: d, text: "internal" }
+  - { id: a, text: "protected" }
+  - { id: b, text: "internal" }
+  - { id: c, text: "public" }
+  - { id: d, text: "private" }
 answer:
-  - a
+  - c
 explanation:
   correct: "In C++, members of a struct are public by default unless an explicit private: or protected: access specifier is given."
   wrong:
-    b: "private is the default access level for a class, not a struct."
-    c: "protected is never the default access level for either struct or class; it must be specified explicitly."
-    d: "internal is not a C++ access specifier."
+    a: "protected is never the default access level for either struct or class; it must be specified explicitly."
+    b: "internal is not a C++ access specifier."
+    d: "private is the default access level for a class, not a struct."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
     title: "struct (C++) | Microsoft Learn"

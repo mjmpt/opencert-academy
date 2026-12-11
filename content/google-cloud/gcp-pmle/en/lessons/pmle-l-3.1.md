@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-3.1]
 lang: en
 title: "Choosing the build path by task: API, BigQuery ML, AutoML, custom or foundation model"
-summary: "['Task shape and data advantage select the build path.', 'Cost, complexity, latency and scale trade together.', 'Managed paths fit standard tasks without custom data.', 'Custom training fits proprietary signals and logic.', 'Prototype shortlists under operating constraints.']"
+summary: "Task shape and data advantage select the build path. Cost, complexity, latency and scale trade together. Managed paths fit standard tasks without custom data. Custom training fits proprietary signals and logic. Prototype shortlists under operating constraints."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/bqml-introduction

@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.3]
 lang: en
 title: "Evaluating agent performance using MLflow scoring and tracing"
-summary: "['Agent failures live in steps that final answers conceal.', 'MLflow traces make tool choices and arguments inspectable evidence.', 'Outcome, trajectory, and step scorers catch different fault classes.', 'Evaluation runs the agent, captures traces, and scores per version.', 'Incident traces become regression cases with trajectory expectations.']"
+summary: "Agent failures live in steps that final answers conceal. MLflow traces make tool choices and arguments inspectable evidence. Outcome, trajectory, and step scorers catch different fault classes. Evaluation runs the agent, captures traces, and scores per version. Incident traces become regression cases with trajectory expectations."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview

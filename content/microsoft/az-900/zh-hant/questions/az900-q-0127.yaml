@@ -5,12 +5,12 @@ scenario: "某個遷移至 Azure 虛擬機器的舊應用程式需要網域加�
 question: "他們應該使用下列哪一項？"
 options:
   - { id: a, text: "條件式存取 (Conditional Access)" }
-  - { id: b, text: "Entra B2B" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure RBAC" }
+  - { id: b, text: "Azure RBAC" }
+  - { id: c, text: "Entra B2B" }
+  - { id: d, text: "Microsoft Entra Domain Services" }
 explanation:
   correct: "Entra Domain Services 提供具備傳統 AD 功能的受管理網域。"
   wrong:
     a: "用於登入原則。"
-    b: "用於外部使用者。"
-    d: "用於資源權限。"
+    b: "用於資源權限。"
+    c: "用於外部使用者。"

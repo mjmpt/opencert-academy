@@ -9,17 +9,17 @@ lang: en
 scenario: "Admins get admin rights only for the hour they need them for a change."
 question: "Which Zero Trust principle is applied?"
 options:
-  - { id: a, text: "Verify explicitly" }
+  - { id: a, text: "Assume breach" }
   - { id: b, text: "Use least privilege access" }
-  - { id: c, text: "Assume breach" }
-  - { id: d, text: "Consumption-based model" }
+  - { id: c, text: "Consumption-based model" }
+  - { id: d, text: "Verify explicitly" }
 answer: [b]
 explanation:
   correct: "Least privilege includes just-in-time and just-enough access."
   wrong:
-    a: "About authenticating with all signals."
-    c: "About limiting blast radius and detecting threats."
-    d: "A pricing model."
+    a: "About limiting blast radius and detecting threats."
+    c: "A pricing model."
+    d: "About authenticating with all signals."
 sources:
   - url: https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview
     title: "What is Zero Trust? (Microsoft Learn)"

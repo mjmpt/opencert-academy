@@ -7,15 +7,15 @@ scenario: >
 question: >
   Was ist der schnellste Weg, um die Befehle auszuführen?
 options:
-  - { id: a, text: "Azure Cloud Shell im Browser" }
+  - { id: a, text: "Öffnen von Azure Advisor" }
   - { id: b, text: "Installieren der Azure CLI auf dem ausgeliehenen Computer" }
   - { id: c, text: "Erstellen einer ARM-Vorlage und Warten auf das nächste Bereitstellungsfenster" }
-  - { id: d, text: "Öffnen von Azure Advisor" }
+  - { id: d, text: "Azure Cloud Shell im Browser" }
 explanation:
   correct: >
     Azure Cloud Shell ist eine browserbasierte Shell, die bereits authentifiziert ist und Bash oder
     PowerShell sowie Azure CLI und Azure PowerShell vorinstalliert enthält. Auf dem lokalen Computer wird nichts installiert.
   wrong:
+    a: Advisor zeigt Empfehlungen an. Es führt keine Befehle aus.
     b: Das Szenario besagt, dass sie keine Software auf diesem Computer installieren kann.
     c: Eine Vorlage stellt Ressourcen bereit. Es ist kein schneller Weg, um einen einmaligen Befehl auszuführen.
-    d: Advisor zeigt Empfehlungen an. Es führt keine Befehle aus.

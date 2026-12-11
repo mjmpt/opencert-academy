@@ -10,17 +10,17 @@ lang: en
 scenario: "Swap was activated with swapon during a session. After reboot no swap exists, though memory pressure returns."
 question: "Which persistence step was missed?"
 options:
-  - { id: a, text: "mkswap must be rerun at boot" }
-  - { id: b, text: "An fstab swap entry referencing the swap device by UUID was never added" }
+  - { id: a, text: "An fstab swap entry referencing the swap device by UUID was never added" }
+  - { id: b, text: "Swap requires a partition, never an LV" }
   - { id: c, text: "Swappiness must be zero" }
-  - { id: d, text: "Swap requires a partition, never an LV" }
-answer: [b]
+  - { id: d, text: "mkswap must be rerun at boot" }
+answer: [a]
 explanation:
   correct: "Runtime activation without the fstab swap line does not persist. Formatting, activating, and persisting are three distinct steps."
   wrong:
-    a: "mkswap formatting persists on the device. Boot activation needs the fstab entry."
+    b: "Logical volumes serve as swap areas routinely."
     c: "Swappiness tunes usage eagerness. It is not persistence."
-    d: "Logical volumes serve as swap areas routinely."
+    d: "mkswap formatting persists on the device. Boot activation needs the fstab entry."
 sources:
   - url: https://man7.org/linux/man-pages/man5/fstab.5.html
     title: "fstab manual page (man7.org)"

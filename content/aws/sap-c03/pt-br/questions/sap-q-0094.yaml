@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Durante um evento no banco de dados do catálogo, o negócio decide que dados desatualizados de produtos são aceitáveis por horas, enquanto o checkout deve falhar com segurança, sem estado desatualizado de pagamento."
 question: "Como a degradação graciosa é expressa no projeto?"
 options:
-  - { id: a, text: "Atender cada recurso desatualizado indefinidamente, durante qualquer evento de dependência" }
-  - { id: b, text: "Pré-definir a degradação por recurso: atendimento por cache desatualizado para o catálogo, dentro de um limite aceito de desatualização, e falha segura ou enfileiramento para pagamentos" }
-  - { id: c, text: "Desativar toda a plataforma durante eventos do catálogo" }
+  - { id: a, text: "Pré-definir a degradação por recurso: atendimento por cache desatualizado para o catálogo, dentro de um limite aceito de desatualização, e falha segura ou enfileiramento para pagamentos" }
+  - { id: b, text: "Desativar toda a plataforma durante eventos do catálogo" }
+  - { id: c, text: "Atender cada recurso desatualizado indefinidamente, durante qualquer evento de dependência" }
   - { id: d, text: "Permitir que cada engenheiro de plantão improvise as prioridades de recurso por incidente" }
 explanation:
   correct: "A degradação graciosa é uma matriz pré-definida por recurso, com desatualização aceita e modos seguros de falha, decididos antes que os incidentes ocorram."
   wrong:
-    a: "Atender desatualizado indefinidamente viola necessidades de atualidade de recursos transacionais."
-    c: "O desligamento de toda a plataforma descarta a capacidade degradável que o negócio aprovou para atender."
+    b: "O desligamento de toda a plataforma descarta a capacidade degradável que o negócio aprovou para atender."
+    c: "Atender desatualizado indefinidamente viola necessidades de atualidade de recursos transacionais."
     d: "Prioridades improvisadas produzem impacto arbitrário sobre o cliente, sob pressão."

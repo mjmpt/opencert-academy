@@ -3,7 +3,7 @@ id: sap-l-1.2
 exam: sap-c03
 lang: pt-br
 title: "Integrar serviços gerenciados de IA e ML em arquiteturas de produção"
-summary: "['Serviços gerenciados de IA transformam tarefas padrão de extração e análise em chamadas de API.', 'O SageMaker é para modelos personalizados treinados com os seus dados e implantados como endpoints.', 'Limites de confiança e filas de revisão humana protegem a qualidade em entradas incertas.', 'Armazenar as saídas uma vez evita custo repetido de chamada e torna os resultados reproduzíveis.', 'Projeto de custo e privacidade pertence à integração, e não ao depois dela.']"
+summary: "Serviços gerenciados de IA transformam tarefas padrão de extração e análise em chamadas de API. O SageMaker é para modelos personalizados treinados com os seus dados e implantados como endpoints. Limites de confiança e filas de revisão humana protegem a qualidade em entradas incertas. Armazenar as saídas uma vez evita custo repetido de chamada e torna os resultados reproduzíveis. Projeto de custo e privacidade pertence à integração, e não ao depois dela."
 ---
 
 ## Cenário

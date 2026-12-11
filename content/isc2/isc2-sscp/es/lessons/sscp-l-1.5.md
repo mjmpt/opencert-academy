@@ -3,7 +3,7 @@ id: sscp-l-1.5
 exam: isc2-sscp
 lang: es
 title: "Ciclo de vida de gestión de activos para hardware, software y datos"
-summary: "['Los registros de activos conectan cada elemento con una persona responsable, una ubicación, un valor y un estado de ciclo de vida.', 'El descubrimiento encuentra dispositivos desconocidos, mientras la clasificación marca qué datos deben protegerse.', 'Las etapas del ciclo de vida van desde la adquisición y la entrega, pasando por el mantenimiento, hasta la eliminación verificada.', 'Los activos de software necesitan el estado de licencia y parches, no solo un nombre en una hoja de cálculo.', 'La eliminación debe retirar datos y derechos de acceso, con un certificado o registro como evidencia.']"
+summary: "Los registros de activos conectan cada elemento con una persona responsable, una ubicación, un valor y un estado de ciclo de vida. El descubrimiento encuentra dispositivos desconocidos, mientras la clasificación marca qué datos deben protegerse. Las etapas del ciclo de vida van desde la adquisición y la entrega, pasando por el mantenimiento, hasta la eliminación verificada. Los activos de software necesitan el estado de licencia y parches, no solo un nombre en una hoja de cálculo. La eliminación debe retirar datos y derechos de acceso, con un certificado o registro como evidencia."
 ---
 
 ## Escenario

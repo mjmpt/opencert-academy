@@ -10,16 +10,16 @@ lang: en
 scenario: "TLS termination for shop.example.com is configured through an Ingress."
 question: "Where must the referenced TLS Secret live?"
 options:
-  - { id: a, text: "In kube-system beside the controller" }
-  - { id: b, text: "In the same namespace as the Ingress object" }
-  - { id: c, text: "In the Gateway namespace always" }
+  - { id: a, text: "In the Gateway namespace always" }
+  - { id: b, text: "In kube-system beside the controller" }
+  - { id: c, text: "In the same namespace as the Ingress object" }
   - { id: d, text: "Nowhere because Ingress embeds certificates" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Ingress TLS blocks reference kubernetes.io/tls Secrets in the Ingress namespace by name."
   wrong:
-    a: "Controller namespace placement is not where Ingress Secret references resolve."
-    c: "Gateway namespaces matter for Gateway API references, not Ingress TLS."
+    a: "Gateway namespaces matter for Gateway API references, not Ingress TLS."
+    b: "Controller namespace placement is not where Ingress Secret references resolve."
     d: "Certificates are supplied as Secret objects, not embedded in Ingress YAML."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/ingress/

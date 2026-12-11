@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-3.2]
 lang: en
 title: "Layer 3 routing choices: comparing EIGRP and OSPF in an enterprise"
-summary: "['OSPF routers share a link state database inside areas and run SPF locally.', 'EIGRP DUAL tracks successors and feasible successors by distance values.', 'Feasibility allows instant backup without a query when conditions hold.', 'OSPF summarization concentrates at area borders and EIGRP at chosen boundaries.', 'Administrative distance can decide a cross protocol route selection.']"
+summary: "OSPF routers share a link state database inside areas and run SPF locally. EIGRP DUAL tracks successors and feasible successors by distance values. Feasibility allows instant backup without a query when conditions hold. OSPF summarization concentrates at area borders and EIGRP at chosen boundaries. Administrative distance can decide a cross protocol route selection."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc7868.txt

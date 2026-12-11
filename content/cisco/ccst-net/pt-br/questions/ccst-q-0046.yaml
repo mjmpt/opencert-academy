@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um PC em 192.168.20.44/24 precisa alcançar um PC parceiro em 192.168.20.50/24 na mesma sala."
 question: "Qual caminho de entrega está correto?"
 options:
-  - { id: a, text: "Resolução direta de MAC pelo switch local, sem gateway envolvido" }
-  - { id: b, text: "Quadros enviados primeiro ao MAC do gateway padrão" }
-  - { id: c, text: "Pacotes roteados para o provedor de internet" }
-  - { id: d, text: "Broadcast para todas as sub-redes da empresa" }
+  - { id: a, text: "Quadros enviados primeiro ao MAC do gateway padrão" }
+  - { id: b, text: "Resolução direta de MAC pelo switch local, sem gateway envolvido" }
+  - { id: c, text: "Broadcast para todas as sub-redes da empresa" }
+  - { id: d, text: "Pacotes roteados para o provedor de internet" }
 explanation:
   correct: "Destinos na mesma sub-rede são resolvidos diretamente na camada de enlace e comutados localmente."
   wrong:
-    b: "Gateways tratam destinos remotos fora da rede local."
-    c: "O roteamento pelo provedor é desnecessário para entrega na mesma sub-rede."
-    d: "Broadcasts permanecem dentro do domínio de broadcast local e não alcançam todas as sub-redes."
+    a: "Gateways tratam destinos remotos fora da rede local."
+    c: "Broadcasts permanecem dentro do domínio de broadcast local e não alcançam todas as sub-redes."
+    d: "O roteamento pelo provedor é desnecessário para entrega na mesma sub-rede."

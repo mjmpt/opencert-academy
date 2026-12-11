@@ -3,7 +3,7 @@ id: sap-l-2.3
 exam: sap-c03
 lang: ko
 title: "AWS Organizations와 Control Tower 랜딩존을 이용한 다중 계정 거버넌스"
-summary: "['AWS Organizations는 SCP 거버넌스 OU 아래 계정을 그룹화합니다.', 'Control Tower는 랜딩존 가드레일과 기준선을 자동화합니다.', '예방 제어는 거부하고 탐지 제어는 드리프트를 보고합니다.', '계정 벤딩은 로깅, 아이덴티티 및 태그를 자동으로 적용해야 합니다.', '관리 계정은 조직에서 가장 민감한 계정입니다.']"
+summary: "AWS Organizations는 SCP 거버넌스 OU 아래 계정을 그룹화합니다. Control Tower는 랜딩존 가드레일과 기준선을 자동화합니다. 예방 제어는 거부하고 탐지 제어는 드리프트를 보고합니다. 계정 벤딩은 로깅, 아이덴티티 및 태그를 자동으로 적용해야 합니다. 관리 계정은 조직에서 가장 민감한 계정입니다."
 ---
 
 ## 시나리오

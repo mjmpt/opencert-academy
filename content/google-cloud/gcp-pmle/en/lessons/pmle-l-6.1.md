@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-6.1]
 lang: en
 title: "Identifying risks to AI solutions: a risk register for ML systems"
-summary: "['ML risks span data, model, operations and governance.', 'Affected parties determine impact and controls.', 'Lifecycle walkthroughs surface stage specific risks.', 'Controls need signals and named owners.', 'Registers live and change with the system.']"
+summary: "ML risks span data, model, operations and governance. Affected parties determine impact and controls. Lifecycle walkthroughs surface stage specific risks. Controls need signals and named owners. Registers live and change with the system."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini/platform/models/safety/responsible-ai

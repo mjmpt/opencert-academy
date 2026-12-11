@@ -4,13 +4,13 @@ lang: it
 scenario: "Un team di dati ha un'immagine di container che converte i file una volta a notte e viene eseguita per circa 20 minuti. Vogliono eseguirla in Azure senza gestire virtual machines e senza configurare un orchestratore come Kubernetes."
 question: "Quale servizio si adatta meglio?"
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Un set di disponibilità con due VM" }
+  - { id: c, text: "Un set di disponibilità con due VM" }
+  - { id: d, text: "Azure Container Instances" }
 explanation:
   correct: "Azure Container Instances esegue container su richiesta senza la necessità di gestire server o un orchestratore. È adatto per container e processi semplici e isolati, e si paga mentre il container è in esecuzione."
   wrong:
+    a: Azure Virtual Desktop fornisce desktop e app agli utenti. Non esegue container batch.
     b: AKS orchestra molti container in un cluster. È più di quanto questo singolo lavoro richieda.
-    c: Azure Virtual Desktop fornisce desktop e app agli utenti. Non esegue container batch.
-    d: "Le VM in un set di disponibilità dovrebbero essere gestite e pagate tutto il giorno."
+    c: "Le VM in un set di disponibilità dovrebbero essere gestite e pagate tutto il giorno."

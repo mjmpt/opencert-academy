@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-2.1]
 lang: en
 title: "Describing the system: boundary, components and information flows"
-summary: "['A defensible boundary makes assessment and authorization possible.', 'Every component needs an owner and evidence path.', 'Flows show where protections must operate.', 'Inherited controls need current, scoped evidence.', 'Exclusions need rationale and interconnection management.']"
+summary: "A defensible boundary makes assessment and authorization possible. Every component needs an owner and evidence path. Flows show where protections must operate. Inherited controls need current, scoped evidence. Exclusions need rationale and interconnection management."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

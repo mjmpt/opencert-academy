@@ -10,17 +10,17 @@ lang: en
 scenario: "Configuration reload without dropping connections is needed for a service supporting SIGHUP reload."
 question: "Which systemctl verb fits?"
 options:
-  - { id: a, text: "mask" }
+  - { id: a, text: "disable" }
   - { id: b, text: "reload" }
   - { id: c, text: "isolate" }
-  - { id: d, text: "disable" }
+  - { id: d, text: "mask" }
 answer: [b]
 explanation:
   correct: "reload sends SIGHUP to supported services so configuration refreshes without full restart."
   wrong:
-    a: "Mask blocks the unit entirely."
+    a: "Disable affects boot persistence only."
     c: "Isolate changes targets, not service configuration."
-    d: "Disable affects boot persistence only."
+    d: "Mask blocks the unit entirely."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

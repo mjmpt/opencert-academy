@@ -4,13 +4,13 @@ lang: it
 scenario: "Un'azienda deve assicurarsi che ogni nuova risorsa soddisfi automaticamente gli standard aziendali e le norme di conformità."
 question: "Quale vantaggio del cloud rappresenta questo aspetto?"
 options:
-  - { id: a, text: "Scalabilità" }
-  - { id: b, text: "Elevata disponibilità" }
-  - { id: c, text: "Governance" }
-  - { id: d, text: "Elasticità" }
+  - { id: a, text: "Elevata disponibilità" }
+  - { id: b, text: "Elasticità" }
+  - { id: c, text: "Scalabilità" }
+  - { id: d, text: "Governance" }
 explanation:
   correct: "Le funzionalità di governance del cloud, come modelli e criteri, aiutano le distribuzioni a rispettare gli standard e le regole di conformità."
   wrong:
-    a: "Riguarda la capacità."
-    b: "Riguarda il tempo di attività (uptime)."
-    d: "Riguarda la modifica automatica della capacità."
+    a: "Riguarda il tempo di attività (uptime)."
+    b: "Riguarda la modifica automatica della capacità."
+    c: "Riguarda la capacità."

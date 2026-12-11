@@ -10,17 +10,17 @@ lang: en
 scenario: "Three control plane nodes sit in one rack and someone claims HA is achieved."
 question: "What flaw remains?"
 options:
-  - { id: a, text: "Control plane nodes must be identical hardware" }
-  - { id: b, text: "Shared rack fate defeats quorum benefits during rack level failures" }
-  - { id: c, text: "etcd requires external database in HA setups" }
-  - { id: d, text: "API endpoints need dedicated DNS per node" }
-answer: [b]
+  - { id: a, text: "Shared rack fate defeats quorum benefits during rack level failures" }
+  - { id: b, text: "Control plane nodes must be identical hardware" }
+  - { id: c, text: "API endpoints need dedicated DNS per node" }
+  - { id: d, text: "etcd requires external database in HA setups" }
+answer: [a]
 explanation:
   correct: "Fault domain concentration means one infrastructure failure can take quorum despite correct node counting."
   wrong:
-    a: "Identical hardware is not a requirement for control plane nodes."
-    c: "Stacked etcd runs on control plane nodes in the standard topology."
-    d: "Load balanced or multi endpoint kubeconfigs cover client access patterns."
+    b: "Identical hardware is not a requirement for control plane nodes."
+    c: "Load balanced or multi endpoint kubeconfigs cover client access patterns."
+    d: "Stacked etcd runs on control plane nodes in the standard topology."
 sources:
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
     title: "High-availability kubeadm (Kubernetes)"

@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "購票網站的流量在演唱會門票開賣當天成長了十倍。"
 question: "哪一項雲端好處可以處理這種情況？"
 options:
-  - { id: a, text: "成本的可預測性" }
-  - { id: b, text: "治理 (Governance)" }
-  - { id: c, text: "可管理性 (Manageability)" }
-  - { id: d, text: "可擴展性 (Scalability)" }
+  - { id: a, text: "治理 (Governance)" }
+  - { id: b, text: "可管理性 (Manageability)" }
+  - { id: c, text: "可擴展性 (Scalability)" }
+  - { id: d, text: "成本的可預測性" }
 explanation:
   correct: "可擴展性會新增或移除資源以符合需求。"
   wrong:
-    a: "與處理負載無關。"
-    b: "關於規則與合規性。"
-    c: "關於如何管理資源。"
+    a: "關於規則與合規性。"
+    b: "關於如何管理資源。"
+    d: "與處理負載無關。"

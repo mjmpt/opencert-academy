@@ -6,11 +6,11 @@ question: "Welche Art von Ausgaben wird im verbrauchsbasierten Modell der Cloud 
 options:
   - { id: a, text: "Investitionsausgaben (CapEx)" }
   - { id: b, text: "Abschreibung eigener Hardware" }
-  - { id: c, text: "Betriebsausgaben (OpEx)" }
-  - { id: d, text: "Aufgeschobene Wartung" }
+  - { id: c, text: "Aufgeschobene Wartung" }
+  - { id: d, text: "Betriebsausgaben (OpEx)" }
 explanation:
   correct: "Verbrauchsbasierte Cloud-Dienste sind Betriebsausgaben, die nach tatsächlicher Nutzung bezahlt werden."
   wrong:
     a: "Vorausbezahlte Ausgaben für physische Vermögenswerte."
     b: "Gilt für gekaufte Vermögenswerte."
-    d: "Kein Kostenmodell."
+    c: "Kein Kostenmodell."

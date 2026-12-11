@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.6]
 lang: en
 title: "Tracking a live LLM endpoint with inference tables and Agent Monitoring"
-summary: "['Inference tables provide governed payload evidence for live endpoints.', 'Agent Monitoring interprets sampled traffic into quality and operational signals.', 'Sampling economics make continuous judging affordable and honest.', 'Version aligned trends attribute breaks to releases and refreshes.', 'Alert ownership turns signals into operational response.']"
+summary: "Inference tables provide governed payload evidence for live endpoints. Agent Monitoring interprets sampled traffic into quality and operational signals. Sampling economics make continuous judging affordable and honest. Version aligned trends attribute breaks to releases and refreshes. Alert ownership turns signals into operational response."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring

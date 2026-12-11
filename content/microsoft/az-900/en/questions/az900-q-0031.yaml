@@ -14,19 +14,19 @@ scenario: >
 question: >
   Which service can scan and classify the data in all of these sources?
 options:
-  - { id: a, text: "Microsoft Purview" }
+  - { id: a, text: "Azure Monitor" }
   - { id: b, text: "Azure Policy" }
   - { id: c, text: "Resource locks" }
-  - { id: d, text: "Azure Monitor" }
-answer: [a]
+  - { id: d, text: "Microsoft Purview" }
+answer: [d]
 explanation:
   correct: >
     Microsoft Purview builds a data map by scanning sources in Azure, on-premises
     and other clouds, and classifies sensitive data such as national IDs.
   wrong:
+    a: Azure Monitor collects metrics and logs about performance and health, not data classification.
     b: Azure Policy checks resource settings, such as allowed regions or SKUs. It does not look inside the data.
     c: Resource locks prevent deletion or changes to resources. They do not discover data.
-    d: Azure Monitor collects metrics and logs about performance and health, not data classification.
 
 sources:
   - url: https://learn.microsoft.com/en-us/purview/purview

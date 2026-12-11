@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-1.1]
 lang: en
 title: "Security and compliance by design: identity, network boundaries and least privilege"
-summary: "['Design access from the workload backwards, one identity per job role.', 'IAM decides who may act; VPC Service Controls also governs where data may go.', 'Grant predefined roles at the lowest level that works, never by habit.', 'Prefer attached service account identity over downloaded key files.', 'Review bindings regularly, because standing privilege drifts upward.']"
+summary: "Design access from the workload backwards, one identity per job role. IAM decides who may act; VPC Service Controls also governs where data may go. Grant predefined roles at the lowest level that works, never by habit. Prefer attached service account identity over downloaded key files. Review bindings regularly, because standing privilege drifts upward."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/iam/docs/overview

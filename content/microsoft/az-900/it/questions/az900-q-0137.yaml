@@ -5,12 +5,12 @@ scenario: "Un team aggiunge gruppi di sicurezza di rete (NSG) per limitare il tr
 question: "A quale livello della difesa in profondità corrisponde?"
 options:
   - { id: a, text: "Rete" }
-  - { id: b, text: "Sicurezza fisica" }
-  - { id: c, text: "Dati" }
-  - { id: d, text: "Applicazione" }
+  - { id: b, text: "Dati" }
+  - { id: c, text: "Applicazione" }
+  - { id: d, text: "Sicurezza fisica" }
 explanation:
   correct: "Il livello di rete limita la comunicazione tra le risorse."
   wrong:
-    b: "Edifici dei data center."
-    c: "Protegge i dati stessi."
-    d: "Codice sicuro."
+    b: "Protegge i dati stessi."
+    c: "Codice sicuro."
+    d: "Edifici dei data center."

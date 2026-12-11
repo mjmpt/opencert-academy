@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-3.2]
 lang: en
 title: "Typed and void functions with return statements"
-summary: "['The return type promises the type of value a typed function delivers to each caller.', 'A void function promises no value and uses bare return only for early exit.', 'Every path through a typed function must return a value of a compatible type.', 'Locals are destroyed during return unwinding in reverse construction order.', 'The return expression converts to the declared type before the caller resumes.']"
+summary: "The return type promises the type of value a typed function delivers to each caller. A void function promises no value and uses bare return only for early exit. Every path through a typed function must return a value of a compatible type. Locals are destroyed during return unwinding in reverse construction order. The return expression converts to the declared type before the caller resumes."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

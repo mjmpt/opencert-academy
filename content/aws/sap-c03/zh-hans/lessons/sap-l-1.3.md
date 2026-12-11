@@ -3,7 +3,7 @@ id: sap-l-1.3
 exam: sap-c03
 lang: zh-hans
 title: "混合云集成：连接、身份与一致的运维"
-summary: "['VPN 快速且基于互联网，Direct Connect 私有且可预测。', 'Transit gateway 中心以分段路由表扩展到许多 VPC 和站点。', '混合链路承载流量，但本身不赋予信任。', '人员经 Identity Center 联合身份，工作负载使用角色。', '每个工作负载在链路故障时都需要明确行为。']"
+summary: "VPN 快速且基于互联网，Direct Connect 私有且可预测。 Transit gateway 中心以分段路由表扩展到许多 VPC 和站点。 混合链路承载流量，但本身不赋予信任。 人员经 Identity Center 联合身份，工作负载使用角色。 每个工作负载在链路故障时都需要明确行为。"
 ---
 
 ## 场景

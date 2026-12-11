@@ -9,17 +9,17 @@ lang: en
 scenario: "A function declared to return int returns a double expression on one branch."
 question: "What value does the caller receive when that branch returns 7.9?"
 options:
-  - { id: a, text: "7.9 as a double result" }
-  - { id: b, text: "8 by rounding" }
-  - { id: c, text: "7 as an int result" }
-  - { id: d, text: "A runtime error at the caller" }
-answer: [c]
+  - { id: a, text: "8 by rounding" }
+  - { id: b, text: "7 as an int result" }
+  - { id: c, text: "A runtime error at the caller" }
+  - { id: d, text: "7.9 as a double result" }
+answer: [b]
 explanation:
   correct: "The return expression converts to the declared int return type by truncation toward zero."
   wrong:
-    a: "The declared return type is int, so the return expression converts to int before delivery."
-    b: "Return conversion to int truncates toward zero, giving 7, not a rounded 8."
-    d: "The conversion is defined and compile time checked against the declared return type."
+    a: "Return conversion to int truncates toward zero, giving 7, not a rounded 8."
+    c: "The conversion is defined and compile time checked against the declared return type."
+    d: "The declared return type is int, so the return expression converts to int before delivery."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"

@@ -10,15 +10,15 @@ lang: en
 scenario: "First test posting succeeds but display shows no accounts in the new code."
 question: "Which verification gap confused the setup?"
 options:
-  - { id: a, text: "Fiscal variant was correct while chart assignment evidence was never displayed" }
-  - { id: b, text: "Number ranges were assigned before chart creation" }
+  - { id: a, text: "Number ranges were assigned before chart creation" }
+  - { id: b, text: "Fiscal variant was correct while chart assignment evidence was never displayed" }
   - { id: c, text: "Credit control area lacked customers" }
   - { id: d, text: "House banks were not yet created" }
-answer: [a]
+answer: [b]
 explanation:
   correct: "Posting success checks periods while account existence proves chart assignment, so display verification per structure was skipped."
   wrong:
-    b: "Number ranges can exist independently of chart assignment display proof."
+    a: "Number ranges can exist independently of chart assignment display proof."
     c: "Credit data emptiness does not hide G/L accounts."
     d: "House banks affect payments, not account displays."
 sources:

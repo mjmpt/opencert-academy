@@ -5,12 +5,12 @@ scenario: "La scoperta produce un ricco rapporto di approfondimento, ma la proge
 question: "Quale disciplina del ciclo di vita è stata rotta?"
 options:
   - { id: a, text: "Gli output della scoperta devono informare la progettazione. Saltare quel collegamento risolve problemi presunti invece di esiti scoperti" }
-  - { id: b, text: "Costruire dovrebbe sempre precedere scoprire" }
-  - { id: c, text: "La qualità della progettazione è indipendente dai risultati della scoperta" }
-  - { id: d, text: "Le segnalazioni degli utenti sono irrilevanti per le attività del ciclo di vita" }
+  - { id: b, text: "La qualità della progettazione è indipendente dai risultati della scoperta" }
+  - { id: c, text: "Le segnalazioni degli utenti sono irrilevanti per le attività del ciclo di vita" }
+  - { id: d, text: "Costruire dovrebbe sempre precedere scoprire" }
 explanation:
   correct: "Scoprire alimenta progettare. Quando il collegamento si rompe, lo sforzo mira a problemi inventati e gli esiti deludono."
   wrong:
-    b: "Costruire prima di capire la domanda inverte la logica del ciclo di vita."
-    c: "La progettazione dipende dalle evidenze scoperte, anche se le attività iterano."
-    d: "Le evidenze degli utenti sono input centrale per scoperta e progettazione."
+    b: "La progettazione dipende dalle evidenze scoperte, anche se le attività iterano."
+    c: "Le evidenze degli utenti sono input centrale per scoperta e progettazione."
+    d: "Costruire prima di capire la domanda inverte la logica del ciclo di vita."

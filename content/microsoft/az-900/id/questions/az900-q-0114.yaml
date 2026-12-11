@@ -4,13 +4,13 @@ lang: id
 scenario: "Data harus bertahan dari kegagalan satu datacenter di region primer, tanpa salinan di region lain."
 question: "Opsi redundansi manakah yang merupakan minimum yang memenuhi syarat ini?"
 options:
-  - { id: a, text: "Zone-redundant storage (ZRS)" }
+  - { id: a, text: "Geo-redundant storage (GRS)" }
   - { id: b, text: "Locally redundant storage (LRS)" }
-  - { id: c, text: "Geo-redundant storage (GRS)" }
+  - { id: c, text: "Zone-redundant storage (ZRS)" }
   - { id: d, text: "Tanpa redundansi" }
 explanation:
   correct: "ZRS menyimpan tiga salinan di berbagai availability zone dalam satu region."
   wrong:
+    a: "Menambahkan region kedua, lebih dari yang dibutuhkan."
     b: "Semua salinan berada di satu datacenter."
-    c: "Menambahkan region kedua, lebih dari yang dibutuhkan."
     d: "Tidak ditawarkan."

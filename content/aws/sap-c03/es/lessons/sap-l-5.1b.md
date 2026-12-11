@@ -3,7 +3,7 @@ id: sap-l-5.1b
 exam: sap-c03
 lang: es
 title: "Operación de infraestructura como código: deriva, actualizaciones, sustitución y despliegue multicuenta"
-summary: "['La deriva es una señal de proceso, no solo un estado de recurso.', 'El comportamiento de sustitución debe previsualizarse para recursos con estado.', 'Los despliegues por porcentaje acotan el radio de explosión de infraestructura.', 'Eliminar una pila es una decisión de gobernanza de datos.', 'Las canalizaciones permanecen autoritativas cuando las rutas de consola están restringidas.']"
+summary: "La deriva es una señal de proceso, no solo un estado de recurso. El comportamiento de sustitución debe previsualizarse para recursos con estado. Los despliegues por porcentaje acotan el radio de explosión de infraestructura. Eliminar una pila es una decisión de gobernanza de datos. Las canalizaciones permanecen autoritativas cuando las rutas de consola están restringidas."
 ---
 
 ## Escenario

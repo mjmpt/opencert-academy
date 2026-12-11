@@ -4,13 +4,13 @@ lang: es
 scenario: "Los objetos se transicionan a una clase fría a los treinta días, luego se recuperan intensamente al día treinta y cinco. Las cuotas de recuperación ahora superan el ahorro de almacenamiento."
 question: "¿Qué salió mal en el diseño de ciclo de vida?"
 options:
-  - { id: a, text: "La transición usó un prefijo de bucket demasiado grande" }
-  - { id: b, text: "Las transiciones de ciclo de vida ignoraron los patrones reales de acceso y la economía de duración mínima o recuperación, moviendo datos aún activos a una clase cara de recuperación" }
-  - { id: c, text: "S3 Standard no debe usarse nunca para ningún objeto" }
-  - { id: d, text: "El versionado debe desactivarse antes de que funcionen las reglas de ciclo de vida" }
+  - { id: a, text: "El versionado debe desactivarse antes de que funcionen las reglas de ciclo de vida" }
+  - { id: b, text: "S3 Standard no debe usarse nunca para ningún objeto" }
+  - { id: c, text: "Las transiciones de ciclo de vida ignoraron los patrones reales de acceso y la economía de duración mínima o recuperación, moviendo datos aún activos a una clase cara de recuperación" }
+  - { id: d, text: "La transición usó un prefijo de bucket demasiado grande" }
 explanation:
   correct: "Las reglas de ciclo de vida necesitan edades de acceso medidas y aritmética de coste total, incluidas cuotas de recuperación y duraciones mínimas, no programas adivinados."
   wrong:
-    a: "El tamaño del prefijo no es la economía gobernante en el fallo descrito."
-    c: "Standard sigue siendo correcto para datos genuinamente calientes en el mismo entorno."
-    d: "El versionado opera con independencia del diseño de transiciones de ciclo de vida."
+    a: "El versionado opera con independencia del diseño de transiciones de ciclo de vida."
+    b: "Standard sigue siendo correcto para datos genuinamente calientes en el mismo entorno."
+    d: "El tamaño del prefijo no es la economía gobernante en el fallo descrito."

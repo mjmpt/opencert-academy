@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "VPC 设计评审需要经路由表工作、无小时端点费的 S3 和 DynamoDB 端点类型。"
 question: "哪端点类型由路由表项插入，无小时端点费服务 Amazon S3 和 DynamoDB？"
 options:
-  - { id: a, text: "Gateway VPC endpoint" }
-  - { id: b, text: "Interface VPC endpoint" }
-  - { id: c, text: "NAT gateway" }
-  - { id: d, text: "Transit gateway attachment" }
+  - { id: a, text: "NAT gateway" }
+  - { id: b, text: "Transit gateway attachment" }
+  - { id: c, text: "Interface VPC endpoint" }
+  - { id: d, text: "Gateway VPC endpoint" }
 explanation:
   correct: "网关端点经路由表项服务 S3 和 DynamoDB，无接口端点每小时端点费模式。"
   wrong:
-    b: "接口端点建网卡带小时和处理费。"
-    c: "NAT 网关提供出口翻译而非服务端点路由。"
-    d: "中转附加在网络间路由而非网关服务路径。"
+    a: "NAT 网关提供出口翻译而非服务端点路由。"
+    b: "中转附加在网络间路由而非网关服务路径。"
+    c: "接口端点建网卡带小时和处理费。"

@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un dossier de bénéfices supposait 30 pour cent d'économie de temps de traitement. Aucune référence n'a été enregistrée au départ du projet, donc la revue après le projet ne peut pas tester l'affirmation."
 question: "Quelle leçon du cycle de vie doit être captée ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Les références appartiennent seulement aux audits financiers" }
-  - { id: b, text: "Les projets doivent enregistrer des références de résultats de service au départ afin que l'exploitation ITIL et l'amélioration continue puissent prouver les bénéfices après le transfert" }
-  - { id: c, text: "Les bénéfices sont supposés, jamais mesurés" }
+  - { id: a, text: "Les projets doivent enregistrer des références de résultats de service au départ afin que l'exploitation ITIL et l'amélioration continue puissent prouver les bénéfices après le transfert" }
+  - { id: b, text: "Les bénéfices sont supposés, jamais mesurés" }
+  - { id: c, text: "Les références appartiennent seulement aux audits financiers" }
   - { id: d, text: "La clôture PRINCE2 remplace la revue des bénéfices" }
 explanation:
   correct: "La preuve des bénéfices a besoin d'une référence d'avant possédée dans l'exploitation du service. Sans elle, les opinions de clôture ne peuvent pas devenir une preuve."
   wrong:
-    a: "Les références sont une preuve de résultat pour des décisions continues de service, et non seulement des artefacts d'audit."
-    c: "Des bénéfices supposés sont la manière dont les dossiers faibles survivent. La mesure est le correctif."
+    b: "Des bénéfices supposés sont la manière dont les dossiers faibles survivent. La mesure est le correctif."
+    c: "Les références sont une preuve de résultat pour des décisions continues de service, et non seulement des artefacts d'audit."
     d: "La clôture transfère la propriété. La revue des bénéfices ensuite teste le dossier."

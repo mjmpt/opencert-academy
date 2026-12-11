@@ -5,12 +5,12 @@ scenario: "Un appaltatore della difesa deve mantenere i carichi di lavoro classi
 question: "Quale modello di cloud risulta più idoneo?"
 options:
   - { id: a, text: "Cloud pubblico" }
-  - { id: b, text: "Cloud privato" }
+  - { id: b, text: "Cloud pubblico serverless" }
   - { id: c, text: "Solo SaaS" }
-  - { id: d, text: "Cloud pubblico serverless" }
+  - { id: d, text: "Cloud privato" }
 explanation:
   correct: "Un cloud privato è utilizzato da una singola organizzazione e offre il massimo controllo sull'hardware."
   wrong:
     a: "L'hardware è condiviso e gestito dal provider."
+    b: "Si tratta comunque di hardware condiviso del provider."
     c: "Tipo di erogazione, non un modello di distribuzione, ed è gestito dal provider."
-    d: "Si tratta comunque di hardware condiviso del provider."

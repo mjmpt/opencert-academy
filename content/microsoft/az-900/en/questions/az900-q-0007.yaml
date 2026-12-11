@@ -16,8 +16,8 @@ question: >
 options:
   - { id: a, text: "Place the VMs in different availability zones in the region" }
   - { id: b, text: "Move both VMs to a sovereign region" }
-  - { id: c, text: "Put both VMs in a new resource group" }
-  - { id: d, text: "Add a resource lock to both VMs" }
+  - { id: c, text: "Add a resource lock to both VMs" }
+  - { id: d, text: "Put both VMs in a new resource group" }
 answer: [a]
 explanation:
   correct: >
@@ -26,8 +26,8 @@ explanation:
     loss of one datacenter without leaving the region.
   wrong:
     b: Sovereign regions serve specific compliance needs. They do not spread VMs across buildings.
-    c: A resource group is a management container and says nothing about physical placement.
-    d: A resource lock prevents deletion or changes. It does not protect against a facility failure.
+    c: A resource lock prevents deletion or changes. It does not protect against a facility failure.
+    d: A resource group is a management container and says nothing about physical placement.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview

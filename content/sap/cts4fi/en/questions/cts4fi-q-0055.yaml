@@ -10,17 +10,17 @@ lang: en
 scenario: "A customer record lacks payment terms before first invoicing."
 question: "Downstream symptom most likely appears as what?"
 options:
-  - { id: a, text: "Wrong due dates stamped across its invoices" }
-  - { id: b, text: "Depreciation areas missing on assets" }
-  - { id: c, text: "Payment methods unavailable to vendors" }
-  - { id: d, text: "Number ranges overlapping in types" }
-answer: [a]
+  - { id: a, text: "Payment methods unavailable to vendors" }
+  - { id: b, text: "Number ranges overlapping in types" }
+  - { id: c, text: "Wrong due dates stamped across its invoices" }
+  - { id: d, text: "Depreciation areas missing on assets" }
+answer: [c]
 explanation:
   correct: "Terms live on customer master data and stamp due dates onto every invoice inheriting them."
   wrong:
-    b: "Asset areas are configured in asset customizing."
-    c: "Vendor methods belong to payment configuration."
-    d: "Intervals belong to document types per company code."
+    a: "Vendor methods belong to payment configuration."
+    b: "Intervals belong to document types per company code."
+    d: "Asset areas are configured in asset customizing."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

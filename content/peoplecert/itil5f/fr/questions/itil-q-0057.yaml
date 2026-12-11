@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un modèle de métriques demande le terme qui couvre les mesures montrant si une pratique réussit, à côté des mesures brutes elles-mêmes."
 question: "Tapez le terme associé à métrique dans les facteurs de succès d'une pratique : ____"
 options:
-  - { id: a, text: "Critical success factor" }
-  - { id: b, text: "Incident" }
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Critical success factor" }
   - { id: c, text: "Prototype" }
   - { id: d, text: "Warranty" }
 explanation:
   correct: "Une métrique est une mesure. Un facteur critique de succès est la condition ou la mesure qui indique que les objectifs de la pratique sont atteints."
   wrong:
-    b: "Un incident est un événement d'échec opérationnel, et non une mesure de succès."
+    a: "Un incident est un événement d'échec opérationnel, et non une mesure de succès."
     c: "Un prototype prouve une conception. Ce n'est pas un terme de métrique de pratique."
     d: "La garantie concerne l'assurance de service. Le terme associé à métrique est le facteur critique de succès."

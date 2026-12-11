@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-2.3]
 lang: en
 title: "Deploying pipelines: environments, versioning and safe promotion"
-summary: "['Environment boundaries limit the blast radius of mistakes.', 'The tested artifact must be the shipped artifact.', 'Configuration varies per environment, code and secrets do not live in the repo.', 'Immutable versions make rollbacks and audits factual.', 'Gates should execute evidence, not collect signatures.']"
+summary: "Environment boundaries limit the blast radius of mistakes. The tested artifact must be the shipped artifact. Configuration varies per environment, code and secrets do not live in the repo. Immutable versions make rollbacks and audits factual. Gates should execute evidence, not collect signatures."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/build/docs/overview

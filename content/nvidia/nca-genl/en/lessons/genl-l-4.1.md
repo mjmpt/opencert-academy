@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-4.1]
 lang: en
 title: "Identifying data, hardware, and software components for user needs"
-summary: "['Start from users, tasks, and service levels; components must trace to that profile.', 'Data components include sources, cleaning, indexes with metadata, owners, refresh, retention, and deletion.', 'GPU memory at peak concurrency, not at demo load, drives hardware sizing.', 'Serving, retrieval, guardrails, observability, and recovery are all components, not afterthoughts.', 'Present the design as requirement, component, owner, and verification in one traceable list.']"
+summary: "Start from users, tasks, and service levels; components must trace to that profile. Data components include sources, cleaning, indexes with metadata, owners, refresh, retention, and deletion. GPU memory at peak concurrency, not at demo load, drives hardware sizing. Serving, retrieval, guardrails, observability, and recovery are all components, not afterthoughts. Present the design as requirement, component, owner, and verification in one traceable list."
 origin: ai-draft
 sources:
   - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/

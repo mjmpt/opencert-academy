@@ -4,13 +4,13 @@ lang: it
 scenario: "Una società di media gestisce risorse per i suoi reparti vendite, editoriale e risorse umane. Le risorse di ciascun reparto sono distribuite su diversi resource group. La finanza desidera un report mensile sui costi suddiviso per reparto."
 question: "Qual è il modo più semplice per renderlo possibile?"
 options:
-  - { id: a, text: "Applicare un tag come department=sales a ciascuna risorsa" }
-  - { id: b, text: "Spostare ogni risorsa in un unico resource group" }
+  - { id: a, text: "Applicare un blocco ReadOnly per reparto" }
+  - { id: b, text: "Applicare un tag come department=sales a ciascuna risorsa" }
   - { id: c, text: "Creare un'area di Azure separata per ciascun reparto" }
-  - { id: d, text: "Applicare un blocco ReadOnly per reparto" }
+  - { id: d, text: "Spostare ogni risorsa in un unico resource group" }
 explanation:
   correct: "I tag sono coppie di nome e valore sulle risorse. Cost Management può raggruppare e filtrare i costi per tag, tra resource group e sottoscrizioni."
   wrong:
-    b: Un unico resource group mescola tutti i reparti insieme, rendendo la suddivisione più difficile.
+    a: "I blocchi impediscono le modifiche. Non hanno alcun ruolo nel reporting dei costi."
     c: I clienti non possono creare aree di Azure.
-    d: "I blocchi impediscono le modifiche. Non hanno alcun ruolo nel reporting dei costi."
+    d: Un unico resource group mescola tutti i reparti insieme, rendendo la suddivisione più difficile.

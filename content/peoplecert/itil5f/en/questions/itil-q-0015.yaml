@@ -10,16 +10,16 @@ lang: en
 scenario: "In one contract, the finance director signs and funds a service, her payroll team uses it daily, and the supplier operates it. A new analyst must name the three relationship roles."
 question: "Which naming is correct?"
 options:
-  - { id: a, text: "The operator is the sponsor, the funder is the user, and the team is the customer" }
+  - { id: a, text: "Sponsor, customer, and user are the same role in every contract" }
   - { id: b, text: "The finance director is the sponsor and customer authority, the payroll team are users, and the supplier is the service provider" }
-  - { id: c, text: "Sponsor, customer, and user are the same role in every contract" }
+  - { id: c, text: "The operator is the sponsor, the funder is the user, and the team is the customer" }
   - { id: d, text: "The service provider is also the user by definition" }
 answer: [b]
 explanation:
   correct: "Sponsors authorise and fund. Customers specify and agree requirements. Users consume the service day to day. Providers supply it."
   wrong:
-    a: "The roles carry distinct responsibilities even when one person holds several of them."
-    c: "One person can hold multiple roles, but the role definitions remain distinct. The scenario separates them clearly."
+    a: "One person can hold multiple roles, but the role definitions remain distinct. The scenario separates them clearly."
+    c: "The roles carry distinct responsibilities even when one person holds several of them."
     d: "Providers enable use. They are not the consumers the service exists for."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154

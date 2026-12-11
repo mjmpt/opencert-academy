@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-5.3]
 lang: en
 title: "Using legal and licensing requirements for data sources to avoid legal risk"
-summary: "['Licence rights are source admission filters before pipeline work.', 'Permitted uses distinguish internal indexing from customer visible display.', 'Provenance and approver records make rights auditable per source.', 'Display rules follow rights basis per source class.', 'Expiry and takedown withdrawal are rehearsed operational paths.']"
+summary: "Licence rights are source admission filters before pipeline work. Permitted uses distinguish internal indexing from customer visible display. Provenance and approver records make rights auditable per source. Display rules follow rights basis per source class. Expiry and takedown withdrawal are rehearsed operational paths."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/

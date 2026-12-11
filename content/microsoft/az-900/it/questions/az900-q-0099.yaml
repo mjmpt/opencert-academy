@@ -4,13 +4,13 @@ lang: it
 scenario: "Gli sviluppatori non devono mai essere in grado di accedere alle risorse di produzione."
 question: "Quale confine consente di separare l'accesso in modo più chiaro?"
 options:
-  - { id: a, text: "Un tag Environment=Prod" }
-  - { id: b, text: "Una VM più grande" }
-  - { id: c, text: "Una singola sottoscrizione condivisa" }
-  - { id: d, text: "Sottoscrizioni separate per produzione e sviluppo, con assegnazioni di ruoli differenti" }
+  - { id: a, text: "Una VM più grande" }
+  - { id: b, text: "Una singola sottoscrizione condivisa" }
+  - { id: c, text: "Sottoscrizioni separate per produzione e sviluppo, con assegnazioni di ruoli differenti" }
+  - { id: d, text: "Un tag Environment=Prod" }
 explanation:
   correct: "Le sottoscrizioni rappresentano un confine di controllo degli accesso oltre che un confine di fatturazione."
   wrong:
-    a: "I tag non limitano l'accesso."
-    b: "Non correlato."
-    c: "Combina entrambi gli ambienti."
+    a: "Non correlato."
+    b: "Combina entrambi gli ambienti."
+    d: "I tag non limitano l'accesso."

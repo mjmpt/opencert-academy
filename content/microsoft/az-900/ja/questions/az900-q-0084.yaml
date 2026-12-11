@@ -4,13 +4,13 @@ lang: ja
 scenario: "開発者が、OSのパッチやWebサーバーソフトウェアを管理することなく、Webコードをデプロイしたいと考えています。"
 question: "どのサービスの種類が適していますか。"
 options:
-  - { id: a, text: "PaaS" }
-  - { id: b, text: "IaaS" }
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
   - { id: c, text: "オンプレミス" }
   - { id: d, text: "SaaS" }
 explanation:
   correct: "PaaSは、コードをデプロイし、プロバイダーがOSとミドルウェアを実行する管理されたプラットフォームを提供します。"
   wrong:
-    b: "顧客がOSを管理することになります。"
+    a: "顧客がOSを管理することになります。"
     c: "顧客がすべてを管理することになります。"
     d: "コードのためのプラットフォームではなく、完成したアプリです。"

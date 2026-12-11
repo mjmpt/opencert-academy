@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-1.1]
 lang: en
 title: "Model scalability, performance, and reliability"
-summary: "['Scalability, performance, and reliability are measured together: concurrency, sequence length, and model size drive GPU memory and queueing.', 'Latency needs percentiles. p95 and the error rate reveal failures that averages hide.', 'Load tests compare like with like: same prompts, same model, one variable changed per run.', 'The first bottleneck appears as queue time and memory pressure before outright errors.', 'At associate level you gather evidence and escalate the decision to a senior engineer.']"
+summary: "Scalability, performance, and reliability are measured together: concurrency, sequence length, and model size drive GPU memory and queueing. Latency needs percentiles. p95 and the error rate reveal failures that averages hide. Load tests compare like with like: same prompts, same model, one variable changed per run. The first bottleneck appears as queue time and memory pressure before outright errors. At associate level you gather evidence and escalate the decision to a senior engineer."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/nim/large-language-models/latest/

@@ -4,12 +4,12 @@ lang: es
 scenario: "Un técnico asigna una solicitud web al modelo OSI para una hoja de capacitación. Se están revisando tres afirmaciones."
 question: "¿Qué dos afirmaciones asignan correctamente el tráfico de aplicaciones a las capas? (Elija dos.)"
 options:
-  - { id: a, text: "La segmentación TCP ocurre en la capa de Transporte" }
-  - { id: b, text: "El reenvío de paquetes IP ocurre en la capa de Red" }
-  - { id: c, text: "El entramado Ethernet ocurre en la capa de Transporte" }
-  - { id: d, text: "La creación de solicitudes HTTP ocurre en la capa Física" }
+  - { id: a, text: "El reenvío de paquetes IP ocurre en la capa de Red" }
+  - { id: b, text: "La creación de solicitudes HTTP ocurre en la capa Física" }
+  - { id: c, text: "La segmentación TCP ocurre en la capa de Transporte" }
+  - { id: d, text: "El entramado Ethernet ocurre en la capa de Transporte" }
 explanation:
   correct: "TCP segmenta los datos en Transporte e IP reenvía paquetes en Red, por lo que ambas asignaciones son correctas."
   wrong:
-    c: "El entramado Ethernet es una función de Enlace de Datos, no de Transporte."
-    d: "Las solicitudes HTTP se construyen en la capa de Aplicación, no en la capa Física de señales."
+    b: "Las solicitudes HTTP se construyen en la capa de Aplicación, no en la capa Física de señales."
+    d: "El entramado Ethernet es una función de Enlace de Datos, no de Transporte."

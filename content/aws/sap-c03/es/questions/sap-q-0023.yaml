@@ -5,12 +5,12 @@ scenario: "Una persona productora quiere transcodificación en la nube sobre 50 
 question: "¿Qué rediseño de ubicación reduce el movimiento repetido por la WAN?"
 options:
   - { id: a, text: "Aumentar la prioridad diurna del enlace para tráfico de transcodificación" }
-  - { id: b, text: "Guardar la copia S3 una vez en AWS y ejecutar la transcodificación junto a esa copia, devolviendo solo derivados terminados" }
+  - { id: b, text: "Comprimir intermedios con archivos de video mayores para ahorrar viajes de ida y vuelta" }
   - { id: c, text: "Transcodificar repetidamente en instalaciones locales y subir cada versión intermedia" }
-  - { id: d, text: "Comprimir intermedios con archivos de video mayores para ahorrar viajes de ida y vuelta" }
+  - { id: d, text: "Guardar la copia S3 una vez en AWS y ejecutar la transcodificación junto a esa copia, devolviendo solo derivados terminados" }
 explanation:
   correct: "Mover el procesamiento hacia los datos evita el movimiento repetido de archivos sin procesar e intermedios, dejando solo derivados terminados para cruzar el enlace."
   wrong:
     a: "La programación por prioridad no elimina el volumen que debe cruzar el enlace."
+    b: "Los archivos mayores aumentan el volumen de transferencia en lugar de reducir viajes."
     c: "La transcodificación repetida en instalaciones locales más las subidas preserva el patrón caro de movimiento."
-    d: "Los archivos mayores aumentan el volumen de transferencia en lugar de reducir viajes."

@@ -5,11 +5,11 @@ scenario: "Un técnico debe escalar un flujo de aplicación bloqueado a un admin
 question: "¿Qué dos elementos hacen que el escalamiento sea accionable? (Elija dos.)"
 options:
   - { id: a, text: "Tupla de origen, destino, protocolo, puerto, dirección y marca de tiempo" }
-  - { id: b, text: "Línea de registro del firewall para el flujo exacto cuando esté disponible" }
-  - { id: c, text: "Afirmación general de que la red está lenta" }
-  - { id: d, text: "Solicitud de un permiso any any sin vencimiento" }
+  - { id: b, text: "Solicitud de un permiso any any sin vencimiento" }
+  - { id: c, text: "Línea de registro del firewall para el flujo exacto cuando esté disponible" }
+  - { id: d, text: "Afirmación general de que la red está lenta" }
 explanation:
   correct: "Las tuplas precisas y la evidencia de registros identifican la regla decisiva o su ausencia en la ruta del firewall."
   wrong:
-    c: "Una lentitud general no proporciona al administrador ningún flujo que localizar."
-    d: "Los permisos amplios permanentes vulneran el principio de mínimo privilegio y la disciplina de cambios."
+    b: "Los permisos amplios permanentes vulneran el principio de mínimo privilegio y la disciplina de cambios."
+    d: "Una lentitud general no proporciona al administrador ningún flujo que localizar."

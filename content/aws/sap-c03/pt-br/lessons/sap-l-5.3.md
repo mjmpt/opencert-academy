@@ -3,7 +3,7 @@ id: sap-l-5.3
 exam: sap-c03
 lang: pt-br
 title: "Projetar soluções de observabilidade e monitoramento: métricas, logs, traces e SLOs"
-summary: "['Sintomas vencem sinais vitais de infraestrutura para plantão.', 'Logs devem sobreviver às instâncias que os produziram.', 'Traces localizam a dependência que as métricas apenas suspeitam.', 'Orçamentos de erros convertem confiabilidade em governador de liberações.', 'Sinais de observabilidade são arquitetura precificada, como qualquer carga.']"
+summary: "Sintomas vencem sinais vitais de infraestrutura para plantão. Logs devem sobreviver às instâncias que os produziram. Traces localizam a dependência que as métricas apenas suspeitam. Orçamentos de erros convertem confiabilidade em governador de liberações. Sinais de observabilidade são arquitetura precificada, como qualquer carga."
 ---
 
 ## Cenário

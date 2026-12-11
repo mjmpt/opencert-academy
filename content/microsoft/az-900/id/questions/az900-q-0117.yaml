@@ -4,13 +4,13 @@ lang: id
 scenario: "Sebuah blob dipindahkan ke tier cool dan dihapus setelah 10 hari."
 question: "Apa yang terjadi pada penagihan?"
 options:
-  - { id: a, text: "Tidak ada tambahan; cool tidak memiliki minimum" }
-  - { id: b, text: "Blob dipulihkan secara otomatis" }
+  - { id: a, text: "Blob dipulihkan secara otomatis" }
+  - { id: b, text: "Tidak ada tambahan; cool tidak memiliki minimum" }
   - { id: c, text: "Biaya penghapusan dini (early deletion) berlaku untuk sisa hari dari minimum 30 hari" }
   - { id: d, text: "Akun dikonversi menjadi hot" }
 explanation:
   correct: "Tier cool, cold, dan archive memiliki periode minimum masing-masing 30, 90, dan 180 hari, dengan biaya penghapusan dini."
   wrong:
-    a: "Cool memiliki minimum hari."
-    b: "Bukan aturan penagihan."
+    a: "Bukan aturan penagihan."
+    b: "Cool memiliki minimum hari."
     d: "Bukan cara kerja tier."

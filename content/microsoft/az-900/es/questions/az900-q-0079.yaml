@@ -4,13 +4,13 @@ lang: es
 scenario: "Una pequeña empresa no tiene personal para aplicar parches a los servidores y protegerse de los ataques de red."
 question: "¿Qué beneficio de seguridad de la nube ayuda más?"
 options:
-  - { id: a, text: "El proveedor asume la responsabilidad de los datos de la empresa" }
-  - { id: b, text: "PaaS y SaaS pasan los parches al proveedor, y el proveedor ofrece protecciones integradas como la protección contra DDoS" }
-  - { id: c, text: "La seguridad deja de ser necesaria en la nube" }
-  - { id: d, text: "Los recursos en la nube no pueden ser atacados" }
+  - { id: a, text: "PaaS y SaaS pasan los parches al proveedor, y el proveedor ofrece protecciones integradas como la protección contra DDoS" }
+  - { id: b, text: "Los recursos en la nube no pueden ser atacados" }
+  - { id: c, text: "El proveedor asume la responsabilidad de los datos de la empresa" }
+  - { id: d, text: "La seguridad deja de ser necesaria en la nube" }
 explanation:
   correct: "Con PaaS y SaaS, el proveedor aplica parches a más partes de la pila, y la nube ofrece herramientas de seguridad de la plataforma."
   wrong:
-    a: "Los datos siguen siendo responsabilidad del cliente."
-    c: "La seguridad siempre es compartida."
-    d: "Sí pueden."
+    b: "Sí pueden."
+    c: "Los datos siguen siendo responsabilidad del cliente."
+    d: "La seguridad siempre es compartida."

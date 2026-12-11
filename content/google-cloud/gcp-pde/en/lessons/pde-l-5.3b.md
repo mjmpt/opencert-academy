@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.3]
 lang: en
 title: "Workload organization: teams, cost allocation and service tiers"
-summary: "['Project structure makes ownership and billing visible by default.', 'Labels plus exports plus job history attribute spend precisely.', 'Service tiers price guarantees differently per unit need.', 'Commitments should follow measured baselines, not peaks.', 'Quarterly rhythm keeps organisation aligned with real demand.']"
+summary: "Project structure makes ownership and billing visible by default. Labels plus exports plus job history attribute spend precisely. Service tiers price guarantees differently per unit need. Commitments should follow measured baselines, not peaks. Quarterly rhythm keeps organisation aligned with real demand."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/architecture/framework/cost-optimization

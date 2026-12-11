@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um diagrama mostra todas as mesas cabeadas até um único switch central. O técnico deve nomear o formato físico do cabeamento."
 question: "Qual topologia física é representada por mesas todas cabeadas a um único switch central?"
 options:
-  - { id: a, text: "Topologia em estrela" }
-  - { id: b, text: "Topologia em barramento com terminadores" }
+  - { id: a, text: "Topologia em barramento com terminadores" }
+  - { id: b, text: "Topologia em estrela" }
   - { id: c, text: "Topologia em anel" }
   - { id: d, text: "Topologia em malha completa" }
 explanation:
   correct: "Cabos irradiando a partir de um switch central formam uma topologia física em estrela, o padrão comum em escritórios."
   wrong:
-    b: "Um barramento usa um único trecho de cabo compartilhado com terminadores, não cabos dedicados até um switch."
+    a: "Um barramento usa um único trecho de cabo compartilhado com terminadores, não cabos dedicados até um switch."
     c: "Um anel passa o tráfego ao redor de um laço de dispositivos."
     d: "Uma malha completa conecta cada par de dispositivos com enlaces separados."

@@ -10,16 +10,16 @@ lang: en
 scenario: "Two hundred laptops arrive for office staff and per unit tracking is required for later disposals."
 question: "Which acquisition granularity supports that requirement?"
 options:
-  - { id: a, text: "One asset record for all laptops with no unit split" }
-  - { id: b, text: "Expensing all laptops without asset records" }
-  - { id: c, text: "Splitting into individual asset records for per unit tracking" }
+  - { id: a, text: "Expensing all laptops without asset records" }
+  - { id: b, text: "Splitting into individual asset records for per unit tracking" }
+  - { id: c, text: "One asset record for all laptops with no unit split" }
   - { id: d, text: "A quantity field alone that tracks each later retirement" }
-answer: [c]
+answer: [b]
 explanation:
   correct: "Quantity acquisitions split across individual asset records where management requires per unit tracking, which then supports retirement handling years later."
   wrong:
-    a: "Lumping defeats per unit tracking and complicates partial retirements."
-    b: "Expensing capital assets removes them from asset registers and depreciation."
+    a: "Expensing capital assets removes them from asset registers and depreciation."
+    c: "Lumping defeats per unit tracking and complicates partial retirements."
     d: "A quantity field does not replace individual records for disposal tracking."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions

@@ -4,13 +4,13 @@ lang: es
 scenario: "Una directora financiera pregunta cómo se factura el pago por uso de Azure."
 question: "¿Qué afirmación es correcta?"
 options:
-  - { id: a, text: "Una tarifa fija por año, sin importar el uso" }
+  - { id: a, text: "Paga por los recursos que usa, cuando los usa" }
   - { id: b, text: "Un pago anticipado por el hardware" }
-  - { id: c, text: "Un cargo por empleado" }
-  - { id: d, text: "Paga por los recursos que usa, cuando los usa" }
+  - { id: c, text: "Una tarifa fija por año, sin importar el uso" }
+  - { id: d, text: "Un cargo por empleado" }
 explanation:
   correct: "El modelo basado en el consumo cobra por el uso real, sin costo anticipado."
   wrong:
-    a: "Ese es un modelo de licencia por suscripción."
     b: "Eso es gasto de capital en las instalaciones propias."
-    c: "No es así como se facturan los recursos de Azure."
+    c: "Ese es un modelo de licencia por suscripción."
+    d: "No es así como se facturan los recursos de Azure."

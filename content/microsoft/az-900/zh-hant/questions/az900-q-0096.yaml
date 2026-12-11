@@ -6,11 +6,11 @@ question: "應如何組織它們？"
 options:
   - { id: a, text: "放在可以一次刪除的一個資源群組中" }
   - { id: b, text: "放在三個訂閱中" }
-  - { id: c, text: "放在管理群組中" }
-  - { id: d, text: "使用 ReadOnly 鎖定" }
+  - { id: c, text: "使用 ReadOnly 鎖定" }
+  - { id: d, text: "放在管理群組中" }
 explanation:
   correct: "具有相同生命週期的資源會放在同一個資源群組中，刪除群組即可全部刪除。"
   wrong:
     b: "過於複雜。"
-    c: "包含訂閱而非資源。"
-    d: "可防止刪除。"
+    c: "可防止刪除。"
+    d: "包含訂閱而非資源。"

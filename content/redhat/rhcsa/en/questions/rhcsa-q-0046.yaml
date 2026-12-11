@@ -10,20 +10,20 @@ lang: en
 scenario: "A GPT label must be created on /dev/sdb in script mode without prompts."
 question: "Type the parted command creating a gpt label on /dev/sdb: ____"
 options:
-  - { id: a, text: "parted -s /dev/sdb mklabel gpt" }
-  - { id: b, text: "parted /dev/sdb mklabel dos" }
-  - { id: c, text: "fdisk /dev/sdb gpt" }
-  - { id: d, text: "mkpart gpt /dev/sdb" }
-answer: [a]
+  - { id: a, text: "mkpart gpt /dev/sdb" }
+  - { id: b, text: "parted -s /dev/sdb mklabel gpt" }
+  - { id: c, text: "parted /dev/sdb mklabel dos" }
+  - { id: d, text: "fdisk /dev/sdb gpt" }
+answer: [b]
 accept:
   - "parted -s /dev/sdb mklabel gpt"
   - "parted /dev/sdb mklabel gpt"
 explanation:
   correct: "Script-mode parted with mklabel gpt writes the GPT partition table."
   wrong:
-    b: "dos label is the legacy scheme, wrong table type."
-    c: "fdisk syntax does not take this form for label creation here."
-    d: "mkpart creates partitions inside an existing label. It does not create the label."
+    a: "mkpart creates partitions inside an existing label. It does not create the label."
+    c: "dos label is the legacy scheme, wrong table type."
+    d: "fdisk syntax does not take this form for label creation here."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
     title: "lsblk manual page (man7.org)"

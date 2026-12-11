@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma empresa roda cargas no Azure, na AWS e no próprio datacenter e quer uma visão única da postura de segurança."
 question: "O que é verdade sobre o Defender for Cloud?"
 options:
-  - { id: a, text: "Ele só funciona no Azure" }
-  - { id: b, text: "Ele pode cobrir o Azure, a AWS, o Google Cloud e máquinas locais" }
-  - { id: c, text: "Ele exige levar todas as cargas para o Azure" }
-  - { id: d, text: "Ele só monitora custos" }
+  - { id: a, text: "Ele exige levar todas as cargas para o Azure" }
+  - { id: b, text: "Ele só monitora custos" }
+  - { id: c, text: "Ele só funciona no Azure" }
+  - { id: d, text: "Ele pode cobrir o Azure, a AWS, o Google Cloud e máquinas locais" }
 explanation:
   correct: "O Defender for Cloud suporta recursos multicloud e híbridos, inclusive por meio do Azure Arc."
   wrong:
-    a: "Ele também se conecta a outras nuvens."
-    c: "Não."
-    d: "É um serviço de segurança."
+    a: "Não."
+    b: "É um serviço de segurança."
+    c: "Ele também se conecta a outras nuvens."

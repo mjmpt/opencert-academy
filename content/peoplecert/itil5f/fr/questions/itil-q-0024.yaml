@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une revue liste une vague de cyberattaques, une fluctuation monétaire et une réorganisation interne comme des causes égales de la hausse des coûts de service, sans distinction faite."
 question: "Quelle correction améliore l'analyse ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Les trois sont des facteurs externes et n'ont pas besoin d'être séparés" }
-  - { id: b, text: "La vague d'attaques et la fluctuation monétaire sont des facteurs externes, tandis que la réorganisation est un facteur interne, et chacun exige un parcours de réponse différent" }
-  - { id: c, text: "Les facteurs internes sont plus importants, donc ignorez les externes" }
-  - { id: d, text: "Les coûts causés à l'extérieur ne peuvent pas du tout être gérés" }
+  - { id: a, text: "Les facteurs internes sont plus importants, donc ignorez les externes" }
+  - { id: b, text: "Les coûts causés à l'extérieur ne peuvent pas du tout être gérés" }
+  - { id: c, text: "Les trois sont des facteurs externes et n'ont pas besoin d'être séparés" }
+  - { id: d, text: "La vague d'attaques et la fluctuation monétaire sont des facteurs externes, tandis que la réorganisation est un facteur interne, et chacun exige un parcours de réponse différent" }
 explanation:
   correct: "Une analyse de type PESTLE sépare les influences externes de l'état interne. La propriété de la réponse diffère : s'adapter et influencer à l'extérieur, décider et refondre à l'intérieur."
   wrong:
-    a: "Regrouper des causes dissemblables cache celles que l'organisation peut contrôler directement."
-    c: "Les deux catégories comptent. La correction est la classification, et non un classement selon la seule origine."
-    d: "Les facteurs externes exigent des stratégies d'adaptation, de contingence et d'influence. Ils sont gérables, autrement."
+    a: "Les deux catégories comptent. La correction est la classification, et non un classement selon la seule origine."
+    b: "Les facteurs externes exigent des stratégies d'adaptation, de contingence et d'influence. Ils sont gérables, autrement."
+    c: "Regrouper des causes dissemblables cache celles que l'organisation peut contrôler directement."

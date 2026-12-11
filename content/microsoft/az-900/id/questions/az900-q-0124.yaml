@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang manajer IT ingin menemukan server on-premises, menilai kesiapan dan biayanya untuk Azure, lalu memigrasikannya."
 question: "Layanan manakah yang menjadi pusat utama untuk hal ini?"
 options:
-  - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Migrate" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Azure Policy" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Azure Migrate menyediakan alat penemuan (discovery), penilaian (assessment), dan migrasi di satu tempat."
   wrong:
-    a: "Rekomendasi untuk sumber daya Azure yang sudah ada."
-    c: "Mengelola sumber daya di luar Azure tanpa memindahkannya."
-    d: "Aturan tata kelola."
+    b: "Rekomendasi untuk sumber daya Azure yang sudah ada."
+    c: "Aturan tata kelola."
+    d: "Mengelola sumber daya di luar Azure tanpa memindahkannya."

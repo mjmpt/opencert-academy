@@ -10,17 +10,17 @@ lang: en
 scenario: "ip addr shows an interface with only a fe80:: address for IPv6."
 question: "What kind of IPv6 address is present?"
 options:
-  - { id: a, text: "Global unicast" }
-  - { id: b, text: "Link-local, reachable on-link only" }
-  - { id: c, text: "Multicast group address" }
-  - { id: d, text: "Loopback" }
-answer: [b]
+  - { id: a, text: "Multicast group address" }
+  - { id: b, text: "Loopback" }
+  - { id: c, text: "Link-local, reachable on-link only" }
+  - { id: d, text: "Global unicast" }
+answer: [c]
 explanation:
   correct: "fe80::/10 addresses are link-local. They reach on-link neighbours without routing configuration."
   wrong:
-    a: "Global unicast addresses have routable prefixes, not fe80::."
-    c: "Multicast addresses use ff00:: prefixes."
-    d: "Loopback is ::1."
+    a: "Multicast addresses use ff00:: prefixes."
+    b: "Loopback is ::1."
+    d: "Global unicast addresses have routable prefixes, not fe80::."
 sources:
   - url: https://man7.org/linux/man-pages/man8/ip.8.html
     title: "ip manual page (man7.org)"

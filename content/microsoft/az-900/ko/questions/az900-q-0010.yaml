@@ -6,11 +6,11 @@ question: "요구 사항을 충족하는 Azure 서비스는 무엇입니까?"
 options:
   - { id: a, text: "사이트 간 연결이 있는 Azure VPN Gateway" }
   - { id: b, text: "Azure ExpressRoute" }
-  - { id: c, text: "가상 네트워크 피어링" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "가상 네트워크 피어링" }
 explanation:
   correct: "ExpressRoute는 연결 공급자를 통해 온프레미스 네트워크와 Microsoft 클라우드 서비스 간의 전용 연결을 제공합니다. 트래픽은 공용 인터넷을 통과하지 않습니다."
   wrong:
     a: "사이트 간 VPN은 트래픽을 암호화하지만 터널은 여전히 공용 인터넷을 통해 실행됩니다."
-    c: "피어링은 온프레미스 데이터 센터가 아니라 Azure 가상 네트워크끼리 서로 연결합니다."
-    d: "Azure DNS는 이름을 확인합니다. 은행의 트래픽을 전달하지 않습니다."
+    c: "Azure DNS는 이름을 확인합니다. 은행의 트래픽을 전달하지 않습니다."
+    d: "피어링은 온프레미스 데이터 센터가 아니라 Azure 가상 네트워크끼리 서로 연결합니다."

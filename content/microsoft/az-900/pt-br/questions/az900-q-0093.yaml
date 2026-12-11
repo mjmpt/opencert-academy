@@ -5,12 +5,12 @@ scenario: "Um cliente pergunta se pode escolher em qual prédio de datacenter do
 question: "O que é verdade?"
 options:
   - { id: a, text: "Sim, pelo nome do datacenter no portal" }
-  - { id: b, text: "Sim, ligando para o suporte da Microsoft" }
-  - { id: c, text: "Não, os clientes escolhem uma região (e opcionalmente uma zona), não um datacenter específico" }
+  - { id: b, text: "Não, os clientes escolhem uma região (e opcionalmente uma zona), não um datacenter específico" }
+  - { id: c, text: "Sim, ligando para o suporte da Microsoft" }
   - { id: d, text: "Não, o Azure também escolhe a região" }
 explanation:
   correct: "Os datacenters não podem ser escolhidos diretamente; eles são agrupados em regiões e zonas."
   wrong:
     a: "Isso não é exposto."
-    b: "Isso não é oferecido."
+    c: "Isso não é oferecido."
     d: "Os clientes escolhem a região."

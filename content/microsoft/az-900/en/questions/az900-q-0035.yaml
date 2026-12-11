@@ -14,9 +14,9 @@ question: >
   Which statement best describes cloud computing?
 options:
   - { id: a, text: "The delivery of computing services, such as servers, storage and databases, over the internet" }
-  - { id: b, text: "Buying newer servers and placing them in a rented rack" }
+  - { id: b, text: "Running every application in a web browser, with no servers anywhere" }
   - { id: c, text: "Replacing all servers with laptops that sync files to each other" }
-  - { id: d, text: "Running every application in a web browser, with no servers anywhere" }
+  - { id: d, text: "Buying newer servers and placing them in a rented rack" }
 answer: [a]
 explanation:
   correct: >
@@ -24,9 +24,9 @@ explanation:
     servers, storage, databases, networking, software and analytics. The provider
     owns and runs the hardware and you use it on demand.
   wrong:
-    b: Renting rack space for servers you buy is colocation. You still buy and run the hardware.
+    b: Cloud services still run on servers. You simply do not own or manage them.
     c: Laptops that sync files do not provide servers, databases or the other services the cloud offers.
-    d: Cloud services still run on servers. You simply do not own or manage them.
+    d: Renting rack space for servers you buy is colocation. You still buy and run the hardware.
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/3-what-cloud-compute
     title: "Describe cloud computing (Microsoft Learn training module)"

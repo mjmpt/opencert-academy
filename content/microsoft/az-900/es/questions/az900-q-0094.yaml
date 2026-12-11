@@ -4,13 +4,13 @@ lang: es
 scenario: "Un instructor describe el bloque físico más pequeño de Azure."
 question: "¿Qué es?"
 options:
-  - { id: a, text: "Un par de regiones" }
-  - { id: b, text: "Una geografía" }
-  - { id: c, text: "Un grupo de administración" }
+  - { id: a, text: "Un grupo de administración" }
+  - { id: b, text: "Un par de regiones" }
+  - { id: c, text: "Una geografía" }
   - { id: d, text: "Un centro de datos con racks de servidores, energía, refrigeración y red" }
 explanation:
   correct: "Azure se construye a partir de centros de datos, que se agrupan en zonas de disponibilidad y regiones."
   wrong:
-    a: "Está formado por dos regiones."
-    b: "Contiene regiones."
-    c: "Es un contenedor lógico."
+    a: "Es un contenedor lógico."
+    b: "Está formado por dos regiones."
+    c: "Contiene regiones."

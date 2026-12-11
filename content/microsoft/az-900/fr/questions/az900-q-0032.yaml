@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel service l'équipe doit-elle utiliser ?
 options:
-  - { id: a, text: "Azure Arc" }
+  - { id: a, text: "Azure Migrate" }
   - { id: b, text: "Azure Virtual Desktop" }
-  - { id: c, text: "Azure Migrate" }
-  - { id: d, text: "Azure Cloud Shell" }
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: >
     Azure Arc étend la gestion Azure aux serveurs, aux clusters Kubernetes et aux instances SQL Server situés en dehors d'Azure, afin qu'ils puissent être organisés, gouvernés et surveillés comme des ressources Azure.
   wrong:
+    a: Azure Migrate déplace les serveurs vers Azure ; les serveurs restent ici dans les magasins.
     b: Azure Virtual Desktop fournit des bureaux Windows à partir d'Azure. Il ne gère pas les serveurs des magasins.
-    c: Azure Migrate déplace les serveurs vers Azure ; les serveurs restent ici dans les magasins.
-    d: Cloud Shell est un shell basé sur le navigateur pour exécuter des commandes, et non un moyen de projeter des serveurs dans Azure.
+    c: Cloud Shell est un shell basé sur le navigateur pour exécuter des commandes, et non un moyen de projeter des serveurs dans Azure.

@@ -5,12 +5,12 @@ scenario: "La machine virtuelle, le disque et le réseau d'un environnement de t
 options:
   - { id: a, text: "Dans un groupe de ressources unique qui peut être supprimé en une seule fois" }
   - { id: b, text: "Dans trois abonnements" }
-  - { id: c, text: "Dans un groupe d'administration" }
-  - { id: d, text: "Avec un verrou ReadOnly" }
+  - { id: c, text: "Avec un verrou ReadOnly" }
+  - { id: d, text: "Dans un groupe d'administration" }
 question: "Comment doivent-ils être organisés ?"
 explanation:
   correct: "Les ressources ayant le même cycle de vie vont dans un seul groupe de ressources ; la suppression du groupe les supprime toutes."
   wrong:
     b: "Trop compliqué."
-    c: "Contient des abonnements, pas des ressources."
-    d: "Empêche la suppression."
+    c: "Empêche la suppression."
+    d: "Contient des abonnements, pas des ressources."

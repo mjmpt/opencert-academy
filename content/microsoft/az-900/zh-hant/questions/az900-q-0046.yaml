@@ -6,14 +6,14 @@ scenario: >
 question: >
   公司應該設定什麼？
 options:
-  - { id: a, text: "兩個 VNet 之間的全域虛擬網路對等互連" }
-  - { id: b, text: "兩個區域中的 Azure DNS 區域" }
-  - { id: c, text: "每個資料庫 VM 上的公用 IP 位址" }
-  - { id: d, text: "包含兩個 VNet 的管理群組" }
+  - { id: a, text: "每個資料庫 VM 上的公用 IP 位址" }
+  - { id: b, text: "包含兩個 VNet 的管理群組" }
+  - { id: c, text: "兩個 VNet 之間的全域虛擬網路對等互連" }
+  - { id: d, text: "兩個區域中的 Azure DNS 區域" }
 explanation:
   correct: >
     虛擬網路對等互連可連接兩個 VNet，使它們的資源透過私有 IP 進行通訊。跨區域對等互連稱為全域對等互連，流量會在微軟骨幹網路上傳輸。
   wrong:
-    b: Azure DNS 用於解析名稱，它不會連接兩個網路。
-    c: 公用 IP 位址會透過網際網路傳送流量，這正是公司想要避免的。
-    d: 管理群組用於保留訂用帳戶以進行治理，它們不會連接網路。
+    a: 公用 IP 位址會透過網際網路傳送流量，這正是公司想要避免的。
+    b: 管理群組用於保留訂用帳戶以進行治理，它們不會連接網路。
+    d: Azure DNS 用於解析名稱，它不會連接兩個網路。

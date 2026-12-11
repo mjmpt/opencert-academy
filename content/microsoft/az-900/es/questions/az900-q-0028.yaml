@@ -8,13 +8,13 @@ question: >
   ¿Qué dos afirmaciones son principios de Confianza cero?
 options:
   - { id: a, text: "Verificar explícitamente, usando todas las señales disponibles" }
-  - { id: b, text: "Confiar en las solicitudes que llegan desde la red corporativa" }
+  - { id: b, text: "Dar a los administradores acceso Owner permanente para evitar retrasos" }
   - { id: c, text: "Asumir que hay brechas" }
-  - { id: d, text: "Dar a los administradores acceso Owner permanente para evitar retrasos" }
+  - { id: d, text: "Confiar en las solicitudes que llegan desde la red corporativa" }
 explanation:
   correct: >
     Confianza cero se basa en tres principios: verificar explícitamente, usar el
     acceso con privilegios mínimos y asumir que hay brechas.
   wrong:
-    b: "Confiar en la red corporativa por defecto es el antiguo modelo perimetral que Confianza cero sustituye."
-    d: "Un acceso amplio y permanente rompe el principio de privilegios mínimos."
+    b: "Un acceso amplio y permanente rompe el principio de privilegios mínimos."
+    d: "Confiar en la red corporativa por defecto es el antiguo modelo perimetral que Confianza cero sustituye."

@@ -3,7 +3,7 @@ id: sap-l-1.5
 exam: sap-c03
 lang: es
 title: "Elección de servicios de almacenamiento y bases de datos según el patrón de acceso"
-summary: "['S3 es objetos, EBS es bloque, EFS y FSx son archivos compartidos.', 'RDS y Aurora sirven cargas relacionales; DynamoDB sirve acceso por clave a escala.', 'Existen almacenes específicos para búsqueda, grafos, documentos y warehousing.', 'El retardo de réplica y los puntos calientes de partición son restricciones de diseño, no sorpresas.', 'El patrón de acceso en el enunciado decide el servicio, no la familiaridad.']"
+summary: "S3 es objetos, EBS es bloque, EFS y FSx son archivos compartidos. RDS y Aurora sirven cargas relacionales; DynamoDB sirve acceso por clave a escala. Existen almacenes específicos para búsqueda, grafos, documentos y warehousing. El retardo de réplica y los puntos calientes de partición son restricciones de diseño, no sorpresas. El patrón de acceso en el enunciado decide el servicio, no la familiaridad."
 ---
 
 ## Escenario

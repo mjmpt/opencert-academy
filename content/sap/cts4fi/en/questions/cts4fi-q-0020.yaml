@@ -11,16 +11,16 @@ scenario: "A document line carries a customer account inside a vendor invoice ty
 question: "Which validation level should have refused it earliest?"
 options:
   - { id: a, text: "Payment run proposal selection" }
-  - { id: b, text: "Document type allowed account types at entry" }
-  - { id: c, text: "Balance carryforward programme" }
-  - { id: d, text: "Dunning programme selection" }
-answer: [b]
+  - { id: b, text: "Balance carryforward programme" }
+  - { id: c, text: "Dunning programme selection" }
+  - { id: d, text: "Document type allowed account types at entry" }
+answer: [d]
 explanation:
   correct: "Allowed account types in the document type validate line combinations at entry time."
   wrong:
     a: "Payment proposals happen long after malformed posting."
-    c: "Carryforward moves balances and does not validate entry shapes."
-    d: "Dunning reads overdue results later in collections."
+    b: "Carryforward moves balances and does not validate entry shapes."
+    c: "Dunning reads overdue results later in collections."
 sources:
   - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
     title: "Explaining Document Types in FI (SAP Learning)"

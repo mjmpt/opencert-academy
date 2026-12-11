@@ -4,13 +4,13 @@ lang: id
 scenario: "File server cabang harus mempertahankan cache lokal sementara salinan utama share berada di Azure, disinkronkan dua arah."
 question: "Alat manakah yang sesuai?"
 options:
-  - { id: a, text: "Azure File Sync" }
-  - { id: b, text: "AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Storage Explorer" }
+  - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure File Sync menyinkronkan Windows Server dengan Azure file share dan dapat melakukan tiering file dingin ke cloud."
   wrong:
-    b: "Penyalinan satu arah per eksekusi."
-    c: "Transfer offline."
-    d: "Alat GUI manual."
+    a: "Penyalinan satu arah per eksekusi."
+    c: "Alat GUI manual."
+    d: "Transfer offline."

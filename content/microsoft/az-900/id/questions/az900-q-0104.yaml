@@ -5,12 +5,12 @@ scenario: "Tim ingin mengemas aplikasi dengan dependensinya dan menjalankannya d
 question: "Jenis komputasi mana yang cocok?"
 options:
   - { id: a, text: "Mesin virtual penuh" }
-  - { id: b, text: "Server fisik" }
-  - { id: c, text: "Container" }
-  - { id: d, text: "Azure Virtual Desktop" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Server fisik" }
+  - { id: d, text: "Container" }
 explanation:
   correct: "Container mengemas aplikasi dan dependensinya, bersifat ringan, dan mulai dengan cepat."
   wrong:
     a: "Lebih lambat dimulai dan lebih berat."
-    b: "Tidak dapat dipindahkan (portable)."
-    d: "Layanan desktop."
+    b: "Layanan desktop."
+    c: "Tidak dapat dipindahkan (portable)."

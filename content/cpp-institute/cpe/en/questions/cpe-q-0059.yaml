@@ -15,17 +15,17 @@ scenario: |
 question: Fill in the blank with the modern C++ keyword for a null pointer literal.
 options:
   - { id: a, text: "nullptr" }
-  - { id: b, text: "NULL" }
-  - { id: c, text: "void" }
-  - { id: d, text: "empty" }
+  - { id: b, text: "void" }
+  - { id: c, text: "empty" }
+  - { id: d, text: "NULL" }
 answer:
   - a
 explanation:
   correct: "`nullptr` is the C++11 keyword of type `std::nullptr_t` that converts to any pointer type without matching integer overloads."
   wrong:
-    b: "`NULL` is a legacy macro typically defined as `0` or `0L`, which has an integer type rather than `std::nullptr_t`."
-    c: "`void` is a type keyword, not a null pointer literal."
-    d: "`empty` is not a C++ keyword or null pointer constant."
+    b: "`void` is a type keyword, not a null pointer literal."
+    c: "`empty` is not a C++ keyword or null pointer constant."
+    d: "`NULL` is a legacy macro typically defined as `0` or `0L`, which has an integer type rather than `std::nullptr_t`."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: Microsoft Learn Pointers (C++) reference

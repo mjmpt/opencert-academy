@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某美国联邦机构希望使用 Azure。其规则要求云在物理上和逻辑上与商业云隔离，并由经过审查的美国人员运营。"
 question: "哪个选项符合这些要求？"
 options:
-  - { id: a, text: "Azure Government，一种主权云" }
-  - { id: b, text: "美国境内的任何公共 Azure 区域" }
-  - { id: c, text: "East US 中的两个可用区" }
-  - { id: d, text: "商业云中的专用订阅" }
+  - { id: a, text: "East US 中的两个可用区" }
+  - { id: b, text: "商业云中的专用订阅" }
+  - { id: c, text: "Azure Government，一种主权云" }
+  - { id: d, text: "美国境内的任何公共 Azure 区域" }
 explanation:
   correct: "Sovereign regions 是用于特定合规性需求的独立 Azure 实例。Azure Government 与商业 Azure 隔离，并为美国政府机构及其合作伙伴提供服务。"
   wrong:
-    b: "美国商业区域与全球 Azure 的其余部分没有物理隔离。"
-    c: "可用区可提高商业区域内部的弹性。它们不是独立的云。"
-    d: "订阅是计费和访问边界，而不是孤立的云环境。"
+    a: "可用区可提高商业区域内部的弹性。它们不是独立的云。"
+    b: "订阅是计费和访问边界，而不是孤立的云环境。"
+    d: "美国商业区域与全球 Azure 的其余部分没有物理隔离。"

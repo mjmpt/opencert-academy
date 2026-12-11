@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.11]
 lang: en
 title: "Configuring a persistent store for intermediate memory and structured information"
-summary: "['Sessions hold one interactions working state across restarts.', 'Durable memory persists knowledge across conversations under consent and retention rules.', 'Structured stores, not prompt prose, are the system of record.', 'Keys and idempotent writes make resume and retry safe.', 'Deletion paths are part of state configuration, not later polish.']"
+summary: "Sessions hold one interactions working state across restarts. Durable memory persists knowledge across conversations under consent and retention rules. Structured stores, not prompt prose, are the system of record. Keys and idempotent writes make resume and retry safe. Deletion paths are part of state configuration, not later polish."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents

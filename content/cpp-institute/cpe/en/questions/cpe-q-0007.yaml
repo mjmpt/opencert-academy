@@ -10,16 +10,16 @@ scenario: "A developer is porting an old C++ program to a strict ISO C++17 compi
 question: "Which main() signature is non-standard and rejected by ISO C++ compilers?"
 options:
   - { id: a, text: "int main()" }
-  - { id: b, text: "int main(int argc, char* argv[])" }
-  - { id: c, text: "int main(int argc, char** argv)" }
-  - { id: d, text: "void main()" }
-answer: [d]
+  - { id: b, text: "int main(int argc, char** argv)" }
+  - { id: c, text: "void main()" }
+  - { id: d, text: "int main(int argc, char* argv[])" }
+answer: [c]
 explanation:
   correct: "ISO C++ requires main() to return int; void main() is non-standard and fails compilation on conforming compilers."
   wrong:
     a: "int main() is the standard signature when no command-line arguments are needed."
-    b: "int main(int argc, char* argv[]) is the standard signature for accepting command-line arguments."
-    c: "int main(int argc, char** argv) is equivalent to char* argv[] and is completely standard."
+    b: "int main(int argc, char** argv) is equivalent to char* argv[] and is completely standard."
+    d: "int main(int argc, char* argv[]) is the standard signature for accepting command-line arguments."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
     title: "main function and command-line arguments (Microsoft Learn C++)"

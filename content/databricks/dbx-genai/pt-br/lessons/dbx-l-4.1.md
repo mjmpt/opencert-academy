@@ -3,7 +3,7 @@ id: dbx-l-4.1
 exam: dbx-genai
 lang: pt-br
 title: "Codificar uma cadeia como modelo pyfunc com pré e pós-processamento"
-summary: "['Um modelo pyfunc transforma lógica de cadeia em notebook em um artefato servível.', 'Pré-processamento resolve contexto deterministicamente em código.', 'Pós-processamento impõe o contrato de saída antes de clientes verem resultados.', 'Assinaturas e dependências tornam o serviço reproduzível.', 'Cada etapa é testável em unidade sem gastar chamadas de modelo.']"
+summary: "Um modelo pyfunc transforma lógica de cadeia em notebook em um artefato servível. Pré-processamento resolve contexto deterministicamente em código. Pós-processamento impõe o contrato de saída antes de clientes verem resultados. Assinaturas e dependências tornam o serviço reproduzível. Cada etapa é testável em unidade sem gastar chamadas de modelo."
 ---
 ## Cenário
 

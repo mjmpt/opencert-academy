@@ -4,13 +4,13 @@ lang: it
 scenario: "Una società di logistica sposta la sua app di pianificazione dei percorsi su una virtual machine di Azure. Una scansione di sicurezza segnala un aggiornamento del sistema operativo mancante su quella VM."
 question: "Chi è responsabile dell'installazione dell'aggiornamento?"
 options:
-  - { id: a, text: "Microsoft, perché la VM è eseguita in un datacenter di Azure" }
-  - { id: b, text: "L'azienda, perché il sistema operativo guest di una VM IaaS è compito del cliente" }
-  - { id: c, text: "Microsoft, perché Azure applica patch a ogni VM automaticamente per impostazione predefinita" }
-  - { id: d, text: "Il fornitore dell'hardware che ha fornito l'host fisico" }
+  - { id: a, text: "L'azienda, perché il sistema operativo guest di una VM IaaS è compito del cliente" }
+  - { id: b, text: "Il fornitore dell'hardware che ha fornito l'host fisico" }
+  - { id: c, text: "Microsoft, perché la VM è eseguita in un datacenter di Azure" }
+  - { id: d, text: "Microsoft, perché Azure applica patch a ogni VM automaticamente per impostazione predefinita" }
 explanation:
   correct: "Una virtual machine è un'infrastruttura come servizio (IaaS). Nel modello IaaS, Microsoft gestisce gli host fisici, la rete e il datacenter, mentre il cliente gestisce il sistema operativo guest, inclusi gli aggiornamenti."
   wrong:
-    a: Microsoft possiede il livello fisico, non il sistema operativo all'interno di una VM IaaS.
-    c: Azure offre strumenti di aggiornamento, ma l'applicazione delle patch al sistema operativo guest di una VM rimane responsabilità del cliente.
-    d: I clienti non hanno alcun rapporto con i fornitori di hardware in Azure. Microsoft possiede l'host fisico.
+    b: I clienti non hanno alcun rapporto con i fornitori di hardware in Azure. Microsoft possiede l'host fisico.
+    c: Microsoft possiede il livello fisico, non il sistema operativo all'interno di una VM IaaS.
+    d: Azure offre strumenti di aggiornamento, ma l'applicazione delle patch al sistema operativo guest di una VM rimane responsabilità del cliente.

@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.3]
 lang: en
 title: "Hybrid cloud integration: connectivity, identity and consistent operations"
-summary: "['VPN is quick and internet based, Direct Connect is private and predictable.', 'A transit gateway hub scales many VPCs and sites with segmented route tables.', 'Hybrid links carry traffic, they do not grant trust by themselves.', 'People federate through Identity Center, workloads use roles.', 'Every workload needs a defined behaviour when the link fails.']"
+summary: "VPN is quick and internet based, Direct Connect is private and predictable. A transit gateway hub scales many VPCs and sites with segmented route tables. Hybrid links carry traffic, they do not grant trust by themselves. People federate through Identity Center, workloads use roles. Every workload needs a defined behaviour when the link fails."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html

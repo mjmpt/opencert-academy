@@ -10,17 +10,17 @@ lang: en
 scenario: "A tool drafts ticket summaries for agents. Another system plans multi-step repairs and calls tools itself. A manager calls both agentic AI."
 question: "Which correction is right?"
 options:
-  - { id: a, text: "Both are agentic because both use AI" }
+  - { id: a, text: "Agentic means fully unsupervised in all cases" }
   - { id: b, text: "Drafting summaries is generative AI assisting people. Planning and executing multi-step actions with tools is agentic AI" }
   - { id: c, text: "Summarising is human work, never AI" }
-  - { id: d, text: "Agentic means fully unsupervised in all cases" }
+  - { id: d, text: "Both are agentic because both use AI" }
 answer: [b]
 explanation:
   correct: "Generative AI produces content. Agentic AI pursues goals through chained actions and tool use, with oversight levels still varying by design."
   wrong:
-    a: "The umbrella term AI covers both. The specific capabilities differ and governance differs with them."
+    a: "Agents can operate under strong human control. Autonomy is a spectrum, not the definition."
     c: "Summarisation assistance is a standard generative use."
-    d: "Agents can operate under strong human control. Autonomy is a spectrum, not the definition."
+    d: "The umbrella term AI covers both. The specific capabilities differ and governance differs with them."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

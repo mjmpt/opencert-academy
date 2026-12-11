@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.7]
 lang: en
 title: "Serving LLM applications through Foundation Model APIs"
-summary: "['Foundation Model APIs serve managed models through governed endpoints.', 'Custom artefacts serve through Model Serving under team ownership.', 'Hybrid chains combine owned retrieval logic with managed generation.', 'Selection probes still decide which managed model fronts the endpoint.', 'Permissions and usage signals govern managed endpoints like any resource.']"
+summary: "Foundation Model APIs serve managed models through governed endpoints. Custom artefacts serve through Model Serving under team ownership. Hybrid chains combine owned retrieval logic with managed generation. Selection probes still decide which managed model fronts the endpoint. Permissions and usage signals govern managed endpoints like any resource."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis

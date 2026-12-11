@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.4]
 lang: en
 title: "Monitoring data processes: metrics, logs and alert design"
-summary: "['Monitor data promises first, infrastructure health second.', 'Absent data requires alerts on missing successes.', 'Structured run logs make gates alertable and auditable.', 'Freshness burn alerts warn before deadlines breach.', 'Owned routing with context prevents alert fatigue.']"
+summary: "Monitor data promises first, infrastructure health second. Absent data requires alerts on missing successes. Structured run logs make gates alertable and auditable. Freshness burn alerts warn before deadlines breach. Owned routing with context prevents alert fatigue."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/monitoring/docs/monitoring-overview

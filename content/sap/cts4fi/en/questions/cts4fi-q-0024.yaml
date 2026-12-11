@@ -10,17 +10,17 @@ lang: en
 scenario: "A document with 1200 line items from an interface is rejected in part."
 question: "Which structural limit explains the failure?"
 options:
-  - { id: a, text: "Document types allow unlimited lines in S/4HANA" }
-  - { id: b, text: "A document holds a maximum of 999 line items" }
-  - { id: c, text: "Company codes cap documents at 1000 lines by variant" }
-  - { id: d, text: "Posting keys each allow 99 lines maximum" }
-answer: [b]
+  - { id: a, text: "Company codes cap documents at 1000 lines by variant" }
+  - { id: b, text: "Document types allow unlimited lines in S/4HANA" }
+  - { id: c, text: "Posting keys each allow 99 lines maximum" }
+  - { id: d, text: "A document holds a maximum of 999 line items" }
+answer: [d]
 explanation:
   correct: "FI documents carry at least two lines and at most 999 line items by structural design."
   wrong:
-    a: "Unlimited lines contradict the documented document structure."
-    c: "Fiscal variants govern periods, not line volume caps."
-    d: "Line caps are document level, not per posting key."
+    a: "Fiscal variants govern periods, not line volume caps."
+    b: "Unlimited lines contradict the documented document structure."
+    c: "Line caps are document level, not per posting key."
 sources:
   - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
     title: "Explaining Document Types in FI (SAP Learning)"

@@ -14,20 +14,20 @@ scenario: >
 question: >
   Which option meets these requirements?
 options:
-  - { id: a, text: "Azure Government, a sovereign cloud" }
-  - { id: b, text: "Any public Azure region in the United States" }
-  - { id: c, text: "Two availability zones in East US" }
-  - { id: d, text: "A dedicated subscription in the commercial cloud" }
-answer: [a]
+  - { id: a, text: "Two availability zones in East US" }
+  - { id: b, text: "A dedicated subscription in the commercial cloud" }
+  - { id: c, text: "Azure Government, a sovereign cloud" }
+  - { id: d, text: "Any public Azure region in the United States" }
+answer: [c]
 explanation:
   correct: >
     Sovereign regions are separate instances of Azure for specific compliance
     needs. Azure Government is isolated from commercial Azure and serves US
     government agencies and their partners.
   wrong:
-    b: Commercial US regions are not physically separated from the rest of global Azure.
-    c: Availability zones improve resilience inside a commercial region. They are not a separate cloud.
-    d: A subscription is a billing and access boundary, not an isolated cloud environment.
+    a: Availability zones improve resilience inside a commercial region. They are not a separate cloud.
+    b: A subscription is a billing and access boundary, not an isolated cloud environment.
+    d: Commercial US regions are not physically separated from the rest of global Azure.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-government/documentation-government-welcome
     title: What is Azure Government? (Microsoft Learn)

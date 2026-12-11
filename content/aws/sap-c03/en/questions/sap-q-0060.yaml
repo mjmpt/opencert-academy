@@ -9,17 +9,17 @@ lang: en
 scenario: "A lender model flags applicants automatically. Reviewers cannot see why, applicants receive no reason, and nobody measures outcomes by protected group."
 question: "Which governance elements are missing?"
 options:
-  - { id: a, text: "Bigger training instances and faster endpoints" }
-  - { id: b, text: "Pre deployment bias evaluation, production drift and quality monitoring, reason codes with human override, and an appeal path" }
-  - { id: c, text: "A larger feature store with more applicant attributes" }
-  - { id: d, text: "Daily retraining on the newest applications without evaluation" }
-answer: [b]
+  - { id: a, text: "A larger feature store with more applicant attributes" }
+  - { id: b, text: "Bigger training instances and faster endpoints" }
+  - { id: c, text: "Daily retraining on the newest applications without evaluation" }
+  - { id: d, text: "Pre deployment bias evaluation, production drift and quality monitoring, reason codes with human override, and an appeal path" }
+answer: [d]
 explanation:
   correct: "Responsible lending decisions require measured group outcomes, monitored drift, explainable reasons, human override and recourse, none of which endpoint size provides."
   wrong:
-    a: "Compute scale does not create fairness measurement or recourse."
-    c: "More attributes without governance can worsen proxy discrimination risk."
-    d: "Un-evaluated retraining can entrench drift and bias silently."
+    a: "More attributes without governance can worsen proxy discrimination risk."
+    b: "Compute scale does not create fairness measurement or recourse."
+    c: "Un-evaluated retraining can entrench drift and bias silently."
 sources:
   - url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
     title: "What is Amazon SageMaker AI (AWS)"

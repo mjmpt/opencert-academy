@@ -8,10 +8,10 @@ scenario: >
 question: >
   ¿Qué servicio de Azure recibe y procesa las tres solicitudes?
 options:
-  - { id: a, text: "Azure Resource Manager" }
-  - { id: b, text: "Azure Monitor" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure Resource Manager" }
+  - { id: d, text: "Azure Monitor" }
 explanation:
   correct: >
     Azure Resource Manager es la capa de despliegue y administración de Azure. El
@@ -19,6 +19,6 @@ explanation:
     solicitudes, así que los resultados y las comprobaciones de acceso son los mismos
     con cualquier herramienta.
   wrong:
-    b: "Azure Monitor recopila métricas y registros. No procesa solicitudes de despliegue."
-    c: "Domain Services ofrece funciones de dominio administrado, no despliegue de recursos."
-    d: "Service Health informa de incidencias de Azure. No gestiona solicitudes."
+    a: "Service Health informa de incidencias de Azure. No gestiona solicitudes."
+    b: "Domain Services ofrece funciones de dominio administrado, no despliegue de recursos."
+    d: "Azure Monitor recopila métricas y registros. No procesa solicitudes de despliegue."

@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-1.4]
 lang: en
 title: "Translating business goals into pipeline inputs and outputs"
-summary: "['Business goals become three lists: inputs, outputs, and refusal conditions.', 'Every output needs a consumer and a check that proves it correct.', 'Runtime input, knowledge input, and control data belong in separate classes.', 'The deliverable is a description another engineer could build from without reinterviewing the sponsor.', 'Tool and model choices are judged against the lists, never before them.']"
+summary: "Business goals become three lists: inputs, outputs, and refusal conditions. Every output needs a consumer and a check that proves it correct. Runtime input, knowledge input, and control data belong in separate classes. The deliverable is a description another engineer could build from without reinterviewing the sponsor. Tool and model choices are judged against the lists, never before them."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation

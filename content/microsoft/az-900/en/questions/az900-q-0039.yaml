@@ -14,20 +14,20 @@ scenario: >
 question: >
   Which pricing option fits best?
 options:
-  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: a, text: "Azure Hybrid Benefit" }
   - { id: b, text: "A three-year reservation" }
   - { id: c, text: "Pay-as-you-go VMs with no discount" }
-  - { id: d, text: "Azure Hybrid Benefit" }
-answer: [a]
+  - { id: d, text: "Azure Spot Virtual Machines" }
+answer: [d]
 explanation:
   correct: >
     Spot VMs use spare Azure capacity at a large discount. Azure can evict them
     when it needs the capacity back, so they suit interruptible work such as batch
     and rendering jobs that can restart.
   wrong:
+    a: Azure Hybrid Benefit reuses existing Windows Server or SQL Server licenses. Nothing in the scenario mentions licenses.
     b: A reservation suits VMs that run all the time for years, not overnight jobs.
     c: Pay-as-you-go works, but it costs more than spot for work that can be interrupted.
-    d: Azure Hybrid Benefit reuses existing Windows Server or SQL Server licenses. Nothing in the scenario mentions licenses.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms
     title: Azure Spot Virtual Machines (Microsoft Learn)

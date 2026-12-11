@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um blob é movido para a camada Cool e apagado depois de 10 dias."
 question: "O que acontece com a cobrança?"
 options:
-  - { id: a, text: "Nada a mais; a Cool não tem mínimo" }
-  - { id: b, text: "O blob é restaurado automaticamente" }
+  - { id: a, text: "O blob é restaurado automaticamente" }
+  - { id: b, text: "Nada a mais; a Cool não tem mínimo" }
   - { id: c, text: "Aplica-se uma cobrança por exclusão antecipada pelos dias restantes do mínimo de 30 dias" }
   - { id: d, text: "A conta é convertida para Hot" }
 explanation:
   correct: "As camadas Cool, Cold e Archive têm períodos mínimos de 30, 90 e 180 dias, com cobranças por exclusão antecipada."
   wrong:
-    a: "A Cool tem um mínimo."
-    b: "Não é uma regra de cobrança."
+    a: "Não é uma regra de cobrança."
+    b: "A Cool tem um mínimo."
     d: "Não é assim que as camadas funcionam."

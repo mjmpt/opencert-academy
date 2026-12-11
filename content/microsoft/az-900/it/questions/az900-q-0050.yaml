@@ -5,12 +5,12 @@ scenario: "Un'azienda sposta una vecchia applicazione HR su una VM di Azure. L'a
 question: "Quale servizio dovrebbe utilizzare l'azienda?"
 options:
   - { id: a, text: "Microsoft Entra Domain Services" }
-  - { id: b, text: "Microsoft Entra Conditional Access" }
-  - { id: c, text: "Azure role-based access control" }
-  - { id: d, text: "Microsoft Entra B2B collaboration" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Entra B2B collaboration" }
+  - { id: d, text: "Microsoft Entra Conditional Access" }
 explanation:
   correct: "Microsoft Entra Domain Services fornisce servizi di dominio gestiti come l'aggiunta al dominio, Criteri di gruppo, LDAP e autenticazione Kerberos o NTLM, senza dover gestire domain controllers personali."
   wrong:
-    b: Conditional Access imposta le condizioni di accesso. Non fornisce un dominio o Kerberos.
-    c: Azure RBAC controlla chi può gestire le risorse di Azure. Non è un servizio di dominio.
-    d: "La collaborazione B2B invita utenti esterni come guest. Non unisce i server a un dominio."
+    b: Azure RBAC controlla chi può gestire le risorse di Azure. Non è un servizio di dominio.
+    c: "La collaborazione B2B invita utenti esterni come guest. Non unisce i server a un dominio."
+    d: Conditional Access imposta le condizioni di accesso. Non fornisce un dominio o Kerberos.

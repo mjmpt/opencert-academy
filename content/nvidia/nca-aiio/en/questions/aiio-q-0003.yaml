@@ -6,8 +6,8 @@ type: multi
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "placeholder scenario"
-question: "placeholder? (Choose two.)"
+scenario: "A training container starts but reports no visible GPUs, while the same framework imported fine on a developer laptop. The operator must find why the container cannot see the devices before blaming the application code."
+question: "Which two checks explain missing GPU visibility inside the container? (Choose two.)"
 options:
   - { id: a, text: "Whether the container runtime injected host GPUs into the container" }
   - { id: b, text: "Whether the Python code imports the framework" }

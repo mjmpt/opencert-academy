@@ -20,17 +20,17 @@ scenario: |
 question: What memory defect occurs when `run_step()` executes?
 options:
   - { id: a, text: "A memory leak occurs because the first `int(10)` allocation is overwritten and never freed." }
-  - { id: b, text: "A double delete occurs on `p`." }
+  - { id: b, text: "`delete p;` frees both `new int(10)` and `new int(20)` automatically." }
   - { id: c, text: "A compile error occurs because `p` cannot be reassigned after `new`." }
-  - { id: d, text: "`delete p;` frees both `new int(10)` and `new int(20)` automatically." }
+  - { id: d, text: "A double delete occurs on `p`." }
 answer:
   - a
 explanation:
   correct: "Reassigning `p = new int(20);` overwrites the only pointer to `new int(10)` without calling `delete` first. The `int(10)` block remains allocated on the heap with no way to free it, causing a memory leak."
   wrong:
-    b: "`delete p;` is called only once (on the `new int(20)` block), not twice on the same block."
+    b: "`delete p;` frees only the single block currently pointed to by `p` (`int(20)`)."
     c: "`p` is a non-const pointer (`int*`), so reassigning `p` is syntactically valid."
-    d: "`delete p;` frees only the single block currently pointed to by `p` (`int(20)`)."
+    d: "`delete p;` is called only once (on the `new int(20)` block), not twice on the same block."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/new-and-delete-operators
     title: Microsoft Learn new and delete operators reference

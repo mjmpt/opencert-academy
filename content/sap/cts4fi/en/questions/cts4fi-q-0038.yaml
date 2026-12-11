@@ -10,17 +10,17 @@ lang: en
 scenario: "A key defines ten percent at thirty days overdue and fifteen percent at sixty days."
 question: "What object stores those age and rate pairs?"
 options:
-  - { id: a, text: "Customer master payment terms field" }
-  - { id: b, text: "Value adjustment key in receivables configuration" }
-  - { id: c, text: "Vendor reconciliation account group" }
-  - { id: d, text: "House bank determination rank" }
-answer: [b]
+  - { id: a, text: "Value adjustment key in receivables configuration" }
+  - { id: b, text: "Customer master payment terms field" }
+  - { id: c, text: "House bank determination rank" }
+  - { id: d, text: "Vendor reconciliation account group" }
+answer: [a]
 explanation:
   correct: "Valuation keys store overdue periods with debit percentages driving flat-rate calculations."
   wrong:
-    a: "Terms govern due dates and discounts for settlement."
-    c: "Account groups classify partners structurally."
-    d: "Bank ranks order payment origins."
+    b: "Terms govern due dates and discounts for settlement."
+    c: "Bank ranks order payment origins."
+    d: "Account groups classify partners structurally."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

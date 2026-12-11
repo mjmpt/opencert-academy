@@ -10,17 +10,17 @@ lang: en
 scenario: "Account determination for adjustments is missing before the first transfer."
 question: "What fails at transfer time?"
 options:
-  - { id: a, text: "Proposal calculation by age bands" }
-  - { id: b, text: "Posting generation to expense and allowance accounts" }
-  - { id: c, text: "Customer key assignment display" }
-  - { id: d, text: "Dunning level escalation" }
-answer: [b]
+  - { id: a, text: "Dunning level escalation" }
+  - { id: b, text: "Customer key assignment display" }
+  - { id: c, text: "Posting generation to expense and allowance accounts" }
+  - { id: d, text: "Proposal calculation by age bands" }
+answer: [c]
 explanation:
   correct: "Transfers post through determination accounts, so missing configuration blocks ledger generation."
   wrong:
-    a: "Calculation uses key percentages independent of posting accounts."
-    c: "Assignment displays remain readable without determination."
-    d: "Dunning is a separate collections programme."
+    a: "Dunning is a separate collections programme."
+    b: "Assignment displays remain readable without determination."
+    d: "Calculation uses key percentages independent of posting accounts."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

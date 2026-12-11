@@ -4,13 +4,13 @@ lang: it
 scenario: "Una revisione di stage gate deve decidere se continuare un progetto di cambiamento di servizio. Le evidenze mostrano formazione incompleta e turni di supporto non coperti, sebbene le pietre miliari di costruzione siano verdi."
 question: "Quale decisione segue insieme la logica PRINCE2 e ITIL?"
 options:
-  - { id: a, text: "Continuare, poiché la costruzione è verde" }
-  - { id: b, text: "Escalare dentro le tolleranze o mettere in pausa al gate, perché la prontezza operativa fa parte della consegna di un cambiamento di servizio vitale" }
-  - { id: c, text: "Trasferire i rischi in silenzio al team di servizio" }
+  - { id: a, text: "Trasferire i rischi in silenzio al team di servizio" }
+  - { id: b, text: "Continuare, poiché la costruzione è verde" }
+  - { id: c, text: "Escalare dentro le tolleranze o mettere in pausa al gate, perché la prontezza operativa fa parte della consegna di un cambiamento di servizio vitale" }
   - { id: d, text: "Tagliare il lavoro di prontezza per proteggere la data" }
 explanation:
   correct: "La governance di fase esiste per fermare o correggere il lavoro sulle evidenze. La prontezza determina se la transizione riuscirà, quindi la sola costruzione verde non può giustificare la continuazione."
   wrong:
-    a: "Il colore delle pietre miliari ignora i rischi di go live che gli stage gate esistono per intercettare."
-    c: "Il trasferimento silenzioso dei rischi esporta difetti del progetto nelle operazioni."
+    a: "Il trasferimento silenzioso dei rischi esporta difetti del progetto nelle operazioni."
+    b: "Il colore delle pietre miliari ignora i rischi di go live che gli stage gate esistono per intercettare."
     d: "Tagliare la prontezza protegge una data sacrificando l'esito."

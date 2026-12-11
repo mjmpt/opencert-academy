@@ -6,11 +6,11 @@ question: "Scriva il tipo di stream: ____"
 options:
   - { id: a, text: "Core value stream" }
   - { id: b, text: "Enabling value stream" }
-  - { id: c, text: "Operating model" }
-  - { id: d, text: "Service offering" }
+  - { id: c, text: "Service offering" }
+  - { id: d, text: "Operating model" }
 explanation:
   correct: "Uno stream abilitante di valore supporta gli stream centrali di valore, per esempio fornendo dati, infrastruttura o competenze."
   wrong:
     a: "Uno stream centrale consegna direttamente l'esito del consumatore."
-    c: "Un modello operativo descrive come un'organizzazione è strutturata e lavora."
-    d: "Un'offerta di servizio è ciò che i consumatori ricevono. Lo stream di supporto è abilitante."
+    c: "Un'offerta di servizio è ciò che i consumatori ricevono. Lo stream di supporto è abilitante."
+    d: "Un modello operativo descrive come un'organizzazione è strutturata e lavora."

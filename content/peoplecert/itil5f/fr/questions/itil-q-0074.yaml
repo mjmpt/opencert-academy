@@ -5,13 +5,13 @@ lang: fr
 scenario: "Les contrôles de l'IA siègent dans un comité central qui approuve chaque changement d'invite. Les équipes créent des outils cachés pour garder le travail en marche, et la gouvernance perd sa visibilité."
 question: "Quelle correction convient à ITIL (Version 5) ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Approuver plus vite en supprimant les contrôles" }
-  - { id: b, text: "Répartir la gouvernance dans le système de valeur : une politique et des seuils au centre, une exécution dans les activités de la chaîne et les pratiques, un apprentissage par l'amélioration continue" }
-  - { id: c, text: "Déplacer toutes les décisions vers les fournisseurs" }
-  - { id: d, text: "Garder l'approbation centrale et punir plus fort l'usage caché" }
+  - { id: a, text: "Garder l'approbation centrale et punir plus fort l'usage caché" }
+  - { id: b, text: "Approuver plus vite en supprimant les contrôles" }
+  - { id: c, text: "Répartir la gouvernance dans le système de valeur : une politique et des seuils au centre, une exécution dans les activités de la chaîne et les pratiques, un apprentissage par l'amélioration continue" }
+  - { id: d, text: "Déplacer toutes les décisions vers les fournisseurs" }
 explanation:
   correct: "La gouvernance de l'IA fonctionne lorsque la politique, l'exécution et l'apprentissage sont répartis dans le système de valeur avec des seuils clairs, au lieu d'un seul goulot que les équipes contournent."
   wrong:
-    a: "Supprimer les contrôles échange la visibilité contre de la vitesse et du risque."
-    c: "L'exploitation par un approvisionneur ne supprime pas la responsabilité du fournisseur pour les résultats."
-    d: "Une punition sans parcours praticable pousse davantage la dissimulation."
+    a: "Une punition sans parcours praticable pousse davantage la dissimulation."
+    b: "Supprimer les contrôles échange la visibilité contre de la vitesse et du risque."
+    d: "L'exploitation par un approvisionneur ne supprime pas la responsabilité du fournisseur pour les résultats."

@@ -10,17 +10,17 @@ lang: en
 scenario: "A council project delivers a system on schedule and within budget. Three months later staff cannot use it confidently and expected savings never appear."
 question: "Which explanation fits ITIL (Version 5) and PRINCE2 complementarity?"
 options:
-  - { id: a, text: "Project success guarantees service value" }
-  - { id: b, text: "The project delivered outputs, but handover into service ownership, readiness, and benefits measurement were incomplete, so outcomes failed" }
-  - { id: c, text: "PRINCE2 forbids post project measurement" }
-  - { id: d, text: "ITIL begins only when a project fails" }
-answer: [b]
+  - { id: a, text: "PRINCE2 forbids post project measurement" }
+  - { id: b, text: "Project success guarantees service value" }
+  - { id: c, text: "ITIL begins only when a project fails" }
+  - { id: d, text: "The project delivered outputs, but handover into service ownership, readiness, and benefits measurement were incomplete, so outcomes failed" }
+answer: [d]
 explanation:
   correct: "PRINCE2 controls the bounded project. ITIL lifecycle ownership proves value in operation. Missing handover and benefits review break the seam between them."
   wrong:
-    a: "On time outputs without operational outcomes are not value success."
-    c: "Benefits review after closure is part of disciplined project and service management."
-    d: "ITIL operates services continuously. Projects change them. Both are needed."
+    a: "Benefits review after closure is part of disciplined project and service management."
+    b: "On time outputs without operational outcomes are not value success."
+    c: "ITIL operates services continuously. Projects change them. Both are needed."
 sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil
     title: "ITIL FAQ (PeopleCert)"

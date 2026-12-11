@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-1.2]
 lang: en
 title: "Cisco Catalyst SD-WAN working principles: control plane and data plane"
-summary: "['Controllers distribute routes and policy while edge devices forward packets in tunnels.', 'OMP advertises segment routes and tunnel locators to branch edges.', 'Segments keep payment, corporate and guest routing separate.', 'Application aware routing picks a transport from measured loss, latency and jitter.', 'Underlay reachability and certificate health remain prerequisites for joining.']"
+summary: "Controllers distribute routes and policy while edge devices forward packets in tunnels. OMP advertises segment routes and tunnel locators to branch edges. Segments keep payment, corporate and guest routing separate. Application aware routing picks a transport from measured loss, latency and jitter. Underlay reachability and certificate health remain prerequisites for joining."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc4364.txt

@@ -6,14 +6,14 @@ scenario: >
 question: >
   Opsi mana yang memenuhi persyaratan tersebut?
 options:
-  - { id: a, text: "Azure Government, sebuah sovereign cloud" }
-  - { id: b, text: "Setiap region Azure publik di Amerika Serikat" }
-  - { id: c, text: "Dua availability zones di East US" }
-  - { id: d, text: "Langganan khusus (dedicated subscription) di cloud komersial" }
+  - { id: a, text: "Dua availability zones di East US" }
+  - { id: b, text: "Langganan khusus (dedicated subscription) di cloud komersial" }
+  - { id: c, text: "Azure Government, sebuah sovereign cloud" }
+  - { id: d, text: "Setiap region Azure publik di Amerika Serikat" }
 explanation:
   correct: >
     Sovereign regions adalah instans Azure terpisah untuk kebutuhan kepatuhan tertentu. Azure Government diisolasi dari Azure komersial dan melayani badan pemerintah AS serta mitra mereka.
   wrong:
-    b: Region komersial AS tidak terisolasi secara fisik dari bagian Azure global lainnya.
-    c: Availability zones meningkatkan ketahanan di dalam region komersial. Zona ini bukan cloud yang terpisah.
-    d: Langganan adalah batasan penagihan dan akses, bukan lingkungan cloud yang terisolasi.
+    a: Availability zones meningkatkan ketahanan di dalam region komersial. Zona ini bukan cloud yang terpisah.
+    b: Langganan adalah batasan penagihan dan akses, bukan lingkungan cloud yang terisolasi.
+    d: Region komersial AS tidak terisolasi secara fisik dari bagian Azure global lainnya.

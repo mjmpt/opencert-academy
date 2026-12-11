@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-4.4]
 lang: en
 title: "MAC table based switching in action"
-summary: "['Switches learn source MAC locations per VLAN.', 'Known destinations forward to one port or filter.', 'Unknown and broadcast frames flood in the VLAN.', 'Replies and moved hosts retrain the table.', 'Table state at arrival decides every outcome.']"
+summary: "Switches learn source MAC locations per VLAN. Known destinations forward to one port or filter. Unknown and broadcast frames flood in the VLAN. Replies and moved hosts retrain the table. Table state at arrival decides every outcome."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.3/6047/

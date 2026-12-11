@@ -3,7 +3,7 @@ id: sap-l-2.4b
 exam: sap-c03
 lang: pt-br
 title: "Arquiteturas de conformidade para cargas reguladas: estruturas, proteção de dados e ciclo de vida"
-summary: "['O escopo de auditoria segue os dados regulados para onde as cópias forem.', 'O Macie responde onde os dados sensíveis realmente estão.', 'Ferramentas centrais compartilhadas podem atender escopos regulados separados.', 'Retenção e descarte são controles com evidência, e não limpeza doméstica.', 'Caminhos de quebra-vidro precisam de alarmes e revisão para continuar comprováveis.']"
+summary: "O escopo de auditoria segue os dados regulados para onde as cópias forem. O Macie responde onde os dados sensíveis realmente estão. Ferramentas centrais compartilhadas podem atender escopos regulados separados. Retenção e descarte são controles com evidência, e não limpeza doméstica. Caminhos de quebra-vidro precisam de alarmes e revisão para continuar comprováveis."
 ---
 
 ## Cenário

@@ -8,16 +8,16 @@ scenario: >
 question: >
   Welches Azure-Konzept verwendet sie?
 options:
-  - { id: a, text: "Regionspaare" }
-  - { id: b, text: "Verfügbarkeitsgruppen" }
-  - { id: c, text: "Souveräne Regionen" }
-  - { id: d, text: "Verwaltungsgruppen" }
+  - { id: a, text: "Souveräne Regionen" }
+  - { id: b, text: "Regionspaare" }
+  - { id: c, text: "Verwaltungsgruppen" }
+  - { id: d, text: "Verfügbarkeitsgruppen" }
 explanation:
   correct: >
     Viele Azure-Regionen sind mit einer anderen Region in derselben Geografie gekoppelt.
     Geplante Updates werden jeweils in einer Region eines Paars bereitgestellt, und einige
     Dienste verwenden das Paar für Replikation und Wiederherstellung.
   wrong:
-    b: Verfügbarkeitsgruppen verteilen VMs innerhalb eines Rechenzentrums. Sie verknüpfen nicht zwei Regionen.
-    c: Souveräne Regionen sind isolierte Azure-Instanzen für spezifische Compliance-Anforderungen wie Behörden.
-    d: Verwaltungsgruppen organisieren Abonnements für die Governance. Sie haben nichts mit physischen Regionen zu tun.
+    a: Souveräne Regionen sind isolierte Azure-Instanzen für spezifische Compliance-Anforderungen wie Behörden.
+    c: Verwaltungsgruppen organisieren Abonnements für die Governance. Sie haben nichts mit physischen Regionen zu tun.
+    d: Verfügbarkeitsgruppen verteilen VMs innerhalb eines Rechenzentrums. Sie verknüpfen nicht zwei Regionen.

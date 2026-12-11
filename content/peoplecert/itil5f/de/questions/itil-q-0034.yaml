@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein getesteter Service muss mit geschultem Personal, Bereitschaftsprüfungen und einem Rückfallplan in die gültige Nutzung überführt werden. Eine Woche später beginnen täglicher Betrieb und Konsumentenhilfe."
 question: "Welche Aktivitäten geschehen in welcher Reihenfolge?"
 options:
-  - { id: a, text: "Zuerst betreiben, dann überführen, wenn es passt" }
-  - { id: b, text: "Überführung in die gültige Nutzung, dann betreiben, liefern und unterstützen im laufenden Service" }
+  - { id: a, text: "Nur liefern, da Betrieb optional ist" }
+  - { id: b, text: "Zuerst betreiben, dann überführen, wenn es passt" }
   - { id: c, text: "Support ersetzt die Überführung vollständig" }
-  - { id: d, text: "Nur liefern, da Betrieb optional ist" }
+  - { id: d, text: "Überführung in die gültige Nutzung, dann betreiben, liefern und unterstützen im laufenden Service" }
 explanation:
   correct: "Überführung führt das getestete Angebot in die gültige Umgebung ein. Betreiben, liefern und unterstützen erhalten danach den Wert."
   wrong:
-    a: "Betrieb vor der Bereitschaft lädt vermeidbare Livevorfälle ein."
+    a: "Einführen, Betreiben und Konsumenten helfen sind verschiedene Zwecke. Alle drei sind nötig."
+    b: "Betrieb vor der Bereitschaft lädt vermeidbare Livevorfälle ein."
     c: "Support ist eine laufende Aktivität nach der Überführung und kein Ersatz für kontrollierte Einführung."
-    d: "Einführen, Betreiben und Konsumenten helfen sind verschiedene Zwecke. Alle drei sind nötig."

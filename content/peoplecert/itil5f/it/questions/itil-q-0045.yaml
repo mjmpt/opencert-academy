@@ -4,13 +4,13 @@ lang: it
 scenario: "Un fornitore, un team interno di piattaforma e un gruppo di consumatori ottimizzano ciascuno il proprio KPI. Il checkout end to end fallisce comunque perché nessuno possiede l'esito collegato."
 question: "Quale principio guida affronta questo direttamente?"
 options:
-  - { id: a, text: "Mantenere semplice e pratico" }
-  - { id: b, text: "Pensare e lavorare in modo olistico" }
-  - { id: c, text: "Partire da dove si è" }
-  - { id: d, text: "Progredire iterativamente con feedback" }
+  - { id: a, text: "Progredire iterativamente con feedback" }
+  - { id: b, text: "Partire da dove si è" }
+  - { id: c, text: "Pensare e lavorare in modo olistico" }
+  - { id: d, text: "Mantenere semplice e pratico" }
 explanation:
   correct: "Pensare e lavorare in modo olistico significa gestire l'intero sistema collegato e i suoi esiti, non ottimi locali che rompono la chain."
   wrong:
-    a: "La semplicità non assegna la proprietà del sistema."
-    c: "La valutazione del punto di partenza non collega gli obiettivi delle tre parti."
-    d: "Il feedback aiuta l'apprendimento, ma il rimedio diretto è la proprietà olistica dell'esito end to end."
+    a: "Il feedback aiuta l'apprendimento, ma il rimedio diretto è la proprietà olistica dell'esito end to end."
+    b: "La valutazione del punto di partenza non collega gli obiettivi delle tre parti."
+    d: "La semplicità non assegna la proprietà del sistema."

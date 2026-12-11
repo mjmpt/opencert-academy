@@ -9,17 +9,17 @@ lang: en
 scenario: "A team wants geo-redundant storage for a premium block blob account."
 question: "What is true?"
 options:
-  - { id: a, text: "Premium accounts support all redundancy options" }
-  - { id: b, text: "Premium accounts support LRS and ZRS, not geo-redundancy" }
-  - { id: c, text: "Premium accounts support only GRS" }
-  - { id: d, text: "Redundancy is not set on accounts" }
-answer: [b]
+  - { id: a, text: "Redundancy is not set on accounts" }
+  - { id: b, text: "Premium accounts support only GRS" }
+  - { id: c, text: "Premium accounts support LRS and ZRS, not geo-redundancy" }
+  - { id: d, text: "Premium accounts support all redundancy options" }
+answer: [c]
 explanation:
   correct: "Premium storage account types support locally and zone-redundant options only."
   wrong:
-    a: "They do not."
-    c: "Wrong."
-    d: "It is an account setting."
+    a: "It is an account setting."
+    b: "Wrong."
+    d: "They do not."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview
     title: "Storage account overview (Microsoft Learn)"

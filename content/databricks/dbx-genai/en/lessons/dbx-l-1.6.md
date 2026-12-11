@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-1.6]
 lang: en
 title: "Choosing Agent Bricks builders for a problem"
-summary: "['Knowledge Assistant answers conversationally from a corpus with citations.', 'A supervisor coordinates specialised subagents and tools under one coordinator.', 'Information Extraction returns structured fields against a defined schema.', 'Output shape, coordination needs, and schema needs decide the builder.', 'Current documentation labels some builders legacy, which planning should respect.']"
+summary: "Knowledge Assistant answers conversationally from a corpus with citations. A supervisor coordinates specialised subagents and tools under one coordinator. Information Extraction returns structured fields against a defined schema. Output shape, coordination needs, and schema needs decide the builder. Current documentation labels some builders legacy, which planning should respect."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/concepts

@@ -7,13 +7,13 @@ question: >
   Quelle approche l'architecte décrit-il ?
 options:
   - { id: a, text: "La défense en profondeur (Defense in depth)" }
-  - { id: b, text: "Le modèle de responsabilité partagée" }
+  - { id: b, text: "L'authentification unique (Single sign-on)" }
   - { id: c, text: "Le modèle basé sur la consommation" }
-  - { id: d, text: "L'authentification unique (Single sign-on)" }
+  - { id: d, text: "Le modèle de responsabilité partagée" }
 explanation:
   correct: >
     La défense en profondeur utilise plusieurs couches de protection (périmètre, réseau, calcul, application et données), de sorte que si une couche est compromise, la suivante continue de protéger les données.
   wrong:
-    b: Le modèle de responsabilité partagée répartit les tâches entre Microsoft et le client. Ce n'est pas une conception de sécurité multicouche.
+    b: L'authentification unique est une fonctionnalité d'identité, et non une conception multicouche.
     c: Le modèle basé sur la consommation concerne le paiement à l'utilisation.
-    d: L'authentification unique est une fonctionnalité d'identité, et non une conception multicouche.
+    d: Le modèle de responsabilité partagée répartit les tâches entre Microsoft et le client. Ce n'est pas une conception de sécurité multicouche.

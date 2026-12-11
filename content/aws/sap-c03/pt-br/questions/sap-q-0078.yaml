@@ -5,12 +5,12 @@ scenario: "Um cluster Aurora mostra cobranças altas. As horas de instância sã
 question: "Qual opção de preço do Aurora deve ser avaliada para este formato pesado em E/S?"
 options:
   - { id: a, text: "Aurora I/O Optimized, trocando um preço maior de armazenamento pela remoção das cobranças de E/S por requisição, depois de modelar o cruzamento a partir da E/S medida" }
-  - { id: b, text: "Adicionar mais réplicas de leitura, para absorver as cobranças de E/S" }
+  - { id: b, text: "Desativar a criptografia de armazenamento, para reduzir as cobranças de E/S" }
   - { id: c, text: "Mover o cluster permanentemente para um formato maior de instância" }
-  - { id: d, text: "Desativar a criptografia de armazenamento, para reduzir as cobranças de E/S" }
+  - { id: d, text: "Adicionar mais réplicas de leitura, para absorver as cobranças de E/S" }
 explanation:
   correct: "O preço I/O Optimized corresponde a clusters em que as cobranças de E/S por milhão excedem o prêmio de armazenamento, um cruzamento calculado a partir da E/S medida da carga."
   wrong:
-    b: "Réplicas adicionam custo de instância e de armazenamento, e não removem as cobranças de E/S por requisição da primária."
+    b: "Configurações de criptografia não removem as mecânicas de preço de E/S do Aurora."
     c: "Um formato maior eleva as horas de instância, sem abordar o medidor de E/S."
-    d: "Configurações de criptografia não removem as mecânicas de preço de E/S do Aurora."
+    d: "Réplicas adicionam custo de instância e de armazenamento, e não removem as cobranças de E/S por requisição da primária."

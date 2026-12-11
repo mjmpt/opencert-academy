@@ -4,13 +4,13 @@ lang: es
 scenario: "Un gerente de TI quiere descubrir los servidores locales, evaluar su preparación y su costo para Azure y luego migrarlos."
 question: "¿Qué servicio es el centro único para esto?"
 options:
-  - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Migrate" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Azure Policy" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Azure Migrate ofrece herramientas de descubrimiento, evaluación y migración en un solo lugar."
   wrong:
-    a: "Recomendaciones para los recursos de Azure existentes."
-    c: "Administra recursos fuera de Azure sin moverlos."
-    d: "Reglas de gobernanza."
+    b: "Recomendaciones para los recursos de Azure existentes."
+    c: "Reglas de gobernanza."
+    d: "Administra recursos fuera de Azure sin moverlos."

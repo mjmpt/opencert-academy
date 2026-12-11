@@ -14,9 +14,9 @@ scenario: >
 question: >
   Qual opção de redundância atende às duas necessidades?
 options:
-  - { id: a, text: "Armazenamento com redundância local (LRS)" }
-  - { id: b, text: "Armazenamento com redundância de zona (ZRS)" }
-  - { id: c, text: "Armazenamento com redundância geográfica (GRS)" }
+  - { id: a, text: "Armazenamento com redundância geográfica (GRS)" }
+  - { id: b, text: "Armazenamento com redundância local (LRS)" }
+  - { id: c, text: "Armazenamento com redundância de zona (ZRS)" }
   - { id: d, text: "Armazenamento com redundância geográfica e acesso de leitura (RA-GRS)" }
 answer: [d]
 explanation:
@@ -24,9 +24,9 @@ explanation:
     O RA-GRS copia os dados para uma região secundária, então sobrevive a uma pane
     regional, e permite leitura na região secundária a qualquer momento.
   wrong:
-    a: O LRS guarda todas as cópias em um único datacenter, então uma pane regional leva todas.
-    b: O ZRS distribui as cópias entre zonas de uma única região.
-    c: O GRS replica para uma região secundária, mas ela só pode ser lida depois de um failover.
+    a: O GRS replica para uma região secundária, mas ela só pode ser lida depois de um failover.
+    b: O LRS guarda todas as cópias em um único datacenter, então uma pane regional leva todas.
+    c: O ZRS distribui as cópias entre zonas de uma única região.
 
 sources:
   - url: https://learn.microsoft.com/pt-br/azure/storage/common/storage-redundancy

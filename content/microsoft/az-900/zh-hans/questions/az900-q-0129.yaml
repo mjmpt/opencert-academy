@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "来自合作公司的承包商需要使用他们自己的公司账户访问一个 SharePoint 网站。"
 question: "应该使用什么？"
 options:
-  - { id: a, text: "共享的通用账户" }
-  - { id: b, text: "新的全职员工账户" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "带有来宾用户的 B2B 协作" }
+  - { id: a, text: "带有来宾用户的 B2B 协作" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "新的全职员工账户" }
+  - { id: d, text: "共享的通用账户" }
 explanation:
   correct: "外部身份 B2B 协作允许合作伙伴使用他们自己的凭据登录。"
   wrong:
-    a: "不安全且无法追踪。"
-    b: "不必要的开销。"
-    c: "用于服务器。"
+    b: "用于服务器。"
+    c: "不必要的开销。"
+    d: "不安全且无法追踪。"

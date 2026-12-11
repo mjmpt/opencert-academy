@@ -9,17 +9,17 @@ lang: en
 scenario: "A portability review rejects code that assumes exact sizes for platform types."
 question: "Which statement about type sizes is guaranteed by the standard on every implementation?"
 options:
-  - { id: a, text: "sizeof(char) is 4" }
-  - { id: b, text: "long is always 8 bytes" }
-  - { id: c, text: "sizeof(short) is at least sizeof(char)" }
-  - { id: d, text: "int is always 32 bits" }
-answer: [c]
+  - { id: a, text: "sizeof(short) is at least sizeof(char)" }
+  - { id: b, text: "int is always 32 bits" }
+  - { id: c, text: "sizeof(char) is 4" }
+  - { id: d, text: "long is always 8 bytes" }
+answer: [a]
 explanation:
   correct: "The standard size ordering guarantees each wider integer type is at least as wide as the previous one."
   wrong:
-    a: "sizeof(char) is exactly 1 by definition, not 4."
-    b: "The exact width of long beyond its minimum is implementation defined."
-    d: "int is guaranteed at least 16 bits; wider widths are implementation defined."
+    b: "int is guaranteed at least 16 bits; wider widths are implementation defined."
+    c: "sizeof(char) is exactly 1 by definition, not 4."
+    d: "The exact width of long beyond its minimum is implementation defined."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"

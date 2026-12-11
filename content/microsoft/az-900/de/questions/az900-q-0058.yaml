@@ -7,15 +7,15 @@ scenario: >
 question: >
   Welches Tool ist die natürlichste Wahl?
 options:
-  - { id: a, text: "Die Azure CLI mit Befehlen, die mit az beginnen" }
-  - { id: b, text: "Das Azure-Portal" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Das Azure-Portal" }
+  - { id: d, text: "Die Azure CLI mit Befehlen, die mit az beginnen" }
 explanation:
   correct: >
     Die Azure CLI ist ein plattformübergreifendes Befehlszeilentool. Seine az-Befehle passen direkt
     in Bash-Skripte. Azure PowerShell kann dieselben Aufgaben erledigen, aber die CLI ist die natürliche Wahl für ein Bash-Team.
   wrong:
-    b: Das Portal ist eine grafische Webkonsole, kein Skripterstellungstool.
-    c: Azure Arc bringt Server außerhalb von Azure unter die Azure-Verwaltung. Es ist kein Befehlszeilentool.
-    d: Purview regelt Daten. Es wird nicht zum Skripterstellen für die Ressourcenverwaltung verwendet.
+    a: Purview regelt Daten. Es wird nicht zum Skripterstellen für die Ressourcenverwaltung verwendet.
+    b: Azure Arc bringt Server außerhalb von Azure unter die Azure-Verwaltung. Es ist kein Befehlszeilentool.
+    c: Das Portal ist eine grafische Webkonsole, kein Skripterstellungstool.

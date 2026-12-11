@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um enlace de mesa gigabit negocia apenas 100 Mbit/s depois que um cabo foi esmagado sob uma cadeira. Trocar o PC de lugar não resolve."
 question: "Qual explicação sobre o cabo se ajusta melhor à queda de velocidade?"
 options:
-  - { id: a, text: "Telefones IP sempre limitam todo enlace de mesa a 100 Mbit/s" }
+  - { id: a, text: "Portas de switch ignoram a categoria do cabo e a condição dos pares" }
   - { id: b, text: "Pares danificados podem forçar a redução da sinalização gigabit de quatro pares" }
-  - { id: c, text: "Portas de switch ignoram a categoria do cabo e a condição dos pares" }
-  - { id: d, text: "A polaridade da fibra afeta a velocidade do enlace de cobre" }
+  - { id: c, text: "A polaridade da fibra afeta a velocidade do enlace de cobre" }
+  - { id: d, text: "Telefones IP sempre limitam todo enlace de mesa a 100 Mbit/s" }
 explanation:
   correct: "A sinalização gigabit usa quatro pares, portanto danos por esmagamento em um par podem forçar o recuo para operação a 100 Mbit/s."
   wrong:
-    a: "A presença de um telefone não impõe um limite universal de 100 Mbit/s nos enlaces de mesa."
-    c: "A velocidade negociada reflete a condição do cabo e os limites da categoria."
-    d: "A polaridade de fibra não tem papel em um enlace de cobre."
+    a: "A velocidade negociada reflete a condição do cabo e os limites da categoria."
+    c: "A polaridade de fibra não tem papel em um enlace de cobre."
+    d: "A presença de um telefone não impõe um limite universal de 100 Mbit/s nos enlaces de mesa."

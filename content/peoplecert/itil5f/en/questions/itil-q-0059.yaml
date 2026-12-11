@@ -11,15 +11,15 @@ scenario: "A team launches a fix and declares improvement complete. Nobody recor
 question: "Which model sequence was skipped?"
 options:
   - { id: a, text: "Vision and current state, target state, plan, execute, and check with live measures" }
-  - { id: b, text: "Discover, design, acquire, and build only" }
-  - { id: c, text: "Plan, improve, engage, design, and support" }
+  - { id: b, text: "Plan, improve, engage, design, and support" }
+  - { id: c, text: "Discover, design, acquire, and build only" }
   - { id: d, text: "Event, incident, problem, and known error" }
 answer: [a]
 explanation:
   correct: "The continual improvement model starts from vision and current state, defines a target, plans and executes actions, then checks live results against the baseline."
   wrong:
-    b: "Those are lifecycle activities. The missing discipline is the improvement model sequence."
-    c: "Those are value chain activities, not the improvement steps."
+    b: "Those are value chain activities, not the improvement steps."
+    c: "Those are lifecycle activities. The missing discipline is the improvement model sequence."
     d: "Those terms describe failure records, not improvement."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154

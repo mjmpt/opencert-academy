@@ -5,12 +5,12 @@ scenario: "Duas mudanças candidatas prometem economia. Uma é apoiada por tempo
 question: "Qual evidência deve orientar as prioridades do mapeamento de fluxos de valor? (Escolha uma.)"
 options:
   - { id: a, text: "Votos em workshop superam medições" }
-  - { id: b, text: "Dados medidos do estado atual, porque o propósito do mapeamento é a remoção de restrições baseada em evidência" }
-  - { id: c, text: "Impressões da mesa mais ocupada, porque esforço equivale a atraso" }
-  - { id: d, text: "Nenhuma. Mapeamento é decorativo" }
+  - { id: b, text: "Impressões da mesa mais ocupada, porque esforço equivale a atraso" }
+  - { id: c, text: "Nenhuma. Mapeamento é decorativo" }
+  - { id: d, text: "Dados medidos do estado atual, porque o propósito do mapeamento é a remoção de restrições baseada em evidência" }
 explanation:
   correct: "O mapeamento existe para substituir opinião por evidência medida do fluxo, especialmente espera frente a tempo de trabalho na restrição."
   wrong:
     a: "Votos agregam opinião. Filas medidas em casos reais mostram onde o tempo de fluxo está."
-    c: "Equipe ocupada ainda pode estar a jusante da restrição verdadeira. Esforço não é localização do atraso."
-    d: "Mapeamento medido corretamente direciona investimento. Ele não é decoração."
+    b: "Equipe ocupada ainda pode estar a jusante da restrição verdadeira. Esforço não é localização do atraso."
+    c: "Mapeamento medido corretamente direciona investimento. Ele não é decoração."

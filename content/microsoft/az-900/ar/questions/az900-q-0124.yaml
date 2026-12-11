@@ -4,13 +4,13 @@ lang: ar
 scenario: "يريد مدير تقنية المعلومات اكتشاف الخوادم المحلية، وتقييم جاهزيتها وتكلفتها لنقلها إلى Azure، ثم ترحيلها."
 question: "ما هي الخدمة التي تمثل المحور المركزي لذلك؟"
 options:
-  - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Migrate" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Azure Policy" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "توفّر Azure Migrate أدوات الاكتشاف والتقييم والترحيل في مكان واحد."
   wrong:
-    a: "توصيات للموارد الحالية في Azure."
-    c: "تُدير الموارد خارج Azure دون نقلها."
-    d: "قواعد الحوكمة."
+    b: "توصيات للموارد الحالية في Azure."
+    c: "قواعد الحوكمة."
+    d: "تُدير الموارد خارج Azure دون نقلها."

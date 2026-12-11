@@ -11,18 +11,18 @@ scenario: "Single pod strictness beyond node level locking is required on a newe
 question: "Type the access mode for exactly one pod mounts: ____"
 options:
   - { id: a, text: "ReadWriteOncePod" }
-  - { id: b, text: "ReadWriteOnce" }
+  - { id: b, text: "ReadOnlyMany" }
   - { id: c, text: "ReadWriteMany" }
-  - { id: d, text: "ReadOnlyMany" }
+  - { id: d, text: "ReadWriteOnce" }
 answer: [a]
 accept:
   - "ReadWriteOncePod"
 explanation:
   correct: "ReadWriteOncePod restricts mounting to a single pod, stricter than node scoped ReadWriteOnce."
   wrong:
-    b: "ReadWriteOnce allows one pod per node at a time across placements over time."
+    b: "ReadOnlyMany allows many readers without writes."
     c: "ReadWriteMany allows many writers concurrently."
-    d: "ReadOnlyMany allows many readers without writes."
+    d: "ReadWriteOnce allows one pod per node at a time across placements over time."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
     title: "Persistent Volumes (Kubernetes)"

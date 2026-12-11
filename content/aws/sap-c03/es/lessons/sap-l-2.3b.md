@@ -3,7 +3,7 @@ id: sap-l-2.3b
 exam: sap-c03
 lang: es
 title: "Operaciones de gobernanza: Config, Security Hub, Audit Manager y administración delegada"
-summary: "['Config registra el historial de estado; CloudTrail registra la actividad de API.', 'Security Hub unifica hallazgos y puntúa cuentas frente a estándares.', 'La administración delegada mantiene la gobernanza diaria fuera de la cuenta de gestión.', 'La evidencia debe conservarse donde las personas administradoras de carga no puedan manipularla.', 'La propiedad de hallazgos y las fechas límite convierten paneles en remediación.']"
+summary: "Config registra el historial de estado; CloudTrail registra la actividad de API. Security Hub unifica hallazgos y puntúa cuentas frente a estándares. La administración delegada mantiene la gobernanza diaria fuera de la cuenta de gestión. La evidencia debe conservarse donde las personas administradoras de carga no puedan manipularla. La propiedad de hallazgos y las fechas límite convierten paneles en remediación."
 ---
 
 ## Escenario

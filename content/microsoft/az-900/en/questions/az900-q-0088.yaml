@@ -9,17 +9,17 @@ lang: en
 scenario: "A team needs a test lab where they install custom drivers and specific OS versions each week."
 question: "Which service type fits best?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
-  - { id: c, text: "PaaS" }
-  - { id: d, text: "Serverless functions" }
-answer: [a]
+  - { id: a, text: "Serverless functions" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "SaaS" }
+  - { id: d, text: "IaaS" }
+answer: [d]
 explanation:
   correct: "IaaS fits workloads that need full control of the operating system."
   wrong:
-    b: "No OS access."
-    c: "OS is managed and locked."
-    d: "No OS control."
+    a: "No OS control."
+    b: "OS is managed and locked."
+    c: "No OS access."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/
     title: "Describe cloud service types (Microsoft Learn training module)"

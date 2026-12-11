@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "开发团队希望只专注于新 Web API 的代码，并由系统自动处理扩展。"
 question: "哪种服务类型最合适？"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "本地部署" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "本地部署" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "PaaS 适合由提供商管理平台的开发工作。"
   wrong:
-    a: "他们将需要管理虚拟机。"
-    b: "他们正在构建自己的应用程序。"
-    d: "工作量最大。"
+    a: "他们正在构建自己的应用程序。"
+    b: "工作量最大。"
+    d: "他们将需要管理虚拟机。"

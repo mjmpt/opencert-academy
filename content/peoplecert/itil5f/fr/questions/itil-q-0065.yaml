@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une exploitation de support intervient dans une toile d'incidents emmêlée. Chaque correctif déplace les échecs ailleurs, et les effets apparaissent des semaines plus tard dans des services sans rapport."
 question: "Quelle pensée doit guider la gestion ici ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Une prédiction détaillée à long terme de chaque effet" }
-  - { id: b, text: "La pensée de la complexité : des boucles de retour courtes, de petits changements, des files visibles et une adaptation à mesure que les effets émergent" }
+  - { id: a, text: "Optimiser chaque équipe indépendamment et les totaux suivront" }
+  - { id: b, text: "Une prédiction détaillée à long terme de chaque effet" }
   - { id: c, text: "Ignorer le retour, car les systèmes sont imprévisibles" }
-  - { id: d, text: "Optimiser chaque équipe indépendamment et les totaux suivront" }
+  - { id: d, text: "La pensée de la complexité : des boucles de retour courtes, de petits changements, des files visibles et une adaptation à mesure que les effets émergent" }
 explanation:
   correct: "Sous la complexité, les systèmes répondent de façon inégale et tardive. Des boucles courtes et une adaptation remplacent une fausse certitude prédictive."
   wrong:
-    a: "Le détail à long terme promet une précision que le système ne peut pas livrer."
+    a: "L'optimisation indépendante est le mode d'échec contre lequel la pensée de la complexité met en garde."
+    b: "Le détail à long terme promet une précision que le système ne peut pas livrer."
     c: "L'imprévisibilité plaide pour un retour plus rapide, et non pour aucun retour."
-    d: "L'optimisation indépendante est le mode d'échec contre lequel la pensée de la complexité met en garde."

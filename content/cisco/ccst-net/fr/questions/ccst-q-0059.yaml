@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un traceroute affiche des sauts qui répondent, puis des astérisques, puis la destination qui répond au dernier saut."
 question: "Comment faut-il interpréter ces astérisques ?"
 options:
-  - { id: a, text: "Les réponses de diagnostic intermédiaires ont été filtrées ou sont restées sans réponse tandis que l'acheminement a continué" }
-  - { id: b, text: "Le saut silencieux est prouvé hors service" }
-  - { id: c, text: "La destination est injoignable" }
-  - { id: d, text: "Des boucles de routage sont prouvées" }
+  - { id: a, text: "La destination est injoignable" }
+  - { id: b, text: "Des boucles de routage sont prouvées" }
+  - { id: c, text: "Le saut silencieux est prouvé hors service" }
+  - { id: d, text: "Les réponses de diagnostic intermédiaires ont été filtrées ou sont restées sans réponse tandis que l'acheminement a continué" }
 explanation:
   correct: "Les sauts suivants qui répondent prouvent que les sondes ont été transmises au-delà du saut silencieux ; les astérisques indiquent donc des diagnostics sans réponse."
   wrong:
-    b: "Un saut dont l'acheminement serait prouvé hors service ne pourrait pas transmettre les sondes aux sauts suivants."
-    c: "Les réponses de la destination finale prouvent l'accessibilité pour ces sondes."
-    d: "Les boucles nécessitent des motifs de sauts répétés, pas une simple série silencieuse."
+    a: "Les réponses de la destination finale prouvent l'accessibilité pour ces sondes."
+    b: "Les boucles nécessitent des motifs de sauts répétés, pas une simple série silencieuse."
+    c: "Un saut dont l'acheminement serait prouvé hors service ne pourrait pas transmettre les sondes aux sauts suivants."

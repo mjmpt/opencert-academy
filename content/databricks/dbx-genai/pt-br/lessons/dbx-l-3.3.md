@@ -3,7 +3,7 @@ id: dbx-l-3.3
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar estratégia de fragmentação a partir de avaliação de modelo e recuperação"
-summary: "['A seleção de fragmentação é uma comparação empírica em recuperação rotulada.', 'Limites de modelo eliminam desenhos antes de métricas serem comparadas.', 'Perfis de falha apontam para a estratégia corretiva correspondente.', 'O reparo pai-filho serve à fome de contexto por fragmentos pequenos.', 'O registro da decisão preserva evidência para mudanças posteriores de corpus.']"
+summary: "A seleção de fragmentação é uma comparação empírica em recuperação rotulada. Limites de modelo eliminam desenhos antes de métricas serem comparadas. Perfis de falha apontam para a estratégia corretiva correspondente. O reparo pai-filho serve à fome de contexto por fragmentos pequenos. O registro da decisão preserva evidência para mudanças posteriores de corpus."
 ---
 ## Cenário
 

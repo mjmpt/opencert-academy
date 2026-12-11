@@ -4,13 +4,13 @@ lang: ru
 scenario: "Администратору требуется учетная запись общего назначения для блобов, файлов, очередей и таблиц со всеми вариантами избыточности."
 question: "Какой тип учетной записи рекомендуется?"
 options:
-  - { id: a, text: "Standard general-purpose v2" }
-  - { id: b, text: "Premium page blobs" }
-  - { id: c, text: "Premium file shares" }
-  - { id: d, text: "Premium block blobs" }
+  - { id: a, text: "Premium page blobs" }
+  - { id: b, text: "Standard general-purpose v2" }
+  - { id: c, text: "Premium block blobs" }
+  - { id: d, text: "Premium file shares" }
 explanation:
   correct: "Standard general-purpose v2 поддерживает все основные службы хранения и является стандартным выбором."
   wrong:
-    b: "Только страничные блобы."
-    c: "Только файловые ресурсы."
-    d: "Только блочные блобы."
+    a: "Только страничные блобы."
+    c: "Только блочные блобы."
+    d: "Только файловые ресурсы."

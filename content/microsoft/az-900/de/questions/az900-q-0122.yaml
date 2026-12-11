@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Zweigstellen-Dateiserver soll einen lokalen Zwischenspeicher vorhalten, waehrend sich die Masterkopie der Freigabe in Azure befindet und in beide Richtungen synchronisiert wird."
 question: "Welches Tool passt?"
 options:
-  - { id: a, text: "Azure File Sync" }
-  - { id: b, text: "AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
-answer: [a]
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Storage Explorer" }
+  - { id: d, text: "Azure Data Box" }
+answer: [b]
 explanation:
   correct: "Azure File Sync synchronisiert Windows Server mit einer Azure-Dateifreigabe und kann kalte Dateien in die Cloud auslagern."
   wrong:
-    b: "Einwegkopie pro Ausfuehrung."
-    c: "Offline-Uebertragung."
-    d: "Manuelles GUI-Tool."
+    a: "Einwegkopie pro Ausfuehrung."
+    c: "Manuelles GUI-Tool."
+    d: "Offline-Uebertragung."

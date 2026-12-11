@@ -10,17 +10,17 @@ lang: en
 scenario: "vgs shows a group with 0 free extents. An lvcreate for 10 GB is attempted."
 question: "What outcome is expected?"
 options:
-  - { id: a, text: "The LV is created by borrowing from the PV" }
-  - { id: b, text: "Creation refuses because allocation needs free extents in the pool" }
-  - { id: c, text: "The filesystem shrinks automatically to fit" }
-  - { id: d, text: "Extent size changes to accommodate" }
-answer: [b]
+  - { id: a, text: "Extent size changes to accommodate" }
+  - { id: b, text: "The filesystem shrinks automatically to fit" }
+  - { id: c, text: "The LV is created by borrowing from the PV" }
+  - { id: d, text: "Creation refuses because allocation needs free extents in the pool" }
+answer: [d]
 explanation:
   correct: "Logical volumes allocate free extents. A full pool refuses new allocations honestly."
   wrong:
-    a: "Pools cannot borrow beyond physical capacity."
-    c: "Filesystems do not shrink automatically to fund new LVs."
-    d: "Extent size is fixed at group creation."
+    a: "Extent size is fixed at group creation."
+    b: "Filesystems do not shrink automatically to fund new LVs."
+    c: "Pools cannot borrow beyond physical capacity."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lvm.8.html
     title: "lvm manual page (man7.org)"

@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-2.8]
 lang: en
 title: "The role of re-ranking in information retrieval"
-summary: "['First stage retrieval optimises recall at corpus scale.', 'Re-ranking scores query and passage together to improve top positions.', 'Candidate depth caps what re-ranking can achieve.', 'Final depth controls prompt budget after re-ranking.', 'Re-ranking cannot invent evidence the first stage never returned.']"
+summary: "First stage retrieval optimises recall at corpus scale. Re-ranking scores query and passage together to improve top positions. Candidate depth caps what re-ranking can achieve. Final depth controls prompt budget after re-ranking. Re-ranking cannot invent evidence the first stage never returned."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality

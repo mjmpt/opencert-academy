@@ -10,16 +10,16 @@ lang: en
 scenario: "A new company code checklist is being completed before first postings."
 question: "Which two assignments are structural prerequisites? (Select two.)"
 options:
-  - { id: a, text: "Chart of accounts assignment" }
-  - { id: b, text: "Fiscal year variant and posting period readiness" }
+  - { id: a, text: "Fiscal year variant and posting period readiness" }
+  - { id: b, text: "Depreciation run schedule creation" }
   - { id: c, text: "Value adjustment key assignment to all customers" }
-  - { id: d, text: "Depreciation run schedule creation" }
-answer: [a, b]
+  - { id: d, text: "Chart of accounts assignment" }
+answer: [a, d]
 explanation:
   correct: "Charts supply accounts and fiscal variants with open periods permit dated posting, the two structural gates for first documents."
   wrong:
+    b: "Run schedules execute periodic work after structure exists."
     c: "Valuation keys enrol customers in doubtful runs, not structural prerequisites."
-    d: "Run schedules execute periodic work after structure exists."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
     title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"

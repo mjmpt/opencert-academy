@@ -10,17 +10,17 @@ lang: en
 scenario: "A tested service must move into live use with trained staff, readiness checks, and a rollback plan. A week later, daily operation and consumer help begin."
 question: "Which activities happen in which order?"
 options:
-  - { id: a, text: "Operate first, then transition when convenient" }
-  - { id: b, text: "Transition into live use, then operate, deliver, and support in ongoing service" }
+  - { id: a, text: "Deliver only, since operation is optional" }
+  - { id: b, text: "Operate first, then transition when convenient" }
   - { id: c, text: "Support replaces transition entirely" }
-  - { id: d, text: "Deliver only, since operation is optional" }
-answer: [b]
+  - { id: d, text: "Transition into live use, then operate, deliver, and support in ongoing service" }
+answer: [d]
 explanation:
   correct: "Transition introduces the tested offering into the live environment. Operate, deliver, and support sustain value thereafter."
   wrong:
-    a: "Operation before readiness invites avoidable live incidents."
+    a: "Introducing, running, and helping consumers are distinct purposes. All three are needed."
+    b: "Operation before readiness invites avoidable live incidents."
     c: "Support is a continuing activity after transition, not a substitute for controlled introduction."
-    d: "Introducing, running, and helping consumers are distinct purposes. All three are needed."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

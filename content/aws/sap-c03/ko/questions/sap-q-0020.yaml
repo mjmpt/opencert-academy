@@ -5,12 +5,12 @@ scenario: "계정 넷 VPC 20개가 공유 서비스 VPC와 온프레미스 사�
 question: "계정 전반 전이 분할 라우팅을 제공하는 허브 설계는 무엇입니까?"
 options:
   - { id: a, text: "쌍별 관리 전체 메시 VPC 피어링 연결" }
-  - { id: b, text: "RAM으로 공유한 네트워크 계정 Transit Gateway와 환경 클래스별 별도 라우팅 테이블" }
+  - { id: b, text: "모든 워크로드 직접 담은 평탄 VPC 하나" }
   - { id: c, text: "모든 VPC 간 트래픽을 퍼블릭 인터넷 게이트웨이로 라우팅" }
-  - { id: d, text: "모든 워크로드 직접 담은 평탄 VPC 하나" }
+  - { id: d, text: "RAM으로 공유한 네트워크 계정 Transit Gateway와 환경 클래스별 별도 라우팅 테이블" }
 explanation:
   correct: "공유 Transit Gateway 허브는 전이 라우팅하고 라우팅 테이블 분할은 계정 전반 환경 분리를 강제합니다."
   wrong:
     a: "피어링은 전이적 아니고 전체 메시는 VPC 20개로 확장하지 않습니다."
+    b: "평탄 VPC 하나는 계정 경계와 분할 무너뜨립니다."
     c: "프라이빗 VPC 간 트래픽 퍼블릭 인터넷 라우팅은 격리와 프라이버시 깹니다."
-    d: "평탄 VPC 하나는 계정 경계와 분할 무너뜨립니다."

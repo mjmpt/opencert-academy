@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-3.2]
 lang: en
 title: "Planning for a data warehouse: BigQuery datasets, schemas and load design"
-summary: "['Projects, datasets, and locations encode residency and separation.', 'Explicit schemas with modes are contracts, not suggestions.', 'Load jobs, streaming, and query tables fit different feed rhythms.', 'Immutable landing files make lineage and reconciliation possible.', 'A warehouse plan includes operating checks, not only creation.']"
+summary: "Projects, datasets, and locations encode residency and separation. Explicit schemas with modes are contracts, not suggestions. Load jobs, streaming, and query tables fit different feed rhythms. Immutable landing files make lineage and reconciliation possible. A warehouse plan includes operating checks, not only creation."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/bigquery/docs/introduction

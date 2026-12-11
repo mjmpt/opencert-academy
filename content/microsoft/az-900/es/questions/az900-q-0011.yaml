@@ -10,9 +10,9 @@ question: >
   ¿Qué opción debe usar el equipo?
 options:
   - { id: a, text: "Un conjunto de disponibilidad (availability set)" }
-  - { id: b, text: "Azure Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Un tamaño de VM mayor para cada VM existente" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Un tamaño de VM mayor para cada VM existente" }
+  - { id: d, text: "Azure Virtual Machine Scale Sets" }
 explanation:
   correct: >
     Virtual Machine Scale Sets gestiona un grupo de VM con equilibrio de carga y puede
@@ -20,5 +20,5 @@ explanation:
     una programación.
   wrong:
     a: "Un conjunto de disponibilidad reparte VM entre dominios de error y de actualización, pero no añade ni quita VM."
-    c: "Azure Virtual Desktop entrega escritorios y aplicaciones a los usuarios. No escala una capa de API."
-    d: "Cambiar el tamaño hace cada VM más grande. No añade instancias y exige un reinicio."
+    b: "Azure Virtual Desktop entrega escritorios y aplicaciones a los usuarios. No escala una capa de API."
+    c: "Cambiar el tamaño hace cada VM más grande. No añade instancias y exige un reinicio."

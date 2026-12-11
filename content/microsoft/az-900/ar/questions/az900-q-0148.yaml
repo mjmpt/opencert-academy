@@ -5,12 +5,12 @@ scenario: "يجب إنشاء الموارد فقط في منطقتين تابع�
 question: "ما الذي ينبغي استخدامه؟"
 options:
   - { id: a, text: "قفل من نوع CanNotDelete" }
-  - { id: b, text: "علامة (Tag)" }
-  - { id: c, text: "Azure Policy مع تعريف المواقع المسموحة وتأثير الحظر (Deny)" }
-  - { id: d, text: "دور القارئ (Reader) في Azure RBAC" }
+  - { id: b, text: "دور القارئ (Reader) في Azure RBAC" }
+  - { id: c, text: "علامة (Tag)" }
+  - { id: d, text: "Azure Policy مع تعريف المواقع المسموحة وتأثير الحظر (Deny)" }
 explanation:
   correct: "يمكن لـ Azure Policy حظر الموارد التي تخالف قواعد مثل المواقع المسموحة."
   wrong:
     a: "يمنع الحذف فقط."
-    b: "لا يقوم بالحظر."
-    d: "يحظر جميع التغييرات، وليس المناطق فقط."
+    b: "يحظر جميع التغييرات، وليس المناطق فقط."
+    c: "لا يقوم بالحظر."

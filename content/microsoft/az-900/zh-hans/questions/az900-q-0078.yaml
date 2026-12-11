@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "公司必须确保每个新资源都自动符合企业标准和监管规则。"
 question: "这是哪个云优势？"
 options:
-  - { id: a, text: "可伸缩性" }
-  - { id: b, text: "高可用性" }
-  - { id: c, text: "治理" }
-  - { id: d, text: "弹性" }
+  - { id: a, text: "高可用性" }
+  - { id: b, text: "弹性" }
+  - { id: c, text: "可伸缩性" }
+  - { id: d, text: "治理" }
 explanation:
   correct: "云治理功能（例如模板和策略）有助于部署符合标准和合规性规则。"
   wrong:
-    a: "关于容量。"
-    b: "关于正常运行时间。"
-    d: "关于自动容量更改。"
+    a: "关于正常运行时间。"
+    b: "关于自动容量更改。"
+    c: "关于容量。"

@@ -9,9 +9,9 @@ question: >
   ¿Qué debe hacer el administrador?
 options:
   - { id: a, text: "Asignar al contratista el rol Owner en el ámbito de la suscripción" }
-  - { id: b, text: "Asignar al contratista el rol Virtual Machine Contributor en el ámbito de rg-warehouse" }
-  - { id: c, text: "Crear una directiva de Azure Policy que permita al contratista cambiar VM" }
-  - { id: d, text: "Poner un bloqueo ReadOnly en todos los demás grupos de recursos" }
+  - { id: b, text: "Crear una directiva de Azure Policy que permita al contratista cambiar VM" }
+  - { id: c, text: "Poner un bloqueo ReadOnly en todos los demás grupos de recursos" }
+  - { id: d, text: "Asignar al contratista el rol Virtual Machine Contributor en el ámbito de rg-warehouse" }
 explanation:
   correct: >
     El control de acceso basado en roles de Azure concede un rol en un ámbito. Un rol
@@ -19,5 +19,5 @@ explanation:
     Virtual Machine Contributor permite gestionar VM sin control total.
   wrong:
     a: "Owner en la suscripción da control total sobre todo lo que contiene, lo contrario del privilegio mínimo."
-    c: "Azure Policy evalúa propiedades de los recursos. No concede acceso a las personas."
-    d: "Los bloqueos restringen a todos, incluidos los administradores de la propia empresa, y no conceden nada al contratista."
+    b: "Azure Policy evalúa propiedades de los recursos. No concede acceso a las personas."
+    c: "Los bloqueos restringen a todos, incluidos los administradores de la propia empresa, y no conceden nada al contratista."

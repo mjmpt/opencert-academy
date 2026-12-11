@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Dois fornecedores oferecem a mesma central de ajuda. Um é mais barato, mas precisa de três funcionários extras do comprador. O outro custa mais e não precisa de nenhum. O financeiro compara apenas preços de etiqueta."
 question: "O que falta na comparação do financeiro? (Escolha uma.)"
 options:
-  - { id: a, text: "Nada. O preço isolado determina o valor" }
-  - { id: b, text: "O custo deve incluir os recursos que o consumidor despende para usar o serviço, ponderados frente a resultados, riscos, utilidade, garantia, experiência e sustentabilidade" }
+  - { id: a, text: "Risco pertence apenas ao fornecedor" }
+  - { id: b, text: "Nada. O preço isolado determina o valor" }
   - { id: c, text: "A cocriação de valor significa que o comprador não deve contar seus próprios custos" }
-  - { id: d, text: "Risco pertence apenas ao fornecedor" }
+  - { id: d, text: "O custo deve incluir os recursos que o consumidor despende para usar o serviço, ponderados frente a resultados, riscos, utilidade, garantia, experiência e sustentabilidade" }
 explanation:
   correct: "O valor equilibra resultados frente ao custo total e ao risco para ambas as partes. O esforço e a exposição a risco do consumidor fazem parte do quadro do valor."
   wrong:
-    a: "O preço de etiqueta ignora custo do consumidor, risco e qualidade do resultado, então pode selecionar o pior valor."
+    a: "Os consumidores carregam riscos como interrupção e perda de dados mesmo quando um fornecedor opera o serviço."
+    b: "O preço de etiqueta ignora custo do consumidor, risco e qualidade do resultado, então pode selecionar o pior valor."
     c: "A cocriação significa que ambas as partes contribuem com recursos e julgam o valor. Custos do comprador contam."
-    d: "Os consumidores carregam riscos como interrupção e perda de dados mesmo quando um fornecedor opera o serviço."

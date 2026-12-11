@@ -11,16 +11,16 @@ scenario: "Tax codes proposed from defaults do not match invoice jurisdiction."
 question: "When is the cheapest correction point?"
 options:
   - { id: a, text: "At payment clearing as a difference" }
-  - { id: b, text: "At invoice entry before posting, where review precedes documents" }
-  - { id: c, text: "At balance carryforward in the new year" }
-  - { id: d, text: "At dunning programme execution" }
-answer: [b]
+  - { id: b, text: "At balance carryforward in the new year" }
+  - { id: c, text: "At dunning programme execution" }
+  - { id: d, text: "At invoice entry before posting, where review precedes documents" }
+answer: [d]
 explanation:
   correct: "Entry review catches tax proposal errors before documents and corrections multiply downstream costs."
   wrong:
     a: "Clearing differences patch amounts without fixing tax classification roots."
-    c: "Carryforward moves balances and cannot repair classifications."
-    d: "Dunning processes customer receivables, not vendor tax codes."
+    b: "Carryforward moves balances and cannot repair classifications."
+    c: "Dunning processes customer receivables, not vendor tax codes."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

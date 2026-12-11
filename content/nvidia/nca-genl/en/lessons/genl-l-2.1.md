@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-2.1]
 lang: en
 title: "Comparing models with statistical performance metrics"
-summary: "['Metrics are error costs written formally; choose them from the decision, before seeing results.', 'Loss functions shape training; explained variance compares against predicting the mean.', 'Precision prices false alarms, recall prices misses, and F1 balances them.', 'Honest comparisons freeze inputs and scoring, then report spreads and sample sizes.', 'Decisions recorded with rules and margins can be revisited; preferences cannot.']"
+summary: "Metrics are error costs written formally; choose them from the decision, before seeing results. Loss functions shape training; explained variance compares against predicting the mean. Precision prices false alarms, recall prices misses, and F1 balances them. Honest comparisons freeze inputs and scoring, then report spreads and sample sizes. Decisions recorded with rules and margins can be revisited; preferences cannot."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/deeplearning/frameworks/

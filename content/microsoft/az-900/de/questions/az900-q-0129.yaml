@@ -4,14 +4,14 @@ lang: de
 scenario: "Subunternehmer einer Partnerfirma benoetigen Zugriff auf eine SharePoint-Website unter Verwendung ihrer eigenen Firmenkonten."
 question: "Was sollte verwendet werden?"
 options:
-  - { id: a, text: "Ein gemeinsam genutztes generisches Konto" }
-  - { id: b, text: "Neue Konten fuer vollstaendige Mitarbeiter" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "B2B-Zusammenarbeit mit Gastbenutzern" }
-answer: [d]
+  - { id: a, text: "B2B-Zusammenarbeit mit Gastbenutzern" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Neue Konten fuer vollstaendige Mitarbeiter" }
+  - { id: d, text: "Ein gemeinsam genutztes generisches Konto" }
+answer: [a]
 explanation:
   correct: "Die B2B-Zusammenarbeit mit externen Identitaeten ermoeglicht Partnern die Anmeldung mit ihren eigenen Anmeldeinformationen."
   wrong:
-    a: "Unsicher und nicht rueckverfolgbar."
-    b: "Unnoetiger Aufwand."
-    c: "Fuer Server."
+    b: "Fuer Server."
+    c: "Unnoetiger Aufwand."
+    d: "Unsicher und nicht rueckverfolgbar."

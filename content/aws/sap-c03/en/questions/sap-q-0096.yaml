@@ -10,16 +10,16 @@ scenario: "Production was patched by hand during an incident. Staging now differ
 question: "Which IaC practice prevents this class of drift?"
 options:
   - { id: a, text: "Document console changes in a wiki after each incident" }
-  - { id: b, text: "Manage resources through reviewed parameterised templates in version control, with scheduled drift detection" }
-  - { id: c, text: "Snapshot production servers monthly as the rebuild method" }
-  - { id: d, text: "Freeze production changes permanently" }
-answer: [b]
+  - { id: b, text: "Freeze production changes permanently" }
+  - { id: c, text: "Manage resources through reviewed parameterised templates in version control, with scheduled drift detection" }
+  - { id: d, text: "Snapshot production servers monthly as the rebuild method" }
+answer: [c]
 explanation:
   correct: "Templates under review with parameterised environments make production reproducible, and drift detection exposes manual patches as defects to correct."
   wrong:
     a: "Wiki documentation written afterwards misses unrecorded changes and cannot rebuild reliably."
-    c: "Server snapshots preserve snowflakes rather than declared infrastructure and drift silently."
-    d: "Freezing change does not remove existing drift or enable rebuild."
+    b: "Freezing change does not remove existing drift or enable rebuild."
+    d: "Server snapshots preserve snowflakes rather than declared infrastructure and drift silently."
 sources:
   - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
     title: "What is CloudFormation (AWS)"

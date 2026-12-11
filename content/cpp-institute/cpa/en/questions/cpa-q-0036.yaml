@@ -9,16 +9,16 @@ lang: en
 scenario: "A menu code stores a result through a switch with a break in each group."
 question: "What code is stored when action is s?\n\n```cpp\nswitch (action) {\ncase 'p':\n    code = 1;\n    break;\ncase 's':\n    code = 2;\n    break;\ndefault:\n    code = 9;\n    break;\n}\n```"
 options:
-  - { id: a, text: "1" }
-  - { id: b, text: "2" }
-  - { id: c, text: "9" }
+  - { id: a, text: "2" }
+  - { id: b, text: "9" }
+  - { id: c, text: "1" }
   - { id: d, text: "The switch does not compile" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "The s label matches, code receives 2, and break exits the switch."
   wrong:
-    a: "1 belongs to the p group, which is entered only when the controlling value matches p."
-    c: "9 belongs to default, entered only when no case constant matches."
+    b: "9 belongs to default, entered only when no case constant matches."
+    c: "1 belongs to the p group, which is entered only when the controlling value matches p."
     d: "Character constants are valid case labels and this switch is well formed."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp

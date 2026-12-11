@@ -10,16 +10,16 @@ lang: en
 scenario: "ps output from ten minutes ago names PID 5100 as the hog. The signaller kills PID 5100 now without rechecking."
 question: "What risk was taken?"
 options:
-  - { id: a, text: "None. PIDs are permanent identities" }
-  - { id: b, text: "The PID may have been recycled by an unrelated process in the interval, so the signal can hit the wrong target" }
-  - { id: c, text: "ps output expires and must never be used" }
+  - { id: a, text: "The PID may have been recycled by an unrelated process in the interval, so the signal can hit the wrong target" }
+  - { id: b, text: "ps output expires and must never be used" }
+  - { id: c, text: "None. PIDs are permanent identities" }
   - { id: d, text: "Only root processes recycle" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "PIDs recycle quickly under load. Identification must be refreshed immediately before signalling any process."
   wrong:
-    a: "PIDs are reused after process exit. They are not permanent identities."
-    c: "Fresh ps output is exactly the correct source. Stale output is the hazard."
+    b: "Fresh ps output is exactly the correct source. Stale output is the hazard."
+    c: "PIDs are reused after process exit. They are not permanent identities."
     d: "Recycling applies to all users processes."
 sources:
   - url: https://man7.org/linux/man-pages/man1/ps.1.html

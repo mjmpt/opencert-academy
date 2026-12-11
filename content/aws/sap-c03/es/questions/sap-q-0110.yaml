@@ -4,13 +4,13 @@ lang: es
 scenario: "Las personas operadoras parchean flotas manualmente, rotan certificados y recolectan diagnósticos mediante scripts en portátiles. Cada incidente depende de quién está de guardia."
 question: "¿Qué patrón de automatización estandariza estas operaciones conocidas?"
 options:
-  - { id: a, text: "Documentos runbook de Systems Manager Automation con roles limitados, aprobaciones, etiquetas de destino y ejecución versionada entre flotas" }
-  - { id: b, text: "Scripts compartidos de administradora enviados mensualmente por correo" }
-  - { id: c, text: "Clics en consola grabados como formación en video" }
-  - { id: d, text: "Listas manuales de tickets sin evidencia de ejecución" }
+  - { id: a, text: "Listas manuales de tickets sin evidencia de ejecución" }
+  - { id: b, text: "Documentos runbook de Systems Manager Automation con roles limitados, aprobaciones, etiquetas de destino y ejecución versionada entre flotas" }
+  - { id: c, text: "Scripts compartidos de administradora enviados mensualmente por correo" }
+  - { id: d, text: "Clics en consola grabados como formación en video" }
 explanation:
   correct: "Los documentos de automatización codifican pasos revisados con roles limitados de ejecución e historial de auditoría, sustituyendo scripts dependientes de personas por operaciones repetibles."
   wrong:
-    b: "Los scripts por correo carecen de fundamento, limitación, aprobación y disciplina de auditoría."
-    c: "Los clics grabados no se ejecutan con fiabilidad entre flotas o cuentas."
-    d: "Las listas sin ejecución aún dependen de la improvisación bajo presión."
+    a: "Las listas sin ejecución aún dependen de la improvisación bajo presión."
+    c: "Los scripts por correo carecen de fundamento, limitación, aprobación y disciplina de auditoría."
+    d: "Los clics grabados no se ejecutan con fiabilidad entre flotas o cuentas."

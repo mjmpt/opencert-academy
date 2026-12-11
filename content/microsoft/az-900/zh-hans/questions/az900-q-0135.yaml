@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "安全团队采用了一种模型，即绝不因为请求来自内部网络就盲目信任该请求。"
 question: "这是哪种模型？"
 options:
-  - { id: a, text: "仅纵深防御" }
-  - { id: b, text: "边界安全" }
-  - { id: c, text: "Zero Trust" }
+  - { id: a, text: "Zero Trust" }
+  - { id: b, text: "仅纵深防御" }
+  - { id: c, text: "边界安全" }
   - { id: d, text: "共享责任" }
 explanation:
   correct: "Zero Trust 会明确验证每个请求，而不是信任网络位置。"
   wrong:
-    a: "是指分层，并非此特定原则。"
-    b: "信任内部网络。"
+    b: "是指分层，并非此特定原则。"
+    c: "信任内部网络。"
     d: "与提供商分担职责。"

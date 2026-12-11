@@ -3,7 +3,7 @@ id: sap-l-4.3
 exam: sap-c03
 lang: es
 title: "Requisitos de continuidad de negocio y resiliencia: radio de explosión, aislamiento de fallos y degradación elegante"
-summary: "['La redundancia sin aislamiento aún comparte destino.', 'El cambio es una clase de fallo que necesita control de radio de explosión.', 'Los reintentos sin presupuestos amplifican interrupciones.', 'Las prioridades de degradación son decisiones de producto tomadas por anticipado.', 'El fallo controlado convierte afirmaciones de resiliencia en mediciones.']"
+summary: "La redundancia sin aislamiento aún comparte destino. El cambio es una clase de fallo que necesita control de radio de explosión. Los reintentos sin presupuestos amplifican interrupciones. Las prioridades de degradación son decisiones de producto tomadas por anticipado. El fallo controlado convierte afirmaciones de resiliencia en mediciones."
 ---
 
 ## Escenario

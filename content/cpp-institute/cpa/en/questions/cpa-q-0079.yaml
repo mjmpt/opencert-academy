@@ -9,16 +9,16 @@ lang: en
 scenario: "A walker starts at an array first element and advances by element units."
 question: "What element does walker designate after int* walker = values; ++walker; on values {5, 9, 2}?"
 options:
-  - { id: a, text: "The element holding 5" }
+  - { id: a, text: "The element holding 2" }
   - { id: b, text: "The element holding 9" }
-  - { id: c, text: "The element holding 2" }
+  - { id: c, text: "The element holding 5" }
   - { id: d, text: "The one past end position" }
 answer: [b]
 explanation:
   correct: "The pre-increment advances by one element unit from index 0 to index 1, which holds 9."
   wrong:
-    a: "5 is the starting element at index 0 before the increment step."
-    c: "2 is at index 2 and would need two advancement steps from the start."
+    a: "2 is at index 2 and would need two advancement steps from the start."
+    c: "5 is the starting element at index 0 before the increment step."
     d: "One step from index 0 in a three element array lands at index 1, not the sentinel."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp

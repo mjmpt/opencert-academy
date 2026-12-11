@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "O WPA3 Personal substitui o handshake de chave compartilhada por um método de troca autenticado por senha."
 question: "Preencha a lacuna com o nome de três letras da troca do WPA3 Personal: ____"
 options:
-  - { id: a, text: "SAE" }
-  - { id: b, text: "PSK" }
-  - { id: c, text: "WEP" }
-  - { id: d, text: "CTS" }
+  - { id: a, text: "PSK" }
+  - { id: b, text: "WEP" }
+  - { id: c, text: "CTS" }
+  - { id: d, text: "SAE" }
 explanation:
   correct: "SAE, Simultaneous Authentication of Equals, é o projeto de troca de chaves do WPA3 Personal."
   wrong:
-    b: "PSK é o modelo de chave compartilhada do WPA2 Personal."
-    c: "WEP é o projeto legado e quebrado de criptografia sem fio."
-    d: "CTS é o nome de um quadro de controle sem fio, não a troca do WPA3."
+    a: "PSK é o modelo de chave compartilhada do WPA2 Personal."
+    b: "WEP é o projeto legado e quebrado de criptografia sem fio."
+    c: "CTS é o nome de um quadro de controle sem fio, não a troca do WPA3."

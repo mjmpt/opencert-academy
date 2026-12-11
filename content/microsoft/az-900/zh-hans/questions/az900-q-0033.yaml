@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某团队每个季度都会手动构建一个测试环境，且每次复制出来的环境与生产环境略有不同。他们希望将环境描述保存在版本控制的文件中，并每次都以相同的方式进行部署。"
 question: "您认为他们应当使用什么？"
 options:
-  - { id: a, text: "ARM 模板或 Bicep 文件（基础设施即代码）" }
-  - { id: b, text: "资源锁" }
+  - { id: a, text: "资源锁" }
+  - { id: b, text: "ARM 模板或 Bicep 文件（基础设施即代码）" }
   - { id: c, text: "Azure Advisor 建议" }
   - { id: d, text: "每个资源上的标签" }
 explanation:
   correct: "ARM templates 和 Bicep 在文件中声明您所需的资源。Azure Resource Manager 以一致且可重复的方式部署它们。"
   wrong:
-    b: "Locks 用于阻止删除或更改，它们无法构建环境。"
+    a: "Locks 用于阻止删除或更改，它们无法构建环境。"
     c: "Advisor 对现有资源提出改进建议，无法部署任何内容。"
     d: "Tags 用于对成本和组织的资源进行标记，它们不描述或部署基础设施。"

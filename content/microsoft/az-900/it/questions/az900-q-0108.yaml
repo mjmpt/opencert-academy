@@ -4,13 +4,13 @@ lang: it
 scenario: "Una VM è stata eliminata, ma i costi continuano ad essere addebitati sulla fattura."
 question: "Qual è la causa più probabile?"
 options:
-  - { id: a, text: "Le VM eliminate continuano a essere fatturate per 30 giorni" }
-  - { id: b, text: "L'area geografica addebita una commissione" }
-  - { id: c, text: "Le risorse correlate, come i dischi gestiti o l'indirizzo IP pubblico, non sono state eliminate" }
-  - { id: d, text: "La sottoscrizione è stata aggiornata" }
+  - { id: a, text: "L'area geografica addebita una commissione" }
+  - { id: b, text: "Le VM eliminate continuano a essere fatturate per 30 giorni" }
+  - { id: c, text: "La sottoscrizione è stata aggiornata" }
+  - { id: d, text: "Le risorse correlate, come i dischi gestiti o l'indirizzo IP pubblico, non sono state eliminate" }
 explanation:
   correct: "I dischi, gli indirizzi IP e le altre risorse della VM sono separati e continuano a essere fatturati finché non vengono eliminati."
   wrong:
-    a: "Non è così che funziona la fatturazione delle VM."
-    b: "Non esiste una tariffa simile."
-    d: "Non correlato."
+    a: "Non esiste una tariffa simile."
+    b: "Non è così che funziona la fatturazione delle VM."
+    c: "Non correlato."

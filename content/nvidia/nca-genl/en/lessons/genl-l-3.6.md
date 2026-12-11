@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-3.6]
 lang: en
 title: "Evaluating and refining existing models"
-summary: "['Benchmarks must track production traffic or they certify a world that no longer exists.', 'Error analysis converts scores into counted failure classes that drive the plan.', 'Refine with the smallest effective lever, approved under supervision.', 'One change at a time, full benchmark reruns, and regression slices protect users.', 'Version discipline across model, prompt, corpus, and benchmark makes refinement auditable.']"
+summary: "Benchmarks must track production traffic or they certify a world that no longer exists. Error analysis converts scores into counted failure classes that drive the plan. Refine with the smallest effective lever, approved under supervision. One change at a time, full benchmark reruns, and regression slices protect users. Version discipline across model, prompt, corpus, and benchmark makes refinement auditable."
 origin: ai-draft
 sources:
   - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/

@@ -9,17 +9,17 @@ lang: en
 scenario: "A manager asks why defense in depth uses several layers."
 question: "What is the main purpose?"
 options:
-  - { id: a, text: "To lower the bill" }
-  - { id: b, text: "To replace identity controls" }
-  - { id: c, text: "To make one firewall enough" }
-  - { id: d, text: "To slow or stop an attacker if one layer fails" }
-answer: [d]
+  - { id: a, text: "To slow or stop an attacker if one layer fails" }
+  - { id: b, text: "To make one firewall enough" }
+  - { id: c, text: "To lower the bill" }
+  - { id: d, text: "To replace identity controls" }
+answer: [a]
 explanation:
   correct: "Each layer protects the next, so one failure does not expose the data."
   wrong:
-    a: "Not the goal."
-    b: "Identity is one of the layers."
-    c: "The opposite."
+    b: "The opposite."
+    c: "Not the goal."
+    d: "Identity is one of the layers."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
     title: "Describe Azure identity, access, and security (Microsoft Learn training module)"

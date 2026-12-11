@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-3.2]
 lang: en
 title: "Preparing large datasets for pretraining, fine-tuning, and RLHF"
-summary: "['Each training stage has a data contract; mixing contracts teaches the wrong behaviour.', 'Provenance and licence records govern scraping and enable takedown propagation.', 'Tokenisation matches the target model, and formats match the training method exactly.', 'Deduplication and contamination checks protect compute and evaluation honesty.', 'Dataset quality decides model quality before training starts.']"
+summary: "Each training stage has a data contract; mixing contracts teaches the wrong behaviour. Provenance and licence records govern scraping and enable takedown propagation. Tokenisation matches the target model, and formats match the training method exactly. Deduplication and contamination checks protect compute and evaluation honesty. Dataset quality decides model quality before training starts."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html

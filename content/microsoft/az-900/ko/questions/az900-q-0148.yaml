@@ -5,12 +5,12 @@ scenario: "리소스는 두 개의 EU 지역에서만 생성되어야 하며, �
 question: "무엇을 사용해야 합니까?"
 options:
   - { id: a, text: "CanNotDelete 잠금" }
-  - { id: b, text: "태그" }
-  - { id: c, text: "허용된 위치 정의 및 Deny 효과가 있는 Azure Policy" }
-  - { id: d, text: "Azure RBAC Reader 역할" }
+  - { id: b, text: "Azure RBAC Reader 역할" }
+  - { id: c, text: "태그" }
+  - { id: d, text: "허용된 위치 정의 및 Deny 효과가 있는 Azure Policy" }
 explanation:
   correct: "Azure Policy는 허용된 위치와 같은 규칙을 위반하는 리소스 생성을 거부할 수 있습니다."
   wrong:
     a: "삭제만 방지합니다."
-    b: "차단하지 않습니다."
-    d: "지역뿐만 아니라 모든 변경을 차단합니다."
+    b: "지역뿐만 아니라 모든 변경을 차단합니다."
+    c: "차단하지 않습니다."

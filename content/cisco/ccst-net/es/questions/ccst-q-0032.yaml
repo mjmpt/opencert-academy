@@ -4,13 +4,13 @@ lang: es
 scenario: "Un teléfono IP no muestra tono de marcación. La PC de escritorio junto a él tiene acceso a la red en la misma área de toma mediante un puerto de switch separado."
 question: "¿Cuál es la mejor primera comprobación específica del terminal?"
 options:
-  - { id: a, text: "Registro del teléfono, VLAN y estado de PoE" }
-  - { id: b, text: "Caché del navegador en la PC" }
-  - { id: c, text: "Cola de impresión (spooler) de la impresora" }
-  - { id: d, text: "Estado del disco del servidor" }
+  - { id: a, text: "Cola de impresión (spooler) de la impresora" }
+  - { id: b, text: "Registro del teléfono, VLAN y estado de PoE" }
+  - { id: c, text: "Estado del disco del servidor" }
+  - { id: d, text: "Caché del navegador en la PC" }
 explanation:
   correct: "Los teléfonos dependen de la pertenencia a la VLAN de voz, del registro en el control de llamadas y, a menudo, de la entrega de energía PoE además de la conectividad de datos."
   wrong:
-    b: "La navegación en la PC no demuestra el registro ni la alimentación del teléfono."
-    c: "Las colas de impresión no tienen relación con los terminales de voz."
-    d: "El fallo de un solo teléfono no comienza revisando los discos compartidos del servidor."
+    a: "Las colas de impresión no tienen relación con los terminales de voz."
+    c: "El fallo de un solo teléfono no comienza revisando los discos compartidos del servidor."
+    d: "La navegación en la PC no demuestra el registro ni la alimentación del teléfono."

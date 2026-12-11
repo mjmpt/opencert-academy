@@ -10,17 +10,17 @@ lang: en
 scenario: "A consultancy defines the four dimensions as people, process, technology, and partners, then assigns each dimension to a separate department with no joint reviews."
 question: "What is wrong with this implementation?"
 options:
-  - { id: a, text: "Nothing. Separation guarantees focus" }
+  - { id: a, text: "Dimensions should be managed by suppliers only" }
   - { id: b, text: "The dimension names are roughly right, but the holistic point is joint optimisation across dimensions, which separate ownership without joint review defeats" }
   - { id: c, text: "The four dimensions are people, planet, profit, and policy" }
-  - { id: d, text: "Dimensions should be managed by suppliers only" }
+  - { id: d, text: "Nothing. Separation guarantees focus" }
 answer: [b]
 explanation:
   correct: "The dimensions must be considered together and optimised as a whole. Siloed ownership recreates the failures the model exists to prevent."
   wrong:
-    a: "Separate focus without joint trade-off decisions lets each dimension win locally while the service loses overall."
+    a: "Dimensions span providers, consumers, and partners. No single party owns the whole picture alone."
     c: "People, planet, and profit is a sustainability framing. It is not the ITIL four dimensions list."
-    d: "Dimensions span providers, consumers, and partners. No single party owns the whole picture alone."
+    d: "Separate focus without joint trade-off decisions lets each dimension win locally while the service loses overall."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

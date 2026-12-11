@@ -9,9 +9,9 @@ question: >
   O que o administrador deve fazer?
 options:
   - { id: a, text: "Atribuir a função Owner ao prestador no escopo da assinatura" }
-  - { id: b, text: "Atribuir a função Virtual Machine Contributor ao prestador no escopo rg-warehouse" }
-  - { id: c, text: "Criar um Azure Policy que permita ao prestador alterar VMs" }
-  - { id: d, text: "Colocar um bloqueio ReadOnly em todos os outros grupos de recursos" }
+  - { id: b, text: "Criar um Azure Policy que permita ao prestador alterar VMs" }
+  - { id: c, text: "Colocar um bloqueio ReadOnly em todos os outros grupos de recursos" }
+  - { id: d, text: "Atribuir a função Virtual Machine Contributor ao prestador no escopo rg-warehouse" }
 explanation:
   correct: >
     O controle de acesso baseado em função do Azure concede uma função em um escopo.
@@ -19,5 +19,5 @@ explanation:
     recursos. Virtual Machine Contributor permite gerenciar VMs sem controle total.
   wrong:
     a: "Owner na assinatura dá controle total de tudo nela, o oposto do privilégio mínimo."
-    c: "O Azure Policy avalia propriedades de recursos. Ele não concede acesso a pessoas."
-    d: "Bloqueios restringem todo mundo, inclusive os administradores da própria empresa, e não concedem nada ao prestador."
+    b: "O Azure Policy avalia propriedades de recursos. Ele não concede acesso a pessoas."
+    c: "Bloqueios restringem todo mundo, inclusive os administradores da própria empresa, e não concedem nada ao prestador."

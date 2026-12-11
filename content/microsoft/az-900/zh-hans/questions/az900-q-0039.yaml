@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某研究实验室在夜间渲染 3D 模型。这些作业经常保存其进度，因此可以停止和重新启动而不会丢失工作。该实验室希望获得尽可能低的计算价格，并且不介意虚拟机在短时间内被收回。"
 question: "哪种定价选项最合适？"
 options:
-  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: a, text: "Azure Hybrid Benefit" }
   - { id: b, text: "三年期预留" }
   - { id: c, text: "无折扣的按需付费虚拟机" }
-  - { id: d, text: "Azure Hybrid Benefit" }
+  - { id: d, text: "Azure Spot Virtual Machines" }
 explanation:
   correct: "Spot VMs 以超低折扣使用闲置的 Azure 容量。当 Azure 需要收回容量时，可以将其逐出，因此它们适用于可中断的工作，例如可以重新启动的批处理和渲染作业。"
   wrong:
+    a: "Azure Hybrid Benefit 重复使用现有的 Windows Server 或 SQL Server 许可证。场景中未提及任何许可证。"
     b: "预留适用于多年连续运行的 VM，而不是夜间作业。"
     c: "按需付费可行，但对于可中断的工作，它的成本高于 Spot。"
-    d: "Azure Hybrid Benefit 重复使用现有的 Windows Server 或 SQL Server 许可证。场景中未提及任何许可证。"

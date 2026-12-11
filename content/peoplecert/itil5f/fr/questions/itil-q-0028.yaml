@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une université constate que des étudiants abandonnent l'inscription, car l'information sur les cours est dispersée. Une équipe est chargée de comprendre la demande, les points de difficulté et les offres possibles avant tout travail de conception."
 question: "Quelle activité du cycle de vie accomplissent-ils ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Construire" }
-  - { id: b, text: "Découvrir" }
-  - { id: c, text: "Transiter" }
-  - { id: d, text: "Soutenir" }
+  - { id: a, text: "Soutenir" }
+  - { id: b, text: "Transiter" }
+  - { id: c, text: "Découvrir" }
+  - { id: d, text: "Construire" }
 explanation:
   correct: "Découvrir identifie la demande, les problèmes et les opportunités, et façonne des propositions précoces avant que la conception n'engage des ressources."
   wrong:
-    a: "Rien n'est encore construit. L'équipe enquête sur la demande et les résultats."
-    c: "La transition fait passer des offres testées en usage réel. Aucune offre n'existe encore."
-    d: "Le support aide les consommateurs à utiliser des services réels. Le problème d'inscription relève d'une découverte avant la conception."
+    a: "Le support aide les consommateurs à utiliser des services réels. Le problème d'inscription relève d'une découverte avant la conception."
+    b: "La transition fait passer des offres testées en usage réel. Aucune offre n'existe encore."
+    d: "Rien n'est encore construit. L'équipe enquête sur la demande et les résultats."

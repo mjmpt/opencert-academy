@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-4.1]
 lang: en
 title: "Incident response lifecycle: prepare, detect, contain, eradicate, recover"
-summary: "['Preparation decides roles, playbooks and evidence duties before the first incident.', 'Detection and analysis turn alerts into a declared incident with severity and scope.', 'Containment limits harm while preserving evidence needed for eradication.', 'Eradication removes the cause, and recovery restores service with monitoring heightened.', 'Lessons learned close the loop into controls, detections and training.']"
+summary: "Preparation decides roles, playbooks and evidence duties before the first incident. Detection and analysis turn alerts into a declared incident with severity and scope. Containment limits harm while preserving evidence needed for eradication. Eradication removes the cause, and recovery restores service with monitoring heightened. Lessons learned close the loop into controls, detections and training."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final

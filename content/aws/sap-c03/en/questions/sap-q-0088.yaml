@@ -9,16 +9,16 @@ lang: en
 scenario: "In a design review, candidates must select TWO true statements about DR strategies. Select two."
 question: "Which two statements are correct?"
 options:
-  - { id: a, text: "Pilot light keeps a minimal core ready so systems scale up during recovery" }
-  - { id: b, text: "Backup and restore achieves the tightest RTO of all four strategies" }
-  - { id: c, text: "Warm standby runs a scaled down functional copy continuously" }
-  - { id: d, text: "Active active is the cheapest strategy for every workload" }
-answer: [a, c]
+  - { id: a, text: "Backup and restore achieves the tightest RTO of all four strategies" }
+  - { id: b, text: "Warm standby runs a scaled down functional copy continuously" }
+  - { id: c, text: "Active active is the cheapest strategy for every workload" }
+  - { id: d, text: "Pilot light keeps a minimal core ready so systems scale up during recovery" }
+answer: [b, d]
 explanation:
   correct: "Pilot light readies a minimal core for scale up at recovery, and warm standby maintains a scaled down functional copy at steady cost."
   wrong:
-    b: "Backup and restore has the loosest recovery time profile, not the tightest."
-    d: "Active active is the most expensive running posture, chosen only for near zero objectives."
+    a: "Backup and restore has the loosest recovery time profile, not the tightest."
+    c: "Active active is the most expensive running posture, chosen only for near zero objectives."
 sources:
   - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
     title: "What is AWS Backup (AWS)"

@@ -9,17 +9,17 @@ lang: en
 scenario: "A counter class places its count member in the private section."
 question: "Which code outside the class can legally read the count member directly?"
 options:
-  - { id: a, text: "Any function in the same file" }
-  - { id: b, text: "A derived class member function" }
-  - { id: c, text: "Only member functions and declared friends" }
-  - { id: d, text: "Main after constructing an object" }
-answer: [c]
+  - { id: a, text: "Only member functions and declared friends" }
+  - { id: b, text: "Any function in the same file" }
+  - { id: c, text: "Main after constructing an object" }
+  - { id: d, text: "A derived class member function" }
+answer: [a]
 explanation:
   correct: "Private access is limited to the class own member functions and explicitly declared friends."
   wrong:
-    a: "File proximity grants no access; only members, friends, and the public interface reach private members."
-    b: "Private base members remain inaccessible to derived classes under every inheritance specifier."
-    d: "Constructing an object does not extend access to its private section."
+    b: "File proximity grants no access; only members, friends, and the public interface reach private members."
+    c: "Constructing an object does not extend access to its private section."
+    d: "Private base members remain inaccessible to derived classes under every inheritance specifier."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
     title: "Constructors (Microsoft Learn)"

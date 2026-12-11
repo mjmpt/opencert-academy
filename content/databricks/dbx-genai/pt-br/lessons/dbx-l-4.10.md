@@ -3,7 +3,7 @@ id: dbx-l-4.10
 exam: dbx-genai
 lang: pt-br
 title: "Configurar Vector Search para contagem de embeddings, frequência de atualização, latência e custo"
-summary: "['Contagem de embeddings é aritmética de fragmentos e dimensão de modelo.', 'Cadência de atualização escolhe padrões de sincronização e janelas honestas de desatualização.', 'Latência é protegida por alocação de capacidade entre classes de carga.', 'Custo abrange armazenamento, sincronização, consultas e reconstruções episódicas.', 'Registros de configuração declaram trocas entre os quatro direcionadores juntos.']"
+summary: "Contagem de embeddings é aritmética de fragmentos e dimensão de modelo. Cadência de atualização escolhe padrões de sincronização e janelas honestas de desatualização. Latência é protegida por alocação de capacidade entre classes de carga. Custo abrange armazenamento, sincronização, consultas e reconstruções episódicas. Registros de configuração declaram trocas entre os quatro direcionadores juntos."
 ---
 ## Cenário
 

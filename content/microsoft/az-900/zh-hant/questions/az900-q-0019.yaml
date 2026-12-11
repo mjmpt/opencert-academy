@@ -7,13 +7,13 @@ question: >
   哪一項 Azure 服務可提供個人化建議來降低此成本？
 options:
   - { id: a, text: "Azure 建議 (Azure Advisor)" }
-  - { id: b, text: "Azure 服務健康狀態 (Azure Service Health)" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure 服務健康狀態 (Azure Service Health)" }
 explanation:
   correct: >
     Azure Advisor 會分析您的資源組態與使用情形，並提供建議事項，包含諸如調整大小或關閉未充分利用之 VM 等成本建議。
   wrong:
-    b: 服務健康狀態回報 Azure incident 與排定的維護，而非成本節省。
-    c: Azure Arc 將 Azure 管理延伸至 Azure 外部的資源。
-    d: Microsoft Purview 處理資料治理與合規性，而非 VM 調整大小。
+    b: Azure Arc 將 Azure 管理延伸至 Azure 外部的資源。
+    c: Microsoft Purview 處理資料治理與合規性，而非 VM 調整大小。
+    d: 服務健康狀態回報 Azure incident 與排定的維護，而非成本節省。

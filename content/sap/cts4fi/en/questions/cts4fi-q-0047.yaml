@@ -10,17 +10,17 @@ lang: en
 scenario: "An adjusted customer pays in full during the next period."
 question: "What happens to allowance need in the fresh valuation?"
 options:
-  - { id: a, text: "It persists because adjustments are permanent" }
-  - { id: b, text: "Cleared items drop out and allowance need releases through valuation currency" }
-  - { id: c, text: "Rates double for paying customers" }
-  - { id: d, text: "The payment posts as a vendor invoice" }
-answer: [b]
+  - { id: a, text: "Rates double for paying customers" }
+  - { id: b, text: "It persists because adjustments are permanent" }
+  - { id: c, text: "The payment posts as a vendor invoice" }
+  - { id: d, text: "Cleared items drop out and allowance need releases through valuation currency" }
+answer: [d]
 explanation:
   correct: "Paid cleared items exit overdue exposure, so fresh runs naturally release unneeded allowances."
   wrong:
-    a: "Allowances track current aging through reverse and rerun cycles."
-    c: "Rates follow keys, not payment behaviour rewards."
-    d: "Incoming payments clear receivables on the customer side."
+    a: "Rates follow keys, not payment behaviour rewards."
+    b: "Allowances track current aging through reverse and rerun cycles."
+    c: "Incoming payments clear receivables on the customer side."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

@@ -6,12 +6,12 @@ scenario: "Un échec d'impression récurrent est retracé jusqu'à un bogue de p
 question: "Comment la cause documentée s'appelle-t-elle à ce stade ? (Choisissez une réponse.)"
 options:
   - { id: a, text: "Un incident" }
-  - { id: b, text: "Un problème" }
-  - { id: c, text: "Une erreur connue" }
-  - { id: d, text: "Un désastre" }
+  - { id: b, text: "Une erreur connue" }
+  - { id: c, text: "Un désastre" }
+  - { id: d, text: "Un problème" }
 explanation:
   correct: "Une fois qu'un problème est enquêté et que sa cause est documentée avec un contournement, l'enregistrement est une erreur connue jusqu'à l'arrivée du correctif permanent."
   wrong:
     a: "Chaque échec d'impression est un incident. La cause sous-jacente documentée est l'erreur connue."
-    b: "Le problème est l'enquête sur les incidents. L'erreur connue est l'état après l'enregistrement de la cause racine."
-    d: "Un désastre décrit une perturbation extrême. Le scénario est un défaut récurrent contenu."
+    c: "Un désastre décrit une perturbation extrême. Le scénario est un défaut récurrent contenu."
+    d: "Le problème est l'enquête sur les incidents. L'erreur connue est l'état après l'enregistrement de la cause racine."

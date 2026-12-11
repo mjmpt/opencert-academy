@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "開發人員絕對不能碰觸生產環境資源。"
 question: "哪一種界限有助於最清楚地分隔存取權限？"
 options:
-  - { id: a, text: "標籤 Environment=Prod" }
-  - { id: b, text: "較大的虛擬機器" }
-  - { id: c, text: "單一共用訂閱" }
-  - { id: d, text: "為生產與開發環境設立獨立訂閱，並指派不同的角色" }
+  - { id: a, text: "較大的虛擬機器" }
+  - { id: b, text: "單一共用訂閱" }
+  - { id: c, text: "為生產與開發環境設立獨立訂閱，並指派不同的角色" }
+  - { id: d, text: "標籤 Environment=Prod" }
 explanation:
   correct: "訂閱既是存取控制界限，也是計費界限。"
   wrong:
-    a: "標籤不會限制存取權限。"
-    b: "無關。"
-    c: "將兩者混在一起。"
+    a: "無關。"
+    b: "將兩者混在一起。"
+    d: "標籤不會限制存取權限。"

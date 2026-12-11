@@ -10,17 +10,17 @@ lang: en
 scenario: "A review lists a cyber attack wave, a currency swing, and an internal reorganisation as equal causes of rising service costs, with no distinction made."
 question: "Which correction improves the analysis?"
 options:
-  - { id: a, text: "All three are external factors and need no separation" }
-  - { id: b, text: "The attack wave and currency swing are external factors, while the reorganisation is an internal factor, and each needs a different response path" }
-  - { id: c, text: "Internal factors are more important, so ignore the external ones" }
-  - { id: d, text: "Costs caused externally cannot be managed at all" }
-answer: [b]
+  - { id: a, text: "Internal factors are more important, so ignore the external ones" }
+  - { id: b, text: "Costs caused externally cannot be managed at all" }
+  - { id: c, text: "All three are external factors and need no separation" }
+  - { id: d, text: "The attack wave and currency swing are external factors, while the reorganisation is an internal factor, and each needs a different response path" }
+answer: [d]
 explanation:
   correct: "PESTLE style analysis separates external influences from internal state. Response ownership differs: adapt and influence externally, decide and redesign internally."
   wrong:
-    a: "Lumping unlike causes hides which ones the organisation can control directly."
-    c: "Both categories matter. The correction is classification, not ranking by origin alone."
-    d: "External factors demand adaptation, contingency, and influence strategies. They are manageable, differently."
+    a: "Both categories matter. The correction is classification, not ranking by origin alone."
+    b: "External factors demand adaptation, contingency, and influence strategies. They are manageable, differently."
+    c: "Lumping unlike causes hides which ones the organisation can control directly."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

@@ -9,17 +9,17 @@ lang: en
 scenario: "A finance director asks how Azure pay-as-you-go is billed."
 question: "Which statement is correct?"
 options:
-  - { id: a, text: "A fixed fee per year regardless of use" }
+  - { id: a, text: "You pay for the resources you use, when you use them" }
   - { id: b, text: "An upfront payment for hardware" }
-  - { id: c, text: "A charge per employee" }
-  - { id: d, text: "You pay for the resources you use, when you use them" }
-answer: [d]
+  - { id: c, text: "A fixed fee per year regardless of use" }
+  - { id: d, text: "A charge per employee" }
+answer: [a]
 explanation:
   correct: "The consumption-based model charges for actual usage with no upfront cost."
   wrong:
-    a: "That is a subscription licence model."
     b: "That is capital expenditure on-premises."
-    c: "Not how Azure resources are billed."
+    c: "That is a subscription licence model."
+    d: "Not how Azure resources are billed."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/
     title: "Describe cloud computing (Microsoft Learn training module)"

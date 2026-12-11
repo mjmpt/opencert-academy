@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.10]
 lang: en
 title: "Configuring Vector Search for embeddings count, update frequency, latency, and cost"
-summary: "['Embedding count is arithmetic from chunks and model dimension.', 'Update cadence chooses sync patterns and honest staleness windows.', 'Latency is protected by capacity allocation between workload classes.', 'Cost spans storage, sync, queries, and episodic rebuilds.', 'Configuration records trade offs across all four drivers together.']"
+summary: "Embedding count is arithmetic from chunks and model dimension. Update cadence chooses sync patterns and honest staleness windows. Latency is protected by capacity allocation between workload classes. Cost spans storage, sync, queries, and episodic rebuilds. Configuration records trade offs across all four drivers together."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/create-ai-search

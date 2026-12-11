@@ -4,13 +4,13 @@ lang: ar
 scenario: "تحتاج أجهزة الهندسة إلى تعيين محرك أقراص شبكي في Azure باستخدام بروتوكول SMB."
 question: "ما هي خدمة التخزين المناسبة؟"
 options:
-  - { id: a, text: "خدمة Azure Blobs" }
-  - { id: b, text: "خدمة Azure Files" }
-  - { id: c, text: "خدمة Azure Queues" }
-  - { id: d, text: "خدمة Azure Tables" }
+  - { id: a, text: "خدمة Azure Files" }
+  - { id: b, text: "خدمة Azure Tables" }
+  - { id: c, text: "خدمة Azure Blobs" }
+  - { id: d, text: "خدمة Azure Queues" }
 explanation:
   correct: "توفر Azure Files مشاركات ملفات مُدارة عبر بروتوكولي SMB وNFS."
   wrong:
-    a: "تخزين الكائنات عبر HTTPS."
-    c: "للرسائل."
-    d: "لسجلات NoSQL."
+    b: "لسجلات NoSQL."
+    c: "تخزين الكائنات عبر HTTPS."
+    d: "للرسائل."

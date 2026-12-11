@@ -10,15 +10,15 @@ lang: en
 scenario: "A route shows Accepted False with hostname conflict reasons."
 question: "Where should diagnosis start?"
 options:
-  - { id: a, text: "Restarting backend pods immediately" }
-  - { id: b, text: "Reading HTTPRoute parent status conditions and listener hostnames" }
+  - { id: a, text: "Reading HTTPRoute parent status conditions and listener hostnames" }
+  - { id: b, text: "Restarting backend pods immediately" }
   - { id: c, text: "Deleting the GatewayClass" }
   - { id: d, text: "Checking StorageClass provisioners" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Gateway API status conditions explain acceptance and conflicts deterministically before any restart guesses."
   wrong:
-    a: "Backend restarts do not fix listener hostname conflicts."
+    b: "Backend restarts do not fix listener hostname conflicts."
     c: "GatewayClass deletion destroys the implementation selection for all routes."
     d: "Storage is unrelated to route attachment semantics."
 sources:

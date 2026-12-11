@@ -10,17 +10,17 @@ lang: en
 scenario: "A software vendor unbundles features into selectable modules. A buyer adds a support module but not the hosting module, then blames the vendor when hosting fails."
 question: "Which statement explains the accountability problem?"
 options:
-  - { id: a, text: "Unbundling removes all provider accountability" }
-  - { id: b, text: "When parts of an offering are sourced separately, the service relationship becomes complex and accountability for outcomes must be governed explicitly across providers" }
-  - { id: c, text: "The buyer solely owns outcomes once modules are selectable" }
-  - { id: d, text: "Service offerings require a single provider by definition" }
-answer: [b]
+  - { id: a, text: "Service offerings require a single provider by definition" }
+  - { id: b, text: "The buyer solely owns outcomes once modules are selectable" }
+  - { id: c, text: "When parts of an offering are sourced separately, the service relationship becomes complex and accountability for outcomes must be governed explicitly across providers" }
+  - { id: d, text: "Unbundling removes all provider accountability" }
+answer: [c]
 explanation:
   correct: "Selectable components split provision across parties. Outcome accountability then needs explicit governance across the providers involved."
   wrong:
-    a: "Selectable modules increase the need for clear accountability. They do not remove it."
-    c: "The buyer owns its part of the relationship, but provider responsibilities for their parts remain."
-    d: "Offerings can combine resources from several providers. Governance makes that workable."
+    a: "Offerings can combine resources from several providers. Governance makes that workable."
+    b: "The buyer owns its part of the relationship, but provider responsibilities for their parts remain."
+    d: "Selectable modules increase the need for clear accountability. They do not remove it."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

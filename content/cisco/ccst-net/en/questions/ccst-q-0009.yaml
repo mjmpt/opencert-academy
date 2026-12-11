@@ -10,16 +10,16 @@ scenario: "A laptop has a Bluetooth headset, joins office Wi-Fi, and opens a clo
 question: "Which pairing is correct for Bluetooth and Wi-Fi in this story?"
 options:
   - { id: a, text: "Bluetooth is PAN and Wi-Fi is WLAN" }
-  - { id: b, text: "Bluetooth is WAN and Wi-Fi is MAN" }
+  - { id: b, text: "Both are CAN links" }
   - { id: c, text: "Bluetooth is WLAN and Wi-Fi is PAN" }
-  - { id: d, text: "Both are CAN links" }
+  - { id: d, text: "Bluetooth is WAN and Wi-Fi is MAN" }
 answer: [a]
 explanation:
   correct: "Bluetooth covers personal range around the user, and Wi-Fi provides wireless LAN access inside the site."
   wrong:
-    b: "Neither technology in that pairing matches its scope definition."
+    b: "CAN joins several buildings of one campus and does not describe these local links."
     c: "The scopes for the two technologies are swapped."
-    d: "CAN joins several buildings of one campus and does not describe these local links."
+    d: "Neither technology in that pairing matches its scope definition."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Durante uma queda da banda larga, celulares continuam lendo e-mails hospedados pela rede móvel enquanto o servidor local de registros do escritório continua funcionando localmente. Funcionários em home office perdem o acesso via VPN aos registros."
 question: "Quais duas explicações correspondem ao escopo de implantação? (Escolha duas.)"
 options:
-  - { id: a, text: "Os celulares contornam o caminho de banda larga com falha para alcançar o provedor SaaS" }
+  - { id: a, text: "Os dados móveis comprovam que a LAN do escritório está saudável" }
   - { id: b, text: "O servidor local de registros funciona pela LAN ativa, enquanto a VPN residencial depende da banda larga" }
   - { id: c, text: "A LAN está fora do ar porque o e-mail hospedado está inacessível no escritório" }
-  - { id: d, text: "Os dados móveis comprovam que a LAN do escritório está saudável" }
+  - { id: d, text: "Os celulares contornam o caminho de banda larga com falha para alcançar o provedor SaaS" }
 explanation:
   correct: "Os caminhos variam conforme a implantação. A rede celular alcança o SaaS diretamente, o tráfego da LAN permanece local e a VPN residencial atravessa o link de banda larga com falha."
   wrong:
+    a: "O sucesso na rede celular não diz nada sobre a saúde da LAN do escritório."
     c: "A falha do e-mail hospedado no escritório reflete o caminho da banda larga, enquanto o funcionamento do servidor local prova que parte da LAN opera."
-    d: "O sucesso na rede celular não diz nada sobre a saúde da LAN do escritório."

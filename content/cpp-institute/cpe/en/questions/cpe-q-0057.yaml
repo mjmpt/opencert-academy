@@ -20,17 +20,17 @@ scenario: |
 question: What is the problem with reading `*p` after the `for` loop?
 options:
   - { id: a, text: "Reallocation during `push_back()` invalidated `p`, so `*p` dereferences a dangling pointer and causes undefined behavior." }
-  - { id: b, text: "Calling `v.data()` on a vector with 2 elements returns `nullptr`, so `*p` always crashes." }
-  - { id: c, text: "`v.data()` returns a copy of the array, so `*p` prints `1` even after reallocation." }
-  - { id: d, text: "`push_back()` throws `std::length_error` whenever `p` is still in scope." }
+  - { id: b, text: "`push_back()` throws `std::length_error` whenever `p` is still in scope." }
+  - { id: c, text: "Calling `v.data()` on a vector with 2 elements returns `nullptr`, so `*p` always crashes." }
+  - { id: d, text: "`v.data()` returns a copy of the array, so `*p` prints `1` even after reallocation." }
 answer:
   - a
 explanation:
   correct: "When `push_back()` causes `v.size()` to exceed `v.capacity()`, the vector allocates a new heap buffer, moves the elements, and frees the old buffer. The saved pointer `p` still points to the freed buffer, making `*p` undefined behavior."
   wrong:
-    b: "On a non-empty vector `{1, 2}`, `v.data()` returns a valid pointer to `v[0]`, not `nullptr`."
-    c: "`v.data()` returns a direct pointer into the vector's internal buffer, never a copy."
-    d: "`std::vector` has no awareness of saved raw pointers and does not throw `std::length_error` on normal growth."
+    b: "`std::vector` has no awareness of saved raw pointers and does not throw `std::length_error` on normal growth."
+    c: "On a non-empty vector `{1, 2}`, `v.data()` returns a valid pointer to `v[0]`, not `nullptr`."
+    d: "`v.data()` returns a direct pointer into the vector's internal buffer, never a copy."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: Microsoft Learn vector class reference

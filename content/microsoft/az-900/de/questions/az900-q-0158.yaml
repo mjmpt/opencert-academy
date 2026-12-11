@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Architekt listet die Vorteile von Infrastructure as Code auf."
 question: "Was ist ein Vorteil?"
 options:
-  - { id: a, text: "Es macht Zugangssteuerung überflüssig" }
+  - { id: a, text: "Es verhindert das Anwenden von Richtlinien" }
   - { id: b, text: "Es macht jede Bereitstellung kostenlos" }
-  - { id: c, text: "Es verhindert das Anwenden von Richtlinien" }
+  - { id: c, text: "Es macht Zugangssteuerung überflüssig" }
   - { id: d, text: "Wiederholbare, konsistente Bereitstellungen unter Versionskontrolle" }
 explanation:
   correct: "IaC bietet Wiederholbarkeit, Konsistenz und Änderungshistorie."
   wrong:
-    a: "ARM wendet weiterhin RBAC an."
+    a: "Richtlinien gelten weiterhin."
     b: "Ressourcen kosten nach wie vor Geld."
-    c: "Richtlinien gelten weiterhin."
+    c: "ARM wendet weiterhin RBAC an."

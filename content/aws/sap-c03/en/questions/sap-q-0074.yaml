@@ -9,17 +9,17 @@ lang: en
 scenario: "Shared NAT gateways and load balancers serve five products. Finance and engineering argue monthly because allocation splits are decided ad hoc."
 question: "What resolves the dispute durably?"
 options:
-  - { id: a, text: "Allocate shared costs by a documented usage driver such as processed GB or request counts, recorded in the architecture and finance agreement" }
+  - { id: a, text: "Let each team report its own estimate of the shared split" }
   - { id: b, text: "Allocate all shared cost to the largest product by revenue opinion" }
   - { id: c, text: "Exclude shared network cost from chargeback permanently" }
-  - { id: d, text: "Let each team report its own estimate of the shared split" }
-answer: [a]
+  - { id: d, text: "Allocate shared costs by a documented usage driver such as processed GB or request counts, recorded in the architecture and finance agreement" }
+answer: [d]
 explanation:
   correct: "A documented driver tied to measurable usage makes shared allocation reproducible and eliminates monthly renegotiation."
   wrong:
+    a: "Self estimates recreate the dispute the allocation system exists to end."
     b: "Revenue opinion is not a usage driver and shifts cost unfairly between products."
     c: "Excluding shared cost hides a major meter and breaks reconciliation to the bill."
-    d: "Self estimates recreate the dispute the allocation system exists to end."
 sources:
   - url: https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-ce.html
     title: "AWS Cost Management and Cost Explorer (AWS)"

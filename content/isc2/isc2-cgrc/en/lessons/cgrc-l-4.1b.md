@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-4.1]
 lang: en
 title: "Implementation planning details: roadmaps, milestones and workforce"
-summary: "['Roadmaps succeed on verifiable outcomes and honest buffers.', 'Operational calendars and vendor capacity shape real dates.', 'Workforce adoption determines whether controls operate.', 'Contracts must secure critical vendor dependencies.', 'Fallbacks with expiry keep delays governable.']"
+summary: "Roadmaps succeed on verifiable outcomes and honest buffers. Operational calendars and vendor capacity shape real dates. Workforce adoption determines whether controls operate. Contracts must secure critical vendor dependencies. Fallbacks with expiry keep delays governable."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

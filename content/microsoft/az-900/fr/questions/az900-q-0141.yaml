@@ -4,13 +4,13 @@ lang: fr
 scenario: "Deux machines virtuelles identiques s'exécutent dans différentes régions Azure et ont des coûts différents."
 question: "Quel facteur de coût explique cela ?"
 options:
-  - { id: a, text: "Géographie (région)" }
+  - { id: a, text: "Verrous de ressources" }
   - { id: b, text: "Balises" }
-  - { id: c, text: "Verrous de ressources" }
+  - { id: c, text: "Géographie (région)" }
   - { id: d, text: "Groupes d'administration" }
 explanation:
   correct: "Les prix varient selon la région en raison des coûts locaux et d'autres facteurs."
   wrong:
+    a: "Aucun effet sur le coût."
     b: "Les balises ne modifient pas les prix."
-    c: "Aucun effet sur le coût."
     d: "Organisation uniquement."

@@ -5,12 +5,12 @@ scenario: "Um regulador pergunta como a redação de cartas a clientes por IA é
 question: "Qual conceito do ITIL (Version 5) isso demonstra? (Escolha uma.)"
 options:
   - { id: a, text: "Apenas mapeamento de fluxos de valor" }
-  - { id: b, text: "Governança de IA: responsabilidade, políticas, níveis de risco e evidência direcionando o uso de IA dentro da governança" }
-  - { id: c, text: "Um princípio orientador sem papel de governança" }
+  - { id: b, text: "Um princípio orientador sem papel de governança" }
+  - { id: c, text: "Governança de IA: responsabilidade, políticas, níveis de risco e evidência direcionando o uso de IA dentro da governança" }
   - { id: d, text: "Apenas gerenciamento de fornecedores" }
 explanation:
   correct: "Governança de IA direciona e controla o uso de IA por meio de responsabilidades, políticas baseadas em risco e evidência, integrada à governança organizacional."
   wrong:
     a: "Mapeamento mostra o fluxo. Ele não governa níveis de risco nem responsabilidade."
-    c: "Princípios informam o julgamento. Registros e níveis são mecanismos de governança."
+    b: "Princípios informam o julgamento. Registros e níveis são mecanismos de governança."
     d: "Controles de fornecedores importam para provedores de modelos, mas casos de uso internos também precisam de governança."

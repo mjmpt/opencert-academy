@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Em um contrato, a diretora financeira assina e financia um serviço, sua equipe de folha de pagamento o usa diariamente e o fornecedor o opera. Um novo analista precisa nomear os três papéis da relação."
 question: "Qual nomeação está correta? (Escolha uma.)"
 options:
-  - { id: a, text: "O operador é o patrocinador, o financiador é o usuário e a equipe é o cliente" }
+  - { id: a, text: "Patrocinador, cliente e usuário são o mesmo papel em todo contrato" }
   - { id: b, text: "A diretora financeira é a autoridade de patrocinador e cliente, a equipe de folha de pagamento são os usuários e o fornecedor é o provedor de serviço" }
-  - { id: c, text: "Patrocinador, cliente e usuário são o mesmo papel em todo contrato" }
+  - { id: c, text: "O operador é o patrocinador, o financiador é o usuário e a equipe é o cliente" }
   - { id: d, text: "O provedor de serviço também é o usuário por definição" }
 explanation:
   correct: "Patrocinadores autorizam e financiam. Clientes especificam e concordam com requisitos. Usuários consomem o serviço no dia a dia. Provedores o fornecem."
   wrong:
-    a: "Os papéis carregam responsabilidades distintas mesmo quando uma pessoa ocupa vários deles."
-    c: "Uma pessoa pode ocupar vários papéis, mas as definições dos papéis permanecem distintas. O cenário os separa claramente."
+    a: "Uma pessoa pode ocupar vários papéis, mas as definições dos papéis permanecem distintas. O cenário os separa claramente."
+    c: "Os papéis carregam responsabilidades distintas mesmo quando uma pessoa ocupa vários deles."
     d: "Provedores possibilitam o uso. Eles não são os consumidores para quem o serviço existe."

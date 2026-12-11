@@ -7,13 +7,13 @@ question: >
   Quel avantage du cloud ces outils illustrent-ils ?
 options:
   - { id: a, text: "La gestion dans le cloud (Management in the cloud)" }
-  - { id: b, text: "La gestion du cloud (Management of the cloud)" }
+  - { id: b, text: "La géodistribution" }
   - { id: c, text: "L'élasticité" }
-  - { id: d, text: "La géodistribution" }
+  - { id: d, text: "La gestion du cloud (Management of the cloud)" }
 explanation:
   correct: >
     La gestion dans le cloud concerne la façon dont vous travaillez avec vos ressources cloud : le portail Web, la ligne de commande, les API et PowerShell.
   wrong:
-    b: La gestion du cloud concerne la gestion des ressources elles-mêmes, telles que la mise à l'échelle automatique, les modèles et la surveillance de l'intégrité.
+    b: La géodistribution concerne le déploiement dans plusieurs régions, et non les outils utilisés.
     c: L'élasticité est la mise à l'échelle automatique avec la demande, et non un ensemble d'outils de gestion.
-    d: La géodistribution concerne le déploiement dans plusieurs régions, et non les outils utilisés.
+    d: La gestion du cloud concerne la gestion des ressources elles-mêmes, telles que la mise à l'échelle automatique, les modèles et la surveillance de l'intégrité.

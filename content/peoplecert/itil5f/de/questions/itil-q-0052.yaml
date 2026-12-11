@@ -5,12 +5,12 @@ scenario: "Ein wiederkehrendes Druckversagen wird auf einen Treiberfehler zurüc
 question: "Wie heißt die dokumentierte Ursache zu diesem Zeitpunkt?"
 options:
   - { id: a, text: "Ein Vorfall" }
-  - { id: b, text: "Ein Problem" }
-  - { id: c, text: "Ein bekannter Fehler" }
-  - { id: d, text: "Eine Katastrophe" }
+  - { id: b, text: "Ein bekannter Fehler" }
+  - { id: c, text: "Eine Katastrophe" }
+  - { id: d, text: "Ein Problem" }
 explanation:
   correct: "Sobald ein Problem untersucht ist und seine Ursache mit einer Umgehung dokumentiert ist, ist der Datensatz ein bekannter Fehler, bis die dauerhafte Korrektur eintrifft."
   wrong:
     a: "Jedes Druckversagen ist ein Vorfall. Die dokumentierte zugrunde liegende Ursache ist der bekannte Fehler."
-    b: "Problem ist die Untersuchung von Vorfällen. Bekannter Fehler ist der Zustand nach Aufzeichnung der Grundursache."
-    d: "Katastrophe beschreibt extreme Störung. Das Szenario ist ein eingedämmter wiederkehrender Fehler."
+    c: "Katastrophe beschreibt extreme Störung. Das Szenario ist ein eingedämmter wiederkehrender Fehler."
+    d: "Problem ist die Untersuchung von Vorfällen. Bekannter Fehler ist der Zustand nach Aufzeichnung der Grundursache."

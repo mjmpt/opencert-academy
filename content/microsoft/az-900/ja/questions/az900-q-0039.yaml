@@ -4,13 +4,13 @@ lang: ja
 scenario: "ある研究室では、3D モデルを一晩かけてレンダリングしています。ジョブは進捗状況を頻繁に保存するため、作業を失うことなく停止および再起動できます。研究室では、可能な限り低いコンピュート価格を望んでおり、VM が短期間で削除されても気にしません。"
 question: "どの価格オプションが最も適していますか。"
 options:
-  - { id: a, text: "Azure Spot 仮想マシン" }
+  - { id: a, text: "Azure Hybrid Benefit" }
   - { id: b, text: "3 年間の予約" }
   - { id: c, text: "割引なしの従量課金制 VM" }
-  - { id: d, text: "Azure Hybrid Benefit" }
+  - { id: d, text: "Azure Spot 仮想マシン" }
 explanation:
   correct: "Spot VM は、大幅な割引価格で予備の Azure 容量を使用します。Azure は容量を再度必要とするようになったときにそれらを削除できるため、再起動可能なバッチやレンダリング ジョブなどの中断可能な作業に適しています。"
   wrong:
+    a: "Azure Hybrid Benefit は、既存の Windows Server または SQL Server ライセンスを再利用します。シナリオにはライセンスに関する記述はありません。"
     b: "予約は、一晩のジョブではなく、何年も常時稼働する VM に適しています。"
     c: "従量課金制は機能しますが、中断できる作業に対してはスポットよりも費用がかかります。"
-    d: "Azure Hybrid Benefit は、既存の Windows Server または SQL Server ライセンスを再利用します。シナリオにはライセンスに関する記述はありません。"

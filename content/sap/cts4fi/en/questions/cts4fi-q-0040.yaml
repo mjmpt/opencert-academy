@@ -11,16 +11,16 @@ scenario: "A valuation run finished but balances did not change."
 question: "Which step was omitted?"
 options:
   - { id: a, text: "Proposal review only" }
-  - { id: b, text: "Transfer of the agreed valuation to the general ledger" }
+  - { id: b, text: "Number range assignment" }
   - { id: c, text: "Posting period creation" }
-  - { id: d, text: "Number range assignment" }
-answer: [b]
+  - { id: d, text: "Transfer of the agreed valuation to the general ledger" }
+answer: [d]
 explanation:
   correct: "Runs propose calculations. Transfer generates the adjustment postings with reversal dating."
   wrong:
     a: "Review precedes transfer and alone changes nothing."
+    b: "Identity intervals do not post valuation amounts."
     c: "Periods already existed for run execution."
-    d: "Identity intervals do not post valuation amounts."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

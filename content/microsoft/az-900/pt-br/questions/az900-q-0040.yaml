@@ -8,10 +8,10 @@ scenario: >
 question: >
   O que a Microsoft publica para declarar esse compromisso em cada serviço?
 options:
-  - { id: a, text: "Um acordo de nível de serviço (SLA)" }
-  - { id: b, text: "Uma recomendação do Azure Advisor" }
-  - { id: c, text: "Um bloqueio de recurso" }
-  - { id: d, text: "Uma estimativa da calculadora de preços" }
+  - { id: a, text: "Um bloqueio de recurso" }
+  - { id: b, text: "Uma estimativa da calculadora de preços" }
+  - { id: c, text: "Um acordo de nível de serviço (SLA)" }
+  - { id: d, text: "Uma recomendação do Azure Advisor" }
 explanation:
   correct: >
     Um acordo de nível de serviço declara o tempo no ar com que a Microsoft se
@@ -19,6 +19,6 @@ explanation:
     se ele não for cumprido. Os desenhos de alta disponibilidade buscam atingi-lo ou
     superá-lo.
   wrong:
-    b: "O Advisor dá recomendações sobre os seus recursos. Não é um compromisso contratual."
-    c: "Um bloqueio de recurso impede exclusão ou alteração. Ele não diz nada sobre tempo no ar."
-    d: "A calculadora de preços estima custos, não disponibilidade."
+    a: "Um bloqueio de recurso impede exclusão ou alteração. Ele não diz nada sobre tempo no ar."
+    b: "A calculadora de preços estima custos, não disponibilidade."
+    d: "O Advisor dá recomendações sobre os seus recursos. Não é um compromisso contratual."

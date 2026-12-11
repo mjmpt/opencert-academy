@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-2.2]
 lang: en
 title: "Filtering extraneous content that degrades RAG quality"
-summary: "['Boilerplate pollutes embeddings, rankings, prompts, and citations.', 'Corpus wide repetition identifies most removable lines safely.', 'Admission rules and within document filters are different layers.', 'Log removed patterns and review them before trusting the filter.', 'Prompt wording cannot undo preparation that admitted junk.']"
+summary: "Boilerplate pollutes embeddings, rankings, prompts, and citations. Corpus wide repetition identifies most removable lines safely. Admission rules and within document filters are different layers. Log removed patterns and review them before trusting the filter. Prompt wording cannot undo preparation that admitted junk."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag

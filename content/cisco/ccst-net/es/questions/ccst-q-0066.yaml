@@ -4,12 +4,12 @@ lang: es
 scenario: "Falta una subred remota en un switch de sucursal. El ingeniero solicita evidencia de rutas y contexto de identidad del dispositivo."
 question: "¿Qué dos comandos son más relevantes? (Elija dos.)"
 options:
-  - { id: a, text: "show ip route para prefijos y siguientes saltos" }
-  - { id: b, text: "show version para modelo, software y tiempo de actividad" }
-  - { id: c, text: "show ip interface brief solo para estados de enlace" }
-  - { id: d, text: "show mac address-table solo para aprendizaje de hosts" }
+  - { id: a, text: "show ip interface brief solo para estados de enlace" }
+  - { id: b, text: "show mac address-table solo para aprendizaje de hosts" }
+  - { id: c, text: "show ip route para prefijos y siguientes saltos" }
+  - { id: d, text: "show version para modelo, software y tiempo de actividad" }
 explanation:
   correct: "Las tablas de rutas explican el reenvío de subredes y la salida de version determina la identidad del dispositivo y el contexto de reinicio."
   wrong:
-    c: "Interface brief ayudaría con fallas de enlace, pero no proporciona la tabla de rutas solicitada."
-    d: "Las tablas MAC demuestran hosts aprendidos y no reemplazan la evidencia de rutas."
+    a: "Interface brief ayudaría con fallas de enlace, pero no proporciona la tabla de rutas solicitada."
+    b: "Las tablas MAC demuestran hosts aprendidos y no reemplazan la evidencia de rutas."

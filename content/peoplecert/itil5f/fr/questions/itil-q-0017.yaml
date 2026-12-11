@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une annexe de contrat exige un engagement mesurable pour chaque niveau de service. L'analyste doit taper le nom du document qui enregistre les niveaux de service convenus entre fournisseur et consommateur."
 question: "Tapez l'abréviation de l'accord qui enregistre les niveaux de service : ____"
 options:
-  - { id: a, text: "SLA" }
+  - { id: a, text: "UC" }
   - { id: b, text: "OLA" }
-  - { id: c, text: "UC" }
-  - { id: d, text: "KPI" }
+  - { id: c, text: "KPI" }
+  - { id: d, text: "SLA" }
 explanation:
   correct: "Un SLA enregistre les niveaux de service convenus entre un fournisseur de service et un consommateur."
   wrong:
+    a: "Un contrat sous-jacent est conclu avec un fournisseur. Il soutient, mais n'est pas, l'accord du consommateur."
     b: "Un accord de niveau opérationnel est interne entre les équipes du fournisseur. La question demande l'accord du consommateur."
-    c: "Un contrat sous-jacent est conclu avec un fournisseur. Il soutient, mais n'est pas, l'accord du consommateur."
-    d: "Un KPI mesure la performance. Le document d'accord est le SLA."
+    c: "Un KPI mesure la performance. Le document d'accord est le SLA."

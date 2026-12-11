@@ -4,13 +4,13 @@ lang: it
 scenario: "Un rivenditore dispone di un sistema stabile in sede ma necessita di capacità extra in Azure durante il picco delle festività."
 question: "Quale modello supporta questo modello di \"espansione verso il cloud\" (burst to the cloud)?"
 options:
-  - { id: a, text: "Cloud ibrido" }
-  - { id: b, text: "Solo cloud privato" }
+  - { id: a, text: "Solo cloud privato" }
+  - { id: b, text: "In sede (on-premises) con acquisto di altri server per il picco" }
   - { id: c, text: "Solo cloud pubblico" }
-  - { id: d, text: "In sede (on-premises) con acquisto di altri server per il picco" }
+  - { id: d, text: "Cloud ibrido" }
 explanation:
   correct: "Il cloud ibrido consente ai sistemi in sede di utilizzare la capacità del cloud pubblico quando la domanda aumenta."
   wrong:
-    b: "Nessun accesso a capacità pubblica aggiuntiva."
+    a: "Nessun accesso a capacità pubblica aggiuntiva."
+    b: "Spesa in conto capitale, non un modello di cloud."
     c: "Il sistema di base rimane in sede."
-    d: "Spesa in conto capitale, non un modello di cloud."

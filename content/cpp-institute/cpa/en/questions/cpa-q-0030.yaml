@@ -10,16 +10,16 @@ scenario: "A settings handle must stay bound to one object while still updating 
 question: "Which statement compiles for a variable declared as int* const fixed = &value;?"
 options:
   - { id: a, text: "*fixed = 20;" }
-  - { id: b, text: "fixed = &other;" }
+  - { id: b, text: "None of these compile" }
   - { id: c, text: "fixed = nullptr;" }
-  - { id: d, text: "None of these compile" }
+  - { id: d, text: "fixed = &other;" }
 answer: [a]
 explanation:
   correct: "A const pointer forbids reseating the pointer variable but still permits writes to the pointee through dereference."
   wrong:
-    b: "Reseating a const pointer variable is forbidden after its initialisation."
+    b: "Writing through dereference is allowed because const applies to the pointer variable, not to the pointee."
     c: "Assigning nullptr reseats the pointer variable, which the const qualifier forbids."
-    d: "Writing through dereference is allowed because const applies to the pointer variable, not to the pointee."
+    d: "Reseating a const pointer variable is forbidden after its initialisation."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"

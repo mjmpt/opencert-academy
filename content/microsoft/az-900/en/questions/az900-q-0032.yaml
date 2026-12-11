@@ -14,20 +14,20 @@ scenario: >
 question: >
   Which service should the team use?
 options:
-  - { id: a, text: "Azure Arc" }
+  - { id: a, text: "Azure Migrate" }
   - { id: b, text: "Azure Virtual Desktop" }
-  - { id: c, text: "Azure Migrate" }
-  - { id: d, text: "Azure Cloud Shell" }
-answer: [a]
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
+answer: [d]
 explanation:
   correct: >
     Azure Arc extends Azure management to servers, Kubernetes clusters and SQL
     Server instances outside Azure, so they can be organized, governed and
     monitored like Azure resources.
   wrong:
+    a: Azure Migrate moves servers into Azure; the servers here stay in the stores.
     b: Azure Virtual Desktop delivers Windows desktops from Azure. It does not manage store servers.
-    c: Azure Migrate moves servers into Azure; the servers here stay in the stores.
-    d: Cloud Shell is a browser-based shell for running commands, not a way to project servers into Azure.
+    c: Cloud Shell is a browser-based shell for running commands, not a way to project servers into Azure.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-arc/overview

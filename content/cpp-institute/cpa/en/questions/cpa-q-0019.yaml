@@ -9,17 +9,17 @@ lang: en
 scenario: "Checked access is requested at index 9 for a string of size 4."
 question: "Type the exception type thrown by at for that access, written as its qualified standard name without angle brackets."
 options:
-  - { id: a, text: "std::out_of_range" }
-  - { id: b, text: "std::range_error" }
-  - { id: c, text: "std::runtime_error" }
-  - { id: d, text: "segfault" }
-answer: [a]
+  - { id: a, text: "std::runtime_error" }
+  - { id: b, text: "segfault" }
+  - { id: c, text: "std::range_error" }
+  - { id: d, text: "std::out_of_range" }
+answer: [d]
 explanation:
   correct: "at performs bounds checking and throws std::out_of_range when the index is beyond the valid range."
   wrong:
-    b: "std::range_error is a different standard exception and is not the type thrown by string at."
-    c: "The checked access failure is reported as out_of_range, a logic error type, not runtime_error."
-    d: "A segfault is a crash outcome, not an exception type, and at checks the index before accessing storage."
+    a: "The checked access failure is reported as out_of_range, a logic error type, not runtime_error."
+    b: "A segfault is a crash outcome, not an exception type, and at checks the index before accessing storage."
+    c: "std::range_error is a different standard exception and is not the type thrown by string at."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/basic-concepts-cpp
     title: "Basic Concepts (Microsoft Learn)"

@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-6.4]
 lang: en
 title: "Network security architecture: zones, remote access and secure paths"
-summary: "['Network security architecture places controls along paths between trust zones.', 'Remote access should authenticate users and devices before reaching internal services.', 'Management paths need separate protection because they control every other path.', 'Egress filtering limits data theft and malware command paths from inside.', 'Architecture records flows, owners and failure behaviour for each crossing.']"
+summary: "Network security architecture places controls along paths between trust zones. Remote access should authenticate users and devices before reaching internal services. Management paths need separate protection because they control every other path. Egress filtering limits data theft and malware command paths from inside. Architecture records flows, owners and failure behaviour for each crossing."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final

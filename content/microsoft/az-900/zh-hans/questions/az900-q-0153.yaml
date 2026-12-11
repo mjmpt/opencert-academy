@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "借用笔记本电脑的管理员需要一个已登录 Azure CLI 且无需安装任何内容的命令行。"
 question: "他们应该使用什么？"
 options:
-  - { id: a, text: "Azure Cloud Shell" }
-  - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "Azure Data Box" }
+  - { id: b, text: "Storage Explorer" }
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Cloud Shell 是一个内置 Bash 或 PowerShell 以及准备就绪工具且已通过身份验证的浏览器 shell。"
   wrong:
-    b: "用于混合管理。"
-    c: "用于离线传输。"
-    d: "需要安装的桌面应用程序。"
+    a: "用于离线传输。"
+    b: "需要安装的桌面应用程序。"
+    d: "用于混合管理。"

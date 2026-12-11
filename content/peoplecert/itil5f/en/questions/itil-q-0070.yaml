@@ -10,17 +10,17 @@ lang: en
 scenario: "A provider buys a stronger model and declares its AI maturity high. Staff still lack data rules, review habits, or quality measures for AI output."
 question: "Why is the maturity claim wrong?"
 options:
-  - { id: a, text: "Maturity is measured by model price" }
-  - { id: b, text: "AI maturity is about governed, measured, routine organisational use. Tooling alone does not establish it" }
-  - { id: c, text: "Maturity applies only to suppliers" }
-  - { id: d, text: "Routine use lowers maturity" }
-answer: [b]
+  - { id: a, text: "Routine use lowers maturity" }
+  - { id: b, text: "Maturity is measured by model price" }
+  - { id: c, text: "AI maturity is about governed, measured, routine organisational use. Tooling alone does not establish it" }
+  - { id: d, text: "Maturity applies only to suppliers" }
+answer: [c]
 explanation:
   correct: "Maturity describes organisational capability: standards, skills, measures, and ownership around AI use. A model purchase changes none of those by itself."
   wrong:
-    a: "Spend measures procurement, not capability maturity."
-    c: "Providers and consumers both exhibit maturity in how they use AI."
-    d: "Governed routine use is the substance of higher maturity."
+    a: "Governed routine use is the substance of higher maturity."
+    b: "Spend measures procurement, not capability maturity."
+    d: "Providers and consumers both exhibit maturity in how they use AI."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

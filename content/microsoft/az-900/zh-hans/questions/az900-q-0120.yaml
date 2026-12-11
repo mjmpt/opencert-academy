@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "团队希望为高级块 Blob 账户配置地缘冗余存储。"
 question: "下列哪项是正确的？"
 options:
-  - { id: a, text: "高级账户支持所有冗余选项" }
-  - { id: b, text: "高级账户支持 LRS 和 ZRS，不支持地缘冗余" }
-  - { id: c, text: "高级账户仅支持 GRS" }
-  - { id: d, text: "冗余不是在账户级别设置的" }
+  - { id: a, text: "冗余不是在账户级别设置的" }
+  - { id: b, text: "高级账户仅支持 GRS" }
+  - { id: c, text: "高级账户支持 LRS 和 ZRS，不支持地缘冗余" }
+  - { id: d, text: "高级账户支持所有冗余选项" }
 explanation:
   correct: "高级存储账户类型仅支持本地冗余和区域冗余选项。"
   wrong:
-    a: "它们不支持。"
-    c: "错误。"
-    d: "冗余是账户设置。"
+    a: "冗余是账户设置。"
+    b: "错误。"
+    d: "它们不支持。"

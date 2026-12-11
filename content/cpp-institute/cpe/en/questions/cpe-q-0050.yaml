@@ -21,18 +21,18 @@ scenario: >
 question: >
   What is printed by `trace(3)`?
 options:
-  - { id: a, text: "321" }
-  - { id: b, text: "123" }
-  - { id: c, text: "0123" }
-  - { id: d, text: "3210" }
-answer: [b]
+  - { id: a, text: "0123" }
+  - { id: b, text: "321" }
+  - { id: c, text: "3210" }
+  - { id: d, text: "123" }
+answer: [d]
 explanation:
   correct: >
     trace(3) calls trace(2), which calls trace(1), which calls trace(0) and returns immediately. As the call stack unwinds, std::cout << n executes in reverse order of the calls: trace(1) prints 1, trace(2) prints 2, and trace(3) prints 3, producing 123.
   wrong:
-    a: 321 would be printed if std::cout << n appeared before trace(n-1); here it appears after the recursive call.
-    c: When n == 0, the base case returns before std::cout << n runs, so 0 is not printed.
-    d: 0 is not printed because of the base case, and printing happens during unwinding (123, not 321).
+    a: When n == 0, the base case returns before std::cout << n runs, so 0 is not printed.
+    b: 321 would be printed if std::cout << n appeared before trace(n-1); here it appears after the recursive call.
+    c: 0 is not printed because of the base case, and printing happens during unwinding (123, not 321).
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp

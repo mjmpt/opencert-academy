@@ -3,7 +3,7 @@ id: sscp-l-3.4
 exam: isc2-sscp
 lang: es
 title: "Operación continua de plataformas de monitorización de seguridad"
-summary: "['La monitorización continua recopila registros, métricas y alertas de sistemas, redes e identidades.', 'Las elecciones de plataforma equilibran cobertura, fidelidad, retención, costo y capacidad de análisis.', 'El contenido de detección necesita ajuste, pruebas y responsabilidad o las alertas se vuelven ruido.', 'La sincronización horaria y la integridad de registros hacen que la evidencia se correlacione entre fuentes.', 'Las operaciones de monitorización incluyen colas de triaje, vías de escalada y comprobaciones de salud de la propia plataforma.']"
+summary: "La monitorización continua recopila registros, métricas y alertas de sistemas, redes e identidades. Las elecciones de plataforma equilibran cobertura, fidelidad, retención, costo y capacidad de análisis. El contenido de detección necesita ajuste, pruebas y responsabilidad o las alertas se vuelven ruido. La sincronización horaria y la integridad de registros hacen que la evidencia se correlacione entre fuentes. Las operaciones de monitorización incluyen colas de triaje, vías de escalada y comprobaciones de salud de la propia plataforma."
 ---
 
 ## Escenario

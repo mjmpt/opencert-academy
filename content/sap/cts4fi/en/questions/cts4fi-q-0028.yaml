@@ -10,17 +10,17 @@ lang: en
 scenario: "Payment terms stamps on a new invoice differ from the purchase agreement."
 question: "Where did the proposed terms originate?"
 options:
-  - { id: a, text: "Payment run parameters at execution" }
-  - { id: b, text: "Vendor master data proposed at entry and reviewable before posting" }
-  - { id: c, text: "Number range interval settings" }
-  - { id: d, text: "Fiscal year variant defaults" }
-answer: [b]
+  - { id: a, text: "Number range interval settings" }
+  - { id: b, text: "Fiscal year variant defaults" }
+  - { id: c, text: "Vendor master data proposed at entry and reviewable before posting" }
+  - { id: d, text: "Payment run parameters at execution" }
+answer: [c]
 explanation:
   correct: "Vendor master payment terms propose onto invoices and remain reviewable at entry."
   wrong:
-    a: "Run parameters select items at payment time, not invoice creation."
-    c: "Intervals assign document numbers only."
-    d: "Variants govern periods, not partner terms."
+    a: "Intervals assign document numbers only."
+    b: "Variants govern periods, not partner terms."
+    d: "Run parameters select items at payment time, not invoice creation."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

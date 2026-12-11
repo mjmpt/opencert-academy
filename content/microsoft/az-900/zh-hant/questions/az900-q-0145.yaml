@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "在資源群組上設定了標籤 CostCenter=4410，但其虛擬機器未顯示該標籤。"
 question: "為什麼？"
 options:
-  - { id: a, text: "標籤不會由資源自動繼承" }
-  - { id: b, text: "虛擬機器不能有標籤" }
+  - { id: a, text: "虛擬機器不能有標籤" }
+  - { id: b, text: "標籤不會由資源自動繼承" }
   - { id: c, text: "標籤僅適用於訂用帳戶" }
   - { id: d, text: "標籤值必須是文字，不能是數字" }
 explanation:
   correct: "預設情況下標籤不會繼承；Azure Policy 可以新增或繼承它們。"
   wrong:
-    b: "它們可以有標籤。"
+    a: "它們可以有標籤。"
     c: "它們也適用於資源和群組。"
     d: "數字是允許的。"

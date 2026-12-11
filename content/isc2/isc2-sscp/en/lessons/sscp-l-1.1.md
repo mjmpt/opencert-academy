@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-1.1]
 lang: en
 title: "Codes of ethics and professional conduct"
-summary: "['A code of ethics sets the professional duties that apply even when a manager asks for the opposite.', 'Public safety, honesty and client interests come before personal or employer advantage.', 'Conflicts of interest must be disclosed early and recorded, not hidden until an audit finds them.', 'Competence matters: accept only work you can do well, and ask for help outside that boundary.', 'Ethical decisions are documented with facts, options considered and the rule applied.']"
+summary: "A code of ethics sets the professional duties that apply even when a manager asks for the opposite. Public safety, honesty and client interests come before personal or employer advantage. Conflicts of interest must be disclosed early and recorded, not hidden until an audit finds them. Competence matters: accept only work you can do well, and ask for help outside that boundary. Ethical decisions are documented with facts, options considered and the rule applied."
 origin: ai-draft
 sources:
   - url: https://www.isc2.org/ethics

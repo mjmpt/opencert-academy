@@ -10,17 +10,17 @@ lang: en
 scenario: "An administrator runs systemctl isolate rescue.target during business hours to diagnose a login fault."
 question: "What immediate effect should they expect?"
 options:
-  - { id: a, text: "Nothing changes until next reboot" }
-  - { id: b, text: "The running system transitions to rescue units now, stopping conflicting services and graphical sessions" }
-  - { id: c, text: "Only the default target changes for next boot" }
-  - { id: d, text: "All user processes are preserved untouched" }
-answer: [b]
+  - { id: a, text: "All user processes are preserved untouched" }
+  - { id: b, text: "Nothing changes until next reboot" }
+  - { id: c, text: "The running system transitions to rescue units now, stopping conflicting services and graphical sessions" }
+  - { id: d, text: "Only the default target changes for next boot" }
+answer: [c]
 explanation:
   correct: "Isolate acts now: systemd stops units outside the rescue target and starts rescue units. Session disruption is the known cost of recovery."
   wrong:
-    a: "Isolate is immediate. Set-default is the next-boot operation."
-    c: "That describes set-default, which isolate does not do."
-    d: "Graphical sessions typically end when their units stop."
+    a: "Graphical sessions typically end when their units stop."
+    b: "Isolate is immediate. Set-default is the next-boot operation."
+    d: "That describes set-default, which isolate does not do."
 sources:
   - url: https://man7.org/linux/man-pages/man1/ssh.1.html
     title: "ssh manual page (man7.org)"

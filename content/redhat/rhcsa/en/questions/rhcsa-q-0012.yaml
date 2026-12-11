@@ -10,17 +10,17 @@ lang: en
 scenario: "Extraction of a vendor tarball over /etc overwrote two live configuration files with older versions."
 question: "Which preventive practice was skipped?"
 options:
-  - { id: a, text: "Listing archive members and extracting to a staging directory first" }
+  - { id: a, text: "Compressing the archive before extraction" }
   - { id: b, text: "Using the v flag during extraction" }
-  - { id: c, text: "Compressing the archive before extraction" }
-  - { id: d, text: "Extracting as a non-root user" }
-answer: [a]
+  - { id: c, text: "Extracting as a non-root user" }
+  - { id: d, text: "Listing archive members and extracting to a staging directory first" }
+answer: [d]
 explanation:
   correct: "Listing members and staging extraction reveals paths and conflicts before live files are touched."
   wrong:
+    a: "Recompressing the source changes nothing about extraction targets."
     b: "Verbose output narrates damage while it happens. It does not prevent it."
-    c: "Recompressing the source changes nothing about extraction targets."
-    d: "Non-root extraction fails differently and still misplaces files."
+    c: "Non-root extraction fails differently and still misplaces files."
 sources:
   - url: https://man7.org/linux/man-pages/man1/tar.1.html
     title: "tar manual page (man7.org)"

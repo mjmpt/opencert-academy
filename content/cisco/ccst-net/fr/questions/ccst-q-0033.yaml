@@ -4,12 +4,12 @@ lang: fr
 scenario: "Une file d'impression échoue pour de nombreux utilisateurs alors que la navigation web fonctionne. La page web de l'imprimante indique un manque de papier après un rechargement."
 question: "Quels deux emplacements doivent être vérifiés en premier ? (Choisissez-en deux.)"
 options:
-  - { id: a, text: "État matériel de l'imprimante et chemin du papier" }
-  - { id: b, text: "Spouleur et file d'impression sur le serveur d'impression ou les clients" }
-  - { id: c, text: "Routage WAN vers Internet" }
-  - { id: d, text: "Appairage Bluetooth sur les téléphones" }
+  - { id: a, text: "Routage WAN vers Internet" }
+  - { id: b, text: "État matériel de l'imprimante et chemin du papier" }
+  - { id: c, text: "Appairage Bluetooth sur les téléphones" }
+  - { id: d, text: "Spouleur et file d'impression sur le serveur d'impression ou les clients" }
 explanation:
   correct: "L'état de disponibilité de l'appareil et les files du spouleur sont les deux étapes spécifiques à l'impression où résident ces pannes."
   wrong:
-    c: "Le routage Internet est mis hors de cause par le bon fonctionnement de la navigation web et ne gère pas l'impression locale."
-    d: "L'appairage Bluetooth des téléphones n'affecte pas les travaux d'impression réseau."
+    a: "Le routage Internet est mis hors de cause par le bon fonctionnement de la navigation web et ne gère pas l'impression locale."
+    c: "L'appairage Bluetooth des téléphones n'affecte pas les travaux d'impression réseau."

@@ -9,17 +9,17 @@ lang: en
 scenario: "Support managers want each customer email tagged with sentiment and with any personal identifiers highlighted before analysts read the message in a shared inbox."
 question: "Which combination from Amazon Comprehend addresses both needs?"
 options:
-  - { id: a, text: "Detect sentiment and detect personally identifiable information, then mask identifiers in the shared copy" }
-  - { id: b, text: "Transcribe the email text to speech and store the audio" }
-  - { id: c, text: "Use Rekognition to label the sender profile picture" }
-  - { id: d, text: "Call Polly to read the email aloud for analysts" }
-answer: [a]
+  - { id: a, text: "Use Rekognition to label the sender profile picture" }
+  - { id: b, text: "Call Polly to read the email aloud for analysts" }
+  - { id: c, text: "Transcribe the email text to speech and store the audio" }
+  - { id: d, text: "Detect sentiment and detect personally identifiable information, then mask identifiers in the shared copy" }
+answer: [d]
 explanation:
   correct: "Comprehend provides sentiment detection and personal data detection in text, allowing masking before wider sharing."
   wrong:
-    b: "Transcribe converts speech to text and is irrelevant to written email tagging."
-    c: "Image labelling does not tag email sentiment or personal identifiers."
-    d: "Polly converts text to speech and adds no classification value here."
+    a: "Image labelling does not tag email sentiment or personal identifiers."
+    b: "Polly converts text to speech and adds no classification value here."
+    c: "Transcribe converts speech to text and is irrelevant to written email tagging."
 sources:
   - url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
     title: "What is Amazon Comprehend (AWS)"

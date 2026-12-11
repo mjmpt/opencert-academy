@@ -7,13 +7,13 @@ question: >
   Manfaat cloud manakah yang diilustrasikan oleh alat-alat ini?
 options:
   - { id: a, text: "Management in the cloud" }
-  - { id: b, text: "Management of the cloud" }
+  - { id: b, text: "Geo-distribution" }
   - { id: c, text: "Elasticity" }
-  - { id: d, text: "Geo-distribution" }
+  - { id: d, text: "Management of the cloud" }
 explanation:
   correct: >
     Management in the cloud berkaitan dengan cara Anda bekerja dengan sumber daya cloud Anda: portal web, command line, API, dan PowerShell.
   wrong:
-    b: Management of the cloud berkaitan dengan pengelolaan sumber daya itu sendiri, seperti autoscaling, template, dan pemantauan kesehatan.
+    b: Geo-distribution adalah tentang menerapkan ke beberapa region, bukan tentang alat yang digunakan.
     c: Elasticity adalah penskalaan otomatis dengan permintaan, bukan sekumpulan alat manajemen.
-    d: Geo-distribution adalah tentang menerapkan ke beberapa region, bukan tentang alat yang digunakan.
+    d: Management of the cloud berkaitan dengan pengelolaan sumber daya itu sendiri, seperti autoscaling, template, dan pemantauan kesehatan.

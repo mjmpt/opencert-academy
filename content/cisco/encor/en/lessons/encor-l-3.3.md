@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-3.3]
 lang: en
 title: "IP services: NTP and PTP time, NAT and PAT, and first hop redundancy"
-summary: "['NTP aligns enterprise clocks and offsets prove log correlation quality.', 'PTP pursues precision synchronization under a grandmaster clock.', 'Static NAT publishes one host and PAT overloads many hosts on few addresses.', 'Translation direction follows inside local to inside global outbound.', 'HSRP and VRRP keep one virtual gateway address across Layer 3 devices.']"
+summary: "NTP aligns enterprise clocks and offsets prove log correlation quality. PTP pursues precision synchronization under a grandmaster clock. Static NAT publishes one host and PAT overloads many hosts on few addresses. Translation direction follows inside local to inside global outbound. HSRP and VRRP keep one virtual gateway address across Layer 3 devices."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc5905.txt

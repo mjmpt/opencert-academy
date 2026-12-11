@@ -10,18 +10,18 @@ lang: en
 scenario: "You are defining a lightweight data record in C++ whose members should be publicly accessible by default."
 question: "Complete the type definition by filling in the missing C++ keyword:\n\n```cpp\n____ Packet {\n    int id;\n    double size;\n};\n```"
 options:
-  - { id: a, text: "struct" }
-  - { id: b, text: "class" }
-  - { id: c, text: "record" }
-  - { id: d, text: "type" }
+  - { id: a, text: "record" }
+  - { id: b, text: "type" }
+  - { id: c, text: "struct" }
+  - { id: d, text: "class" }
 answer:
-  - a
+  - c
 explanation:
   correct: "The struct keyword defines a structure whose members are public by default."
   wrong:
-    b: "The class keyword makes members private by default rather than public."
-    c: "record is not a keyword in standard C++."
-    d: "type is not a C++ keyword for defining structures."
+    a: "record is not a keyword in standard C++."
+    b: "type is not a C++ keyword for defining structures."
+    d: "The class keyword makes members private by default rather than public."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
     title: "struct (C++) | Microsoft Learn"

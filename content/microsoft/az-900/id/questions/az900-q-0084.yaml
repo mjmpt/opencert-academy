@@ -4,13 +4,13 @@ lang: id
 scenario: "Pengembang ingin menyebarkan kode web tanpa mengelola tambalan OS atau perangkat lunak server web."
 question: "Jenis layanan mana yang cocok?"
 options:
-  - { id: a, text: "PaaS" }
-  - { id: b, text: "IaaS" }
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
   - { id: c, text: "On-premises" }
   - { id: d, text: "SaaS" }
 explanation:
   correct: "PaaS menyediakan platform terkelola tempat Anda menyebarkan kode dan penyedia menjalankan OS serta middleware."
   wrong:
-    b: "Mereka harus mengelola OS."
+    a: "Mereka harus mengelola OS."
     c: "Mereka harus mengelola semuanya."
     d: "Aplikasi yang sudah jadi, bukan platform untuk kode mereka."

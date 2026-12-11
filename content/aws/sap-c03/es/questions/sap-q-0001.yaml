@@ -4,13 +4,13 @@ lang: es
 scenario: "Un portal minorista corre en dos servidores dimensionados para picos de diciembre. El tráfico colapsa en diciembre, el hardware permanece inactivo diez meses, y un fallo de disco dejó el catálogo fuera de servicio un día."
 question: "¿Qué rediseño aplica mejor los principios de diseño en la nube a esta carga?"
 options:
-  - { id: a, text: "Mantener los dos servidores y añadir un disco mayor para el volumen del catálogo" }
-  - { id: b, text: "Sustituir los servidores por un balanceador de carga y un grupo de Auto Scaling entre dos Availability Zones, con copias administradas de la base de datos" }
-  - { id: c, text: "Mover ambos servidores sin cambios a instancias EC2 únicas y comprar instancias mayores para diciembre" }
-  - { id: d, text: "Añadir un segundo servidor de oficina y sincronizar archivos entre sitios cada noche" }
+  - { id: a, text: "Mover ambos servidores sin cambios a instancias EC2 únicas y comprar instancias mayores para diciembre" }
+  - { id: b, text: "Añadir un segundo servidor de oficina y sincronizar archivos entre sitios cada noche" }
+  - { id: c, text: "Sustituir los servidores por un balanceador de carga y un grupo de Auto Scaling entre dos Availability Zones, con copias administradas de la base de datos" }
+  - { id: d, text: "Mantener los dos servidores y añadir un disco mayor para el volumen del catálogo" }
 explanation:
   correct: "Los niveles elásticos y sin estado tras un balanceador escalan para picos y se contraen después, y la colocación entre zonas más copias administradas elimina el modo de fallo de un solo disco."
   wrong:
-    a: "Un disco mayor mejora un servidor pero mantiene capacidad fija para picos y un único dominio de fallo."
-    c: "El lift and shift a instancias únicas preserva el dimensionamiento fijo y los únicos puntos de fallo."
-    d: "La sincronización de archivos entre dos servidores no ofrece escalado elástico ni recuperación probada."
+    a: "El lift and shift a instancias únicas preserva el dimensionamiento fijo y los únicos puntos de fallo."
+    b: "La sincronización de archivos entre dos servidores no ofrece escalado elástico ni recuperación probada."
+    d: "Un disco mayor mejora un servidor pero mantiene capacidad fija para picos y un único dominio de fallo."

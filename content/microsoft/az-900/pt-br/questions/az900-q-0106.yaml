@@ -5,12 +5,12 @@ scenario: "200 atendentes de call center precisam de desktops Windows que possam
 question: "Qual serviço se encaixa?"
 options:
   - { id: a, text: "Virtual Machine Scale Sets" }
-  - { id: b, text: "Conjuntos de disponibilidade" }
-  - { id: c, text: "Azure Functions" }
-  - { id: d, text: "Azure Virtual Desktop com Windows multissessão" }
+  - { id: b, text: "Azure Virtual Desktop com Windows multissessão" }
+  - { id: c, text: "Conjuntos de disponibilidade" }
+  - { id: d, text: "Azure Functions" }
 explanation:
   correct: "O Azure Virtual Desktop entrega desktops e apps virtuais, incluindo o Windows multissessão."
   wrong:
     a: "Cargas de servidor."
-    b: "Resiliência para VMs."
-    c: "Código serverless."
+    c: "Resiliência para VMs."
+    d: "Código serverless."

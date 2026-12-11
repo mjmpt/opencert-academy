@@ -4,13 +4,13 @@ lang: es
 scenario: "Un estudiante pregunta cuántas zonas de disponibilidad tiene una región de Azure habilitada para zonas."
 question: "¿Cuál es la respuesta correcta?"
 options:
-  - { id: a, text: "Un mínimo de tres" }
-  - { id: b, text: "Exactamente una" }
-  - { id: c, text: "Exactamente dos" }
+  - { id: a, text: "Exactamente una" }
+  - { id: b, text: "Exactamente dos" }
+  - { id: c, text: "Un mínimo de tres" }
   - { id: d, text: "Siempre diez" }
 explanation:
   correct: "Las regiones habilitadas para zonas tienen un mínimo de tres zonas de disponibilidad separadas."
   wrong:
-    b: "Entonces no habría redundancia entre zonas."
-    c: "Muy pocas."
+    a: "Entonces no habría redundancia entre zonas."
+    b: "Muy pocas."
     d: "No existe esa regla."

@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-6.2]
 lang: en
 title: "Network attacks: reconnaissance, spoofing, denial of service and interception"
-summary: "['Network attacks follow paths from reconnaissance through exploitation to sustained harm.', 'Spoofing and man in the middle attacks subvert address, name or session trust.', 'Denial of service exhausts bandwidth, connections or application resources.', 'Eavesdropping succeeds where traffic lacks encryption or physical protection.', 'Defence pairs attack understanding with segmentation, filtering, monitoring and rate limits.']"
+summary: "Network attacks follow paths from reconnaissance through exploitation to sustained harm. Spoofing and man in the middle attacks subvert address, name or session trust. Denial of service exhausts bandwidth, connections or application resources. Eavesdropping succeeds where traffic lacks encryption or physical protection. Defence pairs attack understanding with segmentation, filtering, monitoring and rate limits."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/94/final

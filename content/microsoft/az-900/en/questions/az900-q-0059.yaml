@@ -14,20 +14,20 @@ scenario: >
 question: >
   Which Azure service receives and processes all three requests?
 options:
-  - { id: a, text: "Azure Resource Manager" }
-  - { id: b, text: "Azure Monitor" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure Service Health" }
-answer: [a]
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure Resource Manager" }
+  - { id: d, text: "Azure Monitor" }
+answer: [c]
 explanation:
   correct: >
     Azure Resource Manager is the deployment and management layer for Azure. The
     portal, PowerShell, the CLI, REST APIs and templates all send their requests to
     it, so results and access checks are consistent whatever tool is used.
   wrong:
-    b: Azure Monitor collects metrics and logs. It does not process deployment requests.
-    c: Domain Services provides managed domain features, not resource deployment.
-    d: Service Health reports on Azure incidents. It does not handle requests.
+    a: Service Health reports on Azure incidents. It does not handle requests.
+    b: Domain Services provides managed domain features, not resource deployment.
+    d: Azure Monitor collects metrics and logs. It does not process deployment requests.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
     title: What is Azure Resource Manager? (Microsoft Learn)

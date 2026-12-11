@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-3.1]
 lang: en
 title: "Scaling a prototype into a production model design"
-summary: "['Prototypes prove signal, designs prove operations.', 'Governed data paths replace convenient extracts.', 'Serving shape follows the caller deadline.', 'Promotion gates protect production traffic.', 'Owners and triggers keep the model alive.']"
+summary: "Prototypes prove signal, designs prove operations. Governed data paths replace convenient extracts. Serving shape follows the caller deadline. Promotion gates protect production traffic. Owners and triggers keep the model alive."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview

@@ -5,12 +5,12 @@ scenario: "用户需要产品描述全文搜索带相关排名。查询现扫描
 question: "哪专用服务适合搜索模式？"
 options:
   - { id: a, text: "Amazon OpenSearch Service 倒排索引全文搜索" }
-  - { id: b, text: "同表扫描更大 RDS 实例" }
-  - { id: c, text: "产品文本 S3 存储类迁移" }
+  - { id: b, text: "产品文本 S3 存储类迁移" }
+  - { id: c, text: "同表扫描更大 RDS 实例" }
   - { id: d, text: "无索引变更 ElastiCache" }
 explanation:
   correct: "OpenSearch 建倒排索引作全文搜索和相关排名，关系扫描无法高效匹配。"
   wrong:
-    b: "扩扫描表不创造基于索引相关搜索。"
-    c: "存储类改对象存储成本而非文本索引行为。"
+    b: "存储类改对象存储成本而非文本索引行为。"
+    c: "扩扫描表不创造基于索引相关搜索。"
     d: "无索引缓存仍需底层慢查询未命中或命中。"

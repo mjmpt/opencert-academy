@@ -12,16 +12,16 @@ question: "Which TWO expressions validly read the key member of n?"
 options:
   - { id: a, text: "p->key" }
   - { id: b, text: "(*p).key" }
-  - { id: c, text: "*p.key" }
-  - { id: d, text: "n->key" }
+  - { id: c, text: "n->key" }
+  - { id: d, text: "*p.key" }
 answer:
   - a
   - b
 explanation:
   correct: "Both p->key and (*p).key dereference the pointer p and access the key member of the Node object."
   wrong:
-    c: "Because the dot operator (.) has higher precedence than *, *p.key is parsed as *(p.key), which fails to compile because p is a pointer."
-    d: "n is a Node object, not a pointer, so the arrow operator (->) cannot be applied to n."
+    c: "n is a Node object, not a pointer, so the arrow operator (->) cannot be applied to n."
+    d: "Because the dot operator (.) has higher precedence than *, *p.key is parsed as *(p.key), which fails to compile because p is a pointer."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
     title: "struct (C++) | Microsoft Learn"

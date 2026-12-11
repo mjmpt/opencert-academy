@@ -11,15 +11,15 @@ scenario: "One pod consumes four times its CPU request while nodes look idle ove
 question: "Which view pair localises the noisy neighbour risk?"
 options:
   - { id: a, text: "Top nodes only" }
-  - { id: b, text: "Top pods sorted by CPU plus describe node allocated resources" }
-  - { id: c, text: "Ingress logs only" }
+  - { id: b, text: "Ingress logs only" }
+  - { id: c, text: "Top pods sorted by CPU plus describe node allocated resources" }
   - { id: d, text: "PVC bound status only" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Pod rankings name the consumer while node allocation footers show reservation pressure beyond instant usage."
   wrong:
     a: "Fleet averages hide individual noisy workloads."
-    c: "Edge logs lack resource accounting detail."
+    b: "Edge logs lack resource accounting detail."
     d: "Binding status says nothing about CPU consumption."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/

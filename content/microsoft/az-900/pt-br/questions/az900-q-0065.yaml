@@ -5,12 +5,12 @@ scenario: "Uma empresa migra seu app de RH de VMs do Azure para um produto SaaS 
 question: "No modelo de responsabilidade compartilhada, qual responsabilidade sempre fica com a empresa?"
 options:
   - { id: a, text: "Aplicar patches no sistema operacional" }
-  - { id: b, text: "A segurança física do datacenter" }
-  - { id: c, text: "Manter o código da aplicação" }
+  - { id: b, text: "Manter o código da aplicação" }
+  - { id: c, text: "A segurança física do datacenter" }
   - { id: d, text: "Os dados, dispositivos, contas e identidades que ela usa" }
 explanation:
   correct: "As informações e os dados, os dispositivos, as contas e as identidades ficam com o cliente em todos os modelos."
   wrong:
     a: "O provedor de SaaS opera o sistema operacional."
-    b: "Sempre é trabalho do provedor."
-    c: "O provedor de SaaS o mantém."
+    b: "O provedor de SaaS o mantém."
+    c: "Sempre é trabalho do provedor."

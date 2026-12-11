@@ -9,10 +9,10 @@ scenario: >
 question: >
   Qual serviço atende a essas necessidades?
 options:
-  - { id: a, text: "Azure File Sync com camada de nuvem (cloud tiering)" }
-  - { id: b, text: "AzCopy executado uma vez em cada campus" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: a, text: "Azure Storage Explorer" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "AzCopy executado uma vez em cada campus" }
+  - { id: d, text: "Azure File Sync com camada de nuvem (cloud tiering)" }
 explanation:
   correct: >
     O Azure File Sync mantém servidores de arquivos Windows sincronizados com um
@@ -20,6 +20,6 @@ explanation:
     frequência no servidor local e deixa o resto só no Azure, enquanto os usuários
     continuam com o servidor de sempre.
   wrong:
-    b: "O AzCopy copia dados, mas uma cópia única não mantém três servidores sincronizados."
-    c: "O Data Box envia dados offline uma vez. Ele não mantém os servidores sincronizados depois."
-    d: "O Storage Explorer é uma ferramenta gráfica para gerenciar armazenamento. Ele não sincroniza servidores de arquivos."
+    a: "O Storage Explorer é uma ferramenta gráfica para gerenciar armazenamento. Ele não sincroniza servidores de arquivos."
+    b: "O Data Box envia dados offline uma vez. Ele não mantém os servidores sincronizados depois."
+    c: "O AzCopy copia dados, mas uma cópia única não mantém três servidores sincronizados."

@@ -11,18 +11,18 @@ scenario: "A spare disk /dev/sdb1 must be initialised as an LVM physical volume.
 question: "Type the pvcreate command for /dev/sdb1: ____"
 options:
   - { id: a, text: "vgcreate /dev/sdb1" }
-  - { id: b, text: "pvcreate /dev/sdb1" }
-  - { id: c, text: "lvcreate /dev/sdb1" }
-  - { id: d, text: "mkfs.lvm /dev/sdb1" }
-answer: [b]
+  - { id: b, text: "mkfs.lvm /dev/sdb1" }
+  - { id: c, text: "pvcreate /dev/sdb1" }
+  - { id: d, text: "lvcreate /dev/sdb1" }
+answer: [c]
 accept:
   - "pvcreate /dev/sdb1"
 explanation:
   correct: "pvcreate writes the LVM physical volume header on the device."
   wrong:
     a: "vgcreate pools physical volumes into a group. The device must be a PV first."
-    c: "lvcreate carves logical volumes from a group."
-    d: "There is no mkfs.lvm filesystem step for PV creation."
+    b: "There is no mkfs.lvm filesystem step for PV creation."
+    d: "lvcreate carves logical volumes from a group."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lvm.8.html
     title: "lvm manual page (man7.org)"

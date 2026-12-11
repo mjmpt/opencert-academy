@@ -3,7 +3,7 @@ id: dbx-l-6.7
 exam: dbx-genai
 lang: pt-br
 title: "Identificar juízes de avaliação que exigem verdade de referência"
-summary: "['Juízes baseados em referência comparam saídas com respostas esperadas conhecidas.', 'Juízes sem referência pontuam propriedades intrínsecas sem respostas esperadas.', 'Pontuadores de código validam estruturas e trajetórias de forma determinística.', 'Verdade de referência obsoleta pode inverter pontuações sobre comportamento novo correto.', 'Conjuntos híbridos combinam classes de juízes com necessidades de fases offline e ao vivo.']"
+summary: "Juízes baseados em referência comparam saídas com respostas esperadas conhecidas. Juízes sem referência pontuam propriedades intrínsecas sem respostas esperadas. Pontuadores de código validam estruturas e trajetórias de forma determinística. Verdade de referência obsoleta pode inverter pontuações sobre comportamento novo correto. Conjuntos híbridos combinam classes de juízes com necessidades de fases offline e ao vivo."
 ---
 ## Cenário
 

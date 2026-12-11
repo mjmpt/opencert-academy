@@ -9,17 +9,17 @@ lang: en
 scenario: "A company must move 70 TB to Azure from a site with a slow internet link."
 question: "What is the best option?"
 options:
-  - { id: a, text: "AzCopy over the existing link" }
-  - { id: b, text: "Storage Explorer uploads" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "AzCopy over the existing link" }
+  - { id: c, text: "Storage Explorer uploads" }
   - { id: d, text: "Azure Data Box" }
 answer: [d]
 explanation:
   correct: "Data Box ships a physical device to move large data offline."
   wrong:
-    a: "Weeks or more."
-    b: "Same link, slower."
-    c: "Still uses the network."
+    a: "Still uses the network."
+    b: "Weeks or more."
+    c: "Same link, slower."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/
     title: "Describe Azure storage services (Microsoft Learn training module)"

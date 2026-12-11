@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma equipe precisa de um laboratório de testes em que instala drivers personalizados e versões específicas do sistema operacional toda semana."
 question: "Qual tipo de serviço se encaixa melhor?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
-  - { id: c, text: "PaaS" }
-  - { id: d, text: "Funções serverless" }
+  - { id: a, text: "Funções serverless" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "SaaS" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "O IaaS serve para cargas que precisam de controle total do sistema operacional."
   wrong:
-    b: "Não dá acesso ao sistema operacional."
-    c: "O sistema operacional é gerenciado e bloqueado."
-    d: "Não há controle do sistema operacional."
+    a: "Não há controle do sistema operacional."
+    b: "O sistema operacional é gerenciado e bloqueado."
+    c: "Não dá acesso ao sistema operacional."

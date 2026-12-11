@@ -10,16 +10,16 @@ scenario: "An Aurora cluster shows high charges. Instance hours are modest, stor
 question: "Which Aurora pricing option should be evaluated for this I/O heavy shape?"
 options:
   - { id: a, text: "Aurora I/O Optimized, trading a higher storage price for removal of per request I/O charges, after modelling the crossover from measured I/O" }
-  - { id: b, text: "Adding more read replicas to absorb I/O charges" }
+  - { id: b, text: "Disabling storage encryption to reduce I/O charges" }
   - { id: c, text: "Moving the cluster to a larger instance shape permanently" }
-  - { id: d, text: "Disabling storage encryption to reduce I/O charges" }
+  - { id: d, text: "Adding more read replicas to absorb I/O charges" }
 answer: [a]
 explanation:
   correct: "I/O Optimized pricing matches clusters where per million I/O charges exceed the storage premium, a crossover computed from measured workload I/O."
   wrong:
-    b: "Replicas add instance and storage cost and do not remove primary I/O request charges."
+    b: "Encryption settings do not remove Aurora I/O pricing mechanics."
     c: "A larger shape raises instance hours without addressing the I/O meter."
-    d: "Encryption settings do not remove Aurora I/O pricing mechanics."
+    d: "Replicas add instance and storage cost and do not remove primary I/O request charges."
 sources:
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
     title: "Amazon Aurora (AWS)"

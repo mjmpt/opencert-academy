@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-2.1]
 lang: en
 title: "Preparing labelled datasets: quality, balance, splits and loading paths"
-summary: "['Label guides and versions are dataset assets.', 'Duplicates and group splits distort evaluation.', 'Rare classes need collection and per class review.', 'Splits should reflect future deployment data.', 'Imports must be reproducible from a manifest.']"
+summary: "Label guides and versions are dataset assets. Duplicates and group splits distort evaluation. Rare classes need collection and per class review. Splits should reflect future deployment data. Imports must be reproducible from a manifest."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/datasets/overview

@@ -9,17 +9,17 @@ lang: en
 scenario: "An architect explains what an availability zone is made of."
 question: "Which statement is correct?"
 options:
-  - { id: a, text: "One rack in a datacenter" }
-  - { id: b, text: "One or more datacenters with independent power, cooling and networking" }
-  - { id: c, text: "Two regions far apart" }
-  - { id: d, text: "A virtual network" }
-answer: [b]
+  - { id: a, text: "One or more datacenters with independent power, cooling and networking" }
+  - { id: b, text: "Two regions far apart" }
+  - { id: c, text: "A virtual network" }
+  - { id: d, text: "One rack in a datacenter" }
+answer: [a]
 explanation:
   correct: "Each availability zone is made up of one or more datacenters."
   wrong:
-    a: "Too small."
-    c: "That is a region pair."
-    d: "A logical construct."
+    b: "That is a region pair."
+    c: "A logical construct."
+    d: "Too small."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
     title: "What are availability zones? (Microsoft Learn)"

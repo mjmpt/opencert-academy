@@ -14,17 +14,17 @@ question: >
   Which two statements are guiding principles of Zero Trust?
 options:
   - { id: a, text: "Verify explicitly, using all available signals" }
-  - { id: b, text: "Trust requests that come from the corporate network" }
+  - { id: b, text: "Give administrators permanent Owner access to avoid delays" }
   - { id: c, text: "Assume breach" }
-  - { id: d, text: "Give administrators permanent Owner access to avoid delays" }
+  - { id: d, text: "Trust requests that come from the corporate network" }
 answer: [a, c]
 explanation:
   correct: >
     Zero Trust rests on three principles: verify explicitly, use least privilege
     access, and assume breach.
   wrong:
-    b: Trusting the corporate network by default is the old perimeter model that Zero Trust replaces.
-    d: Permanent broad access breaks the least privilege principle.
+    b: Permanent broad access breaks the least privilege principle.
+    d: Trusting the corporate network by default is the old perimeter model that Zero Trust replaces.
 
 sources:
   - url: https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview

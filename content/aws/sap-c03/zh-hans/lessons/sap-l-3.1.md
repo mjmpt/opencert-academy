@@ -3,7 +3,7 @@ id: sap-l-3.1
 exam: sap-c03
 lang: zh-hans
 title: "围绕 AWS 计算定价模型设计：On-Demand、Reserved、Savings Plans 与 Spot"
-summary: "['On-Demand 买灵活性，承诺买折扣基线。', 'Spot 只在中断已设计时安全。', 'Savings Plans 承诺计算金额，Reserved Instances 承诺形态。', '承诺前必须右尺寸，否则折扣锁定浪费。', '覆盖与浪费是反复的治理指标。']"
+summary: "On-Demand 买灵活性，承诺买折扣基线。 Spot 只在中断已设计时安全。 Savings Plans 承诺计算金额，Reserved Instances 承诺形态。 承诺前必须右尺寸，否则折扣锁定浪费。 覆盖与浪费是反复的治理指标。"
 ---
 
 ## 场景

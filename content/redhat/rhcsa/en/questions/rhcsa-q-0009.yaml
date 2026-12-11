@@ -10,10 +10,10 @@ lang: en
 scenario: "A vendor archive named bundle.tar.gz must be listed before extraction to inspect its members."
 question: "Type the tar flag that lists archive contents with gzip handling: ____"
 options:
-  - { id: a, text: "-xvf" }
+  - { id: a, text: "-tvf" }
   - { id: b, text: "-tzf" }
-  - { id: c, text: "-czf" }
-  - { id: d, text: "-tvf" }
+  - { id: c, text: "-xvf" }
+  - { id: d, text: "-czf" }
 answer: [b]
 accept:
   - "-tzf"
@@ -21,9 +21,9 @@ accept:
 explanation:
   correct: "The t flag lists contents, z handles gzip, and f names the archive file."
   wrong:
-    a: "-x extracts rather than lists."
-    c: "-c creates an archive rather than listing one."
-    d: "-tvf lists a plain tar without gzip handling for this .tar.gz file."
+    a: "-tvf lists a plain tar without gzip handling for this .tar.gz file."
+    c: "-x extracts rather than lists."
+    d: "-c creates an archive rather than listing one."
 sources:
   - url: https://man7.org/linux/man-pages/man1/tar.1.html
     title: "tar manual page (man7.org)"

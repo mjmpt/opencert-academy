@@ -10,15 +10,15 @@ lang: en
 scenario: "nslookup returns NXDOMAIN for an existing Service FQDN from pods."
 question: "What does NXDOMAIN specifically indicate?"
 options:
-  - { id: a, text: "Resolver unreachable and timing out" }
-  - { id: b, text: "The name does not exist in the served zone data" }
+  - { id: a, text: "The name does not exist in the served zone data" }
+  - { id: b, text: "Resolver unreachable and timing out" }
   - { id: c, text: "TLS certificate mismatch on the Service" }
   - { id: d, text: "Endpoint slices are empty" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "NXDOMAIN is an authoritative nonexistence answer, distinct from timeouts or empty endpoint data."
   wrong:
-    a: "Timeouts indicate unreachable resolvers, not nonexistence answers."
+    b: "Timeouts indicate unreachable resolvers, not nonexistence answers."
     c: "TLS plays no role in plain DNS existence answers."
     d: "Empty slices yield answers without addresses, not NXDOMAIN for the Service name."
 sources:

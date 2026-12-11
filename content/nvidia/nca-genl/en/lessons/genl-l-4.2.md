@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-4.2]
 lang: en
 title: "Monitoring data collection, experiments, and software processes"
-summary: "['Collection volume and schema, experiment progress, and service levels are different health pictures.', 'Thresholds derive from recorded baselines and fire on sustained deviation, not single minutes.', 'Staleness signals catch silent jobs that produce no errors to alert on.', 'Runbooks define safe actions and escalation triggers before incidents happen.', 'Review alerts and costs regularly, and monitor the monitoring path itself.']"
+summary: "Collection volume and schema, experiment progress, and service levels are different health pictures. Thresholds derive from recorded baselines and fire on sustained deviation, not single minutes. Staleness signals catch silent jobs that produce no errors to alert on. Runbooks define safe actions and escalation triggers before incidents happen. Review alerts and costs regularly, and monitor the monitoring path itself."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/nim/large-language-models/latest/

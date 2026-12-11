@@ -6,11 +6,11 @@ question: "Welche ergänzende Korrektur ist nötig?"
 options:
   - { id: a, text: "Die Entwicklung allein härter messen" }
   - { id: b, text: "Gemeinsame Serviceziele und Betriebsfähigkeit in der Definition von fertig, mit Rückmeldung zu Vorfällen und Problemen in das Backlog" }
-  - { id: c, text: "Alles Betriebspersonal in die Entwicklung übertragen" }
-  - { id: d, text: "Aufhören, Vorfälle zu messen, um Konflikte zu verringern" }
+  - { id: c, text: "Aufhören, Vorfälle zu messen, um Konflikte zu verringern" }
+  - { id: d, text: "Alles Betriebspersonal in die Entwicklung übertragen" }
 explanation:
   correct: "Ergänzung erfordert gemeinsame Ziele, in die Lieferung eingebaute Betriebsfähigkeit und Fehlerrückmeldungsschleifen in die Produktarbeit."
   wrong:
     a: "Lokale Kennzahlen verursachten die Mauer. Eine Seite zu verhärten vertieft sie."
-    c: "Grenzverschiebung ohne gemeinsame Ziele verändert wenig."
-    d: "Vorfallsdaten zu verbergen zerstört die Rückmeldung, die beide Frameworks brauchen."
+    c: "Vorfallsdaten zu verbergen zerstört die Rückmeldung, die beide Frameworks brauchen."
+    d: "Grenzverschiebung ohne gemeinsame Ziele verändert wenig."

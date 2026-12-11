@@ -10,16 +10,16 @@ lang: en
 scenario: "A rightsizing decision is being prepared from monitoring data."
 question: "Which two practices make the decision sound? (Select two.)"
 options:
-  - { id: a, text: "Use sustained top readings over time rather than one sample" }
-  - { id: b, text: "Compare usage against both requests and limits before changing specs" }
-  - { id: c, text: "Set requests from the deployment day peak only forever" }
-  - { id: d, text: "Ignore allocated resources because top is enough" }
-answer: [a, b]
+  - { id: a, text: "Compare usage against both requests and limits before changing specs" }
+  - { id: b, text: "Set requests from the deployment day peak only forever" }
+  - { id: c, text: "Ignore allocated resources because top is enough" }
+  - { id: d, text: "Use sustained top readings over time rather than one sample" }
+answer: [a, d]
 explanation:
   correct: "Sustained readings avoid peak distortion and request plus limit comparison anchors utilisation meaning."
   wrong:
-    c: "Single peaks permanently overprovision after right-sizing decisions."
-    d: "Allocation footers predict surge pressure that snapshots hide."
+    b: "Single peaks permanently overprovision after right-sizing decisions."
+    c: "Allocation footers predict surge pressure that snapshots hide."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"

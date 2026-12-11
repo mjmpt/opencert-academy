@@ -9,17 +9,17 @@ lang: en
 scenario: "A disabled branch contains an unfinished declaration inside conditional groups."
 question: "What happens to that unfinished declaration when its group is discarded by preprocessing?"
 options:
-  - { id: a, text: "It fails compilation as a syntax error" }
-  - { id: b, text: "It is kept because preprocessing only removes directives" }
-  - { id: c, text: "It produces a warning but compiles" }
+  - { id: a, text: "It produces a warning but compiles" }
+  - { id: b, text: "It fails compilation as a syntax error" }
+  - { id: c, text: "It is kept because preprocessing only removes directives" }
   - { id: d, text: "It is removed before parsing and cannot fail the build" }
 answer: [d]
 explanation:
   correct: "Skipped groups are discarded during preprocessing, before compilation proper parses the kept stream."
   wrong:
-    a: "Discarded groups never reach the compiler proper, so their token errors are invisible."
-    b: "Conditional preprocessing discards whole groups, not only directive lines."
-    c: "No warning arises from discarded text because it is not tokenised into the program."
+    a: "No warning arises from discarded text because it is not tokenised into the program."
+    b: "Discarded groups never reach the compiler proper, so their token errors are invisible."
+    c: "Conditional preprocessing discards whole groups, not only directive lines."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
     title: "Preprocessor directives (Microsoft Learn)"

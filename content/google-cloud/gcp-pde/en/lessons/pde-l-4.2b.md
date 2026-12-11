@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-4.2]
 lang: en
 title: "ML operations for data engineers: pipelines, monitoring and feedback loops"
-summary: "['Pipelines turn notebook rituals into tracked, scheduled runs.', 'Drift monitoring warns before delayed accuracy collapses.', 'Feedback labels need provenance, deduplication, and audits.', 'Retraining triggers balance freshness against stability.', 'Candidates challenge incumbents on recent held out data.']"
+summary: "Pipelines turn notebook rituals into tracked, scheduled runs. Drift monitoring warns before delayed accuracy collapses. Feedback labels need provenance, deduplication, and audits. Retraining triggers balance freshness against stability. Candidates challenge incumbents on recent held out data."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/vertex-ai/docs/pipelines/introduction

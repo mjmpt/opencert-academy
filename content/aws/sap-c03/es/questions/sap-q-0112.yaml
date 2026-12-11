@@ -4,13 +4,13 @@ lang: es
 scenario: "Un consumidor de cola se atasca durante una interrupción de un proveedor. Los pedidos deben acumularse con seguridad, la admisión debe continuar, y el procesamiento debe reanudarse sin efectos duplicados después."
 question: "¿Qué patrón resiliente encaja en el comportamiento ante interrupciones?"
 options:
-  - { id: a, text: "Rechazar pedidos en la admisión hasta que el proveedor regrese" }
+  - { id: a, text: "Procesar pedidos sincronizados en la ruta de solicitud sin tiempo de espera" }
   - { id: b, text: "Encolar pedidos con consumidores idempotentes, escalar consumidores dentro de límites acotados, y enrutar fallos repetidos a una dead letter queue para inspección" }
-  - { id: c, text: "Procesar pedidos sincronizados en la ruta de solicitud sin tiempo de espera" }
-  - { id: d, text: "Eliminar pedidos encolados a diario para mantener cortas las colas" }
+  - { id: c, text: "Eliminar pedidos encolados a diario para mantener cortas las colas" }
+  - { id: d, text: "Rechazar pedidos en la admisión hasta que el proveedor regrese" }
 explanation:
   correct: "Encolar preserva la admisión durante una interrupción posterior, los consumidores idempotentes vuelven seguro el procesamiento reanudado, y el tratamiento de dead letter aísla el trabajo venenoso."
   wrong:
-    a: "Rechazar la admisión pierde pedidos que el diseño debe preservar durante la interrupción."
-    c: "El procesamiento síncrono sin tiempos de espera arrastra en cascada el cuelgue del proveedor al pago."
-    d: "Eliminar pedidos encolados destruye trabajo de negocio para satisfacer una métrica cosmética."
+    a: "El procesamiento síncrono sin tiempos de espera arrastra en cascada el cuelgue del proveedor al pago."
+    c: "Eliminar pedidos encolados destruye trabajo de negocio para satisfacer una métrica cosmética."
+    d: "Rechazar la admisión pierde pedidos que el diseño debe preservar durante la interrupción."

@@ -8,16 +8,16 @@ scenario: >
 question: >
   ¿Qué explica la diferencia?
 options:
-  - { id: a, text: "La geografía: los precios de un mismo servicio pueden variar entre regiones" }
-  - { id: b, text: "La calculadora de precios añade un margen aleatorio a cada estimación" }
+  - { id: a, text: "La calculadora de precios añade un margen aleatorio a cada estimación" }
+  - { id: b, text: "Los grupos de recursos tienen una cuota mensual en algunas regiones" }
   - { id: c, text: "Una región cobra los datos de entrada y la otra no" }
-  - { id: d, text: "Los grupos de recursos tienen una cuota mensual en algunas regiones" }
+  - { id: d, text: "La geografía: los precios de un mismo servicio pueden variar entre regiones" }
 explanation:
   correct: >
     La geografía es uno de los factores que afectan al coste. La energía, la mano de
     obra, los impuestos y la demanda varían entre ubicaciones, así que el mismo
     recurso puede costar más en una región que en otra.
   wrong:
-    b: "La calculadora usa los precios publicados. No añade márgenes aleatorios."
+    a: "La calculadora usa los precios publicados. No añade márgenes aleatorios."
+    b: "Los grupos de recursos son contenedores gratuitos en todas las regiones."
     c: "La transferencia de datos de entrada suele ser gratuita en todas las regiones."
-    d: "Los grupos de recursos son contenedores gratuitos en todas las regiones."

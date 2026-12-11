@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-2.7]
 lang: en
 title: "Designing advanced chunking strategies for retrieval systems"
-summary: "['Advanced chunking strategies each repair a named structural failure.', 'Parent child designs match on small text and answer from larger context.', 'Headings, clauses, and steps are splitter signals to use first.', 'Semantic grouping is a fallback for text without usable structure.', 'No strategy ships without beating the baseline on the labelled set.']"
+summary: "Advanced chunking strategies each repair a named structural failure. Parent child designs match on small text and answer from larger context. Headings, clauses, and steps are splitter signals to use first. Semantic grouping is a fallback for text without usable structure. No strategy ships without beating the baseline on the labelled set."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality

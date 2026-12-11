@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-6.2]
 lang: en
 title: "Communicating residual risk: authorizer decisions, conditions and denial"
-summary: "['Four decisions give authorizers proportionate options.', 'Conditions need reporting and automatic consequences.', 'Narrowing scope preserves value while excluding harm.', 'Denial protects when harm exceeds benefit.', 'Complete presentation earns authorizer trust.']"
+summary: "Four decisions give authorizers proportionate options. Conditions need reporting and automatic consequences. Narrowing scope preserves value while excluding harm. Denial protects when harm exceeds benefit. Complete presentation earns authorizer trust."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

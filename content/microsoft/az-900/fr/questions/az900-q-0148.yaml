@@ -5,12 +5,12 @@ scenario: "Les ressources ne doivent être créées que dans deux régions de l'
 question: "Que faut-il utiliser ?"
 options:
   - { id: a, text: "Un verrou CanNotDelete" }
-  - { id: b, text: "Une balise" }
-  - { id: c, text: "Azure Policy avec la définition des emplacements autorisés et l'effet Deny" }
-  - { id: d, text: "Le rôle Reader (Lecteur) d'Azure RBAC" }
+  - { id: b, text: "Le rôle Reader (Lecteur) d'Azure RBAC" }
+  - { id: c, text: "Une balise" }
+  - { id: d, text: "Azure Policy avec la définition des emplacements autorisés et l'effet Deny" }
 explanation:
   correct: "Azure Policy peut refuser (Deny) les ressources qui enfreignent des règles telles que les emplacements autorisés."
   wrong:
     a: "Empêche uniquement la suppression."
-    b: "Ne bloque rien."
-    d: "Bloque toutes les modifications, pas seulement les régions."
+    b: "Bloque toutes les modifications, pas seulement les régions."
+    c: "Ne bloque rien."

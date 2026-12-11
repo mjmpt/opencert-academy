@@ -10,17 +10,17 @@ lang: en
 scenario: "A receivable is adjusted but management calls it forgiven debt."
 question: "Which correction of understanding is required?"
 options:
-  - { id: a, text: "Adjustments and write-offs are identical outcomes" }
-  - { id: b, text: "Adjustments estimate loss while the legal claim remains outstanding" }
-  - { id: c, text: "Forgiveness happens at transfer automatically" }
-  - { id: d, text: "Allowances remove items from ageing" }
-answer: [b]
+  - { id: a, text: "Allowances remove items from ageing" }
+  - { id: b, text: "Adjustments and write-offs are identical outcomes" }
+  - { id: c, text: "Adjustments estimate loss while the legal claim remains outstanding" }
+  - { id: d, text: "Forgiveness happens at transfer automatically" }
+answer: [c]
 explanation:
   correct: "Value adjustments recognise expected loss through allowance accounts without extinguishing the receivable claim."
   wrong:
-    a: "Write-offs finally clear irrecoverable amounts as distinct outcomes."
-    c: "Transfer posts valuation documents, not legal forgiveness."
-    d: "Adjusted items remain visible in doubtful accounts reviews."
+    a: "Adjusted items remain visible in doubtful accounts reviews."
+    b: "Write-offs finally clear irrecoverable amounts as distinct outcomes."
+    d: "Transfer posts valuation documents, not legal forgiveness."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

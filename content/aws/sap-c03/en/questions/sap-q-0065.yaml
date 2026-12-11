@@ -9,15 +9,15 @@ lang: en
 scenario: "The cloud bill grows mostly from a licence heavy SQL Server database, NAT processing and data transfer, while EC2 instance discounts already cover compute. The review proposes more EC2 commitments."
 question: "Which analysis addresses the actual bill?"
 options:
-  - { id: a, text: "Decompose spend by service meter from cost reports, then evaluate licence aware engine choices, transfer paths and NAT volume beside compute coverage" }
-  - { id: b, text: "Buy larger EC2 commitments until the total discount percentage looks healthy" }
+  - { id: a, text: "Buy larger EC2 commitments until the total discount percentage looks healthy" }
+  - { id: b, text: "Decompose spend by service meter from cost reports, then evaluate licence aware engine choices, transfer paths and NAT volume beside compute coverage" }
   - { id: c, text: "Move every workload to serverless without volume analysis" }
   - { id: d, text: "Review only the blended account total monthly" }
-answer: [a]
+answer: [b]
 explanation:
   correct: "Meter level decomposition finds the licence, transfer and processing drivers, and each meter has its own design lever beyond EC2 commitments."
   wrong:
-    b: "More compute discount does not reduce licence or transfer meters dominating the bill."
+    a: "More compute discount does not reduce licence or transfer meters dominating the bill."
     c: "Blind serverless migration ignores request volume crossover economics."
     d: "Blended totals hide the meters where action is needed."
 sources:

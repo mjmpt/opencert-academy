@@ -4,13 +4,13 @@ lang: it
 scenario: "Un architetto spiega da cosa è costituita una zona di disponibilità."
 question: "Quale affermazione è corretta?"
 options:
-  - { id: a, text: "Un rack in un datacenter" }
-  - { id: b, text: "Uno o più datacenter con alimentazione, raffreddamento e reti indipendenti" }
-  - { id: c, text: "Due aree geografiche distanti tra loro" }
-  - { id: d, text: "Una rete virtuale" }
+  - { id: a, text: "Uno o più datacenter con alimentazione, raffreddamento e reti indipendenti" }
+  - { id: b, text: "Due aree geografiche distanti tra loro" }
+  - { id: c, text: "Una rete virtuale" }
+  - { id: d, text: "Un rack in un datacenter" }
 explanation:
   correct: "Ogni zona di disponibilità è costituita da uno o più datacenter."
   wrong:
-    a: "Troppo piccolo."
-    c: "Si tratta di una coppia di aree geografiche."
-    d: "Un costrutto logico."
+    b: "Si tratta di una coppia di aree geografiche."
+    c: "Un costrutto logico."
+    d: "Troppo piccolo."

@@ -10,17 +10,17 @@ lang: en
 scenario: "A test posting fails with period errors in a brand new company code."
 question: "Which establishment item most likely lacks maintenance?"
 options:
-  - { id: a, text: "Posting period variant assignment and open period rows" }
-  - { id: b, text: "Value adjustment keys for receivables" }
+  - { id: a, text: "Value adjustment keys for receivables" }
+  - { id: b, text: "Asset depreciation area defaults" }
   - { id: c, text: "House bank determination rankings" }
-  - { id: d, text: "Asset depreciation area defaults" }
-answer: [a]
+  - { id: d, text: "Posting period variant assignment and open period rows" }
+answer: [d]
 explanation:
   correct: "New codes cannot post until the period variant is assigned and the current period opened for relevant account types."
   wrong:
-    b: "Valuation keys affect doubtful receivable runs, not basic posting dates."
+    a: "Valuation keys affect doubtful receivable runs, not basic posting dates."
+    b: "Asset defaults affect capitalisation, not general posting periods."
     c: "Bank determination affects payment origins, not period validity."
-    d: "Asset defaults affect capitalisation, not general posting periods."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
     title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"

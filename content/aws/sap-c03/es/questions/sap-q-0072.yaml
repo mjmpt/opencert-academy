@@ -4,13 +4,13 @@ lang: es
 scenario: "Finanzas recibe una sola factura mezclada para cuarenta cuentas. Los equipos estiman su parte por opinión y los recursos sin etiquetar no pueden atribuirse en absoluto."
 question: "¿Qué base hace posible la facturación interna?"
 options:
-  - { id: a, text: "Taxonomía impuesta de etiquetas mediante políticas de etiquetas de Organizations con activación de asignación de costes, más partidas CUR que llevan etiquetas por recurso" }
-  - { id: b, text: "Una hoja de cálculo mensual donde los equipos informan estimaciones" }
-  - { id: c, text: "Agrupar la factura solo por servicio en Cost Explorer" }
-  - { id: d, text: "Una cuenta por objetivo de empresa sin etiquetas" }
+  - { id: a, text: "Agrupar la factura solo por servicio en Cost Explorer" }
+  - { id: b, text: "Una cuenta por objetivo de empresa sin etiquetas" }
+  - { id: c, text: "Una hoja de cálculo mensual donde los equipos informan estimaciones" }
+  - { id: d, text: "Taxonomía impuesta de etiquetas mediante políticas de etiquetas de Organizations con activación de asignación de costes, más partidas CUR que llevan etiquetas por recurso" }
 explanation:
   correct: "Las etiquetas impuestas activadas para asignación y llevadas en partidas CUR atribuyen cada cargo a una persona responsable y un producto desde los propios datos."
   wrong:
-    b: "Las estimaciones autoinformadas no pueden conciliarse con partidas e invitan a disputas."
-    c: "La agrupación por servicio muestra qué se compró, no quién es dueño del coste."
-    d: "La proliferación de cuentas sin etiquetas aún deja recursos sin atribuir."
+    a: "La agrupación por servicio muestra qué se compró, no quién es dueño del coste."
+    b: "La proliferación de cuentas sin etiquetas aún deja recursos sin atribuir."
+    c: "Las estimaciones autoinformadas no pueden conciliarse con partidas e invitan a disputas."

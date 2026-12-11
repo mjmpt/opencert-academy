@@ -8,16 +8,16 @@ scenario: >
 question: >
   Qual recurso permite isso?
 options:
-  - { id: a, text: "Colaboração B2B do Microsoft Entra (External ID)" }
-  - { id: b, text: "Microsoft Entra Domain Services" }
-  - { id: c, text: "Controle de acesso baseado em função do Azure na assinatura" }
-  - { id: d, text: "Uma VPN site a site" }
+  - { id: a, text: "Controle de acesso baseado em função do Azure na assinatura" }
+  - { id: b, text: "Uma VPN site a site" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Colaboração B2B do Microsoft Entra (External ID)" }
 explanation:
   correct: >
     A colaboração B2B permite que usuários externos entrem com as próprias
     identidades e apareçam como convidados no seu diretório, com acesso que você
     controla e pode remover.
   wrong:
-    b: "O Domain Services fornece ingresso em domínio, LDAP e Kerberos gerenciados. Não serve para convidar usuários externos."
-    c: "O RBAC em uma assinatura controla o gerenciamento de recursos do Azure, não o acesso a um site do SharePoint, e não resolve a entrada com contas externas."
-    d: "Uma VPN conecta redes. Ela não faz nada pelas identidades dos auditores."
+    a: "O RBAC em uma assinatura controla o gerenciamento de recursos do Azure, não o acesso a um site do SharePoint, e não resolve a entrada com contas externas."
+    b: "Uma VPN conecta redes. Ela não faz nada pelas identidades dos auditores."
+    c: "O Domain Services fornece ingresso em domínio, LDAP e Kerberos gerenciados. Não serve para convidar usuários externos."

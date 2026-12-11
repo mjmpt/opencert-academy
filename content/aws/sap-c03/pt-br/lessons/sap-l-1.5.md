@@ -3,7 +3,7 @@ id: sap-l-1.5
 exam: sap-c03
 lang: pt-br
 title: "Escolher serviços de armazenamento e de banco de dados pelo padrão de acesso"
-summary: "['S3 é objetos, EBS é bloco, EFS e FSx são arquivos compartilhados.', 'RDS e Aurora atendem cargas relacionais, DynamoDB atende acesso por chave em escala.', 'Armazenamentos especializados existem para busca, grafo, documentos e warehousing.', 'Atraso de réplica e hot spots de partição são restrições de projeto, e não surpresas.', 'O padrão de acesso no enunciado decide o serviço, e não a familiaridade.']"
+summary: "S3 é objetos, EBS é bloco, EFS e FSx são arquivos compartilhados. RDS e Aurora atendem cargas relacionais, DynamoDB atende acesso por chave em escala. Armazenamentos especializados existem para busca, grafo, documentos e warehousing. Atraso de réplica e hot spots de partição são restrições de projeto, e não surpresas. O padrão de acesso no enunciado decide o serviço, e não a familiaridade."
 ---
 
 ## Cenário

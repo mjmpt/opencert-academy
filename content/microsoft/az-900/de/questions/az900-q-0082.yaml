@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Unternehmen migriert eine alte Anwendung und deren Windows Server-VM unverändert nach Azure und patcht das Betriebssystem weiterhin selbst."
 question: "Um welchen Diensttyp handelt es sich hierbei?"
 options:
-  - { id: a, text: "SaaS" }
+  - { id: a, text: "Serverless" }
   - { id: b, text: "IaaS" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "Serverless" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "IaaS bietet die meiste Kontrolle: Der Kunde verwaltet das Betriebssystem, die Laufzeitumgebung und Apps auf virtueller Infrastruktur."
   wrong:
-    a: "Der Anbieter würde die App betreiben."
+    a: "Keine VMs zu verwalten."
     c: "Der Anbieter würde das Betriebssystem verwalten."
-    d: "Keine VMs zu verwalten."
+    d: "Der Anbieter würde die App betreiben."

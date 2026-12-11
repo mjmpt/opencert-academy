@@ -5,12 +5,12 @@ scenario: "As regras de residência de dados aprovam apenas a Region A. Um banco
 question: "O que está errado no projeto de residência?"
 options:
   - { id: a, text: "A Region do banco de dados primário, sozinha, determina a residência de todas as cópias" }
-  - { id: b, text: "Toda localização de cópia conta, então cópias de backup e de logs em Regions não aprovadas violam a residência, mesmo com uma primária conforme" }
-  - { id: c, text: "Backups estão isentos das regras de residência em todas as estruturas" }
+  - { id: b, text: "Backups estão isentos das regras de residência em todas as estruturas" }
+  - { id: c, text: "Toda localização de cópia conta, então cópias de backup e de logs em Regions não aprovadas violam a residência, mesmo com uma primária conforme" }
   - { id: d, text: "Logs nunca contêm dados regulados e não precisam de controle de posicionamento" }
 explanation:
   correct: "A residência governa onde as cópias de dados residem, incluindo backups, réplicas e logs, então cada localização de cópia deve ser aprovada e governada."
   wrong:
     a: "Declarações de residência que nomeiam apenas a primária ocultam cópias não conformes."
-    c: "Backups que contêm dados regulados continuam sendo dados regulados, onde quer que os cofres estejam."
+    b: "Backups que contêm dados regulados continuam sendo dados regulados, onde quer que os cofres estejam."
     d: "Logs podem conter identificadores e dados de requisições, então o posicionamento deles importa."

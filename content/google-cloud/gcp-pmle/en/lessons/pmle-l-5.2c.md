@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-5.2]
 lang: en
 title: "Promoting retrained models safely: comparison, canary slices and rollback"
-summary: "['Promotion requires identical evidence for both versions.', 'Shadow scoring proves serving parity live.', 'Slices bound exposure while evidence accumulates.', 'Rollback retention matches the business cycle.', 'Promotion records link trigger to outcome.']"
+summary: "Promotion requires identical evidence for both versions. Shadow scoring proves serving parity live. Slices bound exposure while evidence accumulates. Rollback retention matches the business cycle. Promotion records link trigger to outcome."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction

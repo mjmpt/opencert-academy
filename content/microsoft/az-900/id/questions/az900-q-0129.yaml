@@ -4,13 +4,13 @@ lang: id
 scenario: "Kontraktor dari perusahaan mitra memerlukan akses ke satu situs SharePoint menggunakan akun perusahaan mereka sendiri."
 question: "Apa yang harus digunakan?"
 options:
-  - { id: a, text: "Sebuah akun generik bersama" }
-  - { id: b, text: "Akun karyawan penuh yang baru" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "B2B collaboration dengan guest users" }
+  - { id: a, text: "B2B collaboration dengan guest users" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Akun karyawan penuh yang baru" }
+  - { id: d, text: "Sebuah akun generik bersama" }
 explanation:
   correct: "Kolaborasi B2B external identities memungkinkan mitra masuk menggunakan kredensial mereka sendiri."
   wrong:
-    a: "Tidak aman dan tidak dapat dilacak."
-    b: "Beban kerja yang tidak perlu."
-    c: "Untuk server."
+    b: "Untuk server."
+    c: "Beban kerja yang tidak perlu."
+    d: "Tidak aman dan tidak dapat dilacak."

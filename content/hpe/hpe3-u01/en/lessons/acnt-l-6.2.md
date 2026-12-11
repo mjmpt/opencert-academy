@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-6.2]
 lang: en
 title: "RF propagation, channels and interference"
-summary: "['Radio weakens with distance, obstacles and reflections.', 'Channels are shared airtime slots needing reuse distance.', 'Same channel causes CCI; overlapping channels cause ACI.', 'Power sets cell size and therefore reuse safety.', 'Surveys measure signal, interference and utilisation together.']"
+summary: "Radio weakens with distance, obstacles and reflections. Channels are shared airtime slots needing reuse distance. Same channel causes CCI; overlapping channels cause ACI. Power sets cell size and therefore reuse safety. Surveys measure signal, interference and utilisation together."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.11/7028/

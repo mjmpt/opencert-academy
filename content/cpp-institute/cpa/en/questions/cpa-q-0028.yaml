@@ -9,17 +9,17 @@ lang: en
 scenario: "A loop counter must never go below zero by construction."
 question: "Which declaration gives a counter type that represents zero and positive values only?"
 options:
-  - { id: a, text: "int counter;" }
-  - { id: b, text: "unsigned int counter;" }
-  - { id: c, text: "signed int counter;" }
-  - { id: d, text: "bool counter;" }
-answer: [b]
+  - { id: a, text: "signed int counter;" }
+  - { id: b, text: "bool counter;" }
+  - { id: c, text: "int counter;" }
+  - { id: d, text: "unsigned int counter;" }
+answer: [d]
 explanation:
   correct: "The unsigned qualifier selects a type representing zero and positive values that wraps on overflow."
   wrong:
-    a: "Plain int is signed and can represent negative values."
-    c: "The signed qualifier explicitly selects negative-capable representation."
-    d: "bool represents only true and false, not a general counter range."
+    a: "The signed qualifier explicitly selects negative-capable representation."
+    b: "bool represents only true and false, not a general counter range."
+    c: "Plain int is signed and can represent negative values."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"

@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-2.3]
 lang: en
 title: "The TCP three way handshake"
-summary: "['TCP opens with SYN, SYN ACK, then ACK.', 'Each SYN consumes one sequence number.', 'Both directions confirm send and receive counters.', 'Missing or refused segments localise the fault precisely.', 'UDP has no handshake.']"
+summary: "TCP opens with SYN, SYN ACK, then ACK. Each SYN consumes one sequence number. Both directions confirm send and receive counters. Missing or refused segments localise the fault precisely. UDP has no handshake."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc793.txt

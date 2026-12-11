@@ -4,13 +4,13 @@ lang: ja
 scenario: "エンジニアリングPCは、SMBを使用してAzureでネットワークドライブをマッピングする必要があります。"
 question: "どのストレージサービスが適合しますか。"
 options:
-  - { id: a, text: "Azure Blobs" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Azure Tables" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Tables" }
+  - { id: c, text: "Azure Blobs" }
+  - { id: d, text: "Azure Queues" }
 explanation:
   correct: "Azure Filesは、SMBおよびNFSを介した管理されたファイル共有を提供します。"
   wrong:
-    a: "HTTPS経由のオブジェクトストレージです。"
-    c: "メッセージ用です。"
-    d: "NoSQLレコード用です。"
+    b: "NoSQLレコード用です。"
+    c: "HTTPS経由のオブジェクトストレージです。"
+    d: "メッセージ用です。"

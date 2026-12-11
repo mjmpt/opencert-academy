@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-1.6]
 lang: en
 title: "Change management lifecycle for systems and controls"
-summary: "['Change control ensures modifications are requested, assessed, approved, tested and recorded.', 'Standard changes are preapproved low risk repeats, while emergency changes use a fast documented path.', 'Assessment weighs impact, rollback, timing and security effect before approval.', 'Testing and backout plans turn risky changes into recoverable steps.', 'Every change closes with verification and an updated record of the new state.']"
+summary: "Change control ensures modifications are requested, assessed, approved, tested and recorded. Standard changes are preapproved low risk repeats, while emergency changes use a fast documented path. Assessment weighs impact, rollback, timing and security effect before approval. Testing and backout plans turn risky changes into recoverable steps. Every change closes with verification and an updated record of the new state."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

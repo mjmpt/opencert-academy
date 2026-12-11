@@ -5,12 +5,12 @@ scenario: "يحتاج 200 موظف في مركز الاتصال إلى أجهز�
 question: "ما هي الخدمة المناسبة؟"
 options:
   - { id: a, text: "Virtual Machine Scale Sets" }
-  - { id: b, text: "مجموعات التوافر" }
-  - { id: c, text: "Azure Functions" }
-  - { id: d, text: "Azure Virtual Desktop مع جلسات متعددة لـ Windows" }
+  - { id: b, text: "Azure Virtual Desktop مع جلسات متعددة لـ Windows" }
+  - { id: c, text: "مجموعات التوافر" }
+  - { id: d, text: "Azure Functions" }
 explanation:
   correct: "تقدم Azure Virtual Desktop أجهزة سطح مكتب وتطبيقات افتراضية، بما في ذلك جلسات متعددة لـ Windows."
   wrong:
     a: "أحمال عمل الخوادم."
-    b: "المرونة للأجهزة الافتراضية."
-    c: "كود بدون خادم."
+    c: "المرونة للأجهزة الافتراضية."
+    d: "كود بدون خادم."

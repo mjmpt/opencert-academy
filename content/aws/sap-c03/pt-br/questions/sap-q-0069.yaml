@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Clientes do mundo inteiro baixam a mesma liberação de software de 2 GB milhares de vezes por dia. A saída da origem, a partir do S3, domina a fatura de transferência, e usuários distantes esperam."
 question: "Qual projeto reduz o custo de saída e a latência?"
 options:
-  - { id: a, text: "Atender os downloads diretamente do S3, com maior prioridade de transferência" }
+  - { id: a, text: "Elevar as taxas de requisição do S3, para que os downloads completem mais rápido" }
   - { id: b, text: "Guardar a liberação em cache atrás do Amazon CloudFront, com o S3 como origem e políticas de cache ajustadas à mutabilidade da versão" }
-  - { id: c, text: "Replicar a liberação manualmente para um bucket em cada Region, a cada liberação" }
-  - { id: d, text: "Elevar as taxas de requisição do S3, para que os downloads completem mais rápido" }
+  - { id: c, text: "Atender os downloads diretamente do S3, com maior prioridade de transferência" }
+  - { id: d, text: "Replicar a liberação manualmente para um bucket em cada Region, a cada liberação" }
 explanation:
   correct: "O cache de borda do CloudFront converte a saída repetida da origem em acertos de cache perto dos usuários, cortando tanto o custo de transferência quanto a latência, para conteúdo distribuível."
   wrong:
-    a: "O tratamento por prioridade não reduz o volume de saída por requisição."
-    c: "A replicação manual por Region é operacionalmente pesada e ainda atende a padrões regionais de saída sem cache, de forma menos eficiente."
-    d: "Limites de taxa de requisição pioram a conclusão, em vez de guardar o conteúdo em cache na borda."
+    a: "Limites de taxa de requisição pioram a conclusão, em vez de guardar o conteúdo em cache na borda."
+    c: "O tratamento por prioridade não reduz o volume de saída por requisição."
+    d: "A replicação manual por Region é operacionalmente pesada e ainda atende a padrões regionais de saída sem cache, de forma menos eficiente."

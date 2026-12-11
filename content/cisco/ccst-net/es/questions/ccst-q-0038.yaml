@@ -4,13 +4,13 @@ lang: es
 scenario: "Un ingeniero solicita un informe de fallo de puerto. El contacto en el sitio solo puede decir que la luz se ve rara."
 question: "¿Qué informe proporciona al ingeniero evidencia útil para actuar?"
 options:
-  - { id: a, text: "Modelo del dispositivo, etiqueta del puerto, color, patrón y temporización con una foto frontal" }
-  - { id: b, text: "El armario del switch está desordenado" }
-  - { id: c, text: "La red se siente lenta" }
-  - { id: d, text: "Todas las luces parecen estar bien en general" }
+  - { id: a, text: "Todas las luces parecen estar bien en general" }
+  - { id: b, text: "La red se siente lenta" }
+  - { id: c, text: "El armario del switch está desordenado" }
+  - { id: d, text: "Modelo del dispositivo, etiqueta del puerto, color, patrón y temporización con una foto frontal" }
 explanation:
   correct: "La etiqueta nombrada, el color, el patrón, la temporización y una foto legible permiten al ingeniero asociar la indicación con la leyenda del modelo."
   wrong:
-    b: "El orden del armario no describe el estado del dispositivo."
-    c: "Las percepciones subjetivas no son evidencia del panel frontal."
-    d: "Una afirmación vaga no permite realizar un diagnóstico remoto."
+    a: "Una afirmación vaga no permite realizar un diagnóstico remoto."
+    b: "Las percepciones subjetivas no son evidencia del panel frontal."
+    c: "El orden del armario no describe el estado del dispositivo."

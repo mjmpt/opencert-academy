@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-6.3]
 lang: en
 title: "YANG data modeling: principles and benefits for network automation"
-summary: "['YANG models data structure separately from XML or JSON encoding.', 'Modules and namespaces organize reusable definitions without collisions.', 'List keys and typed leaves constrain valid configuration instances.', 'Schema validation rejects malformed values before device logic runs.', 'Standard and native models trade portability against platform coverage.']"
+summary: "YANG models data structure separately from XML or JSON encoding. Modules and namespaces organize reusable definitions without collisions. List keys and typed leaves constrain valid configuration instances. Schema validation rejects malformed values before device logic runs. Standard and native models trade portability against platform coverage."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc7950.txt

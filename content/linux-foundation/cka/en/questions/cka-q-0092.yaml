@@ -10,17 +10,17 @@ lang: en
 scenario: "Usage looks calm today yet nodes fill during every rollout surge."
 question: "Which lens predicts the recurring pressure?"
 options:
-  - { id: a, text: "Current top pods snapshot alone" }
-  - { id: b, text: "Requested resources summed in describe node allocated resources against allocatable" }
+  - { id: a, text: "Requested resources summed in describe node allocated resources against allocatable" }
+  - { id: b, text: "CoreDNS query rates" }
   - { id: c, text: "Service endpoint counts" }
-  - { id: d, text: "CoreDNS query rates" }
-answer: [b]
+  - { id: d, text: "Current top pods snapshot alone" }
+answer: [a]
 explanation:
   correct: "Reservation sums forecast scheduling pressure during surges, where live usage snapshots understate committed demand."
   wrong:
-    a: "Snapshots miss surge commitments made at placement time."
+    b: "Query rates measure DNS load, not allocatable headroom."
     c: "Endpoint counts describe discovery, not capacity reservations."
-    d: "Query rates measure DNS load, not allocatable headroom."
+    d: "Snapshots miss surge commitments made at placement time."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"

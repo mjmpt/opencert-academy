@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-3.7]
 lang: en
 title: "Conditional compilation with preprocessor directives"
-summary: "['Preprocessor directives run before compilation proper and shape the token stream.', '#if tests a constant expression while #ifdef tests whether a macro is defined.', 'Skipped groups are discarded, so their contents need not compile as C++.', 'After preprocessing, the remaining groups must still form valid declarations.', 'Header guards use #ifndef with #define to include a header once per translation unit.']"
+summary: "Preprocessor directives run before compilation proper and shape the token stream. #if tests a constant expression while #ifdef tests whether a macro is defined. Skipped groups are discarded, so their contents need not compile as C++. After preprocessing, the remaining groups must still form valid declarations. Header guards use #ifndef with #define to include a header once per translation unit."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

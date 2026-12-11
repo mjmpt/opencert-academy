@@ -10,17 +10,17 @@ lang: en
 scenario: "Removing an application leaves a large runtime behind. The disk audit flags the leftover."
 question: "Which understanding resolves it correctly?"
 options:
-  - { id: a, text: "Runtimes always delete with applications" }
-  - { id: b, text: "Runtimes are shared dependencies. Remove the application, then remove unused runtimes after confirming no app needs them" }
-  - { id: c, text: "Delete the runtime directory manually" }
-  - { id: d, text: "Reinstall the application to trigger cleanup" }
-answer: [b]
+  - { id: a, text: "Reinstall the application to trigger cleanup" }
+  - { id: b, text: "Delete the runtime directory manually" }
+  - { id: c, text: "Runtimes always delete with applications" }
+  - { id: d, text: "Runtimes are shared dependencies. Remove the application, then remove unused runtimes after confirming no app needs them" }
+answer: [d]
 explanation:
   correct: "Applications and runtimes are separate objects. Unused runtime removal is a deliberate second step after dependency checks."
   wrong:
-    a: "Shared runtimes survive individual application removal by design."
-    c: "Manual directory deletion corrupts Flatpak metadata."
-    d: "Reinstalling adds the problem back."
+    a: "Reinstalling adds the problem back."
+    b: "Manual directory deletion corrupts Flatpak metadata."
+    c: "Shared runtimes survive individual application removal by design."
 sources:
   - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
     title: "RHCSA exam EX200 (Red Hat)"

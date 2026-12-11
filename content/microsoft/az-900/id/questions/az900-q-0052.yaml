@@ -7,13 +7,13 @@ question: >
   Pendekatan mana yang sedang dijelaskan oleh arsitek tersebut?
 options:
   - { id: a, text: "Defense in depth" }
-  - { id: b, text: "Model tanggung jawab bersama (shared responsibility model)" }
+  - { id: b, text: "Single sign-on" }
   - { id: c, text: "Model berbasis konsumsi" }
-  - { id: d, text: "Single sign-on" }
+  - { id: d, text: "Model tanggung jawab bersama (shared responsibility model)" }
 explanation:
   correct: >
     Defense in depth menggunakan beberapa lapisan perlindungan, seperti perimeter, jaringan, komputasi, aplikasi, dan data, sehingga jika satu lapisan dibobol, lapisan berikutnya tetap melindungi data.
   wrong:
-    b: Model tanggung jawab bersama membagi tugas antara Microsoft dan pelanggan. Ini bukan desain keamanan berlapis.
+    b: Single sign-on adalah satu fitur identitas, bukan desain berlapis.
     c: Model berbasis konsumsi adalah tentang membayar apa yang Anda gunakan.
-    d: Single sign-on adalah satu fitur identitas, bukan desain berlapis.
+    d: Model tanggung jawab bersama membagi tugas antara Microsoft dan pelanggan. Ini bukan desain keamanan berlapis.

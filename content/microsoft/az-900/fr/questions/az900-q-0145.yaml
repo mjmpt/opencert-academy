@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une balise CostCenter=4410 est définie sur un groupe de ressources, mais ses machines virtuelles n'affichent pas cette balise."
 question: "Pourquoi ?"
 options:
-  - { id: a, text: "Les balises ne sont pas héritées automatiquement par les ressources" }
-  - { id: b, text: "Les machines virtuelles ne peuvent pas comporter de balises" }
+  - { id: a, text: "Les machines virtuelles ne peuvent pas comporter de balises" }
+  - { id: b, text: "Les balises ne sont pas héritées automatiquement par les ressources" }
   - { id: c, text: "Les balises ne fonctionnent que sur les abonnements" }
   - { id: d, text: "La valeur de la balise doit être du texte et non des chiffres" }
 explanation:
   correct: "Les balises ne sont pas héritées par défaut ; Azure Policy permet de les ajouter ou de les hériter."
   wrong:
-    b: "Elles le peuvent."
+    a: "Elles le peuvent."
     c: "Elles fonctionnent également sur les ressources et les groupes."
     d: "Les chiffres sont autorisés."

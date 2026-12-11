@@ -10,19 +10,19 @@ lang: en
 scenario: "DNS egress on UDP port 53 must be allowed after default deny egress."
 question: "Type the port value for the DNS allow rule core: ____"
 options:
-  - { id: a, text: "port: 53" }
-  - { id: b, text: "port: dns" }
-  - { id: c, text: "port: 5353" }
-  - { id: d, text: "port: 8053" }
-answer: [a]
+  - { id: a, text: "port: 5353" }
+  - { id: b, text: "port: 53" }
+  - { id: c, text: "port: 8053" }
+  - { id: d, text: "port: dns" }
+answer: [b]
 accept:
   - "port: 53"
 explanation:
   correct: "Cluster DNS serves on port 53 for UDP and TCP, the value egress allows must carry."
   wrong:
-    b: "Named dns port resolves only if a named port exists in context, not the raw rule value expected here."
-    c: "5353 is mDNS territory, not cluster DNS service port."
-    d: "8053 is the CoreDNS metrics port, not resolver traffic."
+    a: "5353 is mDNS territory, not cluster DNS service port."
+    c: "8053 is the CoreDNS metrics port, not resolver traffic."
+    d: "Named dns port resolves only if a named port exists in context, not the raw rule value expected here."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
     title: "Network Policies (Kubernetes)"

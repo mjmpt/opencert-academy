@@ -10,17 +10,17 @@ lang: en
 scenario: "Addresses were added with ip addr add during troubleshooting. Connectivity works until reboot, then vanishes."
 question: "Which persistence mechanism was skipped?"
 options:
-  - { id: a, text: "NetworkManager connection profile fields such as ipv4.addresses" }
+  - { id: a, text: "Firewall rich rules" }
   - { id: b, text: "GRUB parameters" }
-  - { id: c, text: "SELinux Boolean" }
-  - { id: d, text: "Firewall rich rules" }
-answer: [a]
+  - { id: c, text: "NetworkManager connection profile fields such as ipv4.addresses" }
+  - { id: d, text: "SELinux Boolean" }
+answer: [c]
 explanation:
   correct: "Runtime ip commands prove reachability during diagnosis. Persistent profiles carry the configuration across boot."
   wrong:
+    a: "Firewall rules filter traffic. They do not assign addresses."
     b: "Bootloader settings do not hold network addressing."
-    c: "Booleans do not store interface profiles."
-    d: "Firewall rules filter traffic. They do not assign addresses."
+    d: "Booleans do not store interface profiles."
 sources:
   - url: https://man7.org/linux/man-pages/man8/ip.8.html
     title: "ip manual page (man7.org)"

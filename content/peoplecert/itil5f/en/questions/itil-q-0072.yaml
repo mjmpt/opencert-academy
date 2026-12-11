@@ -11,15 +11,15 @@ scenario: "A regulator asks how AI drafting of customer letters is controlled. T
 question: "Which ITIL (Version 5) concept does this demonstrate?"
 options:
   - { id: a, text: "Value stream mapping only" }
-  - { id: b, text: "AI governance: accountability, policies, risk tiers, and evidence directing AI use inside governance" }
-  - { id: c, text: "A guiding principle with no governance role" }
+  - { id: b, text: "A guiding principle with no governance role" }
+  - { id: c, text: "AI governance: accountability, policies, risk tiers, and evidence directing AI use inside governance" }
   - { id: d, text: "Supplier management alone" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "AI governance directs and controls AI use through accountabilities, risk based policies, and evidence, integrated with organisational governance."
   wrong:
     a: "Mapping shows flow. It does not govern risk tiers or accountability."
-    c: "Principles inform judgement. Registers and tiers are governance mechanisms."
+    b: "Principles inform judgement. Registers and tiers are governance mechanisms."
     d: "Supplier controls matter for model providers, but internal use cases need governance too."
 sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil

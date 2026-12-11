@@ -9,17 +9,17 @@ lang: en
 scenario: "A laptop shows address 169.254.12.8 and a route only to its local link. Web access fails everywhere."
 question: "What most likely service failure explains the address?"
 options:
-  - { id: a, text: "DHCP failed to assign a lease" }
-  - { id: b, text: "DNS record expired" }
-  - { id: c, text: "NTP clock drift" }
-  - { id: d, text: "HTTPS certificate expired" }
-answer: [a]
+  - { id: a, text: "NTP clock drift" }
+  - { id: b, text: "HTTPS certificate expired" }
+  - { id: c, text: "DNS record expired" }
+  - { id: d, text: "DHCP failed to assign a lease" }
+answer: [d]
 explanation:
   correct: "A 169.254 link local fallback address appears when DHCP assignment fails on IPv4 Windows systems."
   wrong:
-    b: "DNS failure affects names, not the numeric address assignment shown."
-    c: "Clock drift affects certificates and logs, not lease acquisition by itself."
-    d: "Certificate expiry affects secure web identity, not local addressing."
+    a: "Clock drift affects certificates and logs, not lease acquisition by itself."
+    b: "Certificate expiry affects secure web identity, not local addressing."
+    c: "DNS failure affects names, not the numeric address assignment shown."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc2131.txt
     title: "Dynamic Host Configuration Protocol (RFC 2131)"

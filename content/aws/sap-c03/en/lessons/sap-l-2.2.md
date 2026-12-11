@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.2]
 lang: en
 title: "Encryption and key management with AWS KMS: keys, grants and envelope encryption"
-summary: "['KMS keys encrypt data keys, data keys encrypt data.', 'Key policy plus IAM policy together decide decrypt access.', 'Automatic rotation re-encrypts data keys without application changes.', 'Disabling a key makes its data unavailable until re-enabled.', 'Separate keys preserve environment and classification boundaries.']"
+summary: "KMS keys encrypt data keys, data keys encrypt data. Key policy plus IAM policy together decide decrypt access. Automatic rotation re-encrypts data keys without application changes. Disabling a key makes its data unavailable until re-enabled. Separate keys preserve environment and classification boundaries."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html

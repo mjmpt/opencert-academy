@@ -3,7 +3,7 @@ id: dbx-l-4.3
 exam: dbx-genai
 lang: pt-br
 title: "Codificar uma cadeia simples conforme requisitos"
-summary: "['Uma cadeia simples são frases de requisito transformadas em etapas.', 'Funções simples expressam fluxos fixos sem cerimônia de framework.', 'Citações precisam de etapas que carregam identificadores da recuperação ao retorno.', 'Recuperação vazia toma um ramo codificado de recusa antes de qualquer chamada de modelo.', 'Teste cada etapa separadamente, incluindo os ramos tediosos.']"
+summary: "Uma cadeia simples são frases de requisito transformadas em etapas. Funções simples expressam fluxos fixos sem cerimônia de framework. Citações precisam de etapas que carregam identificadores da recuperação ao retorno. Recuperação vazia toma um ramo codificado de recusa antes de qualquer chamada de modelo. Teste cada etapa separadamente, incluindo os ramos tediosos."
 ---
 ## Cenário
 

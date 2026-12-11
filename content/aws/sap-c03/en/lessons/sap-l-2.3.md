@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.3]
 lang: en
 title: "Multi-account governance with AWS Organizations and Control Tower landing zones"
-summary: "['AWS Organizations groups accounts under OUs governed by SCPs.', 'Control Tower automates landing zone guardrails and baselines.', 'Preventive controls deny, detective controls report drift.', 'Account vending must apply logging, identity and tags automatically.', 'The management account is the most sensitive account in the organisation.']"
+summary: "AWS Organizations groups accounts under OUs governed by SCPs. Control Tower automates landing zone guardrails and baselines. Preventive controls deny, detective controls report drift. Account vending must apply logging, identity and tags automatically. The management account is the most sensitive account in the organisation."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html

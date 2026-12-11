@@ -6,14 +6,14 @@ scenario: >
 question: >
   團隊應該在 Azure Monitor 中設定什麼？
 options:
-  - { id: a, text: "使用動作群組的計量警示規則" }
-  - { id: b, text: "結帳 VM 上的資源鎖定" }
-  - { id: c, text: "Azure Advisor 建議" }
-  - { id: d, text: "VM 上名為 alert=cpu 的標籤" }
+  - { id: a, text: "Azure Advisor 建議" }
+  - { id: b, text: "VM 上名為 alert=cpu 的標籤" }
+  - { id: c, text: "結帳 VM 上的資源鎖定" }
+  - { id: d, text: "使用動作群組的計量警示規則" }
 explanation:
   correct: >
     Azure Monitor 警示會評估計量或記錄上的規則。當規則引發時，動作群組會發送通知（例如簡訊和電子郵件）或啟動自動化動作。
   wrong:
-    b: 鎖定可防止刪除或變更，它不會監視 CPU。
-    c: Advisor 提供定期建議，而非即時通知。
-    d: 標籤是一個標籤，它本身不會觸發通知。
+    a: Advisor 提供定期建議，而非即時通知。
+    b: 標籤是一個標籤，它本身不會觸發通知。
+    c: 鎖定可防止刪除或變更，它不會監視 CPU。

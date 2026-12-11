@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-2.2]
 lang: en
 title: "Determining required security compliance: obligations by data and mission"
-summary: "['Required compliance follows applicability analysis, not marketing packages.', 'Contracts can impose duties beyond legal minimums.', 'Data type and location shape obligations per flow.', 'Governance requirements belong in the register beside technical ones.', 'Tailoring rationale makes the baseline auditable.']"
+summary: "Required compliance follows applicability analysis, not marketing packages. Contracts can impose duties beyond legal minimums. Data type and location shape obligations per flow. Governance requirements belong in the register beside technical ones. Tailoring rationale makes the baseline auditable."
 origin: ai-draft
 sources:
   - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline

@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un atelier liste le système de valeur comme les principes directeurs, la gouvernance, la chaîne de valeur, les pratiques de gestion et l'amélioration continue. Un participant demande ce qui les maintient ensemble."
 question: "Quel énoncé décrit le système de valeur ITIL ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "C'est un outil logiciel qui automatise la gestion de services" }
-  - { id: b, text: "Il montre la manière dont les cinq composantes travaillent ensemble pour répondre à l'opportunité et à la demande et créer de la valeur" }
-  - { id: c, text: "Il remplace entièrement le cycle de vie" }
-  - { id: d, text: "Il s'applique seulement aux fournisseurs" }
+  - { id: a, text: "Il montre la manière dont les cinq composantes travaillent ensemble pour répondre à l'opportunité et à la demande et créer de la valeur" }
+  - { id: b, text: "Il s'applique seulement aux fournisseurs" }
+  - { id: c, text: "C'est un outil logiciel qui automatise la gestion de services" }
+  - { id: d, text: "Il remplace entièrement le cycle de vie" }
 explanation:
   correct: "Le système de valeur ITIL intègre les principes directeurs, la gouvernance, les activités de la chaîne de valeur, les pratiques de gestion et l'amélioration continue pour transformer l'opportunité et la demande en valeur."
   wrong:
-    a: "Le système de valeur est un modèle de la manière dont les composantes interagissent. Les outils le soutiennent mais ne le constituent pas."
-    c: "Le cycle de vie suit une offre dans le temps. Le système de valeur est le modèle d'exploitation plus large autour de toutes les offres."
-    d: "Les fournisseurs, les consommateurs et les partenaires opèrent tous à l'intérieur du système."
+    b: "Les fournisseurs, les consommateurs et les partenaires opèrent tous à l'intérieur du système."
+    c: "Le système de valeur est un modèle de la manière dont les composantes interagissent. Les outils le soutiennent mais ne le constituent pas."
+    d: "Le cycle de vie suit une offre dans le temps. Le système de valeur est le modèle d'exploitation plus large autour de toutes les offres."

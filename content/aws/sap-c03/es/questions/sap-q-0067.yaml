@@ -4,13 +4,13 @@ lang: es
 scenario: "Las instancias en subredes privadas leen y escriben S3 constantemente. Su tabla de rutas envía la ruta por defecto mediante NAT gateways, y los cargos por procesamiento NAT son grandes."
 question: "¿Qué ruta elimina el tráfico a S3 del procesamiento NAT?"
 options:
-  - { id: a, text: "Añadir un gateway VPC endpoint para S3 a las tablas de rutas privadas" }
+  - { id: a, text: "Añadir más NAT gateways en cada zona" }
   - { id: b, text: "Añadir un endpoint de interfaz para S3 en cada subred" }
-  - { id: c, text: "Añadir más NAT gateways en cada zona" }
+  - { id: c, text: "Añadir un gateway VPC endpoint para S3 a las tablas de rutas privadas" }
   - { id: d, text: "Enrutar el tráfico a S3 mediante el centro transit gateway" }
 explanation:
   correct: "Un gateway endpoint coloca el tráfico a S3 en la red de AWS mediante la tabla de rutas sin peaje horario de endpoint y sin atravesar NAT."
   wrong:
+    a: "Más NAT gateways escalan la ruta cara en lugar de retirar el tráfico de ella."
     b: "Los endpoints de interfaz son innecesarios aquí y añaden cargos horarios más de procesamiento para S3."
-    c: "Más NAT gateways escalan la ruta cara en lugar de retirar el tráfico de ella."
     d: "El enrutamiento central añade procesamiento transit para tráfico que debe permanecer en la ruta del servicio."

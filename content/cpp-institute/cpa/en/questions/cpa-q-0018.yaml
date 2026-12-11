@@ -9,17 +9,17 @@ lang: en
 scenario: "A formatter writes a tab escape between two letters and a checker counts stored characters."
 question: "What is the size of the string built by this code?\n\n```cpp\nstd::string text = \"a\\tb\";\n```"
 options:
-  - { id: a, text: "4" }
+  - { id: a, text: "The literal does not compile" }
   - { id: b, text: "2" }
   - { id: c, text: "3" }
-  - { id: d, text: "The literal does not compile" }
+  - { id: d, text: "4" }
 answer: [c]
 explanation:
   correct: "The escape contributes one tab character, so the stored characters are a, tab and b, for size 3."
   wrong:
-    a: "4 counts the backslash and t as two stored characters, but the escape sequence is one tab character."
+    a: "The tab escape inside a string literal is a valid escape sequence."
     b: "2 would omit one of the letters; the string holds a, a tab, and b."
-    d: "The tab escape inside a string literal is a valid escape sequence."
+    d: "4 counts the backslash and t as two stored characters, but the escape sequence is one tab character."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/basic-concepts-cpp
     title: "Basic Concepts (Microsoft Learn)"

@@ -3,7 +3,7 @@ id: sap-l-1.2
 exam: sap-c03
 lang: es
 title: "Integración de servicios administrados de AI y ML en arquitecturas de producción"
-summary: "['Los servicios administrados de AI convierten tareas estándar de extracción y análisis en llamadas a API.', 'SageMaker sirve para modelos personalizados entrenados con sus datos y desplegados como endpoints.', 'Los umbrales de confianza y las colas de revisión humana protegen la calidad ante entradas inciertas.', 'Guardar los resultados una vez evita repetir el coste de llamadas y hace los resultados reproducibles.', 'El diseño de coste y privacidad pertenece a la integración, no a lo posterior.']"
+summary: "Los servicios administrados de AI convierten tareas estándar de extracción y análisis en llamadas a API. SageMaker sirve para modelos personalizados entrenados con sus datos y desplegados como endpoints. Los umbrales de confianza y las colas de revisión humana protegen la calidad ante entradas inciertas. Guardar los resultados una vez evita repetir el coste de llamadas y hace los resultados reproducibles. El diseño de coste y privacidad pertenece a la integración, no a lo posterior."
 ---
 
 ## Escenario

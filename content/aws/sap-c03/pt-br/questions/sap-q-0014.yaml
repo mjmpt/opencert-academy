@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma equipe quer substituir o modelo subjacente do Bedrock. Alegações de marketing sugerem qualidade melhor, mas ninguém mediu o efeito sobre citações, recusas ou saídas prejudiciais."
 question: "Qual é o processo correto de promoção?"
 options:
-  - { id: a, text: "Promover imediatamente e monitorar reclamações de usuários por uma semana" }
-  - { id: b, text: "Executar um conjunto fixo de avaliação, cobrindo precisão, citação, recusa e casos de segurança em homologação, comparar com o vigente, e manter a configuração anterior para reversão" }
-  - { id: c, text: "Perguntar ao próprio modelo qual versão ele prefere" }
-  - { id: d, text: "Substituir o modelo apenas no texto do prompt, para que a reversão seja uma mudança de documentação" }
+  - { id: a, text: "Substituir o modelo apenas no texto do prompt, para que a reversão seja uma mudança de documentação" }
+  - { id: b, text: "Perguntar ao próprio modelo qual versão ele prefere" }
+  - { id: c, text: "Promover imediatamente e monitorar reclamações de usuários por uma semana" }
+  - { id: d, text: "Executar um conjunto fixo de avaliação, cobrindo precisão, citação, recusa e casos de segurança em homologação, comparar com o vigente, e manter a configuração anterior para reversão" }
 explanation:
   correct: "Um conjunto fixo de avaliação torna a mudança de modelo mensurável, e reter a configuração anterior dá um caminho testado de reversão."
   wrong:
-    a: "O monitoramento de reclamações detecta dano depois que os clientes o vivenciam, e carece de comparações controladas."
-    c: "A autopreferência do modelo não é um método de avaliação."
-    d: "Mudar o texto do prompt sem controle de versão ainda carece de medição e de uma reversão testada."
+    a: "Mudar o texto do prompt sem controle de versão ainda carece de medição e de uma reversão testada."
+    b: "A autopreferência do modelo não é um método de avaliação."
+    c: "O monitoramento de reclamações detecta dano depois que os clientes o vivenciam, e carece de comparações controladas."

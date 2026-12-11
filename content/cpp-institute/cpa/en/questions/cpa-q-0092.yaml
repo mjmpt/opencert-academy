@@ -9,17 +9,17 @@ lang: en
 scenario: "A class declares only a two argument constructor and main then declares an array of three objects with brackets alone."
 question: "What happens at the array declaration?"
 options:
-  - { id: a, text: "It compiles with a generated default constructor" }
+  - { id: a, text: "It compiles by calling the destructor" }
   - { id: b, text: "It is ill formed for lack of a default constructor" }
-  - { id: c, text: "It uses the two argument constructor twice per element" }
-  - { id: d, text: "It compiles by calling the destructor" }
+  - { id: c, text: "It compiles with a generated default constructor" }
+  - { id: d, text: "It uses the two argument constructor twice per element" }
 answer: [b]
 explanation:
   correct: "Array elements need a constructor callable with no arguments, and the user declared two argument form suppresses the implicit one."
   wrong:
-    a: "Declaring any constructor suppresses the implicit default constructor, so bracket array creation finds no viable default."
-    c: "Default construction for array elements calls a zero argument viable constructor, not an argument constructor."
-    d: "Destruction follows completed lifetimes and cannot substitute for construction selection."
+    a: "Destruction follows completed lifetimes and cannot substitute for construction selection."
+    c: "Declaring any constructor suppresses the implicit default constructor, so bracket array creation finds no viable default."
+    d: "Default construction for array elements calls a zero argument viable constructor, not an argument constructor."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
     title: "Constructors (Microsoft Learn)"

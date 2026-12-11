@@ -9,16 +9,16 @@ scenario: >
 question: >
   Qual benefício da nuvem atende a essa necessidade?
 options:
-  - { id: a, text: "Segurança e governança, com modelos e políticas aplicados em todo lugar" }
+  - { id: a, text: "Escalabilidade, com scale sets" }
   - { id: b, text: "Alta disponibilidade, com zonas de disponibilidade" }
-  - { id: c, text: "Escalabilidade, com scale sets" }
-  - { id: d, text: "O modelo baseado em consumo, com preço pay-as-you-go" }
+  - { id: c, text: "O modelo baseado em consumo, com preço pay-as-you-go" }
+  - { id: d, text: "Segurança e governança, com modelos e políticas aplicados em todo lugar" }
 explanation:
   correct: >
     A nuvem permite definir padrões uma vez e aplicá-los a todas as implantações.
     Modelos implantam recursos sempre do mesmo jeito, e políticas bloqueiam ou
     apontam configurações que violam as regras da empresa.
   wrong:
+    a: "Scale sets adicionam e removem instâncias de VM. Eles não verificam se as configurações seguem as regras."
     b: "Zonas de disponibilidade mantêm um serviço no ar quando um datacenter falha. Elas não impõem configurações."
-    c: "Scale sets adicionam e removem instâncias de VM. Eles não verificam se as configurações seguem as regras."
-    d: "O pay-as-you-go muda a forma de pagar, não se as implantações cumprem os padrões de segurança."
+    c: "O pay-as-you-go muda a forma de pagar, não se as implantações cumprem os padrões de segurança."

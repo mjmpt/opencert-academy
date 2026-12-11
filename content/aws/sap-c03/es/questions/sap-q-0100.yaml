@@ -5,12 +5,12 @@ scenario: "La detección de deriva informa diferencias semanales porque las pers
 question: "¿Qué corrección operativa cierra el bucle de deriva?"
 options:
   - { id: a, text: "Ignorar informes de deriva por debajo de un umbral de conteo" }
-  - { id: b, text: "Restringir por IAM la mutación rutinaria en consola de producción, y exigir que cada cambio de emergencia en consola se codifique en la plantilla o revierta con una tarea de seguimiento" }
-  - { id: c, text: "Desactivar la detección de deriva para que cesen los informes" }
-  - { id: d, text: "Transferir la propiedad de la pila al portátil de quien responde incidentes" }
+  - { id: b, text: "Transferir la propiedad de la pila al portátil de quien responde incidentes" }
+  - { id: c, text: "Restringir por IAM la mutación rutinaria en consola de producción, y exigir que cada cambio de emergencia en consola se codifique en la plantilla o revierta con una tarea de seguimiento" }
+  - { id: d, text: "Desactivar la detección de deriva para que cesen los informes" }
 explanation:
   correct: "La mutación solo por canalización más un deber de codificar o revertir tras emergencias mantiene las plantillas autoritativas y la deriva significativa."
   wrong:
     a: "Ignorar por umbral institucionaliza la deriva como operación normal."
-    c: "Desactivar la detección oculta exactamente el fallo que informa el escenario."
-    d: "La propiedad en un portátil aleja la fuente de verdad de la revisión."
+    b: "La propiedad en un portátil aleja la fuente de verdad de la revisión."
+    d: "Desactivar la detección oculta exactamente el fallo que informa el escenario."

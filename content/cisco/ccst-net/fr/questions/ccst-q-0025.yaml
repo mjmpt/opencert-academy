@@ -5,12 +5,12 @@ scenario: "Un technicien trie une boîte de cordons. Une fiche est large avec hu
 question: "Quel connecteur et quel usage correspondent à cette fiche ?"
 options:
   - { id: a, text: "RJ-45 pour les cordons de brassage Ethernet" }
-  - { id: b, text: "RJ-11 pour les combinés téléphoniques" }
-  - { id: c, text: "Connecteur F pour la télévision par câble" }
-  - { id: d, text: "Connecteur LC pour la fibre optique" }
+  - { id: b, text: "Connecteur F pour la télévision par câble" }
+  - { id: c, text: "Connecteur LC pour la fibre optique" }
+  - { id: d, text: "RJ-11 pour les combinés téléphoniques" }
 explanation:
   correct: "La fiche modulaire large à huit contacts est un connecteur RJ-45, utilisé sur les cordons de brassage Ethernet à paires torsadées."
   wrong:
-    b: "Le connecteur RJ-11 est plus étroit et destiné aux lignes téléphoniques."
-    c: "Les connecteurs F se vissent sur un câble coaxial dans les installations de télévision."
-    d: "LC est un petit connecteur optique pour fibre, pas une fiche modulaire en cuivre."
+    b: "Les connecteurs F se vissent sur un câble coaxial dans les installations de télévision."
+    c: "LC est un petit connecteur optique pour fibre, pas une fiche modulaire en cuivre."
+    d: "Le connecteur RJ-11 est plus étroit et destiné aux lignes téléphoniques."

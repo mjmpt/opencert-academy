@@ -6,14 +6,14 @@ scenario: >
 question: >
   哪一項服務最適合？
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "具有兩個 VM 的可用性設定集" }
+  - { id: c, text: "具有兩個 VM 的可用性設定集" }
+  - { id: d, text: "Azure Container Instances" }
 explanation:
   correct: >
     Azure Container Instances 可按需執行容器，而無需管理伺服器或協調器。它適用於簡單、隔離的容器和工作，且您只需在容器執行時計費。
   wrong:
+    a: Azure Virtual Desktop 向使用者提供桌面和應用程式，它不執行批次容器。
     b: AKS 在叢集上協調許多容器。這比單一工作所需的還要多。
-    c: Azure Virtual Desktop 向使用者提供桌面和應用程式，它不執行批次容器。
-    d: 可用性設定集中的 VM 必須整天管理和付費。
+    c: 可用性設定集中的 VM 必須整天管理和付費。

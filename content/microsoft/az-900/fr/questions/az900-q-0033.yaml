@@ -6,14 +6,14 @@ scenario: >
 question: >
   Que doivent-ils utiliser ?
 options:
-  - { id: a, text: "Des modèles ARM ou des fichiers Bicep (infrastructure en tant que code)" }
-  - { id: b, text: "Des verrous de ressource" }
+  - { id: a, text: "Des verrous de ressource" }
+  - { id: b, text: "Des modèles ARM ou des fichiers Bicep (infrastructure en tant que code)" }
   - { id: c, text: "Des recommandations Azure Advisor" }
   - { id: d, text: "Des balises sur chaque ressource" }
 explanation:
   correct: >
     Les modèles ARM et Bicep déclarent les ressources souhaitées dans un fichier. Azure Resource Manager les déploie de manière cohérente et reproductible.
   wrong:
-    b: Les verrous arrêtent la suppression ou les modifications. Ils ne construisent pas d'environnements.
+    a: Les verrous arrêtent la suppression ou les modifications. Ils ne construisent pas d'environnements.
     c: Advisor suggère des améliorations pour les ressources existantes ; il ne déploie rien.
     d: Les balises étiquettent les ressources pour les coûts et l'organisation. Elles ne décrivent ni ne déploient d'infrastructure.

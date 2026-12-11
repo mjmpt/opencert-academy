@@ -4,13 +4,13 @@ lang: de
 scenario: "Anmeldungen von ausserhalb des Bueronetzwerks muessen MFA erfordern, Anmeldungen von innerhalb jedoch nicht."
 question: "Welches Feature trefit diese Entscheidung?"
 options:
-  - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Resource Health" }
-  - { id: c, text: "Bedingter Zugriff (Conditional Access)" }
-  - { id: d, text: "Speicher-Firewall" }
+  - { id: a, text: "Bedingter Zugriff (Conditional Access)" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Speicher-Firewall" }
+  - { id: d, text: "Resource Health" }
 explanation:
   correct: "Bedingter Zugriff nutzt Signale wie den Standort, um MFA zu erfordern oder den Zugriff zu blockieren."
   wrong:
-    a: "Regelt Ressourcen."
-    b: "Ressourcenstatus."
-    d: "Schuetzt Speicher."
+    b: "Regelt Ressourcen."
+    c: "Schuetzt Speicher."
+    d: "Ressourcenstatus."

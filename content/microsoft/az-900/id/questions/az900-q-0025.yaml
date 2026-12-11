@@ -6,14 +6,14 @@ scenario: >
 question: >
   Apa yang harus ditambahkan oleh tim?
 options:
-  - { id: a, text: "Private endpoint untuk database di dalam virtual network" }
-  - { id: b, text: "Alamat IP publik pada setiap VM" }
+  - { id: a, text: "Alamat IP publik pada setiap VM" }
+  - { id: b, text: "Virtual network kedua dengan peering" }
   - { id: c, text: "Azure DNS" }
-  - { id: d, text: "Virtual network kedua dengan peering" }
+  - { id: d, text: "Private endpoint untuk database di dalam virtual network" }
 explanation:
   correct: >
     Private endpoint memberi database alamat IP privat di dalam VNet melalui Azure Private Link. Lalu lintas tetap berada di jaringan Microsoft dan akses publik dapat dinonaktifkan.
   wrong:
-    b: Alamat IP publik pada VM akan menambah paparan internet, bertolak belakang dengan persyaratan.
+    a: Alamat IP publik pada VM akan menambah paparan internet, bertolak belakang dengan persyaratan.
+    b: Peering menghubungkan dua virtual network. Ini tidak memberi database PaaS alamat privat.
     c: Azure DNS menghosting zona DNS; ini tidak membuat jalur privat ke database.
-    d: Peering menghubungkan dua virtual network. Ini tidak memberi database PaaS alamat privat.

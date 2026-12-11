@@ -10,17 +10,17 @@ lang: en
 scenario: "Tolerance limits are exceeded by a payment difference during clearing."
 question: "What process outcome follows?"
 options:
-  - { id: a, text: "Automatic posting regardless of size" }
+  - { id: a, text: "Vendor master termination" }
   - { id: b, text: "Manual difference handling with documents and reasons beyond automatic absorption" }
   - { id: c, text: "Invoice deletion by the clearing programme" }
-  - { id: d, text: "Vendor master termination" }
+  - { id: d, text: "Automatic posting regardless of size" }
 answer: [b]
 explanation:
   correct: "Exceeding tolerances routes differences to manual document handling instead of silent automatic absorption."
   wrong:
-    a: "Tolerances exist precisely to bound automatic handling."
+    a: "Master records are unaffected by single clearing exceptions."
     c: "Clearing programmes do not delete business documents."
-    d: "Master records are unaffected by single clearing exceptions."
+    d: "Tolerances exist precisely to bound automatic handling."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

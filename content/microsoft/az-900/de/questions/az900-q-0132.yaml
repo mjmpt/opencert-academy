@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Trainer beschreibt, wie der bedingte Zugriff (Conditional Access) funktioniert."
 question: "Welche Beschreibung ist korrekt?"
 options:
-  - { id: a, text: "Er durchsucht Speicher nach sensiblen Daten" }
+  - { id: a, text: "Er ersetzt Kennwoerter durch Tags" }
   - { id: b, text: "Er bewertet Signale wie Benutzer, Standort, Geraet und App und erlaubt, fordert mehr oder blockiert" }
-  - { id: c, text: "Er legt die Preise fuer Ressourcen fest" }
-  - { id: d, text: "Er ersetzt Kennwoerter durch Tags" }
+  - { id: c, text: "Er durchsucht Speicher nach sensiblen Daten" }
+  - { id: d, text: "Er legt die Preise fuer Ressourcen fest" }
 explanation:
   correct: "Richtlinien fuer bedingten Zugriff sind Wenn-Dann-Regeln basierend auf Anmeldesignalen."
   wrong:
-    a: "Das ist Purview."
-    c: "Unrelevant."
-    d: "Unsinning."
+    a: "Unsinning."
+    c: "Das ist Purview."
+    d: "Unrelevant."

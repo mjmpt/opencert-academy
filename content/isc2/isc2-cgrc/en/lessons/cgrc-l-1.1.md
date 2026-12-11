@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-1.1]
 lang: en
 title: "Governance foundations: authority, accountability and risk ownership"
-summary: "['Governance assigns decision rights, risk appetite and accountability before controls are selected.', 'One role is accountable for each risk decision, even when many people perform tasks.', 'Exceptions need conditions, an owner and an expiry date.', 'Independent oversight protects the quality of risk acceptance decisions.', 'Vendor contracts do not move accountability for organizational data.']"
+summary: "Governance assigns decision rights, risk appetite and accountability before controls are selected. One role is accountable for each risk decision, even when many people perform tasks. Exceptions need conditions, an owner and an expiry date. Independent oversight protects the quality of risk acceptance decisions. Vendor contracts do not move accountability for organizational data."
 origin: ai-draft
 sources:
   - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline

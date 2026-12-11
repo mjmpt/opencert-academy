@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.1]
 lang: en
 title: "Selecting LangChain and similar tools for a generative AI application"
-summary: "['Framework selection starts from a component inventory, not familiarity.', 'Platform integration and tracing support are selection criteria on Databricks.', 'Fixed flows need chains while dynamic tool choice needs an agent runtime.', 'Dependency ownership and upgrade testing belong in the decision.', 'Hand written calls remain right for very small call surfaces.']"
+summary: "Framework selection starts from a component inventory, not familiarity. Platform integration and tracing support are selection criteria on Databricks. Fixed flows need chains while dynamic tool choice needs an agent runtime. Dependency ownership and upgrade testing belong in the decision. Hand written calls remain right for very small call surfaces."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview

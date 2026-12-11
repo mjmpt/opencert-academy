@@ -9,17 +9,17 @@ lang: en
 scenario: "A helper is defined inside an anonymous namespace in one source file and another file tries to call it by that name."
 question: "What happens to the cross file call?"
 options:
-  - { id: a, text: "It links normally to the helper" }
-  - { id: b, text: "It fails because the helper is confined to its translation unit" }
-  - { id: c, text: "It calls a same named helper in the second file instead" }
-  - { id: d, text: "It becomes a member of the global namespace" }
-answer: [b]
+  - { id: a, text: "It fails because the helper is confined to its translation unit" }
+  - { id: b, text: "It becomes a member of the global namespace" }
+  - { id: c, text: "It links normally to the helper" }
+  - { id: d, text: "It calls a same named helper in the second file instead" }
+answer: [a]
 explanation:
   correct: "Internal linkage keeps the name and definition in one file, so another file cannot call that helper."
   wrong:
-    a: "Anonymous namespace members have internal linkage and are not visible to other translation units."
-    c: "A second file would need its own definition; the first file helper is simply unavailable, not substituted."
-    d: "Anonymous namespace declaration does not publish names globally across files."
+    b: "Anonymous namespace declaration does not publish names globally across files."
+    c: "Anonymous namespace members have internal linkage and are not visible to other translation units."
+    d: "A second file would need its own definition; the first file helper is simply unavailable, not substituted."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/namespaces-cpp
     title: "Namespaces (Microsoft Learn)"

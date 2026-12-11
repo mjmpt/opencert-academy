@@ -3,7 +3,7 @@ id: sap-l-2.5
 exam: sap-c03
 lang: es
 title: "Controles de seguridad y de AI responsable: guardrails, protección de datos y acceso a modelos"
-summary: "['Las guardrails imponen política fuera del prompt.', 'Los filtros de datos sensibles enmascaran identificadores en ambas direcciones.', 'El aislamiento por inquilino debe sostenerse en recuperación, caché y registros.', 'El registro de invocaciones es un almacén sensible que necesita diseño de retención.', 'El acceso a modelos exige la misma disciplina de IAM que cualquier API privilegiada.']"
+summary: "Las guardrails imponen política fuera del prompt. Los filtros de datos sensibles enmascaran identificadores en ambas direcciones. El aislamiento por inquilino debe sostenerse en recuperación, caché y registros. El registro de invocaciones es un almacén sensible que necesita diseño de retención. El acceso a modelos exige la misma disciplina de IAM que cualquier API privilegiada."
 ---
 
 ## Escenario

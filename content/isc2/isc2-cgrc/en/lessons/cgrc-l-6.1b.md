@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-6.1]
 lang: en
 title: "Assembling authorization evidence: traceability from obligation to decision"
-summary: "['Traceability links duties to evidence to decision without gaps.', 'Stale evidence breaks the chain silently and must be checked.', 'Scope statements must agree across the whole package.', 'Continuous maintenance beats reconstruction at authorization time.', 'A trace register makes authorizer review efficient.']"
+summary: "Traceability links duties to evidence to decision without gaps. Stale evidence breaks the chain silently and must be checked. Scope statements must agree across the whole package. Continuous maintenance beats reconstruction at authorization time. A trace register makes authorizer review efficient."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

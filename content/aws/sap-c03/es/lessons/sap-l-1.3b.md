@@ -3,7 +3,7 @@ id: sap-l-1.3b
 exam: sap-c03
 lang: es
 title: "Ubicación de datos y cargas híbridas: storage gateway, DataSync y operación en el borde"
-summary: "['File Gateway mantiene velocidad local con durabilidad en S3 mediante caché.', 'La programación y limitación de DataSync hacen utilizables los enlaces limitados para movimiento masivo.', 'El procesamiento debe moverse hacia los datos, no los datos hacia el procesamiento.', 'La ubicación en el borde intercambia elasticidad por latencia y autonomía.', 'El tamaño de caché y el retardo de subida son las métricas de experiencia de usuario en diseños de gateway.']"
+summary: "File Gateway mantiene velocidad local con durabilidad en S3 mediante caché. La programación y limitación de DataSync hacen utilizables los enlaces limitados para movimiento masivo. El procesamiento debe moverse hacia los datos, no los datos hacia el procesamiento. La ubicación en el borde intercambia elasticidad por latencia y autonomía. El tamaño de caché y el retardo de subida son las métricas de experiencia de usuario en diseños de gateway."
 ---
 
 ## Escenario

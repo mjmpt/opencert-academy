@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-4.5]
 lang: en
 title: "Catalyst Center assurance and AI powered workflows in operations"
-summary: "['Assurance correlates client and infrastructure health in one incident view.', 'AI assisted insights rank patterns while operators verify mechanism evidence.', 'Telemetry quality depends on inventory, credentials, reachability and clock quality.', 'Health scores direct attention without replacing device output proof.', 'Closeout compares the same views under the same load pattern.']"
+summary: "Assurance correlates client and infrastructure health in one incident view. AI assisted insights rank patterns while operators verify mechanism evidence. Telemetry quality depends on inventory, credentials, reachability and clock quality. Health scores direct attention without replacing device output proof. Closeout compares the same views under the same load pattern."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc3411.txt

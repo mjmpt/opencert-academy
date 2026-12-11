@@ -3,7 +3,7 @@ id: sap-l-3.4b
 exam: sap-c03
 lang: es
 title: "Arquitectura de costes de almacenamiento y bases de datos: estratificación de sistemas de extremo a extremo"
-summary: "['La estratificación une el tiempo de retención con la frecuencia de acceso.', 'Cada ubicación de copia pertenece a la misma matriz.', 'La capacidad inactiva de warehouse y desarrollo es desperdicio de programación.', 'Las copias de seguridad necesitan ciclo de vida y caducidad como los primarios.', 'La eliminación programada es un control de coste y riesgo.']"
+summary: "La estratificación une el tiempo de retención con la frecuencia de acceso. Cada ubicación de copia pertenece a la misma matriz. La capacidad inactiva de warehouse y desarrollo es desperdicio de programación. Las copias de seguridad necesitan ciclo de vida y caducidad como los primarios. La eliminación programada es un control de coste y riesgo."
 ---
 
 ## Escenario

@@ -3,7 +3,7 @@ id: sscp-l-6.6
 exam: isc2-sscp
 lang: es
 title: "Seguridad de las comunicaciones inalámbricas"
-summary: "['La seguridad inalámbrica autentica usuarios y dispositivos antes de conceder acceso a la red.', 'Las protecciones al estilo WPA3 y la autenticación empresarial sustituyen la debilidad de la frase compartida.', 'La cobertura de radio se extiende más allá de los muros, por lo que la colocación y la potencia dan forma a la exposición.', 'Los puntos de acceso fraudulentos y las redes gemelas maliciosas imitan señales confiables.', 'La segmentación inalámbrica mantiene separados a invitados, dispositivos y sistemas sensibles.']"
+summary: "La seguridad inalámbrica autentica usuarios y dispositivos antes de conceder acceso a la red. Las protecciones al estilo WPA3 y la autenticación empresarial sustituyen la debilidad de la frase compartida. La cobertura de radio se extiende más allá de los muros, por lo que la colocación y la potencia dan forma a la exposición. Los puntos de acceso fraudulentos y las redes gemelas maliciosas imitan señales confiables. La segmentación inalámbrica mantiene separados a invitados, dispositivos y sistemas sensibles."
 ---
 
 ## Escenario

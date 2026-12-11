@@ -3,7 +3,7 @@ id: sap-l-1.3
 exam: sap-c03
 lang: es
 title: "Integración de nube híbrida: conectividad, identidad y operaciones consistentes"
-summary: "['VPN es rápida y usa internet; Direct Connect es privada y predecible.', 'Un centro con transit gateway escala muchas VPC y sitios con tablas de rutas segmentadas.', 'Los enlaces híbridos transportan tráfico; no conceden confianza por sí solos.', 'Las personas se federan mediante Identity Center; las cargas usan roles.', 'Cada carga necesita un comportamiento definido cuando el enlace falla.']"
+summary: "VPN es rápida y usa internet; Direct Connect es privada y predecible. Un centro con transit gateway escala muchas VPC y sitios con tablas de rutas segmentadas. Los enlaces híbridos transportan tráfico; no conceden confianza por sí solos. Las personas se federan mediante Identity Center; las cargas usan roles. Cada carga necesita un comportamiento definido cuando el enlace falla."
 ---
 
 ## Escenario

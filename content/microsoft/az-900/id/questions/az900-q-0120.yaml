@@ -4,13 +4,13 @@ lang: id
 scenario: "Sebuah tim menginginkan geo-redundant storage untuk akun premium block blob."
 question: "Manakah pernyataan yang benar?"
 options:
-  - { id: a, text: "Akun premium mendukung semua opsi redundansi" }
-  - { id: b, text: "Akun premium mendukung LRS dan ZRS, bukan geo-redundancy" }
-  - { id: c, text: "Akun premium hanya mendukung GRS" }
-  - { id: d, text: "Redundansi tidak diatur pada akun" }
+  - { id: a, text: "Redundansi tidak diatur pada akun" }
+  - { id: b, text: "Akun premium hanya mendukung GRS" }
+  - { id: c, text: "Akun premium mendukung LRS dan ZRS, bukan geo-redundancy" }
+  - { id: d, text: "Akun premium mendukung semua opsi redundansi" }
 explanation:
   correct: "Jenis akun penyimpanan premium hanya mendukung opsi LRS dan ZRS."
   wrong:
-    a: "Mereka tidak mendukungnya."
-    c: "Salah."
-    d: "Redundansi adalah pengaturan akun."
+    a: "Redundansi adalah pengaturan akun."
+    b: "Salah."
+    d: "Mereka tidak mendukungnya."

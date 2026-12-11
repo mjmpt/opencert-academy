@@ -4,13 +4,13 @@ lang: it
 scenario: "Un direttore finanziario chiede come viene fatturato il servizio pay-as-you-go di Azure."
 question: "Quale affermazione risulta corretta?"
 options:
-  - { id: a, text: "Una tariffa fissa all'anno indipendentemente dall'utilizzo" }
+  - { id: a, text: "Si pagano le risorse utilizzate, nel momento in cui vengono utilizzate" }
   - { id: b, text: "Un pagamento anticipato per l'hardware" }
-  - { id: c, text: "Un costo per dipendente" }
-  - { id: d, text: "Si pagano le risorse utilizzate, nel momento in cui vengono utilizzate" }
+  - { id: c, text: "Una tariffa fissa all'anno indipendentemente dall'utilizzo" }
+  - { id: d, text: "Un costo per dipendente" }
 explanation:
   correct: "Il modello basato sul consumo addebita l'effettivo utilizzo senza costi iniziali."
   wrong:
-    a: "Si tratta di un modello di licenza in abbonamento."
     b: "Si tratta di spesa in conto capitale in sede."
-    c: "Non è il modo in cui vengono fatturate le risorse di Azure."
+    c: "Si tratta di un modello di licenza in abbonamento."
+    d: "Non è il modo in cui vengono fatturate le risorse di Azure."

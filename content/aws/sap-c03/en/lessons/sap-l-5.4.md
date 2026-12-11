@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-5.4]
 lang: en
 title: "Design operational automation and resilient systems: runbooks, self healing and event driven response"
-summary: "['Runbooks are reviewed operational code.', 'Attempt limits stop healing loops from amplifying outages.', 'Scoped roles bound automation blast radius.', 'Replacement without diagnosis hides defects.', 'Humans keep novel decisions, automation keeps repetition.']"
+summary: "Runbooks are reviewed operational code. Attempt limits stop healing loops from amplifying outages. Scoped roles bound automation blast radius. Replacement without diagnosis hides defects. Humans keep novel decisions, automation keeps repetition."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html

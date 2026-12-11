@@ -10,17 +10,17 @@ lang: en
 scenario: "Manual changes to a valuation proposal lack reasons in the close file."
 question: "Which control weakness arises for auditors?"
 options:
-  - { id: a, text: "None because proposals are system generated" }
-  - { id: b, text: "Judgements become irreproducible when sampled later" }
+  - { id: a, text: "Reversals delete manual change history" }
+  - { id: b, text: "None because proposals are system generated" }
   - { id: c, text: "Key dates recalculate automatically forever" }
-  - { id: d, text: "Reversals delete manual change history" }
-answer: [b]
+  - { id: d, text: "Judgements become irreproducible when sampled later" }
+answer: [d]
 explanation:
   correct: "Undocumented manual adjustments cannot be evidenced during audit sampling of doubtful accounts."
   wrong:
-    a: "Manual intervention is exactly what review documentation exists to justify."
+    a: "Reversal documents preserve rather than erase history."
+    b: "Manual intervention is exactly what review documentation exists to justify."
     c: "Runs are periodic and key date bound."
-    d: "Reversal documents preserve rather than erase history."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

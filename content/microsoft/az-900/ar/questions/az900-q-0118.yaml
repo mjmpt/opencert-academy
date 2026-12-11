@@ -4,13 +4,13 @@ lang: ar
 scenario: "يحتاج مسؤول إلى حساب تخزين عام للكائنات، الملفات، قوائم الانتظار، والجداول مع كافة خيارات التكرار."
 question: "ما هو نوع الحساب المُوصى به؟"
 options:
-  - { id: a, text: "حساب أغراض عامة قياسي v2 (Standard general-purpose v2)" }
-  - { id: b, text: "كائنات صفحة مميزة (Premium page blobs)" }
-  - { id: c, text: "مشاركات ملفات مميزة (Premium file shares)" }
-  - { id: d, text: "كائنات كتلة مميزة (Premium block blobs)" }
+  - { id: a, text: "كائنات صفحة مميزة (Premium page blobs)" }
+  - { id: b, text: "حساب أغراض عامة قياسي v2 (Standard general-purpose v2)" }
+  - { id: c, text: "كائنات كتلة مميزة (Premium block blobs)" }
+  - { id: d, text: "مشاركات ملفات مميزة (Premium file shares)" }
 explanation:
   correct: "يدعم حساب الأغراض العامة القياسي v2 كافة خدمات التخزين الأساسية وهو الخيار المعتاد."
   wrong:
-    b: "كائنات الصفحة فقط."
-    c: "الملفات فقط."
-    d: "كائنات الكتلة فقط."
+    a: "كائنات الصفحة فقط."
+    c: "كائنات الكتلة فقط."
+    d: "الملفات فقط."

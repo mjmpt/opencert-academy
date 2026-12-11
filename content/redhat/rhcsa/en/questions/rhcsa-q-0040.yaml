@@ -11,16 +11,16 @@ scenario: "Previous boot journals must be reachable after a reboot with persiste
 question: "Which flag reaches them?"
 options:
   - { id: a, text: "journalctl -b -1" }
-  - { id: b, text: "journalctl --rotate" }
-  - { id: c, text: "journalctl -k" }
-  - { id: d, text: "journalctl -o json" }
+  - { id: b, text: "journalctl -k" }
+  - { id: c, text: "journalctl -o json" }
+  - { id: d, text: "journalctl --rotate" }
 answer: [a]
 explanation:
   correct: "The -b -1 selector reads the previous boot, available because persistent storage retained it."
   wrong:
-    b: "Rotate archives current files for management. It does not select previous boot."
-    c: "-k filters kernel messages, not boot selection."
-    d: "Output format changes rendering, not which boot is read."
+    b: "-k filters kernel messages, not boot selection."
+    c: "Output format changes rendering, not which boot is read."
+    d: "Rotate archives current files for management. It does not select previous boot."
 sources:
   - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
     title: "journalctl manual page (man7.org)"

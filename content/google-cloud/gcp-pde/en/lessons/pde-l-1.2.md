@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-1.2]
 lang: en
 title: "Reliability and fidelity: quotas, retries, backpressure and data quality contracts"
-summary: "['A data contract turns reliability hopes into testable conditions.', 'Backoff with jitter and a retry budget make retries safe and bounded.', 'Quotas need planning, and bursts need buffers, not hope.', 'Idempotency decides whether a retry helps or harms.', 'Publish only after checks sized to the consumer risk pass.']"
+summary: "A data contract turns reliability hopes into testable conditions. Backoff with jitter and a retry budget make retries safe and bounded. Quotas need planning, and bursts need buffers, not hope. Idempotency decides whether a retry helps or harms. Publish only after checks sized to the consumer risk pass."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/architecture/framework/reliability

@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-2.1]
 lang: en
 title: "Preprocessing and feature engineering without leakage"
-summary: "['Categories, units and outliers need explicit handling.', 'Window features must end at the prediction moment.', 'Target encoding needs out of fold care.', 'Feature stores keep training and serving consistent.', 'Version feature definitions with the model.']"
+summary: "Categories, units and outliers need explicit handling. Window features must end at the prediction moment. Target encoding needs out of fold care. Feature stores keep training and serving consistent. Version feature definitions with the model."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/introduction

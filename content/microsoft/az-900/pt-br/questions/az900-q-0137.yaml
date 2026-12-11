@@ -5,12 +5,12 @@ scenario: "Uma equipe acrescenta grupos de segurança de rede para limitar o tr�
 question: "Qual camada da defesa em profundidade é essa?"
 options:
   - { id: a, text: "Rede" }
-  - { id: b, text: "Segurança física" }
-  - { id: c, text: "Dados" }
-  - { id: d, text: "Aplicação" }
+  - { id: b, text: "Dados" }
+  - { id: c, text: "Aplicação" }
+  - { id: d, text: "Segurança física" }
 explanation:
   correct: "A camada de rede limita a comunicação entre os recursos."
   wrong:
-    b: "Prédios dos datacenters."
-    c: "Protege os próprios dados."
-    d: "Código seguro."
+    b: "Protege os próprios dados."
+    c: "Código seguro."
+    d: "Prédios dos datacenters."

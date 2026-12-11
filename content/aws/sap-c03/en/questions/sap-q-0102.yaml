@@ -9,17 +9,17 @@ lang: en
 scenario: "A service needs full environment comparison before traffic moves, with instant return to the prior environment if validation fails."
 question: "Which deployment strategy matches this requirement?"
 options:
-  - { id: a, text: "Blue green deployment with traffic swap between full environments and rollback by swapping back" }
-  - { id: b, text: "Canary deployment shifting one percent per hour" }
-  - { id: c, text: "Rolling instance replacement behind the load balancer" }
-  - { id: d, text: "In place server upload during a maintenance window" }
-answer: [a]
+  - { id: a, text: "Canary deployment shifting one percent per hour" }
+  - { id: b, text: "Blue green deployment with traffic swap between full environments and rollback by swapping back" }
+  - { id: c, text: "In place server upload during a maintenance window" }
+  - { id: d, text: "Rolling instance replacement behind the load balancer" }
+answer: [b]
 explanation:
   correct: "Blue green maintains complete old and new environments, so validation can compare them and rollback is a traffic decision."
   wrong:
-    b: "Canary shifts percentages of one environment rather than comparing full environments."
-    c: "Rolling replacement mixes versions without an idle prior environment to swap back to."
-    d: "In place upload leaves no prior environment for instant rollback."
+    a: "Canary shifts percentages of one environment rather than comparing full environments."
+    c: "In place upload leaves no prior environment for instant rollback."
+    d: "Rolling replacement mixes versions without an idle prior environment to swap back to."
 sources:
   - url: https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html
     title: "What is CodeDeploy (AWS)"

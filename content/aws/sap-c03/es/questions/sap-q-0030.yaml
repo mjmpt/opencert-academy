@@ -4,13 +4,13 @@ lang: es
 scenario: "La VPC A tiene peering con una VPC central y la central tiene peering con la VPC B. Las cargas en A no pueden llegar a B mediante la central, y las tablas de rutas muestran rutas correctas de peering en ambos lados."
 question: "¿Qué explica el fallo?"
 options:
-  - { id: a, text: "Las conexiones de peering no admiten enrutamiento transitivo mediante una VPC intermediaria" }
-  - { id: b, text: "La VPC central necesita un bloque CIDR mayor" }
+  - { id: a, text: "La VPC central necesita un bloque CIDR mayor" }
+  - { id: b, text: "El peering exige que ambas VPC compartan una tabla de rutas" }
   - { id: c, text: "Los security groups bloquean el tráfico transitivo por defecto solo en la zona C" }
-  - { id: d, text: "El peering exige que ambas VPC compartan una tabla de rutas" }
+  - { id: d, text: "Las conexiones de peering no admiten enrutamiento transitivo mediante una VPC intermediaria" }
 explanation:
   correct: "El peering de VPC es un enlace directo entre pares sin enrutamiento transitivo, así que A a central y central a B no crea alcanzabilidad de A a B."
   wrong:
-    b: "El tamaño CIDR no cambia las reglas de transitividad del peering."
+    a: "El tamaño CIDR no cambia las reglas de transitividad del peering."
+    b: "Cada VPC gestiona sus propias tablas de rutas en un diseño de peering."
     c: "El fallo es un límite del modelo de enrutamiento, no un efecto de security group específico de zona."
-    d: "Cada VPC gestiona sus propias tablas de rutas en un diseño de peering."

@@ -4,13 +4,13 @@ lang: es
 scenario: "Una captura en una PC no muestra tráfico de una conversación con un servidor que el switch debe llevar a otro puerto."
 question: "¿Cuál es la limitación de captura más probable?"
 options:
-  - { id: a, text: "Una captura en un dispositivo final solo ve el tráfico entregado a ese host más las difusiones" }
+  - { id: a, text: "Los filtros de visualización eliminan paquetes de forma permanente" }
   - { id: b, text: "Wireshark no puede decodificar Ethernet" }
-  - { id: c, text: "Los filtros de visualización eliminan paquetes de forma permanente" }
+  - { id: c, text: "Una captura en un dispositivo final solo ve el tráfico entregado a ese host más las difusiones" }
   - { id: d, text: "Los archivos de captura no se pueden guardar" }
 explanation:
   correct: "Las capturas en dispositivos finales conectados a switches se limitan a las tramas entregadas al host de captura, por lo que otras conversaciones están ausentes por diseño."
   wrong:
+    a: "Los filtros de visualización solo cambian la vista, nunca eliminan los paquetes grabados."
     b: "Wireshark decodifica Ethernet y protocolos apilados de forma habitual."
-    c: "Los filtros de visualización solo cambian la vista, nunca eliminan los paquetes grabados."
     d: "Las sesiones se guardan en archivos pcapng o pcap para abrirlas más tarde."

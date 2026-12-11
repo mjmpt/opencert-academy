@@ -6,11 +6,11 @@ question: "Geben Sie den Stromtyp ein: ____"
 options:
   - { id: a, text: "Core value stream" }
   - { id: b, text: "Enabling value stream" }
-  - { id: c, text: "Operating model" }
-  - { id: d, text: "Service offering" }
+  - { id: c, text: "Service offering" }
+  - { id: d, text: "Operating model" }
 explanation:
   correct: "Ein ermöglichender Wertstrom (Enabling value stream) unterstützt Kernwertströme, etwa indem er Daten, Infrastruktur oder Fähigkeiten liefert."
   wrong:
     a: "Ein Kernstrom liefert das Konsumentenergebnis direkt."
-    c: "Ein Betriebsmodell beschreibt, wie eine Organisation strukturiert ist und arbeitet."
-    d: "Ein Serviceangebot ist das, was Konsumenten erhalten. Der unterstützende Strom ist ermöglichend."
+    c: "Ein Serviceangebot ist das, was Konsumenten erhalten. Der unterstützende Strom ist ermöglichend."
+    d: "Ein Betriebsmodell beschreibt, wie eine Organisation strukturiert ist und arbeitet."

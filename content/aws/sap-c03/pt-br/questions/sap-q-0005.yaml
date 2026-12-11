@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma camada web armazena sessões de login e imagens enviadas pelos usuários em discos locais. O grupo de Auto Scaling não consegue substituir instâncias de forma limpa, porque os usuários perdem as sessões, e escalar horizontalmente é evitado pelo receio de uploads órfãos."
 question: "O que deve mudar antes que as instâncias possam ser adicionadas e substituídas livremente?"
 options:
-  - { id: a, text: "Mover as sessões para um armazenamento compartilhado e os uploads para armazenamento de objetos, para que as instâncias não guardem estado local" }
-  - { id: b, text: "Ativar sessões fixas no balanceador de carga para cada usuário" }
-  - { id: c, text: "Anexar um único volume em bloco grande e compartilhado a cada instância" }
-  - { id: d, text: "Agendar a substituição de instância apenas durante janelas noturnas de manutenção" }
+  - { id: a, text: "Anexar um único volume em bloco grande e compartilhado a cada instância" }
+  - { id: b, text: "Agendar a substituição de instância apenas durante janelas noturnas de manutenção" }
+  - { id: c, text: "Ativar sessões fixas no balanceador de carga para cada usuário" }
+  - { id: d, text: "Mover as sessões para um armazenamento compartilhado e os uploads para armazenamento de objetos, para que as instâncias não guardem estado local" }
 explanation:
   correct: "Instâncias sem estado escalam horizontalmente quando os dados de sessão vivem num armazenamento compartilhado e os arquivos vivem em armazenamento de objetos, de modo que qualquer instância saudável pode atender qualquer requisição."
   wrong:
-    b: "Sessões fixas eternizam o problema do estado local e enfraquecem a substituição livre."
-    c: "Um único volume em bloco compartilhado não oferece a semântica de arquivo nem o modelo de escalonamento de que a camada precisa."
-    d: "Janelas noturnas de substituição não removem o problema da perda de estado durante eventos de escalonamento."
+    a: "Um único volume em bloco compartilhado não oferece a semântica de arquivo nem o modelo de escalonamento de que a camada precisa."
+    b: "Janelas noturnas de substituição não removem o problema da perda de estado durante eventos de escalonamento."
+    c: "Sessões fixas eternizam o problema do estado local e enfraquecem a substituição livre."

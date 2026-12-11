@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-4.1]
 lang: en
 title: "Serving models on endpoints: deployment and online predictions"
-summary: "['Endpoints serve deployed model versions online.', 'Deployment fixes version, shape and replicas.', 'Traffic splits stage rollout risk.', 'Golden requests prove the serving contract.', 'Fallback policy belongs in the caller design.']"
+summary: "Endpoints serve deployed model versions online. Deployment fixes version, shape and replicas. Traffic splits stage rollout risk. Golden requests prove the serving contract. Fallback policy belongs in the caller design."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api

@@ -10,17 +10,17 @@ lang: en
 scenario: "A workshop lists the value system as guiding principles, governance, the value chain, management practices, and continual improvement. A participant asks what holds them together."
 question: "Which statement describes the ITIL Value System?"
 options:
-  - { id: a, text: "It is a software tool that automates service management" }
-  - { id: b, text: "It shows how the five components work together to respond to opportunity and demand and create value" }
-  - { id: c, text: "It replaces the lifecycle entirely" }
-  - { id: d, text: "It applies only to suppliers" }
-answer: [b]
+  - { id: a, text: "It shows how the five components work together to respond to opportunity and demand and create value" }
+  - { id: b, text: "It applies only to suppliers" }
+  - { id: c, text: "It is a software tool that automates service management" }
+  - { id: d, text: "It replaces the lifecycle entirely" }
+answer: [a]
 explanation:
   correct: "The ITIL Value System integrates guiding principles, governance, value chain activities, management practices, and continual improvement to turn opportunity and demand into value."
   wrong:
-    a: "The value system is a model of how components interact. Tools support it but do not constitute it."
-    c: "The lifecycle tracks an offering over time. The value system is the wider operating model around all offerings."
-    d: "Providers, consumers, and partners all operate within the system."
+    b: "Providers, consumers, and partners all operate within the system."
+    c: "The value system is a model of how components interact. Tools support it but do not constitute it."
+    d: "The lifecycle tracks an offering over time. The value system is the wider operating model around all offerings."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

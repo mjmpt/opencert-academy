@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-2.4]
 lang: en
 title: "Relationships, trends, and confounding factors"
-summary: "['Trends and correlations propose; rival explanations must be listed and tested.', 'Confounders such as audience mix can move aggregates without any individual changing.', 'Segment breakdowns and event timelines expose most mimicking factors cheaply.', 'Instrumentation and denominator changes belong in every factor audit.', 'Unresolved ambiguity converts into a recommended test, not a confident verdict.']"
+summary: "Trends and correlations propose; rival explanations must be listed and tested. Confounders such as audience mix can move aggregates without any individual changing. Segment breakdowns and event timelines expose most mimicking factors cheaply. Instrumentation and denominator changes belong in every factor audit. Unresolved ambiguity converts into a recommended test, not a confident verdict."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/deeplearning/frameworks/

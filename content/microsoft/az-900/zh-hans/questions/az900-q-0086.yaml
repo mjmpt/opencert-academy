@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某公司注册使用 Microsoft 365 获取电子邮件和文档服务。"
 question: "这是哪种服务类型？"
 options:
-  - { id: a, text: "IaaS" }
+  - { id: a, text: "私有云" }
   - { id: b, text: "PaaS" }
-  - { id: c, text: "SaaS" }
-  - { id: d, text: "私有云" }
+  - { id: c, text: "IaaS" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "SaaS 提供由提供商管理的完整应用程序。"
   wrong:
-    a: "无需管理虚拟机。"
+    a: "这是一个部署模型。"
     b: "没有代码平台。"
-    d: "这是一个部署模型。"
+    c: "无需管理虚拟机。"

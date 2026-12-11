@@ -5,12 +5,12 @@ scenario: "Una startup necesita 50 servidores para una prueba de lanzamiento de 
 question: "¿Qué característica de la nube ayuda más?"
 options:
   - { id: a, text: "Contratos fijos de alquiler de hardware por tres años" }
-  - { id: b, text: "Aprovisionamiento y liberación rápidos de recursos a demanda" }
-  - { id: c, text: "Acceso físico obligatorio al centro de datos" }
+  - { id: b, text: "Acceso físico obligatorio al centro de datos" }
+  - { id: c, text: "Aprovisionamiento y liberación rápidos de recursos a demanda" }
   - { id: d, text: "Planificación manual de la capacidad con un año de anticipación" }
 explanation:
   correct: "La nube permite aprovisionar recursos en minutos y liberarlos cuando ya no se necesitan."
   wrong:
     a: "Lo contrario del uso de corto plazo."
-    c: "No es una característica de la nube."
+    b: "No es una característica de la nube."
     d: "Se necesita en las instalaciones propias, no en la nube."

@@ -5,12 +5,12 @@ scenario: "Sumber daya hanya boleh dibuat di dua region EU; region lainnya harus
 question: "Apa yang harus digunakan?"
 options:
   - { id: a, text: "Sebuah CanNotDelete lock" }
-  - { id: b, text: "Sebuah tag" }
-  - { id: c, text: "Azure Policy dengan definisi allowed locations dan efek Deny" }
-  - { id: d, text: "Azure RBAC Reader role" }
+  - { id: b, text: "Azure RBAC Reader role" }
+  - { id: c, text: "Sebuah tag" }
+  - { id: d, text: "Azure Policy dengan definisi allowed locations dan efek Deny" }
 explanation:
   correct: "Azure Policy dapat menolak sumber daya yang melanggar aturan seperti lokasi yang diizinkan."
   wrong:
     a: "Mencegah penghapusan saja."
-    b: "Tidak memblokir."
-    d: "Memblokir semua perubahan, bukan hanya region."
+    b: "Memblokir semua perubahan, bukan hanya region."
+    c: "Tidak memblokir."

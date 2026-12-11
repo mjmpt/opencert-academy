@@ -5,12 +5,12 @@ scenario: "يجب أن تسرد محطة عمل Linux عناوينها قبل إ
 question: "املأ الفراغ بأمر Linux الذي يسرد عناوين الواجهات: ____"
 options:
   - { id: a, text: "ip address show" }
-  - { id: b, text: "ifconfig" }
-  - { id: c, text: "ipconfig" }
-  - { id: d, text: "ping" }
+  - { id: b, text: "ipconfig" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "ifconfig" }
 explanation:
   correct: "يسرد ip address show الواجهات والعناوين وحالة الوصلة على نظام Linux."
   wrong:
-    b: "الأمر ifconfig هو أداة الواجهات الأقدم وقد يكون غير موجود في التثبيتات الحديثة."
-    c: "الأمر ipconfig هو أمر العناوين في نظام Windows."
-    d: "يختبر الأمر ping إمكانية الوصول بالصدى بدلا من سرد العناوين."
+    b: "الأمر ipconfig هو أمر العناوين في نظام Windows."
+    c: "يختبر الأمر ping إمكانية الوصول بالصدى بدلا من سرد العناوين."
+    d: "الأمر ifconfig هو أداة الواجهات الأقدم وقد يكون غير موجود في التثبيتات الحديثة."

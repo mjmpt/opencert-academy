@@ -6,12 +6,12 @@ scenario: "Un outil de surveillance signale un disque qui se remplit sur un serv
 question: "Quelle séquence nomme correctement les trois éléments ? (Choisissez une réponse.)"
 options:
   - { id: a, text: "Problème, incident, événement" }
-  - { id: b, text: "Événement, incident, problème" }
-  - { id: c, text: "Incident, événement, erreur connue" }
-  - { id: d, text: "Changement, publication, test" }
+  - { id: b, text: "Changement, publication, test" }
+  - { id: c, text: "Événement, incident, problème" }
+  - { id: d, text: "Incident, événement, erreur connue" }
 explanation:
   correct: "Le signal de disque est un événement. La perte de connexion des utilisateurs est un incident. La cause sous-jacente de la mise à jour défectueuse est le problème enquêté."
   wrong:
     a: "Du point de vue de l'utilisateur, la séquence commence par le signal observé, puis l'impact, puis l'enquête sur la cause."
-    c: "Une erreur connue est enregistrée après l'analyse du problème. Le scénario n'a pas atteint ce point."
-    d: "Aucune activité de changement ou de publication n'est décrite."
+    b: "Aucune activité de changement ou de publication n'est décrite."
+    d: "Une erreur connue est enregistrée après l'analyse du problème. Le scénario n'a pas atteint ce point."

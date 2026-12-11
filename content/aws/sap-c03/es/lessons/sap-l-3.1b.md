@@ -3,7 +3,7 @@ id: sap-l-3.1b
 exam: sap-c03
 lang: es
 title: "Modelos de precios más allá del cómputo: licencias, precios de servicios administrados y estrategia de compromisos"
-summary: "['Servicios distintos cobran con medidores distintos.', 'El coste de licencias puede dominar el coste total de una base de datos.', 'Los compromisos siguen medidores estables probados, revisados por servicio.', 'La transferencia y el procesamiento NAT son diseños de coste de primer orden.', 'El showback con precios efectivos cambia el comportamiento de los equipos.']"
+summary: "Servicios distintos cobran con medidores distintos. El coste de licencias puede dominar el coste total de una base de datos. Los compromisos siguen medidores estables probados, revisados por servicio. La transferencia y el procesamiento NAT son diseños de coste de primer orden. El showback con precios efectivos cambia el comportamiento de los equipos."
 ---
 
 ## Escenario

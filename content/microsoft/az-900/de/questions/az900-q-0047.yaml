@@ -8,15 +8,15 @@ scenario: >
 question: >
   Welcher Verbindungstyp passt?
 options:
-  - { id: a, text: "Ein Point-to-Site-VPN über Azure VPN Gateway" }
-  - { id: b, text: "Ein Site-to-Site-VPN über Azure VPN Gateway" }
-  - { id: c, text: "Azure ExpressRoute" }
-  - { id: d, text: "Peering virtueller Netzwerke" }
+  - { id: a, text: "Azure ExpressRoute" }
+  - { id: b, text: "Peering virtueller Netzwerke" }
+  - { id: c, text: "Ein Point-to-Site-VPN über Azure VPN Gateway" }
+  - { id: d, text: "Ein Site-to-Site-VPN über Azure VPN Gateway" }
 explanation:
   correct: >
     Ein Point-to-Site-VPN erstellt einen verschlüsselten Tunnel von einem einzelnen Gerät zu einem virtuellen
     Azure-Netzwerk. Es eignet sich für einzelne Remotebenutzer und erfordert kein lokales VPN-Gerät.
   wrong:
-    b: Site-to-Site verbindet ein gesamtes Netzwerk über ein lokales VPN-Gerät, wie die Büro-Firewall.
-    c: ExpressRoute ist eine private Leitung über einen Konnektivitätsanbieter, weit mehr als ein Laptop benötigt.
-    d: Peering verbindet virtuelle Azure-Netzwerke miteinander, nicht einen Laptop mit Azure.
+    a: ExpressRoute ist eine private Leitung über einen Konnektivitätsanbieter, weit mehr als ein Laptop benötigt.
+    b: Peering verbindet virtuelle Azure-Netzwerke miteinander, nicht einen Laptop mit Azure.
+    d: Site-to-Site verbindet ein gesamtes Netzwerk über ein lokales VPN-Gerät, wie die Büro-Firewall.

@@ -10,19 +10,19 @@ lang: en
 scenario: "A service review distinguishes what the provider produced (reports issued) from what the organisation gained (faster decisions). The second item is to be named in the template."
 question: "Type the term for the result the consumer gains from the service: ____"
 options:
-  - { id: a, text: "Output" }
-  - { id: b, text: "Warranty" }
-  - { id: c, text: "Outcome" }
+  - { id: a, text: "Outcome" }
+  - { id: b, text: "Output" }
+  - { id: c, text: "Warranty" }
   - { id: d, text: "Utility" }
-answer: [c]
+answer: [a]
 accept:
   - "Outcome"
 fold_case: true
 explanation:
   correct: "An outcome is the result or effect experienced by the consumer, distinct from the outputs produced along the way."
   wrong:
-    a: "Outputs are deliverables of activity, such as reports issued. The gained result is the outcome."
-    b: "Warranty is assurance of performance. It does not name the consumer result."
+    b: "Outputs are deliverables of activity, such as reports issued. The gained result is the outcome."
+    c: "Warranty is assurance of performance. It does not name the consumer result."
     d: "Utility describes fitness for purpose. The term for the experienced result is outcome."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154

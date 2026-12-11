@@ -5,12 +5,12 @@ scenario: "Счет школьного округа за Azure вырос за �
 question: "Какая служба Azure предоставляет персонализированные рекомендации по сокращению этих расходов?"
 options:
   - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Azure Advisor анализирует конфигурацию и использование ресурсов и выдает рекомендации, в том числе по оптимизации затрат, такие как изменение размера или отключение недоиспользуемых виртуальных машин."
   wrong:
-    b: "Service Health сообщает об инцидентах и плановом обслуживании в Azure, а не об экономии средств."
-    c: "Azure Arc расширяет управление Azure на ресурсы за пределами Azure."
-    d: "Microsoft Purview отвечает за управление данными и комплаенс, а не за размер виртуальных машин."
+    b: "Azure Arc расширяет управление Azure на ресурсы за пределами Azure."
+    c: "Microsoft Purview отвечает за управление данными и комплаенс, а не за размер виртуальных машин."
+    d: "Service Health сообщает об инцидентах и плановом обслуживании в Azure, а не об экономии средств."

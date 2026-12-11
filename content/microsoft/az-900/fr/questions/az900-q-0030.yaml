@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel outil le chef de projet doit-il utiliser ?
 options:
-  - { id: a, text: "Le calculateur de prix Azure (Pricing Calculator)" }
-  - { id: b, text: "L'analyse des coûts dans Microsoft Cost Management" }
-  - { id: c, text: "Un budget avec des alertes" }
-  - { id: d, text: "Azure Advisor" }
+  - { id: a, text: "Un budget avec des alertes" }
+  - { id: b, text: "Le calculateur de prix Azure (Pricing Calculator)" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "L'analyse des coûts dans Microsoft Cost Management" }
 explanation:
   correct: >
     Le calculateur de prix estime le coût des ressources avant leur déploiement, en utilisant la région, le niveau et l'utilisation que vous saisissez.
   wrong:
-    b: L'analyse des coûts montre les dépenses sur des ressources qui existent déjà. Rien n'étant déployé, il n'y a rien à analyser.
-    c: Les budgets alertent sur les dépenses réelles ou prévues des ressources déployées ; ils n'estiment pas une conception.
-    d: Advisor fournit des recommandations sur les ressources que vous utilisez déjà.
+    a: Les budgets alertent sur les dépenses réelles ou prévues des ressources déployées ; ils n'estiment pas une conception.
+    c: Advisor fournit des recommandations sur les ressources que vous utilisez déjà.
+    d: L'analyse des coûts montre les dépenses sur des ressources qui existent déjà. Rien n'étant déployé, il n'y a rien à analyser.

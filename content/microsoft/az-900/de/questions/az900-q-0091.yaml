@@ -5,12 +5,12 @@ scenario: "Eine App muss den Ausfall eines Rechenzentrums in ihrer Region ohne A
 question: "Was sollte der Architekt verwenden?"
 options:
   - { id: a, text: "Eine einzelne VM mit Premium-Datenträgern" }
-  - { id: b, text: "Instanzen, die über Verfügbarkeitszonen (Availability Zones) verteilt sind" }
+  - { id: b, text: "Eine größere VM-Größe" }
   - { id: c, text: "Eine Ressourcensperre (Resource Lock)" }
-  - { id: d, text: "Eine größere VM-Größe" }
+  - { id: d, text: "Instanzen, die über Verfügbarkeitszonen (Availability Zones) verteilt sind" }
 explanation:
   correct: "Verfügbarkeitszonen sind separate Rechenzentren in einer Region mit unabhängiger Stromversorgung, Kühlung und Netzwerken."
   wrong:
     a: "Ein einziges Rechenzentrum."
+    b: "Weiterhin ein einzelner Standort."
     c: "Verhindert das Löschen, keine Ausfälle."
-    d: "Weiterhin ein einzelner Standort."

@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-3.2]
 lang: en
 title: "BigQuery table design: partitioning, clustering and query cost control"
-summary: "['Partitioning prunes whole segments by the range filter column.', 'Clustering skips blocks for selective keys inside partitions.', 'Required partition filters stop accidental full history scans.', 'Columnar projection means star selects bill for unread data.', 'Job history turns cost surprises into a fixable list.']"
+summary: "Partitioning prunes whole segments by the range filter column. Clustering skips blocks for selective keys inside partitions. Required partition filters stop accidental full history scans. Columnar projection means star selects bill for unread data. Job history turns cost surprises into a fixable list."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/partitioned-tables

@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um fabricante de software desmonta funcionalidades em módulos selecionáveis. Um comprador adiciona um módulo de suporte, mas não o módulo de hospedagem, e depois culpa o fabricante quando a hospedagem falha."
 question: "Qual afirmação explica o problema de responsabilidade? (Escolha uma.)"
 options:
-  - { id: a, text: "A desagregação remove toda a responsabilidade do provedor" }
-  - { id: b, text: "Quando partes de uma oferta são obtidas separadamente, a relação de serviço se torna complexa e a responsabilidade pelos resultados deve ser governada explicitamente entre provedores" }
-  - { id: c, text: "O comprador é o único dono dos resultados assim que os módulos são selecionáveis" }
-  - { id: d, text: "Ofertas de serviço exigem um único provedor por definição" }
+  - { id: a, text: "Ofertas de serviço exigem um único provedor por definição" }
+  - { id: b, text: "O comprador é o único dono dos resultados assim que os módulos são selecionáveis" }
+  - { id: c, text: "Quando partes de uma oferta são obtidas separadamente, a relação de serviço se torna complexa e a responsabilidade pelos resultados deve ser governada explicitamente entre provedores" }
+  - { id: d, text: "A desagregação remove toda a responsabilidade do provedor" }
 explanation:
   correct: "Componentes selecionáveis dividem a provisão entre partes. A responsabilidade pelo resultado então precisa de governança explícita entre os provedores envolvidos."
   wrong:
-    a: "Módulos selecionáveis aumentam a necessidade de responsabilidade clara. Eles não a removem."
-    c: "O comprador é dono da sua parte da relação, mas as responsabilidades dos provedores por suas partes permanecem."
-    d: "Ofertas podem combinar recursos de vários provedores. A governança torna isso viável."
+    a: "Ofertas podem combinar recursos de vários provedores. A governança torna isso viável."
+    b: "O comprador é dono da sua parte da relação, mas as responsabilidades dos provedores por suas partes permanecem."
+    d: "Módulos selecionáveis aumentam a necessidade de responsabilidade clara. Eles não a removem."

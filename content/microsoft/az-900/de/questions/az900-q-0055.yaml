@@ -8,17 +8,17 @@ scenario: >
 question: >
   Was erklärt den Unterschied?
 options:
-  - { id: a, text: "Geografie: Preise für denselben Dienst können zwischen Regionen variieren" }
-  - { id: b, text: "Der Preisrechner fügt jeder Schätzung eine zufällige Marge hinzu" }
+  - { id: a, text: "Der Preisrechner fügt jeder Schätzung eine zufällige Marge hinzu" }
+  - { id: b, text: "Ressourcengruppen haben in einigen Regionen eine monatliche Gebühr" }
   - { id: c, text: "Eine Region berechnet Gebühren für eingehende Daten und die andere nicht" }
-  - { id: d, text: "Ressourcengruppen haben in einigen Regionen eine monatliche Gebühr" }
-answer: [a]
+  - { id: d, text: "Geografie: Preise für denselben Dienst können zwischen Regionen variieren" }
+answer: [d]
 explanation:
   correct: >
     Geografie ist einer der Faktoren, die sich auf die Kosten auswirken. Energie, Arbeit, Steuern
     und Nachfrage unterscheiden sich zwischen Standorten, sodass dieselbe Ressource in einer Region
     mehr kosten kann als in einer anderen.
   wrong:
-    b: Der Rechner verwendet veröffentlichte Preise. Er fügt keine zufälligen Margen hinzu.
+    a: Der Rechner verwendet veröffentlichte Preise. Er fügt keine zufälligen Margen hinzu.
+    b: Ressourcengruppen sind in jeder Region kostenlose Container.
     c: Eingehende Datenübertragung ist in allen Regionen im Allgemeinen kostenlos.
-    d: Ressourcengruppen sind in jeder Region kostenlose Container.

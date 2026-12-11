@@ -5,12 +5,12 @@ scenario: "Um plano de backup espera tratamento de cofre no estilo fita no local
 question: "Qual modo do Storage Gateway corresponde às operações no estilo fita?"
 options:
   - { id: a, text: "Volume Gateway no modo armazenado" }
-  - { id: b, text: "Tape Gateway apresentando uma biblioteca virtual de fitas sustentada por classes de armazenamento do S3 Glacier" }
+  - { id: b, text: "Uploads diretos de objetos ao S3 pelo software de backup, sem gateway" }
   - { id: c, text: "File Gateway com compartilhamentos NFS" }
-  - { id: d, text: "Uploads diretos de objetos ao S3 pelo software de backup, sem gateway" }
+  - { id: d, text: "Tape Gateway apresentando uma biblioteca virtual de fitas sustentada por classes de armazenamento do S3 Glacier" }
 explanation:
   correct: "O Tape Gateway emula operações de biblioteca de fitas para softwares de backup compatíveis, ao armazenar os dados do cofre em classes Glacier na AWS."
   wrong:
     a: "Volumes no modo armazenado apresentam armazenamento em bloco, com snapshots em nuvem, e não semântica de biblioteca de fitas."
+    b: "Uploads diretos contornam a interface orientada a fita que o software existente espera."
     c: "Compartilhamentos de arquivos atendem a protocolos de arquivo, em vez de fluxos de trabalho com dispositivo de fita."
-    d: "Uploads diretos contornam a interface orientada a fita que o software existente espera."

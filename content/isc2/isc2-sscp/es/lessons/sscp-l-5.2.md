@@ -3,7 +3,7 @@ id: sscp-l-5.2
 exam: isc2-sscp
 lang: es
 title: "Aplicación de criptografía: simétrica, asimétrica, hashing y firmas"
-summary: "['La criptografía simétrica usa un secreto compartido y conviene a datos masivos a gran velocidad.', 'La criptografía asimétrica usa pares de claves para intercambio, firmas e identidad.', 'El hashing da huella a los datos sin secreto, y el hash de contraseñas necesita diseños lentos con sal.', 'Las firmas digitales prueban origen e integridad a la vez usando claves privadas.', 'Los sistemas híbridos combinan intercambio asimétrico con cifrado simétrico masivo, como hace TLS.']"
+summary: "La criptografía simétrica usa un secreto compartido y conviene a datos masivos a gran velocidad. La criptografía asimétrica usa pares de claves para intercambio, firmas e identidad. El hashing da huella a los datos sin secreto, y el hash de contraseñas necesita diseños lentos con sal. Las firmas digitales prueban origen e integridad a la vez usando claves privadas. Los sistemas híbridos combinan intercambio asimétrico con cifrado simétrico masivo, como hace TLS."
 ---
 
 ## Escenario

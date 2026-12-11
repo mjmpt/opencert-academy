@@ -9,17 +9,17 @@ lang: en
 scenario: "A data model must classify each stored field by type family before choosing defaults."
 question: "Which type belongs to the floating point family?"
 options:
-  - { id: a, text: "int" }
+  - { id: a, text: "bool" }
   - { id: b, text: "char" }
-  - { id: c, text: "double" }
-  - { id: d, text: "bool" }
-answer: [c]
+  - { id: c, text: "int" }
+  - { id: d, text: "double" }
+answer: [d]
 explanation:
   correct: "double is one of the floating point types float, double and long double."
   wrong:
-    a: "int is an integral type for whole numbers, not a floating point type."
+    a: "bool is an integral type with values true and false, not a floating point type."
     b: "char is an integral character type, not a floating point type."
-    d: "bool is an integral type with values true and false, not a floating point type."
+    c: "int is an integral type for whole numbers, not a floating point type."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"

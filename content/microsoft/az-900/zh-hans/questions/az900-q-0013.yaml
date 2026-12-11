@@ -8,14 +8,14 @@ question: >
   哪个 blob 访问层合适？
 options:
   - { id: a, text: "热 (Hot)" }
-  - { id: b, text: "冷 (Cool)" }
+  - { id: b, text: "归档 (Archive)" }
   - { id: c, text: "冷归档 (Cold)" }
-  - { id: d, text: "归档 (Archive)" }
+  - { id: d, text: "冷 (Cool)" }
 explanation:
   correct: >
     归档层具有最低的存储成本，适合长期保存且极少读取的数据。
     读取归档的 blob 需要重新水化（rehydration），这可能需要数小时，而该事务所可以等待数天。
   wrong:
     a: 热层具有最高的存储成本，适合经常读取的数据。
-    b: 冷层比热层便宜，但存储成本比归档高。它适合偶尔读取的数据。
     c: 冷归档层的存储成本比归档高。它适合必须保持在线的极少读取的数据。
+    d: 冷层比热层便宜，但存储成本比归档高。它适合偶尔读取的数据。

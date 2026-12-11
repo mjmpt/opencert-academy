@@ -12,15 +12,15 @@ question: "What does its DNS name return?"
 options:
   - { id: a, text: "One stable ClusterIP virtual address" }
   - { id: b, text: "A records for each endpoint pod with per-pod hostnames" }
-  - { id: c, text: "NXDOMAIN by design" }
-  - { id: d, text: "Only the leader pod address" }
+  - { id: c, text: "Only the leader pod address" }
+  - { id: d, text: "NXDOMAIN by design" }
 answer: [b]
 explanation:
   correct: "Headless Services omit ClusterIP and publish all endpoint addresses plus stable per-pod names."
   wrong:
     a: "Virtual IP allocation is exactly what headless mode disables."
-    c: "Headless records exist for discovery, the opposite of NXDOMAIN."
-    d: "All ready peers publish records, election logic picks leaders."
+    c: "All ready peers publish records, election logic picks leaders."
+    d: "Headless records exist for discovery, the opposite of NXDOMAIN."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/
     title: "Service (Kubernetes)"

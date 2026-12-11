@@ -10,17 +10,17 @@ lang: en
 scenario: "Pods with no resource fields land on nodes unpredictably and inherit nothing."
 question: "Which object supplies namespace default requests and limits?"
 options:
-  - { id: a, text: "ResourceQuota alone" }
-  - { id: b, text: "LimitRange with default and defaultRequest values" }
-  - { id: c, text: "PodDisruptionBudget defaults" }
-  - { id: d, text: "HorizontalPodAutoscaler minimums" }
-answer: [b]
+  - { id: a, text: "HorizontalPodAutoscaler minimums" }
+  - { id: b, text: "PodDisruptionBudget defaults" }
+  - { id: c, text: "LimitRange with default and defaultRequest values" }
+  - { id: d, text: "ResourceQuota alone" }
+answer: [c]
 explanation:
   correct: "LimitRange materialises defaults onto admitted pods missing resources, with bounds enforced at admission."
   wrong:
-    a: "ResourceQuota caps aggregate namespace consumption without defaulting pod fields."
-    c: "Disruption budgets govern voluntary evictions, not resource defaults."
-    d: "HPA references existing requests rather than defaulting them."
+    a: "HPA references existing requests rather than defaulting them."
+    b: "Disruption budgets govern voluntary evictions, not resource defaults."
+    d: "ResourceQuota caps aggregate namespace consumption without defaulting pod fields."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

@@ -5,12 +5,12 @@ scenario: "Sebuah bank menyimpan sistem inti di pusat data sendiri dan menjalank
 question: "Model awan manakah ini?"
 options:
   - { id: a, text: "Hybrid cloud" }
-  - { id: b, text: "Public cloud saja" }
-  - { id: c, text: "Private cloud saja" }
-  - { id: d, text: "Community cloud" }
+  - { id: b, text: "Private cloud saja" }
+  - { id: c, text: "Community cloud" }
+  - { id: d, text: "Public cloud saja" }
 explanation:
   correct: "Hybrid cloud menggabungkan lingkungan publik dan privat yang bekerja sama."
   wrong:
-    b: "Sebagian aset berada di tempat (on-premises)."
-    c: "Situs web berjalan di awan publik."
-    d: "Dibagikan oleh organisasi dengan kebutuhan umum, tidak dijelaskan di sini."
+    b: "Situs web berjalan di awan publik."
+    c: "Dibagikan oleh organisasi dengan kebutuhan umum, tidak dijelaskan di sini."
+    d: "Sebagian aset berada di tempat (on-premises)."

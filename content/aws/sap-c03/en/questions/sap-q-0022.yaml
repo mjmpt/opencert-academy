@@ -9,17 +9,17 @@ lang: en
 scenario: "A 200 TB archive must move to S3. The link is busy by day and quiet at night, and the team needs transfer verification rather than manual copying."
 question: "Which service pattern should be used?"
 options:
-  - { id: a, text: "Unthrottled copies during business hours from editor workstations" }
-  - { id: b, text: "AWS DataSync with a night schedule, bandwidth throttling and integrity verification to S3" }
-  - { id: c, text: "Emailing archive batches to the cloud team" }
-  - { id: d, text: "Reconnecting the archive over a public file sharing site" }
-answer: [b]
+  - { id: a, text: "AWS DataSync with a night schedule, bandwidth throttling and integrity verification to S3" }
+  - { id: b, text: "Reconnecting the archive over a public file sharing site" }
+  - { id: c, text: "Unthrottled copies during business hours from editor workstations" }
+  - { id: d, text: "Emailing archive batches to the cloud team" }
+answer: [a]
 explanation:
   correct: "DataSync schedules bulk movement into quiet windows, throttles to protect daytime traffic and verifies transferred data."
   wrong:
-    a: "Unthrottled daytime copies saturate the link the scenario says is busy."
-    c: "Email cannot move archive volumes or verify integrity at this scale."
-    d: "Public sharing sites fail confidentiality and verification requirements."
+    b: "Public sharing sites fail confidentiality and verification requirements."
+    c: "Unthrottled daytime copies saturate the link the scenario says is busy."
+    d: "Email cannot move archive volumes or verify integrity at this scale."
 sources:
   - url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
     title: "What is AWS DataSync (AWS)"

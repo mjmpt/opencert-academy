@@ -11,16 +11,16 @@ scenario: "A retailer measures server response time precisely, while customers r
 question: "Which statement best explains the gap?"
 options:
   - { id: a, text: "Response time is the only experience measure that matters" }
-  - { id: b, text: "Experience covers user experience, customer experience, and trust across the whole interaction, so green infrastructure measures can hide a poor consumer experience" }
-  - { id: c, text: "Experience terms apply only to marketing surveys" }
-  - { id: d, text: "Trust replaces measurement once response time is fast" }
-answer: [b]
+  - { id: b, text: "Trust replaces measurement once response time is fast" }
+  - { id: c, text: "Experience covers user experience, customer experience, and trust across the whole interaction, so green infrastructure measures can hide a poor consumer experience" }
+  - { id: d, text: "Experience terms apply only to marketing surveys" }
+answer: [c]
 explanation:
   correct: "Experience in ITIL (Version 5) spans user experience, customer experience, and trust. Component speed alone cannot prove a good experience."
   wrong:
     a: "One component measure cannot stand for the full experience across channels and moments of truth."
-    c: "Experience measures are operational tools. They guide service design and improvement."
-    d: "Trust is built through consistent outcomes and honest communication. It does not remove the need for measurement."
+    b: "Trust is built through consistent outcomes and honest communication. It does not remove the need for measurement."
+    d: "Experience measures are operational tools. They guide service design and improvement."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

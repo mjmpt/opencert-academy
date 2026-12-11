@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-1.4]
 lang: en
 title: "Migration cutover and rollback: rehearsals, reconciliation and dual run"
-summary: "['Rehearsals surface boring blockers while they are still cheap.', 'Reconciliation proves agreement with counts, sums, and samples.', 'Dual run compares systems under real load before readers move.', 'Rollback criteria keep the source authoritative until checks pass.', 'No new writes on the target until the switch decision is made.']"
+summary: "Rehearsals surface boring blockers while they are still cheap. Reconciliation proves agreement with counts, sums, and samples. Dual run compares systems under real load before readers move. Rollback criteria keep the source authoritative until checks pass. No new writes on the target until the switch decision is made."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/storage-transfer-service/docs/overview

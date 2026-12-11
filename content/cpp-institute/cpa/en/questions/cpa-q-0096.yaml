@@ -9,17 +9,17 @@ lang: en
 scenario: "A measurement addition operator is declared as a member function."
 question: "For a + b with member operator+, which operand arrives as the implicit object?"
 options:
-  - { id: a, text: "The right operand b" }
-  - { id: b, text: "The left operand a" }
+  - { id: a, text: "The left operand a" }
+  - { id: b, text: "A hidden stream object" }
   - { id: c, text: "Neither operand, both are explicit" }
-  - { id: d, text: "A hidden stream object" }
-answer: [b]
+  - { id: d, text: "The right operand b" }
+answer: [a]
 explanation:
   correct: "Member operators bind the left operand to the implicit object parameter and take b as the explicit parameter."
   wrong:
-    a: "A member binary operator receives its left operand as the implicit object, here a."
+    b: "Stream operands belong to insertion operators, not to measurement addition in this declaration."
     c: "Both explicit parameters describe the free or friend form, not the member form asked about."
-    d: "Stream operands belong to insertion operators, not to measurement addition in this declaration."
+    d: "A member binary operator receives its left operand as the implicit object, here a."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"

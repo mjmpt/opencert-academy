@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-2.1]
 lang: en
 title: "Device virtualization: hypervisors, virtual machines and virtual switching"
-summary: "['Type 1 hypervisors run directly on hardware while type 2 hypervisors run on a host system.', 'A virtual machine is a managed set of virtual hardware, disks and adapters.', 'Virtual switches and port groups connect guests to LAN broadcast domains.', 'Network functions can run as virtual devices with the same Layer 3 behavior.', 'Host placement creates shared failure risks that design must state plainly.']"
+summary: "Type 1 hypervisors run directly on hardware while type 2 hypervisors run on a host system. A virtual machine is a managed set of virtual hardware, disks and adapters. Virtual switches and port groups connect guests to LAN broadcast domains. Network functions can run as virtual devices with the same Layer 3 behavior. Host placement creates shared failure risks that design must state plainly."
 origin: ai-draft
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/hyper-v-overview

@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "WPA3 Personal 用口令验证交换方法替代共享密钥握手。"
 question: "填写空格，写出 WPA3 Personal 交换的三字母名称：____"
 options:
-  - { id: a, text: "SAE" }
-  - { id: b, text: "PSK" }
-  - { id: c, text: "WEP" }
-  - { id: d, text: "CTS" }
+  - { id: a, text: "PSK" }
+  - { id: b, text: "WEP" }
+  - { id: c, text: "CTS" }
+  - { id: d, text: "SAE" }
 explanation:
   correct: "SAE（Simultaneous Authentication of Equals）是 WPA3 Personal 密钥交换设计。"
   wrong:
-    b: "PSK 是 WPA2 Personal 共享密钥模型。"
-    c: "WEP 是已破旧的无线加密设计。"
-    d: "CTS 是无线控制帧名称，不是 WPA3 交换。"
+    a: "PSK 是 WPA2 Personal 共享密钥模型。"
+    b: "WEP 是已破旧的无线加密设计。"
+    c: "CTS 是无线控制帧名称，不是 WPA3 交换。"

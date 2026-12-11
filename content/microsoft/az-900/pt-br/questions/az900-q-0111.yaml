@@ -5,12 +5,12 @@ scenario: "Um instrutor compara endpoints públicos e privados."
 question: "Qual afirmação está correta?"
 options:
   - { id: a, text: "Um endpoint público é acessível pela internet; um private endpoint usa um IP privado dentro de uma rede virtual" }
-  - { id: b, text: "Os dois só são acessíveis pela internet" }
-  - { id: c, text: "Os private endpoints são só para VMs" }
+  - { id: b, text: "Os private endpoints são só para VMs" }
+  - { id: c, text: "Os dois só são acessíveis pela internet" }
   - { id: d, text: "Os endpoints públicos não podem usar HTTPS" }
 explanation:
   correct: "Os private endpoints trazem os serviços PaaS para dentro da sua rede virtual com um endereço IP privado."
   wrong:
-    b: "Os private endpoints não são."
-    c: "Eles também servem para serviços PaaS."
+    b: "Eles também servem para serviços PaaS."
+    c: "Os private endpoints não são."
     d: "Podem, sim."

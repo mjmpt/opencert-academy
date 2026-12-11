@@ -9,17 +9,17 @@ lang: en
 scenario: "A developer is declaring four variables in a C++ function to track sensor readings."
 question: "Which identifier is valid in C++?"
 options:
-  - { id: a, text: "2nd_sensor" }
+  - { id: a, text: "namespace" }
   - { id: b, text: "sensor-count" }
   - { id: c, text: "sensor_2" }
-  - { id: d, text: "namespace" }
+  - { id: d, text: "2nd_sensor" }
 answer: [c]
 explanation:
   correct: "sensor_2 starts with a letter and uses only letters, digits, and underscores, which is a valid C++ identifier."
   wrong:
-    a: "2nd_sensor is invalid because C++ identifiers cannot start with a digit."
+    a: "namespace is a reserved C++ keyword and cannot be used as an identifier."
     b: "sensor-count is invalid because the hyphen character is parsed as the subtraction operator."
-    d: "namespace is a reserved C++ keyword and cannot be used as an identifier."
+    d: "2nd_sensor is invalid because C++ identifiers cannot start with a digit."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/keywords-cpp
     title: "Keywords (Microsoft Learn C++)"

@@ -8,9 +8,9 @@ scenario: >
 question: >
   Qual opção move os dados no menor tempo, sem usar o link?
 options:
-  - { id: a, text: "AzCopy pelo link de internet" }
-  - { id: b, text: "Azure Data Box" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "AzCopy pelo link de internet" }
+  - { id: c, text: "Azure Data Box" }
   - { id: d, text: "Azure Storage Explorer" }
 explanation:
   correct: >
@@ -18,6 +18,6 @@ explanation:
     localmente e o devolve, e a Microsoft carrega os dados na sua conta de
     armazenamento. Ele foi feito para grandes volumes quando a rede é lenta demais.
   wrong:
-    a: "O AzCopy é uma boa ferramenta, mas por um link de 100 Mbps 120 TB levariam meses e ocupariam a linha."
-    c: "O Azure File Sync mantém um servidor de arquivos sincronizado com o Azure Files; ele continua enviando dados pela rede."
+    a: "O Azure File Sync mantém um servidor de arquivos sincronizado com o Azure Files; ele continua enviando dados pela rede."
+    b: "O AzCopy é uma boa ferramenta, mas por um link de 100 Mbps 120 TB levariam meses e ocupariam a linha."
     d: "O Storage Explorer é uma ferramenta gráfica que também usa a rede para as transferências."

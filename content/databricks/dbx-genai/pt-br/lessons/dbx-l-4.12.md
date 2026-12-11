@@ -3,7 +3,7 @@ id: dbx-l-4.12
 exam: dbx-genai
 lang: pt-br
 title: "Aplicar práticas de CI e CD a índices, prompts e componentes de agentes"
-summary: "['Mudanças de índice são eventos verificados de pipeline, e não edições manuais.', 'Aliases de prompt movem-se apenas após a avaliação da candidata passar nos limites.', 'Fixtures de componentes localizam falhas antes de testes montados julgá-las.', 'Versões de modelo, prompt e índice promovem como um conjunto coerente único.', 'Rollback por alias ou versão é ensaiado antes do dia do lançamento.']"
+summary: "Mudanças de índice são eventos verificados de pipeline, e não edições manuais. Aliases de prompt movem-se apenas após a avaliação da candidata passar nos limites. Fixtures de componentes localizam falhas antes de testes montados julgá-las. Versões de modelo, prompt e índice promovem como um conjunto coerente único. Rollback por alias ou versão é ensaiado antes do dia do lançamento."
 ---
 ## Cenário
 

@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-5.2]
 lang: en
 title: "The default gateway explained"
-summary: "['Same subnet traffic goes direct by ARP.', 'Remote traffic goes to the default gateway MAC.', 'The gateway address must live inside the host subnet.', 'Local works plus remote fails is the gateway accent.', 'Verify the triple, then the first hop, then remote by number.']"
+summary: "Same subnet traffic goes direct by ARP. Remote traffic goes to the default gateway MAC. The gateway address must live inside the host subnet. Local works plus remote fails is the gateway accent. Verify the triple, then the first hop, then remote by number."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc791.txt

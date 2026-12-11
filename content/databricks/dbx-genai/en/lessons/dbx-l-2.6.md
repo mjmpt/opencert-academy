@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-2.6]
 lang: en
 title: "Evaluating retrieval performance with tools and metrics"
-summary: "['Retrieval failures and generation failures need separate measurements.', 'Labelled questions with acceptable passage identifiers make ranking measurable.', 'Miss classes point at chunking, embedding, filters, or metadata fixes.', 'Aggregate metrics must be paired with inspection of individual rankings.', 'A fluent answer from wrong evidence is a retrieval fault, not a model triumph.']"
+summary: "Retrieval failures and generation failures need separate measurements. Labelled questions with acceptable passage identifiers make ranking measurable. Miss classes point at chunking, embedding, filters, or metadata fixes. Aggregate metrics must be paired with inspection of individual rankings. A fluent answer from wrong evidence is a retrieval fault, not a model triumph."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality

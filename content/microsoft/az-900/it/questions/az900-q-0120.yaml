@@ -4,13 +4,13 @@ lang: it
 scenario: "Un team richiede l'archiviazione geo-ridondante per un account di block blob di livello premium."
 question: "Quale affermazione è vera?"
 options:
-  - { id: a, text: "Gli account premium supportano tutte le opzioni di ridondanza" }
-  - { id: b, text: "Gli account premium supportano LRS e ZRS, ma non la geo-ridondanza" }
-  - { id: c, text: "Gli account premium supportano esclusivamente GRS" }
-  - { id: d, text: "La ridondanza non viene configurata a livello di account" }
+  - { id: a, text: "La ridondanza non viene configurata a livello di account" }
+  - { id: b, text: "Gli account premium supportano esclusivamente GRS" }
+  - { id: c, text: "Gli account premium supportano LRS e ZRS, ma non la geo-ridondanza" }
+  - { id: d, text: "Gli account premium supportano tutte le opzioni di ridondanza" }
 explanation:
   correct: "I tipi di account di archiviazione premium supportano esclusivamente opzioni di ridondanza locale e di zona."
   wrong:
-    a: "Non le supportano tutte."
-    c: "Errato."
-    d: "È un'impostazione dell'account."
+    a: "È un'impostazione dell'account."
+    b: "Errato."
+    d: "Non le supportano tutte."

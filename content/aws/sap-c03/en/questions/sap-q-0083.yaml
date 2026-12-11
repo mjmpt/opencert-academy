@@ -9,16 +9,16 @@ lang: en
 scenario: "A revenue system must leave the data centre by a fixed lease date. Its code is stable, scaling pain is moderate, and a managed database move is well understood."
 question: "Which pattern selection is most defensible?"
 options:
-  - { id: a, text: "Refactor the application into microservices before the lease date regardless of readiness" }
+  - { id: a, text: "Repurchase a SaaS product with no fit gap analysis" }
   - { id: b, text: "Rehost with a planned replatform of the database to a managed service, recording optimisation backlog items" }
-  - { id: c, text: "Repurchase a SaaS product with no fit gap analysis" }
+  - { id: c, text: "Refactor the application into microservices before the lease date regardless of readiness" }
   - { id: d, text: "Retain indefinitely in the closing data centre" }
 answer: [b]
 explanation:
   correct: "Rehost meeting the deadline with a targeted database replatform balances exit certainty against clear managed service value, deferring deeper refactor explicitly."
   wrong:
-    a: "A forced refactor before a hard lease date risks missing the exit entirely."
-    c: "Repurchase without fit analysis can fail business requirements."
+    a: "Repurchase without fit analysis can fail business requirements."
+    c: "A forced refactor before a hard lease date risks missing the exit entirely."
     d: "Indefinite retention conflicts with the data centre exit constraint."
 sources:
   - url: https://aws.amazon.com/migration-acceleration-program/

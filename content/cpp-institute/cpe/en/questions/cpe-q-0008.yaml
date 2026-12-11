@@ -9,17 +9,17 @@ lang: en
 scenario: "A user runs a compiled C++ program from a terminal using: ./analyzer data.csv --verbose"
 question: "Inside int main(int argc, char* argv[]), what are the values of argc and argv[0]?"
 options:
-  - { id: a, text: "argc is 2, and argv[0] is \"data.csv\"" }
-  - { id: b, text: "argc is 3, and argv[0] is \"./analyzer\"" }
-  - { id: c, text: "argc is 2, and argv[0] is \"./analyzer\"" }
-  - { id: d, text: "argc is 3, and argv[0] is \"data.csv\"" }
-answer: [b]
+  - { id: a, text: "argc is 3, and argv[0] is \"data.csv\"" }
+  - { id: b, text: "argc is 2, and argv[0] is \"./analyzer\"" }
+  - { id: c, text: "argc is 2, and argv[0] is \"data.csv\"" }
+  - { id: d, text: "argc is 3, and argv[0] is \"./analyzer\"" }
+answer: [d]
 explanation:
   correct: "argc counts all command-line tokens including the program name, so argc is 3 and argv[0] holds \"./analyzer\"."
   wrong:
-    a: "argc includes the program name itself, and argv[0] is the program name rather than the first argument."
-    c: "There are three tokens on the command line (./analyzer, data.csv, --verbose), so argc is 3, not 2."
-    d: "argv[0] is the program invocation name; \"data.csv\" is stored at argv[1]."
+    a: "argv[0] is the program invocation name; \"data.csv\" is stored at argv[1]."
+    b: "There are three tokens on the command line (./analyzer, data.csv, --verbose), so argc is 3, not 2."
+    c: "argc includes the program name itself, and argv[0] is the program name rather than the first argument."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
     title: "main function and command-line arguments (Microsoft Learn C++)"

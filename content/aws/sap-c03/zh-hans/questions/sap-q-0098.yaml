@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "基线日志网络模板须在四十账户正确存在。工程师现逐账户手工部署结果不一致。"
 question: "哪 CloudFormation 模式大规模部署基线？"
 options:
-  - { id: a, text: "中心管理 CloudFormation StackSets 分阶段百分比推出作用域目标角色" }
-  - { id: b, text: "控制台会话手工创建四十堆栈" }
-  - { id: c, text: "管理账户一堆栈无角色伸入成员账户" }
-  - { id: d, text: "模板邮件账户负责人自助应用" }
+  - { id: a, text: "控制台会话手工创建四十堆栈" }
+  - { id: b, text: "管理账户一堆栈无角色伸入成员账户" }
+  - { id: c, text: "模板邮件账户负责人自助应用" }
+  - { id: d, text: "中心管理 CloudFormation StackSets 分阶段百分比推出作用域目标角色" }
 explanation:
   correct: "StackSets 从中心管理点把已治理模板扇出账户 Region，推出控制界定缺陷影响半径。"
   wrong:
-    b: "手工逐账户堆栈重演不一致基线。"
-    c: "无目标账户角色管理堆栈无法配置成员资源。"
-    d: "邮件模板依赖不一致本地执行。"
+    a: "手工逐账户堆栈重演不一致基线。"
+    b: "无目标账户角色管理堆栈无法配置成员资源。"
+    c: "邮件模板依赖不一致本地执行。"

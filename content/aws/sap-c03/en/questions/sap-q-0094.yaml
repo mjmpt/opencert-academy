@@ -9,16 +9,16 @@ lang: en
 scenario: "During a catalogue database event, the business decides stale product data is acceptable for hours, while checkout must fail safely without stale payment state."
 question: "How is graceful degradation expressed in design?"
 options:
-  - { id: a, text: "Serve every feature stale indefinitely during any dependency event" }
-  - { id: b, text: "Predefine per feature degradation: stale cache serving for catalogue within an accepted staleness bound, and safe failure or queueing for payments" }
-  - { id: c, text: "Disable the whole platform during catalogue events" }
+  - { id: a, text: "Predefine per feature degradation: stale cache serving for catalogue within an accepted staleness bound, and safe failure or queueing for payments" }
+  - { id: b, text: "Disable the whole platform during catalogue events" }
+  - { id: c, text: "Serve every feature stale indefinitely during any dependency event" }
   - { id: d, text: "Let each on call engineer improvise feature priorities per incident" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Graceful degradation is a predefined per feature matrix with accepted staleness and safe failure modes decided before incidents occur."
   wrong:
-    a: "Indefinite stale serving violates freshness needs for transactional features."
-    c: "Whole platform shutdown discards degradable capacity the business approved to serve."
+    b: "Whole platform shutdown discards degradable capacity the business approved to serve."
+    c: "Indefinite stale serving violates freshness needs for transactional features."
     d: "Improvised priorities produce arbitrary customer impact under pressure."
 sources:
   - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html

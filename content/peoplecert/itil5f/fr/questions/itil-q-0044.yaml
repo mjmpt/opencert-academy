@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un programme d'automatisation compte ses gains en heures économisées dans des tâches administratives. Deux flux automatisés produisent maintenant des erreurs que le personnel de support ne détecte qu'après les plaintes des clients."
 question: "Quel appariement de principes diagnostique le mieux le programme ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Commencer là où vous êtes et penser de façon holistique, car le périmètre d'automatisation a été fixé sans contrôles de capacité actuelle ni conséquences de bout en bout" }
-  - { id: b, text: "Se concentrer sur la valeur seulement, puisque les heures économisées sont de la valeur par définition" }
-  - { id: c, text: "Optimiser et automatiser est le seul principe nécessaire" }
-  - { id: d, text: "Collaborer et promouvoir la visibilité aurait interdit l'automatisation" }
+  - { id: a, text: "Se concentrer sur la valeur seulement, puisque les heures économisées sont de la valeur par définition" }
+  - { id: b, text: "Commencer là où vous êtes et penser de façon holistique, car le périmètre d'automatisation a été fixé sans contrôles de capacité actuelle ni conséquences de bout en bout" }
+  - { id: c, text: "Collaborer et promouvoir la visibilité aurait interdit l'automatisation" }
+  - { id: d, text: "Optimiser et automatiser est le seul principe nécessaire" }
 explanation:
   correct: "La pensée holistique attrape les erreurs en aval et les contrôles de capacité manquants. L'automatisation s'est étendue avant que l'état actuel et les conséquences soient compris."
   wrong:
-    b: "Les heures économisées ne sont pas de la valeur lorsque des erreurs atteignent les clients. La valeur doit se juger aux résultats."
-    c: "Optimiser et automatiser doit suivre la compréhension. Automatiser à l'aveugle met seulement les défauts à l'échelle."
-    d: "La visibilité aide, mais les défauts de racine sont un périmètre fixé sans analyse holistique et de l'état actuel."
+    a: "Les heures économisées ne sont pas de la valeur lorsque des erreurs atteignent les clients. La valeur doit se juger aux résultats."
+    c: "La visibilité aide, mais les défauts de racine sont un périmètre fixé sans analyse holistique et de l'état actuel."
+    d: "Optimiser et automatiser doit suivre la compréhension. Automatiser à l'aveugle met seulement les défauts à l'échelle."

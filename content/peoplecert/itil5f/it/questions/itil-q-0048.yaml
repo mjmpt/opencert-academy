@@ -6,11 +6,11 @@ question: "Come dovrebbe essere caratterizzata questa governance?"
 options:
   - { id: a, text: "Un blocco senza ruolo nel sistema di valore" }
   - { id: b, text: "Governance abilitante: soglie chiare ed evidenze permettono al lavoro di procedere in sicurezza velocemente dentro l'appetito di rischio concordato" }
-  - { id: c, text: "Governance rimossa, poiché nessun umano ha toccato ogni lettera" }
-  - { id: d, text: "Un principio guida" }
+  - { id: c, text: "Un principio guida" }
+  - { id: d, text: "Governance rimossa, poiché nessun umano ha toccato ogni lettera" }
 explanation:
   correct: "La governance abilita fissando le condizioni entro cui il lavoro procede. Soglie più campionamento sostituiscono l'approvazione per elemento con autonomia controllata."
   wrong:
     a: "Una governance che fissa guardrail praticabili crea velocità con sicurezza. Bloccare è un fallimento di progettazione, non il concetto."
-    c: "Campionamento e soglie sono la governance in azione. L'assenza di tocco per elemento è la progettazione che funziona."
-    d: "I principi guidano il giudizio. La governance formalizza politiche e soglie."
+    c: "I principi guidano il giudizio. La governance formalizza politiche e soglie."
+    d: "Campionamento e soglie sono la governance in azione. L'assenza di tocco per elemento è la progettazione che funziona."

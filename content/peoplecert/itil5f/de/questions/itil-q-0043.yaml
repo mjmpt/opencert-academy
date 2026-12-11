@@ -5,12 +5,12 @@ scenario: "Ein Service Desk misst die erste Antwort in Minuten und feiert Geschw
 question: "Welche Prinzipien sollten den Kennzahlensatz korrigieren?"
 options:
   - { id: a, text: "Fokus auf Wert und iterativer Fortschritt mit Rückmeldung, beurteilt nach Kundenergebnissen und Rückmeldung statt nur nach interner Geschwindigkeit" }
-  - { id: b, text: "Optimieren und automatisieren Sie alles, was der Desk berührt" }
-  - { id: c, text: "Nur kollaborieren und Sichtbarkeit fördern" }
-  - { id: d, text: "Halten Sie es einfach, indem Sie eine Zahl messen" }
+  - { id: b, text: "Nur kollaborieren und Sichtbarkeit fördern" }
+  - { id: c, text: "Halten Sie es einfach, indem Sie eine Zahl messen" }
+  - { id: d, text: "Optimieren und automatisieren Sie alles, was der Desk berührt" }
 explanation:
   correct: "Fokus auf Wert stellt auf Konsumentenergebnisse um. Iterative Rückmeldung mit Kunden deckt wiederkehrende Kontakte auf, die Geschwindigkeitskennzahlen verbergen."
   wrong:
-    b: "Automatisierung ohne Fokus auf Wert erzeugt lediglich schnelleres falsches Verhalten."
-    c: "Zusammenarbeit hilft, aber die Messkorrektur kommt aus dem Fokus auf Wert und Rückmeldungsschleifen."
-    d: "Eine einfache Zahl, die das Falsche misst, ist schädliche Einfachheit."
+    b: "Zusammenarbeit hilft, aber die Messkorrektur kommt aus dem Fokus auf Wert und Rückmeldungsschleifen."
+    c: "Eine einfache Zahl, die das Falsche misst, ist schädliche Einfachheit."
+    d: "Automatisierung ohne Fokus auf Wert erzeugt lediglich schnelleres falsches Verhalten."

@@ -4,13 +4,13 @@ lang: it
 scenario: "Un workshop elenca il sistema di valore come principi guida, governance, value chain, pratiche di gestione e miglioramento continuo. Un partecipante chiede cosa li tiene insieme."
 question: "Quale affermazione descrive il sistema di valore ITIL?"
 options:
-  - { id: a, text: "È uno strumento software che automatizza la gestione dei servizi" }
-  - { id: b, text: "Mostra come i cinque componenti lavorano insieme per rispondere a opportunità e domanda e creare valore" }
-  - { id: c, text: "Sostituisce interamente il ciclo di vita" }
-  - { id: d, text: "Si applica solo ai fornitori" }
+  - { id: a, text: "Mostra come i cinque componenti lavorano insieme per rispondere a opportunità e domanda e creare valore" }
+  - { id: b, text: "Si applica solo ai fornitori" }
+  - { id: c, text: "È uno strumento software che automatizza la gestione dei servizi" }
+  - { id: d, text: "Sostituisce interamente il ciclo di vita" }
 explanation:
   correct: "Il sistema di valore ITIL integra principi guida, governance, attività della value chain, pratiche di gestione e miglioramento continuo per trasformare opportunità e domanda in valore."
   wrong:
-    a: "Il sistema di valore è un modello di come i componenti interagiscono. Gli strumenti lo supportano ma non lo costituiscono."
-    c: "Il ciclo di vita traccia un'offerta nel tempo. Il sistema di valore è il modello operativo più ampio intorno a tutte le offerte."
-    d: "Provider, consumatori e partner operano tutti dentro il sistema."
+    b: "Provider, consumatori e partner operano tutti dentro il sistema."
+    c: "Il sistema di valore è un modello di come i componenti interagiscono. Gli strumenti lo supportano ma non lo costituiscono."
+    d: "Il ciclo di vita traccia un'offerta nel tempo. Il sistema di valore è il modello operativo più ampio intorno a tutte le offerte."

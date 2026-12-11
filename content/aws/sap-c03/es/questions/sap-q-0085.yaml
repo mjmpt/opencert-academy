@@ -4,13 +4,13 @@ lang: es
 scenario: "La dirección quiere un programa grande de refactor financiado por anticipado para todo el entorno. La persona líder de migración propone financiación liberada contra hitos de piloto y olas en su lugar."
 question: "¿Por qué la movilización financiada por hitos reduce el riesgo del programa?"
 options:
-  - { id: a, text: "Prueba la landing zone, las herramientas, la reversión y las operaciones en una ola piloto antes de que las olas de producción escalen la inversión" }
-  - { id: b, text: "Retrasa todo el gasto hasta completar la migración" }
-  - { id: c, text: "Elimina la necesidad del descubrimiento de dependencias" }
+  - { id: a, text: "Elimina la necesidad del descubrimiento de dependencias" }
+  - { id: b, text: "Prueba la landing zone, las herramientas, la reversión y las operaciones en una ola piloto antes de que las olas de producción escalen la inversión" }
+  - { id: c, text: "Retrasa todo el gasto hasta completar la migración" }
   - { id: d, text: "Garantiza que cada aplicación se refactorice" }
 explanation:
   correct: "La maquinaria probada en piloto y la financiación de olas con puertas limitan la exposición a patrones no probados y liberan inversión cuando se acumula evidencia de ejecución."
   wrong:
-    b: "La financiación por hitos participa durante la movilización y los pilotos, no espera hasta la finalización."
-    c: "El descubrimiento sigue siendo necesario para planificar olas bajo cualquier modelo de financiación."
+    a: "El descubrimiento sigue siendo necesario para planificar olas bajo cualquier modelo de financiación."
+    c: "La financiación por hitos participa durante la movilización y los pilotos, no espera hasta la finalización."
     d: "Las puertas de financiación no predeterminan la selección de patrones por aplicación."

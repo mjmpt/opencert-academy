@@ -5,12 +5,12 @@ scenario: "Ein Wirtschaftsprüfungsbüro muss geschlossene Audit-Dateien sieben 
 question: "Welche Blob-Zugriffsebene ist dafür geeignet?"
 options:
   - { id: a, text: "Aktiv (Hot)" }
-  - { id: b, text: "Inaktiv (Cool)" }
+  - { id: b, text: "Archiv (Archive)" }
   - { id: c, text: "Sehr inaktiv (Cold)" }
-  - { id: d, text: "Archiv (Archive)" }
+  - { id: d, text: "Inaktiv (Cool)" }
 explanation:
   correct: "Die Archivebene hat die geringsten Speicherkosten und eignet sich für Daten, die über einen langen Zeitraum aufbewahrt und nur selten gelesen werden. Das Lesen eines archivierten Blobs erfordert eine Reaktivierung, die Stunden dauern kann, und das Büro kann Tage warten."
   wrong:
     a: Die Ebene \"Aktiv\" hat die höchsten Speicherkosten und eignet sich für häufig gelesene Daten.
-    b: \"Inaktiv\" ist günstiger als \"Aktiv\", kostet aber mehr Speicher als \"Archiv\". Sie eignet sich für gelegentlich gelesene Daten.
     c: \"Sehr inaktiv\" kostet mehr Speicher als \"Archiv\". Sie eignet sich für selten gelesene Daten, die online bleiben müssen.
+    d: \"Inaktiv\" ist günstiger als \"Aktiv\", kostet aber mehr Speicher als \"Archiv\". Sie eignet sich für gelegentlich gelesene Daten.

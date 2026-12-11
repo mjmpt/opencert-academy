@@ -9,16 +9,16 @@ lang: en
 scenario: "A team wants every environment built from reviewed files in git instead of portal clicks."
 question: "What practice is this?"
 options:
-  - { id: a, text: "Infrastructure as code" }
-  - { id: b, text: "Shared responsibility" }
-  - { id: c, text: "Serverless" }
+  - { id: a, text: "Serverless" }
+  - { id: b, text: "Infrastructure as code" }
+  - { id: c, text: "Shared responsibility" }
   - { id: d, text: "Defense in depth" }
-answer: [a]
+answer: [b]
 explanation:
   correct: "Infrastructure as code defines infrastructure in files that tools deploy."
   wrong:
-    b: "About provider and customer duties."
-    c: "A compute model."
+    a: "A compute model."
+    c: "About provider and customer duties."
     d: "A security model."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview

@@ -3,7 +3,7 @@ id: dbx-l-5.2
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar técnicas de guardrail contra entradas maliciosas de usuários"
-summary: "['O limite de entrada do ataque determina a seleção da técnica de guardrail.', 'A triagem de entrada trata tentativas de jailbreak coladas pelo usuário.', 'Texto recuperado é dado, e argumentos de ferramentas precisam de validação antes da execução.', 'Extração entre usuários é primariamente falha de permissão de recuperação.', 'Desenhos em camadas cobrem linhas que filtros únicos perdem.']"
+summary: "O limite de entrada do ataque determina a seleção da técnica de guardrail. A triagem de entrada trata tentativas de jailbreak coladas pelo usuário. Texto recuperado é dado, e argumentos de ferramentas precisam de validação antes da execução. Extração entre usuários é primariamente falha de permissão de recuperação. Desenhos em camadas cobrem linhas que filtros únicos perdem."
 ---
 ## Cenário
 

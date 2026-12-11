@@ -10,17 +10,17 @@ lang: en
 scenario: "Finance needs book, tax, and IFRS values for the same machine in one asset record."
 question: "How are these valuation purposes separated?"
 options:
-  - { id: a, text: "By separate company codes for each purpose" }
+  - { id: a, text: "By posting keys on the acquisition document" }
   - { id: b, text: "By two character numeric keys identifying depreciation areas" }
-  - { id: c, text: "By asset class numbers alone" }
-  - { id: d, text: "By posting keys on the acquisition document" }
+  - { id: c, text: "By separate company codes for each purpose" }
+  - { id: d, text: "By asset class numbers alone" }
 answer: [b]
 explanation:
   correct: "Depreciation areas identified by two character numeric keys display different valuation approaches for identical assets by purpose."
   wrong:
-    a: "Valuation purposes live in areas of one asset record, not separate legal codes."
-    c: "Classes group assets, while areas inside records carry the valuation split."
-    d: "Posting keys control line account types, not area valuation purposes."
+    a: "Posting keys control line account types, not area valuation purposes."
+    c: "Valuation purposes live in areas of one asset record, not separate legal codes."
+    d: "Classes group assets, while areas inside records carry the valuation split."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
     title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"

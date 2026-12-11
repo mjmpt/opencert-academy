@@ -4,13 +4,13 @@ lang: es
 scenario: "Un equipo quiere almacenamiento con redundancia geográfica para una cuenta premium block blob."
 question: "¿Qué es cierto?"
 options:
-  - { id: a, text: "Las cuentas premium admiten todas las opciones de redundancia" }
-  - { id: b, text: "Las cuentas premium admiten LRS y ZRS, no la redundancia geográfica" }
-  - { id: c, text: "Las cuentas premium solo admiten GRS" }
-  - { id: d, text: "La redundancia no se fija en las cuentas" }
+  - { id: a, text: "La redundancia no se fija en las cuentas" }
+  - { id: b, text: "Las cuentas premium solo admiten GRS" }
+  - { id: c, text: "Las cuentas premium admiten LRS y ZRS, no la redundancia geográfica" }
+  - { id: d, text: "Las cuentas premium admiten todas las opciones de redundancia" }
 explanation:
   correct: "Los tipos de cuenta de almacenamiento premium solo admiten las opciones con redundancia local y de zona."
   wrong:
-    a: "No las admiten."
-    c: "Incorrecto."
-    d: "Es un ajuste de la cuenta."
+    a: "Es un ajuste de la cuenta."
+    b: "Incorrecto."
+    d: "No las admiten."

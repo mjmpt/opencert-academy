@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-2.4]
 lang: en
 title: "Access control models and administration"
-summary: "['Access control decides who may perform which actions on which objects under what conditions.', 'Discretionary, mandatory, role based and attribute based models allocate authority differently.', 'Permissions need least privilege, permit by default only within a role, and regular review.', 'Access lists and policies must be tested from the user side, not only read as configuration.', 'Denied access needs a request path that is faster than sharing accounts or files.']"
+summary: "Access control decides who may perform which actions on which objects under what conditions. Discretionary, mandatory, role based and attribute based models allocate authority differently. Permissions need least privilege, permit by default only within a role, and regular review. Access lists and policies must be tested from the user side, not only read as configuration. Denied access needs a request path that is faster than sharing accounts or files."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/162/final

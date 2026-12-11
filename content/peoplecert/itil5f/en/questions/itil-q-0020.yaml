@@ -11,15 +11,15 @@ scenario: "A hospital digitises bedside handovers. The software works, yet nurse
 question: "Which dimensions are constraining the outcome?"
 options:
   - { id: a, text: "Information and technology only, because software is involved" }
-  - { id: b, text: "Organisations and people (shared login, workload) and value streams and processes (added steps), not technology alone" }
-  - { id: c, text: "Partners and suppliers, because the vendor delivered the software" }
+  - { id: b, text: "Partners and suppliers, because the vendor delivered the software" }
+  - { id: c, text: "Organisations and people (shared login, workload) and value streams and processes (added steps), not technology alone" }
   - { id: d, text: "No dimension is involved because the software passed its tests" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Shared logins and added workload sit in organisations and people. Reworked steps sit in value streams and processes. Technology passing tests does not guarantee outcomes."
   wrong:
     a: "The technology functions. Behaviour and process design block the value."
-    c: "The supplier delivered working software. The constraint is local adoption and workflow design."
+    b: "The supplier delivered working software. The constraint is local adoption and workflow design."
     d: "Testing proves the artefact. Dimensions explain why a working artefact still fails in use."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154

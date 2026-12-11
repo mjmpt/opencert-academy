@@ -4,13 +4,13 @@ lang: es
 scenario: "Un arquitecto lista los beneficios de la infraestructura como código."
 question: "¿Cuál es un beneficio?"
 options:
-  - { id: a, text: "Elimina la necesidad del control de acceso" }
+  - { id: a, text: "Impide que se apliquen las directivas" }
   - { id: b, text: "Hace que cada despliegue sea gratis" }
-  - { id: c, text: "Impide que se apliquen las directivas" }
+  - { id: c, text: "Elimina la necesidad del control de acceso" }
   - { id: d, text: "Despliegues repetibles y coherentes bajo control de versiones" }
 explanation:
   correct: "La IaC da repetibilidad, coherencia e historial de cambios."
   wrong:
-    a: "ARM sigue aplicando RBAC."
+    a: "Las directivas se siguen aplicando."
     b: "Los recursos siguen costando dinero."
-    c: "Las directivas se siguen aplicando."
+    c: "ARM sigue aplicando RBAC."

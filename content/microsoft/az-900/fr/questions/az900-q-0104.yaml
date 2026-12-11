@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une équipe souhaite empaqueter une application avec ses dépendances et l'exécuter de la même manière sur un ordinateur portable et dans Azure, en démarrant en quelques secondes."
 options:
   - { id: a, text: "Une machine virtuelle complète" }
-  - { id: b, text: "Un serveur physique" }
-  - { id: c, text: "Des conteneurs" }
-  - { id: d, text: "Azure Virtual Desktop" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Un serveur physique" }
+  - { id: d, text: "Des conteneurs" }
 question: "Quel type de calcul convient ?"
 explanation:
   correct: "Les conteneurs empaquètent une application et ses dépendances, sont légers et démarrent rapidement."
   wrong:
     a: "Plus long à démarrer et plus lourd."
-    b: "Non portable."
-    d: "Un service de bureau."
+    b: "Un service de bureau."
+    c: "Non portable."

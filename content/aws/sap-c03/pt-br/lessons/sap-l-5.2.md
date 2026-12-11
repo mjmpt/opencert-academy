@@ -3,7 +3,7 @@ id: sap-l-5.2
 exam: sap-c03
 lang: pt-br
 title: "Projetar pipelines de CI/CD: estágios, estratégias de implantação e reversão"
-summary: "['A CI constrói proveniência, a CD promove o artefato testado.', 'O azul-verde troca ambientes inteiros, o canário desloca percentuais medidos.', 'Caminhos de reversão diferem por estratégia e devem ser projetados.', 'Alarmes, e não temporizadores, devem conduzir a progressão canário.', 'O projeto do esquema decide se a reversão é real.']"
+summary: "A CI constrói proveniência, a CD promove o artefato testado. O azul-verde troca ambientes inteiros, o canário desloca percentuais medidos. Caminhos de reversão diferem por estratégia e devem ser projetados. Alarmes, e não temporizadores, devem conduzir a progressão canário. O projeto do esquema decide se a reversão é real."
 ---
 
 ## Cenário

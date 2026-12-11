@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.5]
 lang: en
 title: "Choosing storage and database services by access pattern"
-summary: "['S3 is objects, EBS is block, EFS and FSx are shared files.', 'RDS and Aurora serve relational workloads, DynamoDB serves key access at scale.', 'Purpose built stores exist for search, graph, documents and warehousing.', 'Replica lag and partition hot spots are design constraints, not surprises.', 'Access pattern in the stem decides the service, not familiarity.']"
+summary: "S3 is objects, EBS is block, EFS and FSx are shared files. RDS and Aurora serve relational workloads, DynamoDB serves key access at scale. Purpose built stores exist for search, graph, documents and warehousing. Replica lag and partition hot spots are design constraints, not surprises. Access pattern in the stem decides the service, not familiarity."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html

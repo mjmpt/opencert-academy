@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Startup benötigt Server für einen Produktstart, verfügt jedoch über wenig Kapital. Die Finanzleitung möchte keinen großen Hardwarekauf tätigen, der bei einem Scheitern des Starts ungenutzt bleibt."
 question: "Welches Cloud-Merkmal adressiert das Anliegen der Finanzleitung?"
 options:
-  - { id: a, text: "Das verbrauchsbasierte Modell, das Vorabinvestitionen in Betriebsausgaben umwandelt" }
-  - { id: b, text: "Regionenpaare, die die Kosten für ein zweites Rechenzentrum halbieren" }
-  - { id: c, text: "Im Voraus für drei Jahre gekaufte reservierte Kapazitäten" }
+  - { id: a, text: "Regionenpaare, die die Kosten für ein zweites Rechenzentrum halbieren" }
+  - { id: b, text: "Im Voraus für drei Jahre gekaufte reservierte Kapazitäten" }
+  - { id: c, text: "Das verbrauchsbasierte Modell, das Vorabinvestitionen in Betriebsausgaben umwandelt" }
   - { id: d, text: "Eine im eigenen Büro des Startups errichtete private Cloud" }
 explanation:
   correct: "Mit dem verbrauchsbasierten Modell bezahlen Sie für die von Ihnen genutzten Ressourcen ohne Hardware-Vorabinvestitionen. Ausgaben werden zu Betriebsausgaben, die bei sinkender Nutzung ebenfalls sinken."
   wrong:
-    b: Regionenpaare dienen der Ausfallsicherheit und der Reihenfolge von Updates, nicht der Vermeidung eines Hardwarekaufs.
-    c: Eine dreijährige Verpflichtung ist genau die Vorabverpflichtung, die die Finanzleitung vermeiden möchte.
+    a: Regionenpaare dienen der Ausfallsicherheit und der Reihenfolge von Updates, nicht der Vermeidung eines Hardwarekaufs.
+    b: Eine dreijährige Verpflichtung ist genau die Vorabverpflichtung, die die Finanzleitung vermeiden möchte.
     d: Eine private Cloud vor Ort erfordert den Hardwarekauf, den sich das Startup nicht leisten kann.

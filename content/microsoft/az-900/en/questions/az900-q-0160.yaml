@@ -9,17 +9,17 @@ lang: en
 scenario: "A team wants personalized advice on reliability, security, performance, cost and operational excellence."
 question: "Which service gives this?"
 options:
-  - { id: a, text: "Azure Service Health" }
+  - { id: a, text: "Azure Advisor" }
   - { id: b, text: "Azure Policy" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Microsoft Purview" }
-answer: [c]
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
+answer: [a]
 explanation:
   correct: "Advisor gives recommendations in five categories."
   wrong:
-    a: "Platform issues."
     b: "Rules."
-    d: "Data governance."
+    c: "Data governance."
+    d: "Platform issues."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/advisor/advisor-overview
     title: "Introduction to Azure Advisor (Microsoft Learn)"

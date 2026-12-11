@@ -9,17 +9,17 @@ lang: en
 scenario: "A Linux host lists fe80::1ff:fe23:4567%eth0 and a global address beginning 2400:cb00:2048:1::/64."
 question: "What is the fe80 address?"
 options:
-  - { id: a, text: "Link local address valid on one link" }
+  - { id: a, text: "Multicast group address" }
   - { id: b, text: "Loopback address for the host itself" }
-  - { id: c, text: "Multicast group address" }
-  - { id: d, text: "Documentation test address" }
-answer: [a]
+  - { id: c, text: "Documentation test address" }
+  - { id: d, text: "Link local address valid on one link" }
+answer: [d]
 explanation:
   correct: "fe80::/10 link local addresses exist on every IPv6 interface and stay on the local link."
   wrong:
+    a: "Multicast addresses begin with ff00::/8."
     b: "Loopback is ::1 and never leaves the host."
-    c: "Multicast addresses begin with ff00::/8."
-    d: "Documentation examples use 2001:db8::/32 in reserved test ranges."
+    c: "Documentation examples use 2001:db8::/32 in reserved test ranges."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8200.txt
     title: "Internet Protocol Version 6 Specification (RFC 8200)"

@@ -12,15 +12,15 @@ question: "Which lifecycle activity is this, and what is missing if measures are
 options:
   - { id: a, text: "Acquire. Nothing is missing" }
   - { id: b, text: "Design. Without measures, later activities cannot prove whether outcomes were achieved" }
-  - { id: c, text: "Operate. Measures belong only to marketing" }
-  - { id: d, text: "Deliver. Design needs no blueprint" }
+  - { id: c, text: "Deliver. Design needs no blueprint" }
+  - { id: d, text: "Operate. Measures belong only to marketing" }
 answer: [b]
 explanation:
   correct: "Design turns discovered demand into a specified offering with structures, flows, and measures. Measures connect later operation back to intent."
   wrong:
     a: "Purchasing components comes later. Blueprint work is design."
-    c: "Operation runs the service. The scenario is pre launch specification."
-    d: "Delivery hands value to consumers. The scenario precedes any live offering."
+    c: "Delivery hands value to consumers. The scenario precedes any live offering."
+    d: "Operation runs the service. The scenario is pre launch specification."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

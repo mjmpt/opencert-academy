@@ -9,17 +9,17 @@ lang: en
 scenario: "Automation runbooks exist for known incidents, yet mean time to remediate barely moves because novel failures still consume the same manual discovery effort."
 question: "Which operational improvement is expected next?"
 options:
-  - { id: a, text: "Automate every judgement call without approval gates" }
-  - { id: b, text: "Measure detection and remediation times, promote repeat manual incident steps into runbooks after the second occurrence, and retain human approval for destructive or novel actions" }
-  - { id: c, text: "Remove runbooks so operators improvise faster" }
-  - { id: d, text: "Expand automation roles to administrator to avoid permission friction" }
-answer: [b]
+  - { id: a, text: "Expand automation roles to administrator to avoid permission friction" }
+  - { id: b, text: "Remove runbooks so operators improvise faster" }
+  - { id: c, text: "Automate every judgement call without approval gates" }
+  - { id: d, text: "Measure detection and remediation times, promote repeat manual incident steps into runbooks after the second occurrence, and retain human approval for destructive or novel actions" }
+answer: [d]
 explanation:
   correct: "Automation governance metrics direct the next runbooks at repeated manual work while preserving human judgement and scoped roles for consequential actions."
   wrong:
-    a: "Ungated automation of novel judgements removes the control incidents require."
-    c: "Removing runbooks returns operations to laptop improvisation."
-    d: "Administrator automation roles increase blast radius, not remediation speed on novel faults."
+    a: "Administrator automation roles increase blast radius, not remediation speed on novel faults."
+    b: "Removing runbooks returns operations to laptop improvisation."
+    c: "Ungated automation of novel judgements removes the control incidents require."
 sources:
   - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
     title: "AWS Systems Manager Automation (AWS)"

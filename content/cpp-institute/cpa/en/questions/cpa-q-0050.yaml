@@ -10,16 +10,16 @@ scenario: "A helper declared to take int receives a double argument at a call."
 question: "What argument value does the callee parameter hold for this call?\n\n```cpp\nint scaledSum(int a, int b);\nscaledSum(9.9, 1);\n```"
 options:
   - { id: a, text: "9.9 as a double parameter" }
-  - { id: b, text: "9 as an int parameter" }
+  - { id: b, text: "A compile error in every case" }
   - { id: c, text: "10 by rounding" }
-  - { id: d, text: "A compile error in every case" }
-answer: [b]
+  - { id: d, text: "9 as an int parameter" }
+answer: [d]
 explanation:
   correct: "Argument conversion to the declared int parameter type truncates 9.9 toward zero to 9."
   wrong:
     a: "The parameter type is int, so the argument converts before the callee body begins."
+    b: "A double to int argument conversion is a standard conversion and the call is well formed."
     c: "Conversion to an integer type truncates toward zero and does not round."
-    d: "A double to int argument conversion is a standard conversion and the call is well formed."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"

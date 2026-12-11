@@ -14,20 +14,20 @@ scenario: >
 question: >
   Which connection type fits?
 options:
-  - { id: a, text: "A point-to-site VPN through Azure VPN Gateway" }
-  - { id: b, text: "A site-to-site VPN through Azure VPN Gateway" }
-  - { id: c, text: "Azure ExpressRoute" }
-  - { id: d, text: "Virtual network peering" }
-answer: [a]
+  - { id: a, text: "Azure ExpressRoute" }
+  - { id: b, text: "Virtual network peering" }
+  - { id: c, text: "A point-to-site VPN through Azure VPN Gateway" }
+  - { id: d, text: "A site-to-site VPN through Azure VPN Gateway" }
+answer: [c]
 explanation:
   correct: >
     A point-to-site VPN creates an encrypted tunnel from a single device to an
     Azure virtual network. It suits individual remote users and needs no on-premises
     VPN device.
   wrong:
-    b: Site-to-site connects a whole network through an on-premises VPN device, such as the office firewall.
-    c: ExpressRoute is a private circuit through a connectivity provider, far more than one laptop needs.
-    d: Peering connects Azure virtual networks to each other, not a laptop to Azure.
+    a: ExpressRoute is a private circuit through a connectivity provider, far more than one laptop needs.
+    b: Peering connects Azure virtual networks to each other, not a laptop to Azure.
+    d: Site-to-site connects a whole network through an on-premises VPN device, such as the office firewall.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
     title: What is Azure VPN Gateway? (Microsoft Learn)

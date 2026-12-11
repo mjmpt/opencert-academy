@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.4]
 lang: en
 title: "Troubleshooting processes: reading job history and isolating failures"
-summary: "['Timelines from job history isolate stages before repairs begin.', 'Manifest reconciliation signatures point to fault classes.', 'Layered evidence enables bisection to the failing stage.', 'Repairs match fault class: rerun, dedupe, backfill, or rollback.', 'Correctness is proven by reconciliation, not by green status.']"
+summary: "Timelines from job history isolate stages before repairs begin. Manifest reconciliation signatures point to fault classes. Layered evidence enables bisection to the failing stage. Repairs match fault class: rerun, dedupe, backfill, or rollback. Correctness is proven by reconciliation, not by green status."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/bigquery/docs/information-schema-intro

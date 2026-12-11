@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "数据必须能够承受主区域中一个数据中心的丢失，且在其他区域中没有副本。"
 question: "满足此要求的最低冗余选项是什么？"
 options:
-  - { id: a, text: "区域冗余存储 (ZRS)" }
+  - { id: a, text: "地缘冗余存储 (GRS)" }
   - { id: b, text: "本地冗余存储 (LRS)" }
-  - { id: c, text: "地缘冗余存储 (GRS)" }
+  - { id: c, text: "区域冗余存储 (ZRS)" }
   - { id: d, text: "无冗余" }
 explanation:
   correct: "ZRS 在单个区域内的可用性区域之间保留三个副本。"
   wrong:
+    a: "增加了第二个区域，超出了要求。"
     b: "所有副本都在一个数据中心内。"
-    c: "增加了第二个区域，超出了要求。"
     d: "不提供此选项。"

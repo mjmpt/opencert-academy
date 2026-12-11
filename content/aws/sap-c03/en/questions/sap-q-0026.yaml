@@ -11,15 +11,15 @@ question: "What is missing from the subnet design?"
 options:
   - { id: a, text: "A more specific security group rule for outbound traffic" }
   - { id: b, text: "A route to an internet gateway in the subnet route table" }
-  - { id: c, text: "A larger subnet CIDR block" }
-  - { id: d, text: "A second elastic IP address on the instance" }
+  - { id: c, text: "A second elastic IP address on the instance" }
+  - { id: d, text: "A larger subnet CIDR block" }
 answer: [b]
 explanation:
   correct: "Public access requires a route table entry to an internet gateway; a public IP alone does not create internet reachability."
   wrong:
     a: "Security groups filter traffic that routing delivers, they do not create a path."
-    c: "Subnet size affects address count, not default routing."
-    d: "Another public address cannot compensate for a missing gateway route."
+    c: "Another public address cannot compensate for a missing gateway route."
+    d: "Subnet size affects address count, not default routing."
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
     title: "What is Amazon VPC (AWS)"

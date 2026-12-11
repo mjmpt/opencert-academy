@@ -3,7 +3,7 @@ id: dbx-l-3.7
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar o melhor LLM a partir de atributos da aplicação"
-summary: "['Atributos da aplicação definem a seleção de modelo antes de qualquer demonstração ser julgada.', 'Restrições rígidas eliminam candidatos antes de a pontuação de preferência começar.', 'Sondas devem ter formato da carga real para expor modos de falha.', 'O custo é medido por pedido concluído em tamanhos de prompt de produção.', 'O registro de seleção declara a troca que foi aceita.']"
+summary: "Atributos da aplicação definem a seleção de modelo antes de qualquer demonstração ser julgada. Restrições rígidas eliminam candidatos antes de a pontuação de preferência começar. Sondas devem ter formato da carga real para expor modos de falha. O custo é medido por pedido concluído em tamanhos de prompt de produção. O registro de seleção declara a troca que foi aceita."
 ---
 ## Cenário
 

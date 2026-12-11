@@ -10,17 +10,17 @@ lang: en
 scenario: "Liveness checks a downstream payment dependency and every pod restarts during its outage."
 question: "What design error caused the storm?"
 options:
-  - { id: a, text: "Liveness period was too slow" }
-  - { id: b, text: "Liveness must reflect internal health only, dependencies belong to readiness" }
-  - { id: c, text: "Startup probes should replace liveness always" }
-  - { id: d, text: "The container lacked CPU requests" }
-answer: [b]
+  - { id: a, text: "The container lacked CPU requests" }
+  - { id: b, text: "Liveness period was too slow" }
+  - { id: c, text: "Liveness must reflect internal health only, dependencies belong to readiness" }
+  - { id: d, text: "Startup probes should replace liveness always" }
+answer: [c]
 explanation:
   correct: "Dependency driven liveness converts downstream outages into restart storms. Deep checks belong to readiness."
   wrong:
-    a: "Slower checking would delay storms, not remove their cause."
-    c: "Startup probes solve bootstrap grace, not dependency coupling."
-    d: "Requests affect scheduling and metrics, not probe semantics."
+    a: "Requests affect scheduling and metrics, not probe semantics."
+    b: "Slower checking would delay storms, not remove their cause."
+    d: "Startup probes solve bootstrap grace, not dependency coupling."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

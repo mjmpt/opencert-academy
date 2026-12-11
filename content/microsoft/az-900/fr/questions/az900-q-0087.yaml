@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une entreprise compare IaaS, PaaS et SaaS pour un système CRM."
 question: "Quelle option offre le moins d'effort de gestion et le moins de contrôle ?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "Sur site" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "Sur site" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "Le SaaS demande le moins d'efforts de gestion au client et offre le moins de flexibilité."
   wrong:
-    a: "Le plus de contrôle et le plus d'efforts."
+    b: "Le plus d'efforts de tous."
     c: "Juste milieu."
-    d: "Le plus d'efforts de tous."
+    d: "Le plus de contrôle et le plus d'efforts."

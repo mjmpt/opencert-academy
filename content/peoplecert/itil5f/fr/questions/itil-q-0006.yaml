@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un fabricant annonce une stratégie numérique, un énoncé de mission et un programme de transformation la même semaine. Le personnel emploie les trois expressions indifféremment en réunion."
 question: "Quel appariement est correct ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "La stratégie est un slogan, la mission est un budget, la transformation est l'exploitation courante" }
-  - { id: b, text: "La mission énonce l'objectif durable, la vision décrit l'état futur visé et la transformation est un changement géré de la manière courante de travailler" }
+  - { id: a, text: "Les termes de leadership appartiennent seulement au dossier du conseil" }
+  - { id: b, text: "La stratégie est un slogan, la mission est un budget, la transformation est l'exploitation courante" }
   - { id: c, text: "Le travail courant signifie une transformation permanente" }
-  - { id: d, text: "Les termes de leadership appartiennent seulement au dossier du conseil" }
+  - { id: d, text: "La mission énonce l'objectif durable, la vision décrit l'état futur visé et la transformation est un changement géré de la manière courante de travailler" }
 explanation:
   correct: "La mission et la vision ancrent l'objectif et la direction. La transformation est un changement géré significatif qui s'écarte du travail courant."
   wrong:
-    a: "Le budget relève de la planification financière. L'exploitation courante est le travail courant, l'opposé d'un programme de transformation."
+    a: "Le langage de stratégie et de leadership guide les décisions à tous les niveaux, et pas seulement dans les documents du conseil."
+    b: "Le budget relève de la planification financière. L'exploitation courante est le travail courant, l'opposé d'un programme de transformation."
     c: "Le travail courant est l'exploitation stable que la transformation modifie."
-    d: "Le langage de stratégie et de leadership guide les décisions à tous les niveaux, et pas seulement dans les documents du conseil."

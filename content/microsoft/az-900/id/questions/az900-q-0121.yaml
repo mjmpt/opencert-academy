@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang admin menginginkan aplikasi desktop gratis untuk menelusuri container blob dan mengunggah folder menggunakan GUI."
 question: "Alat manakah yang sesuai?"
 options:
-  - { id: a, text: "AzCopy" }
-  - { id: b, text: "Azure File Sync" }
-  - { id: c, text: "Azure Storage Explorer" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Storage Explorer" }
+  - { id: c, text: "AzCopy" }
+  - { id: d, text: "Azure File Sync" }
 explanation:
   correct: "Storage Explorer adalah alat grafis untuk mengelola data penyimpanan."
   wrong:
-    a: "Baris perintah (command line)."
-    b: "Sinkronisasi server."
-    d: "Migrasi beban kerja."
+    a: "Migrasi beban kerja."
+    c: "Baris perintah (command line)."
+    d: "Sinkronisasi server."

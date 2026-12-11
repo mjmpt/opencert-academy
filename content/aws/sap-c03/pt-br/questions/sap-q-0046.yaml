@@ -5,12 +5,12 @@ scenario: "Um portal precisa de um certificado TLS confiável publicamente em se
 question: "Qual serviço fornece certificados gerenciados para balanceadores de carga da AWS?"
 options:
   - { id: a, text: "AWS Certificate Manager" }
-  - { id: b, text: "AWS Secrets Manager" }
+  - { id: b, text: "Amazon Route 53 Resolver" }
   - { id: c, text: "AWS CloudHSM" }
-  - { id: d, text: "Amazon Route 53 Resolver" }
+  - { id: d, text: "AWS Secrets Manager" }
 explanation:
   correct: "O ACM provisiona e renova certificados para balanceadores de carga e distribuições, após a validação de domínio, removendo o tratamento manual de arquivos."
   wrong:
-    b: "O Secrets Manager armazena valores secretos e rotaciona credenciais, ele não emite certificados TLS para listeners."
+    b: "O Route 53 Resolver trata da resolução DNS, e não do ciclo de vida de certificados."
     c: "O CloudHSM oferece custódia dedicada de chaves em hardware, e não a emissão gerenciada de TLS público."
-    d: "O Route 53 Resolver trata da resolução DNS, e não do ciclo de vida de certificados."
+    d: "O Secrets Manager armazena valores secretos e rotaciona credenciais, ele não emite certificados TLS para listeners."

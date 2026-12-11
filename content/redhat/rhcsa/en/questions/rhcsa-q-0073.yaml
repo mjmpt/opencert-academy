@@ -10,17 +10,17 @@ lang: en
 scenario: "A service must start automatically at every boot and is currently stopped."
 question: "Which command pair achieves both now and at boot?"
 options:
-  - { id: a, text: "systemctl start unit only" }
-  - { id: b, text: "systemctl enable --now unit" }
-  - { id: c, text: "systemctl mask unit" }
-  - { id: d, text: "systemctl isolate unit" }
-answer: [b]
+  - { id: a, text: "systemctl isolate unit" }
+  - { id: b, text: "systemctl start unit only" }
+  - { id: c, text: "systemctl enable --now unit" }
+  - { id: d, text: "systemctl mask unit" }
+answer: [c]
 explanation:
   correct: "enable --now sets boot persistence and starts the unit immediately in one operation."
   wrong:
-    a: "start alone leaves boot disabled."
-    c: "mask hard-blocks the unit from starting."
-    d: "isolate switches targets, not this unit enablement."
+    a: "isolate switches targets, not this unit enablement."
+    b: "start alone leaves boot disabled."
+    d: "mask hard-blocks the unit from starting."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

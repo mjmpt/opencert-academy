@@ -4,13 +4,13 @@ lang: it
 scenario: "Un registro di miglioramento mostra azioni completate, ma gli esiti dei consumatori sono piatti. Il comitato di revisione deve decidere cosa è andato storto in termini di modello."
 question: "Quale diagnosi si adatta?"
 options:
-  - { id: a, text: "La sola esecuzione prova il miglioramento" }
-  - { id: b, text: "Le azioni sono state eseguite senza misurare gli esiti rispetto alla baseline, quindi la fase di controllo non ha mai verificato il miglioramento" }
-  - { id: c, text: "Gli obiettivi dovrebbero sempre salire dopo il completamento" }
-  - { id: d, text: "Gli esiti dei consumatori sono fuori dal modello di miglioramento" }
+  - { id: a, text: "Le azioni sono state eseguite senza misurare gli esiti rispetto alla baseline, quindi la fase di controllo non ha mai verificato il miglioramento" }
+  - { id: b, text: "Gli esiti dei consumatori sono fuori dal modello di miglioramento" }
+  - { id: c, text: "La sola esecuzione prova il miglioramento" }
+  - { id: d, text: "Gli obiettivi dovrebbero sempre salire dopo il completamento" }
 explanation:
   correct: "Completare azioni è esecuzione. Il miglioramento si prova solo quando le misure si muovono verso l'obiettivo in condizioni reali."
   wrong:
-    a: "Il completamento dell'attività non è movimento dell'esito."
-    c: "Alzare gli obiettivi senza evidenze nasconde il fallimento."
-    d: "Gli esiti per i consumatori sono il punto del modello."
+    b: "Gli esiti per i consumatori sono il punto del modello."
+    c: "Il completamento dell'attività non è movimento dell'esito."
+    d: "Alzare gli obiettivi senza evidenze nasconde il fallimento."

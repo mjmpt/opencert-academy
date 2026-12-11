@@ -4,13 +4,13 @@ lang: id
 scenario: "Pengembang tidak boleh sama sekali dapat menyentuh sumber daya produksi."
 question: "Batas mana yang paling jelas membantu memisahkan akses?"
 options:
-  - { id: a, text: "Tag Environment=Prod" }
-  - { id: b, text: "VM yang lebih besar" }
-  - { id: c, text: "Satu langganan bersama" }
-  - { id: d, text: "Langganan terpisah untuk produksi dan pengembangan, dengan penetapan peran yang berbeda" }
+  - { id: a, text: "VM yang lebih besar" }
+  - { id: b, text: "Satu langganan bersama" }
+  - { id: c, text: "Langganan terpisah untuk produksi dan pengembangan, dengan penetapan peran yang berbeda" }
+  - { id: d, text: "Tag Environment=Prod" }
 explanation:
   correct: "Langganan adalah batas kontrol akses sekaligus batas penagihan."
   wrong:
-    a: "Tag tidak membatasi akses."
-    b: "Tidak terkait."
-    c: "Mencampur keduanya."
+    a: "Tidak terkait."
+    b: "Mencampur keduanya."
+    d: "Tag tidak membatasi akses."

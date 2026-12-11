@@ -4,13 +4,13 @@ lang: it
 scenario: "Le evidenze della pipeline (test automatizzati, revisioni, storia delle distribuzioni) sono presentate all'autorità sui cambiamenti invece dei moduli di firma. La qualità di audit migliora e i tempi di consegna calano."
 question: "Quale incastro è dimostrato?"
 options:
-  - { id: a, text: "L'abilitazione dei cambiamenti ITIL consuma evidenze della pipeline DevOps per decisioni più veloci e governate" }
+  - { id: a, text: "La gestione degli incidenti possiede le distribuzioni" }
   - { id: b, text: "Eliminazione della governance dei cambiamenti" }
-  - { id: c, text: "La gestione degli incidenti possiede le distribuzioni" }
-  - { id: d, text: "La gestione dei problemi approva i rilasci" }
+  - { id: c, text: "La gestione dei problemi approva i rilasci" }
+  - { id: d, text: "L'abilitazione dei cambiamenti ITIL consuma evidenze della pipeline DevOps per decisioni più veloci e governate" }
 explanation:
   correct: "L'abilitazione dei cambiamenti usa le evidenze della pipeline per giudicare il rischio e autorizzare alla velocità di erogazione mantenendo la qualità di audit."
   wrong:
+    a: "Gli incidenti ripristinano il servizio. Non possiedono le decisioni di rilascio."
     b: "L'autorizzazione basata sulle evidenze è governance in azione, non governance rimossa."
-    c: "Gli incidenti ripristinano il servizio. Non possiedono le decisioni di rilascio."
-    d: "La gestione dei problemi indaga le cause. Non approva i rilasci."
+    c: "La gestione dei problemi indaga le cause. Non approva i rilasci."

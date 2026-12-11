@@ -10,16 +10,16 @@ scenario: "Invoices arrive as scanned images. Accountants need vendor name, invo
 question: "Which managed service and pattern fits this requirement?"
 options:
   - { id: a, text: "Amazon Comprehend to detect sentiment in the scanned image files" }
-  - { id: b, text: "A custom SageMaker endpoint trained from scratch on invoice images by the finance team" }
-  - { id: c, text: "Amazon Textract analyze-document with FORMS and TABLES features, storing outputs and routing low confidence fields to review" }
-  - { id: d, text: "Amazon Rekognition to detect faces in the invoice scans" }
-answer: [c]
+  - { id: b, text: "Amazon Rekognition to detect faces in the invoice scans" }
+  - { id: c, text: "A custom SageMaker endpoint trained from scratch on invoice images by the finance team" }
+  - { id: d, text: "Amazon Textract analyze-document with FORMS and TABLES features, storing outputs and routing low confidence fields to review" }
+answer: [d]
 explanation:
   correct: "Textract extracts key value pairs and tables from documents, and a confidence routed review queue handles uncertain fields without building a model."
   wrong:
     a: "Comprehend analyses text sentiment and entities, not scanned document layout extraction."
-    b: "Training a custom model is unnecessary when a managed document extraction service matches the task."
-    d: "Rekognition analyses images and video scenes, not form fields or invoice tables."
+    b: "Rekognition analyses images and video scenes, not form fields or invoice tables."
+    c: "Training a custom model is unnecessary when a managed document extraction service matches the task."
 sources:
   - url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
     title: "What is Amazon Textract (AWS)"

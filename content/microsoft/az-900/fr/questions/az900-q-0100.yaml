@@ -3,14 +3,14 @@ exam: az-900
 lang: fr
 scenario: "Une entreprise possédant 30 abonnements souhaite appliquer une seule stratégie à tous en même temps."
 options:
-  - { id: a, text: "Un groupe d'administration qui contient les abonnements" }
+  - { id: a, text: "Une zone de disponibilité" }
   - { id: b, text: "Chaque ressource séparément" }
-  - { id: c, text: "Un groupe de ressources" }
-  - { id: d, text: "Une zone de disponibilité" }
+  - { id: c, text: "Un groupe d'administration qui contient les abonnements" }
+  - { id: d, text: "Un groupe de ressources" }
 question: "Où la stratégie doit-elle être attribuée ?"
 explanation:
   correct: "Les stratégies et les rôles sur un groupe d'administration sont hérités par tous les abonnements qui s'y trouvent."
   wrong:
+    a: "Ce n'est pas une portée de gestion."
     b: "Trop de travail."
-    c: "Concerne un seul groupe."
-    d: "Ce n'est pas une portée de gestion."
+    d: "Concerne un seul groupe."

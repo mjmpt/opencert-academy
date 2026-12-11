@@ -11,15 +11,15 @@ scenario: "Every Service lookup in the cluster suddenly times out."
 question: "Which component failure fits the blast radius?"
 options:
   - { id: a, text: "One application pod readiness probe" }
-  - { id: b, text: "CoreDNS cluster resolver failure" }
-  - { id: c, text: "A single StorageClass provisioner" }
+  - { id: b, text: "A single StorageClass provisioner" }
+  - { id: c, text: "CoreDNS cluster resolver failure" }
   - { id: d, text: "Ingress controller TLS reload" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Cluster wide name resolution failure localises to CoreDNS, the resolver every pod depends on."
   wrong:
     a: "Single pod probes affect endpoints for one workload, not all lookups."
-    c: "Storage provisioners do not answer DNS queries."
+    b: "Storage provisioners do not answer DNS queries."
     d: "TLS reloads affect edge termination, not internal resolution."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/

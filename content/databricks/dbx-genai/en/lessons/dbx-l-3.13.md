@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.13]
 lang: en
 title: "Enabling multi-agent systems to retrieve data through Genie and conversational APIs"
-summary: "['Genie specialists own governed data questions inside a multi-agent system.', 'Conversational interfaces are tool contracts between supervisor and specialist.', 'Resolved context travels with every delegated question.', 'Delegation must preserve caller rights over governed tables.', 'Descriptions and combination rules decide routing and disagreement handling.']"
+summary: "Genie specialists own governed data questions inside a multi-agent system. Conversational interfaces are tool contracts between supervisor and specialist. Resolved context travels with every delegated question. Delegation must preserve caller rights over governed tables. Descriptions and combination rules decide routing and disagreement handling."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/genie/

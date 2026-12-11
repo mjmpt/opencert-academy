@@ -6,11 +6,11 @@ question: "¿Qué falta en el diseño de la subred?"
 options:
   - { id: a, text: "Una regla más específica de security group para tráfico saliente" }
   - { id: b, text: "Una ruta a un internet gateway en la tabla de rutas de la subred" }
-  - { id: c, text: "Un bloque CIDR de subred mayor" }
-  - { id: d, text: "Una segunda dirección IP elástica en la instancia" }
+  - { id: c, text: "Una segunda dirección IP elástica en la instancia" }
+  - { id: d, text: "Un bloque CIDR de subred mayor" }
 explanation:
   correct: "El acceso público exige una entrada en la tabla de rutas a un internet gateway; tener una IP pública sola no crea alcanzabilidad a internet."
   wrong:
     a: "Los security groups filtran el tráfico que el enrutamiento entrega, no crean una ruta."
-    c: "El tamaño de la subred afecta al conteo de direcciones, no al enrutamiento por defecto."
-    d: "Otra dirección pública no puede compensar una ruta de gateway ausente."
+    c: "Otra dirección pública no puede compensar una ruta de gateway ausente."
+    d: "El tamaño de la subred afecta al conteo de direcciones, no al enrutamiento por defecto."

@@ -11,17 +11,17 @@ lang: en
 scenario: "A Windows support call needs proof of the joined Wi-Fi network, band, channel, and signal."
 question: "Fill the blank with the Windows command that shows wireless interface detail: ____"
 options:
-  - { id: a, text: "netsh wlan show interfaces" }
+  - { id: a, text: "nslookup" }
   - { id: b, text: "ipconfig" }
-  - { id: c, text: "arp -a" }
-  - { id: d, text: "nslookup" }
-answer: [a]
+  - { id: c, text: "netsh wlan show interfaces" }
+  - { id: d, text: "arp -a" }
+answer: [c]
 explanation:
   correct: "netsh wlan show interfaces reports connected network, band, channel, signal, and rates."
   wrong:
+    a: "nslookup queries DNS servers."
     b: "ipconfig shows addresses and gateways rather than wireless radio detail."
-    c: "arp -a lists neighbour address mappings."
-    d: "nslookup queries DNS servers."
+    d: "arp -a lists neighbour address mappings."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
     title: "ipconfig (Windows Commands)"

@@ -10,17 +10,17 @@ lang: en
 scenario: "A team expects umask 022 to add group write to new files for sharing."
 question: "Why will that expectation fail?"
 options:
-  - { id: a, text: "Umask adds rights above the maximum" }
-  - { id: b, text: "Umask only subtracts from 666 and 777 maxima. Group write for files needs a sharing umask such as 002 or 007 patterns, not 022" }
-  - { id: c, text: "Group write is impossible via defaults" }
-  - { id: d, text: "Directories ignore umask entirely" }
-answer: [b]
+  - { id: a, text: "Umask only subtracts from 666 and 777 maxima. Group write for files needs a sharing umask such as 002 or 007 patterns, not 022" }
+  - { id: b, text: "Umask adds rights above the maximum" }
+  - { id: c, text: "Directories ignore umask entirely" }
+  - { id: d, text: "Group write is impossible via defaults" }
+answer: [a]
 explanation:
   correct: "Subtraction from 666 yields 664 only when the umask leaves group write, as 002 or 007 do. 022 removes group write."
   wrong:
-    a: "Umask never adds beyond creation maxima."
-    c: "Sharing umasks achieve group write by subtracting less."
-    d: "Directories subtract from 777 under the same umask."
+    b: "Umask never adds beyond creation maxima."
+    c: "Directories subtract from 777 under the same umask."
+    d: "Sharing umasks achieve group write by subtracting less."
 sources:
   - url: https://man7.org/linux/man-pages/man1/chmod.1.html
     title: "chmod manual page (man7.org)"

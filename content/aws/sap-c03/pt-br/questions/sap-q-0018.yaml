@@ -5,12 +5,12 @@ scenario: "Operadores da planta e funcionários de escritório precisam de um ú
 question: "Qual projeto de identidade está correto?"
 options:
   - { id: a, text: "Criar um usuário do IAM por pessoa, por conta, com chaves guardadas no servidor da fábrica" }
-  - { id: b, text: "Federar as pessoas pelo IAM Identity Center, conectado ao provedor corporativo, e dar ao aplicativo de fábrica uma função do IAM com credenciais temporárias" }
-  - { id: c, text: "Compartilhar as credenciais do root da conta com os operadores da planta" }
-  - { id: d, text: "Desativar o MFA nas contas de fábrica, porque a rede é privada" }
+  - { id: b, text: "Desativar o MFA nas contas de fábrica, porque a rede é privada" }
+  - { id: c, text: "Federar as pessoas pelo IAM Identity Center, conectado ao provedor corporativo, e dar ao aplicativo de fábrica uma função do IAM com credenciais temporárias" }
+  - { id: d, text: "Compartilhar as credenciais do root da conta com os operadores da planta" }
 explanation:
   correct: "A federação pelo Identity Center dá acesso humano central, sustentado por MFA, e funções de carga dão credenciais temporárias sem chaves de longa duração no local."
   wrong:
     a: "Chaves por conta multiplicam a proliferação de credenciais e o risco de vazamento."
-    c: "Compartilhar o root destrói a responsabilização e concede acesso irrestrito."
-    d: "Redes privadas não substituem o MFA para o acesso humano."
+    b: "Redes privadas não substituem o MFA para o acesso humano."
+    d: "Compartilhar o root destrói a responsabilização e concede acesso irrestrito."

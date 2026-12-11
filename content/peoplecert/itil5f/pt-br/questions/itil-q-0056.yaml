@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um guia de prática é adotado por um banco. Equipes locais querem uma referência consistente de propósito, entradas, saídas, métricas e atividades, alinhada à estrutura oficial do guia."
 question: "O que a estrutura do guia de prática fornece? (Escolha uma.)"
 options:
-  - { id: a, text: "Um exame de certificação" }
+  - { id: a, text: "Um substituto para a governança" }
   - { id: b, text: "Uma definição consistente de prática: propósito, conceitos-chave, entradas e saídas, papéis, métricas e atividades que a adoção local pode adaptar" }
-  - { id: c, text: "Um contrato de fornecedor" }
-  - { id: d, text: "Um substituto para a governança" }
+  - { id: c, text: "Um exame de certificação" }
+  - { id: d, text: "Um contrato de fornecedor" }
 explanation:
   correct: "Guias de práticas do ITIL compartilham uma estrutura para que organizações possam adotar práticas de forma consistente e adaptá-las ao contexto sem perder as definições centrais."
   wrong:
-    a: "Guias apoiam aprendizado e adoção. Eles não são exames (certificação é separada)."
-    c: "Contratos são governados por meio do gerenciamento de fornecedores. Guias definem a própria prática."
-    d: "Governança direciona práticas. Guias as descrevem."
+    a: "Governança direciona práticas. Guias as descrevem."
+    c: "Guias apoiam aprendizado e adoção. Eles não são exames (certificação é separada)."
+    d: "Contratos são governados por meio do gerenciamento de fornecedores. Guias definem a própria prática."

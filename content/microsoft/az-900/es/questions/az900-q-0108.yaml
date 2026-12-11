@@ -4,13 +4,13 @@ lang: es
 scenario: "Se borró una VM, pero los costos siguen apareciendo en la factura."
 question: "¿Cuál es la causa más probable?"
 options:
-  - { id: a, text: "Las VMs borradas siguen facturándose durante 30 días" }
-  - { id: b, text: "La región cobra una tarifa" }
-  - { id: c, text: "No se borraron los recursos relacionados, como los discos administrados o la IP pública" }
-  - { id: d, text: "Se actualizó la suscripción" }
+  - { id: a, text: "La región cobra una tarifa" }
+  - { id: b, text: "Las VMs borradas siguen facturándose durante 30 días" }
+  - { id: c, text: "Se actualizó la suscripción" }
+  - { id: d, text: "No se borraron los recursos relacionados, como los discos administrados o la IP pública" }
 explanation:
   correct: "Los discos, las direcciones IP y otros recursos de la VM son independientes y siguen facturándose hasta que se borran."
   wrong:
-    a: "No funciona así la facturación de las VMs."
-    b: "Eso no existe."
-    d: "No tiene relación."
+    a: "Eso no existe."
+    b: "No funciona así la facturación de las VMs."
+    c: "No tiene relación."

@@ -4,13 +4,13 @@ lang: es
 scenario: "Una solicitud saliente crea estado en un firewall doméstico. Las respuestas regresan sin ningún reenvío de puertos entrante."
 question: "¿Qué propiedad del firewall explica las respuestas?"
 options:
-  - { id: a, text: "La inspección con estado admite paquetes que coinciden con la conversación permitida" }
-  - { id: b, text: "La denegación implícita desaparece para todo el tráfico" }
-  - { id: c, text: "NAT cifra los paquetes de retorno por sí mismo" }
-  - { id: d, text: "Las reglas entrantes y salientes son idénticas en todo diseño" }
+  - { id: a, text: "La denegación implícita desaparece para todo el tráfico" }
+  - { id: b, text: "Las reglas entrantes y salientes son idénticas en todo diseño" }
+  - { id: c, text: "La inspección con estado admite paquetes que coinciden con la conversación permitida" }
+  - { id: d, text: "NAT cifra los paquetes de retorno por sí mismo" }
 explanation:
   correct: "El estado de conversación realiza el seguimiento del flujo saliente permitido y admite las respuestas coincidentes."
   wrong:
-    b: "La denegación implícita sigue descartando el tráfico entrante no solicitado y sin coincidencia."
-    c: "NAT traduce direcciones y puertos, pero por sí mismo no define la política de permisos."
-    d: "Por diseño, la política entrante suele ser más restrictiva que la política saliente de los clientes."
+    a: "La denegación implícita sigue descartando el tráfico entrante no solicitado y sin coincidencia."
+    b: "Por diseño, la política entrante suele ser más restrictiva que la política saliente de los clientes."
+    d: "NAT traduce direcciones y puertos, pero por sí mismo no define la política de permisos."

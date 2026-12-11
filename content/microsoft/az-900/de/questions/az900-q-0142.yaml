@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Team möchte vor der Bereitstellung die monatlichen Kosten eines geplanten App Service und einer SQL-Datenbank schätzen."
 question: "Welches Tool ist hierfuer geeignet?"
 options:
-  - { id: a, text: "Kostenanalyse (Cost Analysis)" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Service Health" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Service Health" }
+  - { id: c, text: "Kostenanalyse (Cost Analysis)" }
   - { id: d, text: "Der Azure-Preisrechner (Pricing Calculator)" }
 explanation:
   correct: "Der Preisrechner schätzt die Kosten von Diensten, die Sie verwenden möchten."
   wrong:
-    a: "Zeigt die tatsächlichen Kosten nach der Bereitstellung."
-    b: "Empfehlungen für bestehende Ressourcen."
-    c: "Plattformstatus."
+    a: "Empfehlungen für bestehende Ressourcen."
+    b: "Plattformstatus."
+    c: "Zeigt die tatsächlichen Kosten nach der Bereitstellung."

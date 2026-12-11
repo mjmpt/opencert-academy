@@ -10,17 +10,17 @@ lang: en
 scenario: "The tax area for machinery must use higher percentages under tax concession rules."
 question: "Which key type expresses this policy?"
 options:
-  - { id: a, text: "Special depreciation with tax based percentage and staggered parameters" }
-  - { id: b, text: "Ordinary straight line depreciation for book valuation" }
-  - { id: c, text: "Unit of production depreciation by quantity consumed" }
-  - { id: d, text: "Unplanned depreciation for damage events" }
-answer: [a]
+  - { id: a, text: "Ordinary straight line depreciation for book valuation" }
+  - { id: b, text: "Special depreciation with tax based percentage and staggered parameters" }
+  - { id: c, text: "Unplanned depreciation for damage events" }
+  - { id: d, text: "Unit of production depreciation by quantity consumed" }
+answer: [b]
 explanation:
   correct: "Special tax based depreciation allows percentage and staggered rates, which suits tax valuation areas distinct from ordinary book keys."
   wrong:
-    b: "Ordinary keys express planned wear for book valuation purposes."
-    c: "Unit of production keys charge by usage quantity, not tax percentages."
-    d: "Unplanned keys handle exceptional impairment circumstances."
+    a: "Ordinary keys express planned wear for book valuation purposes."
+    c: "Unplanned keys handle exceptional impairment circumstances."
+    d: "Unit of production keys charge by usage quantity, not tax percentages."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
     title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"

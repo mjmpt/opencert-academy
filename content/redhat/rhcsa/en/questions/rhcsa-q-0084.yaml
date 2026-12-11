@@ -11,16 +11,16 @@ scenario: "Before installing a locally delivered RPM, signature trust must be es
 question: "Which verification comes first?"
 options:
   - { id: a, text: "dnf install --nogpgcheck ./patch.rpm" }
-  - { id: b, text: "rpm -K patch.rpm signature verification, importing the publisher key if required" }
-  - { id: c, text: "Copy the file to /usr/local/bin" }
-  - { id: d, text: "Rename the file to match repository naming" }
-answer: [b]
+  - { id: b, text: "Rename the file to match repository naming" }
+  - { id: c, text: "rpm -K patch.rpm signature verification, importing the publisher key if required" }
+  - { id: d, text: "Copy the file to /usr/local/bin" }
+answer: [c]
 explanation:
   correct: "Local media is untrusted until signature verification against a trusted key succeeds."
   wrong:
     a: "--nogpgcheck deliberately bypasses the needed verification."
-    c: "Placement on disk is not installation or verification."
-    d: "Renaming affects nothing about trust."
+    b: "Renaming affects nothing about trust."
+    d: "Placement on disk is not installation or verification."
 sources:
   - url: https://man7.org/linux/man-pages/man8/dnf.8.html
     title: "dnf manual page (man7.org)"

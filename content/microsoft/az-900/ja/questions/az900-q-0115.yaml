@@ -6,11 +6,11 @@ question: "どのオプションが適合しますか。"
 options:
   - { id: a, text: "LRS" }
   - { id: b, text: "ZRS" }
-  - { id: c, text: "GRS" }
-  - { id: d, text: "RA-GRS または RA-GZRS" }
+  - { id: c, text: "RA-GRS または RA-GZRS" }
+  - { id: d, text: "GRS" }
 explanation:
   correct: "読み取りアクセスジオ冗長オプションにより、いつでもセカンダリリージョンからの読み取りが可能になります。"
   wrong:
     a: "1つのデータセンターです。"
     b: "1つのリージョンです。"
-    c: "フェイルオーバーするまでセカンダリは読み取りできません。"
+    d: "フェイルオーバーするまでセカンダリは読み取りできません。"

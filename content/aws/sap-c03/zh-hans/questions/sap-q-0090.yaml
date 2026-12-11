@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "静态产品内容已经复制存储桶和 CDN 两 Region 成功服务。方案为它加新 warm standby 应用层。"
 question: "最佳 DR 评估是什么？"
 options:
-  - { id: a, text: "现有复制内容服务可能已达标，买重复层前验证恢复行为" }
-  - { id: b, text: "每工作负载不论当前姿态需 warm standby" }
-  - { id: c, text: "CDN 缓存消除测试内容恢复需要" }
-  - { id: d, text: "对象复制消除 DNS 故障转移设计需要" }
+  - { id: a, text: "CDN 缓存消除测试内容恢复需要" }
+  - { id: b, text: "对象复制消除 DNS 故障转移设计需要" }
+  - { id: c, text: "每工作负载不论当前姿态需 warm standby" }
+  - { id: d, text: "现有复制内容服务可能已达标，买重复层前验证恢复行为" }
 explanation:
   correct: "现有跨 Region 内容复制先按 RTO RPO 测，目标已满足处避免重复层支出。"
   wrong:
-    b: "一刀切 warm standby 忽视当前设计已满足目标工作负载。"
-    c: "缓存不替代演练源站恢复和复制滞后。"
-    d: "即便对象复制，DNS 端点引导仍属面向用户恢复。"
+    a: "缓存不替代演练源站恢复和复制滞后。"
+    b: "即便对象复制，DNS 端点引导仍属面向用户恢复。"
+    c: "一刀切 warm standby 忽视当前设计已满足目标工作负载。"

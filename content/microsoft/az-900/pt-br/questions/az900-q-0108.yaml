@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma VM foi apagada, mas os custos continuam aparecendo na fatura."
 question: "Qual é a causa mais provável?"
 options:
-  - { id: a, text: "As VMs apagadas continuam sendo cobradas por 30 dias" }
-  - { id: b, text: "A região cobra uma taxa" }
-  - { id: c, text: "Recursos relacionados, como discos gerenciados ou o IP público, não foram apagados" }
-  - { id: d, text: "A assinatura foi atualizada" }
+  - { id: a, text: "A região cobra uma taxa" }
+  - { id: b, text: "As VMs apagadas continuam sendo cobradas por 30 dias" }
+  - { id: c, text: "A assinatura foi atualizada" }
+  - { id: d, text: "Recursos relacionados, como discos gerenciados ou o IP público, não foram apagados" }
 explanation:
   correct: "Os discos, os endereços IP e outros recursos da VM são separados e continuam sendo cobrados até serem apagados."
   wrong:
-    a: "Não é assim que funciona a cobrança de VMs."
-    b: "Isso não existe."
-    d: "Não tem relação."
+    a: "Isso não existe."
+    b: "Não é assim que funciona a cobrança de VMs."
+    c: "Não tem relação."

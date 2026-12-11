@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un fournisseur demande l'adresse publique d'un ordinateur portable situé derrière un routeur domestique. Douze ordinateurs portables partagent la connexion internet du routeur."
 question: "Quelle réponse est techniquement correcte ?"
 options:
-  - { id: a, text: "Tous les ordinateurs portables partagent l'adresse publique du routeur grâce au NAT" }
-  - { id: b, text: "Chaque ordinateur portable possède une adresse IPv4 publique unique" }
-  - { id: c, text: "Les adresses privées des ordinateurs portables sont routées sur internet" }
-  - { id: d, text: "Le fournisseur doit utiliser directement les adresses 192.168" }
+  - { id: a, text: "Chaque ordinateur portable possède une adresse IPv4 publique unique" }
+  - { id: b, text: "Les adresses privées des ordinateurs portables sont routées sur internet" }
+  - { id: c, text: "Le fournisseur doit utiliser directement les adresses 192.168" }
+  - { id: d, text: "Tous les ordinateurs portables partagent l'adresse publique du routeur grâce au NAT" }
 explanation:
   correct: "Le NAT overload associe plusieurs hôtes privés à une seule adresse publique de routeur à l'aide de ports source distincts."
   wrong:
-    b: "Les hôtes privés derrière un routeur ne possèdent pas chacun une adresse publique."
-    c: "Les plages privées ne sont jamais routées telles quelles sur l'internet public."
-    d: "Les adresses 192.168 sont privées et injoignables depuis le côté internet du fournisseur."
+    a: "Les hôtes privés derrière un routeur ne possèdent pas chacun une adresse publique."
+    b: "Les plages privées ne sont jamais routées telles quelles sur l'internet public."
+    c: "Les adresses 192.168 sont privées et injoignables depuis le côté internet du fournisseur."

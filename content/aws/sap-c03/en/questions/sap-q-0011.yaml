@@ -9,17 +9,17 @@ lang: en
 scenario: "A support assistant must answer only from current product manuals, cite the manual passage behind each answer, and never expose passages belonging to another tenant."
 question: "Which architecture satisfies all three requirements?"
 options:
-  - { id: a, text: "A Bedrock model with a long prompt instructing it to be accurate, and no retrieval" }
-  - { id: b, text: "RAG with tenant filtered retrieval from OpenSearch into the Bedrock prompt, citations required, and refusal when retrieval finds no relevant passage" }
-  - { id: c, text: "Fine tuning a Bedrock model on all manuals from all tenants combined" }
-  - { id: d, text: "A chatbot that stores all manuals in a shared prompt cache" }
-answer: [b]
+  - { id: a, text: "RAG with tenant filtered retrieval from OpenSearch into the Bedrock prompt, citations required, and refusal when retrieval finds no relevant passage" }
+  - { id: b, text: "A Bedrock model with a long prompt instructing it to be accurate, and no retrieval" }
+  - { id: c, text: "A chatbot that stores all manuals in a shared prompt cache" }
+  - { id: d, text: "Fine tuning a Bedrock model on all manuals from all tenants combined" }
+answer: [a]
 explanation:
   correct: "Retrieval supplies tenant filtered passages with citations, and an explicit refusal path prevents invented answers when retrieval is empty."
   wrong:
-    a: "Prompt instructions alone cannot supply current manual facts or prevent invented answers."
-    c: "Combined fine tuning mixes tenant data and still cannot cite source passages reliably."
-    d: "A shared cache risks cross tenant exposure and does not ground answers in retrieved passages."
+    b: "Prompt instructions alone cannot supply current manual facts or prevent invented answers."
+    c: "A shared cache risks cross tenant exposure and does not ground answers in retrieved passages."
+    d: "Combined fine tuning mixes tenant data and still cannot cite source passages reliably."
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
     title: "Amazon Bedrock overview (AWS)"

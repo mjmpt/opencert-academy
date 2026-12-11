@@ -15,9 +15,9 @@ question: >
   What should the administrator configure?
 options:
   - { id: a, text: "A budget with alert conditions in Microsoft Cost Management" }
-  - { id: b, text: "A ReadOnly lock on the subscription" }
-  - { id: c, text: "An Azure Policy that denies expensive VM sizes" }
-  - { id: d, text: "An estimate in the pricing calculator" }
+  - { id: b, text: "An Azure Policy that denies expensive VM sizes" }
+  - { id: c, text: "An estimate in the pricing calculator" }
+  - { id: d, text: "A ReadOnly lock on the subscription" }
 answer: [a]
 explanation:
   correct: >
@@ -25,9 +25,9 @@ explanation:
     actual or forecast costs cross the thresholds you set, such as 80 and 100
     percent.
   wrong:
-    b: A ReadOnly lock blocks changes to resources. It does not watch spending.
-    c: A policy can limit what is created, but it sends no spending alerts.
-    d: The pricing calculator estimates costs before deployment. It does not track actual spending.
+    b: A policy can limit what is created, but it sends no spending alerts.
+    c: The pricing calculator estimates costs before deployment. It does not track actual spending.
+    d: A ReadOnly lock blocks changes to resources. It does not watch spending.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets
     title: Create and manage budgets (Microsoft Learn)

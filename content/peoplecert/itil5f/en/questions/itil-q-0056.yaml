@@ -10,17 +10,17 @@ lang: en
 scenario: "A practice guide is adopted by a bank. Local teams want one consistent reference for purpose, inputs, outputs, metrics, and activities, aligned to the official guide structure."
 question: "What does the practice guide structure provide?"
 options:
-  - { id: a, text: "A certification exam" }
+  - { id: a, text: "A replacement for governance" }
   - { id: b, text: "A consistent practice definition: purpose, key concepts, inputs and outputs, roles, metrics, and activities that local adoption can tailor" }
-  - { id: c, text: "A supplier contract" }
-  - { id: d, text: "A replacement for governance" }
+  - { id: c, text: "A certification exam" }
+  - { id: d, text: "A supplier contract" }
 answer: [b]
 explanation:
   correct: "ITIL practice guides share a structure so organisations can adopt practices consistently and tailor them to context without losing the core definitions."
   wrong:
-    a: "Guides support learning and adoption. They are not examinations (certification is separate)."
-    c: "Contracts are governed through supplier management. Guides define the practice itself."
-    d: "Governance directs practices. Guides describe them."
+    a: "Governance directs practices. Guides describe them."
+    c: "Guides support learning and adoption. They are not examinations (certification is separate)."
+    d: "Contracts are governed through supplier management. Guides define the practice itself."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

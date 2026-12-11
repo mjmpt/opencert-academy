@@ -7,16 +7,16 @@ scenario: >
 question: >
   Was veröffentlicht Microsoft, um diese Verpflichtung für jeden Dienst festzuhalten?
 options:
-  - { id: a, text: "Eine Vereinbarung zum Servicelevel (SLA)" }
-  - { id: b, text: "Eine Azure Advisor-Empfehlung" }
-  - { id: c, text: "Eine Ressourcensperre" }
-  - { id: d, text: "Eine Schätzung des Preisrechners" }
+  - { id: a, text: "Eine Ressourcensperre" }
+  - { id: b, text: "Eine Schätzung des Preisrechners" }
+  - { id: c, text: "Eine Vereinbarung zum Servicelevel (SLA)" }
+  - { id: d, text: "Eine Azure Advisor-Empfehlung" }
 explanation:
   correct: >
     Eine Vereinbarung zum Servicelevel (SLA) legt die Betriebszeit fest, zu deren Bereitstellung Microsoft
     für einen Dienst verpflichtet ist, wie 99,9 Prozent oder höher, sowie die Dienstgutschriften bei Unterschreitung.
     Designs für hohe Verfügbarkeit zielen darauf ab, diese einzuhalten oder zu übertreffen.
   wrong:
-    b: Advisor gibt Empfehlungen zu Ihren Ressourcen ab. Es ist keine vertragliche Verpflichtung.
-    c: Eine Ressourcensperre verhindert das Löschen oder Ändern. Sie sagt nichts über die Betriebszeit aus.
-    d: Der Preisrechner schätzt Kosten, nicht die Verfügbarkeit.
+    a: Eine Ressourcensperre verhindert das Löschen oder Ändern. Sie sagt nichts über die Betriebszeit aus.
+    b: Der Preisrechner schätzt Kosten, nicht die Verfügbarkeit.
+    d: Advisor gibt Empfehlungen zu Ihren Ressourcen ab. Es ist keine vertragliche Verpflichtung.

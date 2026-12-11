@@ -9,17 +9,17 @@ lang: en
 scenario: "Releases are built on one laptop and uploaded manually. Nobody can state which build runs in production or roll back faster than restoring a server backup."
 question: "Which pipeline foundation fixes provenance and rollback?"
 options:
-  - { id: a, text: "Larger Friday upload windows with two operators" }
-  - { id: b, text: "Continuous integration building a versioned artefact once, promoted unchanged through stages to production with deployment history" }
-  - { id: c, text: "Server snapshots taken before each upload" }
-  - { id: d, text: "A shared production login for the release operator" }
-answer: [b]
+  - { id: a, text: "Server snapshots taken before each upload" }
+  - { id: b, text: "A shared production login for the release operator" }
+  - { id: c, text: "Larger Friday upload windows with two operators" }
+  - { id: d, text: "Continuous integration building a versioned artefact once, promoted unchanged through stages to production with deployment history" }
+answer: [d]
 explanation:
   correct: "CI builds a single tested versioned artefact and CD promotes that identical artefact with traceable deployments and designed rollback paths."
   wrong:
-    a: "Longer manual windows do not create provenance or fast rollback."
-    c: "Snapshots are slow infrastructure rollback and lose application state changes."
-    d: "Shared logins worsen accountability for releases."
+    a: "Snapshots are slow infrastructure rollback and lose application state changes."
+    b: "Shared logins worsen accountability for releases."
+    c: "Longer manual windows do not create provenance or fast rollback."
 sources:
   - url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
     title: "What is AWS CodePipeline (AWS)"

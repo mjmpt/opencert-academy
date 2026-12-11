@@ -5,12 +5,12 @@ scenario: "Os recursos só podem ser criados em duas regiões da UE; qualquer ou
 question: "O que deve ser usado?"
 options:
   - { id: a, text: "Um bloqueio CanNotDelete" }
-  - { id: b, text: "Uma tag" }
-  - { id: c, text: "O Azure Policy com a definição de locais permitidos e o efeito Deny" }
-  - { id: d, text: "A função Reader do Azure RBAC" }
+  - { id: b, text: "A função Reader do Azure RBAC" }
+  - { id: c, text: "Uma tag" }
+  - { id: d, text: "O Azure Policy com a definição de locais permitidos e o efeito Deny" }
 explanation:
   correct: "O Azure Policy pode negar recursos que violam regras como os locais permitidos."
   wrong:
     a: "Só impede a exclusão."
-    b: "Não bloqueia."
-    d: "Bloqueia todas as mudanças, não só as regiões."
+    b: "Bloqueia todas as mudanças, não só as regiões."
+    c: "Não bloqueia."

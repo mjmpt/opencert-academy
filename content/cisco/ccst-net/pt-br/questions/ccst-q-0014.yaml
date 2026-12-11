@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um firewall permite a porta 443 e bloqueia a porta 80. Um usuário relata que uma página web interna sem criptografia atinge tempo limite, enquanto o portal seguro funciona."
 question: "Qual combinação de protocolos explica o sintoma?"
 options:
-  - { id: a, text: "HTTP na porta 80 está bloqueado, enquanto HTTPS na porta 443 está permitido" }
-  - { id: b, text: "HTTPS usa a porta UDP 69" }
-  - { id: c, text: "HTTP criptografa com certificados por padrão" }
+  - { id: a, text: "HTTPS usa a porta UDP 69" }
+  - { id: b, text: "HTTP criptografa com certificados por padrão" }
+  - { id: c, text: "HTTP na porta 80 está bloqueado, enquanto HTTPS na porta 443 está permitido" }
   - { id: d, text: "A porta 443 pertence ao serviço NTP" }
 explanation:
   correct: "O HTTP simples usa a porta TCP 80 e o HTTPS usa a porta TCP 443 com TLS, correspondendo ao padrão de permissão e bloqueio."
   wrong:
-    b: "HTTPS funciona sobre TCP, e a porta UDP 69 pertence ao TFTP."
-    c: "O HTTP simples não transporta criptografia por certificado TLS."
+    a: "HTTPS funciona sobre TCP, e a porta UDP 69 pertence ao TFTP."
+    b: "O HTTP simples não transporta criptografia por certificado TLS."
     d: "O NTP usa a porta UDP 123."

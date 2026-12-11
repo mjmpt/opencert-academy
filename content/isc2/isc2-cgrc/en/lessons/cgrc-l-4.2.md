@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-4.2]
 lang: en
 title: "Implementing selected controls: build, configure and integrate"
-summary: "['Secure implementation belongs in pipelines and golden images.', 'Baselines plus drift monitoring keep settings honest.', 'Secrets need managed issuance and rotation.', 'Integration testing proves controls work together.', 'Operations handover makes controls durable.']"
+summary: "Secure implementation belongs in pipelines and golden images. Baselines plus drift monitoring keep settings honest. Secrets need managed issuance and rotation. Integration testing proves controls work together. Operations handover makes controls durable."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

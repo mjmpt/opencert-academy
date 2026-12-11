@@ -9,14 +9,14 @@ question: >
   Welchen Dienst sollte das Unternehmen verwenden?
 options:
   - { id: a, text: "Microsoft Entra Domain Services" }
-  - { id: b, text: "Microsoft Entra Conditional Access" }
-  - { id: c, text: "Azure-Rollenbasierte Zugriffskontrolle" }
-  - { id: d, text: "Microsoft Entra B2B-Zusammenarbeit" }
+  - { id: b, text: "Azure-Rollenbasierte Zugriffskontrolle" }
+  - { id: c, text: "Microsoft Entra B2B-Zusammenarbeit" }
+  - { id: d, text: "Microsoft Entra Conditional Access" }
 explanation:
   correct: >
     Microsoft Entra Domain Services bietet verwaltete Domänendienste wie Domänenbeitritt, Gruppenrichtlinie,
     LDAP und Kerberos- oder NTLM-Authentifizierung, ohne eigene Domänencontroller ausführen zu müssen.
   wrong:
-    b: Conditional Access legt Anmeldebedingungen fest. Es bietet keine Domäne oder Kerberos.
-    c: Azure RBAC steuert, wer Azure-Ressourcen verwalten kann. Es ist kein Domänendienst.
-    d: B2B-Zusammenarbeit lädt externe Benutzer als Gäste ein. Sie verbindet keine Server mit einer Domäne.
+    b: Azure RBAC steuert, wer Azure-Ressourcen verwalten kann. Es ist kein Domänendienst.
+    c: B2B-Zusammenarbeit lädt externe Benutzer als Gäste ein. Sie verbindet keine Server mit einer Domäne.
+    d: Conditional Access legt Anmeldebedingungen fest. Es bietet keine Domäne oder Kerberos.

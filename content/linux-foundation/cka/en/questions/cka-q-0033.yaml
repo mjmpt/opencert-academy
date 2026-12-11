@@ -10,17 +10,17 @@ lang: en
 scenario: "Environment variables injected from a ConfigMap show stale values after an update."
 question: "Why do mounted files differ from env vars here?"
 options:
-  - { id: a, text: "Env vars update on a five minute timer" }
-  - { id: b, text: "Env vars freeze at container start while volume files update in place" }
-  - { id: c, text: "ConfigMaps cannot feed env vars after first use" }
-  - { id: d, text: "Kubelet caches env values per node forever" }
-answer: [b]
+  - { id: a, text: "Env vars freeze at container start while volume files update in place" }
+  - { id: b, text: "Env vars update on a five minute timer" }
+  - { id: c, text: "Kubelet caches env values per node forever" }
+  - { id: d, text: "ConfigMaps cannot feed env vars after first use" }
+answer: [a]
 explanation:
   correct: "Env projection happens at container creation. Volume mounts reflect later ConfigMap updates live."
   wrong:
-    a: "No timer refreshes running container environments."
-    c: "Later ConfigMap edits remain consumable by new containers and mounted files."
-    d: "Caching would break even new containers, which receive fresh values."
+    b: "No timer refreshes running container environments."
+    c: "Caching would break even new containers, which receive fresh values."
+    d: "Later ConfigMap edits remain consumable by new containers and mounted files."
 sources:
   - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
     title: "ConfigMaps (Kubernetes)"

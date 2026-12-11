@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.6]
 lang: en
 title: "Class compatibility, static_cast and dynamic_cast"
-summary: "['A derived object binds to a base pointer or reference under public inheritance.', 'An upcast from derived to base is implicit and safe in the hierarchy direction.', 'A downcast from base to derived needs a checked cast spelling.', 'dynamic_cast verifies the dynamic type at run time for polymorphic classes.', 'static_cast performs compile time conversions with no run time type check.']"
+summary: "A derived object binds to a base pointer or reference under public inheritance. An upcast from derived to base is implicit and safe in the hierarchy direction. A downcast from base to derived needs a checked cast spelling. dynamic_cast verifies the dynamic type at run time for polymorphic classes. static_cast performs compile time conversions with no run time type check."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

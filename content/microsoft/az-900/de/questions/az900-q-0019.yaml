@@ -5,12 +5,12 @@ scenario: "Die Azure-Rechnung eines Schulbezirks ist in einem Quartal um 30 Proz
 question: "Welcher Azure-Dienst bietet personalisierte Empfehlungen zur Senkung dieser Kosten?"
 options:
   - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Azure Advisor analysiert Ihre Ressourcenkonfiguration und -nutzung und gibt Empfehlungen ab, einschließlich Kostenempfehlungen wie das Ändern der Größe oder das Herunterfahren von unterlasteten VMs."
   wrong:
-    b: Service Health meldet Azure-Vorfälle und geplante Wartungsarbeiten, keine Kosteneinsparungen.
-    c: Azure Arc erweitert die Azure-Verwaltung auf Ressourcen außerhalb von Azure.
-    d: Microsoft Purview kümmert sich um Data Governance und Compliance, nicht um die VM-Größenanpassung.
+    b: Azure Arc erweitert die Azure-Verwaltung auf Ressourcen außerhalb von Azure.
+    c: Microsoft Purview kümmert sich um Data Governance und Compliance, nicht um die VM-Größenanpassung.
+    d: Service Health meldet Azure-Vorfälle und geplante Wartungsarbeiten, keine Kosteneinsparungen.

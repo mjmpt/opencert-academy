@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-3.2]
 lang: en
 title: "OSPF areas, summarization, filtering, eBGP and policy based routing"
-summary: "['OSPF areas meet at the backbone and border routers exchange summaries.', 'Area range summarization suppresses component detail beyond a boundary.', 'Filtering blocks prefixes while summarization replaces them with aggregates.', 'Direct eBGP combines TCP adjacency, prefix origination and provider policy.', 'PBR selects a next hop from packet fields before the normal routing lookup.']"
+summary: "OSPF areas meet at the backbone and border routers exchange summaries. Area range summarization suppresses component detail beyond a boundary. Filtering blocks prefixes while summarization replaces them with aggregates. Direct eBGP combines TCP adjacency, prefix origination and provider policy. PBR selects a next hop from packet fields before the normal routing lookup."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc2328.txt

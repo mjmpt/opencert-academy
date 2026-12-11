@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un éditeur de produits numériques vend une plateforme à une entreprise. L'entreprise propose ensuite cette plateforme, dotée de son propre personnel, à des milliers de clients finaux comme son service."
 question: "Quel énoncé sépare le mieux fournisseur et éditeur ici ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Éditeur et fournisseur sont des termes interchangeables" }
-  - { id: b, text: "L'éditeur fournit un produit. L'entreprise devient un fournisseur de service pour ses clients en combinant ce produit avec ses propres ressources et capacités" }
-  - { id: c, text: "Les clients finaux sont les fournisseurs de service" }
+  - { id: a, text: "Les clients finaux sont les fournisseurs de service" }
+  - { id: b, text: "Éditeur et fournisseur sont des termes interchangeables" }
+  - { id: c, text: "L'éditeur fournit un produit. L'entreprise devient un fournisseur de service pour ses clients en combinant ce produit avec ses propres ressources et capacités" }
   - { id: d, text: "L'entreprise n'est qu'un consommateur, donc elle ne peut pas fournir de services" }
 explanation:
   correct: "Un éditeur de produits vend des ressources qui soutiennent des services. Une organisation qui combine des produits avec ses capacités pour servir des consommateurs agit comme le fournisseur de service."
   wrong:
-    a: "Les termes nomment des positions différentes dans une relation. Une organisation peut être consommateur dans une relation et fournisseur dans une autre."
-    c: "Les clients finaux consomment le service. Ils ne le fournissent pas."
+    a: "Les clients finaux consomment le service. Ils ne le fournissent pas."
+    b: "Les termes nomment des positions différentes dans une relation. Une organisation peut être consommateur dans une relation et fournisseur dans une autre."
     d: "Les consommateurs d'un produit d'éditeur deviennent couramment fournisseurs pour leurs propres clients. Cette superposition est normale."

@@ -9,17 +9,17 @@ lang: en
 scenario: "An alarm triggered automation restarts a service repeatedly. The underlying deployment is defective, and restart loops churn capacity while errors persist."
 question: "Which safeguards must bound this self healing path?"
 options:
-  - { id: a, text: "Unlimited restarts until the signal clears" }
-  - { id: b, text: "Attempt limits with backoff, concurrency caps, escalation to humans, and deployment rollback signals that stop churn when the defect is a release" }
-  - { id: c, text: "Broader administrator rights for the automation role" }
-  - { id: d, text: "Removing the alarm so operators stop seeing the loop" }
-answer: [b]
+  - { id: a, text: "Broader administrator rights for the automation role" }
+  - { id: b, text: "Removing the alarm so operators stop seeing the loop" }
+  - { id: c, text: "Unlimited restarts until the signal clears" }
+  - { id: d, text: "Attempt limits with backoff, concurrency caps, escalation to humans, and deployment rollback signals that stop churn when the defect is a release" }
+answer: [d]
 explanation:
   correct: "Bounded attempts, escalation and rollback pairing distinguish recoverable failures from defective releases that healing must not mask."
   wrong:
-    a: "Unlimited loops amplify the outage and burn capacity."
-    c: "Broader rights increase blast radius of a malfunctioning automation."
-    d: "Suppressing the alarm removes the detection signal operators need."
+    a: "Broader rights increase blast radius of a malfunctioning automation."
+    b: "Suppressing the alarm removes the detection signal operators need."
+    c: "Unlimited loops amplify the outage and burn capacity."
 sources:
   - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
     title: "What is Amazon EventBridge (AWS)"

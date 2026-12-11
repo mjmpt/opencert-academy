@@ -3,7 +3,7 @@ id: sap-l-3.2
 exam: sap-c03
 lang: zh-hans
 title: "优化数据传输和网络成本：出口路径、NAT 与端点"
-summary: "['路径比量本身更决定价格。', '网关端点使 S3 流量避开 NAT 和互联网路径。', 'NAT 按小时加每 GB 处理收费。', 'CloudFront 把重复出口转为边缘缓存命中。', '跨可用区和跨 Region 流各有自己转移计量。']"
+summary: "路径比量本身更决定价格。 网关端点使 S3 流量避开 NAT 和互联网路径。 NAT 按小时加每 GB 处理收费。 CloudFront 把重复出口转为边缘缓存命中。 跨可用区和跨 Region 流各有自己转移计量。"
 ---
 
 ## 场景

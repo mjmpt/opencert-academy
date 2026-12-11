@@ -10,17 +10,17 @@ lang: en
 scenario: "Payment methods entered in run parameters have an order."
 question: "Why does method order matter?"
 options:
-  - { id: a, text: "It alphabetises proposal printing" }
-  - { id: b, text: "First method entered has first priority when selecting how items pay" }
-  - { id: c, text: "Order determines document number ranges" }
-  - { id: d, text: "Fiscal periods validate method order" }
-answer: [b]
+  - { id: a, text: "Order determines document number ranges" }
+  - { id: b, text: "It alphabetises proposal printing" }
+  - { id: c, text: "Fiscal periods validate method order" }
+  - { id: d, text: "First method entered has first priority when selecting how items pay" }
+answer: [d]
 explanation:
   correct: "Method priority order decides fallback selection per item during proposal generation."
   wrong:
-    a: "Printing order is cosmetic beside payment channel selection."
-    c: "Number ranges belong to document types."
-    d: "Periods govern posting dates, not method priority."
+    a: "Number ranges belong to document types."
+    b: "Printing order is cosmetic beside payment channel selection."
+    c: "Periods govern posting dates, not method priority."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
     title: "Configuring the Payment Program (SAP Learning)"

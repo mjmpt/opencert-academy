@@ -11,8 +11,8 @@ scenario: "Only errors from one service in the current boot are needed, without 
 question: "Type the journalctl form filtering by unit myservice, error priority, current boot, no pager: ____"
 options:
   - { id: a, text: "journalctl -u myservice -p err -b --no-pager" }
-  - { id: b, text: "journalctl -k -p 3" }
-  - { id: c, text: "journalctl -f myservice" }
+  - { id: b, text: "journalctl -f myservice" }
+  - { id: c, text: "journalctl -k -p 3" }
   - { id: d, text: "journalctl --list-boots" }
 answer: [a]
 accept:
@@ -20,8 +20,8 @@ accept:
 explanation:
   correct: "The -u, -p err, -b, and --no-pager flags combine unit, priority, boot, and output controls exactly as requested."
   wrong:
-    b: "Kernel messages with priority 3 are a different narrower source."
-    c: "-f follows live output for all units, not a filtered current-boot query."
+    b: "-f follows live output for all units, not a filtered current-boot query."
+    c: "Kernel messages with priority 3 are a different narrower source."
     d: "--list-boots enumerates boots instead of filtering messages."
 sources:
   - url: https://man7.org/linux/man-pages/man1/journalctl.1.html

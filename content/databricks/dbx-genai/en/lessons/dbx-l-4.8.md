@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.8]
 lang: en
 title: "Key concepts and components of Mosaic AI Vector Search"
-summary: "['AI Search was formerly Vector Search and shares one component model.', 'Endpoints serve queries while indexes hold vectors and synced columns.', 'Embedding ownership shapes cost, rebuilds, and model change duties.', 'Sync behaviour decides how fresh retrieved evidence stays.', 'Governed source tables remain the content source of truth.']"
+summary: "AI Search was formerly Vector Search and shares one component model. Endpoints serve queries while indexes hold vectors and synced columns. Embedding ownership shapes cost, rebuilds, and model change duties. Sync behaviour decides how fresh retrieved evidence stays. Governed source tables remain the content source of truth."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/ai-search

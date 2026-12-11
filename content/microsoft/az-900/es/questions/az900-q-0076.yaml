@@ -4,13 +4,13 @@ lang: es
 scenario: "Una aseguradora quiere que su app de siniestros se recupere automáticamente si falla un centro de datos, usando una segunda región."
 question: "¿Qué beneficio de la nube describe esto?"
 options:
-  - { id: a, text: "Elasticidad" }
-  - { id: b, text: "Confiabilidad" }
-  - { id: c, text: "Precios basados en el consumo" }
-  - { id: d, text: "Capacidad de administración" }
+  - { id: a, text: "Precios basados en el consumo" }
+  - { id: b, text: "Capacidad de administración" }
+  - { id: c, text: "Elasticidad" }
+  - { id: d, text: "Confiabilidad" }
 explanation:
   correct: "La confiabilidad es la capacidad de un sistema de recuperarse de fallas y seguir funcionando."
   wrong:
-    a: "Trata de ajustarse a la carga."
-    c: "Es un modelo de costos."
-    d: "Trata de las herramientas de administración."
+    a: "Es un modelo de costos."
+    b: "Trata de las herramientas de administración."
+    c: "Trata de ajustarse a la carga."

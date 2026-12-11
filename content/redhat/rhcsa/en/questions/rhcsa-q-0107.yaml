@@ -10,17 +10,17 @@ lang: en
 scenario: "A rule allows /usr/bin/systemctl restart httpd for webadmins. The user runs systemctl stop httpd successfully through another path."
 question: "What grant shape most likely permitted the stop?"
 options:
-  - { id: a, text: "The exact restart-only rule" }
+  - { id: a, text: "Systemctl argument matching is ignored by sudo" }
   - { id: b, text: "A blanket ALL command grant or wheel membership exists alongside the scoped rule" }
-  - { id: c, text: "Systemctl argument matching is ignored by sudo" }
-  - { id: d, text: "The stop ran without authorisation" }
+  - { id: c, text: "The stop ran without authorisation" }
+  - { id: d, text: "The exact restart-only rule" }
 answer: [b]
 explanation:
   correct: "Exact rules do not permit neighbouring verbs. Success on stop proves a broader grant exists in effective policy."
   wrong:
-    a: "Restart-only grants refuse stop verbs."
-    c: "Sudo matches command and specified arguments rigorously."
-    d: "Successful privileged execution is authorised by some effective rule. Find it with sudo -l -U."
+    a: "Sudo matches command and specified arguments rigorously."
+    c: "Successful privileged execution is authorised by some effective rule. Find it with sudo -l -U."
+    d: "Restart-only grants refuse stop verbs."
 sources:
   - url: https://man7.org/linux/man-pages/man8/sudo.8.html
     title: "sudo manual page (man7.org)"

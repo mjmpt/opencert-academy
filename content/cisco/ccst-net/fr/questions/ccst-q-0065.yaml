@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un commutateur doit être relié en liaison montante (uplink) à un autre commutateur. La sortie CDP du premier commutateur indique un modèle de poste de travail sur le port local attendu."
 question: "Que prouve cet indice de voisinage ?"
 options:
-  - { id: a, text: "Le câblage physique relie ce port à un poste de travail, et non au commutateur attendu" }
-  - { id: b, text: "Le routage IP vers le poste de travail est prouvé" }
+  - { id: a, text: "Le routage IP vers le poste de travail est prouvé" }
+  - { id: b, text: "CDP prouve l'accessibilité à Internet" }
   - { id: c, text: "Le bail DHCP du poste de travail est valide" }
-  - { id: d, text: "CDP prouve l'accessibilité à Internet" }
+  - { id: d, text: "Le câblage physique relie ce port à un poste de travail, et non au commutateur attendu" }
 explanation:
   correct: "Les voisins CDP identifient les équipements et ports directement connectés, ce qui permet de vérifier le brassage physique annoncé."
   wrong:
-    b: "CDP est une preuve d'adjacence de couche 2, pas une preuve de routage IP."
+    a: "CDP est une preuve d'adjacence de couche 2, pas une preuve de routage IP."
+    b: "L'accessibilité à Internet dépasse le périmètre de la découverte locale."
     c: "La validité du bail nécessite des preuves DHCP, pas des listes de voisins."
-    d: "L'accessibilité à Internet dépasse le périmètre de la découverte locale."

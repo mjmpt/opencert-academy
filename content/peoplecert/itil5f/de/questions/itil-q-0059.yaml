@@ -5,12 +5,12 @@ scenario: "Ein Team führt eine Korrektur ein und erklärt die Verbesserung für
 question: "Welche Modellreihenfolge wurde übersprungen?"
 options:
   - { id: a, text: "Vision und Istzustand, Zielzustand, Plan, Ausführung und Prüfung mit Livekennzahlen" }
-  - { id: b, text: "Nur entdecken, gestalten, beschaffen und bauen" }
-  - { id: c, text: "Planen, verbessern, einbinden, gestalten und unterstützen" }
+  - { id: b, text: "Planen, verbessern, einbinden, gestalten und unterstützen" }
+  - { id: c, text: "Nur entdecken, gestalten, beschaffen und bauen" }
   - { id: d, text: "Ereignis, Vorfall, Problem und bekannter Fehler" }
 explanation:
   correct: "Das Modell der kontinuierlichen Verbesserung beginnt mit Vision und Istzustand, definiert ein Ziel, plant und führt Handlungen aus und prüft dann Liveergebnisse gegen die Baseline."
   wrong:
-    b: "Das sind Aktivitäten im Lebenszyklus. Die fehlende Disziplin ist die Reihenfolge des Verbesserungsmodells."
-    c: "Das sind Aktivitäten der Wertschöpfungskette und nicht die Schritte der Verbesserung."
+    b: "Das sind Aktivitäten der Wertschöpfungskette und nicht die Schritte der Verbesserung."
+    c: "Das sind Aktivitäten im Lebenszyklus. Die fehlende Disziplin ist die Reihenfolge des Verbesserungsmodells."
     d: "Diese Begriffe beschreiben Fehlerdatensätze und keine Verbesserung."

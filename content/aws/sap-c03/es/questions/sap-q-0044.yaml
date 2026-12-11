@@ -4,13 +4,13 @@ lang: es
 scenario: "Durante un presunto evento de ransomware, una persona operadora desactiva la clave KMS de producción usada por RDS y S3. La aplicación de inmediato no puede leer sus datos."
 question: "¿Por qué desactivar la clave causó esta interrupción?"
 options:
-  - { id: a, text: "Las claves KMS no pueden desactivarse mientras exista cualquier grant en algún lugar" }
-  - { id: b, text: "Desactivar una clave KMS vuelve no disponibles las operaciones criptográficas con esa clave hasta reactivarla" }
-  - { id: c, text: "RDS vuelve automáticamente a almacenamiento en texto claro cuando KMS se desactiva" }
+  - { id: a, text: "Desactivar una clave KMS vuelve no disponibles las operaciones criptográficas con esa clave hasta reactivarla" }
+  - { id: b, text: "RDS vuelve automáticamente a almacenamiento en texto claro cuando KMS se desactiva" }
+  - { id: c, text: "Las claves KMS no pueden desactivarse mientras exista cualquier grant en algún lugar" }
   - { id: d, text: "S3 elimina objetos cuyas claves están desactivadas" }
 explanation:
   correct: "Una clave desactivada no puede descifrar claves de datos, así que los servicios dependientes pierden el acceso a datos cifrados hasta que una principal autorizada reactive la clave."
   wrong:
-    a: "Los grants existentes no impiden desactivar claves, que es una acción gobernada de administración de claves."
-    c: "Los servicios no vuelven en silencio a texto claro cuando las claves de cifrado no están disponibles."
+    b: "Los servicios no vuelven en silencio a texto claro cuando las claves de cifrado no están disponibles."
+    c: "Los grants existentes no impiden desactivar claves, que es una acción gobernada de administración de claves."
     d: "Los objetos quedan inaccesibles en lugar de eliminarse automáticamente al desactivar claves."

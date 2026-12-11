@@ -16,17 +16,17 @@ scenario: |
   ```
 question: Fill in the blank with the C++ cast operator that performs a runtime-checked polymorphic downcast.
 options:
-  - { id: a, text: "dynamic_cast" }
-  - { id: b, text: "static_cast" }
-  - { id: c, text: "const_cast" }
+  - { id: a, text: "static_cast" }
+  - { id: b, text: "const_cast" }
+  - { id: c, text: "dynamic_cast" }
   - { id: d, text: "reinterpret_cast" }
 answer:
-  - a
+  - c
 explanation:
   correct: "`dynamic_cast<Sensor*>(dev)` uses RTTI at runtime to verify whether `dev` points to a `Sensor`, returning `nullptr` if the cast is invalid."
   wrong:
-    b: "`static_cast` performs no runtime check on downcasts and would produce an invalid pointer if `dev` pointed to a different derived type."
-    c: "`const_cast` only adds or removes `const` or `volatile` qualifiers."
+    a: "`static_cast` performs no runtime check on downcasts and would produce an invalid pointer if `dev` pointed to a different derived type."
+    b: "`const_cast` only adds or removes `const` or `volatile` qualifiers."
     d: "`reinterpret_cast` performs low-level bit reinterpretation with no runtime type checking."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator

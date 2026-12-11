@@ -4,13 +4,13 @@ lang: it
 scenario: "Una società di revisione esterna necessita dell'accesso a un sito SharePoint per tre mesi. Gli auditor vogliono accedere con i propri account aziendali anziché con nuovi account creati appositamente per loro."
 question: "Quale funzionalità supporta questa esigenza?"
 options:
-  - { id: a, text: "Microsoft Entra B2B collaboration (External ID)" }
-  - { id: b, text: "Microsoft Entra Domain Services" }
-  - { id: c, text: "Azure role-based access control sulla sottoscrizione" }
-  - { id: d, text: "Una VPN site-to-site" }
+  - { id: a, text: "Azure role-based access control sulla sottoscrizione" }
+  - { id: b, text: "Una VPN site-to-site" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Microsoft Entra B2B collaboration (External ID)" }
 explanation:
   correct: "La collaborazione B2B consente agli utenti esterni di accedere con le proprie identità e apparire come guest nella directory, con un accesso controllato e rimovibile."
   wrong:
-    b: Domain Services fornisce la presa di dominio gestita, LDAP e Kerberos. Non serve per invitare utenti esterni.
-    c: L'RBAC su una sottoscrizione controlla la gestione delle risorse di Azure, non l'accesso a un sito SharePoint, e non risolve l'accesso con account esterni.
-    d: Una VPN collega le reti. Non fa nulla riguardo alle identità degli auditor.
+    a: L'RBAC su una sottoscrizione controlla la gestione delle risorse di Azure, non l'accesso a un sito SharePoint, e non risolve l'accesso con account esterni.
+    b: Una VPN collega le reti. Non fa nulla riguardo alle identità degli auditor.
+    c: Domain Services fornisce la presa di dominio gestita, LDAP e Kerberos. Non serve per invitare utenti esterni.

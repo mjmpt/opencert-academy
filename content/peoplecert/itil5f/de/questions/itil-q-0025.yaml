@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Team besteht darauf, der Lebenszyklus bedeute, entdecken müsse enden, bevor Gestaltung beginnt, Gestaltung vor dem Bau und Bau vor dem Betrieb, ohne Rückkehr zu früheren Aktivitäten."
 question: "Welche Korrektur spiegelt ITIL (Version 5) wider?"
 options:
-  - { id: a, text: "Das Team hat recht. Der Lebenszyklus ist ein striktes Wasserfallmodell" }
-  - { id: b, text: "Aktivitäten im Lebenszyklus sind iterativ und nicht sequenziell. Arbeit kann zurückschleifen, wenn Lernen eintrifft, und Aktivitäten überschneiden sich in der Praxis" }
-  - { id: c, text: "Der Lebenszyklus gilt nur nach der Einführung" }
-  - { id: d, text: "Iteration bedeutet, Aktivitäten haben überhaupt keinen Zweck" }
+  - { id: a, text: "Iteration bedeutet, Aktivitäten haben überhaupt keinen Zweck" }
+  - { id: b, text: "Der Lebenszyklus gilt nur nach der Einführung" }
+  - { id: c, text: "Aktivitäten im Lebenszyklus sind iterativ und nicht sequenziell. Arbeit kann zurückschleifen, wenn Lernen eintrifft, und Aktivitäten überschneiden sich in der Praxis" }
+  - { id: d, text: "Das Team hat recht. Der Lebenszyklus ist ein striktes Wasserfallmodell" }
 explanation:
   correct: "Der Produkt- und Servicelebenszyklus listet entdecken, gestalten, beschaffen, bauen, überführen, betreiben, liefern und unterstützen. Aktivitäten iterieren, statt in einer festen Reihenfolge zu marschieren."
   wrong:
-    a: "Ein starres Wasserfallmodell ignoriert Rückmeldung aus Betrieb und Konsumenten, die Gestaltung und Bau routinemäßig neu formt."
-    c: "Der Lebenszyklus umfasst Erstellung bis Stilllegung von Produkten und Services und nicht nur das Leben nach der Einführung."
-    d: "Jede Aktivität hat einen definierten Zweck. Iteration verändert die Reihenfolge und nicht den Zweck."
+    a: "Jede Aktivität hat einen definierten Zweck. Iteration verändert die Reihenfolge und nicht den Zweck."
+    b: "Der Lebenszyklus umfasst Erstellung bis Stilllegung von Produkten und Services und nicht nur das Leben nach der Einführung."
+    d: "Ein starres Wasserfallmodell ignoriert Rückmeldung aus Betrieb und Konsumenten, die Gestaltung und Bau routinemäßig neu formt."

@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Um notebook dual-stack precisa alcançar seu gateway padrão IPv6 na LAN e um servidor IPv6 remoto."
 question: "Quais duas afirmações estão corretas? (Escolha duas.)"
 options:
-  - { id: a, text: "O próximo salto na LAN frequentemente é um endereço link-local fe80 resolvido por neighbor discovery" }
-  - { id: b, text: "O IPv6 usa broadcast para neighbor solicitation" }
+  - { id: a, text: "O IPv6 usa broadcast para neighbor solicitation" }
+  - { id: b, text: "Router advertisements podem fornecer prefixos para SLAAC" }
   - { id: c, text: "O endereço de loopback é fe80::1" }
-  - { id: d, text: "Router advertisements podem fornecer prefixos para SLAAC" }
+  - { id: d, text: "O próximo salto na LAN frequentemente é um endereço link-local fe80 resolvido por neighbor discovery" }
 explanation:
   correct: "Próximos saltos link-local com neighbor discovery e prefixos em router advertisements para SLAAC são ambos comportamentos normais do IPv6."
   wrong:
-    b: "O neighbor discovery usa grupos multicast, e o IPv6 não possui função de broadcast."
+    a: "O neighbor discovery usa grupos multicast, e o IPv6 não possui função de broadcast."
     c: "O loopback no IPv6 é ::1, enquanto endereços fe80 são link-local."

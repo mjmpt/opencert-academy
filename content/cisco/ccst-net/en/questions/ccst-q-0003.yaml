@@ -9,16 +9,16 @@ lang: en
 scenario: "A technician maps a web request onto the OSI model for a training sheet. Three statements are being reviewed."
 question: "Which two statements correctly map application traffic to layers? (Choose two.)"
 options:
-  - { id: a, text: "TCP segmentation occurs at the Transport layer" }
-  - { id: b, text: "IP packet forwarding occurs at the Network layer" }
-  - { id: c, text: "Ethernet framing occurs at the Transport layer" }
-  - { id: d, text: "HTTP request creation occurs at the Physical layer" }
-answer: [a, b]
+  - { id: a, text: "IP packet forwarding occurs at the Network layer" }
+  - { id: b, text: "HTTP request creation occurs at the Physical layer" }
+  - { id: c, text: "TCP segmentation occurs at the Transport layer" }
+  - { id: d, text: "Ethernet framing occurs at the Transport layer" }
+answer: [a, c]
 explanation:
   correct: "TCP segments data at Transport and IP forwards packets at Network, so both mappings are correct."
   wrong:
-    c: "Ethernet framing is a Data Link function, not Transport."
-    d: "HTTP requests are built at the Application layer, not the Physical signal layer."
+    b: "HTTP requests are built at the Application layer, not the Physical signal layer."
+    d: "Ethernet framing is a Data Link function, not Transport."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc9293.txt
     title: "Transmission Control Protocol (RFC 9293)"

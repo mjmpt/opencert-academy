@@ -5,12 +5,12 @@ scenario: "Новому администратору требуется граф
 question: "Какой инструмент подходит?"
 options:
   - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Портал Azure" }
-  - { id: c, text: "JSON шаблона ARM" }
-  - { id: d, text: "AzCopy" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Портал Azure" }
+  - { id: d, text: "JSON шаблона ARM" }
 explanation:
   correct: "Портал Azure представляет собой веб-консоль с графическим интерфейсом и дашбордами."
   wrong:
     a: "Интерфейс командной строки."
-    c: "Код."
-    d: "Копирование данных."
+    b: "Копирование данных."
+    d: "Код."

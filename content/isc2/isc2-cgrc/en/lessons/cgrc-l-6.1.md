@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-6.1]
 lang: en
 title: "Reviewing and submitting the security and privacy package for an authorization decision"
-summary: "['The package integrates evidence into one authorizer decision.', 'Consistency across documents is reviewed before submission.', 'Residual risk is stated in mission terms with options.', 'Mock read throughs prevent costly returns for rework.', 'Versioning and dissent records protect the decision later.']"
+summary: "The package integrates evidence into one authorizer decision. Consistency across documents is reviewed before submission. Residual risk is stated in mission terms with options. Mock read throughs prevent costly returns for rework. Versioning and dissent records protect the decision later."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

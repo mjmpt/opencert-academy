@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Manager glaubt, dass Azure Arc ihre AWS-Kubernetes-Cluster nach Azure verschiebt."
 question: "Was ist korrekt?"
 options:
-  - { id: a, text: "Arc migriert Cluster zu AKS" }
+  - { id: a, text: "Arc verwaltet die Cluster dort, wo sie ausgeführt werden, mithilfe von Azure-Tools" }
   - { id: b, text: "Arc funktioniert nur lokal" }
-  - { id: c, text: "Arc verwaltet die Cluster dort, wo sie ausgeführt werden, mithilfe von Azure-Tools" }
+  - { id: c, text: "Arc migriert Cluster zu AKS" }
   - { id: d, text: "Arc unterstützt nur Windows-Server" }
 explanation:
   correct: "Arc erweitert die Azure-Verwaltung auf Ressourcen in anderen Clouds und lokal, ohne sie zu verschieben."
   wrong:
-    a: "Es migriert nicht."
     b: "Es deckt auch andere Clouds ab."
+    c: "Es migriert nicht."
     d: "Es unterstützt auch Linux und Kubernetes."

@@ -4,13 +4,13 @@ lang: it
 scenario: "Un'azienda deve trasferire 70 TB di dati in Azure da una sede dotata di una connessione internet lenta."
 question: "Qual è l'opzione migliore?"
 options:
-  - { id: a, text: "AzCopy attraverso la connessione esistente" }
-  - { id: b, text: "Caricamenti tramite Storage Explorer" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "AzCopy attraverso la connessione esistente" }
+  - { id: c, text: "Caricamenti tramite Storage Explorer" }
   - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Data Box invia un dispositivo fisico per trasferire grandi quantità di dati offline."
   wrong:
-    a: "Richiederebbe settimane o più."
-    b: "Sfrutterebbe la stessa connessione, rallentandola."
-    c: "Utilizza comunque la rete."
+    a: "Utilizza comunque la rete."
+    b: "Richiederebbe settimane o più."
+    c: "Sfrutterebbe la stessa connessione, rallentandola."

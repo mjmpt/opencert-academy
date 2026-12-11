@@ -4,13 +4,13 @@ lang: ru
 scenario: "Компания хочет применять Azure Policy и Azure Monitor к физическим серверам в своих филиалах."
 question: "Какая служба делает это возможным?"
 options:
-  - { id: a, text: "Azure Migrate" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
   - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure Arc проецирует серверы за пределами Azure внутрь Azure для управления ими."
   wrong:
-    a: "Переносит серверы в Azure."
-    c: "Рабочие столы."
+    a: "Рабочие столы."
+    c: "Переносит серверы в Azure."
     d: "Передача данных."

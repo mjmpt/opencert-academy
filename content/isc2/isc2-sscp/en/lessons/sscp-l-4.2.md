@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-4.2]
 lang: en
 title: "Forensic investigations and evidence handling"
-summary: "['Forensics preserves evidence so findings survive legal, HR and insurance scrutiny.', 'Order of volatility decides what is captured first, from memory before disk images.', 'Chain of custody records every handler, action and transfer of evidence items.', 'Hash verification proves copies match originals when checks are recorded.', 'Analysis separates proven facts from inference and states limits clearly.']"
+summary: "Forensics preserves evidence so findings survive legal, HR and insurance scrutiny. Order of volatility decides what is captured first, from memory before disk images. Chain of custody records every handler, action and transfer of evidence items. Hash verification proves copies match originals when checks are recorded. Analysis separates proven facts from inference and states limits clearly."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/86/final

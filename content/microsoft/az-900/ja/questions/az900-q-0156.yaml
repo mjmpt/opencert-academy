@@ -4,13 +4,13 @@ lang: ja
 scenario: "マネージャーは、Azure ArcによってAWS上のKubernetesクラスターがAzureに移動すると考えています。"
 question: "正しい説明はどれですか。"
 options:
-  - { id: a, text: "ArcはクラスターをAKSに移行する" }
+  - { id: a, text: "ArcはAzureツールを使用して、クラスターが実行されている場所でそのまま管理する" }
   - { id: b, text: "Arcはオンプレミスでのみ動作する" }
-  - { id: c, text: "ArcはAzureツールを使用して、クラスターが実行されている場所でそのまま管理する" }
+  - { id: c, text: "ArcはクラスターをAKSに移行する" }
   - { id: d, text: "ArcはWindowsサーバーのみをサポートする" }
 explanation:
   correct: "Arcは、リソースを移動することなく、他のクラウドやオンプレミスにあるリソースへとAzureの管理機能を拡張します。"
   wrong:
-    a: "移行は行いません。"
     b: "他のクラウドもカバーします。"
+    c: "移行は行いません。"
     d: "LinuxやKubernetesもサポートしています。"

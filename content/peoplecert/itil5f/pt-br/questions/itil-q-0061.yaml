@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um estado-alvo é definido apenas a partir de benchmarks de fabricantes. Resultados reais perdem o alvo, mas a equipe insiste que o benchmark prova que o sucesso virá em breve."
 question: "Como o modelo deve ser aplicado? (Escolha uma.)"
 options:
-  - { id: a, text: "Continuar sem mudança. Benchmarks sobrepõem evidência real" }
-  - { id: b, text: "Revisar o plano (e possivelmente o alvo) usando medidas reais verificadas frente à linha de base registrada" }
+  - { id: a, text: "Declarar o alvo cumprido com base no esforço" }
+  - { id: b, text: "Continuar sem mudança. Benchmarks sobrepõem evidência real" }
   - { id: c, text: "Abandonar a medição porque benchmarks são não confiáveis" }
-  - { id: d, text: "Declarar o alvo cumprido com base no esforço" }
+  - { id: d, text: "Revisar o plano (e possivelmente o alvo) usando medidas reais verificadas frente à linha de base registrada" }
 explanation:
   correct: "O estágio de verificação compara resultados reais à linha de base e adapta ações ou alvos. Benchmarks informam a ambição; eles não sobrepõem evidência."
   wrong:
-    a: "A evidência da operação real governa a adaptação dentro do modelo."
+    a: "Esforço não é uma medida de resultado. O modelo verifica resultados."
+    b: "A evidência da operação real governa a adaptação dentro do modelo."
     c: "Benchmarks permanecem contexto útil. Eles simplesmente não podem substituir a evidência do estado atual."
-    d: "Esforço não é uma medida de resultado. O modelo verifica resultados."

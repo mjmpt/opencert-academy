@@ -5,12 +5,12 @@ scenario: "企業が、組み込みの自動スケーリング、デプロイメ
 question: "どのホスティングオプションが適合しますか。"
 options:
   - { id: a, text: "IISを実行するVM" }
-  - { id: b, text: "Azure App Service" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Azure Data Box" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure App Service" }
 explanation:
   correct: "App Serviceは、WebアプリおよびAPI向けの管理されたPaaSプラットフォームです。"
   wrong:
     a: "顧客がOSにパッチを適用する必要があります。"
-    c: "デスクトップ向けです。"
-    d: "データ転送向けです。"
+    b: "デスクトップ向けです。"
+    c: "データ転送向けです。"

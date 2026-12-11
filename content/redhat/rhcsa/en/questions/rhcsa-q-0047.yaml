@@ -11,16 +11,16 @@ scenario: "Partition numbers were memorised before deleting partition 2 of 5. Th
 question: "What is the resulting risk?"
 options:
   - { id: a, text: "None. Numbers are stable labels" }
-  - { id: b, text: "Numbers shift after deletion, so rm 4 may target a different partition than remembered. Re-list before every edit" }
-  - { id: c, text: "parted prevents wrong-number deletion" }
-  - { id: d, text: "GUIDs replace numbers in rm syntax" }
-answer: [b]
+  - { id: b, text: "GUIDs replace numbers in rm syntax" }
+  - { id: c, text: "Numbers shift after deletion, so rm 4 may target a different partition than remembered. Re-list before every edit" }
+  - { id: d, text: "parted prevents wrong-number deletion" }
+answer: [c]
 explanation:
   correct: "Partition numbers are positional and shift after removals. Fresh listings before each edit are the safety habit."
   wrong:
     a: "Numbers are positions, not stable identities."
-    c: "parted executes numbered deletions as given. It cannot know intent."
-    d: "GUIDs identify partitions in listings. rm still takes numbers."
+    b: "GUIDs identify partitions in listings. rm still takes numbers."
+    d: "parted executes numbered deletions as given. It cannot know intent."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
     title: "lsblk manual page (man7.org)"

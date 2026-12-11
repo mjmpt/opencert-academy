@@ -9,17 +9,17 @@ lang: en
 scenario: "A void reporter prints a word and returns early on one path."
 question: "What sequence prints from these calls?\n\n```cpp\nvoid report(int count) {\n    if (count == 0) {\n        std::cout << \"empty \";\n        return;\n    }\n    std::cout << \"full \";\n}\nreport(0);\nreport(2);\n```"
 options:
-  - { id: a, text: "empty full empty full " }
-  - { id: b, text: "full empty " }
-  - { id: c, text: "empty full " }
-  - { id: d, text: "empty empty " }
-answer: [c]
+  - { id: a, text: "empty full " }
+  - { id: b, text: "empty empty " }
+  - { id: c, text: "empty full empty full " }
+  - { id: d, text: "full empty " }
+answer: [a]
 explanation:
   correct: "The zero call prints empty and returns bare, then the nonzero call skips the guard and prints full."
   wrong:
-    a: "Each call prints once: the bare return prevents the full print on the zero call."
-    b: "The order is reversed in this option; the zero call runs first and prints empty."
-    d: "The second call has count 2, fails the zero test, and prints full instead of empty."
+    b: "The second call has count 2, fails the zero test, and prints full instead of empty."
+    c: "Each call prints once: the bare return prevents the full print on the zero call."
+    d: "The order is reversed in this option; the zero call runs first and prints empty."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"

@@ -6,14 +6,14 @@ scenario: >
 question: >
   Layanan mana yang paling sesuai?
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Availability set dengan dua VM" }
+  - { id: c, text: "Availability set dengan dua VM" }
+  - { id: d, text: "Azure Container Instances" }
 explanation:
   correct: >
     Azure Container Instances menjalankan kontainer sesuai permintaan tanpa mengelola server atau orkestrator. Layanan ini cocok untuk kontainer dan pekerjaan terisolasi yang sederhana, dan Anda membayar saat kontainer berjalan.
   wrong:
+    a: Azure Virtual Desktop mengirimkan desktop dan aplikasi ke pengguna. Ini tidak menjalankan kontainer batch.
     b: AKS mengoordinasikan banyak kontainer di dalam sebuah kluster. Ini lebih dari yang dibutuhkan oleh satu pekerjaan ini.
-    c: Azure Virtual Desktop mengirimkan desktop dan aplikasi ke pengguna. Ini tidak menjalankan kontainer batch.
-    d: VM dalam availability set harus dikelola dan dibayar sepanjang hari.
+    c: VM dalam availability set harus dikelola dan dibayar sepanjang hari.

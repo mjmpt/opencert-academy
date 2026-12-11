@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-2.2]
 lang: en
 title: "Building streaming pipelines: windowing, watermarks and triggers"
-summary: "['Event time makes results a function of the data, not machine delay.', 'Window type encodes the business definition of the aggregate.', 'Watermarks plus allowed lateness tune promptness against completeness.', 'Triggers decide pane timing, accumulation decides pane meaning.', 'Late handling beyond the bound must be explicit, not accidental.']"
+summary: "Event time makes results a function of the data, not machine delay. Window type encodes the business definition of the aggregate. Watermarks plus allowed lateness tune promptness against completeness. Triggers decide pane timing, accumulation decides pane meaning. Late handling beyond the bound must be explicit, not accidental."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/dataflow/docs/concepts/streaming-pipelines

@@ -3,7 +3,7 @@ id: dbx-l-3.10
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar o melhor modelo a partir de métricas de experimento"
-summary: "['A seleção de modelo de experimentos é filtragem por limites sobre um painel de métricas.', 'Contratos de segurança, formato e latência são linhas rígidas para muitas aplicações.', 'Liderança em qualidade decide apenas entre candidatos que passam nas linhas rígidas.', 'Comparação justa exige entradas e configurações idênticas.', 'O registro de seleção nomeia métricas decisórias para revisão futura.']"
+summary: "A seleção de modelo de experimentos é filtragem por limites sobre um painel de métricas. Contratos de segurança, formato e latência são linhas rígidas para muitas aplicações. Liderança em qualidade decide apenas entre candidatos que passam nas linhas rígidas. Comparação justa exige entradas e configurações idênticas. O registro de seleção nomeia métricas decisórias para revisão futura."
 ---
 ## Cenário
 

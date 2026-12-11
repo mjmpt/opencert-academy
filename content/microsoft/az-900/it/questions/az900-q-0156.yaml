@@ -4,13 +4,13 @@ lang: it
 scenario: "Un responsabile ritiene che Azure Arc sposterà i cluster Kubernetes su AWS all'interno di Azure."
 question: "Qual è l'affermazione corretta?"
 options:
-  - { id: a, text: "Arc migra i cluster verso AKS" }
+  - { id: a, text: "Arc gestisce i cluster nel luogo in cui si trovano, utilizzando gli strumenti di Azure" }
   - { id: b, text: "Arc funziona esclusivamente in ambiente locale" }
-  - { id: c, text: "Arc gestisce i cluster nel luogo in cui si trovano, utilizzando gli strumenti di Azure" }
+  - { id: c, text: "Arc migra i cluster verso AKS" }
   - { id: d, text: "Arc supporta solo server Windows" }
 explanation:
   correct: "Arc estende la gestione di Azure alle risorse presenti in altri cloud e in ambiente locale senza doverle spostare."
   wrong:
-    a: "Non effettua migrazioni."
     b: "Copre anche altri cloud."
+    c: "Non effettua migrazioni."
     d: "Supporta anche Linux e Kubernetes."

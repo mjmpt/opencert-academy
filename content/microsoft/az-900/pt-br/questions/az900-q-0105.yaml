@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma camada web precisa acrescentar VMs automaticamente quando a CPU está alta e removê-las quando cai, usando VMs idênticas."
 question: "O que deve ser usado?"
 options:
-  - { id: a, text: "Um conjunto de disponibilidade" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Um conjunto de disponibilidade" }
   - { id: d, text: "Uma única VM maior" }
 explanation:
   correct: "Os scale sets gerenciam um grupo de VMs idênticas, com balanceamento de carga, que escalam automaticamente."
   wrong:
-    a: "Distribui as VMs, mas não faz autoscale."
-    c: "Desktops para usuários."
+    a: "Desktops para usuários."
+    c: "Distribui as VMs, mas não faz autoscale."
     d: "Não há escala horizontal."

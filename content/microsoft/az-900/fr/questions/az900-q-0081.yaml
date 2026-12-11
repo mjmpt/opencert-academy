@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une application Web remplace automatiquement une instance défaillante et envoie une alerte à l'équipe, sans aucune intervention manuelle."
 question: "Quelle partie de la gérabilité cela illustre-t-il ?"
 options:
-  - { id: a, text: "Gestion dans le cloud via le portail" }
+  - { id: a, text: "Tarification basée sur la consommation" }
   - { id: b, text: "Gouvernance avec les stratégies" }
-  - { id: c, text: "Tarification basée sur la consommation" }
+  - { id: c, text: "Gestion dans le cloud via le portail" }
   - { id: d, text: "Gestion du cloud : surveillance automatique et auto-réparation" }
 explanation:
   correct: "La gestion du cloud comprend la mise à l'échelle automatique, le remplacement des ressources défaillantes et les alertes sur les métriques."
   wrong:
-    a: "Utilisation manuelle d'outils."
+    a: "Concerne les coûts."
     b: "Concerne la conformité."
-    c: "Concerne les coûts."
+    c: "Utilisation manuelle d'outils."

@@ -10,18 +10,18 @@ lang: en
 scenario: "A fresh join token for a worker is needed after the original token expired."
 question: "Type the kubeadm command form creating a new token: ____"
 options:
-  - { id: a, text: "kubeadm token create" }
-  - { id: b, text: "kubeadm init token" }
-  - { id: c, text: "kubectl create token worker-join" }
+  - { id: a, text: "kubeadm init token" }
+  - { id: b, text: "kubectl create token worker-join" }
+  - { id: c, text: "kubeadm token create" }
   - { id: d, text: "kubeadm join token new" }
-answer: [a]
+answer: [c]
 accept:
   - "kubeadm token create"
 explanation:
-  correct: "kubeadm token create prints a fresh join command with token and expiry for enrolment."
+  correct: "kubeadm token create prints a fresh token with its expiry. Adding --print-join-command also prints the join command for enrolment."
   wrong:
-    b: "kubeadm init token is not the token creation command form."
-    c: "kubectl create token creates service account tokens for API authentication, not kubeadm join tokens."
+    a: "kubeadm init token is not the token creation command form."
+    b: "kubectl create token creates service account tokens for API authentication, not kubeadm join tokens."
     d: "kubeadm join consumes a token rather than creating one."
 sources:
   - url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/

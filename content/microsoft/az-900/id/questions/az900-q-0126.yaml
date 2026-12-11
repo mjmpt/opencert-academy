@@ -4,13 +4,13 @@ lang: id
 scenario: "Sebuah perusahaan menginginkan layanan cloud untuk menyimpan pengguna dan grup serta mengotentikasi mereka ke Microsoft 365 dan aplikasi SaaS."
 question: "Layanan manakah yang sesuai?"
 options:
-  - { id: a, text: "Microsoft Entra ID" }
+  - { id: a, text: "Azure Policy" }
   - { id: b, text: "Azure Key Vault" }
-  - { id: c, text: "Azure Policy" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Microsoft Entra ID" }
 explanation:
   correct: "Microsoft Entra ID adalah layanan manajemen identitas dan akses cloud dari Microsoft."
   wrong:
+    a: "Aturan sumber daya."
     b: "Menyimpan rahasia (secrets)."
-    c: "Aturan sumber daya."
-    d: "Resolusi nama."
+    c: "Resolusi nama."

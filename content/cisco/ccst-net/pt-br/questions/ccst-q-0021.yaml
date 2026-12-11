@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "O endereço 192.168.10.130 usa a máscara 255.255.255.192. Um par está em 192.168.10.70 com a mesma máscara."
 question: "Qual é a relação entre os dois hosts?"
 options:
-  - { id: a, text: "Sub-redes /26 diferentes, portanto o tráfego atravessa um roteador" }
-  - { id: b, text: "Mesma sub-rede porque os três primeiros octetos coincidem" }
-  - { id: c, text: "Mesmo domínio de broadcast sem necessidade de gateway" }
-  - { id: d, text: "Ambos são endereços de rede" }
+  - { id: a, text: "Mesma sub-rede porque os três primeiros octetos coincidem" }
+  - { id: b, text: "Ambos são endereços de rede" }
+  - { id: c, text: "Sub-redes /26 diferentes, portanto o tráfego atravessa um roteador" }
+  - { id: d, text: "Mesmo domínio de broadcast sem necessidade de gateway" }
 explanation:
   correct: "O tamanho do bloco é 64, então .130 está na rede .128 e .70 está na rede .64."
   wrong:
-    b: "A coincidência nos três primeiros octetos não basta quando a máscara torna o último octeto o octeto de interesse."
-    c: "Sub-redes diferentes significam domínios de broadcast diferentes e entrega roteada."
-    d: "Endereços de host utilizáveis não são nem endereços de rede nem de broadcast nesse padrão."
+    a: "A coincidência nos três primeiros octetos não basta quando a máscara torna o último octeto o octeto de interesse."
+    b: "Endereços de host utilizáveis não são nem endereços de rede nem de broadcast nesse padrão."
+    d: "Sub-redes diferentes significam domínios de broadcast diferentes e entrega roteada."

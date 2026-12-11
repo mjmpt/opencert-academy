@@ -7,13 +7,13 @@ question: >
   Quelle option de tarification convient le mieux ?
 options:
   - { id: a, text: "Paiement à l'utilisation (Pay-as-you-go)" }
-  - { id: b, text: "Une réservation avec une durée de trois ans" }
-  - { id: c, text: "Tarification Spot" }
+  - { id: b, text: "Tarification Spot" }
+  - { id: c, text: "Une réservation avec une durée de trois ans" }
   - { id: d, text: "Un compte gratuit" }
 explanation:
   correct: >
     Les réservations offrent un prix inférieur en échange d'un engagement d'un an ou de trois ans. Une machine virtuelle qui fonctionne tout le temps pendant des années constitue le cas typique d'utilisation.
   wrong:
     a: Le paiement à l'utilisation n'implique aucun engagement, ce qui signifie également aucune réduction pour engagement.
-    c: La capacité Spot peut être supprimée (évincée) moyennant un préavis court, ce qui ne convient pas à une base de données qui doit rester active.
+    b: La capacité Spot peut être supprimée (évincée) moyennant un préavis court, ce qui ne convient pas à une base de données qui doit rester active.
     d: Un compte gratuit offre des crédits et des services limités pour une courte période, et non une utilisation de production à long terme.

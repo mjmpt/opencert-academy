@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "两个相同的虚拟机在不同的 Azure 区域中运行，且费用不同。"
 question: "哪个成本因素解释了这一点？"
 options:
-  - { id: a, text: "地理位置（区域）" }
+  - { id: a, text: "资源锁" }
   - { id: b, text: "标记" }
-  - { id: c, text: "资源锁" }
+  - { id: c, text: "地理位置（区域）" }
   - { id: d, text: "管理组" }
 explanation:
   correct: "由于本地成本和其他因素，价格会因区域而异。"
   wrong:
+    a: "对成本没有影响。"
     b: "标签不会改变价格。"
-    c: "对成本没有影响。"
     d: "仅用于组织。"

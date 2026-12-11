@@ -3,7 +3,7 @@ id: sap-l-4.1b
 exam: sap-c03
 lang: es
 title: "Ejecución de migración: herramientas de replicación, migración de datos y planificación de corte"
-summary: "['Los cortes de prueba son la migración; el corte de producción es la repetición.', 'DMS mantiene destinos actuales mediante replicación de cambios tras la carga completa.', 'La programación de DataSync protege enlaces limitados.', 'La fuente de verdad se mueve exactamente una vez en el corte.', 'La reversión permanece disponible hasta registrar la aceptación.']"
+summary: "Los cortes de prueba son la migración; el corte de producción es la repetición. DMS mantiene destinos actuales mediante replicación de cambios tras la carga completa. La programación de DataSync protege enlaces limitados. La fuente de verdad se mueve exactamente una vez en el corte. La reversión permanece disponible hasta registrar la aceptación."
 ---
 
 ## Escenario

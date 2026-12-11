@@ -9,15 +9,15 @@ scenario: >
 question: >
   ¿Qué opción de redundancia cumple las dos necesidades?
 options:
-  - { id: a, text: "Almacenamiento con redundancia local (LRS)" }
-  - { id: b, text: "Almacenamiento con redundancia de zona (ZRS)" }
-  - { id: c, text: "Almacenamiento con redundancia geográfica (GRS)" }
+  - { id: a, text: "Almacenamiento con redundancia geográfica (GRS)" }
+  - { id: b, text: "Almacenamiento con redundancia local (LRS)" }
+  - { id: c, text: "Almacenamiento con redundancia de zona (ZRS)" }
   - { id: d, text: "Almacenamiento con redundancia geográfica con acceso de lectura (RA-GRS)" }
 explanation:
   correct: >
     RA-GRS copia los datos a una región secundaria, así que sobrevive a una caída
     regional, y permite leer desde la región secundaria en cualquier momento.
   wrong:
-    a: "LRS guarda todas las copias en un único centro de datos, así que una caída regional se las lleva todas."
-    b: "ZRS reparte las copias entre las zonas de una sola región."
-    c: "GRS replica a una región secundaria, pero esta solo se puede leer después de una conmutación por error."
+    a: "GRS replica a una región secundaria, pero esta solo se puede leer después de una conmutación por error."
+    b: "LRS guarda todas las copias en un único centro de datos, así que una caída regional se las lleva todas."
+    c: "ZRS reparte las copias entre las zonas de una sola región."

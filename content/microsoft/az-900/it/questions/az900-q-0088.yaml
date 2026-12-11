@@ -4,13 +4,13 @@ lang: it
 scenario: "Un team necessita di un laboratorio di prova in cui installare driver personalizzati e versioni specifiche del sistema operativo ogni settimana."
 question: "Quale tipo di servizio risulta più idoneo?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
-  - { id: c, text: "PaaS" }
-  - { id: d, text: "Funzioni serverless" }
+  - { id: a, text: "Funzioni serverless" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "SaaS" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "IaaS si adatta a carichi di lavoro che richiedono il controllo completo del sistema operativo."
   wrong:
-    b: "Nessun accesso al sistema operativo."
-    c: "Il sistema operativo è gestito e bloccato."
-    d: "Nessun controllo sul sistema operativo."
+    a: "Nessun controllo sul sistema operativo."
+    b: "Il sistema operativo è gestito e bloccato."
+    c: "Nessun accesso al sistema operativo."

@@ -10,17 +10,17 @@ lang: en
 scenario: "usermod -G devops alice was run to add devops. Alice lost ops group access the same day."
 question: "What happened and what is the safe form?"
 options:
-  - { id: a, text: "Nothing. -G always appends" }
-  - { id: b, text: "-G replaced the supplementary list with only devops. Use --append -G devops for additions or spell the full intended list" }
-  - { id: c, text: "Alice was removed from her primary group" }
-  - { id: d, text: "Groups apply only at next boot" }
-answer: [b]
+  - { id: a, text: "Alice was removed from her primary group" }
+  - { id: b, text: "Groups apply only at next boot" }
+  - { id: c, text: "Nothing. -G always appends" }
+  - { id: d, text: "-G replaced the supplementary list with only devops. Use --append -G devops for additions or spell the full intended list" }
+answer: [d]
 explanation:
   correct: "Plain -G sets the complete supplementary list. Append semantics preserve existing memberships when adding."
   wrong:
-    a: "-G without append replaces, as the outcome proves."
-    c: "Primary group is unchanged by supplementary edits."
-    d: "Membership applies at next login, not requiring reboot."
+    a: "Primary group is unchanged by supplementary edits."
+    b: "Membership applies at next login, not requiring reboot."
+    c: "-G without append replaces, as the outcome proves."
 sources:
   - url: https://man7.org/linux/man-pages/man8/useradd.8.html
     title: "useradd manual page (man7.org)"

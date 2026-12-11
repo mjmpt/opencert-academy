@@ -16,18 +16,18 @@ scenario: |
   ```
 question: What is the deduced type of `ptr`?
 options:
-  - { id: a, text: "`const int*`" }
-  - { id: b, text: "`int*`" }
-  - { id: c, text: "`const int&`" }
-  - { id: d, text: "`std::vector<int>::iterator`" }
+  - { id: a, text: "`std::vector<int>::iterator`" }
+  - { id: b, text: "`const int&`" }
+  - { id: c, text: "`const int*`" }
+  - { id: d, text: "`int*`" }
 answer:
-  - a
+  - c
 explanation:
   correct: "Calling `data()` on a `const std::vector<int>` returns `const int*`, preserving const correctness so the caller cannot mutate elements through `ptr`."
   wrong:
-    b: "A non-const `int*` is returned only when `data()` is called on a non-const `std::vector<int>`."
-    c: "`data()` returns a pointer to the first element, not a reference."
-    d: "`data()` returns a raw pointer (`const int*`), whereas `begin()` returns an iterator."
+    a: "`data()` returns a raw pointer (`const int*`), whereas `begin()` returns an iterator."
+    b: "`data()` returns a pointer to the first element, not a reference."
+    d: "A non-const `int*` is returned only when `data()` is called on a non-const `std::vector<int>`."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: Microsoft Learn vector class reference

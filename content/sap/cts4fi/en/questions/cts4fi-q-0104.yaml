@@ -11,16 +11,16 @@ scenario: "A new fiscal year begins and the controller verifies opening balances
 question: "How does balance carryforward treat balance sheet accounts?"
 options:
   - { id: a, text: "Balances roll forward so opening equals prior closing" }
-  - { id: b, text: "Each profit and loss account rolls its balance individually" }
-  - { id: c, text: "All accounts reset to zero at year start" }
-  - { id: d, text: "Only customer balances roll forward in the programme" }
+  - { id: b, text: "Only customer balances roll forward in the programme" }
+  - { id: c, text: "Each profit and loss account rolls its balance individually" }
+  - { id: d, text: "All accounts reset to zero at year start" }
 answer: [a]
 explanation:
   correct: "Balance carryforward rolls balance sheet account balances into the new year across ledgers so opening balances equal prior closing balances."
   wrong:
-    b: "Profit and loss accounts close to retained presentation instead."
-    c: "Resetting balance sheet accounts to zero would destroy opening statements."
-    d: "Carryforward scope includes G/L accounts broadly, not customers alone."
+    b: "Carryforward scope includes G/L accounts broadly, not customers alone."
+    c: "Profit and loss accounts close to retained presentation instead."
+    d: "Resetting balance sheet accounts to zero would destroy opening statements."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
     title: "Configuring Header and Line Items of FI Documents (SAP Learning)"

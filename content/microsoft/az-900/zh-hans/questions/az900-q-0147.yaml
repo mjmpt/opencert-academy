@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "分析师希望查看数据如何从源数据库通过管道流向仪表板。"
 question: "Purview 的哪项功能可以显示这一点？"
 options:
-  - { id: a, text: "资源锁" }
-  - { id: b, text: "数据谱系" }
+  - { id: a, text: "定价计算器" }
+  - { id: b, text: "资源锁" }
   - { id: c, text: "安全得分" }
-  - { id: d, text: "定价计算器" }
+  - { id: d, text: "数据谱系" }
 explanation:
   correct: "Purview 中的谱系显示了数据的来源及其移动方式。"
   wrong:
-    a: "不相关。"
+    a: "用于成本估计。"
+    b: "不相关。"
     c: "属于 Defender for Cloud。"
-    d: "用于成本估计。"

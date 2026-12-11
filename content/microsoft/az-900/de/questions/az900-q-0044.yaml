@@ -8,12 +8,12 @@ question: >
   Welche zwei Ressourcen, die mit der VM erstellt und separat abgerechnet wurden, könnten weiterhin
   Kosten verursachen? Wählen Sie zwei aus.
 options:
-  - { id: a, text: "Der verwaltete Betriebssystemdatenträger" }
-  - { id: b, text: "Eine öffentliche IP-Adresse" }
-  - { id: c, text: "Die VM-Größe, die auch nach dem Löschen berechnet wird" }
-  - { id: d, text: "Die Azure-Region" }
-  - { id: e, text: "Das Abonnement selbst, das eine feste monatliche Gebühr hat" }
-answer: [a, b]
+  - { id: a, text: "Die VM-Größe, die auch nach dem Löschen berechnet wird" }
+  - { id: b, text: "Das Abonnement selbst, das eine feste monatliche Gebühr hat" }
+  - { id: c, text: "Eine öffentliche IP-Adresse" }
+  - { id: d, text: "Der verwaltete Betriebssystemdatenträger" }
+  - { id: e, text: "Die Azure-Region" }
+answer: [c, d]
 explanation:
   correct: >
     Eine VM ist auf andere Ressourcen angewiesen: Datenträger, eine Netzwerkschnittstelle in einem
@@ -21,6 +21,6 @@ explanation:
     können das Löschen der VM den Datenträger und die öffentliche IP zurücklassen, und beide werden
     weiterhin abgerechnet, bis sie ebenfalls gelöscht werden.
   wrong:
-    c: Computekosten für eine VM-Größe stoppen, wenn die VM gelöscht oder aufgehoben wird.
-    d: Eine Region ist ein Standort, keine abrechenbare Ressource.
-    e: Pay-as-you-go-Abonnements haben keine feste monatliche Gebühr. Sie bezahlen für die darin enthaltenen Ressourcen.
+    a: Computekosten für eine VM-Größe stoppen, wenn die VM gelöscht oder aufgehoben wird.
+    b: Pay-as-you-go-Abonnements haben keine feste monatliche Gebühr. Sie bezahlen für die darin enthaltenen Ressourcen.
+    e: Eine Region ist ein Standort, keine abrechenbare Ressource.

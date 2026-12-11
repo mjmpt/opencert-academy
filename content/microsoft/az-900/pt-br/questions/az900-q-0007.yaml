@@ -10,8 +10,8 @@ question: >
 options:
   - { id: a, text: "Colocar as VMs em zonas de disponibilidade diferentes da região" }
   - { id: b, text: "Mover as duas VMs para uma região soberana" }
-  - { id: c, text: "Colocar as duas VMs em um novo grupo de recursos" }
-  - { id: d, text: "Adicionar um bloqueio de recurso às duas VMs" }
+  - { id: c, text: "Adicionar um bloqueio de recurso às duas VMs" }
+  - { id: d, text: "Colocar as duas VMs em um novo grupo de recursos" }
 explanation:
   correct: >
     As zonas de disponibilidade são locais fisicamente separados dentro de uma
@@ -19,5 +19,5 @@ explanation:
     diferentes sobrevivem à perda de um datacenter sem sair da região.
   wrong:
     b: "As regiões soberanas atendem necessidades específicas de conformidade. Elas não distribuem VMs entre prédios."
-    c: "Um grupo de recursos é um contêiner de gerenciamento e não diz nada sobre o local físico."
-    d: "Um bloqueio de recurso impede exclusão ou alteração. Ele não protege contra a falha de uma instalação."
+    c: "Um bloqueio de recurso impede exclusão ou alteração. Ele não protege contra a falha de uma instalação."
+    d: "Um grupo de recursos é um contêiner de gerenciamento e não diz nada sobre o local físico."

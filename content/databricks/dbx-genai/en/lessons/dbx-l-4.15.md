@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.15]
 lang: en
 title: "Developing an appropriate interactive interface for agent scenarios"
-summary: "['Interface choice follows where each audience already works.', 'Databricks Apps host governed interactive surfaces for staff.', 'Chat integrations need identity mapping into workspace rights.', 'Conversational APIs serve programmatic consumers, not human chat users.', 'Surfaces vary per audience while the governed backend stays single.']"
+summary: "Interface choice follows where each audience already works. Databricks Apps host governed interactive surfaces for staff. Chat integrations need identity mapping into workspace rights. Conversational APIs serve programmatic consumers, not human chat users. Surfaces vary per audience while the governed backend stays single."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/

@@ -8,16 +8,16 @@ scenario: >
 question: >
   Qual afirmação está correta?
 options:
-  - { id: a, text: "Os dados que saem do Azure são cobrados, enquanto os que entram no Azure em geral são gratuitos" }
-  - { id: b, text: "Os dados que entram no Azure são cobrados, enquanto os que saem são gratuitos" }
-  - { id: c, text: "Todo o tráfego de rede está incluído no preço da conta de armazenamento" }
-  - { id: d, text: "O tráfego só é cobrado quando atravessa uma zona de disponibilidade" }
+  - { id: a, text: "Todo o tráfego de rede está incluído no preço da conta de armazenamento" }
+  - { id: b, text: "O tráfego só é cobrado quando atravessa uma zona de disponibilidade" }
+  - { id: c, text: "Os dados que entram no Azure são cobrados, enquanto os que saem são gratuitos" }
+  - { id: d, text: "Os dados que saem do Azure são cobrados, enquanto os que entram no Azure em geral são gratuitos" }
 explanation:
   correct: >
     O tráfego de rede é um dos fatores que afetam o custo. A transferência de dados
     de entrada em geral é gratuita, enquanto a de saída do Azure é cobrada. Aqui, os
     40 TB de downloads é que geram o custo de largura de banda.
   wrong:
-    b: "É o contrário. A entrada em geral é gratuita e a saída é cobrada."
-    c: "Capacidade de armazenamento e transferência de dados são cobradas separadamente."
-    d: "Parte do tráfego entre zonas e regiões é cobrada, mas aqui a principal cobrança é o tráfego de saída para a internet."
+    a: "Capacidade de armazenamento e transferência de dados são cobradas separadamente."
+    b: "Parte do tráfego entre zonas e regiões é cobrada, mas aqui a principal cobrança é o tráfego de saída para a internet."
+    c: "É o contrário. A entrada em geral é gratuita e a saída é cobrada."

@@ -4,13 +4,13 @@ lang: es
 scenario: "Un archivo de 200 TB debe moverse a S3. El enlace está ocupado de día y tranquilo de noche, y el equipo necesita verificación de transferencia en lugar de copia manual."
 question: "¿Qué patrón de servicio debe usarse?"
 options:
-  - { id: a, text: "Copias sin limitación durante horario laboral desde estaciones de trabajo editoras" }
-  - { id: b, text: "AWS DataSync con una programación nocturna, limitación de ancho de banda y verificación de integridad hacia S3" }
-  - { id: c, text: "Enviar lotes del archivo por correo al equipo en la nube" }
-  - { id: d, text: "Reconectar el archivo mediante un sitio público de uso compartido de archivos" }
+  - { id: a, text: "AWS DataSync con una programación nocturna, limitación de ancho de banda y verificación de integridad hacia S3" }
+  - { id: b, text: "Reconectar el archivo mediante un sitio público de uso compartido de archivos" }
+  - { id: c, text: "Copias sin limitación durante horario laboral desde estaciones de trabajo editoras" }
+  - { id: d, text: "Enviar lotes del archivo por correo al equipo en la nube" }
 explanation:
   correct: "DataSync programa el movimiento masivo en ventanas tranquilas, limita para proteger el tráfico diurno y verifica los datos transferidos."
   wrong:
-    a: "Las copias diurnas sin limitación saturan el enlace que el escenario declara ocupado."
-    c: "El correo no puede mover volúmenes de archivo ni verificar integridad a esta escala."
-    d: "Los sitios públicos de uso compartido fallan los requisitos de confidencialidad y verificación."
+    b: "Los sitios públicos de uso compartido fallan los requisitos de confidencialidad y verificación."
+    c: "Las copias diurnas sin limitación saturan el enlace que el escenario declara ocupado."
+    d: "El correo no puede mover volúmenes de archivo ni verificar integridad a esta escala."

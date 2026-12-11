@@ -5,12 +5,12 @@ scenario: "Uno strumento di monitoraggio riporta un disco che si riempie su un s
 question: "Quale sequenza nomina correttamente i tre elementi?"
 options:
   - { id: a, text: "Problema, incidente, evento" }
-  - { id: b, text: "Evento, incidente, problema" }
-  - { id: c, text: "Incidente, evento, errore noto" }
-  - { id: d, text: "Cambiamento, rilascio, test" }
+  - { id: b, text: "Cambiamento, rilascio, test" }
+  - { id: c, text: "Evento, incidente, problema" }
+  - { id: d, text: "Incidente, evento, errore noto" }
 explanation:
   correct: "Il segnale del disco è un evento. Gli utenti che perdono l'accesso sono un incidente. La causa sottostante dell'aggiornamento difettoso è il problema sotto indagine."
   wrong:
     a: "Dal punto di vista dell'utente la sequenza inizia con il segnale osservato, poi impatto, poi indagine sulla causa."
-    c: "Un errore noto si registra dopo l'analisi del problema. Lo scenario non è ancora a quel punto."
-    d: "Nessuna attività di cambiamento o rilascio è descritta."
+    b: "Nessuna attività di cambiamento o rilascio è descritta."
+    d: "Un errore noto si registra dopo l'analisi del problema. Lo scenario non è ancora a quel punto."

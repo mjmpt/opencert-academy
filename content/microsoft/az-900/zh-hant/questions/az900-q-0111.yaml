@@ -5,12 +5,12 @@ scenario: "講師對比了公用端點與私人端點。"
 question: "下列哪一項敘述是正確的？"
 options:
   - { id: a, text: "公用端點可透過網際網路存取；私人端點則使用虛擬網路內的私有 IP" }
-  - { id: b, text: "兩者都只能從網際網路存取" }
-  - { id: c, text: "私人端點僅適用於虛擬機器" }
+  - { id: b, text: "私人端點僅適用於虛擬機器" }
+  - { id: c, text: "兩者都只能從網際網路存取" }
   - { id: d, text: "公用端點無法使用 HTTPS" }
 explanation:
   correct: "私人端點透過私有 IP 位址將 PaaS 服務帶入您的虛擬網路中。"
   wrong:
-    b: "私人端點並非如此。"
-    c: "它們也適用於 PaaS 服務。"
+    b: "它們也適用於 PaaS 服務。"
+    c: "私人端點並非如此。"
     d: "它們可以使用 HTTPS。"

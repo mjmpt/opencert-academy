@@ -10,17 +10,17 @@ lang: en
 scenario: "An application is fixed by setting SELinux to permissive at boot. The audit fails the host."
 question: "What is the correct permanent remedy pattern?"
 options:
-  - { id: a, text: "Keep permissive. It logs without denying forever" }
-  - { id: b, text: "Diagnose contexts and denials, correct labels or policy, and return to enforcing" }
-  - { id: c, text: "Disable SELinux entirely" }
-  - { id: d, text: "Ignore AVC logs" }
-answer: [b]
+  - { id: a, text: "Diagnose contexts and denials, correct labels or policy, and return to enforcing" }
+  - { id: b, text: "Keep permissive. It logs without denying forever" }
+  - { id: c, text: "Ignore AVC logs" }
+  - { id: d, text: "Disable SELinux entirely" }
+answer: [a]
 explanation:
   correct: "Permissive is diagnostic. Correct labels and policy under enforcing mode is the auditable destination."
   wrong:
-    a: "Permanent permissive is a failed audit finding, not a remedy."
-    c: "Disabled removes the protection the audit requires."
-    d: "Denial logs are the evidence for correct fixes."
+    b: "Permanent permissive is a failed audit finding, not a remedy."
+    c: "Denial logs are the evidence for correct fixes."
+    d: "Disabled removes the protection the audit requires."
 sources:
   - url: https://man7.org/linux/man-pages/man8/restorecon.8.html
     title: "restorecon manual page (man7.org)"

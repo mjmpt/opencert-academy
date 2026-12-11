@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um fabricante anuncia uma estratégia digital, uma declaração de missão e um programa de transformação na mesma semana. A equipe usa as três frases indistintamente em reuniões."
 question: "Qual combinação está correta? (Escolha uma.)"
 options:
-  - { id: a, text: "Estratégia é um slogan, missão é um orçamento, transformação é operação de rotina" }
-  - { id: b, text: "Missão declara o propósito duradouro, visão descreve o estado futuro aspirado e transformação é uma mudança gerenciada em relação ao trabalho de rotina" }
+  - { id: a, text: "Termos de liderança pertencem apenas ao pacote do conselho" }
+  - { id: b, text: "Estratégia é um slogan, missão é um orçamento, transformação é operação de rotina" }
   - { id: c, text: "Trabalho de rotina significa transformação permanente" }
-  - { id: d, text: "Termos de liderança pertencem apenas ao pacote do conselho" }
+  - { id: d, text: "Missão declara o propósito duradouro, visão descreve o estado futuro aspirado e transformação é uma mudança gerenciada em relação ao trabalho de rotina" }
 explanation:
   correct: "Missão e visão ancoram propósito e direção. Transformação é uma mudança gerenciada significativa em relação ao trabalho de rotina."
   wrong:
-    a: "Orçamento pertence ao planejamento financeiro. Operações de rotina são o trabalho de rotina, o oposto de um programa de transformação."
+    a: "A linguagem de estratégia e liderança orienta decisões em todos os níveis, e não apenas em documentos do conselho."
+    b: "Orçamento pertence ao planejamento financeiro. Operações de rotina são o trabalho de rotina, o oposto de um programa de transformação."
     c: "Trabalho de rotina é a operação estável que a transformação muda."
-    d: "A linguagem de estratégia e liderança orienta decisões em todos os níveis, e não apenas em documentos do conselho."

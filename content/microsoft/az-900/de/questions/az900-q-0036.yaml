@@ -9,15 +9,15 @@ question: >
   Auf welchen Cloud-Vorteil stützt sie sich?
 options:
   - { id: a, text: "Kostenvorhersehbarkeit" }
-  - { id: b, text: "Elastizität" }
+  - { id: b, text: "Verwaltung in der Cloud" }
   - { id: c, text: "Geografische Verteilung" }
-  - { id: d, text: "Verwaltung in der Cloud" }
+  - { id: d, text: "Elastizität" }
 explanation:
   correct: >
     Die Vorhersehbarkeit in der Cloud hat zwei Seiten: Leistung und Kosten. Kostenvorhersehbarkeit
     bedeutet, dass Sie Ausgaben mit Tools wie dem Preisrechner prognostizieren und mit Cost Management
     sowie Budgets verfolgen können.
   wrong:
-    b: Elastizität ist die automatische Skalierung bei Nachfrage. Sie ändert die Kapazität, nicht die Fähigkeit, ein Budget zu prognostizieren.
+    b: Verwaltung in der Cloud bezieht sich auf die Tools zur Arbeit mit Ressourcen, wie Portal und CLI.
     c: Geografische Verteilung bezieht sich auf den Betrieb in mehreren Regionen in der Nähe von Benutzern.
-    d: Verwaltung in der Cloud bezieht sich auf die Tools zur Arbeit mit Ressourcen, wie Portal und CLI.
+    d: Elastizität ist die automatische Skalierung bei Nachfrage. Sie ändert die Kapazität, nicht die Fähigkeit, ein Budget zu prognostizieren.

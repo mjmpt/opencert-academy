@@ -4,13 +4,13 @@ lang: id
 scenario: "Log audit harus disimpan selama tujuh tahun dan hampir tidak pernah dibaca; penundaan selama beberapa jam tidak masalah saat log tersebut diakses."
 question: "Tier akses manakah yang paling murah untuk menyimpannya?"
 options:
-  - { id: a, text: "Hot" }
-  - { id: b, text: "Archive" }
+  - { id: a, text: "Premium" }
+  - { id: b, text: "Hot" }
   - { id: c, text: "Cool" }
-  - { id: d, text: "Premium" }
+  - { id: d, text: "Archive" }
 explanation:
   correct: "Archive memiliki biaya penyimpanan terendah tetapi bersifat offline dan memerlukan proses rehydration."
   wrong:
-    a: "Biaya penyimpanan tertinggi."
+    a: "Untuk performa."
+    b: "Biaya penyimpanan tertinggi."
     c: "Lebih murah daripada hot, tetapi bukan yang paling murah."
-    d: "Untuk performa."

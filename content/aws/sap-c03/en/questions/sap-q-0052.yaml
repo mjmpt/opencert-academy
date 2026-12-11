@@ -9,17 +9,17 @@ lang: en
 scenario: "A regulator requires API activity evidence retained for one year in a bucket that workload administrators cannot alter, including after an account compromise."
 question: "Which logging design satisfies the evidence requirement?"
 options:
-  - { id: a, text: "A trail in each workload account delivering to a bucket in the same account" }
-  - { id: b, text: "An organisation trail from the delegated log archive account to S3 with log validation, SCP denies on tampering, and Object Lock retention" }
-  - { id: c, text: "CloudWatch Logs only on application servers that are replaced by Auto Scaling" }
-  - { id: d, text: "Console screenshots exported monthly to email" }
-answer: [b]
+  - { id: a, text: "An organisation trail from the delegated log archive account to S3 with log validation, SCP denies on tampering, and Object Lock retention" }
+  - { id: b, text: "Console screenshots exported monthly to email" }
+  - { id: c, text: "A trail in each workload account delivering to a bucket in the same account" }
+  - { id: d, text: "CloudWatch Logs only on application servers that are replaced by Auto Scaling" }
+answer: [a]
 explanation:
   correct: "Central delegated logging with integrity validation, tamper denies and immutable retention preserves evidence outside the reach of the monitored accounts."
   wrong:
-    a: "Same account trails can be stopped or altered by account administrators under investigation."
-    c: "Server logs are application records, not the API audit trail, and they vanish with instances."
-    d: "Screenshots are neither complete nor tamper evident evidence."
+    b: "Screenshots are neither complete nor tamper evident evidence."
+    c: "Same account trails can be stopped or altered by account administrators under investigation."
+    d: "Server logs are application records, not the API audit trail, and they vanish with instances."
 sources:
   - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/what_is_cloudtrail.html
     title: "What is AWS CloudTrail (AWS)"

@@ -8,9 +8,9 @@ scenario: >
 question: >
   Onde as regras devem ser atribuídas?
 options:
-  - { id: a, text: "Em cada grupo de recursos de todas as assinaturas" }
-  - { id: b, text: "Em um grupo de gerenciamento que contenha todas as assinaturas das fábricas" }
-  - { id: c, text: "Nas contas de armazenamento de cada fábrica" }
+  - { id: a, text: "Em um grupo de gerenciamento que contenha todas as assinaturas das fábricas" }
+  - { id: b, text: "Nas contas de armazenamento de cada fábrica" }
+  - { id: c, text: "Em cada grupo de recursos de todas as assinaturas" }
   - { id: d, text: "Em uma única assinatura, que então as aplica às outras 39" }
 explanation:
   correct: >
@@ -18,6 +18,6 @@ explanation:
     atribuídos a um grupo de gerenciamento são herdados por todas as assinaturas dele,
     inclusive as adicionadas depois.
   wrong:
-    a: "Atribuir em cada grupo de recursos é o trabalho repetido que a segurança quer evitar."
-    c: "Contas de armazenamento são recursos individuais. Regras nelas não alcançam mais nada."
+    b: "Contas de armazenamento são recursos individuais. Regras nelas não alcançam mais nada."
+    c: "Atribuir em cada grupo de recursos é o trabalho repetido que a segurança quer evitar."
     d: "Assinaturas não passam atribuições para outras assinaturas. A herança só desce."

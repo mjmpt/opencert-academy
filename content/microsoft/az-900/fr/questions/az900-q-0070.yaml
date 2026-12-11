@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un directeur financier demande comment est facturée l'utilisation d'Azure avec paiement à l'utilisation (pay-as-you-go)."
 question: "Quelle affirmation est correcte ?"
 options:
-  - { id: a, text: "Un tarif fixe par an indépendamment de l'utilisation" }
+  - { id: a, text: "Vous payez pour les ressources que vous utilisez, au moment où vous les utilisez" }
   - { id: b, text: "Un paiement initial pour le matériel" }
-  - { id: c, text: "Des frais par employé" }
-  - { id: d, text: "Vous payez pour les ressources que vous utilisez, au moment où vous les utilisez" }
+  - { id: c, text: "Un tarif fixe par an indépendamment de l'utilisation" }
+  - { id: d, text: "Des frais par employé" }
 explanation:
   correct: "Le modèle basé sur la consommation facture l'utilisation réelle sans coût initial."
   wrong:
-    a: "Il s'agit d'un modèle de licence par abonnement."
     b: "Il s'agit de dépenses d'investissement sur site."
-    c: "Ce n'est pas ainsi que les ressources Azure sont facturées."
+    c: "Il s'agit d'un modèle de licence par abonnement."
+    d: "Ce n'est pas ainsi que les ressources Azure sont facturées."

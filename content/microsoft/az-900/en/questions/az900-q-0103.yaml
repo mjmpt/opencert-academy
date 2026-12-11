@@ -10,15 +10,15 @@ scenario: "A Reader role is assigned at a subscription."
 question: "Where does it apply?"
 options:
   - { id: a, text: "To the subscription and every resource group and resource in it" }
-  - { id: b, text: "Only to the subscription object" }
-  - { id: c, text: "Only to new resources" }
+  - { id: b, text: "Only to new resources" }
+  - { id: c, text: "Only to the subscription object" }
   - { id: d, text: "To the parent management group" }
 answer: [a]
 explanation:
   correct: "Role and policy assignments flow down the hierarchy to all child scopes."
   wrong:
-    b: "Assignments inherit downward."
-    c: "Applies to existing ones too."
+    b: "Applies to existing ones too."
+    c: "Assignments inherit downward."
     d: "Inheritance does not go up."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview

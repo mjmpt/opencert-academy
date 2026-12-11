@@ -4,13 +4,13 @@ lang: ar
 scenario: "تقارن الشركة بين IaaS وPaaS وSaaS لنظام إدارة علاقات العملاء."
 question: "ما هو الخيار الذي يعطي أقل جهد للإدارة وأقل تحكم؟"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "محليا" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "محليا" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "SaaS لديه أقل إدارة للعملاء وأقل مرونة."
   wrong:
-    a: "أكبر قدر من التحكم وأكبر جهد."
+    b: "أكبر جهد على الإطلاق."
     c: "المنطقة الوسطى."
-    d: "أكبر جهد على الإطلاق."
+    d: "أكبر قدر من التحكم وأكبر جهد."

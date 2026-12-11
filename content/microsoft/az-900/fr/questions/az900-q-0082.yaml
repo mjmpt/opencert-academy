@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une entreprise transfère une ancienne application et sa machine virtuelle Windows Server vers Azure sans modification et continue d'appliquer elle-même les correctifs du système d'exploitation."
 question: "Quel est ce type de service ?"
 options:
-  - { id: a, text: "SaaS" }
+  - { id: a, text: "Sans serveur (Serverless)" }
   - { id: b, text: "IaaS" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "Sans serveur (Serverless)" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "L'infrastructure en tant que service (IaaS) offre le plus de contrôle : le client gère le système d'exploitation, le moteur d'exécution et les applications sur l'infrastructure virtuelle."
   wrong:
-    a: "Le fournisseur exécuterait l'application."
+    a: "Aucune machine virtuelle à gérer."
     c: "Le fournisseur gérerait le système d'exploitation."
-    d: "Aucune machine virtuelle à gérer."
+    d: "Le fournisseur exécuterait l'application."

@@ -10,15 +10,15 @@ question: >
   Qual serviço deve aplicar essa regra?
 options:
   - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Controle de acesso baseado em função do Azure" }
+  - { id: b, text: "Azure Service Health" }
   - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: d, text: "Controle de acesso baseado em função do Azure" }
 explanation:
   correct: >
     O Azure Policy avalia recursos contra regras. Uma política de localização com o
     efeito deny rejeita requisições de criação em regiões não permitidas, e a visão
     de conformidade lista os recursos existentes que violam a regra.
   wrong:
-    b: "O RBAC controla quem pode agir sobre os recursos, não quais regiões os recursos podem usar."
+    b: "O Service Health informa incidentes e manutenções do Azure. Ele não aplica regras."
     c: "O Defender for Cloud avalia a postura de segurança e as ameaças. Não é a ferramenta para regras de região."
-    d: "O Service Health informa incidentes e manutenções do Azure. Ele não aplica regras."
+    d: "O RBAC controla quem pode agir sobre os recursos, não quais regiões os recursos podem usar."

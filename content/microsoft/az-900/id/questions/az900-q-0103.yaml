@@ -5,12 +5,12 @@ scenario: "Peran Reader ditetapkan pada suatu langganan."
 question: "Di mana peran tersebut berlaku?"
 options:
   - { id: a, text: "Pada langganan serta setiap resource group dan sumber daya di dalamnya" }
-  - { id: b, text: "Hanya pada objek langganan" }
-  - { id: c, text: "Hanya pada sumber daya baru" }
+  - { id: b, text: "Hanya pada sumber daya baru" }
+  - { id: c, text: "Hanya pada objek langganan" }
   - { id: d, text: "Pada grup manajemen induk" }
 explanation:
   correct: "Penetapan peran dan kebijakan mengalir turun melalui hierarki ke semua cakupan turunan."
   wrong:
-    b: "Penetapan diwarisi ke bawah."
-    c: "Berlaku untuk yang sudah ada juga."
+    b: "Berlaku untuk yang sudah ada juga."
+    c: "Penetapan diwarisi ke bawah."
     d: "Pewarisan tidak naik ke atas."

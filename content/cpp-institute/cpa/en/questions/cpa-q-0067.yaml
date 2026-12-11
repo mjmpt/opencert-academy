@@ -9,16 +9,16 @@ lang: en
 scenario: "A feature macro is defined and a group is guarded by its existence."
 question: "With FEATURE_ON defined earlier in the file, which group survives this structure?\n\n```cpp\n#ifdef FEATURE_ON\nint base = 10;\n#else\nint base = 99;\n#endif\n```"
 options:
-  - { id: a, text: "The else group with 99" }
-  - { id: b, text: "The ifdef group with 10" }
-  - { id: c, text: "Both groups" }
+  - { id: a, text: "The ifdef group with 10" }
+  - { id: b, text: "Both groups" }
+  - { id: c, text: "The else group with 99" }
   - { id: d, text: "Neither group" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "ifdef keeps its group when the named macro is defined, so base is declared as 10."
   wrong:
-    a: "The else group survives only when the ifdef test fails, but the macro is defined here."
-    c: "Conditional groups are alternatives; exactly one side of the structure survives preprocessing."
+    b: "Conditional groups are alternatives; exactly one side of the structure survives preprocessing."
+    c: "The else group survives only when the ifdef test fails, but the macro is defined here."
     d: "One branch of an ifdef structure always survives for a given macro state."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives

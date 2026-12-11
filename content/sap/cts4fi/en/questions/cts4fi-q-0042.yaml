@@ -10,17 +10,17 @@ lang: en
 scenario: "A paid customer still appears in an old proposal list."
 question: "Which hygiene step should precede fresh runs?"
 options:
-  - { id: a, text: "Clearing settled customer items before valuation execution" }
+  - { id: a, text: "Extending posting periods" }
   - { id: b, text: "Raising key percentages for paid ages" }
   - { id: c, text: "Assigning keys to more customers" }
-  - { id: d, text: "Extending posting periods" }
-answer: [a]
+  - { id: d, text: "Clearing settled customer items before valuation execution" }
+answer: [d]
 explanation:
   correct: "Cleared items exit exposure automatically when clearing precedes runs, keeping proposals truthful."
   wrong:
+    a: "Periods do not clear customer items."
     b: "Higher rates worsen stale proposal errors."
     c: "Wider assignment expands inaccurate scope."
-    d: "Periods do not clear customer items."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

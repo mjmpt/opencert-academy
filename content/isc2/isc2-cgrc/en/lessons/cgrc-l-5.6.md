@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-5.6]
 lang: en
 title: "Risk response plans: POA&M discipline and verification of fixes"
-summary: "['POA&M discipline turns findings into managed risk reduction.', 'Owners, milestones and resources make plans credible.', 'Aging triggers governance escalation.', 'Interim controls carry risk during remediation.', 'Retest evidence closes items, activity does not.']"
+summary: "POA&M discipline turns findings into managed risk reduction. Owners, milestones and resources make plans credible. Aging triggers governance escalation. Interim controls carry risk during remediation. Retest evidence closes items, activity does not."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

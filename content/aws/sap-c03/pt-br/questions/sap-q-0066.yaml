@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Tráfego pesado e estável do DynamoDB paga taxas sob demanda, por requisição. A equipe também enfrenta picos sazonais imprevisíveis, de dois dias por trimestre."
 question: "Qual projeto de cobrança se encaixa melhor no formato medido?"
 options:
-  - { id: a, text: "Capacidade provisionada, com escalonamento automático, para o tráfego estável, avaliando reservas de capacidade para a linha de base, com comportamento de margem testado para picos" }
+  - { id: a, text: "Uma configuração provisionada fixa, no tráfego de pico, o ano inteiro" }
   - { id: b, text: "Cobrança sob demanda para sempre, porque existem picos" }
-  - { id: c, text: "Uma configuração provisionada fixa, no tráfego de pico, o ano inteiro" }
+  - { id: c, text: "Capacidade provisionada, com escalonamento automático, para o tráfego estável, avaliando reservas de capacidade para a linha de base, com comportamento de margem testado para picos" }
   - { id: d, text: "Mover a tabela para uma instância relacional, dimensionada para picos" }
 explanation:
   correct: "O volume estável favorece a economia provisionada, com escalonamento, enquanto o comportamento em picos deve ser testado com margem, em vez de forçar capacidade de pico permanentemente."
   wrong:
+    a: "O provisionamento fixo dimensionado para o pico desperdiça capacidade nos trimestres restantes."
     b: "O sob demanda puro ignora o cruzamento por volume estável, onde o preço provisionado vence."
-    c: "O provisionamento fixo dimensionado para o pico desperdiça capacidade nos trimestres restantes."
     d: "Mudar a categoria do banco de dados evita a decisão de modo de preço e provavelmente piora o encaixe."

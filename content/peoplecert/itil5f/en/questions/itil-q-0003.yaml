@@ -10,20 +10,20 @@ lang: en
 scenario: "A ticket template asks the analyst to name the term for what a service enables a consumer to do, as opposed to how reliably it does it."
 question: "Type the term for what the service enables the consumer to do: ____"
 options:
-  - { id: a, text: "Warranty" }
-  - { id: b, text: "Utility" }
-  - { id: c, text: "Output" }
-  - { id: d, text: "Sponsor" }
-answer: [b]
+  - { id: a, text: "Output" }
+  - { id: b, text: "Sponsor" }
+  - { id: c, text: "Warranty" }
+  - { id: d, text: "Utility" }
+answer: [d]
 accept:
   - "Utility"
 fold_case: true
 explanation:
   correct: "Utility describes the fitness tied to what the service enables and the constraints it removes."
   wrong:
-    a: "Warranty describes assurance of performance, not what is enabled."
-    c: "An output is a tangible or intangible deliverable produced. The question asks for the enabling quality."
-    d: "A sponsor is a role that authorises investment. It is not a service quality."
+    a: "An output is a tangible or intangible deliverable produced. The question asks for the enabling quality."
+    b: "A sponsor is a role that authorises investment. It is not a service quality."
+    c: "Warranty describes assurance of performance, not what is enabled."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

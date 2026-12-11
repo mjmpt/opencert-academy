@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "一家行銷公司的開發人員想要發布一個使用 .NET 編寫的客戶入口網站。他們不希望安裝、修補或備份任何作業系統。"
 question: "請問哪一種服務類型符合此需求？"
 options:
-  - { id: a, text: "基礎設施即服務，使用 Windows 虛擬機器" }
-  - { id: b, text: "平台即服務，使用 Azure App Service" }
-  - { id: c, text: "在該公司辦公室的伺服器上進行內部部署代管" }
-  - { id: d, text: "基礎設施即服務，使用 Azure Virtual Desktop" }
+  - { id: a, text: "平台即服務，使用 Azure App Service" }
+  - { id: b, text: "基礎設施即服務，使用 Azure Virtual Desktop" }
+  - { id: c, text: "基礎設施即服務，使用 Windows 虛擬機器" }
+  - { id: d, text: "在該公司辦公室的伺服器上進行內部部署代管" }
 explanation:
   correct: "平台即服務會為您執行作業系統和執行階段。Azure App Service 可以代管網頁應用程式，且客戶無需管理底層作業系統。"
   wrong:
-    a: 虛擬機器是 IaaS，因此開發人員必須自行安裝與修補作業系統。
-    c: 內部部署代管將包括作業系統在內的每一層都留給該公司負責。
-    d: "Azure Virtual Desktop 向使用者提供桌面，這不是代管網頁應用程式的方式。"
+    b: "Azure Virtual Desktop 向使用者提供桌面，這不是代管網頁應用程式的方式。"
+    c: 虛擬機器是 IaaS，因此開發人員必須自行安裝與修補作業系統。
+    d: 內部部署代管將包括作業系統在內的每一層都留給該公司負責。

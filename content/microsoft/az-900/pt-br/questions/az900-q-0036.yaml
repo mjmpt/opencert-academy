@@ -10,15 +10,15 @@ question: >
   Em qual benefício da nuvem ela está se apoiando?
 options:
   - { id: a, text: "Previsibilidade de custo" }
-  - { id: b, text: "Elasticidade" }
+  - { id: b, text: "Gerenciamento na nuvem" }
   - { id: c, text: "Distribuição geográfica" }
-  - { id: d, text: "Gerenciamento na nuvem" }
+  - { id: d, text: "Elasticidade" }
 explanation:
   correct: >
     A previsibilidade na nuvem tem dois lados: desempenho e custo. Previsibilidade de
     custo significa prever os gastos com ferramentas como a calculadora de preços e
     acompanhá-los com o Cost Management e orçamentos.
   wrong:
-    b: "Elasticidade é a escala automática conforme a demanda. Ela muda a capacidade, não a capacidade de prever um orçamento."
+    b: "Gerenciamento na nuvem trata das ferramentas para trabalhar com os recursos, como o portal e a CLI."
     c: "Distribuição geográfica trata de rodar em várias regiões perto dos usuários."
-    d: "Gerenciamento na nuvem trata das ferramentas para trabalhar com os recursos, como o portal e a CLI."
+    d: "Elasticidade é a escala automática conforme a demanda. Ela muda a capacidade, não a capacidade de prever um orçamento."

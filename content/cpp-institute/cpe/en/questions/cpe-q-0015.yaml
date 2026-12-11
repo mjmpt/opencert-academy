@@ -9,17 +9,17 @@ lang: en
 scenario: "A developer writes: unsigned int val = 3u; val <<= 2; val >>= 1;"
 question: "What is the final value of val?"
 options:
-  - { id: a, text: "3" }
-  - { id: b, text: "6" }
-  - { id: c, text: "12" }
-  - { id: d, text: "1" }
-answer: [b]
+  - { id: a, text: "1" }
+  - { id: b, text: "12" }
+  - { id: c, text: "6" }
+  - { id: d, text: "3" }
+answer: [c]
 explanation:
   correct: "3 (0b0011) shifted left by 2 becomes 12 (0b1100); shifted right by 1 becomes 6 (0b0110)."
   wrong:
-    a: "3 would result if left and right shift counts were equal."
-    c: "12 is the intermediate value after val <<= 2; before val >>= 1;."
-    d: "1 would result from shifting 3 right by 1 without the earlier left shift."
+    a: "1 would result from shifting 3 right by 1 without the earlier left shift."
+    b: "12 is the intermediate value after val <<= 2; before val >>= 1;."
+    d: "3 would result if left and right shift counts were equal."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/bitwise-and-operator-amp
     title: "Bitwise AND operator: & (Microsoft Learn C++)"

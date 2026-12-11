@@ -10,17 +10,17 @@ lang: en
 scenario: "A stream takes a loan from first contact to decision. A second stream supplies identity data and bureau scores to the first. A third stream trains the staff who run both."
 question: "Which classification is correct?"
 options:
-  - { id: a, text: "All three are core streams" }
-  - { id: b, text: "Loan processing is the core stream. Identity data supply is an enabling stream. Staff training is also enabling" }
-  - { id: c, text: "Enabling streams never affect core outcomes" }
-  - { id: d, text: "Training is outside any value stream" }
-answer: [b]
+  - { id: a, text: "Training is outside any value stream" }
+  - { id: b, text: "Enabling streams never affect core outcomes" }
+  - { id: c, text: "Loan processing is the core stream. Identity data supply is an enabling stream. Staff training is also enabling" }
+  - { id: d, text: "All three are core streams" }
+answer: [c]
 explanation:
   correct: "Core streams deliver the consumer outcome. Enabling streams supply capabilities core streams depend on, including data and people development."
   wrong:
-    a: "Only the loan stream directly produces the consumer outcome."
-    c: "Enabling streams frequently set the capacity and quality ceiling for core streams."
-    d: "Workforce capability development supports core streams and belongs in stream analysis."
+    a: "Workforce capability development supports core streams and belongs in stream analysis."
+    b: "Enabling streams frequently set the capacity and quality ceiling for core streams."
+    d: "Only the loan stream directly produces the consumer outcome."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

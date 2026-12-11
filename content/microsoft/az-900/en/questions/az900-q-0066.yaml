@@ -10,16 +10,16 @@ scenario: "A bank keeps core systems in its own datacenter and runs its public w
 question: "Which cloud model is this?"
 options:
   - { id: a, text: "Hybrid cloud" }
-  - { id: b, text: "Public cloud only" }
-  - { id: c, text: "Private cloud only" }
-  - { id: d, text: "Community cloud" }
+  - { id: b, text: "Private cloud only" }
+  - { id: c, text: "Community cloud" }
+  - { id: d, text: "Public cloud only" }
 answer: [a]
 explanation:
   correct: "Hybrid cloud combines public and private environments that work together."
   wrong:
-    b: "Part of the estate is on-premises."
-    c: "The website runs in a public cloud."
-    d: "Shared by organizations with common needs, not described here."
+    b: "The website runs in a public cloud."
+    c: "Shared by organizations with common needs, not described here."
+    d: "Part of the estate is on-premises."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/
     title: "Describe cloud computing (Microsoft Learn training module)"

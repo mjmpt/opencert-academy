@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.5]
 lang: en
 title: "Inheritance: single and multiple, visibility and access levels"
-summary: "['A derived class inherits accessible members from its base classes.', 'Public inheritance preserves the base access of inherited members.', 'Protected inheritance lowers public base members to protected in the derived class.', 'Private inheritance makes inherited members private to the derived class.', 'Multiple inheritance can create ambiguous member paths that need qualification.']"
+summary: "A derived class inherits accessible members from its base classes. Public inheritance preserves the base access of inherited members. Protected inheritance lowers public base members to protected in the derived class. Private inheritance makes inherited members private to the derived class. Multiple inheritance can create ambiguous member paths that need qualification."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

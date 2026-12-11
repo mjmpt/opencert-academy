@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Contas novas são criadas por quatro equipes, com linhas de base diferentes de logging, tags e IAM. A remediação depois da criação consome a equipe de plataforma."
 question: "Qual padrão de landing zone faz as contas nascerem conformes?"
 options:
-  - { id: a, text: "Um template em planilha que cada equipe deve seguir ao criar contas" }
+  - { id: a, text: "Uma única conta compartilhada para todas as equipes novas, para evitar proliferação" }
   - { id: b, text: "Inscrição no Control Tower, com barreiras obrigatórias e uma fábrica de contas aplicando logging, identidade, pacotes do Config e políticas de tags na provisão" }
-  - { id: c, text: "Auditorias retroativas que marcam contas por cor de risco" }
-  - { id: d, text: "Uma única conta compartilhada para todas as equipes novas, para evitar proliferação" }
+  - { id: c, text: "Um template em planilha que cada equipe deve seguir ao criar contas" }
+  - { id: d, text: "Auditorias retroativas que marcam contas por cor de risco" }
 explanation:
   correct: "As barreiras do Control Tower e a provisão por fábrica de contas aplicam a linha de base automaticamente quando uma conta é criada ou inscrita."
   wrong:
-    a: "Templates manuais derivam assim que as equipes os interpretam de modos diferentes."
-    c: "Rótulos retroativos por cor relatam a inconsistência sem preveni-la."
-    d: "Uma única conta compartilhada colapsa o isolamento e as fronteiras de rateio."
+    a: "Uma única conta compartilhada colapsa o isolamento e as fronteiras de rateio."
+    c: "Templates manuais derivam assim que as equipes os interpretam de modos diferentes."
+    d: "Rótulos retroativos por cor relatam a inconsistência sem preveni-la."

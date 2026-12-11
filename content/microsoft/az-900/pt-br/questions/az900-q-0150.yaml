@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um Owner tenta apagar um grupo de recursos que tem um bloqueio CanNotDelete."
 question: "O que acontece?"
 options:
-  - { id: a, text: "Os Owners passam por cima dos bloqueios" }
-  - { id: b, text: "O grupo é apagado depois de 7 dias" }
-  - { id: c, text: "Só os recursos sem tags são apagados" }
-  - { id: d, text: "A exclusão falha até que alguém com permissão remova o bloqueio" }
+  - { id: a, text: "Só os recursos sem tags são apagados" }
+  - { id: b, text: "A exclusão falha até que alguém com permissão remova o bloqueio" }
+  - { id: c, text: "O grupo é apagado depois de 7 dias" }
+  - { id: d, text: "Os Owners passam por cima dos bloqueios" }
 explanation:
   correct: "Os bloqueios valem para todos os usuários, inclusive os Owners, e precisam ser removidos primeiro."
   wrong:
-    a: "Os bloqueios valem para todos."
-    b: "Não existe esse prazo."
-    c: "Não é assim que os bloqueios funcionam."
+    a: "Não é assim que os bloqueios funcionam."
+    c: "Não existe esse prazo."
+    d: "Os bloqueios valem para todos."

@@ -3,7 +3,7 @@ id: sap-l-3.3
 exam: sap-c03
 lang: pt-br
 title: "Alocação de custos e visibilidade: tags, relatórios, orçamentos e projeto de rateio"
-summary: "['A alocação começa com tags impostas, e não com estimativas de planilha.', 'O CUR mostra preços efetivos por linha após os descontos.', 'Orçamentos e detecção de anomalias tornam o mês corrigível.', 'Serviços compartilhados precisam de regras explícitas de alocação.', 'Visibilidade sem dono da remediação não muda nada.']"
+summary: "A alocação começa com tags impostas, e não com estimativas de planilha. O CUR mostra preços efetivos por linha após os descontos. Orçamentos e detecção de anomalias tornam o mês corrigível. Serviços compartilhados precisam de regras explícitas de alocação. Visibilidade sem dono da remediação não muda nada."
 ---
 
 ## Cenário

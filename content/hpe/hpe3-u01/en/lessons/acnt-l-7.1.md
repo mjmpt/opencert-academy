@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-7.1]
 lang: en
 title: "Device planes: management, control and user"
-summary: "['Management serves administrators and device services.', 'Control computes topology, tables and paths.', 'User plane forwards traffic at speed.', 'Planes fail independently with distinct accents.', 'Name the plane, then choose evidence and fix.']"
+summary: "Management serves administrators and device services. Control computes topology, tables and paths. User plane forwards traffic at speed. Planes fail independently with distinct accents. Name the plane, then choose evidence and fix."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.1Q/6047/

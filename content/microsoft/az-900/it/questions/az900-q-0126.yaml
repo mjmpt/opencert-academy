@@ -4,13 +4,13 @@ lang: it
 scenario: "Un'azienda desidera un servizio cloud per memorizzare utenti e gruppi ed effettuare l'accesso a Microsoft 365 e ad applicazioni SaaS."
 question: "Quale servizio è adatto?"
 options:
-  - { id: a, text: "Microsoft Entra ID" }
+  - { id: a, text: "Azure Policy" }
   - { id: b, text: "Azure Key Vault" }
-  - { id: c, text: "Azure Policy" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Microsoft Entra ID" }
 explanation:
   correct: "Microsoft Entra ID è il servizio cloud di gestione delle identità e degli accessi di Microsoft."
   wrong:
+    a: "Regole per le risorse."
     b: "Memorizza segreti."
-    c: "Regole per le risorse."
-    d: "Risoluzione dei nomi."
+    c: "Risoluzione dei nomi."

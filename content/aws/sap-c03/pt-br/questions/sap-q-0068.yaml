@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Servidores de aplicativo privados precisam de saída para a internet apenas para correções de sistema operacional e downloads de pacotes. Nenhum acesso de entrada pela internet é pretendido."
 question: "Qual dispositivo oferece este caminho somente de saída a partir de sub-redes privadas?"
 options:
-  - { id: a, text: "Um internet gateway anexado diretamente à tabela de rotas privada" }
-  - { id: b, text: "Um NAT gateway numa sub-rede pública da mesma zona" }
-  - { id: c, text: "Um Gateway Load Balancer na sub-rede privada" }
-  - { id: d, text: "Uma conexão de peering de VPC para uma VPC pública" }
+  - { id: a, text: "Uma conexão de peering de VPC para uma VPC pública" }
+  - { id: b, text: "Um internet gateway anexado diretamente à tabela de rotas privada" }
+  - { id: c, text: "Um NAT gateway numa sub-rede pública da mesma zona" }
+  - { id: d, text: "Um Gateway Load Balancer na sub-rede privada" }
 explanation:
   correct: "NAT gateways traduzem conexões privadas iniciadas para fora, para a internet, e devolvem as respostas, sem expor a iniciação de entrada às instâncias."
   wrong:
-    a: "Uma rota de internet gateway tornaria a sub-rede pública, contrariando o projeto."
-    c: "Gateway Load Balancers inserem appliances e não oferecem tradução de saída por NAT."
-    d: "O peering para uma VPC pública, por si só, não oferece saída controlada para a internet."
+    a: "O peering para uma VPC pública, por si só, não oferece saída controlada para a internet."
+    b: "Uma rota de internet gateway tornaria a sub-rede pública, contrariando o projeto."
+    d: "Gateway Load Balancers inserem appliances e não oferecem tradução de saída por NAT."

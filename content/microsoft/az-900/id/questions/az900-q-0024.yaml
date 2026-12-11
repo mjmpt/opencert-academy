@@ -6,14 +6,14 @@ scenario: >
 question: >
   Jenis layanan cloud manakah yang paling sesuai?
 options:
-  - { id: a, text: "Infrastructure as a service (IaaS)" }
-  - { id: b, text: "Platform as a service (PaaS)" }
-  - { id: c, text: "Software as a service (SaaS)" }
-  - { id: d, text: "Private cloud" }
+  - { id: a, text: "Platform as a service (PaaS)" }
+  - { id: b, text: "Private cloud" }
+  - { id: c, text: "Infrastructure as a service (IaaS)" }
+  - { id: d, text: "Software as a service (SaaS)" }
 explanation:
   correct: >
     SaaS menyediakan aplikasi yang sudah jadi, seperti email dan rapat Microsoft 365, yang dapat dimasuki oleh pengguna. Penyedia menjalankan segala sesuatu yang lainnya.
   wrong:
-    a: IaaS berarti menginstal dan menambal server email pada VM, yang tidak dapat dilakukan oleh tim tersebut.
-    b: PaaS adalah untuk menjalankan kode Anda sendiri pada platform yang dikelola, bukan untuk membeli email yang sudah jadi.
-    d: Private cloud adalah model penyebaran, dan itu akan memerlukan manajemen internal terbanyak.
+    a: PaaS adalah untuk menjalankan kode Anda sendiri pada platform yang dikelola, bukan untuk membeli email yang sudah jadi.
+    b: Private cloud adalah model penyebaran, dan itu akan memerlukan manajemen internal terbanyak.
+    c: IaaS berarti menginstal dan menambal server email pada VM, yang tidak dapat dilakukan oleh tim tersebut.

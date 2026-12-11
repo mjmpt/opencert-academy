@@ -3,7 +3,7 @@ id: dbx-l-6.3
 exam: dbx-genai
 lang: pt-br
 title: "Avaliar desempenho de agentes com pontuação e tracing do MLflow"
-summary: "['Falhas de agentes vivem em etapas que respostas finais escondem.', 'Traces do MLflow tornam escolhas e argumentos de ferramentas evidência inspecionável.', 'Pontuadores de desfecho, trajetória e etapa capturam classes diferentes de falha.', 'A avaliação executa o agente, captura traces e pontua por versão.', 'Traces de incidentes se tornam casos de regressão com expectativas de trajetória.']"
+summary: "Falhas de agentes vivem em etapas que respostas finais escondem. Traces do MLflow tornam escolhas e argumentos de ferramentas evidência inspecionável. Pontuadores de desfecho, trajetória e etapa capturam classes diferentes de falha. A avaliação executa o agente, captura traces e pontua por versão. Traces de incidentes se tornam casos de regressão com expectativas de trajetória."
 ---
 ## Cenário
 

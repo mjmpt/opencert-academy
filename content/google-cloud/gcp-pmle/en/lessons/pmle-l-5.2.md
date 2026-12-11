@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-5.2]
 lang: en
 title: "Automating retraining: schedules, drift triggers and quality triggers"
-summary: "['Schedules set the retraining freshness floor.', 'Drift alerts open investigations, not promotions.', 'Fresh label decay is decisive evidence.', 'Guardrails separate signal from transient noise.', 'Gates retain authority after any trigger fires.']"
+summary: "Schedules set the retraining freshness floor. Drift alerts open investigations, not promotions. Fresh label decay is decisive evidence. Guardrails separate signal from transient noise. Gates retain authority after any trigger fires."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction

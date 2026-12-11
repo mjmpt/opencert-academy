@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.5]
 lang: en
 title: "Using Databricks features to control LLM costs"
-summary: "['Cost control begins with attribution by cause and identity.', 'Context, history, and depth discipline reduce prompt tokens safely.', 'Retry storms signal reliability defects that multiply spend.', 'Rate limits contain bursts per identity without punishing legitimate users.', 'Verification metrics prove each lever addressed its attributed cause.']"
+summary: "Cost control begins with attribution by cause and identity. Context, history, and depth discipline reduce prompt tokens safely. Retry storms signal reliability defects that multiply spend. Rate limits contain bursts per identity without punishing legitimate users. Verification metrics prove each lever addressed its attributed cause."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis

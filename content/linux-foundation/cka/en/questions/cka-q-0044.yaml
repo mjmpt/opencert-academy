@@ -11,15 +11,15 @@ scenario: "Under memory pressure BestEffort pods evict before Burstable neighbou
 question: "What ordering principle explains the victims?"
 options:
   - { id: a, text: "Random node choice by kubelet" }
-  - { id: b, text: "QoS class derived from requests and limits determines eviction priority" }
-  - { id: c, text: "Alphabetical pod name order" }
+  - { id: b, text: "Alphabetical pod name order" }
+  - { id: c, text: "QoS class derived from requests and limits determines eviction priority" }
   - { id: d, text: "Creation timestamp order always" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Guaranteed, Burstable, and BestEffort classes order eviction under pressure, with BestEffort first."
   wrong:
     a: "Kubelet eviction follows QoS and usage relative to requests deterministically."
-    c: "Names carry no eviction semantics."
+    b: "Names carry no eviction semantics."
     d: "Age influences tie handling at most, not class ordering."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/

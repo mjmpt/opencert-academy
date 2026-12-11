@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.3]
 lang: en
 title: "Selecting chunking strategy from model and retrieval evaluation"
-summary: "['Chunking selection is an empirical comparison on labelled retrieval.', 'Model bounds eliminate designs before metrics are compared.', 'Miss profiles point at the matching corrective strategy.', 'Parent child repair suits context starvation from small chunks.', 'The decision record preserves evidence for later corpus changes.']"
+summary: "Chunking selection is an empirical comparison on labelled retrieval. Model bounds eliminate designs before metrics are compared. Miss profiles point at the matching corrective strategy. Parent child repair suits context starvation from small chunks. The decision record preserves evidence for later corpus changes."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality

@@ -4,13 +4,13 @@ lang: id
 scenario: "Admin mendapatkan hak admin hanya selama satu jam yang mereka butuhkan untuk melakukan perubahan."
 question: "Prinsip Zero Trust manakah yang diterapkan?"
 options:
-  - { id: a, text: "Verify explicitly" }
+  - { id: a, text: "Assume breach" }
   - { id: b, text: "Use least privilege access" }
-  - { id: c, text: "Assume breach" }
-  - { id: d, text: "Consumption-based model" }
+  - { id: c, text: "Consumption-based model" }
+  - { id: d, text: "Verify explicitly" }
 explanation:
   correct: "Least privilege mencakup akses just-in-time dan just-enough."
   wrong:
-    a: "Tentang autentikasi dengan semua sinyal."
-    c: "Tentang membatasi radius dampak dan mendeteksi ancaman."
-    d: "Model penetapan harga."
+    a: "Tentang membatasi radius dampak dan mendeteksi ancaman."
+    c: "Model penetapan harga."
+    d: "Tentang autentikasi dengan semua sinyal."

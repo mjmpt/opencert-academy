@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-5.5]
 lang: en
 title: "Final assessment report: adjudication, ratings and assurance limits"
-summary: "['Final ratings change only on qualifying evidence.', 'Dissent is recorded, not erased.', 'Period logic prevents retrospective rewriting.', 'Version control protects report reliance.', 'Reports feed authorization, correction and monitoring.']"
+summary: "Final ratings change only on qualifying evidence. Dissent is recorded, not erased. Period logic prevents retrospective rewriting. Version control protects report reliance. Reports feed authorization, correction and monitoring."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

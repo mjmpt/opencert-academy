@@ -4,13 +4,13 @@ lang: es
 scenario: "Un usuario que llama dice que la red está caída. Todavía no se ha registrado ningún dispositivo, error ni momento del incidente."
 question: "¿Cuál es la mejor primera acción del servicio de asistencia?"
 options:
-  - { id: a, text: "Identificar la tarea exacta que falla, el usuario, el dispositivo y el texto del error" }
+  - { id: a, text: "Cerrar el ticket como error del usuario" }
   - { id: b, text: "Reemplazar el switch principal de inmediato" }
-  - { id: c, text: "Reiniciar todos los servidores del edificio" }
-  - { id: d, text: "Cerrar el ticket como error del usuario" }
+  - { id: c, text: "Identificar la tarea exacta que falla, el usuario, el dispositivo y el texto del error" }
+  - { id: d, text: "Reiniciar todos los servidores del edificio" }
 explanation:
   correct: "La identificación precisa del problema crea un ticket verificable antes de iniciar teorías o cambios."
   wrong:
+    a: "Culpar sin evidencia daña la confianza y pasa por alto fallas reales."
     b: "Reemplazar hardware sin evidencia del alcance desperdicia piezas y tiempo."
-    c: "Los reinicios masivos destruyen evidencia y ponen en riesgo otros servicios."
-    d: "Culpar sin evidencia daña la confianza y pasa por alto fallas reales."
+    d: "Los reinicios masivos destruyen evidencia y ponen en riesgo otros servicios."

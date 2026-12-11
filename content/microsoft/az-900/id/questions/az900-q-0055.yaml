@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang arsitek menghitung ukuran VM, disk, dan jam yang sama di kalkulator harga untuk dua wilayah (region). Perkiraan bulanan di satu wilayah jauh lebih tinggi daripada di wilayah lain, meskipun tidak ada hal lain yang berubah."
 question: "Apa yang menjelaskan perbedaan tersebut?"
 options:
-  - { id: a, text: "Geografi: harga untuk layanan yang sama dapat berbeda antarwilayah" }
-  - { id: b, text: "Kalkulator harga menambahkan margin acak ke setiap perkiraan" }
+  - { id: a, text: "Kalkulator harga menambahkan margin acak ke setiap perkiraan" }
+  - { id: b, text: "Grup sumber daya di beberapa wilayah memiliki biaya bulanan" }
   - { id: c, text: "Satu wilayah mengenakan biaya untuk data masuk dan wilayah lain tidak" }
-  - { id: d, text: "Grup sumber daya di beberapa wilayah memiliki biaya bulanan" }
+  - { id: d, text: "Geografi: harga untuk layanan yang sama dapat berbeda antarwilayah" }
 explanation:
   correct: "Geografi adalah salah satu faktor yang memengaruhi biaya. Daya, tenaga kerja, pajak, dan permintaan berbeda di setiap lokasi, sehingga sumber daya yang sama dapat lebih mahal di satu wilayah daripada di wilayah lain."
   wrong:
-    b: "Kalkulator menggunakan harga yang dipublikasikan. Kalkulator tidak menambahkan margin acak."
+    a: "Kalkulator menggunakan harga yang dipublikasikan. Kalkulator tidak menambahkan margin acak."
+    b: "Grup sumber daya adalah wadah gratis di setiap wilayah."
     c: "Transfer data masuk umumnya gratis di semua wilayah."
-    d: "Grup sumber daya adalah wadah gratis di setiap wilayah."

@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-4.2]
 lang: en
 title: "Configuring inference compute: machine types, accelerators and co hosting"
-summary: "['Larger machines can lower total serving cost.', 'Unit cost at target latency decides shapes.', 'Accelerator value is workload specific.', 'Headroom policy protects peak behaviour.', 'Co hosting trades isolation for utilisation.']"
+summary: "Larger machines can lower total serving cost. Unit cost at target latency decides shapes. Accelerator value is workload specific. Headroom policy protects peak behaviour. Co hosting trades isolation for utilisation."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute

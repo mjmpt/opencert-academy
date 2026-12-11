@@ -10,15 +10,15 @@ lang: en
 scenario: "A peer entry carries both namespaceSelector and podSelector."
 question: "How do the selectors combine?"
 options:
-  - { id: a, text: "Either selector matching suffices" }
-  - { id: b, text: "Both must match, pods in labelled namespaces carrying labelled pods" }
+  - { id: a, text: "Both must match, pods in labelled namespaces carrying labelled pods" }
+  - { id: b, text: "Either selector matching suffices" }
   - { id: c, text: "Namespace selector overrides pod selector" }
   - { id: d, text: "Pod selector restricts namespaces list instead" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Combined peers are conjunctive: namespace labels and pod labels must both match."
   wrong:
-    a: "Disjunction would widen access far beyond the intended application peer."
+    b: "Disjunction would widen access far beyond the intended application peer."
     c: "Neither selector overrides the other in combined peers."
     d: "Pod selectors select pods, namespaces remain via namespace selector."
 sources:

@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang Owner mencoba menghapus resource group yang memiliki CanNotDelete lock."
 question: "Apa yang terjadi?"
 options:
-  - { id: a, text: "Owner dapat melewati lock" }
-  - { id: b, text: "Grup tersebut akan dihapus setelah 7 hari" }
-  - { id: c, text: "Hanya sumber daya tanpa tag yang dihapus" }
-  - { id: d, text: "Penghapusan gagal sampai seseorang dengan izin menghapus lock tersebut" }
+  - { id: a, text: "Hanya sumber daya tanpa tag yang dihapus" }
+  - { id: b, text: "Penghapusan gagal sampai seseorang dengan izin menghapus lock tersebut" }
+  - { id: c, text: "Grup tersebut akan dihapus setelah 7 hari" }
+  - { id: d, text: "Owner dapat melewati lock" }
 explanation:
   correct: "Lock berlaku untuk semua pengguna, termasuk Owner, dan harus dihapus terlebih dahulu."
   wrong:
-    a: "Lock berlaku untuk setiap orang."
-    b: "Tidak ada penundaan seperti itu."
-    c: "Bukan cara kerja lock."
+    a: "Bukan cara kerja lock."
+    c: "Tidak ada penundaan seperti itu."
+    d: "Lock berlaku untuk setiap orang."

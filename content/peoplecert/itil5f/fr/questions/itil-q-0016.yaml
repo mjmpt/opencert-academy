@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un service de bureau passe du traitement transactionnel de tickets à des ateliers conjoints de planification et à des cibles partagées de résultat avec son client. La revue demande comment la relation a changé."
 question: "Quelle description convient ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Elle reste une relation élémentaire, car des tickets existent toujours" }
+  - { id: a, text: "Le type de relation n'affecte jamais la valeur" }
   - { id: b, text: "Elle est devenue plus collaborative, avec une planification conjointe et une responsabilité partagée des résultats au-delà de la simple fourniture de service" }
-  - { id: c, text: "La collaboration signifie que le client exploite maintenant le service seul" }
-  - { id: d, text: "Le type de relation n'affecte jamais la valeur" }
+  - { id: c, text: "Elle reste une relation élémentaire, car des tickets existent toujours" }
+  - { id: d, text: "La collaboration signifie que le client exploite maintenant le service seul" }
 explanation:
   correct: "Les relations vont de l'élémentaire à la coopérative puis à la collaborative. Une planification conjointe et des cibles partagées de résultat marquent l'extrémité collaborative."
   wrong:
-    a: "Le traitement de tickets peut exister dans tout type de relation. Le modèle de planification et de responsabilité décide de la classification."
-    c: "La collaboration partage la responsabilité. Elle ne transfère pas par défaut l'exploitation au client."
-    d: "La profondeur de la relation affecte directement la confiance, l'amélioration et la co-création de valeur."
+    a: "La profondeur de la relation affecte directement la confiance, l'amélioration et la co-création de valeur."
+    c: "Le traitement de tickets peut exister dans tout type de relation. Le modèle de planification et de responsabilité décide de la classification."
+    d: "La collaboration partage la responsabilité. Elle ne transfère pas par défaut l'exploitation au client."

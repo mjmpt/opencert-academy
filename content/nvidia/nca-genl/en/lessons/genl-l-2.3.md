@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-2.3]
 lang: en
 title: "Visualising analysis results clearly"
-summary: "['Chart choice is claim choice: comparison, trend, relationship, distribution, or exact values.', 'Bars start at zero; every chart states units, population, and window.', 'Titles carry the honest claim; annotations mark the segment under discussion.', 'Estimates from samples need counts and uncertainty beside the visual pattern.', 'Reproducible chart code and data lineage make figures auditable artefacts.']"
+summary: "Chart choice is claim choice: comparison, trend, relationship, distribution, or exact values. Bars start at zero; every chart states units, population, and window. Titles carry the honest claim; annotations mark the segment under discussion. Estimates from samples need counts and uncertainty beside the visual pattern. Reproducible chart code and data lineage make figures auditable artefacts."
 origin: ai-draft
 sources:
   - url: https://www.nist.gov/itl/ai-risk-management-framework

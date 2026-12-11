@@ -4,13 +4,13 @@ lang: id
 scenario: "Aplikasi web secara otomatis mengganti instans yang gagal dan mengirimkan peringatan kepada tim, tanpa langkah manual."
 question: "Bagian mana dari kemampuan pengelolaan yang ditunjukkan oleh hal ini?"
 options:
-  - { id: a, text: "Pengelolaan di awan melalui portal" }
+  - { id: a, text: "Penetapan harga berbasis konsumsi" }
   - { id: b, text: "Tata kelola dengan kebijakan" }
-  - { id: c, text: "Penetapan harga berbasis konsumsi" }
+  - { id: c, text: "Pengelolaan di awan melalui portal" }
   - { id: d, text: "Pengelolaan awan: pemantauan otomatis dan penyembuhan mandiri (self-healing)" }
 explanation:
   correct: "Pengelolaan awan mencakup penskalaan otomatis, penggantian sumber daya yang gagal, dan pemberitahuan pada metrik."
   wrong:
-    a: "Penggunaan alat manual."
+    a: "Tentang biaya."
     b: "Tentang kepatuhan."
-    c: "Tentang biaya."
+    c: "Penggunaan alat manual."

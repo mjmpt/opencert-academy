@@ -7,13 +7,13 @@ question: >
   Layanan mana yang harus digunakan oleh perusahaan?
 options:
   - { id: a, text: "Microsoft Entra Domain Services" }
-  - { id: b, text: "Microsoft Entra Conditional Access" }
-  - { id: c, text: "Azure role-based access control" }
-  - { id: d, text: "Microsoft Entra B2B collaboration" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Entra B2B collaboration" }
+  - { id: d, text: "Microsoft Entra Conditional Access" }
 explanation:
   correct: >
     Microsoft Entra Domain Services menyediakan layanan domain terkelola seperti penggabungan domain (domain join), Group Policy, LDAP, dan autentikasi Kerberos atau NTLM, tanpa menjalankan domain controller Anda sendiri.
   wrong:
-    b: Conditional Access menetapkan kondisi masuk. Ini tidak menyediakan domain atau Kerberos.
-    c: Azure RBAC mengontrol siapa yang dapat mengelola sumber daya Azure. Ini bukan layanan domain.
-    d: Kolaborasi B2B mengundang pengguna eksternal sebagai tamu. Ini tidak menggabungkan server ke domain.
+    b: Azure RBAC mengontrol siapa yang dapat mengelola sumber daya Azure. Ini bukan layanan domain.
+    c: Kolaborasi B2B mengundang pengguna eksternal sebagai tamu. Ini tidak menggabungkan server ke domain.
+    d: Conditional Access menetapkan kondisi masuk. Ini tidak menyediakan domain atau Kerberos.

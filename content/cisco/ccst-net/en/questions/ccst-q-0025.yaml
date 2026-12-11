@@ -10,16 +10,16 @@ scenario: "A technician sorts a box of leads. One plug is wide with eight spring
 question: "Which connector and use match that plug?"
 options:
   - { id: a, text: "RJ-45 for Ethernet patch cords" }
-  - { id: b, text: "RJ-11 for telephone handsets" }
-  - { id: c, text: "F connector for cable television" }
-  - { id: d, text: "LC connector for fibre" }
+  - { id: b, text: "F connector for cable television" }
+  - { id: c, text: "LC connector for fibre" }
+  - { id: d, text: "RJ-11 for telephone handsets" }
 answer: [a]
 explanation:
   correct: "The wide eight contact modular plug is RJ-45, used on twisted pair Ethernet patch cords."
   wrong:
-    b: "RJ-11 is narrower for telephone lines."
-    c: "F connectors screw onto coax in television plant."
-    d: "LC is a small fibre optical connector, not a copper modular plug."
+    b: "F connectors screw onto coax in television plant."
+    c: "LC is a small fibre optical connector, not a copper modular plug."
+    d: "RJ-11 is narrower for telephone lines."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc894.txt
     title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"

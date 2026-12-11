@@ -3,7 +3,7 @@ id: dbx-l-1.5
 exam: dbx-genai
 lang: pt-br
 title: "Definir e ordenar ferramentas para raciocínio em várias etapas"
-summary: "['Raciocínio em várias etapas é um conjunto de ferramentas com contrato em ordem de dependência.', 'Uma etapa que precisa de um valor deve executar depois da etapa que produz esse valor.', 'Entregas estruturadas preservam identificadores e evitam desvio por paráfrase.', 'Redação e ação vêm por último, depois de evidência e verificações completas.', 'Uma única chamada de modelo em um salto é o modo de falha que este padrão de desenho evita.']"
+summary: "Raciocínio em várias etapas é um conjunto de ferramentas com contrato em ordem de dependência. Uma etapa que precisa de um valor deve executar depois da etapa que produz esse valor. Entregas estruturadas preservam identificadores e evitam desvio por paráfrase. Redação e ação vêm por último, depois de evidência e verificações completas. Uma única chamada de modelo em um salto é o modo de falha que este padrão de desenho evita."
 ---
 ## Cenário
 

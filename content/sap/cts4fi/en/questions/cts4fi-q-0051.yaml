@@ -11,15 +11,15 @@ scenario: "Returned goods require a customer correction document."
 question: "Which document type relationship preserves audit clarity?"
 options:
   - { id: a, text: "Edit the original invoice amounts directly" }
-  - { id: b, text: "Post a linked credit memo as a new negative receivable document" }
-  - { id: c, text: "Delete the original invoice from history" }
+  - { id: b, text: "Delete the original invoice from history" }
+  - { id: c, text: "Post a linked credit memo as a new negative receivable document" }
   - { id: d, text: "Block the customer master account" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Credit memos post corrections as linked documents preserving original history."
   wrong:
     a: "Posted documents are corrected by documents, not edits."
-    c: "Deletion destroys the audit trail corrections must preserve."
+    b: "Deletion destroys the audit trail corrections must preserve."
     d: "Master blocks do not correct receivable balances."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing

@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une nouvelle loi sur les données augmente le coût du stockage des dossiers clients à l'étranger. Une revue de service doit classer cette influence sur les quatre dimensions."
 question: "Comment cette influence est-elle classée ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Un facteur interne à l'intérieur de l'information et de la technologie seulement" }
-  - { id: b, text: "Un facteur externe politique et légal qui peut influencer plusieurs dimensions, y compris les partenaires, la technologie et les processus" }
-  - { id: c, text: "Une préférence personnelle de l'équipe de conformité" }
-  - { id: d, text: "Un facteur sans rapport, car les fournisseurs traitent la loi" }
+  - { id: a, text: "Un facteur sans rapport, car les fournisseurs traitent la loi" }
+  - { id: b, text: "Une préférence personnelle de l'équipe de conformité" }
+  - { id: c, text: "Un facteur interne à l'intérieur de l'information et de la technologie seulement" }
+  - { id: d, text: "Un facteur externe politique et légal qui peut influencer plusieurs dimensions, y compris les partenaires, la technologie et les processus" }
 explanation:
   correct: "Les facteurs PESTLE sont des influences externes : politiques, économiques, sociales, technologiques, légales et environnementales. Une loi sur les données est légale et se propage entre les dimensions."
   wrong:
-    a: "Les facteurs externes naissent hors de l'organisation. Ils ne siègent pas à l'intérieur d'une seule dimension."
-    c: "Les lois obligent l'organisation et contraignent tout autant les fournisseurs et les conceptions."
-    d: "Le traitement par le fournisseur ne supprime pas la responsabilité de l'organisation en matière de conformité légale."
+    a: "Le traitement par le fournisseur ne supprime pas la responsabilité de l'organisation en matière de conformité légale."
+    b: "Les lois obligent l'organisation et contraignent tout autant les fournisseurs et les conceptions."
+    c: "Les facteurs externes naissent hors de l'organisation. Ils ne siègent pas à l'intérieur d'une seule dimension."

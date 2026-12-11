@@ -5,12 +5,12 @@ scenario: "يريد مسؤول جديد طريقة رسومية تعتمد عل�
 question: "ما هي الأداة المناسبة؟"
 options:
   - { id: a, text: "Azure CLI" }
-  - { id: b, text: "مدخل Azure (The Azure portal)" }
-  - { id: c, text: "ملف قالب ARM بصيغة JSON" }
-  - { id: d, text: "AzCopy" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "مدخل Azure (The Azure portal)" }
+  - { id: d, text: "ملف قالب ARM بصيغة JSON" }
 explanation:
   correct: "مدخل Azure هو وحدة تحكم رسومية تعتمد على الويب وتتضمن لوحات مؤشرات."
   wrong:
     a: "سطر أوامر."
-    c: "تعليمات برمجية."
-    d: "نسخ البيانات."
+    b: "نسخ البيانات."
+    d: "تعليمات برمجية."

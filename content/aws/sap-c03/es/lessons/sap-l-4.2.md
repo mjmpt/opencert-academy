@@ -3,7 +3,7 @@ id: sap-l-4.2
 exam: sap-c03
 lang: es
 title: "Diseño de arquitecturas de recuperación ante desastres: RTO, RPO y las cuatro estrategias de DR"
-summary: "['RTO acota el tiempo de inactividad; RPO acota la pérdida de datos.', 'Las estrategias más baratas intercambian recuperación más larga por menor coste corriente.', 'Pilot light, warm standby y active active forman un espectro de coste.', 'La medición del retardo fija el RPO honesto.', 'Una DR no probada es una DR supuesta, que no es DR en absoluto.']"
+summary: "RTO acota el tiempo de inactividad; RPO acota la pérdida de datos. Las estrategias más baratas intercambian recuperación más larga por menor coste corriente. Pilot light, warm standby y active active forman un espectro de coste. La medición del retardo fija el RPO honesto. Una DR no probada es una DR supuesta, que no es DR en absoluto."
 ---
 
 ## Escenario

@@ -12,15 +12,15 @@ question: "Which Service type fits?"
 options:
   - { id: a, text: "LoadBalancer exposing a public address" }
   - { id: b, text: "ClusterIP as the internal default" }
-  - { id: c, text: "NodePort opening every node externally" }
-  - { id: d, text: "ExternalName aliasing a cloud hostname" }
+  - { id: c, text: "ExternalName aliasing a cloud hostname" }
+  - { id: d, text: "NodePort opening every node externally" }
 answer: [b]
 explanation:
   correct: "ClusterIP allocates an internal virtual IP and DNS name reachable only inside the cluster."
   wrong:
     a: "LoadBalancer scopes reachability to external clients unnecessarily."
-    c: "NodePort publishes on all nodes beyond cluster boundaries."
-    d: "ExternalName aliases external DNS names rather than internal pod backends."
+    c: "ExternalName aliases external DNS names rather than internal pod backends."
+    d: "NodePort publishes on all nodes beyond cluster boundaries."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/
     title: "Service (Kubernetes)"

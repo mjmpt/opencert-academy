@@ -10,18 +10,18 @@ lang: en
 scenario: "You store product records in a std::vector<Product> and update the second element's price by index."
 question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n#include <string>\n#include <vector>\n\nstruct Product {\n    std::string name;\n    int price;\n};\n\nint main() {\n    std::vector<Product> items;\n    items.push_back({\"Pen\", 2});\n    items.push_back({\"Book\", 15});\n    items[1].price += 5;\n    std::cout << items.size() << \" \" << items[1].name << \" \" << items[1].price << \"\\n\";\n    return 0;\n}\n```"
 options:
-  - { id: a, text: "2 Book 20" }
-  - { id: b, text: "2 Pen 7" }
-  - { id: c, text: "1 Book 20" }
-  - { id: d, text: "2 Book 15" }
+  - { id: a, text: "2 Pen 7" }
+  - { id: b, text: "2 Book 15" }
+  - { id: c, text: "2 Book 20" }
+  - { id: d, text: "1 Book 20" }
 answer:
-  - a
+  - c
 explanation:
   correct: "Two Product elements are pushed into items (size is 2). Zero-based index 1 refers to the second element (Book), and += 5 increases its price from 15 to 20."
   wrong:
-    b: "Pen is at index 0, not index 1."
-    c: "Two elements were pushed, so items.size() is 2, not 1."
-    d: "items[1] returns a mutable reference to the element in the vector, so += 5 updates its price to 20."
+    a: "Pen is at index 0, not index 1."
+    b: "items[1] returns a mutable reference to the element in the vector, so += 5 updates its price to 20."
+    d: "Two elements were pushed, so items.size() is 2, not 1."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: "vector class | Microsoft Learn"

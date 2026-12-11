@@ -14,17 +14,17 @@ scenario: >
 question: >
   What should they use?
 options:
-  - { id: a, text: "ARM templates or Bicep files (infrastructure as code)" }
-  - { id: b, text: "Resource locks" }
+  - { id: a, text: "Resource locks" }
+  - { id: b, text: "ARM templates or Bicep files (infrastructure as code)" }
   - { id: c, text: "Azure Advisor recommendations" }
   - { id: d, text: "Tags on each resource" }
-answer: [a]
+answer: [b]
 explanation:
   correct: >
     ARM templates and Bicep declare the resources you want in a file. Azure
     Resource Manager deploys them in a consistent, repeatable way.
   wrong:
-    b: Locks stop deletion or changes. They do not build environments.
+    a: Locks stop deletion or changes. They do not build environments.
     c: Advisor suggests improvements to existing resources; it does not deploy anything.
     d: Tags label resources for cost and organization. They do not describe or deploy infrastructure.
 

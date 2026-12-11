@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Administrator benoetigt ein allgemeines Speicherkonto fuer Blobs, Dateien, Warteschlangen und Tabellen mit allen Redundanzoptionen."
 question: "Welcher Kontotyp wird empfohlen?"
 options:
-  - { id: a, text: "Standard-Universell v2" }
-  - { id: b, text: "Premium-Seitenblobs" }
-  - { id: c, text: "Premium-Dateifreigaben" }
-  - { id: d, text: "Premium-Blockblobs" }
-answer: [a]
+  - { id: a, text: "Premium-Seitenblobs" }
+  - { id: b, text: "Standard-Universell v2" }
+  - { id: c, text: "Premium-Blockblobs" }
+  - { id: d, text: "Premium-Dateifreigaben" }
+answer: [b]
 explanation:
   correct: "Standard-Universell v2 unterstuetzt alle Kerndienste und ist die uebliche Wahl."
   wrong:
-    b: "Nur Seitenblobs."
-    c: "Nur Dateien."
-    d: "Nur Blockblobs."
+    a: "Nur Seitenblobs."
+    c: "Nur Blockblobs."
+    d: "Nur Dateien."

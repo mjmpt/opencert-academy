@@ -5,12 +5,12 @@ scenario: "Um banco mantém os sistemas centrais no próprio datacenter e roda s
 question: "Qual é o modelo de nuvem?"
 options:
   - { id: a, text: "Nuvem híbrida" }
-  - { id: b, text: "Só nuvem pública" }
-  - { id: c, text: "Só nuvem privada" }
-  - { id: d, text: "Nuvem comunitária" }
+  - { id: b, text: "Só nuvem privada" }
+  - { id: c, text: "Nuvem comunitária" }
+  - { id: d, text: "Só nuvem pública" }
 explanation:
   correct: "A nuvem híbrida combina ambientes públicos e privados que funcionam juntos."
   wrong:
-    b: "Parte do ambiente é local."
-    c: "O site roda numa nuvem pública."
-    d: "É compartilhada por organizações com necessidades comuns, o que não é descrito aqui."
+    b: "O site roda numa nuvem pública."
+    c: "É compartilhada por organizações com necessidades comuns, o que não é descrito aqui."
+    d: "Parte do ambiente é local."

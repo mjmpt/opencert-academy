@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-3.1]
 lang: en
 title: "Storage trade offs: consistency, query shape, scale and cost patterns"
-summary: "['Consistency sits on a priced spectrum from strong to eventual.', 'Indexes, row keys, and partitions each make different questions cheap.', 'Every store hits a ceiling first; name it in the design.', 'Billing units follow mechanics and belong in selection.', 'Splitting stores by trade off beats stretching one store across all shapes.']"
+summary: "Consistency sits on a priced spectrum from strong to eventual. Indexes, row keys, and partitions each make different questions cheap. Every store hits a ceiling first; name it in the design. Billing units follow mechanics and belong in selection. Splitting stores by trade off beats stretching one store across all shapes."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/sql/docs/postgres/introduction

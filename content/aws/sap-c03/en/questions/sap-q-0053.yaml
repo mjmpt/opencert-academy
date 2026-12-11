@@ -10,15 +10,15 @@ scenario: "Data residency rules approve Region A only. A compliant primary datab
 question: "What is wrong with the residency design?"
 options:
   - { id: a, text: "The primary database Region alone determines residency for all copies" }
-  - { id: b, text: "Every copy location counts, so backup and log copies in unapproved Regions breach residency even with a compliant primary" }
-  - { id: c, text: "Backups are exempt from residency rules in all frameworks" }
+  - { id: b, text: "Backups are exempt from residency rules in all frameworks" }
+  - { id: c, text: "Every copy location counts, so backup and log copies in unapproved Regions breach residency even with a compliant primary" }
   - { id: d, text: "Logs never contain regulated data and need no placement control" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Residency governs where data copies reside, including backups, replicas and logs, so each copy location must be approved and governed."
   wrong:
     a: "Residency statements that name only the primary hide non compliant copies."
-    c: "Backups containing regulated data remain regulated data wherever vaults sit."
+    b: "Backups containing regulated data remain regulated data wherever vaults sit."
     d: "Logs can contain identifiers and request data, so their placement matters."
 sources:
   - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html

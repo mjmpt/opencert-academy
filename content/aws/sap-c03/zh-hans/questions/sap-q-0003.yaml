@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "门户必须在无手工重建下承受一可用区故障，并须在商定目标内在第二 Region 恢复，目标每年测试两次。预算不支持在第二 Region 永久加倍生产容量。"
 question: "哪种设计以最低稳态成本满足两要求？"
 options:
-  - { id: a, text: "两 Region 生产活跃活跃，Region 间同步数据库写入" }
+  - { id: a, text: "第二 Region 待机，每年手工构建打补丁一次" }
   - { id: b, text: "单 Region 设计，每夜备份复制到第二 Region，无部署模板" }
-  - { id: c, text: "主 Region Multi AZ 生产，带基础设施模板和经测试备份可部署到第二 Region" }
-  - { id: d, text: "第二 Region 待机，每年手工构建打补丁一次" }
+  - { id: c, text: "两 Region 生产活跃活跃，Region 间同步数据库写入" }
+  - { id: d, text: "主 Region Multi AZ 生产，带基础设施模板和经测试备份可部署到第二 Region" }
 explanation:
   correct: "Multi AZ 放置处理区故障，模板加经测试备份允许在第二 Region 计时重建，而无需为永久加倍生产环境付费。"
   wrong:
-    a: "活跃活跃满足严于所述目标，并使运行成本和复制复杂性翻倍。"
+    a: "手工每年待机漂移离开生产，且无已证明部署时间。"
     b: "无模板和恢复测试备份无法证明恢复时间目标。"
-    d: "手工每年待机漂移离开生产，且无已证明部署时间。"
+    c: "活跃活跃满足严于所述目标，并使运行成本和复制复杂性翻倍。"

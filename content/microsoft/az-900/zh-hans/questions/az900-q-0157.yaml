@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "团队希望每个环境都根据 git 中经过审查的文件构建，而不是通过 portal 点击。"
 question: "这是什么做法？"
 options:
-  - { id: a, text: "基础设施即代码" }
-  - { id: b, text: "共享责任" }
-  - { id: c, text: "无服务器" }
+  - { id: a, text: "无服务器" }
+  - { id: b, text: "基础设施即代码" }
+  - { id: c, text: "共享责任" }
   - { id: d, text: "纵深防御" }
 explanation:
   correct: "基础设施即代码在工具部署的文件中定义基础设施。"
   wrong:
-    b: "关于提供商和客户的职责。"
-    c: "属于计算模型。"
+    a: "属于计算模型。"
+    c: "关于提供商和客户的职责。"
     d: "属于安全模型。"

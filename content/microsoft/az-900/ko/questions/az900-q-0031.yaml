@@ -4,13 +4,13 @@ lang: ko
 scenario: "데이터 보호 책임자가 Azure SQL 데이터베이스, 스토리지 계정, 온프레미스 SQL Server 및 Amazon S3 버킷을 포함하여 고객 세금 ID를 저장하는 모든 위치의 목록을 요청합니다."
 question: "이러한 모든 소스에서 데이터를 검사하고 분류할 수 있는 서비스는 무엇입니까?"
 options:
-  - { id: a, text: "Microsoft Purview" }
+  - { id: a, text: "Azure Monitor" }
   - { id: b, text: "Azure Policy" }
   - { id: c, text: "리소스 잠금" }
-  - { id: d, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
 explanation:
   correct: "Microsoft Purview는 Azure,온프레미스 및 기타 클라우드의 소스를 검사하여 데이터 맵을 구축하고 주민등록번호와 같은 민감한 데이터를 분류합니다."
   wrong:
+    a: "Azure Monitor는 데이터 분류가 아니라 성능 및 상태에 대한 메트릭과 로그를 수집합니다."
     b: "Azure Policy는 허용되는 지역이나 SKU 같은 리소스 설정을 확인합니다. 데이터를 들여다보지 않습니다."
     c: "리소스 잠금은 리소스의 삭제나 변경을 방지합니다. 데이터를 검색하지 않습니다."
-    d: "Azure Monitor는 데이터 분류가 아니라 성능 및 상태에 대한 메트릭과 로그를 수집합니다."

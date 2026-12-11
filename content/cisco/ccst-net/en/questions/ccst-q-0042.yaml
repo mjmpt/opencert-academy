@@ -9,17 +9,17 @@ lang: en
 scenario: "A fibre uplink stays dark. The fitted modules are multimode LC at one end and single mode parts are found in the spares box."
 question: "Which handling rule prevents the likely error?"
 options:
-  - { id: a, text: "Match fibre mode and connector type at both ends and keep polarity correct" }
-  - { id: b, text: "Any LC cord works with any module" }
-  - { id: c, text: "Bend fibre tightly to shorten the run" }
-  - { id: d, text: "Touch connector faces to test cleanliness" }
-answer: [a]
+  - { id: a, text: "Any LC cord works with any module" }
+  - { id: b, text: "Bend fibre tightly to shorten the run" }
+  - { id: c, text: "Touch connector faces to test cleanliness" }
+  - { id: d, text: "Match fibre mode and connector type at both ends and keep polarity correct" }
+answer: [d]
 explanation:
   correct: "Mode, connector, and polarity must agree end to end for a fibre link to carry light correctly."
   wrong:
-    b: "LC shape alone does not guarantee mode compatibility."
-    c: "Tight bends cause loss and can damage fibre."
-    d: "Connector faces must stay clean and untouched by skin oils."
+    a: "LC shape alone does not guarantee mode compatibility."
+    b: "Tight bends cause loss and can damage fibre."
+    c: "Connector faces must stay clean and untouched by skin oils."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc894.txt
     title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"

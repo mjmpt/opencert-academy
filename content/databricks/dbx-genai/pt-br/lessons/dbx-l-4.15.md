@@ -3,7 +3,7 @@ id: dbx-l-4.15
 exam: dbx-genai
 lang: pt-br
 title: "Desenvolver uma interface interativa apropriada para cenários de agente"
-summary: "['Escolha de interface segue onde cada público já trabalha.', 'Databricks Apps hospedam superfícies interativas governadas para a equipe.', 'Integrações de chat precisam de mapeamento de identidade para direitos do espaço de trabalho.', 'APIs conversacionais servem consumidores programáticos, e não usuários humanos de chat.', 'Superfícies variam por público enquanto o backend governado permanece único.']"
+summary: "Escolha de interface segue onde cada público já trabalha. Databricks Apps hospedam superfícies interativas governadas para a equipe. Integrações de chat precisam de mapeamento de identidade para direitos do espaço de trabalho. APIs conversacionais servem consumidores programáticos, e não usuários humanos de chat. Superfícies variam por público enquanto o backend governado permanece único."
 ---
 ## Cenário
 

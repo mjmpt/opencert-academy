@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-4.5]
 lang: en
 title: "Cisco Catalyst Center for configuration, monitoring and management workflows"
-summary: "['Catalyst Center inventories devices and models sites for managed networks.', 'Templates apply consistent configuration to device groups with variables.', 'Assurance monitoring triages health while devices prove mechanism locally.', 'Compliance reports expose configuration drift against golden intent.', 'Traditional CLI remains for exceptions and out of scope devices.']"
+summary: "Catalyst Center inventories devices and models sites for managed networks. Templates apply consistent configuration to device groups with variables. Assurance monitoring triages health while devices prove mechanism locally. Compliance reports expose configuration drift against golden intent. Traditional CLI remains for exceptions and out of scope devices."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc6241.txt

@@ -5,12 +5,12 @@ scenario: "Unidades de um banco querem ampliar o uso de IA. A avaliação de cap
 question: "O que o modelo de capacidade de IA direciona? (Escolha uma.)"
 options:
   - { id: a, text: "Prosseguir em toda parte porque as ferramentas são fortes" }
-  - { id: b, text: "Corrigir os elementos de capacidade mais fracos (regras de dados e amostragem de qualidade) antes de ampliar o escopo" }
+  - { id: b, text: "Avaliar apenas a dimensão de tecnologia" }
   - { id: c, text: "Proibir IA até que todo elemento seja perfeito" }
-  - { id: d, text: "Avaliar apenas a dimensão de tecnologia" }
+  - { id: d, text: "Corrigir os elementos de capacidade mais fracos (regras de dados e amostragem de qualidade) antes de ampliar o escopo" }
 explanation:
   correct: "A avaliação de capacidade encontra o elemento mais fraco. Ampliar o uso antes de corrigir dados e medição escala risco não gerenciado."
   wrong:
     a: "Ferramentas fortes não podem compensar dados descontrolados e saída não medida."
+    b: "A capacidade abrange responsabilidade, dados, ferramentas, habilidades e medição juntos."
     c: "Sequenciamento proporcional vence tanto a imprudência quanto proibições gerais."
-    d: "A capacidade abrange responsabilidade, dados, ferramentas, habilidades e medição juntos."

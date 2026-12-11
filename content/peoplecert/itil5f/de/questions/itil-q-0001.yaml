@@ -4,13 +4,13 @@ lang: de
 scenario: "Eine neue Analystin beziehungsweise ein neuer Analyst schreibt, die Zahlungs-App sei der Service, der Serverraum sei der Service und Verfügbarkeit allein beweise Wert. Die verantwortliche Person für den Service bittet vor einem Workshop um korrigierte Definitionen."
 question: "Welcher Satz von Definitionen ist korrekt?"
 options:
-  - { id: a, text: "Die App selbst ist der Service, Einrichtungen sind der Service und Verfügbarkeit beweist Wert" }
-  - { id: b, text: "Ein Service liefert Wert, indem er Ergebnisse ermöglicht, Nützlichkeit (Utility) beschreibt, was er ermöglicht, und Gewährleistung (Warranty) deckt ab, wie er leistet" }
-  - { id: c, text: "Ein Produkt ist ein Ergebnis, ein Service ist ein Werkzeug und Wert braucht keinen Konsumenten" }
-  - { id: d, text: "Nützlichkeit ersetzt Gewährleistung, wenn Leistung am wichtigsten ist" }
+  - { id: a, text: "Ein Service liefert Wert, indem er Ergebnisse ermöglicht, Nützlichkeit (Utility) beschreibt, was er ermöglicht, und Gewährleistung (Warranty) deckt ab, wie er leistet" }
+  - { id: b, text: "Nützlichkeit ersetzt Gewährleistung, wenn Leistung am wichtigsten ist" }
+  - { id: c, text: "Die App selbst ist der Service, Einrichtungen sind der Service und Verfügbarkeit beweist Wert" }
+  - { id: d, text: "Ein Produkt ist ein Ergebnis, ein Service ist ein Werkzeug und Wert braucht keinen Konsumenten" }
 explanation:
   correct: "Ein Service ermöglicht Ergebnisse. Nützlichkeit deckt die Eignung für den Zweck ab, und Gewährleistung deckt die Absicherung der Leistung ab."
   wrong:
-    a: "Eine Anwendung ist ein Produkt oder eine Ressource, die einen Service unterstützt. Sie ist nicht der Service selbst, und Verfügbarkeit spricht für Gewährleistung, statt allein Wert zu beweisen."
-    c: "Ergebnisse gehören zu Konsumenten. Produkte bündeln Ressourcen für einen Service, und Wert umfasst immer einen Konsumenten, der das Ergebnis beurteilt."
-    d: "Nützlichkeit und Gewährleistung zählen beide. Starke Leistung ohne nützliche Funktion scheitert weiterhin beim Konsumenten."
+    b: "Nützlichkeit und Gewährleistung zählen beide. Starke Leistung ohne nützliche Funktion scheitert weiterhin beim Konsumenten."
+    c: "Eine Anwendung ist ein Produkt oder eine Ressource, die einen Service unterstützt. Sie ist nicht der Service selbst, und Verfügbarkeit spricht für Gewährleistung, statt allein Wert zu beweisen."
+    d: "Ergebnisse gehören zu Konsumenten. Produkte bündeln Ressourcen für einen Service, und Wert umfasst immer einen Konsumenten, der das Ergebnis beurteilt."

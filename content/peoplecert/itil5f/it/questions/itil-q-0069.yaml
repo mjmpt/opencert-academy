@@ -4,13 +4,13 @@ lang: it
 scenario: "Uno strumento redige riassunti dei ticket per gli agenti. Un altro sistema pianifica riparazioni in più passaggi e chiama strumenti da solo. Un manager chiama entrambi AI agentica."
 question: "Quale correzione è giusta?"
 options:
-  - { id: a, text: "Entrambi sono agentici perché entrambi usano AI" }
+  - { id: a, text: "Agentico significa totalmente senza supervisione in tutti i casi" }
   - { id: b, text: "Redigere riassunti è AI generativa che assiste le persone. Pianificare ed eseguire azioni in più passaggi con strumenti è AI agentica" }
   - { id: c, text: "Riassumere è lavoro umano, mai AI" }
-  - { id: d, text: "Agentico significa totalmente senza supervisione in tutti i casi" }
+  - { id: d, text: "Entrambi sono agentici perché entrambi usano AI" }
 explanation:
   correct: "L'AI generativa produce contenuto. L'AI agentica persegue obiettivi attraverso azioni collegate e uso di strumenti, con livelli di supervisione che variano ancora per progettazione."
   wrong:
-    a: "Il termine ombrello AI copre entrambi. Le capacità specifiche differiscono e la governance differisce con esse."
+    a: "Gli agenti possono operare sotto forte controllo umano. L'autonomia è uno spettro, non la definizione."
     c: "L'assistenza al riassunto è un uso generativo standard."
-    d: "Gli agenti possono operare sotto forte controllo umano. L'autonomia è uno spettro, non la definizione."
+    d: "Il termine ombrello AI copre entrambi. Le capacità specifiche differiscono e la governance differisce con esse."

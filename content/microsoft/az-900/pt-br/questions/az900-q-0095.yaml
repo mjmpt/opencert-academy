@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um arquiteto explica do que é formada uma zona de disponibilidade."
 question: "Qual afirmação está correta?"
 options:
-  - { id: a, text: "Um rack num datacenter" }
-  - { id: b, text: "Um ou mais datacenters com energia, refrigeração e rede independentes" }
-  - { id: c, text: "Duas regiões distantes" }
-  - { id: d, text: "Uma rede virtual" }
+  - { id: a, text: "Um ou mais datacenters com energia, refrigeração e rede independentes" }
+  - { id: b, text: "Duas regiões distantes" }
+  - { id: c, text: "Uma rede virtual" }
+  - { id: d, text: "Um rack num datacenter" }
 explanation:
   correct: "Cada zona de disponibilidade é formada por um ou mais datacenters."
   wrong:
-    a: "Pequeno demais."
-    c: "Isso é um par de regiões."
-    d: "É uma construção lógica."
+    b: "Isso é um par de regiões."
+    c: "É uma construção lógica."
+    d: "Pequeno demais."

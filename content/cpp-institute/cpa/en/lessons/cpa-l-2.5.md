@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-2.5]
 lang: en
 title: "Exception hierarchies and the throw() specifier"
-summary: "['Standard exception types form a hierarchy rooted at std::exception.', 'A handler for a base type also catches throws of derived types.', 'Dynamic exception specifications are legacy syntax removed from modern C++.', 'The empty throw() form promised no exceptions and is superseded by noexcept.', 'Declaring which exceptions a function may raise helps callers place handlers correctly.']"
+summary: "Standard exception types form a hierarchy rooted at std::exception. A handler for a base type also catches throws of derived types. Dynamic exception specifications are legacy syntax removed from modern C++. The empty throw() form promised no exceptions and is superseded by noexcept. Declaring which exceptions a function may raise helps callers place handlers correctly."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

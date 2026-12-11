@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "擁有許多現有 Windows PowerShell 指令碼的管理員想要以相同的風格管理 Azure。"
 question: "哪一項工具符合需求？"
 options:
-  - { id: a, text: "Azure CLI" }
-  - { id: b, text: "入口網站" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Azure PowerShell (Az 模組)" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure CLI" }
+  - { id: c, text: "Azure PowerShell (Az 模組)" }
+  - { id: d, text: "入口網站" }
 explanation:
   correct: "Azure PowerShell 提供針對 Azure 的動詞-名詞指令程式 (cmdlets)。"
   wrong:
-    a: "可行，但使用 az 命令而非指令程式。"
-    b: "無法撰寫指令碼。"
-    c: "建議。"
+    a: "建議。"
+    b: "可行，但使用 az 命令而非指令程式。"
+    d: "無法撰寫指令碼。"

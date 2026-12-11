@@ -10,15 +10,15 @@ lang: en
 scenario: "A release is rolled back after transition because live data volumes overwhelm the new service. The team must explain the rollback in lifecycle terms."
 question: "Which explanation is accurate?"
 options:
-  - { id: a, text: "Rollback proves the lifecycle model failed" }
-  - { id: b, text: "Transition includes introduction controls, and rollback is a transition outcome when live conditions invalidate test assumptions" }
+  - { id: a, text: "Transition includes introduction controls, and rollback is a transition outcome when live conditions invalidate test assumptions" }
+  - { id: b, text: "Rollback proves the lifecycle model failed" }
   - { id: c, text: "Operate activities caused the rollback decision" }
   - { id: d, text: "Support should have prevented the data volumes" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Transition tests the offering against live reality under control. Rollback is a legitimate transition result when assumptions fail."
   wrong:
-    a: "Using a control correctly is not model failure. It is the model working."
+    b: "Using a control correctly is not model failure. It is the model working."
     c: "The decision belongs to transition governance before steady operation begins."
     d: "Support helps consumers after introduction. Volume design and readiness belong earlier."
 sources:

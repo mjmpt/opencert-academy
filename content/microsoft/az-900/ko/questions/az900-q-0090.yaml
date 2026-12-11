@@ -4,13 +4,13 @@ lang: ko
 scenario: "미 연방 기관은 신원 조사를 거친 미국 인력이 운영하고 퍼블릭 클라우드와 격리된 Azure 환경이 필요합니다."
 question: "무엇을 사용해야 합니까?"
 options:
-  - { id: a, text: "미국 내 지역 쌍" }
-  - { id: b, text: "가용성 영역" }
+  - { id: a, text: "Azure Government" }
+  - { id: b, text: "미국 내 지역 쌍" }
   - { id: c, text: "21Vianet에서 운영하는 Azure" }
-  - { id: d, text: "Azure Government" }
+  - { id: d, text: "가용성 영역" }
 explanation:
   correct: "Azure Government는 미 연방 기관 및 파트너를 위한 소버린 클라우드입니다."
   wrong:
-    a: "여전히 퍼블릭 Azure입니다."
-    b: "퍼블릭 지역 내에 있습니다."
+    b: "여전히 퍼블릭 Azure입니다."
     c: "중국을 위한 서비스입니다."
+    d: "퍼블릭 지역 내에 있습니다."

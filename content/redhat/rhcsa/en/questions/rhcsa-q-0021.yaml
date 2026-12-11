@@ -10,17 +10,17 @@ lang: en
 scenario: "flatpak search returns nothing for a well known application that colleagues run from Flathub."
 question: "What is the first check?"
 options:
-  - { id: a, text: "Reboot the workstation" }
-  - { id: b, text: "List remotes to see whether Flathub is configured for the relevant installation scope" }
-  - { id: c, text: "Install DNF packages with the same name" }
-  - { id: d, text: "Delete the Flatpak cache" }
-answer: [b]
+  - { id: a, text: "Delete the Flatpak cache" }
+  - { id: b, text: "Install DNF packages with the same name" }
+  - { id: c, text: "Reboot the workstation" }
+  - { id: d, text: "List remotes to see whether Flathub is configured for the relevant installation scope" }
+answer: [d]
 explanation:
   correct: "Catalogue visibility depends on configured remotes per scope. Missing remote means empty search results."
   wrong:
-    a: "Reboots do not add remotes."
-    c: "DNF packages are a different universe with different names and runtimes."
-    d: "Cache deletion does not register repositories."
+    a: "Cache deletion does not register repositories."
+    b: "DNF packages are a different universe with different names and runtimes."
+    c: "Reboots do not add remotes."
 sources:
   - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
     title: "RHCSA exam EX200 (Red Hat)"

@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-5.4]
 lang: en
 title: "Reviewing the initial report and planning risk responses"
-summary: "['Fact adjudication and risk response are separate tracks.', 'Responses need owners, feasible milestones and interim controls.', 'Root cause fixes prevent relapse.', 'Residual risk statements support authorizer decisions.', 'Missed milestones escalate through governance.']"
+summary: "Fact adjudication and risk response are separate tracks. Responses need owners, feasible milestones and interim controls. Root cause fixes prevent relapse. Residual risk statements support authorizer decisions. Missed milestones escalate through governance."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

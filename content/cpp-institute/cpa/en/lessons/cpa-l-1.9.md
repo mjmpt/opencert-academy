@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.9]
 lang: en
 title: "Declaration modifiers: signed, unsigned, static and const"
-summary: "['signed and unsigned select the value range interpretation of an integer type.', 'static at namespace or block scope changes linkage or lifetime according to context.', 'A block scope static keeps one object with a lifetime spanning the whole run.', 'const makes an object read only after initialisation and binds qualifier placement to meaning.', 'const interacts with pointers in two distinct positions that must not be confused.']"
+summary: "signed and unsigned select the value range interpretation of an integer type. static at namespace or block scope changes linkage or lifetime according to context. A block scope static keeps one object with a lifetime spanning the whole run. const makes an object read only after initialisation and binds qualifier placement to meaning. const interacts with pointers in two distinct positions that must not be confused."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

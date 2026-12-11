@@ -4,13 +4,13 @@ lang: es
 scenario: "Un paquete viaja desde una computadora portátil a través de un router hasta un servidor remoto. Un estudiante debe indicar qué direcciones cambian cuando el paquete atraviesa el router."
 question: "¿Qué afirmación describe correctamente el direccionamiento a través del salto del router?"
 options:
-  - { id: a, text: "La IP de destino cambia, la MAC de origen permanece constante" }
+  - { id: a, text: "Los números de puerto cambian la red de destino" }
   - { id: b, text: "La MAC de destino se reconstruye para el siguiente salto, la IP de destino permanece constante" }
-  - { id: c, text: "Tanto la MAC como la IP cambian en cada router" }
-  - { id: d, text: "Los números de puerto cambian la red de destino" }
+  - { id: c, text: "La IP de destino cambia, la MAC de origen permanece constante" }
+  - { id: d, text: "Tanto la MAC como la IP cambian en cada router" }
 explanation:
   correct: "La dirección IP de destino del paquete permanece constante de extremo a extremo, mientras que cada router construye una nueva trama con nuevas direcciones de capa de enlace para el siguiente salto."
   wrong:
-    a: "La inversión es incorrecta porque la trama hacia la puerta de enlace usa la MAC del router en el primer enlace y la IP de destino sigue siendo la del servidor remoto."
-    c: "Solo las direcciones de enlace se reconstruyen en cada salto, la IP de destino no cambia en cada router."
-    d: "Los puertos identifican servicios en los hosts y no deciden la red de destino."
+    a: "Los puertos identifican servicios en los hosts y no deciden la red de destino."
+    c: "La inversión es incorrecta porque la trama hacia la puerta de enlace usa la MAC del router en el primer enlace y la IP de destino sigue siendo la del servidor remoto."
+    d: "Solo las direcciones de enlace se reconstruyen en cada salto, la IP de destino no cambia en cada router."

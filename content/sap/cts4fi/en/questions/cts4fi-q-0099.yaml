@@ -10,17 +10,17 @@ lang: en
 scenario: "A new expense account is created but appears in the wrong section of financial statements."
 question: "Which account property was assigned incorrectly?"
 options:
-  - { id: a, text: "The account number range chosen for the account" }
-  - { id: b, text: "The posting key used by posters for the account" }
+  - { id: a, text: "The posting key used by posters for the account" }
+  - { id: b, text: "The document type used for manual postings to the account" }
   - { id: c, text: "Account type and financial statement assignment for the account" }
-  - { id: d, text: "The document type used for manual postings to the account" }
+  - { id: d, text: "The account number range chosen for the account" }
 answer: [c]
 explanation:
   correct: "Account type separates balance sheet and profit and loss accounts and guides financial statement assignment, deciding reporting destiny for years."
   wrong:
-    a: "Number ranges organise account creation without deciding statement sections."
-    b: "Posting keys control line behaviour at entry, not statement classification."
-    d: "Document types classify transactions, not account statement placement."
+    a: "Posting keys control line behaviour at entry, not statement classification."
+    b: "Document types classify transactions, not account statement placement."
+    d: "Number ranges organise account creation without deciding statement sections."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
     title: "Configuring Header and Line Items of FI Documents (SAP Learning)"

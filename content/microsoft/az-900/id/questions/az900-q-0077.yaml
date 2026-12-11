@@ -4,13 +4,13 @@ lang: id
 scenario: "Tim keuangan ingin memperkirakan pengeluaran awan tahun depan dan mendapatkan kinerja aplikasi yang konsisten."
 question: "Manfaat awan mana yang mencakup perkiraan biaya dan kinerja?"
 options:
-  - { id: a, text: "Prediktabilitas" }
-  - { id: b, text: "Ketangkasan (agility)" }
-  - { id: c, text: "Distribusi geografis" }
-  - { id: d, text: "Toleransi kesalahan (fault tolerance)" }
+  - { id: a, text: "Toleransi kesalahan (fault tolerance)" }
+  - { id: b, text: "Prediktabilitas" }
+  - { id: c, text: "Ketangkasan (agility)" }
+  - { id: d, text: "Distribusi geografis" }
 explanation:
   correct: "Prediktabilitas mencakup kinerja yang dapat diprediksi dan biaya yang dapat diprediksi."
   wrong:
-    b: "Tentang kecepatan perubahan."
-    c: "Tentang lokasi."
-    d: "Tentang bertahan dari kegagalan."
+    a: "Tentang bertahan dari kegagalan."
+    c: "Tentang kecepatan perubahan."
+    d: "Tentang lokasi."

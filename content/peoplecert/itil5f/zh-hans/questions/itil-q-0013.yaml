@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "一次服务评审区分了提供方产出的内容（已发布的报告）与组织获得的内容（更快的决策）。模板中要命名第二项。"
 question: "请填写表示消费者从服务中获得的结果的术语：____"
 options:
-  - { id: a, text: "Output" }
-  - { id: b, text: "Warranty" }
-  - { id: c, text: "Outcome" }
+  - { id: a, text: "Outcome" }
+  - { id: b, text: "Output" }
+  - { id: c, text: "Warranty" }
   - { id: d, text: "Utility" }
 explanation:
   correct: "成果是消费者体验到的结果或效果，与沿途产出的产出相区分。"
   wrong:
-    a: "产出是活动的交付物，例如已发布的报告。所获得的结果是成果。"
-    b: "保证是绩效的保障。它并不命名消费者结果。"
+    b: "产出是活动的交付物，例如已发布的报告。所获得的结果是成果。"
+    c: "保证是绩效的保障。它并不命名消费者结果。"
     d: "效用描述目的适配性。表示所体验结果的术语是成果。"

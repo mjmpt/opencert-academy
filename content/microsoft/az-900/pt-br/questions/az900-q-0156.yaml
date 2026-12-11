@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um gerente acha que o Azure Arc vai levar seus clusters Kubernetes da AWS para o Azure."
 question: "O que está correto?"
 options:
-  - { id: a, text: "O Arc migra os clusters para o AKS" }
+  - { id: a, text: "O Arc gerencia os clusters onde eles rodam, usando as ferramentas do Azure" }
   - { id: b, text: "O Arc só funciona no ambiente local" }
-  - { id: c, text: "O Arc gerencia os clusters onde eles rodam, usando as ferramentas do Azure" }
+  - { id: c, text: "O Arc migra os clusters para o AKS" }
   - { id: d, text: "O Arc só suporta servidores Windows" }
 explanation:
   correct: "O Arc estende o gerenciamento do Azure a recursos em outras nuvens e no ambiente local sem movê-los."
   wrong:
-    a: "Ele não migra."
     b: "Ele também cobre outras nuvens."
+    c: "Ele não migra."
     d: "Ele também suporta Linux e Kubernetes."

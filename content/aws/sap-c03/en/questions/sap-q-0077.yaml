@@ -10,15 +10,15 @@ scenario: "Snapshots from decommissioned instances accumulated for years. Financ
 question: "Which process identifies and removes the waste without deleting needed recovery points?"
 options:
   - { id: a, text: "Inventory unattached volumes and aged snapshots, apply expiry policies aligned to retention, and test restores of retained points before deletion" }
-  - { id: b, text: "Delete every snapshot older than one week" }
-  - { id: c, text: "Keep all snapshots permanently against future uncertainty" }
+  - { id: b, text: "Keep all snapshots permanently against future uncertainty" }
+  - { id: c, text: "Delete every snapshot older than one week" }
   - { id: d, text: "Disable backups until the inventory is understood" }
 answer: [a]
 explanation:
   correct: "Retention aligned expiry with restore verification removes orphaned storage while preserving proven recovery points."
   wrong:
-    b: "Blanket young deletion can destroy snapshots still required for recovery objectives."
-    c: "Permanent retention pays for recovery points nobody has validated or needs."
+    b: "Permanent retention pays for recovery points nobody has validated or needs."
+    c: "Blanket young deletion can destroy snapshots still required for recovery objectives."
     d: "Disabling backups creates recovery risk to solve a reporting problem."
 sources:
   - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html

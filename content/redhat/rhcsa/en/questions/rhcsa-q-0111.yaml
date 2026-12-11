@@ -10,16 +10,16 @@ lang: en
 scenario: "SSH must accept only from jump host 10.20.0.10 in the internal zone, persistently."
 question: "Which mechanism fits?"
 options:
-  - { id: a, text: "Open ssh service to the zone for everyone" }
+  - { id: a, text: "Block zone with drop policy" }
   - { id: b, text: "Rich rule with source address 10.20.0.10, service ssh, accept action, added permanently" }
-  - { id: c, text: "Block zone with drop policy" }
+  - { id: c, text: "Open ssh service to the zone for everyone" }
   - { id: d, text: "Disable firewalld for the jump host path" }
 answer: [b]
 explanation:
   correct: "Rich rules match source addresses per action. Permanent rich rules restrict SSH to the named source across reloads."
   wrong:
-    a: "Zone service opening admits every source in the zone."
-    c: "Drop zone denies destinations broadly, breaking the required access pattern opposite."
+    a: "Drop zone denies destinations broadly, breaking the required access pattern opposite."
+    c: "Zone service opening admits every source in the zone."
     d: "Disabling the firewall removes all filtering."
 sources:
   - url: https://firewalld.org/documentation/man-pages/firewall-cmd.html

@@ -4,13 +4,13 @@ lang: ar
 scenario: "تحتاج شركة إلى نقل 70 تيرابايت إلى Azure من موقع ذي اتصال إنترنت بطيء."
 question: "ما هو الخيار الأفضل؟"
 options:
-  - { id: a, text: "استخدام أداة AzCopy عبر الاتصال الحالي" }
-  - { id: b, text: "تحميلات Storage Explorer" }
-  - { id: c, text: "استخدام Azure File Sync" }
+  - { id: a, text: "استخدام Azure File Sync" }
+  - { id: b, text: "استخدام أداة AzCopy عبر الاتصال الحالي" }
+  - { id: c, text: "تحميلات Storage Explorer" }
   - { id: d, text: "استخدام Azure Data Box" }
 explanation:
   correct: "تقوم Data Box بشحن جهاز مادي لنقل كميات كبيرة من البيانات دون اتصال بالإنترنت."
   wrong:
-    a: "سيستغرق أسابيع أو أكثر."
-    b: "نفس الاتصال وبسرعة أبطأ."
-    c: "لا يزال يستخدم الشبكة."
+    a: "لا يزال يستخدم الشبكة."
+    b: "سيستغرق أسابيع أو أكثر."
+    c: "نفس الاتصال وبسرعة أبطأ."

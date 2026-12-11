@@ -8,9 +8,9 @@ scenario: >
 question: >
   ¿Dónde deben asignarse las reglas?
 options:
-  - { id: a, text: "En cada grupo de recursos de todas las suscripciones" }
-  - { id: b, text: "En un grupo de administración que contenga todas las suscripciones de las fábricas" }
-  - { id: c, text: "En las cuentas de almacenamiento de cada fábrica" }
+  - { id: a, text: "En un grupo de administración que contenga todas las suscripciones de las fábricas" }
+  - { id: b, text: "En las cuentas de almacenamiento de cada fábrica" }
+  - { id: c, text: "En cada grupo de recursos de todas las suscripciones" }
   - { id: d, text: "En una sola suscripción, que luego las aplica a las otras 39" }
 explanation:
   correct: >
@@ -18,6 +18,6 @@ explanation:
     las directivas asignados a un grupo de administración los heredan todas sus
     suscripciones, incluidas las que se añadan después.
   wrong:
-    a: "Asignar en cada grupo de recursos es el trabajo repetido que seguridad quiere evitar."
-    c: "Las cuentas de almacenamiento son recursos individuales. Las reglas en ellas no llegan a nada más."
+    b: "Las cuentas de almacenamiento son recursos individuales. Las reglas en ellas no llegan a nada más."
+    c: "Asignar en cada grupo de recursos es el trabajo repetido que seguridad quiere evitar."
     d: "Las suscripciones no pasan asignaciones a otras suscripciones. La herencia solo baja."

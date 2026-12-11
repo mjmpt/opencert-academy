@@ -4,13 +4,13 @@ lang: ja
 scenario: "アナリストは、ソースデータベースからパイプラインを経由してダッシュボードに至るまでのデータの流れを確認したいと考えています。"
 question: "これを示すPurviewの機能はどれですか。"
 options:
-  - { id: a, text: "リソースロック" }
-  - { id: b, text: "データリネージ（Data lineage）" }
+  - { id: a, text: "価格計算ツール" }
+  - { id: b, text: "リソースロック" }
   - { id: c, text: "セキュアスコア" }
-  - { id: d, text: "価格計算ツール" }
+  - { id: d, text: "データリネージ（Data lineage）" }
 explanation:
   correct: "Purviewのリネージは、データの出所と移動経路を示します。"
   wrong:
-    a: "関係ありません。"
+    a: "コスト見積もりです。"
+    b: "関係ありません。"
     c: "Defender for Cloudの機能です。"
-    d: "コスト見積もりです。"

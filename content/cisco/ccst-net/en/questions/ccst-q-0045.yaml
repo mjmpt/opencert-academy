@@ -9,16 +9,16 @@ lang: en
 scenario: "A rack inventory must record transceiver facts for future cabling work."
 question: "Which two items belong in the port map for fibre uplinks? (Choose two.)"
 options:
-  - { id: a, text: "Fitted module type and fibre mode" }
-  - { id: b, text: "Cage label speed class from the module" }
-  - { id: c, text: "Favourite cord colour of the installer" }
-  - { id: d, text: "Desk user names for access ports in the rack row" }
-answer: [a, b]
+  - { id: a, text: "Favourite cord colour of the installer" }
+  - { id: b, text: "Fitted module type and fibre mode" }
+  - { id: c, text: "Desk user names for access ports in the rack row" }
+  - { id: d, text: "Cage label speed class from the module" }
+answer: [b, d]
 explanation:
   correct: "Module type, mode, and speed class determine what cord and far end equipment the uplink requires."
   wrong:
-    c: "Cord colour preferences carry no technical requirement."
-    d: "Access user names belong in endpoint records, not fibre module facts."
+    a: "Cord colour preferences carry no technical requirement."
+    c: "Access user names belong in endpoint records, not fibre module facts."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc894.txt
     title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"

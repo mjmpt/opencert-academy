@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "A demografia de uma força de trabalho envelhecida torna escassos os funcionários experientes de central de serviços, enquanto fabricantes de automação prometem cobrir a lacuna. O planejamento de pessoal precisa responder."
 question: "Qual análise está correta? (Escolha uma.)"
 options:
-  - { id: a, text: "Demografia é um fator tecnológico, então compre mais automação" }
-  - { id: b, text: "Mudança social e demográfica é um fator externo que afeta organizações e pessoas, e a resposta pode combinar contratação, treinamento, automação e decisões de fornecedores" }
-  - { id: c, text: "Fatores externos nunca afetam o pessoal interno" }
-  - { id: d, text: "A automação remove a dimensão de pessoas do planejamento" }
+  - { id: a, text: "Fatores externos nunca afetam o pessoal interno" }
+  - { id: b, text: "A automação remove a dimensão de pessoas do planejamento" }
+  - { id: c, text: "Demografia é um fator tecnológico, então compre mais automação" }
+  - { id: d, text: "Mudança social e demográfica é um fator externo que afeta organizações e pessoas, e a resposta pode combinar contratação, treinamento, automação e decisões de fornecedores" }
 explanation:
   correct: "Demografia são fatores sociais externos. Eles pressionam a dimensão de pessoas e podem ser respondidos com várias alavancas entre dimensões."
   wrong:
-    a: "Comprar ferramentas sem habilidades, papéis e mudança de processo repete o erro clássico de apenas tecnologia."
-    c: "Mudanças externas remodelam rotineiramente o planejamento interno de capacidade."
-    d: "A automação muda o trabalho das pessoas. Ela não elimina a necessidade de planejá-lo."
+    a: "Mudanças externas remodelam rotineiramente o planejamento interno de capacidade."
+    b: "A automação muda o trabalho das pessoas. Ela não elimina a necessidade de planejá-lo."
+    c: "Comprar ferramentas sem habilidades, papéis e mudança de processo repete o erro clássico de apenas tecnologia."

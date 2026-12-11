@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Team möchte, dass jede Umgebung aus überprüften Dateien in git anstatt durch Portal-Klicks erstellt wird."
 question: "Welche Praxis ist das?"
 options:
-  - { id: a, text: "Infrastructure as Code (Infrastruktur als Code)" }
-  - { id: b, text: "Geteilte Verantwortung" }
-  - { id: c, text: "Serverless" }
+  - { id: a, text: "Serverless" }
+  - { id: b, text: "Infrastructure as Code (Infrastruktur als Code)" }
+  - { id: c, text: "Geteilte Verantwortung" }
   - { id: d, text: "Tiefenverteidigung" }
 explanation:
   correct: "Infrastructure as Code definiert die Infrastruktur in Dateien, die von Tools bereitgestellt werden."
   wrong:
-    b: "Betrifft die Pflichten von Anbieter und Kunde."
-    c: "Ein Berechnungsmodell."
+    a: "Ein Berechnungsmodell."
+    c: "Betrifft die Pflichten von Anbieter und Kunde."
     d: "Ein Sicherheitsmodell."

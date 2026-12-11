@@ -3,7 +3,7 @@ id: sscp-l-4.2
 exam: isc2-sscp
 lang: es
 title: "Investigaciones forenses y manejo de evidencia"
-summary: "['La forense preserva la evidencia para que los hallazgos resistan el escrutinio legal, de recursos humanos y de seguros.', 'El orden de volatilidad decide qué se captura primero, desde la memoria antes que las imágenes de disco.', 'La cadena de custodia registra cada persona que maneja un elemento de evidencia, cada acción y cada transferencia.', 'La verificación mediante hash prueba que las copias coinciden con los originales cuando las comprobaciones quedan registradas.', 'El análisis separa los hechos probados de la inferencia y declara los límites con claridad.']"
+summary: "La forense preserva la evidencia para que los hallazgos resistan el escrutinio legal, de recursos humanos y de seguros. El orden de volatilidad decide qué se captura primero, desde la memoria antes que las imágenes de disco. La cadena de custodia registra cada persona que maneja un elemento de evidencia, cada acción y cada transferencia. La verificación mediante hash prueba que las copias coinciden con los originales cuando las comprobaciones quedan registradas. El análisis separa los hechos probados de la inferencia y declara los límites con claridad."
 ---
 
 ## Escenario

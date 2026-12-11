@@ -4,13 +4,13 @@ lang: es
 scenario: "Una escuela necesita revocación inalámbrica por estudiante cuando un alumno se va. Una frase de contraseña compartida obligaría a modificar cada dispositivo."
 question: "¿Qué modo cumple el requisito?"
 options:
-  - { id: a, text: "Modo Enterprise con autenticación 802.1X por usuario" }
-  - { id: b, text: "Frase de contraseña compartida WPA3 Personal" }
-  - { id: c, text: "Red abierta de invitados para estudiantes" }
-  - { id: d, text: "Frase de contraseña compartida WPA heredada" }
+  - { id: a, text: "Red abierta de invitados para estudiantes" }
+  - { id: b, text: "Frase de contraseña compartida WPA heredada" }
+  - { id: c, text: "Frase de contraseña compartida WPA3 Personal" }
+  - { id: d, text: "Modo Enterprise con autenticación 802.1X por usuario" }
 explanation:
   correct: "Las cuentas 802.1X por usuario pueden revocarse individualmente sin rotar un secreto compartido en toda la red."
   wrong:
-    b: "Los modos de frase de contraseña compartida revocan a todos a la vez cuando cambia el secreto."
-    c: "Las redes abiertas no proporcionan autenticación por usuario ni cifrado de pertenencia."
-    d: "Los modos compartidos heredados tienen el mismo problema de revocación con una protección más débil."
+    a: "Las redes abiertas no proporcionan autenticación por usuario ni cifrado de pertenencia."
+    b: "Los modos compartidos heredados tienen el mismo problema de revocación con una protección más débil."
+    c: "Los modos de frase de contraseña compartida revocan a todos a la vez cuando cambia el secreto."

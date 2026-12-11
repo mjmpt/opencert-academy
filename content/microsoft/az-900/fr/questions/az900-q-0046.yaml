@@ -6,14 +6,14 @@ scenario: >
 question: >
   Que doit configurer l'entreprise ?
 options:
-  - { id: a, text: "Un peering de réseaux virtuels globaux (Global virtual network peering) entre les deux réseaux virtuels" }
-  - { id: b, text: "Des zones Azure DNS dans les deux régions" }
-  - { id: c, text: "Une adresse IP publique sur chaque machine virtuelle de base de données" }
-  - { id: d, text: "Un groupe d'administration contenant les deux réseaux virtuels" }
+  - { id: a, text: "Une adresse IP publique sur chaque machine virtuelle de base de données" }
+  - { id: b, text: "Un groupe d'administration contenant les deux réseaux virtuels" }
+  - { id: c, text: "Un peering de réseaux virtuels globaux (Global virtual network peering) entre les deux réseaux virtuels" }
+  - { id: d, text: "Des zones Azure DNS dans les deux régions" }
 explanation:
   correct: >
     Le peering de réseaux virtuels connecte deux réseaux virtuels afin que leurs ressources communiquent par adresse IP privée. Le peering entre régions est appelé peering global, et le trafic transite par le réseau fédéré de Microsoft (backbone).
   wrong:
-    b: Azure DNS résout les noms. Il ne connecte pas deux réseaux.
-    c: Des adresses IP publiques enverraient le trafic sur Internet, ce que l'entreprise souhaite éviter.
-    d: Les groupes d'administration contiennent des abonnements pour la gouvernance. Ils ne connectent pas les réseaux.
+    a: Des adresses IP publiques enverraient le trafic sur Internet, ce que l'entreprise souhaite éviter.
+    b: Les groupes d'administration contiennent des abonnements pour la gouvernance. Ils ne connectent pas les réseaux.
+    d: Azure DNS résout les noms. Il ne connecte pas deux réseaux.

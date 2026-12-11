@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "PC 上的捕获未见某服务器会话流量，而交换机应把流量送往另一端口。"
 question: "捕获限制最可能是什么？"
 options:
-  - { id: a, text: "终端捕获只见交付该主机的流量加广播" }
+  - { id: a, text: "显示过滤器永久删除数据包" }
   - { id: b, text: "Wireshark 不能解码 Ethernet" }
-  - { id: c, text: "显示过滤器永久删除数据包" }
+  - { id: c, text: "终端捕获只见交付该主机的流量加广播" }
   - { id: d, text: "捕获文件不能保存" }
 explanation:
   correct: "交换环境中的终端捕获范围限于交付捕获主机的帧，所以其他会话按设计缺席。"
   wrong:
+    a: "显示过滤器只改变视图，永不删除已记录数据包。"
     b: "Wireshark 常规解码 Ethernet 和堆叠协议。"
-    c: "显示过滤器只改变视图，永不删除已记录数据包。"
     d: "会话可保存为 pcapng 或 pcap 文件供日后重开。"

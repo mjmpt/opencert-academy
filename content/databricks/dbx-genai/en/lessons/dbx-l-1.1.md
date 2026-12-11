@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-1.1]
 lang: en
 title: "Designing prompts for a specific output format"
-summary: "['A formatted prompt is a contract with the system that consumes the next output.', 'Show one concrete example and enumerate the allowed values for coded fields.', 'State the fallback for missing information instead of letting the model invent it.', 'Validate the reply in code before any downstream system uses it.', 'Score format compliance separately from content correctness during testing.']"
+summary: "A formatted prompt is a contract with the system that consumes the next output. Show one concrete example and enumerate the allowed values for coded fields. State the fallback for missing information instead of letting the model invent it. Validate the reply in code before any downstream system uses it. Score format compliance separately from content correctness during testing."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/large-language-models/ai-playground

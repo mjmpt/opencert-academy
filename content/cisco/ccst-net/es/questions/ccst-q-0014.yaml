@@ -4,13 +4,13 @@ lang: es
 scenario: "Un firewall permite el puerto 443 y bloquea el puerto 80. Un usuario informa que una página web interna sin cifrar agota el tiempo de espera mientras el portal seguro funciona."
 question: "¿Qué emparejamiento de protocolos explica el síntoma?"
 options:
-  - { id: a, text: "HTTP en el puerto 80 está bloqueado mientras HTTPS en el puerto 443 está permitido" }
-  - { id: b, text: "HTTPS utiliza el puerto UDP 69" }
-  - { id: c, text: "HTTP cifra con certificados de forma predeterminada" }
+  - { id: a, text: "HTTPS utiliza el puerto UDP 69" }
+  - { id: b, text: "HTTP cifra con certificados de forma predeterminada" }
+  - { id: c, text: "HTTP en el puerto 80 está bloqueado mientras HTTPS en el puerto 443 está permitido" }
   - { id: d, text: "El puerto 443 corresponde al servicio NTP" }
 explanation:
   correct: "HTTP sin cifrar usa el puerto TCP 80 y HTTPS usa el puerto TCP 443 con TLS, lo que coincide con el patrón de permiso y bloqueo."
   wrong:
-    b: "HTTPS funciona sobre TCP, y el puerto UDP 69 pertenece a TFTP."
-    c: "HTTP sin cifrar no incluye cifrado con certificados TLS."
+    a: "HTTPS funciona sobre TCP, y el puerto UDP 69 pertenece a TFTP."
+    b: "HTTP sin cifrar no incluye cifrado con certificados TLS."
     d: "NTP utiliza el puerto UDP 123."

@@ -6,11 +6,11 @@ question: "哪连接组合合适？"
 options:
   - { id: a, text: "Site-to-Site VPN 作全站唯一链路" }
   - { id: b, text: "Direct Connect 作稳态主路径，Site-to-Site VPN 作合适站点备份" }
-  - { id: c, text: "公共互联网文件传输工具，无 VPN 加密" }
-  - { id: d, text: "单 VPN 隧道经一办公室路由器供每站点共享" }
+  - { id: c, text: "单 VPN 隧道经一办公室路由器供每站点共享" }
+  - { id: d, text: "公共互联网文件传输工具，无 VPN 加密" }
 explanation:
   correct: "Direct Connect 给稳态量可预测私有带宽，VPN 给互联网上快速可建加密备份路径。"
   wrong:
     a: "单 VPN 把稳态大流量性能绑互联网路径条件。"
-    c: "未加密公共传输使复制流量保密性不合格。"
-    d: "一共享隧道集中故障，不扩到分支站点。"
+    c: "一共享隧道集中故障，不扩到分支站点。"
+    d: "未加密公共传输使复制流量保密性不合格。"

@@ -9,17 +9,17 @@ lang: en
 scenario: "A laptop pings its gateway successfully but cannot reach a server in another subnet. Cabling and Wi-Fi association are proven."
 question: "Where does the fault most likely sit?"
 options:
-  - { id: a, text: "Beyond first hop routing, gateway address correctness, firewall, or far path" }
-  - { id: b, text: "Physical cable to the laptop" }
-  - { id: c, text: "Wi-Fi password entry" }
-  - { id: d, text: "Local switch MAC learning for same subnet traffic" }
-answer: [a]
+  - { id: a, text: "Local switch MAC learning for same subnet traffic" }
+  - { id: b, text: "Beyond first hop routing, gateway address correctness, firewall, or far path" }
+  - { id: c, text: "Physical cable to the laptop" }
+  - { id: d, text: "Wi-Fi password entry" }
+answer: [b]
 explanation:
   correct: "Gateway success clears link and first hop readiness, leaving routed path elements as the next branch."
   wrong:
-    b: "Link success is already proven by the gateway replies."
-    c: "Association succeeded enough to reach the gateway."
-    d: "Remote delivery depends on gateway routing rather than local same subnet learning alone."
+    a: "Remote delivery depends on gateway routing rather than local same subnet learning alone."
+    c: "Link success is already proven by the gateway replies."
+    d: "Association succeeded enough to reach the gateway."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
     title: "ipconfig (Windows Commands)"

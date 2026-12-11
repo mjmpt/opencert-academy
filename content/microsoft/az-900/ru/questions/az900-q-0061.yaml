@@ -5,12 +5,12 @@ scenario: "Специалисту по безопасности необходи
 question: "Какой инструмент следует использовать аналитику для написания этого запроса?"
 options:
   - { id: a, text: "Log Analytics с запросом на языке Kusto Query Language (KQL)" }
-  - { id: b, text: "Калькулятор цен Azure" }
+  - { id: b, text: "Azure Storage Explorer" }
   - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: d, text: "Калькулятор цен Azure" }
 explanation:
   correct: "Log Analytics является инструментом на портале Azure для редактирования и выполнения запросов журналов к данным в Azure Monitor Logs. Запросы пишется на KQL."
   wrong:
-    b: "Калькулятор цен оценивает затраты и не может выполнять запросы к журналам."
+    b: "Storage Explorer просматривает учетные записи хранения и не выполняет запросы журналов."
     c: "Service Health показывает инциденты Azure, а не Ваши собственные события входа."
-    d: "Storage Explorer просматривает учетные записи хранения и не выполняет запросы журналов."
+    d: "Калькулятор цен оценивает затраты и не может выполнять запросы к журналам."

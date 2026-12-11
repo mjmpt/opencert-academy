@@ -5,12 +5,12 @@ scenario: "워크로드 팀이 쓴 허용 버킷 정책으로 민감 S3 버킷 �
 question: "퍼블릭 노출을 기본 도달 불가능하게 만드는 예방 제어는 무엇입니까?"
 options:
   - { id: a, text: "약화 SCP 거부와 함께 기준선으로 적용한 계정 수준 S3 Block Public Access" }
-  - { id: b, text: "보안 팀 버킷 정책 월간 검토" }
-  - { id: c, text: "버킷 Requester Pays" }
+  - { id: b, text: "버킷 Requester Pays" }
+  - { id: c, text: "보안 팀 버킷 정책 월간 검토" }
   - { id: d, text: "버킷 활성화 버전 관리" }
 explanation:
   correct: "계정 수준 Block Public Access는 퍼블릭 정책 경로 재정의하고 가드레일은 워크로드 팀 보호 끄는 것 막습니다."
   wrong:
-    b: "월간 검토는 데이터 이미 퍼블릭일 수 있는 뒤 노출 탐지합니다."
-    c: "Requester Pays는 요청자 청구 바꾸며 퍼블릭 액세스 노출 바꾸지 않습니다."
+    b: "Requester Pays는 요청자 청구 바꾸며 퍼블릭 액세스 노출 바꾸지 않습니다."
+    c: "월간 검토는 데이터 이미 퍼블릭일 수 있는 뒤 노출 탐지합니다."
     d: "버전 관리는 객체 이력 보존하며 퍼블릭 읽기 차단하지 않습니다."

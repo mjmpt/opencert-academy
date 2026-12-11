@@ -10,15 +10,15 @@ lang: en
 scenario: "kubeadm init preflight reports swap is enabled on the control plane node."
 question: "What must happen before a supported bootstrap proceeds?"
 options:
-  - { id: a, text: "Ignore preflight and force init" }
-  - { id: b, text: "Disable swap persistently and reboot or swapoff so kubelet constraints are met" }
+  - { id: a, text: "Disable swap persistently and reboot or swapoff so kubelet constraints are met" }
+  - { id: b, text: "Ignore preflight and force init" }
   - { id: c, text: "Raise the node memory pressure threshold" }
   - { id: d, text: "Install a second container runtime" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Swap must be off for kubelet under supported configurations and preflight findings should be fixed honestly."
   wrong:
-    a: "Forcing past preflight stores failures for later mysterious degradation."
+    b: "Forcing past preflight stores failures for later mysterious degradation."
     c: "Memory pressure thresholds do not address the swap precondition."
     d: "Extra runtimes do not change the swap requirement."
 sources:

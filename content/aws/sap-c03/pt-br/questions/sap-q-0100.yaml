@@ -5,12 +5,12 @@ scenario: "A detecção de deriva relata diferenças semanais, porque respondedo
 question: "Qual correção operacional fecha o ciclo da deriva?"
 options:
   - { id: a, text: "Ignorar relatórios de deriva abaixo de um limite de contagem" }
-  - { id: b, text: "Restringir a mutação rotineira pelo console em produção, pelo IAM, e exigir que cada mudança emergencial pelo console seja codificada no template ou revertida, com uma tarefa de acompanhamento" }
-  - { id: c, text: "Desativar a detecção de deriva, para que os relatórios parem" }
-  - { id: d, text: "Transferir a propriedade da pilha para o notebook dos respondedores ao incidente" }
+  - { id: b, text: "Transferir a propriedade da pilha para o notebook dos respondedores ao incidente" }
+  - { id: c, text: "Restringir a mutação rotineira pelo console em produção, pelo IAM, e exigir que cada mudança emergencial pelo console seja codificada no template ou revertida, com uma tarefa de acompanhamento" }
+  - { id: d, text: "Desativar a detecção de deriva, para que os relatórios parem" }
 explanation:
   correct: "A mutação só pelo pipeline, mais o dever de codificar ou reverter depois de emergências, mantém os templates autoritativos e a deriva com significado."
   wrong:
     a: "Ignorar por limite institucionaliza a deriva como operação normal."
-    c: "Desativar a detecção oculta exatamente a falha que o cenário relata."
-    d: "A propriedade no notebook afasta ainda mais a fonte da verdade da revisão."
+    b: "A propriedade no notebook afasta ainda mais a fonte da verdade da revisão."
+    d: "Desativar a detecção oculta exatamente a falha que o cenário relata."

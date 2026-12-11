@@ -10,16 +10,16 @@ lang: en
 scenario: "getent hosts appserver1 resolves to an old address while DNS records show the new one."
 question: "Which layer most likely overrides DNS locally?"
 options:
-  - { id: a, text: "The static hostname" }
-  - { id: b, text: "A stale /etc/hosts entry matched earlier in NSS order" }
-  - { id: c, text: "The default gateway" }
+  - { id: a, text: "The default gateway" }
+  - { id: b, text: "The static hostname" }
+  - { id: c, text: "A stale /etc/hosts entry matched earlier in NSS order" }
   - { id: d, text: "NTPSynchronisation" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Files source in nsswitch order precedes dns for hosts by default. Stale local entries beat fresh DNS answers."
   wrong:
-    a: "Static hostname defines local identity, not this lookup override."
-    c: "Gateways route packets. They do not answer name queries locally."
+    a: "Gateways route packets. They do not answer name queries locally."
+    b: "Static hostname defines local identity, not this lookup override."
     d: "Time sync does not affect hosts file precedence."
 sources:
   - url: https://man7.org/linux/man-pages/man8/ip.8.html

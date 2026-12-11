@@ -6,11 +6,11 @@ question: "Quale correzione complementare è necessaria?"
 options:
   - { id: a, text: "Misurare più duramente lo sviluppo da solo" }
   - { id: b, text: "Obiettivi di servizio condivisi e operabilità nella definizione di done, con feedback da incidenti e problemi nel backlog" }
-  - { id: c, text: "Trasferire tutto il personale operativo nello sviluppo" }
-  - { id: d, text: "Smettere di misurare gli incidenti per ridurre il conflitto" }
+  - { id: c, text: "Smettere di misurare gli incidenti per ridurre il conflitto" }
+  - { id: d, text: "Trasferire tutto il personale operativo nello sviluppo" }
 explanation:
   correct: "La complementarità richiede obiettivi congiunti, operabilità integrata nell'erogazione e cicli di feedback dai fallimenti nel lavoro di prodotto."
   wrong:
     a: "Le metriche locali hanno causato il muro. Indurire un lato lo approfondisce."
-    c: "Lo spostamento dei confini senza obiettivi condivisi cambia poco."
-    d: "Nascondere i dati sugli incidenti distrugge il feedback di cui entrambi i framework hanno bisogno."
+    c: "Nascondere i dati sugli incidenti distrugge il feedback di cui entrambi i framework hanno bisogno."
+    d: "Lo spostamento dei confini senza obiettivi condivisi cambia poco."

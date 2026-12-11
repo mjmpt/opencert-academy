@@ -9,16 +9,16 @@ lang: en
 scenario: "A ticket must travel from desk staff to a network engineer without repeated questions."
 question: "Which two elements most improve the escalation? (Choose two.)"
 options:
-  - { id: a, text: "Scope, timeline, change history, and tests already run" }
-  - { id: b, text: "Exact error text, device identity, and pasted test output" }
-  - { id: c, text: "Caller volume as the sole priority" }
-  - { id: d, text: "Technician opinion without command results" }
-answer: [a, b]
+  - { id: a, text: "Caller volume as the sole priority" }
+  - { id: b, text: "Scope, timeline, change history, and tests already run" }
+  - { id: c, text: "Technician opinion without command results" }
+  - { id: d, text: "Exact error text, device identity, and pasted test output" }
+answer: [b, d]
 explanation:
   correct: "Scope facts and executed test evidence let the engineer continue instead of repeating discovery."
   wrong:
-    c: "Priority needs business impact, not caller volume alone."
-    d: "Opinions without results cannot be audited or reused."
+    a: "Priority needs business impact, not caller volume alone."
+    c: "Opinions without results cannot be audited or reused."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

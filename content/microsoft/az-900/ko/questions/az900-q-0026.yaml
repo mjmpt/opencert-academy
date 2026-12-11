@@ -4,13 +4,13 @@ lang: ko
 scenario: "법률 사무소가 120 TB의 스캔된 파일을 Azure Blob Storage로 이동해야 합니다. 인터넷 링크는 100 Mbps이며 일상 업무에 필요합니다."
 question: "링크를 사용하지 않고 가장 짧은 시간에 데이터를 이동하는 옵션은 무엇입니까?"
 options:
-  - { id: a, text: "인터넷 링크를 통한 AzCopy" }
-  - { id: b, text: "Azure Data Box" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "인터넷 링크를 통한 AzCopy" }
+  - { id: c, text: "Azure Data Box" }
   - { id: d, text: "Azure Storage Explorer" }
 explanation:
   correct: "Azure Data Box는 사용자에게 배송되는 물리적 장치입니다. 로컬에서 데이터를 복사하여 다시 보내면 Microsoft가 스토리지 계정에 로드합니다. 네트워크가 너무 느릴 때 대규모 데이터 세트를 위한 것입니다."
   wrong:
-    a: "AzCopy는 좋은 도구이지만 100 Mbps 링크를 통해 120 TB를 전송하려면 몇 달이 걸리고 회선을 채우게 됩니다."
-    c: "Azure File Sync는 파일 서버를 Azure Files와 동기화 상태로 유지하며 여전히 네트워크를 통해 데이터를 전송합니다."
+    a: "Azure File Sync는 파일 서버를 Azure Files와 동기화 상태로 유지하며 여전히 네트워크를 통해 데이터를 전송합니다."
+    b: "AzCopy는 좋은 도구이지만 100 Mbps 링크를 통해 120 TB를 전송하려면 몇 달이 걸리고 회선을 채우게 됩니다."
     d: "Storage Explorer는 전송에도 네트워크를 사용하는 그래픽 도구입니다."

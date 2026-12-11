@@ -14,9 +14,9 @@ question: >
   Which Azure service gives personalized recommendations to reduce this cost?
 options:
   - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
 answer: [a]
 explanation:
   correct: >
@@ -24,9 +24,9 @@ explanation:
     recommendations, including cost recommendations such as resizing or shutting
     down underused VMs.
   wrong:
-    b: Service Health reports Azure incidents and planned maintenance, not cost savings.
-    c: Azure Arc extends Azure management to resources outside Azure.
-    d: Microsoft Purview handles data governance and compliance, not VM sizing.
+    b: Azure Arc extends Azure management to resources outside Azure.
+    c: Microsoft Purview handles data governance and compliance, not VM sizing.
+    d: Service Health reports Azure incidents and planned maintenance, not cost savings.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/advisor/advisor-overview

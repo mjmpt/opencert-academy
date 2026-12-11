@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma revisão de serviço distingue o que o provedor produziu (relatórios emitidos) do que a organização ganhou (decisões mais rápidas). O segundo item deve ser nomeado no modelo."
 question: "Digite o termo para o resultado que o consumidor ganha do serviço: ____"
 options:
-  - { id: a, text: "Output" }
-  - { id: b, text: "Warranty" }
-  - { id: c, text: "Outcome" }
+  - { id: a, text: "Outcome" }
+  - { id: b, text: "Output" }
+  - { id: c, text: "Warranty" }
   - { id: d, text: "Utility" }
 explanation:
   correct: "Um outcome é o resultado ou efeito vivenciado pelo consumidor, distinto das saídas produzidas ao longo do caminho."
   wrong:
-    a: "Outputs são entregáveis da atividade, como relatórios emitidos. O resultado ganho é o outcome."
-    b: "Warranty é garantia de desempenho. Ela não nomeia o resultado do consumidor."
+    b: "Outputs são entregáveis da atividade, como relatórios emitidos. O resultado ganho é o outcome."
+    c: "Warranty é garantia de desempenho. Ela não nomeia o resultado do consumidor."
     d: "Utility descreve adequação ao propósito. O termo para o resultado vivenciado é outcome."

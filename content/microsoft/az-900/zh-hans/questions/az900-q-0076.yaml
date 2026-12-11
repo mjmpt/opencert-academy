@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "一家保险公司希望其理赔应用程序在数据中心发生故障时，能够通过第二个区域自动恢复。"
 question: "这描述了哪个云优势？"
 options:
-  - { id: a, text: "弹性" }
-  - { id: b, text: "可靠性" }
-  - { id: c, text: "基于消耗的定价" }
-  - { id: d, text: "可管理性" }
+  - { id: a, text: "基于消耗的定价" }
+  - { id: b, text: "可管理性" }
+  - { id: c, text: "弹性" }
+  - { id: d, text: "可靠性" }
 explanation:
   correct: "可靠性是系统从故障中恢复并保持功能的能力。"
   wrong:
-    a: "关于调整负载。"
-    c: "一种成本模型。"
-    d: "关于管理工具。"
+    a: "一种成本模型。"
+    b: "关于管理工具。"
+    c: "关于调整负载。"

@@ -4,13 +4,13 @@ lang: es
 scenario: "Un administrador quiere una app de escritorio gratuita para explorar contenedores de blobs y subir una carpeta con una interfaz gráfica."
 question: "¿Qué herramienta encaja?"
 options:
-  - { id: a, text: "AzCopy" }
-  - { id: b, text: "Azure File Sync" }
-  - { id: c, text: "Azure Storage Explorer" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Storage Explorer" }
+  - { id: c, text: "AzCopy" }
+  - { id: d, text: "Azure File Sync" }
 explanation:
   correct: "Storage Explorer es una herramienta gráfica para administrar los datos de almacenamiento."
   wrong:
-    a: "Línea de comandos."
-    b: "Sincronización de servidores."
-    d: "Migración de cargas de trabajo."
+    a: "Migración de cargas de trabajo."
+    c: "Línea de comandos."
+    d: "Sincronización de servidores."

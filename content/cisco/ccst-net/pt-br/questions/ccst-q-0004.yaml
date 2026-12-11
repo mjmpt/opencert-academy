@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um usuário baixa um arquivo de 100 MB por um enlace negociado a 100 Mbit/s. A cópia leva cerca de dez segundos, incluindo a sobrecarga de protocolo."
 question: "Qual métrica descreve o valor negociado de 100 Mbit/s?"
 options:
-  - { id: a, text: "Largura de banda como capacidade máxima" }
-  - { id: b, text: "Throughput efetivamente alcançado" }
-  - { id: c, text: "Latência em milissegundos" }
-  - { id: d, text: "Variação de jitter" }
+  - { id: a, text: "Throughput efetivamente alcançado" }
+  - { id: b, text: "Latência em milissegundos" }
+  - { id: c, text: "Variação de jitter" }
+  - { id: d, text: "Largura de banda como capacidade máxima" }
 explanation:
   correct: "A velocidade negociada do enlace indica a capacidade máxima, que é a largura de banda. A taxa alcançada durante o intervalo da cópia é o throughput."
   wrong:
-    b: "Throughput é a taxa de transferência observada, não o limite máximo negociado."
-    c: "Latência é uma medição de tempo, não uma taxa de bits."
-    d: "Jitter é a variação no atraso entre pacotes, não a taxa do enlace."
+    a: "Throughput é a taxa de transferência observada, não o limite máximo negociado."
+    b: "Latência é uma medição de tempo, não uma taxa de bits."
+    c: "Jitter é a variação no atraso entre pacotes, não a taxa do enlace."

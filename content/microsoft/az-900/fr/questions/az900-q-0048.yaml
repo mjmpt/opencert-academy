@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel service de stockage Azure convient le mieux ?
 options:
-  - { id: a, text: "Azure Files" }
-  - { id: b, text: "Azure Queue Storage" }
-  - { id: c, text: "Azure Table Storage" }
+  - { id: a, text: "Azure Table Storage" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queue Storage" }
   - { id: d, text: "Azure Disk Storage" }
 explanation:
   correct: >
     Azure Files propose des partages de fichiers entièrement gérés que les clients montent via SMB ou NFS, tout comme un partage sur un serveur de fichiers, y compris en tant que lecteur mappé sous Windows.
   wrong:
-    b: Queue Storage stocke des messages entre des parties d'une application, et non des fichiers utilisateur.
-    c: Table Storage stocke des données de clés et d'attributs NoSQL, et non des fichiers et des dossiers.
+    a: Table Storage stocke des données de clés et d'attributs NoSQL, et non des fichiers et des dossiers.
+    c: Queue Storage stocke des messages entre des parties d'une application, et non des fichiers utilisateur.
     d: Les disques managés se fixent à une seule machine virtuelle. Un lecteur partagé nécessiterait toujours un serveur pour fonctionner.

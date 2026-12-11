@@ -4,13 +4,13 @@ lang: it
 scenario: "Uno studente chiede quante zone di disponibilità possiede un'area geografica di Azure abilitata per le zone."
 question: "Qual è la risposta corretta?"
 options:
-  - { id: a, text: "Un minimo di tre" }
-  - { id: b, text: "Esattamente una" }
-  - { id: c, text: "Esattamente due" }
+  - { id: a, text: "Esattamente una" }
+  - { id: b, text: "Esattamente due" }
+  - { id: c, text: "Un minimo di tre" }
   - { id: d, text: "Sempre dieci" }
 explanation:
   correct: "Le aree geografiche abilitate per le zone dispongono di un minimo di tre zone di disponibilità separate."
   wrong:
-    b: "In tal caso non vi sarebbe ridondanza di zona."
-    c: "Numero insufficiente."
+    a: "In tal caso non vi sarebbe ridondanza di zona."
+    b: "Numero insufficiente."
     d: "Non esiste una regola simile."

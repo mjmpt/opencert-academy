@@ -9,8 +9,8 @@ question: >
   Onde a equipe deve olhar primeiro?
 options:
   - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "A calculadora de preços do Azure" }
+  - { id: b, text: "A calculadora de preços do Azure" }
+  - { id: c, text: "Azure Advisor" }
   - { id: d, text: "A conformidade do Azure Policy" }
 explanation:
   correct: >
@@ -18,6 +18,6 @@ explanation:
     planejadas e avisos de integridade dos serviços e das regiões que você usa, e
     pode enviar alertas.
   wrong:
-    b: "O Advisor dá recomendações de boas práticas, não o status de incidentes em andamento."
-    c: "A calculadora de preços estima custos. Ela não tem informações de integridade."
+    b: "A calculadora de preços estima custos. Ela não tem informações de integridade."
+    c: "O Advisor dá recomendações de boas práticas, não o status de incidentes em andamento."
     d: "A conformidade de políticas mostra quais recursos violam as suas regras, não falhas do Azure."

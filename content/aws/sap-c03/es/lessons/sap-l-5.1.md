@@ -3,7 +3,7 @@ id: sap-l-5.1
 exam: sap-c03
 lang: es
 title: "Diseño de infraestructura como código: plantillas, módulos y patrones reutilizables"
-summary: "['Las plantillas son la fuente auditable de verdad.', 'Los parámetros llevan la variación de entorno; los módulos llevan la reutilización.', 'Los conjuntos de cambios previsualizan el impacto antes de ejecutar.', 'La detección de deriva vuelve visibles los cambios manuales.', 'Los secretos pertenecen a un almacén de secretos, no a plantillas.']"
+summary: "Las plantillas son la fuente auditable de verdad. Los parámetros llevan la variación de entorno; los módulos llevan la reutilización. Los conjuntos de cambios previsualizan el impacto antes de ejecutar. La detección de deriva vuelve visibles los cambios manuales. Los secretos pertenecen a un almacén de secretos, no a plantillas."
 ---
 
 ## Escenario

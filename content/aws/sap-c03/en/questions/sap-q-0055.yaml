@@ -10,15 +10,15 @@ scenario: "An auditor samples one account and asks which resources were publicly
 question: "Which service plus central aggregation answers the question over time?"
 options:
   - { id: a, text: "AWS Config with history aggregation in the security account evaluating encryption and public access rules" }
-  - { id: b, text: "EC2 instance counts from the console home page" }
-  - { id: c, text: "Support cases filed during the quarter" }
+  - { id: b, text: "Support cases filed during the quarter" }
+  - { id: c, text: "EC2 instance counts from the console home page" }
   - { id: d, text: "AMI names in the account registry" }
 answer: [a]
 explanation:
   correct: "Config records configuration history and evaluates rules continuously, and aggregation makes the sampled account queryable centrally."
   wrong:
-    b: "Instance counts do not describe encryption or exposure state history."
-    c: "Support cases are unrelated operational correspondence."
+    b: "Support cases are unrelated operational correspondence."
+    c: "Instance counts do not describe encryption or exposure state history."
     d: "AMI names do not evidence bucket or volume configuration over time."
 sources:
   - url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html

@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-7.1]
 lang: en
 title: "Malicious code and malicious activity analysis"
-summary: "['Malware families differ by propagation and payload, from viruses and worms to ransomware and rootkits.', 'Identification combines signatures, behaviour, reputation and context from endpoint telemetry.', 'Analysis in isolation reveals capabilities without risking production systems.', 'Indicators must be handled carefully because they age, collide and need corroboration.', 'Response removes persistence and entry paths, then hunts for related activity estate wide.']"
+summary: "Malware families differ by propagation and payload, from viruses and worms to ransomware and rootkits. Identification combines signatures, behaviour, reputation and context from endpoint telemetry. Analysis in isolation reveals capabilities without risking production systems. Indicators must be handled carefully because they age, collide and need corroboration. Response removes persistence and entry paths, then hunts for related activity estate wide."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final

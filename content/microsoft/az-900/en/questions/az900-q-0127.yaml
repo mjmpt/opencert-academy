@@ -10,16 +10,16 @@ scenario: "An old app moved to an Azure VM needs domain join, LDAP and Kerberos,
 question: "What should they use?"
 options:
   - { id: a, text: "Conditional Access" }
-  - { id: b, text: "Entra B2B" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure RBAC" }
-answer: [c]
+  - { id: b, text: "Azure RBAC" }
+  - { id: c, text: "Entra B2B" }
+  - { id: d, text: "Microsoft Entra Domain Services" }
+answer: [d]
 explanation:
   correct: "Entra Domain Services provides a managed domain with classic AD features."
   wrong:
     a: "Sign-in policies."
-    b: "External users."
-    d: "Resource permissions."
+    b: "Resource permissions."
+    c: "External users."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
     title: "Describe Azure identity, access, and security (Microsoft Learn training module)"

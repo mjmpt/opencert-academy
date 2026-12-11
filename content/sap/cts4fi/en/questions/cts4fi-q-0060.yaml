@@ -10,16 +10,16 @@ lang: en
 scenario: "Collections pressure and valuation allowances contradict each other for one customer."
 question: "Which joint review resolves the story?"
 options:
-  - { id: a, text: "Increase dunning charges until payment arrives" }
-  - { id: b, text: "Align ageing, disputes, clearing state, and adjustment evidence in one review" }
-  - { id: c, text: "Delete the customer from ageing reports" }
+  - { id: a, text: "Align ageing, disputes, clearing state, and adjustment evidence in one review" }
+  - { id: b, text: "Delete the customer from ageing reports" }
+  - { id: c, text: "Increase dunning charges until payment arrives" }
   - { id: d, text: "Raise portfolio rates for all customers" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "A single evidence review across ageing, disputes, clearing, and valuation aligns operational and accounting stories."
   wrong:
-    a: "Charges without alignment escalate conflict data."
-    c: "Hiding exposure violates reporting integrity."
+    b: "Hiding exposure violates reporting integrity."
+    c: "Charges without alignment escalate conflict data."
     d: "Portfolio changes punish unrelated segments."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing

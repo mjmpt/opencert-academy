@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.4]
 lang: en
 title: "Using inference logging to assess deployed RAG application performance"
-summary: "['Inference logging records live requests, evidence, and responses per version.', 'Retrieved identifiers separate freshness faults from generation faults.', 'Sampled scorers over logs produce comparable production quality trends.', 'Missing log fields cap diagnosability during incidents.', 'Change event alignment attributes regressions to releases or refreshes.']"
+summary: "Inference logging records live requests, evidence, and responses per version. Retrieved identifiers separate freshness faults from generation faults. Sampled scorers over logs produce comparable production quality trends. Missing log fields cap diagnosability during incidents. Change event alignment attributes regressions to releases or refreshes."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring

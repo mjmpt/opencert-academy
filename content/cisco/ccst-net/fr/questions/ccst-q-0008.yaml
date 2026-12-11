@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un schéma montre chaque bureau câblé vers un commutateur central unique. Le technicien doit nommer la forme physique du câblage."
 question: "Quelle topologie physique est représentée par des bureaux tous câblés vers un commutateur central unique ?"
 options:
-  - { id: a, text: "Topologie en étoile" }
-  - { id: b, text: "Topologie en bus avec terminateurs" }
+  - { id: a, text: "Topologie en bus avec terminateurs" }
+  - { id: b, text: "Topologie en étoile" }
   - { id: c, text: "Topologie en anneau" }
   - { id: d, text: "Topologie maillée complète" }
 explanation:
   correct: "Des câbles rayonnant depuis un commutateur central forment une topologie physique en étoile, le modèle habituel en bureau."
   wrong:
-    b: "Un bus utilise un câble partagé unique avec des terminateurs, pas des liaisons directes vers un commutateur."
+    a: "Un bus utilise un câble partagé unique avec des terminateurs, pas des liaisons directes vers un commutateur."
     c: "Un anneau fait circuler le trafic autour d'une boucle d'appareils."
     d: "Un maillage complet relie chaque paire d'appareils par des liens distincts."

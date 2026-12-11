@@ -14,11 +14,11 @@ question: >
   Which two options are passwordless sign-in methods? Choose two.
 options:
   - { id: a, text: "Windows Hello for Business" }
-  - { id: b, text: "FIDO2 security keys" }
-  - { id: c, text: "A longer password that changes every 30 days" }
-  - { id: d, text: "Self-service password reset" }
-  - { id: e, text: "Security questions" }
-answer: [a, b]
+  - { id: b, text: "Security questions" }
+  - { id: c, text: "Self-service password reset" }
+  - { id: d, text: "A longer password that changes every 30 days" }
+  - { id: e, text: "FIDO2 security keys" }
+answer: [a, e]
 explanation:
   correct: >
     Passwordless methods replace the password with something the user has, such as
@@ -26,9 +26,9 @@ explanation:
     Business and FIDO2 security keys are both passwordless options in Microsoft
     Entra ID.
   wrong:
-    c: A longer password is still a password and can still be phished.
-    d: Self-service password reset helps users change a password. It does not remove it.
-    e: Security questions are a weak knowledge factor, not a passwordless sign-in method.
+    b: Security questions are a weak knowledge factor, not a passwordless sign-in method.
+    c: Self-service password reset helps users change a password. It does not remove it.
+    d: A longer password is still a password and can still be phished.
 sources:
   - url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless
     title: Passwordless authentication options for Microsoft Entra ID (Microsoft Learn)

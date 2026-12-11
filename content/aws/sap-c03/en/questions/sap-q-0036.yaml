@@ -11,15 +11,15 @@ question: "Which database category fits graph traversal queries?"
 options:
   - { id: a, text: "Amazon Neptune for graph relationships and traversals" }
   - { id: b, text: "Amazon S3 standard storage class buckets" }
-  - { id: c, text: "EBS volumes with a custom index file" }
-  - { id: d, text: "Amazon Redshift columnar tables with no graph model" }
+  - { id: c, text: "Amazon Redshift columnar tables with no graph model" }
+  - { id: d, text: "EBS volumes with a custom index file" }
 answer: [a]
 explanation:
   correct: "Neptune is designed for property graph storage and traversal queries across connected entities."
   wrong:
     b: "Object storage has no graph traversal engine."
-    c: "A block volume with a hand built index recreates database engineering badly."
-    d: "A columnar warehouse serves analytical scans, not interactive graph traversal patterns."
+    c: "A columnar warehouse serves analytical scans, not interactive graph traversal patterns."
+    d: "A block volume with a hand built index recreates database engineering badly."
 sources:
   - url: https://docs.aws.amazon.com/neptune/latest/userguide/Welcome.html
     title: "Amazon Neptune (AWS)"

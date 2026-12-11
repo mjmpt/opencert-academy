@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Operadores corrigem frotas à mão, rotacionam certificados e coletam diagnósticos por scripts de notebook. Cada incidente depende de quem está de plantão."
 question: "Qual padrão de automação padroniza estas operações conhecidas?"
 options:
-  - { id: a, text: "Documentos de runbook do Systems Manager Automation, com funções delimitadas, aprovações, tags de alvo e execução versionada entre frotas" }
-  - { id: b, text: "Scripts compartilhados de administrador, enviados por e-mail mensalmente" }
-  - { id: c, text: "Cliques no console gravados como treinamento em vídeo" }
-  - { id: d, text: "Listas de verificação manuais de chamados, sem evidência de execução" }
+  - { id: a, text: "Listas de verificação manuais de chamados, sem evidência de execução" }
+  - { id: b, text: "Documentos de runbook do Systems Manager Automation, com funções delimitadas, aprovações, tags de alvo e execução versionada entre frotas" }
+  - { id: c, text: "Scripts compartilhados de administrador, enviados por e-mail mensalmente" }
+  - { id: d, text: "Cliques no console gravados como treinamento em vídeo" }
 explanation:
   correct: "Documentos de automação codificam etapas revisadas, com funções delimitadas de execução e histórico de auditoria, substituindo scripts dependentes de pessoa por operações repetíveis."
   wrong:
-    b: "Scripts enviados por e-mail carecem de fundamentação, delimitação, aprovação e disciplina de auditoria."
-    c: "Cliques gravados não executam de forma confiável entre frotas ou contas."
-    d: "Listas de verificação sem execução ainda dependem de improviso sob pressão."
+    a: "Listas de verificação sem execução ainda dependem de improviso sob pressão."
+    c: "Scripts enviados por e-mail carecem de fundamentação, delimitação, aprovação e disciplina de auditoria."
+    d: "Cliques gravados não executam de forma confiável entre frotas ou contas."

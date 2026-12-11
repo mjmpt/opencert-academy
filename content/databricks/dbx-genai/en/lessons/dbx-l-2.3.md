@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-2.3]
 lang: en
 title: "Choosing Python packages to extract document content by source format"
-summary: "['Format decides the extractor because formats store content differently.', 'Extraction must preserve structure and metadata, not only characters.', 'Scanned pages need explicit detection and recognition handling.', 'Normalise at the edge so downstream stages stay format agnostic.', 'Per document extraction metadata turns silent failures into visible data.']"
+summary: "Format decides the extractor because formats store content differently. Extraction must preserve structure and metadata, not only characters. Scanned pages need explicit detection and recognition handling. Normalise at the edge so downstream stages stay format agnostic. Per document extraction metadata turns silent failures into visible data."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag

@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un fournisseur de locaux accorde à un client l'accès à des systèmes de réservation, remet des laissez-passer imprimés à la réception et anime des sessions de formation pour le personnel du site. Un relecteur doit classer chaque élément."
 question: "Quelle classification est correcte ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Les trois sont des outils internes sans signification de service" }
-  - { id: b, text: "L'accès à des ressources, le transfert de biens et les actions de service sont les trois types d'interaction qu'une offre de service peut combiner" }
-  - { id: c, text: "La formation est hors de toute offre de service par définition" }
-  - { id: d, text: "Les laissez-passer imprimés sont le service lui-même" }
+  - { id: a, text: "La formation est hors de toute offre de service par définition" }
+  - { id: b, text: "Les laissez-passer imprimés sont le service lui-même" }
+  - { id: c, text: "Les trois sont des outils internes sans signification de service" }
+  - { id: d, text: "L'accès à des ressources, le transfert de biens et les actions de service sont les trois types d'interaction qu'une offre de service peut combiner" }
 explanation:
   correct: "Les interactions de service combinent des actions de service, le transfert de biens et l'accès à des ressources. Le scénario contient un élément de chaque type."
   wrong:
-    a: "Chaque élément participe à la relation de service. Aucun n'est dépourvu de sens."
-    c: "La formation est une action de service lorsqu'elle fait partie de ce que le fournisseur fait pour le consommateur."
-    d: "Un laissez-passer est un bien transféré pendant l'interaction. Le service est la valeur permise, et non la carte."
+    a: "La formation est une action de service lorsqu'elle fait partie de ce que le fournisseur fait pour le consommateur."
+    b: "Un laissez-passer est un bien transféré pendant l'interaction. Le service est la valeur permise, et non la carte."
+    c: "Chaque élément participe à la relation de service. Aucun n'est dépourvu de sens."

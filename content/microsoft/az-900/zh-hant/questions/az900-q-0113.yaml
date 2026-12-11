@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "Web 前端必須將訂單工作交給後端背景工作人員處理，而不需要等待其完成。"
 question: "哪一項儲存體服務最符合需求？"
 options:
-  - { id: a, text: "Azure Disks" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "封存層 Blob" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queues" }
+  - { id: c, text: "封存層 Blob" }
+  - { id: d, text: "Azure Disks" }
 explanation:
   correct: "佇列儲存體 (Queue Storage) 可保存訊息，讓各元件能以非同步方式運作。"
   wrong:
-    a: "用於虛擬機器的區塊儲存體。"
-    b: "用於檔案共用。"
-    d: "用於離線儲存。"
+    a: "用於檔案共用。"
+    c: "用於離線儲存。"
+    d: "用於虛擬機器的區塊儲存體。"

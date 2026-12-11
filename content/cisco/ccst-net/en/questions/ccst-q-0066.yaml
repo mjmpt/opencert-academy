@@ -9,16 +9,16 @@ lang: en
 scenario: "A remote subnet is missing from a branch switch. The engineer requests route evidence and device identity context."
 question: "Which two commands are most relevant? (Choose two.)"
 options:
-  - { id: a, text: "show ip route for prefixes and next hops" }
-  - { id: b, text: "show version for model, software, and uptime" }
-  - { id: c, text: "show ip interface brief for link states only" }
-  - { id: d, text: "show mac address-table for host learning only" }
-answer: [a, b]
+  - { id: a, text: "show ip interface brief for link states only" }
+  - { id: b, text: "show mac address-table for host learning only" }
+  - { id: c, text: "show ip route for prefixes and next hops" }
+  - { id: d, text: "show version for model, software, and uptime" }
+answer: [c, d]
 explanation:
   correct: "Route tables explain subnet forwarding, and version output fixes device identity and restart context."
   wrong:
-    c: "Interface brief would help link faults but does not supply the route table asked for."
-    d: "MAC tables prove learned hosts and do not replace route evidence."
+    a: "Interface brief would help link faults but does not supply the route table asked for."
+    b: "MAC tables prove learned hosts and do not replace route evidence."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

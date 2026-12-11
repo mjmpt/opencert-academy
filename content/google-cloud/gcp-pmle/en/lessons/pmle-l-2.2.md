@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-2.2]
 lang: en
 title: "Notebook environments for prototyping: Workbench and Colab Enterprise"
-summary: "['Managed notebooks keep prototyping inside project controls.', 'Workbench suits project instances and custom environments.', 'Colab Enterprise suits collaborative managed sessions.', 'Environment and identity checks belong in starter cells.', 'Promotion means a rerunnable script, not a session.']"
+summary: "Managed notebooks keep prototyping inside project controls. Workbench suits project instances and custom environments. Colab Enterprise suits collaborative managed sessions. Environment and identity checks belong in starter cells. Promotion means a rerunnable script, not a session."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction

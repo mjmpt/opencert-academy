@@ -9,15 +9,15 @@ question: >
   ¿Qué servicio lo ofrece?
 options:
   - { id: a, text: "Microsoft Defender for Cloud" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Microsoft Purview" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: >
     Defender for Cloud evalúa la postura de seguridad, da una puntuación de seguridad
     con recomendaciones y protege cargas de trabajo en Azure, en local y en otras
     nubes como AWS y Google Cloud.
   wrong:
-    b: "Advisor da recomendaciones, algunas de seguridad, pero cubre recursos de Azure y no tiene una puntuación de seguridad multinube."
-    c: "Service Health informa de incidencias y mantenimientos de Azure, no de su postura de seguridad."
-    d: "Purview gobierna y protege datos, con clasificación y prevención de pérdida de datos, no la postura de seguridad de las cargas."
+    b: "Purview gobierna y protege datos, con clasificación y prevención de pérdida de datos, no la postura de seguridad de las cargas."
+    c: "Advisor da recomendaciones, algunas de seguridad, pero cubre recursos de Azure y no tiene una puntuación de seguridad multinube."
+    d: "Service Health informa de incidencias y mantenimientos de Azure, no de su postura de seguridad."

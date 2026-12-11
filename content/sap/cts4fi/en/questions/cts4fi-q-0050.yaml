@@ -11,15 +11,15 @@ scenario: "A manual service invoice is entered by the AR accountant."
 question: "Which duty remains fully with the accountant?"
 options:
   - { id: a, text: "Reviewing billing interface proposals only" }
-  - { id: b, text: "Line accuracy, taxes, terms, and revenue assignment at entry" }
-  - { id: c, text: "Nothing because templates post themselves" }
+  - { id: b, text: "Nothing because templates post themselves" }
+  - { id: c, text: "Line accuracy, taxes, terms, and revenue assignment at entry" }
   - { id: d, text: "Only printing the invoice copy" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Manual entry owns all line data accuracy without interface proposals to lean on."
   wrong:
     a: "Manual channels have no billing proposals to review."
-    c: "Templates assist without removing entry responsibility."
+    b: "Templates assist without removing entry responsibility."
     d: "Output handling is minor beside posting accuracy."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing

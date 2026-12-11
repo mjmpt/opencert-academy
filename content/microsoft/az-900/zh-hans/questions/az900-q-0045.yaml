@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某数据团队有一个容器镜像，每晚转换文件一次，运行约 20 分钟。他们希望在 Azure 中运行它，而无需管理虚拟机，也无需设置诸如 Kubernetes 之类的编排器。"
 question: "哪个服务最合适？"
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "包含两台虚拟机的可用性集" }
+  - { id: c, text: "包含两台虚拟机的可用性集" }
+  - { id: d, text: "Azure Container Instances" }
 explanation:
   correct: "Azure Container Instances 按需运行容器，而无需管理服务器或编排器。它适用于简单、隔离的容器和作业，您可以在容器运行时付费。"
   wrong:
+    a: "Azure Virtual Desktop 向用户交付桌面和应用程序。它不运行批处理容器。"
     b: "AKS 在集群中编排许多容器。这超出了这一个作业的需求。"
-    c: "Azure Virtual Desktop 向用户交付桌面和应用程序。它不运行批处理容器。"
-    d: "可用集中的 VM 必须全天候管理和付费。"
+    c: "可用集中的 VM 必须全天候管理和付费。"
