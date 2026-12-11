@@ -1,0 +1,37 @@
+---
+id: itil-q-0054
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A pipeline rebuilds, tests, and promotes a payroll change daily, with environments created and destroyed automatically. The service owner must name the delivery pattern."
+question: "Which terms describe this pattern?"
+options:
+  - { id: a, text: "Manual release and quarterly test" }
+  - { id: b, text: "Continuous integration, continuous delivery, and continuous deployment practices" }
+  - { id: c, text: "Disaster recovery only" }
+  - { id: d, text: "Operating model design" }
+answer: [b]
+explanation:
+  correct: "CI, CD, and deployment automation describe frequent, evidenced, automated movement from build to live environments."
+  wrong:
+    a: "Daily automated pipelines are the opposite of manual quarterly ceremonies."
+    c: "Disaster recovery concerns restoration after major disruption, not routine delivery cadence."
+    d: "Operating model design is a governance topic. It does not name the pipeline pattern."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

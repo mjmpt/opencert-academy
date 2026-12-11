@@ -27,6 +27,13 @@ sources:
   C++ Institute (OpenEDG): https://cppinstitute.org/cpe
   NVIDIA: https://www.nvidia.com/en-us/learn/certification/
   Databricks: https://www.databricks.com/learn/certification/genai-engineer-associate
+  PeopleCert: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  PMI: https://www.pmi.org/certifications/project-management-pmp
+  SAP: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+  Red Hat: https://www.redhat.com/en/services/certification/rhcsa
+  Linux Foundation: https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
+  ServiceNow: https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554
+  Salesforce: https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
 
 # Domains: cloud, networking, security, ai, development.
 roles:
@@ -156,3 +163,26 @@ certs:
 
   # Databricks (associate)
   - { id: dbx-genai, short: "GenAI Engineer, Associate", vendor: Databricks, name: "Databricks Certified Generative AI Engineer Associate", level: 2, domains: [ai, development], exam: dbx-genai, url: "https://www.databricks.com/learn/certification/genai-engineer-associate" }
+
+  # PeopleCert ITIL (foundation entry point)
+  - { id: itil-fnd5, short: "ITIL Foundation (V5)", vendor: PeopleCert, name: "ITIL Foundation (Version 5)", level: 1, domains: [business], exam: itil5f, url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154" }
+
+  # PMI (associate, professional)
+  - { id: pmi-capm, vendor: PMI, code: CAPM, name: "Certified Associate in Project Management", level: 2, domains: [business], next: [pmi-pmp], url: "https://www.pmi.org/certifications/certified-associate-capm" }
+  - { id: pmi-pmp, vendor: PMI, code: PMP, name: "Project Management Professional", level: 3, domains: [business], exam: pmp, url: "https://www.pmi.org/certifications/project-management-pmp" }
+
+  # SAP (associate)
+  - { id: sap-ts4fi, short: "S/4HANA Finance, Associate", vendor: SAP, code: C_TS4FI, name: "SAP S/4HANA Cloud Private Edition, Financial Accounting", level: 2, domains: [business, cloud], exam: cts4fi, url: "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting" }
+
+  # Red Hat (administrator, then engineer tracks)
+  - { id: rh-rhcsa, vendor: Red Hat, code: EX200, name: "Red Hat Certified System Administrator", level: 2, domains: [networking, cloud], exam: rhcsa, prereq: "Red Hat lists RH124 and RH134, or comparable experience, as preparation; RHCSA is required before the RHCE tracks.", url: "https://www.redhat.com/en/services/certification/rhcsa" }
+  - { id: rh-rhce, vendor: Red Hat, code: EX294, name: "Red Hat Certified Engineer in Ansible", level: 3, domains: [networking, cloud], prereq: "You must be an RHCSA to become a Red Hat Certified Engineer in Ansible (Red Hat EX200 page, read 2026-12-11).", url: "https://www.redhat.com/en/services/training/ex294-red-hat-certified-engineer-rhce-exam-red-hat-enterprise-linux" }
+
+  # Linux Foundation and CNCF (Kubernetes)
+  - { id: lf-cka, vendor: Linux Foundation, code: CKA, name: "Certified Kubernetes Administrator", level: 2, domains: [cloud, development], exam: cka, url: "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/" }
+
+  # ServiceNow (associate)
+  - { id: sn-csa, vendor: ServiceNow, code: CSA, name: "Certified System Administrator", level: 2, domains: [business, cloud], exam: snow-csa, url: "https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554" }
+
+  # Salesforce (associate)
+  - { id: sf-admin, vendor: Salesforce, name: "Salesforce Certified Platform Administrator", level: 2, domains: [business, cloud], exam: sf-admin, url: "https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1" }

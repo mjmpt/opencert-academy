@@ -505,6 +505,7 @@
   "role.dev": "Software developer",
   "role.dev_p": "You write and ship code. Start with an entry exam in the language you use at work, then an associate one, and add a cloud or AI developer exam when your apps run there.",
   "domain.development": "Programming",
+  "domain.business": "Business",
   "paths.legend_adj": "Adjacent area",
   "paths.legend_course": "Lessons and practice exams on this site",
   "paths.pick_role": "Your role",

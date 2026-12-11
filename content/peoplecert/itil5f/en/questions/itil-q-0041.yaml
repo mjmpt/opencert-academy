@@ -1,0 +1,37 @@
+---
+id: itil-q-0041
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sponsor asks which component decides whether a risky AI use case proceeds in a regulated service."
+question: "Which answer fits the value system?"
+options:
+  - { id: a, text: "Guiding principles alone decide, governance is commentary" }
+  - { id: b, text: "Governance sets policies, thresholds, and escalation for such decisions, informed by principles and evidence from practices and improvement" }
+  - { id: c, text: "The value chain decides policy by majority vote" }
+  - { id: d, text: "Management practices set organisational risk appetite" }
+answer: [b]
+explanation:
+  correct: "Governance directs and controls through policies and thresholds. Principles inform judgement, practices supply evidence, and improvement learns from results."
+  wrong:
+    a: "Principles guide but do not authorise. Authorisation and thresholds are governance work."
+    c: "Chain activities deliver and support. They do not set policy."
+    d: "Risk appetite is a governance decision. Practices operate within it."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

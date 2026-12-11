@@ -1,0 +1,37 @@
+---
+id: itil-q-0059
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team launches a fix and declares improvement complete. Nobody recorded starting measures, target, owner, or review date, so nobody can tell whether anything improved."
+question: "Which model sequence was skipped?"
+options:
+  - { id: a, text: "Vision and current state, target state, plan, execute, and check with live measures" }
+  - { id: b, text: "Discover, design, acquire, and build only" }
+  - { id: c, text: "Plan, improve, engage, design, and support" }
+  - { id: d, text: "Event, incident, problem, and known error" }
+answer: [a]
+explanation:
+  correct: "The continual improvement model starts from vision and current state, defines a target, plans and executes actions, then checks live results against the baseline."
+  wrong:
+    b: "Those are lifecycle activities. The missing discipline is the improvement model sequence."
+    c: "Those are value chain activities, not the improvement steps."
+    d: "Those terms describe failure records, not improvement."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["continual improvement model's step-by-step approach", "Continual improvement"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

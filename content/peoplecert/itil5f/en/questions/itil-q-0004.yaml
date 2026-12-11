@@ -1,0 +1,37 @@
+---
+id: itil-q-0004
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vendor sells a monitoring platform as a finished service. The buyer must still staff alert handling, define thresholds, and integrate it with incident processes before any value appears."
+question: "How should the terms product and service be applied here?"
+options:
+  - { id: a, text: "The platform is the service and staffing is an afterthought" }
+  - { id: b, text: "The platform is a product that supports a service, and the service emerges as the provider applies resources and expertise to achieve outcomes" }
+  - { id: c, text: "Because it runs in the cloud, the platform counts as a service by definition" }
+  - { id: d, text: "The buyer needs no service management because the product is complete" }
+answer: [b]
+explanation:
+  correct: "Products are configurable resources that support services. A service is created when a provider applies capabilities to deliver outcomes for a consumer."
+  wrong:
+    a: "A bought platform does not become a service until it is applied with people, processes, and partners to produce outcomes."
+    c: "Hosting location does not decide the term. Use in a service relationship does."
+    d: "The product still needs operation, integration, and ownership. Completeness claims ignore the service system around it."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

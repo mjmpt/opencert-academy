@@ -1,0 +1,37 @@
+---
+id: itil-q-0072
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A regulator asks how AI drafting of customer letters is controlled. The bank produces a use case register with risk tiers, owners, and sampled quality results."
+question: "Which ITIL (Version 5) concept does this demonstrate?"
+options:
+  - { id: a, text: "Value stream mapping only" }
+  - { id: b, text: "AI governance: accountability, policies, risk tiers, and evidence directing AI use inside governance" }
+  - { id: c, text: "A guiding principle with no governance role" }
+  - { id: d, text: "Supplier management alone" }
+answer: [b]
+explanation:
+  correct: "AI governance directs and controls AI use through accountabilities, risk based policies, and evidence, integrated with organisational governance."
+  wrong:
+    a: "Mapping shows flow. It does not govern risk tiers or accountability."
+    c: "Principles inform judgement. Registers and tiers are governance mechanisms."
+    d: "Supplier controls matter for model providers, but internal use cases need governance too."
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

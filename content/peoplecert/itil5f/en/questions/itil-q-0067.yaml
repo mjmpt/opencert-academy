@@ -1,0 +1,37 @@
+---
+id: itil-q-0067
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team maps patient flow superbly in January. By June the constraint has moved to pharmacy, but improvement funds still target the old bottleneck."
+question: "Which missing discipline explains this?"
+options:
+  - { id: a, text: "Mapping was unnecessary" }
+  - { id: b, text: "Value stream management: ongoing review of flow metrics and adjustment as constraints migrate" }
+  - { id: c, text: "Maps should be redrawn only every five years" }
+  - { id: d, text: "Constraints never move" }
+answer: [b]
+explanation:
+  correct: "Management keeps the stream reviewed and rebalanced. Mapping alone goes stale as demand and capacity shift."
+  wrong:
+    a: "The January map was valuable. Its misuse was the failure to manage from it."
+    c: "Review cadence should match how fast flow changes, typically far more often than years."
+    d: "Moving constraints are normal. Management exists for exactly that."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

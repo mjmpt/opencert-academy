@@ -505,6 +505,7 @@
   "role.dev": "Pengembang perangkat lunak",
   "role.dev_p": "Anda menulis dan merilis kode. Mulailah dengan ujian tingkat awal untuk bahasa yang Anda gunakan di tempat kerja, lalu ujian tingkat associate, dan tambahkan ujian pengembang cloud atau AI saat aplikasi Anda berjalan di sana.",
   "domain.development": "Pemrograman",
+  "domain.business": "Bisnis",
   "paths.legend_adj": "Bidang terkait",
   "paths.legend_course": "Pelajaran dan ujian latihan di situs ini",
   "paths.pick_role": "Peran Anda",

@@ -1,0 +1,37 @@
+---
+id: itil-q-0076
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Pipeline evidence (automated tests, reviews, deployment history) is presented to the change authority instead of signature forms. Audit quality improves and lead time falls."
+question: "Which interlock is demonstrated?"
+options:
+  - { id: a, text: "ITIL change enablement consuming DevOps pipeline evidence for faster, governed decisions" }
+  - { id: b, text: "Elimination of change governance" }
+  - { id: c, text: "Incident management owning deployments" }
+  - { id: d, text: "Problem management approving releases" }
+answer: [a]
+explanation:
+  correct: "Change enablement uses pipeline evidence to judge risk and authorise at delivery speed while keeping audit quality."
+  wrong:
+    b: "Evidence based authorisation is governance operating, not governance removed."
+    c: "Incidents restore service. They do not own release decisions."
+    d: "Problem management investigates causes. It does not approve releases."
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

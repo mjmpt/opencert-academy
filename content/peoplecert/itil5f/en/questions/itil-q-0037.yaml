@@ -1,0 +1,37 @@
+---
+id: itil-q-0037
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A release is rolled back after transition because live data volumes overwhelm the new service. The team must explain the rollback in lifecycle terms."
+question: "Which explanation is accurate?"
+options:
+  - { id: a, text: "Rollback proves the lifecycle model failed" }
+  - { id: b, text: "Transition includes introduction controls, and rollback is a transition outcome when live conditions invalidate test assumptions" }
+  - { id: c, text: "Operate activities caused the rollback decision" }
+  - { id: d, text: "Support should have prevented the data volumes" }
+answer: [b]
+explanation:
+  correct: "Transition tests the offering against live reality under control. Rollback is a legitimate transition result when assumptions fail."
+  wrong:
+    a: "Using a control correctly is not model failure. It is the model working."
+    c: "The decision belongs to transition governance before steady operation begins."
+    d: "Support helps consumers after introduction. Volume design and readiness belong earlier."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

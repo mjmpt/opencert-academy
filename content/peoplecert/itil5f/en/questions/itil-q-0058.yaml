@@ -1,0 +1,37 @@
+---
+id: itil-q-0058
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two regions run incident management differently: one logs customer impact first, the other logs device names first. Group reporting becomes impossible to compare."
+question: "Which practice guide benefit is missing?"
+options:
+  - { id: a, text: "Consistent practice structure from the official guides, enabling common purpose, inputs, outputs, and metrics with local tailoring" }
+  - { id: b, text: "Identical staffing in every region" }
+  - { id: c, text: "Removal of local context" }
+  - { id: d, text: "A single tool for all regions" }
+answer: [a]
+explanation:
+  correct: "Practice guides give a common structure and definitions. Regions can tailor execution while keeping purpose, interfaces, and metrics comparable."
+  wrong:
+    b: "Staffing levels legitimately differ. Comparability comes from shared definitions and metrics."
+    c: "Guides enable tailoring. They do not erase context."
+    d: "Tooling varies in practice. The guide structure, not the tool, creates comparability."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

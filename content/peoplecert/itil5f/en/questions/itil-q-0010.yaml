@@ -1,0 +1,37 @@
+---
+id: itil-q-0010
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A software vendor unbundles features into selectable modules. A buyer adds a support module but not the hosting module, then blames the vendor when hosting fails."
+question: "Which statement explains the accountability problem?"
+options:
+  - { id: a, text: "Unbundling removes all provider accountability" }
+  - { id: b, text: "When parts of an offering are sourced separately, the service relationship becomes complex and accountability for outcomes must be governed explicitly across providers" }
+  - { id: c, text: "The buyer solely owns outcomes once modules are selectable" }
+  - { id: d, text: "Service offerings require a single provider by definition" }
+answer: [b]
+explanation:
+  correct: "Selectable components split provision across parties. Outcome accountability then needs explicit governance across the providers involved."
+  wrong:
+    a: "Selectable modules increase the need for clear accountability. They do not remove it."
+    c: "The buyer owns its part of the relationship, but provider responsibilities for their parts remain."
+    d: "Offerings can combine resources from several providers. Governance makes that workable."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

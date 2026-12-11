@@ -1,0 +1,37 @@
+---
+id: itil-q-0043
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service desk measures first response in minutes and celebrates speed, while customers judge whether problems stay solved. Ticket numbers rise as repeat contacts grow."
+question: "Which principles should correct the measurement set?"
+options:
+  - { id: a, text: "Focus on value and progress iteratively with feedback, judged by customer outcomes and feedback rather than internal speed alone" }
+  - { id: b, text: "Optimise and automate everything the desk touches" }
+  - { id: c, text: "Collaborate and promote visibility only" }
+  - { id: d, text: "Keep it simple by measuring one number" }
+answer: [b]
+explanation:
+  correct: "Focus on value re-centres on consumer outcomes. Iterative feedback with customers exposes repeat contacts that speed metrics hide."
+  wrong:
+    a: "Automation without value focus just produces faster wrong behaviour."
+    c: "Collaboration helps, but the measurement correction comes from value focus and feedback loops."
+    d: "One simple number that measures the wrong thing is harmful simplicity."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: itil-q-0074
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "AI controls sit in a central committee that approves every prompt change. Teams create shadow tools to keep work moving, and governance loses visibility."
+question: "Which correction fits ITIL (Version 5)?"
+options:
+  - { id: a, text: "Approve faster by removing controls" }
+  - { id: b, text: "Distribute governance through the value system: policy and thresholds centrally, execution in chain activities and practices, learning through continual improvement" }
+  - { id: c, text: "Move all decisions to suppliers" }
+  - { id: d, text: "Keep central approval and punish shadow use harder" }
+answer: [b]
+explanation:
+  correct: "AI governance works when policy, execution, and learning are distributed across the value system with clear thresholds, instead of a single bottleneck teams bypass."
+  wrong:
+    a: "Removing controls trades visibility for speed and risk."
+    c: "Supplier operation does not remove provider accountability for outcomes."
+    d: "Punishment without a workable path drives concealment further."
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

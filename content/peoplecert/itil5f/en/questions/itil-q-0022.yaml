@@ -1,0 +1,37 @@
+---
+id: itil-q-0022
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new data law raises the cost of storing customer records abroad. A service review must classify this influence on the four dimensions."
+question: "How is this influence classified?"
+options:
+  - { id: a, text: "An internal factor inside information and technology only" }
+  - { id: b, text: "An external political and legal factor that can influence several dimensions, including partners, technology, and processes" }
+  - { id: c, text: "A personal preference of the compliance team" }
+  - { id: d, text: "An irrelevant factor because suppliers handle the law" }
+answer: [b]
+explanation:
+  correct: "PESTLE factors are external influences: political, economic, social, technological, legal, and environmental. A data law is legal and it ripples across dimensions."
+  wrong:
+    a: "External factors originate outside the organisation. They do not sit inside one dimension."
+    c: "Laws bind the organisation and constrain suppliers and designs alike."
+    d: "Supplier handling does not remove the organisation accountability for legal compliance."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

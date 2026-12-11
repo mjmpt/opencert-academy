@@ -1,0 +1,37 @@
+---
+id: itil-q-0008
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A payroll service offers payslip access, tax filing support, and an advice line as one package. Employees sometimes consume only the payslip access."
+question: "What is the package called, and what are the parts called?"
+options:
+  - { id: a, text: "The parts are services and the package is a product licence" }
+  - { id: b, text: "The package is a service offering, and its components are consumed through service interactions that include actions, transfer of goods, and access to resources" }
+  - { id: c, text: "A service offering exists only when every part is used together" }
+  - { id: d, text: "Access to resources is unrelated to service offerings" }
+answer: [b]
+explanation:
+  correct: "A service offering is one or more services packaged to meet a consumer need. Interactions combine actions, transfers of goods, and access to resources."
+  wrong:
+    a: "Licence terms describe commercial rights. They do not define the offering or its interactions."
+    c: "Consumers can use parts of an offering. Packaging does not force all-or-nothing consumption."
+    d: "Access to resources such as the payslip portal is a core form of service interaction."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

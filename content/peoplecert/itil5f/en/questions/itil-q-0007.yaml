@@ -1,0 +1,37 @@
+---
+id: itil-q-0007
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A service provider promises an experience level agreement measured only by ticket closure speed. Frontline staff close tickets quickly, while customers keep reopening the same problems."
+question: "What is the flaw in this arrangement?"
+options:
+  - { id: a, text: "Closure speed is a valid experience measure, so no change is needed" }
+  - { id: b, text: "An experience level agreement must capture outcomes and experience measures such as resolution quality, so speed alone invites gaming that harms trust" }
+  - { id: c, text: "Experience level agreements replace service level agreements in every case" }
+  - { id: d, text: "Reopened tickets prove that measurement is impossible" }
+answer: [b]
+explanation:
+  correct: "Experience measures must reflect what consumers value, including resolution quality. Speed alone can be gamed and destroys trust when problems return."
+  wrong:
+    a: "Fast closure with reopened problems delivers poor outcomes. The measure is measuring activity, not experience."
+    c: "Experience measures complement service level thinking. They do not abolish operational commitments."
+    d: "Reopened work is measurable and informative. It shows the measure set is incomplete, not that measurement fails."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

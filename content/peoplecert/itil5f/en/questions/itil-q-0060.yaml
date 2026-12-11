@@ -1,0 +1,37 @@
+---
+id: itil-q-0060
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service improves ticket speed after a training burst, then regresses within a quarter because no measures were kept and no owner continued the work."
+question: "Which improvement principle explains the regression?"
+options:
+  - { id: a, text: "Improvement as permanent system component with owners, measures, and cadence, rather than annual bursts" }
+  - { id: b, text: "Projects always produce permanent improvement" }
+  - { id: c, text: "Measures cause regression" }
+  - { id: d, text: "Burst training is the model, correctly applied" }
+answer: [a]
+explanation:
+  correct: "Continual improvement must be embedded with ownership and review rhythm. Bursts without measures and owners decay as conditions change."
+  wrong:
+    b: "Projects end. Without embedded improvement, gains depend on project attention that has moved on."
+    c: "Measurement exposes decay. It does not cause it."
+    d: "A burst can start change. The model requires checking and sustaining it."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["continual improvement model's step-by-step approach", "Continual improvement"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

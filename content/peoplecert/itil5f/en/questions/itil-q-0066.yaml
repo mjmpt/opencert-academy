@@ -1,0 +1,37 @@
+---
+id: itil-q-0066
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A wall chart shows twelve steps in a discharge process but records no times, queues, owners, or failure counts. Leaders debate priorities from opinions."
+question: "What is the chart missing?"
+options:
+  - { id: a, text: "Colour coding only" }
+  - { id: b, text: "The elements of a value stream map: steps with owners, work and wait times, queues, hand-offs, rework, and outcome measures" }
+  - { id: c, text: "A certification logo" }
+  - { id: d, text: "More steps" }
+answer: [b]
+explanation:
+  correct: "A useful map measures flow. Steps alone cannot show where time accumulates or which constraint to fix."
+  wrong:
+    a: "Presentation does not create decision quality. Measured elements do."
+    c: "Logos confer no analytical value."
+    d: "More boxes without measures deepen confusion."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

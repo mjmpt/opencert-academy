@@ -1,0 +1,37 @@
+---
+id: itil-q-0036
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After go live, the team declares the lifecycle finished at delivery. A year later nobody owns improvement ideas from support tickets."
+question: "Which lifecycle error is shown?"
+options:
+  - { id: a, text: "None. Delivery ends the lifecycle" }
+  - { id: b, text: "Operate, deliver, and support continue the lifecycle and feed improvement. Stopping at delivery abandons the learning loop" }
+  - { id: c, text: "Support tickets are irrelevant to lifecycle activities" }
+  - { id: d, text: "Improvement belongs only to the original project" }
+answer: [b]
+explanation:
+  correct: "Services continue through operate, deliver, and support, generating evidence for continual improvement and eventual redesign or retirement."
+  wrong:
+    a: "Delivery is a handover into ongoing value, not the end of responsibility."
+    c: "Support evidence is prime lifecycle input for improvement and rediscovery."
+    d: "Improvement is a permanent value system component, not a project phase."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

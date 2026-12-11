@@ -1,0 +1,39 @@
+---
+id: itil-q-0017
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A contract schedule requires a measurable commitment for each service level. The analyst must type the document name that records agreed service levels between provider and consumer."
+question: "Type the abbreviation of the agreement that records service levels: ____"
+options:
+  - { id: a, text: "SLA" }
+  - { id: b, text: "OLA" }
+  - { id: c, text: "UC" }
+  - { id: d, text: "KPI" }
+answer: [a]
+accept:
+  - "SLA"
+explanation:
+  correct: "An SLA records the service levels agreed between a service provider and a consumer."
+  wrong:
+    b: "An operational level agreement is internal between provider teams. The question asks for the consumer agreement."
+    c: "An underpinning contract is with a supplier. It supports, but is not, the consumer agreement."
+    d: "A KPI measures performance. The agreement document is the SLA."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

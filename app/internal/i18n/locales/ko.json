@@ -505,6 +505,7 @@
   "role.dev": "소프트웨어 개발자",
   "role.dev_p": "코드를 작성하고 배포합니다. 업무에서 쓰는 언어의 입문 시험으로 시작해 어소시에이트 시험을 보고, 앱이 클라우드에서 실행되면 클라우드나 AI 개발자 시험을 더하세요.",
   "domain.development": "프로그래밍",
+  "domain.business": "비즈니스",
   "paths.legend_adj": "인접 영역",
   "paths.legend_course": "이 사이트의 레슨과 모의고사",
   "paths.pick_role": "직무",

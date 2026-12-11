@@ -1,0 +1,37 @@
+---
+id: itil-q-0080
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A benefits case assumed 30 percent handling time savings. No baseline was recorded at project start, so the post project review cannot test the claim."
+question: "Which lifecycle lesson must be captured?"
+options:
+  - { id: a, text: "Baselines belong only to finance audits" }
+  - { id: b, text: "Projects must record service outcome baselines at the start so ITIL operation and continual improvement can prove benefits after handover" }
+  - { id: c, text: "Benefits are assumed, never measured" }
+  - { id: d, text: "PRINCE2 closing replaces benefits review" }
+answer: [b]
+explanation:
+  correct: "Benefits proof needs a before baseline owned into service operation. Without it, closure opinions cannot become evidence."
+  wrong:
+    a: "Baselines are outcome evidence for continuous service decisions, not only audit artefacts."
+    c: "Assumed benefits are how weak cases survive. Measurement is the corrective."
+    d: "Closing transfers ownership. Benefits review afterwards tests the case."
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

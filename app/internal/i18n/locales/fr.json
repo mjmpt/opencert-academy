@@ -505,6 +505,7 @@
   "role.dev": "Développeur logiciel",
   "role.dev_p": "Vous écrivez et livrez du code. Commencez par un examen d'entrée dans le langage que vous utilisez au travail, puis un examen associé, et ajoutez un examen de développeur cloud ou IA quand vos applications y tournent.",
   "domain.development": "Programmation",
+  "domain.business": "Entreprise",
   "paths.legend_adj": "Domaine voisin",
   "paths.legend_course": "Leçons et examens blancs sur ce site",
   "paths.pick_role": "Votre métier",

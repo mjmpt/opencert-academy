@@ -1,0 +1,37 @@
+---
+id: itil-q-0079
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A stage gate review must decide whether to continue a service change project. Evidence shows training incomplete and support rotas unfilled, although build milestones are green."
+question: "Which decision follows PRINCE2 and ITIL logic together?"
+options:
+  - { id: a, text: "Continue, since build is green" }
+  - { id: b, text: "Escalate within tolerances or pause at the gate, because operational readiness is part of delivering a viable service change" }
+  - { id: c, text: "Transfer risks silently to the service team" }
+  - { id: d, text: "Cut the readiness work to protect the date" }
+answer: [b]
+explanation:
+  correct: "Stage governance exists to stop or correct work on evidence. Readiness determines whether transition will succeed, so green build alone cannot justify continuation."
+  wrong:
+    a: "Milestone colour ignores the go live risks stage gates exist to catch."
+    c: "Silent risk transfer exports project defects into operations."
+    d: "Cutting readiness protects a date by sacrificing the outcome."
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

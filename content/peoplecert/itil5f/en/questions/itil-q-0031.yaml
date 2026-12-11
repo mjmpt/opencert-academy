@@ -1,0 +1,37 @@
+---
+id: itil-q-0031
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A service design is approved. The team now obtains licences, hardware, and a supplier platform, then assembles and configures the offering for testing."
+question: "Which two lifecycle activities are these?"
+options:
+  - { id: a, text: "Operate and support" }
+  - { id: b, text: "Acquire and build" }
+  - { id: c, text: "Discover and design" }
+  - { id: d, text: "Transition and deliver" }
+answer: [b]
+explanation:
+  correct: "Acquire obtains the components and capabilities design requires. Build assembles and configures them into a testable offering."
+  wrong:
+    a: "Nothing is live yet, so operation and support have not begun."
+    c: "Demand was already discovered and designed in earlier stages."
+    d: "Transition and delivery follow testing. The scenario is procurement and assembly."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

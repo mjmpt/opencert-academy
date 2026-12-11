@@ -1,0 +1,37 @@
+---
+id: itil-q-0044
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An automation programme scores wins by hours saved in back office tasks. Two automated flows now produce errors that support staff detect only after customers complain."
+question: "Which principle pairing best diagnoses the programme?"
+options:
+  - { id: a, text: "Start where you are and think holistically, because automation scope was set without current capability checks or end to end consequences" }
+  - { id: b, text: "Focus on value only, since hours saved are value by definition" }
+  - { id: c, text: "Optimise and automate is the sole principle needed" }
+  - { id: d, text: "Collaborate and promote visibility would have forbidden automation" }
+answer: [a]
+explanation:
+  correct: "Holistic thinking catches downstream errors and missing capability checks. Automation extended before the current state and consequences were understood."
+  wrong:
+    b: "Hours saved are not value when errors reach customers. Value must be judged by outcomes."
+    c: "Optimise and automate must follow understanding. Automating blind merely scales defects."
+    d: "Visibility helps, but the root defects are scope set without holistic and current state analysis."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

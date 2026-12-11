@@ -15,7 +15,7 @@ import (
 // optional: a library without it simply has no paths.
 
 // PathDomains are the skill areas a certification or role can belong to.
-var PathDomains = []string{"cloud", "networking", "security", "ai", "development"}
+var PathDomains = []string{"cloud", "networking", "security", "ai", "development", "business"}
 
 // PathCert is one vendor certification on the path graph.
 type PathCert struct {

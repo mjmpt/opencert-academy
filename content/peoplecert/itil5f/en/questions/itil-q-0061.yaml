@@ -1,0 +1,37 @@
+---
+id: itil-q-0061
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A target state is set from vendor benchmarks alone. Live results miss the target, yet the team insists the benchmark proves success should follow soon."
+question: "How should the model be applied?"
+options:
+  - { id: a, text: "Continue unchanged. Benchmarks override live evidence" }
+  - { id: b, text: "Revise the plan (and possibly the target) using checked live measures against the recorded baseline" }
+  - { id: c, text: "Abandon measurement because benchmarks are unreliable" }
+  - { id: d, text: "Declare the target met on effort grounds" }
+answer: [b]
+explanation:
+  correct: "The check stage compares live results to baseline and adapts actions or targets. Benchmarks inform ambition; they do not override evidence."
+  wrong:
+    a: "Evidence from live operation governs adaptation inside the model."
+    c: "Benchmarks remain useful context. They simply cannot replace current state evidence."
+    d: "Effort is not an outcome measure. The model checks outcomes."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["continual improvement model's step-by-step approach", "Continual improvement"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

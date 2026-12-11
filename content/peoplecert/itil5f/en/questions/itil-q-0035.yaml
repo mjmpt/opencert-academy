@@ -1,0 +1,37 @@
+---
+id: itil-q-0035
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During transition, readiness checks find untrained support staff and no rollback rehearsal. The release board must decide."
+question: "Which decision follows lifecycle logic?"
+options:
+  - { id: a, text: "Proceed, because transition is a formality" }
+  - { id: b, text: "Delay or limit transition until readiness gaps close, since transition purpose is safe introduction into live use" }
+  - { id: c, text: "Move the gaps to support and hope consumers do not notice" }
+  - { id: d, text: "Cancel operate and deliver activities instead" }
+answer: [b]
+explanation:
+  correct: "Transition exists to introduce offerings safely. Untrained support and unrehearsed rollback are exactly the risks transition checks exist to catch."
+  wrong:
+    a: "Formality thinking converts transition into a date change and exports risk to consumers."
+    c: "Support inherits the gaps if transition waves them through. That is the failure mode transition prevents."
+    d: "Operation and delivery are the point of the service. Readiness protects them."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

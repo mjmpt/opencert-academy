@@ -1,0 +1,37 @@
+---
+id: itil-q-0018
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A digital product vendor sells a platform to a company. The company then offers that platform, staffed by its own people, to thousands of end customers as its service."
+question: "Which statement best separates provider and vendor here?"
+options:
+  - { id: a, text: "Vendor and provider are interchangeable terms" }
+  - { id: b, text: "The vendor supplies a product. The company becomes a service provider to its customers by combining that product with its own resources and capabilities" }
+  - { id: c, text: "The end customers are the service providers" }
+  - { id: d, text: "The company is only a consumer, so it cannot provide services" }
+answer: [b]
+explanation:
+  correct: "A product vendor sells resources that support services. An organisation that combines products with its capabilities to serve consumers acts as the service provider."
+  wrong:
+    a: "The terms name different positions in a relationship. One organisation can be consumer in one relationship and provider in another."
+    c: "End customers consume the service. They do not provide it."
+    d: "Consumers of a vendor product routinely become providers to their own customers. That layering is normal."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: itil-q-0005
+exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retailer measures server response time precisely, while customers report that checkout still feels slow and confusing on mobile. The operations dashboard shows green everywhere."
+question: "Which statement best explains the gap?"
+options:
+  - { id: a, text: "Response time is the only experience measure that matters" }
+  - { id: b, text: "Experience covers user experience, customer experience, and trust across the whole interaction, so green infrastructure measures can hide a poor consumer experience" }
+  - { id: c, text: "Experience terms apply only to marketing surveys" }
+  - { id: d, text: "Trust replaces measurement once response time is fast" }
+answer: [b]
+explanation:
+  correct: "Experience in ITIL (Version 5) spans user experience, customer experience, and trust. Component speed alone cannot prove a good experience."
+  wrong:
+    a: "One component measure cannot stand for the full experience across channels and moments of truth."
+    c: "Experience measures are operational tools. They guide service design and improvement."
+    d: "Trust is built through consistent outcomes and honest communication. It does not remove the need for measurement."
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -505,6 +505,7 @@
   "role.dev": "Softwareentwickler",
   "role.dev_p": "Sie schreiben und liefern Code. Beginnen Sie mit einer Einstiegsprüfung in der Sprache, die Sie bei der Arbeit nutzen, dann einer Associate-Prüfung, und ergänzen Sie eine Cloud- oder KI-Entwicklerprüfung, wenn Ihre Anwendungen dort laufen.",
   "domain.development": "Programmierung",
+  "domain.business": "Business",
   "paths.legend_adj": "Angrenzender Bereich",
   "paths.legend_course": "Lektionen und Übungsprüfungen auf dieser Website",
   "paths.pick_role": "Ihre Rolle",
