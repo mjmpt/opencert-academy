@@ -1,0 +1,16 @@
+id: pmp-q-0186
+exam: pmp
+lang: de
+scenario: "Eine Testumgebungs Warteschlange blockiert jedes Team. Entwicklerinnen und Entwickler verlieren zwei Tage pro Zyklus wartend. Das Thema wird seit einem Monat in Standups ohne Handlung vorgebracht."
+question: "Welcher Befähiger greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Lassen Sie Teams täglich um Slots kämpfen" }
+  - { id: b, text: "Fügen Sie Standup Zeit hinzu, um Gefühle zu besprechen" }
+  - { id: c, text: "Bewerten Sie die Wirkung von Hindernissen, priorisieren und heben Sie sie hervor und wenden Sie eine Eingriffsstrategie an, um sie zu beseitigen oder zu minimieren" }
+  - { id: d, text: "Warten Sie, bis das Umgebungsteam es bemerkt" }
+explanation:
+  correct: "Hindernisse zu beseitigen verlangt Bewertung, Priorisierung, Hervorhebung und Eingriff. Ein Monat Standup Erwähnungen ohne Eingriff ist der Fehlermodus."
+  wrong:
+    a: "Tägliche Kämpfe verschwenden die knappe Ressource."
+    b: "Besprechung ohne Eingriffsstrategie ändert nichts."
+    d: "Bemerken ist kein Eingriff."

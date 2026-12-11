@@ -1,0 +1,37 @@
+---
+id: pmp-q-0178
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Noncompliance consequences for a data breach include regulatory fines, contract termination, and reputational harm. The team ranks it below a minor formatting rule because fines feel distant."
+question: "Which enabler corrects prioritisation?"
+options:
+  - { id: a, text: "Defer compliance to legal at closure" }
+  - { id: b, text: "Measure only fine probability" }
+  - { id: c, text: "Analyse the consequences of noncompliance per category and prioritise compliance effort accordingly" }
+  - { id: d, text: "Treat all rules equally" }
+answer: [c]
+explanation:
+  correct: "Consequence analysis per category is explicit. Prioritisation by consequence, not familiarity, directs compliance effort."
+  wrong:
+    a: "Legal at closure is too late for preventive compliance."
+    b: "Probability alone ignores severity and duty type."
+    d: "Equal treatment wastes effort on trivia while critical duties starve."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

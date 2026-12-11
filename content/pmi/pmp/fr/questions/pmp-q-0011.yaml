@@ -1,0 +1,16 @@
+id: pmp-q-0011
+exam: pmp
+lang: fr
+scenario: "Un responsable d'équipe interrompt constamment une spécialiste plus silencieuse en réunion. D'autres cessent de contribuer. Le comportement enfreint les règles du jeu convenues par l'équipe au départ."
+question: "Quel facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Passer la spécialiste en mises à jour écrites seulement" }
+  - { id: b, text: "Établir un environnement qui favorise le respect des règles du jeu communes, et gérer et corriger les violations de ces règles" }
+  - { id: c, text: "Ignorer cela parce que les règles du jeu sont optionnelles" }
+  - { id: d, text: "Changer les règles du jeu de l'équipe pour permettre les interruptions" }
+explanation:
+  correct: "La gestion des conflits inclut de favoriser le respect des règles du jeu communes et de corriger les violations. La réponse cible le comportement par rapport à la norme convenue."
+  wrong:
+    a: "Mettre de côté la personne touchée récompense la violation et perd de l'expertise."
+    c: "Des règles du jeu convenues sont la référence. Ignorer les violations enseigne qu'elles sont optionnelles."
+    d: "Réécrire les règles pour bénir la violation abandonne la norme au lieu de l'appliquer."

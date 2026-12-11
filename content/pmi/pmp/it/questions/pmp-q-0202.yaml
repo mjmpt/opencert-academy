@@ -1,0 +1,16 @@
+id: pmp-q-0202
+exam: pmp
+lang: it
+scenario: "Una retrospettiva produce undici lezioni. Nessuna è assegnata, datata o verificata. Lo stesso errore di stima si ripete la fase successiva."
+question: "Quali abilitanti di miglioramento continuo mancano? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Archiviare le lezioni nel repository di progetto" }
+  - { id: b, text: "Presentare le lezioni alla chiusura" }
+  - { id: c, text: "Utilizzare le lezioni apprese: assegnare responsabili, aggiornare processi di miglioramento e aggiornare atti dei processi aziendali" }
+  - { id: d, text: "Tenere più retrospettive" }
+explanation:
+  correct: "Utilizzare le lezioni apprese significa responsabili, aggiornamenti di processo e aggiornamenti degli atti aziendali. Lezioni non assegnate sono necrologi, non miglioramento."
+  wrong:
+    a: "Archiviare è conservazione, non utilizzo."
+    b: "Presentare senza adottare non cambia nulla."
+    d: "Più retrospettive senza follow through ripetono il modello."

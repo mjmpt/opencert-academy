@@ -1,0 +1,37 @@
+---
+id: cka-q-0057
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A headless Service is defined for StatefulSet database peers."
+question: "What does its DNS name return?"
+options:
+  - { id: a, text: "One stable ClusterIP virtual address" }
+  - { id: b, text: "A records for each endpoint pod with per-pod hostnames" }
+  - { id: c, text: "NXDOMAIN by design" }
+  - { id: d, text: "Only the leader pod address" }
+answer: [b]
+explanation:
+  correct: "Headless Services omit ClusterIP and publish all endpoint addresses plus stable per-pod names."
+  wrong:
+    a: "Virtual IP allocation is exactly what headless mode disables."
+    c: "Headless records exist for discovery, the opposite of NXDOMAIN."
+    d: "All ready peers publish records, election logic picks leaders."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

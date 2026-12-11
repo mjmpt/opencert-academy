@@ -1,0 +1,16 @@
+id: pmp-q-0060
+exam: pmp
+lang: id
+scenario: "Pakar domain pensiun setuju menjadi mentor penerus tetapi sesi terus melorot karena tekanan pengiriman selalu menang."
+question: "Tindakan manajemen mana memastikan transfer benar benar terjadi?"
+options:
+  - { id: a, text: "Lindungi waktu mentoring terjadwal dalam rencana dan lacak topik tertransfer sampai kompetensi dinilai, seperti deliverable mana pun" }
+  - { id: b, text: "Berharap pakar menulis catatan di waktu luang" }
+  - { id: c, text: "Rekam sesi tanpa tindak lanjut praktik mana pun" }
+  - { id: d, text: "Ganti mentoring dengan repositori dokumen" }
+explanation:
+  correct: "Memupuk transfer berarti memberdayakannya sengaja: waktu terlindungi, topik terlacak, dan kompetensi dinilai bukan artefak penuh harap."
+  wrong:
+    b: "Catatan waktu luang adalah korban pertama tekanan pengiriman."
+    c: "Rekaman tanpa praktik tidak mentransfer penilaian."
+    d: "Repositori menyimpan pengetahuan. Repositori tidak mentransfer kapabilitas sendiri."

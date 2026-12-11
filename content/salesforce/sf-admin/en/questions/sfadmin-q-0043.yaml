@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0043
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Group sprawl grows weekly while posting itself is healthy and needed."
+question: "Which permission separation addresses sprawl without silencing teams?"
+options:
+  - { id: a, text: "Remove all Chatter posting rights" }
+  - { id: b, text: "Remove group creation from broad profiles while keeping posting rights" }
+  - { id: c, text: "Make every new group public" }
+  - { id: d, text: "Delete inactive users feeds" }
+answer: [b]
+explanation:
+  correct: "Creation rights cause sprawl. Posting rights serve collaboration. Separate them per profile need."
+  wrong:
+    a: "Removing posting rights stops the healthy collaboration the scenario values."
+    c: "Public defaults worsen exposure while doing nothing about sprawl governance."
+    d: "Feed deletion punishes viewers. It does not govern group creation."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

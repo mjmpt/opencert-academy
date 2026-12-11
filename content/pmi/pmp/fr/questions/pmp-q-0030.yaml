@@ -1,0 +1,16 @@
+id: pmp-q-0030
+exam: pmp
+lang: fr
+scenario: "L'analyse montre qu'un régulateur a un pouvoir élevé mais un faible intérêt sauf si les dossiers de preuves arrivent selon le calendrier légal. Un groupe d'agriculteurs a un intérêt élevé et un pouvoir moyen."
+question: "Quelle adaptation est correcte ?"
+options:
+  - { id: a, text: "Ignorer le régulateur jusqu'au jour de la soumission" }
+  - { id: b, text: "Donner aux agriculteurs le dossier de soumission du régulateur inchangé" }
+  - { id: c, text: "Le même bulletin mensuel aux deux" }
+  - { id: d, text: "Régulateur : des soumissions de preuves programmées selon le calendrier légal. Agriculteurs : des sessions en soirée, des cartes en langage simple et des réponses avant la modélisation" }
+explanation:
+  correct: "L'adaptation fait correspondre contenu, canal et calendrier au besoin analysé. Le régulateur a besoin de fiabilité calendaire. Les agriculteurs ont besoin de formats accessibles et de réponses substantielles."
+  wrong:
+    a: "Des soumissions surprises enfreignent les attentes légales."
+    b: "Des dossiers techniques inchangés ne servent pas des besoins en langage simple."
+    c: "Des bulletins uniformes manquent les deux besoins."

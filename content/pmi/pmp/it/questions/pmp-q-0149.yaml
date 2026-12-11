@@ -1,0 +1,16 @@
+id: pmp-q-0149
+exam: pmp
+lang: it
+scenario: "Una review scopre che la baseline di programmazione vive nel laptop di un appaltatore andato via. Il team corrente non può analizzare la variazione."
+question: "Quale abilitante di artefatto è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Adattare gli artefatti" }
+  - { id: b, text: "Creare artefatti alla chiusura" }
+  - { id: c, text: "Valutare solo l'efficacia della gestione artefatti" }
+  - { id: d, text: "Assicurare che gli artefatti siano accessibili al team di progetto e agli stakeholder che ne necessitano" }
+explanation:
+  correct: "L'accessibilità degli artefatti è esplicita. Una baseline che nessuno può raggiungere non può supportare la valutazione di stato."
+  wrong:
+    a: "L'adattamento decide cosa esiste. L'accessibilità decide se può essere usato."
+    b: "La creazione a chiusura è troppo tardi per artefatti di controllo."
+    c: "La valutazione di efficacia presuppone artefatti raggiungibili."

@@ -1,0 +1,15 @@
+id: pmp-q-0006
+exam: pmp
+lang: de
+scenario: "Eine Lenkungsgruppe muss eine veraltete Vision vor einer großen Beschaffung auffrischen. Stakeholder sind beschäftigt und Workshops gegenüber skeptisch."
+question: "Welche zwei Handlungen entwickeln hier am besten eine gemeinsame Vision? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Fragen Sie jeden wichtigen Stakeholder, wie Erfolg in seinen eigenen Worten aussieht, und decken Sie Unterschiede auf" }
+  - { id: b, text: "Lassen Sie das Beschaffungsteam die Vision allein schreiben" }
+  - { id: c, text: "Entwerfen Sie aus jüngsten Entscheidungen eine Vision in einem Satz und prüfen Sie sie im Raum" }
+  - { id: d, text: "Senden Sie ein vierzigseitiges Visionsdokument zur stillen Genehmigung" }
+explanation:
+  correct: "Einen Entwurf an aktuellen Entscheidungen zu prüfen und die Bedeutung jedes Stakeholders aufzudecken sind die Kernbefähiger. Stille Sammelgenehmigung und enge Autorenschaft schaffen kein gemeinsames Verständnis."
+  wrong:
+    b: "Enge Autorenschaft reproduziert das Problem des einzelnen Foliensatzes."
+    d: "Stille Genehmigung schafft Papier Compliance und keine Verpflichtung."

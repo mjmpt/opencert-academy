@@ -1,0 +1,16 @@
+id: pmp-q-0056
+exam: pmp
+lang: pt-br
+scenario: "Uma equipe depende de um único administrador que sozinho conhece o pipeline de liberação. O risco de ausência é sinalizado, mas nada muda."
+question: "Qual ação melhor garante a transferência de conhecimento?"
+options:
+  - { id: a, text: "Parear um segundo engenheiro nas liberações, rodiziar tarefas e documentar o manual do pipeline, com ensaios" }
+  - { id: b, text: "Pedir ao administrador que escreva uma página wiki algum dia" }
+  - { id: c, text: "Proibir o administrador de tirar férias" }
+  - { id: d, text: "Gravar um vídeo de demonstração" }
+explanation:
+  correct: "Transferir precisa identificar o conhecimento crítico, reuni-lo por prática pareada e um ambiente onde compartilhar é rotina. Um artefato único sem ensaio raramente transfere habilidade."
+  wrong:
+    b: "Documentar algum dia não acontece sob pressão de entrega."
+    c: "Banir férias cria fragilidade e ressentimento."
+    d: "Vídeo sozinho não constrói competência operacional."

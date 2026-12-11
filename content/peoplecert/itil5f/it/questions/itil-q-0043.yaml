@@ -1,0 +1,16 @@
+id: itil-q-0043
+exam: itil5f
+lang: it
+scenario: "Un service desk misura la prima risposta in minuti e celebra la velocità, mentre i clienti giudicano se i problemi restano risolti. I numeri dei ticket salgono mentre crescono i contatti ripetuti."
+question: "Quali principi dovrebbero correggere l'insieme di misure?"
+options:
+  - { id: a, text: "Concentrarsi sul valore e progredire iterativamente con feedback, giudicati dagli esiti del cliente e dal feedback invece che dalla sola velocità interna" }
+  - { id: b, text: "Ottimizzare e automatizzare tutto ciò che il desk tocca" }
+  - { id: c, text: "Solo collaborare e promuovere la visibilità" }
+  - { id: d, text: "Mantenere semplice misurando un solo numero" }
+explanation:
+  correct: "Concentrarsi sul valore ricentra sugli esiti del consumatore. Il feedback iterativo con i clienti espone i contatti ripetuti che le metriche di velocità nascondono."
+  wrong:
+    b: "L'automazione senza focus sul valore produce solo comportamenti sbagliati più veloci."
+    c: "La collaborazione aiuta, ma la correzione della misurazione viene dal focus sul valore e dai cicli di feedback."
+    d: "Un solo numero semplice che misura la cosa sbagliata è semplicità dannosa."

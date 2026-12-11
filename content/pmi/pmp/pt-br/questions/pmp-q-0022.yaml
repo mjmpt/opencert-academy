@@ -1,0 +1,16 @@
+id: pmp-q-0022
+exam: pmp
+lang: pt-br
+scenario: "Uma equipe multifuncional inclui uma cientista de dados, um líder de suporte e dois desenvolvedores novos no domínio. Os primeiros planos ignoram os padrões de incidentes do líder de suporte."
+question: "Qual comportamento de liderança corrige isso?"
+options:
+  - { id: a, text: "Pedir ao líder de suporte que submeta chamados em vez disso" }
+  - { id: b, text: "Simplificar a equipe apenas para desenvolvedores" }
+  - { id: c, text: "Apoiar as experiências, habilidades e perspectivas variadas da equipe, trazendo ativamente cada disciplina às decisões" }
+  - { id: d, text: "Ceder à disciplina majoritária" }
+explanation:
+  correct: "Valorizar experiência variada é um viabilizador explícito. Trazer ativamente as disciplinas às decisões captura o conhecimento de incidentes antes que o desenho se comprometa."
+  wrong:
+    a: "Submeter chamados é mais lento e mais fraco que participar."
+    b: "Remover disciplinas destrói a cobertura de que o projeto precisa."
+    d: "A regra da maioria desperdiça a especialização minoritária pela qual o projeto pagou."

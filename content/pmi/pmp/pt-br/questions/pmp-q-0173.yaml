@@ -1,0 +1,16 @@
+id: pmp-q-0173
+exam: pmp
+lang: pt-br
+scenario: "Uma plataforma de dados processará dados pessoais em dois países, com leis de retenção diferentes. O plano de conformidade cita apenas a regra mais estrita globalmente."
+question: "Quais viabilizadores de conformidade são exercidos?"
+options:
+  - { id: a, text: "Aplicar a regra mais estrita em toda parte e parar a análise" }
+  - { id: b, text: "Delegar ao provedor de hospedagem a conformidade" }
+  - { id: c, text: "Medir conformidade apenas na auditoria" }
+  - { id: d, text: "Confirmar requisitos por jurisdição, classificar categorias e determinar abordagens por categoria" }
+explanation:
+  correct: "Confirmar requisitos por jurisdição, classificá-los e escolher métodos por categoria é a disciplina de planejamento de conformidade. Rigor uniforme pode ainda perder deveres específicos por categoria."
+  wrong:
+    a: "Copiar globalmente a regra mais estrita pode perder deveres locais e soma custo desnecessário."
+    b: "Provedores não transferem a responsabilidade pela postura de conformidade do projeto."
+    c: "Medir apenas na auditoria encontra violações tarde."

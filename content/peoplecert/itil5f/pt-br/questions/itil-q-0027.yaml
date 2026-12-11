@@ -1,0 +1,16 @@
+id: itil-q-0027
+exam: itil5f
+lang: pt-br
+scenario: "Um gerente pergunta por que o ciclo de vida lista oito atividades quando a antiga cadeia de valor listava cinco. A equipe está confundindo os dois modelos em um workshop."
+question: "Qual afirmação os separa corretamente? (Escolha uma.)"
+options:
+  - { id: a, text: "São modelos idênticos com nomes diferentes" }
+  - { id: b, text: "O ciclo de vida descreve os estágios pelos quais um produto ou serviço passa ao longo de sua existência. A cadeia de valor descreve atividades que transformam demanda e oportunidade em valor" }
+  - { id: c, text: "A cadeia de valor é só para fornecedores, o ciclo de vida só para consumidores" }
+  - { id: d, text: "Nenhum modelo se relaciona com a operação" }
+explanation:
+  correct: "Estágios do ciclo de vida acompanham uma oferta ao longo de sua existência. Atividades da cadeia de valor transformam entradas em valor sempre que a demanda surge. Há sobreposição, mas os modelos respondem a perguntas diferentes."
+  wrong:
+    a: "Vocabulário semelhante esconde propósitos diferentes: o envelhecimento de uma oferta frente à transformação da demanda."
+    c: "Ambos os modelos abrangem perspectivas de provedor e de consumidor."
+    d: "Operação é uma atividade do ciclo de vida e recebe trabalho de entrega e suporte da cadeia de valor."

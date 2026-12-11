@@ -1,0 +1,16 @@
+id: pmp-q-0138
+exam: pmp
+lang: pt-br
+scenario: "Um componente preditivo e um componente ágil compartilham um marco de liberação. O plano de cronograma ignora a cadência ágil e mostra apenas barras de fase."
+question: "Qual viabilizador se aplica?"
+options:
+  - { id: a, text: "Manter dois cronogramas desconectados" }
+  - { id: b, text: "Agendar apenas a parte preditiva" }
+  - { id: c, text: "Preparar um cronograma com base na abordagem de desenvolvimento selecionada por componente, integrado nos marcos compartilhados" }
+  - { id: d, text: "Forçar o trabalho ágil em barras de fase para uniformidade" }
+explanation:
+  correct: "A preparação do cronograma segue a abordagem selecionada por componente. A integração acontece nos marcos e dependências compartilhados, e não por formatação uniforme."
+  wrong:
+    a: "Cronogramas desconectados escondem marcos compartilhados."
+    b: "Cronogramas parciais não conseguem coordenar a liberação."
+    d: "Barras uniformes descrevem mal uma cadência iterativa."

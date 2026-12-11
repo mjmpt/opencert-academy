@@ -1,0 +1,16 @@
+id: pmp-q-0155
+exam: pmp
+lang: it
+scenario: "Un progetto chiude alla data pianificata sebbene i criteri di accettazione siano insoddisfatti. Lo sponsor firma sotto pressione di scadenza."
+question: "Quale disciplina di chiusura fu violata? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ottenere l'approvazione degli stakeholder, avvenuta" }
+  - { id: b, text: "Determinare criteri per chiudere con successo il progetto o la fase prima di concludere le attività di chiusura" }
+  - { id: c, text: "Concludere approvvigionamenti e finanze" }
+  - { id: d, text: "Tenere una retrospettiva" }
+explanation:
+  correct: "La determinazione dei criteri di chiusura è esplicita e prioritaria. La chiusura guidata da data senza criteri converte la pressione di programmazione in falso completamento."
+  wrong:
+    a: "L'approvazione non informata dai criteri è una firma, non governance di chiusura."
+    c: "La chiusura finanziaria di una fase non accettata blocca le perdite."
+    d: "Le retrospettive non sostituiscono i criteri di accettazione."

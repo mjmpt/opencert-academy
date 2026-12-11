@@ -1,0 +1,16 @@
+id: pmp-q-0120
+exam: pmp
+lang: fr
+scenario: "La finance demande des dossiers mensuels de prévision montrant les dépenses à ce jour, les coûts engagés et un commentaire sur la variance. L'équipe envoie des relevés bancaires."
+question: "Quel facteur facilitant manque ?"
+options:
+  - { id: a, text: "Planifier un reporting financier aligné sur les besoins de gouvernance" }
+  - { id: b, text: "Analyser les besoins financiers" }
+  - { id: c, text: "Gérer les réserves" }
+  - { id: d, text: "Surveiller les variations" }
+explanation:
+  correct: "Planifier le reporting financier est explicite. Des relevés sont des données brutes, pas un reporting gouverné."
+  wrong:
+    b: "Les besoins ont été financés. Le format de reporting est le défaut."
+    c: "Des réserves existent mais ne sont pas rapportées sous une forme de décision."
+    d: "Des variations ne se surveillent pas depuis de seuls relevés bruts."

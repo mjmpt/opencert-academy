@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0095
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-6.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "At boot a stale experimental profile with higher priority claims the production device, while the correct profile sits idle."
+question: "Which audit exposes the hijack?"
+options:
+  - { id: a, text: "Reading only the correct profile" }
+  - { id: b, text: "Listing all profiles with priorities and device status showing the active connection per device" }
+  - { id: c, text: "Rebooting repeatedly until the right one wins" }
+  - { id: d, text: "Checking firewall zones" }
+answer: [b]
+explanation:
+  correct: "Competing profiles resolve by priority and binding at boot. Device status names the actual winner for evidence."
+  wrong:
+    a: "The correct profile alone looks fine. Competition is the fault."
+    c: "Repeated boots gamble on enumeration order."
+    d: "Zones filter traffic after connection. They do not select profiles."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["address", "show"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

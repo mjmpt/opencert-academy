@@ -1,0 +1,16 @@
+id: pmp-q-0039
+exam: pmp
+lang: es
+scenario: "Cincuenta partes interesadas están enumeradas sin orden. La gerente necesita priorizar talleres este mes."
+question: "¿Qué primer paso alinea expectativas eficientemente? (Elija una.)"
+options:
+  - { id: a, text: "Pregunte al patrocinador quién importa" }
+  - { id: b, text: "Categorice a las partes interesadas e identifique sus expectativas" }
+  - { id: c, text: "Reserve la sala más grande disponible" }
+  - { id: d, text: "Publique el plan del proyecto a todos" }
+explanation:
+  correct: "Alinear expectativas de partes interesadas empieza por categorizar a las partes interesadas e identificar qué espera cada una, para que el esfuerzo de alineación ataque diferencias reales."
+  wrong:
+    a: "La opinión del patrocinador complementa, pero no reemplaza, la categorización y el trabajo de expectativas."
+    c: "El tamaño de la sala no alinea nada."
+    d: "Publicar planes difunde sin alinear."

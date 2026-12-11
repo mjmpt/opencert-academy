@@ -1,0 +1,15 @@
+id: pmp-q-0024
+exam: pmp
+lang: id
+scenario: "Manajer proyek mengambil alih tim demoralisasi di tengah jalan. Tim bekerja keras tetapi tidak percaya keputusan mana pun."
+question: "Dua tindakan kepemimpinan mana membangun kembali momentum tercepat? (Pilih dua.)"
+options:
+  - { id: a, text: "Tetapkan ekspektasi eksplisit dan tunjukkan cara pekerjaan akan diakui" }
+  - { id: b, text: "Ambil semua keputusan teknis secara pribadi untuk pulihkan kecepatan" }
+  - { id: c, text: "Wakili tim ke atas soal kendala yang dihadapi mereka, dengan bukti" }
+  - { id: d, text: "Selenggarakan acara sosial dan tidak ubah lain apa pun" }
+explanation:
+  correct: "Ekspektasi dengan pengakuan dan perwakilan ke atas kendala nyata membangun ulang kepercayaan. Sentralisasi keputusan memperdalam distrust, dan acara sosial tanpa perubahan struktural memudar cepat."
+  wrong:
+    b: "Kontrol pribadi mengonfirmasi pola distrust."
+    d: "Acara sosial sendiri tidak mengubah kondisi kerja mana pun."

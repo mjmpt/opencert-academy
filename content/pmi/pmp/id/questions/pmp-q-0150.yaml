@@ -1,0 +1,15 @@
+id: pmp-q-0150
+exam: pmp
+lang: id
+scenario: "Tinjauan status harus rekonsiliasi klaim bertentangan dari pengiriman, keuangan, dan pemasok."
+question: "Dua praktik mana terbaik mengevaluasi status? (Pilih dua.)"
+options:
+  - { id: a, text: "Laporkan rata rata klaim bertentangan" }
+  - { id: b, text: "Biarkan masing masing sumber melapor terpisah ke tata kelola" }
+  - { id: c, text: "Rekonsiliasi metrik antar sumber dan selidiki divergensi sebelum melapor" }
+  - { id: d, text: "Nilai kemajuan saat ini terhadap tujuan baseline dengan bukti" }
+explanation:
+  correct: "Rekonsiliasi plus asesmen kemajuan berbasis bukti adalah disiplin evaluasi. Merata ratakan konflik dan laporan paralel menyembunyikan divergensi dari pembuat keputusan."
+  wrong:
+    a: "Merata ratakan angka palsu dan benar menghasilkan angka salah percaya diri."
+    b: "Laporan paralel memaksa tata kelola menjadi wasit tanpa analisis."

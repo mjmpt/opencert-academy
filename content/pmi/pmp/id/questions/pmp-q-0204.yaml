@@ -1,0 +1,16 @@
+id: pmp-q-0204
+exam: pmp
+lang: id
+scenario: "Pelajaran dimanfaatkan: checklist diperbarui. Kesalahan sama berulang karena checklist hidup di tempat perencana tidak pernah lihat selama estimasi."
+question: "Disiplin perbaikan mana tidak lengkap?"
+options:
+  - { id: a, text: "Bantu pastikan proses perbaikan berkelanjutan diperbarui dan terintegrasi di tempat pekerjaan terjadi, lalu verifikasi efek" }
+  - { id: b, text: "Perbarui checklist lagi dengan item lebih banyak" }
+  - { id: c, text: "Latih perencana lebih keras" }
+  - { id: d, text: "Laporkan pemanfaatan pelajaran sebagai lengkap" }
+explanation:
+  correct: "Memperbarui proses perbaikan harus mendarat di tempat pekerjaan terjadi dan diverifikasi. Checklist yang tidak ditemui siapa pun selama estimasi tidak dapat mengubah hasil."
+  wrong:
+    b: "Item lebih banyak dalam checklist tak terlihat tidak mengubah apa pun."
+    c: "Pelatihan tanpa integrasi proses meluruh."
+    d: "Penyelesaian diklaim tanpa efek merusak metrik perbaikan."

@@ -1,0 +1,16 @@
+id: pmp-q-0188
+exam: pmp
+lang: pt-br
+scenario: "Um atraso de fabricante é inicialmente registrado como risco. Ele então perde a data contratual e começa a queimar folga diariamente."
+question: "Qual viabilizador dispara a ação?"
+options:
+  - { id: a, text: "Reconhecer quando um risco vira problema, e então colaborar na resolução com as partes interessadas relevantes" }
+  - { id: b, text: "Continuar tratando-o como risco futuro" }
+  - { id: c, text: "Esperar a revisão de riscos no próximo trimestre" }
+  - { id: d, text: "Esconder o atraso para proteger as relações com o fornecedor" }
+explanation:
+  correct: "Reconhecer a transição de risco a problema e colaborar na resolução é explícito. Um evento materializado e impactante é um problema agora."
+  wrong:
+    b: "Tratar dano presente no futuro desperdiça tempo de resposta."
+    c: "Cadência trimestral não consegue governar queima diária de folga."
+    d: "Esconder atrasos destrói opções de recuperação."

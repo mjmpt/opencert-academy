@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0017
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A manager sees no P1 incidents in a list while a dashboard counts four open P1 records."
+question: "What is the first diagnostic step?"
+options:
+  - { id: a, text: "Read the current list filter conditions aloud and check each condition against the requirement" }
+  - { id: b, text: "Increase the list page size so hidden rows appear" }
+  - { id: c, text: "Rebuild the dashboard until both numbers match by editing totals" }
+  - { id: d, text: "Sort the list by priority and assume the top rows are all P1 records" }
+answer: [a]
+explanation:
+  correct: "Filter conditions decide which rows match. Reading them back exposes stale or grouped conditions."
+  wrong:
+    b: "Page size changes display count per screen, not the matched set."
+    c: "Totals must be reconciled by identical selections, never edited to agree."
+    d: "Sorting does not prove which rows match the P1 condition."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/t_CreatingFilters.html
+    title: "Create a filter in List (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create a filter to restrict what records appear in a list"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/t_SavingFilters.html
+    title: "Save and use filters in a list view (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["apply saved filters and edit or delete them"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

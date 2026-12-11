@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0002
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One new starter sees dates in an unfamiliar format while colleagues see the expected format on the same records."
+question: "Which setting most likely owns this symptom?"
+options:
+  - { id: a, text: "The company profile fiscal year" }
+  - { id: b, text: "The starters user locale settings" }
+  - { id: c, text: "The org wide currency rates" }
+  - { id: d, text: "Object search settings" }
+answer: [b]
+explanation:
+  correct: "Locale lives on the user record, so one user differing from everyone else points at their locale values."
+  wrong:
+    a: "Fiscal year is an org wide definition affecting all users period grouping equally."
+    c: "Currency rates affect amounts, not date display format for one person."
+    d: "Search settings govern record discovery, not how dates render."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

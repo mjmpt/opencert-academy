@@ -1,0 +1,16 @@
+id: pmp-q-0169
+exam: pmp
+lang: de
+scenario: "Ein baunahes Softwareprojekt entdeckt Sicherheits, Datenschutz und Nachhaltigkeits Compliancepflichten erst, wenn die Aufsicht schreibt."
+question: "Welcher Compliancebefähiger wurde verpasst? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Complianceausmaß beim Abschluss messen" }
+  - { id: b, text: "Folgen von Nichtcompliance nachträglich analysieren" }
+  - { id: c, text: "Compliancekategorien im Prüfbericht klassifizieren" }
+  - { id: d, text: "Bestätigen Sie Projekt Complianceanforderungen früh" }
+explanation:
+  correct: "Compliance zu planen und zu verwalten beginnt damit, Anforderungen zu bestätigen. Späte Entdeckung verwandelt handhabbare Pflichten in Befunde."
+  wrong:
+    a: "Messung beim Abschluss ist zu spät, um Pflichten zu planen."
+    b: "Folgenanalyse nach dem Bruch ist Schadensbewertung."
+    c: "Klassifizierung in Prüfberichten dokumentiert Versagen."

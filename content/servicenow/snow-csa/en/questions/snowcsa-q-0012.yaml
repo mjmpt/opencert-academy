@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0012
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A plugin activates in test, but dependent screens are missing in production after the same activation request."
+question: "Which cause best fits the evidence?"
+options:
+  - { id: a, text: "Production needs a browser refresh to draw missing screens" }
+  - { id: b, text: "A dependency plugin was not activated, so dependent features were not installed" }
+  - { id: c, text: "Users need personal preferences reset to reveal the screens" }
+  - { id: d, text: "The plugin expired between test activation and the production request" }
+answer: [b]
+explanation:
+  correct: "Plugins can depend on other plugins. Unmet dependencies install the main plugin without dependent features."
+  wrong:
+    a: "Missing features mean missing installation, not rendering."
+    c: "Preferences do not install application features."
+    d: "Expiry does not explain selective missing dependent screens. Check the dependency list."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/c_ServiceNowPlugins.html
+    title: "ServiceNow plugins (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["After a plugin is activated, you cannot disable or deactivate it"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_ActivateAPlugin.html
+    title: "Activate a plugin (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["activate most plugins to expand features"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

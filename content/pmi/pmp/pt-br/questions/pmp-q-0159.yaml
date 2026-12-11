@@ -1,0 +1,16 @@
+id: pmp-q-0159
+exam: pmp
+lang: pt-br
+scenario: "Um projeto falha nos resultados, mas os processos de encerramento rodam perfeitamente: critérios revistos, lições arquivadas, finanças fechadas. A liderança pergunta se o encerramento teve sucesso."
+question: "Qual distinção importa?"
+options:
+  - { id: a, text: "Lições aprendidas redimem resultados falhados automaticamente" }
+  - { id: b, text: "Sucesso do processo de encerramento é igual a sucesso do projeto" }
+  - { id: c, text: "Gerenciar bem o encerramento pode concluir honestamente um projeto falhado, registrando lacunas de critérios e lições para fases futuras" }
+  - { id: d, text: "Projetos falhados devem pular o encerramento" }
+explanation:
+  correct: "A disciplina de encerramento conclui o trabalho corretamente qualquer que seja o resultado. Registrar honestamente as lacunas de critérios é o que torna o encerramento valioso na falha."
+  wrong:
+    a: "Lições ajudam o trabalho futuro. Elas não redimem este resultado."
+    b: "Concluir o processo não converte falha em sucesso."
+    d: "Pular o encerramento perde o controle financeiro e contratual."

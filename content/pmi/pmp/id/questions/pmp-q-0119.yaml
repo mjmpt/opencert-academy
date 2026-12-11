@@ -1,0 +1,16 @@
+id: pmp-q-0119
+exam: pmp
+lang: id
+scenario: "Kontinjensi berada dalam satu pot berlabel macam macam dan dibelanjakan untuk tambahan lingkup disetujui kasual. Risiko nyata lalu tidak memiliki pendanaan."
+question: "Fasilitator keuangan mana dilanggar?"
+options:
+  - { id: a, text: "Antisipasi tantangan keuangan masa depan" }
+  - { id: b, text: "Kuantifikasi alokasi risiko dan kontinjensi dan kelola cadangan untuk risiko tujuannya" }
+  - { id: c, text: "Rencanakan pelaporan keuangan" }
+  - { id: d, text: "Analisis kebutuhan keuangan" }
+explanation:
+  correct: "Kontinjensi dikuantifikasi per risiko dan dikelola sebagai cadangan melindungi pendanaan risiko. Belanja lingkup kasual menyerbu cadangan."
+  wrong:
+    a: "Antisipasi tanpa kontrol cadangan tetap kehilangan uang."
+    c: "Pelaporan menunjukkan penyerbuan. Disiplin cadangan mencegahnya."
+    d: "Analisis kebutuhan menetapkan pot. Tata kelola alokasi adalah kegagalan."

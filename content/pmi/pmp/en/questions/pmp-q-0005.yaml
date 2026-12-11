@@ -1,0 +1,37 @@
+---
+id: pmp-q-0005
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project manager wants evidence that a vision is truly shared before approving a contested design change."
+question: "Which evidence is strongest?"
+options:
+  - { id: a, text: "Key stakeholders independently state the same vision and use it to justify the same decision" }
+  - { id: b, text: "The sponsor approved the budget" }
+  - { id: c, text: "The vision appears on the project website" }
+  - { id: d, text: "The vision is printed in the project charter" }
+answer: [a]
+explanation:
+  correct: "Shared means stakeholders can repeat and apply the vision consistently. Independent consistent use is the evidence."
+  wrong:
+    b: "Funding approval settles money, not meaning."
+    c: "Publication is distribution, not shared understanding."
+    d: "A charter records intent. It does not prove sharing."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

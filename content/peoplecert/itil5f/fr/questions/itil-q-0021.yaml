@@ -1,0 +1,17 @@
+---
+id: itil-q-0021
+exam: itil5f
+lang: fr
+scenario: "Un cabinet de conseil définit les quatre dimensions comme les personnes, le processus, la technologie et les partenaires, puis attribue chaque dimension à un service distinct sans revues conjointes."
+question: "Qu'est-ce qui ne va pas dans cette mise en œuvre ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Rien. La séparation garantit le souci du détail" }
+  - { id: b, text: "Les noms des dimensions sont à peu près justes, mais l'objet holistique est une optimisation conjointe entre les dimensions, ce que une propriété séparée sans revue conjointe fait échouer" }
+  - { id: c, text: "Les quatre dimensions sont les personnes, la planète, le profit et la politique" }
+  - { id: d, text: "Les dimensions doivent être gérées par les fournisseurs seuls" }
+explanation:
+  correct: "Les dimensions doivent être considérées ensemble et optimisées comme un tout. Une propriété en silos recrée les échecs que le modèle existe pour éviter."
+  wrong:
+    a: "Un souci séparé sans décisions conjointes d'arbitrage laisse chaque dimension gagner localement pendant que le service perd dans l'ensemble."
+    c: "Les personnes, la planète et le profit forment un cadrage de durabilité. Ce n'est pas la liste des quatre dimensions ITIL."
+    d: "Les dimensions couvrent les fournisseurs, les consommateurs et les partenaires. Aucune partie seule ne possède toute la vue."

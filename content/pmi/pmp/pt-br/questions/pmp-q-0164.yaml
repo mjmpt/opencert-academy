@@ -1,0 +1,16 @@
+id: pmp-q-0164
+exam: pmp
+lang: pt-br
+scenario: "Uma revisão de governança encontra políticas existentes, mas ninguém consegue localizar as versões atuais. As equipes seguem cópias baixadas de vintages diferentes."
+question: "Qual viabilizador de governança falhou?"
+options:
+  - { id: a, text: "Estabelecer governança via ativos de processo organizacionais controlados, atuais e acessíveis" }
+  - { id: b, text: "Definir métricas de sucesso" }
+  - { id: c, text: "Descrever limites de escalonamento" }
+  - { id: d, text: "Relatar o status do projeto" }
+explanation:
+  correct: "Governança via ativos de processo organizacionais exige ativos atuais controlados. Cópias antigas significam que o sistema de governança não existe realmente em forma utilizável."
+  wrong:
+    b: "Métricas não podem governar decisões que as equipes não conseguem encontrar."
+    c: "Limites dentro de documentos perdidos não escalonam nada."
+    d: "Relatar status descreve deriva. Controlar ativos a evita."

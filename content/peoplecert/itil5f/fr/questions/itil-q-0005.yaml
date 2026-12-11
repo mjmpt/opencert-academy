@@ -1,0 +1,17 @@
+---
+id: itil-q-0005
+exam: itil5f
+lang: fr
+scenario: "Un détaillant mesure précisément le temps de réponse des serveurs, tandis que les clients rapportent que le passage en caisse semble toujours lent et confus sur mobile. Le tableau de bord des opérations est vert partout."
+question: "Quel énoncé explique le mieux cet écart ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Le temps de réponse est la seule mesure d'expérience qui compte" }
+  - { id: b, text: "L'expérience couvre l'expérience utilisateur, l'expérience client et la confiance dans toute l'interaction, donc des mesures d'infrastructure vertes peuvent cacher une mauvaise expérience du consommateur" }
+  - { id: c, text: "Les termes d'expérience s'appliquent seulement aux enquêtes marketing" }
+  - { id: d, text: "La confiance remplace la mesure une fois que le temps de réponse est rapide" }
+explanation:
+  correct: "L'expérience dans ITIL (Version 5) couvre l'expérience utilisateur, l'expérience client et la confiance. La vitesse d'une composante seule ne peut pas prouver une bonne expérience."
+  wrong:
+    a: "Une mesure d'une seule composante ne peut pas tenir lieu d'expérience complète entre les canaux et les moments de vérité."
+    c: "Les mesures d'expérience sont des outils opérationnels. Elles guident la conception et l'amélioration des services."
+    d: "La confiance se construit par des résultats cohérents et une communication honnête. Elle ne supprime pas le besoin de mesure."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0114
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A supplier meets every contractual metric yet the service outcome disappoints because metrics measure response, not resolution quality."
+question: "Which procurement actions respond best?"
+options:
+  - { id: a, text: "Terminate immediately without evidence" }
+  - { id: b, text: "Accept metrics as truth because they are contractual" }
+  - { id: c, text: "Re-measure the same metrics harder" }
+  - { id: d, text: "Verify agreement objectives against outcomes, evaluate performance on resolution quality, and amend targets through governance" }
+answer: [d]
+explanation:
+  correct: "Verifying objectives and evaluating performance against real outcomes exposes metric gaming. Contract metrics can be met while objectives fail."
+  wrong:
+    a: "Termination without evidence invites dispute."
+    b: "Contractual metrics are instruments, not truth by definition."
+    c: "Harder measurement of wrong metrics deepens distortion."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0149
+exam: pmp
+lang: id
+scenario: "Tinjauan menemukan baseline jadwal hidup di laptop kontraktor yang telah pergi. Tim saat ini tidak dapat menganalisis variasi."
+question: "Fasilitator artefak mana gagal?"
+options:
+  - { id: a, text: "Sesuaikan artefak" }
+  - { id: b, text: "Ciptakan artefak di penutupan" }
+  - { id: c, text: "Nilai efektivitas manajemen artefak saja" }
+  - { id: d, text: "Pastikan artefak dapat diakses tim proyek dan pemangku kepentingan yang membutuhkannya" }
+explanation:
+  correct: "Aksesibilitas artefak adalah eksplisit. Baseline yang tidak dapat dijangkau siapa pun tidak dapat mendukung evaluasi status."
+  wrong:
+    a: "Penyesuaian memutuskan apa yang ada. Aksesibilitas memutuskan apakah dapat digunakan."
+    b: "Penciptaan penutupan terlalu terlambat untuk artefak kontrol."
+    c: "Asesmen efektivitas mengasumsikan artefak terjangkau."

@@ -1,0 +1,16 @@
+id: pmp-q-0207
+exam: pmp
+lang: pt-br
+scenario: "Um novo sistema mudará como uma enfermaria hospitalar trabalha, mas ninguém avaliou a cultura da enfermaria, medos de carga de trabalho ou prontidão."
+question: "Qual viabilizador de mudança organizacional vem primeiro?"
+options:
+  - { id: a, text: "Medir a adoção no encerramento" }
+  - { id: b, text: "Avaliar a cultura organizacional e avaliar o impacto da mudança nas partes interessadas e no projeto" }
+  - { id: c, text: "Publicar a data de entrada em operação" }
+  - { id: d, text: "Treinar o pessoal nas novas telas" }
+explanation:
+  correct: "Apoiar a mudança organizacional começa com avaliação de cultura e avaliação de impacto. Treinamento e datas sem entendimento do impacto perdem o sistema humano."
+  wrong:
+    a: "Medir no encerramento chega após a resistência fazer seu dano."
+    c: "Datas anunciam. Elas não avaliam prontidão."
+    d: "Treinar antes da análise de impacto pode treinar para a mudança errada."

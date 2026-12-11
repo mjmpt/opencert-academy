@@ -1,0 +1,16 @@
+id: pmp-q-0201
+exam: pmp
+lang: it
+scenario: "Un rischio è identificato, analizzato alto e risposto con mitigazione. Tre mesi dopo gli inneschi suggeriscono che la risposta non funziona."
+question: "Quale abilitante continua il ciclo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Chiudere il rischio perché una risposta fu pianificata" }
+  - { id: b, text: "Comunicare di nuovo l'analisi originale" }
+  - { id: c, text: "Trasferire silenziosamente il rischio alle operazioni" }
+  - { id: d, text: "Monitorare e controllare i rischi: tracciare l'efficacia delle risposte e rianalizzare man mano che gli inneschi evolvono" }
+explanation:
+  correct: "Monitorare e controllare è continuo. Le risposte pianificate necessitano tracciamento dell'efficacia e rianalisi quando gli inneschi scattano."
+  wrong:
+    a: "Pianificare una risposta non è controllare un rischio."
+    b: "Ripetere analisi obsolete non è monitoraggio."
+    c: "Il trasferimento silenzioso abbandona la proprietà dell'esposizione."

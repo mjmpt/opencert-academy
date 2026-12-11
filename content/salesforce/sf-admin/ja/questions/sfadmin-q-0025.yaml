@@ -1,0 +1,16 @@
+id: sfadmin-q-0025
+exam: sf-admin
+lang: ja
+scenario: "ディールがステージへ移動し、担当者はそのステージに対する合意された次の一手ガイダンスを必要としています。"
+question: "UI でステージ ガイダンスと必須ステップを示す商談機能を入力してください: ____"
+options:
+  - { id: a, text: "Chatter" }
+  - { id: b, text: "Path" }
+  - { id: c, text: "Forecast tab" }
+  - { id: d, text: "Data Loader" }
+explanation:
+  correct: "Path はステージごとのガイダンスと重要フィールドとともにステージ シェブロンを示します。"
+  wrong:
+    a: "Chatter はコラボレーション フィードであり、ステージ ガイダンスではありません。"
+    c: "フォーキャスト ビューはパイプラインを集計します。レコードごとのステージ入力を案内しません。"
+    d: "Data Loader は一括データ ツールであり、ページ内ガイダンスではありません。"

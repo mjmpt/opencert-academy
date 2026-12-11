@@ -1,0 +1,16 @@
+id: pmp-q-0084
+exam: pmp
+lang: de
+scenario: "Umfang ist schriftlich definiert, aber nie vereinbart. Zwei Gruppen finanzieren widersprüchliche Auslegungen und beide belasten das Projekt."
+question: "Welcher Befähiger wurde übersprungen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Stakeholdervereinbarung zum Projektumfang erzielen" }
+  - { id: b, text: "Umfang definieren" }
+  - { id: c, text: "Umfang in Arbeitspakete zerlegen" }
+  - { id: d, text: "Ressourcen planen" }
+explanation:
+  correct: "Vereinbarung ist der benannte Befähiger. Unvereinbarte Definitionen lassen parallele Auslegungen Budget verbrauchen."
+  wrong:
+    b: "Definition geschah auf Papier. Vereinbarung nicht."
+    c: "Zerlegung unvereinbarten Umfangs institutionalisiert Divergenz."
+    d: "Unvereinbarten Umfang zu besetzen finanziert den Konflikt."

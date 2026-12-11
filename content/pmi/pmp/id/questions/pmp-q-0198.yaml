@@ -1,0 +1,15 @@
+id: pmp-q-0198
+exam: pmp
+lang: id
+scenario: "Tinjauan risiko harus komunikasikan eksposur ke kelompok pengarah yang saat ini hanya mendengar insiden setelah terjadi."
+question: "Dua praktik mana terbaik berkomunikasi risiko? (Pilih dua.)"
+options:
+  - { id: a, text: "Laporkan hanya isu terwujud" }
+  - { id: b, text: "Jaga detail risiko di dalam tim pengiriman" }
+  - { id: c, text: "Laporkan eksposur teratas dengan EMV, status respons, dan kedekatan pemicu" }
+  - { id: d, text: "Pelihara register sebagai dokumen hidup tercermin dalam pelaporan status" }
+explanation:
+  correct: "Pelaporan berbasis eksposur dan register hidup mengkomunikasikan risiko sebelum terwujud. Pelaporan hanya insiden adalah tertinggal, dan risiko pribadi tim menyembunyikan eksposur tata kelola."
+  wrong:
+    a: "Pelaporan hanya insiden mengelola kemarin."
+    b: "Register pribadi membuat tata kelola kelaparan sinyal eksposur."

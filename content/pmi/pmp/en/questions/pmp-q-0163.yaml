@@ -1,0 +1,37 @@
+---
+id: pmp-q-0163
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two projects share a platform. Each has its own governance with contradictory thresholds, so shared decisions stall between forums."
+question: "Which governance improvement fits?"
+options:
+  - { id: a, text: "Escalate everything to the chief executive" }
+  - { id: b, text: "Define governance that spans the shared scope with one escalation path for cross-project decisions, recorded in organisational process assets" }
+  - { id: c, text: "Let both forums keep veto power" }
+  - { id: d, text: "Remove governance from shared decisions" }
+answer: [b]
+explanation:
+  correct: "Governance establishment includes structure and escalation design fit for the actual decision landscape, including shared scope."
+  wrong:
+    a: "Universal escalation overloads the top and slows everything."
+    c: "Dual veto guarantees stall."
+    d: "Ungoverned shared decisions fail by default."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0180
+exam: pmp
+lang: pt-br
+scenario: "Três mudanças estão pendentes. As partes interessadas continuam perguntando o que aconteceu com a delas, aprovada há duas semanas, sem efeito visível."
+question: "Qual viabilizador trata a confusão?"
+options:
+  - { id: a, text: "Comunicar o status das mudanças propostas e implementar mudanças aprovadas, com efeito rastreável" }
+  - { id: b, text: "Aprovar menos mudanças" }
+  - { id: c, text: "Esconder mudanças pendentes até a implementação" }
+  - { id: d, text: "Deixar cada solicitante acompanhar sua própria mudança" }
+explanation:
+  correct: "Comunicar o status das mudanças mais implementação rastreável é explícito. Aprovações invisíveis destroem a confiança no controle."
+  wrong:
+    b: "Aprovar menos não explica as pendentes."
+    c: "Esconder itens pendentes repete a confusão."
+    d: "Acompanhar por si fragmenta o registro único de controle."

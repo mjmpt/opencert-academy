@@ -1,0 +1,16 @@
+id: pmp-q-0155
+exam: pmp
+lang: de
+scenario: "Ein Projekt schließt zum geplanten Datum, obwohl Abnahmekriterien unerfüllt sind. Der Sponsor unterschreibt unter Termindruck."
+question: "Welche Abschlussdisziplin wurde verletzt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Stakeholdergenehmigung erzielen, die geschah" }
+  - { id: b, text: "Bestimmen Sie Kriterien, um das Projekt oder die Phase erfolgreich zu schließen, bevor Sie Abschlusstätigkeiten beenden" }
+  - { id: c, text: "Schließen Sie Beschaffung und Finanzen ab" }
+  - { id: d, text: "Halten Sie eine Retrospektive ab" }
+explanation:
+  correct: "Abschlusskriterien zu bestimmen ist explizit und vorgelagert. Datumsgetriebene Schließung ohne Kriterien verwandelt Termindruck in falsche Fertigstellung."
+  wrong:
+    a: "Genehmigung ohne Kriterien informiert ist eine Unterschrift und keine Abschluss Governance."
+    c: "Finanzen einer unakzeptierten Phase zu schließen sperrt Verluste ein."
+    d: "Retrospektiven ersetzen keine Abnahmekriterien."

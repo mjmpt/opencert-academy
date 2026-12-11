@@ -1,0 +1,16 @@
+id: pmp-q-0074
+exam: pmp
+lang: de
+scenario: "Komplexität und Größenordnung werden als hoch bewertet: vierzig Lieferanten, drei Aufsichtsbehörden, volatile Nachfrage. Die Projektleitung schlägt einen einzigen detaillierten vorausschauenden Plan für alles vor."
+question: "Was ist falsch an der Bewertungsreaktion? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Komplexität bedeutet, kein Plan ist möglich" }
+  - { id: b, text: "Lieferanten sollten je unabhängige Pläne machen" }
+  - { id: c, text: "Nichts. Vorausschauende Pläne skalieren unbegrenzt" }
+  - { id: d, text: "Hohe Komplexität verlangt einen integrierten Plan, der Ansätze pro Komponente wählt, Abhängigkeiten reiht und Teilpläne zusammengefasst hält" }
+explanation:
+  correct: "Bewerten Sie Bedarf, Komplexität und Größenordnung und empfehlen Sie dann einen Ansatz. Hohe Komplexität braucht einen integrierten Plan mit maßgeschneiderten Ansätzen und zusammengefasster Abhängigkeitsverwaltung."
+  wrong:
+    a: "Kein Plan gibt Integration auf."
+    b: "Unabhängige Lieferantenpläne erzeugen das Integrationsversagen erneut."
+    c: "Ein starrer Plan zerschellt an volatilen Rändern."

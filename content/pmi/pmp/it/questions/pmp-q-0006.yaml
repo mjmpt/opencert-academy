@@ -1,0 +1,15 @@
+id: pmp-q-0006
+exam: pmp
+lang: it
+scenario: "Un gruppo direttivo deve rinnovare una visione obsoleta prima di un importante approvvigionamento. Gli stakeholder sono occupati e scettici sui workshop."
+question: "Quali due azioni sviluppano al meglio qui una visione comune? (Ne scelga due.)"
+options:
+  - { id: a, text: "Chiedere a ciascun stakeholder chiave cosa significhi successo nei suoi termini e far emergere le differenze" }
+  - { id: b, text: "Lasciare che il team approvvigionamenti scriva la visione da solo" }
+  - { id: c, text: "Bozzare una visione di una frase dalle decisioni recenti e verificarla nella stanza" }
+  - { id: d, text: "Inviare un documento di visione di quaranta pagine per approvazione silenziosa" }
+explanation:
+  correct: "Verificare una bozza rispetto alle decisioni vive e far emergere il significato di ciascun stakeholder sono gli abilitanti centrali. L'approvazione silenziosa in blocco e l'autorialità ristretta non creano comprensione condivisa."
+  wrong:
+    b: "L'autorialità ristretta riproduce il problema della presentazione unica."
+    d: "L'approvazione silenziosa crea conformità cartacea, non impegno."

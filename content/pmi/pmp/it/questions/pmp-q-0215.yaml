@@ -1,0 +1,16 @@
+id: pmp-q-0215
+exam: pmp
+lang: it
+scenario: "Un'interruzione geopolitica della fornitura raddoppia il prezzo di un componente chiave. Il business case mostra ancora margini sani perché nessuno ha rivalutato l'ambiente esterno."
+question: "Quale catena abilitante è fallita? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Valutare l'impatto solo alla chiusura" }
+  - { id: b, text: "Riesaminare continuamente gli impatti dell'ambiente esterno su ambito e backlog, con risposte prioritarie" }
+  - { id: c, text: "Indagare i cambiamenti una sola volta all'avvio" }
+  - { id: d, text: "Comunicare il nuovo prezzo allo sponsor" }
+explanation:
+  correct: "La review continua è esplicita. Le indagini una tantum di avvio non possono catturare shock di fornitura a metà progetto."
+  wrong:
+    a: "La valutazione a chiusura è post mortem."
+    c: "L'indagine di avvio era valida allora. La valuta è fallita."
+    d: "Comunicare senza riprioritizzare annuncia solo il decadimento."

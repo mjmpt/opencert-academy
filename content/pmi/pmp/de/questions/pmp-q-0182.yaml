@@ -1,0 +1,15 @@
+id: pmp-q-0182
+exam: pmp
+lang: de
+scenario: "Ein Änderungsbeirat muss einen Strom von Anfragen handhaben, ohne zu einem Engpass oder einem Gummistempel zu werden."
+question: "Welche zwei Praktiken managen und steuern Änderungen am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Nach der Seniorität der Wünschenden entscheiden" }
+  - { id: b, text: "Alle Entscheidungen monatlich unabhängig von der Dringlichkeit sammeln" }
+  - { id: c, text: "Bewerten Sie die Wirkung auf Umfang, Terminplan, Kosten, Risiko und Wert für jede Anfrage vor der Entscheidung" }
+  - { id: d, text: "Halten Sie Entscheidungen mit Begründung fest und kommunizieren Sie den Status an Wünschende und betroffene Teams" }
+explanation:
+  correct: "Wirkungsbewertung plus festgehaltene, kommunizierte Entscheidungen ist die Steuerungsdisziplin. Entscheidungen nach Seniorität und starres Sammeln besiegen beide verhältnismäßige Steuerung."
+  wrong:
+    a: "Seniorität ist keine Wirkungsanalyse."
+    b: "Monatliches Sammeln verzögert dringende Änderungen und hetzt komplexe."

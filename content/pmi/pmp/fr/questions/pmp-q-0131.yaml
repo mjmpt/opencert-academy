@@ -1,0 +1,15 @@
+id: pmp-q-0131
+exam: pmp
+lang: fr
+scenario: "Une revue de qualité reconçoit l'assurance pour une plateforme de paiement."
+question: "Quelles deux actions planifient et optimisent le mieux la qualité ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Inspecter seulement les produits finaux" }
+  - { id: b, text: "Mettre en base de référence le taux d'échappement de défauts et le coût de la qualité avant de changer les processus" }
+  - { id: c, text: "Déplacer la détection en amont avec des contrôles automatisés à la construction tout en gardant des portes de version indépendantes" }
+  - { id: d, text: "Retirer les portes de version pour accélérer la livraison" }
+explanation:
+  correct: "Mettre en base de référence le coût et le taux d'échappement plus une détection automatisée en amont assortie de portes indépendantes optimise l'économie de la qualité. Retirer des portes et inspecter seulement à la fin maximise le coût d'échappement."
+  wrong:
+    a: "Une inspection à la fin seulement détecte au point le plus coûteux."
+    d: "Retirer des portes exporte des défauts vers les clients."

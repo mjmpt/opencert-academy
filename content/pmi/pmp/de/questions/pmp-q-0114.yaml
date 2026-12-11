@@ -1,0 +1,16 @@
+id: pmp-q-0114
+exam: pmp
+lang: de
+scenario: "Ein Lieferant erfüllt jedes vertragliche Maß, dennoch enttäuscht das Dienstergebnis, weil Maße Reaktion und nicht Lösungsqualität messen."
+question: "Welche Beschaffungshandlungen reagieren am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Sofort ohne Belege kündigen" }
+  - { id: b, text: "Maße als Wahrheit akzeptieren, weil sie vertraglich sind" }
+  - { id: c, text: "Dieselben Maße härter erneut messen" }
+  - { id: d, text: "Verifizieren Sie Vereinbarungsziele gegen Ergebnisse, evaluieren Sie die Leistung an der Lösungsqualität und ändern Sie Ziele durch die Governance" }
+explanation:
+  correct: "Ziele zu verifizieren und Leistung an echten Ergebnissen zu evaluieren deckt Maßespiele auf. Vertragsmaße können erfüllt werden, während Ziele versagen."
+  wrong:
+    a: "Kündigung ohne Belege lädt zu Streit ein."
+    b: "Vertragsmaße sind Instrumente und nicht per Definition Wahrheit."
+    c: "Falsche Maße härter zu messen vertieft die Verzerrung."

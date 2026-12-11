@@ -1,0 +1,37 @@
+---
+id: pmp-q-0151
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Artifacts are tailored perfectly at planning: minimal set, right formats. Mid-project, a regulator demand makes half the set obsolete."
+question: "Which enabler responds?"
+options:
+  - { id: a, text: "Stop maintaining artifacts under pressure" }
+  - { id: b, text: "Continually assess artifact management effectiveness and retailer as needs change" }
+  - { id: c, text: "Defend the original tailoring as discipline" }
+  - { id: d, text: "Add the regulator artifacts informally in email" }
+answer: [b]
+explanation:
+  correct: "Assessing artifact effectiveness continually is explicit. Tailoring is a living decision, not a planning-time fossil."
+  wrong:
+    a: "Abandonment under pressure destroys status evidence."
+    c: "Defence of obsolete sets sacrifices compliance."
+    d: "Informal email artifacts fail accessibility and audit."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: itil-q-0049
+exam: itil5f
+lang: de
+scenario: "Ein Vorfall mit einem neuen Lieferanten verletzt zwei Verträge. Die Prüfung findet keine Eskalationsschwellen, sodass jedes Team darauf wartete, dass jemand anders entscheidet."
+question: "Welche Governanceverbesserung geht der Grundursache an?"
+options:
+  - { id: a, text: "Mehr Dashboards hinzufügen" }
+  - { id: b, text: "Governancestrukturen, Entscheidungsrechte, Eskalationspfade und Schwellen im Voraus definieren, unter Nutzung organisatorischer Prozessassets" }
+  - { id: c, text: "Mitarbeitende zu mehr Mut schulen" }
+  - { id: d, text: "Die Beteiligung von Lieferanten an Entscheidungen entfernen" }
+explanation:
+  correct: "Das Versagen ist fehlende Governance Gestaltung: wer entscheidet, wann Themen eskalieren und an welchen Schwellen. Dashboards und Mut ersetzen keine Entscheidungsrechte."
+  wrong:
+    a: "Sichtbarkeit ohne Entscheidungsrechte lässt alle informiert und niemanden verantwortlich zurück."
+    c: "Individueller Mut ist unzuverlässig. Eskalationspfade machen Eskalation zum normalen Verfahren."
+    d: "Input von Lieferanten ist nötig. Governance legt fest, wie Entscheidungen alle Parteien binden."

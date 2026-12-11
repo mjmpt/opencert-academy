@@ -1,0 +1,37 @@
+---
+id: cka-q-0097
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Old incident logs vanished before the investigation window closed."
+question: "Which runtime behaviour most likely rotated them away?"
+options:
+  - { id: a, text: "ConfigMap updates deleting log files" }
+  - { id: b, text: "Container log rotation by size and count limits in the runtime" }
+  - { id: c, text: "Endpoint slice churn clearing stdout" }
+  - { id: d, text: "HPA scale down discarding node logs" }
+answer: [b]
+explanation:
+  correct: "Kubelet and runtime rotation caps retained container history by size, evicting oldest incident evidence first."
+  wrong:
+    a: "Configuration objects do not manage node log retention."
+    c: "Discovery objects do not touch container stdout buffers."
+    d: "Scaling changes pod counts without rotating surviving pod logs this way."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

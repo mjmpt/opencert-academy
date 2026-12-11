@@ -1,0 +1,16 @@
+id: pmp-q-0027
+exam: pmp
+lang: id
+scenario: "Kualitas rilis membaik setelah manajer mulai menyelesaikan setiap masalah teknis secara pribadi. Pemecahan masalah tim sendiri mengatrofi dan ketiadaan manajer menghentikan pekerjaan."
+question: "Fasilitator mana terabaikan?"
+options:
+  - { id: a, text: "Dukung perspektif beragam" }
+  - { id: b, text: "Beri tim kewenangan memecahkan masalah dalam batas jelas" }
+  - { id: c, text: "Wakili suara tim" }
+  - { id: d, text: "Tetapkan ekspektasi di tingkat tim" }
+explanation:
+  correct: "Penyelamatan pribadi merusak kewenangan tim. Tim harus memiliki pemecahan masalah di dalam batas disepakati, dengan manajer coaching bukan mengganti."
+  wrong:
+    a: "Perspektif ada. Perspektif dilewati perilaku penyelamatan."
+    c: "Perwakilan suara ke atas. Kegagalan adalah dependensi internal."
+    d: "Ekspektasi ada. Tindakan terabaikan adalah memberi kewenangan eksekusi."

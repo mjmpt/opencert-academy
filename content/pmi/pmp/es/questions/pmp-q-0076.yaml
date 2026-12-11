@@ -1,0 +1,16 @@
+id: pmp-q-0076
+exam: pmp
+lang: es
+scenario: "Existen dos estimaciones para el mismo paquete de trabajo: el equipo ejecutor dice diez semanas, los datos históricos de los últimos tres paquetes similares dicen seis más contingencia. El plan registra diez sin análisis."
+question: "¿Qué habilitador del plan integrado se viola? (Elija una.)"
+options:
+  - { id: a, text: "Recopilar y analizar datos para tomar decisiones informadas del proyecto" }
+  - { id: b, text: "Crear un plan integrado de gestión del proyecto" }
+  - { id: c, text: "Evaluar los planes consolidados en busca de dependencias" }
+  - { id: d, text: "Recomendar una estrategia de ejecución" }
+explanation:
+  correct: "La recopilación y el análisis de datos antes de decidir es el habilitador. Registrar una estimación sin examinar ignora la evidencia disponible."
+  wrong:
+    b: "Existe un plan. Sus insumos no se analizaron."
+    c: "La evaluación de dependencias es posterior a la evidencia de estimaciones aquí."
+    d: "La estrategia de ejecución no cura estimaciones sin examinar."

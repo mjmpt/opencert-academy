@@ -1,0 +1,17 @@
+---
+id: itil-q-0014
+exam: itil5f
+lang: fr
+scenario: "Un fournisseur augmente les niveaux de service, ajoute des fonctions et rapporte une valeur croissante. Six mois plus tard, les utilisateurs évitent le service et préfèrent les tableurs, en citant des écrans confus et une confiance perdue après deux pannes."
+question: "Pourquoi la valeur a-t-elle baissé alors que les fonctions et les niveaux ont augmenté ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La valeur augmente toujours avec les fonctions et les niveaux" }
+  - { id: b, text: "La valeur est co-créée telle que vécue. Une mauvaise expérience et une garantie faible (souvenez-vous des pannes) réduisent la valeur même lorsque l'utilité croît" }
+  - { id: c, text: "Les utilisateurs qui évitent un service co-créent toujours une pleine valeur" }
+  - { id: d, text: "La confiance et l'expérience sont des préoccupations marketing hors de la valeur" }
+explanation:
+  correct: "La co-création de valeur dépend des résultats vécus, de l'utilité, de la garantie, de l'expérience et de la confiance. Une conception confuse et des pannes peuvent dépasser les fonctions ajoutées."
+  wrong:
+    a: "Plus de fonctions peuvent même réduire la valeur lorsqu'elles compliquent le résultat que les consommateurs veulent."
+    c: "L'évitement signale que la co-création s'est brisée. Les consommateurs votent par leur comportement."
+    d: "L'expérience et la confiance sont des composantes centrales de la valeur dans ITIL (Version 5), et non une décoration."

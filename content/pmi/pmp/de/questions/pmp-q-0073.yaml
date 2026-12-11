@@ -1,0 +1,16 @@
+id: pmp-q-0073
+exam: pmp
+lang: de
+scenario: "Ein Team muss einen Entwicklungsansatz für eine aufsichtsrechtliche Berichtsänderung empfehlen. Anforderungen sind durch Gesetz fest, die Prüfung braucht einen gesperrten Plan, und Nutzerinnen und Nutzer validieren nur zu gesetzlichen Daten."
+question: "Welche Empfehlung ist am stärksten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Vorausschauende Planung mit formalen Basislinien, Änderungssteuerung und gestufter Abnahme gegen aufsichtsrechtliche Daten" }
+  - { id: b, text: "Hybrid mit wöchentlicher Umfangsnachverhandlung" }
+  - { id: c, text: "Kein Plan, antworten Sie auf Aufsichtspost, wie sie eintrifft" }
+  - { id: d, text: "Reines Agil mit kontinuierlicher Neupriorisierung" }
+explanation:
+  correct: "Feste gesetzliche Anforderungen und Prüfbasislinien verlangen vorausschauende Integration. Wöchentliche Nachverhandlung würde die Compliance Prämisse verletzen."
+  wrong:
+    b: "Hybride Nachverhandlung fester gesetzesbasierter Umfänge schafft Prüfchaos."
+    c: "Reaktive Behandlung verfehlt gesetzliche Fristen."
+    d: "Kontinuierliche Neupriorisierung kann keine gesetzliche Basislinie sperren."

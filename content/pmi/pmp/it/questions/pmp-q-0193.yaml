@@ -1,0 +1,16 @@
+id: pmp-q-0193
+exam: pmp
+lang: it
+scenario: "Un progetto non ha piano di gestione rischi. I rischi sono discussi ad hoc e dimenticati tra le riunioni."
+question: "Quale abilitante viene per primo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Mantenere un registro dei rischi" }
+  - { id: b, text: "Eseguire immediatamente le risposte ai rischi" }
+  - { id: c, text: "Comunicare lo stato dei rischi" }
+  - { id: d, text: "Sviluppare un piano di gestione rischi che definisca approccio, ruoli, budget, tempistiche e categorie" }
+explanation:
+  correct: "Sviluppare il piano di gestione rischi è fondante. Senza approccio e cadenza, registro e risposte decadono in aneddoti."
+  wrong:
+    a: "Un registro senza piano diventa una lista obsoleta."
+    b: "Risposte senza criteri di piano sono arbitrarie."
+    c: "Comunicare lo stato di rischi non gestiti è narrazione."

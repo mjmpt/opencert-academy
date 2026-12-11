@@ -1,0 +1,16 @@
+id: pmp-q-0136
+exam: pmp
+lang: it
+scenario: "Compiti A, 3 giorni, B, 2 giorni dopo A, C, 5 giorni dopo A, D, 2 giorni dopo B e C formano una rete."
+question: "Qual è la lunghezza del percorso critico? (Ne scelga uno.)"
+options:
+  - { id: a, text: "7 giorni via A-B-D" }
+  - { id: b, text: "10 giorni via A-C-D" }
+  - { id: c, text: "12 giorni via A-B-C-D" }
+  - { id: d, text: "5 giorni, compito singolo più lungo" }
+explanation:
+  correct: "Il percorso A-C-D totalizza 3+5+2 = 10 giorni. Il percorso A-B-D totalizza 3+2+2 = 7 giorni. Il percorso più lungo a float zero A-C-D è critico."
+  wrong:
+    a: "A-B-D è 7 giorni e porta float."
+    c: "B e C sono paralleli dopo A, così le durate non si sommano lungo un percorso unico."
+    d: "Il percorso critico è la catena di dipendenza più lunga, non il compito più lungo."

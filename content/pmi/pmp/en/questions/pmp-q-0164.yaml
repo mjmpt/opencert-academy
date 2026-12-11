@@ -1,0 +1,37 @@
+---
+id: pmp-q-0164
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A governance review finds policies exist but nobody can locate the current versions. Teams follow downloaded copies of different vintages."
+question: "Which governance enabler failed?"
+options:
+  - { id: a, text: "Establish governance through organisational process assets that are controlled, current, and accessible" }
+  - { id: b, text: "Define success metrics" }
+  - { id: c, text: "Outline escalation thresholds" }
+  - { id: d, text: "Report project status" }
+answer: [a]
+explanation:
+  correct: "Governance via organisational process assets requires controlled current assets. Stale copies mean the governance system does not actually exist in usable form."
+  wrong:
+    b: "Metrics cannot govern decisions teams cannot find."
+    c: "Thresholds inside lost documents do not escalate anything."
+    d: "Status reporting describes drift. Asset control prevents it."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

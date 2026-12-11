@@ -1,0 +1,16 @@
+id: pmp-q-0063
+exam: pmp
+lang: fr
+scenario: "Un projet communique en diffusant le même courriel de statut hebdomadaire à quarante parties prenantes. Les cadres se plaignent de ne pas trouver les décisions, et les membres de l'équipe se plaignent de se noyer dans le bruit."
+question: "Quelle action planifie et gère le mieux la communication ?"
+options:
+  - { id: a, text: "Laisser chaque équipe décider de ses propres canaux sans coordination" }
+  - { id: b, text: "Envoyer des courriels plus fréquents à tout le monde" }
+  - { id: c, text: "Définir une stratégie de communication par besoin des publics, promouvoir la transparence et la collaboration et établir des boucles de rétroaction" }
+  - { id: d, text: "Arrêter la communication écrite et s'appuyer sur les réunions" }
+explanation:
+  correct: "Planifier et gérer la communication commence par une stratégie adaptée par public, avec transparence, collaboration et boucles de rétroaction plutôt qu'une diffusion uniforme."
+  wrong:
+    a: "Des canaux non coordonnés fragmentent le tableau du projet."
+    b: "Davantage de volume de diffusion aggrave le problème de bruit."
+    d: "Les réunions seules perdent le dossier et la portée."

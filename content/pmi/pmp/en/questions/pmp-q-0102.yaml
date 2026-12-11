@@ -1,0 +1,37 @@
+---
+id: pmp-q-0102
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Resource plans assume contractors arrive in week one. Visas and onboarding actually take six weeks. The schedule floats on false availability."
+question: "Which planning correction applies?"
+options:
+  - { id: a, text: "Add more contractors to compensate later" }
+  - { id: b, text: "Ignore availability in planning" }
+  - { id: c, text: "Plan resources based on realistic availability lead times, not wish dates" }
+  - { id: d, text: "Compress later phases to recover silently" }
+answer: [c]
+explanation:
+  correct: "Resource planning must reflect real availability. Lead-time-blind plans manufacture schedule failure."
+  wrong:
+    a: "More bodies later do not fix a missing start."
+    b: "Ignoring availability is the original defect."
+    d: "Silent compression exports the error downstream."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

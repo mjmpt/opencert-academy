@@ -1,0 +1,16 @@
+id: pmp-q-0054
+exam: pmp
+lang: it
+scenario: "Un progetto chiude con consegnabili accettati, eppure il cliente chiave valuta male l'esperienza perché le sue aspettative sulla transizione al supporto non furono mai discusse."
+question: "Quale abilitante mancava durante la consegna? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gestire le riunioni di coinvolgimento degli stakeholder" }
+  - { id: b, text: "Pianificare i canali di comunicazione" }
+  - { id: c, text: "Allineare e mantenere gli esiti alle aspettative dei clienti, incluse aspettative di transizione, durante l'intero progetto" }
+  - { id: d, text: "Sviluppare una visione comune solo al kickoff" }
+explanation:
+  correct: "Gestire le aspettative copre l'intera vita, incluso come gli esiti saranno supportati dopo l'accettazione. La sola visione del kickoff non gestisce aspettative in fase di consegna."
+  wrong:
+    a: "Riunioni di coinvolgimento senza contenuto sulle aspettative mancano il punto."
+    b: "I canali hanno portato i messaggi. L'allineamento degli esiti era assente."
+    d: "La visione ha fissato presto la direzione. La gestione delle aspettative doveva allineamento continuo."

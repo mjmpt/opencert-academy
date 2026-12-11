@@ -1,0 +1,36 @@
+---
+id: pmp-q-0150
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A status review must reconcile conflicting claims from delivery, finance, and suppliers."
+question: "Which two practices best evaluate status? (Select two.)"
+options:
+  - { id: a, text: "Report the average of conflicting claims" }
+  - { id: b, text: "Let each source report separately to governance" }
+  - { id: c, text: "Reconcile metrics across sources and investigate divergences before reporting" }
+  - { id: d, text: "Assess current progress against baseline objectives with evidence" }
+answer: [c, d]
+explanation:
+  correct: "Reconciliation plus evidence-based progress assessment is the evaluating discipline. Averaging conflicts and parallel reports hide divergence from decision makers."
+  wrong:
+    a: "Averaging false and true numbers produces a confident wrong number."
+    b: "Parallel reports force governance to referee without analysis."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

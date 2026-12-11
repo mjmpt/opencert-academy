@@ -1,0 +1,16 @@
+id: pmp-q-0083
+exam: pmp
+lang: fr
+scenario: "Une demande de mise à niveau logicielle dit seulement améliorer le reporting. Les équipes l'interprètent comme des graphiques, des alertes ou une reconstruction d'entrepôt de données selon l'humeur."
+question: "Quel facteur de périmètre manque ?"
+options:
+  - { id: a, text: "Mettre le calendrier en base de référence" }
+  - { id: b, text: "Définir le périmètre avec les parties prenantes" }
+  - { id: c, text: "Décomposer le périmètre" }
+  - { id: d, text: "Obtenir l'accord des parties prenantes sur le périmètre" }
+explanation:
+  correct: "Définir précisément le périmètre avec les parties prenantes empêche une interprétation fondée sur l'humeur. Améliorer le reporting est un souhait, pas une définition de périmètre."
+  wrong:
+    a: "Les calendriers ne peuvent pas mettre le brouillard en base de référence."
+    c: "La décomposition exige d'abord un périmètre défini."
+    d: "S'entendre sur un périmètre indéfini n'entend rien."

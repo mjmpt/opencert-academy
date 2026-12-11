@@ -1,0 +1,16 @@
+id: pmp-q-0147
+exam: pmp
+lang: pt-br
+scenario: "Artefatos proliferam: quatro rastreadores, três logs de risco, dois planos, nenhum atual. Decisões citam a cópia que convém à sala."
+question: "Qual viabilizador se aplica?"
+options:
+  - { id: a, text: "Parar de documentar para economizar tempo" }
+  - { id: b, text: "Ajudar a garantir que artefatos sejam criados, revistos, atualizados, documentados e avaliar a eficácia da gestão de artefatos" }
+  - { id: c, text: "Criar mais artefatos por segurança" }
+  - { id: d, text: "Deixar cada equipe manter seu rastreador" }
+explanation:
+  correct: "Disciplina de artefatos (criados, revistos, atualizados, documentados, acessíveis, eficazes) é explícita. Cópias duplicadas antigas destroem a confiança no status."
+  wrong:
+    a: "Sem documentação remove a base de evidência."
+    c: "Mais cópias multiplicam a divergência."
+    d: "Rastreadores locais de equipe sem consolidação recriam o problema."

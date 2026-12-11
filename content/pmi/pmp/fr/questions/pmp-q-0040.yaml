@@ -1,0 +1,16 @@
+id: pmp-q-0040
+exam: pmp
+lang: fr
+scenario: "Les cliniciens attendent que le nouveau système de planification réduise de moitié les files téléphoniques. Le cas d'affaires ne promet qu'une planification des roulements plus sûre. Personne n'a comparé explicitement les attentes."
+question: "Quelle action aligne les attentes ?"
+options:
+  - { id: a, text: "Faciliter une discussion qui fait remonter les deux attentes par rapport aux objectifs du projet et convient de ce que le projet livrera et ne livrera pas" }
+  - { id: b, text: "Laisser les cliniciens découvrir le périmètre réel à la mise en production" }
+  - { id: c, text: "Renvoyer le cas d'affaires" }
+  - { id: d, text: "Abaisser les attentes des cliniciens par note sans discussion" }
+explanation:
+  correct: "Aligner les attentes signifie faciliter une discussion jusqu'à un accord sur le périmètre et les résultats. Une découverte à la mise en production convertit les écarts en trahison."
+  wrong:
+    b: "Une découverte à la mise en production est le mode d'échec que l'alignement prévient."
+    c: "Renvoyer des documents ne réconcilie pas des attentes concurrentes."
+    d: "Des notes sans dialogue déplacent rarement des attentes détenues par des praticiens."

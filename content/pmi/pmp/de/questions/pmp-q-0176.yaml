@@ -1,0 +1,16 @@
+id: pmp-q-0176
+exam: pmp
+lang: de
+scenario: "Ein Projekt muss mitten im Flug messen, wie compliant es aktuell ist."
+question: "Welcher Befähiger beschreibt das? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bestimmen Sie den notwendigen Ansatz und die Maßnahmen, um Compliancebedürfnisse zu adressieren, und messen Sie das Ausmaß der Compliance" }
+  - { id: b, text: "Bestätigen Sie Anforderungen nur einmal zum Start" }
+  - { id: c, text: "Klassifizieren Sie Kategorien im Abschlussbericht" }
+  - { id: d, text: "Analysieren Sie Folgen von Nichtcompliance" }
+explanation:
+  correct: "Das Ausmaß der Compliance zu messen ist explizit und periodisch und kein Abschlussritual."
+  wrong:
+    b: "Bestätigung zum Start misst den aktuellen Zustand nicht."
+    c: "Klassifizierung beim Abschluss dokumentiert Historie und keine Steuerung."
+    d: "Folgenanalyse informiert Dringlichkeit. Messung verfolgt Position."

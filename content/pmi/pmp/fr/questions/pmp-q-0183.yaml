@@ -1,0 +1,16 @@
+id: pmp-q-0183
+exam: pmp
+lang: fr
+scenario: "Un changement approuvé est mis en œuvre, mais l'équipe demanderesse n'a jamais été informée du moment ni de la façon dont il est arrivé. Elle reconstruit le même contournement."
+question: "Quel facteur facilitant a échoué ?"
+options:
+  - { id: a, text: "Mettre en œuvre les changements approuvés" }
+  - { id: b, text: "Communiquer le statut des changements proposés et approuvés à travers la mise en œuvre" }
+  - { id: c, text: "Exécuter le contrôle des changements" }
+  - { id: d, text: "Mettre à jour la documentation" }
+explanation:
+  correct: "La communication du statut à travers la mise en œuvre boucle la boucle. Une mise en œuvre silencieuse invite des contournements dupliqués."
+  wrong:
+    a: "La mise en œuvre a eu lieu. La visibilité, non."
+    c: "Le contrôle a correctement approuvé. La communication de l'effet a échoué."
+    d: "Une documentation mise à jour en interne n'atteint pas à elle seule les demandeurs."

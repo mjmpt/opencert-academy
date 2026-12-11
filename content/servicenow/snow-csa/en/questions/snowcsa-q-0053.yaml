@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0053
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Programme reporting claims high deflection while ticket queues grow in the same month."
+question: "Which measurement flaw best explains the contradiction?"
+options:
+  - { id: a, text: "Counting fallbacks with context as successful deflection" }
+  - { id: b, text: "Reviewing failed topics weekly with the service owner" }
+  - { id: c, text: "Testing topics in every live channel before publishing" }
+  - { id: d, text: "Reporting topic starts as deflection instead of published completion definitions" }
+answer: [d]
+explanation:
+  correct: "Starts are not deflection. Honest completion and fallback definitions prevent inflated success claims."
+  wrong:
+    a: "Handover fallbacks are not deflections when humans still do the work."
+    b: "Weekly review of failures improves topics and measurement honesty."
+    c: "Per channel proof prevents false success from untested surfaces."
+sources:
+  - url: https://www.servicenow.com/docs/r/conversational-interfaces/virtual-agent/create-virtual-agent-topic.html
+    title: "Creating a Virtual Agent topic (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create and modify Virtual Agent topics"]
+  - url: https://www.servicenow.com/docs/r/it-service-management/now-assist-for-it-service-management-itsm/itsm-va-prebuilt-topics.html
+    title: "ITSM Virtual Agent prebuilt topics (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Check the status of your IT ticket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0032
+exam: pmp
+lang: pt-br
+scenario: "Após duas promessas cumpridas sobre respostas de indenização, os agricultores levantam preocupações sobre enchentes em workshops em vez de pela imprensa local. A presença de tomadores de decisão melhora."
+question: "Qual viabilizador está demonstrado?"
+options:
+  - { id: a, text: "Construir confiança e influenciar as partes interessadas para alcançar os objetivos do projeto" }
+  - { id: b, text: "Analisar as partes interessadas" }
+  - { id: c, text: "Categorizar as partes interessadas" }
+  - { id: d, text: "Planejar a comunicação" }
+explanation:
+  correct: "A confiança construída com promessas cumpridas é influenciar partes interessadas rumo aos objetivos do projeto. A mudança de comportamento (levantar preocupações diretamente) é a evidência."
+  wrong:
+    b: "A análise foi trabalho preparatório anterior. O cenário mostra seu retorno: confiança em ação."
+    c: "Categorizar é classificar. Isto é influência alcançada."
+    d: "O planejamento de comunicação apoia, mas confiança é o viabilizador nomeado."

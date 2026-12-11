@@ -1,0 +1,16 @@
+id: pmp-q-0092
+exam: pmp
+lang: id
+scenario: "Manfaat diperkirakan saat persetujuan: waktu penanganan hemat 20 persen. Tidak ada yang membangun cara ukur waktu penanganan sebelum atau sesudah."
+question: "Fasilitator mana hilang?"
+options:
+  - { id: a, text: "Verifikasi sistem pengukuran tersedia untuk lacak manfaat" }
+  - { id: b, text: "Identifikasi komponen nilai" }
+  - { id: c, text: "Nilai peluang menyerahkan nilai incremental" }
+  - { id: d, text: "Periksa nilai bisnis sepanjang" }
+explanation:
+  correct: "Memverifikasi sistem pengukuran manfaat adalah eksplisit. Tanpa baseline dan instrumen, manfaat perkiraan tak dapat dibantah."
+  wrong:
+    b: "Komponen dapat teridentifikasi. Pengukuran adalah celahnya."
+    c: "Peluang incremental membutuhkan pengukuran untuk bukti."
+    d: "Pemeriksaan sepanjang membutuhkan instrumen untuk diperiksa."

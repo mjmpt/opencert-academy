@@ -1,0 +1,16 @@
+id: pmp-q-0154
+exam: pmp
+lang: de
+scenario: "Eine Phase endet mit gebauten Lieferergebnissen, aber niemand hat die Genehmigung der Stakeholder für den Abschluss erzielt oder die Übergangsbereitschaft validiert."
+question: "Welche Abschlussbefähiger fehlen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ressourcen freigeben" }
+  - { id: b, text: "Dokumente archivieren" }
+  - { id: c, text: "Erzielen Sie die Genehmigung der Stakeholder für den Abschluss und validieren Sie die Bereitschaft zum Übergang in den Betrieb oder die nächste Phase" }
+  - { id: d, text: "Gelernte Lektionen abheften" }
+explanation:
+  correct: "Abschluss beginnt mit Genehmigung gegen Abschlusskriterien und Validierung der Übergangsbereitschaft. Abheften und Archivieren folgen der Abnahme."
+  wrong:
+    a: "Freigabe vor Bereitschaft lässt den Übergang stranden."
+    b: "Unakzeptierte Arbeit zu archivieren begräbt die Lücke."
+    d: "Gelernte Lektionen setzen akzeptierten Abschluss zum Lernen voraus."

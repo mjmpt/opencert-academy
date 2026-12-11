@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0059
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An XFS volume must shrink from 100 GB to 50 GB to free a partition for another use."
+question: "Which statement is correct?"
+options:
+  - { id: a, text: "xfs shrink command performs it online" }
+  - { id: b, text: "XFS filesystems cannot shrink. Migration to a new smaller filesystem is required" }
+  - { id: c, text: "lvreduce shrinks XFS automatically" }
+  - { id: d, text: "Unmounting enables shrink with xfs_admin" }
+answer: [b]
+explanation:
+  correct: "XFS supports growth only. Shrinking requires moving data to a new filesystem sized as intended."
+  wrong:
+    a: "No such shrink operation exists for XFS."
+    c: "lvreduce shrinks the device under a live XFS filesystem, corrupting the size relationship."
+    d: "Unmounting does not add shrink capability to XFS."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html
+    title: "mount manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount point", "file system"]
+  - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["list block devices", "tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

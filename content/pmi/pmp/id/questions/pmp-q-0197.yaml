@@ -1,0 +1,16 @@
+id: pmp-q-0197
+exam: pmp
+lang: id
+scenario: "Register risiko belum diperbarui sejak inisiasi. Risiko baru dari perubahan teknologi absen."
+question: "Fasilitator mana dilanggar?"
+options:
+  - { id: a, text: "Kembangkan rencana manajemen risiko" }
+  - { id: b, text: "Identifikasi risiko hanya selama perencanaan" }
+  - { id: c, text: "Komunikasikan status risiko di penutupan" }
+  - { id: d, text: "Pantau dan kendalikan risiko berkelanjutan dan pelihara register" }
+explanation:
+  correct: "Memantau, mengendalikan, dan memelihara register berkelanjutan adalah eksplisit. Register statis menggambarkan proyek yang tidak lagi ada."
+  wrong:
+    a: "Rencana ada. Kemutakhiran register gagal."
+    b: "Identifikasi berkelanjutan, bukan hanya perencanaan."
+    c: "Pelaporan penutupan risiko usang adalah arkeologi."

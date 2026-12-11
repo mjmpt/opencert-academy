@@ -1,0 +1,16 @@
+id: pmp-q-0071
+exam: pmp
+lang: pt-br
+scenario: "Existe comunicação de mão dupla, mas o retorno desaparece em uma caixa postal que ninguém lê. As partes interessadas param de responder por completo."
+question: "Qual princípio quebrou?"
+options:
+  - { id: a, text: "Entender requisitos de relatórios" }
+  - { id: b, text: "Promover transparência e colaboração" }
+  - { id: c, text: "Estabelecer um loop de retorno e criar relatórios alinhados às expectativas, fechando o loop visivelmente" }
+  - { id: d, text: "Definir uma estratégia de comunicação" }
+explanation:
+  correct: "Um loop de retorno precisa moldar visivelmente saídas. Caixas postais não lidas quebram o loop mesmo se existirem canais."
+  wrong:
+    a: "Conhecer requisitos não fecha o loop."
+    b: "Transparência no envio não é colaboração no recebimento."
+    d: "Estratégia no papel não cria um loop funcional."

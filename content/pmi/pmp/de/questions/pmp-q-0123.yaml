@@ -1,0 +1,16 @@
+id: pmp-q-0123
+exam: pmp
+lang: de
+scenario: "Ein Projekt hält vom Sponsor gehaltene Managementreserve für Unbekannte aus dem Unbekannten, getrennt von der Eventualreserve für bekannte Risiken."
+question: "Welche Behandlung ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ignorieren Sie Reserven bis zum Abschluss" }
+  - { id: b, text: "Geben Sie jede Reserve austauschbar für jede Überschreitung aus" }
+  - { id: c, text: "Nutzen Sie die Eventualreserve für identifizierte Risiken unter Projektsteuerung und ziehen Sie die Managementreserve nur durch Sponsor Governance für unvorhergesehene Arbeit heran" }
+  - { id: d, text: "Geben Sie beide Reserven zu Beginn in Teambudgets frei" }
+explanation:
+  correct: "Reservenarten unterscheiden sich in Zweck und Zuständigkeit. Die Eventualreserve deckt bekannte Risiken ab. Die Managementreserve braucht Governancegenehmigung für unvorhergesehenen Umfang."
+  wrong:
+    a: "Reserven zu ignorieren verschwendet ihren Zweck."
+    b: "Austauschbare Ausgaben zerstören beide Steuerungen."
+    d: "Frühe Freigabe entfernt den Schutz, für den Reserven existieren."

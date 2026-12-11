@@ -1,0 +1,16 @@
+id: pmp-q-0067
+exam: pmp
+lang: fr
+scenario: "Un régulateur exige des notifications d'incident sous deux heures, alors que les équipes internes préfèrent un résumé quotidien. Les deux exigences existent aujourd'hui."
+question: "Comment la planification de la communication doit-elle traiter ceci ?"
+options:
+  - { id: a, text: "Choisir le canal que l'équipe préfère" }
+  - { id: b, text: "Comprendre les deux exigences de reporting et concevoir des flux séparés qui honorent chacune, avec des processus de soutien de la gouvernance" }
+  - { id: c, text: "Utiliser l'exigence la plus rapide pour tout" }
+  - { id: d, text: "Utiliser l'exigence la plus lente et informer le régulateur plus tard" }
+explanation:
+  correct: "Comprendre les exigences de reporting et soutenir les processus de gouvernance signifie concevoir des flux par obligation, et non les moyenner."
+  wrong:
+    a: "La préférence n'est pas un critère de conformité."
+    c: "Une vitesse unique pour tous surcharge soit les internes, soit enfreint le régulateur."
+    d: "Un avis tardif au régulateur enfreint l'exigence."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0011
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team lead consistently interrupts a quieter specialist in meetings. Others stop contributing. The behaviour violates the ground rules the team agreed at start."
+question: "Which enabler applies?"
+options:
+  - { id: a, text: "Move the specialist to written updates only" }
+  - { id: b, text: "Establish an environment that fosters adherence to common ground rules, and manage and rectify ground rule violations" }
+  - { id: c, text: "Ignore it because ground rules are optional" }
+  - { id: d, text: "Change the team ground rules to permit interruptions" }
+answer: [b]
+explanation:
+  correct: "Conflict management includes fostering adherence to common ground rules and rectifying violations. The response targets the behaviour against the agreed standard."
+  wrong:
+    a: "Sidelineing the affected person rewards the violation and loses expertise."
+    c: "Agreed ground rules are the reference. Ignoring violations teaches they are optional."
+    d: "Rewriting rules to bless the violation abandons the standard instead of enforcing it."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

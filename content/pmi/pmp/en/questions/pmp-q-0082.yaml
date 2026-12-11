@@ -1,0 +1,37 @@
+---
+id: pmp-q-0082
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A project manager creates the integrated plan once, beautifully, then never revisits approach fit as an agile component proves it needs predictive release trains for compliance."
+question: "Which enabler failed over time?"
+options:
+  - { id: a, text: "Assess needs at initiation" }
+  - { id: b, text: "Estimate effort once" }
+  - { id: c, text: "Maintain the integrated plan, including approach recommendations, as evidence changes" }
+  - { id: d, text: "Create an integrated project management plan" }
+answer: [c]
+explanation:
+  correct: "Maintenance includes revisiting approach recommendations when evidence changes. A static plan decays."
+  wrong:
+    a: "Initiation assessment was presumably sound then."
+    b: "Estimates refreshing is part of maintenance, but approach fit is the scenario defect."
+    d: "Creation was done. Maintenance was not."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

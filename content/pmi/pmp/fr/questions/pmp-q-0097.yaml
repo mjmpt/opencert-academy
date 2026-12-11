@@ -1,0 +1,16 @@
+id: pmp-q-0097
+exam: pmp
+lang: fr
+scenario: "Un tableau de bord des bénéfices existe mais ne montre que les dépenses du projet. Le commanditaire demande si de la valeur est livrée."
+question: "Quelle correction convient à une livraison axée sur la valeur ?"
+options:
+  - { id: a, text: "Vérifier que le système de mesure suit les bénéfices et les résultats, pas seulement le coût consommé" }
+  - { id: b, text: "Retirer le tableau de bord pour réduire la confusion" }
+  - { id: c, text: "Rapporter les fonctionnalités achevées comme de la valeur" }
+  - { id: d, text: "Ajouter les dépenses par mois pour la tendance" }
+explanation:
+  correct: "Vérifier un système de mesure pour suivre les bénéfices signifie des mesures de résultats à côté du coût. Un reporting limité aux dépenses ne peut pas répondre à la question du commanditaire."
+  wrong:
+    b: "Retirer des preuves aggrave la gouvernance."
+    c: "Des comptes de fonctionnalités sont des produits, pas de la valeur."
+    d: "Davantage de tendance de dépenses mesure toujours la consommation."

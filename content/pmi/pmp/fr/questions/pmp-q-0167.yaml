@@ -1,0 +1,16 @@
+id: pmp-q-0167
+exam: pmp
+lang: fr
+scenario: "Des seuils d'escalade existent, mais un dépassement de coût du double du seuil est traité localement pendant des mois parce que personne ne veut déclencher le forum."
+question: "Quel défaut de gouvernance ceci révèle-t-il ?"
+options:
+  - { id: a, text: "Les commanditaires préfèrent les surprises" }
+  - { id: b, text: "Des seuils sans culture d'application ni devoirs de reporting ne gouvernent pas" }
+  - { id: c, text: "Les seuils sont trop précis" }
+  - { id: d, text: "Un traitement local est toujours une décentralisation qui fonctionne" }
+explanation:
+  correct: "La gouvernance est une structure plus des règles plus des devoirs de reporting et d'éthique qui font mordre les seuils. Des seuils non appliqués sont une décoration."
+  wrong:
+    a: "Des surprises détruisent la confiance du commanditaire et la valeur des prévisions."
+    c: "La précision n'est pas le défaut. Le non-usage l'est."
+    d: "Une violation dissimulée n'est pas une autorité déléguée."

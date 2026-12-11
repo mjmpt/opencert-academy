@@ -1,0 +1,16 @@
+id: pmp-q-0105
+exam: pmp
+lang: es
+scenario: "Dos proyectos comparten un entorno de pruebas. Cada plan supone uso exclusivo. Los retrasos por cola aparecen sin propietario para la restricción compartida."
+question: "¿Qué habilitador de recursos aborda la capacidad compartida? (Elija una.)"
+options:
+  - { id: a, text: "Permita que los proyectos compitan a diario por el entorno" }
+  - { id: b, text: "Compre un segundo entorno sin análisis" }
+  - { id: c, text: "Retire los recursos compartidos de los planes" }
+  - { id: d, text: "Gestione y optimice explícitamente las necesidades y la disponibilidad de recursos compartidos, con reglas de asignación" }
+explanation:
+  correct: "Los recursos compartidos necesitan gestión explícita de disponibilidad y reglas de asignación. Competir recrea el conflicto a diario."
+  wrong:
+    a: "Las competencias diarias desperdician el recurso escaso en contención."
+    b: "Comprar puede ser correcto, pero solo tras el análisis de optimización que el escenario omite."
+    c: "Los recursos invisibles todavía restringen la entrega."

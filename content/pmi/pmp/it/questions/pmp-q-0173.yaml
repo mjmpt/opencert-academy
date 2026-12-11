@@ -1,0 +1,16 @@
+id: pmp-q-0173
+exam: pmp
+lang: it
+scenario: "Una piattaforma dati tratterà dati personali in due paesi con leggi diverse sulla conservazione. Il piano di conformità cita solo globalmente la regola più severa."
+question: "Quali abilitanti di conformità sono esercitati? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Applicare ovunque la regola più severa e fermare l'analisi" }
+  - { id: b, text: "Rimettersi al fornitore di hosting per la conformità" }
+  - { id: c, text: "Misurare la conformità solo in audit" }
+  - { id: d, text: "Confermare requisiti per giurisdizione, classificare categorie e determinare approcci per categoria" }
+explanation:
+  correct: "Confermare requisiti per giurisdizione, classificarli e scegliere metodi per categoria è la disciplina di pianificazione della conformità. La severità totale può ancora mancare doveri specifici di categoria."
+  wrong:
+    a: "Copiare globalmente la regola più severa può mancare doveri locali e aggiunge costo inutile."
+    b: "I fornitori non trasferiscono la responsabilità sulla postura di conformità del progetto."
+    c: "La misurazione solo in audit trova violazioni tardi."

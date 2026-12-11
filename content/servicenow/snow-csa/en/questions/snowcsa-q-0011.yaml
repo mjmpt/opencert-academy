@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0011
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After activation a colleague asks to switch the plugin off again for production."
+question: "Which guidance is correct?"
+options:
+  - { id: a, text: "After activation a plugin cannot be disabled, so hide functionality by roles and ACLs if needed" }
+  - { id: b, text: "Deactivate it from the All Available Applications list" }
+  - { id: c, text: "Delete the plugin tables and activation is reversed" }
+  - { id: d, text: "Run the activation wizard backwards with the same button" }
+answer: [a]
+explanation:
+  correct: "Activated plugins cannot simply be deactivated. Access restriction through roles and ACLs hides the feature."
+  wrong:
+    b: "No such deactivation action exists after activation."
+    c: "Deleting platform tables manually is destructive and unsupported as a reversal method."
+    d: "There is no reverse wizard. Test in a lower instance before production activation."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/c_ServiceNowPlugins.html
+    title: "ServiceNow plugins (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["After a plugin is activated, you cannot disable or deactivate it"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_ActivateAPlugin.html
+    title: "Activate a plugin (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["activate most plugins to expand features"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0078
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A second hand vehicle is bought externally without purchasing integration."
+question: "Which acquisition route fits this purchase?"
+options:
+  - { id: a, text: "Integrated acquisition proposed from a purchase order always" }
+  - { id: b, text: "In-house production capitalization through production settlement" }
+  - { id: c, text: "Assets under construction settlement from an investment order only" }
+  - { id: d, text: "Direct non-integrated acquisition posting in asset accounting" }
+answer: [d]
+explanation:
+  correct: "Non-integrated acquisitions post directly in asset accounting for external purchases handled outside purchasing flows, with all fields owned by the accountant."
+  wrong:
+    a: "Integrated routes require purchasing flows, which this purchase bypasses."
+    b: "In-house production applies to assets built by the enterprise itself."
+    c: "AuC settlement applies to long projects collected before final capitalisation."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
+    title: "Processing Acquisitions (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Acquisition from in-house production is the capitalization", "derived from the asset value date"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

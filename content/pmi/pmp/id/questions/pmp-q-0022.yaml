@@ -1,0 +1,16 @@
+id: pmp-q-0022
+exam: pmp
+lang: id
+scenario: "Tim lintas fungsi mencakup ilmuwan data, pemimpin dukungan, dan dua pengembang baru pada domain. Rencana awal mengabaikan pola insiden pemimpin dukungan."
+question: "Perilaku kepemimpinan mana mengoreksi ini?"
+options:
+  - { id: a, text: "Minta pemimpin dukungan mengajukan tiket alih alih" }
+  - { id: b, text: "Sederhanakan tim menjadi pengembang saja" }
+  - { id: c, text: "Dukung pengalaman, keterampilan, dan perspektif beragam tim dengan aktif menarik setiap disiplin ke keputusan" }
+  - { id: d, text: "Menyerah pada disiplin mayoritas" }
+explanation:
+  correct: "Menghargai pengalaman beragam adalah fasilitator eksplisit. Aktif menarik disiplin ke keputusan menangkap pengetahuan insiden sebelum desain berkomitmen."
+  wrong:
+    a: "Pengajuan tiket lebih lambat dan lebih lemah daripada partisipasi."
+    b: "Menghapus disiplin menghancurkan cakupan yang dibutuhkan proyek."
+    d: "Aturan mayoritas membuang keahlian minoritas yang dibayar proyek."

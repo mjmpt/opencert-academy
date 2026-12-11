@@ -1,0 +1,16 @@
+id: pmp-q-0019
+exam: pmp
+lang: de
+scenario: "Ein neu gebildetes Team beginnt ein Freigabeprojekt. Mitglieder fragen, wer was entscheidet, wie gut aussieht und wie die Projektleitung sie unterstützen wird."
+question: "Welche Führungshandlungen beantworten das zuerst am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Lassen Sie Rollen organisch im ersten Quartal entstehen" }
+  - { id: b, text: "Weisen Sie Aufgaben still zu und prüfen Sie die Ausgabe monatlich" }
+  - { id: c, text: "Schaffen Sie Erwartungen auf Teamebene, klären Sie Rollen und Verantwortlichkeiten und unterstützen Sie vielfältige Fähigkeiten und Perspektiven" }
+  - { id: d, text: "Veröffentlichen Sie nur die Frist" }
+explanation:
+  correct: "Das Projektteam zu führen umfasst, Erwartungen zu schaffen, Rollen zu klären und vielfältige Erfahrung zu unterstützen. Diese Antworten orientieren ein neues Team schnell."
+  wrong:
+    a: "Organisches Entstehen verschwendet die Formungszeit."
+    b: "Stille Zuweisung ohne Erwartungen schafft Nacharbeit."
+    d: "Eine Frist allein beantwortet keine ihrer Fragen."

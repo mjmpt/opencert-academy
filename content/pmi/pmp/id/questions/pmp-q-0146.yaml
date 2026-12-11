@@ -1,0 +1,16 @@
+id: pmp-q-0146
+exam: pmp
+lang: id
+scenario: "Pelaporan status menunjukkan persen selesai disalin dari opini pemilik tugas. Perkiraan keuangan bertentangan klaim pengiriman mingguan."
+question: "Fasilitator status mana hilang?"
+options:
+  - { id: a, text: "Nilai kemajuan saat ini" }
+  - { id: b, text: "Sesuaikan artefak dibutuhkan" }
+  - { id: c, text: "Kembangkan metrik proyek dan analisis dengan rekonsiliasi ke bukti keuangan dan pengiriman" }
+  - { id: d, text: "Komunikasikan status proyek" }
+explanation:
+  correct: "Mengevaluasi status dimulai dengan metrik, analisis, dan rekonsiliasi. Persen selesai opini tidak rekonsiliasi ke apa pun."
+  wrong:
+    a: "Asesmen kemajuan membutuhkan metrik dapat dipercaya dulu."
+    b: "Penyesuaian artefak tidak memperbaiki validitas pengukuran."
+    d: "Komunikasi angka tak terkonsiliasi menyebar kebingungan lebih cepat."

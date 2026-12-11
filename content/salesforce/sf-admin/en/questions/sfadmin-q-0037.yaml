@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0037
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "First response targets breach silently because milestones have no warnings or calendars."
+question: "Which design pair completes milestone tracking?"
+options:
+  - { id: a, text: "Tighter targets with no alerts" }
+  - { id: b, text: "Weekend counting for every contract" }
+  - { id: c, text: "Manual clock watching by supervisors" }
+  - { id: d, text: "Warning thresholds plus business hour calendars aligned to contracts" }
+answer: [d]
+explanation:
+  correct: "Warnings announce risk before breach. Calendars decide which hours count per contract terms."
+  wrong:
+    a: "Tighter targets without warnings breach faster and still silently."
+    b: "Counting excluded weekend hours makes timers lie against contract terms."
+    c: "Manual watching does not scale and misses overnight risk."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

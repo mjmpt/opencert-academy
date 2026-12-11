@@ -1,0 +1,16 @@
+id: pmp-q-0095
+exam: pmp
+lang: fr
+scenario: "Les parties prenantes ne s'entendent pas sur le sens de la valeur : la finance compte les coûts économisés, les cliniciens comptent les incidents de sécurité évités, les patients comptent le temps d'attente."
+question: "Quel facteur facilitant vient en premier ?"
+options:
+  - { id: a, text: "Différer la définition jusqu'à la revue des bénéfices à la clôture" }
+  - { id: b, text: "Identifier les composantes de valeur avec les parties prenantes clés, en rendant chaque dimension explicite avant de prioriser" }
+  - { id: c, text: "Prioriser selon la vision financière parce que l'argent mesure tout" }
+  - { id: d, text: "Moyenner silencieusement les trois visions en un score unique" }
+explanation:
+  correct: "Les composantes de valeur doivent être identifiées d'abord avec les parties prenantes. Une priorisation sans composantes convenues est de la politique assortie de chiffres."
+  wrong:
+    a: "La clôture arrive trop tard pour définir pour quoi on construisait."
+    c: "Une valeur limitée à la finance jette des résultats de sécurité et d'expérience."
+    d: "Un moyennage silencieux cache des conflits qui doivent être négociés."

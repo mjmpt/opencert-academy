@@ -1,0 +1,37 @@
+---
+id: pmp-q-0166
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ethics policy exists at company level, but the project has no rule for gifts from a bidding supplier. The evaluation lead accepts hospitality during scoring."
+question: "Which governance gap is shown?"
+options:
+  - { id: a, text: "Communication planning covers hospitality" }
+  - { id: b, text: "Procurement evaluation scoring is the issue" }
+  - { id: c, text: "Project governance must describe and establish ethics and conduct rules for project decisions" }
+  - { id: d, text: "Risk management should have prevented it" }
+answer: [c]
+explanation:
+  correct: "Establishing governance includes ethics and policies for the project context. Company policy without project-level conduct rules leaves evaluation exposed."
+  wrong:
+    a: "Communication does not govern evaluator conduct."
+    b: "Scoring mechanics were fine. Conduct rules were absent."
+    d: "Risk registers record the exposure. Governance rules prevent the breach."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0025
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "One part of the team needs directive leadership (novices facing a regulated go-live) while another needs autonomy (senior researchers). The manager applies one style to both and both segments stall."
+question: "What is the correct adjustment?"
+options:
+  - { id: a, text: "Determine an appropriate leadership style per team segment and context, and adjust as competence grows" }
+  - { id: b, text: "Let both segments self-select styles with no guidance" }
+  - { id: c, text: "Escalate style choice to the sponsor" }
+  - { id: d, text: "Choose one style and apply it consistently to be fair" }
+answer: [a]
+explanation:
+  correct: "Determining an appropriate leadership style is situational. Novices under regulation need direction. Senior experts need autonomy. Consistency of fairness does not mean identical treatment."
+  wrong:
+    b: "No guidance abandons novices who need structure."
+    c: "Style is a project leadership responsibility, not a sponsor decision."
+    d: "Uniform style is administratively tidy and operationally wrong for both groups."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

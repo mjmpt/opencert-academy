@@ -1,0 +1,17 @@
+---
+id: itil-q-0032
+exam: itil5f
+lang: fr
+scenario: "Une équipe de construction configure un outil de flux de travail mais ne reçoit jamais le flux de données que la conception supposait. Les tests passent sur les écrans de l'outil et échouent sur de vrais cas."
+question: "Quelle frontière d'activité explique l'échec ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La construction était complète, donc les flux de données relèvent seulement de l'exploitation" }
+  - { id: b, text: "L'acquisition était incomplète. La construction ne peut assembler que ce que l'acquisition a obtenu selon la spécification de conception" }
+  - { id: c, text: "La conception possède l'approvisionnement, donc la construction est sans faute" }
+  - { id: d, text: "Les tests auraient dû inventer le flux manquant" }
+explanation:
+  correct: "Acquérir obtient les composantes selon la conception. Construire assemble ce que l'acquisition fournit. Un flux manquant est une lacune d'acquisition qui surgit dans la construction."
+  wrong:
+    a: "Les flux de données sont des composantes spécifiées par la conception. Ils appartiennent à la planification de l'acquisition avant la construction."
+    c: "La conception spécifie. L'acquisition obtient. La construction assemble. Blâmez le transfert brisé, et non une seule étape."
+    d: "Les tests vérifient au regard de la spécification. Ils ne peuvent pas faire surgir des composantes manquantes."

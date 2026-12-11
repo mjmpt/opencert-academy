@@ -61,6 +61,8 @@ var AllowedSourceDomains = []string{
 	"linuxfoundation.org", "cncf.io", "servicenow.com", "salesforce.com",
 	// CKA lesson sources: Helm docs and the Gateway API reference under sigs.k8s.io.
 	"helm.sh", "gateway-api.sigs.k8s.io",
+	// RHCSA firewalld upstream man pages (docs.redhat.com answers the link checker with 403).
+	"firewalld.org",
 }
 
 // ContentLanguages are the languages a content file may be written in. Course

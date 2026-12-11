@@ -1,0 +1,17 @@
+---
+id: itil-q-0020
+exam: itil5f
+lang: fr
+scenario: "Un hôpital numérise les transmissions au chevet du patient. Le logiciel fonctionne, pourtant les infirmières gardent des notes papier, car les appareils partagent une seule connexion et les nouvelles étapes ajoutent quatre minutes par patient."
+question: "Quelles dimensions contraignent le résultat ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "L'information et la technologie seulement, car un logiciel est impliqué" }
+  - { id: b, text: "Les organisations et les personnes (connexion partagée, charge de travail) et les flux de valeur et les processus (étapes ajoutées), et non la technologie seule" }
+  - { id: c, text: "Les partenaires et les fournisseurs, car l'éditeur a livré le logiciel" }
+  - { id: d, text: "Aucune dimension n'est impliquée, car le logiciel a passé ses tests" }
+explanation:
+  correct: "Les connexions partagées et la charge ajoutée relèvent des organisations et des personnes. Les étapes retravaillées relèvent des chaînes de valeur et des processus. Le fait que la technologie passe les tests ne garantit pas les résultats."
+  wrong:
+    a: "La technologie fonctionne. Le comportement et la conception des processus bloquent la valeur."
+    c: "Le fournisseur a livré un logiciel qui fonctionne. La contrainte est l'adoption locale et la conception du flux de travail."
+    d: "Les tests prouvent l'artefact. Les dimensions expliquent pourquoi un artefact fonctionnel échoue toujours dans l'usage."

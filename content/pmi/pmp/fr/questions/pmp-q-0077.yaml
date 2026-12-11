@@ -1,0 +1,15 @@
+id: pmp-q-0077
+exam: pmp
+lang: fr
+scenario: "Un plan intégré est rédigé depuis des plans d'équipe séparés agrafés ensemble. Les dépendances entre équipes sont contradictoires et la valeur d'affaires est affirmée, jamais vérifiée."
+question: "Quelles deux actions de facteurs facilitants corrigent ceci ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Estimer l'effort de travail et les besoins en ressources par composante par rapport au calendrier consolidé" }
+  - { id: b, text: "Publier chaque plan d'équipe séparément pour préserver l'autonomie" }
+  - { id: c, text: "Retirer le plan consolidé et laisser les équipes s'auto-coordonner" }
+  - { id: d, text: "Évaluer les plans consolidés pour les dépendances, les lacunes et la valeur d'affaires continue" }
+explanation:
+  correct: "Une évaluation consolidée des dépendances, des lacunes et de la valeur, étayée par des estimations d'effort et de ressources, est la discipline de planification intégrée. Une publication séparée et une auto-coordination recréent le problème d'agrafage."
+  wrong:
+    b: "Des plans séparés préservent exactement les contradictions trouvées."
+    c: "Une auto-coordination sans intégration répète l'échec."

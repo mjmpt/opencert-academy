@@ -1,0 +1,16 @@
+id: itil-q-0074
+exam: itil5f
+lang: it
+scenario: "I controlli AI siedono in un comitato centrale che approva ogni modifica ai prompt. I team creano strumenti ombra per mantenere il lavoro in movimento, e la governance perde visibilità."
+question: "Quale correzione si adatta a ITIL (Version 5)?"
+options:
+  - { id: a, text: "Approvare più velocemente rimuovendo i controlli" }
+  - { id: b, text: "Distribuire la governance attraverso il sistema di valore: politica e soglie centralmente, esecuzione nelle attività della chain e nelle pratiche, apprendimento attraverso il miglioramento continuo" }
+  - { id: c, text: "Spostare tutte le decisioni ai fornitori" }
+  - { id: d, text: "Mantenere l'approvazione centrale e punire più duramente l'uso ombra" }
+explanation:
+  correct: "La governance dell'AI funziona quando politica, esecuzione e apprendimento sono distribuiti nel sistema di valore con soglie chiare, invece di un singolo collo di bottiglia che i team aggirano."
+  wrong:
+    a: "Rimuovere i controlli scambia visibilità con velocità e rischio."
+    c: "La gestione da parte dei fornitori non rimuove la responsabilità del provider per gli esiti."
+    d: "La punizione senza un percorso praticabile spinge oltre l'occultamento."

@@ -1,0 +1,15 @@
+id: pmp-q-0140
+exam: pmp
+lang: es
+scenario: "La gestión del cronograma fracasa porque cada equipo mantiene fechas privadas y los hitos compartidos se deslizan silenciosamente."
+question: "¿Qué dos acciones reconstruyen el control del cronograma? (Elija dos.)"
+options:
+  - { id: a, text: "Consolide un cronograma único con dependencias e hitos compartidos, con línea base bajo control de cambios" }
+  - { id: b, text: "Coordine el cronograma con otros proyectos y compromisos de operaciones" }
+  - { id: c, text: "Permita que cada equipo publique fechas privadas" }
+  - { id: d, text: "Retire hitos para reducir presión" }
+explanation:
+  correct: "Un cronograma consolidado único con línea base más la coordinación con vecinos es la disciplina. Las fechas privadas y retirar hitos ocultan el deslizamiento en lugar de gestionarlo."
+  wrong:
+    c: "Las fechas privadas recrean el deslizamiento silencioso."
+    d: "Retirar hitos elimina los puntos de control."

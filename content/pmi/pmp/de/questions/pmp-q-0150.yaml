@@ -1,0 +1,15 @@
+id: pmp-q-0150
+exam: pmp
+lang: de
+scenario: "Eine Statusprüfung muss widerstreitende Behauptungen aus Lieferung, Finanzen und Lieferanten abstimmen."
+question: "Welche zwei Praktiken evaluieren den Status am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Berichten Sie den Durchschnitt widerstreitender Behauptungen" }
+  - { id: b, text: "Lassen Sie jede Quelle getrennt an die Governance berichten" }
+  - { id: c, text: "Stimmen Sie Maße über Quellen hinweg ab und untersuchen Sie Divergenzen vor der Berichterstattung" }
+  - { id: d, text: "Bewerten Sie den aktuellen Fortschritt gegen die Basislinie Ziele mit Belegen" }
+explanation:
+  correct: "Abstimmung plus belegbasierte Fortschrittsbewertung ist die Evaluierungsdisziplin. Konflikte zu mitteln und parallele Berichte verbergen Divergenz vor Entscheidungsträgern."
+  wrong:
+    a: "Falsche und wahre Zahlen zu mitteln erzeugt eine selbstbewusste falsche Zahl."
+    b: "Parallele Berichte zwingen die Governance zum Schiedsrichter ohne Analyse."

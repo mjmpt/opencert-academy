@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0021
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Regional stage names prevent the org wide forecast from summing pipeline consistently."
+question: "Which standardisation should the administrator enforce?"
+options:
+  - { id: a, text: "Separate forecast reports per region with no shared stages" }
+  - { id: b, text: "One org wide opportunity stage list with regional guidance in path text" }
+  - { id: c, text: "Free text stage entry per rep" }
+  - { id: d, text: "Renaming stages weekly to match slang" }
+answer: [b]
+explanation:
+  correct: "Forecasts need one shared stage vocabulary. Regional nuance belongs in guidance, not in stage names."
+  wrong:
+    a: "Separate regional lists make org totals incomparable by construction."
+    c: "Free text stages fragment reporting beyond recognition."
+    d: "Weekly renames break historical trend reporting."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

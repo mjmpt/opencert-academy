@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0065
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A transform map built for users is reused unchanged to load incidents from a similar file."
+question: "Why does reuse fail here?"
+options:
+  - { id: a, text: "Maps expire after one run and must be rebuilt for every file" }
+  - { id: b, text: "Incident tables reject all import set driven loads by design" }
+  - { id: c, text: "A transform map establishes relationships to one target table, so a different target needs its own map" }
+  - { id: d, text: "Coalesce fields only exist on the user table" }
+answer: [c]
+explanation:
+  correct: "Maps link import set fields to fields in a specific existing table and are reused per target."
+  wrong:
+    a: "Maps are reusable for repeat loads to the same target. Reuse across targets is the error."
+    b: "Incident data can be imported through staging and mapping like other tables."
+    d: "Coalesce is a map setting available across target tables."
+sources:
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/import-sets-landing-page.html
+    title: "Import sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Import sets enable administrators to import data from various data sources"]
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/c_CreatingNewTransformMaps.html
+    title: "Transform maps (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["fields in an import set and fields in an existing ServiceNow table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

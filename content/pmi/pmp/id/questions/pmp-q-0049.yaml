@@ -1,0 +1,16 @@
+id: pmp-q-0049
+exam: pmp
+lang: id
+scenario: "Klien mengharapkan usulan inovasi bulanan sebagai bagian nilai layanan. Tim kontrak percaya hanya perbaikan terkontrak yang terutang. Pekerjaan berjalan sementara kebencian membangun di kedua sisi."
+question: "Tindakan manajemen benar apa?"
+options:
+  - { id: a, text: "Munculkan dan selaraskan ekspektasi menyimpang terhadap perjanjian dan tujuan, dan catat hasil disepakati" }
+  - { id: b, text: "Katakan ekspektasi klien salah melalui surel" }
+  - { id: c, text: "Eskalasi ke legal untuk selesaikan interpretasi" }
+  - { id: d, text: "Diam diam tambah usulan agar klien senang" }
+explanation:
+  correct: "Manajemen ekspektasi menyelaraskan dan memelihara hasil terhadap ekspektasi pelanggan eksplisit. Memunculkan divergensi awal mengalahkan pertumbuhan lingkup diam atau pertarungan kertas."
+  wrong:
+    b: "Bantahan surel tanpa dialog keselarasan mengeraskan posisi."
+    c: "Penyelesaian legal lebih lambat dan lebih buruk daripada perjanjian selaras."
+    d: "Tambahan diam menciptakan kewajiban tak didanai."

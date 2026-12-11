@@ -1,0 +1,16 @@
+id: pmp-q-0069
+exam: pmp
+lang: fr
+scenario: "Le reporting consomme trente pour cent de la capacité de l'équipe à produire des diapositives que personne n'ouvre, pendant que de vraies décisions se prennent dans des appels non suivis."
+question: "Quelle correction suit le plan de contenu d'examen ?"
+options:
+  - { id: a, text: "Comprendre les exigences de reporting, créer des rapports alignés sur les décisions réellement prises et soutenir la gouvernance avec le registre de décisions comme dossier" }
+  - { id: b, text: "Annuler tout le reporting" }
+  - { id: c, text: "Déplacer la production des diapositives au bureau du commanditaire" }
+  - { id: d, text: "Produire les diapositives plus vite avec des modèles" }
+explanation:
+  correct: "La gestion de la communication aligne les rapports sur les exigences et les décisions de gouvernance. Un reporting d'activité théâtrale doit être remplacé par des dossiers de niveau décision que les gens utilisent."
+  wrong:
+    b: "Annuler le reporting retire entièrement les preuves de gouvernance."
+    c: "Relocaliser la production ne corrige pas un désalignement de contenu."
+    d: "Un théâtre plus rapide reste du théâtre."

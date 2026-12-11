@@ -1,0 +1,16 @@
+id: pmp-q-0158
+exam: pmp
+lang: pt-br
+scenario: "A aprovação das partes interessadas sobre a conclusão é buscada. Metade dos aprovadores nunca viu os resultados de aceitação."
+question: "Qual etapa de encerramento deve preceder o pedido de assinatura?"
+options:
+  - { id: a, text: "Deixar o gerente de projeto atestar a conclusão sozinho" }
+  - { id: b, text: "Fechar compras primeiro" }
+  - { id: c, text: "Apresentar a evidência de conclusão contra os critérios para que a aprovação seja informada, e então obter a aprovação das partes interessadas" }
+  - { id: d, text: "Coletar assinaturas primeiro para economizar tempo" }
+explanation:
+  correct: "Obter aprovação significa que os aprovadores julgam a evidência contra os critérios. Colher assinaturas sem evidência é teatro."
+  wrong:
+    a: "Atestar por si só remove a governança das partes interessadas."
+    b: "Fechar compras não informa a aceitação do serviço."
+    d: "Assinaturas antes da evidência travam aceitação desinformada."

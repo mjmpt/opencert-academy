@@ -1,0 +1,16 @@
+id: pmp-q-0059
+exam: pmp
+lang: id
+scenario: "Manajer proyek menginventarisasi pengetahuan kritis sebelum serah terima kunci."
+question: "Item mana milik inventaris itu?"
+options:
+  - { id: a, text: "Pengaturan berbagi kata sandi" }
+  - { id: b, text: "Preferensi tempat duduk kantor" }
+  - { id: c, text: "Rute eskalasi pemasok, keputusan desain dengan alasan, dan pemicu risiko tak terselesaikan" }
+  - { id: d, text: "Rotasi makan siang tim" }
+explanation:
+  correct: "Pengetahuan kritis adalah apa yang tidak mampu hilang proyek: alasan keputusan, jalur eskalasi, dan pemicu risiko. Logistik sosial dan berbagi kredensial tidak milik."
+  wrong:
+    a: "Berbagi kredensial adalah pelanggaran keamanan, bukan transfer pengetahuan."
+    b: "Preferensi tempat duduk bukan pengetahuan kritis."
+    d: "Logistik makan siang bukan pengetahuan kritis proyek."

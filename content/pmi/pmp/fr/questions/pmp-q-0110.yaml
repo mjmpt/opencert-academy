@@ -1,0 +1,15 @@
+id: pmp-q-0110
+exam: pmp
+lang: fr
+scenario: "Une stratégie d'approvisionnement doit couvrir une construction de plateforme (noyau stable) plus un support de pointe (demande volatile)."
+question: "Quelles deux sélections conviennent le mieux ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Prix fixe pour le support de pointe avec des quantités estimées" }
+  - { id: b, text: "Coût majoré assorti d'honoraires sans reporting pour les deux" }
+  - { id: c, text: "Prix fixe pour la construction de la plateforme stable par rapport à une spécification gelée" }
+  - { id: d, text: "Temps et matériaux avec un taux de backlog plafonné pour le support de pointe" }
+explanation:
+  correct: "Faire correspondre la forme de contrat à la stabilité du périmètre est la discipline de sélection. Chiffrer à prix fixe une pointe volatile invite le gonflement ou des disputes, et un coût majoré non rapporté retire le contrôle."
+  wrong:
+    a: "Un prix fixe de pointe chiffre l'incertitude punitivement."
+    b: "Un coût majoré non rapporté retire la protection de l'acheteur."

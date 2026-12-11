@@ -1,0 +1,16 @@
+id: itil-q-0020
+exam: itil5f
+lang: de
+scenario: "Ein Krankenhaus digitalisiert Übergaben am Krankenbett. Die Software funktioniert, dennoch behalten Pflegende Papiernotizen, weil die Geräte eine gemeinsame Anmeldung teilen und die neuen Schritte vier Minuten pro Patientin beziehungsweise Patient hinzufügen."
+question: "Welche Dimensionen schränken das Ergebnis ein?"
+options:
+  - { id: a, text: "Nur Informationen und Technologie, weil Software beteiligt ist" }
+  - { id: b, text: "Organisationen und Menschen (gemeinsame Anmeldung, Arbeitslast) und Wertströme und Prozesse (hinzugefügte Schritte), nicht Technologie allein" }
+  - { id: c, text: "Partner und Lieferanten, weil der Anbieter die Software lieferte" }
+  - { id: d, text: "Keine Dimension ist beteiligt, weil die Software ihre Tests bestand" }
+explanation:
+  correct: "Gemeinsame Anmeldungen und hinzugefügte Arbeitslast sitzen in Organisationen und Menschen. Überarbeitete Schritte sitzen in Wertströmen und Prozessen. Dass Technologie Tests besteht, garantiert keine Ergebnisse."
+  wrong:
+    a: "Die Technologie funktioniert. Verhalten und Prozessgestaltung blockieren den Wert."
+    c: "Der Lieferant lieferte funktionsfähige Software. Die Einschränkung ist lokale Einführung und Arbeitsablaufgestaltung."
+    d: "Tests beweisen das Artefakt. Dimensionen erklären, warum ein funktionierendes Artefakt in der Nutzung dennoch scheitert."

@@ -1,0 +1,16 @@
+id: pmp-q-0071
+exam: pmp
+lang: id
+scenario: "Komunikasi dua arah ada, tetapi umpan balik hilang ke kotak surat yang tidak dibaca siapa pun. Pemangku kepentingan berhenti merespons seluruhnya."
+question: "Prinsip mana rusak?"
+options:
+  - { id: a, text: "Pahami persyaratan pelaporan" }
+  - { id: b, text: "Promosikan transparansi dan kolaborasi" }
+  - { id: c, text: "Tetapkan loop umpan balik dan ciptakan laporan selaras ekspektasi, tutup loop terlihat" }
+  - { id: d, text: "Definisikan strategi komunikasi" }
+explanation:
+  correct: "Loop umpan balik harus terlihat membentuk keluaran. Kotak surat tak terbaca memecah loop meski saluran ada."
+  wrong:
+    a: "Pengetahuan persyaratan tidak menutup loop."
+    b: "Transparansi pengiriman bukan kolaborasi penerimaan."
+    d: "Strategi di kertas tidak menciptakan loop berfungsi."

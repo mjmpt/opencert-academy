@@ -1,0 +1,16 @@
+id: pmp-q-0016
+exam: pmp
+lang: id
+scenario: "Anggota tim baru bertanya cara konflik seharusnya ditangani dalam proyek ini."
+question: "Artefak mana yang harus ditunjuk manajer proyek terlebih dulu?"
+options:
+  - { id: a, text: "Charter proyek" }
+  - { id: b, text: "Aturan dasar disepakati dan prinsip konflik dikomunikasikan ke tim" }
+  - { id: c, text: "Register risiko" }
+  - { id: d, text: "Catatan retrospektif bulan lalu saja" }
+explanation:
+  correct: "Aturan dasar dan prinsip konflik dikomunikasikan adalah referensi kerja menangani perselisihan."
+  wrong:
+    a: "Charter mengotorisasi proyek. Charter jarang mengatur konflik rapat."
+    c: "Risiko mendaftar ancaman. Risiko tidak menetapkan norma perilaku."
+    d: "Retrospektif membantu, tetapi prinsip disepakati datang dulu."

@@ -1,0 +1,16 @@
+id: pmp-q-0148
+exam: pmp
+lang: es
+scenario: "Las métricas muestran verde mientras los incrementos entregados fracasan en la aceptación de usuarios. El proceso de estado mide solo la finalización de actividades."
+question: "¿Qué corrección encaja con evaluar el estado del proyecto? (Elija una.)"
+options:
+  - { id: a, text: "Mida y analice resultados contra objetivos, actualice métricas para incluir evidencia de aceptación y valor" }
+  - { id: b, text: "Informe actividad más verde con formato más claro" }
+  - { id: c, text: "Retire la aceptación de usuarios de las métricas" }
+  - { id: d, text: "Escale lo verde al patrocinador" }
+explanation:
+  correct: "Evaluar el estado requiere métricas vinculadas a objetivos y realidad del avance. El verde de actividades sobre aceptación fracasada es fraude de medición por diseño."
+  wrong:
+    b: "El formato no corrige la validez."
+    c: "Retirar la evidencia de aceptación institucionaliza la ceguera."
+    d: "Escalar un falso verde transfiere el engaño hacia arriba."

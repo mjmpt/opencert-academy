@@ -1,0 +1,16 @@
+id: pmp-q-0186
+exam: pmp
+lang: it
+scenario: "Una coda di ambiente di test blocca ogni team. Gli sviluppatori perdono due giorni per ciclo in attesa. Il problema è sollevato negli standup da un mese senza azione."
+question: "Quale abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Lasciare che i team combattano quotidianamente per gli slot" }
+  - { id: b, text: "Aggiungere tempo standup per discutere sentimenti" }
+  - { id: c, text: "Valutare l'impatto degli impedimenti, darvi priorità ed evidenziarli e applicare una strategia di intervento per rimuoverli o minimizzarli" }
+  - { id: d, text: "Attendere che il team ambiente se ne accorga" }
+explanation:
+  correct: "Rimuovere gli impedimenti richiede valutazione, prioritizzazione, evidenziazione e intervento. Un mese di menzioni in standup senza intervento è il modo di fallimento."
+  wrong:
+    a: "Le lotte quotidiane sprecano la risorsa scarsa."
+    b: "La discussione senza strategia di intervento non cambia nulla."
+    d: "Accorgersi non è intervenire."

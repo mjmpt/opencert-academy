@@ -1,0 +1,16 @@
+id: pmp-q-0207
+exam: pmp
+lang: it
+scenario: "Un nuovo sistema cambierà come lavora un reparto ospedaliero, ma nessuno ha valutato cultura del reparto, paure sul carico di lavoro o prontezza."
+question: "Quale abilitante di cambiamento organizzativo viene per primo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Misurare l'adozione alla chiusura" }
+  - { id: b, text: "Valutare la cultura aziendale e valutare l'impatto del cambiamento su stakeholder e progetto" }
+  - { id: c, text: "Pubblicare la data di go live" }
+  - { id: d, text: "Formare il personale sulle nuove schermate" }
+explanation:
+  correct: "Supportare il cambiamento organizzativo inizia con valutazione cultura e impatto. Formazione e date senza comprensione dell'impatto mancano il sistema umano."
+  wrong:
+    a: "La misurazione a chiusura arriva dopo che la resistenza ha fatto il suo danno."
+    c: "Le date annunciano. Non valutano la prontezza."
+    d: "Formare prima dell'analisi d'impatto può formare per il cambiamento sbagliato."

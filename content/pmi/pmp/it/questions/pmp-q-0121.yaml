@@ -1,0 +1,15 @@
+id: pmp-q-0121
+exam: pmp
+lang: it
+scenario: "Una review finanziaria deve anticipare problemi due trimestri avanti in un progetto pesante a prezzo fisso."
+question: "Quali due pratiche anticipano al meglio le sfide finanziarie? (Ne scelga due.)"
+options:
+  - { id: a, text: "Tracciare il tasso di consumo delle riserve rispetto alla materializzazione dei rischi" }
+  - { id: b, text: "Attendere che le fatture rivelino gli sforamenti" }
+  - { id: c, text: "Assumere che il budget approvato assorba ogni varianza" }
+  - { id: d, text: "Prevedere costi impegnati ed esposizione per contratto, non solo importi spesi" }
+explanation:
+  correct: "L'esposizione agli impegni e il tasso di consumo delle riserve sono indicatori anticipati. Attendere le fatture è ritardato e l'assunzione di assorbimento del budget nasconde lo sforamento previsto."
+  wrong:
+    b: "Le fatture rivelano danno dopo l'impegno."
+    c: "L'assorbimento assunto disabilita la previsione."

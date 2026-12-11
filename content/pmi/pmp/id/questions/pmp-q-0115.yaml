@@ -1,0 +1,16 @@
+id: pmp-q-0115
+exam: pmp
+lang: id
+scenario: "Proyek mengeksekusi rencana pengadaannya: tender diterbitkan, evaluasi selesai, pemberian ditandatangani, pesanan ditempatkan sesuai jadwal."
+question: "Fasilitator mana ditunjukkan?"
+options:
+  - { id: a, text: "Kelola pemasok dan kontrak" }
+  - { id: b, text: "Eksekusi rencana manajemen pengadaan" }
+  - { id: c, text: "Rencanakan pengadaan" }
+  - { id: d, text: "Pilih jenis kontrak" }
+explanation:
+  correct: "Eksekusi terhadap rencana adalah fasilitator bernama. Perencanaan dan seleksi mendahuluinya."
+  wrong:
+    a: "Manajemen pemasok berkelanjutan berlanjut setelah eksekusi pemberian."
+    c: "Perencanaan menghasilkan rencana. Eksekusi ditunjukkan."
+    d: "Seleksi terjadi di dalam langkah eksekusi di sini."

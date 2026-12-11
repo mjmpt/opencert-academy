@@ -1,0 +1,15 @@
+id: pmp-q-0182
+exam: pmp
+lang: fr
+scenario: "Un comité de changement doit traiter un flux de demandes sans devenir un goulot ni un tampon."
+question: "Quelles deux pratiques gèrent et contrôlent le mieux les changements ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Décider selon l'ancienneté du demandeur" }
+  - { id: b, text: "Regrouper toutes les décisions mensuellement quel que soit l'urgence" }
+  - { id: c, text: "Évaluer l'impact sur le périmètre, le calendrier, les coûts, les risques et la valeur pour chaque demande avant la décision" }
+  - { id: d, text: "Consigner des décisions assorties de leur justification et communiquer le statut aux demandeurs et aux équipes touchées" }
+explanation:
+  correct: "Une évaluation d'impact plus des décisions consignées et communiquées est la discipline de contrôle. Des décisions par ancienneté et un regroupement rigide défont tous deux un contrôle proportionné."
+  wrong:
+    a: "L'ancienneté n'est pas une analyse d'impact."
+    b: "Un regroupement mensuel retarde des changements urgents et précipite des complexes."

@@ -1,0 +1,16 @@
+id: pmp-q-0124
+exam: pmp
+lang: pt-br
+scenario: "O acompanhamento de gastos foi planejado apenas nos fins de fase. Um vazamento de custo corre por quatro meses antes que o primeiro ponto de verificação o veja."
+question: "Qual viabilizador falhou?"
+options:
+  - { id: a, text: "Planejar o acompanhamento de gastos ao longo do ciclo de vida do projeto" }
+  - { id: b, text: "Analisar necessidades financeiras" }
+  - { id: c, text: "Planejar relatórios financeiros no encerramento" }
+  - { id: d, text: "Gerenciar reservas" }
+explanation:
+  correct: "Acompanhar ao longo do ciclo de vida é explícito. Pontos de verificação só no fim garantem detecção tardia."
+  wrong:
+    b: "A análise de necessidades definiu o financiamento. A cadência de acompanhamento falhou."
+    c: "Relatar no encerramento é arqueologia."
+    d: "As reservas estavam intactas. O vazamento era invisível."

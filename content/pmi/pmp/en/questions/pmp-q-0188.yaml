@@ -1,0 +1,37 @@
+---
+id: pmp-q-0188
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A vendor delay is initially logged as a risk. It then misses the contractual date and begins burning float daily."
+question: "Which enabler triggers action?"
+options:
+  - { id: a, text: "Recognise when a risk becomes an issue, then collaborate on resolution with relevant stakeholders" }
+  - { id: b, text: "Keep treating it as a future risk" }
+  - { id: c, text: "Wait for the risk review next quarter" }
+  - { id: d, text: "Hide the delay to protect supplier relations" }
+answer: [a]
+explanation:
+  correct: "Recognising risk-to-issue transition and collaborating on resolution is explicit. A materialised, impacting event is an issue now."
+  wrong:
+    b: "Future-tense treatment of present damage wastes response time."
+    c: "Quarterly cadence cannot govern daily float burn."
+    d: "Hiding delays destroys recovery options."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

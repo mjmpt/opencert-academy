@@ -1,0 +1,16 @@
+id: pmp-q-0016
+exam: pmp
+lang: fr
+scenario: "Un nouveau membre de l'équipe demande comment les conflits sont censés être traités sur ce projet."
+question: "Vers quel artefact le responsable de projet doit-il pointer d'abord ?"
+options:
+  - { id: a, text: "La charte du projet" }
+  - { id: b, text: "Les règles du jeu convenues et les principes de conflit communiqués à l'équipe" }
+  - { id: c, text: "Le registre des risques" }
+  - { id: d, text: "Les notes de rétrospective du mois dernier seulement" }
+explanation:
+  correct: "Les règles du jeu et les principes de conflit communiqués sont la référence de travail pour traiter les désaccords."
+  wrong:
+    a: "Les chartes autorisent le projet. Elles gouvernent rarement les conflits en réunion."
+    c: "Les risques énumèrent des menaces. Ils ne fixent pas de normes de comportement."
+    d: "Les rétrospectives aident, mais les principes convenus viennent d'abord."

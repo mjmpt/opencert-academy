@@ -1,0 +1,37 @@
+---
+id: cka-q-0070
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Developers want volumes provisioned on demand per claim without precreated PVs."
+question: "Which mechanism creates volumes dynamically?"
+options:
+  - { id: a, text: "Static PV creation by administrators per ticket" }
+  - { id: b, text: "StorageClass with a CSI provisioner triggered by PVC requests" }
+  - { id: c, text: "hostPath directories on worker nodes" }
+  - { id: d, text: "emptyDir volumes shared between pods" }
+answer: [b]
+explanation:
+  correct: "StorageClasses bind provisioners that create volumes when claims request them, the dynamic provisioning pattern."
+  wrong:
+    a: "Manual static provisioning is the labor bottleneck dynamic classes remove."
+    c: "hostPath ties data to single nodes without provisioning workflow."
+    d: "emptyDir is ephemeral pod scratch, not persistent provisioning."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

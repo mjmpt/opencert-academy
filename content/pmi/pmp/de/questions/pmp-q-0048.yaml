@@ -1,0 +1,16 @@
+id: pmp-q-0048
+exam: pmp
+lang: de
+scenario: "Umfragen zur Kundenzufriedenheit zeigen interne Nutzerinnen und Nutzer zufrieden, aber zwei externe Kunden kündigten still. Niemand überwachte Indikatoren zur Zufriedenheit externer Kunden."
+question: "Welcher Befähiger wurde vernachlässigt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Überwachen Sie Zufriedenheit und Erwartungen interner und externer Kunden und reagieren Sie wie nötig" }
+  - { id: b, text: "Richten Sie Ergebnisse an Erwartungen aus" }
+  - { id: c, text: "Identifizieren Sie Erwartungen zum Projektstart" }
+  - { id: d, text: "Bauen Sie Vertrauen auf" }
+explanation:
+  correct: "Der vernachlässigte Befähiger ist, sowohl interne als auch externe Zufriedenheit zu überwachen und zu reagieren. Abwanderung war das unüberwachte Signal."
+  wrong:
+    b: "Ausrichtung zum Start zerfällt ohne Überwachung."
+    c: "Identifikation geschah. Überwachung nicht."
+    d: "Vertrauensaufbau ist Beziehungsarbeit im People Bereich. Das Versagen im Szenario ist Zufriedenheitsüberwachung."

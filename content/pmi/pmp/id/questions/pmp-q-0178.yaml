@@ -1,0 +1,16 @@
+id: pmp-q-0178
+exam: pmp
+lang: id
+scenario: "Konsekuensi ketidakpatuhan pelanggaran data mencakup denda regulasi, pengakhiran kontrak, dan bahaya reputasi. Tim memeringkatnya di bawah aturan format kecil karena denda terasa jauh."
+question: "Fasilitator mana mengoreksi prioritisasi?"
+options:
+  - { id: a, text: "Tunda kepatuhan ke legal di penutupan" }
+  - { id: b, text: "Ukur hanya probabilitas denda" }
+  - { id: c, text: "Analisis konsekuensi ketidakpatuhan per kategori dan prioritaskan upaya kepatuhan sesuai" }
+  - { id: d, text: "Perlakukan semua aturan setara" }
+explanation:
+  correct: "Analisis konsekuensi per kategori adalah eksplisit. Prioritisasi berdasarkan konsekuensi, bukan keakraban, mengarahkan upaya kepatuhan."
+  wrong:
+    a: "Legal di penutupan terlalu terlambat untuk kepatuhan preventif."
+    b: "Probabilitas saja mengabaikan keparahan dan jenis tugas."
+    d: "Perlakuan setara membuang upaya pada hal sepele sementara tugas kritis kelaparan."

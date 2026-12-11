@@ -1,0 +1,15 @@
+id: pmp-q-0110
+exam: pmp
+lang: es
+scenario: "Una estrategia de compras debe cubrir una construcción de plataforma (núcleo estable) más soporte de picos (demanda volátil)."
+question: "¿Qué dos selecciones encajan mejor? (Elija dos.)"
+options:
+  - { id: a, text: "Precio fijo para soporte de picos con cantidades estimadas" }
+  - { id: b, text: "Costo más tarifa sin informes para ambos" }
+  - { id: c, text: "Precio fijo para la construcción estable de la plataforma contra una especificación congelada" }
+  - { id: d, text: "Tiempo y materiales con tarifa de cartera con tope para soporte de picos" }
+explanation:
+  correct: "Igualar la forma contractual con la estabilidad del alcance es la disciplina de selección. Precio fijo para picos volátiles invita a inflar o a disputar y el costo más sin informes elimina el control."
+  wrong:
+    a: "El precio fijo de picos valora la incertidumbre punitivamente."
+    b: "El costo más sin informes elimina la protección del comprador."

@@ -1,0 +1,16 @@
+id: itil-q-0044
+exam: itil5f
+lang: it
+scenario: "Un programma di automazione segna vittorie con ore risparmiate nelle attività di back office. Due flussi automatizzati ora producono errori che il personale di supporto rileva solo dopo che i clienti si lamentano."
+question: "Quale abbinamento di principi diagnostica meglio il programma?"
+options:
+  - { id: a, text: "Partire da dove si è e pensare in modo olistico, perché l'ambito dell'automazione è stato fissato senza controlli sulle capacità correnti o conseguenze end to end" }
+  - { id: b, text: "Solo concentrarsi sul valore, poiché le ore risparmiate sono valore per definizione" }
+  - { id: c, text: "Ottimizzare e automatizzare è l'unico principio necessario" }
+  - { id: d, text: "Collaborare e promuovere la visibilità avrebbe vietato l'automazione" }
+explanation:
+  correct: "Il pensiero olistico intercetta errori a valle e controlli mancanti sulle capacità. L'automazione si è estesa prima che stato corrente e conseguenze fossero capiti."
+  wrong:
+    b: "Le ore risparmiate non sono valore quando gli errori raggiungono i clienti. Il valore deve essere giudicato dagli esiti."
+    c: "Ottimizzare e automatizzare deve seguire la comprensione. Automatizzare alla cieca scala solo i difetti."
+    d: "La visibilità aiuta, ma i difetti alla radice sono ambito fissato senza analisi olistica e dello stato corrente."

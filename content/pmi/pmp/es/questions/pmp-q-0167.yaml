@@ -1,0 +1,16 @@
+id: pmp-q-0167
+exam: pmp
+lang: es
+scenario: "Existen umbrales de escalada, pero un incumplimiento de costo del doble del umbral se maneja localmente durante meses porque nadie quiere disparar el foro."
+question: "¿Qué falla de gobernanza revela esto? (Elija una.)"
+options:
+  - { id: a, text: "Los patrocinadores prefieren sorpresas" }
+  - { id: b, text: "Los umbrales sin cultura de aplicación y deberes de informes no gobiernan" }
+  - { id: c, text: "Los umbrales son demasiado precisos" }
+  - { id: d, text: "El manejo local es siempre descentralización funcionando" }
+explanation:
+  correct: "La gobernanza es estructura más reglas más deberes de informes y ética que hacen morder los umbrales. Los umbrales sin aplicar son decoración."
+  wrong:
+    a: "Las sorpresas destruyen la confianza del patrocinador y el valor del pronóstico."
+    c: "La precisión no es el defecto. El no uso sí."
+    d: "El incumplimiento oculto no es autoridad delegada."

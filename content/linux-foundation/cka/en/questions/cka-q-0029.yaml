@@ -1,0 +1,37 @@
+---
+id: cka-q-0029
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A ConfigMap update changed a mounted properties file but the application ignores it."
+question: "Which consumption fact explains the behaviour?"
+options:
+  - { id: a, text: "ConfigMap mounts never update files" }
+  - { id: b, text: "The application must reload or restart to notice mounted file changes" }
+  - { id: c, text: "ConfigMaps require pod deletion before any file changes" }
+  - { id: d, text: "Environment variables update mounted files automatically" }
+answer: [b]
+explanation:
+  correct: "Mounted files update in place, but processes only notice when they reload configuration or restart."
+  wrong:
+    a: "Volume projected ConfigMap files do update live in running pods."
+    c: "Deletion is unnecessary for mounted file visibility."
+    d: "Environment variables are separate frozen-at-start projections, not file writers."
+sources:
+  - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+    title: "ConfigMaps (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["ConfigMap"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

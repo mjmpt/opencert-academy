@@ -1,0 +1,15 @@
+id: pmp-q-0162
+exam: pmp
+lang: id
+scenario: "Tata kelola ada di kertas tetapi tanpa metrik keberhasilan dan tanpa ambang eskalasi. Peninjauan menarasikan aktivitas sementara proyek menyimpang."
+question: "Dua elemen tata kelola mana absen? (Pilih dua.)"
+options:
+  - { id: a, text: "Komite pengarah lebih besar" }
+  - { id: b, text: "Daftar tugas lebih rinci" }
+  - { id: c, text: "Metrik keberhasilan terdefinisi untuk proyek" }
+  - { id: d, text: "Jalur dan ambang eskalasi menggunakan aset proses organisasional" }
+explanation:
+  correct: "Metrik keberhasilan dan ambang eskalasi adalah fasilitator tata kelola eksplisit. Komite lebih besar dan daftar tugas lebih panjang tidak menciptakan tata kelola keputusan."
+  wrong:
+    a: "Ukuran komite tidak mendefinisikan keberhasilan atau eskalasi."
+    b: "Rinci tugas adalah manajemen pengiriman, bukan desain tata kelola."

@@ -1,0 +1,16 @@
+id: itil-q-0064
+exam: itil5f
+lang: zh-hans
+scenario: "一张映射模板需要填写表示通过供应数据、访问或能力来支持核心流的流的术语。"
+question: "请填写流的类型：____"
+options:
+  - { id: a, text: "Core value stream" }
+  - { id: b, text: "Enabling value stream" }
+  - { id: c, text: "Operating model" }
+  - { id: d, text: "Service offering" }
+explanation:
+  correct: "使能价值流支持核心价值流，例如通过供应数据、基础设施或技能。"
+  wrong:
+    a: "核心流直接交付消费者成果。"
+    c: "运营模式描述组织的结构和工作方式。"
+    d: "服务产品是消费者获得的内容。支撑流是使能的。"

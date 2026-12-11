@@ -1,0 +1,15 @@
+id: pmp-q-0121
+exam: pmp
+lang: fr
+scenario: "Une revue financière doit anticiper des problèmes deux trimestres à l'avance sur un projet fortement à prix fixe."
+question: "Quelles deux pratiques anticipent le mieux les défis financiers ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Suivre le taux de combustion des réserves par rapport à la matérialisation des risques" }
+  - { id: b, text: "Attendre que les factures révèlent des dépassements" }
+  - { id: c, text: "Supposer que le budget approuvé absorbe toute variance" }
+  - { id: d, text: "Prévoir les coûts engagés et l'exposition par contrat, et non seulement les montants dépensés" }
+explanation:
+  correct: "L'exposition engagée et le taux de combustion des réserves sont des indicateurs avancés. Attendre les factures est retardé, et une hypothèse d'absorption budgétaire cache un dépassement prévu."
+  wrong:
+    b: "Les factures révèlent des dégâts après l'engagement."
+    c: "Une absorption supposée désactive la prévision."

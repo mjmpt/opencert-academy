@@ -1,0 +1,37 @@
+---
+id: pmp-q-0075
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Critical information requirements include sustainability reporting for several deliverables. The integrated plan draft omits them entirely."
+question: "Which enabler was missed?"
+options:
+  - { id: a, text: "Maintain the integrated plan" }
+  - { id: b, text: "Determine critical information requirements such as sustainability" }
+  - { id: c, text: "Estimate work effort" }
+  - { id: d, text: "Recommend a development approach" }
+answer: [b]
+explanation:
+  correct: "Determining critical information requirements, explicitly including sustainability in the 2026 ECO, belongs in integrated planning from the start."
+  wrong:
+    a: "Maintenance cannot recover requirements never determined."
+    c: "Estimates come later. Missing information requirements corrupt the plan base."
+    d: "Approach choice matters, but the scenario defect is omitted information needs."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

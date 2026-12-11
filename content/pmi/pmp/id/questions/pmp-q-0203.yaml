@@ -1,0 +1,16 @@
+id: pmp-q-0203
+exam: pmp
+lang: id
+scenario: "Aset proses masih menetapkan metode estimasi lama yang menyebabkan kelebihan cadangan dua kali. Metode baru digunakan informal hanya estimator senior."
+question: "Fasilitator mana berlaku?"
+options:
+  - { id: a, text: "Perbarui aset di tinjauan portofolio tahun depan" }
+  - { id: b, text: "Perbarui aset proses organisasional agar metode terbukti menjadi pendekatan standar" }
+  - { id: c, text: "Jaga aset beku untuk stabilitas" }
+  - { id: d, text: "Biarkan masing masing estimator memilih pribadi" }
+explanation:
+  correct: "Memperbarui aset proses organisasional adalah eksplisit. Praktik informal terbukti harus menjadi standar terdokumentasi."
+  wrong:
+    a: "Penundaan membiarkan cacat diketahui berlaku."
+    c: "Aset beku melembagakan mode kegagalan diketahui."
+    d: "Pilihan pribadi mencegah konsistensi dan pembelajaran."

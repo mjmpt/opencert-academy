@@ -1,0 +1,16 @@
+id: pmp-q-0166
+exam: pmp
+lang: fr
+scenario: "Une politique d'éthique existe au niveau de l'entreprise, mais le projet n'a aucune règle sur les cadeaux d'un fournisseur soumissionnaire. Le responsable d'évaluation accepte une hospitalité pendant la notation."
+question: "Quelle lacune de gouvernance est montrée ?"
+options:
+  - { id: a, text: "La planification de la communication couvre l'hospitalité" }
+  - { id: b, text: "La notation d'évaluation d'approvisionnement est le problème" }
+  - { id: c, text: "La gouvernance du projet doit décrire et établir des règles d'éthique et de conduite pour les décisions du projet" }
+  - { id: d, text: "La gestion des risques aurait dû l'empêcher" }
+explanation:
+  correct: "Établir la gouvernance inclut l'éthique et les politiques pour le contexte du projet. Une politique d'entreprise sans règles de conduite au niveau du projet laisse l'évaluation exposée."
+  wrong:
+    a: "La communication ne gouverne pas la conduite des évaluateurs."
+    b: "Les mécaniques de notation allaient bien. Les règles de conduite étaient absentes."
+    d: "Des registres de risques consignent l'exposition. Des règles de gouvernance empêchent la violation."

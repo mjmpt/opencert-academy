@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0042
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Executives see empty Chatter feeds while teams report heavy daily collaboration."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Thin follows and missing pins for critical groups" }
+  - { id: b, text: "Collaboration has stopped org wide" }
+  - { id: c, text: "All groups were deleted" }
+  - { id: d, text: "Feeds require admin activation daily" }
+answer: [a]
+explanation:
+  correct: "Feeds aggregate followed sources. Empty executive views usually mean few follows, not silent teams."
+  wrong:
+    b: "Active team collaboration contradicts a stopped org wide claim."
+    c: "Deleted groups would break team work, not only executive views."
+    d: "Feeds do not need daily admin activation to show followed content."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0069
+exam: pmp
+lang: pt-br
+scenario: "Relatórios consomem trinta por cento da capacidade da equipe produzindo apresentações que ninguém abre, enquanto decisões reais acontecem em chamadas não registradas."
+question: "Qual correção segue o ECO?"
+options:
+  - { id: a, text: "Entender requisitos de relatórios, criar relatórios alinhados às decisões realmente tomadas e apoiar a governança com o log de decisões como registro" }
+  - { id: b, text: "Cancelar todos os relatórios" }
+  - { id: c, text: "Mover a produção das apresentações ao escritório do patrocinador" }
+  - { id: d, text: "Produzir apresentações mais rápido, com modelos" }
+explanation:
+  correct: "A gestão da comunicação alinha relatórios a requisitos e decisões de governança. Relatórios de teatro de atividade devem ser substituídos por registros de qualidade para decisão que as pessoas usam."
+  wrong:
+    b: "Cancelar relatórios remove por completo a evidência de governança."
+    c: "Relocar a produção não corrige o desalinhamento de conteúdo."
+    d: "Teatro mais rápido continua teatro."

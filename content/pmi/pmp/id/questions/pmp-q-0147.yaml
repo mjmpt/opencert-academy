@@ -1,0 +1,16 @@
+id: pmp-q-0147
+exam: pmp
+lang: id
+scenario: "Artefak berlipat: empat pelacak, tiga log risiko, dua rencana, tidak ada terkini. Keputusan mengutip salinan mana pun cocok ruangan."
+question: "Fasilitator mana berlaku?"
+options:
+  - { id: a, text: "Berhenti dokumentasi untuk hemat waktu" }
+  - { id: b, text: "Bantu pastikan artefak dibuat, ditinjau, diperbarui, didokumentasikan, dan nilai efektivitas manajemen artefak" }
+  - { id: c, text: "Ciptakan artefak lebih banyak untuk keamanan" }
+  - { id: d, text: "Biarkan masing masing tim simpan pelacaknya" }
+explanation:
+  correct: "Disiplin artefak (dibuat, ditinjau, diperbarui, didokumentasikan, dapat diakses, efektif) adalah eksplisit. Salinan usang duplikat menghancurkan kepercayaan status."
+  wrong:
+    a: "Tanpa dokumentasi menghilangkan basis bukti."
+    c: "Salinan lebih banyak melipatgandakan divergensi."
+    d: "Pelacak lokal tim tanpa konsolidasi menciptakan ulang masalah."

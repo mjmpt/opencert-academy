@@ -1,0 +1,16 @@
+id: pmp-q-0154
+exam: pmp
+lang: it
+scenario: "Una fase termina con consegnabili costruiti ma nessuno ha ottenuto l'approvazione degli stakeholder del completamento o validato la prontezza alla transizione."
+question: "Quali abilitanti di chiusura mancano? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Rilasciare risorse" }
+  - { id: b, text: "Archiviare documenti" }
+  - { id: c, text: "Ottenere l'approvazione degli stakeholder del completamento e validare la prontezza per la transizione alle operazioni o alla fase successiva" }
+  - { id: d, text: "Archiviare le lezioni apprese" }
+explanation:
+  correct: "La chiusura inizia con approvazione rispetto ai criteri di completamento e validazione della prontezza alla transizione. Archiviazione e deposito seguono l'accettazione."
+  wrong:
+    a: "Rilasciare prima della prontezza blocca la transizione."
+    b: "Archiviare lavoro non accettato seppellisce la lacuna."
+    d: "Le lezioni apprese presuppongono completamento accettato da cui imparare."

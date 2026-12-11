@@ -1,0 +1,16 @@
+id: pmp-q-0184
+exam: pmp
+lang: de
+scenario: "Eine Änderung wird abgelehnt. Die Wünschende argumentiert laut auf dem Flur, das Projekt ignoriere Nutzerinnen und Nutzer. Keine Begründung wurde festgehalten oder geteilt."
+question: "Welche Vervollständigung des Änderungsbefähigers wird gebraucht? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Kommunizieren Sie den Status und die Begründung von Entscheidungen, sodass Ablehnungen verstanden und prüfbar sind" }
+  - { id: b, text: "Kehren Sie die Ablehnung um, um den Konflikt zu beenden" }
+  - { id: c, text: "Ignorieren Sie Flur Druck" }
+  - { id: d, text: "Reichen Sie nur die Wirkungsanalyse erneut ein" }
+explanation:
+  correct: "Änderungssteuerung umfasst, Entscheidungen zu kommunizieren. Festgehaltene Begründung macht Ablehnung regierbar statt persönlich."
+  wrong:
+    b: "Umkehr unter Druck lehrt Flur Governance."
+    c: "Druck zu ignorieren lässt Vertrauensschaden unadressiert."
+    d: "Analyse ohne kommunizierte Entscheidung ändert nichts."

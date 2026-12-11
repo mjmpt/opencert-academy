@@ -1,0 +1,15 @@
+id: pmp-q-0157
+exam: pmp
+lang: de
+scenario: "Ein Phasenabschluss wird erstmals auf einem Programm ordentlich ausgeführt."
+question: "Welche zwei Tätigkeiten gehören zum abschließenden Abschluss? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Schließen Sie Beschaffungs, Finanz und Ressourcenabschluss gegen Datensätze ab" }
+  - { id: b, text: "Beginnen Sie still den Umfang der nächsten Phase" }
+  - { id: c, text: "Löschen Sie Arbeitsartefakte, um Speicher zu sparen" }
+  - { id: d, text: "Endgültige gelernte Lektionen und Retrospektivensynthese, abgelegt für künftige Phasen" }
+explanation:
+  correct: "Abschluss beenden umfasst explizit Lektionen und Retrospektiven plus Beschaffungs, Finanz und Ressourcenabschluss. Stille Starts der nächsten Phase überspringen die Governance, und Löschen zerstört Prüfbelege."
+  wrong:
+    b: "Stille Fortsetzung umgeht die Phasengovernance."
+    c: "Löschen bricht die Rückverfolgbarkeit."

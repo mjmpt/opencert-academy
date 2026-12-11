@@ -1,0 +1,16 @@
+id: pmp-q-0168
+exam: pmp
+lang: id
+scenario: "Manajer proyek baru harus menyiapkan tata kelola sebelum perencanaan mulai sungguh sungguh."
+question: "Sumber mana tata kelola harus ditetapkan melaluinya?"
+options:
+  - { id: a, text: "Aset proses organisasional organisasi, diadaptasi ke proyek" }
+  - { id: b, text: "Preferensi pribadi manajer" }
+  - { id: c, text: "Templat pemasok saja" }
+  - { id: d, text: "Surel proyek terakhir" }
+explanation:
+  correct: "ECO menyatakan tata kelola ditetapkan melalui aset proses organisasional. Improvisasi pribadi dan formulir pemasok tidak membentuk tata kelola organisasional."
+  wrong:
+    b: "Preferensi menciptakan hak keputusan tak konsisten."
+    c: "Templat pemasok melayani kepentingan pemasok pertama."
+    d: "Arkeologi surel bukan aset tata kelola."

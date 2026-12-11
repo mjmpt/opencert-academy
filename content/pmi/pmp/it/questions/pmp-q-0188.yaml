@@ -1,0 +1,16 @@
+id: pmp-q-0188
+exam: pmp
+lang: it
+scenario: "Un ritardo del fornitore è inizialmente registrato come rischio. Poi manca la data contrattuale e inizia a bruciare float quotidianamente."
+question: "Quale abilitante innesca l'azione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Riconoscere quando un rischio diventa un problema, poi collaborare alla risoluzione con gli stakeholder rilevanti" }
+  - { id: b, text: "Continuare a trattarlo come rischio futuro" }
+  - { id: c, text: "Attendere la review rischi del trimestre successivo" }
+  - { id: d, text: "Nascondere il ritardo per proteggere le relazioni col fornitore" }
+explanation:
+  correct: "Riconoscere la transizione rischio problema e collaborare alla risoluzione è esplicito. Un evento materializzato con impatto è ora un problema."
+  wrong:
+    b: "Trattare al futuro un danno presente spreca tempo di risposta."
+    c: "La cadenza trimestrale non può governare il bruciare quotidiano di float."
+    d: "Nascondere i ritardi distrugge le opzioni di recupero."

@@ -1,0 +1,16 @@
+id: pmp-q-0035
+exam: pmp
+lang: pt-br
+scenario: "Dois grupos de partes interessadas exigem desenhos opostos, cada um com fundamentos legítimos. O objetivo do projeto pode satisfazer um por completo ou ambos parcialmente."
+question: "Qual ação de envolvimento cabe no ECO?"
+options:
+  - { id: a, text: "Escalar sem análise ao patrocinador" }
+  - { id: b, text: "Escolher o grupo mais alto e informar o outro" }
+  - { id: c, text: "Otimizar o alinhamento entre necessidades das partes interessadas, expectativas e objetivos do projeto, com uma troca explícita" }
+  - { id: d, text: "Adiar a decisão até o consenso emergir naturalmente" }
+explanation:
+  correct: "Otimizar o alinhamento é negociação explícita contra objetivos. Uma troca documentada vence política de volume, deriva ou escalonamento cego."
+  wrong:
+    a: "Escalonar sem a troca mapeada desperdiça o julgamento do patrocinador."
+    b: "Barulho não é legitimidade."
+    d: "Consenso natural sobre demandas opostas não emerge."

@@ -1,0 +1,16 @@
+id: pmp-q-0134
+exam: pmp
+lang: es
+scenario: "Los costos de calidad se rastrean como una suma global etiquetada calidad. La prevención es 60000, la evaluación 90000, la falla interna 210000, la falla externa 600000. El liderazgo pregunta dónde invertir."
+question: "¿Qué análisis es correcto? (Elija una.)"
+options:
+  - { id: a, text: "La prevención en 60000 prueba que la calidad es lo bastante barata" }
+  - { id: b, text: "La falla externa pertenece a legal, exclúyala" }
+  - { id: c, text: "El costo total de calidad es 960000 y los recortes deben golpear la línea más grande directamente, la falla externa" }
+  - { id: d, text: "Los costos de falla dominan (810000 de 960000); la inversión debe desplazarse aguas arriba a prevención y evaluación para reducir el costo total de calidad" }
+explanation:
+  correct: "Los costos de falla (interna 210000 más externa 600000) forman el grueso del total de 960000. La inversión aguas arriba en prevención y evaluación reduce el costo total de calidad."
+  wrong:
+    a: "El gasto bajo en prevención junto a un enorme costo de falla indica subinversión, no suficiencia."
+    b: "La garantía y los reclamos son costos de falla externa en la economía de calidad."
+    c: "La falla externa se reduce por prevención aguas arriba, no se recorta directamente."

@@ -1,0 +1,15 @@
+id: pmp-q-0198
+exam: pmp
+lang: de
+scenario: "Eine Risikoprüfung muss Exposition an eine Lenkungsgruppe kommunizieren, die aktuell nur Vorfälle hört, nachdem sie geschahen."
+question: "Welche zwei Praktiken kommunizieren Risiko am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Berichten Sie nur eingetretene Themen" }
+  - { id: b, text: "Halten Sie Risikodetails innerhalb des Lieferteams" }
+  - { id: c, text: "Berichten Sie die wichtigsten Expositionen mit monetärem Erwartungswert, Reaktionsstatus und Auslöser Nähe" }
+  - { id: d, text: "Pflegen Sie das Register als lebendes Dokument, abgebildet in der Statusberichterstattung" }
+explanation:
+  correct: "Expositionsbasierte Berichterstattung und ein lebendes Register kommunizieren Risiko vor dem Eintritt. Nur Vorfall Berichterstattung ist nachlaufend, und teamprivates Risiko verbirgt Governanceexposition."
+  wrong:
+    a: "Nur Vorfall Berichterstattung verwaltet gestern."
+    b: "Private Register hungern die Governance von Expositionssignalen aus."

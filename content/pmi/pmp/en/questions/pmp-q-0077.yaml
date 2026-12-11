@@ -1,0 +1,36 @@
+---
+id: pmp-q-0077
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An integrated plan is drafted from separate team plans stapled together. Dependencies between teams are contradictory and business value is asserted, never checked."
+question: "Which two enabler actions fix this? (Select two.)"
+options:
+  - { id: a, text: "Estimate work effort and resource requirements per component against the consolidated timeline" }
+  - { id: b, text: "Publish each team plan separately to preserve autonomy" }
+  - { id: c, text: "Remove the consolidated plan and let teams self-coordinate" }
+  - { id: d, text: "Assess consolidated plans for dependencies, gaps, and continued business value" }
+answer: [a, d]
+explanation:
+  correct: "Consolidated assessment for dependencies, gaps, and value, backed by effort and resource estimates, is the integrated planning discipline. Separate publication and self-coordination recreate the staple problem."
+  wrong:
+    b: "Separate plans preserve exactly the contradictions found."
+    c: "Self-coordination without integration repeats the failure."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

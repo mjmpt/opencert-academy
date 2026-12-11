@@ -1,0 +1,16 @@
+id: pmp-q-0148
+exam: pmp
+lang: de
+scenario: "Maße zeigen grün, während gelieferte Inkremente die Nutzerabnahme nicht bestehen. Der Statusprozess misst nur Tätigkeitsabschluss."
+question: "Welche Korrektur passt zum Bewerten des Projektstatus? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Messen und analysieren Sie Ergebnisse gegen Ziele und aktualisieren Sie Maße, um Abnahme und Wertbelege einzubeziehen" }
+  - { id: b, text: "Berichten Sie Tätigkeit grüner mit klarerer Formatierung" }
+  - { id: c, text: "Entfernen Sie die Nutzerabnahme aus den Maßen" }
+  - { id: d, text: "Eskalieren Sie das Grünsein an den Sponsor" }
+explanation:
+  correct: "Status zu evaluieren verlangt Maße, gebunden an Ziele und Fortschrittsrealität. Tätigkeits Grün über fehlgeschlagener Abnahme ist Messbetrug nach Entwurf."
+  wrong:
+    b: "Formatierung behebt die Gültigkeit nicht."
+    c: "Abnahmebelege zu entfernen institutionalisiert Blindheit."
+    d: "Falsches Grün zu eskalieren überträgt die Täuschung aufwärts."

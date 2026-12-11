@@ -1,0 +1,39 @@
+---
+id: rhcsa-q-0053
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An fstab entry must reference a filesystem by UUID instead of a shifting device name."
+question: "Type the device specification form using the UUID value UUUU: ____"
+options:
+  - { id: a, text: "UUID=UUUU" }
+  - { id: b, text: "DEVICE=UUUU" }
+  - { id: c, text: "LABEL=UUUU" }
+  - { id: d, text: "UID=UUUU" }
+answer: [a]
+accept:
+  - "UUID=UUUU"
+explanation:
+  correct: "UUID= is the fstab device specification keyword matching blkid output values."
+  wrong:
+    b: "DEVICE is not an fstab specification keyword."
+    c: "LABEL= expects the filesystem label value, not its UUID."
+    d: "UID identifies users. It has no fstab meaning here."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/fstab.5.html
+    title: "fstab manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount"]
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html
+    title: "mount manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount point", "file system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

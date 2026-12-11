@@ -1,0 +1,16 @@
+id: pmp-q-0128
+exam: pmp
+lang: pt-br
+scenario: "Custos de falha externa (reivindicações de garantia de 600.000) ofuscam os gastos de prevenção (60.000). A equipe propõe cortar mais a prevenção para economizar."
+question: "Qual economia de qualidade se aplica?"
+options:
+  - { id: a, text: "Prevenção é sobrecarga. Cortá-la" }
+  - { id: b, text: "A análise de custo da qualidade mostra a falha externa dominando; deslocar gastos rio acima para prevenção e avaliação, onde o custo total cai" }
+  - { id: c, text: "Custos de qualidade: apenas inspeção importa" }
+  - { id: d, text: "Garantia é problema de vendas, não custo de qualidade" }
+explanation:
+  correct: "O custo da qualidade abrange prevenção, avaliação, falha interna e falha externa. Falha externa dez vezes a prevenção sinaliza que investir rio acima se paga."
+  wrong:
+    a: "Cortar prevenção quando a falha externa domina eleva o custo total."
+    c: "Inspeção sozinha captura defeitos tarde, ao custo máximo."
+    d: "Reivindicações de garantia são custos clássicos de falha externa."

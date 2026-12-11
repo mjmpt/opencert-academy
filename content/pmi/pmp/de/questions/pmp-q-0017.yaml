@@ -1,0 +1,16 @@
+id: pmp-q-0017
+exam: pmp
+lang: de
+scenario: "Ein Lieferant und ein internes Team streiten darüber, wer einen fehlgeschlagenen Integrationstest verantwortet. Beide Verträge weisen Tests der anderen Partei zu."
+question: "Welcher Managementschritt löst die Quelle? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Lassen Sie die Integration scheitern, bis eine Seite nachgibt" }
+  - { id: b, text: "Fügen Sie Pufferzeit hinzu und sagen Sie nichts" }
+  - { id: c, text: "Eskalieren Sie vor jeder Besprechung an die Rechtsabteilung" }
+  - { id: d, text: "Analysieren Sie den Vertragskontext, vereinbaren Sie eine Lösungsstrategie und halten Sie geänderte Verantwortlichkeiten mit beiden Parteien fest" }
+explanation:
+  correct: "Quellenanalyse zeigt eine Lücke in der vertraglichen Verantwortung. Eine vereinbarte, festgehaltene Lösungsstrategie klärt die Eigentümerschaft künftig."
+  wrong:
+    a: "Versagen als Hebel zu nutzen verschwendet das Lieferfenster."
+    b: "Puffer verbirgt die Lücke, bis der nächste Test scheitert."
+    c: "Rechtliche Eskalation vor einem kommerziellen Lösungsversuch verhärtet Positionen vorzeitig."

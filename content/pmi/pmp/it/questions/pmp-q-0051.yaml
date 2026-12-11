@@ -1,0 +1,16 @@
+id: pmp-q-0051
+exam: pmp
+lang: it
+scenario: "Uno sponsor attende previsioni di costo settimanali. Gli utenti finali attendono che il progetto dia priorità ai loro bisogni formativi rispetto all'eleganza del reporting. Entrambe le aspettative sono legittime."
+question: "Come deve gestirle il responsabile? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ignorare le aspettative degli utenti finali durante la consegna" }
+  - { id: b, text: "Soddisfare prima lo sponsor e lasciare che gli utenti si adattino" }
+  - { id: c, text: "Identificare entrambi gli insiemi di aspettative, allineare gli esiti a ciascuno e monitorare la soddisfazione su entrambi i fronti" }
+  - { id: d, text: "Fonderli in una aspettativa media unica" }
+explanation:
+  correct: "Le aspettative interne dello sponsor e le aspettative degli utenti sono entrambe gestite esplicitamente. Sequenziare solo per gerarchia affama una parte."
+  wrong:
+    a: "Ignorare gli utenti durante la consegna garantisce fallimento di adozione."
+    b: "L'assolutismo sponsor prima sacrifica l'adozione."
+    d: "Le aspettative mediate non soddisfano nessun ruolo."

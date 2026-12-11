@@ -1,0 +1,16 @@
+id: pmp-q-0109
+exam: pmp
+lang: it
+scenario: "Un fornitore a prezzo fisso consegna esattamente alla lettera di una specifica inadeguata. Il servizio è inutile. L'acquirente rivendica che il fornitore ha fallito."
+question: "Quale lezione di approvvigionamento si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Verificare che gli obiettivi dell'accordo siano soddisfatti e definirli misurabilmente prima dell'aggiudicazione; il tipo di contratto non può salvare esiti indefiniti" }
+  - { id: b, text: "La colpa è rimedio sufficiente" }
+  - { id: c, text: "Il prezzo fisso garantisce idoneità" }
+  - { id: d, text: "I fornitori devono indovinare bisogni non dichiarati" }
+explanation:
+  correct: "Verificare gli obiettivi dell'accordo richiede obiettivi definiti misurabilmente in selezione. La conformità letterale a una specifica cattiva è un fallimento di specifica."
+  wrong:
+    b: "La colpa senza obiettivi definiti non ha base contrattuale."
+    c: "La forma di prezzo non garantisce idoneità allo scopo."
+    d: "Indovinare non è una strategia di approvvigionamento."

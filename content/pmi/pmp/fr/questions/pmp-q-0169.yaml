@@ -1,0 +1,16 @@
+id: pmp-q-0169
+exam: pmp
+lang: fr
+scenario: "Un projet logiciel adjacent à la construction découvre des devoirs de conformité en matière de sécurité, de protection des données et de durabilité seulement quand le régulateur écrit."
+question: "Quel facteur facilitant de conformité a été manqué ?"
+options:
+  - { id: a, text: "Mesurer l'étendue de la conformité à la clôture" }
+  - { id: b, text: "Analyser après coup les conséquences de la non-conformité" }
+  - { id: c, text: "Classer les catégories de conformité dans le rapport d'audit" }
+  - { id: d, text: "Confirmer tôt les exigences de conformité du projet" }
+explanation:
+  correct: "Planifier et gérer la conformité commence par confirmer les exigences. Une découverte tardive convertit des devoirs gérables en constats."
+  wrong:
+    a: "Une mesure à la clôture arrive trop tard pour planifier des devoirs."
+    b: "Une analyse des conséquences après un manquement est une évaluation des dégâts."
+    c: "Une classification dans des rapports d'audit documente un échec."

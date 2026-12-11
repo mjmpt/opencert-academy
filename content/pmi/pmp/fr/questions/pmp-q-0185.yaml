@@ -1,0 +1,16 @@
+id: pmp-q-0185
+exam: pmp
+lang: fr
+scenario: "Des correctifs d'urgence contournent quotidiennement le contrôle des changements depuis trois semaines. La base de référence est une fiction et l'audit ne peut pas reconstruire ce qui a été livré."
+question: "Quelle réponse restaure le contrôle sans arrêter les urgences ?"
+options:
+  - { id: a, text: "Interdire entièrement les correctifs d'urgence" }
+  - { id: b, text: "Continuer le contournement et documenter à la clôture de mémoire" }
+  - { id: c, text: "Approuver tout rétroactivement sans analyse" }
+  - { id: d, text: "Exécuter un contrôle des changements accéléré : une vérification rapide d'impact, une approbation autorisée et une documentation le jour même pour des changements de voie d'urgence" }
+explanation:
+  correct: "Des voies d'urgence dans le contrôle des changements préservent à la fois la vitesse et la traçabilité. Des interdictions arrêtent des correctifs nécessaires, et une reconstruction de mémoire échoue à l'audit."
+  wrong:
+    a: "Interdire des urgences force des contournements sous terre."
+    b: "Une reconstruction de mémoire est une preuve peu fiable."
+    c: "Une approbation rétroactive globale est un contournement assorti d'une cosmétique papier."

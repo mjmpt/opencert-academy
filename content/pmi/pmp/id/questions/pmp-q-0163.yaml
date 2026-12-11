@@ -1,0 +1,16 @@
+id: pmp-q-0163
+exam: pmp
+lang: id
+scenario: "Dua proyek berbagi platform. Masing masing memiliki tata kelolanya sendiri dengan ambang kontradiktif, jadi keputusan bersama macet antar forum."
+question: "Perbaikan tata kelola mana cocok?"
+options:
+  - { id: a, text: "Eskalasi semuanya ke kepala eksekutif" }
+  - { id: b, text: "Definisikan tata kelola mencakup lingkup bersama dengan satu jalur eskalasi untuk keputusan lintas proyek, dicatat dalam aset proses organisasional" }
+  - { id: c, text: "Biarkan kedua forum pertahankan kekuasaan veto" }
+  - { id: d, text: "Hapus tata kelola dari keputusan bersama" }
+explanation:
+  correct: "Penetapan tata kelola mencakup desain struktur dan eskalasi cocok lanskap keputusan aktual, termasuk lingkup bersama."
+  wrong:
+    a: "Eskalasi universal membebani atas dan memperlambat semuanya."
+    c: "Veto ganda menjamin kemacetan."
+    d: "Keputusan bersama tak diatur gagal secara default."

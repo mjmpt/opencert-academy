@@ -1,0 +1,16 @@
+id: pmp-q-0053
+exam: pmp
+lang: id
+scenario: "Pelanggan eksternal mengharapkan komunikasi gangguan proaktif dalam lima belas menit. Kontrak layanan menetapkan notifikasi dalam empat jam. Dukungan mengikuti kontrak dan pelanggan berulang kali eskalasi."
+question: "Tindakan mana menyelesaikan celah ekspektasi dengan benar?"
+options:
+  - { id: a, text: "Selaraskan ekspektasi internal dan eksternal eksplisit: sepakati praktik komunikasi sementara, catat celah terhadap kontrak, dan rutekan perubahan kontrak melalui tata kelola" }
+  - { id: b, text: "Katakan kontrak adalah kontrak" }
+  - { id: c, text: "Turunkan ekspektasi pelanggan melalui penundaan berulang" }
+  - { id: d, text: "Instruksikan dukungan mengabaikan kontrak dan improvisasi" }
+explanation:
+  correct: "Mengelola ekspektasi berarti menyelaraskan hasil dengan ekspektasi melalui kesepakatan eksplisit dan rute tata kelola untuk celah kontrak, bukan improvisasi atau penolakan."
+  wrong:
+    b: "Mengutip kontrak tanpa keselarasan menjaga eskalasi tetap datang."
+    c: "Penundaan sebagai pelatihan ekspektasi menghancurkan kepercayaan."
+    d: "Improvisasi menciptakan kewajiban tak diaudit dan praktik tak konsisten."

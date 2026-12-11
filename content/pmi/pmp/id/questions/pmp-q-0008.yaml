@@ -1,0 +1,16 @@
+id: pmp-q-0008
+exam: pmp
+lang: id
+scenario: "Selama kickoff, manajer proyek harus memilih cara membuka diskusi visi dengan sebelas pemangku kepentingan yang memegang empat definisi keberhasilan berbeda."
+question: "Pembukaan mana paling efektif?"
+options:
+  - { id: a, text: "Sajikan visi pilihan manajer untuk ratifikasi" }
+  - { id: b, text: "Bantu pastikan visi bersama dengan pemangku kepentingan kunci dengan menggali definisi keberhasilan mereka dulu, lalu membangun rumusan bersama" }
+  - { id: c, text: "Lewatkan definisi dan mulai dengan rencana pengiriman" }
+  - { id: d, text: "Catat keempat definisi sebagai visi sama validnya" }
+explanation:
+  correct: "Fasilitator pertama adalah membantu memastikan visi bersama dengan pemangku kepentingan kunci. Menggali definisi dulu memunculkan divergensi sebelum rumusan ditetapkan."
+  wrong:
+    a: "Menyajikan visi jadi mengundang stempel karet, bukan kepemilikan."
+    c: "Rencana dibangun atas empat definisi menanamkan konflik."
+    d: "Empat visi paralel adalah pernyataan masalah, bukan solusi."

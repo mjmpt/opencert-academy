@@ -1,0 +1,16 @@
+id: pmp-q-0124
+exam: pmp
+lang: de
+scenario: "Die Ausgabenverfolgung wurde nur an Phasenenden geplant. Ein Kostenleck läuft vier Monate, bevor der erste Prüfpunkt es sieht."
+question: "Welcher Befähiger versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Planen Sie die Ausgabenverfolgung durch den ganzen Projektlebenszyklus" }
+  - { id: b, text: "Analysieren Sie den Finanzbedarf" }
+  - { id: c, text: "Planen Sie Finanzberichterstattung beim Abschluss" }
+  - { id: d, text: "Verwalten Sie Reserven" }
+explanation:
+  correct: "Verfolgung durch den ganzen Lebenszyklus ist explizit. Prüfpunkte nur am Ende garantieren späte Entdeckung."
+  wrong:
+    b: "Bedarfsanalyse setzte die Finanzierung. Der Verfolgungsrhythmus versagte."
+    c: "Abschlussberichterstattung ist Archäologie."
+    d: "Reserven blieben intakt. Das Leck war unsichtbar."

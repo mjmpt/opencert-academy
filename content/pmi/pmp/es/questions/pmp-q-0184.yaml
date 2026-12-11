@@ -1,0 +1,16 @@
+id: pmp-q-0184
+exam: pmp
+lang: es
+scenario: "Un cambio es rechazado. El solicitante argumenta ruidosamente en el pasillo que el proyecto ignora a los usuarios. No se registró ni compartió ninguna justificación."
+question: "¿Qué finalización habilitadora de cambios se requiere? (Elija una.)"
+options:
+  - { id: a, text: "Comunique el estado y la justificación de decisiones para que los rechazos se comprendan y sean auditables" }
+  - { id: b, text: "Revierta el rechazo para terminar el conflicto" }
+  - { id: c, text: "Ignore la presión de pasillo" }
+  - { id: d, text: "Vuelva a presentar solo el análisis de impacto" }
+explanation:
+  correct: "El control de cambios incluye comunicar decisiones. La justificación registrada vuelve gobernable el rechazo en lugar de personal."
+  wrong:
+    b: "Revertir bajo presión enseña gobernanza de pasillo."
+    c: "Ignorar la presión deja sin tratar el daño a la confianza."
+    d: "El análisis sin decisión comunicada no cambia nada."

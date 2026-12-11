@@ -1,0 +1,16 @@
+id: itil-q-0025
+exam: itil5f
+lang: it
+scenario: "Un team insiste che il ciclo di vita significhi che scoprire deve finire prima che inizi la progettazione, progettare prima di costruire, e costruire prima di esercire, senza ritorni ad attività precedenti."
+question: "Quale correzione riflette ITIL (Version 5)?"
+options:
+  - { id: a, text: "Il team ha ragione. Il ciclo di vita è una waterfall rigida" }
+  - { id: b, text: "Le attività del ciclo di vita sono iterative e non sequenziali. Il lavoro può tornare indietro quando arriva l'apprendimento, e le attività si sovrappongono in pratica" }
+  - { id: c, text: "Il ciclo di vita si applica solo dopo il go live" }
+  - { id: d, text: "Iterazione significa che le attività non hanno alcuno scopo" }
+explanation:
+  correct: "Il ciclo di vita di prodotto e servizio elenca scoprire, progettare, acquisire, costruire, transizione, esercire, erogare e supportare. Le attività iterano invece di marciare in sequenza fissa."
+  wrong:
+    a: "Una waterfall rigida ignora il feedback da esercizio e consumatori che abitualmente rimodella progettazione e costruzione."
+    c: "Il ciclo di vita copre creazione fino a ritiro di prodotti e servizi, non solo la vita dopo il lancio."
+    d: "Ogni attività ha uno scopo definito. L'iterazione cambia il sequenziamento, non lo scopo."

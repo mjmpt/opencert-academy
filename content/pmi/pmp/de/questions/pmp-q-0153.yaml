@@ -1,0 +1,16 @@
+id: pmp-q-0153
+exam: pmp
+lang: de
+scenario: "Ein kleines internes Projekt schneidert Artefakte stark zu: Einseitenplan, eine Risikoliste, wöchentliche Vorführung. Ein riesiges Programm kopiert denselben minimalen Satz."
+question: "Welcher Befähiger wurde im Programm falsch angewandt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Artefakte schaffen" }
+  - { id: b, text: "Artefakte aktualisieren" }
+  - { id: c, text: "Artefakte dokumentieren" }
+  - { id: d, text: "Schneidern Sie Artefakte an Projektbedürfnisse und Komplexität an" }
+explanation:
+  correct: "Artefakte an den Bedarf anzupassen ist explizit. Einen minimalen Satz in ein komplexes Programm zu kopieren hungert die Governance erforderlicher Belege aus."
+  wrong:
+    a: "Schaffen geschah. Passung versagte."
+    b: "Irrelevante Artefakte zu aktualisieren hilft nicht."
+    c: "Den falschen Satz zu dokumentieren ist weiterhin falsch."

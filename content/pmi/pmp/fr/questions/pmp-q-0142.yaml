@@ -1,0 +1,16 @@
+id: pmp-q-0142
+exam: pmp
+lang: fr
+scenario: "Des points d'effort sont collectés pour un travail agile mais le calendrier intégré a besoin de dates calendaires pour un train de versions partagé."
+question: "Quel facteur de calendrier fait le pont ?"
+options:
+  - { id: a, text: "Calendrer le travail agile par des barres de phases seulement" }
+  - { id: b, text: "Ignorer les estimations agiles dans l'intégration" }
+  - { id: c, text: "Traduire des estimations d'équipe (jalons, dépendances, points d'effort) dans le calendrier consolidé assorti de jalons de version" }
+  - { id: d, text: "Convertir les points en jours par fiat à 1:1" }
+explanation:
+  correct: "Estimer des tâches y compris des points d'effort, puis consolider dans le calendrier intégré, est le facteur nommé. Une conversion point-jour par fiat est une fabrication."
+  wrong:
+    a: "Des barres de phases dénaturent une livraison itérative."
+    b: "Ignorer des estimations déconnecte le train de versions."
+    d: "Une conversion 1:1 invente des données de capacité."

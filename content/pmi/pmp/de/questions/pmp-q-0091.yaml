@@ -1,0 +1,16 @@
+id: pmp-q-0091
+exam: pmp
+lang: de
+scenario: "Ein Backlog mischt aufsichtsrechtliche Muss Punkte mit erfreulichen Extras. Kapazität ist knapp. Stakeholder Rückmeldung sagt, die Extras treiben die Adoption, während die Muss Punkte Compliance treiben."
+question: "Wie soll die Priorisierung vorgehen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Nur Muss Punkte, Adoption sei verdammt" }
+  - { id: b, text: "FIFO Reihenfolge nach Ticketalter" }
+  - { id: c, text: "Priorisieren Sie Arbeit nach Wert und Stakeholder Rückmeldung über Compliance und Adoptionswert hinweg" }
+  - { id: d, text: "Extras zuerst, weil Nutzerfreude immer gewinnt" }
+explanation:
+  correct: "Wertbasierte Lieferung priorisiert nach Wert mit Stakeholder Rückmeldung und wägt Compliance Überleben und Adoptionswert zusammen."
+  wrong:
+    a: "Nur Muss Punkte riskieren ein von niemandem adoptiertes compliantes Produkt."
+    b: "Altersreihenfolge ignoriert Wert vollständig."
+    d: "Freude zuerst riskiert aufsichtsrechtliches Versagen."

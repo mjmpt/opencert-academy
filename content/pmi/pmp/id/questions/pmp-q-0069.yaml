@@ -1,0 +1,16 @@
+id: pmp-q-0069
+exam: pmp
+lang: id
+scenario: "Pelaporan mengonsumsi tiga puluh persen kapasitas tim menghasilkan deck yang tidak dibuka siapa pun, sementara keputusan nyata terjadi dalam panggilan tak terlacak."
+question: "Koreksi mana mengikuti ECO?"
+options:
+  - { id: a, text: "Pahami persyaratan pelaporan, ciptakan laporan selaras keputusan yang benar benar diambil, dan dukung tata kelola dengan log keputusan sebagai catatan" }
+  - { id: b, text: "Batalkan semua pelaporan" }
+  - { id: c, text: "Pindahkan produksi deck ke kantor sponsor" }
+  - { id: d, text: "Hasilkan deck lebih cepat dengan templat" }
+explanation:
+  correct: "Manajemen komunikasi menyelaraskan laporan dengan persyaratan dan keputusan tata kelola. Pelaporan teater aktivitas harus diganti catatan tingkat keputusan yang digunakan orang."
+  wrong:
+    b: "Membatalkan pelaporan menghilangkan bukti tata kelola seluruhnya."
+    c: "Memindahkan produksi tidak memperbaiki ketidaksejajaran konten."
+    d: "Teater lebih cepat tetap teater."

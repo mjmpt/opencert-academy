@@ -1,0 +1,16 @@
+id: pmp-q-0194
+exam: pmp
+lang: fr
+scenario: "Les risques sont identifiés dans un atelier et énumérés. Personne n'évalue la probabilité ni l'impact, les réponses sont donc devinées."
+question: "Quel facteur facilitant manque ?"
+options:
+  - { id: a, text: "Surveiller et contrôler les risques" }
+  - { id: b, text: "Maintenir le registre" }
+  - { id: c, text: "Analyser qualitativement les risques par probabilité et impact" }
+  - { id: d, text: "Identifier les risques" }
+explanation:
+  correct: "L'analyse convertit une liste en une exposition priorisée. Des réponses devinées gaspillent la contingence sur des trivialités et affament des risques critiques."
+  wrong:
+    a: "Surveiller des risques non analysés suit du bruit."
+    b: "Stocker un registre n'est pas une analyse."
+    d: "L'identification a eu lieu. L'analyse, non."

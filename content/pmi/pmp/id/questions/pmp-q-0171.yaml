@@ -1,0 +1,16 @@
+id: pmp-q-0171
+exam: pmp
+lang: id
+scenario: "Lingkup disepakati dan terbaseline. Pemangku kepentingan baru kemudian bersikeras modul pelatihan jelas termasuk, meski pernyataan lingkup mengecualikan pelatihan eksplisit."
+question: "Respons manajemen lingkup mana benar?"
+options:
+  - { id: a, text: "Buka ulang seluruh kesepakatan lingkup" }
+  - { id: b, text: "Tambah pelatihan diam diam untuk hindari konflik" }
+  - { id: c, text: "Gunakan inklusi dan eksklusi disepakati untuk nilai permintaan sebagai perubahan, dengan analisis dampak melalui tata kelola" }
+  - { id: d, text: "Tolak pemangku kepentingan pernah menjadi pemangku kepentingan" }
+explanation:
+  correct: "Lingkup disepakati dengan eksklusi adalah referensi menilai permintaan baru sebagai perubahan. Tambahan diam dan pembukaan ulang utuh keduanya memintas kontrol lingkup."
+  wrong:
+    a: "Pembukaan ulang skala utuh membuang baseline bekerja untuk satu item."
+    b: "Tambahan diam adalah perayapan lingkup dengan merek niat baik."
+    d: "Menolak status pemangku kepentingan bertentangan catatan."

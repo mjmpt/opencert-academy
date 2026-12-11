@@ -1,0 +1,16 @@
+id: pmp-q-0178
+exam: pmp
+lang: es
+scenario: "Las consecuencias del incumplimiento por una filtración de datos incluyen multas regulatorias, rescisión contractual y daño reputacional. El equipo lo ordena por debajo de una regla menor de formato porque las multas se sienten distantes."
+question: "¿Qué habilitador corrige la priorización? (Elija una.)"
+options:
+  - { id: a, text: "Aplace el cumplimiento a legal al cierre" }
+  - { id: b, text: "Mida solo la probabilidad de multas" }
+  - { id: c, text: "Analice las consecuencias del incumplimiento por categoría y priorice el esfuerzo de cumplimiento en consecuencia" }
+  - { id: d, text: "Trate todas las reglas por igual" }
+explanation:
+  correct: "El análisis de consecuencias por categoría es explícito. Priorizar por consecuencia, no por familiaridad, dirige el esfuerzo de cumplimiento."
+  wrong:
+    a: "Legal al cierre es demasiado tarde para el cumplimiento preventivo."
+    b: "La probabilidad sola ignora severidad y tipo de deber."
+    d: "El trato igual desperdicia esfuerzo en trivialidades mientras los deberes críticos pasan hambre."

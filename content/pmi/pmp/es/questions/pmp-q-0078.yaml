@@ -1,0 +1,16 @@
+id: pmp-q-0078
+exam: pmp
+lang: es
+scenario: "A mitad del proyecto, un proveedor colapsa. El plan integrado se trata como un documento histórico, por lo cual los efectos cascada afloran en reuniones caóticas semanales."
+question: "¿Qué habilitador debió mantener vivo el plan? (Elija una.)"
+options:
+  - { id: a, text: "Reemplace el plan con reuniones diarias de pie" }
+  - { id: b, text: "Escale el plan al patrocinador para almacenarlo" }
+  - { id: c, text: "Mantenga el plan integrado de gestión del proyecto a través del cambio, manteniendo vigentes dependencias, recursos y valor" }
+  - { id: d, text: "Congele el plan en la aprobación como artefacto contractual" }
+explanation:
+  correct: "Mantener el plan integrado es explícito. Un plan consolidado vivo convierte el colapso del proveedor en replanificación gestionada en lugar de caos."
+  wrong:
+    a: "Las reuniones diarias coordinan tareas, no dependencias integradas y valor."
+    b: "Almacenar no es mantener."
+    d: "Los planes congelados describen mal un proyecto cambiado."

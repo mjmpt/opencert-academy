@@ -1,0 +1,16 @@
+id: itil-q-0070
+exam: itil5f
+lang: pt-br
+scenario: "Um provedor compra um modelo mais forte e declara sua maturidade de IA alta. A equipe ainda não tem regras de dados, hábitos de revisão ou medidas de qualidade para a saída de IA."
+question: "Por que a afirmação de maturidade está errada? (Escolha uma.)"
+options:
+  - { id: a, text: "Maturidade é medida pelo preço do modelo" }
+  - { id: b, text: "Maturidade de IA trata de uso organizacional rotineiro, governado e medido. Ferramentas isoladas não a estabelecem" }
+  - { id: c, text: "Maturidade se aplica apenas a fornecedores" }
+  - { id: d, text: "Uso rotineiro reduz a maturidade" }
+explanation:
+  correct: "Maturidade descreve a capacidade organizacional: padrões, habilidades, medidas e responsabilidade ao redor do uso de IA. Uma compra de modelo não muda nada disso por si só."
+  wrong:
+    a: "Gasto mede aquisição, e não maturidade de capacidade."
+    c: "Provedores e consumidores exibem ambos maturidade no uso de IA."
+    d: "Uso rotineiro governado é a substância da maturidade mais alta."

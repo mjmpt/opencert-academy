@@ -1,0 +1,16 @@
+id: pmp-q-0134
+exam: pmp
+lang: pt-br
+scenario: "Custos de qualidade são acompanhados como uma única soma global rotulada qualidade. Prevenção é 60.000, avaliação 90.000, falha interna 210.000, falha externa 600.000. A liderança pergunta onde investir."
+question: "Qual análise está correta?"
+options:
+  - { id: a, text: "Prevenção a 60.000 prova que a qualidade é barata o bastante" }
+  - { id: b, text: "Falha externa pertence ao jurídico, excluí-la" }
+  - { id: c, text: "O custo total da qualidade é 960.000, e os cortes devem atingir diretamente a maior linha, a falha externa" }
+  - { id: d, text: "Custos de falha dominam (810.000 de 960.000); o investimento deve deslocar-se rio acima para prevenção e avaliação, para reduzir o custo total da qualidade" }
+explanation:
+  correct: "Custos de falha (interna 210.000 mais externa 600.000) formam o grosso do total de 960.000. Investir rio acima em prevenção e avaliação reduz o custo total da qualidade."
+  wrong:
+    a: "Baixo gasto em prevenção ao lado de custo enorme de falhas indica subinvestimento, não suficiência."
+    b: "Garantia e reivindicações são custos de falha externa na economia da qualidade."
+    c: "Falha externa se reduz por prevenção rio acima, e não por corte direto."

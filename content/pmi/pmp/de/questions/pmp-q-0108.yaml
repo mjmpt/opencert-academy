@@ -1,0 +1,16 @@
+id: pmp-q-0108
+exam: pmp
+lang: de
+scenario: "Anforderungen sind volatil und der Lieferant kann Endmengen nicht kennen. Die Projektleitung schlägt einen Festpreisvertrag für den ganzen Umfang vor."
+question: "Welche Logik zur Vertragswahl greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Festpreis unabhängig, um alles Risiko zu übertragen" }
+  - { id: b, text: "Wählen Sie Vertragsarten, die zur Unsicherheit passen: Festpreis, wo der Umfang stabil ist, Zeit und Material oder kostenerstattungsfähige Formen, wo sich Mengen entwickeln, mit Steuerungen pro Art" }
+  - { id: c, text: "Cost plus ohne Obergrenze" }
+  - { id: d, text: "Vermeiden Sie Verträge und kaufen Sie ad hoc" }
+explanation:
+  correct: "Bevorzugte Vertragsarten zu wählen bedeutet, Risikoverteilung an Umfangssicherheit anzupassen. Festpreis auf volatilem Umfang erzeugt Streit oder aufgepolsterte Preise."
+  wrong:
+    a: "Totale Risikoverlagerung auf instabilem Umfang wird strafbehaftet bepreist oder gerichtlich ausgetragen."
+    c: "Obergrenzenloses Cost plus entfernt Kostendisziplin."
+    d: "Ad hoc Kauf verliert Hebel und Schutz."

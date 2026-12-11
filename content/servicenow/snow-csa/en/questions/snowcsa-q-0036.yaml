@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0036
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One recipient never receives a subscribable notification that colleagues receive."
+question: "Which check explains a single user failure first?"
+options:
+  - { id: a, text: "The assignment group name spelling" }
+  - { id: b, text: "The incident priority value" }
+  - { id: c, text: "Recipient notification preferences for that user" }
+  - { id: d, text: "The portal logo configuration" }
+answer: [c]
+explanation:
+  correct: "Recipients must have appropriate notification preferences enabled, which filters per user."
+  wrong:
+    a: "Group spelling affects routing to groups, not one persons preference state."
+    b: "Priority does not enable or disable a users channels."
+    d: "Branding has no bearing on notification delivery."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_CreateANotification.html
+    title: "Create an email notification (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["notification recipients must have the appropriate notification"]
+  - url: https://www.servicenow.com/docs/r/platform-security/r_EmailLogs.html
+    title: "System email log and mailboxes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Every notification email that the instance creates or receives is recorded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

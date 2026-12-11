@@ -1,0 +1,16 @@
+id: pmp-q-0177
+exam: pmp
+lang: pt-br
+scenario: "Um dever de sustentabilidade exige relatórios trimestrais de emissões por fornecedores. Dois fornecedores não conseguem produzir os dados no formato exigido."
+question: "Qual sequência de conformidade está correta?"
+options:
+  - { id: a, text: "Dispensar o dever informalmente" }
+  - { id: b, text: "Relatar estimativas como dados medidos" }
+  - { id: c, text: "Remover fornecedores sem análise" }
+  - { id: d, text: "Determinar a abordagem para tratar a necessidade: apoiar fornecedores com modelos e prazos, escalar se incapazes e medir o progresso" }
+explanation:
+  correct: "Determinar a abordagem de conformidade inclui métodos de apoio e escalonamento onde falta capacidade, com progresso medido."
+  wrong:
+    a: "Dispensas informais não extinguem deveres."
+    b: "Dados fabricados são piores que uma lacuna divulgada."
+    c: "Remover sem análise pode quebrar a entrega por um problema de formato corrigível."

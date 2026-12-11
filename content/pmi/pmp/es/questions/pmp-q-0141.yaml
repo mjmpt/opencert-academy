@@ -1,0 +1,16 @@
+id: pmp-q-0141
+exam: pmp
+lang: es
+scenario: "Los hitos se estiman como puntos únicos sin dependencias. Las dependencias se descubren durante la ejecución como colisiones."
+question: "¿Qué habilitador de creación de cronograma se omitió? (Elija una.)"
+options:
+  - { id: a, text: "Establecer la línea base de hitos" }
+  - { id: b, text: "Ejecutar el plan de gestión del cronograma" }
+  - { id: c, text: "Analizar la variación" }
+  - { id: d, text: "Estimar tareas incluidos hitos y dependencias" }
+explanation:
+  correct: "Estimar explícitamente hitos y dependencias es parte de crear el cronograma. Las colisiones son dependencias no descubiertas que afloran tarde."
+  wrong:
+    a: "Basar solo no crea dependencias."
+    b: "La ejecución no puede gestionar lógica nunca modelada."
+    c: "El análisis de variación necesita primero la red lógica."

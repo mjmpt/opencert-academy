@@ -1,0 +1,15 @@
+id: pmp-q-0077
+exam: pmp
+lang: id
+scenario: "Rencana terintegrasi disusun dari rencana tim terpisah dijepret bersama. Dependensi antar tim kontradiktif dan nilai bisnis diasersikan, tidak pernah diperiksa."
+question: "Dua tindakan fasilitator mana memperbaiki ini? (Pilih dua.)"
+options:
+  - { id: a, text: "Estimasi upaya kerja dan persyaratan sumber daya per komponen terhadap linimasa terkonsolidasi" }
+  - { id: b, text: "Terbitkan masing masing rencana tim terpisah untuk pertahankan otonomi" }
+  - { id: c, text: "Hapus rencana terkonsolidasi dan biarkan tim koordinasi sendiri" }
+  - { id: d, text: "Nilai rencana terkonsolidasi untuk dependensi, celah, dan nilai bisnis berkelanjutan" }
+explanation:
+  correct: "Asesmen terkonsolidasi untuk dependensi, celah, dan nilai, didukung estimasi upaya dan sumber daya, adalah disiplin perencanaan terintegrasi. Penerbitan terpisah dan koordinasi sendiri menciptakan ulang masalah stapel."
+  wrong:
+    b: "Rencana terpisah mempertahankan tepat kontradiksi ditemukan."
+    c: "Koordinasi sendiri tanpa integrasi mengulang kegagalan."

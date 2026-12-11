@@ -1,0 +1,16 @@
+id: pmp-q-0212
+exam: pmp
+lang: id
+scenario: "Metrik adopsi tampak baik keseluruhan, tetapi satu departemen memboikot sistem melalui jalan pintas. Rata rata keseluruhan menyembunyikan kantong resistensi."
+question: "Respons fasilitator perubahan mana berlaku?"
+options:
+  - { id: a, text: "Nilai ulang budaya dan dampak kelompok itu spesifik, tentukan tindakan tertarget, dan verifikasi adopsi lokal" }
+  - { id: b, text: "Rayakan adopsi rata rata" }
+  - { id: c, text: "Mandatkan departemen pemboikot" }
+  - { id: d, text: "Tunggu konversi organik" }
+explanation:
+  correct: "Asesmen perubahan organisasional bekerja di tingkat tempat budaya dan dampak hidup. Rata rata menyembunyikan kantong yang membutuhkan dukungan tertarget."
+  wrong:
+    b: "Rata rata menyembunyikan tepat masalah yang ada dukungan perubahan untuk selesaikan."
+    c: "Mandat atas resistensi tak dinilai menaikkan konflik."
+    d: "Konversi organik adalah harap, bukan manajemen perubahan."

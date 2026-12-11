@@ -1,0 +1,16 @@
+id: pmp-q-0028
+exam: pmp
+lang: de
+scenario: "Ein verteiltes Team spannt sechs Zeitzonen. Standups bevorzugen Zentralstunden, entfernte Mitglieder schalten ab, und Fehler aus ihren Regionen tauchen spät auf."
+question: "Welche Führungsanpassung passt am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Behalten Sie Zentralzeiten zur Kontrolle bei" }
+  - { id: b, text: "Unterstützen Sie vielfältige Erfahrungen und Arbeitskontexte, passen Sie Rituale zur Gleichheit über Standorte an und vertreten Sie Einschränkungen entfernter Mitglieder aufwärts" }
+  - { id: c, text: "Verlangen Sie Umzug an den Hauptsitz" }
+  - { id: d, text: "Ersetzen Sie entfernte Mitglieder durch lokale Einstellungen" }
+explanation:
+  correct: "Führung muss vielfältige Kontexte unterstützen und ihre Einschränkungen vertreten. Ritual Gleichheit ist eine praktische Führungskorrektur und keine Annehmlichkeit."
+  wrong:
+    a: "Zentralkontrolle ist die Ursache der Abschaltung."
+    c: "Umzugsforderungen ignorieren Arbeitsmarktrealität und Kosten."
+    d: "Ersetzung zerstört das Regionalwissen, das das Projekt braucht."

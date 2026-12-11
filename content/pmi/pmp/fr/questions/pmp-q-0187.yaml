@@ -1,0 +1,16 @@
+id: pmp-q-0187
+exam: pmp
+lang: fr
+scenario: "Les obstacles incluent une licence manquante, une approbation lente et un serveur de construction brisé. L'équipe ne peut en attaquer qu'un seul cette semaine."
+question: "Quelle logique de sélection correspond au plan de contenu d'examen ?"
+options:
+  - { id: a, text: "Attaquer les trois superficiellement" }
+  - { id: b, text: "Prioriser et signaler l'obstacle au plus fort impact sur les objectifs, appliquer l'intervention et réévaluer continuellement" }
+  - { id: c, text: "Choisir le plus facile à critiquer" }
+  - { id: d, text: "Faire tourner les obstacles chaque semaine pour l'équité" }
+explanation:
+  correct: "Une priorisation par l'impact assortie d'une réévaluation continuelle est explicite. Une rotation d'équité dépense une capacité d'intervention rare là où elle compte le moins."
+  wrong:
+    a: "Une attention superficielle n'en retire aucun."
+    c: "La facilité de critique n'est pas un impact."
+    d: "Une rotation ignore la criticité."

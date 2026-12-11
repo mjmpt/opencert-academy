@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0063
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Support needs case visibility for accounts owned by a specific team without opening all cases public."
+question: "Which mechanism widens access surgically?"
+options:
+  - { id: a, text: "Sharing rule by owner criteria scoped to the support group" }
+  - { id: b, text: "Public read write case defaults" }
+  - { id: c, text: "Manual shares on every case daily" }
+  - { id: d, text: "Admin profiles for all support agents" }
+answer: [a]
+explanation:
+  correct: "Criteria based rules grant the named group the needed access while the baseline stays closed."
+  wrong:
+    b: "Public defaults open cases to the whole org, far beyond the team need."
+    c: "Daily manual sharing does not scale and leaves gaps."
+    d: "Admin profiles grant far more than record visibility for support work."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/reports-dashboards-quick-look/learn-about-reports-and-dashboards
+    title: "Learn About Reports and Dashboards (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Learn About Reports and Dashboards", "running user"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

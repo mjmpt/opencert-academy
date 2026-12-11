@@ -1,0 +1,16 @@
+id: pmp-q-0071
+exam: pmp
+lang: es
+scenario: "La comunicación de dos vías existe, pero la retroalimentación desaparece en un buzón que nadie lee. Las partes interesadas dejan de responder por completo."
+question: "¿Qué principio se rompió? (Elija una.)"
+options:
+  - { id: a, text: "Comprender los requisitos de informes" }
+  - { id: b, text: "Promover transparencia y colaboración" }
+  - { id: c, text: "Establecer un circuito de retroalimentación y crear informes alineados con expectativas, cerrando el circuito visiblemente" }
+  - { id: d, text: "Definir una estrategia de comunicación" }
+explanation:
+  correct: "Un circuito de retroalimentación debe moldear visiblemente las salidas. Los buzones sin leer rompen el circuito aunque existan canales."
+  wrong:
+    a: "El conocimiento de requisitos no cierra el circuito."
+    b: "La transparencia del envío no es colaboración en la recepción."
+    d: "La estrategia en papel no crea un circuito funcional."

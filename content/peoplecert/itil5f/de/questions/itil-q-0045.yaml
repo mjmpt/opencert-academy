@@ -1,0 +1,16 @@
+id: itil-q-0045
+exam: itil5f
+lang: de
+scenario: "Ein Lieferant, ein internes Plattformteam und eine Konsumentengruppe optimieren jeweils ihre eigene Kennzahl. Die durchgängige Kasse scheitert weiterhin, weil niemand das verbundene Ergebnis besitzt."
+question: "Welches Leitprinzip behandelt dies direkt?"
+options:
+  - { id: a, text: "Halten Sie es einfach und praktisch" }
+  - { id: b, text: "Denken und arbeiten Sie ganzheitlich" }
+  - { id: c, text: "Beginnen Sie, wo Sie sind" }
+  - { id: d, text: "Iterativer Fortschritt mit Rückmeldung" }
+explanation:
+  correct: "Denken und arbeiten Sie ganzheitlich bedeutet, das ganze verbundene System und seine Ergebnisse zu managen und nicht lokale Optima, die die Kette brechen."
+  wrong:
+    a: "Einfachheit weist keine Systemverantwortung zu."
+    c: "Die Bewertung des Ausgangspunkts verbindet die Ziele der drei Parteien nicht."
+    d: "Rückmeldung hilft beim Lernen, aber das direkte Heilmittel ist ganzheitliche Verantwortung für das durchgängige Ergebnis."

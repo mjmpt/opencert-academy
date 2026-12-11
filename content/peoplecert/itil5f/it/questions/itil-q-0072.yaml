@@ -1,0 +1,16 @@
+id: itil-q-0072
+exam: itil5f
+lang: it
+scenario: "Un regolatore chiede come è controllata la redazione AI delle lettere ai clienti. La banca produce un registro dei casi d'uso con livelli di rischio, responsabili e risultati campionari di qualità."
+question: "Quale concetto ITIL (Version 5) dimostra questo?"
+options:
+  - { id: a, text: "Solo mappatura dei value stream" }
+  - { id: b, text: "Governance dell'AI: responsabilità, politiche, livelli di rischio ed evidenze che indirizzano l'uso dell'AI dentro la governance" }
+  - { id: c, text: "Un principio guida senza ruolo di governance" }
+  - { id: d, text: "Solo gestione dei fornitori" }
+explanation:
+  correct: "La governance dell'AI indirizza e controlla l'uso dell'AI attraverso responsabilità, politiche basate sul rischio ed evidenze, integrate con la governance organizzativa."
+  wrong:
+    a: "La mappatura mostra il flusso. Non governa livelli di rischio o responsabilità."
+    c: "I principi informano il giudizio. Registri e livelli sono meccanismi di governance."
+    d: "I controlli sui fornitori contano per i provider di modelli, ma anche i casi d'uso interni richiedono governance."

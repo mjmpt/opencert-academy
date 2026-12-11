@@ -1,0 +1,16 @@
+id: pmp-q-0009
+exam: pmp
+lang: it
+scenario: "Due ingegneri disputano un approccio progettuale in ogni standup. Il loro responsabile evita di intervenire così che il team possa auto organizzarsi, ma le scadenze slittano mentre l'argomento si ripete quotidianamente."
+question: "Cosa deve fare il responsabile del progetto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Identificare la fonte del conflitto, analizzarne il contesto e implementare una strategia di risoluzione concordata" }
+  - { id: b, text: "Rimuovere un ingegnere dal team" }
+  - { id: c, text: "Eseguire immediatamente escalation allo sponsor" }
+  - { id: d, text: "Attendere più a lungo. L'auto organizzazione risolve ogni conflitto" }
+explanation:
+  correct: "Gestire i conflitti inizia identificando le fonti e analizzando il contesto, poi implementando una risoluzione concordata. Evitare lascia che il conflitto consumi la consegna."
+  wrong:
+    b: "La rimozione prima della diagnosi punisce un sintomo e può rimuovere la risposta giusta."
+    c: "L'escalation immediata salta la risoluzione a livello di progetto che il compito richiede."
+    d: "L'auto organizzazione richiede ancora gestione attiva dei conflitti quando le scadenze slittano."

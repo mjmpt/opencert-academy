@@ -1,0 +1,16 @@
+id: pmp-q-0137
+exam: pmp
+lang: pt-br
+scenario: "Uma estimativa de três pontos dá otimista 6, mais provável 10, pessimista 14 dias."
+question: "Qual é a duração esperada PERT?"
+options:
+  - { id: a, text: "12 dias" }
+  - { id: b, text: "14 dias" }
+  - { id: c, text: "Não dá para estimar sem recursos" }
+  - { id: d, text: "10 dias" }
+explanation:
+  correct: "A duração esperada PERT é (6 + 4x10 + 14) / 6 = 60/6 = 10 dias. A amplitude simétrica devolve aqui o valor mais provável, e o insumo mais provável por coincidência é igual à expectativa calculada."
+  wrong:
+    a: "12 exigiria ponderar em dobro o caso pessimista."
+    b: "14 é o limite pessimista, não a expectativa."
+    c: "A estimativa de três pontos precisa apenas dos três insumos dados aqui. A fórmula produz uma duração esperada sem atribuições de recursos."

@@ -1,0 +1,16 @@
+id: pmp-q-0152
+exam: pmp
+lang: id
+scenario: "Status dikomunikasikan bulanan dengan bagan. Pemangku kepentingan tetap tidak dapat mengatakan keputusan apa dibutuhkan, paling lambat kapan, dari siapa."
+question: "Fasilitator mana melengkapi evaluasi status proyek?"
+options:
+  - { id: a, text: "Komunikasikan status proyek dalam bentuk keputusan: posisi, varians, perkiraan, keputusan dibutuhkan dengan pemilik dan tanggal" }
+  - { id: b, text: "Komunikasikan lebih sering dengan bagan sama" }
+  - { id: c, text: "Komunikasikan hanya kabar baik untuk lindungi moral" }
+  - { id: d, text: "Komunikasikan metrik tanpa analisis" }
+explanation:
+  correct: "Mengkomunikasikan status adalah fasilitator yang menutup evaluasi ke tata kelola. Pelaporan bentuk keputusan mengubah data menjadi tindakan."
+  wrong:
+    b: "Frekuensi tanpa konten keputusan mengulang derau."
+    c: "Kabar baik terfilter menghancurkan kepercayaan tata kelola."
+    d: "Metrik mentah tanpa analisis membebankan pekerjaan kepada tata kelola."

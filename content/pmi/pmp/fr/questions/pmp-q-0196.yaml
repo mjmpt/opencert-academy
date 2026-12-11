@@ -1,0 +1,16 @@
+id: pmp-q-0196
+exam: pmp
+lang: fr
+scenario: "Un plan de réponse aux risques existe pour un risque fournisseur clé : qualifier une seconde source. Six semaines passent et aucune activité de qualification ne se produit pendant que l'exposition croît."
+question: "Quel facteur facilitant a échoué ?"
+options:
+  - { id: a, text: "Exécuter le plan de gestion des risques (mener à bien des réponses convenues selon le calendrier)" }
+  - { id: b, text: "Surveiller et contrôler les risques" }
+  - { id: c, text: "Maintenir le registre des risques" }
+  - { id: d, text: "Communiquer le statut des risques" }
+explanation:
+  correct: "Exécuter le plan est explicite. Des réponses non mises en œuvre laissent l'exposition exactement là où l'analyse l'a trouvée."
+  wrong:
+    b: "La surveillance détecterait une dérive, mais le défaut du scénario est une non-exécution."
+    c: "La maintenance du registre consigne le risque. Elle ne l'atténue pas."
+    d: "La communication du statut rapporte exactement une inaction sans la corriger."

@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0107
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-9.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Subledger to G/L differences are found after the period locks and correction needs reopening privileges."
+question: "Which closing discipline would have prevented this?"
+options:
+  - { id: a, text: "Locking periods first so differences stay preserved for investigation" }
+  - { id: b, text: "Reconciling subledgers to G/L with sign off before periods lock" }
+  - { id: c, text: "Using special periods for every routine reconciliation difference" }
+  - { id: d, text: "Running carryforward before reconciliation to save time" }
+answer: [b]
+explanation:
+  correct: "Reconciliation evidence precedes period locks, because differences investigated while posting remains possible become difficult archaeology after locks demand privileges."
+  wrong:
+    a: "Locking first freezes differences instead of resolving them while correction is easy."
+    c: "Special periods are restricted surgical tools, not routine reconciliation paths."
+    d: "Carryforward after reconciled closes protects two years from contaminated breaks."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

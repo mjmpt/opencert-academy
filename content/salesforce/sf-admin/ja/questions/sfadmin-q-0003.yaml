@@ -1,0 +1,16 @@
+id: sfadmin-q-0003
+exam: sf-admin
+lang: ja
+scenario: "レポートは、現在の会計年度の定義でクローズ済みディールを会計四半期別にグループ化しなければなりません。"
+question: "期間の境界を定義する会計設定オブジェクトを入力してください: ____"
+options:
+  - { id: a, text: "Organization" }
+  - { id: b, text: "CurrencyType" }
+  - { id: c, text: "FiscalYear" }
+  - { id: d, text: "User" }
+explanation:
+  correct: "会計年度の定義は、レポートがグループ化する期間の境界を定義します。"
+  wrong:
+    a: "Organization は会社プロファイルと基本通貨を保持し、会計期間の定義は保持しません。"
+    b: "CurrencyType は通貨コードと換算レートを保持します。"
+    d: "ユーザーレコードは個人のロケールと profile の値を保持します。"

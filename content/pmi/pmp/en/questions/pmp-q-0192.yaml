@@ -1,0 +1,37 @@
+---
+id: pmp-q-0192
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A risk (supplier insolvency) materialises into an issue (missed deliveries). The team keeps managing it inside the risk register with future-tense responses."
+question: "What is wrong?"
+options:
+  - { id: a, text: "Nothing. Registers can hold issues" }
+  - { id: b, text: "A materialised risk is now an issue needing collaborative resolution now, while the register tracks remaining exposure" }
+  - { id: c, text: "Issues belong only to operations" }
+  - { id: d, text: "Supplier issues cannot be escalated" }
+answer: [b]
+explanation:
+  correct: "Recognising risk-becomes-issue is explicit. Issue resolution works on present impact; risk management continues for remaining exposure."
+  wrong:
+    a: "Register location does not change management mode needed."
+    c: "Project issues are core Business Environment work."
+    d: "Escalation paths exist precisely for supplier failures."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

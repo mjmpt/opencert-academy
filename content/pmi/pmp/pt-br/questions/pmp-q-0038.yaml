@@ -1,0 +1,16 @@
+id: pmp-q-0038
+exam: pmp
+lang: pt-br
+scenario: "Um regulador aceita pacotes de evidência, mas a equipe do projeto ainda trata a submissão como o fim do envolvimento. Preocupações informais tardias do regulador atrasam repetidamente o consentimento."
+question: "Qual melhoria cabe?"
+options:
+  - { id: a, text: "Pedir ao regulador que pare de levantar preocupações informais" }
+  - { id: b, text: "Encaminhar todo contato pelo jurídico" }
+  - { id: c, text: "Submeter pacotes mais rápido" }
+  - { id: d, text: "Analisar o regulador como uma parte interessada com necessidades contínuas e envolver seus responsáveis de caso entre submissões sobre problemas emergentes" }
+explanation:
+  correct: "O envolvimento de partes interessadas é envolvimento contínuo e adaptado. Envolver os responsáveis de caso em problemas emergentes evita surpresas tardias que pacotes formais não carregam."
+  wrong:
+    a: "Suprimir preocupações as empurra para objeções formais."
+    b: "Encaminhar pelo jurídico desacelera o contato de trabalho que evita atrasos."
+    c: "Pacotes mais rápidos não tratam preocupações não manifestadas."

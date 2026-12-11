@@ -1,0 +1,16 @@
+id: pmp-q-0095
+exam: pmp
+lang: es
+scenario: "Las partes interesadas discrepan sobre qué significa valor: finanzas cuenta costo ahorrado, clínicos cuentan incidentes de seguridad evitados, pacientes cuentan tiempo de espera."
+question: "¿Qué habilitador va primero? (Elija una.)"
+options:
+  - { id: a, text: "Aplace la definición hasta la revisión de beneficios al cierre" }
+  - { id: b, text: "Identifique componentes de valor con las partes interesadas clave, haciendo explícita cada dimensión antes de priorizar" }
+  - { id: c, text: "Priorice por la visión de finanzas porque el dinero lo mide todo" }
+  - { id: d, text: "Promedie las tres visiones en una puntuación silenciosamente" }
+explanation:
+  correct: "Los componentes de valor deben identificarse primero con las partes interesadas. Priorizar sin componentes acordados es política con números adjuntos."
+  wrong:
+    a: "El cierre es demasiado tarde para definir para qué se estaba construyendo."
+    c: "El valor solo de finanzas descarta resultados de seguridad y experiencia."
+    d: "Promediar silenciosamente oculta conflictos que deben negociarse."

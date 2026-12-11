@@ -1,0 +1,16 @@
+id: pmp-q-0078
+exam: pmp
+lang: it
+scenario: "A metà progetto, un fornitore collassa. Il piano integrato è trattato come documento storico, così gli effetti a catena emergono in riunioni caotiche settimanali."
+question: "Quale abilitante avrebbe dovuto mantenere vivo il piano? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Sostituire il piano con standup giornalieri" }
+  - { id: b, text: "Eseguire escalation del piano allo sponsor per conservazione" }
+  - { id: c, text: "Mantenere il piano integrato di gestione del progetto attraverso il cambiamento, mantenendo correnti dipendenze, risorse e valore" }
+  - { id: d, text: "Congelare il piano in approvazione come artefatto contrattuale" }
+explanation:
+  correct: "Mantenere il piano integrato è esplicito. Un piano consolidato vivo trasforma il collasso del fornitore in ripianificazione gestita invece che caos."
+  wrong:
+    a: "Gli standup coordinano compiti, non dipendenze integrate e valore."
+    b: "La conservazione non è mantenimento."
+    d: "I piani congelati descrivono male un progetto cambiato."

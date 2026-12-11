@@ -1,0 +1,16 @@
+id: pmp-q-0134
+exam: pmp
+lang: id
+scenario: "Biaya kualitas dilacak sebagai satu jumlah lump berlabel kualitas. Pencegahan 60000, penilaian 90000, kegagalan internal 210000, kegagalan eksternal 600000. Kepemimpinan bertanya di mana investasi."
+question: "Analisis mana benar?"
+options:
+  - { id: a, text: "Pencegahan 60000 membuktikan kualitas cukup murah" }
+  - { id: b, text: "Kegagalan eksternal milik legal, kecualikan" }
+  - { id: c, text: "Total biaya kualitas 960000 dan potongan harus pukul baris terbesar, kegagalan eksternal, langsung" }
+  - { id: d, text: "Biaya kegagalan mendominasi (810000 dari 960000); investasi harus geser ke hulu ke pencegahan dan penilaian untuk kurangi total biaya kualitas" }
+explanation:
+  correct: "Biaya kegagalan (internal 210000 plus eksternal 600000) membentuk sebagian besar total 960000. Investasi pencegahan dan penilaian hulu mengurangi total biaya kualitas."
+  wrong:
+    a: "Belanja pencegahan rendah di samping biaya kegagalan besar mengindikasikan investasi kurang, bukan cukup."
+    b: "Garansi dan klaim adalah biaya kegagalan eksternal dalam ekonomi kualitas."
+    c: "Kegagalan eksternal dikurangi pencegahan hulu, bukan dipotong langsung."

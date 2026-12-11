@@ -1,0 +1,15 @@
+id: pmp-q-0052
+exam: pmp
+lang: pt-br
+scenario: "Revisões trimestrais de expectativas estão sendo desenhadas para um serviço gerenciado."
+question: "Quais duas práticas melhor gerenciam expectativas ao longo do tempo? (Escolha duas.)"
+options:
+  - { id: a, text: "Acompanhar sinais de satisfação e de expectativas por grupo de clientes entre revisões formais" }
+  - { id: b, text: "Reconfirmar compromissos de resultados sempre que sinais de comportamento ou escopo mudam" }
+  - { id: c, text: "Travar a baseline original de expectativas e proibir revisões" }
+  - { id: d, text: "Pesquisar apenas quando reclamações chegarem" }
+explanation:
+  correct: "Monitoramento contínuo mais reconfirmação quando sinais mudam mantém os resultados alinhados. Baselines congeladas e pesquisas só por reclamações detectam a falha depois que ela acontece."
+  wrong:
+    c: "Baselines congeladas enganam conforme a realidade se move."
+    d: "Pesquisas disparadas por reclamações são indicadores tardios."

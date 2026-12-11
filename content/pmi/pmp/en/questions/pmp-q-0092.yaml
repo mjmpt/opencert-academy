@@ -1,0 +1,37 @@
+---
+id: pmp-q-0092
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Benefits were forecast at approval: 20 percent handling time saved. Nobody built a way to measure handling time before or after."
+question: "Which enabler is missing?"
+options:
+  - { id: a, text: "Verify a measurement system is in place to track benefits" }
+  - { id: b, text: "Identify value components" }
+  - { id: c, text: "Assess opportunities to deliver value incrementally" }
+  - { id: d, text: "Examine business value throughout" }
+answer: [a]
+explanation:
+  correct: "Verifying the benefits measurement system is explicit. Without baselines and instruments, forecast benefits are unfalsifiable."
+  wrong:
+    b: "Components may be identified. Measurement is the gap."
+    c: "Incremental chances need measurement to prove."
+    d: "Examination throughout needs instruments to examine with."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

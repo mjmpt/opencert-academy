@@ -1,0 +1,16 @@
+id: pmp-q-0200
+exam: pmp
+lang: de
+scenario: "Nachhaltigkeitsrisiken, Energiepreisspitzen, beeinflussen Betriebskosten. Der Risikopplan deckt nur Lieferrisiken ab."
+question: "Welches Verhalten der ECO von 2026 greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Beziehen Sie Nachhaltigkeitsrisiken in den Risikomanagementplan und die Reaktionen ein, gemäß der aktualisierten ECO" }
+  - { id: b, text: "Risiken decken per Definition nur die Lieferung ab" }
+  - { id: c, text: "Nachhaltigkeit ist ein Compliance Thema und nie Risiko" }
+  - { id: d, text: "Fügen Sie Nachhaltigkeit stattdessen zur Visionsaussage hinzu" }
+explanation:
+  correct: "Die ECO von 2026 umfasst explizit, Risikoreaktionen zum Management von Nachhaltigkeitsrisiken auszuführen. Energieexposition gehört in das Risikosystem."
+  wrong:
+    b: "Risikoumfang nur Lieferung ist die Gewohnheit vor dem Update, die die ECO korrigierte."
+    c: "Compliance und Risiko überlappen. Nachhaltigkeitsrisikomanagement ist dennoch explizit."
+    d: "Visionsformulierung ohne Risikoreaktionen managt nichts."

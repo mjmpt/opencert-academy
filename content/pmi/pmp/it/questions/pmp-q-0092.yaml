@@ -1,0 +1,16 @@
+id: pmp-q-0092
+exam: pmp
+lang: it
+scenario: "I benefici furono previsti in approvazione: 20 percento di tempo di gestione risparmiato. Nessuno ha costruito un modo per misurare il tempo di gestione prima o dopo."
+question: "Quale abilitante manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Verificare che esista un sistema di misurazione per tracciare i benefici" }
+  - { id: b, text: "Identificare i componenti di valore" }
+  - { id: c, text: "Valutare opportunità di consegnare valore incrementalmente" }
+  - { id: d, text: "Esaminare il valore aziendale durante tutto il progetto" }
+explanation:
+  correct: "Verificare il sistema di misurazione dei benefici è esplicito. Senza baseline e strumenti, i benefici previsti sono infalsificabili."
+  wrong:
+    b: "I componenti possono essere identificati. La misurazione è la lacuna."
+    c: "Le opportunità incrementali necessitano misurazione per essere dimostrate."
+    d: "L'esame continuo necessita strumenti con cui esaminare."

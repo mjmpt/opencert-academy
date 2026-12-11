@@ -1,0 +1,16 @@
+id: pmp-q-0060
+exam: pmp
+lang: de
+scenario: "Ein ausscheidender Domänenexperte stimmt zu, Nachfolger zu mentorieren, aber Sitzungen rutschen beständig, weil Lieferdruck immer gewinnt."
+question: "Welche Managementhandlung stellt sicher, dass Übertragung tatsächlich geschieht? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Schützen Sie geplante Mentoringzeit im Plan und verfolgen Sie übertragene Themen bis zu bewerteter Kompetenz, wie jedes Lieferergebnis" }
+  - { id: b, text: "Hoffen Sie, der Experte schreibe Notizen in freier Zeit" }
+  - { id: c, text: "Nehmen Sie Sitzungen ohne jede Praxisnachbereitung auf" }
+  - { id: d, text: "Ersetzen Sie Mentoring durch ein Dokumentenrepositorium" }
+explanation:
+  correct: "Übertragung zu fördern bedeutet, sie bewusst zu finanzieren: geschützte Zeit, verfolgte Themen und bewertete Kompetenz statt hoffnungsvoller Artefakte."
+  wrong:
+    b: "Freizeit Notizen sind das erste Opfer des Lieferdrucks."
+    c: "Aufnahmen ohne Praxis übertragen kein Urteil."
+    d: "Repositorien speichern Wissen. Sie übertragen Fähigkeit allein nicht."

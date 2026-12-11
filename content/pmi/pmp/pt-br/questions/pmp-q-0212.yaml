@@ -1,0 +1,16 @@
+id: pmp-q-0212
+exam: pmp
+lang: pt-br
+scenario: "Métricas de adoção parecem bem no geral, mas um departamento boicota o sistema por contornos. Médias gerais escondem o bolso de resistência."
+question: "Qual resposta de viabilizador de mudança se aplica?"
+options:
+  - { id: a, text: "Reavaliar cultura e impacto daquele grupo especificamente, determinar ações direcionadas e verificar a adoção localmente" }
+  - { id: b, text: "Celebrar a adoção média" }
+  - { id: c, text: "Determinar uso pelo departamento boicotante" }
+  - { id: d, text: "Esperar a conversão orgânica" }
+explanation:
+  correct: "A avaliação de mudança organizacional trabalha no nível onde cultura e impacto vivem. Médias escondem bolsos que precisam de apoio direcionado."
+  wrong:
+    b: "Médias escondem exatamente o problema que o apoio à mudança existe para resolver."
+    c: "Mandatos sobre resistência não avaliada escalam conflito."
+    d: "Conversão orgânica é esperança, não gestão da mudança."

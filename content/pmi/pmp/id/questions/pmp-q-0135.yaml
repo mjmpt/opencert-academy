@@ -1,0 +1,16 @@
+id: pmp-q-0135
+exam: pmp
+lang: id
+scenario: "Jadwal adalah bagan batang dengan durasi tetapi tanpa dependensi, tonggak, atau basis estimasi. Siapa pun dapat menggerakkan batang mana pun ke mana pun."
+question: "Fasilitator jadwal mana hilang?"
+options:
+  - { id: a, text: "Analisis variasi jadwal" }
+  - { id: b, text: "Ciptakan jadwal proyek dengan dependensi, tonggak, dan estimasi berdasarkan pendekatan terpilih" }
+  - { id: c, text: "Baseline jadwal" }
+  - { id: d, text: "Eksekusi rencana manajemen jadwal" }
+explanation:
+  correct: "Menciptakan jadwal berarti logika jaringan dan tonggak per pendekatan pengembangan. Batang tanpa logika adalah dekorasi."
+  wrong:
+    a: "Analisis variasi membutuhkan baseline logika untuk dianalisis."
+    c: "Membaseline dekorasi membekukan omong kosong formal."
+    d: "Eksekusi membutuhkan jadwal nyata dulu."

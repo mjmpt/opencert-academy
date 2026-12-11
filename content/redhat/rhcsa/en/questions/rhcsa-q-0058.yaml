@@ -1,0 +1,39 @@
+---
+id: rhcsa-q-0058
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data partition /dev/sdb1 needs an ext4 filesystem labelled data01."
+question: "Type the mkfs command form creating ext4 with label data01 on /dev/sdb1: ____"
+options:
+  - { id: a, text: "mkfs.ext4 -L data01 /dev/sdb1" }
+  - { id: b, text: "mkfs.xfs -L data01 /dev/sdb1" }
+  - { id: c, text: "mkfs -t vfat data01 /dev/sdb1" }
+  - { id: d, text: "mke2fs /dev/sdb1 label=data01" }
+answer: [a]
+accept:
+  - "mkfs.ext4 -L data01 /dev/sdb1"
+explanation:
+  correct: "mkfs.ext4 with -L sets the ext4 label while creating the filesystem on the device."
+  wrong:
+    b: "mkfs.xfs creates XFS, the wrong type for this requirement."
+    c: "mkfs -t vfat creates VFAT with different label syntax, wrong type."
+    d: "mke2fs label syntax here does not set the label as required."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html
+    title: "mount manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount point", "file system"]
+  - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["list block devices", "tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

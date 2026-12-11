@@ -1,0 +1,17 @@
+---
+id: itil-q-0056
+exam: itil5f
+lang: fr
+scenario: "Un guide de pratiques est adopté par une banque. Les équipes locales veulent une référence unique et cohérente pour l'objectif, les intrants, les extrants, les métriques et les activités, alignée sur la structure du guide officiel."
+question: "Qu'est-ce que la structure du guide de pratiques fournit ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Un examen de certification" }
+  - { id: b, text: "Une définition cohérente de la pratique : objectif, concepts clés, intrants et extrants, rôles, métriques et activités que l'adoption locale peut adapter" }
+  - { id: c, text: "Un contrat fournisseur" }
+  - { id: d, text: "Un remplacement de la gouvernance" }
+explanation:
+  correct: "Les guides de pratiques ITIL partagent une structure afin que les organisations puissent adopter les pratiques de façon cohérente et les adapter au contexte sans perdre les définitions centrales."
+  wrong:
+    a: "Les guides soutiennent l'apprentissage et l'adoption. Ce ne sont pas des examens (la certification est séparée)."
+    c: "Les contrats sont gouvernés par la gestion des fournisseurs. Les guides définissent la pratique elle-même."
+    d: "La gouvernance dirige les pratiques. Les guides les décrivent."

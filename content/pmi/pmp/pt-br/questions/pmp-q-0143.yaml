@@ -1,0 +1,16 @@
+id: pmp-q-0143
+exam: pmp
+lang: pt-br
+scenario: "Um cronograma é baselineado, e então as datas se movem semanalmente sem registros de mudança. Os relatórios de variação viram sem sentido."
+question: "Qual viabilizador foi violado?"
+options:
+  - { id: a, text: "Coordenar com operações" }
+  - { id: b, text: "Baselinear o cronograma e executar o plano de gestão do cronograma sob controle de mudanças" }
+  - { id: c, text: "Criar o cronograma" }
+  - { id: d, text: "Estimar tarefas" }
+explanation:
+  correct: "Baselinear mais execução gerenciada mantém a variação significativa. Movimentos não registrados dissolvem a baseline."
+  wrong:
+    a: "Coordenação é separada da disciplina de baseline."
+    c: "Criar aconteceu. O controle falhou."
+    d: "Estimativas existiam. A governança da mudança falhou."

@@ -1,0 +1,16 @@
+id: pmp-q-0153
+exam: pmp
+lang: fr
+scenario: "Un petit projet interne adapte fortement ses artefacts : un plan d'une page, une liste de risques, une démonstration hebdomadaire. Un énorme programme copie le même ensemble minimal."
+question: "Quel facteur facilitant a été mal appliqué dans le programme ?"
+options:
+  - { id: a, text: "Créer des artefacts" }
+  - { id: b, text: "Mettre à jour les artefacts" }
+  - { id: c, text: "Documenter les artefacts" }
+  - { id: d, text: "Adapter les artefacts aux besoins et à la complexité du projet" }
+explanation:
+  correct: "Adapter les artefacts au besoin est explicite. Copier un ensemble minimal dans un programme complexe affame la gouvernance des preuves requises."
+  wrong:
+    a: "La création a eu lieu. L'adéquation a échoué."
+    b: "Mettre à jour des artefacts non pertinents n'aide pas."
+    c: "Documenter le mauvais ensemble reste faux."

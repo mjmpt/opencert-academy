@@ -1,0 +1,16 @@
+id: pmp-q-0016
+exam: pmp
+lang: pt-br
+scenario: "Um novo membro da equipe pergunta como os conflitos devem ser tratados neste projeto."
+question: "A qual artefato o gerente de projeto deve apontar primeiro?"
+options:
+  - { id: a, text: "O termo de abertura do projeto" }
+  - { id: b, text: "As regras básicas combinadas e os princípios de conflito comunicados à equipe" }
+  - { id: c, text: "O registro de riscos" }
+  - { id: d, text: "As notas de retrospectiva do mês passado, sozinhas" }
+explanation:
+  correct: "Regras básicas e princípios de conflito comunicados são a referência de trabalho para tratar desacordos."
+  wrong:
+    a: "Termos de abertura autorizam o projeto. Eles raramente governam conflitos em reuniões."
+    c: "Registros de riscos listam ameaças. Eles não definem normas de comportamento."
+    d: "Retrospectivas ajudam, mas os princípios combinados vêm primeiro."

@@ -1,0 +1,15 @@
+id: pmp-q-0210
+exam: pmp
+lang: it
+scenario: "Un rollout di sistema legato a fusione colpisce due culture con strumenti e gergo diversi."
+question: "Quali due azioni supportano al meglio il cambiamento organizzativo? (Ne scelga due.)"
+options:
+  - { id: a, text: "Imporre il flusso della sede identicamente ovunque al primo giorno" }
+  - { id: b, text: "Comunicare solo dall'ufficio programma in termini della sede" }
+  - { id: c, text: "Valutare ciascuna cultura e adattare ritmo di rollout, linguaggio e champion per sito" }
+  - { id: d, text: "Valutare l'impatto per sito e finanziare supporto specifico per sito dove l'onere differisce" }
+explanation:
+  correct: "Valutazione cultura per sito più supporto basato sull'impatto è il modello abilitante. Imposizione uniforme e linguaggio solo sede ignorano differenze valutate."
+  wrong:
+    a: "L'imposizione uniforme al primo giorno massimizza la varianza di resistenza."
+    b: "I termini della sede mancano significato e fiducia locali."

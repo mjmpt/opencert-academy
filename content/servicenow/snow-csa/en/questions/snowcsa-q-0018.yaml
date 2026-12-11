@@ -1,0 +1,36 @@
+---
+id: snowcsa-q-0018
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator documents a list filter using state and priority conditions."
+question: "Which two statements about the filter are correct?"
+options:
+  - { id: a, text: "Conditions combine with AND and OR, and grouping decides precedence" }
+  - { id: b, text: "Column choices change which records match the filter" }
+  - { id: c, text: "The contains operator matches substrings and can admit unintended rows" }
+  - { id: d, text: "Sorting changes the matched row count" }
+answer: [a, c]
+explanation:
+  correct: "Boolean grouping controls matching logic, and contains is an inexact operator with wider matches."
+  wrong:
+    b: "Columns affect display only. The matched set is decided by conditions."
+    d: "Sorting orders matched rows. It never changes how many match."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/t_CreatingFilters.html
+    title: "Create a filter in List (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create a filter to restrict what records appear in a list"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/t_SavingFilters.html
+    title: "Save and use filters in a list view (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["apply saved filters and edit or delete them"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

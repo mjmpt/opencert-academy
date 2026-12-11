@@ -1,0 +1,16 @@
+id: pmp-q-0003
+exam: pmp
+lang: it
+scenario: "Due reparti rivendicano che la visione del progetto sostiene decisioni opposte sul personale. Le interviste mostrano che ciascun gruppo ha sentito al kickoff una promessa diversa sul tempo protetto di specializzazione."
+question: "Qual è la causa radice che il responsabile del progetto deve affrontare? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Motivazione insufficiente del team" }
+  - { id: b, text: "Un fallimento dello strumento di comunicazione" }
+  - { id: c, text: "Un fraintendimento della visione radicato in promesse diverse al kickoff, che deve essere scomposto nei dettagli e riconcordato" }
+  - { id: d, text: "Resistenza al cambiamento da parte di entrambi i reparti" }
+explanation:
+  correct: "Il compito ECO include scomporre le situazioni per identificare la causa radice di un fraintendimento della visione. Promesse diverse al kickoff sono tale causa radice."
+  wrong:
+    a: "La motivazione segue qui la chiarezza. La divergenza è semantica e contrattuale, non di sforzo."
+    b: "Gli strumenti portano i messaggi. Il difetto è divergenza di contenuto, non di consegna."
+    d: "Etichettare entrambe le parti come resistenti evita di esaminare cosa fu davvero promesso a ciascuna."

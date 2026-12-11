@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0035
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A transaction remains open forever because its clearing balance never reaches zero."
+question: "Which clearing definition has been violated?"
+options:
+  - { id: a, text: "Documents need header plus line items" }
+  - { id: b, text: "Clearing carries out a posting so the item group resulting balance is zero" }
+  - { id: c, text: "Parked documents require completion later" }
+  - { id: d, text: "Reconciliation accounts accept subledger postings" }
+answer: [b]
+explanation:
+  correct: "Clearing completes when selected items offset to zero balance through clearing postings."
+  wrong:
+    a: "Structure rules govern composition, not clearing completion."
+    c: "Parking is a pre posting state."
+    d: "Reconciliation integrity is related but distinct from zero balance completion."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-payment-terms-and-cash-discounts
+    title: "Configuring Payment Terms and Cash Discounts (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Terms of payment are conditions agreed upon by business partners", "Cash discount offered for payment of the invoice within a certain period"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

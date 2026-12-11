@@ -1,0 +1,16 @@
+id: pmp-q-0133
+exam: pmp
+lang: de
+scenario: "Laufende Qualitätsprüfungen geschehen, aber Prüfausgaben sind Kommentare im Chat ohne Verfolgung, verantwortliche Personen oder Verifizierung von Korrekturen."
+question: "Welche Befähigervervollständigung wird gebraucht? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Qualitätsprozesse erneut planen" }
+  - { id: b, text: "Mehr Anforderungen sammeln" }
+  - { id: c, text: "Qualität nur an den Sponsor berichten" }
+  - { id: d, text: "Führen Sie den Qualitätsmanagementplan aus: Prüfungen mit verfolgten Befunden, verantwortlichen Personen und verifiziertem Abschluss" }
+explanation:
+  correct: "Den Plan auszuführen bedeutet, Prüfungen erzeugen verfolgten, verifizierten Abschluss. Chatkommentare sind kein Qualitätsmanagement."
+  wrong:
+    a: "Planung wurde getan. Ausführungsdisziplin fehlt."
+    b: "Anforderungen existierten. Nachverfolgung versagte."
+    c: "Sponsorenberichterstattung ohne Abschluss ist Theater."

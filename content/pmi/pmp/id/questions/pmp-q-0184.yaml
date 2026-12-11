@@ -1,0 +1,16 @@
+id: pmp-q-0184
+exam: pmp
+lang: id
+scenario: "Perubahan ditolak. Peminta berargumen keras dalam koridor bahwa proyek mengabaikan pengguna. Tidak ada alasan dicatat atau dibagikan."
+question: "Penyelesaian fasilitator perubahan mana dibutuhkan?"
+options:
+  - { id: a, text: "Komunikasikan status dan alasan keputusan agar penolakan dipahami dan dapat diaudit" }
+  - { id: b, text: "Balik penolakan untuk akhiri konflik" }
+  - { id: c, text: "Abaikan tekanan koridor" }
+  - { id: d, text: "Ajukan ulang analisis dampak saja" }
+explanation:
+  correct: "Kontrol perubahan mencakup mengkomunikasikan keputusan. Alasan tercatat membuat penolakan dapat diatur bukan personal."
+  wrong:
+    b: "Membalik di bawah tekanan mengajarkan tata kelola koridor."
+    c: "Mengabaikan tekanan membiarkan kerusakan kepercayaan tak ditangani."
+    d: "Analisis tanpa keputusan dikomunikasikan tidak mengubah apa pun."

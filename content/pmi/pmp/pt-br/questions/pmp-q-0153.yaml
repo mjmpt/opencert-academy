@@ -1,0 +1,16 @@
+id: pmp-q-0153
+exam: pmp
+lang: pt-br
+scenario: "Um pequeno projeto interno adapta fortemente os artefatos: plano de uma página, uma lista de riscos, demo semanal. Um programa enorme copia o mesmo conjunto mínimo."
+question: "Qual viabilizador foi mal aplicado no programa?"
+options:
+  - { id: a, text: "Criar artefatos" }
+  - { id: b, text: "Atualizar artefatos" }
+  - { id: c, text: "Documentar artefatos" }
+  - { id: d, text: "Adaptar artefatos às necessidades e à complexidade do projeto" }
+explanation:
+  correct: "Adaptar artefatos à necessidade é explícito. Copiar um conjunto mínimo para um programa complexo faminta a governança da evidência exigida."
+  wrong:
+    a: "Criar aconteceu. O ajuste falhou."
+    b: "Atualizar artefatos irrelevantes não ajuda."
+    c: "Documentar o conjunto errado continua errado."

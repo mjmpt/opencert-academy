@@ -1,0 +1,16 @@
+id: itil-q-0037
+exam: itil5f
+lang: pt-br
+scenario: "Uma publicação é revertida após a transição porque volumes reais de dados sobrecarregam o novo serviço. A equipe precisa explicar a reversão em termos de ciclo de vida."
+question: "Qual explicação é precisa? (Escolha uma.)"
+options:
+  - { id: a, text: "A reversão prova que o modelo do ciclo de vida falhou" }
+  - { id: b, text: "Transição inclui controles de introdução, e a reversão é um resultado de transição quando condições reais invalidam premissas de teste" }
+  - { id: c, text: "As atividades de operar causaram a decisão de reversão" }
+  - { id: d, text: "O suporte deveria ter prevenido os volumes de dados" }
+explanation:
+  correct: "Transição testa a oferta contra a realidade sob controle. A reversão é um resultado legítimo de transição quando as premissas falham."
+  wrong:
+    a: "Usar um controle corretamente não é falha do modelo. É o modelo funcionando."
+    c: "A decisão pertence à governança de transição antes que a operação estável comece."
+    d: "Suporte ajuda consumidores após a introdução. Desenho de volume e prontidão pertencem a momentos anteriores."

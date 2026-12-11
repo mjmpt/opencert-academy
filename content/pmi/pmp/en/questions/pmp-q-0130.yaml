@@ -1,0 +1,37 @@
+---
+id: pmp-q-0130
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A release passes internal tests but misses a mandated accessibility standard. Legal exposure follows."
+question: "Which quality enabler addresses standards compliance?"
+options:
+  - { id: a, text: "Conduct ongoing reviews" }
+  - { id: b, text: "Implement continuous improvement" }
+  - { id: c, text: "Help ensure regulatory compliance within the quality plan" }
+  - { id: d, text: "Manage cost of quality" }
+answer: [c]
+explanation:
+  correct: "Ensuring regulatory compliance is an explicit quality enabler. Accessibility mandates are compliance requirements, not preferences."
+  wrong:
+    a: "Reviews detect. Compliance assurance requires standards built into the plan."
+    b: "Improvement cycles follow compliance failures expensively."
+    d: "Cost tracking does not ensure compliance."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

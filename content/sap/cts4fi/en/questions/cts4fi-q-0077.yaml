@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0077
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new asset class exists, but the first acquisition posting fails with account errors."
+question: "Which customizing is missing for the class?"
+options:
+  - { id: a, text: "Fiscal year variant assignment to the class" }
+  - { id: b, text: "Number range interval for acquisition documents" }
+  - { id: c, text: "Account determination assigning balance sheet and depreciation accounts per class" }
+  - { id: d, text: "House bank ranking for asset payments" }
+answer: [c]
+explanation:
+  correct: "Account determination assigns balance sheet, depreciation, and gain or loss accounts per asset class and transaction, so postings land in FI through configured assignments."
+  wrong:
+    a: "Variants assign to company codes and govern periods, not posting accounts."
+    b: "Number ranges propose document numbers and do not supply G/L accounts."
+    d: "Bank rankings govern payment origins, not asset posting accounts."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
+    title: "Processing Acquisitions (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Acquisition from in-house production is the capitalization", "derived from the asset value date"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

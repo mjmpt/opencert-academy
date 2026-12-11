@@ -1,0 +1,16 @@
+id: pmp-q-0114
+exam: pmp
+lang: es
+scenario: "Un proveedor cumple cada métrica contractual pero el resultado del servicio decepciona porque las métricas miden respuesta, no calidad de resolución."
+question: "¿Qué acciones de compras responden mejor? (Elija una.)"
+options:
+  - { id: a, text: "Rescinda de inmediato sin evidencia" }
+  - { id: b, text: "Acepte las métricas como verdad porque son contractuales" }
+  - { id: c, text: "Vuelva a medir las mismas métricas con más fuerza" }
+  - { id: d, text: "Verifique los objetivos del acuerdo contra resultados, evalúe el desempeño por calidad de resolución y enmiende metas mediante la gobernanza" }
+explanation:
+  correct: "Verificar objetivos y evaluar desempeño contra resultados reales expone el juego de métricas. Las métricas contractuales pueden cumplirse mientras los objetivos fracasan."
+  wrong:
+    a: "Rescindir sin evidencia invita a la disputa."
+    b: "Las métricas contractuales son instrumentos, no verdad por definición."
+    c: "Medir más fuerte las métricas equivocadas profundiza la distorsión."

@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0079
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Internal servers cannot reach internet NTP. chronyc sources shows unreachable on public servers and no selection."
+question: "Which configuration correction fits?"
+options:
+  - { id: a, text: "Wait longer for drift to self-correct" }
+  - { id: b, text: "Point chronyd at internal domain controllers or stratum appliances and verify selection" }
+  - { id: c, text: "Disable chronyd and set time by hand weekly" }
+  - { id: d, text: "Raise Kerberos tolerance to match drift" }
+answer: [b]
+explanation:
+  correct: "Blocked networks use internal sources. Selection shown by chronyc proves the fix, not config intentions."
+  wrong:
+    a: "Unreachable sources never converge by waiting."
+    c: "Manual weekly sets recreate the drift cycle."
+    d: "Tolerance widening hides infrastructure failure."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

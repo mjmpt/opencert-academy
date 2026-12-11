@@ -1,0 +1,16 @@
+id: pmp-q-0202
+exam: pmp
+lang: id
+scenario: "Retrospektif menghasilkan sebelas pelajaran. Tidak ada ditugaskan, dibertanggalkan, atau diperiksa. Kesalahan estimasi sama berulang fase berikutnya."
+question: "Fasilitator perbaikan berkelanjutan mana hilang?"
+options:
+  - { id: a, text: "Ajukan pelajaran dalam repositori proyek" }
+  - { id: b, text: "Sajikan pelajaran di penutupan" }
+  - { id: c, text: "Manfaatkan pelajaran terpetik: tugaskan pemilik, perbarui proses perbaikan, dan perbarui aset proses organisasional" }
+  - { id: d, text: "Selenggarakan retrospektif lebih banyak" }
+explanation:
+  correct: "Memanfaatkan pelajaran terpetik berarti pemilik, pembaruan proses, dan pembaruan aset organisasional. Pelajaran tak ditugaskan adalah obituari, bukan perbaikan."
+  wrong:
+    a: "Pengajuan adalah penyimpanan, bukan pemanfaatan."
+    b: "Presentasi tanpa adopsi tidak mengubah apa pun."
+    d: "Retrospektif lebih banyak tanpa tindak lanjut mengulang pola."

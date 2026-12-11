@@ -1,0 +1,37 @@
+---
+id: pmp-q-0149
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A review discovers the schedule baseline lives in a departed contractors laptop. The current team cannot analyse variation."
+question: "Which artifact enabler failed?"
+options:
+  - { id: a, text: "Tailor artifacts" }
+  - { id: b, text: "Create artifacts at closure" }
+  - { id: c, text: "Assess artifact management effectiveness only" }
+  - { id: d, text: "Ensure artifacts are accessible to the project team and stakeholders who need them" }
+answer: [d]
+explanation:
+  correct: "Accessibility of artifacts is explicit. A baseline nobody can reach cannot support status evaluation."
+  wrong:
+    a: "Tailoring decides what exists. Accessibility decides whether it can be used."
+    b: "Closure creation is too late for control artifacts."
+    c: "Effectiveness assessment presumes reachable artifacts."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

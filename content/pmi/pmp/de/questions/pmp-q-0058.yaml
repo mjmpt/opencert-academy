@@ -1,0 +1,16 @@
+id: pmp-q-0058
+exam: pmp
+lang: de
+scenario: "Nach einer Reorganisation duplizieren zwei Teams Arbeit, weil keines weiß, dass das andere eine wiederverwendbare Komponente baute."
+question: "Welcher Wissensbefähiger fehlte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Wissen nur beim Abschluss sammeln" }
+  - { id: b, text: "Kommunikationskanäle planen" }
+  - { id: c, text: "Eine Umgebung für Wissenstransfer über Teams hinweg fördern" }
+  - { id: d, text: "Kritisches Wissen identifizieren" }
+explanation:
+  correct: "Eine Umgebung für Übertragung, mit gemeinsamen Vorführungen, durchsuchbaren Artefakten und Vorführungsritualen, verhindert stille Duplizierung. Identifikation allein verbindet Teams nicht."
+  wrong:
+    a: "Teilen nur beim Abschluss ist für Duplizierungsverluste zu spät."
+    b: "Kanäle tragen Botschaften. Umgebungen formen Teilungsgewohnheiten."
+    d: "Zu wissen, was zählt, bewegt es nicht zwischen Teams."

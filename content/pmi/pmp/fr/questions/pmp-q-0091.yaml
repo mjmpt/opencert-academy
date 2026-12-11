@@ -1,0 +1,16 @@
+id: pmp-q-0091
+exam: pmp
+lang: fr
+scenario: "Un backlog mélange des incontournables réglementaires avec des extras délicieux. La capacité est rare. Les retours des parties prenantes disent que les extras pilotent l'adoption alors que les incontournables pilotent la conformité."
+question: "Comment la priorisation doit-elle procéder ?"
+options:
+  - { id: a, text: "Incontournables seulement, au diable l'adoption" }
+  - { id: b, text: "Ordre FIFO par ancienneté des billets" }
+  - { id: c, text: "Prioriser le travail selon la valeur et les retours des parties prenantes à travers la valeur de conformité et la valeur d'adoption ensemble" }
+  - { id: d, text: "Extras d'abord parce que le ravissement utilisateur gagne toujours" }
+explanation:
+  correct: "La livraison axée sur la valeur priorise par la valeur assortie des retours des parties prenantes, en pesant ensemble la survie de conformité et la valeur d'adoption."
+  wrong:
+    a: "Incontournables seulement risque un produit conforme adopté par personne."
+    b: "Un ordre par ancienneté ignore entièrement la valeur."
+    d: "Ravissement d'abord risque un échec réglementaire."

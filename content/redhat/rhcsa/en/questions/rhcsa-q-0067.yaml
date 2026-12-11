@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0067
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A service account cannot read a file. The file mode is 640 owned by root:ops. The account is not in ops. Ancestor directories are 755."
+question: "Which single change fixes access with least exposure?"
+options:
+  - { id: a, text: "chmod 666 the file" }
+  - { id: b, text: "Change the file group to the account primary group or add the account to ops, keeping mode 640" }
+  - { id: c, text: "chmod 777 the ancestor directories" }
+  - { id: d, text: "Make the account root" }
+answer: [b]
+explanation:
+  correct: "Effective access needs the group class to apply. Membership or group ownership fixes it without opening others access."
+  wrong:
+    a: "666 exposes the file to every local user, far beyond the requirement."
+    c: "Ancestors already grant traversal at 755. They are not the blocker."
+    d: "Root membership as a fix destroys accountability entirely."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lvm.8.html
+    title: "lvm manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["logical volume", "volume group"]
+  - url: https://man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["permissions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

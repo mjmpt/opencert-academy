@@ -1,0 +1,16 @@
+id: pmp-q-0127
+exam: pmp
+lang: pt-br
+scenario: "Requisitos de qualidade existem, mas nenhum processo ou ferramenta é planejado para alcançá-los. As equipes improvisam inspeções de forma inconsistente."
+question: "Qual viabilizador se segue?"
+options:
+  - { id: a, text: "Gerenciar o custo da qualidade" }
+  - { id: b, text: "Planejar processos e ferramentas de qualidade para atender aos requisitos reunidos" }
+  - { id: c, text: "Executar imediatamente o plano de gestão da qualidade" }
+  - { id: d, text: "Conduzir apenas revisões contínuas de qualidade" }
+explanation:
+  correct: "Planejar processos e ferramentas converte requisitos em garantia alcançável. Executar presume esse plano."
+  wrong:
+    a: "Gerenciar o custo da qualidade precisa primeiro dos processos planejados."
+    c: "Executar um plano inexistente é improviso renomeado."
+    d: "Revisões sem processos planejados auditam o caos."

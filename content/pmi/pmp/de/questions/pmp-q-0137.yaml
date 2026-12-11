@@ -1,0 +1,16 @@
+id: pmp-q-0137
+exam: pmp
+lang: de
+scenario: "Eine Dreipunktschätzung gibt optimistisch 6, wahrscheinlichst 10, pessimistisch 14 Tage."
+question: "Was ist die erwartete PERT Dauer? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "12 Tage" }
+  - { id: b, text: "14 Tage" }
+  - { id: c, text: "Ohne Ressourcen nicht schätzbar" }
+  - { id: d, text: "10 Tage" }
+explanation:
+  correct: "Die erwartete PERT Dauer ist 6 plus 4 mal 10 plus 14, geteilt durch 6, gleich 60 geteilt durch 6, gleich 10 Tage. Die symmetrische Spreizung gibt hier den wahrscheinlichsten Wert zurück. Die wahrscheinlichste Eingabe entspricht hier zufällig der berechneten Erwartung."
+  wrong:
+    a: "12 würde eine doppelte Gewichtung des pessimistischen Falls verlangen."
+    b: "14 ist die pessimistische Grenze und nicht die Erwartung."
+    c: "Dreipunktschätzung braucht nur die drei hier gegebenen Eingaben. Die Formel erzeugt eine erwartete Dauer ohne Ressourcenzuweisungen."

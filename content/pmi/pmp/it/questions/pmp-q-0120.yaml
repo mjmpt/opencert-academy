@@ -1,0 +1,16 @@
+id: pmp-q-0120
+exam: pmp
+lang: it
+scenario: "La finanza chiede pacchetti mensili di previsione che mostrino spesa fino a oggi, costi impegnati e commento sulle varianze. Il team invia estratti conto."
+question: "Quale abilitante manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Pianificare il reporting finanziario allineato ai bisogni di governance" }
+  - { id: b, text: "Analizzare i bisogni finanziari" }
+  - { id: c, text: "Gestire le riserve" }
+  - { id: d, text: "Monitorare le variazioni" }
+explanation:
+  correct: "Pianificare il reporting finanziario è esplicito. Gli estratti sono dati grezzi, non reporting governato."
+  wrong:
+    b: "I bisogni furono finanziati. Il formato di reporting è il difetto."
+    c: "Le riserve esistono ma vanno non riportate in forma decisionale."
+    d: "Le variazioni non possono essere monitorate dai soli estratti grezzi."

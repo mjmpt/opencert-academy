@@ -1,0 +1,16 @@
+id: pmp-q-0072
+exam: pmp
+lang: de
+scenario: "Ein Projekt ist stabil, wohlverstanden und für festen Umfang finanziert. Ein anderes Projekt steht wöchentlicher Anforderungsänderung durch Nutzerinnen und Nutzer gegenüber. Ein drittes mischt einen stabilen Kern mit volatilen Randmerkmalen."
+question: "Welche Entwicklungsansätze passen jeweils? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Agil, vorausschauend, hybrid" }
+  - { id: b, text: "Predictive, adaptiv/agil, hybrid" }
+  - { id: c, text: "Hybrid, vorausschauend, agil" }
+  - { id: d, text: "Predictive, hybrid, agil" }
+explanation:
+  correct: "Stabiler fester Umfang passt zu Predictive. Wöchentliche Änderung passt zu adaptiv/agil. Ein stabiler Kern mit volatilen Rändern ist der klassische Hybridfall."
+  wrong:
+    a: "Die Reihenfolge ist für die ersten beiden umgekehrt."
+    c: "Hybrid in der Mitte verortet den rein volatilen Fall falsch."
+    d: "Reines Agil für den gemischten Fall verschwendet die Effizienz des stabilen Kerns."

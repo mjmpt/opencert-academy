@@ -1,0 +1,16 @@
+id: pmp-q-0199
+exam: pmp
+lang: pt-br
+scenario: "Um risco de segurança (segurança de TI ruim em um fornecedor) está no registro, sem dono de resposta. O plano presumiu que o fornecedor trata da segurança."
+question: "Qual ação de viabilizador está correta?"
+options:
+  - { id: a, text: "Comunicar o status anualmente" }
+  - { id: b, text: "Executar respostas a riscos para exposição de segurança, incluindo requisitos de segurança do fornecedor no plano e controles monitorados" }
+  - { id: c, text: "Deixar riscos de fornecedores inteiramente aos fornecedores" }
+  - { id: d, text: "Apagar o risco como terceirizado" }
+explanation:
+  correct: "Executar o plano cobre riscos de segurança onde quer que estejam. Terceirizar a atividade não terceiriza a responsabilidade pela exposição."
+  wrong:
+    a: "Comunicação anual não consegue governar exposição ativa de segurança."
+    c: "Tratamento pelo fornecedor sem monitoramento é esperança."
+    d: "Apagar esconde exposição retida."

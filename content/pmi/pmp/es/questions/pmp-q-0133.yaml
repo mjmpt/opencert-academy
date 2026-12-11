@@ -1,0 +1,16 @@
+id: pmp-q-0133
+exam: pmp
+lang: es
+scenario: "Las revisiones continuas de calidad ocurren, pero las salidas de revisión son comentarios en chat sin rastreo, propietarios ni verificación de correcciones."
+question: "¿Qué finalización habilitadora se necesita? (Elija una.)"
+options:
+  - { id: a, text: "Planificar otra vez los procesos de calidad" }
+  - { id: b, text: "Recopilar más requisitos" }
+  - { id: c, text: "Informar la calidad solo al patrocinador" }
+  - { id: d, text: "Ejecutar el plan de gestión de calidad: revisiones con hallazgos rastreados, propietarios y cierre verificado" }
+explanation:
+  correct: "Ejecutar el plan significa que las revisiones producen cierre rastreado y verificado. Los comentarios en chat no son gestión de calidad."
+  wrong:
+    a: "La planificación se hizo. Falta la disciplina de ejecución."
+    b: "Los requisitos existían. El seguimiento fracasó."
+    c: "Informar al patrocinador sin cierre es teatro."

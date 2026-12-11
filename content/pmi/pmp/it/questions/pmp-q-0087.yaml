@@ -1,0 +1,16 @@
+id: pmp-q-0087
+exam: pmp
+lang: it
+scenario: "Una scomposizione di ambito per un sistema clinico si ferma a livello di reparto. Le stime di lavoro a quella quota sono inutili."
+question: "Quale abilitante è incompleto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gestire gli approvvigionamenti" }
+  - { id: b, text: "Scomporre l'ambito in componenti gestibili" }
+  - { id: c, text: "Definire l'ambito" }
+  - { id: d, text: "Ottenere l'accordo" }
+explanation:
+  correct: "Scomporre l'ambito in componenti gestibili e stimabili è l'abilitante. Caselle a livello di reparto non possono essere stimate o assegnate."
+  wrong:
+    a: "Gli approvvigionamenti seguono la definizione gestibile di ambito."
+    c: "La definizione è avvenuta in generale. La profondità di scomposizione è la lacuna."
+    d: "Concordare un ambito vago concorda la vaghezza."

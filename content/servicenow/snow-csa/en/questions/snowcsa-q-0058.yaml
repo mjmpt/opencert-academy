@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0058
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A departed contractor retains incident access through team membership."
+question: "Which offboarding step was missed?"
+options:
+  - { id: a, text: "Disabling the user account only, leaving group memberships untouched" }
+  - { id: b, text: "Changing the contractors display name to mark them as departed" }
+  - { id: c, text: "Removing the account from groups so group roles no longer apply, alongside disabling the account" }
+  - { id: d, text: "Moving the contractor records into a personal list for audit" }
+answer: [c]
+explanation:
+  correct: "Group roles follow membership. Leaver handling disables the account and removes group grants together."
+  wrong:
+    a: "Membership persists after disabling and must be removed as its own step."
+    b: "Display names do not change access rights."
+    d: "Personal lists do not alter grants held by the account."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html
+    title: "Managing roles (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create and configure roles that grant specific permissions"]
+  - url: https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html
+    title: "Explore Access Control Lists (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["govern user access to objects such as tables, fields, records"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

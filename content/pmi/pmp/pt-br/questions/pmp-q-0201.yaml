@@ -1,0 +1,16 @@
+id: pmp-q-0201
+exam: pmp
+lang: pt-br
+scenario: "Um risco é identificado, analisado como alto e respondido com mitigação. Três meses depois, disparos sugerem que a resposta não está funcionando."
+question: "Qual viabilizador continua o ciclo?"
+options:
+  - { id: a, text: "Encerrar o risco porque uma resposta foi planejada" }
+  - { id: b, text: "Comunicar novamente a análise original" }
+  - { id: c, text: "Transferir o risco às operações silenciosamente" }
+  - { id: d, text: "Monitorar e controlar riscos: acompanhar a eficácia da resposta e reanalisar conforme disparos evoluem" }
+explanation:
+  correct: "Monitorar e controlar é contínuo. Respostas planejadas precisam de acompanhamento de eficácia e reanálise quando disparos disparam."
+  wrong:
+    a: "Planejar uma resposta não é controlar um risco."
+    b: "Repetir análise antiga não é monitorar."
+    c: "Transferir silenciosamente abandona a propriedade da exposição."

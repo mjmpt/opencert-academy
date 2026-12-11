@@ -1,0 +1,37 @@
+---
+id: pmp-q-0056
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team relies on one administrator who alone knows the release pipeline. Absence risk is flagged but nothing changes."
+question: "Which action best ensures knowledge transfer?"
+options:
+  - { id: a, text: "Pair a second engineer on releases, rotate duties, and document the pipeline runbook with rehearsals" }
+  - { id: b, text: "Ask the administrator to write a wiki page someday" }
+  - { id: c, text: "Forbid the administrator from taking leave" }
+  - { id: d, text: "Record one video walkthrough" }
+answer: [a]
+explanation:
+  correct: "Transfer needs identification of critical knowledge, gathering through paired practice, and an environment where sharing is routine. A single artefact without rehearsal rarely transfers skill."
+  wrong:
+    b: "Someday documentation does not happen under delivery pressure."
+    c: "Leave bans create fragility and resentment."
+    d: "Video alone does not build operational competence."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

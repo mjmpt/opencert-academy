@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0020
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An encoded query reads priority=1^state!=6^ORstate=1 with an ungrouped OR condition."
+question: "Why does the list show far more rows than the author intended?"
+options:
+  - { id: a, text: "The caret character is ignored by list filters and all rows show" }
+  - { id: b, text: "Inequality operators invert the whole query into a match all" }
+  - { id: c, text: "Priority 1 records are stored with state 1 only after resolution" }
+  - { id: d, text: "OR admits every record matching the second branch regardless of the priority condition" }
+answer: [d]
+explanation:
+  correct: "Ungrouped OR widens the selection beyond the AND conditions. Grouping decides which combination wins."
+  wrong:
+    a: "Caret separators are meaningful AND joins in encoded queries."
+    b: "Inequality excludes one value. It does not invert the query logic."
+    c: "Storage states do not explain the widened result. The boolean structure does."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/t_CreatingFilters.html
+    title: "Create a filter in List (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create a filter to restrict what records appear in a list"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/t_SavingFilters.html
+    title: "Save and use filters in a list view (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["apply saved filters and edit or delete them"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

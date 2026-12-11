@@ -1,0 +1,16 @@
+id: pmp-q-0118
+exam: pmp
+lang: pt-br
+scenario: "Usando as mesmas cifras (BAC 400.000, EV 170.000, AC 190.000, CPI 0,895)."
+question: "Qual é o EAC à eficiência de custo atual?"
+options:
+  - { id: a, text: "Cerca de 420.000" }
+  - { id: b, text: "400.000 exatamente" }
+  - { id: c, text: "Cerca de 380.000" }
+  - { id: d, text: "Cerca de 447.000" }
+explanation:
+  correct: "EAC é igual a BAC dividido pelo CPI: 400.000 / 0,895 dá cerca de 447.000. A eficiência atual projeta um estouro de aproximadamente 47.000."
+  wrong:
+    a: "BAC mais CV trata mal a composição da eficiência."
+    b: "BAC exato presume que o CPI volta a 1,0 sem ação declarada."
+    c: "Essa cifra presume que o estouro desaparece sem base."

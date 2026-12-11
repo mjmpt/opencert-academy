@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0006
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One agent misses a menu entry that colleagues see on the same instance and workspace."
+question: "What is the fastest proof of which layer carries the difference?"
+options:
+  - { id: a, text: "Edit the shared menu until the entry appears for everyone" }
+  - { id: b, text: "Reinstall the application on the instance" }
+  - { id: c, text: "Impersonate the agent in a test instance and compare header, menus, and preferences" }
+  - { id: d, text: "Ask the agent to clear the browser cache and retry in production" }
+answer: [c]
+explanation:
+  correct: "Impersonation shows exactly what that account sees, separating personal settings from role access."
+  wrong:
+    a: "Shared edits change configuration for everyone to fix one account symptom."
+    b: "Reinstalling an application is destructive overkill for a navigation difference."
+    d: "Cache clearing guesses at the cause and tests in production without evidence."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/using-the-next-experience-global-header.html
+    title: "Unified Navigation (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["provides controls for navigating your instance", "appears at the top of every page"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/next-experience-landing-page.html
+    title: "Next Experience UI (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["personalized experience to drive productivity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

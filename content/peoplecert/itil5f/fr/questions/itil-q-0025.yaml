@@ -1,0 +1,17 @@
+---
+id: itil-q-0025
+exam: itil5f
+lang: fr
+scenario: "Une équipe insiste que le cycle de vie signifie que découvrir doit se terminer avant que la conception commence, la conception avant la construction et la construction avant l'exploitation, sans aucun retour aux activités antérieures."
+question: "Quelle correction reflète ITIL (Version 5) ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "L'équipe a raison. Le cycle de vie est un cycle en V strict" }
+  - { id: b, text: "Les activités du cycle de vie sont itératives et non séquentielles. Le travail peut revenir en arrière à mesure que l'apprentissage arrive, et les activités se chevauchent en pratique" }
+  - { id: c, text: "Le cycle de vie s'applique seulement après la mise en service" }
+  - { id: d, text: "L'itération signifie que les activités n'ont aucun objet" }
+explanation:
+  correct: "Le cycle de vie des produits et des services liste découvrir, concevoir, acquérir, construire, transiter, exploiter, fournir et soutenir. Les activités itèrent plutôt que de marcher dans une séquence fixe."
+  wrong:
+    a: "Un cycle en V rigide ignore le retour de l'exploitation et des consommateurs qui remodèle couramment la conception et la construction."
+    c: "Le cycle de vie couvre la création jusqu'au retrait des produits et des services, et pas seulement la vie après le lancement."
+    d: "Chaque activité a un objet défini. L'itération change le séquencement, et non l'objet."

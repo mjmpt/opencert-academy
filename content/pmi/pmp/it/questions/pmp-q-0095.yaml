@@ -1,0 +1,16 @@
+id: pmp-q-0095
+exam: pmp
+lang: it
+scenario: "Gli stakeholder discordano su cosa significhi valore: la finanza conta costi risparmiati, i clinici contano incidenti di sicurezza evitati, i pazienti contano tempo di attesa."
+question: "Quale abilitante viene per primo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Rimandare la definizione alla review dei benefici di chiusura" }
+  - { id: b, text: "Identificare i componenti di valore con gli stakeholder chiave, rendendo esplicita ciascuna dimensione prima della prioritizzazione" }
+  - { id: c, text: "Dare priorità alla vista finanziaria perché il denaro misura tutto" }
+  - { id: d, text: "Mediare silenziosamente le tre viste in un punteggio unico" }
+explanation:
+  correct: "I componenti di valore devono essere identificati prima con gli stakeholder. La prioritizzazione senza componenti concordati è politica con numeri allegati."
+  wrong:
+    a: "La chiusura è troppo tardi per definire per cosa si stava costruendo."
+    c: "Il valore solo finanziario scarta esiti di sicurezza ed esperienza."
+    d: "La mediazione silenziosa nasconde conflitti che devono essere negoziati."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0138
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A predictive component and an agile component share one release milestone. The schedule plan ignores the agile cadence and shows only phase bars."
+question: "Which enabler applies?"
+options:
+  - { id: a, text: "Keep two disconnected schedules" }
+  - { id: b, text: "Schedule only the predictive part" }
+  - { id: c, text: "Prepare a schedule based on the selected development approach per component, integrated at shared milestones" }
+  - { id: d, text: "Force agile work into phase bars for uniformity" }
+answer: [c]
+explanation:
+  correct: "Schedule preparation follows the selected approach per component. Integration happens at shared milestones and dependencies, not by uniform formatting."
+  wrong:
+    a: "Disconnected schedules hide shared milestones."
+    b: "Partial schedules cannot coordinate release."
+    d: "Uniform bars misrepresent iterative cadence."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

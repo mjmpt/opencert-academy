@@ -1,0 +1,16 @@
+id: pmp-q-0185
+exam: pmp
+lang: de
+scenario: "Notfallkorrekturen umgehen drei Wochen lang täglich die Änderungssteuerung. Die Basislinie ist Fiktion und eine Prüfung kann nicht rekonstruieren, was ausgeliefert wurde."
+question: "Welche Reaktion stellt die Steuerung wieder her, ohne Notfälle zu stoppen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verbieten Sie Notfallkorrekturen vollständig" }
+  - { id: b, text: "Fahren Sie fort zu umgehen und dokumentieren Sie beim Abschluss aus dem Gedächtnis" }
+  - { id: c, text: "Genehmigen Sie alles rückwirkend ohne Analyse" }
+  - { id: d, text: "Führen Sie beschleunigte Änderungssteuerung aus: rasche Wirkungsprüfung, autorisierte Genehmigung und Dokumentation am selben Tag für Notpfadänderungen" }
+explanation:
+  correct: "Notspuren innerhalb der Änderungssteuerung bewahren sowohl Geschwindigkeit als auch Rückverfolgbarkeit. Verbote stoppen benötigte Korrekturen, und Gedächtnisrekonstruktion scheitert an der Prüfung."
+  wrong:
+    a: "Notfälle zu verbieten zwingt Arbeit in Umgehungen in den Untergrund."
+    b: "Gedächtnisrekonstruktion ist unzuverlässiger Beleg."
+    c: "Pauschale rückwirkende Genehmigung ist Umgehung mit Papierkosmetik."

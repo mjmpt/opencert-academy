@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0086
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A machine wears out gradually through normal use over its useful life."
+question: "Which depreciation kind describes this planned reduction?"
+options:
+  - { id: a, text: "Special tax depreciation from concession percentages" }
+  - { id: b, text: "Unplanned depreciation from an impairment event" }
+  - { id: c, text: "Unit of production depreciation from usage quantity" }
+  - { id: d, text: "Ordinary depreciation from planned wear and tear" }
+answer: [d]
+explanation:
+  correct: "Ordinary depreciation is the planned reduction from normal wear and tear, typically the book valuation method over useful life."
+  wrong:
+    a: "Special depreciation follows tax concession rules rather than ordinary wear."
+    b: "Unplanned depreciation reacts to unusual circumstances such as damage."
+    c: "Unit of production charges by output quantity consumed."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

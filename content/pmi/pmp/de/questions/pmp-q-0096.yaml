@@ -1,0 +1,16 @@
+id: pmp-q-0096
+exam: pmp
+lang: de
+scenario: "Ein Projekt prüft den Geschäftswert nur beim Abschluss. Auf halbem Weg entwerten Marktbedingungen den ursprünglichen Nutzen, aber Ausgaben gehen vier Monate weiter."
+question: "Welcher Befähiger wurde verletzt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Prüfen Sie den Geschäftswert durch das ganze Projekt hindurch" }
+  - { id: b, text: "Identifizieren Sie Wertkomponenten bei der Initiierung" }
+  - { id: c, text: "Verifizieren Sie die Messung beim Abschluss" }
+  - { id: d, text: "Evaluieren Sie Lieferoptionen bei der Planung" }
+explanation:
+  correct: "Den Geschäftswert durchgehend zu prüfen ist explizit genau, um entwertete Nutzen früh genug zu fangen, um zu handeln."
+  wrong:
+    b: "Identifikation bei der Initiierung geschah. Erneute Prüfung nicht."
+    c: "Messung beim Abschluss trifft nach der Verschwendung ein."
+    d: "Optionen bei der Planung verfolgen Marktbewegungen nicht."

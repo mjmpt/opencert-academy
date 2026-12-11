@@ -1,0 +1,16 @@
+id: pmp-q-0123
+exam: pmp
+lang: id
+scenario: "Proyek memegang cadangan manajemen dipegang sponsor untuk tak diketahui tak diketahui, terpisah dari kontinjensi untuk risiko diketahui."
+question: "Penanganan mana benar?"
+options:
+  - { id: a, text: "Abaikan cadangan sampai penutupan" }
+  - { id: b, text: "Belanjakan cadangan mana pun dapat dipertukarkan pada kelebihan mana pun" }
+  - { id: c, text: "Gunakan kontinjensi untuk risiko teridentifikasi di bawah kontrol proyek, dan tarik cadangan manajemen hanya melalui tata kelola sponsor untuk pekerjaan tak terduga" }
+  - { id: d, text: "Lepas kedua cadangan ke anggaran tim saat mulai" }
+explanation:
+  correct: "Jenis cadangan berbeda tujuan dan kewenangan. Kontinjensi mencakup risiko diketahui. Cadangan manajemen membutuhkan persetujuan tata kelola untuk lingkup tak terduga."
+  wrong:
+    a: "Mengabaikan cadangan membuang tujuannya."
+    b: "Belanja dapat dipertukarkan menghancurkan kedua kontrol."
+    d: "Pelepasan awal menghilangkan perlindungan yang ada cadangan."

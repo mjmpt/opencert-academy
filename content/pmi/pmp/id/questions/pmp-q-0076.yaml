@@ -1,0 +1,16 @@
+id: pmp-q-0076
+exam: pmp
+lang: id
+scenario: "Dua estimasi ada untuk paket pekerjaan sama: tim pelaksana mengatakan sepuluh minggu, data historis dari tiga paket serupa terakhir mengatakan enam plus kontinjensi. Rencana memesan sepuluh tanpa analisis."
+question: "Fasilitator rencana terintegrasi mana dilanggar?"
+options:
+  - { id: a, text: "Kumpulkan dan analisis data untuk buat keputusan proyek terinformasi" }
+  - { id: b, text: "Ciptakan rencana manajemen proyek terintegrasi" }
+  - { id: c, text: "Nilai rencana terkonsolidasi untuk dependensi" }
+  - { id: d, text: "Rekomendasikan strategi eksekusi" }
+explanation:
+  correct: "Pengumpulan dan analisis data sebelum memutuskan adalah fasilitatornya. Memesan estimasi tak diperiksa mengabaikan bukti tersedia."
+  wrong:
+    b: "Rencana ada. Inputnya tidak dianalisis."
+    c: "Asesmen dependensi hilir dari bukti estimasi di sini."
+    d: "Strategi eksekusi tidak menyembuhkan estimasi tak diperiksa."

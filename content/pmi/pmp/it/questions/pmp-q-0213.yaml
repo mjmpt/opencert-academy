@@ -1,0 +1,16 @@
+id: pmp-q-0213
+exam: pmp
+lang: it
+scenario: "Una nuova regolamentazione cambierà cosa il progetto deve consegnare il trimestre successivo. La backlog riflette ancora le regole del trimestre scorso."
+question: "Quale sequenza abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Finire prima la backlog, poi adattarsi" }
+  - { id: b, text: "Ignorare le regolamentazioni finché l'enforcement" }
+  - { id: c, text: "Ricostruire immediatamente l'intero progetto" }
+  - { id: d, text: "Indagare cambiamenti esterni, valutare e dare priorità all'impatto su ambito e backlog e riesaminare continuamente" }
+explanation:
+  correct: "Valutare cambiamenti dell'ambiente esterno significa indagare, dare priorità all'impatto sulla backlog e riesaminare continuamente. Finire prima spreca sforzo su ambito annullato."
+  wrong:
+    a: "Consegnare ambito annullato è spreco vestito da lealtà."
+    b: "Ignorare i doveri di enforcement è pianificazione non conforme."
+    c: "Ricostruzione totale senza analisi prioritaria dell'impatto eccede."

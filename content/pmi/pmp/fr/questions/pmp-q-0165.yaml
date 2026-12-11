@@ -1,0 +1,16 @@
+id: pmp-q-0165
+exam: pmp
+lang: fr
+scenario: "Un commanditaire demande ce que la réussite signifie pour ce projet en termes mesurables avant de libérer le financement de phase."
+question: "Quel élément de gouvernance répond directement ?"
+options:
+  - { id: a, text: "L'énoncé de vision" }
+  - { id: b, text: "Le registre des risques" }
+  - { id: c, text: "Le plan de communication" }
+  - { id: d, text: "Des indicateurs de réussite définis établis dans la gouvernance du projet" }
+explanation:
+  correct: "Définir des indicateurs de réussite est un facteur facilitant de gouvernance. Des portes de financement ont besoin de définitions de métriques, pas d'aspirations."
+  wrong:
+    a: "La vision énonce une direction. Les indicateurs énoncent une réussite mesurable."
+    b: "Les risques énumèrent des menaces, pas des définitions de réussite."
+    c: "Des plans de communication distribuent de l'information. Ils ne définissent pas la réussite."

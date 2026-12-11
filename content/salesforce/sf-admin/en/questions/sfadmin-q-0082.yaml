@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0082
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The agent answers billing questions from a superseded refund article in the grounding dump."
+question: "Which governance fix removes the fault class?"
+options:
+  - { id: a, text: "Rewrite topic names to hide billing intent" }
+  - { id: b, text: "Raise model creativity settings" }
+  - { id: c, text: "Add more channels to dilute complaints" }
+  - { id: d, text: "Knowledge owners retire stale articles from approved grounding collections" }
+answer: [d]
+explanation:
+  correct: "Agents amplify editorial drift. Retiring superseded content through knowledge governance fixes answers at source."
+  wrong:
+    a: "Renaming topics does not change the stale article the agent grounds on."
+    b: "Creativity settings worsen invention around outdated policy."
+    c: "More channels spread the same wrong answer wider."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

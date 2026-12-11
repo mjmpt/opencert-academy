@@ -1,0 +1,16 @@
+id: pmp-q-0075
+exam: pmp
+lang: fr
+scenario: "Les exigences critiques d'information incluent un reporting de durabilité pour plusieurs livrables. Le projet de plan intégré les omet entièrement."
+question: "Quel facteur facilitant a été manqué ?"
+options:
+  - { id: a, text: "Maintenir le plan intégré" }
+  - { id: b, text: "Déterminer des exigences critiques d'information comme la durabilité" }
+  - { id: c, text: "Estimer l'effort de travail" }
+  - { id: d, text: "Recommander une approche de développement" }
+explanation:
+  correct: "Déterminer des exigences critiques d'information, y compris explicitement la durabilité dans le plan de contenu d'examen 2026, appartient dès le départ à la planification intégrée."
+  wrong:
+    a: "La maintenance ne peut pas récupérer des exigences jamais déterminées."
+    c: "Les estimations viennent plus tard. Des exigences d'information manquantes corrompent la base du plan."
+    d: "Le choix d'approche compte, mais le défaut du scénario est des besoins d'information omis."

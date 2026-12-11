@@ -1,0 +1,39 @@
+---
+id: cka-q-0030
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A literal key must be added when creating a ConfigMap named app-config."
+question: "Type the kubectl create configmap literal flag form for LOG_LEVEL=INFO: ____"
+options:
+  - { id: a, text: "--from-literal=LOG_LEVEL=INFO" }
+  - { id: b, text: "--from-file=LOG_LEVEL=INFO" }
+  - { id: c, text: "--literal LOG_LEVEL INFO" }
+  - { id: d, text: "--set LOG_LEVEL=INFO" }
+answer: [a]
+accept:
+  - "--from-literal=LOG_LEVEL=INFO"
+explanation:
+  correct: "create configmap --from-literal=KEY=VALUE sets literal keys directly."
+  wrong:
+    b: "--from-file expects a file path whose base name becomes the key."
+    c: "--literal separates key and value incorrectly for this command grammar."
+    d: "--set is not the create configmap flag form here."
+sources:
+  - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+    title: "ConfigMaps (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["ConfigMap"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

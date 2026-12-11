@@ -1,0 +1,16 @@
+id: pmp-q-0166
+exam: pmp
+lang: es
+scenario: "Existe una política de ética a nivel de empresa, pero el proyecto no tiene regla para obsequios de un proveedor licitante. La líder de evaluación acepta hospitalidad durante la puntuación."
+question: "¿Qué vacío de gobernanza se muestra? (Elija una.)"
+options:
+  - { id: a, text: "La planificación de comunicación cubre la hospitalidad" }
+  - { id: b, text: "El problema es la puntuación de evaluación de compras" }
+  - { id: c, text: "La gobernanza del proyecto debe describir y establecer reglas de ética y conducta para decisiones del proyecto" }
+  - { id: d, text: "La gestión de riesgos debió impedirlo" }
+explanation:
+  correct: "Establecer gobernanza incluye ética y políticas para el contexto del proyecto. La política de empresa sin reglas de conducta a nivel de proyecto deja expuesta la evaluación."
+  wrong:
+    a: "La comunicación no gobierna la conducta del evaluador."
+    b: "La mecánica de puntuación estaba bien. Las reglas de conducta estaban ausentes."
+    d: "Los registros de riesgos registran la exposición. Las reglas de gobernanza impiden la infracción."

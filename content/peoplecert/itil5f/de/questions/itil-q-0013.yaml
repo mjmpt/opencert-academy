@@ -1,0 +1,16 @@
+id: itil-q-0013
+exam: itil5f
+lang: de
+scenario: "Eine Serviceprüfung unterscheidet, was der Anbieter erzeugte (ausgestellte Berichte), von dem, was die Organisation gewann (schnellere Entscheidungen). Der zweite Punkt ist in der Vorlage zu benennen."
+question: "Geben Sie den Begriff für das Ergebnis ein, das der Konsument aus dem Service gewinnt: ____"
+options:
+  - { id: a, text: "Output" }
+  - { id: b, text: "Warranty" }
+  - { id: c, text: "Outcome" }
+  - { id: d, text: "Utility" }
+explanation:
+  correct: "Ein Ergebnis (Outcome) ist das Resultat oder die Wirkung, die der Konsument erlebt, getrennt von den unterwegs erzeugten Outputs."
+  wrong:
+    a: "Outputs sind Lieferergebnisse einer Aktivität, etwa ausgestellte Berichte. Das gewonnene Resultat ist das Ergebnis."
+    b: "Gewährleistung (Warranty) ist Absicherung der Leistung. Sie benennt nicht das Konsumentenergebnis."
+    d: "Nützlichkeit (Utility) beschreibt die Eignung für den Zweck. Der Begriff für das erlebte Resultat lautet Outcome."

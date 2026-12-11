@@ -1,0 +1,37 @@
+---
+id: pmp-q-0037
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Engagement metrics show many meetings held but no decisions influenced. Stakeholder feedback says they feel informed, never heard."
+question: "Which correction applies?"
+options:
+  - { id: a, text: "Tailor engagement so stakeholder input visibly changes decisions, and close the loop on what was adopted or declined and why" }
+  - { id: b, text: "Replace dialogue with surveys" }
+  - { id: c, text: "Reduce stakeholder contact to protect delivery focus" }
+  - { id: d, text: "Hold more meetings with the same format" }
+answer: [a]
+explanation:
+  correct: "Engagement must influence outcomes. Closing the loop on input proves hearing and rebuilds trust, where informing alone does not."
+  wrong:
+    b: "Surveys alone also inform without influence."
+    c: "Less contact protects delivery time by sacrificing alignment."
+    d: "More of the same format deepens the same defect."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

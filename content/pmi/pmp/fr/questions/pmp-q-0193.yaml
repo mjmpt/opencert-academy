@@ -1,0 +1,16 @@
+id: pmp-q-0193
+exam: pmp
+lang: fr
+scenario: "Un projet n'a aucun plan de gestion des risques. Les risques sont discutés au cas par cas et oubliés entre les réunions."
+question: "Quel facteur facilitant vient en premier ?"
+options:
+  - { id: a, text: "Maintenir un registre des risques" }
+  - { id: b, text: "Exécuter immédiatement des réponses aux risques" }
+  - { id: c, text: "Communiquer le statut des risques" }
+  - { id: d, text: "Élaborer un plan de gestion des risques définissant l'approche, les rôles, les budgets, le calendrier et les catégories" }
+explanation:
+  correct: "Élaborer le plan de gestion des risques est fondamental. Sans approche ni cadence, un registre et des réponses se dégradent en anecdotes."
+  wrong:
+    a: "Un registre sans plan devient une liste périmée."
+    b: "Des réponses sans critères de plan sont arbitraires."
+    c: "Communiquer le statut de risques non gérés est une narration."

@@ -1,0 +1,16 @@
+id: pmp-q-0055
+exam: pmp
+lang: it
+scenario: "Un ingegnere senior si dimette a metà progetto. Gran parte della conoscenza progettuale esiste solo nella sua testa e nei thread chat."
+question: "Quali azioni di trasferimento conoscenze vengono per prime? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Limitare il suo accesso per accelerare l'uscita" }
+  - { id: b, text: "Identificare la conoscenza critica per il progetto, raccoglierla dall'ingegnere e dagli artefatti e promuovere il trasferimento prima che se ne vada" }
+  - { id: c, text: "Assumere un sostituto e lasciare che riscopra" }
+  - { id: d, text: "Documentare tutto dopo la settimana di passaggio" }
+explanation:
+  correct: "Aiutare a garantire il trasferimento conoscenze inizia identificando la conoscenza critica e raccogliendola mentre la fonte è disponibile, in un ambiente che promuove il trasferimento."
+  wrong:
+    a: "La restrizione distrugge il trasferimento di cui necessita."
+    c: "La riscoperta spreca mesi e ripete errori."
+    d: "Dopo l'uscita è troppo tardi per la conoscenza tacita."

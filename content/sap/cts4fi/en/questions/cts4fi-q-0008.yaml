@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0008
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two company codes must present one consolidated chart for group reporting."
+question: "Which structure enables comparable statements?"
+options:
+  - { id: a, text: "Separate charts per code with manual mapping each close" }
+  - { id: b, text: "One shared operating chart of accounts assigned to both codes" }
+  - { id: c, text: "A single company code for both legal entities" }
+  - { id: d, text: "Business areas replacing company codes" }
+answer: [b]
+explanation:
+  correct: "A shared operating chart assigned across codes gives consolidation comparable account structures."
+  wrong:
+    a: "Manual mapping recreates comparability laboriously per close."
+    c: "Merging legal entities into one code destroys legal balance sheet separation."
+    d: "Business areas segment within codes and cannot replace legal units."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
+    title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["legally independent company becomes a company code"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

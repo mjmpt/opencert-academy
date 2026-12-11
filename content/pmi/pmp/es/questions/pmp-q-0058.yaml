@@ -1,0 +1,16 @@
+id: pmp-q-0058
+exam: pmp
+lang: es
+scenario: "Tras una reorganización, dos equipos duplican trabajo porque ninguno sabe que el otro construyó un componente reutilizable."
+question: "¿Qué habilitador de conocimiento faltaba? (Elija una.)"
+options:
+  - { id: a, text: "Recopilar conocimiento solo en el cierre" }
+  - { id: b, text: "Planificar canales de comunicación" }
+  - { id: c, text: "Fomentar un entorno de transferencia de conocimiento entre equipos" }
+  - { id: d, text: "Identificar el conocimiento crítico" }
+explanation:
+  correct: "Un entorno de transferencia (exhibiciones compartidas, artefactos buscables, rituales de demostración) impide la duplicación silenciosa. La identificación sola no conecta equipos."
+  wrong:
+    a: "Compartir solo en el cierre es demasiado tarde para las pérdidas por duplicación."
+    b: "Los canales transportan mensajes. Los entornos moldean hábitos de compartir."
+    d: "Saber qué importa no lo mueve entre equipos."

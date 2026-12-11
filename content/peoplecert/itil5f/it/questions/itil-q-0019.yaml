@@ -1,0 +1,16 @@
+id: itil-q-0019
+exam: itil5f
+lang: it
+scenario: "Un dettagliante lancia un nuovo servizio. Il piano copre in dettaglio software e contratti con fornitori, ma non dice nulla su competenze del personale, incentivi o passaggi del nuovo processo."
+question: "Quale difetto mostra rispetto alle quattro dimensioni?"
+options:
+  - { id: a, text: "Nessun difetto. Tecnologia e partner sono le dimensioni che contano" }
+  - { id: b, text: "Il piano ignora organizzazioni e persone e value stream e processi, quindi non può fornire il servizio in modo olistico" }
+  - { id: c, text: "Le quattro dimensioni si applicano solo alle grandi imprese" }
+  - { id: d, text: "Le preoccupazioni su persone e processo appartengono alle HR, mai alla progettazione del servizio" }
+explanation:
+  correct: "Le quattro dimensioni sono organizzazioni e persone, partner e fornitori, informazioni e tecnologia, e value stream e processi. Un servizio funzionante affronta tutte e quattro."
+  wrong:
+    a: "Software e contratti coprono solo due dimensioni. Le due mancanti spiegano molti fallimenti al lancio."
+    c: "L'erogazione olistica è il punto del modello delle dimensioni a qualsiasi dimensione organizzativa."
+    d: "Competenze, cultura e progettazione dei processi determinano se la tecnologia produce esiti. Sono preoccupazioni centrali del servizio."

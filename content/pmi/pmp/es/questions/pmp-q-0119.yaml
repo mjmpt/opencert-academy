@@ -1,0 +1,16 @@
+id: pmp-q-0119
+exam: pmp
+lang: es
+scenario: "La contingencia reside en un fondo único etiquetado miscelánea y se gasta en adiciones de alcance aprobadas casualmente. Los riesgos reales quedan entonces sin financiamiento."
+question: "¿Qué habilitador financiero se viola? (Elija una.)"
+options:
+  - { id: a, text: "Anticipar futuros desafíos financieros" }
+  - { id: b, text: "Cuantificar asignaciones de riesgo y contingencia y gestionar las reservas para sus riesgos previstos" }
+  - { id: c, text: "Planificar informes financieros" }
+  - { id: d, text: "Analizar necesidades financieras" }
+explanation:
+  correct: "La contingencia cuantificada por riesgo y gestionada como reservas protege el financiamiento de riesgos. El gasto casual en alcance asalta la reserva."
+  wrong:
+    a: "Anticipar sin control de reservas todavía pierde el dinero."
+    c: "Los informes muestran el asalto. La disciplina de reservas lo impide."
+    d: "El análisis de necesidades fijó el fondo. La falla es la gobernanza de asignación."

@@ -1,0 +1,16 @@
+id: pmp-q-0068
+exam: pmp
+lang: fr
+scenario: "La transparence est revendiquée comme une valeur, mais des sous-traitants apprennent des changements de calendrier des semaines après les équipes internes. Leur planification échoue à répétition."
+question: "Quel facteur facilitant est enfreint ?"
+options:
+  - { id: a, text: "Promouvoir la transparence et la collaboration chez tous les partenaires de livraison" }
+  - { id: b, text: "Définir une stratégie de communication" }
+  - { id: c, text: "Créer des rapports pour les commanditaires" }
+  - { id: d, text: "Établir une boucle de rétroaction" }
+explanation:
+  correct: "La transparence doit s'étendre à tout le système de livraison. Une notification tardive des partenaires enfreint directement le facteur de transparence."
+  wrong:
+    b: "Un document de stratégie ne corrige pas l'exclusion des partenaires en pratique."
+    c: "Les rapports au commanditaire sont une promesse à un public différent."
+    d: "Les boucles de rétroaction comptent, mais le scénario est une rétention unidirectionnelle."

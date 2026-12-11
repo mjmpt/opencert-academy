@@ -1,0 +1,37 @@
+---
+id: pmp-q-0100
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The sole database specialist is booked at 150 percent across two projects. Both projects discover the clash in the same week."
+question: "Which enabler should prevent recurrence?"
+options:
+  - { id: a, text: "Manage and optimize resource needs and availability across projects, leveling allocations against capacity" }
+  - { id: b, text: "Ask the specialist to work faster" }
+  - { id: c, text: "Hide the overallocation until reviews" }
+  - { id: d, text: "Remove one project from the portfolio" }
+answer: [a]
+explanation:
+  correct: "Optimising needs and availability is the explicit enabler. Capacity-aware allocation prevents invisible double-booking."
+  wrong:
+    b: "Speed does not create capacity."
+    c: "Concealment guarantees collision."
+    d: "Portfolio removal is disproportionate to an allocation fix."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

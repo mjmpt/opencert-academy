@@ -1,0 +1,90 @@
+# Red Hat Certified System Administrator (RHCSA), exam EX200. Facts read on the official EX200 exam page on 2026-12-11: performance based exam on Red Hat Enterprise Linux 10, single section lasting three hours, configurations must persist after reboot. The page read does not state a passing score.
+# Only objective group titles are stored here. Lessons teach the tasks in our own words from Red Hat documentation.
+exams:
+  - id: rhcsa
+    vendor: Red Hat
+    name: "Red Hat Certified System Administrator (RHCSA)"
+    code: EX200
+    version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+    target_for_content: true
+    version_notes: "The objectives below follow the EX200 objectives list read on 2026-12-11. That list has no container section, so container commands are not taught as exam objectives in this course."
+    exam_languages: [en]
+    language_notes: "The exam language offer is not stated on the pages read on 2026-12-11. Recorded as en only until the offer is confirmed on the vendor booking page; translations follow when the offer is confirmed. Only English content ships in this round."
+    question_count: "to confirm (performance based tasks on a live system; no multiple choice count is published)"
+    question_types: [performance based tasks]
+    duration_minutes: 180
+    passing_score: "to confirm (not stated on the EX200 page read)"
+    aliases: ["EX200", "RHCSA", "Red Hat Certified System Administrator"]
+    practice: { questions: 90, minutes: 180, scale_min: 0, scale_max: 300, pass: 210, estimated: ["questions", "pass"], note: "The real exam is graded on live system tasks, not multiple choice items. The 90 item simulation size and the 210 of 300 pass mark are our estimates, commonly reported for EX200 but not confirmed on the official page read." }
+    price_usd: "to confirm (not shown on the pages read; varies by location)"
+    retirement: "not stated"
+    level: associate
+    checked: 2026-12-11
+    notes: "RHCSA is the required first step for the Red Hat Certified Engineer tracks in Enterprise Linux and Ansible (official EX200 page). Recommended preparation is RH124 plus RH134, or the RH199 rapid track, or comparable experience."
+    sources:
+      - https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
+      - https://www.redhat.com/en/services/certification/rhcsa
+    domains:
+      - id: rhc-1
+        name: "Understand and Use Essential Tools"
+        weight: "not published"
+        objectives:
+          - { id: rhc-1.1, name: "Use the shell, redirection, pipes, grep and regular expressions" }
+          - { id: rhc-1.2, name: "Access remote systems with SSH and switch users" }
+          - { id: rhc-1.3, name: "Archive files and manage files, directories and links" }
+          - { id: rhc-1.4, name: "Set standard permissions and use system documentation" }
+      - id: rhc-2
+        name: "Manage Software"
+        weight: "not published"
+        objectives:
+          - { id: rhc-2.1, name: "Configure RPM repositories and manage RPM packages" }
+          - { id: rhc-2.2, name: "Configure Flatpak repositories and manage Flatpak packages" }
+          - { id: rhc-2.3, name: "Write simple shell scripts with conditionals, loops and inputs" }
+      - id: rhc-3
+        name: "Operate Running Systems"
+        weight: "not published"
+        objectives:
+          - { id: rhc-3.1, name: "Boot, reboot and shut down a system and manage boot targets" }
+          - { id: rhc-3.2, name: "Find and manage resource intensive processes and scheduling" }
+          - { id: rhc-3.3, name: "Manage tuning profiles and read logs and journals" }
+          - { id: rhc-3.4, name: "Control network services and transfer files securely" }
+      - id: rhc-4
+        name: "Configure Local Storage"
+        weight: "not published"
+        objectives:
+          - { id: rhc-4.1, name: "Create and manage GPT partitions" }
+          - { id: rhc-4.2, name: "Create and manage LVM physical volumes, volume groups and logical volumes" }
+          - { id: rhc-4.3, name: "Mount file systems at boot by UUID or label and add swap" }
+          - { id: rhc-4.4, name: "Create and mount VFAT, ext4 and XFS file systems" }
+          - { id: rhc-4.5, name: "Configure NFS mounts and autofs" }
+          - { id: rhc-4.6, name: "Extend logical volumes and fix permission problems" }
+      - id: rhc-5
+        name: "Deploy, Configure and Maintain Systems"
+        weight: "not published"
+        objectives:
+          - { id: rhc-5.1, name: "Schedule tasks with at, cron and systemd timers" }
+          - { id: rhc-5.2, name: "Start, stop and enable services and set the boot target" }
+          - { id: rhc-5.3, name: "Configure time service clients" }
+          - { id: rhc-5.4, name: "Install and update packages and modify the bootloader" }
+      - id: rhc-6
+        name: "Manage Basic Networking"
+        weight: "not published"
+        objectives:
+          - { id: rhc-6.1, name: "Configure IPv4 and IPv6 addresses" }
+          - { id: rhc-6.2, name: "Configure hostname resolution" }
+          - { id: rhc-6.3, name: "Start network services at boot" }
+      - id: rhc-7
+        name: "Manage Users and Groups"
+        weight: "not published"
+        objectives:
+          - { id: rhc-7.1, name: "Create, modify and delete local user accounts and manage password aging" }
+          - { id: rhc-7.2, name: "Create, modify and delete local groups and memberships" }
+          - { id: rhc-7.3, name: "Configure privileged access" }
+      - id: rhc-8
+        name: "Manage Security"
+        weight: "not published"
+        objectives:
+          - { id: rhc-8.1, name: "Restrict network access with firewalld and firewall-cmd" }
+          - { id: rhc-8.2, name: "Manage default file permissions" }
+          - { id: rhc-8.3, name: "Configure key based SSH authentication" }
+          - { id: rhc-8.4, name: "Manage SELinux modes, contexts, port labels and Booleans" }

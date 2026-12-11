@@ -1,0 +1,17 @@
+---
+id: itil-q-0027
+exam: itil5f
+lang: fr
+scenario: "Un manager demande pourquoi le cycle de vie liste huit activités quand l'ancienne chaîne de valeur en listait cinq. L'équipe confond les deux modèles en atelier."
+question: "Quel énoncé les sépare correctement ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Ce sont des modèles identiques avec des noms différents" }
+  - { id: b, text: "Le cycle de vie décrit les étapes qu'un produit ou un service traverse pendant son existence. La chaîne de valeur décrit les activités qui transforment la demande et l'opportunité en valeur" }
+  - { id: c, text: "La chaîne de valeur est seulement pour les fournisseurs, le cycle de vie seulement pour les consommateurs" }
+  - { id: d, text: "Aucun des deux modèles ne concerne l'exploitation" }
+explanation:
+  correct: "Les étapes du cycle de vie suivent une offre pendant son existence. Les activités de la chaîne de valeur transforment des intrants en valeur chaque fois qu'une demande surgit. Un chevauchement existe, mais les modèles répondent à des questions différentes."
+  wrong:
+    a: "Un vocabulaire similaire cache des objets différents : le vieillissement d'une offre face à la transformation de la demande."
+    c: "Les deux modèles couvrent les perspectives du fournisseur et du consommateur."
+    d: "L'exploitation est une activité du cycle de vie et reçoit le travail de fourniture et de support de la chaîne de valeur."

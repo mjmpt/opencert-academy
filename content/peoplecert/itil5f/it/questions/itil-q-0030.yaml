@@ -1,0 +1,16 @@
+id: itil-q-0030
+exam: itil5f
+lang: it
+scenario: "La scoperta produce un ricco rapporto di approfondimento, ma la progettazione parte da una demo del fornitore invece che dai risultati. Sei mesi dopo il servizio risolve un problema che gli utenti non hanno mai segnalato."
+question: "Quale disciplina del ciclo di vita è stata rotta?"
+options:
+  - { id: a, text: "Gli output della scoperta devono informare la progettazione. Saltare quel collegamento risolve problemi presunti invece di esiti scoperti" }
+  - { id: b, text: "Costruire dovrebbe sempre precedere scoprire" }
+  - { id: c, text: "La qualità della progettazione è indipendente dai risultati della scoperta" }
+  - { id: d, text: "Le segnalazioni degli utenti sono irrilevanti per le attività del ciclo di vita" }
+explanation:
+  correct: "Scoprire alimenta progettare. Quando il collegamento si rompe, lo sforzo mira a problemi inventati e gli esiti deludono."
+  wrong:
+    b: "Costruire prima di capire la domanda inverte la logica del ciclo di vita."
+    c: "La progettazione dipende dalle evidenze scoperte, anche se le attività iterano."
+    d: "Le evidenze degli utenti sono input centrale per scoperta e progettazione."

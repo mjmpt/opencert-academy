@@ -1,0 +1,16 @@
+id: pmp-q-0122
+exam: pmp
+lang: id
+scenario: "Variasi dipantau, tetapi tidak ada yang bekerja dengan proses tata kelola ketika perkiraan melanggar toleransi. Pelaporan berlanjut sementara keputusan macet."
+question: "Fasilitator mana berlaku?"
+options:
+  - { id: a, text: "Rencanakan pelacakan belanja" }
+  - { id: b, text: "Kuantifikasi kontinjensi" }
+  - { id: c, text: "Pantau variasi keuangan dan bekerja dengan proses tata kelola soal respons" }
+  - { id: d, text: "Kelola cadangan keuangan sendiri" }
+explanation:
+  correct: "Pemantauan harus terhubung tindakan tata kelola. Data tanpa keputusan adalah dasbor mahal."
+  wrong:
+    a: "Pelacakan mencatat gerakan. Tata kelola bertindak atasnya."
+    b: "Kuantifikasi langkah sebelumnya. Respons hilang."
+    d: "Cadangan tanpa keputusan tata kelola tetap hanyut."

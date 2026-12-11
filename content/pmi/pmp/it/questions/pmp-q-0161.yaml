@@ -1,0 +1,16 @@
+id: pmp-q-0161
+exam: pmp
+lang: it
+scenario: "Un progetto non ha diritti decisionali concordati. Ogni disputa esegue escalation allo sponsor, che diventa collo di bottiglia per scelte di routine."
+question: "Quale abilitante di governance manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Pianificare la comunicazione" }
+  - { id: b, text: "Sviluppare una visione comune" }
+  - { id: c, text: "Gestire i rischi" }
+  - { id: d, text: "Definire e stabilire la governance di progetto: struttura, regole, procedure, reporting, etica e politiche tramite atti dei processi aziendali" }
+explanation:
+  correct: "Stabilire strutture di governance, regole e vie di escalation è il primo compito Business Environment. L'escalation collo di bottiglia ne segnala l'assenza."
+  wrong:
+    a: "I piani di comunicazione non assegnano diritti decisionali."
+    b: "La visione allinea lo scopo, non l'autorità."
+    c: "I rischi necessitano governance entro cui essere decisi."

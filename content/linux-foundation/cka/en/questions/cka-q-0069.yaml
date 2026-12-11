@@ -1,0 +1,37 @@
+---
+id: cka-q-0069
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Short Service names fail in one namespace while FQDNs work everywhere."
+question: "Which resolution element differs?"
+options:
+  - { id: a, text: "CoreDNS zone data" }
+  - { id: b, text: "Pod search domains and ndots expansion from resolv.conf templates" }
+  - { id: c, text: "StorageClass default annotations" }
+  - { id: d, text: "Ingress rule hosts" }
+answer: [b]
+explanation:
+  correct: "Short names expand through per-pod search domains varying by namespace, while FQDNs bypass that expansion."
+  wrong:
+    a: "Zone data serves both forms when names are fully qualified."
+    c: "Storage annotations do not participate in name expansion."
+    d: "Ingress hosts are edge routing, not pod resolver search behaviour."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

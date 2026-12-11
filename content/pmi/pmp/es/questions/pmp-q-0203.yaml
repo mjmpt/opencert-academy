@@ -1,0 +1,16 @@
+id: pmp-q-0203
+exam: pmp
+lang: es
+scenario: "Los activos de procesos todavía prescriben el método viejo de estimación que causó sobrecostos de reservas dos veces. Un método nuevo lo usan informalmente solo estimadores senior."
+question: "¿Qué habilitador aplica? (Elija una.)"
+options:
+  - { id: a, text: "Actualice activos en la revisión de portafolio del próximo año" }
+  - { id: b, text: "Actualice los activos de procesos de la organización para que el método probado se convierta en el enfoque estándar" }
+  - { id: c, text: "Mantenga los activos congelados por estabilidad" }
+  - { id: d, text: "Permita que cada estimador elija privadamente" }
+explanation:
+  correct: "Actualizar los activos de procesos de la organización es explícito. La práctica informal probada debe convertirse en el estándar documentado."
+  wrong:
+    a: "Aplazar deja en vigor el defecto conocido."
+    c: "Los activos congelados institucionalizan modos de falla conocidos."
+    d: "La elección privada impide consistencia y aprendizaje."

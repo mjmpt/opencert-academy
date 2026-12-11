@@ -1,0 +1,16 @@
+id: itil-q-0065
+exam: itil5f
+lang: pt-br
+scenario: "Uma operação de suporte intervém em uma rede emaranhada de incidentes. Cada correção desloca falhas para outro lugar, e efeitos aparecem semanas depois em serviços não relacionados."
+question: "Qual pensamento deve guiar o gerenciamento aqui? (Escolha uma.)"
+options:
+  - { id: a, text: "Previsão detalhada de longo prazo de cada efeito" }
+  - { id: b, text: "Pensamento de complexidade: ciclos curtos de retorno, mudanças pequenas, filas visíveis e adaptação à medida que os efeitos emergem" }
+  - { id: c, text: "Ignorar o retorno porque sistemas são imprevisíveis" }
+  - { id: d, text: "Otimizar cada equipe independentemente e os totais surgirão" }
+explanation:
+  correct: "Sob complexidade, sistemas respondem de forma desigual e tardia. Ciclos curtos e adaptação substituem a falsa certeza preditiva."
+  wrong:
+    a: "Detalhe de longo prazo promete uma precisão que o sistema não pode entregar."
+    c: "Imprevisibilidade argumenta por retorno mais rápido, e não por nenhum retorno."
+    d: "Otimização independente é o modo de falha contra o qual o pensamento de complexidade adverte."

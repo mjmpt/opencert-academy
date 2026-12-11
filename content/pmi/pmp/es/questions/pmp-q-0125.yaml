@@ -1,0 +1,16 @@
+id: pmp-q-0125
+exam: pmp
+lang: es
+scenario: "Un pronóstico muestra fondos que se agotan un mes antes de un pago contractual de hito, aunque el presupuesto total alcanza anualmente."
+question: "¿Qué práctica financiera atrapa esto? (Elija una.)"
+options:
+  - { id: a, text: "Informe solo totales anuales" }
+  - { id: b, text: "Tome prestado silenciosamente de la contingencia" }
+  - { id: c, text: "Aplace el hito" }
+  - { id: d, text: "Anticipe futuros desafíos financieros como el momento del flujo de efectivo, no solo totales" }
+explanation:
+  correct: "Anticipar desafíos financieros incluye el momento y la forma del flujo de efectivo. La suficiencia anual todavía puede ocultar un precipicio mensual."
+  wrong:
+    a: "Los totales anuales enmascaran precipicios dentro del año."
+    b: "Tomar prestado silenciosamente rompe la gobernanza de reservas."
+    c: "Aplazar hitos tiene consecuencias contractuales que el pronóstico existe para evitar."

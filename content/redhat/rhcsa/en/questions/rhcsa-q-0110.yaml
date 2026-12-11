@@ -1,0 +1,39 @@
+---
+id: rhcsa-q-0110
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The https service must be opened permanently in the internal zone."
+question: "Type the firewall-cmd form adding https permanently to internal: ____"
+options:
+  - { id: a, text: "firewall-cmd --zone=internal --add-service=https" }
+  - { id: b, text: "firewall-cmd --permanent --zone=internal --add-service=https" }
+  - { id: c, text: "firewall-cmd --add-service=https --permanent-only" }
+  - { id: d, text: "firewall-cmd --zone=internal https open" }
+answer: [b]
+accept:
+  - "firewall-cmd --permanent --zone=internal --add-service=https"
+explanation:
+  correct: "The --permanent flag writes persistent configuration. Reload then activates it."
+  wrong:
+    a: "Without --permanent the rule is runtime only."
+    c: "--permanent-only is not the flag form."
+    d: "That word order is not firewall-cmd syntax for this operation."
+sources:
+  - url: https://firewalld.org/documentation/man-pages/firewall-cmd.html
+    title: "firewall-cmd manual (firewalld.org)"
+    checked: 2026-12-11
+    expect: ["manage the runtime and permanent configurations", "Print default zone"]
+  - url: https://firewalld.org/documentation/man-pages/firewalld.zone.html
+    title: "firewalld.zone manual (firewalld.org)"
+    checked: 2026-12-11
+    expect: ["A firewalld zone configuration file contains", "firewalld.zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

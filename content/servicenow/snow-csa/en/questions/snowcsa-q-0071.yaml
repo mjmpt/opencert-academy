@@ -1,0 +1,36 @@
+---
+id: snowcsa-q-0071
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.5]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security team plans its quarterly hardening cycle for all instances."
+question: "Which two actions belong in the cycle?"
+options:
+  - { id: a, text: "Run Security Center checks on schedule and triage findings into owned tickets" }
+  - { id: b, text: "Apply hardening settings directly in production and announce afterwards" }
+  - { id: c, text: "Test settings in a lower instance with before and after values recorded" }
+  - { id: d, text: "Share one administrator account among the on call engineers for speed" }
+answer: [a, c]
+explanation:
+  correct: "Scheduled scanning with owned triage, plus tested recorded settings, is the documented hardening pattern."
+  wrong:
+    b: "Production first changes skip the test evidence hardening work requires."
+    d: "Shared accounts destroy attribution and violate named account practice."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-security/security-center/sec-center-v2.html
+    title: "Security Center (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["tools that help your organization maintain the security of your ServiceNow"]
+  - url: https://www.servicenow.com/docs/r/platform-security/security-center/best-practices.html
+    title: "General security guidelines (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Shared Responsibility Model defines the partnership"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

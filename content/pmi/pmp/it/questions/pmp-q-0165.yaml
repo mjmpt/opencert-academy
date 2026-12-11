@@ -1,0 +1,16 @@
+id: pmp-q-0165
+exam: pmp
+lang: it
+scenario: "Uno sponsor chiede cosa significhi successo per questo progetto in termini misurabili prima di rilasciare finanziamento di fase."
+question: "Quale elemento di governance risponde direttamente? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La dichiarazione di visione" }
+  - { id: b, text: "Il registro dei rischi" }
+  - { id: c, text: "Il piano di comunicazione" }
+  - { id: d, text: "Metriche di successo definite stabilite nella governance di progetto" }
+explanation:
+  correct: "Definire metriche di successo è un abilitante di governance. I gate di finanziamento necessitano definizioni di metriche, non aspirazioni."
+  wrong:
+    a: "La visione dichiara direzione. Le metriche dichiarano successo misurabile."
+    b: "I rischi elencano minacce, non definizioni di successo."
+    c: "I piani di comunicazione distribuiscono informazione. Non definiscono il successo."

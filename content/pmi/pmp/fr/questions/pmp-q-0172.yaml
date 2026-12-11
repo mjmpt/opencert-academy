@@ -1,0 +1,16 @@
+id: pmp-q-0172
+exam: pmp
+lang: fr
+scenario: "Pendant la décomposition, un lot de travail regroupe l'analyse, la construction et la formation en un forfait de trois mois. Les estimations oscillent fortement entre les équipes."
+question: "Quelle action de facteur facilitant du périmètre améliore la gérabilité ?"
+options:
+  - { id: a, text: "Briser le forfait en lots séparables assortis de produits définis, de propriétaires et de points d'acceptation" }
+  - { id: b, text: "Allonger le forfait pour moyenner la variance" }
+  - { id: c, text: "Assigner le forfait à l'équipe la plus forte" }
+  - { id: d, text: "Retirer les estimations pour les lots forfaitaires" }
+explanation:
+  correct: "Décomposer le périmètre en composantes gérables est le facteur. Des lots séparables assortis de produits et de propriétaires rendent l'estimation et le contrôle possibles."
+  wrong:
+    b: "Des forfaits plus longs cachent la variance, ils ne la gèrent pas."
+    c: "Des équipes fortes ne peuvent toujours pas estimer de façon fiable des forfaits non factorisables."
+    d: "Un travail non estimé est un travail non contrôlé."

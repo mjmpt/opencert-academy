@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0040
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A valuation run finished but balances did not change."
+question: "Which step was omitted?"
+options:
+  - { id: a, text: "Proposal review only" }
+  - { id: b, text: "Transfer of the agreed valuation to the general ledger" }
+  - { id: c, text: "Posting period creation" }
+  - { id: d, text: "Number range assignment" }
+answer: [b]
+explanation:
+  correct: "Runs propose calculations. Transfer generates the adjustment postings with reversal dating."
+  wrong:
+    a: "Review precedes transfer and alone changes nothing."
+    c: "Periods already existed for run execution."
+    d: "Identity intervals do not post valuation amounts."
+sources:
+  - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
+    title: "Managing Value Adjustments (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["flat-rate individual value adjustments for overdue receivables", "valuation run produces a valuation proposal"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

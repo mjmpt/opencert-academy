@@ -1,0 +1,16 @@
+id: pmp-q-0160
+exam: pmp
+lang: it
+scenario: "Le risorse sono rilasciate il giorno dopo il go live. Il team operativo ricevente scopre che le sole persone che comprendono la configurazione sono ora su altri progetti."
+question: "Quale abilitante di chiusura fu gestito male? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Validare la prontezza alla transizione, inclusa continuità di conoscenza e personale, prima di concludere e rilasciare risorse" }
+  - { id: b, text: "Concludere più velocemente i conti finanziari" }
+  - { id: c, text: "Ottenere approvazione del completamento prima" }
+  - { id: d, text: "Archiviare prima le lezioni apprese" }
+explanation:
+  correct: "La validazione di prontezza include continuità umana. Il rilascio prematuro blocca le operazioni esattamente come i controlli di transizione esistono per prevenire."
+  wrong:
+    b: "La velocità finanziaria non trasferisce capacità."
+    c: "Approvazione anticipata senza prontezza peggiora il blocco."
+    d: "Le lezioni archiviate non dotano le operazioni di personale."

@@ -1,0 +1,16 @@
+id: pmp-q-0147
+exam: pmp
+lang: de
+scenario: "Artefakte wuchern: vier Verfolger, drei Risikoprotokolle, zwei Pläne, keines aktuell. Entscheidungen zitieren jeweils die Kopie, die dem Raum passt."
+question: "Welcher Befähiger greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Hören Sie auf zu dokumentieren, um Zeit zu sparen" }
+  - { id: b, text: "Helfen Sie sicherzustellen, dass Artefakte erstellt, geprüft, aktualisiert und dokumentiert werden, und bewerten Sie die Wirksamkeit der Artefaktverwaltung" }
+  - { id: c, text: "Schaffen Sie zur Sicherheit mehr Artefakte" }
+  - { id: d, text: "Lassen Sie jedes Team seinen Verfolger behalten" }
+explanation:
+  correct: "Artefaktdisziplin, erstellt, geprüft, aktualisiert, dokumentiert, zugänglich, wirksam, ist explizit. Duplizierte veraltete Kopien zerstören das Statusvertrauen."
+  wrong:
+    a: "Keine Dokumentation entfernt die Belegbasis."
+    c: "Mehr Kopien vervielfachen die Divergenz."
+    d: "Team lokale Verfolger ohne Zusammenfassung erzeugen das Problem neu."

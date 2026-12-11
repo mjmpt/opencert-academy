@@ -1,0 +1,16 @@
+id: pmp-q-0007
+exam: pmp
+lang: it
+scenario: "Una dichiarazione di visione è perfettamente condivisa e perfettamente sbagliata: la domanda delle cliniche si è spostata alla telesanità, ma ogni stakeholder ripete ancora la visione di programmazione in presenza dal lancio."
+question: "Cosa deve fare il responsabile del progetto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Lasciare che l'allineamento decada silenziosamente e seguire informalmente la domanda" }
+  - { id: b, text: "Difendere la visione perché l'allineamento è raggiunto" }
+  - { id: c, text: "Mantenere corrente la visione rivisitandola rispetto alla domanda cambiata, anche se ciò destabilizza temporaneamente l'allineamento" }
+  - { id: d, text: "Misurare la telesanità con le vecchie metriche della visione" }
+explanation:
+  correct: "Mantenere corrente la visione è un abilitante esplicito. L'allineamento a una visione obsoleta è una responsabilità, così il responsabile la rivisita rispetto alla domanda corrente."
+  wrong:
+    a: "La deriva informale perde del tutto il beneficio di guida condivisa."
+    b: "Difendere l'allineamento obsoleto blocca il progetto al problema di ieri."
+    d: "Le vecchie metriche etichetterebbero il successo della telesanità come fallimento."

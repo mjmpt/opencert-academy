@@ -1,0 +1,16 @@
+id: pmp-q-0167
+exam: pmp
+lang: pt-br
+scenario: "Limites de escalonamento existem, mas uma violação de custo de duas vezes o limite é tratada localmente por meses, porque ninguém quer disparar o fórum."
+question: "O que esta falha de governança revela?"
+options:
+  - { id: a, text: "Patrocinadores preferem surpresas" }
+  - { id: b, text: "Limites sem cultura de cumprimento e deveres de relatório não governam" }
+  - { id: c, text: "Limites são precisos demais" }
+  - { id: d, text: "Tratamento local é sempre descentralização funcionando" }
+explanation:
+  correct: "Governança é estrutura mais regras mais deveres de relatório e ética que fazem os limites morderem. Limites não aplicados são decoração."
+  wrong:
+    a: "Surpresas destroem a confiança do patrocinador e o valor da previsão."
+    c: "Precisão não é o defeito. O não uso é."
+    d: "Violação ocultada não é autoridade delegada."

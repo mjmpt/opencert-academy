@@ -1,0 +1,16 @@
+id: pmp-q-0099
+exam: pmp
+lang: id
+scenario: "Persyaratan menuntut dua belas penguji pada bulan empat. Rencana sumber daya menunjukkan dua. Tidak ada yang memperhatikan sampai bulan empat tiba."
+question: "Fasilitator mana gagal?"
+options:
+  - { id: a, text: "Estimasi upaya" }
+  - { id: b, text: "Definisikan dan rencanakan sumber daya berdasarkan persyaratan" }
+  - { id: c, text: "Kelola dan optimalkan kebutuhan dan ketersediaan sumber daya" }
+  - { id: d, text: "Rencanakan pengadaan" }
+explanation:
+  correct: "Merencanakan sumber daya dari persyaratan adalah fasilitator pertama. Celah dapat diketahui pada waktu perencanaan dari persyaratan itu sendiri."
+  wrong:
+    a: "Estimasi upaya memberi makan ini. Tindakan hilang adalah perencanaan sumber daya terhadap persyaratan."
+    c: "Optimisasi bereaksi terhadap ketersediaan. Celah skenario ada di rencana."
+    d: "Pengadaan layanan mengikuti perencanaan sumber daya di sini."

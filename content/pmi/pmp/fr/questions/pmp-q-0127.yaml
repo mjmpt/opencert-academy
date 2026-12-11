@@ -1,0 +1,16 @@
+id: pmp-q-0127
+exam: pmp
+lang: fr
+scenario: "Des exigences de qualité existent, mais aucun processus ni outil n'est planifié pour les atteindre. Les équipes improvisent des inspections de façon incohérente."
+question: "Quel facteur facilitant suit ?"
+options:
+  - { id: a, text: "Gérer le coût de la qualité" }
+  - { id: b, text: "Planifier des processus et outils de qualité pour satisfaire les exigences recueillies" }
+  - { id: c, text: "Exécuter immédiatement le plan de gestion de la qualité" }
+  - { id: d, text: "Conduire seulement des revues continues de qualité" }
+explanation:
+  correct: "Planifier des processus et outils convertit des exigences en assurance atteignable. L'exécution présuppose ce plan."
+  wrong:
+    a: "La gestion du coût de la qualité a d'abord besoin des processus planifiés."
+    c: "Exécuter un plan inexistant est une improvisation renommée."
+    d: "Des revues sans processus planifiés auditent le chaos."

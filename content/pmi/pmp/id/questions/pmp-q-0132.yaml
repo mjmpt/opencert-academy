@@ -1,0 +1,16 @@
+id: pmp-q-0132
+exam: pmp
+lang: id
+scenario: "Persyaratan keberlanjutan menuntut hosting energi rendah. Rencana kualitas memperlakukan penggunaan energi sebagai detail operasi di luar lingkup kualitas."
+question: "Penekanan ECO 2026 mana berlaku?"
+options:
+  - { id: a, text: "Kelola biaya kualitas dan keberlanjutan bersama di dalam perencanaan kualitas" }
+  - { id: b, text: "Kualitas hanya mencakup cacat, keberlanjutan selamanya terpisah" }
+  - { id: c, text: "Keberlanjutan hanya milik pengadaan" }
+  - { id: d, text: "Abaikan energi sampai audit" }
+explanation:
+  correct: "ECO 2026 menempatkan keberlanjutan di dalam manajemen kualitas di samping biaya kualitas. Kinerja energi adalah karakteristik kualitas di sini."
+  wrong:
+    b: "Pemikiran silo menciptakan ulang kegagalan yang ditangani pembaruan."
+    c: "Pengadaan menangani pasokan. Kualitas memiliki karakteristik termasuk keberlanjutan."
+    d: "Penemuan audit terlambat adalah jalur mahal."

@@ -1,0 +1,16 @@
+id: pmp-q-0119
+exam: pmp
+lang: de
+scenario: "Eventualreserve sitzt in einem Topf mit der Bezeichnung Sonstiges und wird für beiläufig genehmigte Umfangsergänzungen ausgegeben. Echte Risiken haben dann keine Finanzierung."
+question: "Welcher Finanzbefähiger wird verletzt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Künftige Finanzherausforderungen antizipieren" }
+  - { id: b, text: "Quantifizieren Sie Risiko und Reserve Zuteilungen und verwalten Sie Reserven für ihre vorgesehenen Risiken" }
+  - { id: c, text: "Finanzberichterstattung planen" }
+  - { id: d, text: "Finanzbedarf analysieren" }
+explanation:
+  correct: "Pro Risiko quantifizierte und als Reserven für ihre vorgesehenen Risiken verwaltete Eventualreserve schützt die Risikofinanzierung. Beiläufige Umfangs ausgaben plündern die Reserve."
+  wrong:
+    a: "Antizipation ohne Reservesteuerung verliert das Geld weiterhin."
+    c: "Berichterstattung zeigt die Plünderung. Reserven Disziplin verhindert sie."
+    d: "Bedarfsanalyse setzte den Topf. Zuteilungs Governance ist das Versagen."

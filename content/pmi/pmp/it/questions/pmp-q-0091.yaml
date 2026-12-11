@@ -1,0 +1,16 @@
+id: pmp-q-0091
+exam: pmp
+lang: it
+scenario: "Una backlog mescola must-have regolamentari con extra graditi. La capacità è scarsa. Il feedback degli stakeholder dice che gli extra guidano l'adozione mentre i must-have guidano la conformità."
+question: "Come dovrebbe procedere la prioritizzazione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Solo must-have, adozione condannata" }
+  - { id: b, text: "Ordine FIFO per età del ticket" }
+  - { id: c, text: "Dare priorità al lavoro in base a valore e feedback degli stakeholder su entrambi conformità e valore di adozione" }
+  - { id: d, text: "Extra prima perché la delizia utente vince sempre" }
+explanation:
+  correct: "La consegna basata sul valore dà priorità per valore con feedback degli stakeholder, pesando insieme sopravvivenza di conformità e valore di adozione."
+  wrong:
+    a: "Solo must-have rischia un prodotto conforme adottato da nessuno."
+    b: "L'ordine per età ignora del tutto il valore."
+    d: "Delizia prima rischia fallimento regolamentare."

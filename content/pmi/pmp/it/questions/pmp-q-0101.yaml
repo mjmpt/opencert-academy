@@ -1,0 +1,16 @@
+id: pmp-q-0101
+exam: pmp
+lang: it
+scenario: "Un revisore di sicurezza scarso è necessario a cinque progetti nella stessa finestra di due settimane. Nessuno può spostare le sue date di conformità."
+question: "Quale azione di gestione risorse è migliore? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ottimizzare esplicitamente la disponibilità: dare priorità per criticità di scadenza, sequenziare le review e aggiungere capacità o disaccoppiare ambito dove le finestre non possono muoversi" }
+  - { id: b, text: "Dire a tutti e cinque i progetti di auto revisionarsi" }
+  - { id: c, text: "Eseguire escalation di tutti e cinque allo sponsor per un voto" }
+  - { id: d, text: "Primo arrivato, primo servito per ordine di posta" }
+explanation:
+  correct: "Ottimizzare la disponibilità scarsa significa prioritizzazione e sequenziamento espliciti, più aggiustamenti di capacità o ambito dove la fisica non può piegarsi."
+  wrong:
+    b: "L'auto review viola lo scopo di assurance."
+    c: "I voti dello sponsor non creano ore di revisore."
+    d: "L'ordine di posta è allocazione per caso."

@@ -1,0 +1,16 @@
+id: pmp-q-0146
+exam: pmp
+lang: es
+scenario: "Los informes de estado muestran porcentaje completo copiado de opiniones de propietarios de tareas. Los pronósticos financieros contradicen semanalmente las afirmaciones de entrega."
+question: "¿Qué habilitador de estado falta? (Elija una.)"
+options:
+  - { id: a, text: "Evaluar el avance actual" }
+  - { id: b, text: "Adaptar artefactos necesarios" }
+  - { id: c, text: "Desarrollar métricas del proyecto y análisis con conciliación a la evidencia financiera y de entrega" }
+  - { id: d, text: "Comunicar el estado del proyecto" }
+explanation:
+  correct: "Evaluar el estado empieza con métricas, análisis y conciliación. El porcentaje completo por opinión no concilia con nada."
+  wrong:
+    a: "La evaluación del avance necesita primero métricas confiables."
+    b: "Adaptar artefactos no corrige la validez de medición."
+    d: "Comunicar números sin conciliar extiende la confusión más rápido."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0039
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Breached milestones show red but nobody acts, so breaches repeat monthly."
+question: "What closes the loop after timer definition?"
+options:
+  - { id: a, text: "More milestone colours in list views" }
+  - { id: b, text: "Breach escalation to supervisors plus weekly review reporting" }
+  - { id: c, text: "Deleting breached milestones from history" }
+  - { id: d, text: "Extending every target silently" }
+answer: [b]
+explanation:
+  correct: "Escalation moves breathing cases to owners. Weekly review turns repeats into staffing or process fixes."
+  wrong:
+    a: "Colours without escalation are decoration."
+    c: "Deleting history destroys the evidence reviews need."
+    d: "Silent extensions hide capacity problems instead of fixing them."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

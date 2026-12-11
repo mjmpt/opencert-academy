@@ -1,0 +1,16 @@
+id: pmp-q-0214
+exam: pmp
+lang: de
+scenario: "Ein Wettbewerber startet ein billigeres Äquivalent. Nachfrageprognosen für das Projektprodukt fallen innerhalb eines Monats stark."
+question: "Welche Befähigerreaktion ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Kürzen Sie jede Qualität, um dem Preis zu entsprechen" }
+  - { id: b, text: "Warten Sie auf die jährliche Strategieprüfung" }
+  - { id: c, text: "Bewerten Sie die Marktwirkung auf Umfang und Backlog, priorisieren Sie Reaktionsoptionen und prüfen Sie kontinuierlich, wenn sich der Markt bewegt" }
+  - { id: d, text: "Fahren Sie mit dem ursprünglichen Umfang unverändert fort" }
+explanation:
+  correct: "Bewertung externer Marktänderung und Backlogpriorisierung ist der explizite Befähiger. Unveränderter Umfang in einen bewegten Markt zerstört die Glaubwürdigkeit des Wertgeschäftsfalls."
+  wrong:
+    a: "Qualitätskürzungen rennen ohne Analyse nach unten."
+    b: "Jährlicher Rhythmus verpasst monatliche Marktbewegung."
+    d: "Unveränderter Umfang nimmt an, der Markt habe stillgestanden."

@@ -1,0 +1,37 @@
+---
+id: cka-q-0018
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "PVCs stay Pending and events mention provisioner failures for a cloud disk class."
+question: "Which interface owns this fault?"
+options:
+  - { id: a, text: "CNI networking plugin" }
+  - { id: b, text: "CSI storage driver" }
+  - { id: c, text: "CRI container runtime" }
+  - { id: d, text: "kube-proxy forwarding rules" }
+answer: [b]
+explanation:
+  correct: "Provisioning failures belong to the CSI driver named as provisioner in the StorageClass."
+  wrong:
+    a: "CNI programmes pod networks and does not provision volumes."
+    c: "CRI manages container lifecycle and does not create cloud disks."
+    d: "kube-proxy forwards Service traffic after volumes exist."
+sources:
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

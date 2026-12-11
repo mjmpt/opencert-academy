@@ -1,0 +1,16 @@
+id: pmp-q-0178
+exam: pmp
+lang: de
+scenario: "Folgen von Nichtcompliance bei einem Datenleck umfassen aufsichtsrechtliche Bußgelder, Vertragskündigung und Rufschaden. Das Team reiht es unter eine kleine Formatierungsregel, weil Bußgelder fern wirken."
+question: "Welcher Befähiger korrigiert die Priorisierung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verschieben Sie Compliance beim Abschluss an die Rechtsabteilung" }
+  - { id: b, text: "Messen Sie nur die Bußgeldwahrscheinlichkeit" }
+  - { id: c, text: "Analysieren Sie die Folgen von Nichtcompliance pro Kategorie und priorisieren Sie den Complianceaufwand entsprechend" }
+  - { id: d, text: "Behandeln Sie alle Regeln gleich" }
+explanation:
+  correct: "Folgenanalyse pro Kategorie ist explizit. Priorisierung nach Folge und nicht nach Vertrautheit lenkt den Complianceaufwand."
+  wrong:
+    a: "Rechtsabteilung beim Abschluss ist für präventive Compliance zu spät."
+    b: "Wahrscheinlichkeit allein ignoriert Schwere und Pflichtart."
+    d: "Gleiche Behandlung verschwendet Aufwand an Belanglosem, während kritische Pflichten hungern."

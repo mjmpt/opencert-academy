@@ -1,0 +1,17 @@
+---
+id: itil-q-0015
+exam: itil5f
+lang: fr
+scenario: "Dans un contrat, la directrice financière signe et finance un service, son équipe de paie l'utilise chaque jour et le fournisseur l'exploite. Un nouvel analyste doit nommer les trois rôles de la relation."
+question: "Quel nommage est correct ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "L'exploitant est le parrain, le financeur est l'utilisateur et l'équipe est le client" }
+  - { id: b, text: "La directrice financière est le parrain et l'autorité cliente, l'équipe de paie sont les utilisateurs et le fournisseur est le fournisseur de service" }
+  - { id: c, text: "Parrain, client et utilisateur sont le même rôle dans chaque contrat" }
+  - { id: d, text: "Le fournisseur de service est aussi l'utilisateur par définition" }
+explanation:
+  correct: "Les parrains autorisent et financent. Les clients spécifient et conviennent des exigences. Les utilisateurs consomment le service au quotidien. Les fournisseurs le fournissent."
+  wrong:
+    a: "Les rôles portent des responsabilités distinctes même lorsqu'une personne en tient plusieurs."
+    c: "Une personne peut tenir plusieurs rôles, mais les définitions des rôles restent distinctes. Le scénario les sépare clairement."
+    d: "Les fournisseurs permettent l'usage. Ils ne sont pas les consommateurs pour lesquels le service existe."

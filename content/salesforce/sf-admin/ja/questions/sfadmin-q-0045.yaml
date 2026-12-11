@@ -1,0 +1,16 @@
+id: sfadmin-q-0045
+exam: sf-admin
+lang: ja
+scenario: "1 つの Account 交渉についての議論は、その Account レコードの横に存在しなければなりません。"
+question: "レコードに直接紐付いたフィード位置はどれですか？ (1 つ選択)"
+options:
+  - { id: a, text: "Public group" }
+  - { id: b, text: "Dashboard" }
+  - { id: c, text: "Report folder" }
+  - { id: d, text: "Record feed" }
+explanation:
+  correct: "レコード フィードは、作業レコード上でその可視性ルールとともに議論を保ちます。"
+  wrong:
+    a: "パブリック グループは組織全体に放送し、Account 交渉には誤った対象です。"
+    b: "ダッシュボードはレポートを視覚化します。レコード議論をホストしません。"
+    c: "レポート フォルダーは定義を共有し、交渉スレッドは共有しません。"

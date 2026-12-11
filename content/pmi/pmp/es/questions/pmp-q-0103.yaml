@@ -1,0 +1,15 @@
+id: pmp-q-0103
+exam: pmp
+lang: es
+scenario: "Un gerente de recursos debe nivelar un equipo asignado al 120 por ciento durante un mes."
+question: "¿Qué dos acciones optimizan mejor los recursos? (Elija dos.)"
+options:
+  - { id: a, text: "Oculte la sobreasignación en cifras promedio de utilización" }
+  - { id: b, text: "Resecuencie trabajo no crítico fuera del mes pico" }
+  - { id: c, text: "Negocie un préstamo a tiempo parcial de un especialista de otro proyecto para el pico" }
+  - { id: d, text: "Apruebe horas extras permanentes para el mes" }
+explanation:
+  correct: "Resecuenciar y pedir prestada capacidad nivelan el pico estructuralmente. Las horas extras permanentes agotan al equipo y las cifras promedio ocultan el pico por completo."
+  wrong:
+    a: "Promediar oculta el problema a la gobernanza."
+    d: "Las horas extras como predeterminado queman capacidad y calidad."

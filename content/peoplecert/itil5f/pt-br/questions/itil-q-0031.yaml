@@ -1,0 +1,16 @@
+id: itil-q-0031
+exam: itil5f
+lang: pt-br
+scenario: "Um desenho de serviço é aprovado. A equipe agora obtém licenças, hardware e uma plataforma de fornecedor e depois monta e configura a oferta para teste."
+question: "Quais são estas duas atividades do ciclo de vida? (Escolha uma.)"
+options:
+  - { id: a, text: "Operar e dar suporte" }
+  - { id: b, text: "Adquirir e construir" }
+  - { id: c, text: "Descobrir e desenhar" }
+  - { id: d, text: "Transição e entrega" }
+explanation:
+  correct: "Adquirir obtém os componentes e capacidades que o desenho exige. Construir os monta e configura em uma oferta testável."
+  wrong:
+    a: "Nada está real ainda, então operação e suporte não começaram."
+    c: "A demanda já foi descoberta e desenhada em estágios anteriores."
+    d: "Transição e entrega seguem os testes. O cenário é aquisição e montagem."

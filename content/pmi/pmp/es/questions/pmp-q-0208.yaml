@@ -1,0 +1,16 @@
+id: pmp-q-0208
+exam: pmp
+lang: es
+scenario: "La evaluación de impacto muestra que el personal de turno nocturno absorberá entrada extra de datos. El plan del proyecto ignora el hallazgo. La moral y tasas de error del turno nocturno empeoran."
+question: "¿Qué habilitador se violó? (Elija una.)"
+options:
+  - { id: a, text: "Evaluar el impacto del cambio organizacional en el proyecto y determinar acciones requeridas" }
+  - { id: b, text: "Evaluar cultura solo en la iniciación" }
+  - { id: c, text: "Comunicar el cambio más positivamente" }
+  - { id: d, text: "Medir adopción tras la salida en vivo" }
+explanation:
+  correct: "La evaluación de impacto debe determinar acciones requeridas. Ignorar una carga clara del turno nocturno convierte el análisis en decoración."
+  wrong:
+    b: "La evaluación inicial sin seguimiento de acciones fracasa en la tarea."
+    c: "El mensaje positivo sobre una carga real engendra cinismo."
+    d: "Medir después documenta daño en lugar de impedirlo."

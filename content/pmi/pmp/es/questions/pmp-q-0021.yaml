@@ -1,0 +1,16 @@
+id: pmp-q-0021
+exam: pmp
+lang: es
+scenario: "El equipo dice a la gerente del proyecto que la presión del patrocinador por un atajo producirá defectos de los que se les culpará a ellos. La gerente debe llevar esto hacia arriba."
+question: "¿Qué habilitador se ejerce? (Elija una.)"
+options:
+  - { id: a, text: "Resuelva los problemas para el equipo silenciosamente" }
+  - { id: b, text: "Determine el estilo de liderazgo" }
+  - { id: c, text: "Establezca roles claros" }
+  - { id: d, text: "Represente la voz del equipo" }
+explanation:
+  correct: "Representar la voz del equipo ante las partes interesadas es un habilitador explícito, incluidos los mensajes de riesgo ingratos."
+  wrong:
+    a: "Corregir silenciosamente oculta un problema de gobernanza."
+    b: "La elección de estilo es interna. Este acto es representación ascendente."
+    c: "La claridad de roles no lleva el mensaje."

@@ -1,0 +1,16 @@
+id: itil-q-0032
+exam: itil5f
+lang: de
+scenario: "Ein Bauteam konfiguriert ein Arbeitsablauf Werkzeug, erhält aber niemals den Datenfeed, den die Gestaltung annahm. Das Testen besteht auf den Werkzeugbildschirmen und scheitert an echten Fällen."
+question: "Welche Aktivitätsgrenze erklärt den Fehler?"
+options:
+  - { id: a, text: "Der Bau war vollständig, sodass Datenfeeds nur ein Thema des Betriebs sind" }
+  - { id: b, text: "Die Beschaffung war unvollständig. Bauen kann nur zusammensetzen, was die Beschaffung zur Gestaltungsspezifikation gesichert hat" }
+  - { id: c, text: "Gestaltung besitzt die Beschaffung, sodass Bauen schuldlos ist" }
+  - { id: d, text: "Das Testen hätte den fehlenden Feed erfinden sollen" }
+explanation:
+  correct: "Beschaffen sichert Bestandteile zur Gestaltung. Bauen setzt zusammen, was die Beschaffung liefert. Ein fehlender Feed ist eine Beschaffungslücke, die im Bau auftaucht."
+  wrong:
+    a: "Datenfeeds sind von der Gestaltung spezifizierte Bestandteile. Sie gehören in die Beschaffungsplanung vor dem Bau."
+    c: "Gestaltung spezifiziert. Beschaffung besorgt. Bauen setzt zusammen. Beschuldigen Sie die gebrochene Übergabe und nicht eine einzelne Phase."
+    d: "Tests prüfen gegen die Spezifikation. Sie können fehlende Bestandteile nicht herbeizaubern."

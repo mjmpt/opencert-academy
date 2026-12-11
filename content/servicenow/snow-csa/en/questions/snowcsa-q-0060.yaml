@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0060
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Role lists for a user look correct, yet the user cannot update incidents."
+question: "How is effective access proven?"
+options:
+  - { id: a, text: "By impersonating the user where policy allows and completing the update task" }
+  - { id: b, text: "By counting role records on the user and groups" }
+  - { id: c, text: "By asking a colleague with the same roles to try the update" }
+  - { id: d, text: "By exporting the role list to the ticket as final evidence" }
+answer: [a]
+explanation:
+  correct: "Effective access is the union of account state, roles, and object rules. Impersonation proves the outcome."
+  wrong:
+    b: "Ingredients do not prove the combined result."
+    c: "Colleague success may reflect different group memberships or rules."
+    d: "Exports list grants. They do not execute the task as the affected user."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html
+    title: "Managing roles (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create and configure roles that grant specific permissions"]
+  - url: https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html
+    title: "Explore Access Control Lists (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["govern user access to objects such as tables, fields, records"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

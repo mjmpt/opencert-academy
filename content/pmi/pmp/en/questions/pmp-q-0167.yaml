@@ -1,0 +1,37 @@
+---
+id: pmp-q-0167
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Escalation thresholds exist, but a cost breach of twice the threshold is handled locally for months because nobody wants to trigger the forum."
+question: "What governance flaw does this reveal?"
+options:
+  - { id: a, text: "Sponsors prefer surprises" }
+  - { id: b, text: "Thresholds without enforcement culture and reporting duties do not govern" }
+  - { id: c, text: "Thresholds are too precise" }
+  - { id: d, text: "Local handling is always decentralisation working" }
+answer: [b]
+explanation:
+  correct: "Governance is structure plus rules plus reporting and ethics duties that make thresholds bite. Unenforced thresholds are decoration."
+  wrong:
+    a: "Surprises destroy sponsor trust and forecast value."
+    c: "Precision is not the defect. Non-use is."
+    d: "Concealed breach is not devolved authority."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

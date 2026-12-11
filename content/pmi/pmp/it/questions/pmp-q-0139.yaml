@@ -1,0 +1,16 @@
+id: pmp-q-0139
+exam: pmp
+lang: it
+scenario: "Dati storici da tre integrazioni simili e benchmark dei fornitori esistono. La nuova stima ignora entrambi e usa un numero tondo da una riunione."
+question: "Quale abilitante fu saltato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Inserire in baseline la programmazione" }
+  - { id: b, text: "Utilizzare benchmark e dati storici nella stima" }
+  - { id: c, text: "Stimare i compiti di progetto" }
+  - { id: d, text: "Creare una programmazione di progetto" }
+explanation:
+  correct: "Utilizzare benchmark e dati storici è esplicito. I numeri tondi da riunione non portano prove."
+  wrong:
+    a: "Inserire in baseline indovinelli formalizza l'errore."
+    c: "La stima è avvenuta, ma senza l'abilitante delle prove."
+    d: "Una programmazione costruita su indovinelli li eredita."

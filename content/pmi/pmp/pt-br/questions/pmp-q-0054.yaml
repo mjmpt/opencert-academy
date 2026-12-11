@@ -1,0 +1,16 @@
+id: pmp-q-0054
+exam: pmp
+lang: pt-br
+scenario: "Um projeto encerra com entregáveis aceitos, mas o cliente fundamental avalia mal a experiência porque suas expectativas sobre a transição de suporte nunca foram discutidas."
+question: "Qual viabilizador faltou durante a entrega?"
+options:
+  - { id: a, text: "Gerenciar reuniões de envolvimento das partes interessadas" }
+  - { id: b, text: "Planejar canais de comunicação" }
+  - { id: c, text: "Alinhar e manter resultados às expectativas do cliente, incluindo expectativas de transição, ao longo do projeto" }
+  - { id: d, text: "Desenvolver uma visão comum apenas na abertura" }
+explanation:
+  correct: "Gerenciar expectativas cobre a vida inteira, incluindo como os resultados serão apoiados após a aceitação. A visão da abertura sozinha não gerencia expectativas da fase de entrega."
+  wrong:
+    a: "Reuniões de envolvimento sem conteúdo de expectativas perdem o ponto."
+    b: "Canais carregaram mensagens. O alinhamento de resultados estava ausente."
+    d: "A visão definiu direção cedo. A gestão de expectativas devia alinhamento contínuo."

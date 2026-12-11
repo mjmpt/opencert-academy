@@ -1,0 +1,16 @@
+id: pmp-q-0218
+exam: pmp
+lang: id
+scenario: "Tinjauan eksternal dilakukan di inisiasi dan diringkas dalam laporan. Tidak ada yang memiliki pengawasan lingkungan berkelanjutan selama eksekusi."
+question: "Celah fasilitator mana terlihat pada bulan delapan?"
+options:
+  - { id: a, text: "Nilai dampak sekali" }
+  - { id: b, text: "Prioritaskan backlog di perencanaan" }
+  - { id: c, text: "Tinjau berkelanjutan lingkungan eksternal untuk dampak pada lingkup dan backlog" }
+  - { id: d, text: "Survey perubahan di inisiasi" }
+explanation:
+  correct: "Peninjauan berkelanjutan adalah fasilitator berkelanjutan. Snapshot hanya inisiasi meluruh tepat seperti ditunjukkan skenario."
+  wrong:
+    a: "Asesmen sekali jalan tidak dapat lacak lingkungan bergerak."
+    b: "Prioritisasi perencanaan kedaluwarsa tanpa peninjauan."
+    d: "Survei inisiasi terjadi. Kepemilikan kemutakhiran tidak."

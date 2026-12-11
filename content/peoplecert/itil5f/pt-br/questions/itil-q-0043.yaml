@@ -1,0 +1,16 @@
+id: itil-q-0043
+exam: itil5f
+lang: pt-br
+scenario: "Uma central de serviços mede a primeira resposta em minutos e comemora a velocidade, enquanto clientes julgam se os problemas permanecem resolvidos. O número de chamados sobe à medida que contatos repetidos crescem."
+question: "Quais princípios devem corrigir o conjunto de medidas? (Escolha uma.)"
+options:
+  - { id: a, text: "Foque no valor e avance iterativamente com retorno, julgados por resultados e retorno do cliente em vez de apenas velocidade interna" }
+  - { id: b, text: "Otimize e automatize tudo que a central toca" }
+  - { id: c, text: "Apenas colaborar e promover visibilidade" }
+  - { id: d, text: "Mantenha simples medindo um único número" }
+explanation:
+  correct: "Foque no valor recentraliza nos resultados do consumidor. O retorno iterativo com clientes expõe contatos repetidos que as métricas de velocidade escondem."
+  wrong:
+    b: "Automação sem foco no valor apenas produz comportamento errado mais rápido."
+    c: "Colaboração ajuda, mas a correção da medição vem do foco no valor e dos ciclos de retorno."
+    d: "Um único número simples que mede a coisa errada é simplicidade prejudicial."

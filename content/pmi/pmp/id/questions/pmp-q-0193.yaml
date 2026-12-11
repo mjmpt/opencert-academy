@@ -1,0 +1,16 @@
+id: pmp-q-0193
+exam: pmp
+lang: id
+scenario: "Proyek tidak memiliki rencana manajemen risiko. Risiko didiskusikan ad hoc dan dilupakan antar rapat."
+question: "Fasilitator mana datang dulu?"
+options:
+  - { id: a, text: "Pelihara register risiko" }
+  - { id: b, text: "Eksekusi respons risiko segera" }
+  - { id: c, text: "Komunikasikan status risiko" }
+  - { id: d, text: "Kembangkan rencana manajemen risiko definisikan pendekatan, peran, anggaran, waktu, dan kategori" }
+explanation:
+  correct: "Mengembangkan rencana manajemen risiko bersifat fondasional. Tanpa pendekatan dan irama, register dan respons meluruh menjadi anekdot."
+  wrong:
+    a: "Register tanpa rencana menjadi daftar usang."
+    b: "Respons tanpa kriteria rencana bersifat arbitrer."
+    c: "Komunikasi status risiko tak terkelola adalah narasi."

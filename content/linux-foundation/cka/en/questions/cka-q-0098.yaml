@@ -1,0 +1,37 @@
+---
+id: cka-q-0098
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Service DNS name resolves but connections fail immediately."
+question: "Which next layer test separates endpoints from backends?"
+options:
+  - { id: a, text: "List endpoint slices, then curl a pod IP directly" }
+  - { id: b, text: "Restart the ingress controller" }
+  - { id: c, text: "Increase HPA maxReplicas" }
+  - { id: d, text: "Change the StorageClass default" }
+answer: [a]
+explanation:
+  correct: "Endpoint slices verify forwarding targets while direct pod IP curl proves backend reachability independent of Service machinery."
+  wrong:
+    b: "Edge restarts do not diagnose internal endpoint or backend layers."
+    c: "Scaling does not fix selector or port forwarding faults."
+    d: "Storage defaults are unrelated to connection paths."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["NetworkPolicies allow you to specify rules for traffic flow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0147
+exam: pmp
+lang: fr
+scenario: "Des artefacts prolifèrent : quatre suivis, trois registres de risques, deux plans, aucun à jour. Les décisions citent la copie qui convient à la salle."
+question: "Quel facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Arrêter de documenter pour gagner du temps" }
+  - { id: b, text: "Veiller à ce que les artefacts soient créés, revus, mis à jour, documentés et évaluer l'efficacité de la gestion des artefacts" }
+  - { id: c, text: "Créer davantage d'artefacts par sûreté" }
+  - { id: d, text: "Laisser chaque équipe garder son suivi" }
+explanation:
+  correct: "La discipline des artefacts (créés, revus, mis à jour, documentés, accessibles, efficaces) est explicite. Des copies périmées dupliquées détruisent la confiance dans le statut."
+  wrong:
+    a: "Aucune documentation retire la base de preuves."
+    c: "Davantage de copies multiplient la divergence."
+    d: "Des suivis locaux d'équipe sans consolidation recréent le problème."

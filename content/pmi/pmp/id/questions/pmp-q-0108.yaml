@@ -1,0 +1,16 @@
+id: pmp-q-0108
+exam: pmp
+lang: id
+scenario: "Persyaratan volatil dan pemasok tidak dapat mengetahui jumlah akhir. Manajer mengusulkan kontrak harga tetap untuk seluruh lingkup."
+question: "Logika pemilihan kontrak mana berlaku?"
+options:
+  - { id: a, text: "Harga tetap terlepas, untuk transfer semua risiko" }
+  - { id: b, text: "Pilih jenis kontrak cocok ketidakpastian: harga tetap di mana lingkup stabil, bentuk waktu dan material atau penggantian biaya di mana jumlah berevolusi, dengan kontrol per jenis" }
+  - { id: c, text: "Biaya plus tanpa plafon" }
+  - { id: d, text: "Hindari kontrak dan beli ad hoc" }
+explanation:
+  correct: "Memilih jenis kontrak pilihan berarti mencocokkan alokasi risiko dengan kepastian lingkup. Harga tetap pada lingkup volatil memproduksi sengketa atau harga digelembungkan."
+  wrong:
+    a: "Transfer risiko total pada lingkup tak stabil dihargai menghukum atau diperkarakan."
+    c: "Biaya plus tak berplafon menghilangkan disiplin biaya."
+    d: "Beli ad hoc kehilangan leverage dan perlindungan."

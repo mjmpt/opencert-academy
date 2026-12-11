@@ -1,0 +1,16 @@
+id: pmp-q-0101
+exam: pmp
+lang: fr
+scenario: "Un réviseur de sécurité rare est requis par cinq projets dans la même fenêtre de deux semaines. Aucun ne peut déplacer ses dates de conformité."
+question: "Quelle action de gestion des ressources est la meilleure ?"
+options:
+  - { id: a, text: "Optimiser explicitement la disponibilité : prioriser par criticité des échéances, séquencer les revues et ajouter de la capacité ou découpler le périmètre là où les fenêtres ne peuvent pas bouger" }
+  - { id: b, text: "Dire aux cinq projets de s'auto-revoir" }
+  - { id: c, text: "Escalader les cinq au commanditaire pour un vote" }
+  - { id: d, text: "Premier arrivé, premier servi par ordre de courriel" }
+explanation:
+  correct: "Optimiser une disponibilité rare signifie une priorisation et un séquencement explicites, plus des ajustements de capacité ou de périmètre là où la physique ne peut pas plier."
+  wrong:
+    b: "Une auto-revue enfreint le but d'assurance."
+    c: "Des votes du commanditaire ne créent pas des heures de réviseur."
+    d: "Un ordre par courriel est une affectation par accident."

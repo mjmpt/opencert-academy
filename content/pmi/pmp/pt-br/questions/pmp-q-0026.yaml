@@ -1,0 +1,16 @@
+id: pmp-q-0026
+exam: pmp
+lang: pt-br
+scenario: "Um membro da equipe diz: não vou levantar bloqueios de novo, porque da última vez nada aconteceu e eu pareci difícil."
+question: "Qual comportamento de liderança reconstrói isso?"
+options:
+  - { id: a, text: "Pedir ao membro que levante bloqueios por escrito ao patrocinador" }
+  - { id: b, text: "Rodiziar o relato de bloqueios para que ninguém fique exposto" }
+  - { id: c, text: "Agradecer ao membro, agir visivelmente sobre o bloqueio e fechar o loop com a equipe" }
+  - { id: d, text: "Explicar que levantar bloqueios faz parte do trabalho" }
+explanation:
+  correct: "Dar autoridade à equipe significa que as respostas tornam falar seguro e valioso. Ação visível fecha o loop."
+  wrong:
+    a: "Encaminhar ao patrocinador aumenta a exposição em vez da segurança."
+    b: "Rodiziar evita o reparo de confiança que a resposta direta realiza."
+    d: "Lembretes de dever sem resposta ensinam o silêncio."

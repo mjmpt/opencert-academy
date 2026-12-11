@@ -1,0 +1,16 @@
+id: pmp-q-0160
+exam: pmp
+lang: fr
+scenario: "Les ressources sont libérées le lendemain de la mise en production. L'équipe des opérations réceptrice découvre que les seules personnes qui comprennent la configuration sont désormais sur d'autres projets."
+question: "Quel facteur facilitant de clôture a été mal traité ?"
+options:
+  - { id: a, text: "Valider la préparation à la transition, y compris la continuité des connaissances et du personnel, avant de conclure et de libérer les ressources" }
+  - { id: b, text: "Conclure les comptes financiers plus vite" }
+  - { id: c, text: "Obtenir l'approbation d'achèvement plus tôt" }
+  - { id: d, text: "Classer les retours d'expérience plus tôt" }
+explanation:
+  correct: "La validation de préparation inclut la continuité humaine. Une libération prématurée abandonne les opérations exactement comme les vérifications de transition existent pour l'empêcher."
+  wrong:
+    b: "La vitesse financière ne transfère pas de capacité."
+    c: "Une approbation plus tôt sans préparation aggrave l'abandon."
+    d: "Des retours classés ne dotent pas les opérations."

@@ -1,0 +1,16 @@
+id: pmp-q-0201
+exam: pmp
+lang: de
+scenario: "Ein Risiko wird identifiziert, als hoch analysiert und mit Minderung beantwortet. Drei Monate später deuten Auslöser an, die Reaktion wirke nicht."
+question: "Welcher Befähiger führt den Zyklus fort? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Schließen Sie das Risiko, weil eine Reaktion geplant war" }
+  - { id: b, text: "Kommunizieren Sie die ursprüngliche Analyse erneut" }
+  - { id: c, text: "Übertragen Sie das Risiko still an den Betrieb" }
+  - { id: d, text: "Überwachen und steuern Sie Risiken: verfolgen Sie die Reaktionswirksamkeit und analysieren Sie erneut, wenn sich Auslöser entwickeln" }
+explanation:
+  correct: "Überwachen und steuern ist kontinuierlich. Geplante Reaktionen brauchen Wirksamkeitsverfolgung und erneute Analyse, wenn Auslöser feuern."
+  wrong:
+    a: "Eine Reaktion zu planen ist kein Risiko steuern."
+    b: "Veraltete Analyse zu wiederholen ist kein Überwachen."
+    c: "Stille Übertragung gibt die Expositionseigentümerschaft auf."

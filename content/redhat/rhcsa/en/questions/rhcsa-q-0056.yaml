@@ -1,0 +1,36 @@
+---
+id: rhcsa-q-0056
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A post-maintenance boot must prove persistent mounts."
+question: "Which two verifications best prove boot persistence? (Select two.)"
+options:
+  - { id: a, text: "findmnt --verify syntax checking before reboot" }
+  - { id: b, text: "A real reboot followed by findmnt and swapon --show inspection" }
+  - { id: c, text: "mount -a success in the current session alone" }
+  - { id: d, text: "Reading the old fstab from memory" }
+answer: [a, b]
+explanation:
+  correct: "Pre-boot verification plus post-reboot runtime proof is the persistence discipline. Current-session mounts prove runtime only."
+  wrong:
+    c: "mount -a proves syntax and runtime. Boot ordering remains unproven."
+    d: "Memory is not a verification source."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/fstab.5.html
+    title: "fstab manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount"]
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html
+    title: "mount manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount point", "file system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0039
+exam: pmp
+lang: it
+scenario: "Cinquanta stakeholder sono elencati piattamente. Il responsabile deve dare priorità ai workshop questo mese."
+question: "Quale primo passo allinea efficientemente le aspettative? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Chiedere allo sponsor chi conta" }
+  - { id: b, text: "Categorizzare gli stakeholder e identificare le loro aspettative" }
+  - { id: c, text: "Prenotare la stanza più grande disponibile" }
+  - { id: d, text: "Pubblicare il piano di progetto a tutti" }
+explanation:
+  correct: "Allineare le aspettative degli stakeholder inizia categorizzando gli stakeholder e identificando cosa ciascuno attende, così lo sforzo di allineamento mira a differenze reali."
+  wrong:
+    a: "L'opinione dello sponsor integra, ma non sostituisce, categorizzazione e lavoro sulle aspettative."
+    c: "La dimensione della stanza non allinea nulla."
+    d: "Pubblicare piani trasmette senza allineare."

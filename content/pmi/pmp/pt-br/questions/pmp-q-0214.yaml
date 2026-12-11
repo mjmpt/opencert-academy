@@ -1,0 +1,16 @@
+id: pmp-q-0214
+exam: pmp
+lang: pt-br
+scenario: "Um concorrente lança um equivalente mais barato. As previsões de demanda para o produto do projeto despencam dentro de um mês."
+question: "Qual resposta de viabilizador está correta?"
+options:
+  - { id: a, text: "Cortar toda a qualidade para igualar o preço" }
+  - { id: b, text: "Esperar a revisão estratégica anual" }
+  - { id: c, text: "Avaliar o impacto de mercado sobre escopo e backlog, priorizar opções de resposta e revisar continuamente conforme o mercado se move" }
+  - { id: d, text: "Continuar o escopo original inalterado" }
+explanation:
+  correct: "Avaliar mudança de mercado externa e priorizar o backlog é o viabilizador explícito. Escopo inalterado em um mercado movido destrói a credibilidade do caso de valor."
+  wrong:
+    a: "Cortes de qualidade disputam o fundo sem análise."
+    b: "Cadência anual perde movimento mensal de mercado."
+    d: "Escopo inalterado presume que o mercado parou."

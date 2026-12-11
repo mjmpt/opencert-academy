@@ -1,0 +1,16 @@
+id: pmp-q-0062
+exam: pmp
+lang: de
+scenario: "Ein neuer Analyst kommt in ein Supportteam. Die Leitung will kritisches Wissen ohne Chaos teilen."
+question: "Welche Reihenfolge wirkt am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Schicken Sie den Analysten zuerst, das ganze Wiki zu lesen" }
+  - { id: b, text: "Lassen Sie den Analysten einen Monat zuschauen" }
+  - { id: c, text: "Paaren Sie den Analysten mit erfahrenem Personal an echten Fällen und erweitern Sie dann den Umfang, wenn Kompetenz gezeigt wird" }
+  - { id: d, text: "Geben Sie dem Analysten am ersten Tag die volle Ticketwarteschlange" }
+explanation:
+  correct: "Wissen durch betreute Praxis zu sammeln und zu fördern baut Kompetenz fortschreitend und sicher auf."
+  wrong:
+    a: "Lesen allein baut selten betriebliches Urteil auf."
+    b: "Monatelanges Zuschauen verzögert Beitrag ohne Praxisnutzen."
+    d: "Volle Warteschlangen am ersten Tag riskieren Dienst und Zuversicht."

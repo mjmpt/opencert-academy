@@ -1,0 +1,16 @@
+id: pmp-q-0217
+exam: pmp
+lang: es
+scenario: "La exploración regulatoria identifica tres cambios próximos. La capacidad de la cartera cubre replanificación para solo uno este trimestre."
+question: "¿Cómo debe elegir la gerente? (Elija una.)"
+options:
+  - { id: a, text: "Orden alfabético por nombre de regulación" }
+  - { id: b, text: "Primero publicado, primero servido independientemente del impacto" }
+  - { id: c, text: "Aplace los tres al siguiente trimestre" }
+  - { id: d, text: "Evalúe y priorice el impacto en alcance y cartera por consecuencia y plazo, y luego secuencie respuestas" }
+explanation:
+  correct: "Priorizar el impacto en alcance y cartera es explícito. Ordenar por consecuencia y plazo asigna correctamente la escasa capacidad de replanificación."
+  wrong:
+    a: "El orden alfabético es arbitrario."
+    b: "El orden de publicación ignora la consecuencia."
+    c: "Aplazar uniformemente incumple el deber más cercano."

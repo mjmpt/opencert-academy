@@ -1,0 +1,16 @@
+id: pmp-q-0186
+exam: pmp
+lang: pt-br
+scenario: "Uma fila de ambiente de teste bloqueia toda equipe. Os desenvolvedores perdem dois dias por ciclo esperando. O problema foi levantado nas reuniões diárias há um mês, sem ação."
+question: "Qual viabilizador se aplica?"
+options:
+  - { id: a, text: "Deixar as equipes brigarem por slots diariamente" }
+  - { id: b, text: "Adicionar tempo às reuniões diárias para discutir sentimentos" }
+  - { id: c, text: "Avaliar o impacto dos impedimentos, priorizá-los e destacá-los, e aplicar uma estratégia de intervenção para removê-los ou minimizá-los" }
+  - { id: d, text: "Esperar a equipe do ambiente notar" }
+explanation:
+  correct: "Remover impedimentos exige avaliação, priorização, destaque e intervenção. Um mês de menções em reuniões diárias sem intervenção é o modo de falha."
+  wrong:
+    a: "Brigas diárias desperdiçam o recurso escasso."
+    b: "Discussão sem estratégia de intervenção não muda nada."
+    d: "Notar não é intervir."

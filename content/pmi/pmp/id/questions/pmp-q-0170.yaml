@@ -1,0 +1,16 @@
+id: pmp-q-0170
+exam: pmp
+lang: id
+scenario: "Tugas kepatuhan mencakup keamanan, kesehatan dan keselamatan, keberlanjutan, dan regulasi keuangan. Rencana memperlakukannya sebagai satu kewajiban generik."
+question: "Fasilitator mana dibutuhkan?"
+options:
+  - { id: a, text: "Ukur sejauh di akhir" }
+  - { id: b, text: "Analisis konsekuensi jika didenda" }
+  - { id: c, text: "Klasifikasikan kategori kepatuhan dan tugaskan metode, pemilik, dan bukti per kategori" }
+  - { id: d, text: "Konfirmasi persyaratan sekali" }
+explanation:
+  correct: "Mengklasifikasi kategori kepatuhan dan menentukan pendekatan per kategori adalah eksplisit. Bahasa kewajiban generik tidak dapat dieksekusi atau diaudit."
+  wrong:
+    a: "Pengukuran akhir tanpa metode kategori menemukan celah terlambat."
+    b: "Analisis konsekuensi memotivasi tetapi tidak mengorganisasi pekerjaan kepatuhan."
+    d: "Konfirmasi tanpa klasifikasi tetap membiarkan eksekusi samar."

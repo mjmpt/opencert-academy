@@ -1,0 +1,16 @@
+id: pmp-q-0100
+exam: pmp
+lang: fr
+scenario: "La seule spécialiste base de données est réservée à 150 pour cent sur deux projets. Les deux projets découvrent la collision la même semaine."
+question: "Quel facteur facilitant doit prévenir la récurrence ?"
+options:
+  - { id: a, text: "Gérer et optimiser les besoins et la disponibilité des ressources à travers les projets, en nivelant les affectations par rapport à la capacité" }
+  - { id: b, text: "Demander à la spécialiste de travailler plus vite" }
+  - { id: c, text: "Cacher la surallocation jusqu'aux revues" }
+  - { id: d, text: "Retirer un projet du portefeuille" }
+explanation:
+  correct: "Optimiser les besoins et la disponibilité est le facteur explicite. Une affectation consciente de la capacité empêche une double réservation invisible."
+  wrong:
+    b: "La vitesse ne crée pas de capacité."
+    c: "Une dissimulation garantit une collision."
+    d: "Un retrait du portefeuille est disproportionné par rapport à un correctif d'affectation."

@@ -1,0 +1,37 @@
+---
+id: cka-q-0037
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Replicas flap up and down rapidly as load oscillates around the target."
+question: "Which HPA behaviour field addresses scale down churn?"
+options:
+  - { id: a, text: "maxReplicas increase" }
+  - { id: b, text: "Scale down stabilisation window in behaviour specification" }
+  - { id: c, text: "Higher CPU target percentage only" }
+  - { id: d, text: "Removing minReplicas entirely" }
+answer: [b]
+explanation:
+  correct: "Stabilisation delays scale down decisions so transient dips do not shrink the fleet repeatedly."
+  wrong:
+    a: "Raising the cap permits wider flapping amplitudes."
+    c: "Target changes shift equilibrium but do not add temporal damping."
+    d: "Removing the floor risks availability during trough rendering flap worse."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

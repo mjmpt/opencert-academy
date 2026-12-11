@@ -1,0 +1,16 @@
+id: pmp-q-0074
+exam: pmp
+lang: fr
+scenario: "La complexité et l'ampleur sont évaluées comme élevées : quarante fournisseurs, trois régulateurs, une demande volatile. Le responsable propose un plan prédictif détaillé unique pour tout."
+question: "Qu'est-ce qui cloche dans la réponse d'évaluation ?"
+options:
+  - { id: a, text: "La complexité signifie qu'aucun plan n'est possible" }
+  - { id: b, text: "Les fournisseurs devraient chacun faire des plans indépendants" }
+  - { id: c, text: "Rien. Les plans prédictifs passent indéfiniment à l'échelle" }
+  - { id: d, text: "Une complexité élevée plaide pour un plan intégré qui sélectionne des approches par composante, séquence les dépendances et garde des plans subsidiaires consolidés" }
+explanation:
+  correct: "Évaluer les besoins, la complexité et l'ampleur, puis recommander une approche. Une complexité élevée exige un plan intégré avec des approches adaptées et une gestion consolidée des dépendances."
+  wrong:
+    a: "Aucun plan abandonne l'intégration."
+    b: "Des plans fournisseurs indépendants recréent l'échec d'intégration."
+    c: "Un plan rigide unique se brise sur des bords volatils."

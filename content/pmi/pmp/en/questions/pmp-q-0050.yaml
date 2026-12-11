@@ -1,0 +1,37 @@
+---
+id: pmp-q-0050
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Expectations were aligned in January. By June, user behaviour shows they now expect mobile access that the original agreement excluded."
+question: "Which enabler applies?"
+options:
+  - { id: a, text: "Treat mobile expectation as scope creep and reject it" }
+  - { id: b, text: "Survey satisfaction annually only" }
+  - { id: c, text: "Monitor expectations and respond as needed, revisiting alignment with evidence of changed behaviour" }
+  - { id: d, text: "Hold the January agreement as permanent truth" }
+answer: [c]
+explanation:
+  correct: "Expectations evolve. Monitoring behaviour and responding keeps outcomes aligned to current customer reality."
+  wrong:
+    a: "Rejection without dialogue wastes a market signal."
+    b: "Annual surveys detect drift a year late."
+    d: "Frozen agreements misdescribe living services."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

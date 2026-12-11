@@ -1,0 +1,37 @@
+---
+id: pmp-q-0139
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Historical data from three similar integrations and vendor benchmarks exist. The new estimate ignores both and uses a round number from a meeting."
+question: "Which enabler was skipped?"
+options:
+  - { id: a, text: "Baseline the schedule" }
+  - { id: b, text: "Utilize benchmarks and historical data in estimating" }
+  - { id: c, text: "Estimate project tasks" }
+  - { id: d, text: "Create a project schedule" }
+answer: [b]
+explanation:
+  correct: "Utilising benchmarks and historical data is explicit. Round meeting numbers carry no evidence."
+  wrong:
+    a: "Baselining guesses formalises error."
+    c: "Estimating happened, but without the evidence enabler."
+    d: "A schedule built on guesses inherits them."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0078
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Related customisations must move from development to test together for one change."
+question: "Which vehicle groups them?"
+options:
+  - { id: a, text: "A knowledge article describing the changes for manual retyping" }
+  - { id: b, text: "A new administrator account copied between instances" }
+  - { id: c, text: "A dashboard screenshot attached to the change ticket" }
+  - { id: d, text: "An update set capturing the related configuration changes under one name" }
+answer: [d]
+explanation:
+  correct: "An update set is a group of configuration changes that can be moved from one instance to another."
+  wrong:
+    a: "Articles document intent. They do not carry configuration records."
+    b: "Accounts are personal identity objects, not promotion vehicles."
+    c: "Screenshots prove appearance, not portable configuration."
+sources:
+  - url: https://www.servicenow.com/docs/r/application-development/system-update-sets/system-update-sets.html
+    title: "System update sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["group of configuration changes that can be moved from one instance to another"]
+  - url: https://www.servicenow.com/docs/r/application-development/business-rules-and-script-includes.html
+    title: "Business rules and script includes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["server-side scripts that execute during CRUD (create, read, update, delete) operations on records", "reusable server-side JavaScript functions or classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

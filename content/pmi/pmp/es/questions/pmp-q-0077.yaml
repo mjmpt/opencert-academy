@@ -1,0 +1,15 @@
+id: pmp-q-0077
+exam: pmp
+lang: es
+scenario: "Un plan integrado se redacta a partir de planes separados de equipos solo engrapados. Las dependencias entre equipos son contradictorias y el valor del negocio se afirma, nunca se comprueba."
+question: "¿Qué dos acciones habilitadoras corrigen esto? (Elija dos.)"
+options:
+  - { id: a, text: "Estime el esfuerzo de trabajo y los requisitos de recursos por componente contra el cronograma consolidado" }
+  - { id: b, text: "Publique cada plan de equipo por separado para preservar la autonomía" }
+  - { id: c, text: "Elimine el plan consolidado y permita que los equipos se coordinen solos" }
+  - { id: d, text: "Evalúe los planes consolidados en busca de dependencias, vacíos y valor continuo del negocio" }
+explanation:
+  correct: "La evaluación consolidada de dependencias, vacíos y valor, respaldada por estimaciones de esfuerzo y recursos, es la disciplina de planificación integrada. La publicación separada y la autocoordinación recrean el problema de la grapa."
+  wrong:
+    b: "Los planes separados preservan exactamente las contradicciones encontradas."
+    c: "La autocoordinación sin integración repite el fracaso."

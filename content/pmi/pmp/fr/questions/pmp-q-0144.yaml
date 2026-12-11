@@ -1,0 +1,16 @@
+id: pmp-q-0144
+exam: pmp
+lang: fr
+scenario: "L'analyse montre un IPD de 0,85. L'équipe répond en compressant chaque activité également, y compris des non critiques assorties de marge."
+question: "Quelle réponse d'analyse du calendrier est correcte ?"
+options:
+  - { id: a, text: "Analyser la variation du calendrier sur le chemin critique et récupérer là, tout en gérant explicitement la marge" }
+  - { id: b, text: "Compresser tout également est le plus équitable" }
+  - { id: c, text: "Ignorer l'IPD parce que les équipes agiles s'auto-organisent" }
+  - { id: d, text: "Rebaseliner pour effacer la variance" }
+explanation:
+  correct: "Analyser la variation du calendrier cible le chemin critique. Une compression égale gaspille des ressources sur des activités avec marge et ajoute souvent du risque."
+  wrong:
+    b: "Une compression égale brûle le budget sans déplacer le jalon."
+    c: "Un IPD de 0,85 est un signal de gouvernance exigeant une analyse de récupération."
+    d: "Rebaseliner pour effacer la variance détruit la mesure."

@@ -1,0 +1,16 @@
+id: pmp-q-0191
+exam: pmp
+lang: pt-br
+scenario: "Um impedimento precisa que a diretora de finanças libere fundos, mas o gerente de projeto hesita em envolvê-la porque a soma é pequena."
+question: "Qual viabilizador se aplica?"
+options:
+  - { id: a, text: "Pedir aos desenvolvedores que contornem indefinidamente" }
+  - { id: b, text: "Determinar e aplicar uma estratégia de intervenção com as partes interessadas relevantes, incluindo escalonamento onde a autoridade está fora da equipe" }
+  - { id: c, text: "Esperar até o valor ficar grande" }
+  - { id: d, text: "Pagar do orçamento da equipe, sem autoridade" }
+explanation:
+  correct: "A estratégia de intervenção inclui envolver quem detém a autoridade necessária, proporcional ao impacto e não ao tamanho da soma."
+  wrong:
+    a: "Contornos permanentes institucionalizam o bloqueio."
+    c: "Bloqueios pequenos, com autoridade de chave única, sustentam atrasos desproporcionais."
+    d: "Pagar sem autorização viola a governança financeira."

@@ -1,0 +1,16 @@
+id: itil-q-0057
+exam: itil5f
+lang: it
+scenario: "Un modello di metriche chiede il termine che copre le misure che mostrano se una pratica riesce, accanto alle misure grezze stesse."
+question: "Scriva il termine abbinato a metric in practice success factors: ____"
+options:
+  - { id: a, text: "Critical success factor" }
+  - { id: b, text: "Incident" }
+  - { id: c, text: "Prototype" }
+  - { id: d, text: "Warranty" }
+explanation:
+  correct: "Una metrica è una misurazione. Un fattore critico di successo (critical success factor) è la condizione o misura che indica che gli obiettivi della pratica vengono raggiunti."
+  wrong:
+    b: "Un incidente è un evento di fallimento operativo, non una misura di successo."
+    c: "Un prototipo prova una progettazione. Non è un termine di metrica di pratica."
+    d: "La warranty riguarda l'assicurazione del servizio. Il termine abbinato a metric è critical success factor."

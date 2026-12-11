@@ -1,0 +1,16 @@
+id: pmp-q-0191
+exam: pmp
+lang: es
+scenario: "Un impedimento necesita que la directora de finanzas libere fondos, pero la gerente del proyecto duda en involucrarla porque el monto es pequeño."
+question: "¿Qué habilitador aplica? (Elija una.)"
+options:
+  - { id: a, text: "Pida a los desarrolladores que lo rodeen indefinidamente" }
+  - { id: b, text: "Determine y aplique una estrategia de intervención con las partes interesadas relevantes, incluida la escalada donde la autoridad reside fuera del equipo" }
+  - { id: c, text: "Espere hasta que el monto se vuelva grande" }
+  - { id: d, text: "Pague desde el presupuesto del equipo sin autoridad" }
+explanation:
+  correct: "La estrategia de intervención incluye comprometer a quien posee la autoridad necesaria, proporcional al impacto más que al tamaño del monto."
+  wrong:
+    a: "Las alternativas permanentes institucionalizan el bloqueo."
+    c: "Los bloqueos pequeños con autoridad de llave única sostienen retrasos desproporcionados."
+    d: "Pagar sin autorización incumple la gobernanza financiera."

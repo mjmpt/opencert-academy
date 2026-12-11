@@ -1,0 +1,16 @@
+id: pmp-q-0146
+exam: pmp
+lang: fr
+scenario: "Le reporting de statut montre un pourcentage d'achèvement copié des opinions des propriétaires de tâches. Les prévisions financières contredisent chaque semaine les affirmations de livraison."
+question: "Quel facteur facilitant de statut manque ?"
+options:
+  - { id: a, text: "Évaluer la progression actuelle" }
+  - { id: b, text: "Adapter les artefacts nécessaires" }
+  - { id: c, text: "Élaborer des indicateurs et une analyse du projet assortis d'une réconciliation aux preuves financières et de livraison" }
+  - { id: d, text: "Communiquer le statut du projet" }
+explanation:
+  correct: "Évaluer le statut commence par des indicateurs, une analyse et une réconciliation. Un pourcentage d'achèvement d'opinion ne se réconcilie à rien."
+  wrong:
+    a: "Une évaluation de progression exige d'abord des indicateurs fiables."
+    b: "L'adaptation des artefacts ne corrige pas la validité des mesures."
+    d: "Communiquer des chiffres non réconciliés répand la confusion plus vite."

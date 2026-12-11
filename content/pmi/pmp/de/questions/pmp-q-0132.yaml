@@ -1,0 +1,16 @@
+id: pmp-q-0132
+exam: pmp
+lang: de
+scenario: "Nachhaltigkeitsanforderungen verlangen energiearme Unterbringung. Der Qualitätsplan behandelt Energieverbrauch als Betriebsdetail außerhalb des Qualitätsumfangs."
+question: "Welcher Schwerpunkt der ECO von 2026 greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verwalten Sie Qualitätskosten und Nachhaltigkeit zusammen innerhalb der Qualitätsplanung" }
+  - { id: b, text: "Qualität deckt nur Fehler ab, Nachhaltigkeit ist für immer getrennt" }
+  - { id: c, text: "Nachhaltigkeit gehört nur zur Beschaffung" }
+  - { id: d, text: "Ignorieren Sie Energie bis zur Prüfung" }
+explanation:
+  correct: "Die ECO von 2026 stellt Nachhaltigkeit innerhalb des Qualitätsmanagements neben die Qualitätskosten. Energieleistung ist hier ein Qualitätsmerkmal."
+  wrong:
+    b: "Denken in Silos erzeugt das Versagen neu, das das Update adressiert."
+    c: "Beschaffung handhabt Versorgung. Qualität verantwortet Merkmale einschließlich Nachhaltigkeit."
+    d: "Späte Prüfentdeckung ist der teure Weg."

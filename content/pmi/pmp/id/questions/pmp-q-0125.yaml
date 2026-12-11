@@ -1,0 +1,16 @@
+id: pmp-q-0125
+exam: pmp
+lang: id
+scenario: "Perkiraan menunjukkan dana habis sebulan sebelum pembayaran tonggak kontraktual, meski anggaran total cukup setiap tahun."
+question: "Praktik keuangan mana menangkap ini?"
+options:
+  - { id: a, text: "Laporkan total tahunan saja" }
+  - { id: b, text: "Pinjam dari kontinjensi diam diam" }
+  - { id: c, text: "Tunda tonggak" }
+  - { id: d, text: "Antisipasi tantangan keuangan masa depan seperti waktu arus kas, bukan hanya total" }
+explanation:
+  correct: "Mengantisipasi tantangan keuangan mencakup waktu dan bentuk arus kas. Kecukupan tahunan tetap dapat menyembunyikan tebing bulanan."
+  wrong:
+    a: "Total tahunan menutupi tebing intra tahun."
+    b: "Pinjam diam melanggar tata kelola cadangan."
+    c: "Menunda tonggak memiliki konsekuensi kontraktual yang ingin dihindari perkiraan."

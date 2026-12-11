@@ -1,0 +1,15 @@
+id: pmp-q-0077
+exam: pmp
+lang: de
+scenario: "Ein integrierter Plan wird aus getrennten Teamplänen zusammengetackert entworfen. Abhängigkeiten zwischen Teams sind widersprüchlich und Geschäftswert wird behauptet, nie geprüft."
+question: "Welche zwei Befähigerhandlungen beheben das? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Schätzen Sie Arbeitsaufwand und Ressourcenanforderungen pro Komponente gegen den zusammengefassten Zeitplan" }
+  - { id: b, text: "Veröffentlichen Sie jeden Teamplan getrennt, um Autonomie zu bewahren" }
+  - { id: c, text: "Entfernen Sie den zusammengefassten Plan und lassen Sie Teams sich selbst koordinieren" }
+  - { id: d, text: "Bewerten Sie zusammengefasste Pläne auf Abhängigkeiten, Lücken und fortbestehenden Geschäftswert" }
+explanation:
+  correct: "Zusammengefasste Bewertung auf Abhängigkeiten, Lücken und Wert, gestützt durch Aufwands und Ressourcenschätzungen, ist die Disziplin integrierter Planung. Getrennte Veröffentlichung und Selbstkoordination erzeugen das Heftproblem erneut."
+  wrong:
+    b: "Getrennte Pläne bewahren genau die gefundenen Widersprüche."
+    c: "Selbstkoordination ohne Integration wiederholt das Versagen."

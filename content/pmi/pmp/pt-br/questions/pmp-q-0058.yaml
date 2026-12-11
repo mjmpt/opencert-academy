@@ -1,0 +1,16 @@
+id: pmp-q-0058
+exam: pmp
+lang: pt-br
+scenario: "Após uma reorganização, duas equipes duplicam trabalho porque nenhuma sabe que a outra construiu um componente reutilizável."
+question: "Qual viabilizador de conhecimento faltou?"
+options:
+  - { id: a, text: "Reunir conhecimento apenas no encerramento" }
+  - { id: b, text: "Planejar canais de comunicação" }
+  - { id: c, text: "Fomentar um ambiente de transferência de conhecimento entre equipes" }
+  - { id: d, text: "Identificar o conhecimento crítico" }
+explanation:
+  correct: "Um ambiente de transferência (vitrines compartilhadas, artefatos pesquisáveis, rituais de demo) evita a duplicação silenciosa. Identificar sozinho não conecta equipes."
+  wrong:
+    a: "Compartilhar apenas no encerramento é tarde demais para as perdas de duplicação."
+    b: "Canais carregam mensagens. Ambientes moldam hábitos de compartilhamento."
+    d: "Saber o que importa não o move entre equipes."

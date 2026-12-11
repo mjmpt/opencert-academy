@@ -1,0 +1,16 @@
+id: pmp-q-0065
+exam: pmp
+lang: es
+scenario: "Los circuitos de retroalimentación están ausentes: el equipo publica planes, las partes interesadas divergen silenciosamente y la desalineación aflora en la entrega como salidas rechazadas."
+question: "¿Qué habilitador de comunicación debe establecerse? (Elija una.)"
+options:
+  - { id: a, text: "Publicar planes más formalmente" }
+  - { id: b, text: "Aumentar las aprobaciones de gobernanza" }
+  - { id: c, text: "Centralizar toda la comunicación mediante la gerente del proyecto" }
+  - { id: d, text: "Establecer un circuito de retroalimentación para que las respuestas de partes interesadas moldeen visiblemente planes e informes" }
+explanation:
+  correct: "Establecer circuitos de retroalimentación es un habilitador explícito. Sin respuestas que moldeen planes, la divergencia permanece oculta hasta que la entrega fracasa."
+  wrong:
+    a: "La publicación formal sin retroalimentación repite el silencio."
+    b: "Más aprobaciones ralentizan la salida sin escuchar."
+    c: "Centralizar crea cuellos de botella y todavía carece de escucha."

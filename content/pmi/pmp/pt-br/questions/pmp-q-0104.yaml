@@ -1,0 +1,16 @@
+id: pmp-q-0104
+exam: pmp
+lang: pt-br
+scenario: "Os requisitos crescem trinta por cento no meio do projeto, mas o plano de recursos ainda mostra o tamanho original da equipe. Esgotamento e defeitos sobem."
+question: "Qual resposta de viabilizador está correta?"
+options:
+  - { id: a, text: "Replanejar recursos com base nos requisitos revisados e otimizar a disponibilidade contra a nova demanda" }
+  - { id: b, text: "Exigir que a mesma equipe absorva o crescimento silenciosamente" }
+  - { id: c, text: "Cortar testes para proteger datas" }
+  - { id: d, text: "Esperar o ciclo anual de planejamento" }
+explanation:
+  correct: "Planejar recursos é contínuo: requisitos revisados exigem planos de recursos revisados e otimização."
+  wrong:
+    b: "Absorção silenciosa converte crescimento em falha de qualidade."
+    c: "Cortar testes protege datas sacrificando resultados."
+    d: "Ciclos anuais são lentos demais para mudança no meio do projeto."

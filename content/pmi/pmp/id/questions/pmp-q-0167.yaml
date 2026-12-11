@@ -1,0 +1,16 @@
+id: pmp-q-0167
+exam: pmp
+lang: id
+scenario: "Ambang eskalasi ada, tetapi pelanggaran biaya dua kali ambang ditangani lokal berbulan bulan karena tidak ada yang ingin memicu forum."
+question: "Cacat tata kelola apa mengungkap ini?"
+options:
+  - { id: a, text: "Sponsor menyukai kejutan" }
+  - { id: b, text: "Ambang tanpa budaya penegakan dan tugas pelaporan tidak mengatur" }
+  - { id: c, text: "Ambang terlalu presisi" }
+  - { id: d, text: "Penanganan lokal selalu desentralisasi bekerja" }
+explanation:
+  correct: "Tata kelola adalah struktur plus aturan plus tugas pelaporan dan etika yang membuat ambang menggigit. Ambang tak ditegakkan adalah dekorasi."
+  wrong:
+    a: "Kejutan menghancurkan kepercayaan sponsor dan nilai perkiraan."
+    c: "Presisi bukan cacatnya. Tidak digunakan adalah cacatnya."
+    d: "Pelanggaran tersembunyi bukan kewenangan terdelegasi."

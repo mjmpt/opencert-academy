@@ -1,0 +1,39 @@
+---
+id: cka-q-0020
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.5]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The kubelet CRI socket path for containerd must be identified in configuration."
+question: "Type the standard containerd CRI socket path: ____"
+options:
+  - { id: a, text: "/run/containerd/containerd.sock" }
+  - { id: b, text: "/var/run/docker.sock" }
+  - { id: c, text: "/run/crio/crio.sock" }
+  - { id: d, text: "/etc/kubernetes/kubelet.conf" }
+answer: [a]
+accept:
+  - "/run/containerd/containerd.sock"
+explanation:
+  correct: "containerd exposes its CRI socket at /run/containerd/containerd.sock by default."
+  wrong:
+    b: "docker.sock is the legacy Docker daemon socket, not the containerd CRI endpoint here."
+    c: "crio.sock belongs to CRI-O runtime installations."
+    d: "kubelet.conf is a kubelet configuration file path, not a runtime socket."
+sources:
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

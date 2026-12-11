@@ -1,0 +1,36 @@
+---
+id: sfadmin-q-0012
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new custom object is designed for borrower tracking with dates, conditions, and account links."
+question: "Which two design choices protect data quality? (Select two.)"
+options:
+  - { id: a, text: "Narrow field types such as date and picklist where rules are known" }
+  - { id: b, text: "Required fields only where a business owner states the reason" }
+  - { id: c, text: "Text fields for every attribute to maximise flexibility" }
+  - { id: d, text: "Required marking on every field to force complete data" }
+answer: [a, b]
+explanation:
+  correct: "Narrow types prevent invalid data at entry, and reasoned required fields enforce only genuine business needs."
+  wrong:
+    c: "Unconstrained text accepts invalid dates and variant spellings that corrupt reports."
+    d: "Marking everything required blocks legitimate saves and pushes users to notes fields."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

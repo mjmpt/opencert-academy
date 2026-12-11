@@ -1,0 +1,16 @@
+id: pmp-q-0022
+exam: pmp
+lang: it
+scenario: "Un team multifunzionale include un data scientist, un lead di supporto e due sviluppatori nuovi nel dominio. I piani anticipati ignorano i modelli di incidenti del lead di supporto."
+question: "Quale comportamento di leadership corregge questo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Chiedere al lead di supporto di sottoporre ticket invece" }
+  - { id: b, text: "Semplificare il team ai soli sviluppatori" }
+  - { id: c, text: "Supportare le esperienze, competenze e prospettive varie del team attirando attivamente ciascuna disciplina nelle decisioni" }
+  - { id: d, text: "Rimettersi alla disciplina di maggioranza" }
+explanation:
+  correct: "Valorizzare esperienze varie è un abilitante esplicito. Attirare attivamente le discipline nelle decisioni cattura la conoscenza sugli incidenti prima che la progettazione si impegni."
+  wrong:
+    a: "La sottoposizione di ticket è più lenta e più debole della partecipazione."
+    b: "Rimuovere le discipline distrugge la copertura di cui il progetto necessita."
+    d: "La regola di maggioranza spreca competenza di minoranza che il progetto ha pagato."

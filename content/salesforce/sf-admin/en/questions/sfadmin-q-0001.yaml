@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0001
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance reports that amounts in euros and dollars are summed together on the pipeline report totals."
+question: "Which layer should the administrator examine first?"
+options:
+  - { id: a, text: "Currency setup, including record currencies and conversion handling in reporting" }
+  - { id: b, text: "Each users locale date format" }
+  - { id: c, text: "The fiscal year start month" }
+  - { id: d, text: "Search settings for the Opportunity object" }
+answer: [a]
+explanation:
+  correct: "Totals mixing currencies point at currency handling, not display formats or periods. Amounts must be comparable before sums mean anything."
+  wrong:
+    b: "Locale formats change how dates and numbers display for one user. They do not convert currency values in totals."
+    c: "Fiscal periods regroup amounts by time. They do not mix currencies within a sum."
+    d: "Search settings affect discoverability. They do not change report aggregation."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0187
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Impediments include a missing licence, a slow approval, and a broken build server. The team can only attack one this week."
+question: "Which selection logic fits the ECO?"
+options:
+  - { id: a, text: "Attack all three superficially" }
+  - { id: b, text: "Prioritise and highlight the impediment with highest impact on objectives, apply the intervention, and reassess continually" }
+  - { id: c, text: "Pick the easiest to complain about" }
+  - { id: d, text: "Rotate impediments weekly for fairness" }
+answer: [b]
+explanation:
+  correct: "Prioritisation by impact with continual reassessment is explicit. Fairness rotation spends scarce intervention capacity where it matters least."
+  wrong:
+    a: "Superficial attention removes none."
+    c: "Ease of complaint is not impact."
+    d: "Rotation ignores criticality."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

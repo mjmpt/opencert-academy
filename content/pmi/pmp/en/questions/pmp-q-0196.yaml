@@ -1,0 +1,37 @@
+---
+id: pmp-q-0196
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A risk response plan exists for a key supplier risk: qualify a second source. Six weeks pass and no qualification activity occurs while exposure grows."
+question: "Which enabler failed?"
+options:
+  - { id: a, text: "Execute the risk management plan (carry out agreed responses on schedule)" }
+  - { id: b, text: "Monitor and control risks" }
+  - { id: c, text: "Maintain the risk register" }
+  - { id: d, text: "Communicate risk status" }
+answer: [a]
+explanation:
+  correct: "Executing the plan is explicit. Unimplemented responses leave exposure exactly where analysis found it."
+  wrong:
+    b: "Monitoring would detect drift, but the scenario defect is non-execution."
+    c: "Register maintenance records the risk. It does not mitigate it."
+    d: "Status communication reports inaction accurately without fixing it."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

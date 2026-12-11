@@ -1,0 +1,16 @@
+id: itil-q-0031
+exam: itil5f
+lang: de
+scenario: "Eine Servicegestaltung ist genehmigt. Das Team beschafft nun Lizenzen, Hardware und eine Lieferantenplattform und setzt dann das Angebot zum Testen zusammen und konfiguriert es."
+question: "Welche zwei Aktivitäten im Lebenszyklus sind dies?"
+options:
+  - { id: a, text: "Betreiben und unterstützen" }
+  - { id: b, text: "Beschaffen und bauen" }
+  - { id: c, text: "Entdecken und gestalten" }
+  - { id: d, text: "Überführen und liefern" }
+explanation:
+  correct: "Beschaffen besorgt die Bestandteile und Fähigkeiten, die die Gestaltung erfordert. Bauen setzt sie zu einem testbaren Angebot zusammen und konfiguriert sie."
+  wrong:
+    a: "Noch ist nichts gültig, sodass Betrieb und Support noch nicht begonnen haben."
+    c: "Nachfrage wurde bereits in früheren Phasen entdeckt und gestaltet."
+    d: "Überführung und Lieferung folgen dem Testen. Das Szenario ist Beschaffung und Zusammensetzung."

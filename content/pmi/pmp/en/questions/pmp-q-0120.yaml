@@ -1,0 +1,37 @@
+---
+id: pmp-q-0120
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance asks for monthly forecast packs showing spend to date, committed costs, and variance commentary. The team sends bank statements."
+question: "Which enabler is missing?"
+options:
+  - { id: a, text: "Plan financial reporting aligned to governance needs" }
+  - { id: b, text: "Analyse financial needs" }
+  - { id: c, text: "Manage reserves" }
+  - { id: d, text: "Monitor variations" }
+answer: [a]
+explanation:
+  correct: "Planning financial reporting is explicit. Statements are raw data, not governed reporting."
+  wrong:
+    b: "Needs were funded. Reporting format is the defect."
+    c: "Reserves exist but go unreported in decision form."
+    d: "Variations cannot be monitored from raw statements alone."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0213
+exam: pmp
+lang: de
+scenario: "Eine neue Regulierung wird ändern, was das Projekt im nächsten Quartal liefern muss. Das Backlog spiegelt weiterhin die Regeln des letzten Quartals."
+question: "Welche Befähigerreihenfolge greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Beenden Sie zuerst das Backlog und passen Sie dann an" }
+  - { id: b, text: "Ignorieren Sie Regulierungen bis zur Durchsetzung" }
+  - { id: c, text: "Bauen Sie das ganze Projekt sofort neu auf" }
+  - { id: d, text: "Überblicken Sie externe Änderungen, bewerten und priorisieren Sie die Wirkung auf Umfang und Backlog und prüfen Sie kontinuierlich" }
+explanation:
+  correct: "Änderungen der externen Umgebung zu evaluieren bedeutet zu überblicken, die Backlogwirkung zu priorisieren und kontinuierlich zu prüfen. Zuerst beenden verschwendet Aufwand an entwertetem Umfang."
+  wrong:
+    a: "Entwerteten Umfang zu liefern ist Verschwendung, verkleidet als Loyalität."
+    b: "Durchsetzungspflichten zu ignorieren ist Nichtcomplianceplanung."
+    c: "Totaler Neuaufbau ohne priorisierte Wirkungsanalyse schießt über das Ziel hinaus."

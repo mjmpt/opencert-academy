@@ -1,0 +1,16 @@
+id: pmp-q-0180
+exam: pmp
+lang: es
+scenario: "Tres cambios están pendientes. Las partes interesadas siguen preguntando qué ocurrió con el suyo, aprobado hace dos semanas sin efecto visible."
+question: "¿Qué habilitador aborda la confusión? (Elija una.)"
+options:
+  - { id: a, text: "Comunique el estado de cambios propuestas e implemente cambios aprobados con efecto rastreable" }
+  - { id: b, text: "Apruebe menos cambios" }
+  - { id: c, text: "Oculte los cambios pendientes hasta la implementación" }
+  - { id: d, text: "Permita que cada solicitante rastree su propio cambio" }
+explanation:
+  correct: "Comunicar el estado del cambio más la trazabilidad implementada es explícito. Las aprobaciones invisibles destruyen la confianza en el control."
+  wrong:
+    b: "Menos aprobaciones no explican las pendientes."
+    c: "Ocultar elementos pendientes repite la confusión."
+    d: "El autorrastreo fragmenta el registro único de control."

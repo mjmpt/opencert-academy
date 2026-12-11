@@ -1,0 +1,16 @@
+id: pmp-q-0207
+exam: pmp
+lang: es
+scenario: "Un sistema nuevo cambiará cómo trabaja una sala hospitalaria, pero nadie ha evaluado la cultura de la sala, los temores de carga laboral o la disposición."
+question: "¿Qué habilitador de cambio organizacional va primero? (Elija una.)"
+options:
+  - { id: a, text: "Medir adopción al cierre" }
+  - { id: b, text: "Evaluar la cultura organizacional y valorar el impacto del cambio en las partes interesadas y el proyecto" }
+  - { id: c, text: "Publicar la fecha de salida en vivo" }
+  - { id: d, text: "Capacitar al personal en las pantallas nuevas" }
+explanation:
+  correct: "Apoyar el cambio organizacional empieza con evaluación cultural y de impacto. Capacitar y fechar sin comprender el impacto pierde el sistema humano."
+  wrong:
+    a: "Medir al cierre llega después de que la resistencia hizo su daño."
+    c: "Las fechas anuncian. No evalúan disposición."
+    d: "Capacitar antes del análisis de impacto puede capacitar para el cambio equivocado."

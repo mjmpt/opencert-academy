@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0072
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Platform patch levels vary wildly across the estate and audit cannot answer coverage."
+question: "What should the administrator maintain?"
+options:
+  - { id: a, text: "A verbal assurance that all instances patch themselves automatically" }
+  - { id: b, text: "Patch notes filed only for instances that had incidents" }
+  - { id: c, text: "One production patch date applied to every instance without testing" }
+  - { id: d, text: "A patch level inventory per instance with scheduled tested patch windows" }
+answer: [d]
+explanation:
+  correct: "Install patches as soon as possible on tested windows, tracked per instance for audit coverage."
+  wrong:
+    a: "Instances do not patch themselves into compliance by assurance."
+    b: "Incident driven records miss the quiet unpatched majority."
+    c: "Untested simultaneous patching trades audit order for outage risk."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-security/security-center/sec-center-v2.html
+    title: "Security Center (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["tools that help your organization maintain the security of your ServiceNow"]
+  - url: https://www.servicenow.com/docs/r/platform-security/security-center/best-practices.html
+    title: "General security guidelines (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Shared Responsibility Model defines the partnership"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

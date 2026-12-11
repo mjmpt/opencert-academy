@@ -1,0 +1,16 @@
+id: pmp-q-0008
+exam: pmp
+lang: pt-br
+scenario: "Durante a abertura, um gerente de projeto deve escolher como iniciar a discussão da visão com onze partes interessadas que detêm quatro definições diferentes de sucesso."
+question: "Qual abertura é a mais eficaz?"
+options:
+  - { id: a, text: "Apresentar a visão preferida do gerente para ratificação" }
+  - { id: b, text: "Ajudar a garantir uma visão compartilhada com as partes interessadas fundamentais, elicitando primeiro suas definições de sucesso e depois construindo uma formulação comum" }
+  - { id: c, text: "Pular as definições e começar pelo plano de entrega" }
+  - { id: d, text: "Registrar as quatro definições como visões igualmente válidas" }
+explanation:
+  correct: "O primeiro viabilizador é ajudar a garantir uma visão compartilhada com as partes interessadas fundamentais. Elicitar primeiro as definições faz emergir a divergência antes que a formulação seja fixada."
+  wrong:
+    a: "Apresentar uma visão pronta convida a carimbos, não a propriedade."
+    c: "Planos construídos sobre quatro definições embutem o conflito."
+    d: "Quatro visões paralelas são a declaração do problema, não a solução."

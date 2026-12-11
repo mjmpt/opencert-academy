@@ -1,0 +1,37 @@
+---
+id: pmp-q-0044
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Expectations were aligned at kickoff. Eight months later, user expectations have drifted toward features the project descoped in month two, driven by vendor marketing."
+question: "What should the manager do?"
+options:
+  - { id: a, text: "Blame users for not reading the scope" }
+  - { id: b, text: "Realign expectations with current evidence about scope and outcomes, through discussion with the affected stakeholders" }
+  - { id: c, text: "Re-add the descoped features silently" }
+  - { id: d, text: "Refer users to the original kickoff slides" }
+answer: [b]
+explanation:
+  correct: "Expectations drift and need repeated alignment. Current evidence discussions reset scope reality without blame."
+  wrong:
+    a: "Blame stops listening and forfeits alignment."
+    c: "Silent re-adding breaches baseline discipline."
+    d: "Old slides do not answer current expectations."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

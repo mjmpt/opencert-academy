@@ -1,0 +1,16 @@
+id: pmp-q-0180
+exam: pmp
+lang: de
+scenario: "Drei Änderungen sind anhängig. Stakeholder fragen beständig, was mit ihrer vor zwei Wochen genehmigten Änderung geschah, die ohne sichtbare Wirkung blieb."
+question: "Welcher Befähiger adressiert die Verwirrung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Kommunizieren Sie den Status vorgeschlagener Änderungen und setzen Sie genehmigte Änderungen mit nachverfolgbarer Wirkung um" }
+  - { id: b, text: "Genehmigen Sie weniger Änderungen" }
+  - { id: c, text: "Verbergen Sie anhängige Änderungen bis zur Umsetzung" }
+  - { id: d, text: "Lassen Sie jede Wünschende ihre eigene Änderung verfolgen" }
+explanation:
+  correct: "Den Änderungsstatus zu kommunizieren plus umgesetzte Nachverfolgbarkeit ist explizit. Unsichtbare Genehmigungen zerstören das Vertrauen in die Steuerung."
+  wrong:
+    b: "Weniger Genehmigungen erklären anhängige nicht."
+    c: "Anhängige Punkte zu verbergen wiederholt die Verwirrung."
+    d: "Selbstverfolgung fragmentiert den einzigen Steuerungsdatensatz."

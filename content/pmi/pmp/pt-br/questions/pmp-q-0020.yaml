@@ -1,0 +1,16 @@
+id: pmp-q-0020
+exam: pmp
+lang: pt-br
+scenario: "Um arquiteto sênior domina as decisões de desenho, enquanto engenheiros juniores param de propor ideias. A qualidade cai porque erros óbvios não são levantados."
+question: "Qual resposta de liderança cabe?"
+options:
+  - { id: a, text: "Ratificar o arquiteto como projetista único, por velocidade" }
+  - { id: b, text: "Determinar um estilo de liderança adequado para este estado da equipe, dar autoridade aos membros e representar a voz dos especialistas mais quietos" }
+  - { id: c, text: "Rodiziar o arquiteto para fora do projeto" }
+  - { id: d, text: "Adicionar mais reuniões de revisão presididas pelo arquiteto" }
+explanation:
+  correct: "O estilo de liderança precisa caber na equipe. Dar autoridade aos membros e representar vozes mais quietas restaura a captura de erros que a equipe está perdendo."
+  wrong:
+    a: "A velocidade do projetista único troca a detecção de erros."
+    c: "Remover perde especialização em vez de equilibrar influência."
+    d: "Mais reuniões presididas pelo arquiteto aprofundam o padrão de domínio."

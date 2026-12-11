@@ -1,0 +1,36 @@
+---
+id: pmp-q-0140
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Schedule management is failing because every team keeps private dates and shared milestones slip silently."
+question: "Which two actions rebuild schedule control? (Select two.)"
+options:
+  - { id: a, text: "Consolidate one schedule with dependencies and shared milestones, baselined under change control" }
+  - { id: b, text: "Coordinate the schedule with other projects and operations commitments" }
+  - { id: c, text: "Let each team publish private dates" }
+  - { id: d, text: "Remove milestones to reduce pressure" }
+answer: [a, b]
+explanation:
+  correct: "One consolidated baselined schedule plus coordination with neighbours is the discipline. Private dates and milestone removal hide slippage instead of managing it."
+  wrong:
+    c: "Private dates recreate silent slipping."
+    d: "Removing milestones removes the control points."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

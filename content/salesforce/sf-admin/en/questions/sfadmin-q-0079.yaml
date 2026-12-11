@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0079
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The first agent must serve identified portal customers with clear human handoff."
+question: "Which scoping choice keeps identity and escalation simplest?"
+options:
+  - { id: a, text: "One portal channel with transcript preserving escalation to the human queue" }
+  - { id: b, text: "Every channel at launch including voice" }
+  - { id: c, text: "Anonymous chat with no handoff path" }
+  - { id: d, text: "Internal HR questions as the pilot" }
+answer: [a]
+explanation:
+  correct: "One known channel keeps identity, data access, and escalation designed before widening surface."
+  wrong:
+    b: "Multi channel launch multiplies identity and behaviour testing before learning exists."
+    c: "No handoff path strands complex customers with a bounded agent."
+    d: "Internal HR scope does not prove the customer service use case executives funded."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://www.salesforce.com/agentforce
+    title: "Agentforce (Salesforce)"
+    checked: 2026-12-11
+    expect: ["Agentforce", "autonomous"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

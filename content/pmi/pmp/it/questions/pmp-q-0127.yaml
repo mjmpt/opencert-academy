@@ -1,0 +1,16 @@
+id: pmp-q-0127
+exam: pmp
+lang: it
+scenario: "I requisiti di qualità esistono, ma nessun processo o strumento è pianificato per conseguirli. I team improvvisano ispezioni incoerentemente."
+question: "Quale abilitante segue? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gestire il costo della qualità" }
+  - { id: b, text: "Pianificare processi e strumenti di qualità per soddisfare i requisiti raccolti" }
+  - { id: c, text: "Eseguire immediatamente il piano di gestione qualità" }
+  - { id: d, text: "Condurre solo review continue di qualità" }
+explanation:
+  correct: "Pianificare processi e strumenti converte i requisiti in assurance conseguibile. L'esecuzione presuppone tale piano."
+  wrong:
+    a: "La gestione del costo della qualità necessita prima i processi pianificati."
+    c: "Eseguire un piano inesistente è improvvisazione rinominata."
+    d: "Review senza processi pianificati verificano il caos."

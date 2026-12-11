@@ -1,0 +1,37 @@
+---
+id: pmp-q-0217
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Regulatory survey identifies three upcoming changes. Backlog capacity covers replanning for only one this quarter."
+question: "How should the manager choose?"
+options:
+  - { id: a, text: "Alphabetical order by regulation name" }
+  - { id: b, text: "First published, first served regardless of impact" }
+  - { id: c, text: "Defer all three to next quarter" }
+  - { id: d, text: "Assess and prioritise impact on scope and backlog by consequence and deadline, then sequence responses" }
+answer: [d]
+explanation:
+  correct: "Prioritising impact on scope and backlog is explicit. Order by consequence and deadline allocates scarce replanning capacity correctly."
+  wrong:
+    a: "Alphabetical order is arbitrary."
+    b: "Publication order ignores consequence."
+    c: "Uniform deferral breaches the nearest duty."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

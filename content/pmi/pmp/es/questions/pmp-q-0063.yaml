@@ -1,0 +1,16 @@
+id: pmp-q-0063
+exam: pmp
+lang: es
+scenario: "Un proyecto comunica difundiendo el mismo correo semanal de estado a cuarenta partes interesadas. Los ejecutivos se quejan de que no pueden encontrar decisiones y los miembros del equipo se quejan de ahogarse en ruido."
+question: "¿Qué acción planifica y gestiona mejor la comunicación? (Elija una.)"
+options:
+  - { id: a, text: "Permita que cada equipo decida sus propios canales sin coordinación" }
+  - { id: b, text: "Envíe correos más frecuentes a todos" }
+  - { id: c, text: "Defina una estrategia de comunicación por necesidad de audiencia, promueva transparencia y colaboración y establezca circuitos de retroalimentación" }
+  - { id: d, text: "Detenga la comunicación escrita y confíe en reuniones" }
+explanation:
+  correct: "Planificar y gestionar la comunicación empieza con una estrategia adaptada por audiencia, con transparencia, colaboración y circuitos de retroalimentación en lugar de difusión uniforme."
+  wrong:
+    a: "Los canales sin coordinación fragmentan el cuadro del proyecto."
+    b: "Más volumen de difusión empeora el problema de ruido."
+    d: "Las reuniones solas pierden registro y alcance."

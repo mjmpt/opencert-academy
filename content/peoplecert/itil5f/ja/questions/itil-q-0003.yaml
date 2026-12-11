@@ -1,0 +1,16 @@
+id: itil-q-0003
+exam: itil5f
+lang: ja
+scenario: "チケットテンプレートでは、アナリストに対し、サービスがどれだけ確実に行うかではなく、サービスが消費者に何をできるようにするかを表す用語を名指しするよう求めています。"
+question: "サービスが消費者に何をできるようにするかを表す用語を入力してください: ____"
+options:
+  - { id: a, text: "Warranty" }
+  - { id: b, text: "Utility" }
+  - { id: c, text: "Output" }
+  - { id: d, text: "Sponsor" }
+explanation:
+  correct: "Utilityは、サービスが可能にするものと、それが取り除く制約に結び付いた適合を表します。"
+  wrong:
+    a: "Warrantyは、可能にするものではなく、パフォーマンスの保証を表します。"
+    c: "Outputとは、生成された有形または無形の成果物です。この質問は、可能にする性質を求めています。"
+    d: "Sponsorとは、投資を承認する役割です。サービスの性質ではありません。"

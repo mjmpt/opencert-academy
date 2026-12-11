@@ -1,0 +1,16 @@
+id: pmp-q-0201
+exam: pmp
+lang: es
+scenario: "Un riesgo se identifica, se analiza como alto y se responde con mitigación. Tres meses después los disparadores sugieren que la respuesta no funciona."
+question: "¿Qué habilitador continúa el ciclo? (Elija una.)"
+options:
+  - { id: a, text: "Cierre el riesgo porque se planeó una respuesta" }
+  - { id: b, text: "Comunique otra vez el análisis original" }
+  - { id: c, text: "Transfiera el riesgo silenciosamente a operaciones" }
+  - { id: d, text: "Monitoree y controle riesgos: rastree la eficacia de la respuesta y vuelva a analizar cuando evolucionen los disparadores" }
+explanation:
+  correct: "Monitorear y controlar es continuo. Las respuestas planeadas necesitan rastreo de eficacia y reanálisis cuando los disparadores se activan."
+  wrong:
+    a: "Planear una respuesta no es controlar un riesgo."
+    b: "Repetir un análisis obsoleto no es monitorear."
+    c: "Transferir silenciosamente abandona la propiedad de la exposición."

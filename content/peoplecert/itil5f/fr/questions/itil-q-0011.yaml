@@ -1,0 +1,17 @@
+---
+id: itil-q-0011
+exam: itil5f
+lang: fr
+scenario: "Un fournisseur de transport rapporte que 400 bus ont roulé à l'heure prévue. Les usagers rapportent que les bus arrivent mais sont trop bondés pour être utilisés aux heures de pointe."
+question: "Quel appariement correspond à ces faits ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "L'extrant est le résultat, donc le fournisseur a livré de la valeur" }
+  - { id: b, text: "Les 400 bus prévus sont des extrants, tandis que les usagers qui atteignent leur destination confortablement est le résultat qu'ils valorisent" }
+  - { id: c, text: "La valeur existe chaque fois que des extrants sont comptés" }
+  - { id: d, text: "L'encombrement est un coût sans rapport avec la valeur" }
+explanation:
+  correct: "Les extrants sont des produits d'une activité. Les résultats sont ce que vivent les consommateurs, et la valeur se juge au regard de ces résultats."
+  wrong:
+    a: "Des bus prévus décrivent la production. Les résultats des usagers décident si la valeur a été créée."
+    c: "Compter des extrants sans résultats peut récompenser une activité que les consommateurs ne valorisent pas."
+    d: "L'encombrement réduit le résultat et donc la valeur reçue. Ce n'est pas un problème secondaire."

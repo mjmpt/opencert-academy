@@ -1,0 +1,16 @@
+id: itil-q-0028
+exam: itil5f
+lang: de
+scenario: "Eine Universität stellt fest, dass Studierende die Einschreibung abbrechen, weil Kursinformationen zerstreut sind. Ein Team wird beauftragt, Nachfrage, Schmerzpunkte und mögliche Angebote zu verstehen, bevor irgendeine Gestaltungsarbeit beginnt."
+question: "Welche Aktivität im Lebenszyklus führen sie aus?"
+options:
+  - { id: a, text: "Bauen" }
+  - { id: b, text: "Entdecken" }
+  - { id: c, text: "Überführen" }
+  - { id: d, text: "Unterstützen" }
+explanation:
+  correct: "Entdecken ermittelt Nachfrage, Probleme und Gelegenheiten und formt frühe Vorschläge, bevor Gestaltung Ressourcen bindet."
+  wrong:
+    a: "Noch wird nichts gebaut. Das Team untersucht Nachfrage und Ergebnisse."
+    c: "Überführung bringt getestete Angebote in die gültige Nutzung. Noch existiert kein Angebot."
+    d: "Support hilft Konsumenten, gültige Services zu nutzen. Das Einschreibungsproblem ist Entdeckung vor der Gestaltung."

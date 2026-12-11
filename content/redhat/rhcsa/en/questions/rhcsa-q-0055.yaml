@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0055
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Swap was activated with swapon during a session. After reboot no swap exists, though memory pressure returns."
+question: "Which persistence step was missed?"
+options:
+  - { id: a, text: "mkswap must be rerun at boot" }
+  - { id: b, text: "An fstab swap entry referencing the swap device by UUID was never added" }
+  - { id: c, text: "Swappiness must be zero" }
+  - { id: d, text: "Swap requires a partition, never an LV" }
+answer: [b]
+explanation:
+  correct: "Runtime activation without the fstab swap line does not persist. Formatting, activating, and persisting are three distinct steps."
+  wrong:
+    a: "mkswap formatting persists on the device. Boot activation needs the fstab entry."
+    c: "Swappiness tunes usage eagerness. It is not persistence."
+    d: "Logical volumes serve as swap areas routinely."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/fstab.5.html
+    title: "fstab manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount"]
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html
+    title: "mount manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount point", "file system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

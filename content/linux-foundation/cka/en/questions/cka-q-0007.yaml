@@ -1,0 +1,37 @@
+---
+id: cka-q-0007
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The control plane node stays NotReady after a clean kubeadm init."
+question: "Which missing component most likely explains the state?"
+options:
+  - { id: a, text: "A missing ingress controller" }
+  - { id: b, text: "No CNI plugin installed yet, so pod networking is absent" }
+  - { id: c, text: "Too few etcd members" }
+  - { id: d, text: "The admin kubeconfig permissions restrict the operator" }
+answer: [b]
+explanation:
+  correct: "Nodes remain NotReady until CNI provides pod networking, so installs expect this state before CNI deployment."
+  wrong:
+    a: "Ingress controllers route external traffic and do not gate node readiness."
+    c: "Single control plane etcd runs stacked and does not block initial readiness this way."
+    d: "Kubeconfig permissions affect operator access, not node condition reporting."
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+    title: "High-availability kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Highly Available topology"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

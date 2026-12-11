@@ -1,0 +1,16 @@
+id: pmp-q-0067
+exam: pmp
+lang: de
+scenario: "Eine Aufsicht verlangt Vorfallbenachrichtigungen innerhalb von zwei Stunden, während interne Teams eine Tageszusammenfassung bevorzugen. Beide Anforderungen existieren heute."
+question: "Wie soll die Kommunikationsplanung das behandeln? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Wählen Sie den Kanal, den das Team bevorzugt" }
+  - { id: b, text: "Verstehen Sie beide Berichtsanforderungen und entwerfen Sie getrennte Flüsse, die jede ehren, mit Governance Unterstützungsprozessen" }
+  - { id: c, text: "Nutzen Sie die schnellere Anforderung für alles" }
+  - { id: d, text: "Nutzen Sie die langsamere Anforderung und informieren Sie die Aufsicht später" }
+explanation:
+  correct: "Berichtsanforderungen zu verstehen und Governance Prozesse zu unterstützen bedeutet, Flüsse pro Pflicht zu entwerfen und sie nicht zu mitteln."
+  wrong:
+    a: "Präferenz ist kein Compliancekriterium."
+    c: "Ein Tempo für alle überbürdet entweder Internen oder bricht die Aufsicht."
+    d: "Späte Aufsichtsbenachrichtigung bricht die Anforderung."

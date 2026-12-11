@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0083
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Customers repeat themselves three times before reaching a human during agent loops."
+question: "Which tuning evidence should set the escalation threshold?"
+options:
+  - { id: a, text: "Takeover notes showing patience exhausted by the second repetition" }
+  - { id: b, text: "Launch day guesses about ideal loops" }
+  - { id: c, text: "Model vendor marketing claims" }
+  - { id: d, text: "Average handle time targets alone" }
+answer: [a]
+explanation:
+  correct: "Escalation timing is a trust decision measured from takeover evidence, where repetition already signals failure."
+  wrong:
+    b: "Guesses ignore the observed point where customers disengage."
+    c: "Marketing claims do not measure this orgs customer patience."
+    d: "Handle time without repetition evidence optimises cost against trust blindly."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

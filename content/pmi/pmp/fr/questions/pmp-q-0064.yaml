@@ -1,0 +1,16 @@
+id: pmp-q-0064
+exam: pmp
+lang: fr
+scenario: "Un commanditaire veut un reporting de niveau décision : des options, des coûts, une recommandation. L'équipe envoie des registres d'activité. Les réunions de pilotage rejugent des éléments réglés parce que les décisions n'ont jamais été résumées."
+question: "Quel facteur facilitant manque ?"
+options:
+  - { id: a, text: "Créer des rapports alignés sur les attentes du commanditaire et des parties prenantes" }
+  - { id: b, text: "Définir une stratégie de communication" }
+  - { id: c, text: "Promouvoir la transparence" }
+  - { id: d, text: "Comprendre les exigences de reporting" }
+explanation:
+  correct: "Les rapports doivent s'aligner sur les attentes du commanditaire et des parties prenantes. Des registres d'activité répondent à une question que personne dans la gouvernance n'a posée."
+  wrong:
+    b: "La stratégie existe en aval. Le défaut immédiat est un désalignement du contenu des rapports."
+    c: "La transparence sur le mauvais contenu trompe toujours."
+    d: "Les exigences étaient connaissables. Le produit les a ignorées."

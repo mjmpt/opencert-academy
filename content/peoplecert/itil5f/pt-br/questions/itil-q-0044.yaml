@@ -1,0 +1,16 @@
+id: itil-q-0044
+exam: itil5f
+lang: pt-br
+scenario: "Um programa de automação pontua vitórias por horas economizadas em tarefas administrativas. Dois fluxos automatizados agora produzem erros que a equipe de suporte detecta somente depois que clientes reclamam."
+question: "Qual combinação de princípios diagnostica melhor o programa? (Escolha uma.)"
+options:
+  - { id: a, text: "Comece onde você está e pense de forma holística, porque o escopo da automação foi definido sem verificações de capacidade atual ou consequências de ponta a ponta" }
+  - { id: b, text: "Apenas foque no valor, já que horas economizadas são valor por definição" }
+  - { id: c, text: "Otimize e automatize é o único princípio necessário" }
+  - { id: d, text: "Colaborar e promover visibilidade teria proibido a automação" }
+explanation:
+  correct: "O pensamento holístico captura erros a jusante e verificações ausentes de capacidade. A automação se estendeu antes que o estado atual e as consequências fossem compreendidos."
+  wrong:
+    b: "Horas economizadas não são valor quando erros alcançam clientes. O valor deve ser julgado por resultados."
+    c: "Otimize e automatize deve seguir a compreensão. Automatizar cegamente apenas escala defeitos."
+    d: "A visibilidade ajuda, mas os defeitos raiz são escopo definido sem análise holística e do estado atual."

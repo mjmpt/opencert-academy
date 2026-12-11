@@ -1,0 +1,16 @@
+id: pmp-q-0170
+exam: pmp
+lang: fr
+scenario: "Les devoirs de conformité couvrent la sécurité, la santé et la sécurité au travail, la durabilité et la réglementation financière. Le plan les traite comme une obligation générique unique."
+question: "Quel facteur facilitant est nécessaire ?"
+options:
+  - { id: a, text: "Mesurer l'étendue à la fin" }
+  - { id: b, text: "Analyser les conséquences en cas d'amende" }
+  - { id: c, text: "Classer les catégories de conformité et assigner des méthodes, des propriétaires et des preuves par catégorie" }
+  - { id: d, text: "Confirmer les exigences une fois" }
+explanation:
+  correct: "Classer les catégories de conformité et déterminer des approches par catégorie est explicite. Un langage d'obligation générique ne peut être ni exécuté ni audité."
+  wrong:
+    a: "Une mesure finale sans méthodes par catégorie trouve des lacunes tard."
+    b: "Une analyse des conséquences motive mais n'organise pas le travail de conformité."
+    d: "Une confirmation sans classification laisse toujours l'exécution vague."

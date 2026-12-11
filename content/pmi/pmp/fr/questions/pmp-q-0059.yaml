@@ -1,0 +1,16 @@
+id: pmp-q-0059
+exam: pmp
+lang: fr
+scenario: "Un responsable de projet inventorie les connaissances critiques avant un transfert clé."
+question: "Quel élément appartient à cet inventaire ?"
+options:
+  - { id: a, text: "Des arrangements de partage de mots de passe" }
+  - { id: b, text: "Des préférences de placement au bureau" }
+  - { id: c, text: "Des voies d'escalade fournisseur, des décisions de conception assorties de leur justification et des déclencheurs de risques non résolus" }
+  - { id: d, text: "Des rotations de déjeuners d'équipe" }
+explanation:
+  correct: "Les connaissances critiques sont ce que le projet ne peut pas se permettre de perdre : la justification des décisions, les voies d'escalade et les déclencheurs de risques. La logistique sociale et le partage d'identifiants n'y ont pas leur place."
+  wrong:
+    a: "Le partage d'identifiants est une violation de sécurité, pas un transfert de connaissances."
+    b: "Des préférences de placement ne sont pas des connaissances critiques."
+    d: "La logistique des déjeuners n'est pas une connaissance critique pour le projet."

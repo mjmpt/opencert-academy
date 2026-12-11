@@ -1,0 +1,37 @@
+---
+id: pmp-q-0046
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A steering group wants evidence that expectations are aligned before approving phase two funding."
+question: "Which evidence is most convincing?"
+options:
+  - { id: a, text: "The project plan was emailed to all stakeholders" }
+  - { id: b, text: "No complaints were received this quarter" }
+  - { id: c, text: "A signed scope document nobody discussed" }
+  - { id: d, text: "Stakeholder representatives state shared expectations for phase two outcomes, constraints, and decisions in the room" }
+answer: [d]
+explanation:
+  correct: "Alignment evidence is stakeholders voicing consistent expectations and committing in person, not paper sent into silence."
+  wrong:
+    a: "Distribution proves sending, not agreement."
+    b: "Silence can mean disengagement, not alignment."
+    c: "Signatures without discussion hide divergence."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

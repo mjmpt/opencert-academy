@@ -1,0 +1,16 @@
+id: pmp-q-0149
+exam: pmp
+lang: pt-br
+scenario: "Uma revisão descobre que a baseline do cronograma vive no laptop de um contratado que partiu. A equipe atual não consegue analisar a variação."
+question: "Qual viabilizador de artefatos falhou?"
+options:
+  - { id: a, text: "Adaptar artefatos" }
+  - { id: b, text: "Criar artefatos no encerramento" }
+  - { id: c, text: "Avaliar apenas a eficácia da gestão de artefatos" }
+  - { id: d, text: "Garantir que artefatos estejam acessíveis à equipe do projeto e às partes interessadas que precisam deles" }
+explanation:
+  correct: "Acessibilidade de artefatos é explícita. Uma baseline que ninguém alcança não consegue sustentar a avaliação de status."
+  wrong:
+    a: "Adaptar decide o que existe. Acessibilidade decide se pode ser usado."
+    b: "Criar no encerramento é tarde demais para artefatos de controle."
+    c: "Avaliar eficácia presume artefatos alcançáveis."

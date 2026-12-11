@@ -1,0 +1,16 @@
+id: itil-q-0042
+exam: itil5f
+lang: pt-br
+scenario: "Uma equipe redesenha um formulário do zero apesar de um processo atual funcional, porque o novo gerente prefere novas ferramentas. Os usuários perdem meses de atalhos acumulados."
+question: "Qual princípio orientador está sendo violado? (Escolha uma.)"
+options:
+  - { id: a, text: "Foque no valor" }
+  - { id: b, text: "Comece onde você está" }
+  - { id: c, text: "Pense e trabalhe de forma holística" }
+  - { id: d, text: "Mantenha simples e prático" }
+explanation:
+  correct: "Comece onde você está significa avaliar e construir sobre a realidade e as capacidades atuais em vez de descartá-las por novidade."
+  wrong:
+    a: "Foque no valor pergunta qual resultado importa. O cenário trata de descartar um ponto de partida funcional."
+    c: "O pensamento holístico importa, mas a violação direta é ignorar os ativos do estado atual."
+    d: "A simplicidade é relevante, mas o erro nomeado é substituir uma base funcional desnecessariamente."

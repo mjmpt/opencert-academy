@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0085
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A scheduled job inserts a duplicate incident on every double run because errors are swallowed."
+question: "Which rewrite pattern fixes the job?"
+options:
+  - { id: a, text: "Add more retries so a later run overwrites duplicates by position" }
+  - { id: b, text: "Hide errors in a client script so operators stop seeing failures" }
+  - { id: c, text: "Run the job manually each week instead of scheduling it" }
+  - { id: d, text: "Query by the external business key before insert, insert only on a genuine miss, and log both branches with counts" }
+answer: [d]
+explanation:
+  correct: "Existence checks by business key plus branch logging make jobs idempotent and operable."
+  wrong:
+    a: "Retries without checks multiply duplicates faster."
+    b: "Client hiding does not change server job behaviour or records."
+    c: "Manual runs still duplicate and remove the schedule benefit."
+sources:
+  - url: https://www.servicenow.com/docs/r/api-reference/scripts/client-scripts.html
+    title: "Client scripts (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["run JavaScript on the client"]
+  - url: https://www.servicenow.com/docs/r/application-development/business-rules-and-script-includes.html
+    title: "Business rules and script includes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["server-side scripts that execute during CRUD (create, read, update, delete) operations on records", "reusable server-side JavaScript functions or classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

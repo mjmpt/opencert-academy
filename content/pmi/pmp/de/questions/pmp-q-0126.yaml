@@ -1,0 +1,16 @@
+id: pmp-q-0126
+exam: pmp
+lang: de
+scenario: "Ein Projekt für medizinische Geräte sammelt keine Qualitätsanforderungen jenseits von Funktionstests. Aufsichtsbelege und Brauchbarkeitsstandards tauchen bei der Prüfung auf und lassen das Produkt scheitern."
+question: "Welcher Befähiger wurde verpasst? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Einen Qualitätsmanagementplan ausführen" }
+  - { id: b, text: "Kontinuierliche Verbesserung umsetzen" }
+  - { id: c, text: "Sammeln Sie Qualitätsanforderungen für Projektlieferergebnisse" }
+  - { id: d, text: "Qualitätsprozesse und Werkzeuge planen" }
+explanation:
+  correct: "Qualitätsanforderungen zu sammeln ist zuerst. Aufsichts und Brauchbarkeitsanforderungen, die bei der Prüfung auftauchten, waren bei der Planung sammelbar."
+  wrong:
+    a: "Einen leeren Plan auszuführen sichert nichts."
+    b: "Verbesserungszyklen können fehlende Aufsichtsanforderungen nicht billig nachrüsten."
+    d: "Prozesse ohne Anforderungen sichern die falschen Dinge."

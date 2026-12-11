@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0037
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Journal evidence from before a reboot is needed for an incident ticket, but the entries are gone after reboot."
+question: "Which configuration prevents this loss?"
+options:
+  - { id: a, text: "Enable persistent journal storage under /var/log/journal before the reboot" }
+  - { id: b, text: "Run journalctl with root privileges" }
+  - { id: c, text: "Increase GRUB timeout" }
+  - { id: d, text: "Set the journal to permissive mode" }
+answer: [a]
+explanation:
+  correct: "Disk-backed journal storage under /var/log/journal survives reboots. Volatile /run storage does not."
+  wrong:
+    b: "Privilege affects access, not persistence across reboot."
+    c: "Boot menu timing is unrelated to journal storage."
+    d: "There is no such journal mode. Storage location decides persistence."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["journal", "messages"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,15 @@
+id: pmp-q-0052
+exam: pmp
+lang: es
+scenario: "Se están diseñando revisiones trimestrales de expectativas para un servicio gestionado."
+question: "¿Qué dos prácticas gestionan mejor las expectativas con el tiempo? (Elija dos.)"
+options:
+  - { id: a, text: "Rastree la satisfacción y las señales de expectativas por grupo de clientes entre revisiones formales" }
+  - { id: b, text: "Reconfirme los compromisos de resultados cuando cambien las señales de comportamiento o alcance" }
+  - { id: c, text: "Bloquee la línea base original de expectativas y prohíba revisitas" }
+  - { id: d, text: "Encueste solo cuando lleguen quejas" }
+explanation:
+  correct: "El monitoreo continuo más la reconfirmación cuando cambian las señales mantiene alineados los resultados. Las líneas base congeladas y las encuestas solo por quejas detectan el fracaso después de que ocurre."
+  wrong:
+    c: "Las líneas base congeladas engañan cuando la realidad se mueve."
+    d: "Las encuestas disparadas por quejas son indicadores rezagados."

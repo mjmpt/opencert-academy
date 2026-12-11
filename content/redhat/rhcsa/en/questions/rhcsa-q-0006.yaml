@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0006
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator creates files in a user home directory while working as root, then the user cannot write to them."
+question: "What is the most likely cause and fix?"
+options:
+  - { id: a, text: "The files are too large. Delete and recreate them" }
+  - { id: b, text: "Root-owned files block the user. Change ownership to the user and verify access as that user" }
+  - { id: c, text: "The umask is wrong. Reset it and recreate as root" }
+  - { id: d, text: "SELinux is enforcing. Disable it" }
+answer: [b]
+explanation:
+  correct: "Files created as root are root-owned regardless of directory. Ownership must match the intended user, proven by testing access as them."
+  wrong:
+    a: "Size is irrelevant to the permission denial."
+    c: "Umask affects new files, not access to these existing root-owned files."
+    d: "Disabling SELinux does not fix Unix ownership."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ssh.1.html
+    title: "ssh manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Secure Shell", "remote"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

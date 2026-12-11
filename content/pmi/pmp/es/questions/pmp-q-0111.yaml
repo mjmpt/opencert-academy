@@ -1,0 +1,16 @@
+id: pmp-q-0111
+exam: pmp
+lang: es
+scenario: "Un proveedor incumple crónicamente las metas de respuesta mientras las facturas llegan completas. Nadie ha evaluado el desempeño contra el acuerdo."
+question: "¿Qué habilitador falta? (Elija una.)"
+options:
+  - { id: a, text: "Verificar objetivos cumplidos solo al cierre" }
+  - { id: b, text: "Evaluar el desempeño del proveedor" }
+  - { id: c, text: "Planificar compras" }
+  - { id: d, text: "Seleccionar tipos de contrato" }
+explanation:
+  correct: "Evaluar el desempeño del proveedor durante la entrega, no solo al cierre, es explícito. La evaluación temprana permite la corrección mientras la palanca permanece."
+  wrong:
+    a: "La verificación solo al cierre renuncia a la corrección."
+    c: "La planificación ocurrió en la adjudicación. El desempeño nunca se comprobó."
+    d: "La elección de tipo es pasada. El defecto actual es desempeño sin evaluar."

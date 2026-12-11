@@ -1,0 +1,37 @@
+---
+id: cka-q-0090
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "kubectl top returns metrics not available errors on a fresh cluster."
+question: "Which component is absent?"
+options:
+  - { id: a, text: "Ingress controller" }
+  - { id: b, text: "Metrics server aggregation pipeline" }
+  - { id: c, text: "Default StorageClass" }
+  - { id: d, text: "PodDisruptionBudgets" }
+answer: [b]
+explanation:
+  correct: "Resource metrics require metrics server scraping kubelets into the metrics API behind kubectl top."
+  wrong:
+    a: "Edge controllers do not feed usage metrics."
+    c: "Storage classes provision volumes without usage data roles."
+    d: "Disruption budgets govern evictions, not metrics pipelines."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

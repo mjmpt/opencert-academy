@@ -1,0 +1,37 @@
+---
+id: pmp-q-0125
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A forecast shows funds exhausting one month before a contractual milestone payment, even though total budget suffices annually."
+question: "Which finance practice catches this?"
+options:
+  - { id: a, text: "Report annual totals only" }
+  - { id: b, text: "Borrow from contingency silently" }
+  - { id: c, text: "Delay the milestone" }
+  - { id: d, text: "Anticipate future finance challenges such as cash-flow timing, not only totals" }
+answer: [d]
+explanation:
+  correct: "Anticipating finance challenges includes timing and cash-flow shape. Annual sufficiency can still hide a monthly cliff."
+  wrong:
+    a: "Annual totals mask intra-year cliffs."
+    b: "Silent borrowing breaks reserve governance."
+    c: "Delaying milestones has contractual consequences the forecast exists to avoid."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

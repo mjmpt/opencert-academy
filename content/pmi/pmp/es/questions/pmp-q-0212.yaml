@@ -1,0 +1,16 @@
+id: pmp-q-0212
+exam: pmp
+lang: es
+scenario: "Las métricas de adopción se ven bien en general, pero un departamento boicotea el sistema mediante alternativas. Los promedios generales ocultan el bolsillo de resistencia."
+question: "¿Qué respuesta habilitadora de cambio aplica? (Elija una.)"
+options:
+  - { id: a, text: "Vuelva a evaluar específicamente la cultura y el impacto de ese grupo, determine acciones dirigidas y verifique la adopción localmente" }
+  - { id: b, text: "Celebre la adopción promedio" }
+  - { id: c, text: "Mande al departamento boicoteador" }
+  - { id: d, text: "Espere la conversión orgánica" }
+explanation:
+  correct: "La evaluación del cambio organizacional trabaja al nivel donde viven la cultura y el impacto. Los promedios ocultan bolsillos que necesitan apoyo dirigido."
+  wrong:
+    b: "Los promedios ocultan exactamente el problema que el apoyo al cambio existe para resolver."
+    c: "Los mandatos sobre resistencia sin evaluar escalan el conflicto."
+    d: "La conversión orgánica es esperanza, no gestión del cambio."

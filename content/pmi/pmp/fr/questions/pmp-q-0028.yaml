@@ -1,0 +1,16 @@
+id: pmp-q-0028
+exam: pmp
+lang: fr
+scenario: "Une équipe distribuée couvre six fuseaux horaires. Les réunions quotidiennes favorisent les heures du siège, les membres distants se désengagent, et des défauts de leurs régions remontent tard."
+question: "Quel ajustement de leadership convient le mieux ?"
+options:
+  - { id: a, text: "Garder les horaires du siège pour le contrôle" }
+  - { id: b, text: "Soutenir des expériences et contextes de travail variés, ajuster les rituels pour l'équité entre les sites et représenter vers le haut les contraintes des membres distants" }
+  - { id: c, text: "Exiger une relocalisation au siège" }
+  - { id: d, text: "Remplacer les membres distants par des embauches locales" }
+explanation:
+  correct: "Le leadership doit soutenir des contextes variés et représenter leurs contraintes. L'équité des rituels est un correctif pratique de leadership, pas un avantage."
+  wrong:
+    a: "Le contrôle par le siège est la cause du désengagement."
+    c: "Des exigences de relocalisation ignorent la réalité du marché du travail et le coût."
+    d: "Un remplacement détruit les connaissances régionales dont le projet a besoin."

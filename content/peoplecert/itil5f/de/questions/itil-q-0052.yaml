@@ -1,0 +1,16 @@
+id: itil-q-0052
+exam: itil5f
+lang: de
+scenario: "Ein wiederkehrendes Druckversagen wird auf einen Treiberfehler zurückgeführt. Die Ursache ist dokumentiert, eine Umgehung ist veröffentlicht, und eine dauerhafte Korrektur wartet auf die nächste Anbieter Bereitstellung."
+question: "Wie heißt die dokumentierte Ursache zu diesem Zeitpunkt?"
+options:
+  - { id: a, text: "Ein Vorfall" }
+  - { id: b, text: "Ein Problem" }
+  - { id: c, text: "Ein bekannter Fehler" }
+  - { id: d, text: "Eine Katastrophe" }
+explanation:
+  correct: "Sobald ein Problem untersucht ist und seine Ursache mit einer Umgehung dokumentiert ist, ist der Datensatz ein bekannter Fehler, bis die dauerhafte Korrektur eintrifft."
+  wrong:
+    a: "Jedes Druckversagen ist ein Vorfall. Die dokumentierte zugrunde liegende Ursache ist der bekannte Fehler."
+    b: "Problem ist die Untersuchung von Vorfällen. Bekannter Fehler ist der Zustand nach Aufzeichnung der Grundursache."
+    d: "Katastrophe beschreibt extreme Störung. Das Szenario ist ein eingedämmter wiederkehrender Fehler."

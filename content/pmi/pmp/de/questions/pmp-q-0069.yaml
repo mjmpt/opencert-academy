@@ -1,0 +1,16 @@
+id: pmp-q-0069
+exam: pmp
+lang: de
+scenario: "Berichterstattung verbraucht dreißig Prozent der Teamkapazität, um Folien zu erzeugen, die niemand öffnet, während echte Entscheidungen in unverfolgten Anrufen geschehen."
+question: "Welche Korrektur folgt der ECO? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verstehen Sie die Berichtsanforderungen, schaffen Sie Berichte, die an tatsächlich getroffenen Entscheidungen ausgerichtet sind, und unterstützen Sie die Governance mit dem Entscheidungsprotokoll als Datensatz" }
+  - { id: b, text: "Streichen Sie alle Berichterstattung" }
+  - { id: c, text: "Verlegen Sie die Folienproduktion in das Sponsorenbüro" }
+  - { id: d, text: "Erzeugen Sie Folien schneller mit Vorlagen" }
+explanation:
+  correct: "Kommunikationsmanagement richtet Berichte an Anforderungen und Governance Entscheidungen aus. Tätigkeitstheater Berichterstattung soll durch entscheidungsreife Datensätze ersetzt werden, die Menschen nutzen."
+  wrong:
+    b: "Berichterstattung zu streichen entfernt Governancebelege vollständig."
+    c: "Produktion zu verlegen behebt die Fehlausrichtung des Inhalts nicht."
+    d: "Schnelleres Theater ist weiterhin Theater."

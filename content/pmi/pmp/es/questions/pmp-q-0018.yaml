@@ -1,0 +1,16 @@
+id: pmp-q-0018
+exam: pmp
+lang: es
+scenario: "El conflicto reaparece consistentemente sobre el mismo tema pese a dos resoluciones facilitadas. Los datos raíz muestran que el verdadero impulsor es un paso de revisión con poco personal del que ambos lados dependen."
+question: "¿Qué debe concluir la gerente del proyecto? (Elija una.)"
+options:
+  - { id: a, text: "Deje de facilitar, ya que no funciona" }
+  - { id: b, text: "Escale la misma disputa otra vez sin cambios" }
+  - { id: c, text: "El equipo necesita personalidades más fuertes" }
+  - { id: d, text: "El conflicto visible es un síntoma. Trate el impulsor de capacidad y mantenga una estrategia de resolución para las disputas superficiales" }
+explanation:
+  correct: "El análisis de contexto distingue síntoma de impulsor. Corregir la capacidad de revisión elimina el disparador recurrente mientras continúa el manejo normal de conflictos."
+  wrong:
+    a: "La facilitación contuvo los síntomas. La lección es corregir también los impulsores."
+    b: "Repetir la escalada sin análisis nuevo repite el fracaso."
+    c: "El marco de personalidad pierde la causa estructural."

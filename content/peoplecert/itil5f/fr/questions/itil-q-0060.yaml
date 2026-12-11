@@ -1,0 +1,17 @@
+---
+id: itil-q-0060
+exam: itil5f
+lang: fr
+scenario: "Un service améliore la vitesse des tickets après une salve de formation, puis régresse en un trimestre, car aucune mesure n'a été gardée et aucun responsable n'a poursuivi le travail."
+question: "Quel principe d'amélioration explique la régression ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "L'amélioration comme composante permanente du système avec des responsables, des mesures et une cadence, plutôt que des salves annuelles" }
+  - { id: b, text: "Les projets produisent toujours une amélioration permanente" }
+  - { id: c, text: "Les mesures causent la régression" }
+  - { id: d, text: "La formation en salve est le modèle, correctement appliqué" }
+explanation:
+  correct: "L'amélioration continue doit être intégrée avec une propriété et un rythme de revue. Des salves sans mesures ni responsables pourrissent à mesure que les conditions changent."
+  wrong:
+    b: "Les projets se terminent. Sans amélioration intégrée, les gains dépendent de l'attention du projet qui est passée à autre chose."
+    c: "La mesure expose le pourrissement. Elle ne le cause pas."
+    d: "Une salve peut amorcer un changement. Le modèle exige de le contrôler et de le soutenir."

@@ -1,0 +1,16 @@
+id: pmp-q-0011
+exam: pmp
+lang: id
+scenario: "Pemimpin tim secara konsisten menyela spesialis lebih pendiam dalam rapat. Lainnya berhenti berkontribusi. Perilaku melanggar aturan dasar yang disepakati tim saat mulai."
+question: "Fasilitator mana yang berlaku?"
+options:
+  - { id: a, text: "Pindahkan spesialis ke pembaruan tertulis saja" }
+  - { id: b, text: "Tetapkan lingkungan yang menumbuhkan kepatuhan pada aturan dasar bersama, dan kelola dan perbaiki pelanggaran aturan dasar" }
+  - { id: c, text: "Abaikan karena aturan dasar opsional" }
+  - { id: d, text: "Ubah aturan dasar tim untuk mengizinkan interupsi" }
+explanation:
+  correct: "Manajemen konflik mencakup menumbuhkan kepatuhan pada aturan dasar bersama dan memperbaiki pelanggaran. Respons menargetkan perilaku terhadap standar disepakati."
+  wrong:
+    a: "Menyampingkan orang terpengaruh menghargai pelanggaran dan kehilangan keahlian."
+    c: "Aturan dasar disepakati adalah referensinya. Mengabaikan pelanggaran mengajarkan ia opsional."
+    d: "Menulis ulang aturan untuk memberkati pelanggaran meninggalkan standar bukan menegakkannya."

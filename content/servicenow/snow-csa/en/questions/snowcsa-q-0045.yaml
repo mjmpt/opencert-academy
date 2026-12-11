@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0045
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A catalog item publishes to the portal and orders create tasks with blank routing inputs."
+question: "Which proof was skipped?"
+options:
+  - { id: a, text: "A screenshot of the item in the catalog designer" }
+  - { id: b, text: "A test order in the test instance read through requested item and catalog tasks with routing checked" }
+  - { id: c, text: "Confirmation that the item name displays nicely in search" }
+  - { id: d, text: "Approval from the requester team lead by email" }
+answer: [b]
+explanation:
+  correct: "Variables must survive into requested items, catalog tasks, approvals, and assignment inputs. Only a test order proves that chain."
+  wrong:
+    a: "Designer screenshots do not execute fulfilment logic."
+    c: "Display names do not validate routing values."
+    d: "Email approval is not behavioural proof. Execute an order and read its tasks."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/c_ServiceCatalogVariables.html
+    title: "Service catalog variables (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Service catalog variables capture and pass on information"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/t_CreateAVariableForACatalogItem.html
+    title: "Create a service catalog variable (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["gather information from users ordering a catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

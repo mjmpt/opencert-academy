@@ -1,0 +1,16 @@
+id: itil-q-0074
+exam: itil5f
+lang: de
+scenario: "KI Kontrollen sitzen in einem zentralen Ausschuss, der jede Promptänderung genehmigt. Teams schaffen Schattenwerkzeuge, um die Arbeit in Bewegung zu halten, und Governance verliert die Sichtbarkeit."
+question: "Welche Korrektur passt zu ITIL (Version 5)?"
+options:
+  - { id: a, text: "Schneller genehmigen, indem Kontrollen entfernt werden" }
+  - { id: b, text: "Governance durch das Wertsystem verteilen: Politik und Schwellen zentral, Ausführung in Kettenaktivitäten und Practices, Lernen durch kontinuierliche Verbesserung" }
+  - { id: c, text: "Alle Entscheidungen an Lieferanten übertragen" }
+  - { id: d, text: "Zentrale Genehmigung behalten und Schattennutzung härter bestrafen" }
+explanation:
+  correct: "KI Governance funktioniert, wenn Politik, Ausführung und Lernen mit klaren Schwellen über das Wertsystem verteilt sind, statt eines einzelnen Engpasses, den Teams umgehen."
+  wrong:
+    a: "Kontrollen zu entfernen tauscht Sichtbarkeit gegen Geschwindigkeit und Risiko."
+    c: "Der Betrieb durch Lieferanten beseitigt nicht die Verantwortung des Anbieters für Ergebnisse."
+    d: "Bestrafung ohne gangbaren Pfad treibt Verbergung weiter."

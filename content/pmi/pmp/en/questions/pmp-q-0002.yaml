@@ -1,0 +1,37 @@
+---
+id: pmp-q-0002
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Six months into rollout, a new clinic director inherits the vision statement but cannot tell how it applies to a rostering dispute. The statement has not been reviewed since launch."
+question: "Which action best keeps the vision current?"
+options:
+  - { id: a, text: "Ask the sponsor to settle rostering alone" }
+  - { id: b, text: "Remove the vision statement to avoid confusion" }
+  - { id: c, text: "Reissue the original launch slides to all clinics" }
+  - { id: d, text: "Revisit the vision with key stakeholders, connect it to current decisions such as rostering, and update wording where reality has moved" }
+answer: [d]
+explanation:
+  correct: "Visions must be kept current. Revisiting with stakeholders and tying the statement to live decisions keeps it useful."
+  wrong:
+    a: "Escalation alone does not maintain a shared vision."
+    b: "Removing the vision destroys the coordination tool instead of maintaining it."
+    c: "Old slides repeat the stale wording without connecting it to the current dispute."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

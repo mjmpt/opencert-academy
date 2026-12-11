@@ -1,0 +1,16 @@
+id: pmp-q-0116
+exam: pmp
+lang: pt-br
+scenario: "Um orçamento de projeto é uma única soma global, sem decomposição. O primeiro gasto excessivo surpreende todos no sexto mês."
+question: "Qual viabilizador financeiro está faltando?"
+options:
+  - { id: a, text: "Analisar necessidades financeiras do projeto e quantificar alocações de risco e contingência" }
+  - { id: b, text: "Planejar o acompanhamento de gastos ao longo do ciclo de vida" }
+  - { id: c, text: "Monitorar variações financeiras" }
+  - { id: d, text: "Gerenciar reservas financeiras" }
+explanation:
+  correct: "Analisar necessidades financeiras e quantificar contingência é fundamental. Uma soma global não oferece estrutura para acompanhar nem defender."
+  wrong:
+    b: "Acompanhar uma soma global só observa ela queimar."
+    c: "Monitorar variação precisa primeiro de uma baseline estruturada."
+    d: "Reservas precisam de alocação quantificada para serem gerenciadas."

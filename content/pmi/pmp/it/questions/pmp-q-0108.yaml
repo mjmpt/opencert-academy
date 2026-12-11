@@ -1,0 +1,16 @@
+id: pmp-q-0108
+exam: pmp
+lang: it
+scenario: "I requisiti sono volatili e il fornitore non può conoscere le quantità finali. Il responsabile propone un contratto a prezzo fisso per l'intero ambito."
+question: "Quale logica di selezione contrattuale si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Prezzo fisso comunque, per trasferire tutto il rischio" }
+  - { id: b, text: "Selezionare tipi di contratto corrispondenti all'incertezza: prezzo fisso dove l'ambito è stabile, forme tempo e materiali o rimborso costi dove le quantità evolvono, con controlli per tipo" }
+  - { id: c, text: "Costo più margine senza soffitto" }
+  - { id: d, text: "Evitare contratti e comprare ad hoc" }
+explanation:
+  correct: "Selezionare i tipi di contratto preferiti significa abbinare l'allocazione del rischio alla certezza dell'ambito. Il prezzo fisso su ambito volatile fabbrica dispute o prezzi gonfiati."
+  wrong:
+    a: "Il trasferimento totale del rischio su ambito instabile è valutato punitivamente o litigato."
+    c: "Il costo più margine senza soffitto rimuove la disciplina sui costi."
+    d: "L'acquisto ad hoc perde leva e protezione."

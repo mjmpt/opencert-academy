@@ -1,0 +1,16 @@
+id: pmp-q-0156
+exam: pmp
+lang: fr
+scenario: "La validation de transition montre que les opérations manquent de manuels d'exécution, de personnel formé et de contacts fournisseurs pour le nouveau service. L'équipe de projet déclare quand même le succès de la phase."
+question: "Quel facteur facilitant de clôture a échoué ?"
+options:
+  - { id: a, text: "Valider la préparation à la transition (équipe des opérations ou phase suivante) avant de conclure le projet" }
+  - { id: b, text: "Conclure les activités d'approvisionnement" }
+  - { id: c, text: "Libérer les ressources du projet" }
+  - { id: d, text: "Obtenir l'approbation d'achèvement" }
+explanation:
+  correct: "La validation de la préparation à la transition est explicite. Déclarer un succès sur des opérations non prêtes exporte la dette du projet vers les équipes de service."
+  wrong:
+    b: "Une clôture d'approvisionnement sans préparation opérationnelle abandonne le support."
+    c: "Libérer des ressources avant la préparation retire les personnes qui pourraient corriger les lacunes."
+    d: "Une approbation obtenue sans preuves de préparation est non informée."

@@ -1,0 +1,37 @@
+---
+id: cka-q-0045
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Namespace quota rejects pod creation even though nodes have free capacity."
+question: "Which mechanism is enforcing the rejection?"
+options:
+  - { id: a, text: "Scheduler placement failure" }
+  - { id: b, text: "ResourceQuota aggregate caps in the namespace admission layer" }
+  - { id: c, text: "LimitRange max bounds on a single container" }
+  - { id: d, text: "Node taints repelling the pod" }
+answer: [b]
+explanation:
+  correct: "ResourceQuota admission rejects creations exceeding namespace aggregate hard limits irrespective of node capacity."
+  wrong:
+    a: "Scheduler placement happens after admission acceptance."
+    c: "LimitRange bounds individual pod specs rather than namespace aggregates."
+    d: "Taints influence scheduling, not admission rejections."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

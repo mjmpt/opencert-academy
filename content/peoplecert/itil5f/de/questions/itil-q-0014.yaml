@@ -1,0 +1,16 @@
+id: itil-q-0014
+exam: itil5f
+lang: de
+scenario: "Ein Anbieter erhöht Servicelevel, fügt Features hinzu und meldet steigenden Wert. Sechs Monate später meiden Benutzerinnen und Benutzer den Service und bevorzugen Tabellenkalkulationen, unter Verweis auf verwirrende Bildschirme und verlorenes Vertrauen nach zwei Ausfällen."
+question: "Warum fiel der Wert, während Features und Level stiegen?"
+options:
+  - { id: a, text: "Wert steigt immer mit Features und Leveln" }
+  - { id: b, text: "Wert wird als erlebt gemeinsam geschaffen. Schlechte Erfahrung und schwache Gewährleistung (denken Sie an die Ausfälle) verringern den Wert, selbst wenn die Nützlichkeit wächst" }
+  - { id: c, text: "Benutzer, die einen Service meiden, schaffen weiterhin den vollen Wert gemeinsam" }
+  - { id: d, text: "Vertrauen und Erfahrung sind Marketingthemen außerhalb des Werts" }
+explanation:
+  correct: "Gemeinschaftliche Wertschöpfung hängt von erlebten Ergebnissen, Nützlichkeit, Gewährleistung, Erfahrung und Vertrauen ab. Verwirrendes Design und Ausfälle können hinzugefügte Features überwiegen."
+  wrong:
+    a: "Mehr Features können den Wert sogar verringern, wenn sie das gewünschte Ergebnis der Konsumenten verkomplizieren."
+    c: "Meidung zeigt, dass die Gemeinschaftsschöpfung zusammengebrochen ist. Konsumenten stimmen mit ihrem Verhalten ab."
+    d: "Erfahrung und Vertrauen sind Kernwertbestandteile in ITIL (Version 5) und keine Dekoration."

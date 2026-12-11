@@ -1,0 +1,16 @@
+id: pmp-q-0118
+exam: pmp
+lang: fr
+scenario: "Avec les mêmes chiffres (budget à l'achèvement 400,000, valeur acquise 170,000, coût réel 190,000, IPC 0,895)."
+question: "Quel est le coût estimé à l'achèvement à l'efficience actuelle des coûts ?"
+options:
+  - { id: a, text: "Environ 420,000" }
+  - { id: b, text: "400,000 exactement" }
+  - { id: c, text: "Environ 380,000" }
+  - { id: d, text: "Environ 447,000" }
+explanation:
+  correct: "Le coût estimé à l'achèvement égale le budget à l'achèvement divisé par l'IPC : 400,000 / 0,895 est environ 447,000. L'efficience actuelle projette un dépassement d'environ 47,000."
+  wrong:
+    a: "Le budget à l'achèvement plus la variance de coûts traite mal la composition de l'efficience."
+    b: "Un budget exact suppose un retour de l'IPC à 1.0 sans action énoncée."
+    c: "Ce chiffre suppose que le dépassement disparaît sans fondement."

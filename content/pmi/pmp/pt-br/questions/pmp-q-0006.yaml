@@ -1,0 +1,15 @@
+id: pmp-q-0006
+exam: pmp
+lang: pt-br
+scenario: "Um grupo diretor precisa renovar uma visão desatualizada antes de uma grande compra. As partes interessadas estão ocupadas e céticas quanto a workshops."
+question: "Quais duas ações melhor desenvolvem uma visão comum aqui? (Escolha duas.)"
+options:
+  - { id: a, text: "Perguntar a cada parte interessada fundamental como seria o sucesso em seus próprios termos e fazer emergir as diferenças" }
+  - { id: b, text: "Deixar a equipe de compras escrever a visão sozinha" }
+  - { id: c, text: "Redigir uma visão de uma frase a partir de decisões recentes e testá-la na sala" }
+  - { id: d, text: "Enviar um documento de visão de quarenta páginas para aprovação silenciosa" }
+explanation:
+  correct: "Testar um rascunho contra decisões reais e fazer emergir o significado de cada parte interessada são os viabilizadores centrais. Aprovação silenciosa em massa e autoria restrita não criam entendimento compartilhado."
+  wrong:
+    b: "Autoria restrita reproduz o problema da apresentação única."
+    d: "Aprovação silenciosa cria conformidade no papel, não compromisso."

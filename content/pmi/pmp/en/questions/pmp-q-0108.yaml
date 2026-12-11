@@ -1,0 +1,37 @@
+---
+id: pmp-q-0108
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Requirements are volatile and the supplier cannot know final quantities. The manager proposes a fixed-price contract for the whole scope."
+question: "Which contract selection logic applies?"
+options:
+  - { id: a, text: "Fixed price regardless, to transfer all risk" }
+  - { id: b, text: "Select contract types matching uncertainty: fixed price where scope is stable, time-and-materials or cost-reimbursable forms where quantities evolve, with controls per type" }
+  - { id: c, text: "Cost-plus with no ceiling" }
+  - { id: d, text: "Avoid contracts and buy ad hoc" }
+answer: [b]
+explanation:
+  correct: "Selecting preferred contract types means matching risk allocation to scope certainty. Fixed price on volatile scope manufactures disputes or padded prices."
+  wrong:
+    a: "Total risk transfer on unstable scope is priced punitively or litigated."
+    c: "Unceilinged cost-plus removes cost discipline."
+    d: "Ad hoc buying loses leverage and protection."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

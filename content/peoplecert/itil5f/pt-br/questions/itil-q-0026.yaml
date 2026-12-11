@@ -1,0 +1,16 @@
+id: itil-q-0026
+exam: itil5f
+lang: pt-br
+scenario: "No meio da operação, o retorno dos consumidores mostra uma funcionalidade prejudicando o resultado que ela deveria ajudar. A equipe envia o problema de volta para redesenho e reconstrução."
+question: "Como esse ciclo é descrito em termos de ciclo de vida? (Escolha uma.)"
+options:
+  - { id: a, text: "Uma falha do ciclo de vida, porque operar deve ser final" }
+  - { id: b, text: "Uso iterativo normal do ciclo de vida, onde o aprendizado de operar e dar suporte alimenta novamente descobrir, desenhar e construir" }
+  - { id: c, text: "Um defeito de gerenciamento de projetos sem significado no ciclo de vida" }
+  - { id: d, text: "Prova de que as atividades do ciclo de vida eram desnecessárias" }
+explanation:
+  correct: "Ciclos de retorno são esperados. A evidência operacional remodela descoberta e desenho, que é como o ciclo de vida cria valor contínuo."
+  wrong:
+    a: "Retornar a atividades anteriores é comportamento desenhado, e não falha."
+    c: "O ciclo é um mecanismo do ciclo de vida. Ele mantém produtos alinhados aos resultados à medida que as condições mudam."
+    d: "O aprendizado posterior depende de atividades anteriores terem propósitos e saídas claros."

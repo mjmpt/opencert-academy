@@ -1,0 +1,15 @@
+id: pmp-q-0014
+exam: pmp
+lang: de
+scenario: "Eine Projektleitung baut die Konfliktbehandlung nach einem gescheiterten Start neu auf. Das Team wünscht weniger wiederholte Argumente."
+question: "Welche zwei Handlungen schaffen diese Umgebung am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Verbieten Sie Uneinigkeit in Lieferbesprechungen" }
+  - { id: b, text: "Leiten Sie jeden Streit an den Sponsor weiter" }
+  - { id: c, text: "Vereinbaren und veröffentlichen Sie gemeinsame Spielregeln für Uneinigkeit und Entscheidungen" }
+  - { id: d, text: "Rotieren Sie eine moderierende Person für umstrittene Besprechungen und protokollieren Sie offene Punkte mit verantwortlichen Personen" }
+explanation:
+  correct: "Spielregeln plus moderierte Behandlung mit protokollierten Verantwortlichen schaffen die Umgebung, die Befähiger beschreiben. Uneinigkeit zu verbieten unterdrückt Signale, und alles aufwärts zu leiten überlastet den Sponsor."
+  wrong:
+    a: "Uneinigkeit zu verbieten verbirgt Probleme, bis sie explodieren."
+    b: "Sponsor Weiterleitung ist für Routinekonflikte zu langsam."

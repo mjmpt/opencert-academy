@@ -1,0 +1,16 @@
+id: pmp-q-0036
+exam: pmp
+lang: es
+scenario: "Una parte interesada nueva aparece a mitad del proyecto: una autoridad regional cuyo consentimiento ahora se requiere tras un cambio de alcance."
+question: "¿Cuál es la primera acción de compromiso? (Elija una.)"
+options:
+  - { id: a, text: "Añádala a la lista de distribución" }
+  - { id: b, text: "Identifique y analice a la nueva parte interesada, y luego adapte un enfoque de compromiso a sus necesidades y derechos de decisión" }
+  - { id: c, text: "Pídale que se ponga al día desde el sitio web del proyecto" }
+  - { id: d, text: "Espere la siguiente reunión directiva" }
+explanation:
+  correct: "Las partes interesadas nuevas deben identificarse y analizarse, y luego comprometerse con propósito. Las listas de distribución no comprometen derechos de decisión."
+  wrong:
+    a: "Las listas de correo informan. No alinean."
+    c: "Los sitios web no se adaptan a las necesidades de una autoridad de consentimiento."
+    d: "Esperar arriesga que el consentimiento llegue como un bloqueador tardío."

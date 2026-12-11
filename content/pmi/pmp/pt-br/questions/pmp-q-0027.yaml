@@ -1,0 +1,16 @@
+id: pmp-q-0027
+exam: pmp
+lang: pt-br
+scenario: "A qualidade das liberações melhora depois que o gerente começa a resolver pessoalmente cada problema técnico. A resolução de problemas da própria equipe atrofia, e a ausência do gerente para o trabalho."
+question: "Qual viabilizador foi negligenciado?"
+options:
+  - { id: a, text: "Apoiar perspectivas variadas" }
+  - { id: b, text: "Dar à equipe autoridade para resolver problemas dentro de limites claros" }
+  - { id: c, text: "Representar a voz da equipe" }
+  - { id: d, text: "Estabelecer expectativas no nível da equipe" }
+explanation:
+  correct: "O resgate pessoal mina a autoridade da equipe. A equipe precisa ser dona da resolução de problemas dentro de limites combinados, com o gerente como coach em vez de substituto."
+  wrong:
+    a: "As perspectivas estavam presentes. Elas foram contornadas pelo comportamento de resgate."
+    c: "A representação de voz é para cima. A falha é dependência interna."
+    d: "As expectativas existiam. O ato negligenciado foi conceder autoridade de execução."

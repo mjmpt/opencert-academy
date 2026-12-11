@@ -1,0 +1,16 @@
+id: pmp-q-0183
+exam: pmp
+lang: it
+scenario: "Una modifica approvata è implementata, ma al team richiedente non fu mai detto quando o come è arrivata. Ricostruiscono lo stesso workaround."
+question: "Quale abilitante è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Implementare modifiche approvate" }
+  - { id: b, text: "Comunicare lo stato delle modifiche proposte e approvate durante l'implementazione" }
+  - { id: c, text: "Eseguire il controllo modifiche" }
+  - { id: d, text: "Aggiornare la documentazione" }
+explanation:
+  correct: "La comunicazione di stato durante l'implementazione chiude il ciclo. L'implementazione silenziosa invita workaround duplicati."
+  wrong:
+    a: "L'implementazione è avvenuta. La visibilità no."
+    c: "Il controllo ha approvato correttamente. La comunicazione dell'effetto è fallita."
+    d: "Documentazione aggiornata internamente non raggiunge da sola i richiedenti."

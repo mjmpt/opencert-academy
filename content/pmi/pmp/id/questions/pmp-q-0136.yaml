@@ -1,0 +1,16 @@
+id: pmp-q-0136
+exam: pmp
+lang: id
+scenario: "Tugas A(3d), B(2d setelah A), C(5d setelah A), D(2d setelah B dan C) membentuk jaringan."
+question: "Berapa panjang jalur kritis?"
+options:
+  - { id: a, text: "7 hari via A-B-D" }
+  - { id: b, text: "10 hari via A-C-D" }
+  - { id: c, text: "12 hari via A-B-C-D" }
+  - { id: d, text: "5 hari, tugas tunggal terpanjang" }
+explanation:
+  correct: "Jalur A-C-D total 3+5+2 = 10 hari. Jalur A-B-D total 3+2+2 = 7 hari. Jalur nol float lebih panjang A-C-D adalah kritis."
+  wrong:
+    a: "A-B-D adalah 7 hari dan membawa float."
+    c: "B dan C paralel setelah A, jadi durasi tidak menjumlah sepanjang satu jalur."
+    d: "Jalur kritis adalah rantai dependensi terpanjang, bukan tugas terpanjang."

@@ -1,0 +1,16 @@
+id: pmp-q-0104
+exam: pmp
+lang: it
+scenario: "I requisiti crescono del trenta percento a metà progetto, ma il piano risorse mostra ancora la dimensione originale del team. Burnout e difetti salgono."
+question: "Quale risposta abilitante è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ripianificare le risorse in base ai requisiti rivisti e ottimizzare la disponibilità rispetto alla nuova domanda" }
+  - { id: b, text: "Richiedere che lo stesso team assorba silenziosamente la crescita" }
+  - { id: c, text: "Tagliare i collaudi per proteggere le date" }
+  - { id: d, text: "Attendere il ciclo annuale di pianificazione" }
+explanation:
+  correct: "La pianificazione risorse è continua: requisiti rivisti richiedono piani risorse rivisti e ottimizzazione."
+  wrong:
+    b: "L'assorbimento silenzioso converte la crescita in fallimento di qualità."
+    c: "Tagliare i collaudi protegge le date sacrificando gli esiti."
+    d: "I cicli annuali sono troppo lenti per cambiamenti a metà progetto."

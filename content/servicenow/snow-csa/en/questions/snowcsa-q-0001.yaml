@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0001
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator has development, test, and production tabs open. A record created in development does not appear in production."
+question: "Which statement correctly explains the behaviour?"
+options:
+  - { id: a, text: "Each instance is a separate deployment with its own data, so records move only by promotion or import" }
+  - { id: b, text: "All instances share one database, so development records appear everywhere after a delay" }
+  - { id: c, text: "Production hides development records until an administrator approves them" }
+  - { id: d, text: "The browser cache separates the tabs, and a refresh shows the same data" }
+answer: [a]
+explanation:
+  correct: "Instances are separate deployments with separate data. Changes move between them by promotion, not by sharing rows."
+  wrong:
+    b: "Instances do not share a database. Delay is not the mechanism."
+    c: "No approval queue hides records across instances. The data simply is not there."
+    d: "The difference is server side data, not browser cache."
+sources:
+  - url: https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554
+    title: "CSA Mainline Exam Blueprint KB0011554 (ServiceNow Learning)"
+    checked: 2026-12-11
+    expect: ["Certified System Administrator", "Mainline Exam Blueprint"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/capabilities-bundle-landingpage.html
+    title: "Extend ServiceNow AI Platform capabilities (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Extend the ServiceNow AI Platform with additional applications and features", "Manage the Configuration Management Database (CMDB)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

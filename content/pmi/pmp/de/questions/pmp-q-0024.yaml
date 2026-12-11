@@ -1,0 +1,15 @@
+id: pmp-q-0024
+exam: pmp
+lang: de
+scenario: "Eine Projektleitung übernimmt mitten im Flug ein demoralisiertes Team. Das Team arbeitet hart, vertraut aber keinen Entscheidungen."
+question: "Welche zwei Führungshandlungen bauen den Schwung am schnellsten wieder auf? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Schaffen Sie explizite Erwartungen und zeigen Sie, wie Arbeit anerkannt wird" }
+  - { id: b, text: "Übernehmen Sie alle technischen Entscheidungen persönlich, um die Geschwindigkeit wiederherzustellen" }
+  - { id: c, text: "Vertreten Sie das Team aufwärts zu den Einschränkungen, denen es gegenübersteht, mit Belegen" }
+  - { id: d, text: "Halten Sie ein soziales Ereignis ab und ändern Sie sonst nichts" }
+explanation:
+  correct: "Erwartungen mit Anerkennung und aufwärts Vertretung echter Einschränkungen bauen Vertrauen wieder auf. Entscheidungen zu zentralisieren vertieft Misstrauen, und soziale Ereignisse ohne strukturelle Änderung verblassen schnell."
+  wrong:
+    b: "Persönliche Kontrolle bestätigt das Misstrauensmuster."
+    d: "Ein soziales Ereignis allein ändert keine Arbeitsbedingungen."

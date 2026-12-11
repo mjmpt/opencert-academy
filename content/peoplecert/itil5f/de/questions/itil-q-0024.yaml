@@ -1,0 +1,16 @@
+id: itil-q-0024
+exam: itil5f
+lang: de
+scenario: "Eine Prüfung listet eine Welle von Cyberangriffen, eine Währungsschwankung und eine interne Reorganisation als gleichwertige Ursachen steigender Servicekosten auf, ohne jede Unterscheidung."
+question: "Welche Korrektur verbessert die Analyse?"
+options:
+  - { id: a, text: "Alle drei sind externe Faktoren und brauchen keine Trennung" }
+  - { id: b, text: "Die Angriffswelle und die Währungsschwankung sind externe Faktoren, während die Reorganisation ein interner Faktor ist, und jeder braucht einen anderen Antwortpfad" }
+  - { id: c, text: "Interne Faktoren sind wichtiger, also ignorieren Sie die externen" }
+  - { id: d, text: "Extern verursachte Kosten lassen sich überhaupt nicht managen" }
+explanation:
+  correct: "Analysen im Stil von PESTLE trennen externe Einflüsse vom internen Zustand. Die Antwortverantwortung unterscheidet sich: extern anpassen und beeinflussen, intern entscheiden und neu gestalten."
+  wrong:
+    a: "Ungleiche Ursachen zusammenzuwerfen verbirgt, welche die Organisation direkt kontrollieren kann."
+    c: "Beide Kategorien zählen. Die Korrektur ist Einstufung und keine Rangfolge allein nach Ursprung."
+    d: "Externe Faktoren verlangen Anpassungs-, Vorsorge- und Einflussstrategien. Sie sind anders managebar."

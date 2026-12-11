@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0070
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A nightly report must run at 01:15 daily via user crontab."
+question: "Which crontab line shape is correct?"
+options:
+  - { id: a, text: "15 1 * * * /usr/local/bin/report.sh >> /var/log/report.log 2>&1" }
+  - { id: b, text: "01:15 * * * * report.sh" }
+  - { id: c, text: "@daily 01:15 report.sh" }
+  - { id: d, text: "15 1 report.sh daily" }
+answer: [a]
+explanation:
+  correct: "Five time fields (minute 15, hour 1, wildcards) precede the absolute command path with redirected output."
+  wrong:
+    b: "01:15 is a single field. Cron needs separated minute and hour fields."
+    c: "@daily means midnight daily. It takes no extra time field like that."
+    d: "Field order and command position are wrong here."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/crontab.1.html
+    title: "crontab manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["crontab", "install"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

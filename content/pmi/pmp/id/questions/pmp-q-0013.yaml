@@ -1,0 +1,16 @@
+id: pmp-q-0013
+exam: pmp
+lang: id
+scenario: "Dua penguji berargumen apakah cacat adalah keparahan satu atau dua. Perselisihan mereka menunda triase kandidat rilis."
+question: "Langkah pertama terbaik apa?"
+options:
+  - { id: a, text: "Analisis konteks terhadap definisi cacat dan cari resolusi disepakati menggunakan kriteria keparahan" }
+  - { id: b, text: "Minta sponsor mengklasifikasikannya" }
+  - { id: c, text: "Tunda triase ke minggu depan" }
+  - { id: d, text: "Biarkan penguji terkeras memutuskan" }
+explanation:
+  correct: "Konteks di sini adalah definisi keparahan disepakati. Menerapkannya memberi jalur resolusi disepakati dan membuka blokir triase."
+  wrong:
+    b: "Sponsor tidak seharusnya mengklasifikasi cacat rutin."
+    c: "Penundaan melindungi tidak ada dan menunda rilis."
+    d: "Volume bukan kriteria."

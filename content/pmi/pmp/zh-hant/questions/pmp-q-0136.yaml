@@ -1,0 +1,16 @@
+id: pmp-q-0136
+exam: pmp
+lang: zh-hant
+scenario: "任務 A(3天)、B(2天，在 A 之後)、C(5天，在 A 之後)、D(2天，在 B 與 C 之後) 構成一個網路。"
+question: "關鍵路徑長度是多少？"
+options:
+  - { id: a, text: "7 天，經 A-B-D" }
+  - { id: b, text: "10 天，經 A-C-D" }
+  - { id: c, text: "12 天，經 A-B-C-D" }
+  - { id: d, text: "5 天，最長的單一任務" }
+explanation:
+  correct: "路徑 A-C-D 總計 3+5+2 = 10 天。路徑 A-B-D 總計 3+2+2 = 7 天。較長的零浮動路徑 A-C-D 為關鍵路徑。"
+  wrong:
+    a: "A-B-D 為 7 天，並帶有浮動時間。"
+    c: "B 與 C 在 A 之後是平行的，因此工期不會沿單一路徑相加。"
+    d: "關鍵路徑是最長的相依性鏈，而非最長的任務。"

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0028
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Leads submitted on the website reach owners only in a nightly batch, cooling while competitors respond."
+question: "Which routing change fits the requirement?"
+options:
+  - { id: a, text: "Immediate rules based assignment with owner alerts" }
+  - { id: b, text: "Weekly manual assignment by the admin" }
+  - { id: c, text: "Unassigned queue with no notifications" }
+  - { id: d, text: "Assignment after conversion only" }
+answer: [a]
+explanation:
+  correct: "Real time routing with alerts matches lead speed economics. Batch delays are the fault."
+  wrong:
+    b: "Weekly manual assignment worsens response delay."
+    c: "Silent queues without alerts still leave leads waiting unnoticed."
+    d: "Assignment must precede rep work, not follow conversion."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

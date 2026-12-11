@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0072
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Reps see a vague required data error and cannot tell which field to fix."
+question: "Which message standard resolves repeated failed saves?"
+options:
+  - { id: a, text: "Shorten every message to Enter data" }
+  - { id: b, text: "Name the field, the condition, and a concrete example" }
+  - { id: c, text: "Remove error messages entirely" }
+  - { id: d, text: "Show validation code to end users" }
+answer: [b]
+explanation:
+  correct: "Actionable messages let users fix the named field in one reading instead of guessing."
+  wrong:
+    a: "Shorter vague messages increase guessing and support tickets."
+    c: "Silent failures train workarounds in notes fields."
+    d: "Code references mean nothing to reps fixing customer records."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0016
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A trainee must identify documents uniquely in reports and audit trails."
+question: "Which elements identify every FI document uniquely?"
+options:
+  - { id: a, text: "Document number, company code, and fiscal year" }
+  - { id: b, text: "Posting date, amount, and vendor number" }
+  - { id: c, text: "Document type, user ID, and terminal" }
+  - { id: d, text: "Header text, reference, and currency" }
+answer: [a]
+explanation:
+  correct: "Documents are uniquely identified by document number, company code, and fiscal year in the document principle."
+  wrong:
+    b: "Amounts and partners describe content without forming identity keys."
+    c: "Users and terminals are processing metadata."
+    d: "Header texts are free fields, not identity components."
+sources:
+  - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
+    title: "Explaining Document Types in FI (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["document number range defines", "configured at the company code level"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

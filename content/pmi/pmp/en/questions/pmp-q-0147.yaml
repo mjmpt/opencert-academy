@@ -1,0 +1,37 @@
+---
+id: pmp-q-0147
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Artifacts proliferate: four trackers, three risk logs, two plans, none current. Decisions cite whichever copy suits the room."
+question: "Which enabler applies?"
+options:
+  - { id: a, text: "Stop documenting to save time" }
+  - { id: b, text: "Help ensure artifacts are created, reviewed, updated, documented, and assess artifact management effectiveness" }
+  - { id: c, text: "Create more artifacts for safety" }
+  - { id: d, text: "Let each team keep its tracker" }
+answer: [b]
+explanation:
+  correct: "Artifact discipline (created, reviewed, updated, documented, accessible, effective) is explicit. Duplicated stale copies destroy status trust."
+  wrong:
+    a: "No documentation removes the evidence base."
+    c: "More copies multiply divergence."
+    d: "Team-local trackers without consolidation recreate the problem."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

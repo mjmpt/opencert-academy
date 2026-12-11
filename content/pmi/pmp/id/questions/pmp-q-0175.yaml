@@ -1,0 +1,16 @@
+id: pmp-q-0175
+exam: pmp
+lang: id
+scenario: "Bukti kepatuhan tersebar: sertifikat dalam surel, hasil uji dalam drive bersama, catatan pelatihan di kertas. Audit tiba sepuluh hari lagi."
+question: "Penyelesaian fasilitator mana dibutuhkan?"
+options:
+  - { id: a, text: "Analisis konsekuensi kegagalan audit" }
+  - { id: b, text: "Gunakan metode untuk dukung kepatuhan: pengumpulan bukti terkendali terhadap persyaratan terklasifikasi, sejauh kepatuhan terukur" }
+  - { id: c, text: "Kumpulkan dokumen panik pada minggu dua" }
+  - { id: d, text: "Klasifikasikan kategori lagi" }
+explanation:
+  correct: "Metode pendukung dan mengukur sejauh kepatuhan mengubah artefak tersebar menjadi bukti dapat diaudit. Pengumpulan panik tanpa klasifikasi tetap gagal logika audit."
+  wrong:
+    a: "Analisis konsekuensi memotivasi. Metode menyerahkan kepatuhan."
+    c: "Mengumpulkan tanpa struktur mereproduksi sebaran dalam folder."
+    d: "Kategori sudah diklasifikasi. Kontrol bukti hilang."

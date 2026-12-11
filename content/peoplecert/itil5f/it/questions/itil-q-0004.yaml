@@ -1,0 +1,16 @@
+id: itil-q-0004
+exam: itil5f
+lang: it
+scenario: "Un fornitore vende una piattaforma di monitoraggio come servizio finito. L'acquirente deve ancora presidiare la gestione degli avvisi, definire soglie e integrarla con i processi di incidente prima che appaia qualsiasi valore."
+question: "Come dovrebbero essere applicati qui i termini prodotto e servizio?"
+options:
+  - { id: a, text: "La piattaforma è il servizio e il personale è un ripensamento" }
+  - { id: b, text: "La piattaforma è un prodotto che supporta un servizio, e il servizio emerge quando il provider applica risorse e competenza per raggiungere esiti" }
+  - { id: c, text: "Poiché gira nel cloud, la piattaforma conta come servizio per definizione" }
+  - { id: d, text: "L'acquirente non richiede gestione dei servizi perché il prodotto è completo" }
+explanation:
+  correct: "I prodotti sono risorse configurabili che supportano servizi. Un servizio è creato quando un provider applica capacità per fornire esiti a un consumatore."
+  wrong:
+    a: "Una piattaforma acquistata non diventa un servizio finché non è applicata con persone, processi e partner per produrre esiti."
+    c: "La sede di hosting non decide il termine. Lo decide l'uso in una relazione di servizio."
+    d: "Il prodotto richiede ancora esercizio, integrazione e proprietà. Le affermazioni di completezza ignorano il sistema di servizio intorno ad esso."

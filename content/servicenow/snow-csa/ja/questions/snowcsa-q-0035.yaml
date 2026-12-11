@@ -1,0 +1,16 @@
+id: snowcsa-q-0035
+exam: snow-csa
+lang: ja
+scenario: "サポートは、インスタンスが作成または受信するすべての通知メールを記録するログ テーブルを必要としています。"
+question: "システム メール ログのテーブル名を入力してください: ____"
+options:
+  - { id: a, text: "sysevent" }
+  - { id: b, text: "sys_email" }
+  - { id: c, text: "snc_email" }
+  - { id: d, text: "sys_notification_log" }
+explanation:
+  correct: "すべての通知メールは Email の sys_email レコードに記録されます。サポートは欠けたメール論争でそれを読みます。"
+  wrong:
+    a: "sysevent は生成済みメール レコードではなく、システム イベントを保持します。"
+    c: "snc_email は記録ログ テーブル名ではありません。"
+    d: "sys_notification_log は生成済みメール レコードを保持するテーブルではありません。"

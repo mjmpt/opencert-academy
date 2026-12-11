@@ -1,0 +1,36 @@
+---
+id: cts4fi-q-0009
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A new company code checklist is being completed before first postings."
+question: "Which two assignments are structural prerequisites? (Select two.)"
+options:
+  - { id: a, text: "Chart of accounts assignment" }
+  - { id: b, text: "Fiscal year variant and posting period readiness" }
+  - { id: c, text: "Value adjustment key assignment to all customers" }
+  - { id: d, text: "Depreciation run schedule creation" }
+answer: [a, b]
+explanation:
+  correct: "Charts supply accounts and fiscal variants with open periods permit dated posting, the two structural gates for first documents."
+  wrong:
+    c: "Valuation keys enrol customers in doubtful runs, not structural prerequisites."
+    d: "Run schedules execute periodic work after structure exists."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
+    title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["legally independent company becomes a company code"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

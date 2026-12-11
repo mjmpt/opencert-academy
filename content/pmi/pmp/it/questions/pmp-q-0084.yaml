@@ -1,0 +1,16 @@
+id: pmp-q-0084
+exam: pmp
+lang: it
+scenario: "L'ambito è definito per scritto ma mai concordato. Due gruppi finanziano interpretazioni contraddittorie ed entrambi addebitano il progetto."
+question: "Quale abilitante fu saltato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ottenere l'accordo degli stakeholder sull'ambito del progetto" }
+  - { id: b, text: "Definire l'ambito" }
+  - { id: c, text: "Scomporre l'ambito in pacchetti di lavoro" }
+  - { id: d, text: "Pianificare le risorse" }
+explanation:
+  correct: "L'accordo è l'abilitante nominato. Definizioni non concordate permettono a interpretazioni parallele di consumare budget."
+  wrong:
+    b: "La definizione è avvenuta sulla carta. L'accordo no."
+    c: "Scomporre un ambito non concordato istituzionalizza la divergenza."
+    d: "Dotare di risorse un ambito non concordato finanzia il conflitto."

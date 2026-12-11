@@ -1,0 +1,17 @@
+---
+id: itil-q-0026
+exam: itil5f
+lang: fr
+scenario: "À mi-parcours de l'exploitation, le retour des consommateurs montre qu'une fonction nuit au résultat qu'elle devait aider. L'équipe renvoie le problème en conception et en reconstruction."
+question: "Comment cette boucle est-elle décrite en termes de cycle de vie ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Un échec de cycle de vie, car l'exploitation doit être finale" }
+  - { id: b, text: "Un usage itératif normal du cycle de vie, où l'apprentissage de l'exploitation et du support alimente à nouveau découvrir, concevoir et construire" }
+  - { id: c, text: "Un défaut de gestion de projets sans signification pour le cycle de vie" }
+  - { id: d, text: "La preuve que les activités du cycle de vie étaient inutiles" }
+explanation:
+  correct: "Les boucles de retour sont attendues. La preuve d'exploitation remodèle la découverte et la conception, ce qui est la manière dont le cycle de vie crée de la valeur continue."
+  wrong:
+    a: "Revenir à des activités antérieures est un comportement conçu, et non un échec."
+    c: "La boucle est un mécanisme du cycle de vie. Elle garde les produits alignés sur les résultats à mesure que les conditions changent."
+    d: "L'apprentissage ultérieur dépend d'activités antérieures ayant des objets et des extrants clairs."

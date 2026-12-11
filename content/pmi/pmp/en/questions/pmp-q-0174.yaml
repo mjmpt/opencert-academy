@@ -1,0 +1,37 @@
+---
+id: pmp-q-0174
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A supplier proposes handling a hazardous process step without the permits the project knows are required. The schedule assumes their start date."
+question: "Which compliance actions are required now?"
+options:
+  - { id: a, text: "Start work and regularise permits retrospectively" }
+  - { id: b, text: "Transfer permits responsibility in email" }
+  - { id: c, text: "Determine threats to compliance, analyse consequences of noncompliance, and agree corrective approaches before work starts" }
+  - { id: d, text: "Accept the supplier assurance and proceed" }
+answer: [c]
+explanation:
+  correct: "Compliance management includes threat determination, consequence analysis, and agreed approaches before execution. Starting unpermitted work is noncompliance by schedule."
+  wrong:
+    a: "Retrospective regularisation still breaches the duty period."
+    b: "Email transfer does not move statutory accountability."
+    d: "Assurance without permits changes nothing legally."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

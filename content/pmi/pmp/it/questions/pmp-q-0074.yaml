@@ -1,0 +1,16 @@
+id: pmp-q-0074
+exam: pmp
+lang: it
+scenario: "Complessità ed entità sono valutate alte: quaranta fornitori, tre regolatori, domanda volatile. Il responsabile propone un unico piano predittivo dettagliato per tutto."
+question: "Cosa c'è di sbagliato nella risposta alla valutazione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La complessità significa che nessun piano è possibile" }
+  - { id: b, text: "I fornitori dovrebbero ciascuno fare piani indipendenti" }
+  - { id: c, text: "Nulla. I piani predittivi scalano indefinitamente" }
+  - { id: d, text: "L'alta complessità argomenta per un piano integrato che seleziona approcci per componente, sequenzia le dipendenze e mantiene consolidati i piani sussidiari" }
+explanation:
+  correct: "Valuti bisogni, complessità ed entità, poi raccomandi un approccio. L'alta complessità necessita un piano integrato con approcci adattati e gestione consolidata delle dipendenze."
+  wrong:
+    a: "Nessun piano abbandona l'integrazione."
+    b: "I piani indipendenti dei fornitori ricreano il fallimento di integrazione."
+    c: "Un piano rigido unico si frantuma su periferie volatili."

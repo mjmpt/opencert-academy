@@ -1,0 +1,16 @@
+id: pmp-q-0100
+exam: pmp
+lang: it
+scenario: "L'unico specialista database è prenotato al 150 percento in due progetti. Entrambi i progetti scoprono lo scontro nella stessa settimana."
+question: "Quale abilitante dovrebbe prevenire la ricorrenza? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gestire e ottimizzare fabbisogni e disponibilità di risorse tra progetti, livellando le allocazioni rispetto alla capacità" }
+  - { id: b, text: "Chiedere allo specialista di lavorare più velocemente" }
+  - { id: c, text: "Nascondere la sovraallocazione finché le review" }
+  - { id: d, text: "Rimuovere un progetto dal portafoglio" }
+explanation:
+  correct: "Ottimizzare fabbisogni e disponibilità è l'abilitante esplicito. L'allocazione consapevole della capacità previene la doppia prenotazione invisibile."
+  wrong:
+    b: "La velocità non crea capacità."
+    c: "L'occultamento garantisce collisione."
+    d: "La rimozione dal portafoglio è sproporzionata a una correzione di allocazione."

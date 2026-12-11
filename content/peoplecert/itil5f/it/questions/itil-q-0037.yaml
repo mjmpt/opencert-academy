@@ -1,0 +1,16 @@
+id: itil-q-0037
+exam: itil5f
+lang: it
+scenario: "Un rilascio viene riportato indietro dopo la transizione perché i volumi reali di dati sopraffanno il nuovo servizio. Il team deve spiegare il ritorno indietro in termini di ciclo di vita."
+question: "Quale spiegazione è accurata?"
+options:
+  - { id: a, text: "Il ritorno indietro prova che il modello del ciclo di vita è fallito" }
+  - { id: b, text: "La transizione include controlli di introduzione, e il ritorno indietro è un esito di transizione quando le condizioni reali invalidano le assunzioni dei test" }
+  - { id: c, text: "Le attività di esercire hanno causato la decisione di ritorno indietro" }
+  - { id: d, text: "Il supporto avrebbe dovuto prevenire i volumi di dati" }
+explanation:
+  correct: "La transizione verifica l'offerta contro la realtà sotto controllo. Il ritorno indietro è un risultato legittimo di transizione quando le assunzioni falliscono."
+  wrong:
+    a: "Usare correttamente un controllo non è fallimento del modello. È il modello che funziona."
+    c: "La decisione appartiene alla governance di transizione prima che inizi l'esercizio stabile."
+    d: "Il supporto aiuta i consumatori dopo l'introduzione. Progettazione dei volumi e prontezza appartengono a prima."

@@ -1,0 +1,17 @@
+---
+id: itil-q-0050
+exam: itil5f
+lang: fr
+scenario: "Pendant la conception, une équipe produit un document décrivant exactement ce que le nouveau service doit faire et un prototype fonctionnel pour le tester. Un relecteur doit nommer les deux artefacts."
+question: "Quelle paire est correcte ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Incident et événement" }
+  - { id: b, text: "Spécification de produit et prototype de produit" }
+  - { id: c, text: "Problème et erreur connue" }
+  - { id: d, text: "Publication et test" }
+explanation:
+  correct: "Le travail de conception définit la spécification du produit et la prouve avec un prototype avant que la construction complète n'engage des ressources."
+  wrong:
+    a: "Les incidents et les événements relèvent de l'exploitation. Rien n'est réel dans le scénario."
+    c: "Les problèmes et les erreurs connues décrivent des modèles d'échec. Ce ne sont pas des artefacts de conception."
+    d: "La publication et les tests se produisent plus tard dans le cycle de vie."

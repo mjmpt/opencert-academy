@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0067
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Won deals need follow up fields updated automatically when stage changes to closed won."
+question: "Which flow placement and entry design fits?"
+options:
+  - { id: a, text: "After save record triggered flow entering only on closed won change" }
+  - { id: b, text: "Screen flow launched manually each Monday" }
+  - { id: c, text: "Autolaunched flow entering on every account edit" }
+  - { id: d, text: "Record triggered flow entering on every save of any stage" }
+answer: [a]
+explanation:
+  correct: "After save record triggered flows with change based entry run exactly on the qualifying transition cheaply."
+  wrong:
+    b: "Manual screen launches depend on memory and skip the automatic requirement."
+    c: "Every edit entry wastes bulk capacity and risks unrelated updates."
+    d: "Entering on every save storms the org with irrelevant interview starts."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

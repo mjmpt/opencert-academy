@@ -1,0 +1,37 @@
+---
+id: pmp-q-0009
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two engineers dispute a design approach in every stand-up. Their manager avoids intervening so the team can self-organise, but deadlines slip while the argument repeats daily."
+question: "What should the project manager do?"
+options:
+  - { id: a, text: "Identify the conflict source, analyse its context, and implement an agreed resolution strategy" }
+  - { id: b, text: "Remove one engineer from the team" }
+  - { id: c, text: "Escalate to the sponsor immediately" }
+  - { id: d, text: "Wait longer. Self-organisation resolves all conflict" }
+answer: [a]
+explanation:
+  correct: "Manage conflicts begins with identifying sources and analysing context, then implementing an agreed resolution. Avoidance lets the conflict consume delivery."
+  wrong:
+    b: "Removal before diagnosis punishes a symptom and may remove the right answer."
+    c: "Immediate escalation skips the project-level resolution the task requires."
+    d: "Self-organisation still needs active conflict management when deadlines slip."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

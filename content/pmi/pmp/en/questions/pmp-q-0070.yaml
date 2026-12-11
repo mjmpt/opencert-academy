@@ -1,0 +1,37 @@
+---
+id: pmp-q-0070
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project manager briefs new stakeholders on where decisions are published, which forums matter, and how to raise concerns."
+question: "Which enabler is this?"
+options:
+  - { id: a, text: "Manage conflict" }
+  - { id: b, text: "Align stakeholder expectations" }
+  - { id: c, text: "Support reporting and governance processes" }
+  - { id: d, text: "Develop a common vision" }
+answer: [c]
+explanation:
+  correct: "Supporting reporting and governance processes includes giving stakeholders working knowledge of forums, records, and escalation paths."
+  wrong:
+    a: "Conflict handling is a different People task."
+    b: "Expectation alignment is about outcomes. This is governance mechanics."
+    d: "Vision alignment is about purpose. This is process literacy."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

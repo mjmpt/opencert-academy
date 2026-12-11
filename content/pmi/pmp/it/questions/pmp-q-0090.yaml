@@ -1,0 +1,16 @@
+id: pmp-q-0090
+exam: pmp
+lang: it
+scenario: "Un team consegna ogni funzionalità pianificata in orario. Gli utenti segnalano che il prodotto risolve un problema che hanno smesso di avere un anno fa."
+question: "Quale abilitante di valore fu trascurato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Verificare un sistema di misurazione dei benefici" }
+  - { id: b, text: "Valutare le opzioni di consegna" }
+  - { id: c, text: "Identificare i componenti di valore con gli stakeholder chiave ed esaminare il valore aziendale durante il progetto" }
+  - { id: d, text: "Dare priorità al lavoro in base al valore" }
+explanation:
+  correct: "La consegna basata sul valore inizia identificando cosa gli stakeholder valorizzano davvero ed esaminando il valore aziendale durante la consegna, non solo in pianificazione."
+  wrong:
+    a: "I sistemi di misurazione tracciano il valore una volta identificati i componenti."
+    b: "Le opzioni di consegna contano dopo che il valore è compreso."
+    d: "La prioritizzazione necessita prima componenti di valore identificati."

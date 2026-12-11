@@ -1,0 +1,16 @@
+id: pmp-q-0055
+exam: pmp
+lang: pt-br
+scenario: "Uma engenheira sênior pede demissão no meio do projeto. Muito do conhecimento de desenho existe apenas na cabeça dela e em tópicos de chat."
+question: "Quais ações de transferência de conhecimento vêm primeiro?"
+options:
+  - { id: a, text: "Restringir o acesso dela para acelerar sua saída" }
+  - { id: b, text: "Identificar o conhecimento crítico para o projeto, reuni-lo a partir da engenheira e dos artefatos, e fomentar a transferência antes que ela saia" }
+  - { id: c, text: "Contratar um substituto e deixá-lo redescobrir" }
+  - { id: d, text: "Documentar tudo após a semana de passagem de bastão" }
+explanation:
+  correct: "Ajudar a garantir a transferência de conhecimento começa identificando o conhecimento crítico e reunindo-o enquanto a fonte está disponível, em um ambiente que fomente a transferência."
+  wrong:
+    a: "Restringir destrói a transferência de que você precisa."
+    c: "Redescobrir desperdiça meses e repete erros."
+    d: "Após a saída é tarde demais para conhecimento tácito."

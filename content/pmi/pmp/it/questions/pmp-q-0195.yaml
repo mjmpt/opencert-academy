@@ -1,0 +1,16 @@
+id: pmp-q-0195
+exam: pmp
+lang: it
+scenario: "Un rischio ha probabilità 0.3 e impatto 200,000. Un altro ha probabilità 0.9 e impatto 50,000. Il team finanzia prima il secondo perché sembra probabile."
+question: "Quale analisi è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Finanziare ugualmente" }
+  - { id: b, text: "Finanziare quello probabile. La probabilità domina" }
+  - { id: c, text: "Valore monetario atteso: 60,000 contro 45,000. Il rischio grave più raro porta esposizione più alta e merita attenzione prioritaria" }
+  - { id: d, text: "Ignorare entrambi, sono indovinelli" }
+explanation:
+  correct: "L'EMV confronta valori attesi: 0.3 x 200,000 = 60,000 supera 0.9 x 50,000 = 45,000. L'esposizione, non la sola probabilità, dà priorità."
+  wrong:
+    a: "Finanziare ugualmente ignora differenze di esposizione."
+    b: "Classificare per sola probabilità ordina male la perdita attesa."
+    d: "L'esposizione quantificata è degna di decisione anche con incertezza."

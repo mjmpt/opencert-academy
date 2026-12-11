@@ -1,0 +1,37 @@
+---
+id: pmp-q-0107
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project needs laptops for forty staff in three weeks. No procurement plan exists and purchasing starts from zero at week two."
+question: "Which enabler is missing?"
+options:
+  - { id: a, text: "Evaluate vendor performance" }
+  - { id: b, text: "Plan procurement" }
+  - { id: c, text: "Execute a procurement management plan" }
+  - { id: d, text: "Select contract types" }
+answer: [b]
+explanation:
+  correct: "Planning procurement is first. Lead times, specifications, and approval paths must exist before execution."
+  wrong:
+    a: "Performance evaluation follows delivery."
+    c: "Execution of a nonexistent plan is improvisation."
+    d: "Contract type choice sits inside the plan."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

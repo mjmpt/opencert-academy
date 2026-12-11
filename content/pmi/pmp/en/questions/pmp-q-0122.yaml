@@ -1,0 +1,37 @@
+---
+id: pmp-q-0122
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Variations are monitored, but nobody works with the governance process when forecasts breach tolerance. Reporting continues while decisions stall."
+question: "Which enabler applies?"
+options:
+  - { id: a, text: "Plan spend tracking" }
+  - { id: b, text: "Quantify contingency" }
+  - { id: c, text: "Monitor financial variations and work with the governance process on responses" }
+  - { id: d, text: "Manage financial reserves alone" }
+answer: [c]
+explanation:
+  correct: "Monitoring must connect to governance action. Data without decisions is an expensive dashboard."
+  wrong:
+    a: "Tracking records movement. Governance acts on it."
+    b: "Quantification was the earlier step. Response is missing."
+    d: "Reserves without governance decisions still drift."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

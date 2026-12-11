@@ -1,0 +1,16 @@
+id: pmp-q-0187
+exam: pmp
+lang: es
+scenario: "Los impedimentos incluyen una licencia faltante, una aprobación lenta y un servidor de construcción roto. El equipo solo puede atacar uno esta semana."
+question: "¿Qué lógica de selección encaja con el ECO? (Elija una.)"
+options:
+  - { id: a, text: "Ataque los tres superficialmente" }
+  - { id: b, text: "Priorice y destaque el impedimento con el mayor impacto en objetivos, aplique la intervención y reevalúe continuamente" }
+  - { id: c, text: "Elija el más fácil de quejarse" }
+  - { id: d, text: "Rote impedimentos semanalmente por equidad" }
+explanation:
+  correct: "La priorización por impacto con reevaluación continua es explícita. La rotación por equidad gasta la escasa capacidad de intervención donde menos importa."
+  wrong:
+    a: "La atención superficial no elimina ninguno."
+    c: "La facilidad de queja no es impacto."
+    d: "Rotar ignora la criticidad."

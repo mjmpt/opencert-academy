@@ -1,0 +1,16 @@
+id: pmp-q-0048
+exam: pmp
+lang: id
+scenario: "Survei kepuasan pelanggan menunjukkan pengguna internal senang, tetapi dua klien eksternal diam diam pergi. Tidak ada yang memantau indikator kepuasan eksternal."
+question: "Fasilitator mana terabaikan?"
+options:
+  - { id: a, text: "Pantau kepuasan dan ekspektasi pelanggan internal dan eksternal dan respons sesuai kebutuhan" }
+  - { id: b, text: "Selaraskan hasil dengan ekspektasi" }
+  - { id: c, text: "Identifikasi ekspektasi di awal proyek" }
+  - { id: d, text: "Bangun kepercayaan" }
+explanation:
+  correct: "Fasilitator terabaikan adalah memantau kepuasan internal dan eksternal keduanya dan merespons. Pergi adalah sinyal tak terpantau."
+  wrong:
+    b: "Keselarasan di awal meluruh tanpa pemantauan."
+    c: "Identifikasi terjadi. Pemantauan tidak."
+    d: "Membangun kepercayaan adalah pekerjaan relasi domain People. Kegagalan skenario adalah pengawasan kepuasan."

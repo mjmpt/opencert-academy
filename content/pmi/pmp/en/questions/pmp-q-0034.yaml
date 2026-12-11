@@ -1,0 +1,36 @@
+---
+id: pmp-q-0034
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A programme must rebuild engagement after a data breach scare damaged trust with a hospital group."
+question: "Which two actions best rebuild engagement? (Select two.)"
+options:
+  - { id: a, text: "Involve hospital clinicians in redesigning the affected data flow" }
+  - { id: b, text: "Move all communication to legal-approved templates only" }
+  - { id: c, text: "Acknowledge the concern, share the evidence and remediation plan, and keep small dated promises visibly" }
+  - { id: d, text: "Increase newsletter frequency until complaints stop" }
+answer: [a, c]
+explanation:
+  correct: "Trust rebuilding combines transparent evidence with genuine involvement in redesign. Volume messaging and template-only communication avoid the involvement that restores trust."
+  wrong:
+    b: "Templates alone cannot rebuild confidence in a damaged data flow."
+    d: "More newsletters without substance read as evasion."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

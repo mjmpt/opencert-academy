@@ -1,0 +1,16 @@
+id: pmp-q-0173
+exam: pmp
+lang: es
+scenario: "Una plataforma de datos procesará datos personales en dos países con leyes distintas de retención. El plan de cumplimiento cita solo la regla más estricta globalmente."
+question: "¿Qué habilitadores de cumplimiento se ejercen? (Elija una.)"
+options:
+  - { id: a, text: "Aplique la regla más estricta en todas partes y detenga el análisis" }
+  - { id: b, text: "Difiera al proveedor de alojamiento en cumplimiento" }
+  - { id: c, text: "Mida el cumplimiento solo en la auditoría" }
+  - { id: d, text: "Confirme requisitos por jurisdicción, clasifique categorías y determine enfoques por categoría" }
+explanation:
+  correct: "Confirmar requisitos por jurisdicción, clasificarlos y elegir métodos por categoría es la disciplina de planificación de cumplimiento. La rigurosidad general todavía puede perder deberes específicos por categoría."
+  wrong:
+    a: "Copiar globalmente la regla más estricta puede perder deberes locales y añade costo innecesario."
+    b: "Los proveedores no transfieren la responsabilidad por la postura de cumplimiento del proyecto."
+    c: "Medir solo en la auditoría encuentra incumplimientos tarde."

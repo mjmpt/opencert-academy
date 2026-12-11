@@ -1,0 +1,16 @@
+id: pmp-q-0044
+exam: pmp
+lang: de
+scenario: "Erwartungen wurden beim Auftakt ausgerichtet. Acht Monate später sind die Erwartungen der Nutzerinnen und Nutzer zu Merkmalen abgedriftet, die das Projekt in Monat zwei aus dem Umfang nahm, getrieben durch Lieferantenmarketing."
+question: "Was soll die Projektleitung tun? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Machen Sie Nutzerinnen und Nutzern Vorwürfe, den Umfang nicht gelesen zu haben" }
+  - { id: b, text: "Richten Sie die Erwartungen mit aktuellen Belegen zu Umfang und Ergebnissen durch Besprechung mit den betroffenen Stakeholdern neu aus" }
+  - { id: c, text: "Fügen Sie die herausgenommenen Merkmale still wieder hinzu" }
+  - { id: d, text: "Verweisen Sie Nutzerinnen und Nutzer auf die ursprünglichen Auftaktfolien" }
+explanation:
+  correct: "Erwartungen driften ab und brauchen wiederholte Ausrichtung. Besprechungen mit aktuellen Belegen setzen die Umfangsrealität ohne Vorwurf zurück."
+  wrong:
+    a: "Vorwurf stoppt das Zuhören und verwirkt die Ausrichtung."
+    c: "Stilles Wiederhinzufügen bricht die Basislinien Disziplin."
+    d: "Alte Folien beantworten aktuelle Erwartungen nicht."

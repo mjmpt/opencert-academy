@@ -1,0 +1,37 @@
+---
+id: cka-q-0084
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Pods fail across one node while same workloads succeed elsewhere and events show network plugin errors."
+question: "How should containment proceed while diagnosis runs?"
+options:
+  - { id: a, text: "Delete the Deployment immediately" }
+  - { id: b, text: "Cordon the node to stop new placements into broken networking" }
+  - { id: c, text: "Raise pod CPU limits cluster wide" }
+  - { id: d, text: "Apply default deny NetworkPolicies everywhere" }
+answer: [b]
+explanation:
+  correct: "Cordoning is the containment operation that halts new scheduling onto a faulty node during repair."
+  wrong:
+    a: "Deleting workloads destroys service for a node scoped fault."
+    c: "Limits do not repair CNI programming on the node."
+    d: "Blanket policies add unrelated changes during diagnosis."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

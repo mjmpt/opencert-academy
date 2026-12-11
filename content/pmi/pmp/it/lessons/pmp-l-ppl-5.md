@@ -1,0 +1,91 @@
+---
+id: pmp-l-ppl-5
+exam: pmp
+lang: it
+title: "Allineare le aspettative degli stakeholder"
+summary: "Categorizzi gli stakeholder, faccia emergere le loro aspettative e le allinei tramite discussione facilitata."
+---
+
+## Scenario
+
+Una società di logistica sostituisce il suo sistema di gestione magazzino in cinque depositi. La sede centrale attende un processo standard unico ovunque. I responsabili di deposito attendono che le variazioni locali sopravvivano. Gli autisti attendono meno passaggi sul dispositivo handheld. La finanza attende risparmi sulle licenze nel primo anno. Ciascuna aspettativa è ragionevole da sola e insieme non possono tutte essere soddisfatte per intero. Il responsabile del progetto sostituisce una cassetta dei suggerimenti con categorizzazione strutturata, workshop facilitati sulle aspettative in due depositi e un unico registro delle aspettative che abbina ogni aspettativa a una risposta concordata e un responsabile, così i conflitti emergono mentre le scelte progettuali sono ancora economiche.
+
+## Cosa è necessario sapere
+
+### La categorizzazione rende gestibile il lavoro sulle aspettative
+
+**La categorizzazione rende gestibile il lavoro sulle aspettative**: Stakeholder con diritti decisionali, impatti e preoccupazioni simili possono essere gestiti come categoria con un approccio di coinvolgimento condiviso. Il progetto logistico ordina le persone in operazioni di deposito, proprietari di processo della sede, autisti, finanza e supporto sistemi, poi dialoga con ciascuna categoria invece di inseguire quaranta opinioni individuali. La categorizzazione espone anche voci mancanti: il supporto sistemi compare in nessuna lista anticipata, eppure eredita ogni variazione di processo approvata dalla sede. Le categorie sono strumenti di lavoro, non burocrazia. Permettono al responsabile di preparare le prove giuste per la stanza giusta, confrontare gruppi di aspettative tra gruppi e notare quando due categorie vogliono esiti mutuamente esclusivi prima che i contratti codifichino il conflitto.
+
+Valuti la categorizzazione in base al fatto che ciascuna categoria condivida diritti decisionali e preoccupazioni che giustifichino un approccio unico di coinvolgimento.
+
+### Le aspettative devono essere identificate in termini comportamentali
+
+**Le aspettative devono essere identificate in termini comportamentali**: Le aspettative vaghe non possono essere allineate. Gli autisti che dicono che il lavoro sul dispositivo deve essere più facile diventa utile solo quando tradotto in termini osservabili: meno di dodici scansioni per pallet, nessuna ridigitazione della targa del veicolo, tono di conferma entro un secondo. La finanza che attende risparmi diventa un conteggio datato di licenze e una condizione di consolidamento dei depositi. Il responsabile intervista ciascuna categoria, registra le aspettative in linguaggio verificabile e le rilegge per conferma. La formulazione comportamentale rivela anche conflitti nascosti presto: processo standard della sede e variazione locale del deposito suonano entrambi ragionevoli finché ciascuno è scritto come regola concreta per lo stesso passo di ricevimento.
+
+Valuti un'aspettativa in base al fatto che due persone nella stanza concordino su quali prove dimostrerebbero che è soddisfatta.
+
+### La facilitazione allinea le aspettative più velocemente della circolazione
+
+**La facilitazione allinea le aspettative più velocemente della circolazione**: Inviare uno standard in bozza per commento raccoglie obiezioni in silos che nessuno vede insieme. La discussione facilitata mette aspettative confliggenti in una stanza, su un muro, con il responsabile del progetto che arbitra verso una decisione. Al primo workshop di deposito, i passi standard della sede e le variazioni di ricevimento del deposito erano entrambi disegnati sulla stessa mappa di processo e il gruppo ha negoziato quali passi necessitavano davvero di variazione per motivi di layout fisico. L'esito, un nucleo standard con tre varianti locali approvate, ha soddisfatto lo spirito di entrambe le aspettative. La facilitazione costa un giorno. La negoziazione seriale via email sullo stesso conflitto costa un mese e lascia risentimento dietro.
+
+Valuti la facilitazione in base al fatto che aspettative confliggenti siano state negoziate faccia a faccia e registrate quel giorno.
+
+### Mentoring e sponsorship consolidano l'allineamento
+
+**Mentoring e sponsorship consolidano l'allineamento**: L'allineamento decade quando i gruppi ascoltati includono persone la cui comprensione si sta ancora formando. Organizzare opportunità di mentoring, abbinare champion di deposito a proprietari di processo durante la progettazione e agire sulle intuizioni del mentoring mantiene le aspettative radicate nella realtà operativa. Un champion di deposito che fa mentoring a un analista della sede sui picchi di ricevimento previene uno standard che fallisce ogni novembre. Il responsabile tratta il mentoring come manutenzione delle aspettative: le relazioni portano le posizioni concordate nel lavoro quotidiano dopo che i workshop terminano. Agire sulle opportunità di mentoring segnala anche che la conoscenza degli stakeholder cambia le decisioni, che è l'incentivo più forte perché gli stakeholder continuino a contribuire aspettative oneste.
+
+Valuti il mentoring in base al fatto che la conoscenza degli stakeholder abbia cambiato visibilmente una decisione progettuale entro il mese successivo.
+
+La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il registro delle aspettative e gli esiti dei workshop e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
+
+## Come funziona nella pratica
+
+Esegua l'allineamento delle aspettative per la sostituzione del sistema di magazzino in tutti e cinque i depositi.
+
+1. Categorizzi gli stakeholder per diritti decisionali, impatto e preoccupazione e verifichi le liste di categoria per voci mancanti.
+2. Intervisti ciascuna categoria e riscriva ogni aspettativa in linguaggio comportamentale verificabile, poi la rilegga per conferma.
+3. Svolga workshop facilitati nei primi due depositi con aspettative confliggenti disegnate su una mappa di processo condivisa unica.
+4. Registri la posizione negoziata per aspettativa: accettare, adattare o declinare con motivo e responsabile nel registro.
+5. Abbini champion di deposito a proprietari di processo della sede per la fase di progettazione e registri le decisioni che il loro mentoring cambia.
+6. Rivisiti il registro a ogni rollout di deposito e registri la deriva delle aspettative prima che diventi resistenza.
+
+```text
+expectations register (extract)
+HQ standard process: core steps identical at all depots, owner process lead
+depot variation: sanctioned for layout steps only, 3 variants listed
+_driver expectation: under 12 scans per pallet, no retyping of registration
+finance: licence count down by month 12, condition depot consolidation
+status: variants agreed in workshop day 4, mentoring pairs active
+```
+
+Il registro converte quattro speranze ragionevoli ma concorrenti in posizioni datate e possedute. La formulazione delle varianti approvate conta: la variazione sopravvive dove il layout lo richiede, dentro uno standard che la sede può verificare. L'aspettativa degli autisti ora è misurabile sul dispositivo, così il collaudo di accettazione può dimostrarla. Le coppie di mentoring mantengono lo standard concordato onesto rispetto ai picchi stagionali che il team di progettazione non ha mai lavorato.
+
+| Categoria | Aspettativa centrale | Risposta concordata |
+|---|---|---|
+| Sede centrale | Un nucleo standard unico | Nucleo standard adottato |
+| Depositi | Bisogni di layout locale | 3 varianti approvate |
+| Autisti | Meno passaggi sul dispositivo | Limite 12 scansioni nella progettazione |
+
+## Errori comuni
+
+- **Raccogliere aspettative tramite cassetta dei suggerimenti.** Commenti in silos non si confrontano mai e i conflitti arrivano allo stadio contrattuale.
+- **Accettare formulazioni vaghe delle aspettative.** Più facile e migliore non possono essere verificati, così la delusione è garantita e senza colpa.
+- **Far circolare bozze invece di facilitare.** Lo scambio seriale di email negozia posizioni senza mai costruire la mappa condivisa.
+- **Mancare categorie silenziose.** I team di supporto assenti dalla lista ereditano variazioni che non hanno mai concordato di assorbire.
+- **Lasciare che l'allineamento decada dopo i workshop.** Senza mentoring e revisioni del registro, le vecchie aspettative riaffermano silenziosamente se stesse.
+
+## Focus sull'esame
+
+- Categorizzi gli stakeholder per diritti, impatto e preoccupazione prima di raccogliere aspettative.
+- Riscriva ogni aspettativa in linguaggio comportamentale verificabile e la confermi con il gruppo.
+- Faciliti aspettative confliggenti faccia a faccia su un artefatto condiviso unico e registri l'esito quel giorno.
+- Usi coppie di mentoring per mantenere le aspettative concordate radicate nella realtà operativa.
+
+## Riepilogo
+
+- La categorizzazione rende gestibile il lavoro sulle aspettative: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
+- Le aspettative devono essere identificate in termini comportamentali: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
+- La facilitazione allinea le aspettative più velocemente della circolazione: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
+- Mentoring e sponsorship consolidano l'allineamento: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
+- Lavori sul registro delle aspettative e sugli esiti dei workshop in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
+- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.

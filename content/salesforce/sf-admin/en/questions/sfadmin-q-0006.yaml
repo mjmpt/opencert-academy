@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0006
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Three new starters cannot log in properly and cannot find accounts they should own."
+question: "Which first check separates provisioning faults from password issues?"
+options:
+  - { id: a, text: "Reset all three passwords immediately" }
+  - { id: b, text: "Rebuild the sales homepage" }
+  - { id: c, text: "Read each user record for role, profile, licence, and active status" }
+  - { id: d, text: "Clear cached list views" }
+answer: [c]
+explanation:
+  correct: "Provisioning faults such as missing role, wrong profile, or licence mismatch survive password resets. The user row shows them directly."
+  wrong:
+    a: "Password resets do not fix role, profile, or licence assignments."
+    b: "Homepages affect landing content, not login capability or ownership."
+    d: "List view caches do not govern access to owned accounts."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

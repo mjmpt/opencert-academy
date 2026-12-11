@@ -1,0 +1,15 @@
+id: pmp-q-0034
+exam: pmp
+lang: it
+scenario: "Un programma deve ricostruire il coinvolgimento dopo che una paura di violazione dati ha danneggiato la fiducia con un gruppo ospedaliero."
+question: "Quali due azioni ricostruiscono al meglio il coinvolgimento? (Ne scelga due.)"
+options:
+  - { id: a, text: "Coinvolgere i clinici ospedalieri nella riprogettazione del flusso dati colpito" }
+  - { id: b, text: "Spostare tutta la comunicazione a soli modelli approvati dal legale" }
+  - { id: c, text: "Riconoscere la preoccupazione, condividere prove e piano di rimedio e mantenere visibilmente piccole promesse datate" }
+  - { id: d, text: "Aumentare la frequenza delle newsletter finché le lamentele cessano" }
+explanation:
+  correct: "La ricostruzione della fiducia combina prove trasparenti con coinvolgimento genuino nella riprogettazione. I messaggi a volume e la comunicazione solo a modelli evitano il coinvolgimento che ripristina la fiducia."
+  wrong:
+    b: "I soli modelli non possono ricostruire la fiducia in un flusso dati danneggiato."
+    d: "Più newsletter senza sostanza si leggono come evasione."

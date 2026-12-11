@@ -1,0 +1,37 @@
+---
+id: pmp-q-0113
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A delivery solution needs internal hosting plus two external services. Procurement plans only the external buys and forgets hosting capacity approval."
+question: "Which enabler covers the gap?"
+options:
+  - { id: a, text: "Select preferred contract types" }
+  - { id: b, text: "Verify vendor objectives" }
+  - { id: c, text: "Evaluate vendor performance" }
+  - { id: d, text: "Plan and manage the procurement strategy and develop a delivery solution end to end" }
+answer: [d]
+explanation:
+  correct: "Developing a delivery solution means the whole provision path, internal and external, is planned as one strategy."
+  wrong:
+    a: "Contract types are downstream of the delivery solution shape."
+    b: "Verification presumes a complete solution was procured."
+    c: "Performance evaluation cannot cover what was never planned."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0048
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A flow execution hangs for two days and the process owner says testing worked."
+question: "Which testing flaw best explains the hang?"
+options:
+  - { id: a, text: "Flows always pause for two days by design after first activation" }
+  - { id: b, text: "Test approvals were never resolved by test approvers, so the approval action paused indefinitely" }
+  - { id: c, text: "The trigger fired too accurately and the flow had nothing to do" }
+  - { id: d, text: "Execution history was enabled, which slows approvals" }
+answer: [b]
+explanation:
+  correct: "Approval actions pause flows until approvers act. Unstaffed test approvals teach nothing about the process."
+  wrong:
+    a: "Pause duration follows approver action, not a fixed design delay."
+    c: "An accurate trigger still requires downstream steps to complete."
+    d: "Recording executions does not block approval tasks."
+sources:
+  - url: https://www.servicenow.com/docs/r/build-workflows/workflow-studio/flows.html
+    title: "Building flows in Workflow Studio (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["default process automation builder"]
+  - url: https://www.servicenow.com/docs/r/application-development/flow-designer.html
+    title: "Flow Designer (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["without coding", "using Flow Designer over legacy workflows"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

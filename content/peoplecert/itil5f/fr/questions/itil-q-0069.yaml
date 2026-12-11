@@ -1,0 +1,17 @@
+---
+id: itil-q-0069
+exam: itil5f
+lang: fr
+scenario: "Un outil rédige des résumés de tickets pour les agents. Un autre système planifie des réparations en plusieurs étapes et appelle lui-même des outils. Un manager appelle les deux de l'IA agentique."
+question: "Quelle correction est juste ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Les deux sont agentiques, car les deux utilisent l'IA" }
+  - { id: b, text: "Rédiger des résumés relève de l'IA générative qui assiste les personnes. Planifier et exécuter des actions en plusieurs étapes avec des outils relève de l'IA agentique" }
+  - { id: c, text: "Résumer est un travail humain, jamais de l'IA" }
+  - { id: d, text: "Agentique signifie entièrement non supervisé dans tous les cas" }
+explanation:
+  correct: "L'IA générative produit du contenu. L'IA agentique poursuit des objectifs par des actions enchaînées et l'usage d'outils, avec des niveaux de surveillance qui varient toujours selon la conception."
+  wrong:
+    a: "Le terme parapluie IA couvre les deux. Les capacités précises diffèrent et la gouvernance diffère avec elles."
+    c: "L'assistance au résumé est un usage génératif standard."
+    d: "Les agents peuvent opérer sous un fort contrôle humain. L'autonomie est un spectre, et non la définition."

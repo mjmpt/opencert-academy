@@ -1,0 +1,16 @@
+id: pmp-q-0013
+exam: pmp
+lang: de
+scenario: "Zwei Testende streiten, ob ein Fehler Schwere eins oder zwei hat. Ihre Uneinigkeit verzögert die Triage eines Freigabekandidaten."
+question: "Was ist der beste erste Schritt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Analysieren Sie den Kontext gegen die Fehlerdefinitionen und suchen Sie eine vereinbarte Lösung unter Nutzung der Schwerekriterien" }
+  - { id: b, text: "Bitten Sie den Sponsor, ihn zu klassifizieren" }
+  - { id: c, text: "Verschieben Sie die Triage auf nächste Woche" }
+  - { id: d, text: "Lassen Sie den lautesten Testenden entscheiden" }
+explanation:
+  correct: "Der Kontext hier sind die vereinbarten Schwere Definitionen. Sie anzuwenden gibt einen vereinbarten Lösungsweg und schaltet die Triage frei."
+  wrong:
+    b: "Sponsoren sollten keine Routinefehler klassifizieren."
+    c: "Aufschub schützt niemanden und verzögert die Freigabe."
+    d: "Lautstärke ist kein Kriterium."

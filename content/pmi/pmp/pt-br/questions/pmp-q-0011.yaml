@@ -1,0 +1,16 @@
+id: pmp-q-0011
+exam: pmp
+lang: pt-br
+scenario: "Um líder de equipe interrompe consistentemente uma especialista mais quieta em reuniões. Os outros param de contribuir. O comportamento viola as regras básicas que a equipe combinou no início."
+question: "Qual viabilizador se aplica?"
+options:
+  - { id: a, text: "Mover a especialista apenas para atualizações escritas" }
+  - { id: b, text: "Estabelecer um ambiente que estimule a adesão a regras básicas comuns, e gerenciar e corrigir violações das regras básicas" }
+  - { id: c, text: "Ignorar porque as regras básicas são opcionais" }
+  - { id: d, text: "Mudar as regras básicas da equipe para permitir interrupções" }
+explanation:
+  correct: "A gestão de conflitos inclui estimular a adesão a regras básicas comuns e corrigir violações. A resposta mira o comportamento contra o padrão combinado."
+  wrong:
+    a: "Deixar de lado a pessoa afetada premia a violação e perde especialização."
+    c: "Regras básicas combinadas são a referência. Ignorar violações ensina que elas são opcionais."
+    d: "Reescrever as regras para abençoar a violação abandona o padrão em vez de aplicá-lo."

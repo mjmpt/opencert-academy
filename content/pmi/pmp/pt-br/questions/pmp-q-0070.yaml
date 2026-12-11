@@ -1,0 +1,16 @@
+id: pmp-q-0070
+exam: pmp
+lang: pt-br
+scenario: "Um gerente de projeto informa novas partes interessadas sobre onde as decisões são publicadas, quais fóruns importam e como levantar preocupações."
+question: "Qual é este viabilizador?"
+options:
+  - { id: a, text: "Gerenciar conflitos" }
+  - { id: b, text: "Alinhar expectativas das partes interessadas" }
+  - { id: c, text: "Apoiar processos de relatórios e governança" }
+  - { id: d, text: "Desenvolver uma visão comum" }
+explanation:
+  correct: "Apoiar processos de relatórios e governança inclui dar às partes interessadas conhecimento de trabalho de fóruns, registros e rotas de escalonamento."
+  wrong:
+    a: "Tratamento de conflitos é uma tarefa diferente do domínio de Pessoas."
+    b: "Alinhamento de expectativas é sobre resultados. Isto é mecânica de governança."
+    d: "Alinhamento de visão é sobre propósito. Isto é alfabetização de processo."

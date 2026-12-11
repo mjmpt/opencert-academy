@@ -1,0 +1,39 @@
+---
+id: cka-q-0014
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bad values upgrade must be reverted to revision one."
+question: "Type the helm rollback command form for release node-exporter to revision 1: ____"
+options:
+  - { id: a, text: "helm rollback node-exporter 1" }
+  - { id: b, text: "helm undo node-exporter 1" }
+  - { id: c, text: "helm upgrade --rollback node-exporter" }
+  - { id: d, text: "helm revert 1 node-exporter" }
+answer: [a]
+accept:
+  - "helm rollback node-exporter 1"
+explanation:
+  correct: "helm rollback release revision reapplies the recorded manifests of the target revision."
+  wrong:
+    b: "helm undo is not the Helm rollback command form."
+    c: "Upgrade flags do not express returning to a recorded revision by number here."
+    d: "helm revert is not a Helm command in this form."
+sources:
+  - url: https://helm.sh/docs/intro/using_helm/
+    title: "Using Helm (Helm)"
+    checked: 2026-12-11
+    expect: ["To install a new package, use the helm install command"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

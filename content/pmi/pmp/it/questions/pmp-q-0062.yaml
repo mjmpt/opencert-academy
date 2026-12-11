@@ -1,0 +1,16 @@
+id: pmp-q-0062
+exam: pmp
+lang: it
+scenario: "Un nuovo analista si unisce a un team di supporto. Il lead vuole conoscenza critica condivisa senza caos."
+question: "Quale sequenza funziona meglio? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Mandare l'analista a leggere prima l'intera wiki" }
+  - { id: b, text: "Lasciare che l'analista osservi per un mese" }
+  - { id: c, text: "Abbinare l'analista a personale esperto su casi reali, poi allargare l'ambito man mano che la competenza è dimostrata" }
+  - { id: d, text: "Dare all'analista l'intera coda ticket al primo giorno" }
+explanation:
+  correct: "Raccogliere e promuovere il trasferimento tramite pratica supervisionata costruisce competenza progressivamente e in sicurezza."
+  wrong:
+    a: "La sola lettura raramente costruisce giudizio operativo."
+    b: "L'osservazione di un mese ritarda il contributo senza benefici di pratica."
+    d: "Code complete al primo giorno rischiano servizio e fiducia."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0003
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-1.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A report must group closed deals by fiscal quarter for the current fiscal year definition."
+question: "Type the fiscal setting object that defines period boundaries: ____"
+options:
+  - { id: a, text: "Organization" }
+  - { id: b, text: "CurrencyType" }
+  - { id: c, text: "FiscalYear" }
+  - { id: d, text: "User" }
+answer: [c]
+explanation:
+  correct: "Fiscal year definitions define the period boundaries reports group by."
+  wrong:
+    a: "Organization holds company profile and base currency, not fiscal period definitions."
+    b: "CurrencyType holds currency codes and conversion rates."
+    d: "User records hold personal locale and profile values."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

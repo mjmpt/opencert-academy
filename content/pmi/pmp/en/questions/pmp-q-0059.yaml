@@ -1,0 +1,37 @@
+---
+id: pmp-q-0059
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project manager inventories critical knowledge before a key handover."
+question: "Which item belongs on that inventory?"
+options:
+  - { id: a, text: "Password sharing arrangements" }
+  - { id: b, text: "Office seating preferences" }
+  - { id: c, text: "Supplier escalation routes, design decisions with rationale, and unresolved risk triggers" }
+  - { id: d, text: "Team lunch rotations" }
+answer: [c]
+explanation:
+  correct: "Critical knowledge is what the project cannot afford to lose: decision rationale, escalation paths, and risk triggers. Social logistics and credential sharing do not belong."
+  wrong:
+    a: "Credential sharing is a security violation, not knowledge transfer."
+    b: "Seating preferences are not critical knowledge."
+    d: "Lunch logistics are not project-critical knowledge."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

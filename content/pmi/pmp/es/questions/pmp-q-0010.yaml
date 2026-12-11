@@ -1,0 +1,16 @@
+id: pmp-q-0010
+exam: pmp
+lang: es
+scenario: "Un conflicto entre operaciones y desarrollo resulta ser sobre derechos de decisión: cada lado cree que el otro aprobó una ventana de versión que fracasó."
+question: "¿Qué paso de gestión de conflictos es el más adecuado ahora? (Elija una.)"
+options:
+  - { id: a, text: "Publique una nota de lecciones aprendidas" }
+  - { id: b, text: "Medié primero los sentimientos y rastree las aprobaciones después" }
+  - { id: c, text: "Analice el contexto del conflicto y acuerde quién posee los derechos de decisión de versión" }
+  - { id: d, text: "Diga a ambos lados que sean más colaborativos" }
+explanation:
+  correct: "El análisis de contexto revela un vacío de derechos de decisión. Acordar los derechos y registrarlos resuelve la fuente, no solo la tensión."
+  wrong:
+    a: "Las lecciones aprendidas después de la resolución no resuelven este conflicto."
+    b: "Los rastros de aprobación son evidencia central aquí, no una cortesía posterior."
+    d: "La exhortación no asigna derechos de decisión."

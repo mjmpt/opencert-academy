@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0027
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Web leads carry three spellings of the same source, fragmenting channel attribution reports."
+question: "Which capture fix addresses the root cause?"
+options:
+  - { id: a, text: "Add report filters guessing spellings" }
+  - { id: b, text: "Let sales retype sources after conversion" }
+  - { id: c, text: "Remove source reporting entirely" }
+  - { id: d, text: "Constrain the lead source to a governed picklist at capture" }
+answer: [d]
+explanation:
+  correct: "Governed capture values keep attribution countable from the first record onward."
+  wrong:
+    a: "Filters guessing variants miss future spellings and repair nothing at source."
+    b: "Retyping after conversion loses the original capture truth and scales badly."
+    c: "Removing reporting abandons attribution instead of fixing it."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

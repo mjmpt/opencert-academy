@@ -1,0 +1,16 @@
+id: itil-q-0071
+exam: itil5f
+lang: it
+scenario: "Un copilota operativo prevede guasti e applica riavvii automaticamente. Le previsioni sono spesso sbagliate e i riavvii a volte si ripetono in ciclo. Gli ingegneri propongono di mantenere piena automazione perché è più veloce."
+question: "Quale insieme di guardrail del ciclo di vita è corretto?"
+options:
+  - { id: a, text: "Rimuovere gli umani dalle decisioni di riavvio interamente" }
+  - { id: b, text: "Soglie per confidenza e impatto, code di revisione per casi incerti, tracce di audit, accuratezza campionata e un interruttore di arresto posseduto da una persona nominata" }
+  - { id: c, text: "Misurare solo la velocità di riavvio" }
+  - { id: d, text: "Lasciare che il copilota valuti le proprie previsioni" }
+explanation:
+  correct: "Le assistenze AI incorporate in esercire e supportare richiedono guardrail proporzionati all'impatto: soglie, revisione, audit, qualità campionata e proprietà del superamento."
+  wrong:
+    a: "L'automazione completa di azioni in ciclo ed errate esporta gli errori del modello nel servizio reale a velocità macchina."
+    c: "La velocità senza accuratezza e misure di impatto premia l'azione dannosa."
+    d: "L'autovalutazione non può rilevare errori sistematici del modello. È richiesto campionamento indipendente."

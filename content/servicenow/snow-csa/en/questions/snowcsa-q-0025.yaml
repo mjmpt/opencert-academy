@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0025
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Layout work must not break values already stored on the incident table."
+question: "Which statement about form configuration is correct?"
+options:
+  - { id: a, text: "Changing the form layout migrates field values to the newly placed fields" }
+  - { id: b, text: "Changing the form layout changes what appears on the form, while related list layout is configured separately" }
+  - { id: c, text: "Hiding a field on every view deletes the column from the table" }
+  - { id: d, text: "Related list layout controls mandatory flags on the parent form" }
+answer: [b]
+explanation:
+  correct: "Form configuration involves changing the form layout and the related list layout as separate display decisions."
+  wrong:
+    a: "Layout moves display placement. Stored values stay in their fields."
+    c: "Hidden on all views still leaves the table field and its values in place."
+    d: "Mandatory behaviour belongs to field and policy configuration, not related list layout."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/configure-form-layout.html
+    title: "Configuring the form layout (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Create sections on forms to help group related fields together"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/basic-form-administration.html
+    title: "Form configuration (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Form configuration involves changing the form layout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

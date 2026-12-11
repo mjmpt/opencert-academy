@@ -1,0 +1,16 @@
+id: pmp-q-0061
+exam: pmp
+lang: de
+scenario: "Ein Projekt endet mit einem Lessons Learned Dokument, das niemand liest. Sechs Monate später wiederholt ein Schwesterprojekt denselben Schätzfehler."
+question: "Welche Lektion zum Wissenstransfer greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Wissen zu sammeln genügt nicht ohne eine Umgebung und Rituale, die es in künftige Entscheidungen bewegen" }
+  - { id: b, text: "Schätzfehler sind unvermeidbar" }
+  - { id: c, text: "Abschluss ist der falsche Moment für Wissensarbeit" }
+  - { id: d, text: "Dokumente gleich Übertragung. Der Fehler liegt anderswo" }
+explanation:
+  correct: "Übertragung ist erst vollständig, wenn Wissen künftige Praxis ändert. Ohne Rituale, die Lektionen in die Planung einbringen, sind Dokumente Archive und keine Übertragung."
+  wrong:
+    b: "Wiederholte Fehler mit bekannten Ursachen sind vermeidbar."
+    c: "Abschluss ist ein wichtiger Übertragungsmoment, aber Übertragung muss auch während der Lieferung leben."
+    d: "Wenn Dokumente gleich Übertragung wären, wäre der wiederholte Fehler nicht geschehen."

@@ -1,0 +1,16 @@
+id: pmp-q-0050
+exam: pmp
+lang: it
+scenario: "Le aspettative furono allineate a gennaio. A giugno, il comportamento degli utenti mostra che ora attendono accesso mobile che l'accordo originale escludeva."
+question: "Quale abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Trattare l'aspettativa mobile come scope creep e respingerla" }
+  - { id: b, text: "Indagare la soddisfazione solo annualmente" }
+  - { id: c, text: "Monitorare le aspettative e rispondere come necessario, rivisitando l'allineamento con prove di comportamento cambiato" }
+  - { id: d, text: "Mantenere l'accordo di gennaio come verità permanente" }
+explanation:
+  correct: "Le aspettative evolvono. Monitorare il comportamento e rispondere mantiene gli esiti allineati alla realtà corrente dei clienti."
+  wrong:
+    a: "Il rifiuto senza dialogo spreca un segnale di mercato."
+    b: "Le indagini annuali rilevano la deriva un anno tardi."
+    d: "Gli accordi congelati descrivono male servizi vivi."

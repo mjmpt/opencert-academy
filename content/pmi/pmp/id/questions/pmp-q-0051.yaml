@@ -1,0 +1,16 @@
+id: pmp-q-0051
+exam: pmp
+lang: id
+scenario: "Sponsor mengharapkan perkiraan biaya mingguan. Pengguna akhir mengharapkan proyek memprioritaskan kebutuhan pelatihan mereka di atas keanggunan pelaporan. Kedua ekspektasi sah."
+question: "Bagaimana manajer harus menangani mereka?"
+options:
+  - { id: a, text: "Abaikan ekspektasi pengguna akhir selama pengiriman" }
+  - { id: b, text: "Puas sponsor dulu dan biarkan pengguna beradaptasi" }
+  - { id: c, text: "Identifikasi kedua set ekspektasi, selaraskan hasil untuk masing masing, dan pantau kepuasan di kedua lini" }
+  - { id: d, text: "Gabungkan mereka menjadi satu ekspektasi rata rata" }
+explanation:
+  correct: "Ekspektasi sponsor internal dan ekspektasi pengguna keduanya dikelola eksplisit. Pengurutan berdasarkan hierarki saja membuat satu sisi kelaparan."
+  wrong:
+    a: "Mengabaikan pengguna selama pengiriman menjamin kegagalan adopsi."
+    b: "Absolutisme sponsor dulu mengorbankan adopsi."
+    d: "Ekspektasi rata rata memuaskan tidak satu peran pun."

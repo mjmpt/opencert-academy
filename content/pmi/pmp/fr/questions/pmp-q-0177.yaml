@@ -1,0 +1,16 @@
+id: pmp-q-0177
+exam: pmp
+lang: fr
+scenario: "Un devoir de durabilité exige un reporting trimestriel des émissions par les fournisseurs. Deux fournisseurs ne peuvent pas produire les données au format requis."
+question: "Quelle séquence de conformité est correcte ?"
+options:
+  - { id: a, text: "Renoncer officieusement au devoir" }
+  - { id: b, text: "Rapporter des estimations comme des données mesurées" }
+  - { id: c, text: "Retirer des fournisseurs sans analyse" }
+  - { id: d, text: "Déterminer l'approche pour traiter le besoin : soutenir les fournisseurs avec des modèles et des délais, escalader s'ils sont incapables, et mesurer les progrès" }
+explanation:
+  correct: "La détermination d'approche de conformité inclut des méthodes de soutien et une escalade là où la capacité manque, assorties d'une progression mesurée."
+  wrong:
+    a: "Des renonciations officieuses n'éteignent pas des devoirs."
+    b: "Des données fabriquées sont pires qu'une lacune déclarée."
+    c: "Un retrait sans analyse peut briser la livraison pour un problème de format corrigeable."

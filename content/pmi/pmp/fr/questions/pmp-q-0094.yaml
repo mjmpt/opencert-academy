@@ -1,0 +1,16 @@
+id: pmp-q-0094
+exam: pmp
+lang: fr
+scenario: "Deux options de livraison demeurent : construire la plateforme complète puis lancer, ou lancer une tranche étroite dans une région. Les preuves de valeur sont minces et la demande incertaine."
+question: "Quel facteur facilitant guide le choix ?"
+options:
+  - { id: a, text: "Identifier les composantes de valeur" }
+  - { id: b, text: "Examiner la valeur d'affaires tout au long" }
+  - { id: c, text: "Évaluer les options de livraison pour démontrer la valeur" }
+  - { id: d, text: "Prioriser le travail selon la valeur" }
+explanation:
+  correct: "Évaluer les options de livraison pour démontrer la valeur est explicite. La tranche étroite teste la valeur plus tôt avec moins de coût irrécupérable."
+  wrong:
+    a: "Les composantes définissent la valeur. Le scénario demande une forme de livraison."
+    b: "Un examen continu suit l'option choisie."
+    d: "La priorisation ordonne le travail. L'évaluation d'options choisit la forme de livraison."

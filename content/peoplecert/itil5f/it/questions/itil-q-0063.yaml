@@ -1,0 +1,16 @@
+id: itil-q-0063
+exam: itil5f
+lang: it
+scenario: "Uno stream porta un prestito dal primo contatto alla decisione. Un secondo stream fornisce dati di identità e punteggi di bureau al primo. Un terzo stream forma il personale che gestisce entrambi."
+question: "Quale classificazione è corretta?"
+options:
+  - { id: a, text: "Tutti e tre sono stream centrali" }
+  - { id: b, text: "L'elaborazione del prestito è lo stream centrale. La fornitura di dati di identità è uno stream abilitante. La formazione del personale è anch'essa abilitante" }
+  - { id: c, text: "Gli stream abilitanti non influiscono mai sugli esiti centrali" }
+  - { id: d, text: "La formazione è fuori da qualsiasi value stream" }
+explanation:
+  correct: "Gli stream centrali consegnano l'esito del consumatore. Gli stream abilitanti forniscono capacità da cui gli stream centrali dipendono, inclusi dati e sviluppo delle persone."
+  wrong:
+    a: "Solo lo stream del prestito produce direttamente l'esito del consumatore."
+    c: "Gli stream abilitanti fissano frequentemente il tetto di capacità e qualità per gli stream centrali."
+    d: "Lo sviluppo delle capacità della forza lavoro supporta gli stream centrali e appartiene all'analisi degli stream."

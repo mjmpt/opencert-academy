@@ -1,0 +1,16 @@
+id: pmp-q-0041
+exam: pmp
+lang: pt-br
+scenario: "Uma parte interessada espera informes pessoais semanais. O projeto pode oferecer um painel e um fórum mensal. A parte interessada se sente rebaixada e desengaja."
+question: "Qual resposta melhor alinha as expectativas?"
+options:
+  - { id: a, text: "Facilitar uma discussão, explicar a restrição e combinar um nível de envolvimento que ainda atenda às necessidades de decisão da parte interessada" }
+  - { id: b, text: "Escalar a demanda da parte interessada ao patrocinador como irracional" }
+  - { id: c, text: "Parar de envolver esta parte interessada" }
+  - { id: d, text: "Combinar o informe pessoal mesmo assim e pular silenciosamente" }
+explanation:
+  correct: "O alinhamento de expectativas é negociado. Um nível combinado e honesto que sirva às necessidades de decisão preserva o envolvimento melhor que promessas falsas."
+  wrong:
+    b: "Rotular demandas de irracionais evita a conversa de alinhamento."
+    c: "Desengajar sacrifica uma parte interessada de que o projeto ainda precisa."
+    d: "Acordo falso destrói a confiança quando descoberto."

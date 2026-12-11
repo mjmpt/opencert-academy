@@ -1,0 +1,16 @@
+id: pmp-q-0026
+exam: pmp
+lang: es
+scenario: "Un miembro del equipo dice: no volveré a plantear bloqueos porque la vez pasada no ocurrió nada y quedé como una persona difícil."
+question: "¿Qué comportamiento de liderazgo reconstruye esto? (Elija una.)"
+options:
+  - { id: a, text: "Pida al miembro que plantee bloqueos por escrito al patrocinador" }
+  - { id: b, text: "Rote el reporte de bloqueos para que nadie quede expuesto" }
+  - { id: c, text: "Agradezca al miembro, actúe visiblemente sobre el bloqueo y cierre el circuito con el equipo" }
+  - { id: d, text: "Explique que plantear bloqueos es parte del trabajo" }
+explanation:
+  correct: "Otorgar autoridad al equipo significa que las respuestas vuelven seguro y valioso hablar. La acción visible cierra el circuito."
+  wrong:
+    a: "Encaminar al patrocinador eleva la exposición en lugar de la seguridad."
+    b: "Rotar elude la reparación de confianza que realiza la respuesta directa."
+    d: "Los recordatorios de deber sin respuesta enseñan silencio."

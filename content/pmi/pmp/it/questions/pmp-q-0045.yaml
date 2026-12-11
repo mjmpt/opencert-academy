@@ -1,0 +1,16 @@
+id: pmp-q-0045
+exam: pmp
+lang: it
+scenario: "Un esercizio di categorizzazione stakeholder colloca il direttore finanziario nello stesso gruppo degli utenti software occasionali. I piani di coinvolgimento per entrambi diventano inutili."
+question: "Cosa è andato storto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gli stakeholder furono raggruppati senza riguardo a ruolo, influenza o tipo di aspettativa, così l'adattamento divenne impossibile" }
+  - { id: b, text: "I direttori finanziari non possono essere stakeholder" }
+  - { id: c, text: "Gli utenti non dovrebbero mai essere categorizzati" }
+  - { id: d, text: "La categorizzazione fu troppo dettagliata" }
+explanation:
+  correct: "La categorizzazione deve raggruppare per somiglianze significative di ruolo e aspettativa. Mescolare stakeholder dissimili vanifica lo scopo dell'esercizio."
+  wrong:
+    b: "I finanziatori sono stakeholder centrali."
+    c: "Gli utenti sono stakeholder primari. Il raggruppamento deve rispettare i loro bisogni distinti."
+    d: "Il dettaglio non è il difetto. Il raggruppamento senza significato lo è."

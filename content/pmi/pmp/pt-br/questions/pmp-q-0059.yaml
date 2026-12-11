@@ -1,0 +1,16 @@
+id: pmp-q-0059
+exam: pmp
+lang: pt-br
+scenario: "Um gerente de projeto inventaria o conhecimento crítico antes de uma passagem de bastão fundamental."
+question: "Qual item pertence a esse inventário?"
+options:
+  - { id: a, text: "Arranjos de compartilhamento de senhas" }
+  - { id: b, text: "Preferências de assentos no escritório" }
+  - { id: c, text: "Rotas de escalonamento de fornecedores, decisões de desenho com justificativa e disparos de risco não resolvidos" }
+  - { id: d, text: "Rodízios de almoço da equipe" }
+explanation:
+  correct: "Conhecimento crítico é o que o projeto não pode se dar ao luxo de perder: justificativa de decisões, rotas de escalonamento e disparos de risco. Logística social e compartilhamento de credenciais não pertencem."
+  wrong:
+    a: "Compartilhar credenciais é violação de segurança, não transferência de conhecimento."
+    b: "Preferências de assentos não são conhecimento crítico."
+    d: "Logística de almoço não é conhecimento crítico do projeto."

@@ -1,0 +1,16 @@
+id: pmp-q-0195
+exam: pmp
+lang: fr
+scenario: "Un risque a une probabilité de 0,3 et un impact de 200,000. Un autre a une probabilité de 0,9 et un impact de 50,000. L'équipe finance le second d'abord parce qu'il semble probable."
+question: "Quelle analyse est correcte ?"
+options:
+  - { id: a, text: "Financer également" }
+  - { id: b, text: "Financer le probable. La probabilité domine" }
+  - { id: c, text: "Valeur monétaire attendue : 60,000 contre 45,000. Le risque sévère plus rare porte une exposition plus élevée et mérite une attention prioritaire" }
+  - { id: d, text: "Ignorer les deux, ce sont des conjectures" }
+explanation:
+  correct: "La valeur monétaire attendue compare des valeurs attendues : 0,3 x 200,000 = 60,000 dépasse 0,9 x 50,000 = 45,000. L'exposition, pas la seule vraisemblance, priorise."
+  wrong:
+    a: "Un financement égal ignore des différences d'exposition."
+    b: "Un classement par seule vraisemblance mal ordonne la perte attendue."
+    d: "Une exposition quantifiée est de niveau décision même assortie d'incertitude."

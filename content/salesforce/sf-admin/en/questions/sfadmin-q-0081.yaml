@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0081
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Agentforce is licensed and leadership wants a portal agent this quarter."
+question: "Which enablement sequence protects the launch?"
+options:
+  - { id: a, text: "Open every channel, then tune from complaints" }
+  - { id: b, text: "Ground on all articles, expose delete actions, launch" }
+  - { id: c, text: "Licences and permissions, approved grounding, reviewed actions, builder tests, then one channel" }
+  - { id: d, text: "Skip builder tests to meet the quarter date" }
+answer: [c]
+explanation:
+  correct: "Sequenced enablement with tester cohorts and trace gates proves answers, refusals, and escalation before customers arrive."
+  wrong:
+    a: "Channel first launches publish untested behaviour to the widest audience."
+    b: "Ungoverned grounding and destructive actions maximise early incident blast radius."
+    d: "Skipped tests move discovery from builder traces to customer transcripts."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0153
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A small internal project tails artifacts heavily: one page plan, one risk list, weekly demo. A huge programme copies the same minimal set."
+question: "Which enabler was misapplied in the programme?"
+options:
+  - { id: a, text: "Create artifacts" }
+  - { id: b, text: "Update artifacts" }
+  - { id: c, text: "Document artifacts" }
+  - { id: d, text: "Tailor artifacts to project needs and complexity" }
+answer: [d]
+explanation:
+  correct: "Tailoring artifacts to need is explicit. Copying a minimal set into a complex programme starves governance of required evidence."
+  wrong:
+    a: "Creation happened. Fit failed."
+    b: "Updating irrelevant artifacts does not help."
+    c: "Documentation of the wrong set is still wrong."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

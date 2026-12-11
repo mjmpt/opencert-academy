@@ -1,0 +1,37 @@
+---
+id: pmp-q-0117
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Work shows CPI 0.89 and SPI 0.89 at month five on a 400,000 budget (EV 170,000, AC 190,000)."
+question: "What is the correct reading of these variances?"
+options:
+  - { id: a, text: "Over cost (CV negative) and behind schedule (SV negative); at this efficiency the forecast overruns" }
+  - { id: b, text: "On track because EV is positive" }
+  - { id: c, text: "Only schedule matters, cost variance is noise" }
+  - { id: d, text: "Ahead of schedule and under budget" }
+answer: [a]
+explanation:
+  correct: "CV is EV minus AC = negative 20,000. SV is EV minus PV (190,000 planned) = negative 20,000. Both variances are adverse and CPI 0.89 forecasts overrun."
+  wrong:
+    b: "Positive EV alone says nothing about efficiency."
+    c: "Cost variance is a primary forecast signal."
+    d: "Both indices below 1.0 mean over cost and behind."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

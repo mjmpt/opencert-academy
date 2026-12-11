@@ -1,0 +1,16 @@
+id: pmp-q-0031
+exam: pmp
+lang: it
+scenario: "Un piano di coinvolgimento degli stakeholder esiste e le riunioni avvengono, ma una direttrice ospedaliera chiave blocca ancora la condivisione dati. Le interviste rivelano che non fu mai consultata sulla progettazione dati che ora deve approvare."
+question: "Quale abilitante è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Comunicare più frequentemente" }
+  - { id: b, text: "Eseguire il piano di coinvolgimento degli stakeholder" }
+  - { id: c, text: "Ottimizzare l'allineamento tra bisogni degli stakeholder, aspettative e obiettivi di progetto tramite coinvolgimento genuino anticipato" }
+  - { id: d, text: "Analizzare gli stakeholder una volta all'avvio del progetto" }
+explanation:
+  correct: "L'allineamento richiede coinvolgere gli stakeholder dove i loro obiettivi sono modellati, non informarli dopo la progettazione. Il coinvolgimento tardivo converte un approvatrice in un blocco."
+  wrong:
+    a: "La frequenza senza influenza aumenta l'irritazione."
+    b: "Le riunioni hanno eseguito il piano. Il piano stesso disallineava la tempistica."
+    d: "L'analisi una tantum ha mancato il bisogno evolvente di coinvolgimento progettuale."

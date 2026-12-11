@@ -1,0 +1,16 @@
+id: pmp-q-0199
+exam: pmp
+lang: es
+scenario: "Un riesgo de seguridad (seguridad de TI deficiente en un proveedor) reside en el registro sin propietario de respuesta. El plan supuso que el proveedor maneja la seguridad."
+question: "¿Qué acción habilitadora es correcta? (Elija una.)"
+options:
+  - { id: a, text: "Comunicar el estado anualmente" }
+  - { id: b, text: "Ejecute respuestas a riesgos para la exposición de seguridad, incluidos requisitos de seguridad del proveedor en el plan y controles monitoreados" }
+  - { id: c, text: "Deje los riesgos de proveedores por completo a los proveedores" }
+  - { id: d, text: "Elimine el riesgo como subcontratado" }
+explanation:
+  correct: "Ejecutar el plan cubre riesgos de seguridad dondequiera que residan. Subcontratar la actividad no subcontrata la responsabilidad por la exposición."
+  wrong:
+    a: "Una comunicación anual no puede gobernar una exposición activa de seguridad."
+    c: "El manejo por el proveedor sin monitoreo es esperanza."
+    d: "Eliminar oculta la exposición retenida."

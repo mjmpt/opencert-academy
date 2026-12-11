@@ -1,0 +1,16 @@
+id: pmp-q-0083
+exam: pmp
+lang: id
+scenario: "Permintaan peningkatan perangkat lunak hanya mengatakan tingkatkan pelaporan. Tim menafsirkannya sebagai charting, alerting, atau pembangunan ulang gudang data tergantung mood."
+question: "Fasilitator lingkup mana hilang?"
+options:
+  - { id: a, text: "Baseline jadwal" }
+  - { id: b, text: "Definisikan lingkup dengan pemangku kepentingan" }
+  - { id: c, text: "Rinci lingkup" }
+  - { id: d, text: "Peroleh kesepakatan pemangku kepentingan pada lingkup" }
+explanation:
+  correct: "Mendefinisikan lingkup tepat dengan pemangku kepentingan mencegah interpretasi berbasis mood. Tingkatkan pelaporan adalah harapan, bukan definisi lingkup."
+  wrong:
+    a: "Jadwal tidak dapat baseline kabut."
+    c: "Rincian membutuhkan lingkup terdefinisi dulu."
+    d: "Kesepakatan pada lingkup tak terdefinisi tidak menyepakati apa pun."

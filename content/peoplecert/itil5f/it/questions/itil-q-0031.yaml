@@ -1,0 +1,16 @@
+id: itil-q-0031
+exam: itil5f
+lang: it
+scenario: "Una progettazione di servizio è approvata. Il team ottiene ora licenze, hardware e una piattaforma di fornitore, poi assembla e configura l'offerta per i test."
+question: "Quali sono queste due attività del ciclo di vita?"
+options:
+  - { id: a, text: "Esercire e supportare" }
+  - { id: b, text: "Acquisire e costruire" }
+  - { id: c, text: "Scoprire e progettare" }
+  - { id: d, text: "Transizione ed erogare" }
+explanation:
+  correct: "Acquisire ottiene i componenti e le capacità che la progettazione richiede. Costruire li assembla e li configura in un'offerta provabile."
+  wrong:
+    a: "Nulla è ancora reale, quindi esercizio e supporto non sono iniziati."
+    c: "La domanda è già stata scoperta e progettata nelle fasi precedenti."
+    d: "Transizione ed erogazione seguono i test. Lo scenario è approvvigionamento e assemblaggio."

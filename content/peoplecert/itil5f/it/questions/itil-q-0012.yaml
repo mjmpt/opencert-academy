@@ -1,0 +1,16 @@
+id: itil-q-0012
+exam: itil5f
+lang: it
+scenario: "Due fornitori offrono lo stesso help desk. Uno è più economico ma richiede tre persone extra dall'acquirente. L'altro costa di più e non ne richiede nessuna. La finanza confronta solo i prezzi esposti."
+question: "Cosa manca dal confronto finanziario?"
+options:
+  - { id: a, text: "Nulla. Il solo prezzo determina il valore" }
+  - { id: b, text: "Il costo deve includere le risorse che il consumatore spende per usare il servizio, pesate rispetto a esiti, rischi, utility, warranty, esperienza e sostenibilità" }
+  - { id: c, text: "La co-creazione del valore significa che l'acquirente non dovrebbe contare i propri costi" }
+  - { id: d, text: "Il rischio appartiene solo al fornitore" }
+explanation:
+  correct: "Il valore bilancia esiti rispetto a costo totale e rischio per entrambe le parti. Sforzo ed esposizione al rischio del consumatore fanno parte del quadro del valore."
+  wrong:
+    a: "Il prezzo esposto ignora costo del consumatore, rischio e qualità dell'esito, quindi può selezionare il valore peggiore."
+    c: "La co-creazione significa che entrambe le parti contribuiscono risorse e giudicano il valore. I costi dell'acquirente contano."
+    d: "I consumatori portano rischi come interruzione e perdita di dati anche quando un fornitore gestisce il servizio."

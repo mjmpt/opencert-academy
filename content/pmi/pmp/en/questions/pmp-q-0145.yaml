@@ -1,0 +1,37 @@
+---
+id: pmp-q-0145
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project schedule conflicts with a factory shutdown planned by operations. Neither plan references the other."
+question: "Which enabler applies?"
+options:
+  - { id: a, text: "Baseline the schedule first" }
+  - { id: b, text: "Estimate tasks" }
+  - { id: c, text: "Create milestones" }
+  - { id: d, text: "Coordinate with other projects and operations when preparing the schedule" }
+answer: [d]
+explanation:
+  correct: "Coordinating with other projects and operations is explicit. Shutdown collisions are coordination failures, not estimating errors."
+  wrong:
+    a: "Baselining a colliding schedule locks in conflict."
+    b: "Estimates were fine. Neighbour coordination failed."
+    c: "Milestones caused the collision point. Coordination prevents it."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

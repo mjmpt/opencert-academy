@@ -1,0 +1,16 @@
+id: pmp-q-0187
+exam: pmp
+lang: de
+scenario: "Hindernisse umfassen eine fehlende Lizenz, eine langsame Genehmigung und einen kaputten Bauserver. Das Team kann diese Woche nur eines angreifen."
+question: "Welche Auswahllogik passt zur ECO? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Greifen Sie alle drei oberflächlich an" }
+  - { id: b, text: "Priorisieren und heben Sie das Hindernis mit der höchsten Wirkung auf die Ziele hervor, wenden Sie den Eingriff an und bewerten Sie kontinuierlich neu" }
+  - { id: c, text: "Wählen Sie das am leichtesten zu Beklagende" }
+  - { id: d, text: "Rotieren Sie Hindernisse wöchentlich zur Fairness" }
+explanation:
+  correct: "Priorisierung nach Wirkung mit kontinuierlicher Neubewertung ist explizit. Fairness Rotation gibt knappe Eingriffskapazität dort aus, wo sie am wenigsten zählt."
+  wrong:
+    a: "Oberflächliche Aufmerksamkeit entfernt keines."
+    c: "Leichtigkeit der Klage ist keine Wirkung."
+    d: "Rotation ignoriert Kritikalität."

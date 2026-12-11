@@ -1,0 +1,37 @@
+---
+id: pmp-q-0095
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Stakeholders disagree on what value means: finance counts cost saved, clinicians count safety incidents avoided, patients count waiting time."
+question: "Which enabler comes first?"
+options:
+  - { id: a, text: "Defer definition until closure benefits review" }
+  - { id: b, text: "Identify value components with key stakeholders, making each dimension explicit before prioritising" }
+  - { id: c, text: "Prioritise by finance view because money measures all" }
+  - { id: d, text: "Average the three views into one score silently" }
+answer: [b]
+explanation:
+  correct: "Value components must be identified with stakeholders first. Prioritisation without agreed components is politics with numbers attached."
+  wrong:
+    a: "Closure is too late to define what was being built for."
+    c: "Finance-only value discards safety and experience outcomes."
+    d: "Silent averaging hides conflicts that must be negotiated."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

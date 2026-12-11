@@ -1,0 +1,16 @@
+id: pmp-q-0120
+exam: pmp
+lang: es
+scenario: "Finanzas pide paquetes mensuales de pronóstico que muestren gasto hasta la fecha, costos comprometidos y comentarios de varianza. El equipo envía estados bancarios."
+question: "¿Qué habilitador falta? (Elija una.)"
+options:
+  - { id: a, text: "Planificar informes financieros alineados con las necesidades de gobernanza" }
+  - { id: b, text: "Analizar necesidades financieras" }
+  - { id: c, text: "Gestionar reservas" }
+  - { id: d, text: "Monitorear variaciones" }
+explanation:
+  correct: "Planificar los informes financieros es explícito. Los estados son datos brutos, no informes gobernados."
+  wrong:
+    b: "Las necesidades se financiaron. El defecto es el formato de informes."
+    c: "Las reservas existen pero no se informan en forma de decisión."
+    d: "Las variaciones no pueden monitorearse solo desde estados brutos."

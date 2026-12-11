@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0104
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A shared project directory must give every new file the project group regardless of creator primary group."
+question: "Which directory setting achieves inheritance?"
+options:
+  - { id: a, text: "chmod 2775 directory setgid bit with group ownership set" }
+  - { id: b, text: "chmod 777 directory world writable" }
+  - { id: c, text: "umask 000 for all creators" }
+  - { id: d, text: "ACLs alone without group ownership" }
+answer: [a]
+explanation:
+  correct: "Setgid on the directory makes new files inherit its group. Combined with group ownership and modes, sharing maintains itself."
+  wrong:
+    b: "777 exposes the tree to everyone and still does not set group inheritance by itself."
+    c: "Umask 000 maximises permissiveness. It does not assign the project group."
+    d: "ACL entries help access. Group inheritance needs setgid ownership mechanics."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/groupadd.8.html
+    title: "groupadd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Groupnames may only be up to 32 characters long", "groupadd"]
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["user account", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

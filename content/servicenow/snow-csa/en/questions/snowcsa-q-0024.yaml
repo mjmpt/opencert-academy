@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0024
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A form section comment warns agents at length, yet agents keep missing a required step below it."
+question: "What is the best layout diagnosis?"
+options:
+  - { id: a, text: "Long annotations become noise and required fields need position and mandatory design, not more warning text" }
+  - { id: b, text: "The annotation text replaced the field, so the step cannot be completed" }
+  - { id: c, text: "Sections must be removed so all fields show on one screen" }
+  - { id: d, text: "Annotations submit values that overwrite the required field" }
+answer: [a]
+explanation:
+  correct: "Annotations guide reading only. Required steps need layout order and enforcement design."
+  wrong:
+    b: "Annotations hold no data and do not replace fields."
+    c: "Removing sections makes long forms harder to scan, not clearer."
+    d: "Annotations submit nothing. They cannot overwrite field values."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/configure-form-layout.html
+    title: "Configuring the form layout (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Create sections on forms to help group related fields together"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/basic-form-administration.html
+    title: "Form configuration (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Form configuration involves changing the form layout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

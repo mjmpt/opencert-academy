@@ -1,0 +1,37 @@
+---
+id: pmp-q-0119
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Contingency sits in one pot labelled miscellaneous and is spent on scope additions approved casually. Real risks then have no funding."
+question: "Which finance enabler is violated?"
+options:
+  - { id: a, text: "Anticipate future finance challenges" }
+  - { id: b, text: "Quantify risk and contingency allocations and manage reserves for their intended risks" }
+  - { id: c, text: "Plan financial reporting" }
+  - { id: d, text: "Analyse financial needs" }
+answer: [b]
+explanation:
+  correct: "Contingency quantified per risk and managed as reserves protects risk funding. Casual scope spending raids the reserve."
+  wrong:
+    a: "Anticipation without reserve control still loses the money."
+    c: "Reporting shows the raid. Reserve discipline prevents it."
+    d: "Needs analysis set the pot. Allocation governance is the failure."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

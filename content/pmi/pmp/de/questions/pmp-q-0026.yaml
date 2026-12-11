@@ -1,0 +1,16 @@
+id: pmp-q-0026
+exam: pmp
+lang: de
+scenario: "Ein Teammitglied sagt: Ich werde Blocker nicht mehr vorbringen, weil letztes Mal nichts geschah und ich schwierig aussah."
+question: "Welches Führungsverhalten baut das wieder auf? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bitten Sie das Mitglied, Blocker schriftlich an den Sponsor vorzubringen" }
+  - { id: b, text: "Rotieren Sie die Blockerberichterstattung, sodass niemand exponiert ist" }
+  - { id: c, text: "Danken Sie dem Mitglied, handeln Sie sichtbar am Blocker und schließen Sie die Schleife mit dem Team" }
+  - { id: d, text: "Erklären Sie, Blocker vorzubringen sei Teil des Jobs" }
+explanation:
+  correct: "Dem Team Zuständigkeit zu geben bedeutet, Reaktionen machen das Sprechen sicher und lohnend. Sichtbare Handlung schließt die Schleife."
+  wrong:
+    a: "Sponsor Weiterleitung erhöht die Exposition statt der Sicherheit."
+    b: "Rotation umgeht die Vertrauensreparatur, die direkte Reaktion leistet."
+    d: "Pflichterinnerungen ohne Reaktion lehren Schweigen."

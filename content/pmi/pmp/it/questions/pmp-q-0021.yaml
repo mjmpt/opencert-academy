@@ -1,0 +1,16 @@
+id: pmp-q-0021
+exam: pmp
+lang: it
+scenario: "Il team dice al responsabile del progetto che la pressione dello sponsor per una scorciatoia produrrà difetti di cui saranno incolpati. Il responsabile deve portare questo verso l'alto."
+question: "Quale abilitante viene esercitato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Risolvere i problemi per il team silenziosamente" }
+  - { id: b, text: "Determinare lo stile di leadership" }
+  - { id: c, text: "Stabilire ruoli chiari" }
+  - { id: d, text: "Rappresentare la voce del team" }
+explanation:
+  correct: "Rappresentare la voce del team agli stakeholder è un abilitante esplicito, inclusi messaggi di rischio sgraditi."
+  wrong:
+    a: "Correggere silenziosamente nasconde un problema di governance."
+    b: "La scelta di stile è interna. Questo atto è rappresentazione verso l'alto."
+    c: "La chiarezza dei ruoli non porta il messaggio."

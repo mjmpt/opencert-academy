@@ -1,0 +1,16 @@
+id: pmp-q-0085
+exam: pmp
+lang: id
+scenario: "Rincian lingkup menciptakan paket pekerjaan, tetapi tidak ada paket terlacak ke pernyataan hasil disepakati. Tim menyerahkan paket, hasil tetap hilang."
+question: "Disiplin lingkup mana gagal?"
+options:
+  - { id: a, text: "Tambah lebih banyak paket untuk cakupan" }
+  - { id: b, text: "Baseline lingkup lebih cepat" }
+  - { id: c, text: "Perluas lingkup untuk tangkap hasil hilang" }
+  - { id: d, text: "Definisikan lingkup dalam istilah hasil dan rincikan agar setiap paket terlacak ke lingkup disepakati" }
+explanation:
+  correct: "Mengembangkan dan mengelola lingkup membutuhkan definisi disepakati pemangku kepentingan, lalu rincian yang terlacak kepadanya. Paket tak terlacak menghasilkan gerakan tanpa hasil."
+  wrong:
+    a: "Jumlah cakupan tidak menciptakan keterlacakan."
+    b: "Kecepatan tidak memperbaiki tautan hilang."
+    c: "Ekspansi memperburuk celah lacak."

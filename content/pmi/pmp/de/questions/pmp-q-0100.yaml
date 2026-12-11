@@ -1,0 +1,16 @@
+id: pmp-q-0100
+exam: pmp
+lang: de
+scenario: "Die einzige Datenbank Spezialistin ist über zwei Projekte zu 150 Prozent gebucht. Beide Projekte entdecken den Zusammenstoß in derselben Woche."
+question: "Welcher Befähiger sollte eine Wiederholung verhindern? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verwalten und optimieren Sie Ressourcenbedürfnisse und Verfügbarkeit über Projekte hinweg, indem Sie Zuteilungen gegen die Kapazität ausgleichen" }
+  - { id: b, text: "Bitten Sie die Spezialistin, schneller zu arbeiten" }
+  - { id: c, text: "Verbergen Sie die Überbelegung bis zu den Prüfungen" }
+  - { id: d, text: "Entfernen Sie ein Projekt aus dem Portfolio" }
+explanation:
+  correct: "Bedürfnisse und Verfügbarkeit zu optimieren ist der explizite Befähiger. Kapazitätsbewusste Zuteilung verhindert unsichtbare Doppelbuchung."
+  wrong:
+    b: "Geschwindigkeit schafft keine Kapazität."
+    c: "Verbergung garantiert Kollision."
+    d: "Portfolioentfernung ist zu einer Zuteilungskorrektur unverhältnismäßig."

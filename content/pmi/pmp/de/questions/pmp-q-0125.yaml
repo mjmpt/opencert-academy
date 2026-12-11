@@ -1,0 +1,16 @@
+id: pmp-q-0125
+exam: pmp
+lang: de
+scenario: "Eine Prognose zeigt, Mittel erschöpfen sich einen Monat vor einer vertraglichen Meilensteinzahlung, obwohl das Gesamtbudget jährlich genügt."
+question: "Welche Finanzpraxis fängt das? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Berichten Sie nur Jahressummen" }
+  - { id: b, text: "Borgen Sie still aus der Eventualreserve" }
+  - { id: c, text: "Verschieben Sie den Meilenstein" }
+  - { id: d, text: "Antizipieren Sie künftige Finanzherausforderungen wie Geldflusszeitierung und nicht nur Summen" }
+explanation:
+  correct: "Finanzherausforderungen zu antizipieren umfasst Zeitierung und Geldflussform. Jährliche Hinlänglichkeit kann eine monatliche Klippe weiterhin verbergen."
+  wrong:
+    a: "Jahressummen maskieren Klippen innerhalb des Jahres."
+    b: "Stilles Borgen bricht die Reserven Governance."
+    c: "Meilensteine zu verschieben hat vertragliche Folgen, die die Prognose vermeiden soll."

@@ -1,0 +1,16 @@
+id: pmp-q-0154
+exam: pmp
+lang: fr
+scenario: "Une phase se termine avec des livrables construits mais personne n'a obtenu l'approbation d'achèvement des parties prenantes ni validé la préparation à la transition."
+question: "Quels facteurs facilitants de clôture manquent ?"
+options:
+  - { id: a, text: "Libérer les ressources" }
+  - { id: b, text: "Archiver les documents" }
+  - { id: c, text: "Obtenir l'approbation d'achèvement des parties prenantes et valider la préparation à la transition vers les opérations ou la phase suivante" }
+  - { id: d, text: "Classer les retours d'expérience" }
+explanation:
+  correct: "La clôture commence par une approbation par rapport aux critères d'achèvement et une validation de la préparation à la transition. Le classement et l'archivage suivent l'acceptation."
+  wrong:
+    a: "Libérer avant la préparation abandonne la transition."
+    b: "Archiver un travail non accepté enterre la lacune."
+    d: "Des retours d'expérience présupposent un achèvement accepté dont apprendre."

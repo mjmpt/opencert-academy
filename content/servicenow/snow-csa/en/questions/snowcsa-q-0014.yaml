@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0014
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One agent loses a favourite queue shortcut while all colleagues keep theirs."
+question: "Which layer owns the symptom?"
+options:
+  - { id: a, text: "The agent personal favourites and preferences" }
+  - { id: b, text: "The shared landing page configuration" }
+  - { id: c, text: "Instance branding colours" }
+  - { id: d, text: "The system property that enables header tools" }
+answer: [a]
+explanation:
+  correct: "Favourites belong to the user account. One user affected points at the personal layer."
+  wrong:
+    b: "Shared landing changes would affect every user of the page."
+    c: "Branding changes recognition, not shortcuts."
+    d: "A property change would affect all readers of that setting, not one account."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/next-experience-landing-page.html
+    title: "Next Experience UI (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["personalized experience to drive productivity"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/c_ServiceNowPlugins.html
+    title: "ServiceNow plugins (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["After a plugin is activated, you cannot disable or deactivate it"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

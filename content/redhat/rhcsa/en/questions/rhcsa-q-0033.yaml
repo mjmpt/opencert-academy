@@ -1,0 +1,40 @@
+---
+id: rhcsa-q-0033
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A runaway batch process with PID 4211 must be asked politely to terminate so it can clean up."
+question: "Type the command form that sends the default termination signal to PID 4211: ____"
+options:
+  - { id: a, text: "kill -9 4211" }
+  - { id: b, text: "kill 4211" }
+  - { id: c, text: "stop 4211" }
+  - { id: d, text: "renice 10 4211" }
+answer: [b]
+accept:
+  - "kill 4211"
+  - "kill -TERM 4211"
+explanation:
+  correct: "Plain kill sends TERM, allowing cleanup. -9 would be KILL, the forced escalation."
+  wrong:
+    a: "-9 is SIGKILL, immediate forced termination without cleanup."
+    c: "stop is not a process signalling command here."
+    d: "renice changes priority instead of signalling termination."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ps.1.html
+    title: "ps manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["processes"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

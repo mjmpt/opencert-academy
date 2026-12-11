@@ -1,0 +1,39 @@
+---
+id: cka-q-0085
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Cluster events must be ordered chronologically for an incident timeline."
+question: "Type the kubectl event listing continuation sorting by creation time core: ____"
+options:
+  - { id: a, text: "--sort-by=.metadata.creationTimestamp" }
+  - { id: b, text: "--sort-by=creation" }
+  - { id: c, text: "--order=time" }
+  - { id: d, text: "--timeline" }
+answer: [a]
+accept:
+  - "--sort-by=.metadata.creationTimestamp"
+explanation:
+  correct: "kubectl get events --sort-by=.metadata.creationTimestamp produces the chronological incident timeline."
+  wrong:
+    b: "--sort-by=creation targets a nonexistent field path here."
+    c: "--order=time is not the events sorting flag form."
+    d: "--timeline is not a kubectl get events flag."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

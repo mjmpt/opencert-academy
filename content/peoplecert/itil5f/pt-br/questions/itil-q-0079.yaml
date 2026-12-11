@@ -1,0 +1,16 @@
+id: itil-q-0079
+exam: itil5f
+lang: pt-br
+scenario: "Uma revisão de portão de estágio precisa decidir se continua um projeto de mudança de serviço. A evidência mostra treinamento incompleto e escalas de suporte não preenchidas, embora os marcos de construção estejam verdes."
+question: "Qual decisão segue a lógica conjunta de PRINCE2 e ITIL? (Escolha uma.)"
+options:
+  - { id: a, text: "Continuar, já que a construção está verde" }
+  - { id: b, text: "Escalar dentro das tolerâncias ou pausar no portão, porque a prontidão operacional faz parte da entrega de uma mudança de serviço viável" }
+  - { id: c, text: "Transferir riscos silenciosamente para a equipe de serviço" }
+  - { id: d, text: "Cortar o trabalho de prontidão para proteger a data" }
+explanation:
+  correct: "A governança de estágio existe para parar ou corrigir o trabalho com base em evidência. A prontidão determina se a transição terá sucesso, então construção verde isolada não pode justificar a continuação."
+  wrong:
+    a: "A cor dos marcos ignora os riscos de entrada em produção que os portões de estágio existem para capturar."
+    c: "Transferência silenciosa de risco exporta defeitos do projeto para as operações."
+    d: "Cortar a prontidão protege uma data sacrificando o resultado."

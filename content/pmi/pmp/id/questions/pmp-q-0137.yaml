@@ -1,0 +1,16 @@
+id: pmp-q-0137
+exam: pmp
+lang: id
+scenario: "Estimasi tiga titik memberi optimistis 6, paling mungkin 10, pesimistis 14 hari."
+question: "Apa durasi ekspektasi PERT?"
+options:
+  - { id: a, text: "12 hari" }
+  - { id: b, text: "14 hari" }
+  - { id: c, text: "Tidak dapat estimasi tanpa sumber daya" }
+  - { id: d, text: "10 hari" }
+explanation:
+  correct: "Durasi ekspektasi PERT adalah (6 + 4x10 + 14) dibagi 6 sama dengan 60/6 sama dengan 10 hari. Sebaran simetris mengembalikan nilai paling mungkin di sini, dan input paling mungkin kebetulan sama dengan ekspektasi terhitung."
+  wrong:
+    a: "12 membutuhkan pembobotan kasus pesimistis dua kali."
+    b: "14 adalah batas pesimistis, bukan ekspektasi."
+    c: "Estimasi tiga titik hanya membutuhkan tiga input diberi di sini. Formula menghasilkan durasi ekspektasi tanpa penugasan sumber daya."

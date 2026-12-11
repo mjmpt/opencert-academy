@@ -1,0 +1,16 @@
+id: pmp-q-0029
+exam: pmp
+lang: pt-br
+scenario: "Um projeto de migração de dados lista quarenta partes interessadas em uma planilha, sem análise. Convites de reunião vão a todos para tudo, e aprovadores fundamentais param de comparecer."
+question: "Qual primeiro passo melhor melhora o envolvimento das partes interessadas?"
+options:
+  - { id: a, text: "Identificar as partes interessadas, analisá-las por necessidade e influência e adaptar o envolvimento a cada grupo" }
+  - { id: b, text: "Reduzir a lista apenas ao patrocinador" }
+  - { id: c, text: "Realizar um grande evento de abertura para todos os quarenta" }
+  - { id: d, text: "Enviar a planilha por e-mail a todas as quarenta pessoas com mais frequência" }
+explanation:
+  correct: "Envolver partes interessadas começa com identificação e análise, e então adapta comunicação e envolvimento por grupo. Uma lista não analisada produz ruído uniforme."
+  wrong:
+    b: "Envolver apenas o patrocinador descarta aprovadores e usuários afetados."
+    c: "Um evento grande não consegue adaptar-se a quarenta necessidades distintas."
+    d: "Mais e-mail para uma lista não analisada piora a sobrecarga."

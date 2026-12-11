@@ -1,0 +1,37 @@
+---
+id: pmp-q-0053
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An external customer expects proactive outage communication within fifteen minutes. The service contract specifies notification within four hours. Support follows the contract and the customer escalates repeatedly."
+question: "Which action resolves the expectation gap correctly?"
+options:
+  - { id: a, text: "Align internal and external expectations explicitly: agree interim communication practice, record the gap against contract, and route contract change through governance" }
+  - { id: b, text: "Tell the customer the contract is the contract" }
+  - { id: c, text: "Lower the customer expectation by repeated delay" }
+  - { id: d, text: "Instruct support to ignore the contract and improvise" }
+answer: [a]
+explanation:
+  correct: "Managing expectations means aligning outcomes to expectations through explicit agreement and governance routes for contract gaps, not improvisation or refusal."
+  wrong:
+    b: "Contract recitation without alignment keeps escalations coming."
+    c: "Delay as expectation training destroys trust."
+    d: "Improvisation creates unaudited obligations and inconsistent practice."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

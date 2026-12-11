@@ -1,0 +1,16 @@
+id: pmp-q-0065
+exam: pmp
+lang: fr
+scenario: "Les boucles de rétroaction sont absentes : l'équipe publie des plans, les parties prenantes divergent en silence, et un désalignement remonte à la livraison sous forme de produits rejetés."
+question: "Quel facteur de communication doit être établi ?"
+options:
+  - { id: a, text: "Publier les plans plus formellement" }
+  - { id: b, text: "Augmenter les approbations de gouvernance" }
+  - { id: c, text: "Centraliser toute la communication à travers le responsable de projet" }
+  - { id: d, text: "Établir une boucle de rétroaction pour que les réponses des parties prenantes façonnent visiblement les plans et les rapports" }
+explanation:
+  correct: "Établir des boucles de rétroaction est un facteur facilitant explicite. Sans réponses façonnant les plans, la divergence reste cachée jusqu'à l'échec de la livraison."
+  wrong:
+    a: "Une publication formelle sans rétroaction répète le silence."
+    b: "Davantage d'approbations ralentissent la production sans écouter."
+    c: "Une centralisation crée un goulot et manque toujours l'écoute."

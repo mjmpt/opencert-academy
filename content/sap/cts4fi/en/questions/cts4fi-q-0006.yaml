@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0006
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Group accounting reports parallel currency translation surprises from a new code."
+question: "Which establishment lookahead was skipped?"
+options:
+  - { id: a, text: "Document type number range design" }
+  - { id: b, text: "Ledger and parallel currency expectations aligned with group reporting" }
+  - { id: c, text: "Vendor master bank details cleanup" }
+  - { id: d, text: "Asset class screen layout choices" }
+answer: [b]
+explanation:
+  correct: "Ledger and currency alignment must be confirmed at establishment because later fixes cannot revalue history easily."
+  wrong:
+    a: "Number ranges affect document identity, not translation."
+    c: "Bank masters affect payment execution paths."
+    d: "Screen layouts affect entry presentation only."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
+    title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["legally independent company becomes a company code"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

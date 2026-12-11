@@ -1,0 +1,16 @@
+id: pmp-q-0134
+exam: pmp
+lang: it
+scenario: "I costi di qualità sono tracciati come somma unica etichettata qualità. La prevenzione è 60,000, valutazione 90,000, fallimento interno 210,000, fallimento esterno 600,000. La leadership chiede dove investire."
+question: "Quale analisi è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La prevenzione a 60,000 dimostra che la qualità è abbastanza economica" }
+  - { id: b, text: "Il fallimento esterno appartiene al legale, escluderlo" }
+  - { id: c, text: "Il costo totale della qualità è 960,000 e i tagli dovrebbero colpire direttamente la riga più grande, fallimento esterno" }
+  - { id: d, text: "I costi di fallimento dominano, 810,000 di 960,000; l'investimento dovrebbe spostarsi a monte verso prevenzione e valutazione per ridurre il costo totale della qualità" }
+explanation:
+  correct: "I costi di fallimento, interno 210,000 più esterno 600,000, formano la massa del totale 960,000. L'investimento a monte in prevenzione e valutazione riduce il costo totale della qualità."
+  wrong:
+    a: "Spesa di prevenzione bassa accanto a costo enorme di fallimento indica sottoinvestimento, non sufficienza."
+    b: "Garanzie e rivendicazioni sono costi di fallimento esterno nell'economia della qualità."
+    c: "Il fallimento esterno si riduce con prevenzione a monte, non tagliandolo direttamente."

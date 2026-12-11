@@ -1,0 +1,16 @@
+id: pmp-q-0097
+exam: pmp
+lang: id
+scenario: "Dasbor manfaat ada tetapi hanya menunjukkan belanja proyek. Sponsor bertanya apakah nilai diserahkan."
+question: "Koreksi mana cocok pengiriman berbasis nilai?"
+options:
+  - { id: a, text: "Verifikasi sistem pengukuran melacak manfaat dan hasil, bukan hanya biaya teronsumsi" }
+  - { id: b, text: "Hapus dasbor untuk kurangi kebingungan" }
+  - { id: c, text: "Laporkan fitur selesai sebagai nilai" }
+  - { id: d, text: "Tambah belanja per bulan untuk tren" }
+explanation:
+  correct: "Memverifikasi sistem pengukuran untuk lacak manfaat berarti ukuran hasil di samping biaya. Pelaporan belanja saja tidak dapat menjawab pertanyaan sponsor."
+  wrong:
+    b: "Menghapus bukti memperburuk tata kelola."
+    c: "Hitungan fitur adalah keluaran, bukan nilai."
+    d: "Tren belanja lebih banyak tetap mengukur konsumsi."

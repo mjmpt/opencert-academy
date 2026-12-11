@@ -1,0 +1,16 @@
+id: pmp-q-0114
+exam: pmp
+lang: id
+scenario: "Pemasok memenuhi setiap metrik kontraktual namun hasil layanan mengecewakan karena metrik mengukur respons, bukan kualitas resolusi."
+question: "Tindakan pengadaan mana merespons terbaik?"
+options:
+  - { id: a, text: "Akhiri segera tanpa bukti" }
+  - { id: b, text: "Terima metrik sebagai kebenaran karena kontraktual" }
+  - { id: c, text: "Ukur ulang metrik sama lebih keras" }
+  - { id: d, text: "Verifikasi tujuan perjanjian terhadap hasil, evaluasi kinerja pada kualitas resolusi, dan amendemen target melalui tata kelola" }
+explanation:
+  correct: "Memverifikasi tujuan dan mengevaluasi kinerja terhadap hasil nyata mengekspos permainan metrik. Metrik kontrak dapat terpenuhi sementara tujuan gagal."
+  wrong:
+    a: "Pengakhiran tanpa bukti mengundang sengketa."
+    b: "Metrik kontraktual adalah instrumen, bukan kebenaran berdasarkan definisi."
+    c: "Pengukuran lebih keras metrik salah memperdalam distorsi."

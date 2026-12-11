@@ -1,0 +1,16 @@
+id: pmp-q-0036
+exam: pmp
+lang: id
+scenario: "Pemangku kepentingan baru muncul di tengah proyek: otoritas regional yang persetujuannya sekarang dibutuhkan setelah perubahan lingkup."
+question: "Tindakan keterlibatan pertama apa?"
+options:
+  - { id: a, text: "Tambahkan ke daftar distribusi" }
+  - { id: b, text: "Identifikasi dan analisis pemangku kepentingan baru, lalu sesuaikan pendekatan keterlibatan dengan kebutuhan dan hak keputusannya" }
+  - { id: c, text: "Minta mereka mengejar dari situs web proyek" }
+  - { id: d, text: "Tunggu rapat pengarah berikutnya" }
+explanation:
+  correct: "Pemangku kepentingan baru harus diidentifikasi dan dianalisis, lalu dilibatkan dengan tujuan. Daftar distribusi tidak melibatkan hak keputusan."
+  wrong:
+    a: "Daftar surel menginformasikan. Daftar surel tidak menyelaraskan."
+    c: "Situs web tidak menyesuaikan dengan kebutuhan otoritas persetujuan."
+    d: "Menunggu berisiko persetujuan tiba sebagai penghambat terlambat."

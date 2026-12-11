@@ -1,0 +1,16 @@
+id: pmp-q-0093
+exam: pmp
+lang: pt-br
+scenario: "Uma revisão de benefícios no sexto mês mostra que o primeiro incremento entregou economias realizadas, financiando o próximo incremento. O plano original presumia valor anual no encerramento."
+question: "Qual viabilizador está demonstrado?"
+options:
+  - { id: a, text: "Identificar componentes de valor" }
+  - { id: b, text: "Verificar sistemas de mensuração" }
+  - { id: c, text: "Avaliar opções de entrega" }
+  - { id: d, text: "Avaliar oportunidades de entregar valor incrementalmente" }
+explanation:
+  correct: "Entregar valor incrementalmente e colhê-lo cedo é o viabilizador demonstrado. Valor realizado cedo até financia a continuação."
+  wrong:
+    a: "Componentes foram identificados antes. O ato do cenário é entrega incremental de valor."
+    b: "A mensuração permitiu provar, mas a ação mostrada é entrega incremental de valor."
+    c: "Avaliar opções é selecionar. O valor já chegou."

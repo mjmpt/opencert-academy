@@ -1,0 +1,16 @@
+id: pmp-q-0126
+exam: pmp
+lang: id
+scenario: "Proyek perangkat medis tidak mengumpulkan persyaratan kualitas melampaui uji fungsional. Bukti regulasi dan standar kegunaan muncul di audit dan menggagalkan produk."
+question: "Fasilitator mana terlewat?"
+options:
+  - { id: a, text: "Eksekusi rencana manajemen kualitas" }
+  - { id: b, text: "Implementasikan perbaikan berkelanjutan" }
+  - { id: c, text: "Kumpulkan persyaratan kualitas untuk deliverable proyek" }
+  - { id: d, text: "Rencanakan proses dan alat kualitas" }
+explanation:
+  correct: "Mengumpulkan persyaratan kualitas adalah pertama. Persyaratan regulasi dan kegunaan yang ditemukan di audit dapat dikumpulkan saat perencanaan."
+  wrong:
+    a: "Eksekusi rencana kosong tidak menjamin apa pun."
+    b: "Siklus perbaikan tidak dapat retrofit persyaratan regulasi hilang murah."
+    d: "Proses tanpa persyaratan menjamin hal salah."

@@ -1,0 +1,16 @@
+id: pmp-q-0002
+exam: pmp
+lang: de
+scenario: "Sechs Monate nach der Einführung erbt eine neue Klinikleitung die Visionsaussage, kann aber nicht erkennen, wie sie zu einem Dienstplanstreit passt. Die Aussage wurde seit dem Start nicht geprüft."
+question: "Welche Handlung hält die Vision am besten aktuell? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bitten Sie den Sponsor, den Dienstplan allein zu klären" }
+  - { id: b, text: "Entfernen Sie die Visionsaussage, um Verwirrung zu vermeiden" }
+  - { id: c, text: "Geben Sie die ursprünglichen Einführungsfolien an alle Kliniken neu heraus" }
+  - { id: d, text: "Prüfen Sie die Vision mit wichtigen Stakeholdern erneut, verbinden Sie sie mit aktuellen Entscheidungen wie dem Dienstplan und aktualisieren Sie die Formulierung, wo sich die Wirklichkeit bewegt hat" }
+explanation:
+  correct: "Visionen müssen aktuell gehalten werden. Sie mit Stakeholdern erneut zu prüfen und die Aussage an aktuelle Entscheidungen zu binden hält sie nützlich."
+  wrong:
+    a: "Eskalation allein pflegt keine gemeinsame Vision."
+    b: "Die Vision zu entfernen zerstört das Koordinationswerkzeug, statt es zu pflegen."
+    c: "Alte Folien wiederholen die veraltete Formulierung, ohne sie mit dem aktuellen Streit zu verbinden."

@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0101
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-9.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Period end arrives with valuation proposals unposted and accountants still eager to lock periods."
+question: "Which closing order is correct?"
+options:
+  - { id: a, text: "Lock ordinary periods first, then transfer valuations" }
+  - { id: b, text: "Complete subledgers and transfer valuations before locking periods" }
+  - { id: c, text: "Post accruals after locks using special periods for everything" }
+  - { id: d, text: "Run balance carryforward before any reconciliation" }
+answer: [b]
+explanation:
+  correct: "Closing sequences subledger completion and valuation transfers before locks, because locks freezing known errors into the ledger prevent correction."
+  wrong:
+    a: "Locking first fossilises unposted allowances outside the closing period."
+    c: "Special periods are surgical tools for documented adjustments, not routine sequence."
+    d: "Carryforward after a reconciled close protects opening balances."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

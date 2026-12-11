@@ -1,0 +1,16 @@
+id: pmp-q-0009
+exam: pmp
+lang: es
+scenario: "Dos ingenieros disputan un enfoque de diseño en cada reunión diaria de pie. Su gerente evita intervenir para que el equipo se autoorganice, pero los plazos se deslizan mientras el argumento se repite a diario."
+question: "¿Qué debe hacer la gerente del proyecto? (Elija una.)"
+options:
+  - { id: a, text: "Identifique la fuente del conflicto, analice su contexto e implemente una estrategia de resolución acordada" }
+  - { id: b, text: "Retire a un ingeniero del equipo" }
+  - { id: c, text: "Escale al patrocinador de inmediato" }
+  - { id: d, text: "Espere más. La autoorganización resuelve todo conflicto" }
+explanation:
+  correct: "Gestionar conflictos empieza por identificar fuentes y analizar el contexto, y luego implementar una resolución acordada. La evasión permite que el conflicto consuma la entrega."
+  wrong:
+    b: "Retirar antes del diagnóstico castiga un síntoma y puede eliminar la respuesta correcta."
+    c: "La escalada inmediata omite la resolución a nivel de proyecto que requiere la tarea."
+    d: "La autoorganización todavía necesita gestión activa de conflictos cuando los plazos se deslizan."

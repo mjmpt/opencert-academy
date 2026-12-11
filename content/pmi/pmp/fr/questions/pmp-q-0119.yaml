@@ -1,0 +1,16 @@
+id: pmp-q-0119
+exam: pmp
+lang: fr
+scenario: "La contingence siège dans un pot unique étiqueté divers et est dépensée sur des ajouts de périmètre approuvés à la légère. Les risques réels n'ont alors aucun financement."
+question: "Quel facteur facilitant financier est enfreint ?"
+options:
+  - { id: a, text: "Anticiper les défis financiers futurs" }
+  - { id: b, text: "Quantifier les allocations de risque et de contingence et gérer les réserves pour leurs risques visés" }
+  - { id: c, text: "Planifier le reporting financier" }
+  - { id: d, text: "Analyser les besoins financiers" }
+explanation:
+  correct: "Une contingence quantifiée par risque et gérée comme des réserves protège le financement des risques. Une dépense légère de périmètre pille la réserve."
+  wrong:
+    a: "Anticiper sans contrôle des réserves perd toujours l'argent."
+    c: "Le reporting montre le pillage. La discipline des réserves l'empêche."
+    d: "L'analyse des besoins a fixé le pot. La gouvernance d'allocation est l'échec."

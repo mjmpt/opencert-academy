@@ -1,0 +1,16 @@
+id: pmp-q-0031
+exam: pmp
+lang: de
+scenario: "Ein Stakeholder Einbindungsplan existiert und Besprechungen finden statt, aber eine wichtige Klinikdirektorin blockiert weiterhin die Datenweitergabe. Befragungen zeigen, sie wurde nie zum Datendesign konsultiert, das sie nun genehmigen muss."
+question: "Welcher Befähiger versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Öfter kommunizieren" }
+  - { id: b, text: "Den Stakeholder Einbindungsplan ausführen" }
+  - { id: c, text: "Die Ausrichtung zwischen Bedürfnissen der Stakeholder, Erwartungen und Projektzielen durch echte frühe Einbeziehung optimieren" }
+  - { id: d, text: "Stakeholder einmal zum Projektstart analysieren" }
+explanation:
+  correct: "Ausrichtung verlangt, Stakeholder dort einzubeziehen, wo ihre Ziele geformt werden, und sie nicht nach dem Entwurf zu informieren. Späte Einbeziehung verwandelt eine Genehmigende in eine Blockierende."
+  wrong:
+    a: "Häufigkeit ohne Einfluss erhöht den Ärger."
+    b: "Besprechungen führten den Plan aus. Der Plan selbst richtete den Zeitpunkt falsch aus."
+    d: "Einmalige Analyse verpasste den sich entwickelnden Bedarf an Gestaltungseinbeziehung."

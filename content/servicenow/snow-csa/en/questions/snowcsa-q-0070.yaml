@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0070
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An audit asks which party owns instance role design under the shared responsibility model."
+question: "Which answer is correct?"
+options:
+  - { id: a, text: "ServiceNow owns role design because it sells the platform" }
+  - { id: b, text: "The customer owns instance configuration such as roles, ACLs, and hardening settings" }
+  - { id: c, text: "Responsibility always sits with the colocation facility for instance settings" }
+  - { id: d, text: "Ownership depends on which administrator is on call during the audit" }
+answer: [b]
+explanation:
+  correct: "The partnership splits duties: ServiceNow secures platform infrastructure, customers configure instance security."
+  wrong:
+    a: "Platform sale does not transfer customer configuration duties."
+    c: "Colocation duties cover facilities, not customer configured roles."
+    d: "Ownership is defined by the model and recorded per finding, not by rota."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-security/security-center/sec-center-v2.html
+    title: "Security Center (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["tools that help your organization maintain the security of your ServiceNow"]
+  - url: https://www.servicenow.com/docs/r/platform-security/security-center/best-practices.html
+    title: "General security guidelines (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Shared Responsibility Model defines the partnership"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

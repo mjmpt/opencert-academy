@@ -1,0 +1,16 @@
+id: pmp-q-0148
+exam: pmp
+lang: fr
+scenario: "Les indicateurs montrent du vert pendant que des incréments livrés échouent à l'acceptation des utilisateurs. Le processus de statut ne mesure que l'achèvement des activités."
+question: "Quelle correction convient à l'évaluation du statut du projet ?"
+options:
+  - { id: a, text: "Mesurer et analyser les résultats par rapport aux objectifs, mettre à jour les indicateurs pour inclure des preuves d'acceptation et de valeur" }
+  - { id: b, text: "Rapporter une activité plus verte avec un formatage plus clair" }
+  - { id: c, text: "Retirer l'acceptation des utilisateurs des indicateurs" }
+  - { id: d, text: "Escalader la verdure au commanditaire" }
+explanation:
+  correct: "Évaluer le statut exige des indicateurs liés aux objectifs et à la réalité de progression. Un vert d'activité sur une acceptation échouée est une fraude de mesure par conception."
+  wrong:
+    b: "Le formatage ne corrige pas la validité."
+    c: "Retirer des preuves d'acceptation institutionnalise la cécité."
+    d: "Escalader un faux vert transfère la tromperie vers le haut."

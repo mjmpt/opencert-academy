@@ -1,0 +1,16 @@
+id: pmp-q-0104
+exam: pmp
+lang: es
+scenario: "Los requisitos crecen un treinta por ciento a mitad del proyecto, pero el plan de recursos todavía muestra el tamaño original del equipo. El agotamiento y los defectos suben."
+question: "¿Qué respuesta habilitadora es correcta? (Elija una.)"
+options:
+  - { id: a, text: "Replanifique recursos según requisitos revisados y optimice la disponibilidad contra la nueva demanda" }
+  - { id: b, text: "Exija que el mismo equipo absorba el crecimiento silenciosamente" }
+  - { id: c, text: "Recorte pruebas para proteger fechas" }
+  - { id: d, text: "Espere el ciclo anual de planificación" }
+explanation:
+  correct: "La planificación de recursos es continua: los requisitos revisados exigen planes de recursos revisados y optimización."
+  wrong:
+    b: "La absorción silenciosa convierte el crecimiento en fracaso de calidad."
+    c: "Recortar pruebas protege fechas sacrificando resultados."
+    d: "Los ciclos anuales son demasiado lentos para cambios a mitad del proyecto."

@@ -1,0 +1,16 @@
+id: pmp-q-0025
+exam: pmp
+lang: pt-br
+scenario: "Uma parte da equipe precisa de liderança diretiva (novatos diante de uma entrada em operação regulada), enquanto outra precisa de autonomia (pesquisadores seniores). O gerente aplica um estilo único aos dois e ambos os segmentos travam."
+question: "Qual é o ajuste correto?"
+options:
+  - { id: a, text: "Determinar um estilo de liderança adequado por segmento de equipe e contexto, e ajustar conforme a competência cresce" }
+  - { id: b, text: "Deixar os dois segmentos escolherem estilos sem orientação" }
+  - { id: c, text: "Escalar a escolha de estilo ao patrocinador" }
+  - { id: d, text: "Escolher um estilo e aplicá-lo consistentemente para ser justo" }
+explanation:
+  correct: "Determinar um estilo de liderança adequado é situacional. Novatos sob regulação precisam de direção. Especialistas seniores precisam de autonomia. Consistência de justiça não significa tratamento idêntico."
+  wrong:
+    b: "Sem orientação, novatos que precisam de estrutura ficam abandonados."
+    c: "Estilo é responsabilidade de liderança do projeto, não decisão do patrocinador."
+    d: "Estilo uniforme é administrativamente arrumado e operacionalmente errado para os dois grupos."

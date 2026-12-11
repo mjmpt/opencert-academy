@@ -1,0 +1,16 @@
+id: pmp-q-0084
+exam: pmp
+lang: pt-br
+scenario: "O escopo está definido por escrito, mas nunca acordado. Dois grupos financiam interpretações contraditórias e ambos cobram o projeto."
+question: "Qual viabilizador foi pulado?"
+options:
+  - { id: a, text: "Obter acordo das partes interessadas sobre o escopo do projeto" }
+  - { id: b, text: "Definir o escopo" }
+  - { id: c, text: "Decompor o escopo em pacotes de trabalho" }
+  - { id: d, text: "Planejar recursos" }
+explanation:
+  correct: "Acordo é o viabilizador nomeado. Definições não acordadas deixam interpretações paralelas consumirem orçamento."
+  wrong:
+    b: "A definição aconteceu no papel. O acordo não."
+    c: "Decompor um escopo não acordado institucionaliza a divergência."
+    d: "Dotar de recursos um escopo não acordado financia o conflito."

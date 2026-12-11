@@ -1,0 +1,36 @@
+---
+id: snowcsa-q-0008
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-1.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator writes the team standard for navigation support tickets."
+question: "Which two entries belong in the standard?"
+options:
+  - { id: a, text: "Record the workspace and view name in every display ticket" }
+  - { id: b, text: "Change shared menus whenever one user reports a missing entry" }
+  - { id: c, text: "Use global search for records and menu filter for modules" }
+  - { id: d, text: "Ask users for screenshots instead of reproducing as the affected account" }
+answer: [a, c]
+explanation:
+  correct: "Naming the interface and using the right search per question makes navigation tickets reproducible."
+  wrong:
+    b: "Shared menu edits for one account change configuration for everyone."
+    d: "Impersonation in test is stronger evidence than screenshots."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/using-the-next-experience-global-header.html
+    title: "Unified Navigation (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["provides controls for navigating your instance", "appears at the top of every page"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/next-experience-landing-page.html
+    title: "Next Experience UI (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["personalized experience to drive productivity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

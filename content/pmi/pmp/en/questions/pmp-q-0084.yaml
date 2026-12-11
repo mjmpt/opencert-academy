@@ -1,0 +1,37 @@
+---
+id: pmp-q-0084
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Scope is defined in writing but never agreed. Two groups fund contradictory interpretations and both charge the project."
+question: "Which enabler was skipped?"
+options:
+  - { id: a, text: "Obtain stakeholder agreement on project scope" }
+  - { id: b, text: "Define scope" }
+  - { id: c, text: "Break down scope into work packages" }
+  - { id: d, text: "Plan resources" }
+answer: [a]
+explanation:
+  correct: "Agreement is the named enabler. Unagreed definitions let parallel interpretations consume budget."
+  wrong:
+    b: "Definition happened on paper. Agreement did not."
+    c: "Breakdown of unagreed scope institutionalises divergence."
+    d: "Resourcing an unagreed scope funds the conflict."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0172
+exam: pmp
+lang: pt-br
+scenario: "Durante a decomposição, um pacote de trabalho junta análise, construção e treinamento em um bloco de três meses. As estimativas oscilam fortemente entre equipes."
+question: "Qual ação de viabilizador de escopo melhora a gerenciabilidade?"
+options:
+  - { id: a, text: "Quebrar o bloco em pacotes separáveis, com saídas, donos e pontos de aceitação definidos" }
+  - { id: b, text: "Alongar o bloco para compensar a variância por média" }
+  - { id: c, text: "Atribuir o bloco à equipe mais forte" }
+  - { id: d, text: "Remover estimativas para pacotes em bloco" }
+explanation:
+  correct: "Quebrar o escopo em componentes gerenciáveis é o viabilizador. Pacotes separáveis, com saídas e donos, tornam possível estimar e controlar."
+  wrong:
+    b: "Blocos mais longos escondem a variância, e não a gerenciam."
+    c: "Equipes fortes ainda não conseguem estimar blocos não fatoráveis com confiabilidade."
+    d: "Trabalho não estimado é trabalho não controlado."

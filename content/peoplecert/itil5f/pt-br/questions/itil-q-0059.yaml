@@ -1,0 +1,16 @@
+id: itil-q-0059
+exam: itil5f
+lang: pt-br
+scenario: "Uma equipe lança uma correção e declara a melhoria completa. Ninguém registrou medidas iniciais, alvo, responsável ou data de revisão, então ninguém consegue dizer se algo melhorou."
+question: "Qual sequência de modelo foi pulada? (Escolha uma.)"
+options:
+  - { id: a, text: "Visão e estado atual, estado-alvo, plano, executar e verificar com medidas reais" }
+  - { id: b, text: "Apenas descobrir, desenhar, adquirir e construir" }
+  - { id: c, text: "Planejar, melhorar, engajar, desenhar e dar suporte" }
+  - { id: d, text: "Evento, incidente, problema e erro conhecido" }
+explanation:
+  correct: "O modelo de melhoria contínua começa da visão e do estado atual, define um alvo, planeja e executa ações e depois verifica resultados reais frente à linha de base."
+  wrong:
+    b: "Essas são atividades do ciclo de vida. A disciplina ausente é a sequência do modelo de melhoria."
+    c: "Essas são atividades da cadeia de valor, e não as etapas de melhoria."
+    d: "Esses termos descrevem registros de falha, e não melhoria."

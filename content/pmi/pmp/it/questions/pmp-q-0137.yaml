@@ -1,0 +1,16 @@
+id: pmp-q-0137
+exam: pmp
+lang: it
+scenario: "Una stima a tre punti dà ottimistico 6, più probabile 10, pessimistico 14 giorni."
+question: "Qual è la durata attesa PERT? (Ne scelga uno.)"
+options:
+  - { id: a, text: "12 giorni" }
+  - { id: b, text: "14 giorni" }
+  - { id: c, text: "Non si può stimare senza risorse" }
+  - { id: d, text: "10 giorni" }
+explanation:
+  correct: "La durata attesa PERT è (6 + 4x10 + 14) / 6 = 60/6 = 10 giorni. La distribuzione simmetrica restituisce qui il valore più probabile, e l'input più probabile uguaglia casualmente l'attesa calcolata."
+  wrong:
+    a: "12 richiederebbe pesare doppio il caso pessimistico."
+    b: "14 è il limite pessimistico, non l'attesa."
+    c: "La stima a tre punti necessita solo i tre input dati qui. La formula produce una durata attesa senza assegnazioni di risorse."

@@ -1,0 +1,16 @@
+id: pmp-q-0027
+exam: pmp
+lang: de
+scenario: "Freigabequalität verbessert sich, nachdem die Projektleitung beginnt, jedes technische Problem persönlich zu lösen. Die eigene Problemlösung des Teams verkümmert und Abwesenheit der Projektleitung stoppt die Arbeit."
+question: "Welcher Befähiger wurde vernachlässigt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Vielfältige Perspektiven unterstützen" }
+  - { id: b, text: "Geben Sie dem Team Zuständigkeit, Probleme innerhalb klarer Grenzen zu lösen" }
+  - { id: c, text: "Vertreten Sie die Stimme des Teams" }
+  - { id: d, text: "Schaffen Sie Erwartungen auf Teamebene" }
+explanation:
+  correct: "Persönliche Rettung untergräbt die Zuständigkeit des Teams. Das Team muss die Problemlösung innerhalb vereinbarter Grenzen verantworten, mit der Projektleitung als Coach statt als Ersatz."
+  wrong:
+    a: "Perspektiven waren vorhanden. Sie wurden durch Rettungsverhalten umgangen."
+    c: "Stimmenvertretung ist aufwärts gerichtet. Das Versagen ist interne Abhängigkeit."
+    d: "Erwartungen existierten. Die vernachlässigte Handlung war, Ausführungszuständigkeit zu gewähren."

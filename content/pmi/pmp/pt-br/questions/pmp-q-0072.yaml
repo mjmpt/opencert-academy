@@ -1,0 +1,16 @@
+id: pmp-q-0072
+exam: pmp
+lang: pt-br
+scenario: "Um projeto é estável, bem entendido e financiado para escopo fixo. Outro projeto enfrenta mudança semanal de requisitos por parte dos usuários. Um terceiro mistura um núcleo estável com recursos periféricos voláteis."
+question: "Quais abordagens de desenvolvimento cabem respectivamente?"
+options:
+  - { id: a, text: "Ágil, preditiva, híbrida" }
+  - { id: b, text: "Preditiva, adaptativa/ágil, híbrida" }
+  - { id: c, text: "Híbrida, preditiva, ágil" }
+  - { id: d, text: "Preditiva, híbrida, ágil" }
+explanation:
+  correct: "Escopo fixo estável combina com preditiva. Mudança semanal combina com adaptativa/ágil. Um núcleo estável com bordas voláteis é o caso híbrido clássico."
+  wrong:
+    a: "A ordem está invertida para os dois primeiros."
+    c: "Híbrida no meio posiciona mal o caso puramente volátil."
+    d: "Ágil pura para o caso misto desperdiça a eficiência do núcleo estável."

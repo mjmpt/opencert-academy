@@ -1,0 +1,16 @@
+id: pmp-q-0213
+exam: pmp
+lang: id
+scenario: "Regulasi baru akan mengubah apa yang harus diserahkan proyek kuartal berikutnya. Backlog masih mencerminkan aturan kuartal lalu."
+question: "Urutan fasilitator mana berlaku?"
+options:
+  - { id: a, text: "Selesaikan backlog dulu, lalu adaptasi" }
+  - { id: b, text: "Abaikan regulasi sampai penegakan" }
+  - { id: c, text: "Bangun ulang seluruh proyek segera" }
+  - { id: d, text: "Survey perubahan eksternal, nilai dan prioritaskan dampak pada lingkup dan backlog, dan tinjau berkelanjutan" }
+explanation:
+  correct: "Mengevaluasi perubahan lingkungan eksternal berarti mensurvey, memprioritaskan dampak backlog, dan meninjau berkelanjutan. Selesai dulu membuang upaya pada lingkup batal."
+  wrong:
+    a: "Pengiriman lingkup batal adalah pemborosan berpakaian loyalitas."
+    b: "Mengabaikan tugas penegakan adalah perencanaan ketidakpatuhan."
+    c: "Bangun ulang total tanpa analisis dampak terprioritisasi kelebihan."

@@ -1,0 +1,16 @@
+id: pmp-q-0195
+exam: pmp
+lang: es
+scenario: "Un riesgo tiene probabilidad 0.3 e impacto 200000. Otro tiene probabilidad 0.9 e impacto 50000. El equipo financia primero el segundo porque se siente probable."
+question: "¿Qué análisis es correcto? (Elija una.)"
+options:
+  - { id: a, text: "Financie por igual" }
+  - { id: b, text: "Financie el probable. La probabilidad domina" }
+  - { id: c, text: "Valor monetario esperado: 60000 frente a 45000. El riesgo grave más raro porta mayor exposición y amerita atención prioritaria" }
+  - { id: d, text: "Ignore ambos, son adivinanzas" }
+explanation:
+  correct: "El valor monetario esperado compara valores esperados: 0.3 x 200000 = 60000 excede 0.9 x 50000 = 45000. La exposición, no solo la probabilidad, prioriza."
+  wrong:
+    a: "Financiar por igual ignora diferencias de exposición."
+    b: "Ordenar solo por probabilidad desordena la pérdida esperada."
+    d: "La exposición cuantificada es de grado de decisión incluso con incertidumbre."

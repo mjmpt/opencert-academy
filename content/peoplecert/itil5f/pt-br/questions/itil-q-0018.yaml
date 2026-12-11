@@ -1,0 +1,16 @@
+id: itil-q-0018
+exam: itil5f
+lang: pt-br
+scenario: "Um fabricante de produto digital vende uma plataforma a uma empresa. A empresa então oferece essa plataforma, operada por suas próprias pessoas, a milhares de clientes finais como seu serviço."
+question: "Qual afirmação separa melhor provedor e fabricante aqui? (Escolha uma.)"
+options:
+  - { id: a, text: "Fabricante e provedor são termos intercambiáveis" }
+  - { id: b, text: "O fabricante fornece um produto. A empresa se torna uma provedora de serviço para seus clientes ao combinar esse produto com seus próprios recursos e capacidades" }
+  - { id: c, text: "Os clientes finais são os provedores de serviço" }
+  - { id: d, text: "A empresa é apenas uma consumidora, então não pode prover serviços" }
+explanation:
+  correct: "Um fabricante de produto vende recursos que apoiam serviços. Uma organização que combina produtos com suas capacidades para servir consumidores atua como provedora de serviço."
+  wrong:
+    a: "Os termos nomeiam posições diferentes em uma relação. Uma organização pode ser consumidora em uma relação e provedora em outra."
+    c: "Clientes finais consomem o serviço. Eles não o provêm."
+    d: "Consumidores de um produto de fabricante rotineiramente se tornam provedores para seus próprios clientes. Esse encadeamento é normal."

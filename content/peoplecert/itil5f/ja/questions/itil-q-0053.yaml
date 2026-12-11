@@ -1,0 +1,16 @@
+id: itil-q-0053
+exam: itil5f
+lang: ja
+scenario: "変更レコードテンプレートでは、各ユーザーが直面する失敗とは区別される、回避策を備えた基盤原因レコードを意味する用語を求めています。"
+question: "その用語を入力してください: ____"
+options:
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Known error" }
+  - { id: c, text: "Event" }
+  - { id: d, text: "Release" }
+explanation:
+  correct: "既知のエラーは、恒久的解決を待つ回避策とともに、問題の根本原因を記録します。"
+  wrong:
+    a: "インシデントとは、単一の計画外の中断または品質低下です。"
+    c: "イベントとは、監視またはツールによって検出された重要な状態変更です。"
+    d: "リリースとは、利用可能にされたバージョンです。"

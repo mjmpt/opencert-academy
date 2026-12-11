@@ -1,0 +1,16 @@
+id: pmp-q-0090
+exam: pmp
+lang: id
+scenario: "Tim menyerahkan setiap fitur terencana tepat waktu. Pengguna melaporkan produk menyelesaikan masalah yang berhenti mereka miliki setahun lalu."
+question: "Fasilitator nilai mana terabaikan?"
+options:
+  - { id: a, text: "Verifikasi sistem pengukuran manfaat" }
+  - { id: b, text: "Evaluasi opsi pengiriman" }
+  - { id: c, text: "Identifikasi komponen nilai dengan pemangku kepentingan kunci dan periksa nilai bisnis sepanjang proyek" }
+  - { id: d, text: "Prioritaskan pekerjaan berdasarkan nilai" }
+explanation:
+  correct: "Pengiriman berbasis nilai dimulai dengan mengidentifikasi apa yang benar benar dihargai pemangku kepentingan dan memeriksa nilai bisnis selama pengiriman, bukan hanya di perencanaan."
+  wrong:
+    a: "Sistem pengukuran melacak nilai setelah komponen diidentifikasi."
+    b: "Opsi pengiriman penting setelah nilai dipahami."
+    d: "Prioritisasi membutuhkan komponen nilai teridentifikasi dulu."

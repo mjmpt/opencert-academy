@@ -1,0 +1,16 @@
+id: itil-q-0039
+exam: itil5f
+lang: de
+scenario: "Ein Anbieter hat starke Practices und eine beschäftigte Wertschöpfungskette, aber keine Leitprinzipien in Entscheidungen und keine Governance Schwellen. Doppelte Werkzeuge vervielfachen sich und Risiken tauchen spät auf."
+question: "Welche Bestandteile des Wertsystems fehlen oder sind schwach?"
+options:
+  - { id: a, text: "Management Practices, da Werkzeuge existieren" }
+  - { id: b, text: "Leitprinzipien und Governance, die Entscheidungen leiten und die Regeln und Schwellen setzen, innerhalb derer die Kette wirkt" }
+  - { id: c, text: "Nur kontinuierliche Verbesserung, da Lernen optional ist" }
+  - { id: d, text: "Keine. Practices allein bilden das Wertsystem" }
+explanation:
+  correct: "Ohne Leitprinzipien fehlt Entscheidungen die Richtung, und ohne Governance gibt es keine vereinbarten Regeln, Schwellen oder Eskalationspfade. Practices können keines von beiden ersetzen."
+  wrong:
+    a: "Werkzeuge gehören zu Practices und Dimensionen. Ihr Vorhandensein deckt weder Prinzipien noch Governance ab."
+    c: "Lernen zählt, aber die unmittelbaren Fehler sind Richtung und Kontrolle."
+    d: "Das Wertsystem hat fünf Bestandteile. Practices sind einer davon."

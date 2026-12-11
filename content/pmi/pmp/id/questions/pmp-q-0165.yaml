@@ -1,0 +1,16 @@
+id: pmp-q-0165
+exam: pmp
+lang: id
+scenario: "Sponsor bertanya arti keberhasilan proyek ini dalam istilah terukur sebelum melepas pendanaan fase."
+question: "Elemen tata kelola mana menjawab langsung?"
+options:
+  - { id: a, text: "Pernyataan visi" }
+  - { id: b, text: "Register risiko" }
+  - { id: c, text: "Rencana komunikasi" }
+  - { id: d, text: "Metrik keberhasilan terdefinisi ditetapkan dalam tata kelola proyek" }
+explanation:
+  correct: "Mendefinisikan metrik keberhasilan adalah fasilitator tata kelola. Gerbang pendanaan membutuhkan definisi metrik, bukan aspirasi."
+  wrong:
+    a: "Visi menyatakan arah. Metrik menyatakan keberhasilan terukur."
+    b: "Risiko mendaftar ancaman, bukan definisi keberhasilan."
+    c: "Rencana komunikasi mendistribusikan informasi. Rencana komunikasi tidak mendefinisikan keberhasilan."

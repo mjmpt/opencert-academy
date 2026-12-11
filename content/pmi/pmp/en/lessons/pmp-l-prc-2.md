@@ -1,0 +1,107 @@
+---
+id: pmp-l-prc-2
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
+lang: en
+title: "Develop and manage scope: definition and agreement"
+summary: "Define project scope, obtain stakeholder agreement, and protect the agreed boundary."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---
+
+## Scenario
+
+A hospital group signs a contract to deliver an electronic patient record for outpatient clinics. The scope statement promises registration, scheduling, and notes. Six weeks into design, clinic managers request waiting room displays, billing code prompts, and automatic referral letters, each described as a small addition. The supplier prices each as a change. The sponsor insists the contract already covers anything a modern record system does. The project manager must produce a scope definition precise enough to settle inclusions and exclusions, obtain recorded stakeholder agreement, and give every later addition a fair and visible route.
+
+## What you need to know
+
+### Scope definition separates included, excluded, and assumed
+
+**Scope definition separates included, excluded, and assumed**: A usable scope definition lists what the project will deliver, what it explicitly will not deliver, and the assumptions and constraints it relies on. Included here means registration, scheduling, and clinic notes with named interfaces. Excluded means waiting room displays, billing prompts, and referral letters, however reasonable they sound. Assumptions cover clinic hardware readiness and network capacity. The excluded list does more work than any other section, because disputed additions invariably claim they were obviously included. Exclusions agreed in writing convert later arguments from memory contests into lookups. Assumptions protect the team when a depended on condition fails, giving the change route a factual basis instead of a blame exchange.
+
+Judge a scope definition by whether a disputed item can be settled by lookup in included, excluded, or assumptions.
+
+### Agreement means recorded acceptance by decision right holders
+
+**Agreement means recorded acceptance by decision right holders**: Stakeholder agreement is not applause at a presentation. It is recorded acceptance from the roles holding decision rights: the sponsor for funding scope, clinic leads for clinical workflow scope, and the supplier for delivery scope. The hospital project collects signatures or recorded approvals against a dated scope version, with dissent noted and resolved by sponsor ruling where needed. Agreement on scope version one does not freeze the project; it establishes the baseline every change compares against. Without recorded agreement, each party carries a private scope, and every design meeting renegotiates the boundary from memory. Baseline discipline is what makes later flexibility safe instead of chaotic.
+
+Judge agreement by whether dated acceptance exists from each decision right holder for the same version.
+
+### Boundaries are tested with concrete examples early
+
+**Boundaries are tested with concrete examples early**: Abstract scope statements hide divergence until build. Testing the boundary with concrete examples exposes it in week six rather than month nine. The manager walks each stakeholder group through ten borderline items: waiting room displays, billing prompts, referral letters, patient text reminders, and six more, recording in or out for each. Clinic managers discover their assumed inclusions sit in the excluded list while their signatures are still cheap to discuss. The supplier discovers the excluded list protects them from unpaid creep. Example testing converts scope from prose into a shared mental model, and the results amend the scope statement before baseline approval.
+
+Judge boundary testing by whether borderline items were classified in writing with each stakeholder group.
+
+### Scope is managed continuously after agreement
+
+**Scope is managed continuously after agreement**: Agreement starts scope management rather than ending it. The manager reviews scope fitness at each design gate, checks new requests against the baseline, and routes genuine additions through change control with cost and schedule consequences stated. Requests inside the agreed boundary proceed as planned work. Requests outside it receive priced options, including deferral to a later phase. Protecting the boundary is not refusing improvement; it is ensuring improvements compete fairly for money and time instead of entering free through enthusiasm. The scope baseline, change log, and gate reviews together keep the project delivering what was agreed while still allowing it to evolve deliberately.
+
+Judge management by whether every new request is classified against the baseline within one review cycle.
+
+Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the scope baseline and its acceptance record and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
+
+## How it works in practice
+
+Define the patient record scope, test its boundary with stakeholders, and secure recorded agreement.
+
+1. Draft the scope statement with included items, explicit exclusions, assumptions, and constraints in separate lists.
+2. Build ten borderline examples and classify each with clinic leads, sponsor, and supplier separately.
+3. Amend the scope statement where classifications reveal shared misunderstanding, and record the reason.
+4. Collect dated acceptance from the sponsor, clinic leads, and supplier against one numbered scope version.
+5. Set up the scope change route: classification against baseline, priced options, decision, baseline update.
+6. Review the first three addition requests against the baseline and record outcomes in the scope log.
+
+```text
+scope baseline v1 (extract)
+included: registration, scheduling, clinic notes, 2 named interfaces
+ excluded: waiting room displays, billing prompts, referral letters, text reminders
+assumptions: clinic workstations ready, network capacity per survey dated March
+acceptance: sponsor, 4 clinic leads, supplier, dated week 7
+borderline test: 10 items classified, 3 moved from assumed included to excluded
+```
+
+The baseline turns the month nine argument into a week seven lookup. The excluded list is the protective core: each popular addition was named and priced out in advance, so requests now enter as honest changes with options. The borderline test count shows agreement was tested on concrete items rather than assumed from a presentation. Recorded acceptance from three decision right types makes the baseline enforceable.
+
+| Scope element | Example | Protects against |
+|---|---|---|
+| Included | Clinic notes module | Omitted delivery |
+| Excluded | Referral letters | Unpaid scope growth |
+| Assumed | Workstation readiness | Blame for failed conditions |
+
+## Common pitfalls
+
+- **Scope as prose only.** Ambiguous statements let every party carry a private version into build.
+- **Agreement by applause.** Unrecorded acceptance evaporates at the first disputed invoice.
+- **Skipping the excluded list.** Unnamed items default to included in every requester mind.
+- **Optional boundary testing.** Divergence discovered in month nine costs ten times the week six fix.
+- **Refusing all additions.** A boundary that never admits priced change invites corridor creep instead.
+
+## Exam focus
+
+- Define included, excluded, assumptions, and constraints as separate testable lists.
+- Test the boundary with concrete borderline items from each stakeholder group.
+- Record dated acceptance from every decision right holder against one scope version.
+- Manage scope continuously: classify requests against the baseline and price genuine changes.
+
+## Summary
+
+- Scope definition separates included, excluded, and assumed: keep the named owner, the current evidence, and the next review point together in one record.
+- Agreement means recorded acceptance by decision right holders: keep the named owner, the current evidence, and the next review point together in one record.
+- Boundaries are tested with concrete examples early: keep the named owner, the current evidence, and the next review point together in one record.
+- Scope is managed continuously after agreement: keep the named owner, the current evidence, and the next review point together in one record.
+- Work the scope baseline and its acceptance record in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
+- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.

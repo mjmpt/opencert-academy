@@ -1,0 +1,16 @@
+id: pmp-q-0181
+exam: pmp
+lang: id
+scenario: "Perubahan disetujui mengubah lingkup dan jadwal, tetapi dokumen proyek masih menunjukkan baseline lama. Laporan bertentangan kenyataan pengiriman."
+question: "Fasilitator mana hilang?"
+options:
+  - { id: a, text: "Eksekusi kontrol perubahan" }
+  - { id: b, text: "Komunikasikan status perubahan" }
+  - { id: c, text: "Implementasikan perubahan" }
+  - { id: d, text: "Perbarui dokumentasi proyek mencerminkan perubahan disetujui" }
+explanation:
+  correct: "Memperbarui dokumentasi mencerminkan perubahan adalah eksplisit. Dokumen usang membuat setiap keputusan hilir salah."
+  wrong:
+    a: "Kontrol menyetujuinya. Dokumentasi tidak pernah mengejar."
+    b: "Komunikasi status dari dokumen usang menyesatkan."
+    c: "Implementasi tanpa pembaruan dokumen menyimpangkan rencana dari kenyataan."

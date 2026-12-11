@@ -1,0 +1,37 @@
+---
+id: pmp-q-0020
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A senior architect dominates design decisions while junior engineers stop proposing ideas. Quality drops because obvious errors go unraised."
+question: "Which leadership response fits?"
+options:
+  - { id: a, text: "Ratify the architect as sole designer for speed" }
+  - { id: b, text: "Determine an appropriate leadership style for this team state, give members authority, and represent the voice of quieter specialists" }
+  - { id: c, text: "Rotate the architect out of the project" }
+  - { id: d, text: "Add more review meetings chaired by the architect" }
+answer: [b]
+explanation:
+  correct: "Leadership style must fit the team. Giving members authority and representing quieter voices restores the error catching the team is losing."
+  wrong:
+    a: "Sole-designer speed trades away error detection."
+    c: "Removal loses expertise instead of balancing influence."
+    d: "More architect-chaired meetings deepen the dominance pattern."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

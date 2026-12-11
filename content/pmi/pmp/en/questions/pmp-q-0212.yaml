@@ -1,0 +1,37 @@
+---
+id: pmp-q-0212
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Adoption metrics look fine overall, but one department boycotts the system through workarounds. Overall averages hide the pocket of resistance."
+question: "Which change enabler response applies?"
+options:
+  - { id: a, text: "Re-assess that group culture and impact specifically, determine targeted actions, and verify adoption locally" }
+  - { id: b, text: "Celebrate average adoption" }
+  - { id: c, text: "Mandate the boycotting department" }
+  - { id: d, text: "Wait for organic conversion" }
+answer: [a]
+explanation:
+  correct: "Organisational change assessment works at the level where culture and impact live. Averages conceal pockets that need targeted support."
+  wrong:
+    b: "Averages hide the exact problem change support exists to solve."
+    c: "Mandates over unassessed resistance escalate conflict."
+    d: "Organic conversion is hope, not change management."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

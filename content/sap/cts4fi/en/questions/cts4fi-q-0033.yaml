@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0033
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Tolerance limits are exceeded by a payment difference during clearing."
+question: "What process outcome follows?"
+options:
+  - { id: a, text: "Automatic posting regardless of size" }
+  - { id: b, text: "Manual difference handling with documents and reasons beyond automatic absorption" }
+  - { id: c, text: "Invoice deletion by the clearing programme" }
+  - { id: d, text: "Vendor master termination" }
+answer: [b]
+explanation:
+  correct: "Exceeding tolerances routes differences to manual document handling instead of silent automatic absorption."
+  wrong:
+    a: "Tolerances exist precisely to bound automatic handling."
+    c: "Clearing programmes do not delete business documents."
+    d: "Master records are unaffected by single clearing exceptions."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-payment-terms-and-cash-discounts
+    title: "Configuring Payment Terms and Cash Discounts (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Terms of payment are conditions agreed upon by business partners", "Cash discount offered for payment of the invoice within a certain period"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

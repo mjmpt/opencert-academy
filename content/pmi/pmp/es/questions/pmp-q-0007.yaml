@@ -1,0 +1,16 @@
+id: pmp-q-0007
+exam: pmp
+lang: es
+scenario: "Una declaración de visión está perfectamente compartida y perfectamente equivocada: la demanda de clínica se movió a telesalud, pero cada parte interesada todavía repite la visión de programación presencial del lanzamiento."
+question: "¿Qué debe hacer la gerente del proyecto? (Elija una.)"
+options:
+  - { id: a, text: "Permita que la alineación se degrade silenciosamente y siga la demanda informalmente" }
+  - { id: b, text: "Defienda la visión porque la alineación está lograda" }
+  - { id: c, text: "Mantenga vigente la visión revisándola contra la demanda cambiada, aunque eso desestabilice temporalmente la alineación" }
+  - { id: d, text: "Mida la telesalud con las métricas viejas de la visión" }
+explanation:
+  correct: "Mantener vigente la visión es un habilitador explícito. La alineación con una visión obsoleta es una responsabilidad, por lo cual la gerente la revisa contra la demanda actual."
+  wrong:
+    a: "La deriva informal pierde por completo el beneficio de dirección compartida."
+    b: "Defender la alineación obsoleta bloquea el proyecto en el problema de ayer."
+    d: "Las métricas viejas etiquetarían mal el éxito de la telesalud como fracaso."

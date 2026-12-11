@@ -1,0 +1,37 @@
+---
+id: pmp-q-0018
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Conflict keeps recurring on the same topic despite two facilitated resolutions. Root data shows the real driver is an understaffed review step both sides depend on."
+question: "What should the project manager conclude?"
+options:
+  - { id: a, text: "Stop facilitating, since it does not work" }
+  - { id: b, text: "Escalate the same dispute again unchanged" }
+  - { id: c, text: "The team needs stronger personalities" }
+  - { id: d, text: "The visible conflict is a symptom. Treat the capacity driver and keep a resolution strategy for the surface disputes" }
+answer: [d]
+explanation:
+  correct: "Context analysis distinguishes symptom from driver. Fixing the review capacity removes the recurring trigger while normal conflict handling continues."
+  wrong:
+    a: "Facilitation contained symptoms. The lesson is to also fix drivers."
+    b: "Repeating escalation without new analysis repeats failure."
+    c: "Personality framing misses the structural cause."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

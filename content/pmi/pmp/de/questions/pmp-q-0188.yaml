@@ -1,0 +1,16 @@
+id: pmp-q-0188
+exam: pmp
+lang: de
+scenario: "Eine Lieferantenverzögerung wird zunächst als Risiko protokolliert. Sie verpasst dann das vertragliche Datum und beginnt, Puffer täglich zu verbrennen."
+question: "Welcher Befähiger löst Handlung aus? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Erkennen Sie, wenn ein Risiko zu einem Thema wird, und arbeiten Sie dann mit relevanten Stakeholdern an der Lösung zusammen" }
+  - { id: b, text: "Behandeln Sie es weiterhin als künftiges Risiko" }
+  - { id: c, text: "Warten Sie auf die Risikoprüfung im nächsten Quartal" }
+  - { id: d, text: "Verbergen Sie die Verzögerung, um Lieferantenbeziehungen zu schützen" }
+explanation:
+  correct: "Den Übergang von Risiko zu Thema zu erkennen und an der Lösung zusammenzuarbeiten ist explizit. Ein eingetretenes, wirkendes Ereignis ist jetzt ein Thema."
+  wrong:
+    b: "Gegenwartsschäden in Zukunftsform zu behandeln verschwendet Reaktionszeit."
+    c: "Vierteljährlicher Rhythmus kann tägliches Pufferverbrennen nicht regieren."
+    d: "Verzögerungen zu verbergen zerstört Erholungsoptionen."

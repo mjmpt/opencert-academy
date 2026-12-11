@@ -1,0 +1,16 @@
+id: pmp-q-0086
+exam: pmp
+lang: fr
+scenario: "En milieu de projet, une partie prenante demande une fonctionnalité explicitement exclue à l'accord. L'équipe débat de savoir si c'est un enrichissement ou une dérive."
+question: "Quel artefact de périmètre règle le débat ?"
+options:
+  - { id: a, text: "La seule disponibilité budgétaire" }
+  - { id: b, text: "La voix de partie prenante la plus bruyante" }
+  - { id: c, text: "L'énoncé de périmètre convenu assorti des inclusions et des exclusions, contre lequel la demande est évaluée" }
+  - { id: d, text: "L'enthousiasme de l'équipe pour la fonctionnalité" }
+explanation:
+  correct: "Un périmètre convenu avec des exclusions explicites est la référence. L'enthousiasme et le budget ne redéfinissent pas le périmètre à eux seuls."
+  wrong:
+    a: "Un budget disponible tente la dérive sans accord."
+    b: "Le volume n'est pas un critère de périmètre."
+    d: "L'enthousiasme n'est pas une gouvernance."

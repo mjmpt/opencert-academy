@@ -1,0 +1,15 @@
+id: pmp-q-0034
+exam: pmp
+lang: id
+scenario: "Program harus membangun ulang keterlibatan setelah ketakutan pelanggaran data merusak kepercayaan dengan kelompok rumah sakit."
+question: "Dua tindakan mana terbaik membangun ulang keterlibatan? (Pilih dua.)"
+options:
+  - { id: a, text: "Libatkan klinisi rumah sakit dalam mendesain ulang alur data terpengaruh" }
+  - { id: b, text: "Pindahkan semua komunikasi ke templat disetujui legal saja" }
+  - { id: c, text: "Akui kekhawatiran, bagikan bukti dan rencana remediasi, dan tepati janji kecil bertanggal terlihat" }
+  - { id: d, text: "Tingkatkan frekuensi buletin sampai keluhan berhenti" }
+explanation:
+  correct: "Membangun ulang kepercayaan menggabungkan bukti transparan dengan keterlibatan sejati dalam desain ulang. Pesan volume dan komunikasi templat saja menghindari keterlibatan yang memulihkan kepercayaan."
+  wrong:
+    b: "Templat saja tidak dapat membangun ulang kepercayaan pada alur data rusak."
+    d: "Buletin lebih banyak tanpa substansi terbaca sebagai penghindaran."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0038
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A milestone timer counts Saturday against a Monday to Friday support contract."
+question: "Which layer is misconfigured?"
+options:
+  - { id: a, text: "The business hours calendar attached to the milestone" }
+  - { id: b, text: "The entitlement start date" }
+  - { id: c, text: "The case origin value" }
+  - { id: d, text: "The queue membership list" }
+answer: [a]
+explanation:
+  correct: "Calendars govern when clocks run. Wrong calendars make correct targets produce wrong times confidently."
+  wrong:
+    b: "Entitlement dates bound coverage windows. Intra week pause behaviour is calendar territory."
+    c: "Origin labels intake channel. It does not affect timer counting."
+    d: "Queues distribute work. They do not define countable hours."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

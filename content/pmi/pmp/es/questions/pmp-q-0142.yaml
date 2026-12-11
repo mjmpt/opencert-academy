@@ -1,0 +1,16 @@
+id: pmp-q-0142
+exam: pmp
+lang: es
+scenario: "Se recopilan puntos de historia para trabajo ágil pero el cronograma integrado necesita fechas calendario para un tren compartido de versiones."
+question: "¿Qué habilitador de cronograma tiende este puente? (Elija una.)"
+options:
+  - { id: a, text: "Cronograma el trabajo ágil solo por barras de fase" }
+  - { id: b, text: "Ignore las estimaciones ágiles en la integración" }
+  - { id: c, text: "Traduzca las estimaciones del equipo (hitos, dependencias, puntos de historia) al cronograma consolidado con hitos de versión" }
+  - { id: d, text: "Convierta puntos a días por decreto en razón 1:1" }
+explanation:
+  correct: "Estimar tareas incluidos puntos de historia, y luego consolidar en el cronograma integrado, es el habilitador nombrado. La conversión punto a día por decreto es fabricación."
+  wrong:
+    a: "Las barras de fase representan mal la entrega iterativa."
+    b: "Ignorar estimaciones desconecta el tren de versiones."
+    d: "La conversión 1:1 inventa datos de capacidad."

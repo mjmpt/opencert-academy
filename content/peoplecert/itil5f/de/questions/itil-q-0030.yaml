@@ -1,0 +1,16 @@
+id: itil-q-0030
+exam: itil5f
+lang: de
+scenario: "Entdeckung erzeugt einen reichhaltigen Erkenntnissbericht, aber Gestaltung beginnt mit einer Anbieter Vorführung statt mit den Befunden. Sechs Monate später löst der Service ein Problem, das Benutzerinnen und Benutzer niemals meldeten."
+question: "Welche Disziplin des Lebenszyklus wurde gebrochen?"
+options:
+  - { id: a, text: "Die Outputs der Entdeckung müssen die Gestaltung informieren. Diese Verbindung zu überspringen löst angenommene Probleme statt entdeckter Ergebnisse" }
+  - { id: b, text: "Bauen sollte immer vor dem Entdecken kommen" }
+  - { id: c, text: "Gestaltungsqualität ist unabhängig von Entdeckungsbefunden" }
+  - { id: d, text: "Benutzerberichte sind für Aktivitäten im Lebenszyklus irrelevant" }
+explanation:
+  correct: "Entdecken speist die Gestaltung. Wenn die Verbindung bricht, zielt der Aufwand auf erfundene Probleme und Ergebnisse enttäuschen."
+  wrong:
+    b: "Vor dem Verstehen der Nachfrage zu bauen kehrt die Logik des Lebenszyklus um."
+    c: "Gestaltung hängt von entdeckten Belegen ab, selbst wenn Aktivitäten iterieren."
+    d: "Benutzerbelege sind zentraler Input für Entdeckung und Gestaltung."

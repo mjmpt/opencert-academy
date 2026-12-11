@@ -1,0 +1,16 @@
+id: pmp-q-0054
+exam: pmp
+lang: id
+scenario: "Proyek tertutup dengan hasil diterima, namun pelanggan kunci menilai pengalaman buruk karena ekspektasi mereka tentang transisi dukungan tidak pernah didiskusikan."
+question: "Fasilitator mana hilang selama pengiriman?"
+options:
+  - { id: a, text: "Kelola rapat keterlibatan pemangku kepentingan" }
+  - { id: b, text: "Rencanakan saluran komunikasi" }
+  - { id: c, text: "Selaraskan dan pelihara hasil dengan ekspektasi pelanggan, termasuk ekspektasi transisi, sepanjang proyek" }
+  - { id: d, text: "Kembangkan visi bersama hanya di kickoff" }
+explanation:
+  correct: "Mengelola ekspektasi mencakup seluruh hidup, termasuk cara hasil akan didukung setelah penerimaan. Visi kickoff saja tidak mengelola ekspektasi tahap pengiriman."
+  wrong:
+    a: "Rapat keterlibatan tanpa konten ekspektasi melewatkan poinnya."
+    b: "Saluran membawa pesan. Keselarasan hasil absen."
+    d: "Visi menetapkan arah awal. Manajemen ekspektasi terutang keselarasan berkelanjutan."

@@ -1,0 +1,16 @@
+id: pmp-q-0163
+exam: pmp
+lang: es
+scenario: "Dos proyectos comparten una plataforma. Cada uno tiene su propia gobernanza con umbrales contradictorios, por lo cual decisiones compartidas se detienen entre foros."
+question: "¿Qué mejora de gobernanza encaja? (Elija una.)"
+options:
+  - { id: a, text: "Escale todo al director ejecutivo" }
+  - { id: b, text: "Defina una gobernanza que abarque el alcance compartido con una ruta única de escalada para decisiones entre proyectos, registrada en activos de procesos de la organización" }
+  - { id: c, text: "Permita que ambos foros mantengan poder de veto" }
+  - { id: d, text: "Retire la gobernanza de las decisiones compartidas" }
+explanation:
+  correct: "El establecimiento de gobernanza incluye estructura y diseño de escalada aptos para el paisaje real de decisiones, incluido el alcance compartido."
+  wrong:
+    a: "La escalada universal sobrecarga la cima y ralentiza todo."
+    c: "El doble veto garantiza el estancamiento."
+    d: "Las decisiones compartidas sin gobernanza fracasan por defecto."

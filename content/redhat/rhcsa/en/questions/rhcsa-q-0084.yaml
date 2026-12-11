@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0084
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before installing a locally delivered RPM, signature trust must be established."
+question: "Which verification comes first?"
+options:
+  - { id: a, text: "dnf install --nogpgcheck ./patch.rpm" }
+  - { id: b, text: "rpm -K patch.rpm signature verification, importing the publisher key if required" }
+  - { id: c, text: "Copy the file to /usr/local/bin" }
+  - { id: d, text: "Rename the file to match repository naming" }
+answer: [b]
+explanation:
+  correct: "Local media is untrusted until signature verification against a trusted key succeeds."
+  wrong:
+    a: "--nogpgcheck deliberately bypasses the needed verification."
+    c: "Placement on disk is not installation or verification."
+    d: "Renaming affects nothing about trust."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/dnf.8.html
+    title: "dnf manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["DNF", "package"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

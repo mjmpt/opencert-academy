@@ -1,0 +1,16 @@
+id: pmp-q-0090
+exam: pmp
+lang: pt-br
+scenario: "Uma equipe entrega todo recurso planejado no prazo. Os usuários relatam que o produto resolve um problema que eles pararam de ter há um ano."
+question: "Qual viabilizador de valor foi negligenciado?"
+options:
+  - { id: a, text: "Verificar um sistema de mensuração de benefícios" }
+  - { id: b, text: "Avaliar opções de entrega" }
+  - { id: c, text: "Identificar componentes de valor com as partes interessadas fundamentais e examinar o valor de negócio ao longo do projeto" }
+  - { id: d, text: "Priorizar trabalho com base no valor" }
+explanation:
+  correct: "A entrega baseada em valor começa identificando o que as partes interessadas realmente valorizam e examinando o valor de negócio durante a entrega, e não apenas no planejamento."
+  wrong:
+    a: "Sistemas de mensuração acompanham valor quando os componentes são identificados."
+    b: "Opções de entrega importam após o valor ser entendido."
+    d: "Priorização precisa primeiro de componentes de valor identificados."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0074
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A discount percent formula returns amounts one hundred times too small after a field type change."
+question: "Which modelling fault most likely caused the error?"
+options:
+  - { id: a, text: "Date fields stored as text" }
+  - { id: b, text: "Picklist values renamed in reports" }
+  - { id: c, text: "Search settings disabled for quotes" }
+  - { id: d, text: "Percent values treated as whole number multipliers in a number formula" }
+answer: [d]
+explanation:
+  correct: "Percent storage semantics differ from whole multipliers. Mismatch at that boundary creates hundredfold errors."
+  wrong:
+    a: "Date storage does not affect discount arithmetic magnitudes."
+    b: "Picklist renames affect labels, not percent multiplication."
+    c: "Search visibility does not change calculated amounts."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

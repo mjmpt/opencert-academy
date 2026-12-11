@@ -1,0 +1,37 @@
+---
+id: pmp-q-0160
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Resources are released the day after go-live. The receiving operations team discovers the only people who understand configuration are now on other projects."
+question: "Which closure enabler was mishandled?"
+options:
+  - { id: a, text: "Validate transition readiness, including knowledge and staffing continuity, before concluding and releasing resources" }
+  - { id: b, text: "Conclude financial accounts faster" }
+  - { id: c, text: "Obtain completion approval earlier" }
+  - { id: d, text: "File lessons learned sooner" }
+answer: [a]
+explanation:
+  correct: "Readiness validation includes human continuity. Premature release strands operations exactly as transition checks exist to prevent."
+  wrong:
+    b: "Financial speed does not transfer capability."
+    c: "Earlier approval without readiness worsens the strand."
+    d: "Lessons filed do not staff operations."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

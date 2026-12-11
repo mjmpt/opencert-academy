@@ -1,0 +1,16 @@
+id: pmp-q-0152
+exam: pmp
+lang: it
+scenario: "Lo stato è comunicato mensilmente con grafici. Gli stakeholder ancora non sanno dire quali decisioni servono, entro quando, da parte di chi."
+question: "Quale abilitante completa valutare lo stato del progetto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Comunicare lo stato del progetto in forma decisionale: posizione, varianza, previsione, decisioni necessarie con responsabili e date" }
+  - { id: b, text: "Comunicare più spesso con gli stessi grafici" }
+  - { id: c, text: "Comunicare solo buone notizie per proteggere il morale" }
+  - { id: d, text: "Comunicare metriche senza analisi" }
+explanation:
+  correct: "Comunicare lo stato è l'abilitante che chiude la valutazione nella governance. Il reporting in forma decisionale converte i dati in azione."
+  wrong:
+    b: "La frequenza senza contenuto decisionale ripete il rumore."
+    c: "Le buone notizie filtrate distruggono la fiducia di governance."
+    d: "Metriche grezze senza analisi scaricano il lavoro che la governance deve fare."

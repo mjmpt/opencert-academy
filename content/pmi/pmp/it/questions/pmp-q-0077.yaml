@@ -1,0 +1,15 @@
+id: pmp-q-0077
+exam: pmp
+lang: it
+scenario: "Un piano integrato è bozzato da piani separati dei team cuciti insieme. Le dipendenze tra team sono contraddittorie e il valore aziendale è asserito, mai verificato."
+question: "Quali due azioni abilitanti correggono questo? (Ne scelga due.)"
+options:
+  - { id: a, text: "Stimare sforzo di lavoro e fabbisogni di risorse per componente rispetto alla timeline consolidata" }
+  - { id: b, text: "Pubblicare ciascun piano di team separatamente per preservare l'autonomia" }
+  - { id: c, text: "Rimuovere il piano consolidato e lasciare che i team si coordinino da sé" }
+  - { id: d, text: "Valutare i piani consolidati per dipendenze, lacune e valore aziendale continuo" }
+explanation:
+  correct: "La valutazione consolidata per dipendenze, lacune e valore, supportata da stime di sforzo e risorse, è la disciplina di pianificazione integrata. La pubblicazione separata e l'auto coordinamento ricreano il problema della cucitura."
+  wrong:
+    b: "I piani separati preservano esattamente le contraddizioni trovate."
+    c: "L'auto coordinamento senza integrazione ripete il fallimento."

@@ -1,0 +1,16 @@
+id: pmp-q-0084
+exam: pmp
+lang: fr
+scenario: "Le périmètre est défini par écrit mais jamais convenu. Deux groupes financent des interprétations contradictoires et facturent tous deux le projet."
+question: "Quel facteur facilitant a été sauté ?"
+options:
+  - { id: a, text: "Obtenir l'accord des parties prenantes sur le périmètre du projet" }
+  - { id: b, text: "Définir le périmètre" }
+  - { id: c, text: "Décomposer le périmètre en lots de travail" }
+  - { id: d, text: "Planifier les ressources" }
+explanation:
+  correct: "L'accord est le facteur nommé. Des définitions non convenues laissent des interprétations parallèles consommer le budget."
+  wrong:
+    b: "La définition a eu lieu sur papier. L'accord, non."
+    c: "Décomposer un périmètre non convenu institutionnalise la divergence."
+    d: "Financer en ressources un périmètre non convenu finance le conflit."

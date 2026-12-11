@@ -1,0 +1,16 @@
+id: pmp-q-0050
+exam: pmp
+lang: id
+scenario: "Ekspektasi diselaraskan Januari. Juni, perilaku pengguna menunjukkan mereka sekarang mengharapkan akses mobile yang dikecualikan perjanjian asli."
+question: "Fasilitator mana berlaku?"
+options:
+  - { id: a, text: "Perlakukan ekspektasi mobile sebagai perayapan lingkup dan tolak" }
+  - { id: b, text: "Survei kepuasan hanya setiap tahun" }
+  - { id: c, text: "Pantau ekspektasi dan respons sesuai kebutuhan, tinjau ulang keselarasan dengan bukti perilaku berubah" }
+  - { id: d, text: "Pegang perjanjian Januari sebagai kebenaran permanen" }
+explanation:
+  correct: "Ekspektasi berevolusi. Memantau perilaku dan merespons menjaga hasil selaras kenyataan pelanggan saat ini."
+  wrong:
+    a: "Penolakan tanpa dialog membuang sinyal pasar."
+    b: "Survei tahunan mendeteksi penyimpangan setahun terlambat."
+    d: "Perjanjian beku salah menggambarkan layanan hidup."

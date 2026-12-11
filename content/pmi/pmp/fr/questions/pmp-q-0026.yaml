@@ -1,0 +1,16 @@
+id: pmp-q-0026
+exam: pmp
+lang: fr
+scenario: "Un membre de l'équipe dit : je ne soulèverai plus de bloqueurs parce que la dernière fois rien ne s'est produit et j'ai semblé difficile."
+question: "Quel comportement de leadership reconstruit ceci ?"
+options:
+  - { id: a, text: "Demander au membre de soulever des bloqueurs par écrit au commanditaire" }
+  - { id: b, text: "Faire tourner le reporting des bloqueurs pour que personne ne soit exposé" }
+  - { id: c, text: "Remercier le membre, agir visiblement sur le bloqueur et boucler la boucle avec l'équipe" }
+  - { id: d, text: "Expliquer que soulever des bloqueurs fait partie du travail" }
+explanation:
+  correct: "Donner de l'autorité à l'équipe signifie que les réponses rendent la parole sûre et utile. Une action visible boucle la boucle."
+  wrong:
+    a: "Un acheminement au commanditaire augmente l'exposition au lieu de la sécurité."
+    b: "Une rotation esquive la réparation de confiance qu'accomplit une réponse directe."
+    d: "Des rappels de devoir sans réponse enseignent le silence."

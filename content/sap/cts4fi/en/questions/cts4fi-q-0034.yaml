@@ -1,0 +1,36 @@
+---
+id: cts4fi-q-0034
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-3.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "AP open item hygiene is reviewed before a payment run."
+question: "Which two checks protect payment integrity? (Select two.)"
+options:
+  - { id: a, text: "Blocked invoices investigated and excluded knowingly" }
+  - { id: b, text: "Vendor bank details current for proposed payments" }
+  - { id: c, text: "Customer value adjustment keys assigned to vendors" }
+  - { id: d, text: "Asset depreciation areas posted for vendor items" }
+answer: [a, b]
+explanation:
+  correct: "Block governance and current recipient bank data are the payment integrity checks proposals depend on."
+  wrong:
+    c: "Receivable valuation keys apply to customers, not vendor payables."
+    d: "Asset areas govern capitalised equipment, not AP payment readiness."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-payment-terms-and-cash-discounts
+    title: "Configuring Payment Terms and Cash Discounts (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Terms of payment are conditions agreed upon by business partners", "Cash discount offered for payment of the invoice within a certain period"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

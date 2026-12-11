@@ -1,0 +1,16 @@
+id: pmp-q-0096
+exam: pmp
+lang: es
+scenario: "Un proyecto examina el valor del negocio solo al cierre. A mitad, las condiciones de mercado anulan el beneficio original, pero el gasto continúa durante cuatro meses."
+question: "¿Qué habilitador se violó? (Elija una.)"
+options:
+  - { id: a, text: "Examinar el valor del negocio durante todo el proyecto" }
+  - { id: b, text: "Identificar componentes de valor en la iniciación" }
+  - { id: c, text: "Verificar la medición al cierre" }
+  - { id: d, text: "Evaluar opciones de entrega en la planificación" }
+explanation:
+  correct: "Examinar el valor del negocio continuamente es explícito precisamente para atrapar beneficios anulados lo bastante temprano para actuar."
+  wrong:
+    b: "La identificación en la iniciación ocurrió. El reexamen no."
+    c: "La medición al cierre llega después del desperdicio."
+    d: "Las opciones de planificación no pueden rastrear el movimiento de mercado."

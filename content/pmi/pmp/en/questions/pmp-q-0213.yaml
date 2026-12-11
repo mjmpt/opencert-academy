@@ -1,0 +1,37 @@
+---
+id: pmp-q-0213
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new regulation will change what the project must deliver next quarter. The backlog still reflects last quarter's rules."
+question: "Which enabler sequence applies?"
+options:
+  - { id: a, text: "Finish the backlog first, then adapt" }
+  - { id: b, text: "Ignore regulations until enforcement" }
+  - { id: c, text: "Rebuild the whole project immediately" }
+  - { id: d, text: "Survey external changes, assess and prioritise impact on scope and backlog, and review continually" }
+answer: [d]
+explanation:
+  correct: "Evaluating external environment changes means surveying, prioritising backlog impact, and reviewing continually. Finish-first wastes effort on void scope."
+  wrong:
+    a: "Void scope delivery is waste dressed as loyalty."
+    b: "Ignoring enforcement duties is noncompliance planning."
+    c: "Total rebuild without prioritised impact analysis overshoots."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

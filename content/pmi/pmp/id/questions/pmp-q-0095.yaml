@@ -1,0 +1,16 @@
+id: pmp-q-0095
+exam: pmp
+lang: id
+scenario: "Pemangku kepentingan tidak sepakat arti nilai: keuangan menghitung biaya hemat, klinisi menghitung insiden keselamatan dihindari, pasien menghitung waktu tunggu."
+question: "Fasilitator mana datang dulu?"
+options:
+  - { id: a, text: "Tunda definisi sampai peninjauan manfaat penutupan" }
+  - { id: b, text: "Identifikasi komponen nilai dengan pemangku kepentingan kunci, buat setiap dimensi eksplisit sebelum prioritaskan" }
+  - { id: c, text: "Prioritaskan berdasarkan pandangan keuangan karena uang mengukur semua" }
+  - { id: d, text: "Rata ratakan tiga pandangan menjadi satu skor diam diam" }
+explanation:
+  correct: "Komponen nilai harus diidentifikasi dengan pemangku kepentingan dulu. Prioritisasi tanpa komponen disepakati adalah politik dengan angka terlampir."
+  wrong:
+    a: "Penutupan terlalu terlambat untuk definisikan apa yang dibangun."
+    c: "Nilai keuangan saja membuang hasil keselamatan dan pengalaman."
+    d: "Rata rata diam menyembunyikan konflik yang harus dinegosiasikan."

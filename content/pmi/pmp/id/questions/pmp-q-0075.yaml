@@ -1,0 +1,16 @@
+id: pmp-q-0075
+exam: pmp
+lang: id
+scenario: "Persyaratan informasi kritis mencakup pelaporan keberlanjutan untuk beberapa deliverable. Draf rencana terintegrasi sepenuhnya melewatkannya."
+question: "Fasilitator mana terlewat?"
+options:
+  - { id: a, text: "Pelihara rencana terintegrasi" }
+  - { id: b, text: "Tentukan persyaratan informasi kritis seperti keberlanjutan" }
+  - { id: c, text: "Estimasi upaya kerja" }
+  - { id: d, text: "Rekomendasikan pendekatan pengembangan" }
+explanation:
+  correct: "Menentukan persyaratan informasi kritis, eksplisit termasuk keberlanjutan dalam ECO 2026, milik perencanaan terintegrasi dari awal."
+  wrong:
+    a: "Pemeliharaan tidak dapat pulihkan persyaratan tidak pernah ditentukan."
+    c: "Estimasi datang kemudian. Persyaratan informasi hilang merusak basis rencana."
+    d: "Pilihan pendekatan penting, tetapi cacat skenario adalah kebutuhan informasi terlewat."

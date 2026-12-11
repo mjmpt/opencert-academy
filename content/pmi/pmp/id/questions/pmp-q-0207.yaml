@@ -1,0 +1,16 @@
+id: pmp-q-0207
+exam: pmp
+lang: id
+scenario: "Sistem baru akan mengubah cara bangsal rumah sakit bekerja, tetapi tidak ada yang menilai budaya bangsal, ketakutan beban kerja, atau kesiapan."
+question: "Fasilitator perubahan organisasional mana datang dulu?"
+options:
+  - { id: a, text: "Ukur adopsi di penutupan" }
+  - { id: b, text: "Nilai budaya organisasional dan evaluasi dampak perubahan pada pemangku kepentingan dan proyek" }
+  - { id: c, text: "Terbitkan tanggal go live" }
+  - { id: d, text: "Latih staf pada layar baru" }
+explanation:
+  correct: "Mendukung perubahan organisasional dimulai dengan asesmen budaya dan evaluasi dampak. Pelatihan dan tanggal tanpa pemahaman dampak melewatkan sistem manusia."
+  wrong:
+    a: "Pengukuran penutupan tiba setelah resistensi melakukan kerusakannya."
+    c: "Tanggal mengumumkan. Tanggal tidak menilai kesiapan."
+    d: "Pelatihan sebelum analisis dampak dapat melatih untuk perubahan salah."

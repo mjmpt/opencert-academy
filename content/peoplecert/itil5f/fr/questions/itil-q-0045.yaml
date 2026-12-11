@@ -1,0 +1,17 @@
+---
+id: itil-q-0045
+exam: itil5f
+lang: fr
+scenario: "Un fournisseur, une équipe interne de plateforme et un groupe de consommateurs optimisent chacun leur propre KPI. Le passage en caisse de bout en bout échoue toujours, car personne ne possède le résultat connecté."
+question: "Quel principe directeur traite cela directement ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Garder les choses simples et pratiques" }
+  - { id: b, text: "Penser et travailler de façon holistique" }
+  - { id: c, text: "Commencer là où vous êtes" }
+  - { id: d, text: "Avancer par itérations avec du retour" }
+explanation:
+  correct: "Penser et travailler de façon holistique signifie gérer le système entier connecté et ses résultats, et non des optima locaux qui brisent la chaîne."
+  wrong:
+    a: "La simplicité n'attribue pas la propriété du système."
+    c: "L'évaluation du point de départ ne relie pas les objectifs des trois parties."
+    d: "Le retour aide l'apprentissage, mais le remède direct est une propriété holistique du résultat de bout en bout."

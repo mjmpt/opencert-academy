@@ -1,0 +1,16 @@
+id: pmp-q-0215
+exam: pmp
+lang: de
+scenario: "Eine geopolitische Versorgungsstörung verdoppelt den Preis einer Schlüsselkomponente. Der Geschäftsfall zeigt weiterhin gesunde Margen, weil niemand die externe Umgebung neu evaluierte."
+question: "Welche Befähigerkette versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bewerten Sie die Wirkung nur bei der Schließung" }
+  - { id: b, text: "Prüfen Sie kontinuierlich externe Umgebungswirkungen auf Umfang und Backlog, mit priorisierten Reaktionen" }
+  - { id: c, text: "Überblicken Sie Änderungen einmalig bei der Initiierung" }
+  - { id: d, text: "Kommunizieren Sie den neuen Preis an den Sponsor" }
+explanation:
+  correct: "Kontinuierliche Prüfung ist explizit. Einmalige Erhebungen bei der Initiierung können Versorgungschocks mitten im Projekt nicht fangen."
+  wrong:
+    a: "Bewertung beim Abschluss ist Nachbereitung."
+    c: "Die Initierungserhebung war damals gültig. Aktualität versagte."
+    d: "Kommunikation ohne Neupriorisierung verkündet nur Zerfall."

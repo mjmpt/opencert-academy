@@ -1,0 +1,16 @@
+id: pmp-q-0031
+exam: pmp
+lang: id
+scenario: "Rencana keterlibatan pemangku kepentingan ada dan rapat terjadi, tetapi direktur rumah sakit kunci masih memblokir berbagi data. Wawancara mengungkap ia tidak pernah dikonsultasikan soal desain data yang sekarang harus ia setujui."
+question: "Fasilitator mana gagal?"
+options:
+  - { id: a, text: "Komunikasi lebih sering" }
+  - { id: b, text: "Eksekusi rencana keterlibatan pemangku kepentingan" }
+  - { id: c, text: "Optimalkan keselarasan antar kebutuhan pemangku kepentingan, ekspektasi, dan tujuan proyek melalui keterlibatan sejati awal" }
+  - { id: d, text: "Analisis pemangku kepentingan sekali di awal proyek" }
+explanation:
+  correct: "Keselarasan membutuhkan melibatkan pemangku kepentingan di tempat tujuan mereka dibentuk, bukan menginformasikan setelah desain. Keterlibatan terlambat mengubah penyetuju menjadi penghambat."
+  wrong:
+    a: "Frekuensi tanpa pengaruh menaikkan rasa jengkel."
+    b: "Rapat mengeksekusi rencana. Rencana itu sendiri salah menyelaraskan waktu."
+    d: "Analisis sekali jalan melewatkan kebutuhan berkembang untuk keterlibatan desain."

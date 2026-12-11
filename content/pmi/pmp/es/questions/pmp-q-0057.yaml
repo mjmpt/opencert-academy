@@ -1,0 +1,16 @@
+id: pmp-q-0057
+exam: pmp
+lang: es
+scenario: "Un proveedor transfiere el soporte internamente. El equipo del proveedor coopera formalmente pero su experiencia real reside en juicio no documentado de escalada."
+question: "¿Cómo debe asegurarse la transferencia de conocimiento? (Elija una.)"
+options:
+  - { id: a, text: "Cree observación estructurada, revisiones conjuntas de incidentes y práctica evaluada hasta que el personal interno demuestre el juicio sin ayuda" }
+  - { id: b, text: "Extienda el contrato del proveedor indefinidamente" }
+  - { id: c, text: "Entreviste una vez al líder del proveedor" }
+  - { id: d, text: "Acepte la documentación contractual como transferencia completa" }
+explanation:
+  correct: "Recopilar conocimiento significa practicar juntos hasta que la competencia se demuestre. Los documentos formales rara vez portan el juicio de escalada."
+  wrong:
+    b: "La extensión indefinida evita el objetivo de transferencia."
+    c: "Una entrevista muestrea opiniones, no juicio operativo."
+    d: "La transferencia en papel sin práctica deja la capacidad atrás."

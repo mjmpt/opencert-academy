@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0083
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Kernel parameters were edited directly in grub.cfg. After an unrelated mkconfig run they vanished."
+question: "Which workflow prevents recurrence?"
+options:
+  - { id: a, text: "Edit grub.cfg again and avoid mkconfig forever" }
+  - { id: b, text: "Put parameters in GRUB_CMDLINE_LINUX in /etc/default/grub and regenerate with grub2-mkconfig" }
+  - { id: c, text: "Store parameters in /etc/hosts" }
+  - { id: d, text: "Pass parameters every boot manually" }
+answer: [b]
+explanation:
+  correct: "Persistent parameters live in the source file and propagate through regeneration. Generated file edits are temporary by design."
+  wrong:
+    a: "Avoiding regeneration freezes all other bootloader maintenance."
+    c: "Hosts files have no bootloader role."
+    d: "Manual entry each boot is not persistent configuration."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/dnf.8.html
+    title: "dnf manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["DNF", "package"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

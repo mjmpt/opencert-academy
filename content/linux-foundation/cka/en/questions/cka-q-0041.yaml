@@ -1,0 +1,37 @@
+---
+id: cka-q-0041
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Liveness checks a downstream payment dependency and every pod restarts during its outage."
+question: "What design error caused the storm?"
+options:
+  - { id: a, text: "Liveness period was too slow" }
+  - { id: b, text: "Liveness must reflect internal health only, dependencies belong to readiness" }
+  - { id: c, text: "Startup probes should replace liveness always" }
+  - { id: d, text: "The container lacked CPU requests" }
+answer: [b]
+explanation:
+  correct: "Dependency driven liveness converts downstream outages into restart storms. Deep checks belong to readiness."
+  wrong:
+    a: "Slower checking would delay storms, not remove their cause."
+    c: "Startup probes solve bootstrap grace, not dependency coupling."
+    d: "Requests affect scheduling and metrics, not probe semantics."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

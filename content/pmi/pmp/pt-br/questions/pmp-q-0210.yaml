@@ -1,0 +1,15 @@
+id: pmp-q-0210
+exam: pmp
+lang: pt-br
+scenario: "Uma implantação de sistema relacionada a fusão afeta duas culturas, com ferramentas e jargões diferentes."
+question: "Quais duas ações melhor apoiam a mudança organizacional? (Escolha duas.)"
+options:
+  - { id: a, text: "Impor o fluxo de trabalho da matriz identicamente no primeiro dia em toda parte" }
+  - { id: b, text: "Comunicar apenas a partir do escritório do programa, em termos da matriz" }
+  - { id: c, text: "Avaliar cada cultura e adaptar ritmo de implantação, linguagem e campeões por local" }
+  - { id: d, text: "Avaliar o impacto por local e financiar apoio específico ao local onde o ônus difere" }
+explanation:
+  correct: "Avaliar cultura por local mais apoio baseado em impacto é o padrão de viabilizador. Imposição uniforme e linguagem só da matriz ignoram diferenças avaliadas."
+  wrong:
+    a: "Imposição uniforme no primeiro dia maximiza a variância de resistência."
+    b: "Termos da matriz perdem significado e confiança locais."

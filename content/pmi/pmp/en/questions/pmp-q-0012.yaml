@@ -1,0 +1,37 @@
+---
+id: pmp-q-0012
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before a tense vendor selection, the project manager briefs the team and external stakeholders on how disagreements will be handled during evaluation."
+question: "Which enabler is being exercised?"
+options:
+  - { id: a, text: "Communicate conflict management principles with the team and external stakeholders" }
+  - { id: b, text: "Develop a common vision" }
+  - { id: c, text: "Plan and manage communication only" }
+  - { id: d, text: "Remove impediments" }
+answer: [a]
+explanation:
+  correct: "Briefing stakeholders on conflict principles is an explicit enabler of managing conflicts, done proactively before tension peaks."
+  wrong:
+    b: "Vision work aligns goals. The scenario is about disagreement process."
+    c: "Communication planning is broader. The specific act is communicating conflict principles."
+    d: "Impediment removal targets blockers. This is process briefing."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

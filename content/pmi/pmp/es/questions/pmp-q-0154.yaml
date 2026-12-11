@@ -1,0 +1,16 @@
+id: pmp-q-0154
+exam: pmp
+lang: es
+scenario: "Una fase termina con entregables construidos pero nadie ha obtenido la aprobación de partes interesadas de la finalización ni validado la disposición para la transición."
+question: "¿Qué habilitadores de cierre faltan? (Elija una.)"
+options:
+  - { id: a, text: "Liberar recursos" }
+  - { id: b, text: "Archivar documentos" }
+  - { id: c, text: "Obtener la aprobación de partes interesadas de la finalización y validar la disposición para la transición a operaciones o a la siguiente fase" }
+  - { id: d, text: "Archivar lecciones aprendidas" }
+explanation:
+  correct: "El cierre empieza con aprobación contra criterios de finalización y validación de disposición para la transición. El registro y el archivo siguen a la aceptación."
+  wrong:
+    a: "Liberar antes de la disposición deja varada la transición."
+    b: "Archivar trabajo no aceptado entierra el vacío."
+    d: "Las lecciones aprendidas suponen finalización aceptada de la que aprender."

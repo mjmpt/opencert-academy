@@ -1,0 +1,16 @@
+id: pmp-q-0102
+exam: pmp
+lang: fr
+scenario: "Les plans de ressources supposent que des entrepreneurs arrivent à la semaine un. Les visas et l'intégration prennent en réalité six semaines. Le calendrier flotte sur une fausse disponibilité."
+question: "Quelle correction de planification s'applique ?"
+options:
+  - { id: a, text: "Ajouter davantage d'entrepreneurs pour compenser plus tard" }
+  - { id: b, text: "Ignorer la disponibilité dans la planification" }
+  - { id: c, text: "Planifier les ressources selon des délais réalistes de disponibilité, pas des dates souhaitées" }
+  - { id: d, text: "Comprimer les phases ultérieures pour récupérer en silence" }
+explanation:
+  correct: "La planification des ressources doit refléter la disponibilité réelle. Des plans aveugles aux délais fabriquent un échec de calendrier."
+  wrong:
+    a: "Davantage de corps plus tard ne corrige pas un départ manquant."
+    b: "Ignorer la disponibilité est le défaut initial."
+    d: "Une compression silencieuse exporte l'erreur en aval."

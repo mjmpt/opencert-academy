@@ -1,0 +1,16 @@
+id: pmp-q-0164
+exam: pmp
+lang: es
+scenario: "Una revisión de gobernanza encuentra que existen políticas pero nadie puede localizar las versiones actuales. Los equipos siguen copias descargadas de épocas distintas."
+question: "¿Qué habilitador de gobernanza fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Establecer gobernanza mediante activos de procesos de la organización controlados, vigentes y accesibles" }
+  - { id: b, text: "Definir métricas de éxito" }
+  - { id: c, text: "Esbozar umbrales de escalada" }
+  - { id: d, text: "Informar el estado del proyecto" }
+explanation:
+  correct: "La gobernanza mediante activos de procesos de la organización requiere activos vigentes controlados. Las copias obsoletas significan que el sistema de gobernanza no existe realmente en forma utilizable."
+  wrong:
+    b: "Las métricas no pueden gobernar decisiones que los equipos no pueden encontrar."
+    c: "Los umbrales dentro de documentos perdidos no escalan nada."
+    d: "Los informes de estado describen la deriva. El control de activos la impide."

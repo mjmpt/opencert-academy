@@ -1,0 +1,16 @@
+id: pmp-q-0132
+exam: pmp
+lang: es
+scenario: "Los requisitos de sostenibilidad exigen alojamiento de baja energía. El plan de calidad trata el uso de energía como un detalle operativo fuera del alcance de calidad."
+question: "¿Qué énfasis del ECO de 2026 aplica? (Elija una.)"
+options:
+  - { id: a, text: "Gestione el costo de calidad y la sostenibilidad juntos dentro de la planificación de calidad" }
+  - { id: b, text: "La calidad cubre solo defectos, la sostenibilidad es separada para siempre" }
+  - { id: c, text: "La sostenibilidad pertenece solo a compras" }
+  - { id: d, text: "Ignore la energía hasta la auditoría" }
+explanation:
+  correct: "El ECO de 2026 coloca la sostenibilidad dentro de la gestión de calidad junto al costo de calidad. El desempeño energético es una característica de calidad aquí."
+  wrong:
+    b: "El pensamiento en silos recrea el fracaso que la actualización aborda."
+    c: "Las compras manejan el suministro. La calidad posee características incluida la sostenibilidad."
+    d: "Descubrir tarde en la auditoría es la ruta cara."

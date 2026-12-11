@@ -1,0 +1,16 @@
+id: itil-q-0003
+exam: itil5f
+lang: it
+scenario: "Un modello di ticket chiede all'analista di nominare il termine per ciò che un servizio abilita un consumatore a fare, in opposizione a quanto affidabilmente lo fa."
+question: "Scriva il termine per ciò che il servizio abilita il consumatore a fare: ____"
+options:
+  - { id: a, text: "Warranty" }
+  - { id: b, text: "Utility" }
+  - { id: c, text: "Output" }
+  - { id: d, text: "Sponsor" }
+explanation:
+  correct: "L'utility descrive l'idoneità legata a ciò che il servizio abilita e ai vincoli che rimuove."
+  wrong:
+    a: "La warranty descrive l'assicurazione delle prestazioni, non ciò che è abilitato."
+    c: "Un output è un deliverable tangibile o intangibile prodotto. La domanda chiede la qualità abilitante."
+    d: "Uno sponsor è un ruolo che autorizza l'investimento. Non è una qualità del servizio."

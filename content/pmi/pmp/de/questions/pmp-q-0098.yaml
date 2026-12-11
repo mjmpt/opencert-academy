@@ -1,0 +1,16 @@
+id: pmp-q-0098
+exam: pmp
+lang: de
+scenario: "Inkrementeller Wert ist nach Monat drei möglich, aber der Vertrag zahlt nur bei endgültiger Abnahme des ganzen Umfangs. Das Team liefert bis Monat neun nichts Nutzbares."
+question: "Welchen Befähiger soll die Projektleitung mit Stakeholdern ausüben? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Liefern Sie heimlich an Nutzerinnen und Nutzer vor der Abnahme" }
+  - { id: b, text: "Verdichten Sie den ganzen Umfang in Monat drei" }
+  - { id: c, text: "Bewerten Sie Gelegenheiten, Wert inkrementell zu liefern, und verhandeln Sie Abnahmepunkte neu, um Wert früher zu zeigen" }
+  - { id: d, text: "Akzeptieren Sie die Vertragsform als fest" }
+explanation:
+  correct: "Gelegenheiten zu inkrementeller Lieferung zu bewerten umfasst, die Abnahme so zu formen, dass Wert früh nachweisbar ist. Vertragsform ist auf Governanceebene verhandelbar."
+  wrong:
+    a: "Heimliche Lieferung bricht die Abnahmedisziplin."
+    b: "Verdichtung verzerrt den Umfang, um zu einem Zahlungsdatum zu passen."
+    d: "Abnahme in fester Form verschwendet neun Monate unbewiesenen Werts."

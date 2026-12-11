@@ -1,0 +1,16 @@
+id: pmp-q-0118
+exam: pmp
+lang: zh-hant
+scenario: "使用相同數字（BAC 400,000，EV 170,000，AC 190,000，CPI 0.895）。"
+question: "目前成本效率下的 EAC 是多少？"
+options:
+  - { id: a, text: "約 420,000" }
+  - { id: b, text: "恰好 400,000" }
+  - { id: c, text: "約 380,000" }
+  - { id: d, text: "約 447,000" }
+explanation:
+  correct: "EAC 等於 BAC 除以 CPI：400,000 除以 0.895 約為 447,000。目前效率投射出約 47,000 的超支。"
+  wrong:
+    a: "BAC 加 CV 錯誤處理了效率複利。"
+    b: "恰好 BAC 假定 CPI 在無既定行動下回到 1.0。"
+    c: "該數字假定超支無依據地消失。"

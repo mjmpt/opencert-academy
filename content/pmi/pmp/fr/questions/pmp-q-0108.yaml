@@ -1,0 +1,16 @@
+id: pmp-q-0108
+exam: pmp
+lang: fr
+scenario: "Les exigences sont volatiles et le fournisseur ne peut pas connaître les quantités finales. Le responsable propose un contrat à prix fixe pour tout le périmètre."
+question: "Quelle logique de sélection de contrat s'applique ?"
+options:
+  - { id: a, text: "Prix fixe quoi qu'il arrive, pour transférer tout le risque" }
+  - { id: b, text: "Sélectionner des types de contrats adaptés à l'incertitude : prix fixe là où le périmètre est stable, des formes en temps et matériaux ou en coûts remboursables là où les quantités évoluent, avec des contrôles par type" }
+  - { id: c, text: "Coût majoré sans plafond" }
+  - { id: d, text: "Éviter les contrats et acheter au coup par coup" }
+explanation:
+  correct: "Sélectionner des types de contrats préférés signifie faire correspondre l'allocation des risques à la certitude du périmètre. Un prix fixe sur un périmètre volatil fabrique des disputes ou des prix gonflés."
+  wrong:
+    a: "Un transfert total du risque sur un périmètre instable est chiffré punitivement ou litigieux."
+    c: "Un coût majoré sans plafond retire la discipline des coûts."
+    d: "Un achat au coup par coup perd levier et protection."

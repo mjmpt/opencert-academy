@@ -1,0 +1,16 @@
+id: pmp-q-0170
+exam: pmp
+lang: es
+scenario: "Los deberes de cumplimiento abarcan seguridad, salud y seguridad laboral, sostenibilidad y regulación financiera. El plan los trata como una obligación genérica única."
+question: "¿Qué habilitador se necesita? (Elija una.)"
+options:
+  - { id: a, text: "Medir el alcance al final" }
+  - { id: b, text: "Analizar consecuencias si se sanciona" }
+  - { id: c, text: "Clasificar categorías de cumplimiento y asignar métodos, propietarios y evidencia por categoría" }
+  - { id: d, text: "Confirmar requisitos una vez" }
+explanation:
+  correct: "Clasificar las categorías de cumplimiento y determinar enfoques por categoría es explícito. El lenguaje genérico de obligación no puede ejecutarse ni auditarse."
+  wrong:
+    a: "Medir al final sin métodos por categoría encuentra vacíos tarde."
+    b: "El análisis de consecuencias motiva pero no organiza el trabajo de cumplimiento."
+    d: "Confirmar sin clasificar todavía deja vaga la ejecución."

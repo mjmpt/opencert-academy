@@ -1,0 +1,16 @@
+id: pmp-q-0193
+exam: pmp
+lang: es
+scenario: "Un proyecto no tiene plan de gestión de riesgos. Los riesgos se discuten ad hoc y se olvidan entre reuniones."
+question: "¿Qué habilitador va primero? (Elija una.)"
+options:
+  - { id: a, text: "Mantener un registro de riesgos" }
+  - { id: b, text: "Ejecutar respuestas a riesgos de inmediato" }
+  - { id: c, text: "Comunicar el estado del riesgo" }
+  - { id: d, text: "Desarrollar un plan de gestión de riesgos que defina enfoque, roles, presupuestos, tiempos y categorías" }
+explanation:
+  correct: "Desarrollar el plan de gestión de riesgos es fundamental. Sin enfoque y cadencia, registro y respuestas se degradan a anécdotas."
+  wrong:
+    a: "Un registro sin plan se convierte en lista obsoleta."
+    b: "Las respuestas sin criterios de plan son arbitrarias."
+    c: "Comunicar el estado de riesgos sin gestionar es narración."

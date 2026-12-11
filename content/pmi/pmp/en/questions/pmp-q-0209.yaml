@@ -1,0 +1,37 @@
+---
+id: pmp-q-0209
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Culture assessment finds deep pride in manual expertise. The automated system is framed by leadership as replacing judgement. Resistance organises quietly."
+question: "Which change support strategy fits?"
+options:
+  - { id: a, text: "Mandate usage with disciplinary backing" }
+  - { id: b, text: "Announce that resistance is misconduct" }
+  - { id: c, text: "Delay communication until go-live" }
+  - { id: d, text: "Reframe and involve: position automation as removing routine load, involve experts in workflow design, and address status fears explicitly" }
+answer: [d]
+explanation:
+  correct: "Supporting organisational change means acting on culture findings: involvement, honest framing, and status concerns addressed directly."
+  wrong:
+    a: "Mandates over unaddressed status fears entrench resistance."
+    b: "Misconduct framing escalates a culture problem into a discipline problem."
+    c: "Late communication guarantees surprise resistance."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

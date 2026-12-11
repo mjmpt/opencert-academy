@@ -1,0 +1,16 @@
+id: pmp-q-0042
+exam: pmp
+lang: de
+scenario: "Eine juniorige Projektkoordinatorin könnte von Mentoring durch eine erfahrene Stakeholderperson profitieren, die Krankenhausbetriebe kennt. Die Projektleitung sieht darin Einbindungswert."
+question: "Welchen Befähiger zur Erwartungsausrichtung nutzt das? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Erwartungen der Stakeholder identifizieren" }
+  - { id: b, text: "Besprechungen moderieren, um Erwartungen auszurichten" }
+  - { id: c, text: "Mentoringgelegenheiten organisieren und auf sie handeln" }
+  - { id: d, text: "Stakeholder kategorisieren" }
+explanation:
+  correct: "Auf Mentoringgelegenheiten zu handeln ist ein expliziter Befähiger unter dem Ausrichten der Erwartungen der Stakeholder und baut Fähigkeit und Rapport zusammen auf."
+  wrong:
+    a: "Erwartungen waren bereits verstanden. Die Handlung ist entwickelnd."
+    b: "Diskussion richtet Erwartungen aus. Mentoring baut Kapazität auf."
+    d: "Kategorisierung ist frühere Vorarbeit. Die Handlung im Szenario ist Mentoring."

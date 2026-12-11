@@ -1,0 +1,16 @@
+id: pmp-q-0016
+exam: pmp
+lang: es
+scenario: "Una persona nueva en el equipo pregunta cómo se supone que deben manejarse los conflictos en este proyecto."
+question: "¿A qué artefacto debe señalar primero la gerente del proyecto? (Elija una.)"
+options:
+  - { id: a, text: "La carta constitutiva del proyecto" }
+  - { id: b, text: "Las reglas básicas acordadas y los principios de conflicto comunicados al equipo" }
+  - { id: c, text: "El registro de riesgos" }
+  - { id: d, text: "Solo las notas de retrospectiva del mes pasado" }
+explanation:
+  correct: "Las reglas básicas y los principios de conflicto comunicados son la referencia de trabajo para manejar desacuerdos."
+  wrong:
+    a: "Las cartas autorizan el proyecto. Rara vez gobiernan el conflicto en reuniones."
+    c: "Los riesgos enumeran amenazas. No fijan normas de comportamiento."
+    d: "Las retrospectivas ayudan, pero los principios acordados van primero."

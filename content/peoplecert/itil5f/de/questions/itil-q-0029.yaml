@@ -1,0 +1,16 @@
+id: itil-q-0029
+exam: itil5f
+lang: de
+scenario: "Nachdem die Entdeckung das Einschreibungsproblem bestätigte, definieren Architektinnen und Architekten den Service Blueprint, Datenflüsse, Rollen und Erfolgskennzahlen, einschließlich der Verantwortlichkeiten von Lieferanten."
+question: "Welche Aktivität im Lebenszyklus ist dies und was fehlt, wenn Kennzahlen fehlen?"
+options:
+  - { id: a, text: "Beschaffen. Nichts fehlt" }
+  - { id: b, text: "Gestalten. Ohne Kennzahlen können spätere Aktivitäten nicht beweisen, ob Ergebnisse erreicht wurden" }
+  - { id: c, text: "Betreiben. Kennzahlen gehören nur zum Marketing" }
+  - { id: d, text: "Liefern. Gestaltung braucht keinen Blueprint" }
+explanation:
+  correct: "Gestaltung verwandelt entdeckte Nachfrage in ein spezifiziertes Angebot mit Strukturen, Flüssen und Kennzahlen. Kennzahlen verbinden späteren Betrieb mit der Absicht."
+  wrong:
+    a: "Der Kauf von Bestandteilen kommt später. Blueprint Arbeit ist Gestaltung."
+    c: "Betrieb betreibt den Service. Das Szenario ist Spezifikation vor der Einführung."
+    d: "Lieferung übergibt Wert an Konsumenten. Das Szenario geht jedem gültigen Angebot voraus."

@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0082
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A clerk creates a new asset by copying a reference asset and saves it without checking inherited fields."
+question: "What risk does this habit create?"
+options:
+  - { id: a, text: "Reference assets never copy any fields, so creation is always safe" }
+  - { id: b, text: "Inherited fields such as capitalization date can be wrong and must be reviewed" }
+  - { id: c, text: "Capitalization dates cannot be inherited from reference assets" }
+  - { id: d, text: "Class defaults override every field on the new asset record" }
+answer: [b]
+explanation:
+  correct: "Reference creation offers defaults but fields such as capitalization date must not be copied blindly, because wrong dates shift depreciation start."
+  wrong:
+    a: "Copying does transfer values, which is exactly why review matters."
+    c: "Dates can be inherited, so blind acceptance starts depreciation incorrectly."
+    d: "Class defaults shape new records but per asset review still applies."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
+    title: "Processing Acquisitions (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Acquisition from in-house production is the capitalization", "derived from the asset value date"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

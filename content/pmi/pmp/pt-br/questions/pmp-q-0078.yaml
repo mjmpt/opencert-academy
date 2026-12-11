@@ -1,0 +1,16 @@
+id: pmp-q-0078
+exam: pmp
+lang: pt-br
+scenario: "No meio do projeto, um fornecedor colapsa. O plano integrado é tratado como documento histórico, então os efeitos em cadeia emergem em reuniões caóticas semanais."
+question: "Qual viabilizador deveria ter mantido o plano vivo?"
+options:
+  - { id: a, text: "Substituir o plano por reuniões diárias" }
+  - { id: b, text: "Escalar o plano ao patrocinador para armazenamento" }
+  - { id: c, text: "Manter o plano integrado de gestão do projeto por meio das mudanças, mantendo dependências, recursos e valor atualizados" }
+  - { id: d, text: "Congelar o plano na aprovação como artefato contratual" }
+explanation:
+  correct: "Manter o plano integrado é explícito. Um plano consolidado vivo transforma o colapso do fornecedor em replanejamento gerenciado em vez de caos."
+  wrong:
+    a: "Reuniões diárias coordenam tarefas, não dependências integradas e valor."
+    b: "Armazenar não é manter."
+    d: "Planos congelados descrevem mal um projeto mudado."

@@ -1,0 +1,16 @@
+id: pmp-q-0152
+exam: pmp
+lang: pt-br
+scenario: "Status é comunicado mensalmente com gráficos. As partes interessadas ainda não conseguem dizer quais decisões são necessárias, até quando, de quem."
+question: "Qual viabilizador completa avaliar o status do projeto?"
+options:
+  - { id: a, text: "Comunicar o status do projeto em forma de decisão: posição, variação, previsão, decisões necessárias, com donos e datas" }
+  - { id: b, text: "Comunicar mais frequentemente, com os mesmos gráficos" }
+  - { id: c, text: "Comunicar apenas boas notícias para proteger o moral" }
+  - { id: d, text: "Comunicar métricas sem análise" }
+explanation:
+  correct: "Comunicar status é o viabilizador que fecha a avaliação na governança. Relatar em forma de decisão converte dados em ação."
+  wrong:
+    b: "Frequência sem conteúdo de decisão repete ruído."
+    c: "Boas notícias filtradas destroem a confiança da governança."
+    d: "Métricas brutas sem análise transferem o trabalho de que a governança precisa seja feito."

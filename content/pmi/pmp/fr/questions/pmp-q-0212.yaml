@@ -1,0 +1,16 @@
+id: pmp-q-0212
+exam: pmp
+lang: fr
+scenario: "Les indicateurs d'adoption semblent globalement bons, mais un département boycotte le système par des contournements. Des moyennes globales cachent la poche de résistance."
+question: "Quelle réponse de facteur facilitant de changement s'applique ?"
+options:
+  - { id: a, text: "Réévaluer spécifiquement la culture et l'impact de ce groupe, déterminer des actions ciblées et vérifier l'adoption localement" }
+  - { id: b, text: "Célébrer l'adoption moyenne" }
+  - { id: c, text: "Imposer le département boycottant" }
+  - { id: d, text: "Attendre une conversion organique" }
+explanation:
+  correct: "L'évaluation du changement organisationnel travaille au niveau où vivent la culture et l'impact. Des moyennes cachent des poches qui ont besoin d'un soutien ciblé."
+  wrong:
+    b: "Des moyennes cachent le problème exact que le soutien au changement existe pour résoudre."
+    c: "Des mandats sur une résistance non évaluée escaladent le conflit."
+    d: "Une conversion organique est un espoir, pas une gestion du changement."

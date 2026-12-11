@@ -1,0 +1,15 @@
+id: pmp-q-0182
+exam: pmp
+lang: id
+scenario: "Dewan perubahan harus menangani aliran permintaan tanpa menjadi kemacetan atau stempel karet."
+question: "Dua praktik mana terbaik mengelola dan mengendalikan perubahan? (Pilih dua.)"
+options:
+  - { id: a, text: "Putuskan berdasarkan senioritas peminta" }
+  - { id: b, text: "Batch semua keputusan bulanan terlepas urgensi" }
+  - { id: c, text: "Nilai dampak pada lingkup, jadwal, biaya, risiko, dan nilai untuk setiap permintaan sebelum keputusan" }
+  - { id: d, text: "Catat keputusan dengan alasan dan komunikasikan status kepada peminta dan tim terpengaruh" }
+explanation:
+  correct: "Asesmen dampak plus keputusan tercatat dikomunikasikan adalah disiplin kontrol. Keputusan senioritas dan batching kaku keduanya menggagalkan kontrol proporsional."
+  wrong:
+    a: "Senioritas bukan analisis dampak."
+    b: "Batching bulanan menunda perubahan mendesak dan terburu perubahan kompleks."

@@ -1,0 +1,16 @@
+id: pmp-q-0199
+exam: pmp
+lang: id
+scenario: "Risiko keamanan (keamanan TI buruk dalam pemasok) berada dalam register tanpa pemilik respons. Rencana mengasumsikan pemasok menangani keamanan."
+question: "Tindakan fasilitator mana benar?"
+options:
+  - { id: a, text: "Komunikasikan status setiap tahun" }
+  - { id: b, text: "Eksekusi respons risiko untuk eksposur keamanan, termasuk persyaratan keamanan pemasok dalam rencana dan kontrol terpantau" }
+  - { id: c, text: "Tinggalkan risiko pemasok sepenuhnya ke pemasok" }
+  - { id: d, text: "Hapus risiko sebagai dialihdayakan" }
+explanation:
+  correct: "Mengeksekusi rencana mencakup risiko keamanan di mana pun berada. Mengalihdayakan aktivitas tidak mengalihdayakan akuntabilitas eksposur."
+  wrong:
+    a: "Komunikasi tahunan tidak dapat atur eksposur keamanan aktif."
+    c: "Penanganan pemasok tanpa pemantauan adalah harap."
+    d: "Penghapusan menyembunyikan eksposur ditahan."

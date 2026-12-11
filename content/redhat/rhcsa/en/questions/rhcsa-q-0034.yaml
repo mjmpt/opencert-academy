@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0034
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "top shows a report generator at 98 percent CPU and the database at 4 percent. The report must finish today but the database is starved."
+question: "Which first action best relieves the database without stopping useful work?"
+options:
+  - { id: a, text: "kill -9 the report generator immediately" }
+  - { id: b, text: "Lower the report process priority with renice and verify database CPU recovery in top" }
+  - { id: c, text: "Renice the database to lowest priority" }
+  - { id: d, text: "Reboot the host to clear load" }
+answer: [b]
+explanation:
+  correct: "Renicing the batch job biases scheduling toward interactive database work while the report still progresses. Verification in top proves relief."
+  wrong:
+    a: "Forced kill loses the report progress and cleanup."
+    c: "Lowering the victim priority worsens starvation."
+    d: "Reboot destroys all work for a scheduling problem."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ps.1.html
+    title: "ps manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["processes"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: cka-q-0064
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Portable routing needs now include header matching and weighted splits across teams."
+question: "Which model fits better than classic Ingress?"
+options:
+  - { id: a, text: "Ingress annotations per controller" }
+  - { id: b, text: "Gateway API HTTPRoute matches, filters, backend weights, and delegation" }
+  - { id: c, text: "NodePort Services per version" }
+  - { id: d, text: "HostNetwork pods with manual proxies" }
+answer: [b]
+explanation:
+  correct: "Gateway API models expressive routing natively with status, grants, and namespace delegation."
+  wrong:
+    a: "Annotations encode features non-portably per controller implementation."
+    c: "NodePorts publish ports without Layer 7 routing semantics."
+    d: "Manual host proxies abandon declarative cluster routing management."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+    title: "Ingress (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Ingress"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

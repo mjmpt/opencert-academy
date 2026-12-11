@@ -1,0 +1,16 @@
+id: pmp-q-0026
+exam: pmp
+lang: id
+scenario: "Anggota tim mengatakan: Saya tidak akan mengangkat penghambat lagi karena terakhir tidak terjadi apa pun dan saya terlihat sulit."
+question: "Perilaku kepemimpinan mana membangun ulang ini?"
+options:
+  - { id: a, text: "Minta anggota mengangkat penghambat tertulis kepada sponsor" }
+  - { id: b, text: "Rotasikan pelaporan penghambat agar tidak ada yang terekspos" }
+  - { id: c, text: "Berterima kasih kepada anggota, tindaklanjuti penghambat terlihat, dan tutup loop dengan tim" }
+  - { id: d, text: "Jelaskan bahwa mengangkat penghambat adalah bagian pekerjaan" }
+explanation:
+  correct: "Memberi tim kewenangan berarti respons membuat bicara aman dan layak. Tindakan terlihat menutup loop."
+  wrong:
+    a: "Rute sponsor menaikkan eksposur bukan keamanan."
+    b: "Rotasi menghindari perbaikan kepercayaan yang dilakukan respons langsung."
+    d: "Pengingat tugas tanpa respons mengajarkan diam."

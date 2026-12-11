@@ -1,0 +1,37 @@
+---
+id: pmp-q-0023
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product owner, a tester, and a release manager duplicate approval work because nobody knows who owns the release decision."
+question: "Which enabler addresses this?"
+options:
+  - { id: a, text: "Determine a leadership style" }
+  - { id: b, text: "Establish clear roles and responsibilities within the team" }
+  - { id: c, text: "Give the team general authority" }
+  - { id: d, text: "Solve problems as they arise" }
+answer: [b]
+explanation:
+  correct: "Clear roles and responsibilities remove duplicated ownership. The release decision needs one named owner."
+  wrong:
+    a: "Style does not assign decision rights."
+    c: "General authority without named ownership keeps duplication."
+    d: "Reactive problem solving leaves the structure broken."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

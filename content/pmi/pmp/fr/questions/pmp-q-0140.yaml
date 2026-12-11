@@ -1,0 +1,15 @@
+id: pmp-q-0140
+exam: pmp
+lang: fr
+scenario: "La gestion du calendrier échoue parce que chaque équipe garde des dates privées et que des jalons partagés glissent en silence."
+question: "Quelles deux actions reconstruisent le contrôle du calendrier ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Consolider un calendrier unique assorti de dépendances et de jalons partagés, mis en base de référence sous contrôle des changements" }
+  - { id: b, text: "Coordonner le calendrier avec d'autres projets et des engagements d'opérations" }
+  - { id: c, text: "Laisser chaque équipe publier des dates privées" }
+  - { id: d, text: "Retirer des jalons pour réduire la pression" }
+explanation:
+  correct: "Un calendrier consolidé unique en base de référence plus une coordination avec les voisins est la discipline. Des dates privées et un retrait de jalons cachent le glissement au lieu de le gérer."
+  wrong:
+    c: "Des dates privées recréent un glissement silencieux."
+    d: "Retirer des jalons retire les points de contrôle."

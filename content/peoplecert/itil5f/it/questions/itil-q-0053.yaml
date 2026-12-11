@@ -1,0 +1,16 @@
+id: itil-q-0053
+exam: itil5f
+lang: it
+scenario: "Un modello di record di cambiamento chiede il termine che significa il record della causa sottostante con una soluzione alternativa, distinto da ogni fallimento visibile all'utente."
+question: "Scriva quel termine: ____"
+options:
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Known error" }
+  - { id: c, text: "Event" }
+  - { id: d, text: "Release" }
+explanation:
+  correct: "Un errore noto registra la causa alla radice dei problemi con una soluzione alternativa in attesa di risoluzione permanente."
+  wrong:
+    a: "Un incidente è una singola interruzione non pianificata o riduzione di qualità."
+    c: "Un evento è un cambiamento di stato significativo rilevato da monitoraggio o strumenti."
+    d: "Un rilascio è una versione messa a disposizione per l'uso."

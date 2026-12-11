@@ -1,0 +1,16 @@
+id: pmp-q-0020
+exam: pmp
+lang: es
+scenario: "Un arquitecto senior domina las decisiones de diseño mientras ingenieros júnior dejan de proponer ideas. La calidad cae porque errores obvios no se plantean."
+question: "¿Qué respuesta de liderazgo encaja? (Elija una.)"
+options:
+  - { id: a, text: "Ratifique al arquitecto como diseñador único por velocidad" }
+  - { id: b, text: "Determine un estilo de liderazgo adecuado para este estado del equipo, otorgue autoridad a los miembros y represente la voz de especialistas más callados" }
+  - { id: c, text: "Rote al arquitecto fuera del proyecto" }
+  - { id: d, text: "Añada más reuniones de revisión presididas por el arquitecto" }
+explanation:
+  correct: "El estilo de liderazgo debe encajar con el equipo. Otorgar autoridad a los miembros y representar voces más calladas restaura la detección de errores que el equipo está perdiendo."
+  wrong:
+    a: "La velocidad de diseñador único intercambia la detección de errores."
+    c: "Retirar pierde experiencia en lugar de equilibrar la influencia."
+    d: "Más reuniones presididas por el arquitecto profundizan el patrón de dominación."

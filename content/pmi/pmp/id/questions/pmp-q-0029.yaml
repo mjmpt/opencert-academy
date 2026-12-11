@@ -1,0 +1,16 @@
+id: pmp-q-0029
+exam: pmp
+lang: id
+scenario: "Proyek migrasi data mendaftar empat puluh pemangku kepentingan dalam spreadsheet tanpa analisis. Undangan rapat pergi ke semua orang untuk semua hal, dan penyetuju kunci berhenti hadir."
+question: "Langkah pertama mana terbaik meningkatkan keterlibatan pemangku kepentingan?"
+options:
+  - { id: a, text: "Identifikasi pemangku kepentingan, analisis berdasarkan kebutuhan dan pengaruh, dan sesuaikan keterlibatan untuk setiap kelompok" }
+  - { id: b, text: "Kurangi daftar menjadi sponsor saja" }
+  - { id: c, text: "Selenggarakan satu kickoff besar untuk semua empat puluh" }
+  - { id: d, text: "Surel spreadsheet ke semua empat puluh orang lebih sering" }
+explanation:
+  correct: "Melibatkan pemangku kepentingan dimulai dengan identifikasi dan analisis, lalu penyesuaian komunikasi dan keterlibatan per kelompok. Daftar tak teranalisis menghasilkan derau seragam."
+  wrong:
+    b: "Keterlibatan sponsor saja membuang penyetuju dan pengguna terpengaruh."
+    c: "Satu acara besar tidak dapat menyesuaikan ke empat puluh kebutuhan berbeda."
+    d: "Surel lebih banyak ke daftar tak teranalisis memperburuk overload."

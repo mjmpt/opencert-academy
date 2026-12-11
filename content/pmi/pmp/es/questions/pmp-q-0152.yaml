@@ -1,0 +1,16 @@
+id: pmp-q-0152
+exam: pmp
+lang: es
+scenario: "El estado se comunica mensualmente con gráficos. Las partes interesadas todavía no pueden decir qué decisiones se necesitan, para cuándo, de quién."
+question: "¿Qué habilitador completa evaluar el estado del proyecto? (Elija una.)"
+options:
+  - { id: a, text: "Comunique el estado del proyecto en forma de decisión: posición, varianza, pronóstico, decisiones necesarias con propietarios y fechas" }
+  - { id: b, text: "Comunique más seguido con los mismos gráficos" }
+  - { id: c, text: "Comunique solo buenas noticias para proteger la moral" }
+  - { id: d, text: "Comunique métricas sin análisis" }
+explanation:
+  correct: "Comunicar el estado es el habilitador que cierra la evaluación en gobernanza. Los informes en forma de decisión convierten los datos en acción."
+  wrong:
+    b: "La frecuencia sin contenido de decisión repite el ruido."
+    c: "Las buenas noticias filtradas destruyen la confianza de gobernanza."
+    d: "Las métricas brutas sin análisis descargan el trabajo que la gobernanza necesita hecho."

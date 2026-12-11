@@ -1,0 +1,16 @@
+id: pmp-q-0115
+exam: pmp
+lang: es
+scenario: "Un proyecto ejecuta su plan de compras: licitaciones emitidas, evaluación completada, adjudicaciones firmadas, pedidos colocados según el cronograma."
+question: "¿Qué habilitador se demuestra? (Elija una.)"
+options:
+  - { id: a, text: "Gestionar proveedores y contratos" }
+  - { id: b, text: "Ejecutar un plan de gestión de compras" }
+  - { id: c, text: "Planificar compras" }
+  - { id: d, text: "Seleccionar tipos de contrato" }
+explanation:
+  correct: "La ejecución contra el plan es el habilitador nombrado. La planificación y la selección la precedieron."
+  wrong:
+    a: "La gestión continua de proveedores continúa tras la ejecución de adjudicación."
+    c: "La planificación produjo el plan. Se muestra la ejecución."
+    d: "La selección ocurrió dentro de los pasos de ejecución aquí."

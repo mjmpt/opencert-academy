@@ -1,0 +1,16 @@
+id: pmp-q-0122
+exam: pmp
+lang: de
+scenario: "Abweichungen werden überwacht, aber niemand arbeitet mit dem Governanceprozess, wenn Prognosen die Toleranz brechen. Berichterstattung geht weiter, während Entscheidungen stocken."
+question: "Welcher Befähiger greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ausgabenverfolgung planen" }
+  - { id: b, text: "Eventualreserve quantifizieren" }
+  - { id: c, text: "Überwachen Sie finanzielle Abweichungen und arbeiten Sie mit dem Governanceprozess an Reaktionen" }
+  - { id: d, text: "Nur finanzielle Reserven verwalten" }
+explanation:
+  correct: "Überwachung muss sich mit Governancehandlung verbinden. Daten ohne Entscheidungen sind ein teures Dashboard."
+  wrong:
+    a: "Verfolgung hält die Bewegung fest. Governance handelt darauf."
+    b: "Quantifizierung war der frühere Schritt. Die Reaktion fehlt."
+    d: "Reserven ohne Governanceentscheidungen driften weiterhin."

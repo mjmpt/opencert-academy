@@ -1,0 +1,16 @@
+id: pmp-q-0045
+exam: pmp
+lang: pt-br
+scenario: "Um exercício de categorização de partes interessadas coloca o diretor financeiro no mesmo grupo de usuários casuais de software. Os planos de envolvimento para ambos viram inúteis."
+question: "O que deu errado?"
+options:
+  - { id: a, text: "As partes interessadas foram agrupadas sem considerar papel, influência ou tipo de expectativa, tornando a adaptação impossível" }
+  - { id: b, text: "Diretores financeiros não podem ser partes interessadas" }
+  - { id: c, text: "Usuários nunca devem ser categorizados" }
+  - { id: d, text: "A categorização foi detalhada demais" }
+explanation:
+  correct: "Categorizar precisa agrupar por similaridades significativas de papel e expectativa. Misturar partes interessadas diferentes derrota o propósito do exercício."
+  wrong:
+    b: "Financiadores são partes interessadas centrais."
+    c: "Usuários são partes interessadas primárias. O agrupamento precisa respeitar suas necessidades distintas."
+    d: "Detalhe não é o defeito. Agrupamento sem significado é."

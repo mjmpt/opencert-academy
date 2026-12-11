@@ -1,0 +1,16 @@
+id: pmp-q-0120
+exam: pmp
+lang: de
+scenario: "Die Finanzabteilung bittet um monatliche Prognosepakete mit Ausgaben bis heute, verpflichteten Kosten und Abweichungskommentar. Das Team sendet Kontoauszüge."
+question: "Welcher Befähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Planen Sie Finanzberichterstattung, ausgerichtet an Governancebedürfnissen" }
+  - { id: b, text: "Analysieren Sie den Finanzbedarf" }
+  - { id: c, text: "Verwalten Sie Reserven" }
+  - { id: d, text: "Abweichungen überwachen" }
+explanation:
+  correct: "Finanzberichterstattung zu planen ist explizit. Auszüge sind Rohdaten und keine governierte Berichterstattung."
+  wrong:
+    b: "Bedarfe wurden finanziert. Das Berichtsformat ist der Fehler."
+    c: "Reserven existieren, werden aber nicht in Entscheidungsform berichtet."
+    d: "Abweichungen lassen sich aus Rohauszügen allein nicht überwachen."

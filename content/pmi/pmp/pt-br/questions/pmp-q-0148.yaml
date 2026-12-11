@@ -1,0 +1,16 @@
+id: pmp-q-0148
+exam: pmp
+lang: pt-br
+scenario: "As métricas mostram verde, enquanto incrementos entregues falham na aceitação dos usuários. O processo de status mede apenas conclusão de atividades."
+question: "Qual correção cabe em avaliar o status do projeto?"
+options:
+  - { id: a, text: "Medir e analisar resultados contra objetivos, atualizar métricas para incluir evidência de aceitação e valor" }
+  - { id: b, text: "Relatar atividade mais verde, com formatação mais clara" }
+  - { id: c, text: "Remover a aceitação dos usuários das métricas" }
+  - { id: d, text: "Escalar o verde ao patrocinador" }
+explanation:
+  correct: "Avaliar status exige métricas ligadas a objetivos e à realidade do progresso. Verde de atividade sobre aceitação falhada é fraude de mensuração por desenho."
+  wrong:
+    b: "Formatação não corrige validade."
+    c: "Remover evidência de aceitação institucionaliza a cegueira."
+    d: "Escalar o verde falso transfere a decepção para cima."

@@ -1,0 +1,16 @@
+id: sfadmin-q-0050
+exam: sf-admin
+lang: ja
+scenario: "担当者は Account 上に件名と期日を持つ所有付きフォローアップ作業を作成しなければなりません。"
+question: "件名と期日を持つ所有付きフォローアップ作業を表すアクティビティ オブジェクトはどれですか？ (1 つ選択)"
+options:
+  - { id: a, text: "Task" }
+  - { id: b, text: "Event" }
+  - { id: c, text: "Note" }
+  - { id: d, text: "Feed post" }
+explanation:
+  correct: "Task は件名、所有者、期日を持つ所有付きフォローアップ項目です。"
+  wrong:
+    b: "イベントは開始時刻を持つカレンダー会議であり、所有付きフォローアップ リストではありません。"
+    c: "メモは自由テキストを保存します。所有者と期日のワークフローを保持しません。"
+    d: "フィード投稿は議論です。フォローアップ実行は task に属します。"

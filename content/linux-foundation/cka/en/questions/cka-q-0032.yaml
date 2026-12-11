@@ -1,0 +1,37 @@
+---
+id: cka-q-0032
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An immutable ConfigMap was created for hot production configuration."
+question: "What happens on an update attempt?"
+options:
+  - { id: a, text: "The update applies to new pods only silently" }
+  - { id: b, text: "The API rejects updates because the ConfigMap is immutable" }
+  - { id: c, text: "Pods restart automatically cluster wide" }
+  - { id: d, text: "The ConfigMap converts to a Secret" }
+answer: [b]
+explanation:
+  correct: "Immutable objects reject modification at the API, protecting shared hot configuration from accidental edits."
+  wrong:
+    a: "Immutable means no silent partial application."
+    c: "Pods do not restart from a rejected update."
+    d: "Object kind does not convert between ConfigMap and Secret."
+sources:
+  - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+    title: "ConfigMaps (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["ConfigMap"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

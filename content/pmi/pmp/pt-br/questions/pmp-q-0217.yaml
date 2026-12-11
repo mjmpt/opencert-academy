@@ -1,0 +1,16 @@
+id: pmp-q-0217
+exam: pmp
+lang: pt-br
+scenario: "Uma pesquisa regulatória identifica três mudanças próximas. A capacidade do backlog cobre o replanejamento de apenas uma neste trimestre."
+question: "Como o gerente deve escolher?"
+options:
+  - { id: a, text: "Ordem alfabética pelo nome da regulamentação" }
+  - { id: b, text: "Primeira publicada, primeira servida, independentemente do impacto" }
+  - { id: c, text: "Adiar as três para o próximo trimestre" }
+  - { id: d, text: "Avaliar e priorizar o impacto sobre escopo e backlog por consequência e prazo, e então sequenciar respostas" }
+explanation:
+  correct: "Priorizar impacto sobre escopo e backlog é explícito. Ordenar por consequência e prazo aloca corretamente a capacidade escassa de replanejamento."
+  wrong:
+    a: "Ordem alfabética é arbitrária."
+    b: "Ordem de publicação ignora consequência."
+    c: "Adiar uniformemente viola o dever mais próximo."

@@ -1,0 +1,16 @@
+id: snowcsa-q-0083
+exam: snow-csa
+lang: ja
+scenario: "クライアント スクリプトはブラウザーで解決コード フィールドを必須にマークしなければなりません。"
+question: "フォーム操作向けクライアント API オブジェクトを入力してください: ____"
+options:
+  - { id: a, text: "GlideRecord" }
+  - { id: b, text: "g_form" }
+  - { id: c, text: "current" }
+  - { id: d, text: "gs" }
+explanation:
+  correct: "GlideForm は g_form として公開され、クライアント スクリプトでフィールド、メッセージ、可視性を操作します。"
+  wrong:
+    a: "GlideRecord はサーバー側レコード API であり、ブラウザー フォーム API ではありません。"
+    c: "current はルールにおけるサーバー側レコード オブジェクトであり、クライアント フォーム API ではありません。"
+    d: "gs はサーバー側メッセージングとユーティリティ オブジェクトです。"

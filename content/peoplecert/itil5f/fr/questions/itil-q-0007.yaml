@@ -1,0 +1,17 @@
+---
+id: itil-q-0007
+exam: itil5f
+lang: fr
+scenario: "Un fournisseur de services promet un accord de niveau d'expérience mesuré seulement par la vitesse de clôture des tickets. Le personnel de première ligne clôture vite les tickets, tandis que les clients rouvrent sans cesse les mêmes problèmes."
+question: "Quel est le défaut de cet arrangement ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La vitesse de clôture est une mesure d'expérience valide, donc aucun changement n'est nécessaire" }
+  - { id: b, text: "Un accord de niveau d'expérience doit capturer des résultats et des mesures d'expérience comme la qualité de la résolution, donc la vitesse seule invite aux jeux qui nuisent à la confiance" }
+  - { id: c, text: "Les accords de niveau d'expérience remplacent les accords de niveau de service dans tous les cas" }
+  - { id: d, text: "Les tickets rouverts prouvent que la mesure est impossible" }
+explanation:
+  correct: "Les mesures d'expérience doivent refléter ce que les consommateurs valorisent, y compris la qualité de la résolution. La vitesse seule peut être jouée et détruit la confiance lorsque les problèmes reviennent."
+  wrong:
+    a: "Une clôture rapide avec des problèmes rouverts fournit de mauvais résultats. La mesure mesure l'activité, et non l'expérience."
+    c: "Les mesures d'expérience complètent la réflexion sur les niveaux de service. Elles n'abolissent pas les engagements opérationnels."
+    d: "Le travail rouvert est mesurable et informatif. Il montre que le jeu de mesures est incomplet, et non que la mesure échoue."

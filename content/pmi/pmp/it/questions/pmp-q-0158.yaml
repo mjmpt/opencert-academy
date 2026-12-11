@@ -1,0 +1,16 @@
+id: pmp-q-0158
+exam: pmp
+lang: it
+scenario: "Si cerca l'approvazione degli stakeholder del completamento. Metà degli approvatori non ha mai visto i risultati di accettazione."
+question: "Quale passo di chiusura dovrebbe precedere la richiesta di firma? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Lasciare che il responsabile del progetto attesti da solo il completamento" }
+  - { id: b, text: "Chiudere prima gli approvvigionamenti" }
+  - { id: c, text: "Presentare prove di completamento rispetto ai criteri così che l'approvazione sia informata, poi ottenere l'approvazione degli stakeholder" }
+  - { id: d, text: "Raccogliere firme prima per risparmiare tempo" }
+explanation:
+  correct: "Ottenere approvazione significa che gli approvatori giudicano prove rispetto ai criteri. Raccogliere firme senza prove è teatro."
+  wrong:
+    a: "L'auto attestazione rimuove la governance degli stakeholder."
+    b: "La chiusura degli approvvigionamenti non informa l'accettazione di servizio."
+    d: "Firme prima delle prove bloccano accettazione non informata."

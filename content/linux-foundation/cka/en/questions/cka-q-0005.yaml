@@ -1,0 +1,37 @@
+---
+id: cka-q-0005
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "kubeadm init preflight reports swap is enabled on the control plane node."
+question: "What must happen before a supported bootstrap proceeds?"
+options:
+  - { id: a, text: "Ignore preflight and force init" }
+  - { id: b, text: "Disable swap persistently and reboot or swapoff so kubelet constraints are met" }
+  - { id: c, text: "Raise the node memory pressure threshold" }
+  - { id: d, text: "Install a second container runtime" }
+answer: [b]
+explanation:
+  correct: "Swap must be off for kubelet under supported configurations and preflight findings should be fixed honestly."
+  wrong:
+    a: "Forcing past preflight stores failures for later mysterious degradation."
+    c: "Memory pressure thresholds do not address the swap precondition."
+    d: "Extra runtimes do not change the swap requirement."
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+    title: "High-availability kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Highly Available topology"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

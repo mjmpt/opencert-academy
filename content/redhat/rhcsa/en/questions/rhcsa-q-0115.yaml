@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0115
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Interactive shells create safe 640 files, but cron jobs create 644 reports with the same script."
+question: "Which environment fact explains the difference?"
+options:
+  - { id: a, text: "Cron ignores file permissions" }
+  - { id: b, text: "Cron starts with a bare environment and default umask 022 unless the script sets its own" }
+  - { id: c, text: "Users differ between shell and cron by necessity" }
+  - { id: d, text: "SELinux relabels cron output world readable" }
+answer: [b]
+explanation:
+  correct: "Scheduled contexts do not inherit interactive shell startup umask settings. Scripts handling sensitive output set umask explicitly."
+  wrong:
+    a: "Cron respects modes. Defaults differ by invocation path."
+    c: "Same user can run both contexts with different inherited settings."
+    d: "Labels do not alter Unix mode bits this way."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["permissions"]
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

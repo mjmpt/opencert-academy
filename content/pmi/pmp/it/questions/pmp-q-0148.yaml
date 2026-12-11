@@ -1,0 +1,16 @@
+id: pmp-q-0148
+exam: pmp
+lang: it
+scenario: "Le metriche mostrano verde mentre gli incrementi consegnati falliscono l'accettazione utente. Il processo di stato misura solo il completamento delle attività."
+question: "Quale correzione si adatta a valutare lo stato del progetto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Misurare e analizzare gli esiti rispetto agli obiettivi, aggiornare le metriche per includere accettazione e prove di valore" }
+  - { id: b, text: "Riportare attività più verdi con formattazione più chiara" }
+  - { id: c, text: "Rimuovere l'accettazione utente dalle metriche" }
+  - { id: d, text: "Eseguire escalation del verde allo sponsor" }
+explanation:
+  correct: "Valutare lo stato richiede metriche legate a obiettivi e realtà di avanzamento. Verde di attività su accettazione fallita è frode di misura per progettazione."
+  wrong:
+    b: "La formattazione non corregge la validità."
+    c: "Rimuovere le prove di accettazione istituzionalizza la cecità."
+    d: "Eseguire escalation di falso verde trasferisce l'inganno verso l'alto."

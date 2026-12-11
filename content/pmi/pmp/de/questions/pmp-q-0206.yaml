@@ -1,0 +1,16 @@
+id: pmp-q-0206
+exam: pmp
+lang: de
+scenario: "Kontinuierliche Verbesserung wird beansprucht, aber das Verbesserungsregister hat zwei Quartale keine Einträge, während Fehler sich wiederholen."
+question: "Welches Befähigersignal versagt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Warten Sie auf Prüfbefunde" }
+  - { id: b, text: "Delegieren Sie Verbesserung nur an Qualitätsprüfungen" }
+  - { id: c, text: "Nutzen Sie gelernte Lektionen kontinuierlich und aktualisieren Sie Prozesse und Vermögen, wenn Belege eintreffen" }
+  - { id: d, text: "Verbessern Sie Prozesse jährlich" }
+explanation:
+  correct: "Kontinuierliche Verbesserung ist kontinuierlich. Leere Register bei sich wiederholenden Fehlern zeigen, dass die Nutzungsschleife gebrochen ist."
+  wrong:
+    a: "Prüfungen sind episodisch und nachlaufend."
+    b: "Qualitätsprüfungen tragen bei. Sie ersetzen die Nutzung von Lektionen nicht."
+    d: "Jährliche Zyklen verpassen Lernen innerhalb des Quartals."

@@ -1,0 +1,16 @@
+id: pmp-q-0008
+exam: pmp
+lang: it
+scenario: "Durante il kickoff, un responsabile del progetto deve scegliere come aprire la discussione sulla visione con undici stakeholder che detengono quattro definizioni diverse di successo."
+question: "Quale apertura è più efficace? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Presentare la visione preferita del responsabile per ratifica" }
+  - { id: b, text: "Aiutare a garantire una visione condivisa con gli stakeholder chiave elicitando prima le loro definizioni di successo, poi costruendo una formulazione comune" }
+  - { id: c, text: "Saltare le definizioni e iniziare dal piano di consegna" }
+  - { id: d, text: "Registrare tutte e quattro le definizioni come visioni ugualmente valide" }
+explanation:
+  correct: "Il primo abilitante è aiutare a garantire una visione condivisa con gli stakeholder chiave. Elicitare prima le definizioni fa emergere la divergenza prima che la formulazione sia fissata."
+  wrong:
+    a: "Presentare una visione finita invita timbri di gomma, non proprietà."
+    c: "I piani costruiti su quattro definizioni incorporano il conflitto."
+    d: "Quattro visioni parallele sono l'enunciato del problema, non la soluzione."

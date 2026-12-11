@@ -1,0 +1,16 @@
+id: pmp-q-0211
+exam: pmp
+lang: de
+scenario: "Wirkungsevaluierung bestimmt, Finanz Mitarbeitende brauchen zwei Wochen parallelen Betrieb, sonst scheitert der Monatsabschluss."
+question: "Was soll mit dem Projekt geschehen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verkürzen Sie den parallelen Betrieb aus Terminreinheit auf einen Tag" }
+  - { id: b, text: "Bestimmen Sie erforderliche Maßnahmen aus der Wirkungsevaluierung und beziehen Sie den parallelen Betrieb in Pläne ein" }
+  - { id: c, text: "Ignorieren Sie die Finanzabteilung, weil das System bereit ist" }
+  - { id: d, text: "Bitten Sie die Finanzabteilung, das Abschlussrisiko still aufzunehmen" }
+explanation:
+  correct: "Erforderliche Maßnahmen aus der Wirkungsevaluierung gehören in den Plan. Einen Fehlmodus am Monatsende zu ignorieren tauscht Terminreinheit gegen Betriebsbruch."
+  wrong:
+    a: "Ein Tag paralleler Betrieb kann den Abschluss nicht validieren."
+    c: "Systembereitschaft ohne Finanzbereitschaft ist keine Bereitschaft."
+    d: "Stille Aufnahme überträgt Projektrisiko auf einen kritischen Prozess."

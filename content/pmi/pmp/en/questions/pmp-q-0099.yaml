@@ -1,0 +1,37 @@
+---
+id: pmp-q-0099
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Requirements demand twelve testers in month four. The resource plan shows two. Nobody notices until month four arrives."
+question: "Which enabler failed?"
+options:
+  - { id: a, text: "Estimate effort" }
+  - { id: b, text: "Define and plan resources based on requirements" }
+  - { id: c, text: "Manage and optimize resource needs and availability" }
+  - { id: d, text: "Plan procurement" }
+answer: [b]
+explanation:
+  correct: "Planning resources from requirements is the first enabler. The gap was knowable at planning time from the requirements themselves."
+  wrong:
+    a: "Effort estimates feed this. The missing act is resource planning against requirements."
+    c: "Optimisation reacts to availability. The scenario gap is in the plan."
+    d: "Procurement of services follows resource planning here."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

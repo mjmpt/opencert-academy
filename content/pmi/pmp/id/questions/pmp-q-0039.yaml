@@ -1,0 +1,16 @@
+id: pmp-q-0039
+exam: pmp
+lang: id
+scenario: "Lima puluh pemangku kepentingan didaftar datar. Manajer perlu memprioritaskan lokakarya bulan ini."
+question: "Langkah pertama mana menyelaraskan ekspektasi efisien?"
+options:
+  - { id: a, text: "Tanya sponsor siapa yang penting" }
+  - { id: b, text: "Kategorikan pemangku kepentingan dan identifikasi ekspektasi mereka" }
+  - { id: c, text: "Pesan ruang terbesar tersedia" }
+  - { id: d, text: "Terbitkan rencana proyek ke semua orang" }
+explanation:
+  correct: "Menyelaraskan ekspektasi pemangku kepentingan dimulai dengan kategorisasi pemangku kepentingan dan identifikasi apa yang diharapkan masing masing, agar upaya keselarasan menargetkan perbedaan nyata."
+  wrong:
+    a: "Opini sponsor melengkapi, tetapi tidak mengganti, kategorisasi dan pekerjaan ekspektasi."
+    c: "Ukuran ruang tidak menyelaraskan apa pun."
+    d: "Menerbitkan rencana menyiarkan tanpa menyelaraskan."

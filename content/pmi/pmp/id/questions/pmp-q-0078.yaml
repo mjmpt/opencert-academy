@@ -1,0 +1,16 @@
+id: pmp-q-0078
+exam: pmp
+lang: id
+scenario: "Di tengah proyek, pemasok runtuh. Rencana terintegrasi diperlakukan sebagai dokumen historis, jadi efek knock on muncul dalam rapat kekacauan mingguan."
+question: "Fasilitator mana seharusnya menjaga rencana tetap hidup?"
+options:
+  - { id: a, text: "Ganti rencana dengan standup harian" }
+  - { id: b, text: "Eskalasi rencana ke sponsor untuk disimpan" }
+  - { id: c, text: "Pelihara rencana manajemen proyek terintegrasi melalui perubahan, jaga dependensi, sumber daya, dan nilai terkini" }
+  - { id: d, text: "Bekukan rencana di persetujuan sebagai artefak kontrak" }
+explanation:
+  correct: "Memelihara rencana terintegrasi adalah eksplisit. Rencana terkonsolidasi hidup mengubah runtuh pemasok menjadi perencanaan ulang terkelola bukan kekacauan."
+  wrong:
+    a: "Standup mengoordinasikan tugas, bukan dependensi terintegrasi dan nilai."
+    b: "Penyimpanan bukan pemeliharaan."
+    d: "Rencana beku salah menggambarkan proyek berubah."

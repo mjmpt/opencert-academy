@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0051
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Teardown attempts vgremove while logical volumes still exist. The command refuses."
+question: "What does the refusal teach?"
+options:
+  - { id: a, text: "The group is corrupt and must be forced" }
+  - { id: b, text: "Layer order is enforced: logical volumes must be deleted before the group can be removed" }
+  - { id: c, text: "LVM removal always needs --force" }
+  - { id: d, text: "Physical volumes must be removed first" }
+answer: [b]
+explanation:
+  correct: "Removal runs in reverse construction order. Refusals name the layer still holding state."
+  wrong:
+    a: "Refusal is protection working, not corruption."
+    c: "Force would still face allocated extents and mounted filesystems."
+    d: "PV removal comes after group removal in teardown order."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lvm.8.html
+    title: "lvm manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["logical volume", "volume group"]
+  - url: https://man7.org/linux/man-pages/man8/pvcreate.8.html
+    title: "pvcreate manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Physical Volume name", "Initialize physical volume(s) for use by LVM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

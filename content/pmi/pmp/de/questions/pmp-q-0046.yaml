@@ -1,0 +1,16 @@
+id: pmp-q-0046
+exam: pmp
+lang: de
+scenario: "Eine Lenkungsgruppe wünscht Belege, dass Erwartungen ausgerichtet sind, bevor sie die Finanzierung für Phase zwei genehmigt."
+question: "Welche Belege sind am überzeugendsten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Der Projektplan wurde an alle Stakeholder gemailt" }
+  - { id: b, text: "In diesem Quartal gingen keine Beschwerden ein" }
+  - { id: c, text: "Ein unterzeichnetes Umfangsokument, das niemand besprach" }
+  - { id: d, text: "Vertretende der Stakeholder nennen im Raum gemeinsame Erwartungen zu Ergebnissen, Einschränkungen und Entscheidungen für Phase zwei" }
+explanation:
+  correct: "Ausrichtungsbelege sind Stakeholder, die konsistente Erwartungen äußern und sich persönlich verpflichten, und nicht in Schweigen gesandte Papiere."
+  wrong:
+    a: "Verteilung beweist Senden und keine Vereinbarung."
+    b: "Schweigen kann Abschaltung statt Ausrichtung bedeuten."
+    c: "Unterschriften ohne Besprechung verbergen Divergenz."

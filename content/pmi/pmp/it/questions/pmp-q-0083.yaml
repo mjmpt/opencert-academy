@@ -1,0 +1,16 @@
+id: pmp-q-0083
+exam: pmp
+lang: it
+scenario: "Una richiesta di aggiornamento software dice solo migliorare il reporting. I team la interpretano come grafici, allarmi o ricostruzione di un data warehouse a seconda dell'umore."
+question: "Quale abilitante di ambito manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Inserire in baseline la programmazione" }
+  - { id: b, text: "Definire l'ambito con gli stakeholder" }
+  - { id: c, text: "Scomporre l'ambito" }
+  - { id: d, text: "Ottenere l'accordo degli stakeholder sull'ambito" }
+explanation:
+  correct: "Definire precisamente l'ambito con gli stakeholder previene l'interpretazione a umore. Migliorare il reporting è un desiderio, non una definizione di ambito."
+  wrong:
+    a: "Le programmazioni non possono baseline la nebbia."
+    c: "La scomposizione necessita prima un ambito definito."
+    d: "Concordare un ambito indefinito non concorda nulla."

@@ -1,0 +1,37 @@
+---
+id: cka-q-0040
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Slow JVM containers restart in loops because liveness fires during sixty seconds of warm-up."
+question: "Which probe addition fixes the loop?"
+options:
+  - { id: a, text: "Shortening liveness periodSeconds further" }
+  - { id: b, text: "Adding a startup probe whose threshold covers bootstrap time before liveness judges" }
+  - { id: c, text: "Removing readiness probes permanently" }
+  - { id: d, text: "Raising container CPU limits" }
+answer: [b]
+explanation:
+  correct: "Startup probes disable liveness until first success, granting bootstrap grace proportional to period times threshold."
+  wrong:
+    a: "Faster liveness kills slow starters sooner."
+    c: "Readiness removal does not stop liveness restarts."
+    d: "CPU limits do not extend probe grace periods."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

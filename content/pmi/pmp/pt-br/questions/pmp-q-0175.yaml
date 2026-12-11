@@ -1,0 +1,16 @@
+id: pmp-q-0175
+exam: pmp
+lang: pt-br
+scenario: "A evidência de conformidade está espalhada: certificados em e-mail, resultados de testes em uma unidade compartilhada, registros de treinamento em papel. Uma auditoria chega em dez dias."
+question: "Qual conclusão de viabilizador é necessária?"
+options:
+  - { id: a, text: "Analisar consequências de falha na auditoria" }
+  - { id: b, text: "Usar métodos para apoiar a conformidade: coleta controlada de evidência contra requisitos classificados, extensão medida da conformidade" }
+  - { id: c, text: "Juntar documentos freneticamente na semana dois" }
+  - { id: d, text: "Classificar categorias de novo" }
+explanation:
+  correct: "Métodos de apoio e medir a extensão da conformidade transformam artefatos espalhados em evidência auditável. Juntar freneticamente sem classificação ainda falha na lógica de auditoria."
+  wrong:
+    a: "Analisar consequências motiva. Métodos entregam conformidade."
+    c: "Juntar sem estrutura reproduz o espalhamento em uma pasta."
+    d: "Categorias já estavam classificadas. O controle de evidência está faltando."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0185
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Emergency fixes bypass change control daily for three weeks. The baseline is fiction and audit cannot reconstruct what shipped."
+question: "Which response restores control without stopping emergencies?"
+options:
+  - { id: a, text: "Ban emergency fixes entirely" }
+  - { id: b, text: "Continue bypass and document at closure from memory" }
+  - { id: c, text: "Approve everything retroactively without analysis" }
+  - { id: d, text: "Execute expedited change control: rapid impact check, authorised approval, and same-day documentation for emergency path changes" }
+answer: [d]
+explanation:
+  correct: "Emergency lanes inside change control preserve both speed and traceability. Bans stop needed fixes, and memory reconstruction fails audit."
+  wrong:
+    a: "Banning emergencies forces workarounds underground."
+    b: "Memory reconstruction is unreliable evidence."
+    c: "Blanket retroactive approval is bypass with paperwork cosmetics."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

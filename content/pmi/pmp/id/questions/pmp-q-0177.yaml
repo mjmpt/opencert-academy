@@ -1,0 +1,16 @@
+id: pmp-q-0177
+exam: pmp
+lang: id
+scenario: "Tugas keberlanjutan membutuhkan pelaporan emisi triwulanan oleh pemasok. Dua pemasok tidak dapat menghasilkan data dalam format dibutuhkan."
+question: "Urutan kepatuhan mana benar?"
+options:
+  - { id: a, text: "Tolak tugas secara informal" }
+  - { id: b, text: "Laporkan estimasi sebagai data terukur" }
+  - { id: c, text: "Hapus pemasok tanpa analisis" }
+  - { id: d, text: "Tentukan pendekatan tangani kebutuhan: dukung pemasok dengan templat dan linimasa, eskalasi jika tak mampu, dan ukur kemajuan" }
+explanation:
+  correct: "Penentuan pendekatan kepatuhan mencakup metode dukungan dan eskalasi di mana kapabilitas kurang, dengan kemajuan terukur."
+  wrong:
+    a: "Pengecualian informal tidak memadamkan tugas."
+    b: "Data fabrikasi lebih buruk daripada celah diungkap."
+    c: "Penghapusan tanpa analisis dapat memecah pengiriman untuk isu format dapat diperbaiki."

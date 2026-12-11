@@ -1,0 +1,37 @@
+---
+id: cka-q-0058
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Application teams must attach routes to a shared platform entry point declared by the platform team."
+question: "Which Gateway API resource declares listeners and hostnames for that entry point?"
+options:
+  - { id: a, text: "HTTPRoute with parentRefs only" }
+  - { id: b, text: "Gateway attached to a GatewayClass with listeners" }
+  - { id: c, text: "Ingress class annotation on Services" }
+  - { id: d, text: "ReferenceGrant permission object" }
+answer: [b]
+explanation:
+  correct: "Gateways define listeners, ports, protocols, and hostnames implementations programme, shared across attached routes."
+  wrong:
+    a: "HTTPRoutes attach to Gateways rather than declaring entry listeners."
+    c: "Ingress annotations belong to the older Ingress model."
+    d: "ReferenceGrants permit references but declare no listeners."
+sources:
+  - url: https://gateway-api.sigs.k8s.io/
+    title: "Gateway API"
+    checked: 2026-12-11
+    expect: ["Gateway API"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+    title: "Ingress (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Ingress"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

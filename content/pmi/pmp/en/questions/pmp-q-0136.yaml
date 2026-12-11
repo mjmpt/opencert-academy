@@ -1,0 +1,37 @@
+---
+id: pmp-q-0136
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tasks A(3d), B(2d after A), C(5d after A), D(2d after B and C) form a network."
+question: "What is the critical path length?"
+options:
+  - { id: a, text: "7 days via A-B-D" }
+  - { id: b, text: "10 days via A-C-D" }
+  - { id: c, text: "12 days via A-B-C-D" }
+  - { id: d, text: "5 days, longest single task" }
+answer: [b]
+explanation:
+  correct: "Path A-C-D totals 3+5+2 = 10 days. Path A-B-D totals 3+2+2 = 7 days. The longer zero-float path A-C-D is critical."
+  wrong:
+    a: "A-B-D is 7 days and carries float."
+    c: "B and C are parallel after A, so durations do not add along one path."
+    d: "Critical path is the longest dependency chain, not the longest task."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

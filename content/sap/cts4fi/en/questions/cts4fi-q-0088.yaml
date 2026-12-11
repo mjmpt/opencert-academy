@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0088
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A forklift is scrapped with zero proceeds mid year."
+question: "What does the retirement posting do to the asset?"
+options:
+  - { id: a, text: "Clears only the net book value and leaves acquisition cost standing" }
+  - { id: b, text: "Posts a gain or loss and leaves accumulated depreciation untouched" }
+  - { id: c, text: "Clears acquisition cost and accumulated depreciation and determines gain or loss" }
+  - { id: d, text: "Transfers opening values into the asset record" }
+answer: [c]
+explanation:
+  correct: "Retirements clear acquisition and production cost and accumulated depreciation, with gain or loss determined through account determination."
+  wrong:
+    a: "Both cost and accumulated depreciation clear so the register stays honest."
+    b: "Gain or loss posting alone would leave stale values on the asset."
+    d: "Opening value transfer belongs to legacy migration, not disposal."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

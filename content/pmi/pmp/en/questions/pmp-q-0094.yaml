@@ -1,0 +1,37 @@
+---
+id: pmp-q-0094
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two delivery options remain: build the full platform then launch, or launch a narrow slice to one region. Value evidence is thin and demand uncertain."
+question: "Which enabler guides the choice?"
+options:
+  - { id: a, text: "Identify value components" }
+  - { id: b, text: "Examine business value throughout" }
+  - { id: c, text: "Evaluate delivery options to demonstrate value" }
+  - { id: d, text: "Prioritise work based on value" }
+answer: [c]
+explanation:
+  correct: "Evaluating delivery options for value demonstration is explicit. The narrow slice tests value sooner with less sunk cost."
+  wrong:
+    a: "Components define value. The scenario asks delivery shape."
+    b: "Ongoing examination follows whichever option is chosen."
+    d: "Prioritisation orders work. Option evaluation chooses the delivery shape."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

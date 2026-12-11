@@ -1,0 +1,37 @@
+---
+id: cka-q-0044
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Under memory pressure BestEffort pods evict before Burstable neighbours."
+question: "What ordering principle explains the victims?"
+options:
+  - { id: a, text: "Random node choice by kubelet" }
+  - { id: b, text: "QoS class derived from requests and limits determines eviction priority" }
+  - { id: c, text: "Alphabetical pod name order" }
+  - { id: d, text: "Creation timestamp order always" }
+answer: [b]
+explanation:
+  correct: "Guaranteed, Burstable, and BestEffort classes order eviction under pressure, with BestEffort first."
+  wrong:
+    a: "Kubelet eviction follows QoS and usage relative to requests deterministically."
+    c: "Names carry no eviction semantics."
+    d: "Age influences tie handling at most, not class ordering."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

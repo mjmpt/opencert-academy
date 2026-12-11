@@ -1,0 +1,39 @@
+---
+id: rhcsa-q-0106
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-7.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Effective sudo privileges for user alice must be listed without executing anything."
+question: "Type the sudo command form listing alice effective privileges: ____"
+options:
+  - { id: a, text: "sudo -l -U alice" }
+  - { id: b, text: "sudo -u alice whoami" }
+  - { id: c, text: "visudo --check alice" }
+  - { id: d, text: "id alice sudo" }
+answer: [a]
+accept:
+  - "sudo -l -U alice"
+explanation:
+  correct: "sudo -l -U user prints the effective rules matching that user."
+  wrong:
+    b: "whoami under sudo proves one execution context, not the rule set."
+    c: "visudo checks file syntax. It does not resolve per-user effective rules this way."
+    d: "id shows group membership. Wheel membership implies broad rights but listing rules needs sudo -l."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/sudo.8.html
+    title: "sudo manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["sudo", "user"]
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["user account", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

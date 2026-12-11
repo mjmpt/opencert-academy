@@ -1,0 +1,16 @@
+id: pmp-q-0143
+exam: pmp
+lang: id
+scenario: "Jadwal terbaseline, lalu tanggal bergerak mingguan tanpa catatan perubahan. Laporan varians menjadi tidak bermakna."
+question: "Fasilitator mana dilanggar?"
+options:
+  - { id: a, text: "Koordinasi dengan operasi" }
+  - { id: b, text: "Baseline jadwal dan eksekusi rencana manajemen jadwal di bawah kontrol perubahan" }
+  - { id: c, text: "Ciptakan jadwal" }
+  - { id: d, text: "Estimasi tugas" }
+explanation:
+  correct: "Baselining plus eksekusi terkelola menjaga varians bermakna. Gerakan tak tercatat melarutkan baseline."
+  wrong:
+    a: "Koordinasi terpisah dari disiplin baseline."
+    c: "Penciptaan terjadi. Kontrol gagal."
+    d: "Estimasi ada. Tata kelola perubahan gagal."

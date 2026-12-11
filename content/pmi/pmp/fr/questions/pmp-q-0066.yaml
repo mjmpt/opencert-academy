@@ -1,0 +1,15 @@
+id: pmp-q-0066
+exam: pmp
+lang: fr
+scenario: "Un programme distribué a besoin d'une réinitialisation de la communication après qu'une dépendance manquée a causé un retard de deux semaines."
+question: "Quelles deux actions réinitialisent le mieux la communication ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Envoyer des courriels quotidiens à tout le monde" }
+  - { id: b, text: "Interdire entièrement les canaux informels" }
+  - { id: c, text: "Cartographier les publics sur les décisions qu'ils possèdent et donner à chacun un canal et un cadencement adaptés à ces décisions" }
+  - { id: d, text: "Créer un registre de décisions partagé unique assorti de propriétaires et de dates qui, avec des exposés, remplace les connaissances de couloir" }
+explanation:
+  correct: "Une cartographie public-décision plus un registre de décisions partagé créent une communication bidirectionnelle ciblée. Une diffusion quotidienne reproduit le bruit, et interdire les canaux informels retire un signal utile sans le remplacer."
+  wrong:
+    a: "Un courrier quotidien à tous est le schéma de bruit qui a causé la surcharge."
+    b: "Des interdictions poussent la communication sous terre au lieu de la structurer."

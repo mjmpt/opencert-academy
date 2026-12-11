@@ -1,0 +1,37 @@
+---
+id: cka-q-0072
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Volumes provision in the wrong zone and fail attaching to scheduled pods."
+question: "Which binding mode prevents this class of failure?"
+options:
+  - { id: a, text: "Immediate binding for all classes" }
+  - { id: b, text: "WaitForFirstConsumer delaying provisioning until pod placement is known" }
+  - { id: c, text: "Retain reclaim policy on the class" }
+  - { id: d, text: "Manual binding mode selector labels" }
+answer: [b]
+explanation:
+  correct: "Delayed binding provisions after scheduling selects a zone, avoiding stranded cross zone volumes for zonal drivers."
+  wrong:
+    a: "Immediate provisioning is the behaviour causing wrong zone creation."
+    c: "Reclaim governs deletion fate, not placement timing."
+    d: "Selector labels match static volumes and do not delay provisioning."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

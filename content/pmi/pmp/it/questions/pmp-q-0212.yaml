@@ -1,0 +1,16 @@
+id: pmp-q-0212
+exam: pmp
+lang: it
+scenario: "Le metriche di adozione sembrano fini complessivamente, ma un reparto boicotta il sistema con workaround. Le medie complessive nascondono la sacca di resistenza."
+question: "Quale risposta abilitante al cambiamento si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Rivalutare cultura e impatto di quel gruppo specificamente, determinare azioni mirate e verificare localmente l'adozione" }
+  - { id: b, text: "Celebrare l'adozione media" }
+  - { id: c, text: "Imporre il mandato al reparto boicottante" }
+  - { id: d, text: "Attendere la conversione organica" }
+explanation:
+  correct: "La valutazione del cambiamento organizzativo opera al livello in cui cultura e impatto vivono. Le medie nascondono sacche che necessitano supporto mirato."
+  wrong:
+    b: "Le medie nascondono esattamente il problema che il supporto al cambiamento esiste per risolvere."
+    c: "I mandati su resistenza non valutata escalano il conflitto."
+    d: "La conversione organica è speranza, non gestione del cambiamento."

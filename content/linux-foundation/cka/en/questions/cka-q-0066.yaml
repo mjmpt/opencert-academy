@@ -1,0 +1,37 @@
+---
+id: cka-q-0066
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Every Service lookup in the cluster suddenly times out."
+question: "Which component failure fits the blast radius?"
+options:
+  - { id: a, text: "One application pod readiness probe" }
+  - { id: b, text: "CoreDNS cluster resolver failure" }
+  - { id: c, text: "A single StorageClass provisioner" }
+  - { id: d, text: "Ingress controller TLS reload" }
+answer: [b]
+explanation:
+  correct: "Cluster wide name resolution failure localises to CoreDNS, the resolver every pod depends on."
+  wrong:
+    a: "Single pod probes affect endpoints for one workload, not all lookups."
+    c: "Storage provisioners do not answer DNS queries."
+    d: "TLS reloads affect edge termination, not internal resolution."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0084
+exam: pmp
+lang: id
+scenario: "Lingkup didefinisikan tertulis tetapi tidak pernah disepakati. Dua kelompok mendanai interpretasi kontradiktif dan keduanya membebankan proyek."
+question: "Fasilitator mana dilewatkan?"
+options:
+  - { id: a, text: "Peroleh kesepakatan pemangku kepentingan pada lingkup proyek" }
+  - { id: b, text: "Definisikan lingkup" }
+  - { id: c, text: "Rinci lingkup menjadi paket pekerjaan" }
+  - { id: d, text: "Rencanakan sumber daya" }
+explanation:
+  correct: "Kesepakatan adalah fasilitator bernama. Definisi tak disepakati membiarkan interpretasi paralel mengonsumsi anggaran."
+  wrong:
+    b: "Definisi terjadi di kertas. Kesepakatan tidak."
+    c: "Rincian lingkup tak disepakati melembagakan divergensi."
+    d: "Mendanai sumber daya lingkup tak disepakati mendanai konflik."

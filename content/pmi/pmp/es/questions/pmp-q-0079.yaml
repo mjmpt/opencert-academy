@@ -1,0 +1,16 @@
+id: pmp-q-0079
+exam: pmp
+lang: es
+scenario: "Un proyecto debe elegir cómo se ejecutará el trabajo: proveedor único, equipos internos o una mezcla con entrega por fases."
+question: "¿Qué habilitador cubre esta elección? (Elija una.)"
+options:
+  - { id: a, text: "Recopilar y analizar datos" }
+  - { id: b, text: "Recomendar una estrategia de ejecución del proyecto" }
+  - { id: c, text: "Evaluar necesidades, complejidad y magnitud del proyecto" }
+  - { id: d, text: "Crear el cronograma" }
+explanation:
+  correct: "Recomendar una estrategia de ejecución es el habilitador nombrado para cómo se organiza y secuencia la entrega."
+  wrong:
+    a: "El análisis de datos apoya pero no constituye la decisión de estrategia."
+    c: "La evaluación informa la elección. La elección misma es la estrategia de ejecución."
+    d: "Los cronogramas siguen a la estrategia."

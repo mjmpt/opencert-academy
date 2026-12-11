@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0102
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-9.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A controller needs proof that a G/L account balance matches expectations after scenario postings."
+question: "Which read only view answers fastest?"
+options:
+  - { id: a, text: "The account creation form remembered from setup" }
+  - { id: b, text: "The posting transaction entry screen" }
+  - { id: c, text: "Balance and line item displays with document drilldown" }
+  - { id: d, text: "The chart of accounts display alone" }
+answer: [c]
+explanation:
+  correct: "Account balance and line item displays show period balances within seconds and drill down to documents, converting configuration debates into observed balances."
+  wrong:
+    a: "Creation forms show intent, while displays prove posted ledger state."
+    b: "Entry screens capture new documents rather than verifying balances."
+    d: "Chart displays show structure without posted period amounts."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

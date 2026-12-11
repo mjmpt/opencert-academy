@@ -1,0 +1,16 @@
+id: pmp-q-0128
+exam: pmp
+lang: es
+scenario: "Los costos de falla externa (reclamos de garantía 600000) eclipsan el gasto en prevención (60000). El equipo propone recortar más prevención para ahorrar dinero."
+question: "¿Qué economía de calidad aplica? (Elija una.)"
+options:
+  - { id: a, text: "La prevención es gasto general. Recórtela" }
+  - { id: b, text: "El análisis del costo de calidad muestra dominar la falla externa; desplace el gasto aguas arriba a prevención y evaluación donde el costo total caiga" }
+  - { id: c, text: "En los costos de calidad solo importa la inspección" }
+  - { id: d, text: "La garantía es un problema de ventas, no costo de calidad" }
+explanation:
+  correct: "El costo de calidad abarca prevención, evaluación, falla interna y falla externa. La falla externa diez veces la prevención señala que la inversión aguas arriba paga."
+  wrong:
+    a: "Recortar prevención cuando domina la falla externa eleva el costo total."
+    c: "La inspección sola atrapa defectos tarde al máximo costo."
+    d: "Los reclamos de garantía son costos clásicos de falla externa."

@@ -1,0 +1,16 @@
+id: pmp-q-0058
+exam: pmp
+lang: id
+scenario: "Setelah reorg, dua tim menduplikasi pekerjaan karena tidak ada yang tahu lain telah membangun komponen dapat digunakan ulang."
+question: "Fasilitator pengetahuan mana hilang?"
+options:
+  - { id: a, text: "Kumpulkan pengetahuan hanya di penutupan" }
+  - { id: b, text: "Rencanakan saluran komunikasi" }
+  - { id: c, text: "Pupuk lingkungan transfer pengetahuan antar tim" }
+  - { id: d, text: "Identifikasi pengetahuan kritis" }
+explanation:
+  correct: "Lingkungan transfer (showcase bersama, artefak dapat dicari, ritual demo) mencegah duplikasi diam. Identifikasi saja tidak menghubungkan tim."
+  wrong:
+    a: "Berbagi hanya penutupan terlalu terlambat untuk kerugian duplikasi."
+    b: "Saluran membawa pesan. Lingkungan membentuk kebiasaan berbagi."
+    d: "Mengetahui apa yang penting tidak menggerakkannya antar tim."

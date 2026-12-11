@@ -1,0 +1,37 @@
+---
+id: pmp-q-0194
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Risks are identified in a workshop and listed. Nobody assesses probability and impact, so responses are guessed."
+question: "Which enabler is missing?"
+options:
+  - { id: a, text: "Monitor and control risks" }
+  - { id: b, text: "Maintain the register" }
+  - { id: c, text: "Analyse risks qualitatively by probability and impact" }
+  - { id: d, text: "Identify risks" }
+answer: [c]
+explanation:
+  correct: "Analysis converts a list into prioritised exposure. Guessed responses waste contingency on trivia and starve critical risks."
+  wrong:
+    a: "Monitoring unanalysed risks tracks noise."
+    b: "Register storage is not analysis."
+    d: "Identification happened. Analysis did not."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

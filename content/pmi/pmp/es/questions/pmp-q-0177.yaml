@@ -1,0 +1,16 @@
+id: pmp-q-0177
+exam: pmp
+lang: es
+scenario: "Un deber de sostenibilidad requiere informes trimestrales de emisiones por proveedores. Dos proveedores no pueden producir los datos en el formato requerido."
+question: "¿Qué secuencia de cumplimiento es correcta? (Elija una.)"
+options:
+  - { id: a, text: "Renuncie informalmente al deber" }
+  - { id: b, text: "Informe estimaciones como datos medidos" }
+  - { id: c, text: "Retire proveedores sin análisis" }
+  - { id: d, text: "Determine el enfoque para atender la necesidad: apoye a los proveedores con plantillas y cronogramas, escale si son incapaces y mida el avance" }
+explanation:
+  correct: "Determinar el enfoque de cumplimiento incluye métodos de apoyo y escalada donde la capacidad falta, con avance medido."
+  wrong:
+    a: "Las renuncias informales no extinguen deberes."
+    b: "Los datos fabricados son peores que un vacío declarado."
+    c: "Retirar sin análisis puede romper la entrega por un problema corregible de formato."

@@ -1,0 +1,39 @@
+---
+id: rhcsa-q-0042
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A configuration bundle must be copied from a build server over SSH and verified by checksum at both ends."
+question: "Type the scp command form copying /bundles/conf.tar.gz from host build as user deploy to the current directory: ____"
+options:
+  - { id: a, text: "scp deploy@build:/bundles/conf.tar.gz ." }
+  - { id: b, text: "cp build:/bundles/conf.tar.gz ." }
+  - { id: c, text: "ssh deploy@build /bundles/conf.tar.gz" }
+  - { id: d, text: "rsync --ssh deploy@build:/bundles/conf.tar.gz ." }
+answer: [a]
+accept:
+  - "scp deploy@build:/bundles/conf.tar.gz ."
+explanation:
+  correct: "scp with user@host:path syntax transfers over SSH to the local current directory."
+  wrong:
+    b: "cp handles local paths only. build:/ is not a local path interpretation here."
+    c: "ssh runs commands remotely. It does not copy the file by that syntax."
+    d: "rsync does not take an --ssh flag in this form for the transfer."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+  - url: https://man7.org/linux/man-pages/man1/ssh.1.html
+    title: "ssh manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Secure Shell", "remote"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

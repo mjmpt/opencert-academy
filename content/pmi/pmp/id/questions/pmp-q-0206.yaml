@@ -1,0 +1,16 @@
+id: pmp-q-0206
+exam: pmp
+lang: id
+scenario: "Perbaikan berkelanjutan diklaim, tetapi register perbaikan tanpa entri dua kuartal sementara cacat berulang."
+question: "Sinyal fasilitator mana gagal?"
+options:
+  - { id: a, text: "Tunggu temuan audit" }
+  - { id: b, text: "Delegasikan perbaikan hanya ke audit kualitas" }
+  - { id: c, text: "Manfaatkan pelajaran terpetik berkelanjutan dan perbarui proses dan aset saat bukti tiba" }
+  - { id: d, text: "Perbaiki proses setiap tahun" }
+explanation:
+  correct: "Perbaikan berkelanjutan bersifat berkelanjutan. Register kosong selama cacat berulang menunjukkan loop pemanfaatan rusak."
+  wrong:
+    a: "Audit bersifat episodik dan tertinggal."
+    b: "Audit kualitas berkontribusi. Audit tidak mengganti pemanfaatan pelajaran."
+    d: "Siklus tahunan melewatkan pembelajaran dalam kuartal."

@@ -1,0 +1,16 @@
+id: pmp-q-0013
+exam: pmp
+lang: es
+scenario: "Dos probadores discuten si un defecto es severidad uno o dos. Su desacuerdo está retrasando el triaje de un candidato a versión."
+question: "¿Cuál es el mejor primer movimiento? (Elija una.)"
+options:
+  - { id: a, text: "Analice el contexto contra las definiciones de defectos y busque una resolución acordada usando los criterios de severidad" }
+  - { id: b, text: "Pida al patrocinador que lo clasifique" }
+  - { id: c, text: "Posponga el triaje a la semana siguiente" }
+  - { id: d, text: "Permita que decida el probador más ruidoso" }
+explanation:
+  correct: "El contexto aquí son las definiciones acordadas de severidad. Aplicarlas ofrece una ruta acordada de resolución y desbloquea el triaje."
+  wrong:
+    b: "Los patrocinadores no deberían clasificar defectos rutinarios."
+    c: "Posponer no protege a nadie y retrasa la versión."
+    d: "El volumen no es un criterio."

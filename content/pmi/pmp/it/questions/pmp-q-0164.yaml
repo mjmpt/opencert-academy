@@ -1,0 +1,16 @@
+id: pmp-q-0164
+exam: pmp
+lang: it
+scenario: "Una review di governance trova che le politiche esistono ma nessuno riesce a localizzare le versioni correnti. I team seguono copie scaricate di vintage diverse."
+question: "Quale abilitante di governance è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Stabilire governance tramite atti dei processi aziendali controllati, correnti e accessibili" }
+  - { id: b, text: "Definire metriche di successo" }
+  - { id: c, text: "Delineare soglie di escalation" }
+  - { id: d, text: "Riportare lo stato del progetto" }
+explanation:
+  correct: "La governance tramite atti dei processi aziendali richiede atti correnti controllati. Copie obsolete significano che il sistema di governance non esiste davvero in forma utilizzabile."
+  wrong:
+    b: "Le metriche non possono governare decisioni che i team non trovano."
+    c: "Le soglie dentro documenti perduti non eseguono escalation di nulla."
+    d: "Il reporting di stato descrive la deriva. Il controllo degli atti la previene."

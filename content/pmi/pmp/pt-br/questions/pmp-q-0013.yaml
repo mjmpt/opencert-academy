@@ -1,0 +1,16 @@
+id: pmp-q-0013
+exam: pmp
+lang: pt-br
+scenario: "Dois testadores discutem se um defeito é de gravidade um ou dois. O desacordo está atrasando a triagem de um candidato a liberação."
+question: "Qual é o melhor primeiro movimento?"
+options:
+  - { id: a, text: "Analisar o contexto contra as definições de defeito e buscar uma resolução combinada usando os critérios de gravidade" }
+  - { id: b, text: "Pedir ao patrocinador que o classifique" }
+  - { id: c, text: "Adiar a triagem para a semana seguinte" }
+  - { id: d, text: "Deixar o testador mais alto decidir" }
+explanation:
+  correct: "O contexto aqui são as definições combinadas de gravidade. Aplicá-las dá um caminho de resolução combinada e desbloqueia a triagem."
+  wrong:
+    b: "Patrocinadores não devem classificar defeitos rotineiros."
+    c: "Adiar não protege ninguém e atrasa a liberação."
+    d: "Volume não é critério."

@@ -1,0 +1,16 @@
+id: pmp-q-0007
+exam: pmp
+lang: fr
+scenario: "Un énoncé de vision est parfaitement partagé et parfaitement faux : la demande des cliniques a glissé vers la télésanté, mais chaque partie prenante répète toujours la vision de planification en personne du lancement."
+question: "Que doit faire le responsable de projet ?"
+options:
+  - { id: a, text: "Laisser l'alignement se dégrader en silence et suivre la demande officieusement" }
+  - { id: b, text: "Défendre la vision parce que l'alignement est atteint" }
+  - { id: c, text: "Garder la vision actuelle en la revisitant par rapport à la demande changée, même si cela déstabilise temporairement l'alignement" }
+  - { id: d, text: "Mesurer la télésanté selon les indicateurs de l'ancienne vision" }
+explanation:
+  correct: "Garder la vision actuelle est un facteur facilitant explicite. Un alignement sur une vision périmée est un passif, le responsable la revisite donc par rapport à la demande actuelle."
+  wrong:
+    a: "Une dérive officieuse perd entièrement le bénéfice d'un pilotage partagé."
+    b: "Défendre un alignement périmé verrouille le projet sur le problème d'hier."
+    d: "D'anciens indicateurs étiquetteraient le succès de la télésanté comme un échec."

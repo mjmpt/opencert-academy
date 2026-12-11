@@ -1,0 +1,16 @@
+id: pmp-q-0189
+exam: pmp
+lang: fr
+scenario: "Une intervention sur un obstacle a été appliquée : des créneaux de test supplémentaires réservés. Deux semaines plus tard, les files persistent parce que la demande a triplé."
+question: "Quel facteur facilitant poursuit le travail ?"
+options:
+  - { id: a, text: "Déclarer l'obstacle clos à la première intervention" }
+  - { id: b, text: "Escalader au commanditaire comme résolu" }
+  - { id: c, text: "Arrêter le suivi après l'intervention" }
+  - { id: d, text: "Réévaluer continuellement que les obstacles, entraves et bloqueurs sont traités" }
+explanation:
+  correct: "Une réévaluation continuelle est explicite. Des interventions exigent une vérification par rapport à la demande actuelle, pas une clôture unique."
+  wrong:
+    a: "Une déclaration sans effet est le schéma d'échec."
+    b: "Des affirmations de résolution sans preuves trompent la gouvernance."
+    c: "Des obstacles non suivis reviennent en silence."

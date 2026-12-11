@@ -1,0 +1,16 @@
+id: pmp-q-0023
+exam: pmp
+lang: fr
+scenario: "Un propriétaire produit, une testeuse et un responsable de version dupliquent un travail d'approbation parce que personne ne sait qui possède la décision de version."
+question: "Quel facteur facilitant traite ceci ?"
+options:
+  - { id: a, text: "Déterminer un style de leadership" }
+  - { id: b, text: "Établir des rôles et responsabilités clairs au sein de l'équipe" }
+  - { id: c, text: "Donner une autorité générale à l'équipe" }
+  - { id: d, text: "Résoudre les problèmes à mesure qu'ils surgissent" }
+explanation:
+  correct: "Des rôles et responsabilités clairs retirent une propriété dupliquée. La décision de version exige un propriétaire nommé unique."
+  wrong:
+    a: "Le style n'assigne pas de droits de décision."
+    c: "Une autorité générale sans propriété nommée garde la duplication."
+    d: "Une résolution réactive laisse la structure brisée."

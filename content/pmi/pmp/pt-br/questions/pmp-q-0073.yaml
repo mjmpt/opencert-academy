@@ -1,0 +1,16 @@
+id: pmp-q-0073
+exam: pmp
+lang: pt-br
+scenario: "Uma equipe precisa recomendar uma abordagem de desenvolvimento para uma mudança de relatório regulatório. Os requisitos são fixados por lei, a auditoria precisa de um plano travado e os usuários validam apenas em datas legais."
+question: "Qual recomendação é a mais forte?"
+options:
+  - { id: a, text: "Planejamento preditivo com baselines formais, controle de mudanças e aceitação faseada contra datas regulatórias" }
+  - { id: b, text: "Híbrida com renegociação semanal do escopo" }
+  - { id: c, text: "Sem plano, responder aos e-mails do regulador conforme chegam" }
+  - { id: d, text: "Ágil pura com repriorização contínua" }
+explanation:
+  correct: "Requisitos legais fixos e baselines de auditoria pedem integração preditiva. Renegociar semanalmente violaria a premissa de conformidade."
+  wrong:
+    b: "Renegociar em híbrido um escopo fixo por lei cria caos de auditoria."
+    c: "Tratamento reativo falha prazos legais."
+    d: "Repriorização contínua não consegue travar uma baseline legal."

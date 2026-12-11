@@ -1,0 +1,37 @@
+---
+id: pmp-q-0156
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Transition validation shows operations lacks runbooks, trained staff, and supplier contacts for the new service. The project team declares phase success anyway."
+question: "Which closure enabler failed?"
+options:
+  - { id: a, text: "Validate readiness for transition (operations team or next phase) before concluding the project" }
+  - { id: b, text: "Conclude procurement activities" }
+  - { id: c, text: "Release project resources" }
+  - { id: d, text: "Obtain approval of completion" }
+answer: [a]
+explanation:
+  correct: "Transition readiness validation is explicit. Declaring success over unready operations exports project debt to service teams."
+  wrong:
+    b: "Procurement closure without operational readiness strands support."
+    c: "Resource release before readiness removes the people who could fix gaps."
+    d: "Approval obtained without readiness evidence is uninformed."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

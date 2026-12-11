@@ -1,0 +1,16 @@
+id: pmp-q-0160
+exam: pmp
+lang: de
+scenario: "Ressourcen werden am Tag nach der Inbetriebnahme freigegeben. Das empfangende Betriebsteam entdeckt, die einzigen Personen, die die Konfiguration verstehen, sind nun in anderen Projekten."
+question: "Welcher Abschlussbefähiger wurde misshandelt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Validieren Sie die Übergangsbereitschaft, einschließlich Wissens und Personal Kontinuität, bevor Sie Ressourcen abschließen und freigeben" }
+  - { id: b, text: "Schließen Sie Finanzkonten schneller ab" }
+  - { id: c, text: "Erzielen Sie Abschlussgenehmigung früher" }
+  - { id: d, text: "Heften Sie gelernte Lektionen früher ab" }
+explanation:
+  correct: "Bereitschaftsvalidierung umfasst menschliche Kontinuität. Vorzeitige Freigabe lässt den Betrieb genau so stranden, wie Übergangsprüfungen es verhindern sollen."
+  wrong:
+    b: "Finanzgeschwindigkeit überträgt keine Fähigkeit."
+    c: "Frühere Genehmigung ohne Bereitschaft verschlimmert das Stranden."
+    d: "Abgeheftete Lektionen besetzen den Betrieb nicht."

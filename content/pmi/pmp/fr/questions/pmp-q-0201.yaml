@@ -1,0 +1,16 @@
+id: pmp-q-0201
+exam: pmp
+lang: fr
+scenario: "Un risque est identifié, analysé comme élevé et traité par une atténuation. Trois mois plus tard, des déclencheurs suggèrent que la réponse ne fonctionne pas."
+question: "Quel facteur facilitant poursuit le cycle ?"
+options:
+  - { id: a, text: "Fermer le risque parce qu'une réponse a été planifiée" }
+  - { id: b, text: "Communiquer à nouveau l'analyse initiale" }
+  - { id: c, text: "Transférer le risque en silence aux opérations" }
+  - { id: d, text: "Surveiller et contrôler les risques : suivre l'efficacité des réponses et réanalyser à mesure que les déclencheurs évoluent" }
+explanation:
+  correct: "Surveiller et contrôler est continu. Des réponses planifiées exigent un suivi d'efficacité et une réanalyse quand des déclencheurs se déclenchent."
+  wrong:
+    a: "Planifier une réponse n'est pas contrôler un risque."
+    b: "Répéter une analyse périmée n'est pas surveiller."
+    c: "Un transfert silencieux abandonne la propriété de l'exposition."

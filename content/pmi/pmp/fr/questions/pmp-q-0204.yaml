@@ -1,0 +1,16 @@
+id: pmp-q-0204
+exam: pmp
+lang: fr
+scenario: "Les retours d'expérience sont utilisés : une liste de contrôle est mise à jour. La même erreur revient parce que la liste de contrôle vit là où les planificateurs ne la consultent jamais pendant l'estimation."
+question: "Quelle discipline d'amélioration est incomplète ?"
+options:
+  - { id: a, text: "Veiller à ce que les processus d'amélioration continue soient mis à jour et intégrés là où le travail se fait, puis vérifier l'effet" }
+  - { id: b, text: "Mettre à jour à nouveau la liste de contrôle avec davantage d'éléments" }
+  - { id: c, text: "Former plus durement les planificateurs" }
+  - { id: d, text: "Rapporter l'utilisation des retours comme achevée" }
+explanation:
+  correct: "Mettre à jour des processus d'amélioration doit atterrir là où le travail se fait et être vérifié. Une liste de contrôle que personne ne rencontre pendant l'estimation ne peut pas changer les résultats."
+  wrong:
+    b: "Davantage d'éléments dans une liste de contrôle invisible ne changent rien."
+    c: "Une formation sans intégration de processus se dégrade."
+    d: "Un achèvement revendiqué sans effet corrompt les indicateurs d'amélioration."

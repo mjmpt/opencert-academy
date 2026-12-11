@@ -1,0 +1,16 @@
+id: pmp-q-0046
+exam: pmp
+lang: pt-br
+scenario: "Um grupo diretor quer evidência de que as expectativas estão alinhadas antes de aprovar o financiamento da fase dois."
+question: "Qual evidência é a mais convincente?"
+options:
+  - { id: a, text: "O plano do projeto foi enviado por e-mail a todas as partes interessadas" }
+  - { id: b, text: "Nenhuma reclamação foi recebida neste trimestre" }
+  - { id: c, text: "Um documento de escopo assinado que ninguém discutiu" }
+  - { id: d, text: "Representantes das partes interessadas declaram expectativas compartilhadas para resultados, restrições e decisões da fase dois, na sala" }
+explanation:
+  correct: "Evidência de alinhamento são partes interessadas manifestando expectativas consistentes e se comprometendo pessoalmente, e não papel enviado ao silêncio."
+  wrong:
+    a: "Distribuir prova envio, não acordo."
+    b: "Silêncio pode significar desengajamento, não alinhamento."
+    c: "Assinaturas sem discussão escondem divergência."

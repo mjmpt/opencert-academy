@@ -1,0 +1,15 @@
+id: pmp-q-0121
+exam: pmp
+lang: es
+scenario: "Una revisión financiera debe anticipar problemas dos trimestres adelante en un proyecto intensivo en precio fijo."
+question: "¿Qué dos prácticas anticipan mejor los desafíos financieros? (Elija dos.)"
+options:
+  - { id: a, text: "Rastree la tasa de quema de reservas contra la materialización de riesgos" }
+  - { id: b, text: "Espere que las facturas revelen sobrecostos" }
+  - { id: c, text: "Suponga que el presupuesto aprobado absorbe toda varianza" }
+  - { id: d, text: "Pronostique costos comprometidos y exposición por contrato, no solo montos gastados" }
+explanation:
+  correct: "La exposición por compromisos y la tasa de quema de reservas son indicadores adelantados. Esperar facturas es rezagado y suponer absorción presupuestaria oculta el sobrecosto pronosticado."
+  wrong:
+    b: "Las facturas revelan el daño tras el compromiso."
+    c: "Suponer absorción desactiva el pronóstico."

@@ -1,0 +1,16 @@
+id: pmp-q-0145
+exam: pmp
+lang: it
+scenario: "Una programmazione di progetto confligge con una chiusura di fabbrica pianificata dalle operazioni. Nessun piano fa riferimento all'altro."
+question: "Quale abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Baseline della programmazione per primo" }
+  - { id: b, text: "Stimare i compiti" }
+  - { id: c, text: "Creare milestone" }
+  - { id: d, text: "Coordinare con altri progetti e operazioni nel preparare la programmazione" }
+explanation:
+  correct: "Coordinare con altri progetti e operazioni è esplicito. Le collisioni con chiusure sono fallimenti di coordinamento, non errori di stima."
+  wrong:
+    a: "Baseline di una programmazione in collisione blocca il conflitto."
+    b: "Le stime andavano bene. Il coordinamento con i vicini è fallito."
+    c: "Le milestone hanno causato il punto di collisione. Il coordinamento lo previene."

@@ -1,0 +1,16 @@
+id: pmp-q-0042
+exam: pmp
+lang: es
+scenario: "Una coordinadora júnior de proyectos podría beneficiarse de mentoría de una parte interesada senior que conoce las operaciones hospitalarias. La gerente ve valor de compromiso en ello."
+question: "¿Qué habilitador de alinear expectativas utiliza esto? (Elija una.)"
+options:
+  - { id: a, text: "Identificar expectativas de partes interesadas" }
+  - { id: b, text: "Facilitar discusiones para alinear expectativas" }
+  - { id: c, text: "Organizar y actuar sobre oportunidades de mentoría" }
+  - { id: d, text: "Categorizar a las partes interesadas" }
+explanation:
+  correct: "Actuar sobre oportunidades de mentoría es un habilitador explícito bajo alinear expectativas de partes interesadas, y construye capacidad y rapport juntos."
+  wrong:
+    a: "Las expectativas ya se comprendían. El acto es de desarrollo."
+    b: "La discusión alinea expectativas. La mentoría construye capacidad."
+    d: "La categorización es trabajo preliminar anterior. El acto del escenario es mentoría."

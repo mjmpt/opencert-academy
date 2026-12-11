@@ -1,0 +1,16 @@
+id: pmp-q-0061
+exam: pmp
+lang: it
+scenario: "Un progetto termina con un documento di lezioni apprese che nessuno legge. Sei mesi dopo un progetto sorella ripete lo stesso errore di stima."
+question: "Quale lezione sul trasferimento conoscenze si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Raccogliere conoscenza è insufficiente senza un ambiente e rituali che la muovano nelle decisioni future" }
+  - { id: b, text: "Gli errori di stima sono inevitabili" }
+  - { id: c, text: "La chiusura è il momento sbagliato per il lavoro sulle conoscenze" }
+  - { id: d, text: "I documenti equivalgono al trasferimento. L'errore è altrove" }
+explanation:
+  correct: "Il trasferimento è completo solo quando la conoscenza cambia la pratica futura. Senza rituali che portino le lezioni nella pianificazione, i documenti sono archivi, non trasferimento."
+  wrong:
+    b: "Errori ripetuti con cause note sono prevenibili."
+    c: "La chiusura è un momento chiave di trasferimento, ma il trasferimento deve anche vivere durante la consegna."
+    d: "Se i documenti equivalessero al trasferimento, l'errore ripetuto non sarebbe accaduto."

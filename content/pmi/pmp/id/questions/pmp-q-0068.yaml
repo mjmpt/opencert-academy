@@ -1,0 +1,16 @@
+id: pmp-q-0068
+exam: pmp
+lang: id
+scenario: "Transparansi diklaim nilai, tetapi subkontraktor mengetahui perubahan jadwal beberapa minggu setelah tim internal. Perencanaan mereka berulang kali gagal."
+question: "Fasilitator mana dilanggar?"
+options:
+  - { id: a, text: "Promosikan transparansi dan kolaborasi antar semua mitra pengiriman" }
+  - { id: b, text: "Definisikan strategi komunikasi" }
+  - { id: c, text: "Ciptakan laporan untuk sponsor" }
+  - { id: d, text: "Tetapkan loop umpan balik" }
+explanation:
+  correct: "Transparansi harus meluas antar sistem pengiriman. Notifikasi mitra terlambat langsung melanggar fasilitator transparansi."
+  wrong:
+    b: "Dokumen strategi tidak memperbaiki eksklusi mitra dalam praktik."
+    c: "Laporan sponsor adalah janji audiens berbeda."
+    d: "Loop umpan balik penting, tetapi skenario adalah penahanan satu arah."

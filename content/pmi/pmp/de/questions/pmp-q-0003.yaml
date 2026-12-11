@@ -1,0 +1,16 @@
+id: pmp-q-0003
+exam: pmp
+lang: de
+scenario: "Zwei Abteilungen behaupten, die Projektvision unterstütze entgegengesetzte Personalentscheidungen. Befragungen zeigen, dass jede Gruppe beim Auftakt ein anderes Versprechen zu geschützter Fachzeit hörte."
+question: "Was ist die Grundursache, die die Projektleitung adressieren soll? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Unzureichende Motivation des Teams" }
+  - { id: b, text: "Ein Versagen des Kommunikationswerkzeugs" }
+  - { id: c, text: "Ein Missverständnis der Vision, das in unterschiedlichen Auftaktversprechen wurzelt und zu Einzelheiten aufgeschlüsselt und neu vereinbart werden muss" }
+  - { id: d, text: "Widerstand gegen Wandel in beiden Abteilungen" }
+explanation:
+  correct: "Die ECO Aufgabe umfasst, Situationen aufzuschlüsseln, um die Grundursache eines Missverständnisses der Vision zu identifizieren. Unterschiedliche Versprechen beim Auftakt sind diese Grundursache."
+  wrong:
+    a: "Motivation folgt hier der Klarheit. Die Divergenz ist semantisch und vertraglich, und nicht eine Frage des Aufwands."
+    b: "Werkzeuge tragen Botschaften. Der Fehler ist Inhaltsdivergenz und nicht die Übermittlung."
+    d: "Beide Seiten als widerständig zu bezeichnen vermeidet die Prüfung, was jeder Seite tatsächlich versprochen wurde."

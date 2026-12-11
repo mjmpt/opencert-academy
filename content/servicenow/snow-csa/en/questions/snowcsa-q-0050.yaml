@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0050
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Virtual Agent topic must let users check ticket status without gathering five answers in one message."
+question: "Which topic design is correct?"
+options:
+  - { id: a, text: "Ask one question at a time, validate the ticket number early, and confirm the status at the end" }
+  - { id: b, text: "Collect ticket number, priority, caller, and assignment group in one opening prompt" }
+  - { id: c, text: "Open with a long menu of every possible service and let users pick silently" }
+  - { id: d, text: "Start the conversation only after users create a ticket describing the problem" }
+answer: [a]
+explanation:
+  correct: "Good topics ask stepwise questions, validate early, and confirm completion plainly."
+  wrong:
+    b: "Long opening forms cause abandonment and late validation failure."
+    c: "Silent menus without validation repeat the collection problem."
+    d: "Status checks must work for existing tickets, not require new ones."
+sources:
+  - url: https://www.servicenow.com/docs/r/conversational-interfaces/virtual-agent/create-virtual-agent-topic.html
+    title: "Creating a Virtual Agent topic (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create and modify Virtual Agent topics"]
+  - url: https://www.servicenow.com/docs/r/it-service-management/now-assist-for-it-service-management-itsm/itsm-va-prebuilt-topics.html
+    title: "ITSM Virtual Agent prebuilt topics (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Check the status of your IT ticket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

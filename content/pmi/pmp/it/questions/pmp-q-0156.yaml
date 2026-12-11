@@ -1,0 +1,16 @@
+id: pmp-q-0156
+exam: pmp
+lang: it
+scenario: "La validazione di transizione mostra che le operazioni mancano di runbook, personale formato e contatti fornitori per il nuovo servizio. Il team di progetto dichiara comunque successo di fase."
+question: "Quale abilitante di chiusura è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Validare la prontezza per la transizione, team operativo o fase successiva, prima di concludere il progetto" }
+  - { id: b, text: "Concludere attività di approvvigionamento" }
+  - { id: c, text: "Rilasciare risorse di progetto" }
+  - { id: d, text: "Ottenere approvazione del completamento" }
+explanation:
+  correct: "La validazione della prontezza alla transizione è esplicita. Dichiarare successo su operazioni non pronte esporta debito di progetto ai team di servizio."
+  wrong:
+    b: "La chiusura degli approvvigionamenti senza prontezza operativa blocca il supporto."
+    c: "Rilasciare risorse prima della prontezza rimuove le persone che potrebbero correggere le lacune."
+    d: "L'approvazione ottenuta senza prove di prontezza è non informata."

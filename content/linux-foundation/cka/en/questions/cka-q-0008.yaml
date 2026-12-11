@@ -1,0 +1,37 @@
+---
+id: cka-q-0008
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The admin.conf kubeconfig was copied for the team so everyone can administer the cluster."
+question: "Why is that practice dangerous?"
+options:
+  - { id: a, text: "Admin kubeconfig files expire in minutes" }
+  - { id: b, text: "The file grants unrestricted cluster administration to anyone holding a copy" }
+  - { id: c, text: "Kubeconfig files cannot be copied between machines" }
+  - { id: d, text: "Nodes reject copied kubeconfig files automatically" }
+answer: [b]
+explanation:
+  correct: "admin.conf is cluster root in file form. Copying it distributes unrestricted administration without identity accountability."
+  wrong:
+    a: "Kubeconfig credentials do not expire in minutes by default."
+    c: "Copied kubeconfigs work, which is exactly the risk."
+    d: "Nodes do not detect kubeconfig copying as a security event."
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+    title: "High-availability kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Highly Available topology"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

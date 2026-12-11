@@ -1,0 +1,16 @@
+id: pmp-q-0086
+exam: pmp
+lang: pt-br
+scenario: "No meio do projeto, uma parte interessada pede um recurso explicitamente excluído no acordo. A equipe debate se ele é melhoria ou crescimento indevido."
+question: "Qual artefato de escopo resolve o debate?"
+options:
+  - { id: a, text: "Disponibilidade orçamentária sozinha" }
+  - { id: b, text: "A voz mais alta de parte interessada" }
+  - { id: c, text: "A declaração de escopo acordada, com inclusões e exclusões, contra a qual o pedido é avaliado" }
+  - { id: d, text: "O entusiasmo da equipe pelo recurso" }
+explanation:
+  correct: "O escopo acordado, com exclusões explícitas, é a referência. Entusiasmo e orçamento não redefinem escopo por si só."
+  wrong:
+    a: "Orçamento disponível tenta o crescimento indevido sem acordo."
+    b: "Volume não é critério de escopo."
+    d: "Entusiasmo não é governança."

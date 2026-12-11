@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0076
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An executive expects the new agent to replace the entire service desk on launch day."
+question: "Which administrator framing sets a sane first scope?"
+options:
+  - { id: a, text: "Unlimited autonomous answers on every topic" }
+  - { id: b, text: "Autonomous action inside written bounds with excluded topics and human escalation" }
+  - { id: c, text: "A fixed menu bot renamed as an agent" }
+  - { id: d, text: "Manual drafting by agents for every reply" }
+answer: [b]
+explanation:
+  correct: "Agents plan and act inside guardrails. Scoped topics plus escalation make a first release succeed measurably."
+  wrong:
+    a: "Unlimited scope invites invention on contract and legal topics support fears."
+    c: "Menu bots lack reasoning and action chaining the agent concept promises."
+    d: "Manual drafting abandons the automation purpose entirely."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://www.salesforce.com/agentforce
+    title: "Agentforce (Salesforce)"
+    checked: 2026-12-11
+    expect: ["Agentforce", "autonomous"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

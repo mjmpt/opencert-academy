@@ -1,0 +1,16 @@
+id: pmp-q-0218
+exam: pmp
+lang: fr
+scenario: "Une revue externe est effectuée au lancement et résumée dans un rapport. Personne ne possède la surveillance continue de l'environnement pendant l'exécution."
+question: "Quelle lacune de facteur facilitant se montre au mois huit ?"
+options:
+  - { id: a, text: "Évaluer l'impact une fois" }
+  - { id: b, text: "Prioriser le backlog à la planification" }
+  - { id: c, text: "Revoir continuellement l'environnement externe pour des impacts sur le périmètre et le backlog" }
+  - { id: d, text: "Surveiller les changements au lancement" }
+explanation:
+  correct: "Une revue continuelle est le facteur continu. Des instantanés limités au lancement se dégradent exactement comme le montre le scénario."
+  wrong:
+    a: "Une évaluation unique ne peut pas suivre des environnements mouvants."
+    b: "Une priorisation de planification expire sans revue."
+    d: "La surveillance au lancement a eu lieu. La propriété de la fraîcheur, non."

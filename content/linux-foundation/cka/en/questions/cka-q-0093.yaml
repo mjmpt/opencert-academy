@@ -1,0 +1,36 @@
+---
+id: cka-q-0093
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A rightsizing decision is being prepared from monitoring data."
+question: "Which two practices make the decision sound? (Select two.)"
+options:
+  - { id: a, text: "Use sustained top readings over time rather than one sample" }
+  - { id: b, text: "Compare usage against both requests and limits before changing specs" }
+  - { id: c, text: "Set requests from the deployment day peak only forever" }
+  - { id: d, text: "Ignore allocated resources because top is enough" }
+answer: [a, b]
+explanation:
+  correct: "Sustained readings avoid peak distortion and request plus limit comparison anchors utilisation meaning."
+  wrong:
+    c: "Single peaks permanently overprovision after right-sizing decisions."
+    d: "Allocation footers predict surge pressure that snapshots hide."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

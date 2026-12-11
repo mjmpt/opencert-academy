@@ -1,0 +1,15 @@
+id: pmp-q-0014
+exam: pmp
+lang: id
+scenario: "Manajer proyek membangun ulang penanganan konflik setelah peluncuran gagal. Tim menginginkan lebih sedikit argumen berulang."
+question: "Dua tindakan mana yang terbaik menetapkan lingkungan itu? (Pilih dua.)"
+options:
+  - { id: a, text: "Larangan perselisihan dalam rapat pengiriman" }
+  - { id: b, text: "Rutekan setiap sengketa ke sponsor" }
+  - { id: c, text: "Sepakati dan terbitkan aturan dasar bersama untuk perselisihan dan keputusan" }
+  - { id: d, text: "Rotasikan fasilitator untuk rapat diperdebatkan dan catat item tak terselesaikan dengan pemilik" }
+explanation:
+  correct: "Aturan dasar plus penanganan terfasilitasi dengan pemilik tercatat menciptakan lingkungan yang digambarkan fasilitator. Melarang perselisihan menekan sinyal, dan merutekan semuanya ke atas membebani sponsor."
+  wrong:
+    a: "Melarang perselisihan menyembunyikan masalah sampai meledak."
+    b: "Rute sponsor terlalu lambat untuk konflik rutin."

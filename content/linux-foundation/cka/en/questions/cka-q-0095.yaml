@@ -1,0 +1,39 @@
+---
+id: cka-q-0095
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The previous instance logs for the api container must be fetched."
+question: "Type the kubectl logs flag retrieving previous container output: ____"
+options:
+  - { id: a, text: "--previous" }
+  - { id: b, text: "--last-logs" }
+  - { id: c, text: "--before-restart" }
+  - { id: d, text: "--prior" }
+answer: [a]
+accept:
+  - "--previous"
+explanation:
+  correct: "--previous selects logs from the previous container instance for crashloop diagnosis."
+  wrong:
+    b: "--last-logs is not the previous instance flag form."
+    c: "--before-restart is not a kubectl logs flag here."
+    d: "--prior is not the accepted flag spelling."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0061
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security review finds account defaults visible to the whole org beyond business intent."
+question: "Which sharing layer should be tightened in a planned window?"
+options:
+  - { id: a, text: "A single manual share on one record" }
+  - { id: b, text: "The homepage assignment" }
+  - { id: c, text: "Organisation wide defaults for the object" }
+  - { id: d, text: "List view column order" }
+answer: [c]
+explanation:
+  correct: "Defaults set the org wide baseline instantly for every record. They need windowed change with role tests."
+  wrong:
+    a: "Manual shares are exceptions. They cannot tighten an over wide baseline."
+    b: "Homepage assignments govern landing pages, not record defaults."
+    d: "Column order changes display, not access baselines."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/reports-dashboards-quick-look/learn-about-reports-and-dashboards
+    title: "Learn About Reports and Dashboards (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Learn About Reports and Dashboards", "running user"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

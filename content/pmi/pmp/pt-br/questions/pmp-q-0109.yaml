@@ -1,0 +1,16 @@
+id: pmp-q-0109
+exam: pmp
+lang: pt-br
+scenario: "Um fornecedor de preço fixo entrega exatamente à letra de uma especificação inadequada. O serviço é inútil. O comprador alega que o fornecedor falhou."
+question: "Qual lição de compras se aplica?"
+options:
+  - { id: a, text: "Verificar se os objetivos do acordo são atendidos e defini-los mensuravelmente antes da adjudicação; o tipo de contrato não pode resgatar resultados indefinidos" }
+  - { id: b, text: "Culpar é remédio suficiente" }
+  - { id: c, text: "Preço fixo garante adequação" }
+  - { id: d, text: "Fornecedores devem adivinhar necessidades não declaradas" }
+explanation:
+  correct: "Verificar objetivos do acordo exige objetivos definidos mensuravelmente na seleção. Conformidade literal com uma especificação ruim é falha de especificação."
+  wrong:
+    b: "Culpar sem objetivos definidos não tem base contratual."
+    c: "A forma de preço não garante adequação ao propósito."
+    d: "Adivinhação não é estratégia de compras."

@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0019
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A filter on a reference field built from display text stops matching after a record rename."
+question: "Which explanation is correct?"
+options:
+  - { id: a, text: "Renames delete the reference and the filter must use wildcards" }
+  - { id: b, text: "Display text is stored in the field and renames corrupt it permanently" }
+  - { id: c, text: "Reference fields store sys_id values, so conditions must be built on the field properly" }
+  - { id: d, text: "Filters on reference fields only work in the classic interface" }
+answer: [c]
+explanation:
+  correct: "Reference fields hold keys. Conditions built against the field survive label changes correctly."
+  wrong:
+    a: "Renames do not delete references. The stored key is unchanged."
+    b: "The display name is read through the reference, not stored as the value."
+    d: "Reference conditions work across interfaces when built on the field."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/t_CreatingFilters.html
+    title: "Create a filter in List (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create a filter to restrict what records appear in a list"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/t_SavingFilters.html
+    title: "Save and use filters in a list view (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["apply saved filters and edit or delete them"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

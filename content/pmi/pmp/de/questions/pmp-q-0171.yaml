@@ -1,0 +1,16 @@
+id: pmp-q-0171
+exam: pmp
+lang: de
+scenario: "Umfang ist vereinbart und baseliniert. Ein neuer Stakeholder besteht später darauf, ein Schulungsmodul sei offensichtlich eingeschlossen gewesen, obwohl die Umfangsbeschreibung Schulung ausdrücklich ausschließt."
+question: "Welche Reaktion im Umfangsmanagement ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Öffnen Sie die ganze Umfangsvereinbarung neu" }
+  - { id: b, text: "Fügen Sie Schulung still hinzu, um Konflikt zu vermeiden" }
+  - { id: c, text: "Nutzen Sie die vereinbarten Einschlüsse und Ausschlüsse, um den Wunsch als Änderung mit Wirkungsanalyse durch die Governance zu bewerten" }
+  - { id: d, text: "Bestreiten Sie, dass der Stakeholder je ein Stakeholder war" }
+explanation:
+  correct: "Vereinbarter Umfang mit Ausschlüssen ist die Referenz zur Bewertung neuer Wünsche als Änderungen. Stille Hinzufügung und vollständiges Neuöffnen umgehen beide die Umfangssteuerung."
+  wrong:
+    a: "Vollständiges Neuöffnen verwirft eine arbeitende Basislinie für einen Punkt."
+    b: "Stille Hinzufügung ist Umfangskriechen mit Wohlwollen Etikett."
+    d: "Den Stakeholderstatus zu bestreiten widerspricht dem Datensatz."

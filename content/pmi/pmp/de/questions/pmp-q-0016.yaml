@@ -1,0 +1,16 @@
+id: pmp-q-0016
+exam: pmp
+lang: de
+scenario: "Ein neues Teammitglied fragt, wie Konflikte in diesem Projekt behandelt werden sollen."
+question: "Auf welches Artefakt soll die Projektleitung zuerst zeigen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Projektcharta" }
+  - { id: b, text: "Die vereinbarten Spielregeln und Konfliktprinzipien, die dem Team kommuniziert wurden" }
+  - { id: c, text: "Das Risikoregister" }
+  - { id: d, text: "Nur die Retrospektivennotizen des letzten Monats" }
+explanation:
+  correct: "Spielregeln und kommunizierte Konfliktprinzipien sind die Arbeitsreferenz für den Umgang mit Uneinigkeiten."
+  wrong:
+    a: "Chartas autorisieren das Projekt. Sie regeln selten Besprechungskonflikte."
+    c: "Risiken listen Bedrohungen auf. Sie setzen keine Verhaltensnormen."
+    d: "Retrospektiven helfen, aber die vereinbarten Prinzipien kommen zuerst."

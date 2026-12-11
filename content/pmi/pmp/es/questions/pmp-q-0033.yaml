@@ -1,0 +1,16 @@
+id: pmp-q-0033
+exam: pmp
+lang: es
+scenario: "Una gerente de proyectos mapea a las partes interesadas solo por nombre de organización. Personal júnior asiste a cada taller mientras quienes realmente aprueban nunca aparecen."
+question: "¿Cuál es el defecto? (Elija una.)"
+options:
+  - { id: a, text: "El mapa tiene demasiadas organizaciones" }
+  - { id: b, text: "Los talleres son demasiado frecuentes" }
+  - { id: c, text: "Las partes interesadas son inherentemente incompromisables" }
+  - { id: d, text: "Al mapa le faltan personas nombradas con roles, necesidades y derechos de decisión" }
+explanation:
+  correct: "El compromiso necesita personas responsables, no etiquetas de organizaciones. La asistencia júnior sin mandato desperdicia el tiempo de ambas partes."
+  wrong:
+    a: "Cuarenta organizaciones pueden estar bien si se compromete a las personas nombradas."
+    b: "La frecuencia es secundaria frente a comprometer a las personas correctas."
+    c: "Las personas se comprometen cuando se les aborda en su rol y necesidad reales."

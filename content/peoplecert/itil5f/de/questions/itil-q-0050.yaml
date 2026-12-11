@@ -1,0 +1,16 @@
+id: itil-q-0050
+exam: itil5f
+lang: de
+scenario: "Während der Gestaltung erzeugt ein Team ein Dokument, das genau beschreibt, was der neue Service tun muss, und einen funktionierenden Prototyp, um ihn zu testen. Eine prüfende Person muss beide Artefakte benennen."
+question: "Welches Paar ist korrekt?"
+options:
+  - { id: a, text: "Vorfall und Ereignis" }
+  - { id: b, text: "Produktspezifikation und Produktprototyp" }
+  - { id: c, text: "Problem und bekannter Fehler" }
+  - { id: d, text: "Bereitstellung und Test" }
+explanation:
+  correct: "Gestaltungsarbeit definiert die Produktspezifikation und beweist sie mit einem Prototyp, bevor der volle Bau bindet."
+  wrong:
+    a: "Vorfälle und Ereignisse gehören zum Betrieb. Im Szenario ist noch nichts gültig."
+    c: "Probleme und bekannte Fehler beschreiben Fehlermuster. Sie sind keine Gestaltungsartefakte."
+    d: "Bereitstellung und Test geschehen später im Lebenszyklus."

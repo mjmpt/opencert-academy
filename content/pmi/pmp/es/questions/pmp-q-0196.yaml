@@ -1,0 +1,16 @@
+id: pmp-q-0196
+exam: pmp
+lang: es
+scenario: "Existe un plan de respuesta a riesgos para un riesgo clave de proveedor: calificar una segunda fuente. Pasan seis semanas y no ocurre ninguna actividad de calificación mientras la exposición crece."
+question: "¿Qué habilitador fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Ejecutar el plan de gestión de riesgos (llevar a cabo respuestas acordadas según el cronograma)" }
+  - { id: b, text: "Monitorear y controlar riesgos" }
+  - { id: c, text: "Mantener el registro de riesgos" }
+  - { id: d, text: "Comunicar el estado del riesgo" }
+explanation:
+  correct: "Ejecutar el plan es explícito. Las respuestas no implementadas dejan la exposición exactamente donde la encontró el análisis."
+  wrong:
+    b: "Monitorear detectaría la deriva, pero el defecto del escenario es la no ejecución."
+    c: "Mantener el registro registra el riesgo. No lo mitiga."
+    d: "Comunicar el estado informa la inacción con exactitud sin corregirla."

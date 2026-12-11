@@ -1,0 +1,15 @@
+id: pmp-q-0182
+exam: pmp
+lang: es
+scenario: "Una junta de cambios debe manejar un flujo de solicitudes sin convertirse en cuello de botella ni en sello de goma."
+question: "¿Qué dos prácticas gestionan y controlan mejor los cambios? (Elija dos.)"
+options:
+  - { id: a, text: "Decida por antigüedad del solicitante" }
+  - { id: b, text: "Agrupe todas las decisiones mensualmente independientemente de la urgencia" }
+  - { id: c, text: "Evalúe el impacto en alcance, cronograma, costo, riesgo y valor para cada solicitud antes de decidir" }
+  - { id: d, text: "Registre las decisiones con justificación y comunique el estado a solicitantes y equipos afectados" }
+explanation:
+  correct: "La evaluación de impacto más las decisiones registradas y comunicadas es la disciplina de control. Las decisiones por antigüedad y el agrupamiento rígido derrotan ambos el control proporcional."
+  wrong:
+    a: "La antigüedad no es análisis de impacto."
+    b: "El agrupamiento mensual retrasa cambios urgentes y apresura los complejos."

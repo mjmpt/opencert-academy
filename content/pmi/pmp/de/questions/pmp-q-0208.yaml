@@ -1,0 +1,16 @@
+id: pmp-q-0208
+exam: pmp
+lang: de
+scenario: "Wirkungsevaluierung zeigt, Nachtschicht Mitarbeitende werden zusätzliche Dateneingabe aufnehmen. Der Projektplan ignoriert den Befund. Moral und Fehlerraten der Nachtschicht verschlechtern sich."
+question: "Welcher Befähiger wurde verletzt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Evaluieren Sie die Wirkung organisatorischen Wandels auf das Projekt und bestimmen Sie erforderliche Maßnahmen" }
+  - { id: b, text: "Bewerten Sie Kultur nur bei der Initiierung" }
+  - { id: c, text: "Kommunizieren Sie den Wandel positiver" }
+  - { id: d, text: "Messen Sie die Adoption nach der Inbetriebnahme" }
+explanation:
+  correct: "Wirkungsevaluierung muss erforderliche Maßnahmen bestimmen. Eine klare Nachtschichtlast zu ignorieren verwandelt Analyse in Dekoration."
+  wrong:
+    b: "Anfängliche Bewertung ohne Maßnahmennachverfolgung verfehlt die Aufgabe."
+    c: "Positive Botschaft über eine echte Last züchtet Zynismus."
+    d: "Nachträgliche Messung dokumentiert Schaden, statt ihn zu verhindern."

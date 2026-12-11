@@ -1,0 +1,16 @@
+id: pmp-q-0002
+exam: pmp
+lang: it
+scenario: "Sei mesi dopo il rollout, un nuovo direttore di clinica eredita la dichiarazione di visione ma non sa dire come si applica a una disputa sui turni. La dichiarazione non è stata riesaminata dal lancio."
+question: "Quale azione mantiene al meglio corrente la visione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Chiedere allo sponsor di risolvere da solo la questione dei turni" }
+  - { id: b, text: "Rimuovere la dichiarazione di visione per evitare confusione" }
+  - { id: c, text: "Riemettere le slide originali di lancio a tutte le cliniche" }
+  - { id: d, text: "Rivisitare la visione con gli stakeholder chiave, collegarla alle decisioni correnti come i turni e aggiornare la formulazione dove la realtà si è mossa" }
+explanation:
+  correct: "Le visioni devono essere mantenute correnti. Rivisitarle con gli stakeholder e collegare la dichiarazione alle decisioni vive la mantiene utile."
+  wrong:
+    a: "L'escalation da sola non mantiene una visione condivisa."
+    b: "Rimuovere la visione distrugge lo strumento di coordinamento invece di mantenerlo."
+    c: "Le slide vecchie ripetono la formulazione obsoleta senza collegarla alla disputa corrente."

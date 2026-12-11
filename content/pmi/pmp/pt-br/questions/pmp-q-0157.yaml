@@ -1,0 +1,15 @@
+id: pmp-q-0157
+exam: pmp
+lang: pt-br
+scenario: "Um encerramento de fase está sendo executado corretamente pela primeira vez em um programa."
+question: "Quais duas atividades pertencem à conclusão do encerramento? (Escolha duas.)"
+options:
+  - { id: a, text: "Concluir a liquidação de compras, finanças e recursos contra registros" }
+  - { id: b, text: "Iniciar silenciosamente o escopo da próxima fase" }
+  - { id: c, text: "Apagar artefatos de trabalho para economizar armazenamento" }
+  - { id: d, text: "Lições aprendidas finais e síntese de retrospectiva arquivadas para fases futuras" }
+explanation:
+  correct: "Concluir o encerramento inclui explicitamente lições e retrospectivas, mais a conclusão de compras, finanças e recursos. Inícios silenciosos da próxima fase pulam a governança, e apagar destrói evidência de auditoria."
+  wrong:
+    b: "Continuação silenciosa ignora a governança de fase."
+    c: "Apagar quebra a rastreabilidade."

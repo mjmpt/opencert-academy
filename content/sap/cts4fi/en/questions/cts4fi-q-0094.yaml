@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0094
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An unfinished hall is settled into a building asset months before completion evidence exists."
+question: "What accounting consequence follows?"
+options:
+  - { id: a, text: "Depreciation commences prematurely and an unfinished asset is classified as completed" }
+  - { id: b, text: "No consequence arises because settlement timing never affects depreciation" }
+  - { id: c, text: "Acquisition costs increase automatically by the settlement amount twice" }
+  - { id: d, text: "The fiscal year closes automatically at settlement" }
+answer: [a]
+explanation:
+  correct: "Settlement timing decides depreciation commencement and balance sheet classification, so premature settlement starts charges on an asset that is not ready."
+  wrong:
+    b: "Timing matters precisely because settlement capitalises the project costs."
+    c: "Settlement transfers accumulated costs once into final assets."
+    d: "Year end closing is a separate sequence of periodic tasks."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

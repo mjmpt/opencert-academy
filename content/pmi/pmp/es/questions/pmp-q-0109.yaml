@@ -1,0 +1,16 @@
+id: pmp-q-0109
+exam: pmp
+lang: es
+scenario: "Un proveedor a precio fijo entrega exactamente al pie de la letra una especificación inadecuada. El servicio es inútil. El comprador afirma que el proveedor fracasó."
+question: "¿Qué lección de compras aplica? (Elija una.)"
+options:
+  - { id: a, text: "Verifique que los objetivos del acuerdo se cumplan y defínalos mediblemente antes de adjudicar; el tipo de contrato no puede rescatar resultados indefinidos" }
+  - { id: b, text: "La culpa es remedio suficiente" }
+  - { id: c, text: "El precio fijo garantiza aptitud" }
+  - { id: d, text: "Los proveedores deben adivinar necesidades no declaradas" }
+explanation:
+  correct: "Verificar los objetivos del acuerdo requiere objetivos definidos mediblemente en la selección. El cumplimiento literal de una mala especificación es un fracaso de especificación."
+  wrong:
+    b: "Culpar sin objetivos definidos carece de base contractual."
+    c: "La forma de precio no garantiza aptitud para el propósito."
+    d: "Adivinar no es una estrategia de compras."

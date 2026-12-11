@@ -1,0 +1,16 @@
+id: pmp-q-0165
+exam: pmp
+lang: de
+scenario: "Ein Sponsor fragt, was Erfolg für dieses Projekt in messbaren Begriffen bedeutet, bevor er die Phasenfinanzierung freigibt."
+question: "Welches Governanceelement beantwortet das direkt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Visionsaussage" }
+  - { id: b, text: "Das Risikoregister" }
+  - { id: c, text: "Der Kommunikationsplan" }
+  - { id: d, text: "Definierte Erfolgsmaße, errichtet in der Projekt Governance" }
+explanation:
+  correct: "Erfolgsmaße zu definieren ist ein Governancebefähiger. Finanzierungstore brauchen Maßdefinitionen und keine Bestrebungen."
+  wrong:
+    a: "Vision nennt Richtung. Maße nennen messbaren Erfolg."
+    b: "Risiken listen Bedrohungen und keine Erfolgsdefinitionen auf."
+    c: "Kommunikationspläne verteilen Information. Sie definieren keinen Erfolg."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0001
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital scheduling project has three slide decks in circulation. The sponsor defines success as fewer empty slots, clinic managers as shorter phone queues, and surgeons as protected theatre time. A proposed self-service booking feature splits the steering group."
+question: "What should the project manager do first to develop a common vision?"
+options:
+  - { id: a, text: "Write one shared vision statement with key stakeholders, test it against pending decisions, and keep it current as priorities shift" }
+  - { id: b, text: "Adopt the sponsor deck as the vision because the sponsor funds the project" }
+  - { id: c, text: "Poll the teams and average the three definitions into one compromise sentence" }
+  - { id: d, text: "Launch the booking feature and let usage prove the vision" }
+answer: [a]
+explanation:
+  correct: "A common vision is built with key stakeholders, promoted, kept current, and tested against live decisions. Shared ownership beats a single party deck or an averaged compromise."
+  wrong:
+    b: "Sponsor authority matters, but a vision imposed from one deck is not shared and will not steer disputed decisions."
+    c: "Averaging definitions hides the conflict instead of resolving what success means."
+    d: "Launching features before alignment spends money on a contested direction."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0098
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-9.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A trainee asks where a general ledger balance comes from in S/4HANA."
+question: "Which statement describes the document principle?"
+options:
+  - { id: a, text: "Every balance traces to saved documents with header and line items until archived" }
+  - { id: b, text: "Balances are stored as period totals without underlying documents" }
+  - { id: c, text: "Subledger documents live in a separate journal unrelated to the general ledger" }
+  - { id: d, text: "Only period end totals are retained for audit" }
+answer: [a]
+explanation:
+  correct: "SAP S/4HANA follows the document principle with a document saved for every business transaction, and subledger documents flow into the same journal through reconciliation accounts."
+  wrong:
+    b: "Period totals without documents would break traceability to transactions."
+    c: "The universal journal unifies subledger flows into general ledger lines."
+    d: "Documents remain complete units until archived, preserving audit evidence."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

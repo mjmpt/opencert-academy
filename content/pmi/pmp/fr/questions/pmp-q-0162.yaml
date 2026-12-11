@@ -1,0 +1,15 @@
+id: pmp-q-0162
+exam: pmp
+lang: fr
+scenario: "La gouvernance existe sur papier mais ne contient ni indicateurs de réussite ni seuils d'escalade. Les revues racontent l'activité pendant que le projet dérive."
+question: "Quels deux éléments de gouvernance sont absents ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Un comité de pilotage plus grand" }
+  - { id: b, text: "Des listes de tâches plus détaillées" }
+  - { id: c, text: "Des indicateurs de réussite définis pour le projet" }
+  - { id: d, text: "Des voies et des seuils d'escalade utilisant des actifs de processus organisationnels" }
+explanation:
+  correct: "Des indicateurs de réussite et des seuils d'escalade sont des facteurs facilitants explicites de gouvernance. De plus grands comités et de plus longues listes de tâches ne créent pas une gouvernance de décision."
+  wrong:
+    a: "La taille d'un comité ne définit ni la réussite ni l'escalade."
+    b: "Le détail des tâches est une gestion de livraison, pas une conception de gouvernance."

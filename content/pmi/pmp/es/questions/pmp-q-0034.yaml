@@ -1,0 +1,15 @@
+id: pmp-q-0034
+exam: pmp
+lang: es
+scenario: "Un programa debe reconstruir el compromiso después de que un susto por filtración de datos dañó la confianza con un grupo hospitalario."
+question: "¿Qué dos acciones reconstruyen mejor el compromiso? (Elija dos.)"
+options:
+  - { id: a, text: "Involucre a clínicos hospitalarios en el rediseño del flujo de datos afectado" }
+  - { id: b, text: "Mueva toda la comunicación solo a plantillas aprobadas por legal" }
+  - { id: c, text: "Reconozca la preocupación, comparta la evidencia y el plan de remediación y mantenga promesas pequeñas fechadas visiblemente" }
+  - { id: d, text: "Aumente la frecuencia de boletines hasta que cesen las quejas" }
+explanation:
+  correct: "Reconstruir la confianza combina evidencia transparente con involucramiento genuino en el rediseño. Los mensajes de volumen y la comunicación solo con plantillas evitan el involucramiento que restaura la confianza."
+  wrong:
+    b: "Las plantillas solas no pueden reconstruir la confianza en un flujo de datos dañado."
+    d: "Más boletines sin sustancia se leen como evasión."

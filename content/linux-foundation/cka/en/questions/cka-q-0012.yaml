@@ -1,0 +1,39 @@
+---
+id: cka-q-0012
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The supported upgrade path from the current version must be shown before applying."
+question: "Type the kubeadm command form displaying the upgrade plan: ____"
+options:
+  - { id: a, text: "kubeadm upgrade plan" }
+  - { id: b, text: "kubeadm version upgrade" }
+  - { id: c, text: "kubeadm plan upgrade" }
+  - { id: d, text: "kubectl upgrade version" }
+answer: [a]
+accept:
+  - "kubeadm upgrade plan"
+explanation:
+  correct: "kubeadm upgrade plan lists supported paths from the current version before any apply."
+  wrong:
+    b: "kubeadm version reports versions rather than upgrade paths in this form."
+    c: "plan upgrade word order is not the kubeadm subcommand form."
+    d: "kubectl has no cluster version upgrade planning command here."
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+    title: "High-availability kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Highly Available topology"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

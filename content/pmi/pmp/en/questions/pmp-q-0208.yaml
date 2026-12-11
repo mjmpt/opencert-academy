@@ -1,0 +1,37 @@
+---
+id: pmp-q-0208
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Impact evaluation shows night-shift staff will absorb extra data entry. The project plan ignores the finding. Night staff morale and error rates worsen."
+question: "Which enabler was violated?"
+options:
+  - { id: a, text: "Evaluate impact of organisational change on the project and determine required actions" }
+  - { id: b, text: "Assess culture at initiation only" }
+  - { id: c, text: "Communicate the change more positively" }
+  - { id: d, text: "Measure adoption after go-live" }
+answer: [a]
+explanation:
+  correct: "Impact evaluation must determine required actions. Ignoring a clear night-shift burden converts analysis into decoration."
+  wrong:
+    b: "Initial assessment without action follow-through fails the task."
+    c: "Positive messaging over a real burden breeds cynicism."
+    d: "Post-hoc measurement documents harm instead of preventing it."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

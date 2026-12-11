@@ -1,0 +1,16 @@
+id: pmp-q-0204
+exam: pmp
+lang: pt-br
+scenario: "Lições são utilizadas: uma lista de verificação é atualizada. O mesmo erro recorre porque a lista vive onde os planejadores nunca olham durante a estimativa."
+question: "Qual disciplina de melhoria está incompleta?"
+options:
+  - { id: a, text: "Ajudar a garantir que processos de melhoria contínua sejam atualizados e integrados onde o trabalho acontece, e então verificar o efeito" }
+  - { id: b, text: "Atualizar a lista de verificação de novo, com mais itens" }
+  - { id: c, text: "Treinar planejadores com mais dureza" }
+  - { id: d, text: "Relatar a utilização das lições como completa" }
+explanation:
+  correct: "Atualizar processos de melhoria precisa pousar onde o trabalho acontece e ser verificado. Uma lista que ninguém encontra durante a estimativa não consegue mudar resultados."
+  wrong:
+    b: "Mais itens em uma lista invisível não mudam nada."
+    c: "Treinar sem integração ao processo decai."
+    d: "Alegar conclusão sem efeito corrompe as métricas de melhoria."

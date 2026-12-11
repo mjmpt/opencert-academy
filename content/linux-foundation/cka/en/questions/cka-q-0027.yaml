@@ -1,0 +1,37 @@
+---
+id: cka-q-0027
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Deployment rollout stalls and kubectl rollout status times out."
+question: "What is the best first evidence source?"
+options:
+  - { id: a, text: "The ingress logs at the edge" }
+  - { id: b, text: "Deployment conditions plus pod events showing probe or pull failures" }
+  - { id: c, text: "Node CPU utilisation from top nodes" }
+  - { id: d, text: "StorageClass parameters for the pods" }
+answer: [b]
+explanation:
+  correct: "Stalled rollouts record progress conditions and pod level causes in events and describe output."
+  wrong:
+    a: "Edge logs show traffic effects after pods fail, not rollout causes."
+    c: "Node utilisation rarely explains a specific rollout stall first."
+    d: "Storage classes matter only if volume events appear in pod causes."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

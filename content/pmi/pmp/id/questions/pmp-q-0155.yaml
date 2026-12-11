@@ -1,0 +1,16 @@
+id: pmp-q-0155
+exam: pmp
+lang: id
+scenario: "Proyek tertutup pada tanggal terencana meski kriteria penerimaan tak terpenuhi. Sponsor menandatangani di bawah tekanan tenggat."
+question: "Disiplin penutupan mana dilanggar?"
+options:
+  - { id: a, text: "Peroleh persetujuan pemangku kepentingan (yang terjadi)" }
+  - { id: b, text: "Tentukan kriteria untuk berhasil tutup proyek atau fase sebelum simpulkan aktivitas penutupan" }
+  - { id: c, text: "Simpulkan pengadaan dan keuangan" }
+  - { id: d, text: "Selenggarakan retrospektif" }
+explanation:
+  correct: "Penentuan kriteria penutupan adalah eksplisit dan prior. Penutupan berbasis tanggal tanpa kriteria mengubah tekanan jadwal menjadi penyelesaian palsu."
+  wrong:
+    a: "Persetujuan tak terinformasi kriteria adalah tanda tangan, bukan tata kelola penutupan."
+    c: "Penutupan keuangan fase tak diterima mengunci kerugian."
+    d: "Retrospektif tidak mengganti kriteria penerimaan."

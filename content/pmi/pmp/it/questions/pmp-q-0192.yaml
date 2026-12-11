@@ -1,0 +1,16 @@
+id: pmp-q-0192
+exam: pmp
+lang: it
+scenario: "Un rischio, insolvenza del fornitore, si materializza in un problema, consegne mancate. Il team continua a gestirlo dentro il registro rischi con risposte al futuro."
+question: "Cosa c'è di sbagliato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Nulla. I registri possono contenere problemi" }
+  - { id: b, text: "Un rischio materializzato è ora un problema che necessita risoluzione collaborativa ora, mentre il registro traccia l'esposizione restante" }
+  - { id: c, text: "I problemi appartengono solo alle operazioni" }
+  - { id: d, text: "I problemi dei fornitori non possono essere eseguiti in escalation" }
+explanation:
+  correct: "Riconoscere la transizione rischio in problema è esplicito. La risoluzione problemi opera sull'impatto presente; la gestione rischi continua per l'esposizione restante."
+  wrong:
+    a: "La posizione nel registro non cambia il modo gestionale necessario."
+    c: "I problemi di progetto sono lavoro centrale Business Environment."
+    d: "Le vie di escalation esistono proprio per fallimenti dei fornitori."

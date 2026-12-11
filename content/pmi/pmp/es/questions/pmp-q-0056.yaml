@@ -1,0 +1,16 @@
+id: pmp-q-0056
+exam: pmp
+lang: es
+scenario: "Un equipo depende de un administrador que solo conoce la canalización de versiones. El riesgo de ausencia está señalado pero nada cambia."
+question: "¿Qué acción asegura mejor la transferencia de conocimiento? (Elija una.)"
+options:
+  - { id: a, text: "Empareje a un segundo ingeniero en las versiones, rote deberes y documente el manual de ejecución de la canalización con ensayos" }
+  - { id: b, text: "Pida al administrador que escriba algún día una página wiki" }
+  - { id: c, text: "Prohíba al administrador tomar licencias" }
+  - { id: d, text: "Grame un video de recorrido único" }
+explanation:
+  correct: "La transferencia necesita identificación del conocimiento crítico, recopilación mediante práctica emparejada y un entorno donde compartir sea rutinario. Un artefacto único sin ensayo rara vez transfiere habilidad."
+  wrong:
+    b: "La documentación algún día no ocurre bajo presión de entrega."
+    c: "Prohibir licencias crea fragilidad y resentimiento."
+    d: "El video solo no construye competencia operativa."

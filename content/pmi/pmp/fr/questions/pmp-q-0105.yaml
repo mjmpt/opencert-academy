@@ -1,0 +1,16 @@
+id: pmp-q-0105
+exam: pmp
+lang: fr
+scenario: "Deux projets partagent un environnement de test. Chaque plan suppose un usage exclusif. Des retards d'attente apparaissent sans propriétaire pour la contrainte partagée."
+question: "Quel facteur de ressources traite la capacité partagée ?"
+options:
+  - { id: a, text: "Laisser les projets se disputer l'environnement chaque jour" }
+  - { id: b, text: "Acheter un second environnement sans analyse" }
+  - { id: c, text: "Retirer les ressources partagées des plans" }
+  - { id: d, text: "Gérer et optimiser explicitement les besoins et la disponibilité des ressources partagées, avec des règles d'affectation" }
+explanation:
+  correct: "Des ressources partagées exigent une gestion explicite de la disponibilité et des règles d'affectation. Une dispute quotidienne recrée le conflit."
+  wrong:
+    a: "Des disputes quotidiennes gaspillent la ressource rare en contention."
+    b: "Un achat peut être juste, mais seulement après l'analyse d'optimisation que le scénario saute."
+    c: "Des ressources invisibles contraignent toujours la livraison."

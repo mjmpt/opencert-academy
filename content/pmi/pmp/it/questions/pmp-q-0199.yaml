@@ -1,0 +1,16 @@
+id: pmp-q-0199
+exam: pmp
+lang: it
+scenario: "Un rischio di sicurezza, scarsa sicurezza IT in un fornitore, sta nel registro senza responsabile di risposta. Il piano assumeva che il fornitore gestisca la sicurezza."
+question: "Quale azione abilitante è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Comunicare lo stato annualmente" }
+  - { id: b, text: "Eseguire risposte ai rischi per esposizione di sicurezza, inclusi requisiti di sicurezza del fornitore nel piano e controlli monitorati" }
+  - { id: c, text: "Lasciare del tutto i rischi fornitori ai fornitori" }
+  - { id: d, text: "Eliminare il rischio come esternalizzato" }
+explanation:
+  correct: "Eseguire il piano copre i rischi di sicurezza ovunque stiano. Esternalizzare l'attività non esternalizza la responsabilità sull'esposizione."
+  wrong:
+    a: "La comunicazione annuale non può governare esposizione attiva di sicurezza."
+    c: "La gestione da fornitore senza monitoraggio è speranza."
+    d: "Eliminare nasconde l'esposizione trattenuta."

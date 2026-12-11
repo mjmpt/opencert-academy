@@ -1,0 +1,16 @@
+id: pmp-q-0139
+exam: pmp
+lang: fr
+scenario: "Des données historiques de trois intégrations similaires et des repères de fournisseur existent. La nouvelle estimation les ignore tous et utilise un nombre rond issu d'une réunion."
+question: "Quel facteur facilitant a été sauté ?"
+options:
+  - { id: a, text: "Mettre le calendrier en base de référence" }
+  - { id: b, text: "Utiliser des repères et des données historiques dans l'estimation" }
+  - { id: c, text: "Estimer les tâches du projet" }
+  - { id: d, text: "Créer un calendrier de projet" }
+explanation:
+  correct: "Utiliser des repères et des données historiques est explicite. Des nombres ronds de réunion ne portent aucune preuve."
+  wrong:
+    a: "Mettre des conjectures en base de référence formalise une erreur."
+    c: "L'estimation a eu lieu, mais sans le facteur de preuve."
+    d: "Un calendrier construit sur des conjectures les hérite."

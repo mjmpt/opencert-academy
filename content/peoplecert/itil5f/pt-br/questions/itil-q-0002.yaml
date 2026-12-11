@@ -1,0 +1,16 @@
+id: itil-q-0002
+exam: itil5f
+lang: pt-br
+scenario: "Um portal de clínica permite que pacientes agendem consultas, mas o agendamento ainda falha em horários de pico porque a verificação de identidade por trás dele expira. Um relatório culpa a equipe do portal pela baixa utilidade."
+question: "Por que esse diagnóstico está errado? (Escolha uma.)"
+options:
+  - { id: a, text: "Utilidade significa disponibilidade, então a equipe do portal é dona da falha" }
+  - { id: b, text: "Utilidade é só sobre aparência, então a verificação de identidade é irrelevante" }
+  - { id: c, text: "Utilidade cobre o que o serviço possibilita ao consumidor, então uma verificação dependente que bloqueia o agendamento reduz a utilidade de toda a oferta de serviço" }
+  - { id: d, text: "Falhas de garantia nunca afetam a utilidade" }
+explanation:
+  correct: "Utilidade trata da adequação ao resultado do consumidor. Uma verificação de apoio que bloqueia o resultado reduz a utilidade mesmo quando as telas do portal parecem corretas."
+  wrong:
+    a: "Disponibilidade pertence à garantia. A utilidade pergunta se o consumidor consegue alcançar o resultado."
+    b: "Utilidade é adequação prática, não apresentação. A verificação bloqueada limita diretamente o que os consumidores podem fazer."
+    d: "Má garantia limita a utilidade real porque o resultado não pode ser alcançado com confiabilidade."

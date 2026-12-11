@@ -1,0 +1,15 @@
+id: pmp-q-0077
+exam: pmp
+lang: pt-br
+scenario: "Um plano integrado é redigido a partir de planos separados de equipes grampeados juntos. As dependências entre equipes são contraditórias, e o valor de negócio é afirmado, nunca verificado."
+question: "Quais duas ações de viabilizadores corrigem isso? (Escolha duas.)"
+options:
+  - { id: a, text: "Estimar esforço de trabalho e requisitos de recursos por componente contra o cronograma consolidado" }
+  - { id: b, text: "Publicar cada plano de equipe separadamente para preservar a autonomia" }
+  - { id: c, text: "Remover o plano consolidado e deixar as equipes se coordenarem sozinhas" }
+  - { id: d, text: "Avaliar planos consolidados quanto a dependências, lacunas e valor de negócio continuado" }
+explanation:
+  correct: "A avaliação consolidada de dependências, lacunas e valor, apoiada por estimativas de esforço e recursos, é a disciplina de planejamento integrado. Publicar separadamente e se coordenar sozinho recria o problema do grampeado."
+  wrong:
+    b: "Planos separados preservam exatamente as contradições encontradas."
+    c: "Auto-coordenação sem integração repete a falha."

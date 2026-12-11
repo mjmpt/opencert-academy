@@ -1,0 +1,16 @@
+id: pmp-q-0142
+exam: pmp
+lang: it
+scenario: "Gli story point sono raccolti per lavoro agile ma la programmazione integrata necessita date calendario per un treno di release condiviso."
+question: "Quale abilitante di programmazione colma questo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Programmare lavoro agile solo per barre di fase" }
+  - { id: b, text: "Ignorare le stime agili nell'integrazione" }
+  - { id: c, text: "Tradurre stime del team, milestone, dipendenze, story point, nella programmazione consolidata con milestone di release" }
+  - { id: d, text: "Convertire punti in giorni per fiat 1:1" }
+explanation:
+  correct: "Stimare compiti inclusi story point, poi consolidarli nella programmazione integrata, è l'abilitante nominato. Conversione punti giorni per fiat è fabbricazione."
+  wrong:
+    a: "Le barre di fase rappresentano male la consegna iterativa."
+    b: "Ignorare le stime disconnette il treno di release."
+    d: "La conversione 1:1 inventa dati di capacità."

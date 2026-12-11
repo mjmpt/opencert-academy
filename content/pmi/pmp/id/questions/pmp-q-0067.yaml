@@ -1,0 +1,16 @@
+id: pmp-q-0067
+exam: pmp
+lang: id
+scenario: "Regulator membutuhkan notifikasi insiden dalam dua jam, sedangkan tim internal lebih suka ringkasan harian. Kedua persyaratan ada hari ini."
+question: "Bagaimana perencanaan komunikasi harus memperlakukan ini?"
+options:
+  - { id: a, text: "Pilih saluran mana pun yang disukai tim" }
+  - { id: b, text: "Pahami kedua persyaratan pelaporan dan rancang aliran terpisah menghormati masing masing, dengan proses dukungan tata kelola" }
+  - { id: c, text: "Gunakan persyaratan lebih cepat untuk semuanya" }
+  - { id: d, text: "Gunakan persyaratan lebih lambat dan informasikan regulator kemudian" }
+explanation:
+  correct: "Memahami persyaratan pelaporan dan mendukung proses tata kelola berarti merancang aliran per kewajiban, bukan merata ratakannya."
+  wrong:
+    a: "Preferensi bukan kriteria kepatuhan."
+    c: "Satu kecepatan cocok semua baik membebani internal atau melanggar regulator."
+    d: "Notifikasi regulator terlambat melanggar persyaratan."

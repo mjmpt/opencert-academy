@@ -1,0 +1,15 @@
+id: pmp-q-0110
+exam: pmp
+lang: id
+scenario: "Strategi pengadaan harus mencakup pembangunan platform (inti stabil) plus dukungan lonjakan (permintaan volatil)."
+question: "Dua seleksi mana paling cocok? (Pilih dua.)"
+options:
+  - { id: a, text: "Harga tetap untuk dukungan lonjakan dengan jumlah estimasi" }
+  - { id: b, text: "Biaya plus fee tanpa pelaporan untuk keduanya" }
+  - { id: c, text: "Harga tetap untuk pembangunan platform stabil terhadap spesifikasi beku" }
+  - { id: d, text: "Waktu dan material dengan tarif backlog dibatasi untuk dukungan lonjakan" }
+explanation:
+  correct: "Mencocokkan bentuk kontrak dengan stabilitas lingkup adalah disiplin seleksi. Harga tetap lonjakan volatil mengundang gembung atau sengketa, dan biaya plus tak terlapor menghilangkan kontrol."
+  wrong:
+    a: "Harga lonjakan tetap menghargai ketidakpastian menghukum."
+    b: "Biaya plus tak terlapor menghilangkan perlindungan pembeli."

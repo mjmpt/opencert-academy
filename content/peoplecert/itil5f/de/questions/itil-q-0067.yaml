@@ -1,0 +1,16 @@
+id: itil-q-0067
+exam: itil5f
+lang: de
+scenario: "Ein Team bildet den Patientenfluss im Januar hervorragend ab. Bis Juni ist die Einschränkung zur Apotheke gewandert, aber Verbesserungsmittel zielen weiterhin auf den alten Engpass."
+question: "Welche fehlende Disziplin erklärt dies?"
+options:
+  - { id: a, text: "Die Abbildung war unnötig" }
+  - { id: b, text: "Management von Wertströmen: laufende Prüfung von Flusskennzahlen und Anpassung, wenn Einschränkungen wandern" }
+  - { id: c, text: "Karten sollten nur alle fünf Jahre neu gezeichnet werden" }
+  - { id: d, text: "Einschränkungen wandern niemals" }
+explanation:
+  correct: "Management hält den Strom geprüft und neu ausbalanciert. Abbildung allein veraltet, wenn sich Nachfrage und Kapazität verschieben."
+  wrong:
+    a: "Die Karte vom Januar war wertvoll. Ihr Missbrauch war das Versagen, aus ihr zu managen."
+    c: "Der Prüfrhythmus sollte zur Geschwindigkeit passen, mit der sich der Fluss ändert, in der Regel weit häufiger als Jahre."
+    d: "Wandernde Einschränkungen sind normal. Management existiert genau dafür."

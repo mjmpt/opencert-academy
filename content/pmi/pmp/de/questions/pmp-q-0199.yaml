@@ -1,0 +1,16 @@
+id: pmp-q-0199
+exam: pmp
+lang: de
+scenario: "Ein Sicherheitsrisiko, schlechte IT Sicherheit bei einem Lieferanten, sitzt im Register ohne Verantwortlichen für die Reaktion. Der Plan nahm an, der Lieferant handhabe Sicherheit."
+question: "Welche Befähigerhandlung ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Kommunizieren Sie den Status jährlich" }
+  - { id: b, text: "Führen Sie Risikoreaktionen für Sicherheitsexposition aus, einschließlich Anforderungen zur Lieferantensicherheit im Plan und überwachter Steuerungen" }
+  - { id: c, text: "Überlassen Sie Lieferantenrisiken vollständig den Lieferanten" }
+  - { id: d, text: "Löschen Sie das Risiko als ausgelagert" }
+explanation:
+  correct: "Den Plan auszuführen deckt Sicherheitsrisiken ab, wo immer sie sitzen. Die Tätigkeit auszulagern lagert die Verantwortung für Exposition nicht aus."
+  wrong:
+    a: "Jährliche Kommunikation kann aktive Sicherheitsexposition nicht regieren."
+    c: "Lieferantenhandhabung ohne Überwachung ist Hoffnung."
+    d: "Löschen verbirgt behaltene Exposition."

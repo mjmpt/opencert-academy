@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0119
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Password authentication was disabled in sshd_config before any key logins were tested. Administrators are locked out."
+question: "Which recovery discipline was violated?"
+options:
+  - { id: a, text: "Reloading sshd after config changes" }
+  - { id: b, text: "Prove key login in fresh sessions before disabling passwords, keeping a break-glass session open" }
+  - { id: c, text: "Setting PermitRootLogin prohibit-password earlier" }
+  - { id: d, text: "Using ed25519 instead of RSA" }
+answer: [b]
+explanation:
+  correct: "Order prevents self-lockout: install keys, prove fresh key logins, keep an existing session, then restrict passwords and reload."
+  wrong:
+    a: "Reload applies policy correctly. Sequencing was the failure."
+    c: "Root policy choice is separate from proof ordering."
+    d: "Key type does not rescue an unproven rollout."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ssh.1.html
+    title: "ssh manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Secure Shell", "remote"]
+  - url: https://man7.org/linux/man-pages/man8/sudo.8.html
+    title: "sudo manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["sudo", "user"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

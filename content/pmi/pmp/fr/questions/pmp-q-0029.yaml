@@ -1,0 +1,16 @@
+id: pmp-q-0029
+exam: pmp
+lang: fr
+scenario: "Un projet de migration de données énumère quarante parties prenantes dans un tableur sans analyse. Les invitations de réunion vont à tout le monde pour tout, et les approbateurs clés cessent d'assister."
+question: "Quelle première étape améliore le mieux l'engagement des parties prenantes ?"
+options:
+  - { id: a, text: "Identifier les parties prenantes, les analyser par besoin et influence et adapter l'engagement à chaque groupe" }
+  - { id: b, text: "Réduire la liste au seul commanditaire" }
+  - { id: c, text: "Tenir un grand lancement unique pour les quarante" }
+  - { id: d, text: "Envoyer le tableur par courriel aux quarante personnes plus souvent" }
+explanation:
+  correct: "Engager les parties prenantes commence par l'identification et l'analyse, puis l'adaptation de la communication et de l'engagement par groupe. Une liste non analysée produit un bruit uniforme."
+  wrong:
+    b: "Un engagement limité au commanditaire jette des approbateurs et des utilisateurs touchés."
+    c: "Un événement unique et grand ne peut pas s'adapter à quarante besoins distincts."
+    d: "Davantage de courriels à une liste non analysée aggrave la surcharge."

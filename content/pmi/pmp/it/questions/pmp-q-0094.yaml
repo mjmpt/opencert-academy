@@ -1,0 +1,16 @@
+id: pmp-q-0094
+exam: pmp
+lang: it
+scenario: "Restano due opzioni di consegna: costruire l'intera piattaforma poi lanciare, o lanciare una porzione ristretta a una regione. Le prove di valore sono sottili e la domanda incerta."
+question: "Quale abilitante guida la scelta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Identificare i componenti di valore" }
+  - { id: b, text: "Esaminare il valore aziendale durante tutto il progetto" }
+  - { id: c, text: "Valutare le opzioni di consegna per dimostrare valore" }
+  - { id: d, text: "Dare priorità al lavoro in base al valore" }
+explanation:
+  correct: "Valutare le opzioni di consegna per dimostrazione di valore è esplicito. La porzione ristretta verifica il valore prima con meno costo sommerso."
+  wrong:
+    a: "I componenti definiscono il valore. Lo scenario chiede la forma di consegna."
+    b: "L'esame continuo segue qualsiasi opzione sia scelta."
+    d: "La prioritizzazione ordina il lavoro. La valutazione delle opzioni sceglie la forma di consegna."

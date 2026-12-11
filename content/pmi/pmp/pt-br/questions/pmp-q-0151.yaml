@@ -1,0 +1,16 @@
+id: pmp-q-0151
+exam: pmp
+lang: pt-br
+scenario: "Artefatos são adaptados perfeitamente no planejamento: conjunto mínimo, formatos certos. No meio do projeto, uma demanda regulatória torna obsoleta metade do conjunto."
+question: "Qual viabilizador responde?"
+options:
+  - { id: a, text: "Parar de manter artefatos sob pressão" }
+  - { id: b, text: "Avaliar continuamente a eficácia da gestão de artefatos e readaptar conforme as necessidades mudam" }
+  - { id: c, text: "Defender a adaptação original como disciplina" }
+  - { id: d, text: "Adicionar os artefatos do regulador informalmente por e-mail" }
+explanation:
+  correct: "Avaliar continuamente a eficácia de artefatos é explícito. Adaptar é uma decisão viva, não um fóssil da época do planejamento."
+  wrong:
+    a: "Abandonar sob pressão destrói a evidência de status."
+    c: "Defender conjuntos obsoletos sacrifica a conformidade."
+    d: "Artefatos informais por e-mail falham em acessibilidade e auditoria."

@@ -1,0 +1,16 @@
+id: pmp-q-0209
+exam: pmp
+lang: pt-br
+scenario: "A avaliação de cultura encontra profundo orgulho na especialização manual. A liderança enquadra o sistema automatizado como substituto do julgamento. A resistência se organiza silenciosamente."
+question: "Qual estratégia de apoio à mudança cabe?"
+options:
+  - { id: a, text: "Determinar uso com respaldo disciplinar" }
+  - { id: b, text: "Anunciar que resistência é má conduta" }
+  - { id: c, text: "Adiar a comunicação até a entrada em operação" }
+  - { id: d, text: "Reenquadrar e envolver: posicionar a automação como remoção de carga rotineira, envolver especialistas no desenho do fluxo de trabalho e tratar medos de status explicitamente" }
+explanation:
+  correct: "Apoiar a mudança organizacional significa agir sobre achados de cultura: envolvimento, enquadramento honesto e preocupações de status tratadas diretamente."
+  wrong:
+    a: "Mandatos sobre medos de status não tratados entrincheiram a resistência."
+    b: "Enquadrar como má conduta escala um problema de cultura a problema de disciplina."
+    c: "Comunicação tardia garante resistência surpresa."

@@ -1,0 +1,39 @@
+---
+id: cka-q-0073
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Only one StorageClass may serve as the class used when PVCs omit storageClassName."
+question: "Type the default-class annotation key marking it: ____"
+options:
+  - { id: a, text: "storageclass.kubernetes.io/is-default-class" }
+  - { id: b, text: "storageclass/default: true" }
+  - { id: c, text: "provisioner/default" }
+  - { id: d, text: "class/is-default" }
+answer: [a]
+accept:
+  - "storageclass.kubernetes.io/is-default-class"
+explanation:
+  correct: "The is-default-class annotation on exactly one StorageClass designates fallback behaviour."
+  wrong:
+    b: "storageclass/default is not the annotation key grammar used by Kubernetes."
+    c: "provisioner/default is not a defined default marking annotation here."
+    d: "class/is-default is invented naming without platform effect."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

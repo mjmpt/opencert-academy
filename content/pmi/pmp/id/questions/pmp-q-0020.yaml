@@ -1,0 +1,16 @@
+id: pmp-q-0020
+exam: pmp
+lang: id
+scenario: "Arsitek senior mendominasi keputusan desain sementara insinyur junior berhenti mengusulkan ide. Kualitas turun karena kesalahan jelas tidak diangkat."
+question: "Respons kepemimpinan mana cocok?"
+options:
+  - { id: a, text: "Ratifikasi arsitek sebagai desainer tunggal untuk kecepatan" }
+  - { id: b, text: "Tentukan gaya kepemimpinan tepat untuk keadaan tim ini, beri anggota kewenangan, dan wakili suara spesialis lebih pendiam" }
+  - { id: c, text: "Rotasikan arsitek keluar proyek" }
+  - { id: d, text: "Tambah rapat peninjauan dipimpin arsitek" }
+explanation:
+  correct: "Gaya kepemimpinan harus cocok tim. Memberi anggota kewenangan dan mewakilkan suara lebih pendiam memulihkan penangkapan kesalahan yang hilang tim."
+  wrong:
+    a: "Kecepatan desainer tunggal menukar deteksi kesalahan."
+    c: "Penghapusan kehilangan keahlian bukan menyeimbangkan pengaruh."
+    d: "Lebih banyak rapat dipimpin arsitek memperdalam pola dominasi."

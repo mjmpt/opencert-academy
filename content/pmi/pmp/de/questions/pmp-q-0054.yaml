@@ -1,0 +1,16 @@
+id: pmp-q-0054
+exam: pmp
+lang: de
+scenario: "Ein Projekt schließt mit akzeptierten Lieferergebnissen, dennoch bewertet der Hauptkunde die Erfahrung schlecht, weil seine Erwartungen zum Supportübergang nie besprochen wurden."
+question: "Welcher Befähiger fehlte während der Lieferung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Besprechungen zur Einbindung der Stakeholder verwalten" }
+  - { id: b, text: "Kommunikationskanäle planen" }
+  - { id: c, text: "Richten Sie Ergebnisse an Kundenerwartungen aus und pflegen Sie sie, einschließlich Übergangserwartungen, durch das ganze Projekt hindurch" }
+  - { id: d, text: "Entwickeln Sie eine gemeinsame Vision nur beim Auftakt" }
+explanation:
+  correct: "Erwartungen zu verwalten deckt das ganze Leben ab, einschließlich wie Ergebnisse nach der Abnahme unterstützt werden. Auftaktvision allein managt Erwartungen in der Lieferphase nicht."
+  wrong:
+    a: "Einbindungsbesprechungen ohne Erwartungsinhalt verfehlen den Punkt."
+    b: "Kanäle trugen Botschaften. Ausrichtung der Ergebnisse fehlte."
+    d: "Vision setzte früh Richtung. Erwartungsmanagement schuldete kontinuierliche Ausrichtung."

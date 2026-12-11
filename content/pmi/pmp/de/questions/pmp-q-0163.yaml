@@ -1,0 +1,16 @@
+id: pmp-q-0163
+exam: pmp
+lang: de
+scenario: "Zwei Projekte teilen eine Plattform. Jedes hat seine eigene Governance mit widersprüchlichen Schwellen, sodass gemeinsame Entscheidungen zwischen Foren stocken."
+question: "Welche Governanceverbesserung passt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Eskalieren Sie alles an die Geschäftsführung" }
+  - { id: b, text: "Definieren Sie Governance, die den gemeinsamen Umfang spannt, mit einem Eskalationsweg für projektübergreifende Entscheidungen, festgehalten in organisatorischen Prozessvermögen" }
+  - { id: c, text: "Lassen Sie beide Foren Vetomacht behalten" }
+  - { id: d, text: "Entfernen Sie Governance aus gemeinsamen Entscheidungen" }
+explanation:
+  correct: "Governanceerrichtung umfasst Struktur und Eskalationsgestaltung, passend zur tatsächlichen Entscheidungslandschaft, einschließlich gemeinsamem Umfang."
+  wrong:
+    a: "Universelle Eskalation überlastet die Spitze und verlangsamt alles."
+    c: "Doppelveto garantiert Stocken."
+    d: "Ungeführte gemeinsame Entscheidungen scheitern standardmäßig."

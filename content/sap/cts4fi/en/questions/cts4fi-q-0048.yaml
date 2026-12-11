@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0048
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A receivable is adjusted but management calls it forgiven debt."
+question: "Which correction of understanding is required?"
+options:
+  - { id: a, text: "Adjustments and write-offs are identical outcomes" }
+  - { id: b, text: "Adjustments estimate loss while the legal claim remains outstanding" }
+  - { id: c, text: "Forgiveness happens at transfer automatically" }
+  - { id: d, text: "Allowances remove items from ageing" }
+answer: [b]
+explanation:
+  correct: "Value adjustments recognise expected loss through allowance accounts without extinguishing the receivable claim."
+  wrong:
+    a: "Write-offs finally clear irrecoverable amounts as distinct outcomes."
+    c: "Transfer posts valuation documents, not legal forgiveness."
+    d: "Adjusted items remain visible in doubtful accounts reviews."
+sources:
+  - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
+    title: "Managing Value Adjustments (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["flat-rate individual value adjustments for overdue receivables", "valuation run produces a valuation proposal"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0055
+exam: pmp
+lang: fr
+scenario: "Une ingénieure senior démissionne en milieu de projet. Une grande partie des connaissances de conception n'existe que dans sa tête et dans des fils de clavardage."
+question: "Quelles actions de transfert de connaissances viennent en premier ?"
+options:
+  - { id: a, text: "Restreindre son accès pour accélérer son départ" }
+  - { id: b, text: "Identifier les connaissances critiques pour le projet, les recueillir auprès de l'ingénieure et des artefacts, et favoriser le transfert avant son départ" }
+  - { id: c, text: "Embaucher un remplaçant et le laisser redécouvrir" }
+  - { id: d, text: "Tout documenter après la semaine de transfert" }
+explanation:
+  correct: "Veiller au transfert de connaissances commence par identifier les connaissances critiques et les recueillir pendant que la source est disponible, dans un environnement qui favorise le transfert."
+  wrong:
+    a: "Une restriction détruit le transfert dont vous avez besoin."
+    c: "Une redécouverte gaspille des mois et répète des erreurs."
+    d: "Après le départ, il est trop tard pour les connaissances tacites."

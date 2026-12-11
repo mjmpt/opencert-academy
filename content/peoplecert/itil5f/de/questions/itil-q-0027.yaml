@@ -1,0 +1,16 @@
+id: itil-q-0027
+exam: itil5f
+lang: de
+scenario: "Eine Führungskraft fragt, warum der Lebenszyklus acht Aktivitäten listet, wenn die alte Wertschöpfungskette fünf listete. Das Team verwechselt die beiden Modelle in einem Workshop."
+question: "Welche Aussage trennt sie korrekt?"
+options:
+  - { id: a, text: "Sie sind identische Modelle mit verschiedenen Namen" }
+  - { id: b, text: "Der Lebenszyklus beschreibt die Phasen, die ein Produkt oder Service über seine Existenz durchläuft. Die Wertschöpfungskette beschreibt Aktivitäten, die Nachfrage und Gelegenheit in Wert verwandeln" }
+  - { id: c, text: "Die Wertschöpfungskette ist nur für Lieferanten, der Lebenszyklus nur für Konsumenten" }
+  - { id: d, text: "Keines der Modelle bezieht sich auf den Betrieb" }
+explanation:
+  correct: "Phasen des Lebenszyklus verfolgen ein Angebot über seine Existenz. Aktivitäten der Wertschöpfungskette verwandeln Inputs in Wert, wann immer Nachfrage entsteht. Überschneidungen existieren, aber die Modelle beantworten verschiedene Fragen."
+  wrong:
+    a: "Ähnlicher Wortschatz verbirgt verschiedene Zwecke: Altern eines Angebots gegenüber Verwandlung von Nachfrage."
+    c: "Beide Modelle spannen Anbieter- und Konsumentenperspektiven auf."
+    d: "Betrieb ist eine Aktivität im Lebenszyklus und erhält Arbeit der Wertschöpfungskette zu Lieferung und Support."

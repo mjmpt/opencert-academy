@@ -1,0 +1,16 @@
+id: pmp-q-0008
+exam: pmp
+lang: fr
+scenario: "Pendant le lancement, un responsable de projet doit choisir comment ouvrir la discussion sur la vision avec onze parties prenantes qui détiennent quatre définitions différentes de la réussite."
+question: "Quelle ouverture est la plus efficace ?"
+options:
+  - { id: a, text: "Présenter la vision préférée du responsable pour ratification" }
+  - { id: b, text: "Veiller à une vision partagée avec les parties prenantes clés en recueillant d'abord leurs définitions de la réussite, puis en construisant une formulation commune" }
+  - { id: c, text: "Sauter les définitions et commencer par le plan de livraison" }
+  - { id: d, text: "Consigner les quatre définitions comme des visions également valides" }
+explanation:
+  correct: "Le premier facteur facilitant est de veiller à une vision partagée avec les parties prenantes clés. Recueillir les définitions d'abord fait remonter la divergence avant que la formulation ne soit fixée."
+  wrong:
+    a: "Présenter une vision achevée invite une ratification formelle, pas une appropriation."
+    c: "Des plans construits sur quatre définitions incorporent le conflit."
+    d: "Quatre visions parallèles sont l'énoncé du problème, pas la solution."

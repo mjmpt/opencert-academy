@@ -1,0 +1,15 @@
+id: pmp-q-0190
+exam: pmp
+lang: es
+scenario: "Una junta de programa revisa su registro de impedimentos con diecinueve elementos abiertos y ninguna prioridad."
+question: "¿Qué dos prácticas gestionan mejor los impedimentos? (Elija dos.)"
+options:
+  - { id: a, text: "Enumere cada molestia con igual peso" }
+  - { id: b, text: "Mantenga el registro privado para el equipo de entrega" }
+  - { id: c, text: "Evalúe el impacto y destaque los pocos impedimentos que amenazan objetivos, con propietarios nombrados de intervención" }
+  - { id: d, text: "Reevalúe los impedimentos abiertos con una cadencia fija y cierre solo ante eliminación verificada" }
+explanation:
+  correct: "El destaque basado en impacto con propietarios más la reevaluación por cadencia es la disciplina. Enumerar con peso igual y registros privados entierran bloqueos críticos."
+  wrong:
+    a: "El peso igual oculta a los pocos críticos."
+    b: "Los registros privados impiden la colaboración de partes interesadas en la resolución."

@@ -1,0 +1,16 @@
+id: pmp-q-0126
+exam: pmp
+lang: fr
+scenario: "Un projet d'appareils médicaux ne recueille aucune exigence de qualité au-delà des tests fonctionnels. Les preuves réglementaires et les normes d'utilisabilité remontent à l'audit et font échouer le produit."
+question: "Quel facteur facilitant a été manqué ?"
+options:
+  - { id: a, text: "Exécuter un plan de gestion de la qualité" }
+  - { id: b, text: "Mettre en œuvre une amélioration continue" }
+  - { id: c, text: "Recueillir les exigences de qualité pour les livrables du projet" }
+  - { id: d, text: "Planifier les processus et outils de qualité" }
+explanation:
+  correct: "Recueillir des exigences de qualité vient d'abord. Des exigences réglementaires et d'utilisabilité découvertes à l'audit étaient recueillables à la planification."
+  wrong:
+    a: "Exécuter un plan vide n'assure rien."
+    b: "Des cycles d'amélioration ne peuvent pas rattraper à peu de frais des exigences réglementaires manquantes."
+    d: "Des processus sans exigences assurent les mauvaises choses."

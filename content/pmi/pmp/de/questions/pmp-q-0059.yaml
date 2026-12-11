@@ -1,0 +1,16 @@
+id: pmp-q-0059
+exam: pmp
+lang: de
+scenario: "Eine Projektleitung inventarisiert kritisches Wissen vor einer wichtigen Übergabe."
+question: "Welcher Punkt gehört in dieses Inventar? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Regelungen zur Passwortweitergabe" }
+  - { id: b, text: "Büro Sitzplatzpräferenzen" }
+  - { id: c, text: "Eskalationswege des Lieferanten, Entwurfsentscheidungen mit Begründung und ungelöste Risikoauslöser" }
+  - { id: d, text: "Team Mittagessen Rotationen" }
+explanation:
+  correct: "Kritisches Wissen ist, was sich das Projekt nicht zu verlieren leisten kann: Entscheidungsbegründung, Eskalationswege und Risikoauslöser. Soziale Logistik und Zugangsdatenweitergabe gehören nicht dazu."
+  wrong:
+    a: "Zugangsdatenweitergabe ist eine Sicherheitsverletzung und kein Wissenstransfer."
+    b: "Sitzplatzpräferenzen sind kein kritisches Wissen."
+    d: "Mittagslogistik ist kein projektkritisches Wissen."

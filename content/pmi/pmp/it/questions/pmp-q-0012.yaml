@@ -1,0 +1,16 @@
+id: pmp-q-0012
+exam: pmp
+lang: it
+scenario: "Prima di una tesa selezione di un fornitore, il responsabile del progetto informa il team e gli stakeholder esterni su come i disaccordi saranno gestiti durante la valutazione."
+question: "Quale abilitante viene esercitato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Comunicare i principi di gestione dei conflitti al team e agli stakeholder esterni" }
+  - { id: b, text: "Sviluppare una visione comune" }
+  - { id: c, text: "Pianificare e gestire solo la comunicazione" }
+  - { id: d, text: "Rimuovere gli impedimenti" }
+explanation:
+  correct: "Informare gli stakeholder sui principi dei conflitti è un abilitante esplicito della gestione dei conflitti, svolto proattivamente prima che la tensione culmini."
+  wrong:
+    b: "Il lavoro sulla visione allinea gli obiettivi. Lo scenario riguarda il processo di disaccordo."
+    c: "La pianificazione della comunicazione è più ampia. L'atto specifico è comunicare i principi dei conflitti."
+    d: "La rimozione degli impedimenti mira ai blocchi. Questo è briefing sul processo."

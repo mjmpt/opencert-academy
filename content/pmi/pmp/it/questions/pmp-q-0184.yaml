@@ -1,0 +1,16 @@
+id: pmp-q-0184
+exam: pmp
+lang: it
+scenario: "Una modifica è respinta. Il richiedente argomenta rumorosamente in corridoio che il progetto ignora gli utenti. Nessuna motivazione fu registrata o condivisa."
+question: "Quale completamento abilitante di modifica è richiesto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Comunicare stato e motivazione delle decisioni così che i rifiuti siano compresi e verificabili" }
+  - { id: b, text: "Invertire il rifiuto per porre fine al conflitto" }
+  - { id: c, text: "Ignorare la pressione in corridoio" }
+  - { id: d, text: "Ripresentare solo l'analisi dell'impatto" }
+explanation:
+  correct: "Il controllo modifiche include comunicare le decisioni. La motivazione registrata rende il rifiuto governabile invece che personale."
+  wrong:
+    b: "Invertire sotto pressione insegna governance in corridoio."
+    c: "Ignorare la pressione lascia irrisolto il danno alla fiducia."
+    d: "Analisi senza decisione comunicata non cambia nulla."

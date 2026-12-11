@@ -1,0 +1,16 @@
+id: pmp-q-0188
+exam: pmp
+lang: es
+scenario: "Un retraso de proveedor se registra inicialmente como un riesgo. Luego incumple la fecha contractual y empieza a quemar margen a diario."
+question: "¿Qué habilitador dispara la acción? (Elija una.)"
+options:
+  - { id: a, text: "Reconozca cuándo un riesgo se convierte en problema, y luego colabore en la resolución con las partes interesadas relevantes" }
+  - { id: b, text: "Siga tratándolo como un riesgo futuro" }
+  - { id: c, text: "Espere la revisión de riesgos del próximo trimestre" }
+  - { id: d, text: "Oculte el retraso para proteger la relación con el proveedor" }
+explanation:
+  correct: "Reconocer la transición riesgo a problema y colaborar en la resolución es explícito. Un evento materializado e impactante es un problema ahora."
+  wrong:
+    b: "Tratar en futuro un daño presente desperdicia tiempo de respuesta."
+    c: "La cadencia trimestral no puede gobernar la quema diaria de margen."
+    d: "Ocultar retrasos destruye opciones de recuperación."

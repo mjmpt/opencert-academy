@@ -1,0 +1,36 @@
+---
+id: pmp-q-0052
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Quarterly expectation reviews are being designed for a managed service."
+question: "Which two practices best manage expectations over time? (Select two.)"
+options:
+  - { id: a, text: "Track satisfaction and expectation signals per customer group between formal reviews" }
+  - { id: b, text: "Reconfirm outcome commitments whenever behaviour or scope signals change" }
+  - { id: c, text: "Lock the original expectation baseline and forbid revisits" }
+  - { id: d, text: "Survey only when complaints arrive" }
+answer: [a, b]
+explanation:
+  correct: "Continuous monitoring plus reconfirmation when signals change keeps outcomes aligned. Frozen baselines and complaint-only surveys detect failure after it happens."
+  wrong:
+    c: "Frozen baselines mislead as reality moves."
+    d: "Complaint-triggered surveys are lagging indicators."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

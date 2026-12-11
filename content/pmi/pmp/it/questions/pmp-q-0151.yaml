@@ -1,0 +1,16 @@
+id: pmp-q-0151
+exam: pmp
+lang: it
+scenario: "Gli artefatti sono adattati perfettamente in pianificazione: insieme minimo, formati giusti. A metà progetto, una richiesta regolamentare rende obsoleta metà insieme."
+question: "Quale abilitante risponde? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Smettere di mantenere gli artefatti sotto pressione" }
+  - { id: b, text: "Valutare continuamente l'efficacia della gestione artefatti e riadattare man mano che i bisogni cambiano" }
+  - { id: c, text: "Difendere l'adattamento originale come disciplina" }
+  - { id: d, text: "Aggiungere informalmente via posta gli artefatti regolamentari" }
+explanation:
+  correct: "Valutare continuamente l'efficacia degli artefatti è esplicito. L'adattamento è una decisione viva, non un fossile da tempo di pianificazione."
+  wrong:
+    a: "L'abbandono sotto pressione distrugge le prove di stato."
+    c: "Difendere insiemi obsoleti sacrifica la conformità."
+    d: "Gli artefatti informali via posta falliscono accessibilità e audit."

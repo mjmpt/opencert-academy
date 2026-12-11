@@ -1,0 +1,16 @@
+id: pmp-q-0082
+exam: pmp
+lang: de
+scenario: "Eine Projektleitung schafft den integrierten Plan einmal, schön, und prüft dann nie neu die Ansatzpassung, wenn sich eine agile Komponente als auf vorausschauende Freigabezüge für Compliance angewiesen erweist."
+question: "Welcher Befähiger scheiterte im Laufe der Zeit? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bedarf bei der Initiierung bewerten" }
+  - { id: b, text: "Aufwand einmal schätzen" }
+  - { id: c, text: "Pflegen Sie den integrierten Plan, einschließlich Ansatzempfehlungen, wenn sich Belege ändern" }
+  - { id: d, text: "Schaffen Sie einen integrierten Projektmanagementplan" }
+explanation:
+  correct: "Pflege umfasst, Ansatzempfehlungen erneut zu prüfen, wenn sich Belege ändern. Ein statischer Plan zerfällt."
+  wrong:
+    a: "Die Bewertung bei der Initiierung war damals vermutlich stimmig."
+    b: "Schätzungen zu aktualisieren ist Teil der Pflege, aber die Ansatzpassung ist der Fehler im Szenario."
+    d: "Schaffen wurde getan. Pflege nicht."

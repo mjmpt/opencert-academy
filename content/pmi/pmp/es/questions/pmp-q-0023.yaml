@@ -1,0 +1,16 @@
+id: pmp-q-0023
+exam: pmp
+lang: es
+scenario: "Una propietaria de producto, una probadora y un gerente de versiones duplican el trabajo de aprobación porque nadie sabe quién posee la decisión de versión."
+question: "¿Qué habilitador aborda esto? (Elija una.)"
+options:
+  - { id: a, text: "Determine un estilo de liderazgo" }
+  - { id: b, text: "Establezca roles y responsabilidades claros dentro del equipo" }
+  - { id: c, text: "Otorgue al equipo autoridad general" }
+  - { id: d, text: "Resuelva problemas a medida que surjan" }
+explanation:
+  correct: "Los roles y responsabilidades claros eliminan la propiedad duplicada. La decisión de versión necesita un propietario nombrado único."
+  wrong:
+    a: "El estilo no asigna derechos de decisión."
+    c: "La autoridad general sin propiedad nombrada mantiene la duplicación."
+    d: "La resolución reactiva de problemas deja rota la estructura."

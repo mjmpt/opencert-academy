@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0077
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team hides a salary field by UI policy and calls the record secure for auditors."
+question: "Why is the claim wrong?"
+options:
+  - { id: a, text: "Policies cannot hide fields, so the salary field was actually visible all along" }
+  - { id: b, text: "Client side hiding guides display only, while access protection belongs to ACLs and server enforcement" }
+  - { id: c, text: "Auditors accept policy hiding when the field label is renamed" }
+  - { id: d, text: "Server rules cannot read hidden fields, so hiding is the strongest control available" }
+answer: [b]
+explanation:
+  correct: "Client scripts and policies optimise experience. They never protect unwanted access to data."
+  wrong:
+    a: "Policies can hide fields on forms. Visibility was achieved, protection was not."
+    c: "Renaming labels changes presentation, not access guarantees."
+    d: "Server enforcement reads stored values regardless of form visibility."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_CreateAUIPolicy.html
+    title: "Using UI policies (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Conditions are built with the condition builder"]
+  - url: https://www.servicenow.com/docs/r/xanadu/application-development/business-rules-classic/c_BusinessRules.html
+    title: "Classic Business rules (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["A business rule is a server-side script that runs when a record is displayed, inserted, updated, or deleted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

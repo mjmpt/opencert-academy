@@ -1,0 +1,16 @@
+id: pmp-q-0085
+exam: pmp
+lang: es
+scenario: "Una descomposición del alcance crea paquetes de trabajo, pero ningún paquete se remonta a las declaraciones acordadas de resultados. Los equipos entregan paquetes, los resultados permanecen faltantes."
+question: "¿Qué disciplina de alcance fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Añada más paquetes para cobertura" }
+  - { id: b, text: "Establezca la línea base del alcance más rápido" }
+  - { id: c, text: "Expanda el alcance para atrapar resultados faltantes" }
+  - { id: d, text: "Defina el alcance en términos de resultados y descompóngalo para que cada paquete se remonte al alcance acordado" }
+explanation:
+  correct: "Desarrollar y gestionar el alcance requiere una definición que las partes interesadas acuerden, y luego una descomposición que se remonte a ella. Los paquetes sin rastrear producen movimiento sin resultados."
+  wrong:
+    a: "La cantidad de cobertura no crea trazabilidad."
+    b: "La velocidad no corrige el vínculo faltante."
+    c: "Expandir empeora el vacío de trazabilidad."

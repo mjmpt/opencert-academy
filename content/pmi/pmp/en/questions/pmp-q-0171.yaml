@@ -1,0 +1,37 @@
+---
+id: pmp-q-0171
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Scope is agreed and baselined. A new stakeholder later insists a training module was obviously included, though the scope statement excludes training explicitly."
+question: "Which scope management response is correct?"
+options:
+  - { id: a, text: "Reopen the whole scope agreement" }
+  - { id: b, text: "Add training quietly to avoid conflict" }
+  - { id: c, text: "Use the agreed inclusions and exclusions to assess the request as a change, with impact analysis through governance" }
+  - { id: d, text: "Deny the stakeholder was ever a stakeholder" }
+answer: [c]
+explanation:
+  correct: "Agreed scope with exclusions is the reference for assessing new requests as changes. Quiet addition and wholesale reopening both bypass scope control."
+  wrong:
+    a: "Whole-scale reopening discards a working baseline for one item."
+    b: "Quiet addition is scope creep with goodwill branding."
+    d: "Denying stakeholder status conflicts with the record."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

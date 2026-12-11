@@ -1,0 +1,16 @@
+id: pmp-q-0112
+exam: pmp
+lang: es
+scenario: "La negociación contractual se delega por completo al equipo legal del proveedor que redacta los términos. El comprador firma un tope de responsabilidad por debajo de la exposición al riesgo del proyecto."
+question: "¿Qué habilitador fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Participe en negociaciones del acuerdo y determine una estrategia de negociación que proteja los objetivos" }
+  - { id: b, text: "Ejecute el plan de gestión de compras como está redactado" }
+  - { id: c, text: "Gestione proveedores tras la firma" }
+  - { id: d, text: "Planifique la estrategia de compras después" }
+explanation:
+  correct: "La participación en la negociación y su estrategia son habilitadores explícitos. Abdicar la redacción a la contraparte entrega la asignación de riesgos."
+  wrong:
+    b: "Ejecutar eficientemente un mal acuerdo todavía pierde."
+    c: "La gestión de proveedores no puede corregir fácilmente topes de responsabilidad firmados."
+    d: "La estrategia tras la firma es arqueología."

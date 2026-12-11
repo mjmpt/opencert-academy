@@ -1,0 +1,16 @@
+id: pmp-q-0028
+exam: pmp
+lang: es
+scenario: "Un equipo distribuido abarca seis zonas horarias. Las reuniones diarias favorecen el horario de la sede, los miembros remotos se desconectan y los defectos de sus regiones afloran tarde."
+question: "¿Qué ajuste de liderazgo encaja mejor? (Elija una.)"
+options:
+  - { id: a, text: "Mantenga el horario de la sede por control" }
+  - { id: b, text: "Apoye experiencias y contextos de trabajo variados, ajuste los rituales por equidad entre sitios y represente hacia arriba las restricciones de los miembros remotos" }
+  - { id: c, text: "Exija mudanza a la sede" }
+  - { id: d, text: "Reemplace a los miembros remotos con contrataciones locales" }
+explanation:
+  correct: "El liderazgo debe apoyar contextos variados y representar sus restricciones. La equidad en los rituales es una corrección práctica de liderazgo, no un privilegio."
+  wrong:
+    a: "El control de la sede es la causa de la desconexión."
+    c: "Las exigencias de mudanza ignoran la realidad laboral y el costo."
+    d: "Reemplazar destruye el conocimiento regional que el proyecto necesita."

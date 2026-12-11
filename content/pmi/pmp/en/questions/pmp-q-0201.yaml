@@ -1,0 +1,37 @@
+---
+id: pmp-q-0201
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A risk is identified, analysed as high, and responded to with mitigation. Three months later triggers suggest the response is not working."
+question: "Which enabler continues the cycle?"
+options:
+  - { id: a, text: "Close the risk because a response was planned" }
+  - { id: b, text: "Communicate the original analysis again" }
+  - { id: c, text: "Transfer the risk to operations silently" }
+  - { id: d, text: "Monitor and control risks: track response effectiveness and re-analyse as triggers evolve" }
+answer: [d]
+explanation:
+  correct: "Monitor and control is continuous. Planned responses need effectiveness tracking and re-analysis when triggers fire."
+  wrong:
+    a: "Planning a response is not controlling a risk."
+    b: "Repeating stale analysis is not monitoring."
+    c: "Silent transfer abandons exposure ownership."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0128
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "External failure costs (warranty claims 600,000) dwarf prevention spending (60,000). The team proposes cutting prevention further to save money."
+question: "Which quality economics apply?"
+options:
+  - { id: a, text: "Prevention is overhead. Cut it" }
+  - { id: b, text: "Cost of quality analysis shows external failure dominating; shift spend upstream to prevention and appraisal where total cost falls" }
+  - { id: c, text: "Quality costs only inspection matters" }
+  - { id: d, text: "Warranty is a sales problem, not quality cost" }
+answer: [b]
+explanation:
+  correct: "Cost of quality spans prevention, appraisal, internal failure, and external failure. External failure at ten times prevention signals upstream investment pays."
+  wrong:
+    a: "Cutting prevention when external failure dominates raises total cost."
+    c: "Inspection alone catches defects late at highest cost."
+    d: "Warranty claims are classic external failure costs."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

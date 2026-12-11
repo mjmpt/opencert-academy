@@ -1,0 +1,16 @@
+id: pmp-q-0177
+exam: pmp
+lang: it
+scenario: "Un dovere di sostenibilità richiede reporting trimestrale delle emissioni da parte dei fornitori. Due fornitori non possono produrre i dati nel formato richiesto."
+question: "Quale sequenza di conformità è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Dispensare informalmente dal dovere" }
+  - { id: b, text: "Riportare stime come dati misurati" }
+  - { id: c, text: "Rimuovere i fornitori senza analisi" }
+  - { id: d, text: "Determinare l'approccio per affrontare il bisogno: supportare i fornitori con modelli e tempistiche, eseguire escalation se incapaci e misurare l'avanzamento" }
+explanation:
+  correct: "La determinazione dell'approccio di conformità include metodi di supporto ed escalation dove manca capacità, con avanzamento misurato."
+  wrong:
+    a: "Le dispense informali non estinguono i doveri."
+    b: "Dati fabbricati sono peggiori di una lacuna dichiarata."
+    c: "Rimuovere senza analisi può rompere la consegna per un problema di formato correggibile."

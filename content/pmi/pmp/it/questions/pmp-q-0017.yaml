@@ -1,0 +1,16 @@
+id: pmp-q-0017
+exam: pmp
+lang: it
+scenario: "Un fornitore e un team interno disputano chi possiede un test di integrazione fallito. Entrambi i contratti assegnano i collaudi all'altra parte."
+question: "Quale passo gestionale risolve la fonte? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Lasciare fallire l'integrazione finché una parte cede" }
+  - { id: b, text: "Aggiungere tempo buffer e non dire nulla" }
+  - { id: c, text: "Eseguire escalation al legale prima di qualsiasi discussione" }
+  - { id: d, text: "Analizzare il contesto contrattuale, concordare una strategia di risoluzione e registrare responsabilità emendate con entrambe le parti" }
+explanation:
+  correct: "L'analisi della fonte mostra una lacuna di responsabilità contrattuale. Una strategia di risoluzione concordata e registrata fissa la proprietà in avanti."
+  wrong:
+    a: "Usare i fallimenti come leva spreca la finestra di consegna."
+    b: "Il buffer nasconde la lacuna finché il test successivo fallisce."
+    c: "L'escalation legale prima di un tentativo di risoluzione commerciale indurisce prematuramente le posizioni."

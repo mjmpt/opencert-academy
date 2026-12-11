@@ -1,0 +1,16 @@
+id: pmp-q-0115
+exam: pmp
+lang: zh-hans
+scenario: "一个项目执行其采购计划：招标发出、评估完成、授标签署、订单按期下达。"
+question: "演示了哪项赋能项？"
+options:
+  - { id: a, text: "管理和合同供应商" }
+  - { id: b, text: "执行采购管理计划" }
+  - { id: c, text: "规划采购" }
+  - { id: d, text: "选择合同类型" }
+explanation:
+  correct: "对照计划执行是具名的赋能项。规划和选择先于它。"
+  wrong:
+    a: "持续供应商管理在授标执行之后继续。"
+    c: "规划产出了计划。所示的是执行。"
+    d: "此处选择发生在执行步骤之内。"

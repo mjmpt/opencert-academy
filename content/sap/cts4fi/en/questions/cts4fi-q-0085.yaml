@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0085
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance needs book, tax, and IFRS values for the same machine in one asset record."
+question: "How are these valuation purposes separated?"
+options:
+  - { id: a, text: "By separate company codes for each purpose" }
+  - { id: b, text: "By two character numeric keys identifying depreciation areas" }
+  - { id: c, text: "By asset class numbers alone" }
+  - { id: d, text: "By posting keys on the acquisition document" }
+answer: [b]
+explanation:
+  correct: "Depreciation areas identified by two character numeric keys display different valuation approaches for identical assets by purpose."
+  wrong:
+    a: "Valuation purposes live in areas of one asset record, not separate legal codes."
+    c: "Classes group assets, while areas inside records carry the valuation split."
+    d: "Posting keys control line account types, not area valuation purposes."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

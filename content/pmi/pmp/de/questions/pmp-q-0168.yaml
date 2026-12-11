@@ -1,0 +1,16 @@
+id: pmp-q-0168
+exam: pmp
+lang: de
+scenario: "Eine neue Projektleitung muss Governance einrichten, bevor die Planung ernsthaft beginnt."
+question: "Durch welche Quelle soll Governance errichtet werden? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Organisatorische Prozessvermögen der Organisation, angepasst an das Projekt" }
+  - { id: b, text: "Persönliche Präferenz der Projektleitung" }
+  - { id: c, text: "Nur Vorlagen des Lieferanten" }
+  - { id: d, text: "E-Mails des letzten Projekts" }
+explanation:
+  correct: "Die ECO sagt, Governance wird durch organisatorische Prozessvermögen errichtet. Persönliche Improvisation und Lieferantenformulare bilden keine Organisationsgovernance."
+  wrong:
+    b: "Präferenz schafft inkonsistente Entscheidungsrechte."
+    c: "Lieferantenvorlagen dienen zuerst den Interessen des Lieferanten."
+    d: "E-Mail Archäologie ist kein Governancevermögen."

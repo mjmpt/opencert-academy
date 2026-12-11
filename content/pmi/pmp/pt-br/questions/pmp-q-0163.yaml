@@ -1,0 +1,16 @@
+id: pmp-q-0163
+exam: pmp
+lang: pt-br
+scenario: "Dois projetos compartilham uma plataforma. Cada um tem sua governança, com limites contraditórios, então decisões compartilhadas travam entre fóruns."
+question: "Qual melhoria de governança cabe?"
+options:
+  - { id: a, text: "Escalar tudo ao diretor executivo" }
+  - { id: b, text: "Definir governança que abranja o escopo compartilhado, com uma rota única de escalonamento para decisões entre projetos, registrada em ativos de processo organizacionais" }
+  - { id: c, text: "Deixar os dois fóruns manterem poder de veto" }
+  - { id: d, text: "Remover a governança das decisões compartilhadas" }
+explanation:
+  correct: "Estabelecer governança inclui estrutura e desenho de escalonamento ajustados à paisagem real de decisões, incluindo o escopo compartilhado."
+  wrong:
+    a: "Escalonamento universal sobrecarrega o topo e desacelera tudo."
+    c: "Veto duplo garante travamento."
+    d: "Decisões compartilhadas não governadas falham por padrão."

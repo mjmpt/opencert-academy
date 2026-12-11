@@ -1,0 +1,36 @@
+---
+id: pmp-q-0006
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A steering group must refresh a stale vision before a major procurement. Stakeholders are busy and sceptical of workshops."
+question: "Which two actions best develop a common vision here? (Select two.)"
+options:
+  - { id: a, text: "Ask each key stakeholder what success looks like in their own terms and surface differences" }
+  - { id: b, text: "Let the procurement team write the vision alone" }
+  - { id: c, text: "Draft a one-sentence vision from recent decisions and test it in the room" }
+  - { id: d, text: "Send a forty-page vision document for silent approval" }
+answer: [a, c]
+explanation:
+  correct: "Testing a draft against live decisions and surfacing each stakeholder meaning are the core enablers. Silent bulk approval and narrow authorship do not create shared understanding."
+  wrong:
+    b: "Narrow authorship reproduces the single-deck problem."
+    d: "Silent approval creates paper compliance, not commitment."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

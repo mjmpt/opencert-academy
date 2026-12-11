@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0062
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A house bank record is created for the operating euro account."
+question: "What relationship does the house bank model?"
+options:
+  - { id: a, text: "A vendor payment term agreement" }
+  - { id: b, text: "The company bank relationship holding currency bank accounts" }
+  - { id: c, text: "A customer credit limit facility" }
+  - { id: d, text: "A depreciation chart assignment" }
+answer: [b]
+explanation:
+  correct: "House banks represent company to bank relationships with accounts per currency and method."
+  wrong:
+    a: "Terms condition settlement timing between partners."
+    c: "Credit facilities evaluate customer exposure."
+    d: "Depreciation charts organise asset valuation areas."
+sources:
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
+    title: "Configuring the Payment Program (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Sending company codes", "tolerance days"]
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/executing-a-payment-run
+    title: "Executing a Payment Run (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["payment documents are created", "open items are cleared"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

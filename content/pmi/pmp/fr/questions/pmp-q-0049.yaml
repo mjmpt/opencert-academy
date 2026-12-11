@@ -1,0 +1,16 @@
+id: pmp-q-0049
+exam: pmp
+lang: fr
+scenario: "Un client attend des propositions mensuelles d'innovation comme partie de la valeur du service. L'équipe contractuelle croit que seuls les correctifs contractés sont dus. Le travail avance pendant que le ressentiment monte des deux côtés."
+question: "Quelle est la bonne action de gestion ?"
+options:
+  - { id: a, text: "Faire remonter et aligner les attentes divergentes par rapport à l'accord et aux objectifs, et consigner le résultat convenu" }
+  - { id: b, text: "Dire au client par courriel que son attente est fausse" }
+  - { id: c, text: "Escalader au juridique pour régler l'interprétation" }
+  - { id: d, text: "Ajouter discrètement des propositions pour garder le client heureux" }
+explanation:
+  correct: "La gestion des attentes aligne et maintient explicitement les résultats aux attentes du client. Faire remonter tôt la divergence bat une croissance silencieuse du périmètre ou un combat papier."
+  wrong:
+    b: "Une réfutation par courriel sans dialogue d'alignement durcit les positions."
+    c: "Un règlement juridique est plus lent et plus pauvre qu'un accord aligné."
+    d: "Des ajouts silencieux créent des obligations non financées."

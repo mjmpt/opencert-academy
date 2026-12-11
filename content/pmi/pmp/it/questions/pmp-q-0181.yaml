@@ -1,0 +1,16 @@
+id: pmp-q-0181
+exam: pmp
+lang: it
+scenario: "Una modifica approvata altera ambito e programmazione, ma i documenti di progetto mostrano ancora la vecchia baseline. I report contraddicono la realtà di consegna."
+question: "Quale abilitante manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Eseguire il controllo modifiche" }
+  - { id: b, text: "Comunicare lo stato delle modifiche" }
+  - { id: c, text: "Implementare la modifica" }
+  - { id: d, text: "Aggiornare la documentazione di progetto per riflettere le modifiche approvate" }
+explanation:
+  correct: "Aggiornare la documentazione per riflettere le modifiche è esplicito. Documenti obsoleti rendono sbagliata ogni decisione a valle."
+  wrong:
+    a: "Il controllo l'ha approvata. La documentazione non ha mai recuperato."
+    b: "La comunicazione di stato da documenti obsoleti disinformano."
+    c: "Implementare senza aggiornamento documentale diverge piano da realtà."

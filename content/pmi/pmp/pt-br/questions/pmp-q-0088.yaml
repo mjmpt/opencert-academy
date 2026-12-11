@@ -1,0 +1,15 @@
+id: pmp-q-0088
+exam: pmp
+lang: pt-br
+scenario: "Um projeto precisa reinicializar o escopo após três meses de deriva entre o patrocinador e a equipe de entrega."
+question: "Quais duas ações de escopo reconstruem o controle? (Escolha duas.)"
+options:
+  - { id: a, text: "Reafirmar o escopo definido em termos de resultados, com inclusões e exclusões" }
+  - { id: b, text: "Reobter o acordo das partes interessadas sobre o escopo reafirmado antes de re-baselinear" }
+  - { id: c, text: "Adicionar todo recurso pedido para encerrar discussões" }
+  - { id: d, text: "Congelar o escopo recusando toda solicitação de mudança para sempre" }
+explanation:
+  correct: "Definição reafirmada mais acordo renovado reconstrói a baseline de escopo. Adicionar tudo encerra o debate destruindo o controle, e congelar para sempre bloqueia mudança legítima."
+  wrong:
+    c: "Adicionar tudo é crescimento indevido institucionalizado."
+    d: "Congelamento eterno impede a adaptação necessária."

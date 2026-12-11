@@ -1,0 +1,16 @@
+id: pmp-q-0126
+exam: pmp
+lang: pt-br
+scenario: "Um projeto de dispositivo médico não reúne requisitos de qualidade além dos testes funcionais. Evidência regulatória e padrões de usabilidade emergem na auditoria e reprovam o produto."
+question: "Qual viabilizador foi perdido?"
+options:
+  - { id: a, text: "Executar um plano de gestão da qualidade" }
+  - { id: b, text: "Implementar melhoria contínua" }
+  - { id: c, text: "Reunir requisitos de qualidade para os entregáveis do projeto" }
+  - { id: d, text: "Planejar processos e ferramentas de qualidade" }
+explanation:
+  correct: "Reunir requisitos de qualidade vem primeiro. Requisitos regulatórios e de usabilidade descobertos na auditoria eram reuníveis no planejamento."
+  wrong:
+    a: "Executar um plano vazio não garante nada."
+    b: "Ciclos de melhoria não conseguem adaptar à posteriori requisitos regulatórios ausentes com barateza."
+    d: "Processos sem requisitos garantem as coisas erradas."

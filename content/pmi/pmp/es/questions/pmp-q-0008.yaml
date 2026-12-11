@@ -1,0 +1,16 @@
+id: pmp-q-0008
+exam: pmp
+lang: es
+scenario: "Durante el inicio, una gerente de proyectos debe elegir cómo abrir la discusión de visión con once partes interesadas que sostienen cuatro definiciones distintas de éxito."
+question: "¿Qué apertura es la más eficaz? (Elija una.)"
+options:
+  - { id: a, text: "Presente la visión preferida de la gerente para ratificación" }
+  - { id: b, text: "Ayude a asegurar una visión compartida con las partes interesadas clave obteniendo primero sus definiciones de éxito y luego construyendo una redacción común" }
+  - { id: c, text: "Omita las definiciones y empiece con el plan de entrega" }
+  - { id: d, text: "Registre las cuatro definiciones como visiones igualmente válidas" }
+explanation:
+  correct: "El primer habilitador es ayudar a asegurar una visión compartida con las partes interesadas clave. Obtener las definiciones primero aflora la divergencia antes de fijar la redacción."
+  wrong:
+    a: "Presentar una visión terminada invita a sellos de goma, no a propiedad."
+    c: "Los planes construidos sobre cuatro definiciones incorporan el conflicto."
+    d: "Cuatro visiones paralelas son el enunciado del problema, no la solución."

@@ -1,0 +1,36 @@
+---
+id: pmp-q-0121
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A finance review must anticipate problems two quarters ahead on a fixed-price-heavy project."
+question: "Which two practices best anticipate finance challenges? (Select two.)"
+options:
+  - { id: a, text: "Track reserve burn rate against risk materialisation" }
+  - { id: b, text: "Wait for invoices to reveal overruns" }
+  - { id: c, text: "Assume the approved budget absorbs all variance" }
+  - { id: d, text: "Forecast committed costs and exposure by contract, not only spent amounts" }
+answer: [a, d]
+explanation:
+  correct: "Commitment exposure and reserve burn rate are leading indicators. Invoice-waiting is lagging, and budget absorption assumption hides forecast overrun."
+  wrong:
+    b: "Invoices reveal damage after commitment."
+    c: "Assumed absorption disables forecasting."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

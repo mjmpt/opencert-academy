@@ -1,0 +1,16 @@
+id: pmp-q-0045
+exam: pmp
+lang: fr
+scenario: "Un exercice de catégorisation des parties prenantes place le directeur financier dans le même groupe que des utilisateurs logiciels occasionnels. Les plans d'engagement pour les deux deviennent inutiles."
+question: "Qu'est-ce qui a mal tourné ?"
+options:
+  - { id: a, text: "Les parties prenantes ont été groupées sans égard au rôle, à l'influence ou au type d'attentes, rendant l'adaptation impossible" }
+  - { id: b, text: "Les directeurs financiers ne peuvent pas être des parties prenantes" }
+  - { id: c, text: "Les utilisateurs ne devraient jamais être classés" }
+  - { id: d, text: "La catégorisation était trop détaillée" }
+explanation:
+  correct: "La catégorisation doit grouper par des similitudes significatives de rôle et d'attentes. Mélanger des parties prenantes dissemblables défait l'objet de l'exercice."
+  wrong:
+    b: "Les financeurs sont des parties prenantes centrales."
+    c: "Les utilisateurs sont des parties prenantes primaires. Le groupement doit respecter leurs besoins distincts."
+    d: "Le détail n'est pas le défaut. Un groupement sans sens l'est."

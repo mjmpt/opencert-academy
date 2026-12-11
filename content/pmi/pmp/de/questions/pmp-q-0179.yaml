@@ -1,0 +1,16 @@
+id: pmp-q-0179
+exam: pmp
+lang: de
+scenario: "Ein Änderungsantrag trifft per E-Mail bei der Projektleitung ohne Wirkungsanalyse ein. Die Projektleitung genehmigt ihn mündlich auf dem Flur."
+question: "Welcher Befähiger der Änderungssteuerung wurde verletzt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Genehmigte Änderungen schnell umsetzen" }
+  - { id: b, text: "Führen Sie den Änderungssteuerungsprozess aus: bewerten Sie die Wirkung, erzielen Sie ordentliche Genehmigung und halten Sie die Entscheidung fest" }
+  - { id: c, text: "Kommunizieren Sie den Status vorgeschlagener Änderungen" }
+  - { id: d, text: "Aktualisieren Sie die Dokumentation nach der Umsetzung" }
+explanation:
+  correct: "Den Änderungssteuerungsprozess auszuführen ist der erste Befähiger. Flurgenehmigung umgeht Wirkungsbewertung und festgehaltene Zuständigkeit."
+  wrong:
+    a: "Umsetzungsgeschwindigkeit legitimiert Umgehung nicht."
+    c: "Eine unbewertete Änderung zu kommunizieren verbreitet den Fehler."
+    d: "Dokumentation nachträglich hält ein vollendetes Faktum fest."

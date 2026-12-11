@@ -1,0 +1,16 @@
+id: pmp-q-0192
+exam: pmp
+lang: fr
+scenario: "Un risque (insolvabilité d'un fournisseur) se matérialise en un problème (des livraisons manquées). L'équipe continue de le gérer dans le registre des risques avec des réponses au futur."
+question: "Qu'est-ce qui cloche ?"
+options:
+  - { id: a, text: "Rien. Les registres peuvent contenir des problèmes" }
+  - { id: b, text: "Un risque matérialisé est désormais un problème exigeant une résolution collaborative maintenant, pendant que le registre suit l'exposition restante" }
+  - { id: c, text: "Les problèmes n'appartiennent qu'aux opérations" }
+  - { id: d, text: "Les problèmes de fournisseur ne peuvent pas être escaladés" }
+explanation:
+  correct: "Reconnaître qu'un risque devient un problème est explicite. La résolution de problèmes travaille sur un impact présent ; la gestion des risques continue pour l'exposition restante."
+  wrong:
+    a: "L'emplacement dans un registre ne change pas le mode de gestion requis."
+    c: "Les problèmes de projet sont un travail central de l'Environnement d'affaires."
+    d: "Des voies d'escalade existent précisément pour les échecs de fournisseurs."

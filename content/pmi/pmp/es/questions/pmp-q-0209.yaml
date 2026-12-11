@@ -1,0 +1,16 @@
+id: pmp-q-0209
+exam: pmp
+lang: es
+scenario: "La evaluación cultural encuentra profundo orgullo en la experiencia manual. El liderazgo enmarca el sistema automatizado como reemplazo del juicio. La resistencia se organiza silenciosamente."
+question: "¿Qué estrategia de apoyo al cambio encaja? (Elija una.)"
+options:
+  - { id: a, text: "Mande el uso con respaldo disciplinario" }
+  - { id: b, text: "Anuncie que la resistencia es mala conducta" }
+  - { id: c, text: "Aplace la comunicación hasta la salida en vivo" }
+  - { id: d, text: "Reencuadre e involucre: posicione la automatización como eliminación de carga rutinaria, involucre a expertos en el diseño del flujo y trate explícitamente los temores de estatus" }
+explanation:
+  correct: "Apoyar el cambio organizacional significa actuar sobre los hallazgos culturales: involucramiento, encuadre honesto y preocupaciones de estatus tratadas directamente."
+  wrong:
+    a: "Los mandatos sobre temores de estatus sin tratar atrincheran la resistencia."
+    b: "Enmarcar como mala conducta escala un problema cultural a un problema disciplinario."
+    c: "Comunicar tarde garantiza resistencia por sorpresa."

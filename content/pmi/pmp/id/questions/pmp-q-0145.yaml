@@ -1,0 +1,16 @@
+id: pmp-q-0145
+exam: pmp
+lang: id
+scenario: "Jadwal proyek bertabrakan dengan penutupan pabrik direncanakan operasi. Tidak ada rencana merujuk lain."
+question: "Fasilitator mana berlaku?"
+options:
+  - { id: a, text: "Baseline jadwal dulu" }
+  - { id: b, text: "Estimasi tugas" }
+  - { id: c, text: "Ciptakan tonggak" }
+  - { id: d, text: "Koordinasikan dengan proyek lain dan operasi saat siapkan jadwal" }
+explanation:
+  correct: "Koordinasi dengan proyek lain dan operasi adalah eksplisit. Tabrakan penutupan adalah kegagalan koordinasi, bukan kesalahan estimasi."
+  wrong:
+    a: "Membaseline jadwal bertabrakan mengunci konflik."
+    b: "Estimasi baik. Koordinasi tetangga gagal."
+    c: "Tonggak menyebabkan titik tabrakan. Koordinasi mencegahnya."

@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0045
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Four disks are listed. The administrator must partition the empty 200 GB disk, not the 500 GB system disk."
+question: "Which first verification prevents catastrophe?"
+options:
+  - { id: a, text: "Check the largest disk size" }
+  - { id: b, text: "Enumerate devices with sizes and mountpoints, then confirm the empty 200 GB target identity" }
+  - { id: c, text: "Start parted on the first device listed" }
+  - { id: d, text: "Format first and partition later" }
+answer: [b]
+explanation:
+  correct: "Device identity by size and emptiness must be proven before any table write. Wrong-device writes are irreversible."
+  wrong:
+    a: "Largest-disk heuristics aim at the wrong disk here."
+    c: "Blind order assumes enumeration order equals intent."
+    d: "Formatting before partitioning is the wrong sequence entirely."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["list block devices", "tree"]
+  - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
+    title: "RHCSA exam EX200 (Red Hat)"
+    checked: 2026-12-11
+    expect: ["performance-based", "configurations must persist after reboot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

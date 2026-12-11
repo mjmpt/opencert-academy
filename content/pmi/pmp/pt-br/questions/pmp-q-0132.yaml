@@ -1,0 +1,16 @@
+id: pmp-q-0132
+exam: pmp
+lang: pt-br
+scenario: "Requisitos de sustentabilidade exigem hospedagem de baixo consumo de energia. O plano de qualidade trata o consumo de energia como detalhe de operações fora do escopo de qualidade."
+question: "Qual ênfase do ECO de 2026 se aplica?"
+options:
+  - { id: a, text: "Gerenciar custo da qualidade e sustentabilidade juntos dentro do planejamento de qualidade" }
+  - { id: b, text: "Qualidade cobre apenas defeitos, sustentabilidade é separada para sempre" }
+  - { id: c, text: "Sustentabilidade pertence apenas a compras" }
+  - { id: d, text: "Ignorar energia até a auditoria" }
+explanation:
+  correct: "O ECO de 2026 coloca sustentabilidade dentro da gestão da qualidade, ao lado do custo da qualidade. Desempenho de energia é uma característica de qualidade aqui."
+  wrong:
+    b: "Pensamento em silos recria a falha que a atualização trata."
+    c: "Compras tratam suprimento. Qualidade é dona de características incluindo sustentabilidade."
+    d: "Descobrir tarde na auditoria é o caminho caro."

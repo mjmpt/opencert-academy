@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0015
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A vendor invoice entry screen lacks the reference number field."
+question: "Which document type property can make that header field required?"
+options:
+  - { id: a, text: "Allowed account types section" }
+  - { id: b, text: "Control data required field settings for reference and header text" }
+  - { id: c, text: "Number range interval type internal or external" }
+  - { id: d, text: "Reversal document type assignment" }
+answer: [b]
+explanation:
+  correct: "Header control data selects whether reference number and header text are required at entry."
+  wrong:
+    a: "Account types restrict line combinations, not header field requirement."
+    c: "Assignment mode governs who proposes numbers."
+    d: "Reversal types govern correction proposals."
+sources:
+  - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
+    title: "Explaining Document Types in FI (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["document number range defines", "configured at the company code level"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

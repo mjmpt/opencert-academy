@@ -1,0 +1,37 @@
+---
+id: pmp-q-0111
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A supplier chronically misses response targets while invoices arrive in full. Nobody has evaluated performance against the agreement."
+question: "Which enabler is missing?"
+options:
+  - { id: a, text: "Verify objectives met at closure only" }
+  - { id: b, text: "Evaluate vendor performance" }
+  - { id: c, text: "Plan procurement" }
+  - { id: d, text: "Select contract types" }
+answer: [b]
+explanation:
+  correct: "Evaluating vendor performance during delivery, not only at closure, is explicit. Early evaluation enables correction while leverage remains."
+  wrong:
+    a: "Closure-only verification forfeits correction."
+    c: "Planning happened at award. Performance was never checked."
+    d: "Type choice is past. Current defect is unevaluated performance."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0124
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Spend tracking was planned only at phase ends. A cost leak runs for four months before the first checkpoint sees it."
+question: "Which enabler failed?"
+options:
+  - { id: a, text: "Plan spend tracking throughout the project life cycle" }
+  - { id: b, text: "Analyse financial needs" }
+  - { id: c, text: "Plan financial reporting at closure" }
+  - { id: d, text: "Manage reserves" }
+answer: [a]
+explanation:
+  correct: "Tracking throughout the life cycle is explicit. End-only checkpoints guarantee late detection."
+  wrong:
+    b: "Needs analysis set funding. Tracking rhythm failed."
+    c: "Closure reporting is archaeology."
+    d: "Reserves were intact. The leak was invisible."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

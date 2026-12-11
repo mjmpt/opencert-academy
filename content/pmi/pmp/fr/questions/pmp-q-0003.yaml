@@ -1,0 +1,16 @@
+id: pmp-q-0003
+exam: pmp
+lang: fr
+scenario: "Deux départements affirment que la vision du projet soutient des décisions de personnel opposées. Des entretiens montrent que chaque groupe a entendu une promesse différente au lancement au sujet du temps de spécialisation protégé."
+question: "Quelle est la cause racine que le responsable de projet doit traiter ?"
+options:
+  - { id: a, text: "Une motivation d'équipe insuffisante" }
+  - { id: b, text: "Un échec d'outil de communication" }
+  - { id: c, text: "Un malentendu de la vision ancré dans des promesses de lancement différentes, qui doit être décomposé en éléments précis et reconvenu" }
+  - { id: d, text: "Une résistance au changement des deux départements" }
+explanation:
+  correct: "La tâche du plan de contenu d'examen inclut la décomposition des situations pour identifier la cause racine d'un malentendu de la vision. Des promesses différentes au lancement sont cette cause racine."
+  wrong:
+    a: "La motivation suit ici la clarté. La divergence est sémantique et contractuelle, pas un effort."
+    b: "Les outils portent des messages. Le défaut est une divergence de contenu, pas de livraison."
+    d: "Étiqueter les deux côtés résistants évite d'examiner ce qui a réellement été promis à chacun."

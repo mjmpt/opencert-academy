@@ -1,0 +1,15 @@
+id: pmp-q-0150
+exam: pmp
+lang: fr
+scenario: "Une revue de statut doit réconcilier des affirmations contradictoires de la livraison, de la finance et des fournisseurs."
+question: "Quelles deux pratiques évaluent le mieux le statut ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Rapporter la moyenne des affirmations contradictoires" }
+  - { id: b, text: "Laisser chaque source rapporter séparément à la gouvernance" }
+  - { id: c, text: "Réconcilier les indicateurs entre les sources et enquêter sur les divergences avant de rapporter" }
+  - { id: d, text: "Évaluer la progression actuelle par rapport aux objectifs de la base de référence avec des preuves" }
+explanation:
+  correct: "Une réconciliation plus une évaluation de progression fondée sur des preuves est la discipline d'évaluation. Moyenner des conflits et des rapports parallèles cachent la divergence aux décideurs."
+  wrong:
+    a: "Moyenner des chiffres faux et vrais produit un nombre faux confiant."
+    b: "Des rapports parallèles forcent la gouvernance à arbitrer sans analyse."

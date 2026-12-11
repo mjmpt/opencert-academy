@@ -1,0 +1,39 @@
+---
+id: cka-q-0065
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.5]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Hosts matching must be declared for the shop Ingress rule."
+question: "Type the rule host field form for shop.example.com: ____"
+options:
+  - { id: a, text: "host: shop.example.com" }
+  - { id: b, text: "hostname: shop.example.com" }
+  - { id: c, text: "domain: shop.example.com" }
+  - { id: d, text: "hosts: shop.example.com" }
+answer: [a]
+accept:
+  - "host: shop.example.com"
+explanation:
+  correct: "Ingress rules carry the virtual host under the host field per rule."
+  wrong:
+    b: "hostname is the Gateway listener hostname field name, not Ingress rule host."
+    c: "domain is not the Ingress rule field here."
+    d: "hosts plural is not the singular rule field name."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+    title: "Ingress (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Ingress"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

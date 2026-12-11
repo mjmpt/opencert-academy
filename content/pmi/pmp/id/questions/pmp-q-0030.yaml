@@ -1,0 +1,16 @@
+id: pmp-q-0030
+exam: pmp
+lang: id
+scenario: "Analisis menunjukkan regulator memiliki kekuasaan tinggi tetapi minat rendah kecuali paket bukti tiba pada jadwal statutori. Kelompok petani memiliki minat tinggi dan kekuasaan sedang."
+question: "Penyesuaian mana benar?"
+options:
+  - { id: a, text: "Abaikan regulator sampai hari penyerahan" }
+  - { id: b, text: "Beri petani paket penyerahan regulator tak berubah" }
+  - { id: c, text: "Buletin bulanan sama ke keduanya" }
+  - { id: d, text: "Regulator: penyerahan bukti terjadwal pada jadwal statutori. Petani: sesi malam, peta bahasa sederhana, dan jawaban sebelum pemodelan" }
+explanation:
+  correct: "Penyesuaian mencocokkan konten, saluran, dan waktu dengan kebutuhan teranalisis. Regulator membutuhkan keandalan jadwal. Petani membutuhkan format dapat diakses dan jawaban substantif."
+  wrong:
+    a: "Penyerahan kejutan melanggar ekspektasi statutori."
+    b: "Paket teknis tak berubah tidak melayani kebutuhan bahasa sederhana."
+    c: "Buletin seragam melewatkan kedua kebutuhan."

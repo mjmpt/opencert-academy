@@ -1,0 +1,16 @@
+id: pmp-q-0173
+exam: pmp
+lang: id
+scenario: "Platform data akan memproses data pribadi di dua negara dengan hukum retensi berbeda. Rencana kepatuhan hanya mengutip aturan lebih ketat global."
+question: "Fasilitator kepatuhan mana dijalankan?"
+options:
+  - { id: a, text: "Terapkan aturan terketat di mana mana dan berhenti analisis" }
+  - { id: b, text: "Serahkan ke penyedia hosting soal kepatuhan" }
+  - { id: c, text: "Ukur kepatuhan hanya di audit" }
+  - { id: d, text: "Konfirmasi persyaratan per yurisdiksi, klasifikasikan kategori, dan tentukan pendekatan per kategori" }
+explanation:
+  correct: "Mengonfirmasi persyaratan berdasarkan yurisdiksi, mengklasifikasikannya, dan memilih metode per kategori adalah disiplin perencanaan kepatuhan. Ketat menyeluruh tetap dapat melewatkan tugas spesifik kategori."
+  wrong:
+    a: "Menyalin aturan terketat global dapat melewatkan tugas lokal dan menambah biaya tak perlu."
+    b: "Penyedia tidak mentransfer akuntabilitas postur kepatuhan proyek."
+    c: "Pengukuran hanya audit menemukan pelanggaran terlambat."

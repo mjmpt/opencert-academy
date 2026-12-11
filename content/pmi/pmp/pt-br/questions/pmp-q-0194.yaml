@@ -1,0 +1,16 @@
+id: pmp-q-0194
+exam: pmp
+lang: pt-br
+scenario: "Riscos são identificados em um workshop e listados. Ninguém avalia probabilidade e impacto, então as respostas são palpites."
+question: "Qual viabilizador está faltando?"
+options:
+  - { id: a, text: "Monitorar e controlar riscos" }
+  - { id: b, text: "Manter o registro" }
+  - { id: c, text: "Analisar riscos qualitativamente por probabilidade e impacto" }
+  - { id: d, text: "Identificar riscos" }
+explanation:
+  correct: "A análise converte uma lista em exposição priorizada. Respostas-palpites desperdiçam contingência em trivialidades e famintam riscos críticos."
+  wrong:
+    a: "Monitorar riscos não analisados acompanha ruído."
+    b: "Armazenar no registro não é analisar."
+    d: "Identificar aconteceu. Analisar não."

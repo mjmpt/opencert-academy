@@ -1,0 +1,37 @@
+---
+id: pmp-q-0016
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new team member asks how conflicts are supposed to be handled on this project."
+question: "Which artefact should the project manager point to first?"
+options:
+  - { id: a, text: "The project charter" }
+  - { id: b, text: "The agreed ground rules and conflict principles communicated to the team" }
+  - { id: c, text: "The risk register" }
+  - { id: d, text: "Last month's retrospective notes alone" }
+answer: [b]
+explanation:
+  correct: "Ground rules and communicated conflict principles are the working reference for handling disagreements."
+  wrong:
+    a: "Charters authorise the project. They rarely govern meeting conflict."
+    c: "Risks list threats. They do not set behaviour norms."
+    d: "Retrospectives help, but the agreed principles come first."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

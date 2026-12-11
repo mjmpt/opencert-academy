@@ -1,0 +1,16 @@
+id: pmp-q-0099
+exam: pmp
+lang: it
+scenario: "I requisiti richiedono dodici tester al mese quattro. Il piano risorse ne mostra due. Nessuno se ne accorge finché arriva il mese quattro."
+question: "Quale abilitante è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Stimare lo sforzo" }
+  - { id: b, text: "Definire e pianificare le risorse in base ai requisiti" }
+  - { id: c, text: "Gestire e ottimizzare fabbisogni e disponibilità di risorse" }
+  - { id: d, text: "Pianificare gli approvvigionamenti" }
+explanation:
+  correct: "Pianificare le risorse dai requisiti è il primo abilitante. La lacuna era conoscibile in pianificazione dai requisiti stessi."
+  wrong:
+    a: "Le stime di sforzo lo alimentano. L'atto mancante è pianificazione risorse rispetto ai requisiti."
+    c: "L'ottimizzazione reagisce alla disponibilità. La lacuna dello scenario è nel piano."
+    d: "L'approvvigionamento di servizi segue qui la pianificazione risorse."

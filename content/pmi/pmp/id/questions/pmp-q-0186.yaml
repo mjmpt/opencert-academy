@@ -1,0 +1,16 @@
+id: pmp-q-0186
+exam: pmp
+lang: id
+scenario: "Antrean lingkungan uji memblokir setiap tim. Pengembang kehilangan dua hari per siklus menunggu. Isu telah diangkat dalam standup sebulan tanpa tindakan."
+question: "Fasilitator mana berlaku?"
+options:
+  - { id: a, text: "Biarkan tim bertarung slot setiap hari" }
+  - { id: b, text: "Tambah waktu standup diskusi perasaan" }
+  - { id: c, text: "Evaluasi dampak hambatan, prioritaskan dan soroti, dan terapkan strategi intervensi untuk hilangkan atau minimalkan" }
+  - { id: d, text: "Tunggu tim lingkungan memperhatikan" }
+explanation:
+  correct: "Menghilangkan hambatan membutuhkan evaluasi, prioritisasi, penyorotan, dan intervensi. Sebulan penyebutan standup tanpa intervensi adalah mode kegagalan."
+  wrong:
+    a: "Tarung harian membuang sumber daya langka."
+    b: "Diskusi tanpa strategi intervensi tidak mengubah apa pun."
+    d: "Memperhatikan bukan intervensi."

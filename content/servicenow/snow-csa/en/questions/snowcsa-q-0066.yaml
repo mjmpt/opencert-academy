@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0066
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During an outage the bridge needs to know what depends on a failed database CI."
+question: "Which CMDB element answers the question?"
+options:
+  - { id: a, text: "Typed CI relationships walked from the database to dependent items" }
+  - { id: b, text: "A flat list of server names exported last quarter" }
+  - { id: c, text: "The incident short descriptions mentioning the database" }
+  - { id: d, text: "Personal tags applied by engineers during the bridge" }
+answer: [a]
+explanation:
+  correct: "Relationships between CIs carry impact. Walking them from the failed item shows dependents."
+  wrong:
+    b: "Flat inventories contain no dependency graph."
+    c: "Text mentions are not structured impact relationships."
+    d: "Tags are personal labels, not CMDB relationship evidence."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cnfig-mgmt-and-cmdb.html
+    title: "Overview of CMDB (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["The Configuration Management Database (CMDB) in ServiceNow creates and maintains logical configurations", "Configuration items (CIs) are entities stored in the CMDB"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html
+    title: "Common Service Data Model (CSDM) (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["standardized data model that ServiceNow administrators should use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

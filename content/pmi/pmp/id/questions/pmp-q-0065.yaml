@@ -1,0 +1,16 @@
+id: pmp-q-0065
+exam: pmp
+lang: id
+scenario: "Loop umpan balik absen: tim menerbitkan rencana, pemangku kepentingan diam diam menyimpang, dan ketidaksejajaran muncul di pengiriman sebagai keluaran ditolak."
+question: "Fasilitator komunikasi mana harus ditetapkan?"
+options:
+  - { id: a, text: "Terbitkan rencana lebih formal" }
+  - { id: b, text: "Tingkatkan persetujuan tata kelola" }
+  - { id: c, text: "Sentralisasi semua komunikasi melalui manajer proyek" }
+  - { id: d, text: "Tetapkan loop umpan balik agar respons pemangku kepentingan terlihat membentuk rencana dan laporan" }
+explanation:
+  correct: "Menetapkan loop umpan balik adalah fasilitator eksplisit. Tanpa respons membentuk rencana, divergensi tetap tersembunyi sampai pengiriman gagal."
+  wrong:
+    a: "Publikasi formal tanpa umpan balik mengulang diam."
+    b: "Persetujuan lebih banyak memperlambat keluaran tanpa mendengar."
+    c: "Sentralisasi kemacetan dan tetap kekurangan mendengar."

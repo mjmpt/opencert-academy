@@ -1,0 +1,16 @@
+id: pmp-q-0202
+exam: pmp
+lang: de
+scenario: "Eine Retrospektive erzeugt elf Lektionen. Keine wird zugewiesen, datiert oder geprüft. Derselbe Schätzfehler wiederholt sich in der nächsten Phase."
+question: "Welche Befähiger zur kontinuierlichen Verbesserung fehlen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Heften Sie Lektionen im Projekt Repositorium ab" }
+  - { id: b, text: "Stellen Sie Lektionen beim Abschluss vor" }
+  - { id: c, text: "Nutzen Sie gelernte Lektionen: weisen Sie Verantwortliche zu, aktualisieren Sie Verbesserungsprozesse und aktualisieren Sie organisatorische Prozessvermögen" }
+  - { id: d, text: "Halten Sie mehr Retrospektiven ab" }
+explanation:
+  correct: "Gelernte Lektionen zu nutzen bedeutet Verantwortliche, Prozessaktualisierungen und Aktualisierungen organisatorischer Vermögen. Unzugewiesene Lektionen sind Nachrufe und keine Verbesserung."
+  wrong:
+    a: "Abheften ist Speicherung und keine Nutzung."
+    b: "Vorstellung ohne Annahme ändert nichts."
+    d: "Mehr Retrospektiven ohne Nachverfolgung wiederholen das Muster."

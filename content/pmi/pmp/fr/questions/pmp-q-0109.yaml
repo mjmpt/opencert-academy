@@ -1,0 +1,16 @@
+id: pmp-q-0109
+exam: pmp
+lang: fr
+scenario: "Un fournisseur à prix fixe livre exactement à la lettre une spécification inadéquate. Le service est inutile. L'acheteur affirme que le fournisseur a échoué."
+question: "Quelle leçon d'approvisionnement s'applique ?"
+options:
+  - { id: a, text: "Vérifier que les objectifs de l'accord sont atteints et les définir de façon mesurable avant l'attribution ; le type de contrat ne peut pas sauver des résultats indéfinis" }
+  - { id: b, text: "Le blâme est un remède suffisant" }
+  - { id: c, text: "Le prix fixe garantit l'aptitude" }
+  - { id: d, text: "Les fournisseurs doivent deviner des besoins non énoncés" }
+explanation:
+  correct: "Vérifier les objectifs de l'accord exige des objectifs définis de façon mesurable à la sélection. Une conformité littérale à une mauvaise spécification est un échec de spécification."
+  wrong:
+    b: "Un blâme sans objectifs définis n'a aucune base contractuelle."
+    c: "La forme de prix ne garantit pas l'aptitude à l'emploi."
+    d: "Deviner n'est pas une stratégie d'approvisionnement."

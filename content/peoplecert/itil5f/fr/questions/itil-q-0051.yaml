@@ -1,0 +1,17 @@
+---
+id: itil-q-0051
+exam: itil5f
+lang: fr
+scenario: "Un outil de surveillance signale un disque qui se remplit sur un serveur. Une heure plus tard, les utilisateurs ne peuvent plus se connecter, ce qui ouvre un ticket. Un troisième élément relie l'échec de connexion à une mise à jour défectueuse de la semaine dernière."
+question: "Quelle séquence nomme correctement les trois éléments ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Problème, incident, événement" }
+  - { id: b, text: "Événement, incident, problème" }
+  - { id: c, text: "Incident, événement, erreur connue" }
+  - { id: d, text: "Changement, publication, test" }
+explanation:
+  correct: "Le signal de disque est un événement. La perte de connexion des utilisateurs est un incident. La cause sous-jacente de la mise à jour défectueuse est le problème enquêté."
+  wrong:
+    a: "Du point de vue de l'utilisateur, la séquence commence par le signal observé, puis l'impact, puis l'enquête sur la cause."
+    c: "Une erreur connue est enregistrée après l'analyse du problème. Le scénario n'a pas atteint ce point."
+    d: "Aucune activité de changement ou de publication n'est décrite."

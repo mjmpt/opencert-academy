@@ -1,0 +1,16 @@
+id: pmp-q-0062
+exam: pmp
+lang: pt-br
+scenario: "Um novo analista entra para uma equipe de suporte. O líder quer compartilhar conhecimento crítico sem caos."
+question: "Qual sequência funciona melhor?"
+options:
+  - { id: a, text: "Mandar o analista ler toda a wiki primeiro" }
+  - { id: b, text: "Deixar o analista observar por um mês" }
+  - { id: c, text: "Parear o analista com pessoal experiente em casos reais, e então ampliar o escopo conforme a competência é demonstrada" }
+  - { id: d, text: "Dar ao analista a fila completa de chamados no primeiro dia" }
+explanation:
+  correct: "Reunir e fomentar a transferência por prática supervisionada constrói competência progressivamente e com segurança."
+  wrong:
+    a: "Ler sozinho raramente constrói julgamento operacional."
+    b: "Um mês de observação atrasa a contribuição sem benefícios de prática."
+    d: "Filas completas no primeiro dia arriscam serviço e confiança."

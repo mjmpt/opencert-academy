@@ -1,0 +1,16 @@
+id: pmp-q-0146
+exam: pmp
+lang: it
+scenario: "Il reporting di stato mostra percentuali di completamento copiate dalle opinioni dei proprietari dei compiti. Le previsioni finanziarie contraddicono settimanalmente le rivendicazioni di consegna."
+question: "Quale abilitante di stato manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Valutare l'avanzamento corrente" }
+  - { id: b, text: "Adattare gli artefatti necessari" }
+  - { id: c, text: "Sviluppare metriche di progetto e analisi con riconciliazione a prove finanziarie e di consegna" }
+  - { id: d, text: "Comunicare lo stato del progetto" }
+explanation:
+  correct: "Valutare lo stato inizia con metriche, analisi e riconciliazione. Percentuali di completamento a opinione non si riconciliano con nulla."
+  wrong:
+    a: "La valutazione dell'avanzamento necessita prima metriche affidabili."
+    b: "L'adattamento degli artefatti non corregge la validità di misura."
+    d: "Comunicare numeri non riconciliati diffonde confusione più velocemente."

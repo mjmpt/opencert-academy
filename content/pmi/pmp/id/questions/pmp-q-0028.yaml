@@ -1,0 +1,16 @@
+id: pmp-q-0028
+exam: pmp
+lang: id
+scenario: "Tim terdistribusi mencakup enam zona waktu. Standup memfavoritkan jam kantor pusat, anggota remote tidak terlibat, dan cacat dari wilayah mereka muncul terlambat."
+question: "Penyesuaian kepemimpinan mana paling cocok?"
+options:
+  - { id: a, text: "Pertahankan timing kantor pusat untuk kontrol" }
+  - { id: b, text: "Dukung pengalaman dan konteks kerja beragam, sesuaikan ritual untuk kesetaraan antar situs, dan wakili kendala anggota remote ke atas" }
+  - { id: c, text: "Wajibkan relokasi ke kantor pusat" }
+  - { id: d, text: "Ganti anggota remote dengan perekrutan lokal" }
+explanation:
+  correct: "Kepemimpinan harus mendukung konteks beragam dan mewakilkan kendalanya. Kesetaraan ritual adalah perbaikan kepemimpinan praktis, bukan fasilitas."
+  wrong:
+    a: "Kontrol kantor pusat adalah penyebab tidak terlibat."
+    c: "Tuntutan relokasi mengabaikan kenyataan tenaga kerja dan biaya."
+    d: "Penggantian menghancurkan pengetahuan regional yang dibutuhkan proyek."

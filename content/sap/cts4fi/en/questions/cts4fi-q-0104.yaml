@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0104
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-9.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new fiscal year begins and the controller verifies opening balances."
+question: "How does balance carryforward treat balance sheet accounts?"
+options:
+  - { id: a, text: "Balances roll forward so opening equals prior closing" }
+  - { id: b, text: "Each profit and loss account rolls its balance individually" }
+  - { id: c, text: "All accounts reset to zero at year start" }
+  - { id: d, text: "Only customer balances roll forward in the programme" }
+answer: [a]
+explanation:
+  correct: "Balance carryforward rolls balance sheet account balances into the new year across ledgers so opening balances equal prior closing balances."
+  wrong:
+    b: "Profit and loss accounts close to retained presentation instead."
+    c: "Resetting balance sheet accounts to zero would destroy opening statements."
+    d: "Carryforward scope includes G/L accounts broadly, not customers alone."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

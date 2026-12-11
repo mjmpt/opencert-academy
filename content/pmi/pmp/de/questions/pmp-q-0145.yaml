@@ -1,0 +1,16 @@
+id: pmp-q-0145
+exam: pmp
+lang: de
+scenario: "Ein Projektterminplan steht im Widerspruch zu einer vom Betrieb geplanten Fabrikschließung. Keiner der Pläne verweist auf den anderen."
+question: "Welcher Befähiger greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Baselinen Sie zuerst den Terminplan" }
+  - { id: b, text: "Schätzen Sie Aufgaben" }
+  - { id: c, text: "Schaffen Sie Meilensteine" }
+  - { id: d, text: "Koordinieren Sie sich bei der Terminplanvorbereitung mit anderen Projekten und dem Betrieb" }
+explanation:
+  correct: "Mit anderen Projekten und dem Betrieb zu koordinieren ist explizit. Schließungskollisionen sind Koordinationsfehler und keine Schätzfehler."
+  wrong:
+    a: "Einen kollidierenden Terminplan zu baselinen sperrt den Konflikt ein."
+    b: "Schätzungen waren in Ordnung. Nachbarkoordination versagte."
+    c: "Meilensteine verursachten den Kollisionspunkt. Koordination verhindert ihn."

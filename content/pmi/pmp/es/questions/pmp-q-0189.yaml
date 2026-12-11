@@ -1,0 +1,16 @@
+id: pmp-q-0189
+exam: pmp
+lang: es
+scenario: "Se aplicó una intervención de impedimento: se reservaron espacios extra de pruebas. Dos semanas después las colas persisten porque la demanda se triplicó."
+question: "¿Qué habilitador continúa el trabajo? (Elija una.)"
+options:
+  - { id: a, text: "Declare el impedimento cerrado en la primera intervención" }
+  - { id: b, text: "Escale al patrocinador como resuelto" }
+  - { id: c, text: "Deje de rastrear tras la intervención" }
+  - { id: d, text: "Reevalúe continuamente que los impedimentos, obstáculos y bloqueos se están tratando" }
+explanation:
+  correct: "La reevaluación continua es explícita. Las intervenciones necesitan verificación contra la demanda actual, no cierre único."
+  wrong:
+    a: "Declarar sin efecto es el patrón de falla."
+    b: "Las afirmaciones de resuelto sin evidencia engañan a la gobernanza."
+    c: "Los impedimentos sin rastrear vuelven silenciosamente."

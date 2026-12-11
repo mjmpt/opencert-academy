@@ -1,0 +1,36 @@
+---
+id: pmp-q-0162
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Governance exists on paper but contains no success metrics and no escalation thresholds. Reviews narrate activity while the project drifts."
+question: "Which two governance elements are absent? (Select two.)"
+options:
+  - { id: a, text: "A larger steering committee" }
+  - { id: b, text: "More detailed task lists" }
+  - { id: c, text: "Defined success metrics for the project" }
+  - { id: d, text: "Escalation paths and thresholds using organisational process assets" }
+answer: [c, d]
+explanation:
+  correct: "Success metrics and escalation thresholds are explicit governance enablers. Bigger committees and longer task lists do not create decision governance."
+  wrong:
+    a: "Committee size does not define success or escalation."
+    b: "Task detail is delivery management, not governance design."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

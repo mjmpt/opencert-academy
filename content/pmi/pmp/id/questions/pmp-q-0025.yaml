@@ -1,0 +1,16 @@
+id: pmp-q-0025
+exam: pmp
+lang: id
+scenario: "Satu bagian tim membutuhkan kepemimpinan direktif (pemula menghadapi go live teregulasi) sementara lain membutuhkan otonomi (peneliti senior). Manajer menerapkan satu gaya pada keduanya dan kedua segmen macet."
+question: "Penyesuaian benar apa?"
+options:
+  - { id: a, text: "Tentukan gaya kepemimpinan tepat per segmen tim dan konteks, dan sesuaikan saat kompetensi tumbuh" }
+  - { id: b, text: "Biarkan kedua segmen memilih gaya sendiri tanpa panduan" }
+  - { id: c, text: "Eskalasi pilihan gaya ke sponsor" }
+  - { id: d, text: "Pilih satu gaya dan terapkan konsisten untuk adil" }
+explanation:
+  correct: "Menentukan gaya kepemimpinan tepat bersifat situasional. Pemula di bawah regulasi membutuhkan arahan. Pakar senior membutuhkan otonomi. Konsistensi keadilan bukan berarti perlakuan identik."
+  wrong:
+    b: "Tanpa panduan meninggalkan pemula yang membutuhkan struktur."
+    c: "Gaya adalah tanggung jawab kepemimpinan proyek, bukan keputusan sponsor."
+    d: "Gaya seragam rapi secara administratif dan salah secara operasional untuk kedua kelompok."

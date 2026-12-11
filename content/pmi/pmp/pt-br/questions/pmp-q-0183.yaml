@@ -1,0 +1,16 @@
+id: pmp-q-0183
+exam: pmp
+lang: pt-br
+scenario: "Uma mudança aprovada é implementada, mas a equipe solicitante nunca foi informada de quando ou como ela pousou. Ela reconstrói o mesmo contorno."
+question: "Qual viabilizador falhou?"
+options:
+  - { id: a, text: "Implementar mudanças aprovadas" }
+  - { id: b, text: "Comunicar o status de mudanças propostas e aprovadas ao longo da implementação" }
+  - { id: c, text: "Executar o controle de mudanças" }
+  - { id: d, text: "Atualizar a documentação" }
+explanation:
+  correct: "Comunicar o status ao longo da implementação fecha o loop. Implementar silenciosamente convida a contornos duplicados."
+  wrong:
+    a: "Implementar aconteceu. Visibilidade não."
+    c: "O controle aprovou corretamente. A comunicação do efeito falhou."
+    d: "Documentação atualizada internamente não alcança os solicitantes por si só."

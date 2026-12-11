@@ -1,0 +1,37 @@
+---
+id: cka-q-0019
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "kubectl shows pods failing to start while kubelet reports runtime errors naming the socket."
+question: "Which inspection reveals runtime truth directly?"
+options:
+  - { id: a, text: "kubectl top pods" }
+  - { id: b, text: "crictl images and crictl pods on the node" }
+  - { id: c, text: "kubectl get storageclasses" }
+  - { id: d, text: "nslookup from a client pod" }
+answer: [b]
+explanation:
+  correct: "crictl queries the container runtime directly through CRI, bypassing kubelet reporting layers."
+  wrong:
+    a: "Top reports usage metrics, not runtime object state."
+    c: "StorageClasses describe provisioning drivers unrelated to runtime sockets."
+    d: "DNS checks test name resolution, not container runtimes."
+sources:
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

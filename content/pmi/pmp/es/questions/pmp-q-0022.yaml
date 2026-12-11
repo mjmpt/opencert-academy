@@ -1,0 +1,16 @@
+id: pmp-q-0022
+exam: pmp
+lang: es
+scenario: "Un equipo multifuncional incluye una científica de datos, una líder de soporte y dos desarrolladores nuevos en el dominio. Los planes iniciales ignoran los patrones de incidentes de la líder de soporte."
+question: "¿Qué comportamiento de liderazgo corrige esto? (Elija una.)"
+options:
+  - { id: a, text: "Pida a la líder de soporte que presente tickets en su lugar" }
+  - { id: b, text: "Simplifique el equipo a solo desarrolladores" }
+  - { id: c, text: "Apoye las experiencias, habilidades y perspectivas variadas del equipo atrayendo activamente a cada disciplina a las decisiones" }
+  - { id: d, text: "Difiera a la disciplina mayoritaria" }
+explanation:
+  correct: "Valorar la experiencia variada es un habilitador explícito. Atraer activamente a las disciplinas a las decisiones captura el conocimiento de incidentes antes de que el diseño se comprometa."
+  wrong:
+    a: "Presentar tickets es más lento y más débil que participar."
+    b: "Eliminar disciplinas destruye la cobertura que el proyecto necesita."
+    d: "La regla mayoritaria desperdicia la experiencia minoritaria que el proyecto pagó."

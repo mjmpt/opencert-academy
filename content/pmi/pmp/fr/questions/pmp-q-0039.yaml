@@ -1,0 +1,16 @@
+id: pmp-q-0039
+exam: pmp
+lang: fr
+scenario: "Cinquante parties prenantes sont énumérées à plat. Le responsable doit prioriser les ateliers ce mois-ci."
+question: "Quelle première étape aligne efficacement les attentes ?"
+options:
+  - { id: a, text: "Demander au commanditaire qui compte" }
+  - { id: b, text: "Classer les parties prenantes et identifier leurs attentes" }
+  - { id: c, text: "Réserver la plus grande salle disponible" }
+  - { id: d, text: "Publier le plan du projet à tout le monde" }
+explanation:
+  correct: "Aligner les attentes des parties prenantes commence par les classer et identifier ce que chacune attend, pour que l'effort d'alignement cible de vraies différences."
+  wrong:
+    a: "L'avis du commanditaire complète, mais ne remplace pas, le travail de catégorisation et d'attentes."
+    c: "La taille d'une salle n'aligne rien."
+    d: "Publier des plans diffuse sans aligner."

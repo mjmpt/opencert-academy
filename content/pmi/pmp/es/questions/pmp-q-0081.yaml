@@ -1,0 +1,16 @@
+id: pmp-q-0081
+exam: pmp
+lang: es
+scenario: "Un programa tiene trabajo predictivo de infraestructura y trabajo ágil de características. El liderazgo exige un enfoque uniforme único por simplicidad en ambos."
+question: "¿Qué apoya el ECO en su lugar? (Elija una.)"
+options:
+  - { id: a, text: "Recomiende enfoques de desarrollo por componente dentro de un plan integrado único, con dependencias consolidadas y comprobaciones de valor" }
+  - { id: b, text: "Agile uniforme para todo" }
+  - { id: c, text: "Sin plan integrado, dos mundos separados" }
+  - { id: d, text: "Predictivo uniforme para todo" }
+explanation:
+  correct: "El ECO espera recomendación de enfoque por características del componente dentro de un plan integrado. La uniformidad intercambia teatro de simplicidad por entrega desajustada."
+  wrong:
+    b: "La uniformidad ágil no puede basar infraestructura regulada."
+    c: "Los mundos separados pierden la integración de dependencias y valor."
+    d: "La uniformidad predictiva estrangula el descubrimiento volátil de características."

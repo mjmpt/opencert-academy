@@ -1,0 +1,37 @@
+---
+id: pmp-q-0127
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Quality requirements exist, but no processes or tools are planned to achieve them. Teams improvise inspections inconsistently."
+question: "Which enabler follows?"
+options:
+  - { id: a, text: "Manage cost of quality" }
+  - { id: b, text: "Plan quality processes and tools to meet the gathered requirements" }
+  - { id: c, text: "Execute the quality management plan immediately" }
+  - { id: d, text: "Conduct ongoing quality reviews only" }
+answer: [b]
+explanation:
+  correct: "Planning processes and tools converts requirements into achievable assurance. Execution presumes that plan."
+  wrong:
+    a: "Cost of quality management needs the planned processes first."
+    c: "Execution of a nonexistent plan is improvisation renamed."
+    d: "Reviews without planned processes audit chaos."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

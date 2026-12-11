@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0015
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A landing page entry points at a retired dashboard after an upgrade."
+question: "How is the fix proven?"
+options:
+  - { id: a, text: "By an administrator screenshot from the development instance" }
+  - { id: b, text: "By a fresh login as an ordinary user landing on the corrected page" }
+  - { id: c, text: "By checking that the dashboard still exists somewhere in the instance" }
+  - { id: d, text: "By changing personal preferences for the reporting user only" }
+answer: [b]
+explanation:
+  correct: "Landing behaviour is proven with a fresh ordinary login, because admin sessions hide landing faults."
+  wrong:
+    a: "Development snapshots do not prove the test or production landing page."
+    c: "Existence of the target does not prove the entry points at it."
+    d: "A shared landing entry needs a shared fix, proven for normal users."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/next-experience-landing-page.html
+    title: "Next Experience UI (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["personalized experience to drive productivity"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/c_ServiceNowPlugins.html
+    title: "ServiceNow plugins (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["After a plugin is activated, you cannot disable or deactivate it"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0205
+exam: pmp
+lang: es
+scenario: "Una revisión de lecciones aprendidas identifica que las reuniones de estado con proveedores desperdician dos días mensuales. La actualización de proceso elimina una reunión y delega informes asíncronamente. Los ahorros se miden el próximo trimestre."
+question: "¿Qué cadena habilitadora se demuestra? (Elija una.)"
+options:
+  - { id: a, text: "Celebrar una retrospectiva" }
+  - { id: b, text: "Archivar la lección" }
+  - { id: c, text: "Presentar la lección al cierre" }
+  - { id: d, text: "Utilizar lecciones aprendidas en procesos actualizados, con efecto medido que alimenta activos organizacionales" }
+explanation:
+  correct: "La cadena completa es utilización: lección a cambio de proceso a efecto medido a actualización de activo."
+  wrong:
+    a: "Una retrospectiva sola no cambia ningún proceso."
+    b: "Archivar almacena el conocimiento sin aplicarlo."
+    c: "Presentar comunica. Utilizar mejora."

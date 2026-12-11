@@ -1,0 +1,16 @@
+id: itil-q-0040
+exam: itil5f
+lang: it
+scenario: "La leadership propone di rimuovere il miglioramento continuo dal diagramma del sistema di valore per risparmiare spazio, argomentando che i progetti già gestiscono l'apprendimento."
+question: "Perché la rimozione è errata?"
+options:
+  - { id: a, text: "I diagrammi non possono mai cambiare" }
+  - { id: b, text: "Il miglioramento continuo è un componente permanente che rimanda l'apprendimento a governance, attività della chain e pratiche. I soli progetti non possono portare quel ciclo" }
+  - { id: c, text: "Il miglioramento è responsabilità solo dei fornitori" }
+  - { id: d, text: "Il sistema di valore è solo la value chain rinominata" }
+explanation:
+  correct: "Il miglioramento continuo mantiene ogni componente in apprendimento dalle evidenze, anche dopo la chiusura dei progetti. Rimuoverlo rompe l'apprendimento organizzativo."
+  wrong:
+    a: "La questione è la funzione, non la conservazione grafica. Un ciclo permanente di apprendimento richiede una casa permanente."
+    c: "Il miglioramento è compito di tutti dentro il sistema del provider, coordinato dai responsabili."
+    d: "La value chain è un componente su cinque. Il sistema è più ampio."

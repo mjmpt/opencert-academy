@@ -1,0 +1,15 @@
+id: pmp-q-0198
+exam: pmp
+lang: es
+scenario: "Una revisión de riesgos debe comunicar la exposición a un grupo directivo que actualmente escucha solo incidentes después de que ocurren."
+question: "¿Qué dos prácticas comunican mejor el riesgo? (Elija dos.)"
+options:
+  - { id: a, text: "Informe solo problemas materializados" }
+  - { id: b, text: "Mantenga el detalle de riesgos dentro del equipo de entrega" }
+  - { id: c, text: "Informe las principales exposiciones con valor monetario esperado, estado de respuesta y proximidad de disparadores" }
+  - { id: d, text: "Mantenga el registro como un documento vivo reflejado en los informes de estado" }
+explanation:
+  correct: "Informar basado en exposición y un registro vivo comunican el riesgo antes de la materialización. Informar solo incidentes es rezagado y el riesgo privado del equipo oculta la exposición a la gobernanza."
+  wrong:
+    a: "Informar solo incidentes gestiona el ayer."
+    b: "Los registros privados privan a la gobernanza de señales de exposición."

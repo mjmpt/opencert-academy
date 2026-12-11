@@ -1,0 +1,15 @@
+id: pmp-q-0216
+exam: pmp
+lang: pt-br
+scenario: "Uma mudança de tecnologia (uma nova plataforma madura) poderia tornar obsoleta a pilha escolhida dentro do horizonte do projeto."
+question: "Quais duas respostas melhor avaliam a mudança externa? (Escolha duas.)"
+options:
+  - { id: a, text: "Pesquisar a mudança de tecnologia e avaliar o impacto sobre arquitetura, habilidades e cronograma" }
+  - { id: b, text: "Priorizar itens do backlog por exposição à obsolescência e proteção de resultados comprometidos" }
+  - { id: c, text: "Trocar de pilha imediatamente, sem avaliação" }
+  - { id: d, text: "Ignorar a avaliação de tecnologia porque o plano está baselineado" }
+explanation:
+  correct: "Pesquisar mais resposta de backlog priorizada por exposição é o padrão de viabilizador. Trocar apressadamente e ignorância protegida pela baseline pulam ambos a avaliação."
+  wrong:
+    c: "Trocar imediatamente sem análise de impacto troca risco conhecido por risco desconhecido."
+    d: "Baselines não revogam o movimento da tecnologia."

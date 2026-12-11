@@ -1,0 +1,37 @@
+---
+id: cka-q-0068
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "nslookup returns NXDOMAIN for an existing Service FQDN from pods."
+question: "What does NXDOMAIN specifically indicate?"
+options:
+  - { id: a, text: "Resolver unreachable and timing out" }
+  - { id: b, text: "The name does not exist in the served zone data" }
+  - { id: c, text: "TLS certificate mismatch on the Service" }
+  - { id: d, text: "Endpoint slices are empty" }
+answer: [b]
+explanation:
+  correct: "NXDOMAIN is an authoritative nonexistence answer, distinct from timeouts or empty endpoint data."
+  wrong:
+    a: "Timeouts indicate unreachable resolvers, not nonexistence answers."
+    c: "TLS plays no role in plain DNS existence answers."
+    d: "Empty slices yield answers without addresses, not NXDOMAIN for the Service name."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

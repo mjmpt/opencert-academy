@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0107
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-7.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A rule allows /usr/bin/systemctl restart httpd for webadmins. The user runs systemctl stop httpd successfully through another path."
+question: "What grant shape most likely permitted the stop?"
+options:
+  - { id: a, text: "The exact restart-only rule" }
+  - { id: b, text: "A blanket ALL command grant or wheel membership exists alongside the scoped rule" }
+  - { id: c, text: "Systemctl argument matching is ignored by sudo" }
+  - { id: d, text: "The stop ran without authorisation" }
+answer: [b]
+explanation:
+  correct: "Exact rules do not permit neighbouring verbs. Success on stop proves a broader grant exists in effective policy."
+  wrong:
+    a: "Restart-only grants refuse stop verbs."
+    c: "Sudo matches command and specified arguments rigorously."
+    d: "Successful privileged execution is authorised by some effective rule. Find it with sudo -l -U."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/sudo.8.html
+    title: "sudo manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["sudo", "user"]
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["user account", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

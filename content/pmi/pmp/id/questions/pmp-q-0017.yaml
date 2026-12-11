@@ -1,0 +1,16 @@
+id: pmp-q-0017
+exam: pmp
+lang: id
+scenario: "Pemasok dan tim internal memperdebatkan siapa memiliki uji integrasi gagal. Kedua kontrak menugaskan pengujian ke pihak lain."
+question: "Langkah manajemen mana menyelesaikan sumber?"
+options:
+  - { id: a, text: "Biarkan integrasi gagal sampai satu pihak menyerah" }
+  - { id: b, text: "Tambah waktu buffer dan diam" }
+  - { id: c, text: "Eskalasi ke legal sebelum diskusi mana pun" }
+  - { id: d, text: "Analisis konteks kontrak, sepakati strategi resolusi, dan catat tanggung jawab amendemen dengan kedua pihak" }
+explanation:
+  correct: "Analisis sumber menunjukkan celah tanggung jawab kontraktual. Strategi resolusi disepakati tercatat memperbaiki kepemilikan ke depan."
+  wrong:
+    a: "Kegagalan sebagai leverage membuang jendela pengiriman."
+    b: "Buffer menyembunyikan celah sampai uji berikutnya gagal."
+    c: "Eskalasi legal sebelum upaya resolusi komersial mengeraskan posisi prematur."

@@ -1,0 +1,16 @@
+id: pmp-q-0047
+exam: pmp
+lang: id
+scenario: "Pelanggan internal mengharapkan penyelesaian laporan hari yang sama. Regulator eksternal mengharapkan akurasi terbukti di atas kecepatan. Tim memperlakukan kedua ekspektasi identik."
+question: "Tindakan mana terbaik mengelola ekspektasi pemangku kepentingan?"
+options:
+  - { id: a, text: "Minta sponsor memilih satu ekspektasi diabaikan" }
+  - { id: b, text: "Identifikasi ekspektasi pelanggan internal dan eksternal terpisah dan selaraskan hasil dan pemantauan untuk masing masing" }
+  - { id: c, text: "Terapkan satu standar penyelesaian untuk semua" }
+  - { id: d, text: "Biarkan masing masing pelanggan menemukan prioritas ketika tenggat melorot" }
+explanation:
+  correct: "Mengelola ekspektasi dimulai dengan mengidentifikasi ekspektasi pelanggan internal dan eksternal berbeda, lalu menyelaraskan dan memantau respons per kelompok."
+  wrong:
+    a: "Mengabaikan ekspektasi pelanggan sah bukan manajemen."
+    c: "Satu standar gagal setidaknya satu kelompok berdasarkan desain."
+    d: "Penemuan melalui keterlambatan menghancurkan kepercayaan."

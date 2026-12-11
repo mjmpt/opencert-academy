@@ -1,0 +1,16 @@
+id: pmp-q-0028
+exam: pmp
+lang: it
+scenario: "Un team distribuito copre sei fusi orari. Gli standup favoriscono gli orari della sede, i membri remoti si disimpegnano e difetti delle loro regioni emergono tardi."
+question: "Quale aggiustamento di leadership si adatta al meglio? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Mantenere gli orari della sede per controllo" }
+  - { id: b, text: "Supportare esperienze e contesti di lavoro vari, aggiustare i rituali per equità tra i siti e rappresentare verso l'alto i vincoli dei membri remoti" }
+  - { id: c, text: "Richiedere il trasferimento alla sede" }
+  - { id: d, text: "Sostituire i membri remoti con assunzioni locali" }
+explanation:
+  correct: "La leadership deve supportare contesti vari e rappresentarne i vincoli. L'equità dei rituali è una correzione pratica di leadership, non un privilegio."
+  wrong:
+    a: "Il controllo della sede è la causa del disimpegno."
+    c: "Le richieste di trasferimento ignorano la realtà del lavoro e il costo."
+    d: "La sostituzione distrugge la conoscenza regionale di cui il progetto necessita."

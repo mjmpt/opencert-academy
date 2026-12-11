@@ -1,0 +1,37 @@
+---
+id: pmp-q-0109
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fixed-price supplier delivers exactly to the letter of an inadequate specification. The service is useless. The buyer claims the supplier failed."
+question: "Which procurement lesson applies?"
+options:
+  - { id: a, text: "Verify agreement objectives are met and define them measurably before award; contract type cannot rescue undefined outcomes" }
+  - { id: b, text: "Blame is sufficient remedy" }
+  - { id: c, text: "Fixed price guarantees fitness" }
+  - { id: d, text: "Suppliers must divine unstated needs" }
+answer: [a]
+explanation:
+  correct: "Verifying agreement objectives requires objectives defined measurably at selection. Literal compliance with a bad specification is a specification failure."
+  wrong:
+    b: "Blame without defined objectives has no contractual basis."
+    c: "Price form does not guarantee fitness for purpose."
+    d: "Divination is not a procurement strategy."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

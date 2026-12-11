@@ -1,0 +1,16 @@
+id: pmp-q-0007
+exam: pmp
+lang: de
+scenario: "Eine Visionsaussage ist perfekt geteilt und perfekt falsch: Die Nachfrage der Klinik hat sich zur Telehealth verlagert, aber jeder Stakeholder wiederholt weiterhin die Vision der Präsenz Terminplanung vom Start."
+question: "Was soll die Projektleitung tun? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Lassen Sie die Ausrichtung still zerfallen und folgen Sie der Nachfrage informell" }
+  - { id: b, text: "Verteidigen Sie die Vision, weil die Ausrichtung erreicht ist" }
+  - { id: c, text: "Halten Sie die Vision aktuell, indem Sie sie gegen die veränderte Nachfrage erneut prüfen, auch wenn das die Ausrichtung vorübergehend verunsichert" }
+  - { id: d, text: "Messen Sie Telehealth unter den alten Visionsmaßen" }
+explanation:
+  correct: "Die Vision aktuell zu halten ist ein expliziter Befähiger. Ausrichtung an einer veralteten Vision ist eine Verbindlichkeit, also prüft die Projektleitung sie gegen die aktuelle Nachfrage erneut."
+  wrong:
+    a: "Informelle Drift verliert den Nutzen gemeinsamer Steuerung vollständig."
+    b: "Veraltete Ausrichtung zu verteidigen sperrt das Projekt auf das Problem von gestern ein."
+    d: "Alte Maße würden den Erfolg von Telehealth als Versagen fehlbezeichnen."

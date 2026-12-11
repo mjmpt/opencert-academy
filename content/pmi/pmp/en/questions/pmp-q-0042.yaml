@@ -1,0 +1,37 @@
+---
+id: pmp-q-0042
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A junior project coordinator could benefit from mentoring by a senior stakeholder who knows hospital operations. The manager sees engagement value in it."
+question: "Which align-expectations enabler does this use?"
+options:
+  - { id: a, text: "Identify stakeholder expectations" }
+  - { id: b, text: "Facilitate discussions to align expectations" }
+  - { id: c, text: "Organise and act on mentoring opportunities" }
+  - { id: d, text: "Categorise stakeholders" }
+answer: [c]
+explanation:
+  correct: "Acting on mentoring opportunities is an explicit enabler under aligning stakeholder expectations, building capability and rapport together."
+  wrong:
+    a: "Expectations were already understood. The act is developmental."
+    b: "Discussion aligns expectations. Mentoring builds capacity."
+    d: "Categorisation is earlier groundwork. The scenario act is mentoring."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

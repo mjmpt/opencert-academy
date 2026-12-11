@@ -1,0 +1,37 @@
+---
+id: cka-q-0050
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A policy with an empty ingress list and policyTypes Ingress is applied to database pods."
+question: "What traffic behaviour results where the CNI enforces policies?"
+options:
+  - { id: a, text: "All ingress remains allowed by default" }
+  - { id: b, text: "All ingress to selected pods is denied until allow rules are added" }
+  - { id: c, text: "Only egress is denied instead" }
+  - { id: d, text: "Pods lose their IP addresses" }
+answer: [b]
+explanation:
+  correct: "An ingress type policy with no allow rules defaults selected pods to deny all ingress."
+  wrong:
+    a: "PolicyTypes Ingress with empty rules is the default deny construction."
+    c: "Direction follows policyTypes, so egress is unaffected by this policy."
+    d: "Policies filter traffic and do not alter pod addressing."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["NetworkPolicies allow you to specify rules for traffic flow"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

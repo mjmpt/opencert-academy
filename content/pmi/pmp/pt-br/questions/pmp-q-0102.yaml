@@ -1,0 +1,16 @@
+id: pmp-q-0102
+exam: pmp
+lang: pt-br
+scenario: "Planos de recursos presumem que contratados chegam na semana um. Vistos e integração levam na verdade seis semanas. O cronograma flutua sobre disponibilidade falsa."
+question: "Qual correção de planejamento se aplica?"
+options:
+  - { id: a, text: "Adicionar mais contratados para compensar depois" }
+  - { id: b, text: "Ignorar a disponibilidade no planejamento" }
+  - { id: c, text: "Planejar recursos com base em prazos realistas de disponibilidade, e não em datas desejadas" }
+  - { id: d, text: "Comprimir fases posteriores para recuperar silenciosamente" }
+explanation:
+  correct: "O planejamento de recursos precisa refletir disponibilidade real. Planos cegos a prazos fabricam falha de cronograma."
+  wrong:
+    a: "Mais corpos depois não corrigem um início ausente."
+    b: "Ignorar a disponibilidade é o defeito original."
+    d: "Comprimir silenciosamente exporta o erro a jusante."

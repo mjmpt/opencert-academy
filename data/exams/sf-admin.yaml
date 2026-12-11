@@ -1,0 +1,77 @@
+# Salesforce Certified Platform Administrator. Facts read in the Salesforce Certified Platform Administrator Exam Guide and the Administrator Certification Prep material on Salesforce Help and Trailhead on 2026-12-11: 60 scored multiple choice questions plus up to five unscored, 105 minutes, English passing score 68%, eight outline sections with weights summing to 100%.
+# Only section titles and weights are stored here, shortened. Lessons explain the platform in our own words from Salesforce documentation.
+exams:
+  - id: sf-admin
+    vendor: Salesforce
+    name: "Salesforce Certified Platform Administrator"
+    code: "to confirm (the exam guide read on 2026-12-11 states no code; the credential was formerly Salesforce Certified Administrator, ADM-201)"
+    version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+    target_for_content: true
+    version_notes: "The current outline adds an Agentforce section at 8% and weights Data and Analytics Management highest at 17% (exam guide, read 2026-12-11). Content follows that outline only."
+    exam_languages: [en, ja]
+    language_notes: "The exam guide states passing scores for the English and Japanese versions (read 2026-12-11). Recorded here; other languages are to confirm. Only English content ships in this round."
+    question_count: "60 scored, plus up to 5 unscored"
+    question_types: [multiple choice, multiple select]
+    duration_minutes: 105
+    passing_score: "68% (English version)"
+    aliases: ["Salesforce Administrator", "ADM-201", "Platform Administrator", "Salesforce Certified Administrator"]
+    practice: { questions: 60, minutes: 105, scale_min: 0, scale_max: 100, pass: 68, percent: true }
+    price_usd: "200"
+    retirement: "not stated; validity requires the yearly maintenance badge on Trailhead (exam guide read 2026-12-11)"
+    level: associate
+    checked: 2026-12-11
+    notes: "No prerequisite. Salesforce expects platform administrator experience; the exam tests setup, governing and optimizing data, processes and user access across Sales, Service and Collaboration features (exam guide)."
+    sources:
+      - https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
+      - https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+      - https://trailhead.salesforce.com/credentials/administrator
+    domains:
+      - id: sf-1
+        name: "Configuration and Setup"
+        weight: "15%"
+        objectives:
+          - { id: sf-1.1, name: "Configure company, locale, currency, fiscal year and search settings" }
+          - { id: sf-1.2, name: "Manage users, list views and homepage layouts" }
+      - id: sf-2
+        name: "Object Manager and Lightning App Builder"
+        weight: "15%"
+        objectives:
+          - { id: sf-2.1, name: "Create and modify objects, fields and relationships in Object Manager" }
+          - { id: sf-2.2, name: "Build apps and pages with the Lightning App Builder" }
+      - id: sf-3
+        name: "Sales and Marketing Applications"
+        weight: "10%"
+        objectives:
+          - { id: sf-3.1, name: "Configure Sales application features for accounts, contacts, opportunities and products" }
+          - { id: sf-3.2, name: "Configure marketing features including campaigns and lead management" }
+      - id: sf-4
+        name: "Service and Support Applications"
+        weight: "10%"
+        objectives:
+          - { id: sf-4.1, name: "Configure Service application features including cases and the console" }
+          - { id: sf-4.2, name: "Configure support processes including entitlements and service levels" }
+      - id: sf-5
+        name: "Productivity and Collaboration"
+        weight: "10%"
+        objectives:
+          - { id: sf-5.1, name: "Configure Chatter and collaboration features" }
+          - { id: sf-5.2, name: "Configure activities, calendar, tasks and email productivity features" }
+      - id: sf-6
+        name: "Data and Analytics Management"
+        weight: "17%"
+        objectives:
+          - { id: sf-6.1, name: "Manage data with import, export, mass update and duplicate rules" }
+          - { id: sf-6.2, name: "Build reports and dashboards" }
+          - { id: sf-6.3, name: "Control data access with sharing settings and the sharing model" }
+      - id: sf-7
+        name: "Automation"
+        weight: "15%"
+        objectives:
+          - { id: sf-7.1, name: "Automate with Flow Builder flows" }
+          - { id: sf-7.2, name: "Use approval processes, validation rules and formula fields" }
+      - id: sf-8
+        name: "Agentforce"
+        weight: "8%"
+        objectives:
+          - { id: sf-8.1, name: "Explain Agentforce concepts for administrators" }
+          - { id: sf-8.2, name: "Configure Agentforce features in an org" }

@@ -1,0 +1,16 @@
+id: pmp-q-0196
+exam: pmp
+lang: it
+scenario: "Esiste un piano di risposta per un rischio chiave di fornitore: qualificare una seconda fonte. Passano sei settimane e nessuna attività di qualifica avviene mentre l'esposizione cresce."
+question: "Quale abilitante è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Eseguire il piano di gestione rischi, portare avanti le risposte concordate in programma" }
+  - { id: b, text: "Monitorare e controllare i rischi" }
+  - { id: c, text: "Mantenere il registro rischi" }
+  - { id: d, text: "Comunicare lo stato dei rischi" }
+explanation:
+  correct: "Eseguire il piano è esplicito. Risposte non implementate lasciano l'esposizione esattamente dove l'analisi l'ha trovata."
+  wrong:
+    b: "Il monitoraggio rileverebbe la deriva, ma il difetto dello scenario è la non esecuzione."
+    c: "Il mantenimento del registro registra il rischio. Non lo mitiga."
+    d: "Comunicare lo stato riporta accuratamente l'inazione senza correggerla."

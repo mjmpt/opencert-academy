@@ -1,0 +1,16 @@
+id: pmp-q-0141
+exam: pmp
+lang: fr
+scenario: "Des jalons sont estimés comme des points uniques sans dépendances. Des dépendances sont découvertes pendant l'exécution sous forme de collisions."
+question: "Quel facteur de création du calendrier a été manqué ?"
+options:
+  - { id: a, text: "Mettre les jalons en base de référence" }
+  - { id: b, text: "Exécuter le plan de gestion du calendrier" }
+  - { id: c, text: "Analyser la variation" }
+  - { id: d, text: "Estimer les tâches y compris les jalons et les dépendances" }
+explanation:
+  correct: "Estimer explicitement des jalons et des dépendances fait partie de la création du calendrier. Des collisions sont des dépendances non découvertes qui remontent tard."
+  wrong:
+    a: "Une mise en base de référence seule ne crée pas de dépendances."
+    b: "L'exécution ne peut pas gérer une logique jamais modélisée."
+    c: "L'analyse de variation exige d'abord le réseau logique."

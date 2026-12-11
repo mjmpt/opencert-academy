@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0034
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Each agent seat shows a different console workspace after years of local tweaks."
+question: "Which standardisation restores one coachable tool?"
+options:
+  - { id: a, text: "Let senior agents keep personal workspaces secretly" }
+  - { id: b, text: "Ban subtabs in the console" }
+  - { id: c, text: "Rebuild cases as tasks instead" }
+  - { id: d, text: "Standard console app workspace assignment for every seat" }
+answer: [d]
+explanation:
+  correct: "Workspace assignment governs tabs and layout behaviour per seat. One standard assignment makes coaching consistent."
+  wrong:
+    a: "Secret senior variants are the drift complained about."
+    b: "Banning subtabs removes console context agents need."
+    c: "Tasks are not case records. Rebuilding loses case lifecycle data."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

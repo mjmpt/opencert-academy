@@ -1,0 +1,16 @@
+id: pmp-q-0084
+exam: pmp
+lang: es
+scenario: "El alcance está definido por escrito pero nunca acordado. Dos grupos financian interpretaciones contradictorias y ambos cobran al proyecto."
+question: "¿Qué habilitador se omitió? (Elija una.)"
+options:
+  - { id: a, text: "Obtener acuerdo de partes interesadas sobre el alcance del proyecto" }
+  - { id: b, text: "Definir el alcance" }
+  - { id: c, text: "Descomponer el alcance en paquetes de trabajo" }
+  - { id: d, text: "Planificar recursos" }
+explanation:
+  correct: "El acuerdo es el habilitador nombrado. Las definiciones sin acuerdo permiten que interpretaciones paralelas consuman presupuesto."
+  wrong:
+    b: "La definición ocurrió en papel. El acuerdo no."
+    c: "La descomposición de un alcance sin acuerdo institucionaliza la divergencia."
+    d: "Dotar un alcance sin acuerdo financia el conflicto."

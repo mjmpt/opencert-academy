@@ -1,0 +1,16 @@
+id: itil-q-0054
+exam: itil5f
+lang: de
+scenario: "Eine Pipeline baut eine Lohnänderung täglich neu, testet sie und befördert sie, wobei Umgebungen automatisch erstellt und zerstört werden. Die verantwortliche Person für den Service muss das Liefermuster benennen."
+question: "Welche Begriffe beschreiben dieses Muster?"
+options:
+  - { id: a, text: "Manuelle Bereitstellung und vierteljährlicher Test" }
+  - { id: b, text: "Praktiken zu kontinuierlicher Integration, kontinuierlicher Lieferung und kontinuierlicher Bereitstellung" }
+  - { id: c, text: "Nur Notfallwiederherstellung" }
+  - { id: d, text: "Gestaltung des Betriebsmodells" }
+explanation:
+  correct: "CI, CD und Bereitstellungsautomatisierung beschreiben häufige, belegte, automatisierte Bewegung von Bau zu gültigen Umgebungen."
+  wrong:
+    a: "Tägliche automatisierte Pipelines sind das Gegenteil manueller vierteljährlicher Zeremonien."
+    c: "Notfallwiederherstellung betrifft Wiederherstellung nach schwerer Störung und nicht den routinemäßigen Lieferrhythmus."
+    d: "Gestaltung des Betriebsmodells ist ein Governancethema. Sie benennt nicht das Pipeline Muster."

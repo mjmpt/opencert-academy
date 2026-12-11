@@ -1,0 +1,39 @@
+---
+id: cka-q-0059
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A canary HTTPRoute must send ten percent of traffic to the new backend version."
+question: "Type the backend weight value for the canary backend: ____"
+options:
+  - { id: a, text: "weight: 10" }
+  - { id: b, text: "weight: 90" }
+  - { id: c, text: "weight: 0.1" }
+  - { id: d, text: "percent: 10" }
+answer: [a]
+accept:
+  - "weight: 10"
+explanation:
+  correct: "Gateway API weights are integers summing across backends, so a ten percent canary carries weight 10 beside 90 stable."
+  wrong:
+    b: "90 is the stable majority share, not the canary slice asked."
+    c: "Fractional 0.1 is not integer weight grammar here."
+    d: "percent is not the backendRefs weight field name."
+sources:
+  - url: https://gateway-api.sigs.k8s.io/
+    title: "Gateway API"
+    checked: 2026-12-11
+    expect: ["Gateway API"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+    title: "Ingress (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Ingress"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

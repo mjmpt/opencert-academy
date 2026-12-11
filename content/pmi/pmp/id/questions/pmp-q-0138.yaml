@@ -1,0 +1,16 @@
+id: pmp-q-0138
+exam: pmp
+lang: id
+scenario: "Komponen predictive dan komponen agile berbagi satu tonggak rilis. Rencana jadwal mengabaikan irama agile dan hanya menunjukkan batang fase."
+question: "Fasilitator mana berlaku?"
+options:
+  - { id: a, text: "Pertahankan dua jadwal terputus" }
+  - { id: b, text: "Jadwalkan hanya bagian predictive" }
+  - { id: c, text: "Siapkan jadwal berdasarkan pendekatan pengembangan terpilih per komponen, terintegrasi di tonggak bersama" }
+  - { id: d, text: "Paksa pekerjaan agile ke batang fase untuk keseragaman" }
+explanation:
+  correct: "Penyiapan jadwal mengikuti pendekatan terpilih per komponen. Integrasi terjadi di tonggak bersama dan dependensi, bukan dengan format seragam."
+  wrong:
+    a: "Jadwal terputus menyembunyikan tonggak bersama."
+    b: "Jadwal parsial tidak dapat mengoordinasikan rilis."
+    d: "Batang seragam salah menggambarkan irama iteratif."

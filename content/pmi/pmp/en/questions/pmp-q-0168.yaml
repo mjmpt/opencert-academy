@@ -1,0 +1,37 @@
+---
+id: pmp-q-0168
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new project manager must set up governance before planning starts in earnest."
+question: "Which source should governance be established through?"
+options:
+  - { id: a, text: "Organisational process assets of the organisation, adapted to the project" }
+  - { id: b, text: "Personal preference of the manager" }
+  - { id: c, text: "Supplier templates only" }
+  - { id: d, text: "Last project's emails" }
+answer: [a]
+explanation:
+  correct: "The ECO states governance is established through organisational process assets. Personal improvisation and supplier forms do not constitute organisational governance."
+  wrong:
+    b: "Preference creates inconsistent decision rights."
+    c: "Supplier templates serve supplier interests first."
+    d: "Email archaeology is not a governance asset."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0141
+exam: pmp
+lang: it
+scenario: "Le milestone sono stimate come punti singoli senza dipendenze. Le dipendenze sono scoperte durante l'esecuzione come collisioni."
+question: "Quale abilitante di creazione programmazione fu mancato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Inserire in baseline le milestone" }
+  - { id: b, text: "Eseguire il piano di gestione programmazione" }
+  - { id: c, text: "Analizzare la variazione" }
+  - { id: d, text: "Stimare compiti incluse milestone e dipendenze" }
+explanation:
+  correct: "Stimare esplicitamente milestone e dipendenze fa parte della creazione della programmazione. Le collisioni sono dipendenze non scoperte che emergono tardi."
+  wrong:
+    a: "La sola baseline non crea dipendenze."
+    b: "L'esecuzione non può gestire logica mai modellata."
+    c: "L'analisi della variazione necessita prima la rete logica."

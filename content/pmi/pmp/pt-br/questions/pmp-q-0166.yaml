@@ -1,0 +1,16 @@
+id: pmp-q-0166
+exam: pmp
+lang: pt-br
+scenario: "A política de ética existe no nível da empresa, mas o projeto não tem regra para presentes de um fornecedor licitante. O líder de avaliação aceita hospitalidade durante a pontuação."
+question: "Qual lacuna de governança aparece?"
+options:
+  - { id: a, text: "O planejamento de comunicação cobre hospitalidade" }
+  - { id: b, text: "A pontuação de avaliação de compras é o problema" }
+  - { id: c, text: "A governança do projeto precisa descrever e estabelecer regras de ética e conduta para decisões do projeto" }
+  - { id: d, text: "A gestão de riscos deveria ter impedido isso" }
+explanation:
+  correct: "Estabelecer governança inclui ética e políticas para o contexto do projeto. Política da empresa sem regras de conduta no nível do projeto deixa a avaliação exposta."
+  wrong:
+    a: "Comunicação não governa a conduta do avaliador."
+    b: "A mecânica de pontuação estava bem. As regras de conduta estavam ausentes."
+    d: "Registros de riscos registram a exposição. Regras de governança impedem a violação."

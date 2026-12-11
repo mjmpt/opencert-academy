@@ -1,0 +1,15 @@
+id: pmp-q-0131
+exam: pmp
+lang: id
+scenario: "Peninjauan kualitas mendesain ulang jaminan untuk platform pembayaran."
+question: "Dua tindakan mana terbaik merencanakan dan mengoptimalkan kualitas? (Pilih dua.)"
+options:
+  - { id: a, text: "Inspeksi hanya keluaran akhir" }
+  - { id: b, text: "Baseline tingkat lolos cacat dan biaya kualitas sebelum ubah proses" }
+  - { id: c, text: "Geser deteksi ke hulu dengan pemeriksaan otomatis saat pembangunan sambil pertahankan gerbang rilis independen" }
+  - { id: d, text: "Hapus gerbang rilis untuk percepat pengiriman" }
+explanation:
+  correct: "Baseline biaya dan tingkat lolos plus deteksi otomatis hulu dengan gerbang independen mengoptimalkan ekonomi kualitas. Menghapus gerbang dan inspeksi akhir saja memaksimalkan biaya lolos."
+  wrong:
+    a: "Inspeksi akhir saja mendeteksi pada titik paling mahal."
+    d: "Penghapusan gerbang mengekspor cacat ke pelanggan."

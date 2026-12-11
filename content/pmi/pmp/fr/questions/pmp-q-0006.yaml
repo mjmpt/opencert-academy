@@ -1,0 +1,15 @@
+id: pmp-q-0006
+exam: pmp
+lang: fr
+scenario: "Un groupe de pilotage doit rafraîchir une vision périmée avant un approvisionnement majeur. Les parties prenantes sont occupées et sceptiques envers les ateliers."
+question: "Quelles deux actions élaborent le mieux une vision commune ici ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Demander à chaque partie prenante clé ce à quoi ressemble la réussite dans ses propres termes et faire remonter les différences" }
+  - { id: b, text: "Laisser l'équipe d'approvisionnement rédiger la vision seule" }
+  - { id: c, text: "Rédiger une vision d'une phrase depuis des décisions récentes et la tester dans la salle" }
+  - { id: d, text: "Envoyer un document de vision de quarante pages pour approbation silencieuse" }
+explanation:
+  correct: "Tester un projet contre des décisions réelles et faire remonter le sens de chaque partie prenante sont les facteurs centraux. Une approbation massive silencieuse et un auteur étroit ne créent pas une compréhension partagée."
+  wrong:
+    b: "Un auteur étroit reproduit le problème du jeu de diapositives unique."
+    d: "Une approbation silencieuse crée une conformité papier, pas un engagement."

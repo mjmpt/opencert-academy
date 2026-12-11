@@ -1,0 +1,16 @@
+id: pmp-q-0098
+exam: pmp
+lang: it
+scenario: "Il valore incrementale è possibile dopo il mese tre, ma il contratto paga solo all'accettazione finale dell'intero ambito. Il team non consegna nulla di utilizzabile fino al mese nove."
+question: "Quale abilitante dovrebbe esercitare il responsabile con gli stakeholder? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Consegnare segretamente agli utenti prima dell'accettazione" }
+  - { id: b, text: "Comprimere tutto l'ambito nel mese tre" }
+  - { id: c, text: "Valutare le opportunità di consegnare valore incrementalmente e rinegoziare i punti di accettazione per dimostrare prima il valore" }
+  - { id: d, text: "Accettare la forma contrattuale come fissa" }
+explanation:
+  correct: "Valutare le opportunità di consegna incrementale include rimodellare l'accettazione così che il valore sia dimostrabile presto. La forma contrattuale è negoziabile a livello di governance."
+  wrong:
+    a: "La consegna segreta viola la disciplina di accettazione."
+    b: "La compressione distorce l'ambito per adattarlo a una data di pagamento."
+    d: "L'accettazione a forma fissa spreca nove mesi di valore non dimostrato."

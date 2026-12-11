@@ -1,0 +1,16 @@
+id: pmp-q-0046
+exam: pmp
+lang: fr
+scenario: "Un groupe de pilotage veut une preuve que les attentes sont alignées avant d'approuver le financement de la phase deux."
+question: "Quelle preuve est la plus convaincante ?"
+options:
+  - { id: a, text: "Le plan du projet a été envoyé par courriel à toutes les parties prenantes" }
+  - { id: b, text: "Aucune plainte n'a été reçue ce trimestre" }
+  - { id: c, text: "Un document de périmètre signé que personne n'a discuté" }
+  - { id: d, text: "Des représentants des parties prenantes énoncent des attentes partagées pour les résultats, les contraintes et les décisions de la phase deux dans la salle" }
+explanation:
+  correct: "La preuve d'alignement est que des parties prenantes expriment des attentes cohérentes et s'engagent en personne, et non du papier envoyé dans le silence."
+  wrong:
+    a: "Une distribution prouve un envoi, pas un accord."
+    b: "Le silence peut signifier un désengagement, pas un alignement."
+    c: "Des signatures sans discussion cachent la divergence."

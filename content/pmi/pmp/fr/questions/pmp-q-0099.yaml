@@ -1,0 +1,16 @@
+id: pmp-q-0099
+exam: pmp
+lang: fr
+scenario: "Les exigences demandent douze testeurs au mois quatre. Le plan de ressources en montre deux. Personne ne le remarque avant l'arrivée du mois quatre."
+question: "Quel facteur facilitant a échoué ?"
+options:
+  - { id: a, text: "Estimer l'effort" }
+  - { id: b, text: "Définir et planifier les ressources selon les exigences" }
+  - { id: c, text: "Gérer et optimiser les besoins et la disponibilité des ressources" }
+  - { id: d, text: "Planifier l'approvisionnement" }
+explanation:
+  correct: "Planifier des ressources depuis les exigences est le premier facteur. L'écart était connaissable au temps de la planification depuis les exigences elles-mêmes."
+  wrong:
+    a: "Les estimations d'effort alimentent ceci. L'acte manquant est une planification des ressources par rapport aux exigences."
+    c: "L'optimisation réagit à la disponibilité. La lacune du scénario est dans le plan."
+    d: "L'approvisionnement de services suit ici la planification des ressources."

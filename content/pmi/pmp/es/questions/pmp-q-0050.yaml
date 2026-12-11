@@ -1,0 +1,16 @@
+id: pmp-q-0050
+exam: pmp
+lang: es
+scenario: "Las expectativas se alinearon en enero. Para junio, el comportamiento de usuarios muestra que ahora esperan acceso móvil que el acuerdo original excluía."
+question: "¿Qué habilitador aplica? (Elija una.)"
+options:
+  - { id: a, text: "Trate la expectativa móvil como expansión del alcance y rechácela" }
+  - { id: b, text: "Encueste la satisfacción solo anualmente" }
+  - { id: c, text: "Monitoree expectativas y responda según sea necesario, revisando la alineación con evidencia del comportamiento cambiado" }
+  - { id: d, text: "Mantenga el acuerdo de enero como verdad permanente" }
+explanation:
+  correct: "Las expectativas evolucionan. Monitorear el comportamiento y responder mantiene los resultados alineados con la realidad actual del cliente."
+  wrong:
+    a: "Rechazar sin diálogo desperdicia una señal de mercado."
+    b: "Las encuestas anuales detectan la deriva un año tarde."
+    d: "Los acuerdos congelados describen mal los servicios vivos."

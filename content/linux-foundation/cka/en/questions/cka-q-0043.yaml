@@ -1,0 +1,39 @@
+---
+id: cka-q-0043
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.5]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A container needs a quarter core of CPU."
+question: "Which YAML form expresses 250 milliCPU?"
+options:
+  - { id: a, text: "cpu: \"250m\"" }
+  - { id: b, text: "cpu: 250" }
+  - { id: c, text: "cpu: 0.25m" }
+  - { id: d, text: "cpu: 250M" }
+answer: [a]
+accept:
+  - "cpu: \"250m\""
+explanation:
+  correct: "MilliCPU suffix m expresses thousandths of a core, so 250m is a quarter core request."
+  wrong:
+    b: "Bare 250 means 250 whole cores, a scheduling impossibility in this scenario."
+    c: "0.25m means 0.25 milliCPU, effectively nothing."
+    d: "Capital M is not the milliCPU suffix in Kubernetes quantities."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

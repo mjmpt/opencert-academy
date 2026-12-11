@@ -1,0 +1,37 @@
+---
+id: pmp-q-0098
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Incremental value is possible after month three, but the contract pays only at final acceptance of the whole scope. The team delivers nothing usable until month nine."
+question: "Which enabler should the manager exercise with stakeholders?"
+options:
+  - { id: a, text: "Deliver secretly to users before acceptance" }
+  - { id: b, text: "Compress all scope into month three" }
+  - { id: c, text: "Assess opportunities to deliver value incrementally and renegotiate acceptance points to demonstrate value earlier" }
+  - { id: d, text: "Accept the contract shape as fixed" }
+answer: [c]
+explanation:
+  correct: "Assessing incremental delivery opportunities includes reshaping acceptance so value demonstrable early. Contract shape is negotiable at governance level."
+  wrong:
+    a: "Secret delivery breaches acceptance discipline."
+    b: "Compression distorts scope to fit a payment date."
+    d: "Fixed-shape acceptance wastes nine months of unproven value."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

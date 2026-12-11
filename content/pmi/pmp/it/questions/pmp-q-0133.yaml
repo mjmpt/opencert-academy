@@ -1,0 +1,16 @@
+id: pmp-q-0133
+exam: pmp
+lang: it
+scenario: "Le review continue di qualità avvengono, ma gli output delle review sono commenti in chat senza tracciamento, responsabili o verifica delle correzioni."
+question: "Quale completamento abilitante è necessario? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Pianificare di nuovo i processi qualità" }
+  - { id: b, text: "Raccogliere più requisiti" }
+  - { id: c, text: "Riportare la qualità solo allo sponsor" }
+  - { id: d, text: "Eseguire il piano di gestione qualità: review con findings tracciati, responsabili e chiusura verificata" }
+explanation:
+  correct: "Eseguire il piano significa che le review producono chiusura tracciata e verificata. I commenti in chat non sono gestione qualità."
+  wrong:
+    a: "La pianificazione fu fatta. Manca la disciplina di esecuzione."
+    b: "I requisiti esistevano. Il follow through è fallito."
+    c: "Il reporting allo sponsor senza chiusura è teatro."

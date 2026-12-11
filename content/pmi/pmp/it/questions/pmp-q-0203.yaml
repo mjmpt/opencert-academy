@@ -1,0 +1,16 @@
+id: pmp-q-0203
+exam: pmp
+lang: it
+scenario: "Gli atti di processo prescrivono ancora il vecchio metodo di stima che ha causato sforamenti delle riserve due volte. Un nuovo metodo è usato informalmente solo da stimatori senior."
+question: "Quale abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aggiornare gli atti alla review di portafoglio l'anno prossimo" }
+  - { id: b, text: "Aggiornare gli atti dei processi aziendali così che il metodo provato diventi l'approccio standard" }
+  - { id: c, text: "Mantenere gli atti congelati per stabilità" }
+  - { id: d, text: "Lasciare che ciascun stimatore scelga privatamente" }
+explanation:
+  correct: "Aggiornare gli atti dei processi aziendali è esplicito. La pratica informale provata deve diventare lo standard documentato."
+  wrong:
+    a: "Ritardare lascia in vigore il difetto noto."
+    c: "Atti congelati istituzionalizzano modi di fallimento noti."
+    d: "La scelta privata previene coerenza e apprendimento."

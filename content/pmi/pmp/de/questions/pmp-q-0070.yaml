@@ -1,0 +1,16 @@
+id: pmp-q-0070
+exam: pmp
+lang: de
+scenario: "Eine Projektleitung informiert neue Stakeholder darüber, wo Entscheidungen veröffentlicht werden, welche Foren zählen und wie Anliegen vorzubringen sind."
+question: "Welcher Befähiger ist das? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Konflikt verwalten" }
+  - { id: b, text: "Erwartungen der Stakeholder ausrichten" }
+  - { id: c, text: "Berichts und Governanceprozesse unterstützen" }
+  - { id: d, text: "Eine gemeinsame Vision entwickeln" }
+explanation:
+  correct: "Berichts und Governanceprozesse zu unterstützen umfasst, Stakeholdern arbeitsfähiges Wissen zu Foren, Datensätzen und Eskalationswegen zu geben."
+  wrong:
+    a: "Konfliktbehandlung ist eine andere People Aufgabe."
+    b: "Erwartungsausrichtung betrifft Ergebnisse. Das hier ist Governance Mechanik."
+    d: "Visionsausrichtung betrifft Zweck. Das hier ist Prozesskompetenz."

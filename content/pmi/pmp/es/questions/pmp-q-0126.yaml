@@ -1,0 +1,16 @@
+id: pmp-q-0126
+exam: pmp
+lang: es
+scenario: "Un proyecto de dispositivo médico no recopila requisitos de calidad más allá de pruebas funcionales. La evidencia regulatoria y los estándares de usabilidad afloran en la auditoría y hacen fracasar el producto."
+question: "¿Qué habilitador se omitió? (Elija una.)"
+options:
+  - { id: a, text: "Ejecutar un plan de gestión de calidad" }
+  - { id: b, text: "Implementar mejora continua" }
+  - { id: c, text: "Recopilar requisitos de calidad para entregables del proyecto" }
+  - { id: d, text: "Planificar procesos y herramientas de calidad" }
+explanation:
+  correct: "Recopilar requisitos de calidad va primero. Los requisitos regulatorios y de usabilidad descubiertos en la auditoría eran recopilables en la planificación."
+  wrong:
+    a: "Ejecutar un plan vacío no asegura nada."
+    b: "Los ciclos de mejora no pueden readaptar barato los requisitos regulatorios faltantes."
+    d: "Los procesos sin requisitos aseguran lo equivocado."

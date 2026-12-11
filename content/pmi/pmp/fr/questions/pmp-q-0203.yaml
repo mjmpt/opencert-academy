@@ -1,0 +1,16 @@
+id: pmp-q-0203
+exam: pmp
+lang: fr
+scenario: "Les actifs de processus prescrivent toujours l'ancienne méthode d'estimation qui a causé deux fois des dépassements de réserves. Une nouvelle méthode est utilisée officieusement par les seuls estimateurs seniors."
+question: "Quel facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Mettre à jour les actifs à la revue du portefeuille l'année prochaine" }
+  - { id: b, text: "Mettre à jour les actifs de processus organisationnels pour que la méthode éprouvée devienne l'approche standard" }
+  - { id: c, text: "Garder les actifs gelés pour la stabilité" }
+  - { id: d, text: "Laisser chaque estimateur choisir en privé" }
+explanation:
+  correct: "Mettre à jour des actifs de processus organisationnels est explicite. Une pratique officieuse éprouvée doit devenir la norme documentée."
+  wrong:
+    a: "Un retard laisse le défaut connu en vigueur."
+    c: "Des actifs gelés institutionnalisent des modes d'échec connus."
+    d: "Un choix privé empêche cohérence et apprentissage."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0047
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Follow up tasks age for weeks because nobody reviews owners or due dates together."
+question: "Which routine surfaces aged work fastest?"
+options:
+  - { id: a, text: "Personal task lists per user unseen by managers" }
+  - { id: b, text: "Overdue and due soon task views reviewed weekly with delegation for absences" }
+  - { id: c, text: "Calendar colour coding alone" }
+  - { id: d, text: "Annual task cleanup projects" }
+answer: [b]
+explanation:
+  correct: "Aged work needs a shared dated view and absence delegation, reviewed on a cadence managers keep."
+  wrong:
+    a: "Unseen personal lists hide exactly the ageing nobody reviews."
+    c: "Colours without owner lists do not assign the recovery work."
+    d: "Annual cleanups discover neglect a year late."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

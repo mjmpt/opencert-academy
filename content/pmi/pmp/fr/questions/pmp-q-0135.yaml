@@ -1,0 +1,16 @@
+id: pmp-q-0135
+exam: pmp
+lang: fr
+scenario: "Un calendrier est un graphique à barres avec des durées mais aucune dépendance, aucun jalon ni base d'estimation. N'importe qui peut déplacer n'importe quelle barre n'importe où."
+question: "Quel facteur de calendrier manque ?"
+options:
+  - { id: a, text: "Analyser la variation du calendrier" }
+  - { id: b, text: "Créer un calendrier de projet assorti de dépendances, de jalons et d'estimations fondées sur l'approche sélectionnée" }
+  - { id: c, text: "Mettre le calendrier en base de référence" }
+  - { id: d, text: "Exécuter le plan de gestion du calendrier" }
+explanation:
+  correct: "Créer le calendrier signifie une logique de réseau et des jalons selon l'approche de développement. Des barres sans logique sont de la décoration."
+  wrong:
+    a: "L'analyse de variation exige une base logique contre laquelle analyser."
+    c: "Mettre de la décoration en base de référence gèle formellement un non-sens."
+    d: "L'exécution exige d'abord un vrai calendrier."

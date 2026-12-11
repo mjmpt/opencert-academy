@@ -1,0 +1,16 @@
+id: itil-q-0052
+exam: itil5f
+lang: it
+scenario: "Un fallimento ricorrente di stampa è ricondotto a un bug del driver. La causa è documentata, una soluzione alternativa è pubblicata e una correzione permanente attende il prossimo rilascio del fornitore."
+question: "Come si chiama la causa documentata a questo punto?"
+options:
+  - { id: a, text: "Un incidente" }
+  - { id: b, text: "Un problema" }
+  - { id: c, text: "Un errore noto" }
+  - { id: d, text: "Un disastro" }
+explanation:
+  correct: "Una volta che un problema è indagato e la sua causa documentata con una soluzione alternativa, il record è un errore noto finché arriva la correzione permanente."
+  wrong:
+    a: "Ogni fallimento di stampa è un incidente. La causa sottostante documentata è l'errore noto."
+    b: "Problema è l'indagine sugli incidenti. Errore noto è lo stato dopo che la causa alla radice è registrata."
+    d: "Disastro descrive interruzione estrema. Lo scenario è un guasto ricorrente contenuto."

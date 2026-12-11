@@ -1,0 +1,16 @@
+id: itil-q-0063
+exam: itil5f
+lang: pt-br
+scenario: "Um fluxo leva um empréstimo do primeiro contato até a decisão. Um segundo fluxo fornece dados de identidade e pontuações de bureau ao primeiro. Um terceiro fluxo treina a equipe que executa ambos."
+question: "Qual classificação está correta? (Escolha uma.)"
+options:
+  - { id: a, text: "Os três são fluxos centrais" }
+  - { id: b, text: "O processamento do empréstimo é o fluxo central. O fornecimento de dados de identidade é um fluxo de habilitação. O treinamento da equipe também é de habilitação" }
+  - { id: c, text: "Fluxos de habilitação nunca afetam resultados centrais" }
+  - { id: d, text: "Treinamento está fora de qualquer fluxo de valor" }
+explanation:
+  correct: "Fluxos centrais entregam o resultado do consumidor. Fluxos de habilitação fornecem capacidades de que os fluxos centrais dependem, incluindo dados e desenvolvimento de pessoas."
+  wrong:
+    a: "Apenas o fluxo de empréstimo produz diretamente o resultado do consumidor."
+    c: "Fluxos de habilitação frequentemente definem o teto de capacidade e qualidade para fluxos centrais."
+    d: "O desenvolvimento da capacidade da força de trabalho apoia fluxos centrais e pertence à análise de fluxos."

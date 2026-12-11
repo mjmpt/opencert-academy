@@ -1,0 +1,16 @@
+id: pmp-q-0033
+exam: pmp
+lang: fr
+scenario: "Un responsable de projet cartographie les parties prenantes par nom d'organisation seulement. Du personnel junior assiste à chaque atelier pendant que les approbateurs réels n'apparaissent jamais."
+question: "Quel est le défaut ?"
+options:
+  - { id: a, text: "La carte a trop d'organisations" }
+  - { id: b, text: "Les ateliers sont trop fréquents" }
+  - { id: c, text: "Les parties prenantes sont intrinsèquement inengageables" }
+  - { id: d, text: "La carte manque de personnes nommées assorties de rôles, de besoins et de droits de décision" }
+explanation:
+  correct: "L'engagement a besoin de personnes responsables, pas d'étiquettes d'organisation. Une présence junior sans mandat gaspille le temps des deux côtés."
+  wrong:
+    a: "Quarante organisations peuvent convenir si des personnes nommées sont engagées."
+    b: "La fréquence est secondaire par rapport à l'engagement des bonnes personnes."
+    c: "Les personnes s'engagent quand on les approche dans leur rôle et leur besoin réels."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0148
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Metrics show green while delivered increments fail user acceptance. The status process measures activity completion only."
+question: "Which correction fits evaluate project status?"
+options:
+  - { id: a, text: "Measure and analyse outcomes against objectives, update metrics to include acceptance and value evidence" }
+  - { id: b, text: "Report activity greener with clearer formatting" }
+  - { id: c, text: "Remove user acceptance from metrics" }
+  - { id: d, text: "Escalate greenness to the sponsor" }
+answer: [a]
+explanation:
+  correct: "Evaluating status requires metrics tied to objectives and progress reality. Activity-green over failed acceptance is measurement fraud by design."
+  wrong:
+    b: "Formatting does not fix validity."
+    c: "Removing acceptance evidence institutionalises blindness."
+    d: "Escalating false green transfers the deception upward."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

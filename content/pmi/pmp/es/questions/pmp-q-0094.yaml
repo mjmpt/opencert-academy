@@ -1,0 +1,16 @@
+id: pmp-q-0094
+exam: pmp
+lang: es
+scenario: "Quedan dos opciones de entrega: construir la plataforma completa y luego lanzar, o lanzar una porción estrecha en una región. La evidencia de valor es débil y la demanda incierta."
+question: "¿Qué habilitador guía la elección? (Elija una.)"
+options:
+  - { id: a, text: "Identificar componentes de valor" }
+  - { id: b, text: "Examinar el valor del negocio continuamente" }
+  - { id: c, text: "Evaluar opciones de entrega para demostrar valor" }
+  - { id: d, text: "Priorizar el trabajo según el valor" }
+explanation:
+  correct: "Evaluar las opciones de entrega para demostrar valor es explícito. La porción estrecha prueba el valor antes con menos costo hundido."
+  wrong:
+    a: "Los componentes definen el valor. El escenario pregunta la forma de entrega."
+    b: "El examen continuo sigue a la opción elegida."
+    d: "La priorización ordena el trabajo. La evaluación de opciones elige la forma de entrega."

@@ -1,0 +1,16 @@
+id: pmp-q-0142
+exam: pmp
+lang: de
+scenario: "Story Points werden für agile Arbeit gesammelt, aber der integrierte Terminplan braucht Kalenderdaten für einen gemeinsamen Freigabe Zug."
+question: "Welcher Terminplanbefähiger schlägt diese Brücke? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Planen Sie agile Arbeit nur mit Phasenbalken" }
+  - { id: b, text: "Ignorieren Sie agile Schätzungen bei der Integration" }
+  - { id: c, text: "Übersetzen Sie Teamschätzungen, Meilensteine, Abhängigkeiten, Story Points, in den zusammengefassten Terminplan mit Freigabemeilensteinen" }
+  - { id: d, text: "Wandeln Sie Punkte per Anordnung im Verhältnis 1 zu 1 in Tage um" }
+explanation:
+  correct: "Aufgaben einschließlich Story Points zu schätzen und dann in den integrierten Terminplan zusammenzuführen ist der benannte Befähiger. Punkt zu Tage Anordnung ist Fabrikation."
+  wrong:
+    a: "Phasenbalken stellen iterative Lieferung falsch dar."
+    b: "Schätzungen zu ignorieren trennt den Freigabezug."
+    d: "Umwandlung im Verhältnis 1 zu 1 erfindet Kapazitätsdaten."

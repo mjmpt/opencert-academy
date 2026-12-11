@@ -1,0 +1,16 @@
+id: pmp-q-0146
+exam: pmp
+lang: pt-br
+scenario: "O relatório de status mostra percentuais de conclusão copiados das opiniões dos donos das tarefas. As previsões de finanças contradizem as alegações de entrega semanalmente."
+question: "Qual viabilizador de status está faltando?"
+options:
+  - { id: a, text: "Avaliar o progresso atual" }
+  - { id: b, text: "Adaptar artefatos necessários" }
+  - { id: c, text: "Desenvolver métricas e análise do projeto, com reconciliação diante de evidência financeira e de entrega" }
+  - { id: d, text: "Comunicar o status do projeto" }
+explanation:
+  correct: "Avaliar status começa com métricas, análise e reconciliação. Percentual de conclusão por opinião não reconcilia com nada."
+  wrong:
+    a: "Avaliar progresso precisa primeiro de métricas confiáveis."
+    b: "Adaptar artefatos não corrige a validade da mensuração."
+    d: "Comunicar números não reconciliados espalha confusão mais rápido."

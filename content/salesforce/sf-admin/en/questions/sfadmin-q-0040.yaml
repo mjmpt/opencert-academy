@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0040
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Support promises first response within a target number of business hours."
+question: "Which concept names a timed service step measured against an entitlement target?"
+options:
+  - { id: a, text: "List view" }
+  - { id: b, text: "Queue" }
+  - { id: c, text: "Service level milestone" }
+  - { id: d, text: "Entitlement start date" }
+answer: [c]
+explanation:
+  correct: "Service level milestones are the timed steps measured against entitlement targets."
+  wrong:
+    a: "List views present records. They do not time service steps."
+    b: "Queues hold unowned work. Timers live on milestones."
+    d: "Start dates bound coverage. Timed steps are milestones."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0080
+exam: pmp
+lang: fr
+scenario: "Des estimations d'effort existent par tâche, mais personne ne les a traduites en besoins en ressources par semaine. Les équipes sont sur-réservées invisiblement."
+question: "Quel facteur facilitant manque ?"
+options:
+  - { id: a, text: "Estimer l'effort de travail et les besoins en ressources" }
+  - { id: b, text: "Évaluer les plans consolidés pour les dépendances" }
+  - { id: c, text: "Déterminer des exigences critiques d'information" }
+  - { id: d, text: "Maintenir le plan intégré" }
+explanation:
+  correct: "Un effort sans traduction en ressources laisse la sur-réservation cachée. Estimer les besoins en ressources est le facteur nommé."
+  wrong:
+    b: "Une revue consolidée l'exposerait, mais l'acte manquant est l'estimation des ressources elle-même."
+    c: "Les exigences d'information portent sur des besoins de contenu, pas des charges de personnel."
+    d: "La maintenance présuppose que les exigences ont été estimées d'abord."

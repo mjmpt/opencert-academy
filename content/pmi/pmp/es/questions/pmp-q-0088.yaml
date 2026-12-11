@@ -1,0 +1,15 @@
+id: pmp-q-0088
+exam: pmp
+lang: es
+scenario: "Un proyecto debe reiniciar el alcance tras tres meses de deriva entre el patrocinador y el equipo de entrega."
+question: "¿Qué dos acciones de alcance reconstruyen el control? (Elija dos.)"
+options:
+  - { id: a, text: "Reformule el alcance definido en términos de resultados con inclusiones y exclusiones" }
+  - { id: b, text: "Vuelva a obtener el acuerdo de partes interesadas sobre el alcance reformulado antes de volver a basar" }
+  - { id: c, text: "Añada cada característica solicitada para terminar argumentos" }
+  - { id: d, text: "Congele el alcance rechazando para siempre todas las solicitudes de cambio" }
+explanation:
+  correct: "La definición reformulada más el acuerdo renovado reconstruyen la línea base del alcance. Añadir todo termina el debate destruyendo el control y el congelamiento permanente bloquea el cambio legítimo."
+  wrong:
+    c: "Añadir todo es expansión institucionalizada."
+    d: "El congelamiento permanente impide la adaptación necesaria."

@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0096
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A capitalisation error is discovered after the acquisition document posted to the wrong asset."
+question: "How should the correction be made?"
+options:
+  - { id: a, text: "Edit the asset master silently so history shows no error" }
+  - { id: b, text: "Delete the original document without a trail" }
+  - { id: c, text: "Change the useful life to absorb the wrong amount" }
+  - { id: d, text: "Reverse and repost through correction documents preserving the audit trail" }
+answer: [d]
+explanation:
+  correct: "Analyzing and correcting capitalized assets handles errors through reversal and reposting patterns rather than master edits that hide history."
+  wrong:
+    a: "Silent master edits break audit trails that corrections must preserve."
+    b: "Deletion destroys evidence auditors and finance rely on."
+    c: "Life changes distort future depreciation instead of fixing capitalisation."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0039
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Fifty stakeholders are listed flatly. The manager needs to prioritise workshops this month."
+question: "Which first step aligns expectations efficiently?"
+options:
+  - { id: a, text: "Ask the sponsor who matters" }
+  - { id: b, text: "Categorise stakeholders and identify their expectations" }
+  - { id: c, text: "Book the largest room available" }
+  - { id: d, text: "Publish the project plan to everyone" }
+answer: [b]
+explanation:
+  correct: "Aligning stakeholder expectations begins by categorising stakeholders and identifying what each expects, so alignment effort targets real differences."
+  wrong:
+    a: "Sponsor opinion supplements, but does not replace, categorisation and expectation work."
+    c: "Room size does not align anything."
+    d: "Publishing plans broadcasts without aligning."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

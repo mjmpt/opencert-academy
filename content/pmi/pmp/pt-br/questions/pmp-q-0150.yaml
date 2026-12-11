@@ -1,0 +1,15 @@
+id: pmp-q-0150
+exam: pmp
+lang: pt-br
+scenario: "Uma revisão de status precisa reconciliar alegações conflitantes de entrega, finanças e fornecedores."
+question: "Quais duas práticas melhor avaliam o status? (Escolha duas.)"
+options:
+  - { id: a, text: "Relatar a média das alegações conflitantes" }
+  - { id: b, text: "Deixar cada fonte relatar separadamente à governança" }
+  - { id: c, text: "Reconciliar métricas entre fontes e investigar divergências antes de relatar" }
+  - { id: d, text: "Avaliar o progresso atual contra objetivos da baseline, com evidência" }
+explanation:
+  correct: "Reconciliação mais avaliação de progresso baseada em evidência é a disciplina de avaliar. Tirar médias de conflitos e relatórios paralelos escondem a divergência dos tomadores de decisão."
+  wrong:
+    a: "Tirar a média de números falsos e verdadeiros produz um número errado confiante."
+    b: "Relatórios paralelos forçam a governança a arbitrar sem análise."

@@ -1,0 +1,16 @@
+id: pmp-q-0040
+exam: pmp
+lang: id
+scenario: "Klinisi mengharapkan sistem penjadwalan baru memotong antrean telepon separuhnya. Kasus bisnis hanya menjanjikan rostering lebih aman. Tidak ada yang telah membandingkan ekspektasi eksplisit."
+question: "Tindakan mana menyelaraskan ekspektasi?"
+options:
+  - { id: a, text: "Fasilitasi diskusi yang memunculkan kedua ekspektasi terhadap tujuan proyek dan sepakati apa yang akan dan tidak akan diserahkan proyek" }
+  - { id: b, text: "Biarkan klinisi menemukan lingkup nyata di go live" }
+  - { id: c, text: "Kirim kasus bisnis lagi" }
+  - { id: d, text: "Turunkan ekspektasi klinisi melalui memo tanpa diskusi" }
+explanation:
+  correct: "Menyelaraskan ekspektasi berarti memfasilitasi diskusi menuju kesepakatan lingkup dan hasil. Penemuan di go live mengubah celah menjadi pengkhianatan."
+  wrong:
+    b: "Penemuan go live adalah mode kegagalan yang dicegah keselarasan."
+    c: "Mengirim ulang dokumen tidak merekonsiliasi ekspektasi bersaing."
+    d: "Memo tanpa dialog jarang menggerakkan ekspektasi dipegang praktisi."

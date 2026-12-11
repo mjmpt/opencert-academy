@@ -1,0 +1,37 @@
+---
+id: pmp-q-0143
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A schedule is baselined, then dates move weekly without change records. Variance reports become meaningless."
+question: "Which enabler was violated?"
+options:
+  - { id: a, text: "Coordinate with operations" }
+  - { id: b, text: "Baseline the schedule and execute the schedule management plan under change control" }
+  - { id: c, text: "Create the schedule" }
+  - { id: d, text: "Estimate tasks" }
+answer: [b]
+explanation:
+  correct: "Baselining plus managed execution keeps variance meaningful. Unrecorded moves dissolve the baseline."
+  wrong:
+    a: "Coordination is separate from baseline discipline."
+    c: "Creation happened. Control failed."
+    d: "Estimates existed. Governance of change failed."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

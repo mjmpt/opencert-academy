@@ -1,0 +1,16 @@
+id: itil-q-0068
+exam: itil5f
+lang: de
+scenario: "Zwei Kandidatenänderungen versprechen Einsparungen. Eine wird durch gemessene Warteschlangenzeiten am Einschränkungsschritt gestützt. Die andere wird durch eine Workshop Abstimmung am geschäftigsten Desk gestützt."
+question: "Welche Belege sollten die Prioritäten der Wertstromabbildung steuern?"
+options:
+  - { id: a, text: "Workshop Abstimmungen überwiegen Messungen" }
+  - { id: b, text: "Gemessene Daten zum Istzustand, weil der Zweck der Abbildung die Beseitigung von Einschränkungen auf Belegbasis ist" }
+  - { id: c, text: "Eindrücke vom geschäftigsten Desk, weil Aufwand gleich Verzögerung ist" }
+  - { id: d, text: "Keines davon. Abbildung ist Dekoration" }
+explanation:
+  correct: "Abbildung existiert, um Meinung durch gemessene Flussbelege zu ersetzen, besonders Warte- gegenüber Arbeitszeit an der Einschränkung."
+  wrong:
+    a: "Abstimmungen sammeln Meinungen. Über echte Fälle gemessene Warteschlangen zeigen, wo die Flusszeit sitzt."
+    c: "Geschäftiges Personal kann dennoch stromabwärts der echten Einschränkung liegen. Aufwand ist kein Ort der Verzögerung."
+    d: "Richtig gemessene Abbildung leitet Investitionen. Sie ist keine Dekoration."

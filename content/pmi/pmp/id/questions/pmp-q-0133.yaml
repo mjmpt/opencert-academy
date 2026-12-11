@@ -1,0 +1,16 @@
+id: pmp-q-0133
+exam: pmp
+lang: id
+scenario: "Peninjauan kualitas berkelanjutan terjadi, tetapi keluaran peninjauan adalah komentar dalam chat tanpa pelacakan, pemilik, atau verifikasi perbaikan."
+question: "Penyelesaian fasilitator mana dibutuhkan?"
+options:
+  - { id: a, text: "Rencanakan proses kualitas lagi" }
+  - { id: b, text: "Kumpulkan persyaratan lebih banyak" }
+  - { id: c, text: "Laporkan kualitas ke sponsor saja" }
+  - { id: d, text: "Eksekusi rencana manajemen kualitas: peninjauan dengan temuan terlacak, pemilik, dan penutupan terverifikasi" }
+explanation:
+  correct: "Mengeksekusi rencana berarti peninjauan menghasilkan penutupan terlacak terverifikasi. Komentar chat bukan manajemen kualitas."
+  wrong:
+    a: "Perencanaan dilakukan. Disiplin eksekusi hilang."
+    b: "Persyaratan ada. Tindak lanjut gagal."
+    c: "Pelaporan sponsor tanpa penutupan adalah teater."

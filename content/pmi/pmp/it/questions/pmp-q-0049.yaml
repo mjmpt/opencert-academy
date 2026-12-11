@@ -1,0 +1,16 @@
+id: pmp-q-0049
+exam: pmp
+lang: it
+scenario: "Un cliente attende proposte mensili di innovazione come parte del valore di servizio. Il team contrattuale crede che siano dovute solo le correzioni contrattualizzate. Il lavoro procede mentre il risentimento cresce da entrambe le parti."
+question: "Qual è l'azione gestionale corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Far emergere e allineare le aspettative divergenti rispetto all'accordo e agli obiettivi e registrare l'esito concordato" }
+  - { id: b, text: "Dire al cliente via posta che la sua aspettativa è sbagliata" }
+  - { id: c, text: "Eseguire escalation al legale per risolvere l'interpretazione" }
+  - { id: d, text: "Aggiungere silenziosamente proposte per tenere felice il cliente" }
+explanation:
+  correct: "La gestione delle aspettative allinea e mantiene esplicitamente gli esiti alle aspettative dei clienti. Far emergere presto la divergenza batte crescita silenziosa di ambito o combattimento cartaceo."
+  wrong:
+    b: "La confutazione via posta senza dialogo di allineamento indurisce le posizioni."
+    c: "La risoluzione legale è più lenta e più povera di un accordo allineato."
+    d: "Le aggiunte silenziose creano obblighi non finanziati."

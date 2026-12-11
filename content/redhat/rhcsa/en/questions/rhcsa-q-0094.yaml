@@ -1,0 +1,39 @@
+---
+id: rhcsa-q-0094
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-6.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Boot activation for connection prod must be switched on persistently."
+question: "Type the nmcli modify field enabling autoconnect for prod: ____"
+options:
+  - { id: a, text: "connection.autoconnect yes" }
+  - { id: b, text: "autoconnect on" }
+  - { id: c, text: "ipv4.autoconnect yes" }
+  - { id: d, text: "connection.active yes" }
+answer: [a]
+accept:
+  - "connection.autoconnect yes"
+explanation:
+  correct: "connection.autoconnect yes is the NetworkManager connection property controlling boot activation."
+  wrong:
+    b: "autoconnect on is not the property path form for nmcli connection modify."
+    c: "ipv4.autoconnect is not a valid connection property grouping here."
+    d: "connection.active is runtime state, not the persistent autoconnect flag."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["address", "show"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

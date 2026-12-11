@@ -1,0 +1,39 @@
+---
+id: cka-q-0067
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.6]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "CoreDNS configuration must be inspected after pods began CrashLooping."
+question: "Type the ConfigMap name holding the Corefile in kube-system: ____"
+options:
+  - { id: a, text: "coredns" }
+  - { id: b, text: "kube-dns" }
+  - { id: c, text: "corefile" }
+  - { id: d, text: "dns-config" }
+answer: [a]
+accept:
+  - "coredns"
+explanation:
+  correct: "The coredns ConfigMap in kube-system stores the Corefile server block."
+  wrong:
+    b: "kube-dns is the Service name paired with CoreDNS, not the ConfigMap holding Corefile."
+    c: "corefile describes content rather than the object name."
+    d: "dns-config is not the standard ConfigMap name here."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

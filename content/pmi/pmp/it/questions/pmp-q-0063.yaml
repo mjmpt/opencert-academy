@@ -1,0 +1,16 @@
+id: pmp-q-0063
+exam: pmp
+lang: it
+scenario: "Un progetto comunica trasmettendo la stessa posta settimanale di stato a quaranta stakeholder. Gli esecutivi si lamentano di non trovare le decisioni e i membri del team si lamentano di affogare nel rumore."
+question: "Quale azione pianifica e gestisce al meglio la comunicazione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Lasciare che ciascun team decida i propri canali senza coordinamento" }
+  - { id: b, text: "Inviare più frequentemente a tutti" }
+  - { id: c, text: "Definire una strategia di comunicazione per bisogno del pubblico, promuovere trasparenza e collaborazione e stabilire cicli di feedback" }
+  - { id: d, text: "Smettere la comunicazione scritta e affidarsi alle riunioni" }
+explanation:
+  correct: "Pianificare e gestire la comunicazione inizia con una strategia adattata per pubblico, con trasparenza, collaborazione e cicli di feedback invece che trasmissione uniforme."
+  wrong:
+    a: "Canali non coordinati frammentano il quadro del progetto."
+    b: "Più volume di trasmissione peggiora il problema del rumore."
+    d: "Le sole riunioni perdono record e portata."

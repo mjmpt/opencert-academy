@@ -1,0 +1,39 @@
+---
+id: cka-q-0081
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The bound state proving claim to volume matching completed is read from PVC status."
+question: "Type the status phase value for a successfully bound claim: ____"
+options:
+  - { id: a, text: "Bound" }
+  - { id: b, text: "Ready" }
+  - { id: c, text: "Attached" }
+  - { id: d, text: "Available" }
+answer: [a]
+accept:
+  - "Bound"
+explanation:
+  correct: "PVC status phase Bound confirms the binder matched or provisioned a volume for the claim."
+  wrong:
+    b: "Ready is node condition vocabulary, not PVC phase."
+    c: "Attached describes volume node attachment stage, not claim binding phase."
+    d: "Available is PV phase before binding, not the claim result."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

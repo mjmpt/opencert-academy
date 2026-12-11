@@ -1,0 +1,16 @@
+id: pmp-q-0174
+exam: pmp
+lang: fr
+scenario: "Un fournisseur propose de traiter une étape de processus dangereuse sans les permis que le projet sait requis. Le calendrier suppose sa date de début."
+question: "Quelles actions de conformité sont requises maintenant ?"
+options:
+  - { id: a, text: "Commencer le travail et régulariser les permis rétrospectivement" }
+  - { id: b, text: "Transférer la responsabilité des permis par courriel" }
+  - { id: c, text: "Déterminer des menaces pour la conformité, analyser les conséquences de la non-conformité et convenir d'approches correctives avant le début du travail" }
+  - { id: d, text: "Accepter l'assurance du fournisseur et procéder" }
+explanation:
+  correct: "La gestion de la conformité inclut une détermination des menaces, une analyse des conséquences et des approches convenues avant l'exécution. Commencer un travail sans permis est une non-conformité par le calendrier."
+  wrong:
+    a: "Une régularisation rétrospective enfreint toujours la période de devoir."
+    b: "Un transfert par courriel ne déplace pas une responsabilité légale."
+    d: "Une assurance sans permis ne change rien légalement."

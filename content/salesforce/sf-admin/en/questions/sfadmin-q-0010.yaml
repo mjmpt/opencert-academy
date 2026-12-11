@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0010
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user must be frozen so logins stop today while ownership transfer is investigated."
+question: "Which user status action stops logins while preserving assignments for investigation?"
+options:
+  - { id: a, text: "Delete" }
+  - { id: b, text: "Clone" }
+  - { id: c, text: "Encrypt" }
+  - { id: d, text: "Freeze" }
+answer: [d]
+explanation:
+  correct: "Freezing stops logins while preserving the user record and assignments during investigation."
+  wrong:
+    a: "Deleting destroys the assignments investigation needs to preserve."
+    b: "Cloning copies a user. It does not stop the original login."
+    c: "Encryption is not a login control action here."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

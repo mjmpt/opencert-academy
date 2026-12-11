@@ -1,0 +1,37 @@
+---
+id: pmp-q-0204
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Lessons are utilized: a checklist is updated. The same error recurs because the checklist lives where planners never look during estimating."
+question: "Which improvement discipline is incomplete?"
+options:
+  - { id: a, text: "Help ensure continuous improvement processes are updated and integrated where work happens, then verify effect" }
+  - { id: b, text: "Update the checklist again with more items" }
+  - { id: c, text: "Train planners harder" }
+  - { id: d, text: "Report lessons utilization as complete" }
+answer: [a]
+explanation:
+  correct: "Updating improvement processes must land where work happens and be verified. A checklist nobody encounters during estimating cannot change outcomes."
+  wrong:
+    b: "More items in an unseen checklist change nothing."
+    c: "Training without process integration decays."
+    d: "Claimed completion without effect corrupts improvement metrics."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

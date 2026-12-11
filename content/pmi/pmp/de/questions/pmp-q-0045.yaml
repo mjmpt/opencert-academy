@@ -1,0 +1,16 @@
+id: pmp-q-0045
+exam: pmp
+lang: de
+scenario: "Eine Stakeholder Kategorisierungsübung steckt die Finanzdirektorin in dieselbe Gruppe wie gelegentliche Software Nutzerinnen und Nutzer. Einbindungspläne für beide werden nutzlos."
+question: "Was ging schief? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Stakeholder wurden ohne Rücksicht auf Rolle, Einfluss oder Erwartungsart gruppiert, sodass Anpassung unmöglich wurde" }
+  - { id: b, text: "Finanzdirektorinnen und Finanzdirektoren können keine Stakeholder sein" }
+  - { id: c, text: "Nutzerinnen und Nutzer sollten nie kategorisiert werden" }
+  - { id: d, text: "Die Kategorisierung war zu detailliert" }
+explanation:
+  correct: "Kategorisierung muss nach sinnvollen Ähnlichkeiten von Rolle und Erwartung gruppieren. Ungleiche Stakeholder zu mischen besiegt den Zweck der Übung."
+  wrong:
+    b: "Finanzierende sind zentrale Stakeholder."
+    c: "Nutzerinnen und Nutzer sind primäre Stakeholder. Gruppierung muss ihre verschiedenen Bedürfnisse respektieren."
+    d: "Detail ist nicht der Fehler. Sinnlose Gruppierung ist es."

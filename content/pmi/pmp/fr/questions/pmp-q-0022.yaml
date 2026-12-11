@@ -1,0 +1,16 @@
+id: pmp-q-0022
+exam: pmp
+lang: fr
+scenario: "Une équipe pluridisciplinaire inclut une scientifique des données, un responsable de support et deux développeurs nouveaux au domaine. Des plans précoces ignorent les schémas d'incidents du responsable de support."
+question: "Quel comportement de leadership corrige ceci ?"
+options:
+  - { id: a, text: "Demander au responsable de support de soumettre des billets à la place" }
+  - { id: b, text: "Simplifier l'équipe aux développeurs seulement" }
+  - { id: c, text: "Soutenir les expériences, compétences et perspectives variées de l'équipe en attirant activement chaque discipline dans les décisions" }
+  - { id: d, text: "S'en remettre à la discipline majoritaire" }
+explanation:
+  correct: "Valoriser une expérience variée est un facteur facilitant explicite. Attirer activement les disciplines dans les décisions capture les connaissances d'incidents avant que la conception ne s'engage."
+  wrong:
+    a: "La soumission de billets est plus lente et plus faible que la participation."
+    b: "Retirer des disciplines détruit la couverture dont le projet a besoin."
+    d: "La règle majoritaire gaspille une expertise minoritaire que le projet a payée."

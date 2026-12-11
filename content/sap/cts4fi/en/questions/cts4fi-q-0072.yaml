@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0072
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Minimum payment amounts exclude a small vendor invoice from every run."
+question: "Which parameter family intentionally produced that outcome?"
+options:
+  - { id: a, text: "Fiscal year variant special periods" }
+  - { id: b, text: "Company code and method amount limits encoding treasury policy" }
+  - { id: c, text: "Value adjustment age bands" }
+  - { id: d, text: "Depreciation posting options" }
+answer: [b]
+explanation:
+  correct: "Minimum and maximum amounts per method and company code deliberately bound run inclusion by treasury policy."
+  wrong:
+    a: "Variants govern posting calendars."
+    c: "Age bands estimate receivable allowances."
+    d: "Posting options map asset areas to ledgers."
+sources:
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
+    title: "Configuring the Payment Program (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Sending company codes", "tolerance days"]
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/executing-a-payment-run
+    title: "Executing a Payment Run (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["payment documents are created", "open items are cleared"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

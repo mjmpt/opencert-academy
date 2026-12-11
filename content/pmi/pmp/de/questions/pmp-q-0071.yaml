@@ -1,0 +1,16 @@
+id: pmp-q-0071
+exam: pmp
+lang: de
+scenario: "Zweiwegekommunikation existiert, aber Rückmeldung verschwindet in einem Postfach, das niemand liest. Stakeholder hören ganz auf zu antworten."
+question: "Welches Prinzip brach? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Berichtsanforderungen verstehen" }
+  - { id: b, text: "Transparenz und Zusammenarbeit fördern" }
+  - { id: c, text: "Eine Rückkopplungsschleife schaffen und Berichte an den Erwartungen ausgerichtet erzeugen, indem die Schleife sichtbar geschlossen wird" }
+  - { id: d, text: "Eine Kommunikationsstrategie definieren" }
+explanation:
+  correct: "Eine Rückkopplungsschleife muss Ausgaben sichtbar formen. Ungelesene Postfächer brechen die Schleife, selbst wenn Kanäle existieren."
+  wrong:
+    a: "Anforderungswissen schließt die Schleife nicht."
+    b: "Transparenz des Sendens ist keine Zusammenarbeit beim Empfangen."
+    d: "Strategie auf Papier schafft keine funktionierende Schleife."

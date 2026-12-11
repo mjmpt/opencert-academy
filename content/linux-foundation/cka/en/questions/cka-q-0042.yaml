@@ -1,0 +1,37 @@
+---
+id: cka-q-0042
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Pods with no resource fields land on nodes unpredictably and inherit nothing."
+question: "Which object supplies namespace default requests and limits?"
+options:
+  - { id: a, text: "ResourceQuota alone" }
+  - { id: b, text: "LimitRange with default and defaultRequest values" }
+  - { id: c, text: "PodDisruptionBudget defaults" }
+  - { id: d, text: "HorizontalPodAutoscaler minimums" }
+answer: [b]
+explanation:
+  correct: "LimitRange materialises defaults onto admitted pods missing resources, with bounds enforced at admission."
+  wrong:
+    a: "ResourceQuota caps aggregate namespace consumption without defaulting pod fields."
+    c: "Disruption budgets govern voluntary evictions, not resource defaults."
+    d: "HPA references existing requests rather than defaulting them."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

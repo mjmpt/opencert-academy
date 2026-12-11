@@ -1,0 +1,16 @@
+id: pmp-q-0105
+exam: pmp
+lang: de
+scenario: "Zwei Projekte teilen eine Testumgebung. Jeder Plan nimmt ausschließliche Nutzung an. Warteschlangenverzögerungen erscheinen ohne verantwortliche Person für die gemeinsame Einschränkung."
+question: "Welcher Ressourcenbefähiger adressiert geteilte Kapazität? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Lassen Sie Projekte täglich um die Umgebung rennen" }
+  - { id: b, text: "Kaufen Sie eine zweite Umgebung ohne Analyse" }
+  - { id: c, text: "Entfernen Sie gemeinsame Ressourcen aus Plänen" }
+  - { id: d, text: "Verwalten und optimieren Sie Ressourcenbedürfnisse und Verfügbarkeit für gemeinsame Ressourcen explizit, mit Zuteilungsregeln" }
+explanation:
+  correct: "Gemeinsame Ressourcen brauchen explizites Verfügbarkeitsmanagement und Zuteilungsregeln. Rennen erzeugt den Konflikt täglich neu."
+  wrong:
+    a: "Tägliche Rennen verschwenden die knappe Ressource auf Streit."
+    b: "Kauf kann richtig sein, aber erst nach der Optimierungsanalyse, die das Szenario überspringt."
+    c: "Unsichtbare Ressourcen beschränken die Lieferung weiterhin."

@@ -1,0 +1,16 @@
+id: pmp-q-0125
+exam: pmp
+lang: it
+scenario: "Una previsione mostra fondi in esaurimento un mese prima di un pagamento milestone contrattuale, sebbene il budget totale basti annualmente."
+question: "Quale pratica finanziaria coglie questo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Riportare solo totali annuali" }
+  - { id: b, text: "Prendere dalla contingenza silenziosamente" }
+  - { id: c, text: "Ritardare la milestone" }
+  - { id: d, text: "Anticipare sfide finanziarie future come tempistica del flusso di cassa, non solo totali" }
+explanation:
+  correct: "Anticipare sfide finanziarie include tempistica e forma del flusso di cassa. La sufficienza annuale può ancora nascondere un precipizio mensile."
+  wrong:
+    a: "I totali annuali mascherano precipizi intra anno."
+    b: "Prendere silenziosamente rompe la governance delle riserve."
+    c: "Ritardare milestone ha conseguenze contrattuali che la previsione esiste per evitare."

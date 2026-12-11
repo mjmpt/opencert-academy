@@ -1,0 +1,15 @@
+id: pmp-q-0024
+exam: pmp
+lang: fr
+scenario: "Un responsable de projet prend en charge en plein vol une équipe démoralisée. L'équipe travaille dur mais ne fait confiance à aucune décision."
+question: "Quelles deux actions de leadership reconstruisent le plus vite l'élan ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Établir des attentes explicites et montrer comment le travail sera reconnu" }
+  - { id: b, text: "Prendre personnellement toutes les décisions techniques pour restaurer la vitesse" }
+  - { id: c, text: "Représenter l'équipe vers le haut sur les contraintes auxquelles elle fait face, avec des preuves" }
+  - { id: d, text: "Tenir un événement social et ne rien changer d'autre" }
+explanation:
+  correct: "Des attentes assorties de reconnaissance et une représentation ascendante de contraintes réelles reconstruisent la confiance. Centraliser les décisions approfondit la méfiance, et des événements sociaux sans changement structurel s'estompent vite."
+  wrong:
+    b: "Un contrôle personnel confirme le schéma de méfiance."
+    d: "Un événement social seul ne change aucune condition de travail."

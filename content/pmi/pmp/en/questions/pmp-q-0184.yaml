@@ -1,0 +1,37 @@
+---
+id: pmp-q-0184
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A change is rejected. The requester argues loudly in the corridor that the project ignores users. No rationale was recorded or shared."
+question: "Which change enabler completion is required?"
+options:
+  - { id: a, text: "Communicate the status and rationale of decisions so rejections are understood and auditable" }
+  - { id: b, text: "Reverse the rejection to end conflict" }
+  - { id: c, text: "Ignore corridor pressure" }
+  - { id: d, text: "Re-submit the impact analysis only" }
+answer: [a]
+explanation:
+  correct: "Change control includes communicating decisions. Recorded rationale makes rejection governable instead of personal."
+  wrong:
+    b: "Reversal under pressure teaches corridor governance."
+    c: "Ignoring pressure leaves trust damage unaddressed."
+    d: "Analysis without communicated decision changes nothing."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

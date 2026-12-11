@@ -1,0 +1,16 @@
+id: pmp-q-0195
+exam: pmp
+lang: id
+scenario: "Risiko memiliki probabilitas 0.3 dan dampak 200000. Risiko lain probabilitas 0.9 dan dampak 50000. Tim mendanai kedua dulu karena terasa mungkin."
+question: "Analisis mana benar?"
+options:
+  - { id: a, text: "Danai setara" }
+  - { id: b, text: "Danai yang mungkin. Probabilitas mendominasi" }
+  - { id: c, text: "Nilai moneter ekspektasi: 60000 versus 45000. Risiko parah lebih jarang membawa eksposur lebih tinggi dan menjamin perhatian prioritas" }
+  - { id: d, text: "Abaikan keduanya, mereka tebakan" }
+explanation:
+  correct: "EMV membandingkan nilai ekspektasi: 0.3 kali 200000 sama dengan 60000 melebihi 0.9 kali 50000 sama dengan 45000. Eksposur, bukan kemungkinan saja, memprioritaskan."
+  wrong:
+    a: "Pendanaan setara mengabaikan perbedaan eksposur."
+    b: "Peringkat kemungkinan saja salah mengurutkan kerugian ekspektasi."
+    d: "Eksposur terkuantifikasi adalah tingkat keputusan meski tak pasti."

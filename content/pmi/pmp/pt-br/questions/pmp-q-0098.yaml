@@ -1,0 +1,16 @@
+id: pmp-q-0098
+exam: pmp
+lang: pt-br
+scenario: "Valor incremental é possível após o terceiro mês, mas o contrato paga apenas na aceitação final de todo o escopo. A equipe não entrega nada utilizável até o nono mês."
+question: "Qual viabilizador o gerente deve exercer com as partes interessadas?"
+options:
+  - { id: a, text: "Entregar secretamente aos usuários antes da aceitação" }
+  - { id: b, text: "Comprimir todo o escopo no terceiro mês" }
+  - { id: c, text: "Avaliar oportunidades de entregar valor incrementalmente e renegociar pontos de aceitação para demonstrar valor mais cedo" }
+  - { id: d, text: "Aceitar a forma do contrato como fixa" }
+explanation:
+  correct: "Avaliar oportunidades de entrega incremental inclui remodelar a aceitação para que o valor seja demonstrável cedo. A forma do contrato é negociável no nível de governança."
+  wrong:
+    a: "Entrega secreta viola a disciplina de aceitação."
+    b: "Comprimir distorce o escopo para caber em uma data de pagamento."
+    d: "Aceitação em forma fixa desperdiça nove meses de valor não provado."

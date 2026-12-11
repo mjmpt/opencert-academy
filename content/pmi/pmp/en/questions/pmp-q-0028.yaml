@@ -1,0 +1,37 @@
+---
+id: pmp-q-0028
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A distributed team spans six time zones. Stand-ups favour headquarters hours, remote members disengage, and defects from their regions surface late."
+question: "Which leadership adjustment fits best?"
+options:
+  - { id: a, text: "Keep headquarters timing for control" }
+  - { id: b, text: "Support varied experiences and working contexts, adjust rituals for equity across sites, and represent remote members constraints upward" }
+  - { id: c, text: "Require relocation to headquarters" }
+  - { id: d, text: "Replace remote members with local hires" }
+answer: [b]
+explanation:
+  correct: "Leadership must support varied contexts and represent their constraints. Ritual equity is a practical leadership fix, not a perk."
+  wrong:
+    a: "Headquarters control is the cause of disengagement."
+    c: "Relocation demands ignore labour reality and cost."
+    d: "Replacement destroys regional knowledge the project needs."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0113
+exam: pmp
+lang: id
+scenario: "Solusi pengiriman membutuhkan hosting internal plus dua layanan eksternal. Pengadaan hanya merencanakan beli eksternal dan melupakan persetujuan kapasitas hosting."
+question: "Fasilitator mana mencakup celah?"
+options:
+  - { id: a, text: "Pilih jenis kontrak pilihan" }
+  - { id: b, text: "Verifikasi tujuan vendor" }
+  - { id: c, text: "Evaluasi kinerja vendor" }
+  - { id: d, text: "Rencanakan dan kelola strategi pengadaan dan kembangkan solusi pengiriman ujung ke ujung" }
+explanation:
+  correct: "Mengembangkan solusi pengiriman berarti seluruh jalur penyediaan, internal dan eksternal, direncanakan sebagai satu strategi."
+  wrong:
+    a: "Jenis kontrak hilir dari bentuk solusi pengiriman."
+    b: "Verifikasi mengasumsikan solusi lengkap diadakan."
+    c: "Evaluasi kinerja tidak dapat mencakup yang tidak pernah direncanakan."

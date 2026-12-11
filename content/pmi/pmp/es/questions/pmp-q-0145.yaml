@@ -1,0 +1,16 @@
+id: pmp-q-0145
+exam: pmp
+lang: es
+scenario: "Un cronograma de proyecto choca con un cierre de fábrica planeado por operaciones. Ningún plan referencia al otro."
+question: "¿Qué habilitador aplica? (Elija una.)"
+options:
+  - { id: a, text: "Establezca primero la línea base del cronograma" }
+  - { id: b, text: "Estime tareas" }
+  - { id: c, text: "Cree hitos" }
+  - { id: d, text: "Coordine con otros proyectos y operaciones al preparar el cronograma" }
+explanation:
+  correct: "Coordinar con otros proyectos y operaciones es explícito. Las colisiones de cierre son fracasos de coordinación, no errores de estimación."
+  wrong:
+    a: "Basar un cronograma en colisión bloquea el conflicto."
+    b: "Las estimaciones estaban bien. La coordinación con vecinos fracasó."
+    c: "Los hitos causaron el punto de colisión. La coordinación lo impide."

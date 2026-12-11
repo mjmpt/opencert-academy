@@ -1,0 +1,16 @@
+id: pmp-q-0181
+exam: pmp
+lang: de
+scenario: "Eine genehmigte Änderung verändert Umfang und Terminplan, aber Projektdokumente zeigen weiterhin die alte Basislinie. Berichte widersprechen der Lieferwirklichkeit."
+question: "Welcher Befähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Änderungssteuerung ausführen" }
+  - { id: b, text: "Änderungsstatus kommunizieren" }
+  - { id: c, text: "Die Änderung umsetzen" }
+  - { id: d, text: "Aktualisieren Sie die Projektdokumentation, um genehmigte Änderungen abzubilden" }
+explanation:
+  correct: "Dokumentation zu aktualisieren, um Änderungen abzubilden, ist explizit. Veraltete Dokumente machen jede nachgelagerte Entscheidung falsch."
+  wrong:
+    a: "Steuerung genehmigte es. Dokumentation holte nie auf."
+    b: "Statuskommunikation aus veralteten Dokumenten informiert falsch."
+    c: "Umsetzung ohne Dokumentaktualisierung lässt Plan von Wirklichkeit abweichen."

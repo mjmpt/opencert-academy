@@ -1,0 +1,16 @@
+id: pmp-q-0031
+exam: pmp
+lang: es
+scenario: "Existe un plan de compromiso de partes interesadas y las reuniones ocurren, pero una directora hospitalaria clave todavía bloquea el intercambio de datos. Las entrevistas revelan que nunca se le consultó sobre el diseño de datos que ahora debe aprobar."
+question: "¿Qué habilitador fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Comunicarse con más frecuencia" }
+  - { id: b, text: "Ejecutar el plan de compromiso de partes interesadas" }
+  - { id: c, text: "Optimizar la alineación entre necesidades de partes interesadas, expectativas y objetivos del proyecto mediante involucramiento genuino temprano" }
+  - { id: d, text: "Analizar a las partes interesadas una sola vez al inicio del proyecto" }
+explanation:
+  correct: "La alineación requiere involucrar a las partes interesadas donde se moldean sus objetivos, no informarlas después del diseño. El involucramiento tardío convierte a un aprobador en un bloqueador."
+  wrong:
+    a: "La frecuencia sin influencia aumenta la irritación."
+    b: "Las reuniones ejecutaban el plan. El plan mismo desalineó el tiempo."
+    d: "El análisis único perdió la necesidad evolutiva de involucramiento en el diseño."

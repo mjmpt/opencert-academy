@@ -1,0 +1,16 @@
+id: pmp-q-0068
+exam: pmp
+lang: es
+scenario: "La transparencia se afirma como un valor, pero los subcontratistas se enteran de cambios de cronograma semanas después que los equipos internos. Su planificación fracasa repetidamente."
+question: "¿Qué habilitador se viola? (Elija una.)"
+options:
+  - { id: a, text: "Promover transparencia y colaboración entre todos los asociados de entrega" }
+  - { id: b, text: "Definir una estrategia de comunicación" }
+  - { id: c, text: "Crear informes para patrocinadores" }
+  - { id: d, text: "Establecer un circuito de retroalimentación" }
+explanation:
+  correct: "La transparencia debe extenderse por todo el sistema de entrega. La notificación tardía a asociados viola directamente el habilitador de transparencia."
+  wrong:
+    b: "Un documento de estrategia no corrige la exclusión de asociados en la práctica."
+    c: "Los informes a patrocinadores son una promesa a otra audiencia."
+    d: "Los circuitos de retroalimentación importan, pero el escenario es retención unidireccional."

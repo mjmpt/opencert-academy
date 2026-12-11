@@ -1,0 +1,36 @@
+---
+id: snowcsa-q-0079
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before committing an update set on the target instance, the administrator completes the safe sequence."
+question: "Which two steps belong before and during commit?"
+options:
+  - { id: a, text: "Preview the set on the target to review records and detect conflicts" }
+  - { id: b, text: "Commit during the change window and test behaviour on the target afterwards" }
+  - { id: c, text: "Overwrite conflicts without reading either version to save window time" }
+  - { id: d, text: "Promise approvers one click rollback on the target after commit" }
+answer: [a, b]
+explanation:
+  correct: "Preview, timed commit, and post commit testing form the promotion ritual. Conflicts need reading and recovery is a corrective promotion."
+  wrong:
+    c: "Reflex overwrites destroy divergent work, as merged form tickets prove."
+    d: "Committed sets have no clean target side undo. Recovery is a forward corrective set."
+sources:
+  - url: https://www.servicenow.com/docs/r/application-development/system-update-sets/system-update-sets.html
+    title: "System update sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["group of configuration changes that can be moved from one instance to another"]
+  - url: https://www.servicenow.com/docs/r/application-development/business-rules-and-script-includes.html
+    title: "Business rules and script includes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["server-side scripts that execute during CRUD (create, read, update, delete) operations on records", "reusable server-side JavaScript functions or classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

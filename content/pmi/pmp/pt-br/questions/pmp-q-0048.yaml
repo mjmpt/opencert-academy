@@ -1,0 +1,16 @@
+id: pmp-q-0048
+exam: pmp
+lang: pt-br
+scenario: "Pesquisas de satisfação de clientes mostram usuários internos felizes, mas dois clientes externos saíram silenciosamente. Ninguém monitorou indicadores de satisfação externa."
+question: "Qual viabilizador foi negligenciado?"
+options:
+  - { id: a, text: "Monitorar satisfação e expectativas de clientes internos e externos e responder conforme necessário" }
+  - { id: b, text: "Alinhar resultados às expectativas" }
+  - { id: c, text: "Identificar expectativas no início do projeto" }
+  - { id: d, text: "Construir confiança" }
+explanation:
+  correct: "O viabilizador negligenciado é monitorar a satisfação interna e externa e responder. A rotatividade foi o sinal não monitorado."
+  wrong:
+    b: "O alinhamento no início decai sem monitoramento."
+    c: "A identificação aconteceu. O monitoramento não."
+    d: "Construir confiança é trabalho de relacionamento do domínio de Pessoas. A falha do cenário é vigilância de satisfação."

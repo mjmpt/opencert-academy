@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0013
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Agents complain that a header tools row controlled by a system property is missing after an upgrade."
+question: "What must the administrator do before editing the property value?"
+options:
+  - { id: a, text: "Delete and recreate the property with a new name" }
+  - { id: b, text: "Set the value to true because true always enables features" }
+  - { id: c, text: "Change the value on the production instance first to save time" }
+  - { id: d, text: "Read the property description and record the current value for rollback" }
+answer: [d]
+explanation:
+  correct: "Property edits are instance wide behaviour changes. Description review and a recorded old value make them reversible."
+  wrong:
+    a: "Renaming breaks every reader of the existing property name."
+    b: "Values have documented meanings per property. Guessing true can disable the feature."
+    c: "Test instance proof comes before production changes in a window."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/next-experience-landing-page.html
+    title: "Next Experience UI (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["personalized experience to drive productivity"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/c_ServiceNowPlugins.html
+    title: "ServiceNow plugins (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["After a plugin is activated, you cannot disable or deactivate it"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

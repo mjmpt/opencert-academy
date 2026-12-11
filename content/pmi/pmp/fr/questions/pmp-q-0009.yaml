@@ -1,0 +1,16 @@
+id: pmp-q-0009
+exam: pmp
+lang: fr
+scenario: "Deux ingénieurs contestent une approche de conception dans chaque réunion quotidienne. Leur responsable évite d'intervenir pour que l'équipe s'auto-organise, mais les échéances glissent pendant que l'argument se répète quotidiennement."
+question: "Que doit faire le responsable de projet ?"
+options:
+  - { id: a, text: "Identifier la source du conflit, analyser son contexte et mettre en œuvre une stratégie de résolution convenue" }
+  - { id: b, text: "Retirer un ingénieur de l'équipe" }
+  - { id: c, text: "Escalader immédiatement vers le commanditaire" }
+  - { id: d, text: "Attendre davantage. L'auto-organisation résout tout conflit" }
+explanation:
+  correct: "Gérer les conflits commence par identifier les sources et analyser le contexte, puis mettre en œuvre une résolution convenue. L'évitement laisse le conflit consumer la livraison."
+  wrong:
+    b: "Retirer avant le diagnostic punit un symptôme et peut retirer la bonne réponse."
+    c: "Une escalade immédiate saute la résolution au niveau du projet que la tâche exige."
+    d: "L'auto-organisation a toujours besoin d'une gestion active des conflits quand les échéances glissent."

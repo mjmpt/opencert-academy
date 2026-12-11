@@ -1,0 +1,16 @@
+id: pmp-q-0115
+exam: pmp
+lang: it
+scenario: "Un progetto esegue il suo piano di approvvigionamento: gare emesse, valutazione completata, aggiudicazioni firmate, ordini collocati in programma."
+question: "Quale abilitante è dimostrato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gestire fornitori e contratti" }
+  - { id: b, text: "Eseguire un piano di gestione approvvigionamenti" }
+  - { id: c, text: "Pianificare gli approvvigionamenti" }
+  - { id: d, text: "Selezionare i tipi di contratto" }
+explanation:
+  correct: "L'esecuzione rispetto al piano è l'abilitante nominato. Pianificazione e selezione l'hanno preceduta."
+  wrong:
+    a: "La gestione continua dei fornitori continua dopo l'esecuzione dell'aggiudicazione."
+    c: "La pianificazione ha prodotto il piano. L'esecuzione è mostrata."
+    d: "La selezione è avvenuta dentro i passi di esecuzione qui."

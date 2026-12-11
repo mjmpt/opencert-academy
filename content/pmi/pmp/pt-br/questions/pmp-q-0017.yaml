@@ -1,0 +1,16 @@
+id: pmp-q-0017
+exam: pmp
+lang: pt-br
+scenario: "Um fornecedor e uma equipe interna disputam quem é dono de um teste de integração falhado. Os dois contratos atribuem os testes à outra parte."
+question: "Qual etapa de gestão resolve a fonte?"
+options:
+  - { id: a, text: "Deixar a integração falhar até um lado ceder" }
+  - { id: b, text: "Adicionar tempo de folga e não dizer nada" }
+  - { id: c, text: "Escalar ao jurídico antes de qualquer discussão" }
+  - { id: d, text: "Analisar o contexto contratual, combinar uma estratégia de resolução e registrar responsabilidades emendadas com as duas partes" }
+explanation:
+  correct: "A análise da fonte mostra uma lacuna de responsabilidade contratual. Uma estratégia de resolução combinada e registrada corrige a propriedade daqui em diante."
+  wrong:
+    a: "Falhas como alavanca desperdiçam a janela de entrega."
+    b: "Folga esconde a lacuna até o próximo teste falhar."
+    c: "Escalonar ao jurídico antes de uma tentativa de resolução comercial endurece posições prematuramente."

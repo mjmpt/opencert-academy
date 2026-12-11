@@ -1,0 +1,16 @@
+id: pmp-q-0196
+exam: pmp
+lang: id
+scenario: "Rencana respons risiko ada untuk risiko pemasok kunci: kualifikasi sumber kedua. Enam minggu lewat dan tidak ada aktivitas kualifikasi sementara eksposur tumbuh."
+question: "Fasilitator mana gagal?"
+options:
+  - { id: a, text: "Eksekusi rencana manajemen risiko (lakukan respons disepakati sesuai jadwal)" }
+  - { id: b, text: "Pantau dan kendalikan risiko" }
+  - { id: c, text: "Pelihara register risiko" }
+  - { id: d, text: "Komunikasikan status risiko" }
+explanation:
+  correct: "Mengeksekusi rencana adalah eksplisit. Respons tak diimplementasikan membiarkan eksposur tepat di tempat analisis menemukannya."
+  wrong:
+    b: "Pemantauan akan deteksi penyimpangan, tetapi cacat skenario adalah tak eksekusi."
+    c: "Pemeliharaan register mencatat risiko. Pemeliharaan tidak memitigasinya."
+    d: "Komunikasi status melaporkan tidak bertindak akurat tanpa memperbaikinya."

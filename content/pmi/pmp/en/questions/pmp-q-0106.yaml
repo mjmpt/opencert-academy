@@ -1,0 +1,37 @@
+---
+id: pmp-q-0106
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A plan lists headcounts but no skills. The work needs cloud networking specialists and the team is generalist."
+question: "Which planning input is missing?"
+options:
+  - { id: a, text: "A faster hiring process only" }
+  - { id: b, text: "Overtime budget" }
+  - { id: c, text: "Resource requirements defined by skill, not only headcount" }
+  - { id: d, text: "More headcount of any skill" }
+answer: [c]
+explanation:
+  correct: "Defining resources based on requirements includes skill profiles. Headcount without skills is a planning illusion."
+  wrong:
+    a: "Speed of the wrong hiring still misstaffs."
+    b: "Overtime does not create missing expertise."
+    d: "Wrong-skill headcount does not deliver specialist work."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

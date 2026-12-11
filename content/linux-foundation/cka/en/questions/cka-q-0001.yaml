@@ -1,0 +1,37 @@
+---
+id: cka-q-0001
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer group needs pod and deployment management in one namespace only."
+question: "Which RBAC objects give exactly that scope?"
+options:
+  - { id: a, text: "A ClusterRoleBinding granting cluster-admin to the group" }
+  - { id: b, text: "A Role with pod and deployment verbs bound by a RoleBinding in that namespace" }
+  - { id: c, text: "Membership in the built-in edit role at cluster scope" }
+  - { id: d, text: "A binding to the default service account in every namespace" }
+answer: [b]
+explanation:
+  correct: "A namespace Role bound by RoleBinding grants exactly the scoped verbs in one namespace and nothing broader."
+  wrong:
+    a: "ClusterRoleBinding with cluster-admin grants unrestricted cluster wide power."
+    c: "Built in edit at cluster scope is broader than one namespace delivery needs."
+    d: "Default service account bindings give pods power rather than scoped human access."
+sources:
+  - url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    title: "RBAC (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Role-based access control (RBAC) is a method of regulating access"]
+  - url: https://www.cncf.io/certification/expert/cka
+    title: "CKA (CNCF)"
+    checked: 2026-12-11
+    expect: ["Cluster Architecture, Installation & Configuration", "Troubleshooting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

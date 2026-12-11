@@ -1,0 +1,15 @@
+id: pmp-q-0088
+exam: pmp
+lang: fr
+scenario: "Un projet doit réinitialiser le périmètre après trois mois de dérive entre le commanditaire et l'équipe de livraison."
+question: "Quelles deux actions de périmètre reconstruisent le contrôle ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Réénoncer le périmètre défini en termes de résultats assortis des inclusions et des exclusions" }
+  - { id: b, text: "Réobtenir l'accord des parties prenantes sur le périmètre réénoncé avant de rebaseliner" }
+  - { id: c, text: "Ajouter chaque fonctionnalité demandée pour mettre fin aux arguments" }
+  - { id: d, text: "Geler le périmètre en refusant toutes les demandes de changement pour toujours" }
+explanation:
+  correct: "Une définition réénoncée plus un accord renouvelé reconstruisent la base de référence du périmètre. Tout ajouter met fin au débat en détruisant le contrôle, et un gel permanent bloque un changement légitime."
+  wrong:
+    c: "Tout ajouter est une dérive institutionnalisée."
+    d: "Un gel pour toujours empêche une adaptation nécessaire."

@@ -1,0 +1,16 @@
+id: pmp-q-0138
+exam: pmp
+lang: fr
+scenario: "Une composante prédictive et une composante agile partagent un jalon de version. Le plan de calendrier ignore le cadencement agile et ne montre que des barres de phases."
+question: "Quel facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Garder deux calendriers déconnectés" }
+  - { id: b, text: "Ne calendrer que la partie prédictive" }
+  - { id: c, text: "Préparer un calendrier selon l'approche de développement sélectionnée par composante, intégré aux jalons partagés" }
+  - { id: d, text: "Forcer le travail agile dans des barres de phases pour l'uniformité" }
+explanation:
+  correct: "La préparation du calendrier suit l'approche de développement sélectionnée par composante. L'intégration se produit aux jalons partagés et aux dépendances, pas par un formatage uniforme."
+  wrong:
+    a: "Des calendriers déconnectés cachent des jalons partagés."
+    b: "Des calendriers partiels ne peuvent pas coordonner une version."
+    d: "Des barres uniformes dénaturent un cadencement itératif."

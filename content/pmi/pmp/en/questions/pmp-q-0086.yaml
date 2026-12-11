@@ -1,0 +1,37 @@
+---
+id: pmp-q-0086
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Mid-project, a stakeholder requests a feature that was explicitly excluded at agreement. The team debates whether it is enhancing or creeping."
+question: "Which scope artefact settles the debate?"
+options:
+  - { id: a, text: "Budget availability alone" }
+  - { id: b, text: "The loudest stakeholder voice" }
+  - { id: c, text: "The agreed scope statement with inclusions and exclusions, against which the request is assessed" }
+  - { id: d, text: "Team enthusiasm for the feature" }
+answer: [c]
+explanation:
+  correct: "Agreed scope with explicit exclusions is the reference. Enthusiasm and budget do not redefine scope by themselves."
+  wrong:
+    a: "Available budget tempts creep without agreement."
+    b: "Volume is not a scope criterion."
+    d: "Enthusiasm is not governance."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

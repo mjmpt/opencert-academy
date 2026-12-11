@@ -1,0 +1,16 @@
+id: pmp-q-0152
+exam: pmp
+lang: de
+scenario: "Status wird monatlich mit Diagrammen kommuniziert. Stakeholder können weiterhin nicht erkennen, welche Entscheidungen bis wann von wem gebraucht werden."
+question: "Welcher Befähiger vervollständigt das Bewerten des Projektstatus? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Kommunizieren Sie den Projektstatus in Entscheidungsform: Position, Abweichung, Prognose, benötigte Entscheidungen mit verantwortlichen Personen und Daten" }
+  - { id: b, text: "Kommunizieren Sie öfter mit denselben Diagrammen" }
+  - { id: c, text: "Kommunizieren Sie nur gute Nachrichten, um die Moral zu schützen" }
+  - { id: d, text: "Kommunizieren Sie Maße ohne Analyse" }
+explanation:
+  correct: "Status zu kommunizieren ist der Befähiger, der die Evaluierung in die Governance schließt. Berichterstattung in Entscheidungsform verwandelt Daten in Handlung."
+  wrong:
+    b: "Häufigkeit ohne Entscheidungsinhalt wiederholt Rauschen."
+    c: "Gefilterte gute Nachrichten zerstören Governancevertrauen."
+    d: "Rohmaße ohne Analyse laden die Arbeit auf die Governance ab, die sie getan braucht."

@@ -1,0 +1,36 @@
+---
+id: pmp-q-0110
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A procurement strategy must cover a platform build (stable core) plus surge support (volatile demand)."
+question: "Which two selections best fit? (Select two.)"
+options:
+  - { id: a, text: "Fixed price for surge support with estimated quantities" }
+  - { id: b, text: "Cost-plus-fee with no reporting for both" }
+  - { id: c, text: "Fixed price for the stable platform build against a frozen specification" }
+  - { id: d, text: "Time-and-materials with a capped backlog rate for surge support" }
+answer: [c, d]
+explanation:
+  correct: "Matching contract form to scope stability is the selection discipline. Fixed pricing volatile surge invites padding or disputes, and unreported cost-plus removes control."
+  wrong:
+    a: "Fixed surge pricing prices uncertainty punitively."
+    b: "Unreported cost-plus removes buyer protection."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

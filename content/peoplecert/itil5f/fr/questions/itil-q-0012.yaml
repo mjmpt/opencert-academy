@@ -1,0 +1,17 @@
+---
+id: itil-q-0012
+exam: itil5f
+lang: fr
+scenario: "Deux fournisseurs proposent le même service desk. L'un est moins cher mais exige trois personnes supplémentaires de l'acheteur. L'autre coûte plus cher et n'en exige aucune. Finance compare seulement les prix affichés."
+question: "Qu'est-ce qui manque à la comparaison financière ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Rien. Le prix seul détermine la valeur" }
+  - { id: b, text: "Le coût doit inclure les ressources que le consommateur dépense pour utiliser le service, pesées au regard des résultats, des risques, de l'utilité, de la garantie, de l'expérience et de la durabilité" }
+  - { id: c, text: "La co-création de valeur signifie que l'acheteur ne doit pas compter ses propres coûts" }
+  - { id: d, text: "Le risque appartient seulement au fournisseur" }
+explanation:
+  correct: "La valeur équilibre les résultats au regard du coût total et du risque pour les deux parties. L'effort du consommateur et son exposition au risque font partie du tableau de valeur."
+  wrong:
+    a: "Le prix affiché ignore le coût du consommateur, le risque et la qualité du résultat, donc il peut choisir la pire valeur."
+    c: "La co-création signifie que les deux parties contribuent des ressources et jugent la valeur. Les coûts de l'acheteur comptent."
+    d: "Les consommateurs portent des risques comme la perturbation et la perte de données même lorsqu'un fournisseur exploite le service."

@@ -1,0 +1,37 @@
+---
+id: cka-q-0025
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Pods must never drop below three available during an image rollout."
+question: "Which strategy fields express that intent?"
+options:
+  - { id: a, text: "maxSurge 0 with maxUnavailable 3" }
+  - { id: b, text: "maxUnavailable 0 with maxSurge controlling extra pods above desired" }
+  - { id: c, text: "Recreate type with three replicas" }
+  - { id: d, text: "Deleting the readiness probe during rollout" }
+answer: [b]
+explanation:
+  correct: "maxUnavailable 0 guarantees availability while surge pods are added and proven ready before old pods retire."
+  wrong:
+    a: "maxUnavailable 3 allows all desired pods down during rollout."
+    c: "Recreate stops all old pods before starting new ones."
+    d: "Removing readiness removes the gate that protects availability."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0015
+exam: pmp
+lang: pt-br
+scenario: "Um conflito é na verdade um choque de valores: o marketing promete uma data de lançamento que a evidência de engenharia declara insegura. Os ânimos sobem na reunião do comitê diretor."
+question: "Qual sequência melhor gerencia este conflito?"
+options:
+  - { id: a, text: "Votar, independentemente da evidência de segurança" }
+  - { id: b, text: "Escolher silenciosamente a data da engenharia e anunciá-la" }
+  - { id: c, text: "Analisar o contexto (evidência, compromissos, apetite a risco), facilitar uma resolução combinada na sala e registrar a base da decisão" }
+  - { id: d, text: "Adiar até os ânimos esfriarem, sem data" }
+explanation:
+  correct: "Conflitos de valores com evidência de segurança precisam de análise de contexto, acordo facilitado e uma base registrada. Escolhas silenciosas e votos sem evidência falham ambos."
+  wrong:
+    a: "Voto majoritário não pode sobrepujar evidência de segurança."
+    b: "Escolhas silenciosas destroem a confiança e podem violar compromissos."
+    d: "Adiar sem um caminho apenas adia a colisão."

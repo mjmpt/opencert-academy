@@ -1,0 +1,16 @@
+id: pmp-q-0097
+exam: pmp
+lang: it
+scenario: "Esiste una dashboard dei benefici ma mostra solo la spesa di progetto. Lo sponsor chiede se il valore sta essendo consegnato."
+question: "Quale correzione si adatta alla consegna basata sul valore? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Verificare che il sistema di misurazione tracci benefici ed esiti, non solo costo consumato" }
+  - { id: b, text: "Rimuovere la dashboard per ridurre la confusione" }
+  - { id: c, text: "Riportare le funzionalità completate come valore" }
+  - { id: d, text: "Aggiungere spesa per mese per il trend" }
+explanation:
+  correct: "Verificare un sistema di misurazione per tracciare i benefici significa misure di esito accanto al costo. Il reporting solo di spesa non può rispondere alla domanda dello sponsor."
+  wrong:
+    b: "Rimuovere le prove peggiora la governance."
+    c: "I conteggi di funzionalità sono output, non valore."
+    d: "Più trend di spesa misura ancora il consumo."

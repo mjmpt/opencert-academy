@@ -1,0 +1,37 @@
+---
+id: pmp-q-0133
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Ongoing quality reviews happen, but review outputs are comments in chat with no tracking, owners, or verification of fixes."
+question: "Which enabler completion is needed?"
+options:
+  - { id: a, text: "Plan quality processes again" }
+  - { id: b, text: "Gather more requirements" }
+  - { id: c, text: "Report quality to the sponsor only" }
+  - { id: d, text: "Execute the quality management plan: reviews with tracked findings, owners, and verified closure" }
+answer: [d]
+explanation:
+  correct: "Executing the plan means reviews produce tracked, verified closure. Chat comments are not quality management."
+  wrong:
+    a: "Planning was done. Execution discipline is missing."
+    b: "Requirements existed. Follow-through failed."
+    c: "Sponsor reporting without closure is theatre."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

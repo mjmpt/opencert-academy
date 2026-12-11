@@ -1,0 +1,16 @@
+id: pmp-q-0128
+exam: pmp
+lang: id
+scenario: "Biaya kegagalan eksternal (klaim garansi 600000) mengerdilkan belanja pencegahan (60000). Tim mengusulkan potong pencegahan lebih lanjut untuk hemat uang."
+question: "Ekonomi kualitas mana berlaku?"
+options:
+  - { id: a, text: "Pencegahan adalah overhead. Potong" }
+  - { id: b, text: "Analisis biaya kualitas menunjukkan kegagalan eksternal mendominasi; geser belanja ke hulu ke pencegahan dan penilaian di mana total biaya turun" }
+  - { id: c, text: "Biaya kualitas hanya inspeksi penting" }
+  - { id: d, text: "Garansi adalah masalah penjualan, bukan biaya kualitas" }
+explanation:
+  correct: "Biaya kualitas mencakup pencegahan, penilaian, kegagalan internal, dan kegagalan eksternal. Kegagalan eksternal sepuluh kali pencegahan menandakan investasi hulu membayar."
+  wrong:
+    a: "Memotong pencegahan ketika kegagalan eksternal mendominasi menaikkan total biaya."
+    c: "Inspeksi saja menangkap cacat terlambat pada biaya tertinggi."
+    d: "Klaim garansi adalah biaya kegagalan eksternal klasik."

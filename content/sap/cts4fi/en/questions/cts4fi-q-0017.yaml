@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0017
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A custom expense type allows a customer line into a vendor invoice document."
+question: "Which typed guardrail was left unrestricted?"
+options:
+  - { id: a, text: "Number range interval assignment" }
+  - { id: b, text: "Account types allowed limited to vendor and G/L accounts" }
+  - { id: c, text: "Fiscal year variant periods" }
+  - { id: d, text: "Document splitting classification" }
+answer: [b]
+explanation:
+  correct: "Account types allowed restrict posting combinations so customer lines cannot enter vendor documents."
+  wrong:
+    a: "Intervals assign numbers without line validation."
+    c: "Variants govern posting dates only."
+    d: "Splitting classification governs ledger distribution."
+sources:
+  - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
+    title: "Explaining Document Types in FI (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["document number range defines", "configured at the company code level"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

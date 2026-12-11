@@ -1,0 +1,37 @@
+---
+id: pmp-q-0165
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A sponsor asks what success means for this project in measurable terms before releasing phase funding."
+question: "Which governance element answers directly?"
+options:
+  - { id: a, text: "The vision statement" }
+  - { id: b, text: "The risk register" }
+  - { id: c, text: "The communication plan" }
+  - { id: d, text: "Defined success metrics established in project governance" }
+answer: [d]
+explanation:
+  correct: "Defining success metrics is a governance enabler. Funding gates need metric definitions, not aspirations."
+  wrong:
+    a: "Vision states direction. Metrics state measurable success."
+    b: "Risks list threats, not success definitions."
+    c: "Communication plans distribute information. They do not define success."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

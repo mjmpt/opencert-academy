@@ -1,0 +1,16 @@
+id: pmp-q-0083
+exam: pmp
+lang: es
+scenario: "Una solicitud de mejora de software dice solo mejorar los informes. Los equipos la interpretan como graficación, alertas o reconstrucción de almacén de datos según el ánimo."
+question: "¿Qué habilitador de alcance falta? (Elija una.)"
+options:
+  - { id: a, text: "Establecer la línea base del cronograma" }
+  - { id: b, text: "Definir el alcance con las partes interesadas" }
+  - { id: c, text: "Descomponer el alcance" }
+  - { id: d, text: "Obtener acuerdo de partes interesadas sobre el alcance" }
+explanation:
+  correct: "Definir el alcance precisamente con las partes interesadas impide la interpretación por ánimo. Mejorar los informes es un deseo, no una definición de alcance."
+  wrong:
+    a: "Los cronogramas no pueden basar niebla."
+    c: "La descomposición necesita primero un alcance definido."
+    d: "Acordar un alcance indefinido no acuerda nada."

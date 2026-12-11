@@ -1,0 +1,16 @@
+id: pmp-q-0010
+exam: pmp
+lang: de
+scenario: "Ein Konflikt zwischen Betrieb und Entwicklung entpuppt sich als Frage der Entscheidungsrechte: Jede Seite glaubt, die andere habe ein Freigabefenster genehmigt, das scheiterte."
+question: "Welcher Schritt im Konfliktmanagement ist jetzt am angemessensten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Veröffentlichen Sie eine Lessons Learned Notiz" }
+  - { id: b, text: "Vermitteln Sie zuerst Gefühle und verfolgen Sie Genehmigungen später" }
+  - { id: c, text: "Analysieren Sie den Kontext des Konflikts und vereinbaren Sie, wer die Rechte zur Freigabeentscheidung besitzt" }
+  - { id: d, text: "Sagen Sie beiden Seiten, sie sollen kollaborativer sein" }
+explanation:
+  correct: "Kontextanalyse enthüllt eine Lücke bei den Entscheidungsrechten. Rechte zu vereinbaren und festzuhalten löst die Quelle und nicht nur die Spannung."
+  wrong:
+    a: "Lessons Learned nach der Lösung löst diesen Konflikt nicht."
+    b: "Genehmigungsverfolgungen sind hier zentrale Belege und keine spätere Nettigkeit."
+    d: "Ermahnung weist keine Entscheidungsrechte zu."

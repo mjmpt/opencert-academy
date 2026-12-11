@@ -1,0 +1,15 @@
+id: pmp-q-0182
+exam: pmp
+lang: it
+scenario: "Un comitato modifiche deve gestire un flusso di richieste senza diventare collo di bottiglia né timbro di gomma."
+question: "Quali due pratiche gestiscono e controllano al meglio le modifiche? (Ne scelga due.)"
+options:
+  - { id: a, text: "Decidere per seniority del richiedente" }
+  - { id: b, text: "Raggruppare tutte le decisioni mensilmente indipendentemente dall'urgenza" }
+  - { id: c, text: "Valutare l'impatto su ambito, programmazione, costo, rischio e valore per ogni richiesta prima della decisione" }
+  - { id: d, text: "Registrare le decisioni con motivazione e comunicare lo stato a richiedenti e team colpiti" }
+explanation:
+  correct: "Valutazione dell'impatto più decisioni registrate e comunicate è la disciplina di controllo. Decisioni per seniority e raggruppamento rigido sconfiggono entrambi il controllo proporzionato."
+  wrong:
+    a: "La seniority non è analisi dell'impatto."
+    b: "Il raggruppamento mensile ritarda modifiche urgenti e precipita quelle complesse."

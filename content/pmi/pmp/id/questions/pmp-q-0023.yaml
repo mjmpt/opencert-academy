@@ -1,0 +1,16 @@
+id: pmp-q-0023
+exam: pmp
+lang: id
+scenario: "Pemilik produk, penguji, dan manajer rilis menduplikasi pekerjaan persetujuan karena tidak ada yang tahu siapa memiliki keputusan rilis."
+question: "Fasilitator mana menangani ini?"
+options:
+  - { id: a, text: "Tentukan gaya kepemimpinan" }
+  - { id: b, text: "Tetapkan peran dan tanggung jawab jelas di tim" }
+  - { id: c, text: "Beri tim kewenangan umum" }
+  - { id: d, text: "Selesaikan masalah saat muncul" }
+explanation:
+  correct: "Peran dan tanggung jawab jelas menghilangkan kepemilikan duplikat. Keputusan rilis membutuhkan satu pemilik bernama."
+  wrong:
+    a: "Gaya tidak menugaskan hak keputusan."
+    c: "Kewenangan umum tanpa kepemilikan bernama menjaga duplikasi."
+    d: "Pemecahan masalah reaktif membiarkan struktur rusak."

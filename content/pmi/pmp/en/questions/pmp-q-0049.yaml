@@ -1,0 +1,37 @@
+---
+id: pmp-q-0049
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A client expects monthly innovation proposals as part of service value. The contract team believes only contracted fixes are owed. Work proceeds while resentment builds on both sides."
+question: "What is the correct management action?"
+options:
+  - { id: a, text: "Surface and align the divergent expectations against the agreement and objectives, and record the agreed outcome" }
+  - { id: b, text: "Tell the client their expectation is wrong by email" }
+  - { id: c, text: "Escalate to legal to settle interpretation" }
+  - { id: d, text: "Quietly add proposals to keep the client happy" }
+answer: [a]
+explanation:
+  correct: "Expectation management aligns and maintains outcomes to customer expectations explicitly. Surfacing divergence early beats silent scope growth or paper combat."
+  wrong:
+    b: "Email rebuttal without alignment dialogue hardens positions."
+    c: "Legal settlement is slower and poorer than an aligned agreement."
+    d: "Silent adds create unfunded obligations."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

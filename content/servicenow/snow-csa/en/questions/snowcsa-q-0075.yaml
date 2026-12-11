@@ -1,0 +1,36 @@
+---
+id: snowcsa-q-0075
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator documents where UI policy evaluation does and does not recheck."
+question: "Which two statements are correct?"
+options:
+  - { id: a, text: "Conditions recheck when a user manually changes a field on a form" }
+  - { id: b, text: "Conditions recheck on every list editor edit automatically" }
+  - { id: c, text: "Changes by UI actions or context menu actions are not evaluated for recheck" }
+  - { id: d, text: "Policy scripts run on the server and therefore protect data from API submissions" }
+answer: [a, c]
+explanation:
+  correct: "Manual form changes recheck policies and automated paths do not, which is the documented evaluation limit."
+  wrong:
+    b: "List editor changes are explicitly outside the recheck behaviour."
+    d: "Policy scripts run on the client side. They guide experience and cannot protect data from API submissions."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_CreateAUIPolicy.html
+    title: "Using UI policies (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Conditions are built with the condition builder"]
+  - url: https://www.servicenow.com/docs/r/xanadu/application-development/business-rules-classic/c_BusinessRules.html
+    title: "Classic Business rules (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["A business rule is a server-side script that runs when a record is displayed, inserted, updated, or deleted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

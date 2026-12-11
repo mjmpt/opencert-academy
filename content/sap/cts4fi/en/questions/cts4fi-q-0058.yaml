@@ -1,0 +1,36 @@
+---
+id: cts4fi-q-0058
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-5.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Incoming payment processing standards are reviewed."
+question: "Which two practices keep customer balances truthful? (Select two.)"
+options:
+  - { id: a, text: "Allocate receipts to exact nominated invoices" }
+  - { id: b, text: "Post accepted deductions as differences with reason codes" }
+  - { id: c, text: "Clear any invoice of equal amount regardless of reference" }
+  - { id: d, text: "Leave disputed remainders without ownership" }
+answer: [a, b]
+explanation:
+  correct: "Exact allocation and explicit difference handling preserve balance truth for collections and valuation."
+  wrong:
+    c: "Amount-only matching misallocates settlements across customers and periods."
+    d: "Ownerless remainders age into uncollectable confusion."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

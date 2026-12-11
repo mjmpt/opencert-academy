@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0075
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Desired services are enabled and start at boot, but the console lands in rescue.target after a repair."
+question: "Which persistent setting is wrong?"
+options:
+  - { id: a, text: "Service enablement symlinks" }
+  - { id: b, text: "The default target symlink still points to rescue.target" }
+  - { id: c, text: "GRUB timeout value" }
+  - { id: d, text: "Firewall zone assignment" }
+answer: [b]
+explanation:
+  correct: "Landing target is governed by the default target, independent of service enablement. Repair sessions must reset it."
+  wrong:
+    a: "Enabled services still start within whichever target boots. The landing target is the fault."
+    c: "Timeout affects menu wait only."
+    d: "Zones do not choose boot targets."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+  - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
+    title: "RHCSA exam EX200 (Red Hat)"
+    checked: 2026-12-11
+    expect: ["performance-based", "configurations must persist after reboot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

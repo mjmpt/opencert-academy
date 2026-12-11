@@ -1,0 +1,37 @@
+---
+id: pmp-q-0038
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regulator accepts evidence packs but the project team still treats submission as the end of engagement. Late informal concerns from the regulator repeatedly delay consent."
+question: "Which improvement fits?"
+options:
+  - { id: a, text: "Ask the regulator to stop raising informal concerns" }
+  - { id: b, text: "Route all contact through legal counsel" }
+  - { id: c, text: "Submit packs faster" }
+  - { id: d, text: "Analyse the regulator as a stakeholder with ongoing needs and engage their case officers between submissions on emerging issues" }
+answer: [d]
+explanation:
+  correct: "Stakeholder engagement is continuous, tailored involvement. Engaging case officers on emerging issues prevents late surprises that formal packs cannot carry."
+  wrong:
+    a: "Suppressing concerns pushes them into formal objections."
+    b: "Legal routing slows the working contact that prevents delays."
+    c: "Faster packs do not address unvoiced concerns."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

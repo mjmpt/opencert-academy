@@ -1,0 +1,37 @@
+---
+id: pmp-q-0181
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An approved change alters scope and schedule, but project documents still show the old baseline. Reports contradict the delivery reality."
+question: "Which enabler is missing?"
+options:
+  - { id: a, text: "Execute change control" }
+  - { id: b, text: "Communicate change status" }
+  - { id: c, text: "Implement the change" }
+  - { id: d, text: "Update project documentation to reflect approved changes" }
+answer: [d]
+explanation:
+  correct: "Updating documentation to reflect changes is explicit. Stale documents make every downstream decision wrong."
+  wrong:
+    a: "Control approved it. Documentation never caught up."
+    b: "Status communication from stale docs misinforms."
+    c: "Implementation without document update diverges plan from reality."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

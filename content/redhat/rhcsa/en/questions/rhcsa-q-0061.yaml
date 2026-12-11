@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0061
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Mounting the same NFS share at boot delays startup badly whenever the file server is down."
+question: "Which mechanism avoids boot dependency while keeping access?"
+options:
+  - { id: a, text: "Add nofail and hope" }
+  - { id: b, text: "Use autofs indirect maps so shares mount on first access" }
+  - { id: c, text: "Mount the share manually after every boot by cron" }
+  - { id: d, text: "Raise the boot timeout" }
+answer: [b]
+explanation:
+  correct: "Autofs mounts on demand and releases when idle, removing boot-time dependence on server availability."
+  wrong:
+    a: "nofail skips the mount, leaving the share unavailable rather than on-demand."
+    c: "Cron manual mounts recreate boot dependency with extra machinery."
+    d: "Timeouts extend waiting. They do not remove dependency."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html
+    title: "mount manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount point", "file system"]
+  - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
+    title: "RHCSA exam EX200 (Red Hat)"
+    checked: 2026-12-11
+    expect: ["performance-based", "configurations must persist after reboot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

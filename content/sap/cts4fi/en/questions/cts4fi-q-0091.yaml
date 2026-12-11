@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0091
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Auditors request an asset listing by class with acquisition and depreciation values per area."
+question: "Which tool produces this evidence efficiently?"
+options:
+  - { id: a, text: "A manual spreadsheet rebuilt from asset master printouts" }
+  - { id: b, text: "A depreciation posting run for the current period" }
+  - { id: c, text: "A retirement posting for a sample of assets" }
+  - { id: d, text: "An SAP List Viewer report with a saved sort variant by class" }
+answer: [d]
+explanation:
+  correct: "List Viewer reports with sort variants display acquisition cost, accumulated depreciation, and net book values per area with drilldown for auditors."
+  wrong:
+    a: "Saved variants exist precisely to avoid rebuilding selections each request."
+    b: "Runs post periodic values and do not produce class listings by themselves."
+    c: "Retirements change asset values instead of reporting them."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

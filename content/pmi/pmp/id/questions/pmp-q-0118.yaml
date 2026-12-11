@@ -1,0 +1,16 @@
+id: pmp-q-0118
+exam: pmp
+lang: id
+scenario: "Menggunakan angka sama (BAC 400000, EV 170000, AC 190000, CPI 0.895)."
+question: "Apa EAC pada efisiensi biaya saat ini?"
+options:
+  - { id: a, text: "Sekitar 420000" }
+  - { id: b, text: "400000 persis" }
+  - { id: c, text: "Sekitar 380000" }
+  - { id: d, text: "Sekitar 447000" }
+explanation:
+  correct: "EAC sama dengan BAC dibagi CPI: 400000 dibagi 0.895 sekitar 447000. Efisiensi saat ini memproyeksikan kelebihan kira kira 47000."
+  wrong:
+    a: "BAC plus CV salah menangani perlipatan efisiensi."
+    b: "BAC persis mengasumsikan CPI kembali ke 1.0 tanpa tindakan dinyatakan."
+    c: "Angka itu mengasumsikan kelebihan hilang tanpa basis."

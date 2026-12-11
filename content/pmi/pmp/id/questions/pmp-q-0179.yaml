@@ -1,0 +1,16 @@
+id: pmp-q-0179
+exam: pmp
+lang: id
+scenario: "Permintaan perubahan tiba melalui surel ke manajer proyek tanpa analisis dampak. Manajer menyetujui verbal dalam koridor."
+question: "Fasilitator kontrol perubahan mana dilanggar?"
+options:
+  - { id: a, text: "Implementasikan perubahan disetujui cepat" }
+  - { id: b, text: "Eksekusi proses kontrol perubahan: nilai dampak, peroleh persetujuan tepat, dan catat keputusan" }
+  - { id: c, text: "Komunikasikan status perubahan diusulkan" }
+  - { id: d, text: "Perbarui dokumentasi setelah implementasi" }
+explanation:
+  correct: "Mengeksekusi proses kontrol perubahan adalah fasilitator pertama. Persetujuan koridor memintas asesmen dampak dan kewenangan tercatat."
+  wrong:
+    a: "Kecepatan implementasi tidak melegitimasi pintasan."
+    c: "Komunikasi perubahan tak dinilai menyebar cacat."
+    d: "Dokumentasi setelah fakta mencatat fait accompli."

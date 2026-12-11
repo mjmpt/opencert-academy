@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0013
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A serial number field cannot be required at creation because vendors deliver serials weeks after equipment arrives."
+question: "How should the administrator model this field?"
+options:
+  - { id: a, text: "Required picklist field limited to known serials" }
+  - { id: b, text: "Master detail field to the vendor record" }
+  - { id: c, text: "Optional text field with help text explaining when to complete it" }
+  - { id: d, text: "Date field defaulting to today" }
+answer: [c]
+explanation:
+  correct: "Optionality matching the business timing avoids blocked saves. Help text guides completion when the serial arrives."
+  wrong:
+    a: "A required picklist cannot contain unknown future serial values."
+    b: "Master detail would bind lifecycle and sharing to the vendor record, which the requirement does not ask for."
+    d: "A date field stores dates, not serial identifiers."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

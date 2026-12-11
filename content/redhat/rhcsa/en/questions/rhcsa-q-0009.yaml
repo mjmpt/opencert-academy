@@ -1,0 +1,40 @@
+---
+id: rhcsa-q-0009
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-1.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A vendor archive named bundle.tar.gz must be listed before extraction to inspect its members."
+question: "Type the tar flag that lists archive contents with gzip handling: ____"
+options:
+  - { id: a, text: "-xvf" }
+  - { id: b, text: "-tzf" }
+  - { id: c, text: "-czf" }
+  - { id: d, text: "-tvf" }
+answer: [b]
+accept:
+  - "-tzf"
+  - "-t -z -f"
+explanation:
+  correct: "The t flag lists contents, z handles gzip, and f names the archive file."
+  wrong:
+    a: "-x extracts rather than lists."
+    c: "-c creates an archive rather than listing one."
+    d: "-tvf lists a plain tar without gzip handling for this .tar.gz file."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/tar.1.html
+    title: "tar manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["archive"]
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

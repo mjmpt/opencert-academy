@@ -1,0 +1,16 @@
+id: pmp-q-0136
+exam: pmp
+lang: zh-hans
+scenario: "任务 A(3天)、B(A之后2天)、C(A之后5天)、D(B和C之后2天) 构成一个网络。"
+question: "关键路径长度是多少？"
+options:
+  - { id: a, text: "经 A-B-D 7天" }
+  - { id: b, text: "经 A-C-D 10天" }
+  - { id: c, text: "经 A-B-C-D 12天" }
+  - { id: d, text: "5天，最长单一任务" }
+explanation:
+  correct: "路径 A-C-D 合计 3+5+2=10天。路径 A-B-D 合计 3+2+2=7天。更长的零浮动路径 A-C-D 是关键路径。"
+  wrong:
+    a: "A-B-D 是7天并带浮动。"
+    c: "B和C在A之后并行，所以工期不在同一路径上相加。"
+    d: "关键路径是最长的依赖链，不是单个最长任务。"

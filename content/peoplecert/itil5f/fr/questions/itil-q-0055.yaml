@@ -1,0 +1,17 @@
+---
+id: itil-q-0055
+exam: itil5f
+lang: fr
+scenario: "Un participant à un atelier demande à quel groupe l'amélioration continue, l'habilitation des changements et la gestion des incidents appartiennent dans ITIL (Version 5)."
+question: "Quelle classification est correcte ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Ce sont des outils, et non des pratiques" }
+  - { id: b, text: "Ce sont des pratiques de gestion, regroupées comme pratiques de gestion générale et pratiques de gestion des produits et des services" }
+  - { id: c, text: "Ce sont des activités de la chaîne de valeur et ne peuvent pas être des pratiques" }
+  - { id: d, text: "Elles appartiennent seulement aux fournisseurs" }
+explanation:
+  correct: "Les pratiques de gestion sont des capacités organisationnelles pour accomplir le travail de gestion de services. ITIL (Version 5) les regroupe comme pratiques de gestion générale et pratiques de gestion des produits et des services."
+  wrong:
+    a: "Les outils soutiennent les pratiques. Les éléments nommés sont les pratiques elles-mêmes."
+    c: "Les activités de la chaîne de valeur utilisent les pratiques. Les catégories sont des composantes distinctes du système de valeur."
+    d: "Les pratiques sont des capacités du fournisseur, appliquées avec des partenaires lorsque c'est pertinent."

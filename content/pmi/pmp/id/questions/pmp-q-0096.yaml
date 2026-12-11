@@ -1,0 +1,16 @@
+id: pmp-q-0096
+exam: pmp
+lang: id
+scenario: "Proyek memeriksa nilai bisnis hanya di penutupan. Di tengah, kondisi pasar membatalkan manfaat asli, tetapi belanja berlanjut empat bulan."
+question: "Fasilitator mana dilanggar?"
+options:
+  - { id: a, text: "Periksa nilai bisnis sepanjang proyek" }
+  - { id: b, text: "Identifikasi komponen nilai di inisiasi" }
+  - { id: c, text: "Verifikasi pengukuran di penutupan" }
+  - { id: d, text: "Evaluasi opsi pengiriman di perencanaan" }
+explanation:
+  correct: "Memeriksa nilai bisnis sepanjang adalah eksplisit tepat untuk menangkap manfaat batal cukup awal untuk bertindak."
+  wrong:
+    b: "Identifikasi inisiasi terjadi. Pemeriksaan ulang tidak."
+    c: "Pengukuran penutupan tiba setelah pemborosan."
+    d: "Opsi perencanaan tidak dapat melacak gerakan pasar."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0084
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Builder traces pass included topics, but contract questions get improvised answers in testing."
+question: "What blocks channel launch?"
+options:
+  - { id: a, text: "Nothing, included topics are what matters" }
+  - { id: b, text: "Untested refusals on excluded topics failing the go live gate" }
+  - { id: c, text: "A longer welcome message" }
+  - { id: d, text: "More training data for order status" }
+answer: [b]
+explanation:
+  correct: "Exclusion behaviour is half the launch contract. Improvised contract answers must refuse and escalate in traces first."
+  wrong:
+    a: "Included topic passes do not excuse public failures on excluded sensitive topics."
+    c: "Welcome wording does not fix refusal behaviour on contracts."
+    d: "More order data does not teach contract refusal discipline."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

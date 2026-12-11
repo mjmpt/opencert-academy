@@ -1,0 +1,16 @@
+id: pmp-q-0106
+exam: pmp
+lang: id
+scenario: "Rencana mendaftar headcount tetapi tanpa keterampilan. Pekerjaan membutuhkan spesialis jaringan cloud dan tim bersifat generalis."
+question: "Input perencanaan mana hilang?"
+options:
+  - { id: a, text: "Proses perekrutan lebih cepat saja" }
+  - { id: b, text: "Anggaran overtime" }
+  - { id: c, text: "Persyaratan sumber daya didefinisikan berdasarkan keterampilan, bukan hanya headcount" }
+  - { id: d, text: "Headcount lebih banyak keterampilan mana pun" }
+explanation:
+  correct: "Mendefinisikan sumber daya berdasarkan persyaratan mencakup profil keterampilan. Headcount tanpa keterampilan adalah ilusi perencanaan."
+  wrong:
+    a: "Kecepatan perekrutan salah tetap salah staf."
+    b: "Overtime tidak menciptakan keahlian hilang."
+    d: "Headcount keterampilan salah tidak menyerahkan pekerjaan spesialis."

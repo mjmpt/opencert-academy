@@ -1,0 +1,16 @@
+id: pmp-q-0018
+exam: pmp
+lang: id
+scenario: "Konflik terus berulang pada topik sama meski dua resolusi terfasilitasi. Data akar menunjukkan pendorong nyata adalah langkah peninjauan kurang staf yang diandalkan kedua pihak."
+question: "Apa kesimpulan manajer proyek?"
+options:
+  - { id: a, text: "Berhenti memfasilitasi, karena tidak bekerja" }
+  - { id: b, text: "Eskalasi sengketa sama lagi tak berubah" }
+  - { id: c, text: "Tim membutuhkan kepribadian lebih kuat" }
+  - { id: d, text: "Konflik terlihat adalah gejala. Perlakukan pendorong kapasitas dan pertahankan strategi resolusi untuk sengketa permukaan" }
+explanation:
+  correct: "Analisis konteks membedakan gejala dari pendorong. Memperbaiki kapasitas peninjauan menghilangkan pemicu berulang sementara penanganan konflik normal berlanjut."
+  wrong:
+    a: "Fasilitasi menahan gejala. Pelajarannya adalah juga perbaiki pendorong."
+    b: "Mengulang eskalasi tanpa analisis baru mengulang kegagalan."
+    c: "Bingkai kepribadian melewatkan penyebab struktural."

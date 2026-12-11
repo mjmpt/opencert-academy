@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0009
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A plugin shows a greyed out Activate button on the production instance."
+question: "What is the most likely meaning?"
+options:
+  - { id: a, text: "The browser is unsupported and activation needs a different browser" }
+  - { id: b, text: "Another administrator is editing the plugin and it is locked" }
+  - { id: c, text: "The plugin needs subscription verification or support activation for production" }
+  - { id: d, text: "The instance needs a restart before the button enables" }
+answer: [c]
+explanation:
+  correct: "Paid or restricted plugins are activated through entitlement checks, especially on production."
+  wrong:
+    a: "Button state reflects entitlement and instance policy, not browser choice."
+    b: "Plugin activation is not locked by another editor in this way."
+    d: "Restarts do not grant entitlements. The support route verifies subscription."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/c_ServiceNowPlugins.html
+    title: "ServiceNow plugins (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["After a plugin is activated, you cannot disable or deactivate it"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_ActivateAPlugin.html
+    title: "Activate a plugin (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["activate most plugins to expand features"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

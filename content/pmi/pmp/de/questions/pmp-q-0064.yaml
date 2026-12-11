@@ -1,0 +1,16 @@
+id: pmp-q-0064
+exam: pmp
+lang: de
+scenario: "Ein Sponsor wünscht entscheidungsreife Berichte: Optionen, Kosten, Empfehlung. Das Team sendet Tätigkeitsprotokolle. Lenkungsbesprechungen verhandeln erledigte Punkte erneut, weil Entscheidungen nie zusammengefasst wurden."
+question: "Welcher Befähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Schaffen Sie Berichte, die an den Erwartungen des Sponsors und der Stakeholder ausgerichtet sind" }
+  - { id: b, text: "Definieren Sie eine Kommunikationsstrategie" }
+  - { id: c, text: "Fördern Sie Transparenz" }
+  - { id: d, text: "Verstehen Sie die Berichtsanforderungen" }
+explanation:
+  correct: "Berichte müssen an den Erwartungen des Sponsors und der Stakeholder ausgerichtet sein. Tätigkeitsprotokolle beantworten eine Frage, die in der Governance niemand stellte."
+  wrong:
+    b: "Strategie existiert nachgelagert. Der unmittelbare Fehler ist Fehlausrichtung des Berichtsinhalts."
+    c: "Transparenz über den falschen Inhalt irreführt weiterhin."
+    d: "Anforderungen waren erkennbar. Die Ausgabe ignorierte sie."

@@ -1,0 +1,16 @@
+id: pmp-q-0163
+exam: pmp
+lang: fr
+scenario: "Deux projets partagent une plateforme. Chacun a sa propre gouvernance avec des seuils contradictoires, les décisions partagées stagnent donc entre forums."
+question: "Quelle amélioration de gouvernance convient ?"
+options:
+  - { id: a, text: "Escalader tout au directeur général" }
+  - { id: b, text: "Définir une gouvernance qui couvre le périmètre partagé avec une voie d'escalade unique pour les décisions inter-projets, consignée dans des actifs de processus organisationnels" }
+  - { id: c, text: "Laisser les deux forums garder un droit de veto" }
+  - { id: d, text: "Retirer la gouvernance des décisions partagées" }
+explanation:
+  correct: "L'établissement de la gouvernance inclut une conception de structure et d'escalade adaptée au paysage décisionnel réel, y compris le périmètre partagé."
+  wrong:
+    a: "Une escalade universelle surcharge le sommet et ralentit tout."
+    c: "Un double veto garantit une stagnation."
+    d: "Des décisions partagées non gouvernées échouent par défaut."

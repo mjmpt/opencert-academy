@@ -1,0 +1,16 @@
+id: pmp-q-0208
+exam: pmp
+lang: fr
+scenario: "L'évaluation d'impact montre que le personnel de nuit absorbera une saisie de données supplémentaire. Le plan de projet ignore le constat. Le moral du personnel de nuit et les taux d'erreur s'aggravent."
+question: "Quel facteur facilitant a été enfreint ?"
+options:
+  - { id: a, text: "Évaluer l'impact du changement organisationnel sur le projet et déterminer les actions requises" }
+  - { id: b, text: "Évaluer la culture au lancement seulement" }
+  - { id: c, text: "Communiquer le changement plus positivement" }
+  - { id: d, text: "Mesurer l'adoption après la mise en production" }
+explanation:
+  correct: "L'évaluation d'impact doit déterminer des actions requises. Ignorer une charge claire du personnel de nuit convertit une analyse en décoration."
+  wrong:
+    b: "Une évaluation initiale sans suivi d'action échoue à la tâche."
+    c: "Un message positif sur une charge réelle engendre du cynisme."
+    d: "Une mesure après coup documente un préjudice au lieu de le prévenir."

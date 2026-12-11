@@ -1,0 +1,16 @@
+id: itil-q-0067
+exam: itil5f
+lang: it
+scenario: "Un team mappa superbamente il flusso dei pazienti a gennaio. A giugno il vincolo si è spostato alla farmacia, ma i fondi per il miglioramento mirano ancora al vecchio collo di bottiglia."
+question: "Quale disciplina mancante spiega questo?"
+options:
+  - { id: a, text: "La mappatura era inutile" }
+  - { id: b, text: "Gestione dei value stream: revisione continua delle metriche di flusso e regolazione quando i vincoli migrano" }
+  - { id: c, text: "Le mappe dovrebbero essere ridisegnate solo ogni cinque anni" }
+  - { id: d, text: "I vincoli non si muovono mai" }
+explanation:
+  correct: "La gestione mantiene lo stream revisionato e ribilanciato. La sola mappatura diventa obsoleta quando domanda e capacità cambiano."
+  wrong:
+    a: "La mappa di gennaio era preziosa. Il suo uso errato fu non gestire da essa."
+    c: "La cadenza di revisione dovrebbe corrispondere a quanto velocemente cambia il flusso, tipicamente molto più spesso che anni."
+    d: "Vincoli che si muovono sono normali. La gestione esiste esattamente per questo."

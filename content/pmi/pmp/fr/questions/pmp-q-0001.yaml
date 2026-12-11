@@ -1,0 +1,16 @@
+id: pmp-q-0001
+exam: pmp
+lang: fr
+scenario: "Un projet de planification hospitalière a trois jeux de diapositives en circulation. Le commanditaire définit la réussite comme moins de créneaux vides, les responsables de clinique comme des files téléphoniques plus courtes et les chirurgiens comme un temps de bloc opératoire protégé. Une fonctionnalité proposée de réservation en libre-service divise le groupe de pilotage."
+question: "Que doit faire le responsable de projet en premier pour élaborer une vision commune ?"
+options:
+  - { id: a, text: "Rédiger un énoncé de vision partagée unique avec les parties prenantes clés, le tester contre les décisions en attente et le garder actuel à mesure que les priorités changent" }
+  - { id: b, text: "Adopter le jeu de diapositives du commanditaire comme vision parce que le commanditaire finance le projet" }
+  - { id: c, text: "Sonder les équipes et moyenner les trois définitions en une phrase de compromis unique" }
+  - { id: d, text: "Lancer la fonctionnalité de réservation et laisser l'usage prouver la vision" }
+explanation:
+  correct: "Une vision commune se construit avec les parties prenantes clés, se promeut, se garde actuelle et se teste contre les décisions réelles. Une propriété partagée bat un jeu de diapositives d'une seule partie ou un compromis moyenné."
+  wrong:
+    b: "L'autorité du commanditaire compte, mais une vision imposée depuis un seul jeu de diapositives n'est pas partagée et ne pilotera pas les décisions contestées."
+    c: "Moyenner des définitions cache le conflit au lieu de résoudre ce que la réussite signifie."
+    d: "Lancer des fonctionnalités avant l'alignement dépense de l'argent sur une direction contestée."

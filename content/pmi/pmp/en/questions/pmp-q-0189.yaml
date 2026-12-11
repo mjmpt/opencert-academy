@@ -1,0 +1,37 @@
+---
+id: pmp-q-0189
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An impediment intervention was applied: extra test slots booked. Two weeks later queues persist because demand tripled."
+question: "Which enabler continues the work?"
+options:
+  - { id: a, text: "Declare the impediment closed at first intervention" }
+  - { id: b, text: "Escalate to the sponsor as solved" }
+  - { id: c, text: "Stop tracking after intervention" }
+  - { id: d, text: "Reassess continually that impediments, obstacles, and blockers are being addressed" }
+answer: [d]
+explanation:
+  correct: "Continual reassessment is explicit. Interventions need verification against current demand, not one-time closure."
+  wrong:
+    a: "Declaration without effect is the failure pattern."
+    b: "Solved claims without evidence mislead governance."
+    c: "Untracked impediments return silently."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

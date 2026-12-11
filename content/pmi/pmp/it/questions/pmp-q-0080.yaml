@@ -1,0 +1,16 @@
+id: pmp-q-0080
+exam: pmp
+lang: it
+scenario: "Le stime di sforzo esistono per compito, ma nessuno le ha tradotte in fabbisogni di risorse per settimana. I team sono doppiamente prenotati invisibilmente."
+question: "Quale abilitante manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Stimare sforzo di lavoro e fabbisogni di risorse" }
+  - { id: b, text: "Valutare i piani consolidati per le dipendenze" }
+  - { id: c, text: "Determinare requisiti critici di informazione" }
+  - { id: d, text: "Mantenere il piano integrato" }
+explanation:
+  correct: "Lo sforzo senza traduzione in risorse lascia nascosta la doppia prenotazione. Stimare i fabbisogni di risorse è l'abilitante nominato."
+  wrong:
+    b: "La review consolidata lo esporrebbe, ma l'atto mancante è la stima delle risorse stessa."
+    c: "I requisiti di informazione riguardano bisogni di contenuto, non carichi di personale."
+    d: "Il mantenimento presuppone che i requisiti fossero stimati per cominciare."

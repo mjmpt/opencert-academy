@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0063
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Phone numbers land in email fields after a file import to the user table."
+question: "What mapping discipline was skipped?"
+options:
+  - { id: a, text: "Mapping from inspected staging headers and types instead of spreadsheet memory" }
+  - { id: b, text: "Coalescing on phone number so columns align by value" }
+  - { id: c, text: "Sorting the file by phone number before loading staging" }
+  - { id: d, text: "Renaming target fields to match the file after the load" }
+answer: [a]
+explanation:
+  correct: "Field maps must be built from the staging schema view. Unread headers still get mapped."
+  wrong:
+    b: "Coalesce keys match records. They do not align columns."
+    c: "Row order does not fix column mapping errors."
+    d: "Renaming target fields after damage breaks every consumer of those fields."
+sources:
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/import-sets-landing-page.html
+    title: "Import sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Import sets enable administrators to import data from various data sources"]
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/c_CreatingNewTransformMaps.html
+    title: "Transform maps (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["fields in an import set and fields in an existing ServiceNow table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

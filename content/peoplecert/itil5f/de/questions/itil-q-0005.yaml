@@ -1,0 +1,16 @@
+id: itil-q-0005
+exam: itil5f
+lang: de
+scenario: "Ein Einzelhändler misst die Serverantwortzeit präzise, während Kundinnen und Kunden berichten, dass sich die Kasse auf Mobilgeräten weiterhin langsam und verwirrend anfühlt. Das Betriebsdashboard zeigt überall Grün."
+question: "Welche Aussage erklärt die Lücke am besten?"
+options:
+  - { id: a, text: "Antwortzeit ist die einzige Erfahrungskennzahl, die zählt" }
+  - { id: b, text: "Erfahrung umfasst Benutzererfahrung, Kundenerfahrung und Vertrauen in der gesamten Interaktion, sodass grüne Infrastrukturkennzahlen eine schlechte Konsumentenerfahrung verbergen können" }
+  - { id: c, text: "Erfahrungsbegriffe gelten nur für Marketingumfragen" }
+  - { id: d, text: "Vertrauen ersetzt die Messung, sobald die Antwortzeit schnell ist" }
+explanation:
+  correct: "Erfahrung in ITIL (Version 5) umfasst Benutzererfahrung, Kundenerfahrung und Vertrauen. Allein die Geschwindigkeit einer Komponente kann keine gute Erfahrung beweisen."
+  wrong:
+    a: "Eine einzelne Komponentenkennzahl kann nicht für die volle Erfahrung über Kanäle und Momente der Wahrheit stehen."
+    c: "Erfahrungskennzahlen sind operative Werkzeuge. Sie leiten Servicegestaltung und Verbesserung."
+    d: "Vertrauen wird durch konsequente Ergebnisse und ehrliche Kommunikation aufgebaut. Es beseitigt nicht den Bedarf an Messung."

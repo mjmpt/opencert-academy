@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0038
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An outdated article with wrong steps ranks first in search results."
+question: "Which lifecycle action sequence fixes the serving problem correctly?"
+options:
+  - { id: a, text: "Delete search results for the article topic so users cannot find it" }
+  - { id: b, text: "Edit steps, review and approve, publish the corrected article, and handle feedback on the old guidance" }
+  - { id: c, text: "Publish a second unreviewed article with a similar title to dilute results" }
+  - { id: d, text: "Retire the article with no replacement and leave the queue to improvisation" }
+answer: [b]
+explanation:
+  correct: "Articles move through draft, review, approval, and publish, with feedback handling keeping quality visible."
+  wrong:
+    a: "Hiding search results does not correct the wrong steps users already follow."
+    c: "Unreviewed competing articles worsen trust and search quality."
+    d: "Retirement without replacement removes a needed answer instead of correcting it."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/create-knowledge-article.html
+    title: "Create a knowledge article (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["knowledge article"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/r_KnowledgeFeedback.html
+    title: "Provide feedback on knowledge articles (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["view and contribute feedback on knowledge articles", "flagging content, rating articles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

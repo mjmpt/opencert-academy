@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0059
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Dunning data is empty on a major overdue customer record."
+question: "Programme consequence follows directly."
+options:
+  - { id: a, text: "Reminders escalate automatically by amount" }
+  - { id: b, text: "The customer is skipped silently because procedure assignment is missing" }
+  - { id: c, text: "Valuation runs assign dunning levels" }
+  - { id: d, text: "Payment terms override dunning absence" }
+answer: [b]
+explanation:
+  correct: "Dunning procedures and levels live on customer records, and empty data excludes customers from cycles."
+  wrong:
+    a: "Programmes follow master procedures rather than inventing escalation."
+    c: "Valuation estimates allowances separately from reminder mechanics."
+    d: "Terms stamp due dates without supplying dunning instructions."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

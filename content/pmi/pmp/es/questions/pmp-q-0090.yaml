@@ -1,0 +1,16 @@
+id: pmp-q-0090
+exam: pmp
+lang: es
+scenario: "Un equipo entrega cada característica planeada a tiempo. Los usuarios informan que el producto resuelve un problema que dejaron de tener hace un año."
+question: "¿Qué habilitador de valor se descuidó? (Elija una.)"
+options:
+  - { id: a, text: "Verificar un sistema de medición para beneficios" }
+  - { id: b, text: "Evaluar opciones de entrega" }
+  - { id: c, text: "Identificar componentes de valor con las partes interesadas clave y examinar el valor del negocio durante todo el proyecto" }
+  - { id: d, text: "Priorizar el trabajo según el valor" }
+explanation:
+  correct: "La entrega basada en valor empieza por identificar qué valoran realmente las partes interesadas y examinar el valor del negocio durante la entrega, no solo en la planificación."
+  wrong:
+    a: "Los sistemas de medición rastrean el valor una vez identificados los componentes."
+    b: "Las opciones de entrega importan después de comprender el valor."
+    d: "La priorización necesita primero componentes de valor identificados."

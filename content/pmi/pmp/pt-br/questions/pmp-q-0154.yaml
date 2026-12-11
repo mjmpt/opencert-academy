@@ -1,0 +1,16 @@
+id: pmp-q-0154
+exam: pmp
+lang: pt-br
+scenario: "Uma fase termina com entregáveis construídos, mas ninguém obteve a aprovação das partes interessadas sobre a conclusão nem validou a prontidão para transição."
+question: "Quais viabilizadores de encerramento estão faltando?"
+options:
+  - { id: a, text: "Liberar recursos" }
+  - { id: b, text: "Arquivar documentos" }
+  - { id: c, text: "Obter aprovação das partes interessadas sobre a conclusão e validar a prontidão para transição às operações ou à próxima fase" }
+  - { id: d, text: "Arquivar lições aprendidas" }
+explanation:
+  correct: "O encerramento começa com aprovação contra critérios de conclusão e validação de prontidão para transição. Arquivar e arquivar seguem a aceitação."
+  wrong:
+    a: "Liberar antes da prontidão abandona a transição."
+    b: "Arquivar trabalho não aceito enterra a lacuna."
+    d: "Lições aprendidas presumem conclusão aceita da qual aprender."

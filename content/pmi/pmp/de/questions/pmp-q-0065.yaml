@@ -1,0 +1,16 @@
+id: pmp-q-0065
+exam: pmp
+lang: de
+scenario: "Rückkopplungsschleifen fehlen: Das Team veröffentlicht Pläne, Stakeholder weichen still ab, und Fehlausrichtung taucht bei der Lieferung als abgelehnte Ergebnisse auf."
+question: "Welcher Kommunikationsbefähiger soll geschaffen werden? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Veröffentlichen Sie Pläne formeller" }
+  - { id: b, text: "Erhöhen Sie Governance Genehmigungen" }
+  - { id: c, text: "Zentralisieren Sie alle Kommunikation über die Projektleitung" }
+  - { id: d, text: "Schaffen Sie eine Rückkopplungsschleife, sodass Antworten der Stakeholder sichtbar Pläne und Berichte formen" }
+explanation:
+  correct: "Rückkopplungsschleifen zu schaffen ist ein expliziter Befähiger. Ohne Antworten, die Pläne formen, bleibt Divergenz verborgen, bis die Lieferung scheitert."
+  wrong:
+    a: "Formale Veröffentlichung ohne Rückmeldung wiederholt das Schweigen."
+    b: "Mehr Genehmigungen verlangsamen die Ausgabe ohne Zuhören."
+    c: "Zentralisierung verstopft und hat dennoch kein Zuhören."

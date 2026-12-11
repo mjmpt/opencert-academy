@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0021
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The resolution code field is missing on the incident form, but values exist on resolved records."
+question: "Which layer was changed?"
+options:
+  - { id: a, text: "The field was deleted from the incident table and values were restored by job" }
+  - { id: b, text: "The field was removed from the form view layout" }
+  - { id: c, text: "Resolution codes were cleared by a business rule on every record" }
+  - { id: d, text: "The incident table was extended and the field moved to a child table" }
+answer: [b]
+explanation:
+  correct: "Form layout decides what a view shows. Hiding a field on the view leaves stored values intact."
+  wrong:
+    a: "Deleted table fields do not leave values displayed on records."
+    c: "A rule clearing the field would remove values, contradicting the evidence."
+    d: "Extension movement would change table structure, not only form display."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/configure-form-layout.html
+    title: "Configuring the form layout (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Create sections on forms to help group related fields together"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/basic-form-administration.html
+    title: "Form configuration (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Form configuration involves changing the form layout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

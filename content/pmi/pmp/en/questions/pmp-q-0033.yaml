@@ -1,0 +1,37 @@
+---
+id: pmp-q-0033
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project manager maps stakeholders by organisation name only. Junior staff attend every workshop while actual approvers never appear."
+question: "What is the defect?"
+options:
+  - { id: a, text: "The map has too many organisations" }
+  - { id: b, text: "The workshops are too frequent" }
+  - { id: c, text: "Stakeholders are inherently unengageable" }
+  - { id: d, text: "The map lacks named people with roles, needs, and decision rights" }
+answer: [d]
+explanation:
+  correct: "Engagement needs accountable people, not organisation labels. Junior attendance without mandate wastes both sides time."
+  wrong:
+    a: "Forty organisations can be fine if named people are engaged."
+    b: "Frequency is secondary to engaging the right people."
+    c: "People engage when approached in their actual role and need."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

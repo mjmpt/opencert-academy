@@ -1,0 +1,16 @@
+id: itil-q-0008
+exam: itil5f
+lang: pt-br
+scenario: "Um serviço de folha de pagamento oferece acesso a contracheques, apoio à declaração de impostos e uma linha de aconselhamento como um único pacote. Os funcionários às vezes consomem apenas o acesso a contracheques."
+question: "Como se chama o pacote, e como se chamam as partes? (Escolha uma.)"
+options:
+  - { id: a, text: "As partes são serviços e o pacote é uma licença de produto" }
+  - { id: b, text: "O pacote é uma oferta de serviço, e seus componentes são consumidos por meio de interações de serviço que incluem ações, transferência de bens e acesso a recursos" }
+  - { id: c, text: "Uma oferta de serviço existe somente quando todas as partes são usadas juntas" }
+  - { id: d, text: "O acesso a recursos não tem relação com ofertas de serviço" }
+explanation:
+  correct: "Uma oferta de serviço é um ou mais serviços empacotados para atender a uma necessidade do consumidor. Interações combinam ações, transferências de bens e acesso a recursos."
+  wrong:
+    a: "Termos de licença descrevem direitos comerciais. Eles não definem a oferta nem suas interações."
+    c: "Os consumidores podem usar partes de uma oferta. O empacotamento não força consumo total ou nada."
+    d: "O acesso a recursos, como o portal de contracheques, é uma forma central de interação de serviço."

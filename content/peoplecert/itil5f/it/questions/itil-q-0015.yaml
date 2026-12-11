@@ -1,0 +1,16 @@
+id: itil-q-0015
+exam: itil5f
+lang: it
+scenario: "In un contratto, il direttore finanziario firma e finanzia un servizio, il suo team paghe lo usa ogni giorno e il fornitore lo gestisce. Un nuovo analista deve nominare i tre ruoli di relazione."
+question: "Quale denominazione è corretta?"
+options:
+  - { id: a, text: "L'operatore è lo sponsor, il finanziatore è l'utente e il team è il cliente" }
+  - { id: b, text: "Il direttore finanziario è lo sponsor e l'autorità cliente, il team paghe sono gli utenti e il fornitore è il service provider" }
+  - { id: c, text: "Sponsor, cliente e utente sono lo stesso ruolo in ogni contratto" }
+  - { id: d, text: "Il service provider è anche l'utente per definizione" }
+explanation:
+  correct: "Gli sponsor autorizzano e finanziano. I clienti specificano e concordano i requisiti. Gli utenti consumano il servizio giorno dopo giorno. I provider lo forniscono."
+  wrong:
+    a: "I ruoli portano responsabilità distinte anche quando una persona ne detiene più."
+    c: "Una persona può tenere più ruoli, ma le definizioni dei ruoli restano distinte. Lo scenario li separa chiaramente."
+    d: "I provider abilitano l'uso. Non sono i consumatori per cui il servizio esiste."

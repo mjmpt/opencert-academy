@@ -1,0 +1,16 @@
+id: pmp-q-0021
+exam: pmp
+lang: de
+scenario: "Das Team sagt der Projektleitung, dass Sponsordruck für eine Abkürzung Fehler erzeugen wird, für die das Team verantwortlich gemacht wird. Die Projektleitung muss das aufwärts tragen."
+question: "Welcher Befähiger wird ausgeübt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Probleme still für das Team lösen" }
+  - { id: b, text: "Führungsstil bestimmen" }
+  - { id: c, text: "Klare Rollen schaffen" }
+  - { id: d, text: "Die Stimme des Teams vertreten" }
+explanation:
+  correct: "Die Stimme des Teams gegenüber Stakeholdern zu vertreten ist ein expliziter Befähiger, einschließlich unerwünschter Risikobotschaften."
+  wrong:
+    a: "Stilles Beheben verbirgt ein Governanceproblem."
+    b: "Stilwahl ist intern. Diese Handlung ist aufwärts gerichtete Vertretung."
+    c: "Rollenklarheit trägt die Botschaft nicht."

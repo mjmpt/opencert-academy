@@ -1,0 +1,16 @@
+id: pmp-q-0093
+exam: pmp
+lang: es
+scenario: "Una revisión de beneficios al mes seis muestra que el primer incremento entregó ahorros realizados, lo cual financia el siguiente incremento. El plan original supuso valor anual al cierre."
+question: "¿Qué habilitador se demuestra? (Elija una.)"
+options:
+  - { id: a, text: "Identificar componentes de valor" }
+  - { id: b, text: "Verificar sistemas de medición" }
+  - { id: c, text: "Evaluar opciones de entrega" }
+  - { id: d, text: "Evaluar oportunidades de entregar valor incrementalmente" }
+explanation:
+  correct: "Entregar valor incrementalmente y cosecharlo temprano es el habilitador demostrado. El valor temprano realizado incluso financia la continuación."
+  wrong:
+    a: "Los componentes se identificaron antes. El acto del escenario es la entrega incremental."
+    b: "La medición permitió la prueba, pero la acción mostrada es la entrega incremental de valor."
+    c: "La evaluación de opciones es selección. El valor ya llegó."

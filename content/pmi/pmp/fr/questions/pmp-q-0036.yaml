@@ -1,0 +1,16 @@
+id: pmp-q-0036
+exam: pmp
+lang: fr
+scenario: "Une nouvelle partie prenante apparaît en milieu de projet : une autorité régionale dont le consentement est désormais requis après un changement de périmètre."
+question: "Quelle est la première action d'engagement ?"
+options:
+  - { id: a, text: "L'ajouter à la liste de distribution" }
+  - { id: b, text: "Identifier et analyser la nouvelle partie prenante, puis adapter une approche d'engagement à ses besoins et à ses droits de décision" }
+  - { id: c, text: "Lui demander de se rattraper depuis le site web du projet" }
+  - { id: d, text: "Attendre la prochaine réunion de pilotage" }
+explanation:
+  correct: "De nouvelles parties prenantes doivent être identifiées et analysées, puis engagées à dessein. Des listes de distribution n'engagent pas des droits de décision."
+  wrong:
+    a: "Des listes postales informent. Elles n'alignent pas."
+    c: "Des sites web ne s'adaptent pas aux besoins d'une autorité de consentement."
+    d: "Attendre risque que le consentement arrive comme un bloqueur tardif."

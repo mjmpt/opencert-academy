@@ -1,0 +1,16 @@
+id: pmp-q-0064
+exam: pmp
+lang: it
+scenario: "Uno sponsor vuole reporting degno di decisione: opzioni, costi, raccomandazione. Il team invia registri di attività. Le riunioni direttive riligitano elementi risolti perché le decisioni non furono mai riassunte."
+question: "Quale abilitante manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Creare report allineati alle aspettative di sponsor e stakeholder" }
+  - { id: b, text: "Definire una strategia di comunicazione" }
+  - { id: c, text: "Promuovere la trasparenza" }
+  - { id: d, text: "Comprendere i requisiti di reporting" }
+explanation:
+  correct: "I report devono allinearsi alle aspettative di sponsor e stakeholder. I registri di attività rispondono a una domanda che nessuno in governance ha posto."
+  wrong:
+    b: "La strategia esiste a valle. Il difetto immediato è disallineamento del contenuto dei report."
+    c: "La trasparenza sul contenuto sbagliato fuorvia ancora."
+    d: "I requisiti erano conoscibili. L'output li ha ignorati."

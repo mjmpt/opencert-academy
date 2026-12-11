@@ -1,0 +1,37 @@
+---
+id: cka-q-0031
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Pods must restart automatically whenever a ConfigMap changes under GitOps."
+question: "Which mechanism wires ConfigMap changes to rollouts?"
+options:
+  - { id: a, text: "Annotating the Deployment pod template with a checksum of the ConfigMap content" }
+  - { id: b, text: "Setting the ConfigMap immutable so updates fail" }
+  - { id: c, text: "Mounting the ConfigMap as a Secret instead" }
+  - { id: d, text: "Increasing ConfigMap replication in etcd" }
+answer: [a]
+explanation:
+  correct: "Template checksum annotations change the pod template on ConfigMap edits, triggering rolling restarts."
+  wrong:
+    b: "Immutability prevents updates rather than wiring restarts to them."
+    c: "Secret mounting changes data type handling, not rollout triggers."
+    d: "Etcd replication has no relation to pod template change detection."
+sources:
+  - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+    title: "ConfigMaps (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["ConfigMap"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0031
+exam: pmp
+lang: fr
+scenario: "Un plan d'engagement des parties prenantes existe et des réunions ont lieu, mais une directrice hospitalière clé bloque toujours le partage de données. Des entretiens révèlent qu'elle n'a jamais été consultée sur la conception des données qu'elle doit maintenant approuver."
+question: "Quel facteur facilitant a échoué ?"
+options:
+  - { id: a, text: "Communiquer plus fréquemment" }
+  - { id: b, text: "Exécuter le plan d'engagement des parties prenantes" }
+  - { id: c, text: "Optimiser l'alignement entre les besoins, les attentes des parties prenantes et les objectifs du projet par une implication authentique précoce" }
+  - { id: d, text: "Analyser les parties prenantes une fois au démarrage du projet" }
+explanation:
+  correct: "L'alignement exige d'impliquer les parties prenantes là où leurs objectifs se façonnent, et non de les informer après la conception. Une implication tardive convertit un approbateur en bloqueur."
+  wrong:
+    a: "La fréquence sans influence augmente l'irritation."
+    b: "Les réunions ont exécuté le plan. Le plan lui-même a mal aligné le calendrier."
+    d: "Une analyse unique a manqué le besoin évolutif d'implication dans la conception."

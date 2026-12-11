@@ -1,0 +1,16 @@
+id: itil-q-0038
+exam: itil5f
+lang: de
+scenario: "Ein Workshop listet das Wertsystem als Leitprinzipien, Governance, die Wertschöpfungskette, Management Practices und kontinuierliche Verbesserung. Eine Teilnehmerin beziehungsweise ein Teilnehmer fragt, was sie zusammenhält."
+question: "Welche Aussage beschreibt das ITIL Wertsystem?"
+options:
+  - { id: a, text: "Es ist ein Softwarewerkzeug, das Servicemanagement automatisiert" }
+  - { id: b, text: "Es zeigt, wie die fünf Bestandteile zusammenwirken, um auf Gelegenheit und Nachfrage zu reagieren und Wert zu schaffen" }
+  - { id: c, text: "Es ersetzt den Lebenszyklus vollständig" }
+  - { id: d, text: "Es gilt nur für Lieferanten" }
+explanation:
+  correct: "Das ITIL Wertsystem verbindet Leitprinzipien, Governance, Aktivitäten der Wertschöpfungskette, Management Practices und kontinuierliche Verbesserung, um Gelegenheit und Nachfrage in Wert zu verwandeln."
+  wrong:
+    a: "Das Wertsystem ist ein Modell dafür, wie Bestandteile interagieren. Werkzeuge unterstützen es, bilden es aber nicht."
+    c: "Der Lebenszyklus verfolgt ein Angebot über die Zeit. Das Wertsystem ist das breitere Betriebsmodell um alle Angebote."
+    d: "Anbieter, Konsumenten und Partner wirken alle innerhalb des Systems."

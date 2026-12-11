@@ -1,0 +1,15 @@
+id: pmp-q-0014
+exam: pmp
+lang: fr
+scenario: "Un responsable de projet reconstruit la gestion des conflits après un lancement raté. L'équipe veut moins d'arguments répétés."
+question: "Quelles deux actions établissent le mieux cet environnement ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Interdire le désaccord dans les réunions de livraison" }
+  - { id: b, text: "Acheminer chaque dispute vers le commanditaire" }
+  - { id: c, text: "Convenir et publier des règles du jeu communes pour le désaccord et les décisions" }
+  - { id: d, text: "Faire tourner un facilitateur pour les réunions contentieuses et consigner les éléments non résolus assortis de propriétaires" }
+explanation:
+  correct: "Des règles du jeu plus une gestion facilitée assortie de propriétaires consignés créent l'environnement que décrivent les facteurs facilitants. Interdire le désaccord supprime le signal, et tout acheminer vers le haut surcharge le commanditaire."
+  wrong:
+    a: "Interdire le désaccord cache les problèmes jusqu'à leur explosion."
+    b: "Un acheminement au commanditaire est trop lent pour un conflit routinier."

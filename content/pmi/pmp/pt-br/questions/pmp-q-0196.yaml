@@ -1,0 +1,16 @@
+id: pmp-q-0196
+exam: pmp
+lang: pt-br
+scenario: "Existe um plano de resposta a risco para um risco fundamental de fornecedor: qualificar uma segunda fonte. Seis semanas passam e nenhuma atividade de qualificação ocorre, enquanto a exposição cresce."
+question: "Qual viabilizador falhou?"
+options:
+  - { id: a, text: "Executar o plano de gestão de riscos (realizar respostas combinadas no cronograma)" }
+  - { id: b, text: "Monitorar e controlar riscos" }
+  - { id: c, text: "Manter o registro de riscos" }
+  - { id: d, text: "Comunicar o status dos riscos" }
+explanation:
+  correct: "Executar o plano é explícito. Respostas não implementadas deixam a exposição exatamente onde a análise a encontrou."
+  wrong:
+    b: "Monitorar detectaria a deriva, mas o defeito do cenário é não execução."
+    c: "Manter o registro registra o risco. Não o mitiga."
+    d: "Comunicar o status relata a inação com precisão, sem corrigi-la."

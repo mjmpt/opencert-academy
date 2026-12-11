@@ -1,0 +1,15 @@
+id: pmp-q-0066
+exam: pmp
+lang: de
+scenario: "Ein verteiltes Programm braucht nach einer verpassten Abhängigkeit, die eine zweiwöchige Verzögerung verursachte, einen Neustart der Kommunikation."
+question: "Welche zwei Handlungen setzen die Kommunikation am besten zurück? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Senden Sie tägliche Alle Hände E-Mails an alle" }
+  - { id: b, text: "Verbieten Sie informelle Kanäle vollständig" }
+  - { id: c, text: "Kartieren Sie Zielgruppen zu den Entscheidungen, die sie verantworten, und geben Sie jeder einen Kanal und einen Rhythmus, passend zu diesen Entscheidungen" }
+  - { id: d, text: "Schaffen Sie ein gemeinsames Entscheidungsprotokoll mit verantwortlichen Personen und Daten, das zusammen mit Besprechungen Flurwissen ersetzt" }
+explanation:
+  correct: "Zuordnung von Zielgruppe zu Entscheidung plus ein gemeinsames Entscheidungsprotokoll schaffen gezielte Zweiwegekommunikation. Tägliches Senden reproduziert Rauschen, und informelle Kanäle zu verbieten entfernt nützliche Signale, ohne sie zu ersetzen."
+  wrong:
+    a: "Tägliche Alle Hände Post ist das Rauschenmuster, das Überlastung verursachte."
+    b: "Verbote treiben Kommunikation in den Untergrund, statt sie zu strukturieren."

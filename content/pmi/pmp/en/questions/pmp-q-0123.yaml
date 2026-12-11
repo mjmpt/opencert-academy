@@ -1,0 +1,37 @@
+---
+id: pmp-q-0123
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project holds management reserve held by the sponsor for unknown-unknowns, separate from contingency for known risks."
+question: "Which handling is correct?"
+options:
+  - { id: a, text: "Ignore reserves until closure" }
+  - { id: b, text: "Spend either reserve interchangeably on any overrun" }
+  - { id: c, text: "Use contingency for identified risks under project control, and draw management reserve only through sponsor governance for unforeseen work" }
+  - { id: d, text: "Release both reserves into team budgets at start" }
+answer: [c]
+explanation:
+  correct: "Reserve types differ in purpose and authority. Contingency covers known risks. Management reserve needs governance approval for unforeseen scope."
+  wrong:
+    a: "Ignoring reserves wastes their purpose."
+    b: "Interchangeable spending destroys both controls."
+    d: "Early release removes the protection reserves exist for."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

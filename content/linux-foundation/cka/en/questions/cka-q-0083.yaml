@@ -1,0 +1,37 @@
+---
+id: cka-q-0083
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A node reports Ready Unknown after kubelet stopped reporting."
+question: "Which first host evidence source explains mechanism?"
+options:
+  - { id: a, text: "Pod application logs" }
+  - { id: b, text: "kubelet journal on the node" }
+  - { id: c, text: "Ingress access logs" }
+  - { id: d, text: "StorageClass parameter maps" }
+answer: [b]
+explanation:
+  correct: "Kubelet journal records runtime, CNI, certificate, and reporting faults on the affected node directly."
+  wrong:
+    a: "Application logs show workload effects after node reporting fails."
+    c: "Edge logs cannot diagnose node agent failures."
+    d: "Provisioner parameters are cluster objects unrelated to kubelet reporting."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

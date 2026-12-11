@@ -1,0 +1,16 @@
+id: pmp-q-0161
+exam: pmp
+lang: fr
+scenario: "Un projet n'a aucun droit de décision convenu. Chaque dispute escalade au commanditaire, qui devient le goulot pour des choix routiniers."
+question: "Quel facteur facilitant de gouvernance manque ?"
+options:
+  - { id: a, text: "Planifier la communication" }
+  - { id: b, text: "Élaborer une vision commune" }
+  - { id: c, text: "Gérer les risques" }
+  - { id: d, text: "Définir et établir la gouvernance du projet : structure, règles, procédures, reporting, éthique et politiques via des actifs de processus organisationnels" }
+explanation:
+  correct: "Établir des structures de gouvernance, des règles et des voies d'escalade est la première tâche de l'Environnement d'affaires. Une escalade goulot signale son absence."
+  wrong:
+    a: "Des plans de communication n'assignent pas de droits de décision."
+    b: "La vision aligne le but, pas l'autorité."
+    c: "Les risques ont besoin d'une gouvernance dans laquelle être décidés."

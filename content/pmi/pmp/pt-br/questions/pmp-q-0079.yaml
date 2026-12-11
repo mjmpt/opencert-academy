@@ -1,0 +1,16 @@
+id: pmp-q-0079
+exam: pmp
+lang: pt-br
+scenario: "Um projeto precisa escolher como o trabalho será executado: fabricante único, equipes internas ou uma mistura com passagem de bastão faseada."
+question: "Qual viabilizador cobre essa escolha?"
+options:
+  - { id: a, text: "Coletar e analisar dados" }
+  - { id: b, text: "Recomendar uma estratégia de execução do projeto" }
+  - { id: c, text: "Avaliar necessidades, complexidade e magnitude do projeto" }
+  - { id: d, text: "Criar o cronograma" }
+explanation:
+  correct: "Recomendar uma estratégia de execução é o viabilizador nomeado para como a entrega é organizada e sequenciada."
+  wrong:
+    a: "A análise de dados apoia, mas não constitui a decisão de estratégia."
+    c: "A avaliação informa a escolha. A escolha em si é a estratégia de execução."
+    d: "Cronogramas seguem a estratégia."

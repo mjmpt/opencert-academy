@@ -1,0 +1,39 @@
+---
+id: cka-q-0039
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "HTTP readiness must poll path ready on port 8080 every five seconds."
+question: "Type the readinessProbe httpGet port field core value: ____"
+options:
+  - { id: a, text: "port: 8080" }
+  - { id: b, text: "path: /ready" }
+  - { id: c, text: "periodSeconds: 5" }
+  - { id: d, text: "httpGet: ready" }
+answer: [a]
+accept:
+  - "port: 8080"
+explanation:
+  correct: "httpGet port names the container port the readiness HTTP check dials, here 8080 paired with the path in full specs."
+  wrong:
+    b: "path is the URL path field paired beside port in complete probe blocks."
+    c: "periodSeconds controls interval rather than the probed port."
+    d: "httpGet value is a mapping, not the bare word ready."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

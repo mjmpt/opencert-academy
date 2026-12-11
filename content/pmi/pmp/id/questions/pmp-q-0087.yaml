@@ -1,0 +1,16 @@
+id: pmp-q-0087
+exam: pmp
+lang: id
+scenario: "Rincian lingkup untuk sistem klinik berhenti di tingkat departemen. Estimasi pekerjaan pada ketinggian itu tidak berguna."
+question: "Fasilitator mana tidak lengkap?"
+options:
+  - { id: a, text: "Kelola pengadaan" }
+  - { id: b, text: "Rinci lingkup menjadi komponen dapat dikelola" }
+  - { id: c, text: "Definisikan lingkup" }
+  - { id: d, text: "Peroleh kesepakatan" }
+explanation:
+  correct: "Merinci lingkup sampai komponen dapat dikelola dapat diestimasi adalah fasilitatornya. Kotak tingkat departemen tidak dapat diestimasi atau ditugaskan."
+  wrong:
+    a: "Pengadaan mengikuti definisi lingkup dapat dikelola."
+    c: "Definisi terjadi luas. Kedalaman rincian adalah celahnya."
+    d: "Kesepakatan pada lingkup samar menyepakati kesamaran."

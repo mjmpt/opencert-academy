@@ -1,0 +1,16 @@
+id: itil-q-0077
+exam: itil5f
+lang: de
+scenario: "Die Entwicklung trifft Bereitstellungsziele, während der Betrieb in Vorfällen ohne geliefertes Monitoring oder Runbooks ertrinkt. Jede Seite meldet Erfolg an ihrer eigenen Kennzahl."
+question: "Welche ergänzende Korrektur ist nötig?"
+options:
+  - { id: a, text: "Die Entwicklung allein härter messen" }
+  - { id: b, text: "Gemeinsame Serviceziele und Betriebsfähigkeit in der Definition von fertig, mit Rückmeldung zu Vorfällen und Problemen in das Backlog" }
+  - { id: c, text: "Alles Betriebspersonal in die Entwicklung übertragen" }
+  - { id: d, text: "Aufhören, Vorfälle zu messen, um Konflikte zu verringern" }
+explanation:
+  correct: "Ergänzung erfordert gemeinsame Ziele, in die Lieferung eingebaute Betriebsfähigkeit und Fehlerrückmeldungsschleifen in die Produktarbeit."
+  wrong:
+    a: "Lokale Kennzahlen verursachten die Mauer. Eine Seite zu verhärten vertieft sie."
+    c: "Grenzverschiebung ohne gemeinsame Ziele verändert wenig."
+    d: "Vorfallsdaten zu verbergen zerstört die Rückmeldung, die beide Frameworks brauchen."

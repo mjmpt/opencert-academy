@@ -1,0 +1,16 @@
+id: pmp-q-0096
+exam: pmp
+lang: it
+scenario: "Un progetto esamina il valore aziendale solo alla chiusura. A metà percorso, le condizioni di mercato annullano il beneficio originale, ma la spesa continua per quattro mesi."
+question: "Quale abilitante fu violato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Esaminare il valore aziendale durante l'intero progetto" }
+  - { id: b, text: "Identificare i componenti di valore all'avvio" }
+  - { id: c, text: "Verificare la misurazione alla chiusura" }
+  - { id: d, text: "Valutare le opzioni di consegna in pianificazione" }
+explanation:
+  correct: "Esaminare il valore aziendale durante tutto il progetto è esplicito proprio per catturare presto i benefici annullati abbastanza da agire."
+  wrong:
+    b: "L'identificazione di avvio è avvenuta. Il riesame no."
+    c: "La misurazione di chiusura arriva dopo lo spreco."
+    d: "Le opzioni di pianificazione non possono tracciare il movimento di mercato."

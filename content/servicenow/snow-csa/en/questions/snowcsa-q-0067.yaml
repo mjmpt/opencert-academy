@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0067
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A database instance was modelled in a generic server class and service mapping misses its fields."
+question: "Which modelling rule was violated?"
+options:
+  - { id: a, text: "Use the generic class because parent queries then find every item type" }
+  - { id: b, text: "Choose the most specific true CI class so class fields and valid relationships apply" }
+  - { id: c, text: "Put every discovered item in the base class to simplify modelling" }
+  - { id: d, text: "Class choice is cosmetic because fields can be added per record later" }
+answer: [b]
+explanation:
+  correct: "Class placement decides fields, parent visibility, and valid relationships for the item."
+  wrong:
+    a: "Generic placement loses specific fields that mapping expects."
+    c: "Base class modelling discards the class model structure products rely on."
+    d: "Fields belong to classes, not as per record improvisation."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cnfig-mgmt-and-cmdb.html
+    title: "Overview of CMDB (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["The Configuration Management Database (CMDB) in ServiceNow creates and maintains logical configurations", "Configuration items (CIs) are entities stored in the CMDB"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html
+    title: "Common Service Data Model (CSDM) (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["standardized data model that ServiceNow administrators should use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

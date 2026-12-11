@@ -1,0 +1,15 @@
+id: pmp-q-0216
+exam: pmp
+lang: it
+scenario: "Un cambiamento tecnologico, una nuova piattaforma matura, potrebbe rendere obsoleto lo stack scelto entro l'orizzonte del progetto."
+question: "Quali due risposte valutano al meglio il cambiamento esterno? (Ne scelga due.)"
+options:
+  - { id: a, text: "Indagare il cambiamento tecnologico e valutare l'impatto su architettura, competenze e timeline" }
+  - { id: b, text: "Dare priorità agli elementi di backlog per esposizione all'obsolescenza e protezione degli esiti impegnati" }
+  - { id: c, text: "Cambiare immediatamente stack senza valutazione" }
+  - { id: d, text: "Ignorare la valutazione tecnologica perché il piano è baseline" }
+explanation:
+  correct: "Indagine più risposta backlog prioritaria per esposizione è il modello abilitante. Cambiare precipitosamente e ignoranza protetta da baseline saltano entrambi la valutazione."
+  wrong:
+    c: "Cambiare immediatamente senza analisi d'impatto scambia rischio noto con rischio ignoto."
+    d: "Le baseline non abrogano il movimento tecnologico."

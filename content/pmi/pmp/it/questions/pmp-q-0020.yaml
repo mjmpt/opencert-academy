@@ -1,0 +1,16 @@
+id: pmp-q-0020
+exam: pmp
+lang: it
+scenario: "Un architetto senior domina le decisioni progettuali mentre ingegneri junior smettono di proporre idee. La qualità cala perché errori ovvi non sono sollevati."
+question: "Quale risposta di leadership si adatta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ratificare l'architetto come unico progettista per velocità" }
+  - { id: b, text: "Determinare uno stile di leadership appropriato per questo stato del team, dare autorità ai membri e rappresentare la voce degli specialisti più silenziosi" }
+  - { id: c, text: "Ruotare l'architetto fuori dal progetto" }
+  - { id: d, text: "Aggiungere più riunioni di review presiedute dall'architetto" }
+explanation:
+  correct: "Lo stile di leadership deve adattarsi al team. Dare autorità ai membri e rappresentare le voci più silenziose ripristina la cattura degli errori che il team sta perdendo."
+  wrong:
+    a: "La velocità da unico progettista scambia via il rilevamento errori."
+    c: "La rimozione perde competenza invece di bilanciare l'influenza."
+    d: "Più riunioni presiedute dall'architetto approfondiscono il modello di dominanza."

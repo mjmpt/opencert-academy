@@ -1,0 +1,16 @@
+id: pmp-q-0151
+exam: pmp
+lang: fr
+scenario: "Les artefacts sont parfaitement adaptés à la planification : un ensemble minimal, les bons formats. En milieu de projet, une exigence du régulateur rend la moitié de l'ensemble obsolète."
+question: "Quel facteur facilitant répond ?"
+options:
+  - { id: a, text: "Arrêter de maintenir les artefacts sous pression" }
+  - { id: b, text: "Évaluer continuellement l'efficacité de la gestion des artefacts et réadapter à mesure que les besoins changent" }
+  - { id: c, text: "Défendre l'adaptation initiale comme une discipline" }
+  - { id: d, text: "Ajouter officieusement les artefacts du régulateur par courriel" }
+explanation:
+  correct: "Évaluer continuellement l'efficacité des artefacts est explicite. L'adaptation est une décision vivante, pas un fossile du temps de planification."
+  wrong:
+    a: "Un abandon sous pression détruit les preuves de statut."
+    c: "Défendre des ensembles obsolètes sacrifie la conformité."
+    d: "Des artefacts informels par courriel échouent à l'accessibilité et à l'audit."

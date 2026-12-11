@@ -1,0 +1,16 @@
+id: pmp-q-0005
+exam: pmp
+lang: de
+scenario: "Eine Projektleitung will Belege, dass eine Vision wirklich geteilt wird, bevor sie eine umstrittene Entwurfsänderung genehmigt."
+question: "Welche Belege sind am stärksten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Wichtige Stakeholder nennen unabhängig dieselbe Vision und nutzen sie, um dieselbe Entscheidung zu rechtfertigen" }
+  - { id: b, text: "Der Sponsor hat das Budget genehmigt" }
+  - { id: c, text: "Die Vision erscheint auf der Projektwebsite" }
+  - { id: d, text: "Die Vision ist in der Projektcharta gedruckt" }
+explanation:
+  correct: "Geteilt bedeutet, Stakeholder können die Vision konsistent wiederholen und anwenden. Unabhängige konsistente Nutzung ist der Beleg."
+  wrong:
+    b: "Die Genehmigung der Finanzierung klärt Geld, und nicht Bedeutung."
+    c: "Veröffentlichung ist Verbreitung und kein gemeinsames Verständnis."
+    d: "Eine Charta hält Absicht fest. Sie beweist keine Teilung."

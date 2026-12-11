@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0033
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An internal investigation note was posted to the customer visible thread during a busy shift."
+question: "Which combined control prevents recurrence?"
+options:
+  - { id: a, text: "Faster agents with more training only" }
+  - { id: b, text: "Public Chatter groups for case talk" }
+  - { id: c, text: "Audience labelled layouts plus restricted external posting permissions" }
+  - { id: d, text: "Removing all case comments" }
+answer: [c]
+explanation:
+  correct: "Layout emphasis catches rushed mistakes. Permissions remove capability where roles never needed it. Together they bound the risk."
+  wrong:
+    a: "Training alone does not survive shift pressure without layout and permission backing."
+    b: "Public groups widen audiences, the opposite direction of the fault."
+    d: "Removing comments destroys the internal record support work depends on."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

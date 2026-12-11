@@ -1,0 +1,17 @@
+---
+id: itil-q-0036
+exam: itil5f
+lang: fr
+scenario: "Après la mise en service, l'équipe déclare le cycle de vie terminé à la fourniture. Un an plus tard, personne ne possède les idées d'amélioration venant des tickets de support."
+question: "Quelle erreur de cycle de vie est montrée ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Aucune. La fourniture termine le cycle de vie" }
+  - { id: b, text: "Exploiter, fournir et soutenir continuent le cycle de vie et alimentent l'amélioration. S'arrêter à la fourniture abandonne la boucle d'apprentissage" }
+  - { id: c, text: "Les tickets de support sont sans rapport avec les activités du cycle de vie" }
+  - { id: d, text: "L'amélioration appartient seulement au projet initial" }
+explanation:
+  correct: "Les services continuent par exploiter, fournir et soutenir, en générant une preuve pour l'amélioration continue et une refonte ou un retrait éventuel."
+  wrong:
+    a: "La fourniture est une remise à une valeur continue, et non la fin de la responsabilité."
+    c: "La preuve du support est un intrant de premier plan du cycle de vie pour l'amélioration et la redécouverte."
+    d: "L'amélioration est une composante permanente du système de valeur, et non une phase de projet."

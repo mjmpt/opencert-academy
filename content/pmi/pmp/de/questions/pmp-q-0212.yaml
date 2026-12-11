@@ -1,0 +1,16 @@
+id: pmp-q-0212
+exam: pmp
+lang: de
+scenario: "Adoptionsmaße sehen insgesamt gut aus, aber eine Abteilung boykottiert das System durch Umgehungen. Gesamtdurchschnitte verbergen die Widerstandsnische."
+question: "Welche Reaktion des Wandelbefähigers greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bewerten Sie Kultur und Wirkung dieser Gruppe konkret neu, bestimmen Sie gezielte Maßnahmen und verifizieren Sie die Adoption lokal" }
+  - { id: b, text: "Feiern Sie die durchschnittliche Adoption" }
+  - { id: c, text: "Ordnen Sie der boykottierenden Abteilung Nutzung an" }
+  - { id: d, text: "Warten Sie auf organische Umstellung" }
+explanation:
+  correct: "Bewertung organisatorischen Wandels arbeitet auf der Ebene, wo Kultur und Wirkung leben. Durchschnitte verbergen Nischen, die gezielte Unterstützung brauchen."
+  wrong:
+    b: "Durchschnitte verbergen genau das Problem, dessen Lösung Wandelunterstützung existiert."
+    c: "Mandate über unbewerteten Widerstand eskalieren Konflikt."
+    d: "Organische Umstellung ist Hoffnung und kein Wandelmanagement."

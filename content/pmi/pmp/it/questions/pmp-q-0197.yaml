@@ -1,0 +1,16 @@
+id: pmp-q-0197
+exam: pmp
+lang: it
+scenario: "Un registro rischi non è stato aggiornato dall'avvio. Nuovi rischi da un cambiamento tecnologico sono assenti."
+question: "Quale abilitante è violato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Sviluppare il piano di gestione rischi" }
+  - { id: b, text: "Identificare i rischi solo durante la pianificazione" }
+  - { id: c, text: "Comunicare lo stato dei rischi alla chiusura" }
+  - { id: d, text: "Monitorare e controllare continuamente i rischi e mantenere il registro" }
+explanation:
+  correct: "Monitorare, controllare e mantenere continuamente il registro è esplicito. Registri statici descrivono un progetto che non esiste più."
+  wrong:
+    a: "Il piano esiste. La valuta del registro è fallita."
+    b: "L'identificazione è continua, non solo in pianificazione."
+    c: "Riportare in chiusura rischi obsoleti è archeologia."

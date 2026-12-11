@@ -1,0 +1,16 @@
+id: pmp-q-0030
+exam: pmp
+lang: es
+scenario: "El análisis muestra que un regulador tiene alto poder pero bajo interés a menos que los paquetes de evidencia lleguen en el cronograma estatutario. Un grupo de agricultores tiene alto interés y poder medio."
+question: "¿Qué adaptación es correcta? (Elija una.)"
+options:
+  - { id: a, text: "Ignore al regulador hasta el día de entrega" }
+  - { id: b, text: "Dé a los agricultores el paquete de entrega al regulador sin cambios" }
+  - { id: c, text: "El mismo boletín mensual para ambos" }
+  - { id: d, text: "Regulador: entregas programadas de evidencia en el cronograma estatutario. Agricultores: sesiones vespertinas, mapas en lenguaje claro y respuestas antes del modelado" }
+explanation:
+  correct: "La adaptación coincide contenido, canal y tiempo con la necesidad analizada. El regulador necesita confiabilidad de cronograma. Los agricultores necesitan formatos accesibles y respuestas sustantivas."
+  wrong:
+    a: "Las entregas sorpresa incumplen expectativas estatutarias."
+    b: "Los paquetes técnicos sin cambios no sirven a necesidades de lenguaje claro."
+    c: "Los boletines uniformes pierden ambas necesidades."

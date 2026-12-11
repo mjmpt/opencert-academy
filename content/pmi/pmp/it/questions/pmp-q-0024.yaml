@@ -1,0 +1,15 @@
+id: pmp-q-0024
+exam: pmp
+lang: it
+scenario: "Un responsabile del progetto subentra a un team demoralizzato a metà percorso. Il team lavora duramente ma non si fida di nessuna decisione."
+question: "Quali due azioni di leadership ricostruiscono più rapidamente lo slancio? (Ne scelga due.)"
+options:
+  - { id: a, text: "Stabilire aspettative esplicite e mostrare come il lavoro sarà riconosciuto" }
+  - { id: b, text: "Prendere personalmente tutte le decisioni tecniche per ripristinare la velocità" }
+  - { id: c, text: "Rappresentare il team verso l'alto sui vincoli che affronta, con prove" }
+  - { id: d, text: "Tenere un evento sociale e non cambiare altro" }
+explanation:
+  correct: "Aspettative con riconoscimento e rappresentazione verso l'alto dei vincoli reali ricostruiscono la fiducia. Centralizzare le decisioni approfondisce la sfiducia e gli eventi sociali senza cambiamento strutturale svaniscono rapidamente."
+  wrong:
+    b: "Il controllo personale conferma il modello di sfiducia."
+    d: "Un evento sociale da solo non cambia le condizioni di lavoro."

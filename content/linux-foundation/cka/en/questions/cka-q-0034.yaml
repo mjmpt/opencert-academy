@@ -1,0 +1,37 @@
+---
+id: cka-q-0034
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An HPA shows unknown targets for CPU utilisation in a new cluster."
+question: "Which prerequisite is most likely missing?"
+options:
+  - { id: a, text: "A LoadBalancer Service for metrics" }
+  - { id: b, text: "Metrics server providing resource metrics and pod CPU requests" }
+  - { id: c, text: "A second HPA object for redundancy" }
+  - { id: d, text: "NodePort allocation for the metrics API" }
+answer: [b]
+explanation:
+  correct: "Utilisation metrics require metrics server data and container requests to compute percentages against."
+  wrong:
+    a: "Metrics APIs are cluster internal, not exposed through LoadBalancer Services."
+    c: "Duplicate HPAs do not create missing metric data."
+    d: "NodePorts expose Services and do not feed the metrics pipeline."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

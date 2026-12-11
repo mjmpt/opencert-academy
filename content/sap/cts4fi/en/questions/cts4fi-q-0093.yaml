@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0093
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A press loses value strictly with each thousand units produced rather than with time."
+question: "Which depreciation key matches this consumption pattern?"
+options:
+  - { id: a, text: "Ordinary straight line depreciation over calendar useful life" }
+  - { id: b, text: "Special tax depreciation with staggered percentages" }
+  - { id: c, text: "Unit of production depreciation driven by quantity consumed" }
+  - { id: d, text: "Unplanned depreciation from a damage event" }
+answer: [c]
+explanation:
+  correct: "Unit of production depreciation charges usage quantity consumed, so output driven assets follow production rather than calendar time."
+  wrong:
+    a: "Calendar straight line ignores actual units produced in a period."
+    b: "Tax percentages express concession rules, not output consumption."
+    d: "Unplanned depreciation reacts to exceptional events, not routine production."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

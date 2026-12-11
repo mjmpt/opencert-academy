@@ -1,0 +1,16 @@
+id: pmp-q-0037
+exam: pmp
+lang: id
+scenario: "Metrik keterlibatan menunjukkan banyak rapat terselenggara tetapi tidak ada keputusan terpengaruh. Umpan balik pemangku kepentingan mengatakan mereka merasa diinformasikan, tidak pernah didengar."
+question: "Koreksi mana berlaku?"
+options:
+  - { id: a, text: "Sesuaikan keterlibatan agar input pemangku kepentingan terlihat mengubah keputusan, dan tutup loop soal apa diadopsi atau ditolak dan mengapa" }
+  - { id: b, text: "Ganti dialog dengan survei" }
+  - { id: c, text: "Kurangi kontak pemangku kepentingan untuk lindungi fokus pengiriman" }
+  - { id: d, text: "Selenggarakan lebih banyak rapat dengan format sama" }
+explanation:
+  correct: "Keterlibatan harus memengaruhi hasil. Menutup loop soal input membuktikan didengar dan membangun ulang kepercayaan, di mana menginformasikan saja tidak."
+  wrong:
+    b: "Survei saja juga menginformasikan tanpa pengaruh."
+    c: "Kontak lebih sedikit melindungi waktu pengiriman dengan mengorbankan keselarasan."
+    d: "Lebih banyak format sama memperdalam cacat sama."

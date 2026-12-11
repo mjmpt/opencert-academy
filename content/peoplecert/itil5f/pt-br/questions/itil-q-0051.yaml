@@ -1,0 +1,16 @@
+id: itil-q-0051
+exam: itil5f
+lang: pt-br
+scenario: "Uma ferramenta de monitoramento relata um disco enchendo em um servidor. Uma hora depois, usuários não conseguem fazer login, o que abre um chamado. Um terceiro item vincula a falha de login a uma atualização defeituosa da semana passada."
+question: "Qual sequência nomeia os três itens corretamente? (Escolha uma.)"
+options:
+  - { id: a, text: "Problema, incidente, evento" }
+  - { id: b, text: "Evento, incidente, problema" }
+  - { id: c, text: "Incidente, evento, erro conhecido" }
+  - { id: d, text: "Mudança, publicação, teste" }
+explanation:
+  correct: "O sinal de disco é um evento. Usuários perderem o login é um incidente. A causa subjacente da atualização defeituosa é o problema em investigação."
+  wrong:
+    a: "Da perspectiva do usuário, a sequência começa com o sinal observado, depois o impacto, depois a investigação da causa."
+    c: "Um erro conhecido é registrado após a análise do problema. O cenário não chegou a esse ponto."
+    d: "Nenhuma atividade de mudança ou publicação é descrita."

@@ -1,0 +1,16 @@
+id: pmp-q-0152
+exam: pmp
+lang: fr
+scenario: "Le statut est communiqué mensuellement avec des graphiques. Les parties prenantes ne peuvent toujours pas dire quelles décisions sont nécessaires, pour quand, de qui."
+question: "Quel facteur facilitant achève l'évaluation du statut du projet ?"
+options:
+  - { id: a, text: "Communiquer le statut du projet sous forme de décision : position, variance, prévision, décisions nécessaires assorties de propriétaires et de dates" }
+  - { id: b, text: "Communiquer plus souvent avec les mêmes graphiques" }
+  - { id: c, text: "Communiquer seulement les bonnes nouvelles pour protéger le moral" }
+  - { id: d, text: "Communiquer des indicateurs sans analyse" }
+explanation:
+  correct: "Communiquer le statut est le facteur qui clôt l'évaluation dans la gouvernance. Un reporting sous forme de décision convertit des données en action."
+  wrong:
+    b: "La fréquence sans contenu de décision répète le bruit."
+    c: "Des bonnes nouvelles filtrées détruisent la confiance de la gouvernance."
+    d: "Des indicateurs bruts sans analyse déchargent le travail que la gouvernance a besoin de voir fait."

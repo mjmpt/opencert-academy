@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0071
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Closed won deals must be blocked when the close date is blank, while open deals save freely."
+question: "Which validation logic expresses the violating condition?"
+options:
+  - { id: a, text: "True when stage is closed won and close date is blank" }
+  - { id: b, text: "True when close date is present" }
+  - { id: c, text: "True for every open opportunity" }
+  - { id: d, text: "False for every record always" }
+answer: [a]
+explanation:
+  correct: "Validation stops saves when the formula returns true. The violation is closed won plus blank date."
+  wrong:
+    b: "Present dates are valid data. Blocking them inverts the rule."
+    c: "Open deals must save freely, so blocking them breaks normal entry."
+    d: "Always false validation never blocks anything, including the bad case."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0153
+exam: pmp
+lang: es
+scenario: "Un proyecto interno pequeño adapta mucho los artefactos: plan de una página, una lista de riesgos, demostración semanal. Un programa enorme copia el mismo conjunto mínimo."
+question: "¿Qué habilitador se aplicó mal en el programa? (Elija una.)"
+options:
+  - { id: a, text: "Crear artefactos" }
+  - { id: b, text: "Actualizar artefactos" }
+  - { id: c, text: "Documentar artefactos" }
+  - { id: d, text: "Adaptar artefactos a las necesidades y la complejidad del proyecto" }
+explanation:
+  correct: "Adaptar artefactos a la necesidad es explícito. Copiar un conjunto mínimo en un programa complejo priva a la gobernanza de la evidencia requerida."
+  wrong:
+    a: "La creación ocurrió. La aptitud fracasó."
+    b: "Actualizar artefactos irrelevantes no ayuda."
+    c: "Documentar el conjunto equivocado sigue siendo equivocado."

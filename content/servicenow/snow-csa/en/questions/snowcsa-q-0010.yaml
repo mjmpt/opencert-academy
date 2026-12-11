@@ -1,0 +1,36 @@
+---
+id: snowcsa-q-0010
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before activating a plugin in test, the administrator records the required checks."
+question: "Which two checks must be completed first?"
+options:
+  - { id: a, text: "Read dependencies and demo data notes for the plugin" }
+  - { id: b, text: "Disable access rules on the tables the plugin installs" }
+  - { id: c, text: "Confirm the activation method for this entitlement and instance" }
+  - { id: d, text: "Delete existing records in tables with similar names" }
+answer: [a, c]
+explanation:
+  correct: "Dependencies, demo data, activation method, and entitlement decide the safe route before activation starts."
+  wrong:
+    b: "Disabling access rules removes protection and is never a pre activation step."
+    d: "Deleting records destroys data. Activation checks never require blanket deletion."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/c_ServiceNowPlugins.html
+    title: "ServiceNow plugins (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["After a plugin is activated, you cannot disable or deactivate it"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_ActivateAPlugin.html
+    title: "Activate a plugin (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["activate most plugins to expand features"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,39 @@
+---
+id: cka-q-0035
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An HPA must scale deployment api between three and twelve replicas at sixty percent CPU."
+question: "Type the kubectl autoscale cpu-percent form core: ____"
+options:
+  - { id: a, text: "kubectl autoscale deployment api --cpu-percent=60 --min=3 --max=12" }
+  - { id: b, text: "kubectl autoscale api --cpu=60 --replicas=3-12" }
+  - { id: c, text: "kubectl hpa create api 60 3 12" }
+  - { id: d, text: "kubectl scale deployment api --hpa=60" }
+answer: [a]
+accept:
+  - "kubectl autoscale deployment api --cpu-percent=60 --min=3 --max=12"
+explanation:
+  correct: "kubectl autoscale with cpu-percent, min, and max creates the HPA in the standard task form."
+  wrong:
+    b: "--cpu and range replicas flags do not create HPA bounds in this grammar."
+    c: "kubectl hpa create is not the autoscale command form."
+    d: "scale adjusts replicas directly and cannot declare HPA targets."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

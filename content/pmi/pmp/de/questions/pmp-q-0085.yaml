@@ -1,0 +1,16 @@
+id: pmp-q-0085
+exam: pmp
+lang: de
+scenario: "Eine Umfangszerlegung schafft Arbeitspakete, aber kein Paket verfolgt sich zu den vereinbarten Ergebnisaussagen zurück. Teams liefern Pakete, Ergebnisse bleiben fehlend."
+question: "Welche Umfangsdiziplin versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Fügen Sie mehr Pakete zur Abdeckung hinzu" }
+  - { id: b, text: "Baselinen Sie Umfang schneller" }
+  - { id: c, text: "Erweitern Sie den Umfang, um fehlende Ergebnisse zu fangen" }
+  - { id: d, text: "Definieren Sie Umfang in Ergebnisbegriffen und zerlegen Sie ihn so, dass jedes Paket sich zum vereinbarten Umfang verfolgt" }
+explanation:
+  correct: "Umfang zu entwickeln und verwalten verlangt eine Definition, der Stakeholder zustimmen, und dann eine Zerlegung, die sich zu ihr verfolgt. Unverfolgte Pakete erzeugen Bewegung ohne Ergebnisse."
+  wrong:
+    a: "Abdeckungsmenge schafft keine Rückverfolgbarkeit."
+    b: "Geschwindigkeit behebt fehlende Verknüpfung nicht."
+    c: "Erweiterung verschlimmert die Rückverfolgbarkeitslücke."

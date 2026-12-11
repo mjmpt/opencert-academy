@@ -1,0 +1,16 @@
+id: pmp-q-0097
+exam: pmp
+lang: de
+scenario: "Ein Nutzendashboard existiert, zeigt aber nur Projektausgaben. Der Sponsor fragt, ob Wert geliefert wird."
+question: "Welche Korrektur passt zur wertbasierten Lieferung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verifizieren Sie, dass das Messsystem Nutzen und Ergebnisse verfolgt und nicht nur verbrauchte Kosten" }
+  - { id: b, text: "Entfernen Sie das Dashboard, um Verwirrung zu mindern" }
+  - { id: c, text: "Berichten Sie abgeschlossene Merkmale als Wert" }
+  - { id: d, text: "Fügen Sie Ausgaben pro Monat für Trends hinzu" }
+explanation:
+  correct: "Ein Messsystem zur Nutzenverfolgung zu verifizieren bedeutet Ergebnismaße neben Kosten. Nur Ausgaben Berichterstattung kann die Frage des Sponsors nicht beantworten."
+  wrong:
+    b: "Belege zu entfernen verschlimmert die Governance."
+    c: "Merkmalszahlen sind Ausgaben und kein Wert."
+    d: "Mehr Ausgabentrend misst weiterhin Verbrauch."

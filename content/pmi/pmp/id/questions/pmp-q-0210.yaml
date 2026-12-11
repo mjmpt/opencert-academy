@@ -1,0 +1,15 @@
+id: pmp-q-0210
+exam: pmp
+lang: id
+scenario: "Penerapan sistem terkait merger memengaruhi dua budaya dengan perkakas dan jargon berbeda."
+question: "Dua tindakan mana terbaik mendukung perubahan organisasional? (Pilih dua.)"
+options:
+  - { id: a, text: "Kenakan alur kerja kantor pusat identik hari satu di mana mana" }
+  - { id: b, text: "Komunikasi hanya dari kantor program dalam istilah kantor pusat" }
+  - { id: c, text: "Nilai masing masing budaya dan sesuaikan kecepatan penerapan, bahasa, dan juara per situs" }
+  - { id: d, text: "Evaluasi dampak per situs dan danai dukungan spesifik situs di mana beban berbeda" }
+explanation:
+  correct: "Asesmen budaya per situs plus dukungan berbasis dampak adalah pola fasilitator. Kenakan seragam dan bahasa hanya kantor pusat mengabaikan perbedaan dinilai."
+  wrong:
+    a: "Kenakan seragam hari satu memaksimalkan varians resistensi."
+    b: "Istilah kantor pusat melewatkan makna dan kepercayaan lokal."

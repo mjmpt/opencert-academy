@@ -1,0 +1,16 @@
+id: pmp-q-0195
+exam: pmp
+lang: de
+scenario: "Ein Risiko hat Wahrscheinlichkeit 0.3 und Wirkung 200000. Ein anderes hat Wahrscheinlichkeit 0.9 und Wirkung 50000. Das Team finanziert das zweite zuerst, weil es sich wahrscheinlich anfühlt."
+question: "Welche Analyse ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Gleich finanzieren" }
+  - { id: b, text: "Finanzieren Sie das wahrscheinliche. Wahrscheinlichkeit dominiert" }
+  - { id: c, text: "Monetärer Erwartungswert: 60000 gegen 45000. Das seltene schwere Risiko trägt höhere Exposition und verdient Prioritätsaufmerksamkeit" }
+  - { id: d, text: "Ignorieren Sie beide, sie sind Vermutungen" }
+explanation:
+  correct: "Der monetäre Erwartungswert vergleicht Erwartungswerte: 0.3 mal 200000 gleich 60000 übersteigt 0.9 mal 50000 gleich 45000. Exposition und nicht bloße Wahrscheinlichkeit priorisiert."
+  wrong:
+    a: "Gleiche Finanzierung ignoriert Expositionsunterschiede."
+    b: "Nur Wahrscheinlichkeitsreihung ordnet den erwarteten Verlust falsch."
+    d: "Quantifizierte Exposition ist auch mit Unsicherheit entscheidungsreif."

@@ -1,0 +1,16 @@
+id: pmp-q-0185
+exam: pmp
+lang: pt-br
+scenario: "Correções emergenciais ignoram o controle de mudanças diariamente há três semanas. A baseline é ficção, e a auditoria não consegue reconstruir o que foi enviado."
+question: "Qual resposta restaura o controle sem parar emergências?"
+options:
+  - { id: a, text: "Banir correções emergenciais por completo" }
+  - { id: b, text: "Continuar ignorando e documentar no encerramento, de memória" }
+  - { id: c, text: "Aprovar tudo retroativamente, sem análise" }
+  - { id: d, text: "Executar controle de mudanças expedito: verificação rápida de impacto, aprovação autorizada e documentação no mesmo dia para mudanças da via emergencial" }
+explanation:
+  correct: "Vias emergenciais dentro do controle de mudanças preservam velocidade e rastreabilidade. Banimentos param correções necessárias, e reconstruir de memória falha na auditoria."
+  wrong:
+    a: "Banir emergências força contornos ao subterrâneo."
+    b: "Reconstruir de memória é evidência não confiável."
+    c: "Aprovação retroativa em massa é desvio com cosmética de papel."

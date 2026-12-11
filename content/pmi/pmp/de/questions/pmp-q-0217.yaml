@@ -1,0 +1,16 @@
+id: pmp-q-0217
+exam: pmp
+lang: de
+scenario: "Eine aufsichtsrechtliche Erhebung identifiziert drei bevorstehende Änderungen. Die Backlogkapazität deckt die Neuplanung für nur eine in diesem Quartal ab."
+question: "Wie soll die Projektleitung wählen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Alphabetische Reihenfolge nach Regulierungsnamen" }
+  - { id: b, text: "Zuerst veröffentlicht, zuerst bedient, unabhängig von der Wirkung" }
+  - { id: c, text: "Verschieben Sie alle drei auf nächstes Quartal" }
+  - { id: d, text: "Bewerten und priorisieren Sie die Wirkung auf Umfang und Backlog nach Folge und Frist und reihen Sie dann Reaktionen" }
+explanation:
+  correct: "Die Wirkung auf Umfang und Backlog zu priorisieren ist explizit. Reihenfolge nach Folge und Frist verteilt knappe Neuplanungskapazität richtig."
+  wrong:
+    a: "Alphabetische Reihenfolge ist willkürlich."
+    b: "Veröffentlichungsreihenfolge ignoriert Folge."
+    c: "Einheitliches Verschieben bricht die nächste Pflicht."

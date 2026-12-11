@@ -1,0 +1,16 @@
+id: pmp-q-0129
+exam: pmp
+lang: id
+scenario: "Rencana kualitas ada dan audit berjalan, tetapi kelas cacat sama berulang bulanan karena temuan tidak pernah mengubah proses."
+question: "Fasilitator mana melengkapi loop?"
+options:
+  - { id: a, text: "Lakukan peninjauan kualitas berkelanjutan lebih keras" }
+  - { id: b, text: "Tulis ulang persyaratan" }
+  - { id: c, text: "Tambah audit lebih banyak" }
+  - { id: d, text: "Implementasikan perbaikan berkelanjutan dari peninjauan kualitas dan data cacat" }
+explanation:
+  correct: "Peninjauan kualitas memberi makan perbaikan berkelanjutan. Mengaudit kelas cacat sama berulang tanpa perubahan proses adalah teater."
+  wrong:
+    a: "Peninjauan lebih keras tanpa perubahan mengulang temuan."
+    b: "Persyaratan dapat baik. Pembelajaran proses hilang."
+    c: "Audit lebih banyak melipatgandakan teater."

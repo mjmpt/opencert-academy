@@ -1,0 +1,16 @@
+id: itil-q-0065
+exam: itil5f
+lang: it
+scenario: "Un'operazione di supporto interviene in una rete aggrovigliata di incidenti. Ogni correzione sposta i fallimenti altrove, e gli effetti appaiono settimane dopo in servizi senza relazione."
+question: "Quale pensiero dovrebbe guidare la gestione qui?"
+options:
+  - { id: a, text: "Previsione dettagliata a lungo raggio di ogni effetto" }
+  - { id: b, text: "Pensiero sulla complessità: cicli brevi di feedback, piccoli cambiamenti, code visibili e adattamento quando gli effetti emergono" }
+  - { id: c, text: "Ignorare il feedback perché i sistemi sono imprevedibili" }
+  - { id: d, text: "Ottimizzare ogni team indipendentemente e i totali seguiranno" }
+explanation:
+  correct: "Sotto complessità, i sistemi rispondono in modo diseguale e tardivo. Cicli brevi e adattamento sostituiscono la falsa certezza predittiva."
+  wrong:
+    a: "Il dettaglio a lungo raggio promette una precisione che il sistema non può fornire."
+    c: "L'imprevedibilità argomenta per feedback più veloce, non per nessun feedback."
+    d: "L'ottimizzazione indipendente è il modo di fallimento contro cui il pensiero sulla complessità avverte."

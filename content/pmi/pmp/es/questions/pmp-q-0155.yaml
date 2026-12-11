@@ -1,0 +1,16 @@
+id: pmp-q-0155
+exam: pmp
+lang: es
+scenario: "Un proyecto cierra en la fecha planeada aunque los criterios de aceptación no se cumplen. El patrocinador firma bajo presión de plazo."
+question: "¿Qué disciplina de cierre se violó? (Elija una.)"
+options:
+  - { id: a, text: "Obtener aprobación de partes interesadas (que ocurrió)" }
+  - { id: b, text: "Determinar criterios para cerrar exitosamente el proyecto o fase antes de concluir las actividades de cierre" }
+  - { id: c, text: "Concluir compras y finanzas" }
+  - { id: d, text: "Celebrar una retrospectiva" }
+explanation:
+  correct: "Determinar los criterios de cierre es explícito y previo. El cierre por fecha sin criterios convierte la presión de cronograma en falsa finalización."
+  wrong:
+    a: "Una aprobación sin información de criterios es una firma, no gobernanza de cierre."
+    c: "El cierre financiero de una fase no aceptada bloquea las pérdidas."
+    d: "Las retrospectivas no sustituyen a los criterios de aceptación."

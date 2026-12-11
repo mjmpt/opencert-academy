@@ -1,0 +1,37 @@
+---
+id: pmp-q-0045
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A key stakeholder categorisation exercise puts the finance director in the same group as casual software users. Engagement plans for both become useless."
+question: "What went wrong?"
+options:
+  - { id: a, text: "Stakeholders were grouped without regard to role, influence, or expectation type, so tailoring became impossible" }
+  - { id: b, text: "Finance directors cannot be stakeholders" }
+  - { id: c, text: "Users should never be categorised" }
+  - { id: d, text: "Categorisation was too detailed" }
+answer: [a]
+explanation:
+  correct: "Categorisation must group by meaningful similarities of role and expectation. Mixing unlike stakeholders defeats the purpose of the exercise."
+  wrong:
+    b: "Funders are central stakeholders."
+    c: "Users are primary stakeholders. Grouping must respect their distinct needs."
+    d: "Detail is not the defect. Meaningless grouping is."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

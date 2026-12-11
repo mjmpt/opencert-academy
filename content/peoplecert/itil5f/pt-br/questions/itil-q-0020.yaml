@@ -1,0 +1,16 @@
+id: itil-q-0020
+exam: itil5f
+lang: pt-br
+scenario: "Um hospital digitaliza as passagens de plantão à beira do leito. O software funciona, mas enfermeiros mantêm notas em papel porque os dispositivos compartilham um único login e as novas etapas adicionam quatro minutos por paciente."
+question: "Quais dimensões estão restringindo o resultado? (Escolha uma.)"
+options:
+  - { id: a, text: "Apenas informação e tecnologia, porque software está envolvido" }
+  - { id: b, text: "Organizações e pessoas (login compartilhado, carga de trabalho) e fluxos de valor e processos (etapas adicionadas), e não tecnologia isolada" }
+  - { id: c, text: "Parceiros e fornecedores, porque o fabricante entregou o software" }
+  - { id: d, text: "Nenhuma dimensão está envolvida porque o software passou nos testes" }
+explanation:
+  correct: "Logins compartilhados e carga de trabalho adicionada ficam em organizações e pessoas. Etapas refeitas ficam em fluxos de valor e processos. Tecnologia passar nos testes não garante resultados."
+  wrong:
+    a: "A tecnologia funciona. Comportamento e desenho de processo bloqueiam o valor."
+    c: "O fornecedor entregou software funcional. A restrição é adoção local e desenho do fluxo de trabalho."
+    d: "Testes provam o artefato. Dimensões explicam por que um artefato funcional ainda falha no uso."

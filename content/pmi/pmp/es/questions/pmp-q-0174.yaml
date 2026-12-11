@@ -1,0 +1,16 @@
+id: pmp-q-0174
+exam: pmp
+lang: es
+scenario: "Un proveedor propone manejar un paso de proceso peligroso sin los permisos que el proyecto sabe que se requieren. El cronograma supone su fecha de inicio."
+question: "¿Qué acciones de cumplimiento se requieren ahora? (Elija una.)"
+options:
+  - { id: a, text: "Empiece el trabajo y regularice permisos retrospectivamente" }
+  - { id: b, text: "Transfiera la responsabilidad de permisos por correo" }
+  - { id: c, text: "Determine amenazas al cumplimiento, analice consecuencias del incumplimiento y acuerde enfoques correctivos antes de que empiece el trabajo" }
+  - { id: d, text: "Acepte la seguridad del proveedor y proceda" }
+explanation:
+  correct: "La gestión de cumplimiento incluye determinación de amenazas, análisis de consecuencias y enfoques acordados antes de la ejecución. Empezar trabajo sin permisos es incumplimiento por cronograma."
+  wrong:
+    a: "La regularización retrospectiva todavía incumple el período del deber."
+    b: "Transferir por correo no mueve la responsabilidad estatutaria."
+    d: "La seguridad sin permisos no cambia nada legalmente."

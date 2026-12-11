@@ -1,0 +1,36 @@
+---
+id: snowcsa-q-0047
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator designs a record based approval flow on the access request table."
+question: "Which two design elements must be proven by test executions?"
+options:
+  - { id: a, text: "The trigger fires on the intended record event and table" }
+  - { id: b, text: "The diagram colours match the team presentation theme" }
+  - { id: c, text: "Condition branches route low and high access to the intended approvals" }
+  - { id: d, text: "Approvers receive the request by personal email only" }
+answer: [a, c]
+explanation:
+  correct: "Trigger correctness and branch routing are behaviour claims proven in execution records with inputs and outputs."
+  wrong:
+    b: "Colours do not affect execution behaviour."
+    d: "Flow approvals act through platform approval mechanisms, not personal email habits."
+sources:
+  - url: https://www.servicenow.com/docs/r/build-workflows/workflow-studio/flows.html
+    title: "Building flows in Workflow Studio (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["default process automation builder"]
+  - url: https://www.servicenow.com/docs/r/application-development/flow-designer.html
+    title: "Flow Designer (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["without coding", "using Flow Designer over legacy workflows"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

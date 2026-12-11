@@ -1,0 +1,37 @@
+---
+id: pmp-q-0183
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An approved change is implemented, but the requesting team was never told when or how it landed. They rebuild the same workaround."
+question: "Which enabler failed?"
+options:
+  - { id: a, text: "Implement approved changes" }
+  - { id: b, text: "Communicate the status of proposed and approved changes through implementation" }
+  - { id: c, text: "Execute change control" }
+  - { id: d, text: "Update documentation" }
+answer: [b]
+explanation:
+  correct: "Status communication through implementation closes the loop. Silent implementation invites duplicate workarounds."
+  wrong:
+    a: "Implementation happened. Visibility did not."
+    c: "Control approved correctly. Communication of effect failed."
+    d: "Documentation updated internally does not reach requesters by itself."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0035
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "ps output from ten minutes ago names PID 5100 as the hog. The signaller kills PID 5100 now without rechecking."
+question: "What risk was taken?"
+options:
+  - { id: a, text: "None. PIDs are permanent identities" }
+  - { id: b, text: "The PID may have been recycled by an unrelated process in the interval, so the signal can hit the wrong target" }
+  - { id: c, text: "ps output expires and must never be used" }
+  - { id: d, text: "Only root processes recycle" }
+answer: [b]
+explanation:
+  correct: "PIDs recycle quickly under load. Identification must be refreshed immediately before signalling any process."
+  wrong:
+    a: "PIDs are reused after process exit. They are not permanent identities."
+    c: "Fresh ps output is exactly the correct source. Stale output is the hazard."
+    d: "Recycling applies to all users processes."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ps.1.html
+    title: "ps manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["processes"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

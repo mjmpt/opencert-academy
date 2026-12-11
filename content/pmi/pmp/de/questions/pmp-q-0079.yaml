@@ -1,0 +1,16 @@
+id: pmp-q-0079
+exam: pmp
+lang: de
+scenario: "Ein Projekt muss wählen, wie Arbeit ausgeführt wird: ein Lieferant, interne Teams oder ein Mix mit phasenweiser Übergabe."
+question: "Welcher Befähiger deckt diese Wahl ab? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Daten sammeln und analysieren" }
+  - { id: b, text: "Eine Ausführungsstrategie des Projekts empfehlen" }
+  - { id: c, text: "Projektbedarf, Komplexität und Größenordnung bewerten" }
+  - { id: d, text: "Den Terminplan schaffen" }
+explanation:
+  correct: "Eine Ausführungsstrategie zu empfehlen ist der benannte Befähiger dafür, wie Lieferung organisiert und gereiht wird."
+  wrong:
+    a: "Datenanalyse unterstützt aber bildet die Strategientscheidung nicht."
+    c: "Bewertung informiert die Wahl. Die Wahl selbst ist Ausführungsstrategie."
+    d: "Terminpläne folgen der Strategie."

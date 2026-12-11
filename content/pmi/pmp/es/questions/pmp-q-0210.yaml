@@ -1,0 +1,15 @@
+id: pmp-q-0210
+exam: pmp
+lang: es
+scenario: "Un despliegue de sistema relacionado con una fusión afecta a dos culturas con herramientas y jerga distintas."
+question: "¿Qué dos acciones apoyan mejor el cambio organizacional? (Elija dos.)"
+options:
+  - { id: a, text: "Imponga el flujo de la sede idénticamente el día uno en todas partes" }
+  - { id: b, text: "Comunique solo desde la oficina del programa en términos de la sede" }
+  - { id: c, text: "Evalúe cada cultura y adapte ritmo de despliegue, lenguaje y campeones por sitio" }
+  - { id: d, text: "Evalúe el impacto por sitio y financie apoyo específico del sitio donde la carga difiera" }
+explanation:
+  correct: "La evaluación cultural por sitio más el apoyo basado en impacto es el patrón habilitador. La imposición uniforme y el lenguaje solo de sede ignoran diferencias evaluadas."
+  wrong:
+    a: "La imposición uniforme el día uno maximiza la varianza de resistencia."
+    b: "Los términos de sede pierden el significado y la confianza locales."

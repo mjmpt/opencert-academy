@@ -1,0 +1,36 @@
+---
+id: pmp-q-0157
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A phase closure is being executed properly for the first time on a programme."
+question: "Which two activities belong to concluding closure? (Select two.)"
+options:
+  - { id: a, text: "Conclude procurement, financial, and resource closeout against records" }
+  - { id: b, text: "Start the next phase scope silently" }
+  - { id: c, text: "Delete working artifacts to save storage" }
+  - { id: d, text: "Final lessons learned and retrospective synthesis filed for future phases" }
+answer: [a, d]
+explanation:
+  correct: "Concluding closure explicitly includes lessons/retrospectives plus procurement, financial, and resource conclusion. Silent next-phase starts skip governance, and deletion destroys audit evidence."
+  wrong:
+    b: "Silent continuation bypasses phase governance."
+    c: "Deletion breaks traceability."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

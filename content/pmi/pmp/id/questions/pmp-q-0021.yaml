@@ -1,0 +1,16 @@
+id: pmp-q-0021
+exam: pmp
+lang: id
+scenario: "Tim mengatakan kepada manajer proyek bahwa tekanan sponsor untuk jalan pintas akan menghasilkan cacat yang akan disalahkan kepada mereka. Manajer harus membawa ini ke atas."
+question: "Fasilitator mana dijalankan?"
+options:
+  - { id: a, text: "Selesaikan masalah untuk tim diam diam" }
+  - { id: b, text: "Tentukan gaya kepemimpinan" }
+  - { id: c, text: "Tetapkan peran jelas" }
+  - { id: d, text: "Wakili suara tim" }
+explanation:
+  correct: "Mewakili suara tim kepada pemangku kepentingan adalah fasilitator eksplisit, termasuk pesan risiko tak menyenangkan."
+  wrong:
+    a: "Memperbaiki diam diam menyembunyikan masalah tata kelola."
+    b: "Pilihan gaya bersifat internal. Tindakan ini adalah perwakilan ke atas."
+    c: "Kejelasan peran tidak membawa pesan."

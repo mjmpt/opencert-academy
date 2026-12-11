@@ -1,0 +1,16 @@
+id: pmp-q-0043
+exam: pmp
+lang: es
+scenario: "Dos departamentos esperan fechas opuestas de salida en vivo porque cada uno escuchó un rumor distinto en una conversación de pasillo."
+question: "¿Qué acción de alineación resuelve esto más rápido? (Elija una.)"
+options:
+  - { id: a, text: "Pida a los equipos que hagan concesiones entre los rumores" }
+  - { id: b, text: "Publique una fecha acordada única con el razonamiento y confirme la recepción por ambos jefes de departamento" }
+  - { id: c, text: "Espere la publicación formal del plan" }
+  - { id: d, text: "Permita que cada departamento planifique con su propia fecha" }
+explanation:
+  correct: "Facilitar la alineación hacia una expectativa confirmada única elimina la divergencia. Los promedios de rumores siguen siendo equivocados."
+  wrong:
+    a: "Hacer concesiones entre rumores aterriza en una fecha que nadie prometió."
+    c: "Las publicaciones formales van detrás de la realidad de pasillo. Confirmar directamente es más rápido."
+    d: "Las fechas paralelas garantizan colisión."

@@ -1,0 +1,16 @@
+id: pmp-q-0130
+exam: pmp
+lang: pt-br
+scenario: "Uma liberação passa nos testes internos, mas perde um padrão obrigatório de acessibilidade. Exposição legal se segue."
+question: "Qual viabilizador de qualidade trata a conformidade com padrões?"
+options:
+  - { id: a, text: "Conduzir revisões contínuas" }
+  - { id: b, text: "Implementar melhoria contínua" }
+  - { id: c, text: "Ajudar a garantir conformidade regulatória dentro do plano de qualidade" }
+  - { id: d, text: "Gerenciar o custo da qualidade" }
+explanation:
+  correct: "Garantir conformidade regulatória é um viabilizador explícito de qualidade. Mandatos de acessibilidade são requisitos de conformidade, não preferências."
+  wrong:
+    a: "Revisões detectam. Garantia de conformidade exige padrões construídos no plano."
+    b: "Ciclos de melhoria seguem falhas de conformidade caramente."
+    d: "Acompanhar custos não garante conformidade."

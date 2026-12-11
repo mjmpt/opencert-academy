@@ -1,0 +1,16 @@
+id: pmp-q-0018
+exam: pmp
+lang: pt-br
+scenario: "O conflito continua recorrendo no mesmo tema apesar de duas resoluções facilitadas. Os dados raiz mostram que o verdadeiro motor é uma etapa de revisão subdimensionada da qual os dois lados dependem."
+question: "O que o gerente de projeto deve concluir?"
+options:
+  - { id: a, text: "Parar de facilitar, já que não funciona" }
+  - { id: b, text: "Escalar a mesma disputa novamente, inalterada" }
+  - { id: c, text: "A equipe precisa de personalidades mais fortes" }
+  - { id: d, text: "O conflito visível é um sintoma. Tratar o motor de capacidade e manter uma estratégia de resolução para as disputas de superfície" }
+explanation:
+  correct: "A análise de contexto distingue sintoma de motor. Corrigir a capacidade da revisão remove o disparador recorrente, enquanto o tratamento normal de conflitos continua."
+  wrong:
+    a: "Facilitar conteve sintomas. A lição é também corrigir motores."
+    b: "Repetir o escalonamento sem nova análise repete a falha."
+    c: "Enquadrar como personalidade perde a causa estrutural."

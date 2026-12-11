@@ -1,0 +1,16 @@
+id: pmp-q-0137
+exam: pmp
+lang: fr
+scenario: "Une estimation à trois points donne un optimiste de 6, un plus probable de 10, un pessimiste de 14 jours."
+question: "Quelle est la durée attendue PERT ?"
+options:
+  - { id: a, text: "12 jours" }
+  - { id: b, text: "14 jours" }
+  - { id: c, text: "Impossible d'estimer sans ressources" }
+  - { id: d, text: "10 jours" }
+explanation:
+  correct: "La durée attendue PERT est (6 + 4x10 + 14) / 6 = 60/6 = 10 jours. L'étalement symétrique rend la valeur plus probable ici, et l'intrant le plus probable égale par hasard l'attente calculée."
+  wrong:
+    a: "12 exigerait de pondérer double le cas pessimiste."
+    b: "14 est la borne pessimiste, pas l'attente."
+    c: "L'estimation à trois points n'exige que les trois intrants donnés ici. La formule produit une durée attendue sans affectations de ressources."

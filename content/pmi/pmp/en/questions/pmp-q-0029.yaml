@@ -1,0 +1,37 @@
+---
+id: pmp-q-0029
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A data migration project lists forty stakeholders in a spreadsheet with no analysis. Meeting invitations go to everyone for everything, and key approvers stop attending."
+question: "Which first step best improves stakeholder engagement?"
+options:
+  - { id: a, text: "Identify stakeholders, analyse them by need and influence, and tailor engagement to each group" }
+  - { id: b, text: "Reduce the list to the sponsor only" }
+  - { id: c, text: "Hold one large kickoff for all forty" }
+  - { id: d, text: "Email the spreadsheet to all forty people more often" }
+answer: [a]
+explanation:
+  correct: "Engage stakeholders begins with identification and analysis, then tailoring communication and engagement per group. An unanalysed list produces uniform noise."
+  wrong:
+    b: "Sponsor-only engagement discards approvers and affected users."
+    c: "One large event cannot tailor to forty distinct needs."
+    d: "More email to an unanalysed list worsens overload."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

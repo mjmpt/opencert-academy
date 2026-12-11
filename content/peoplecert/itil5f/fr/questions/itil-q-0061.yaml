@@ -1,0 +1,17 @@
+---
+id: itil-q-0061
+exam: itil5f
+lang: fr
+scenario: "Un état cible est fixé à partir des seules références d'éditeurs. Les résultats réels manquent la cible, pourtant l'équipe insiste que la référence prouve que le succès suivra bientôt."
+question: "Comment le modèle doit-il être appliqué ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Continuer sans changement. Les références priment sur la preuve réelle" }
+  - { id: b, text: "Réviser le plan (et possiblement la cible) au moyen de mesures réelles contrôlées au regard de la référence enregistrée" }
+  - { id: c, text: "Abandonner la mesure, car les références sont peu fiables" }
+  - { id: d, text: "Déclarer la cible atteinte au motif de l'effort" }
+explanation:
+  correct: "L'étape de contrôle compare les résultats réels à la référence et adapte les actions ou les cibles. Les références éclairent l'ambition ; elles ne priment pas sur la preuve."
+  wrong:
+    a: "La preuve issue de l'exploitation réelle gouverne l'adaptation à l'intérieur du modèle."
+    c: "Les références restent un contexte utile. Elles ne peuvent simplement pas remplacer la preuve de l'état actuel."
+    d: "L'effort n'est pas une mesure de résultat. Le modèle contrôle les résultats."

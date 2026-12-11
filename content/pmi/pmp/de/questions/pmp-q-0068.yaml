@@ -1,0 +1,16 @@
+id: pmp-q-0068
+exam: pmp
+lang: de
+scenario: "Transparenz wird als Wert beansprucht, aber Nachauftragnehmende erfahren von Terminplanänderungen Wochen nach internen Teams. Ihre Planung scheitert wiederholt."
+question: "Welcher Befähiger wird verletzt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Fördern Sie Transparenz und Zusammenarbeit über alle Lieferpartner hinweg" }
+  - { id: b, text: "Definieren Sie eine Kommunikationsstrategie" }
+  - { id: c, text: "Schaffen Sie Berichte für Sponsoren" }
+  - { id: d, text: "Schaffen Sie eine Rückkopplungsschleife" }
+explanation:
+  correct: "Transparenz muss sich über das Liefersystem erstrecken. Späte Partnerbenachrichtigung verletzt den Transparenzbefähiger direkt."
+  wrong:
+    b: "Ein Strategiedokument behebt Partnerausschluss in der Praxis nicht."
+    c: "Sponsorenberichte sind ein anderes Zielgruppenversprechen."
+    d: "Rückkopplungsschleifen zählen, aber das Szenario ist einseitiges Vorenthalten."

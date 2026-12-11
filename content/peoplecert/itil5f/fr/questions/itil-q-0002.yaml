@@ -1,0 +1,17 @@
+---
+id: itil-q-0002
+exam: itil5f
+lang: fr
+scenario: "Un portail de clinique permet aux patients de prendre rendez-vous, pourtant la réservation échoue toujours aux heures de pointe, car le contrôle d'identité derrière expire. Un rapport blâme l'équipe du portail pour une mauvaise utilité."
+question: "Pourquoi ce diagnostic est-il faux ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "L'utilité signifie disponibilité, donc l'équipe du portail possède l'échec" }
+  - { id: b, text: "L'utilité ne concerne que l'apparence, donc le contrôle d'identité est sans rapport" }
+  - { id: c, text: "L'utilité couvre ce que le service permet au consommateur, donc un contrôle dépendant qui bloque la réservation réduit l'utilité de toute l'offre de service" }
+  - { id: d, text: "Les échecs de garantie n'affectent jamais l'utilité" }
+explanation:
+  correct: "L'utilité concerne l'adéquation au résultat du consommateur. Un contrôle de soutien qui bloque le résultat réduit l'utilité même lorsque les écrans du portail semblent corrects."
+  wrong:
+    a: "La disponibilité relève de la garantie. L'utilité demande si le consommateur peut atteindre le résultat."
+    b: "L'utilité est une adéquation pratique, et non une présentation. Le contrôle bloqué limite directement ce que les consommateurs peuvent faire."
+    d: "Une mauvaise assurance (garantie) limite l'utilité réelle, car le résultat ne peut pas être atteint de façon fiable."

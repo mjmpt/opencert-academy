@@ -1,0 +1,16 @@
+id: pmp-q-0086
+exam: pmp
+lang: id
+scenario: "Di tengah proyek, pemangku kepentingan meminta fitur yang secara eksplisit dikecualikan saat kesepakatan. Tim memperdebatkan apakah itu peningkatan atau perayapan."
+question: "Artefak lingkup mana menyelesaikan debat?"
+options:
+  - { id: a, text: "Ketersediaan anggaran saja" }
+  - { id: b, text: "Suara pemangku kepentingan terkeras" }
+  - { id: c, text: "Pernyataan lingkup disepakati dengan inklusi dan eksklusi, yang terhadapnya permintaan dinilai" }
+  - { id: d, text: "Antusiasme tim terhadap fitur" }
+explanation:
+  correct: "Lingkup disepakati dengan eksklusi eksplisit adalah referensinya. Antusiasme dan anggaran tidak mendefinisikan ulang lingkup sendiri."
+  wrong:
+    a: "Anggaran tersedia menggoda perayapan tanpa kesepakatan."
+    b: "Volume bukan kriteria lingkup."
+    d: "Antusiasme bukan tata kelola."

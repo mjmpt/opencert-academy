@@ -1,0 +1,16 @@
+id: itil-q-0064
+exam: itil5f
+lang: it
+scenario: "Un modello di mappatura richiede il termine per uno stream che supporta gli stream centrali fornendo dati, accesso o capacità."
+question: "Scriva il tipo di stream: ____"
+options:
+  - { id: a, text: "Core value stream" }
+  - { id: b, text: "Enabling value stream" }
+  - { id: c, text: "Operating model" }
+  - { id: d, text: "Service offering" }
+explanation:
+  correct: "Uno stream abilitante di valore supporta gli stream centrali di valore, per esempio fornendo dati, infrastruttura o competenze."
+  wrong:
+    a: "Uno stream centrale consegna direttamente l'esito del consumatore."
+    c: "Un modello operativo descrive come un'organizzazione è strutturata e lavora."
+    d: "Un'offerta di servizio è ciò che i consumatori ricevono. Lo stream di supporto è abilitante."

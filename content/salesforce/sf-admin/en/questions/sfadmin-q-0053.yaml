@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0053
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A pilot load exposes invalid dates and picklist values in the error file before production runs."
+question: "What does the pilot prove about the chosen approach?"
+options:
+  - { id: a, text: "Pilots are optional theatre before big loads" }
+  - { id: b, text: "Error files can be ignored if most rows pass" }
+  - { id: c, text: "Staging and profiling caught format faults at small scale before multiplying them" }
+  - { id: d, text: "Full volume loads fix mapping faults automatically" }
+answer: [c]
+explanation:
+  correct: "Pilot error files are the cheapest format audit. Reading them fully prevents volume scale corruption."
+  wrong:
+    a: "Skipping pilots multiplies fixable faults across the whole file."
+    b: "Ignored errors become corrupt records and missing customers."
+    d: "Volume amplifies mapping faults. It never repairs them."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

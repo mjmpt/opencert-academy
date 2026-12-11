@@ -1,0 +1,39 @@
+---
+id: cka-q-0024
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.6]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Exactly one version of a CRD must store data while others convert."
+question: "Type the versions list field marking the storage version: ____"
+options:
+  - { id: a, text: "storage: true" }
+  - { id: b, text: "stored: true" }
+  - { id: c, text: "primary: true" }
+  - { id: d, text: "versionType: storage" }
+answer: [a]
+accept:
+  - "storage: true"
+explanation:
+  correct: "Each version entry sets storage true on exactly one served version that persists data."
+  wrong:
+    b: "stored is not the CRD version field name here."
+    c: "primary is not the marker for the storage version."
+    d: "versionType does not select the storage version in CRD schema."
+sources:
+  - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+    title: "CustomResourceDefinitions (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["CustomResourceDefinition"]
+  - url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+    title: "Operator pattern (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["operator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

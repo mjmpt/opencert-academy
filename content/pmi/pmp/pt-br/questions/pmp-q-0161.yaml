@@ -1,0 +1,16 @@
+id: pmp-q-0161
+exam: pmp
+lang: pt-br
+scenario: "Um projeto não tem direitos de decisão combinados. Toda disputa escala ao patrocinador, que vira o gargalo para escolhas rotineiras."
+question: "Qual viabilizador de governança está faltando?"
+options:
+  - { id: a, text: "Planejar a comunicação" }
+  - { id: b, text: "Desenvolver uma visão comum" }
+  - { id: c, text: "Gerenciar riscos" }
+  - { id: d, text: "Definir e estabelecer a governança do projeto: estrutura, regras, procedimentos, relatórios, ética e políticas via ativos de processo organizacionais" }
+explanation:
+  correct: "Estabelecer estruturas de governança, regras e rotas de escalonamento é a primeira tarefa de Ambiente de Negócios. Escalonamento gargalado sinaliza sua ausência."
+  wrong:
+    a: "Planos de comunicação não atribuem direitos de decisão."
+    b: "Visão alinha propósito, não autoridade."
+    c: "Riscos precisam de governança dentro da qual decidir."

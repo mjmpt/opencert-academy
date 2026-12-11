@@ -1,0 +1,17 @@
+---
+id: itil-q-0001
+exam: itil5f
+lang: fr
+scenario: "Un nouvel analyste écrit que l'application de paiement est le service, que la salle des serveurs est le service et que la disponibilité seule prouve la valeur. Le responsable de service demande des définitions corrigées avant un atelier."
+question: "Quel jeu de définitions est correct ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "L'application elle-même est le service, les installations sont le service et la disponibilité prouve la valeur" }
+  - { id: b, text: "Un service fournit de la valeur en permettant des résultats, l'utilité décrit ce qu'il permet et la garantie couvre sa performance" }
+  - { id: c, text: "Un produit est un résultat, un service est un outil et la valeur n'a pas besoin de consommateur" }
+  - { id: d, text: "L'utilité remplace la garantie lorsque la performance compte le plus" }
+explanation:
+  correct: "Un service permet des résultats. L'utilité couvre l'adéquation à l'objectif et la garantie couvre l'assurance de performance."
+  wrong:
+    a: "Une application est un produit ou une ressource qui soutient un service. Elle n'est pas le service lui-même, et la disponibilité relève de la garantie plutôt que de prouver seule la valeur."
+    c: "Les résultats appartiennent aux consommateurs. Les produits regroupent des ressources pour un service, et la valeur implique toujours un consommateur qui juge le résultat."
+    d: "L'utilité et la garantie comptent toutes deux. Une performance forte sans fonction utile échoue quand même pour le consommateur."

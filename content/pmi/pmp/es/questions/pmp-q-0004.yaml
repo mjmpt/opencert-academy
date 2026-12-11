@@ -1,0 +1,16 @@
+id: pmp-q-0004
+exam: pmp
+lang: es
+scenario: "Una visión de programa existe en papel, pero proveedores asociados describen el objetivo del proyecto en términos correctamente opuestos durante una sesión conjunta de planificación."
+question: "¿Qué habilitador falta? (Elija una.)"
+options:
+  - { id: a, text: "Un comité directivo más grande" }
+  - { id: b, text: "Promocionar la visión compartida para que los asociados puedan repetirla y utilizarla consistentemente" }
+  - { id: c, text: "Una nueva cláusula contractual" }
+  - { id: d, text: "Especificaciones técnicas más detalladas" }
+explanation:
+  correct: "Promocionar la visión compartida con las partes interesadas clave, incluidos los asociados, es un habilitador explícito. Las descripciones desalineadas de los asociados muestran que la promoción fracasó."
+  wrong:
+    a: "El tamaño del comité no crea comprensión compartida."
+    c: "Los contratos gobiernan obligaciones. No sustituyen a una visión común promovida."
+    d: "Las especificaciones describen el producto. El vacío es la alineación de objetivos."

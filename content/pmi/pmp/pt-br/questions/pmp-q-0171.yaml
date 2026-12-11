@@ -1,0 +1,16 @@
+id: pmp-q-0171
+exam: pmp
+lang: pt-br
+scenario: "O escopo está acordado e baselineado. Uma nova parte interessada depois insiste que um módulo de treinamento estava obviamente incluído, embora a declaração de escopo exclua treinamento explicitamente."
+question: "Qual resposta de gestão de escopo está correta?"
+options:
+  - { id: a, text: "Reabrir todo o acordo de escopo" }
+  - { id: b, text: "Adicionar treinamento silenciosamente para evitar conflito" }
+  - { id: c, text: "Usar as inclusões e exclusões acordadas para avaliar o pedido como uma mudança, com análise de impacto pela governança" }
+  - { id: d, text: "Negar que a parte interessada tenha sido alguma vez uma parte interessada" }
+explanation:
+  correct: "O escopo acordado, com exclusões, é a referência para avaliar pedidos novos como mudanças. Adicionar em silêncio e reabrir tudo contornam o controle de escopo."
+  wrong:
+    a: "Reabrir em escala total descarta uma baseline funcionando por um item."
+    b: "Adicionar silenciosamente é crescimento indevido com marca de boa vontade."
+    d: "Negar o status de parte interessada conflita com o registro."

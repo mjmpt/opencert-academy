@@ -1,0 +1,16 @@
+id: pmp-q-0192
+exam: pmp
+lang: pt-br
+scenario: "Um risco (insolvência do fornecedor) se materializa em um problema (entregas perdidas). A equipe continua gerenciando-o dentro do registro de riscos, com respostas no tempo futuro."
+question: "O que está errado?"
+options:
+  - { id: a, text: "Nada. Registros podem conter problemas" }
+  - { id: b, text: "Um risco materializado agora é um problema que precisa de resolução colaborativa agora, enquanto o registro acompanha a exposição restante" }
+  - { id: c, text: "Problemas pertencem apenas às operações" }
+  - { id: d, text: "Problemas de fornecedores não podem ser escalonados" }
+explanation:
+  correct: "Reconhecer que risco vira problema é explícito. A resolução de problemas trabalha sobre o impacto presente; a gestão de riscos continua para a exposição restante."
+  wrong:
+    a: "A localização no registro não muda o modo de gestão necessário."
+    c: "Problemas do projeto são trabalho central de Ambiente de Negócios."
+    d: "Rotas de escalonamento existem exatamente para falhas de fornecedores."

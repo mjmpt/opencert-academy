@@ -1,0 +1,16 @@
+id: pmp-q-0072
+exam: pmp
+lang: fr
+scenario: "Un projet est stable, bien compris et financé pour un périmètre fixe. Un autre projet fait face à des changements hebdomadaires d'exigences des utilisateurs. Un troisième mélange un noyau stable avec des fonctionnalités de bord volatiles."
+question: "Quelles approches de développement conviennent respectivement ?"
+options:
+  - { id: a, text: "Agile, prédictive, hybride" }
+  - { id: b, text: "Prédictive, adaptative ou agile, hybride" }
+  - { id: c, text: "Hybride, prédictive, agile" }
+  - { id: d, text: "Prédictive, hybride, agile" }
+explanation:
+  correct: "Un périmètre fixe et stable convient au prédictif. Un changement hebdomadaire convient à l'adaptatif ou agile. Un noyau stable avec des bords volatils est le cas hybride classique."
+  wrong:
+    a: "L'ordre est inversé pour les deux premiers."
+    c: "Hybride au milieu mal place le cas purement volatil."
+    d: "Un agile pur pour le cas mixte gaspille l'efficience du noyau stable."

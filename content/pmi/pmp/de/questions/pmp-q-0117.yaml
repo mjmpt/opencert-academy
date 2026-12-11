@@ -1,0 +1,16 @@
+id: pmp-q-0117
+exam: pmp
+lang: de
+scenario: "Die Arbeit zeigt einen Kostenleistungsindex von 0.89 und einen Termin Leistungsindex von 0.89 in Monat fünf bei einem Budget von 400000 (Fertigstellungswert 170000, Istkosten 190000)."
+question: "Was ist die richtige Lesart dieser Abweichungen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Über Kosten (Kostenabweichung negativ) und hinter dem Zeitplan (Terminabweichung negativ); bei dieser Effizienz prognostiziert die Prognose eine Überschreitung" }
+  - { id: b, text: "Auf Kurs, weil der Fertigstellungswert positiv ist" }
+  - { id: c, text: "Nur der Terminplan zählt, Kostenabweichung ist Rauschen" }
+  - { id: d, text: "Voraus im Zeitplan und unter Budget" }
+explanation:
+  correct: "Die Kostenabweichung ist Fertigstellungswert minus Istkosten gleich negativ 20000. Die Terminabweichung ist Fertigstellungswert minus Planwert, 190000 geplant, gleich negativ 20000. Beide Abweichungen sind nachteilig und ein Kosten Leistungsindex von 0.89 prognostiziert Überschreitung."
+  wrong:
+    b: "Positiver Fertigstellungswert allein sagt nichts über Effizienz aus."
+    c: "Kostenabweichung ist ein primäres Prognosesignal."
+    d: "Beide Indizes unter 1.0 bedeuten über Kosten und hinterher."

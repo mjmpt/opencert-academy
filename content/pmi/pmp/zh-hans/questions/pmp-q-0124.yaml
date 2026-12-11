@@ -1,0 +1,16 @@
+id: pmp-q-0124
+exam: pmp
+lang: zh-hans
+scenario: "支出追踪只规划在阶段末。四个月的成本泄漏在第一次检查点看到之前一直在跑。"
+question: "哪项赋能项失败了？"
+options:
+  - { id: a, text: "全程规划支出追踪" }
+  - { id: b, text: "分析财务需要" }
+  - { id: c, text: "收尾时规划财务报告" }
+  - { id: d, text: "管理储备" }
+explanation:
+  correct: "全程追踪是明确的。仅末端检查点保证晚检出。"
+  wrong:
+    b: "需要分析设定资金。追踪节奏失败了。"
+    c: "收尾报告是考古。"
+    d: "储备完整无缺。泄漏不可见。"

@@ -1,0 +1,16 @@
+id: pmp-q-0086
+exam: pmp
+lang: it
+scenario: "A metà progetto, uno stakeholder richiede una funzionalità esplicitamente esclusa in accordo. Il team dibatte se sia miglioramento o creep."
+question: "Quale artefatto di ambito risolve il dibattito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La sola disponibilità di budget" }
+  - { id: b, text: "La voce stakeholder più rumorosa" }
+  - { id: c, text: "La dichiarazione concordata di ambito con inclusioni ed esclusioni, rispetto alla quale la richiesta è valutata" }
+  - { id: d, text: "L'entusiasmo del team per la funzionalità" }
+explanation:
+  correct: "L'ambito concordato con esclusioni esplicite è il riferimento. Entusiasmo e budget non ridefiniscono da soli l'ambito."
+  wrong:
+    a: "Il budget disponibile tenta al creep senza accordo."
+    b: "Il volume non è un criterio di ambito."
+    d: "L'entusiasmo non è governance."

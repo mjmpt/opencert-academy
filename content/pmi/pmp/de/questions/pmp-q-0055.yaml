@@ -1,0 +1,16 @@
+id: pmp-q-0055
+exam: pmp
+lang: de
+scenario: "Eine erfahrene Ingenieurin kündigt mitten im Projekt. Großes Gestaltungswissen existiert nur in ihrem Kopf und in Chatfäden."
+question: "Welche Wissenstransferhandlungen kommen zuerst? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Beschränken Sie ihren Zugang, um ihr Ausscheiden zu beschleunigen" }
+  - { id: b, text: "Identifizieren Sie Wissen, das für das Projekt kritisch ist, sammeln Sie es von der Ingenieurin und aus Artefakten und fördern Sie Übertragung, bevor sie geht" }
+  - { id: c, text: "Stellen Sie einen Ersatz ein und lassen Sie ihn neu entdecken" }
+  - { id: d, text: "Dokumentieren Sie alles nach der Übergabewoche" }
+explanation:
+  correct: "Wissenstransfer sicherzustellen beginnt damit, kritisches Wissen zu identifizieren und zu sammeln, solange die Quelle verfügbar ist, in einer Umgebung, die Übertragung fördert."
+  wrong:
+    a: "Beschränkung zerstört die Übertragung, die Sie brauchen."
+    c: "Neuentdeckung verschwendet Monate und wiederholt Fehler."
+    d: "Nach dem Ausscheiden ist es für stilles Wissen zu spät."

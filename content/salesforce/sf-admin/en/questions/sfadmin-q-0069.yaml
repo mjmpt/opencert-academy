@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0069
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A nightly cleanup must run by schedule across many records without user interaction."
+question: "Which flow type matches the entry point?"
+options:
+  - { id: a, text: "Screen flow" }
+  - { id: b, text: "Record triggered flow on every edit" }
+  - { id: c, text: "Autolaunched flow with scheduled start" }
+  - { id: d, text: "Manual subflow from a page button" }
+answer: [c]
+explanation:
+  correct: "Scheduled autolaunched flows start by time without screens or record events."
+  wrong:
+    a: "Screen flows need a present user interacting."
+    b: "Edit triggered flows fire on user activity, not schedule."
+    d: "Button subflows still depend on human pressing."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

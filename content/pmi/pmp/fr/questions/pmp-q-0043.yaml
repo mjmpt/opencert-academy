@@ -1,0 +1,16 @@
+id: pmp-q-0043
+exam: pmp
+lang: fr
+scenario: "Deux départements attendent des dates de mise en production opposées parce que chacun a entendu une rumeur différente dans une conversation de couloir."
+question: "Quelle action d'alignement résout ceci le plus vite ?"
+options:
+  - { id: a, text: "Demander aux équipes de trouver un compromis entre les rumeurs" }
+  - { id: b, text: "Publier une date convenue unique assortie du raisonnement et confirmer la réception par les deux chefs de département" }
+  - { id: c, text: "Attendre la publication formelle du plan" }
+  - { id: d, text: "Laisser chaque département planifier à sa propre date" }
+explanation:
+  correct: "Faciliter un alignement sur une attente confirmée unique retire la divergence. Des moyennes de rumeurs restent fausses."
+  wrong:
+    a: "Un compromis entre rumeurs atterrit sur une date que personne n'a promise."
+    c: "Des publications formelles accusent un retard sur la réalité de couloir. Confirmer directement est plus rapide."
+    d: "Des dates parallèles garantissent une collision."

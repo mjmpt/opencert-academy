@@ -1,0 +1,16 @@
+id: pmp-q-0102
+exam: pmp
+lang: it
+scenario: "I piani risorse assumono che gli appaltatori arrivino alla settimana uno. Visti e onboarding richiedono in realtà sei settimane. La programmazione galleggia su disponibilità falsa."
+question: "Quale correzione di pianificazione si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aggiungere più appaltatori per compensare dopo" }
+  - { id: b, text: "Ignorare la disponibilità in pianificazione" }
+  - { id: c, text: "Pianificare le risorse su tempi realistici di disponibilità, non date di desiderio" }
+  - { id: d, text: "Comprimere le fasi successive per recuperare silenziosamente" }
+explanation:
+  correct: "La pianificazione risorse deve riflettere la disponibilità reale. I piani ciechi ai tempi di consegna fabbricano fallimento di programmazione."
+  wrong:
+    a: "Più persone dopo non correggono un inizio mancante."
+    b: "Ignorare la disponibilità è il difetto originale."
+    d: "La compressione silenziosa esporta l'errore a valle."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0016
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team needs a landing dashboard inside their app rather than a different layout on every record."
+question: "Which Lightning page type fits this placement?"
+options:
+  - { id: a, text: "Home page assigned to the app and profile" }
+  - { id: b, text: "Record page for the Account object" }
+  - { id: c, text: "App page for a third party destination" }
+  - { id: d, text: "List view on Opportunity" }
+answer: [a]
+explanation:
+  correct: "Home pages land users in an app workspace and assign per app and profile, matching a team landing dashboard."
+  wrong:
+    b: "Record pages customise single record views, not app landings."
+    c: "App pages are navigation destinations, typically for app homes of other tools rather than the team workspace landing asked here."
+    d: "List views filter record lists. They are not landing pages."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---
