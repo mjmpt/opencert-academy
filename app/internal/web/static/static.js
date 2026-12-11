@@ -318,6 +318,43 @@
     if (val) val.setAttribute("stroke-dasharray", pc + " 100");
     if (lab) lab.textContent = pc + "%";
     if (of) of.textContent = fmt(tr(null, "course.done_of"), n, total);
+    /* Weekly rhythm: distinct study days this week from lesson timestamps
+       and attempt starts. A gentle goal of 5 days, no penalty for misses. */
+    var weekEl = card.querySelector("[data-week]");
+    if (weekEl) {
+      var dayKey = function (ts) {
+        var d = new Date(ts);
+        var pad = function (v) { return (v < 10 ? "0" : "") + v; };
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      };
+      var studiedDays = {};
+      Object.keys(P.done).forEach(function (e) {
+        Object.keys(P.done[e] || {}).forEach(function (l) { var ts = P.done[e][l]; if (ts) { studiedDays[dayKey(ts)] = 1; } });
+      });
+      P.att.forEach(function (a) { if (a.s) { studiedDays[dayKey(a.s)] = 1; } });
+      var nowD = new Date();
+      var dow = (nowD.getDay() + 6) % 7; /* Monday first */
+      var monday = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() - dow);
+      var loc = doc.documentElement.lang || "en";
+      var studied = 0;
+      weekEl.hidden = false;
+      weekEl.className = "weekdots";
+      weekEl.appendChild(el("span", "wd-label", tr(null, "course.week_label")));
+      for (var di = 0; di < 7; di++) {
+        var dd = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + di);
+        var isDone = !!studiedDays[dayKey(dd.getTime())];
+        if (isDone) { studied++; }
+        var letter = "";
+        try { letter = dd.toLocaleDateString(loc, { weekday: "narrow" }); } catch (e) { letter = ""; }
+        var dot = el("span", isDone ? "done" : (di === dow ? "today" : ""), letter);
+        dot.setAttribute("aria-hidden", "true");
+        weekEl.appendChild(dot);
+      }
+      var goalText = fmt(tr(null, "course.week_goal"), studied, 5);
+      weekEl.setAttribute("role", "img");
+      weekEl.setAttribute("aria-label", tr(null, "course.week_label") + ": " + goalText);
+      weekEl.appendChild(el("p", "weekgoal", goalText));
+    }
     var np = card.querySelector("[data-next-p]"), na = card.querySelector("[data-next-a]");
     if (n && np && na) {
       np.textContent = "";
@@ -393,6 +430,24 @@
       resume.querySelector("[data-resume-lesson]").textContent = l[1];
       resume.hidden = false;
     }).catch(function () { /* offline and not saved */ });
+  }
+
+  // ---------- landing page: progress bars on catalog cards ----------
+  var cardProgs = doc.querySelectorAll("[data-cardprog]");
+  if (cardProgs.length && store) {
+    cardProgs.forEach(function (cp) {
+      var doneMap = P.done[cp.getAttribute("data-cardprog")] || {};
+      var dn = Object.keys(doneMap).length;
+      var tot = parseInt(cp.getAttribute("data-total") || "0", 10);
+      if (!dn || !tot) { return; }
+      var pcc = pct(dn, tot);
+      if (!pcc) { return; }
+      var bar = cp.querySelector(".pbar i");
+      if (bar) { bar.style.setProperty("--w", pcc + "%"); }
+      var sm = cp.querySelector("small");
+      if (sm) { sm.textContent = fmt(cp.getAttribute("data-t-pct") || "%d%%", pcc); }
+      cp.hidden = false;
+    });
   }
 
   // ---------- My courses ----------

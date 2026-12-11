@@ -1,5 +1,5 @@
 {{define "mainclass"}}full{{end}}
-{{define "content"}}{{$e := .D.exam}}{{$c := .D.course}}{{$done := .D.done}}{{$total := len $c.Lessons}}{{$pct := pct .D.doneCount $total}}
+{{define "content"}}{{$e := .D.exam}}{{$c := .D.course}}{{$done := .D.done}}{{$total := len $c.Lessons}}{{$pct := pct .D.doneCount $total}}{{$curID := ""}}{{with .D.continue}}{{$curID = .ID}}{{end}}
 <section class="feature course-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="breadcrumb"><a href="{{.L "/"}}">{{.T "site.home"}}</a><span>/</span><a href="{{.L "/"}}#catalog">{{.T "nav.exams"}}</a><span>/</span><span>{{if known $e.Code}}{{$e.Code}}{{else}}{{$e.Name}}{{end}}</span></nav>
@@ -26,6 +26,7 @@
             <div class="ring-wrap"><svg class="ring" viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="val" cx="18" cy="18" r="15.9155" stroke-dasharray="{{$pct}} 100"/></svg><span>{{$pct}}%</span></div>
             <div><b>{{.T "course.progress"}}</b><p class="muted small">{{.T "course.done_of" .D.doneCount $total}}</p></div>
           </div>
+          {{if .Static}}<div data-week data-t-label="{{.T "course.week_label"}}" data-t-goal="{{.T "course.week_goal"}}" hidden></div>{{end}}
           {{with .D.continue}}
             <p class="next" data-next-p>{{if $.D.doneCount}}{{$.T "course.continue_with"}}{{else}}{{$.T "course.start_with"}}{{end}}<b{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}</b></p>
             <a class="btn" data-next-a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{template "icon" "play"}}<span>{{if $.D.doneCount}}{{$.T "course.continue"}}{{else}}{{$.T "course.start"}}{{end}}</span></a>
@@ -62,9 +63,11 @@
     <section class="learn-box">
       <h2>{{.T "course.learn_h"}}</h2>
       <ul class="learn-grid">{{range $e.Domains}}{{range .Objectives}}<li>{{template "icon" "check"}}<span>{{.Name}}</span></li>{{end}}{{end}}</ul>
-      <div class="dweights">
-        {{range $e.Domains}}<div><span>{{.Name}}</span>{{if known .Weight}}<b>{{.Weight}}</b>{{end}}{{if .WeightValue}}<svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="bg" width="100" height="4"/><rect class="fg" width="{{printf "%.0f" .WeightValue}}" height="4"/></svg>{{end}}</div>{{end}}
-      </div>
+      {{$x := 0.0}}<svg class="segbar" data-segbar viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="{{range $i, $d := $e.Domains}}{{if $i}}, {{end}}{{$d.Name}}{{if known $d.Weight}} {{$d.Weight}}{{end}}{{end}}">
+        <rect class="segbg" width="100" height="4"></rect>
+        {{range $i, $d := $e.Domains}}{{if $d.WeightValue}}<rect class="segc{{add (mod $i 3) 1}}" x="{{printf "%.1f" $x}}" y="0" width="{{printf "%.1f" $d.WeightValue}}" height="4"></rect>{{$x = addf $x $d.WeightValue}}{{end}}{{end}}
+      </svg>
+      <div class="seglegend">{{range $i, $d := $e.Domains}}<span><i class="segdot{{add (mod $i 3) 1}}"></i>{{$d.Name}}{{if known $d.Weight}} <b>{{$d.Weight}}</b>{{end}}</span>{{end}}</div>
     </section>
 
     <div class="curr-head"><h2>{{.T "course.content"}}</h2><p>{{.T "course.content_meta" (len $c.Sections) $c.ModuleCount $total $c.Minutes}}</p></div>
@@ -81,7 +84,7 @@
         {{if .Lessons}}
         <ol class="lrows">
           {{range .Lessons}}
-          <li class="lrow{{if index $done .ID}} done{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">
+          <li class="lrow{{if index $done .ID}} done{{end}}{{if eq .ID $curID}} current{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">
             <span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{else}}{{template "icon" "play"}}{{end}}</span>
             <span class="lt"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if .Summary}}<small>{{.Summary}}</small>{{end}}</span>
             <span class="lm">{{if $c.HasCheckpoint .ID}}<em class="cp">{{$.T "lesson.kc_title"}}</em> · {{end}}{{$.T "course.min" .Minutes}}</span>

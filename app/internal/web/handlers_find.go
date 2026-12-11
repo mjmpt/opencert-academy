@@ -16,7 +16,11 @@ import (
 // the course page.
 type courseInfo struct {
 	Level, Summary, Audience string
-	Intro                    *content.Intro // nil when the course has no introduction file
+	// LevelBand groups the vendor level into one of three catalog filter
+	// bands (beginner, intermediate, advanced) from the English level text,
+	// so the filter behaves the same in every UI language.
+	LevelBand string
+	Intro     *content.Intro // nil when the course has no introduction file
 	// Lang is the language Summary and Audience are written in. It differs
 	// from the page language when the text falls back to English, so
 	// templates can mark it with lang="en".
@@ -34,13 +38,45 @@ func (s *Server) courseInfo(exam, lang string) courseInfo {
 		if lang != "en" && in.Lang == "en" && i18n.Has(lang, key("level")) {
 			info.Level = i18n.T(lang, key("level"))
 		}
+		info.LevelBand = s.levelBand(exam, info.Level, in)
 		return info
 	}
 	textLang := "en"
 	if i18n.Has(lang, key("summary")) {
 		textLang = lang
 	}
-	return courseInfo{Level: i18n.T(lang, key("level")), Summary: i18n.T(lang, key("summary")), Audience: i18n.T(lang, key("audience")), Intro: in, Lang: textLang}
+	out := courseInfo{Level: i18n.T(lang, key("level")), Summary: i18n.T(lang, key("summary")), Audience: i18n.T(lang, key("audience")), Intro: in, Lang: textLang}
+	out.LevelBand = s.levelBand(exam, out.Level, in)
+	return out
+}
+
+// levelBand maps a course level to a catalog filter band. The English level
+// text decides, read from the English intro or catalog strings, so a course
+// stays in the same band whatever language the page is in.
+func (s *Server) levelBand(exam, level string, in *content.Intro) string {
+	en := ""
+	if in != nil && in.Lang == "en" {
+		en = in.Level
+	} else if ei := s.lib.Intro(exam, "en"); ei != nil {
+		en = ei.Level
+	}
+	if en == "" {
+		if s.lib.Exam(exam) != nil {
+			en = i18n.T("en", "course."+exam+".level")
+		}
+	}
+	if en == "" || strings.HasPrefix(en, "course.") {
+		en = level
+	}
+	switch strings.ToLower(strings.TrimSpace(en)) {
+	case "beginner", "fundamentals", "foundation":
+		return "beginner"
+	case "intermediate", "associate", "specialist":
+		return "intermediate"
+	case "advanced", "professional", "expert":
+		return "advanced"
+	}
+	return ""
 }
 
 // hasCourse reports whether an exam has lessons (registered exams without a

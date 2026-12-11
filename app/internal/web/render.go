@@ -37,6 +37,19 @@ type Page struct {
 	Base       string
 	Repo       string
 	D          map[string]any
+	// Palette lists every course with lessons, for the site-wide search
+	// palette in layout.html. It is built from the in-memory registry in
+	// page(), so the palette works the same in the server and static
+	// editions without a separate index file.
+	Palette []paletteItem
+}
+
+// paletteItem is one row of the search palette: a course a learner can open.
+type paletteItem struct {
+	ID     string
+	Code   string // exam code where known, otherwise the uppercased exam ID
+	Name   string
+	Vendor string
 }
 
 // supportPages are the templates on which the support reminder may appear:
@@ -101,6 +114,17 @@ func (s *Server) page(r *http.Request, titleKey string) *Page {
 	}
 	p.Admin = s.isAdmin(p.User)
 	p.Theme = s.themeFor(r)
+	for i := range s.lib.Registry.Exams {
+		e := &s.lib.Registry.Exams[i]
+		if !s.hasCourse(e) {
+			continue
+		}
+		code := strings.ToUpper(e.ID)
+		if Known(e.Code) {
+			code = e.Code.String()
+		}
+		p.Palette = append(p.Palette, paletteItem{ID: e.ID, Code: code, Name: e.Name, Vendor: e.Vendor})
+	}
 	if titleKey != "" {
 		p.Title = i18n.T(l, titleKey)
 	}
@@ -112,6 +136,10 @@ func (s *Server) parseTemplates() error {
 		"asset":   s.asset,
 		"objName": s.lib.ObjectiveName,
 		"add":     func(a, b int) int { return a + b },
+		"addf":    func(a, b float64) float64 { return a + b },
+		"sub":     func(a, b int) int { return a - b },
+		"mod":     func(a, b int) int { return a % b },
+		"lower":   strings.ToLower,
 		"pct": func(a, b int) int {
 			if b == 0 {
 				return 0

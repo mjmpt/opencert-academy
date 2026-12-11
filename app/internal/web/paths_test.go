@@ -28,10 +28,12 @@ func TestPathsChoices(t *testing.T) {
 	e := newEnv(t, false)
 	c := e.client()
 	_, body := c.get("/en/paths/?vendor=Cisco")
-	if strings.Contains(body, ">AZ-900<") {
+	// The search palette lists every course on every page (as data-href
+	// buttons), so check for a real track link instead of the bare code.
+	if strings.Contains(body, ` href="/en/exams/az-900/"`) {
 		t.Error("vendor filter still shows Microsoft")
 	}
-	if !strings.Contains(body, `href="/en/exams/ccna-v2/"`) {
+	if !strings.Contains(body, ` href="/en/exams/ccna-v2/"`) {
 		t.Error("CCNA does not link to our course")
 	}
 	if !strings.Contains(body, "CCIE Enterprise Infrastructure") {
