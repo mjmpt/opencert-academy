@@ -1,0 +1,37 @@
+---
+id: pmp-q-0180
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Three changes are pending. Stakeholders keep asking what happened to theirs, approved two weeks ago with no visible effect."
+question: "Which enabler addresses the confusion?"
+options:
+  - { id: a, text: "Communicate the status of proposed changes and implement approved changes with traceable effect" }
+  - { id: b, text: "Approve fewer changes" }
+  - { id: c, text: "Hide pending changes until implementation" }
+  - { id: d, text: "Let each requester track their own change" }
+answer: [a]
+explanation:
+  correct: "Communicating change status plus implemented traceability is explicit. Invisible approvals destroy trust in control."
+  wrong:
+    b: "Fewer approvals do not explain pending ones."
+    c: "Hiding pending items repeats the confusion."
+    d: "Self-tracking fragments the single control record."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

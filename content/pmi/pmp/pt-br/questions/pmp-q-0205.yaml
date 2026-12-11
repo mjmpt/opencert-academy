@@ -1,0 +1,16 @@
+id: pmp-q-0205
+exam: pmp
+lang: pt-br
+scenario: "Uma revisão de lições aprendidas identifica que reuniões de status do fabricante desperdiçam dois dias por mês. A atualização de processo remove uma reunião e delega relatórios de forma assíncrona. As economias são medidas no trimestre seguinte."
+question: "Qual cadeia de viabilizadores está demonstrada?"
+options:
+  - { id: a, text: "Realizar uma retrospectiva" }
+  - { id: b, text: "Arquivar a lição" }
+  - { id: c, text: "Apresentar a lição no encerramento" }
+  - { id: d, text: "Utilizar lições aprendidas em processos atualizados, com efeito medido alimentando ativos organizacionais" }
+explanation:
+  correct: "A cadeia completa é utilização: lição para mudança de processo, para efeito medido, para atualização de ativo."
+  wrong:
+    a: "Uma retrospectiva sozinha não muda nenhum processo."
+    b: "Arquivar armazena o insight sem aplicá-lo."
+    c: "Apresentar comunica. Utilizar melhora."

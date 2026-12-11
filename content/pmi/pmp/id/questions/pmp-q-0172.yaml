@@ -1,0 +1,16 @@
+id: pmp-q-0172
+exam: pmp
+lang: id
+scenario: "Selama rincian, satu paket pekerjaan menggabungkan analisis, pembangunan, dan pelatihan menjadi lump tiga bulan. Estimasi berayun liar antar tim."
+question: "Tindakan fasilitator lingkup mana meningkatkan dapat dikelola?"
+options:
+  - { id: a, text: "Rinci lump menjadi paket terpisah dengan keluaran terdefinisi, pemilik, dan titik penerimaan" }
+  - { id: b, text: "Panjangkan lump untuk rata ratakan varians" }
+  - { id: c, text: "Tugaskan lump ke tim terkuat" }
+  - { id: d, text: "Hapus estimasi untuk paket lump" }
+explanation:
+  correct: "Merinci lingkup menjadi komponen dapat dikelola adalah fasilitatornya. Paket terpisah dengan keluaran dan pemilik membuat estimasi dan kontrol mungkin."
+  wrong:
+    b: "Lump lebih panjang menyembunyikan varians, bukan mengelolanya."
+    c: "Tim kuat tetap tidak dapat estimasi lump tak terfaktor andal."
+    d: "Pekerjaan tak terestimasi adalah pekerjaan tak terkendali."

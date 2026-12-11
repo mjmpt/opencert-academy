@@ -1,0 +1,16 @@
+id: pmp-q-0069
+exam: pmp
+lang: es
+scenario: "Los informes consumen el treinta por ciento de la capacidad del equipo produciendo presentaciones que nadie abre, mientras las decisiones reales ocurren en llamadas sin rastrear."
+question: "¿Qué corrección sigue al ECO? (Elija una.)"
+options:
+  - { id: a, text: "Comprenda los requisitos de informes, cree informes alineados con decisiones realmente tomadas y apoye la gobernanza con el registro de decisiones como el registro" }
+  - { id: b, text: "Cancele todos los informes" }
+  - { id: c, text: "Mueva la producción de presentaciones a la oficina del patrocinador" }
+  - { id: d, text: "Produzca presentaciones más rápido con plantillas" }
+explanation:
+  correct: "La gestión de comunicación alinea los informes con requisitos y decisiones de gobernanza. Los informes de teatro de actividad deben reemplazarse por registros de grado de decisión que las personas usen."
+  wrong:
+    b: "Cancelar los informes elimina por completo la evidencia de gobernanza."
+    c: "Reubicar la producción no corrige la desalineación de contenido."
+    d: "El teatro más rápido sigue siendo teatro."

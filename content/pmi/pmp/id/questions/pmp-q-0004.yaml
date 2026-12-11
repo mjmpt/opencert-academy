@@ -1,0 +1,16 @@
+id: pmp-q-0004
+exam: pmp
+lang: id
+scenario: "Visi program ada di kertas, tetapi mitra vendor menggambarkan tujuan proyek dalam istilah berlawanan yang benar selama sesi perencanaan gabungan."
+question: "Fasilitator mana yang hilang?"
+options:
+  - { id: a, text: "Komite pengarah lebih besar" }
+  - { id: b, text: "Mempromosikan visi bersama agar mitra dapat mengulang dan menggunakannya secara konsisten" }
+  - { id: c, text: "Klausul kontrak baru" }
+  - { id: d, text: "Spesifikasi teknis lebih rinci" }
+explanation:
+  correct: "Mempromosikan visi bersama dengan pemangku kepentingan kunci, termasuk mitra, adalah fasilitator eksplisit. Deskripsi mitra tidak selaras menunjukkan promosi gagal."
+  wrong:
+    a: "Ukuran komite tidak menciptakan pemahaman bersama."
+    c: "Kontrak mengatur kewajiban. Kontrak tidak mengganti visi bersama yang dipromosikan."
+    d: "Spesifikasi menggambarkan produk. Celahnya adalah keselarasan tujuan."

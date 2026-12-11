@@ -1,0 +1,16 @@
+id: pmp-q-0123
+exam: pmp
+lang: pt-br
+scenario: "Um projeto mantém reserva de gestão detida pelo patrocinador para desconhecidos desconhecidos, separada da contingência para riscos conhecidos."
+question: "Qual tratamento está correto?"
+options:
+  - { id: a, text: "Ignorar reservas até o encerramento" }
+  - { id: b, text: "Gastar qualquer reserva indistintamente em qualquer estouro" }
+  - { id: c, text: "Usar contingência para riscos identificados sob controle do projeto, e sacar a reserva de gestão apenas pela governança do patrocinador para trabalho imprevisto" }
+  - { id: d, text: "Liberar as duas reservas para os orçamentos das equipes no início" }
+explanation:
+  correct: "Tipos de reserva diferem em propósito e autoridade. Contingência cobre riscos conhecidos. Reserva de gestão precisa de aprovação de governança para escopo imprevisto."
+  wrong:
+    a: "Ignorar reservas desperdiça seu propósito."
+    b: "Gastar indistintamente destrói os dois controles."
+    d: "Liberar cedo remove a proteção para a qual as reservas existem."

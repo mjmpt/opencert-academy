@@ -1,0 +1,16 @@
+id: pmp-q-0106
+exam: pmp
+lang: it
+scenario: "Un piano elenca conteggi di personale ma nessuna competenza. Il lavoro necessita specialisti di rete cloud e il team è generalista."
+question: "Quale input di pianificazione manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Solo un processo di assunzione più veloce" }
+  - { id: b, text: "Budget per straordinario" }
+  - { id: c, text: "Fabbisogni di risorse definiti per competenza, non solo per conteggio" }
+  - { id: d, text: "Più personale di qualsiasi competenza" }
+explanation:
+  correct: "Definire le risorse in base ai requisiti include profili di competenza. Il conteggio senza competenze è un'illusione di pianificazione."
+  wrong:
+    a: "La velocità dell'assunzione sbagliata assegna ancora male il personale."
+    b: "Lo straordinario non crea competenza mancante."
+    d: "Personale di competenza sbagliata non consegna lavoro specialistico."

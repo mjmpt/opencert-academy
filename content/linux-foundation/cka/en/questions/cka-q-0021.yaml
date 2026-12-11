@@ -1,0 +1,37 @@
+---
+id: cka-q-0021
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "kubectl get applications must work for a new platform.example.com Application kind."
+question: "What must be installed first?"
+options:
+  - { id: a, text: "An ingress controller accepting the kind" }
+  - { id: b, text: "A CustomResourceDefinition registering group, kind, plural, scope, and versions" }
+  - { id: c, text: "A Deployment named applications" }
+  - { id: d, text: "A ServiceAccount with cluster-admin outside the namespace" }
+answer: [b]
+explanation:
+  correct: "The CRD registers the kind with the API server, after which kubectl treats instances as native objects."
+  wrong:
+    a: "Ingress routing does not register API kinds."
+    c: "Deployments run controllers but cannot create API types."
+    d: "Service accounts authenticate callers rather than defining kinds."
+sources:
+  - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+    title: "CustomResourceDefinitions (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["CustomResourceDefinition"]
+  - url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+    title: "Operator pattern (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["operator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

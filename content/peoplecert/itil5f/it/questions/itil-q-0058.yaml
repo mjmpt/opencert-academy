@@ -1,0 +1,16 @@
+id: itil-q-0058
+exam: itil5f
+lang: it
+scenario: "Due regioni eseguono la gestione degli incidenti in modo diverso: una registra prima l'impatto sul cliente, l'altra registra prima i nomi dei dispositivi. Il reporting di gruppo diventa impossibile da confrontare."
+question: "Quale beneficio delle guide alle pratiche manca?"
+options:
+  - { id: a, text: "Struttura coerente delle pratiche dalle guide ufficiali, che abilita scopo, input, output e metriche comuni con adattamento locale" }
+  - { id: b, text: "Personale identico in ogni regione" }
+  - { id: c, text: "Rimozione del contesto locale" }
+  - { id: d, text: "Un unico strumento per tutte le regioni" }
+explanation:
+  correct: "Le guide alle pratiche forniscono una struttura comune e definizioni. Le regioni possono adattare l'esecuzione mantenendo scopo, interfacce e metriche confrontabili."
+  wrong:
+    b: "I livelli di personale legittimamente differiscono. La confrontabilità viene da definizioni e metriche condivise."
+    c: "Le guide abilitano l'adattamento. Non cancellano il contesto."
+    d: "Gli strumenti variano in pratica. La struttura della guida, non lo strumento, crea confrontabilità."

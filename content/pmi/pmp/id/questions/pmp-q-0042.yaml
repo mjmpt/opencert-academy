@@ -1,0 +1,16 @@
+id: pmp-q-0042
+exam: pmp
+lang: id
+scenario: "Koordinator proyek junior dapat memperoleh manfaat mentoring dari pemangku kepentingan senior yang mengetahui operasi rumah sakit. Manajer melihat nilai keterlibatan di dalamnya."
+question: "Fasilitator penyelarasan ekspektasi mana digunakan ini?"
+options:
+  - { id: a, text: "Identifikasi ekspektasi pemangku kepentingan" }
+  - { id: b, text: "Fasilitasi diskusi untuk menyelaraskan ekspektasi" }
+  - { id: c, text: "Organisasi dan tindaklanjuti peluang mentoring" }
+  - { id: d, text: "Kategorikan pemangku kepentingan" }
+explanation:
+  correct: "Bertindak atas peluang mentoring adalah fasilitator eksplisit di bawah menyelaraskan ekspektasi pemangku kepentingan, membangun kapabilitas dan rapport bersama."
+  wrong:
+    a: "Ekspektasi sudah dipahami. Tindakannya bersifat pengembangan."
+    b: "Diskusi menyelaraskan ekspektasi. Mentoring membangun kapasitas."
+    d: "Kategorisasi adalah pekerjaan dasar sebelumnya. Tindakan skenario adalah mentoring."

@@ -1,0 +1,16 @@
+id: pmp-q-0047
+exam: pmp
+lang: it
+scenario: "I clienti interni attendono turnaround dei report in giornata. I regolatori esterni attendono accuratezza dimostrata oltre la velocità. Il team tratta entrambe le aspettative identicamente."
+question: "Quale azione gestisce al meglio le aspettative degli stakeholder? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Chiedere allo sponsor di scegliere una aspettativa da ignorare" }
+  - { id: b, text: "Identificare separatamente aspettative dei clienti interni ed esterni e allineare esiti e monitoraggio a ciascuna" }
+  - { id: c, text: "Applicare uno standard unico di turnaround a tutti" }
+  - { id: d, text: "Lasciare che ciascun cliente scopra le priorità quando le scadenze slittano" }
+explanation:
+  correct: "Gestire le aspettative inizia identificando distintamente aspettative dei clienti interni ed esterni, poi allineando e monitorando risposte per gruppo."
+  wrong:
+    a: "Ignorare una aspettativa legittima del cliente non è gestione."
+    c: "Uno standard unico fallisce almeno un gruppo per progettazione."
+    d: "La scoperta per slittamento distrugge la fiducia."

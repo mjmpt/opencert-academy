@@ -1,0 +1,16 @@
+id: itil-q-0053
+exam: itil5f
+lang: de
+scenario: "Eine Vorlage für Änderungsdatensätze verlangt den Begriff für den Datensatz zur zugrunde liegenden Ursache mit einer Umgehung, getrennt von jedem benutzerbezogenen Versagen."
+question: "Geben Sie diesen Begriff ein: ____"
+options:
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Known error" }
+  - { id: c, text: "Event" }
+  - { id: d, text: "Release" }
+explanation:
+  correct: "Ein bekannter Fehler (Known error) zeichnet die Grundursache von Problemen mit einer Umgehung auf, bis eine dauerhafte Lösung vorliegt."
+  wrong:
+    a: "Ein Vorfall (Incident) ist eine einzelne ungeplante Unterbrechung oder Verringerung der Qualität."
+    c: "Ein Ereignis (Event) ist eine wesentliche Zustandsänderung, die durch Monitoring oder Werkzeuge erkannt wird."
+    d: "Eine Bereitstellung (Release) ist eine zur Nutzung bereitgestellte Version."

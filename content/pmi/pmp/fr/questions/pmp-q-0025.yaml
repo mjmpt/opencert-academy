@@ -1,0 +1,16 @@
+id: pmp-q-0025
+exam: pmp
+lang: fr
+scenario: "Une partie de l'équipe a besoin d'un leadership directif (des novices face à une mise en production réglementée) alors qu'une autre a besoin d'autonomie (des chercheurs seniors). Le responsable applique un style unique aux deux et les deux segments stagnent."
+question: "Quel est le bon ajustement ?"
+options:
+  - { id: a, text: "Déterminer un style de leadership approprié par segment d'équipe et par contexte, et ajuster à mesure que la compétence grandit" }
+  - { id: b, text: "Laisser les deux segments choisir leurs styles sans orientation" }
+  - { id: c, text: "Escalader le choix de style vers le commanditaire" }
+  - { id: d, text: "Choisir un style unique et l'appliquer de façon cohérente pour être équitable" }
+explanation:
+  correct: "Déterminer un style de leadership approprié est situationnel. Des novices sous réglementation ont besoin de direction. Des experts seniors ont besoin d'autonomie. Une cohérence d'équité ne signifie pas un traitement identique."
+  wrong:
+    b: "Aucune orientation abandonne des novices qui ont besoin de structure."
+    c: "Le style est une responsabilité de leadership du projet, pas une décision du commanditaire."
+    d: "Un style uniforme est administrativement propre et opérationnellement faux pour les deux groupes."

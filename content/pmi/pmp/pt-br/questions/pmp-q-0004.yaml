@@ -1,0 +1,16 @@
+id: pmp-q-0004
+exam: pmp
+lang: pt-br
+scenario: "Uma visão de programa existe no papel, mas parceiros fabricantes descrevem o objetivo do projeto em termos corretamente opostos durante uma sessão conjunta de planejamento."
+question: "Qual viabilizador está faltando?"
+options:
+  - { id: a, text: "Um comitê diretor maior" }
+  - { id: b, text: "Promover a visão compartilhada para que os parceiros possam repeti-la e usá-la com consistência" }
+  - { id: c, text: "Uma nova cláusula contratual" }
+  - { id: d, text: "Especificações técnicas mais detalhadas" }
+explanation:
+  correct: "Promover a visão compartilhada com as partes interessadas fundamentais, incluindo parceiros, é um viabilizador explícito. Descrições desalinhadas dos parceiros mostram que a promoção falhou."
+  wrong:
+    a: "O tamanho do comitê não cria entendimento compartilhado."
+    c: "Contratos governam obrigações. Eles não substituem uma visão comum promovida."
+    d: "Especificações descrevem o produto. A lacuna é alinhamento de objetivos."

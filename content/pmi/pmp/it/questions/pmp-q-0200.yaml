@@ -1,0 +1,16 @@
+id: pmp-q-0200
+exam: pmp
+lang: it
+scenario: "Rischi di sostenibilità, picchi dei prezzi energetici, colpiscono i costi operativi. Il piano rischi copre solo rischi di consegna."
+question: "Quale comportamento ECO 2026 si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Includere rischi di sostenibilità nel piano di gestione rischi e nelle risposte, per l'ECO aggiornato" }
+  - { id: b, text: "I rischi coprono per definizione solo la consegna" }
+  - { id: c, text: "La sostenibilità è argomento di conformità, mai rischio" }
+  - { id: d, text: "Aggiungere la sostenibilità invece alla dichiarazione di visione" }
+explanation:
+  correct: "L'ECO 2026 include esplicitamente eseguire risposte ai rischi per gestire rischi di sostenibilità. L'esposizione energetica appartiene al sistema rischi."
+  wrong:
+    b: "L'ambito rischi solo consegna è l'abitudine pre aggiornamento che l'ECO ha corretto."
+    c: "Conformità e rischio si sovrappongono. La gestione rischio sostenibilità è ancora esplicita."
+    d: "Formulazione di visione senza risposte ai rischi non gestisce nulla."

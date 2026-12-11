@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0036
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After renice, the administrator wants proof the new niceness applied to PID 4211."
+question: "Which verification reads applied priority?"
+options:
+  - { id: a, text: "top header alone" }
+  - { id: b, text: "ps -o pid,ni,comm -p 4211 showing the NI column" }
+  - { id: c, text: "uptime load average" }
+  - { id: d, text: "dmesg priority lines" }
+answer: [b]
+explanation:
+  correct: "The NI column in ps output is the applied nice value for the process."
+  wrong:
+    a: "Top header does not show per-process niceness directly in this form."
+    c: "Load average shows pressure, not per-process priority."
+    d: "Kernel log lines do not report renice application per process here."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ps.1.html
+    title: "ps manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["processes"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

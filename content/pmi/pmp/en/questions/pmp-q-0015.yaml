@@ -1,0 +1,37 @@
+---
+id: pmp-q-0015
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A conflict is really a values clash: marketing promises a launch date that engineering evidence says is unsafe. Tempers rise in the steering meeting."
+question: "Which sequence best manages this conflict?"
+options:
+  - { id: a, text: "Vote, regardless of safety evidence" }
+  - { id: b, text: "Pick the engineering date silently and announce it" }
+  - { id: c, text: "Analyse context (evidence, commitments, risk appetite), facilitate an agreed resolution in the room, and record the decision basis" }
+  - { id: d, text: "Adjourn until tempers cool, with no date" }
+answer: [c]
+explanation:
+  correct: "Values conflicts with safety evidence need context analysis, facilitated agreement, and a recorded basis. Silent picks and evidence-free votes both fail."
+  wrong:
+    a: "Majority vote cannot override safety evidence."
+    b: "Silent picks destroy trust and may breach commitments."
+    d: "Adjournment without a path just defers collision."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

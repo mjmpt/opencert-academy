@@ -1,0 +1,16 @@
+id: pmp-q-0139
+exam: pmp
+lang: es
+scenario: "Existen datos históricos de tres integraciones similares y referencias de proveedores. La estimación nueva ignora ambos y usa un número redondo de una reunión."
+question: "¿Qué habilitador se omitió? (Elija una.)"
+options:
+  - { id: a, text: "Establecer la línea base del cronograma" }
+  - { id: b, text: "Utilizar referencias y datos históricos en la estimación" }
+  - { id: c, text: "Estimar tareas del proyecto" }
+  - { id: d, text: "Crear un cronograma del proyecto" }
+explanation:
+  correct: "Utilizar referencias y datos históricos es explícito. Los números redondos de reuniones no portan evidencia."
+  wrong:
+    a: "Basar adivinanzas formaliza el error."
+    c: "Estimar ocurrió, pero sin el habilitador de evidencia."
+    d: "Un cronograma construido sobre adivinanzas las hereda."

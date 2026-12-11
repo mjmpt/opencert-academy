@@ -1,0 +1,16 @@
+id: itil-q-0017
+exam: itil5f
+lang: de
+scenario: "Ein Vertragsterminplan verlangt eine messbare Zusage für jedes Servicelevel. Die Analystin beziehungsweise der Analyst muss den Dokumentnamen eingeben, der vereinbarte Servicelevel zwischen Anbieter und Konsument festhält."
+question: "Geben Sie die Abkürzung der Vereinbarung ein, die Servicelevel festhält: ____"
+options:
+  - { id: a, text: "SLA" }
+  - { id: b, text: "OLA" }
+  - { id: c, text: "UC" }
+  - { id: d, text: "KPI" }
+explanation:
+  correct: "Ein SLA hält die Servicelevel fest, die zwischen einem Serviceanbieter und einem Konsumenten vereinbart wurden."
+  wrong:
+    b: "Eine Operational Level Agreement ist intern zwischen den Teams des Anbieters. Gefragt ist die Konsumentenvereinbarung."
+    c: "Ein Underpinning Contract ist mit einem Lieferanten. Er unterstützt die Konsumentenvereinbarung, ist aber nicht sie."
+    d: "Ein KPI misst Leistung. Das Vereinbarungsdokument ist der SLA."

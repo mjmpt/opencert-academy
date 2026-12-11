@@ -1,0 +1,16 @@
+id: pmp-q-0043
+exam: pmp
+lang: de
+scenario: "Zwei Abteilungen erwarten entgegengesetzte Inbetriebnahmedaten, weil jede bei einem Flurgespräch ein anderes Gerücht hörte."
+question: "Welche Ausrichtungshandlung löst das am schnellsten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bitten Sie die Teams, zwischen den Gerüchten einen Kompromiss zu finden" }
+  - { id: b, text: "Veröffentlichen Sie ein vereinbartes Datum mit der Begründung und bestätigen Sie den Empfang durch beide Abteilungsleitungen" }
+  - { id: c, text: "Warten Sie auf die formale Planfreigabe" }
+  - { id: d, text: "Lassen Sie jede Abteilung zu ihrem eigenen Datum planen" }
+explanation:
+  correct: "Ausrichtung zu einem bestätigten Erwartungswert zu moderieren entfernt die Divergenz. Gerüchte Mittelwerte sind weiterhin falsch."
+  wrong:
+    a: "Kompromiss zwischen Gerüchten landet auf einem Datum, das niemand versprach."
+    c: "Formale Freigaben hinken der Flurwirklichkeit hinterher. Direktes Bestätigen ist schneller."
+    d: "Parallele Daten garantieren Kollision."

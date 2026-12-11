@@ -1,0 +1,16 @@
+id: pmp-q-0202
+exam: pmp
+lang: fr
+scenario: "Une rétrospective produit onze retours d'expérience. Aucun n'est assigné, daté ni vérifié. La même erreur d'estimation se répète à la phase suivante."
+question: "Quels facteurs facilitants d'amélioration continue manquent ?"
+options:
+  - { id: a, text: "Classer les retours dans le dépôt du projet" }
+  - { id: b, text: "Présenter les retours à la clôture" }
+  - { id: c, text: "Utiliser les retours d'expérience : assigner des propriétaires, mettre à jour les processus d'amélioration et mettre à jour les actifs de processus organisationnels" }
+  - { id: d, text: "Tenir davantage de rétrospectives" }
+explanation:
+  correct: "Utiliser des retours d'expérience signifie des propriétaires, des mises à jour de processus et des mises à jour d'actifs organisationnels. Des retours non assignés sont des nécrologies, pas une amélioration."
+  wrong:
+    a: "Classer est un stockage, pas une utilisation."
+    b: "Présenter sans adoption ne change rien."
+    d: "Davantage de rétrospectives sans suivi répète le schéma."

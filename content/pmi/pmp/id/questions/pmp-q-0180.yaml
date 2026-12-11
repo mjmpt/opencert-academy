@@ -1,0 +1,16 @@
+id: pmp-q-0180
+exam: pmp
+lang: id
+scenario: "Tiga perubahan tertunda. Pemangku kepentingan terus bertanya apa terjadi pada milik mereka, disetujui dua minggu lalu tanpa efek terlihat."
+question: "Fasilitator mana menangani kebingungan?"
+options:
+  - { id: a, text: "Komunikasikan status perubahan diusulkan dan implementasikan perubahan disetujui dengan efek terlacak" }
+  - { id: b, text: "Setujui lebih sedikit perubahan" }
+  - { id: c, text: "Sembunyikan perubahan tertunda sampai implementasi" }
+  - { id: d, text: "Biarkan masing masing peminta lacak perubahannya sendiri" }
+explanation:
+  correct: "Mengkomunikasikan status perubahan plus keterlacakan implementasi adalah eksplisit. Persetujuan tak terlihat menghancurkan kepercayaan pada kontrol."
+  wrong:
+    b: "Persetujuan lebih sedikit tidak menjelaskan yang tertunda."
+    c: "Menyembunyikan item tertunda mengulang kebingungan."
+    d: "Pelacakan diri memecah catatan kontrol tunggal."

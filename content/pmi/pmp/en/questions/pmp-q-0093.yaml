@@ -1,0 +1,37 @@
+---
+id: pmp-q-0093
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A benefits review at month six shows the first increment delivered realised savings, funding the next increment. The original plan assumed annual value at closure."
+question: "Which enabler is demonstrated?"
+options:
+  - { id: a, text: "Identify value components" }
+  - { id: b, text: "Verify measurement systems" }
+  - { id: c, text: "Evaluate delivery options" }
+  - { id: d, text: "Assess opportunities to deliver value incrementally" }
+answer: [d]
+explanation:
+  correct: "Delivering value incrementally and harvesting it early is the demonstrated enabler. Early realised value even funds continuation."
+  wrong:
+    a: "Components were identified earlier. The scenario act is incremental delivery."
+    b: "Measurement enabled proof, but the action shown is incremental value delivery."
+    c: "Options evaluation is selection. Value already arrived."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

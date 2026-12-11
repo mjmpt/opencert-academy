@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0011
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants due dates for loaner equipment that sort, filter, and report as real dates."
+question: "Which field type should store the due date?"
+options:
+  - { id: a, text: "Date field" }
+  - { id: b, text: "Free text field" }
+  - { id: c, text: "Auto number field" }
+  - { id: d, text: "Encrypted text field" }
+answer: [a]
+explanation:
+  correct: "Real date fields validate entries and support date comparisons and groupings. Text accepts invalid strings and sorts wrongly."
+  wrong:
+    b: "Text fields accept anything, including invalid dates that later sort and filter incorrectly."
+    c: "Auto number generates sequential numbers, not calendar dates."
+    d: "Encrypted text protects sensitive strings. It is not a date type for reporting."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

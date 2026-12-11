@@ -1,0 +1,15 @@
+id: pmp-q-0162
+exam: pmp
+lang: es
+scenario: "La gobernanza existe en papel pero no contiene métricas de éxito ni umbrales de escalada. Las revisiones narran actividad mientras el proyecto deriva."
+question: "¿Qué dos elementos de gobernanza están ausentes? (Elija dos.)"
+options:
+  - { id: a, text: "Un comité directivo más grande" }
+  - { id: b, text: "Listas de tareas más detalladas" }
+  - { id: c, text: "Métricas de éxito definidas para el proyecto" }
+  - { id: d, text: "Rutas y umbrales de escalada mediante activos de procesos de la organización" }
+explanation:
+  correct: "Las métricas de éxito y los umbrales de escalada son habilitadores explícitos de gobernanza. Comités más grandes y listas de tareas más largas no crean gobernanza de decisiones."
+  wrong:
+    a: "El tamaño del comité no define éxito ni escalada."
+    b: "El detalle de tareas es gestión de entrega, no diseño de gobernanza."

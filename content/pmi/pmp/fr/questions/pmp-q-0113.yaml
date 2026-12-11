@@ -1,0 +1,16 @@
+id: pmp-q-0113
+exam: pmp
+lang: fr
+scenario: "Une solution de livraison exige un hébergement interne plus deux services externes. L'approvisionnement ne planifie que les achats externes et oublie l'approbation de capacité d'hébergement."
+question: "Quel facteur facilitant couvre la lacune ?"
+options:
+  - { id: a, text: "Sélectionner des types de contrats préférés" }
+  - { id: b, text: "Vérifier les objectifs du fournisseur" }
+  - { id: c, text: "Évaluer la performance du fournisseur" }
+  - { id: d, text: "Planifier et gérer la stratégie d'approvisionnement et développer une solution de livraison de bout en bout" }
+explanation:
+  correct: "Développer une solution de livraison signifie que tout le chemin de provisionnement, interne et externe, est planifié comme une stratégie unique."
+  wrong:
+    a: "Les types de contrats sont en aval de la forme de la solution de livraison."
+    b: "La vérification présuppose qu'une solution complète a été achetée."
+    c: "L'évaluation de performance ne peut pas couvrir ce qui n'a jamais été planifié."

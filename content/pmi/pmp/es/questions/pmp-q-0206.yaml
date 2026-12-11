@@ -1,0 +1,16 @@
+id: pmp-q-0206
+exam: pmp
+lang: es
+scenario: "Se afirma mejora continua, pero el registro de mejora no tiene entradas durante dos trimestres mientras defectos se repiten."
+question: "¿Qué señal habilitadora está fracasando? (Elija una.)"
+options:
+  - { id: a, text: "Espere hallazgos de auditoría" }
+  - { id: b, text: "Delegue la mejora solo a auditorías de calidad" }
+  - { id: c, text: "Utilice continuamente lecciones aprendidas y actualice procesos y activos cuando llegue evidencia" }
+  - { id: d, text: "Mejore procesos anualmente" }
+explanation:
+  correct: "La mejora continua es continua. Los registros vacíos durante defectos repetidos muestran que el circuito de utilización está roto."
+  wrong:
+    a: "Las auditorías son episódicas y rezagadas."
+    b: "Las auditorías de calidad contribuyen. No reemplazan la utilización de lecciones."
+    d: "Los ciclos anuales pierden aprendizaje dentro del trimestre."

@@ -1,0 +1,16 @@
+id: pmp-q-0139
+exam: pmp
+lang: de
+scenario: "Historische Daten aus drei ähnlichen Integrationen und Lieferanten Vergleichswerte existieren. Die neue Schätzung ignoriert beide und nutzt eine runde Zahl aus einer Besprechung."
+question: "Welcher Befähiger wurde übersprungen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Den Terminplan baselinen" }
+  - { id: b, text: "Nutzen Sie Vergleichswerte und historische Daten beim Schätzen" }
+  - { id: c, text: "Projektaufgaben schätzen" }
+  - { id: d, text: "Einen Projektterminplan schaffen" }
+explanation:
+  correct: "Vergleichswerte und historische Daten zu nutzen ist explizit. Runde Besprechungszahlen tragen keine Belege."
+  wrong:
+    a: "Schätzungen zu baselinen formalisiert Fehler."
+    c: "Schätzen geschah, aber ohne den Belegbefähiger."
+    d: "Ein auf Vermutungen gebauter Terminplan erbt sie."

@@ -1,0 +1,15 @@
+id: pmp-q-0216
+exam: pmp
+lang: es
+scenario: "Un cambio tecnológico (una plataforma nueva madura) podría volver obsoleta la pila elegida dentro del horizonte del proyecto."
+question: "¿Qué dos respuestas evalúan mejor el cambio externo? (Elija dos.)"
+options:
+  - { id: a, text: "Explore el cambio tecnológico y evalúe el impacto en arquitectura, habilidades y cronograma" }
+  - { id: b, text: "Priorice elementos de la cartera por exposición a la obsolescencia y protección de resultados comprometidos" }
+  - { id: c, text: "Cambie de pila de inmediato sin evaluación" }
+  - { id: d, text: "Ignore la evaluación tecnológica porque el plan tiene línea base" }
+explanation:
+  correct: "Explorar más respuesta de cartera priorizada por exposición es el patrón habilitador. Cambiar apresuradamente e ignorar protegido por línea base omiten ambos la evaluación."
+  wrong:
+    c: "Cambiar de inmediato sin análisis de impacto intercambia riesgo conocido por riesgo desconocido."
+    d: "Las líneas base no derogan el movimiento tecnológico."

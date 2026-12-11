@@ -1,0 +1,16 @@
+id: pmp-q-0001
+exam: pmp
+lang: it
+scenario: "Un progetto ospedaliero di programmazione ha tre presentazioni in circolazione. Lo sponsor definisce il successo come meno slot vuoti, i responsabili delle cliniche come code telefoniche più brevi e i chirurghi come tempo operatorio protetto. Una funzionalità proposta di prenotazione self service divide il gruppo direttivo."
+question: "Cosa deve fare per primo il responsabile del progetto per sviluppare una visione comune? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Scrivere una unica dichiarazione di visione condivisa con gli stakeholder chiave, verificarla rispetto alle decisioni pendenti e mantenerla corrente man mano che le priorità cambiano" }
+  - { id: b, text: "Adottare la presentazione dello sponsor come visione perché lo sponsor finanzia il progetto" }
+  - { id: c, text: "Interrogare i team e mediare le tre definizioni in una frase di compromesso unica" }
+  - { id: d, text: "Lanciare la funzionalità di prenotazione e lasciare che l'uso dimostri la visione" }
+explanation:
+  correct: "Una visione comune si costruisce con gli stakeholder chiave, si promuove, si mantiene corrente e si verifica rispetto alle decisioni vive. La proprietà condivisa batte una presentazione di una sola parte o un compromesso mediato."
+  wrong:
+    b: "L'autorità dello sponsor conta, ma una visione imposta da una presentazione non è condivisa e non guiderà decisioni contestate."
+    c: "Mediare le definizioni nasconde il conflitto invece di risolvere cosa significa successo."
+    d: "Lanciare funzionalità prima dell'allineamento spende denaro su una direzione contestata."

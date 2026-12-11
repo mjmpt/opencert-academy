@@ -1,0 +1,17 @@
+---
+id: itil-q-0039
+exam: itil5f
+lang: fr
+scenario: "Un fournisseur a des pratiques fortes et une chaîne de valeur affairée, mais aucun principe directeur dans les décisions et aucun seuil de gouvernance. Des outils dupliqués se multiplient et les risques surgissent tard."
+question: "Quelles composantes du système de valeur manquent ou sont faibles ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Les pratiques de gestion, puisque des outils existent" }
+  - { id: b, text: "Les principes directeurs et la gouvernance, qui dirigent les décisions et fixent les règles et les seuils dans lesquels la chaîne opère" }
+  - { id: c, text: "L'amélioration continue seulement, puisque l'apprentissage est facultatif" }
+  - { id: d, text: "Aucune. Les pratiques seules composent le système de valeur" }
+explanation:
+  correct: "Sans principes directeurs, les décisions manquent de direction, et sans gouvernance il n'y a ni règles convenues, ni seuils, ni parcours d'escalade. Les pratiques ne peuvent remplacer ni l'un ni l'autre."
+  wrong:
+    a: "Les outils relèvent des pratiques et des dimensions. Leur présence ne couvre ni les principes ni la gouvernance."
+    c: "L'apprentissage compte, mais les défauts immédiats sont la direction et le contrôle."
+    d: "Le système de valeur a cinq composantes. Les pratiques en sont une."

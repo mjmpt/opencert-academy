@@ -1,0 +1,15 @@
+id: pmp-q-0140
+exam: pmp
+lang: pt-br
+scenario: "A gestão do cronograma está falhando porque cada equipe mantém datas privadas e marcos compartilhados deslizam silenciosamente."
+question: "Quais duas ações reconstruem o controle de cronograma? (Escolha duas.)"
+options:
+  - { id: a, text: "Consolidar um cronograma único, com dependências e marcos compartilhados, baselineado sob controle de mudanças" }
+  - { id: b, text: "Coordenar o cronograma com outros projetos e compromissos de operações" }
+  - { id: c, text: "Deixar cada equipe publicar datas privadas" }
+  - { id: d, text: "Remover marcos para reduzir pressão" }
+explanation:
+  correct: "Um cronograma consolidado baselineado mais coordenação com vizinhos é a disciplina. Datas privadas e remoção de marcos escondem o deslize em vez de gerenciá-lo."
+  wrong:
+    c: "Datas privadas recriam o deslize silencioso."
+    d: "Remover marcos remove os pontos de controle."

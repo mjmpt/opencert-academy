@@ -1,0 +1,37 @@
+---
+id: cka-q-0082
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "kubectl describe node shows DiskPressure True with a fresh transition."
+question: "What should the administrator inspect first on that node?"
+options:
+  - { id: a, text: "Ingress TLS certificates" }
+  - { id: b, text: "Disk usage sources: images, logs, and node filesystem pressure" }
+  - { id: c, text: "Service selectors in other namespaces" }
+  - { id: d, text: "HPA target percentages" }
+answer: [b]
+explanation:
+  correct: "DiskPressure conditions direct investigation to node disk consumers and kubelet garbage collection state."
+  wrong:
+    a: "Edge certificates do not explain node disk conditions."
+    c: "Selectors in unrelated namespaces do not consume node disk."
+    d: "Autoscaling targets do not free node filesystem space."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

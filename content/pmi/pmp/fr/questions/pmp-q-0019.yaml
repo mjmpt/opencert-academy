@@ -1,0 +1,16 @@
+id: pmp-q-0019
+exam: pmp
+lang: fr
+scenario: "Une équipe nouvellement formée démarre un projet de version. Les membres demandent qui décide quoi, à quoi ressemble le bon travail et comment le responsable les soutiendra."
+question: "Quelles actions de leadership répondent le mieux d'abord ?"
+options:
+  - { id: a, text: "Laisser les rôles émerger organiquement pendant le premier trimestre" }
+  - { id: b, text: "Assigner les tâches en silence et revoir le produit mensuellement" }
+  - { id: c, text: "Établir des attentes au niveau de l'équipe, clarifier les rôles et responsabilités et soutenir des compétences et perspectives variées" }
+  - { id: d, text: "Publier seulement l'échéance" }
+explanation:
+  correct: "Diriger l'équipe de projet inclut d'établir des attentes, de clarifier les rôles et de soutenir des expériences variées. Ces réponses orientent vite une nouvelle équipe."
+  wrong:
+    a: "Une émergence organique gaspille la période de formation."
+    b: "Une assignation silencieuse sans attentes crée du retravail."
+    d: "Une échéance seule ne répond à aucune de leurs questions."

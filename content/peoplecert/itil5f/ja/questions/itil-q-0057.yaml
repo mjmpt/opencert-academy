@@ -1,0 +1,16 @@
+id: itil-q-0057
+exam: itil5f
+lang: ja
+scenario: "指標テンプレートでは、プラクティスの成功を示す指標を、生の指標自体と並んだ用語で求めています。"
+question: "プラクティス成功要因におけるメトリックとペアになる用語を入力してください: ____"
+options:
+  - { id: a, text: "Critical success factor" }
+  - { id: b, text: "Incident" }
+  - { id: c, text: "Prototype" }
+  - { id: d, text: "Warranty" }
+explanation:
+  correct: "メトリックとは測定です。重要成功要因とは、プラクティスの目的が達成されていることを示す条件または指標です。"
+  wrong:
+    b: "インシデントとは運用上の失敗イベントであり、成功指標ではありません。"
+    c: "プロトタイプは設計を証明します。プラクティス指標の用語ではありません。"
+    d: "Warrantyはサービスの保証に関します。メトリックとペアになる用語は重要成功要因です。"

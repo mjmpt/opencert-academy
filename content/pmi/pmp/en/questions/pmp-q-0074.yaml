@@ -1,0 +1,37 @@
+---
+id: pmp-q-0074
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Complexity and magnitude are assessed as high: forty suppliers, three regulators, volatile demand. The manager proposes a single detailed predictive plan for everything."
+question: "What is wrong with the assessment response?"
+options:
+  - { id: a, text: "Complexity means no plan is possible" }
+  - { id: b, text: "Suppliers should each make independent plans" }
+  - { id: c, text: "Nothing. Predictive plans scale indefinitely" }
+  - { id: d, text: "High complexity argues for an integrated plan that selects approaches per component, sequences dependencies, and keeps subsidiary plans consolidated" }
+answer: [d]
+explanation:
+  correct: "Assess needs, complexity, and magnitude, then recommend an approach. High complexity needs an integrated plan with tailored approaches and consolidated dependency management."
+  wrong:
+    a: "No plan abandons integration."
+    b: "Independent supplier plans recreate integration failure."
+    c: "One rigid plan shatters on volatile edges."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

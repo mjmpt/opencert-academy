@@ -1,0 +1,16 @@
+id: pmp-q-0044
+exam: pmp
+lang: fr
+scenario: "Les attentes ont été alignées au lancement. Huit mois plus tard, les attentes des utilisateurs ont dérivé vers des fonctionnalités que le projet a retirées du périmètre au mois deux, poussées par le marketing du fournisseur."
+question: "Que doit faire le responsable ?"
+options:
+  - { id: a, text: "Blâmer les utilisateurs de n'avoir pas lu le périmètre" }
+  - { id: b, text: "Réaligner les attentes avec des preuves actuelles sur le périmètre et les résultats, par une discussion avec les parties prenantes touchées" }
+  - { id: c, text: "Réajouter en silence les fonctionnalités retirées du périmètre" }
+  - { id: d, text: "Renvoyer les utilisateurs aux diapositives originales du lancement" }
+explanation:
+  correct: "Les attentes dérivent et exigent un alignement répété. Des discussions sur des preuves actuelles réinitialisent la réalité du périmètre sans blâme."
+  wrong:
+    a: "Le blâme arrête l'écoute et abandonne l'alignement."
+    c: "Réajouter en silence enfreint la discipline de la base de référence."
+    d: "D'anciennes diapositives ne répondent pas aux attentes actuelles."

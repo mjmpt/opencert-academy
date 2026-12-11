@@ -1,0 +1,16 @@
+id: pmp-q-0122
+exam: pmp
+lang: fr
+scenario: "Les variations sont surveillées, mais personne ne travaille avec le processus de gouvernance quand les prévisions franchissent la tolérance. Le reporting continue pendant que les décisions stagnent."
+question: "Quel facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Planifier le suivi des dépenses" }
+  - { id: b, text: "Quantifier la contingence" }
+  - { id: c, text: "Surveiller les variations financières et travailler avec le processus de gouvernance sur les réponses" }
+  - { id: d, text: "Gérer seul les réserves financières" }
+explanation:
+  correct: "La surveillance doit se relier à une action de gouvernance. Des données sans décisions sont un tableau de bord coûteux."
+  wrong:
+    a: "Le suivi consigne le mouvement. La gouvernance agit dessus."
+    b: "La quantification était l'étape antérieure. La réponse manque."
+    d: "Des réserves sans décisions de gouvernance dérivent toujours."

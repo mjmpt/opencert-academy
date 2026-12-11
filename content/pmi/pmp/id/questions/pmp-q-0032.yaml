@@ -1,0 +1,16 @@
+id: pmp-q-0032
+exam: pmp
+lang: id
+scenario: "Setelah dua janji ditepati soal jawaban kompensasi, petani mengangkat kekhawatiran banjir dalam lokakarya alih alih melalui pers lokal. Kehadiran pembuat keputusan membaik."
+question: "Fasilitator mana ditunjukkan?"
+options:
+  - { id: a, text: "Bangun kepercayaan dan pengaruhi pemangku kepentingan untuk capai tujuan proyek" }
+  - { id: b, text: "Analisis pemangku kepentingan" }
+  - { id: c, text: "Kategorikan pemangku kepentingan" }
+  - { id: d, text: "Rencanakan komunikasi" }
+explanation:
+  correct: "Kepercayaan dibangun melalui janji ditepati adalah memengaruhi pemangku kepentingan menuju tujuan proyek. Perubahan perilaku (mengangkat kekhawatiran langsung) adalah buktinya."
+  wrong:
+    b: "Analisis adalah pekerjaan dasar sebelumnya. Skenario menunjukkan hasilnya: kepercayaan dalam tindakan."
+    c: "Kategorisasi adalah klasifikasi. Ini adalah pengaruh tercapai."
+    d: "Perencanaan komunikasi mendukungnya, tetapi kepercayaan adalah fasilitator bernama."

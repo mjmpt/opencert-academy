@@ -1,0 +1,16 @@
+id: pmp-q-0039
+exam: pmp
+lang: pt-br
+scenario: "Cinquenta partes interessadas estão listadas sem hierarquia. O gerente precisa priorizar workshops este mês."
+question: "Qual primeiro passo alinha expectativas com eficiência?"
+options:
+  - { id: a, text: "Perguntar ao patrocinador quem importa" }
+  - { id: b, text: "Categorizar as partes interessadas e identificar suas expectativas" }
+  - { id: c, text: "Reservar a maior sala disponível" }
+  - { id: d, text: "Publicar o plano do projeto a todos" }
+explanation:
+  correct: "Alinhar expectativas das partes interessadas começa categorizando-as e identificando o que cada uma espera, para que o esforço de alinhamento mire diferenças reais."
+  wrong:
+    a: "A opinião do patrocinador complementa, mas não substitui, a categorização e o trabalho com expectativas."
+    c: "O tamanho da sala não alinha nada."
+    d: "Publicar planos difunde sem alinhar."

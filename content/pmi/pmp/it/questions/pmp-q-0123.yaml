@@ -1,0 +1,16 @@
+id: pmp-q-0123
+exam: pmp
+lang: it
+scenario: "Un progetto detiene riserva di gestione trattenuta dallo sponsor per ignoti ignoti, separata dalla contingenza per rischi noti."
+question: "Quale gestione è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ignorare le riserve fino alla chiusura" }
+  - { id: b, text: "Spendere indifferentemente qualsiasi riserva su qualsiasi sforamento" }
+  - { id: c, text: "Usare la contingenza per rischi identificati sotto controllo di progetto e attingere alla riserva di gestione solo tramite governance dello sponsor per lavoro imprevisto" }
+  - { id: d, text: "Rilasciare entrambe le riserve nei budget dei team all'inizio" }
+explanation:
+  correct: "I tipi di riserva differiscono per scopo e autorità. La contingenza copre rischi noti. La riserva di gestione necessita approvazione di governance per ambito imprevisto."
+  wrong:
+    a: "Ignorare le riserve spreca il loro scopo."
+    b: "La spesa interscambiabile distrugge entrambi i controlli."
+    d: "Il rilascio anticipato rimuove la protezione per cui esistono le riserve."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0035
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two stakeholder groups demand opposite designs, each with legitimate grounds. The project objective can satisfy one fully or both partially."
+question: "Which engagement action fits the ECO?"
+options:
+  - { id: a, text: "Escalate without analysis to the sponsor" }
+  - { id: b, text: "Pick the louder group and inform the other" }
+  - { id: c, text: "Optimise alignment among stakeholder needs, expectations, and project objectives with an explicit trade-off" }
+  - { id: d, text: "Delay the decision until consensus emerges naturally" }
+answer: [c]
+explanation:
+  correct: "Optimising alignment is explicit negotiation against objectives. A documented trade-off beats volume politics, drift, or blind escalation."
+  wrong:
+    a: "Escalation without the mapped trade-off wastes sponsor judgement."
+    b: "Loudness is not legitimacy."
+    d: "Natural consensus on opposite demands does not emerge."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

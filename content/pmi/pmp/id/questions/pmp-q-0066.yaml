@@ -1,0 +1,15 @@
+id: pmp-q-0066
+exam: pmp
+lang: id
+scenario: "Program terdistribusi membutuhkan reset komunikasi setelah dependensi terlewat menyebabkan penundaan dua minggu."
+question: "Dua tindakan mana terbaik mereset komunikasi? (Pilih dua.)"
+options:
+  - { id: a, text: "Kirim email all hands harian ke semua orang" }
+  - { id: b, text: "Larang saluran informal seluruhnya" }
+  - { id: c, text: "Petakan audiens ke keputusan yang mereka miliki dan beri masing masing saluran dan irama cocok keputusan itu" }
+  - { id: d, text: "Ciptakan satu log keputusan bersama dengan pemilik dan tanggal yang bersama pengarahan mengganti pengetahuan koridor" }
+explanation:
+  correct: "Pemetaan audiens ke keputusan plus log keputusan bersama menciptakan komunikasi dua arah tertarget. Siaran harian mereproduksi derau, dan melarang saluran informal menghilangkan sinyal berguna tanpa menggantinya."
+  wrong:
+    a: "Email all hands harian adalah pola derau yang menyebabkan overload."
+    b: "Larangan mendorong komunikasi ke bawah tanah bukan menstrukturkannya."

@@ -1,0 +1,15 @@
+id: pmp-q-0110
+exam: pmp
+lang: pt-br
+scenario: "Uma estratégia de compras precisa cobrir uma construção de plataforma (núcleo estável) mais suporte a surtos (demanda volátil)."
+question: "Quais duas seleções cabem melhor? (Escolha duas.)"
+options:
+  - { id: a, text: "Preço fixo para suporte a surtos, com quantidades estimadas" }
+  - { id: b, text: "Custo mais taxa, sem relatórios, para ambos" }
+  - { id: c, text: "Preço fixo para a construção estável da plataforma, contra uma especificação congelada" }
+  - { id: d, text: "Tempo e materiais, com taxa de backlog limitada, para suporte a surtos" }
+explanation:
+  correct: "Corresponder a forma do contrato à estabilidade do escopo é a disciplina de seleção. Precificar fixo surtos voláteis convida a inchamento ou disputas, e custo mais taxa sem relatórios remove o controle."
+  wrong:
+    a: "Preço fixo de surto precifica a incerteza punitivamente."
+    b: "Custo mais taxa sem relatórios remove a proteção do comprador."

@@ -1,0 +1,16 @@
+id: pmp-q-0143
+exam: pmp
+lang: es
+scenario: "Un cronograma tiene línea base, y luego las fechas se mueven semanalmente sin registros de cambio. Los informes de varianza se vuelven sin sentido."
+question: "¿Qué habilitador se violó? (Elija una.)"
+options:
+  - { id: a, text: "Coordinar con operaciones" }
+  - { id: b, text: "Establecer la línea base del cronograma y ejecutar el plan de gestión del cronograma bajo control de cambios" }
+  - { id: c, text: "Crear el cronograma" }
+  - { id: d, text: "Estimar tareas" }
+explanation:
+  correct: "La línea base más la ejecución gestionada mantiene significativa la varianza. Los movimientos sin registrar disuelven la línea base."
+  wrong:
+    a: "La coordinación es separada de la disciplina de línea base."
+    c: "La creación ocurrió. El control fracasó."
+    d: "Las estimaciones existían. La gobernanza del cambio fracasó."

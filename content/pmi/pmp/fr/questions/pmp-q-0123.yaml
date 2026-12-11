@@ -1,0 +1,16 @@
+id: pmp-q-0123
+exam: pmp
+lang: fr
+scenario: "Un projet détient une réserve de gestion détenue par le commanditaire pour les inconnus inconnus, séparée de la contingence pour les risques connus."
+question: "Quel traitement est correct ?"
+options:
+  - { id: a, text: "Ignorer les réserves jusqu'à la clôture" }
+  - { id: b, text: "Dépenser l'une ou l'autre réserve de façon interchangeable sur tout dépassement" }
+  - { id: c, text: "Utiliser la contingence pour des risques identifiés sous contrôle du projet, et ne puiser dans la réserve de gestion que par la gouvernance du commanditaire pour un travail imprévu" }
+  - { id: d, text: "Libérer les deux réserves dans les budgets des équipes dès le départ" }
+explanation:
+  correct: "Les types de réserves diffèrent par le but et l'autorité. La contingence couvre des risques connus. La réserve de gestion exige l'approbation de la gouvernance pour un périmètre imprévu."
+  wrong:
+    a: "Ignorer des réserves gaspille leur but."
+    b: "Une dépense interchangeable détruit les deux contrôles."
+    d: "Une libération précoce retire la protection pour laquelle les réserves existent."

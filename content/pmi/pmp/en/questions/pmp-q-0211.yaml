@@ -1,0 +1,37 @@
+---
+id: pmp-q-0211
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Impact evaluation determines that finance staff need two weeks of parallel running, or month-end close fails."
+question: "What should happen to the project?"
+options:
+  - { id: a, text: "Shorten parallel running to one day for schedule purity" }
+  - { id: b, text: "Determine required actions from the impact evaluation and incorporate parallel running into plans" }
+  - { id: c, text: "Ignore finance because the system is ready" }
+  - { id: d, text: "Ask finance to absorb close risk silently" }
+answer: [b]
+explanation:
+  correct: "Required actions from impact evaluation belong in the plan. Ignoring a month-end failure mode trades date purity for operational breakage."
+  wrong:
+    a: "One day of parallel running cannot validate close."
+    c: "System readiness without finance readiness is not readiness."
+    d: "Silent absorption transfers project risk to a critical process."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

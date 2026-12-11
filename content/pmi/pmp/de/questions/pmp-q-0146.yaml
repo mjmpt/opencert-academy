@@ -1,0 +1,16 @@
+id: pmp-q-0146
+exam: pmp
+lang: de
+scenario: "Statusberichte zeigen Prozent fertig, kopiert aus Meinungen der Aufgabenverantwortlichen. Finanzprognosen widersprechen Lieferbehauptungen wöchentlich."
+question: "Welcher Statusbefähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Aktuellen Fortschritt bewerten" }
+  - { id: b, text: "Benötigte Artefakte maßschneidern" }
+  - { id: c, text: "Entwickeln Sie Projektmaße und Analyse mit Abstimmung zu Finanz und Lieferbelegen" }
+  - { id: d, text: "Projektstatus kommunizieren" }
+explanation:
+  correct: "Status zu evaluieren beginnt mit Maßen, Analyse und Abstimmung. Meinungs Prozent fertig stimmt zu nichts ab."
+  wrong:
+    a: "Fortschrittsbewertung braucht zuerst vertrauenswürdige Maße."
+    b: "Artefakt Maßschneiderung behebt die Messgültigkeit nicht."
+    d: "Nicht abgestimmte Zahlen zu kommunizieren verbreitet Verwirrung schneller."

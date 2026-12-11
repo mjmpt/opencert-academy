@@ -1,0 +1,16 @@
+id: pmp-q-0205
+exam: pmp
+lang: de
+scenario: "Eine Lessons Learned Prüfung identifiziert, Lieferantenstatusbesprechungen verschwenden zwei Tage monatlich. Das Prozessupdate entfernt eine Besprechung und delegiert Berichterstattung asynchron. Ersparnisse werden im nächsten Quartal gemessen."
+question: "Welche Befähigerkette wird gezeigt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Halten Sie eine Retrospektive ab" }
+  - { id: b, text: "Heften Sie die Lektion ab" }
+  - { id: c, text: "Stellen Sie die Lektion beim Abschluss vor" }
+  - { id: d, text: "Nutzen Sie gelernte Lektionen in aktualisierten Prozessen, mit gemessener Wirkung, die in organisatorische Vermögen einfließt" }
+explanation:
+  correct: "Die volle Kette ist Nutzung: Lektion zu Prozessänderung zu gemessener Wirkung zu Vermögensaktualisierung."
+  wrong:
+    a: "Eine Retrospektive allein ändert keinen Prozess."
+    b: "Abheften speichert die Einsicht, ohne sie anzuwenden."
+    c: "Vorstellung kommuniziert. Nutzung verbessert."

@@ -1,0 +1,16 @@
+id: pmp-q-0151
+exam: pmp
+lang: de
+scenario: "Artefakte wurden bei der Planung perfekt maßgeschneidert: minimaler Satz, richtige Formate. Mitten im Projekt macht eine Aufsichtsforderung die Hälfte des Satzes obsolet."
+question: "Welcher Befähiger reagiert? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Hören Sie unter Druck auf, Artefakte zu pflegen" }
+  - { id: b, text: "Bewerten Sie kontinuierlich die Wirksamkeit der Artefaktverwaltung und schneidern Sie neu, wenn sich Bedürfnisse ändern" }
+  - { id: c, text: "Verteidigen Sie die ursprüngliche Maßschneiderung als Disziplin" }
+  - { id: d, text: "Fügen Sie die Aufsichtsartefakte informell per E-Mail hinzu" }
+explanation:
+  correct: "Die Wirksamkeit der Artefakte kontinuierlich zu bewerten ist explizit. Maßschneiderung ist eine lebende Entscheidung und kein Fossil aus der Planungszeit."
+  wrong:
+    a: "Aufgabe unter Druck zerstört Statusbelege."
+    c: "Obsolete Sätze zu verteidigen opfert Compliance."
+    d: "Informelle E-Mail Artefakte scheitern an Zugänglichkeit und Prüfung."

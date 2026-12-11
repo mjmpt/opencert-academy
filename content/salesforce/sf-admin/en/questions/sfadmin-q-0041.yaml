@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0041
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Pricing discussion in a public group is visible to the entire org."
+question: "Which group setting fits sensitive project collaboration?"
+options:
+  - { id: a, text: "Public group open to the org" }
+  - { id: b, text: "Org wide announcement feed" }
+  - { id: c, text: "Customer community space" }
+  - { id: d, text: "Private group with named owner and restricted membership" }
+answer: [d]
+explanation:
+  correct: "Private groups restrict visibility to members, matching sensitive collaboration needs."
+  wrong:
+    a: "Public groups are org visible by design. That is the leak."
+    b: "Announcement feeds broadcast widely, opposite of sensitive handling."
+    c: "Customer spaces share externally, widening exposure further."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

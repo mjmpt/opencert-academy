@@ -1,0 +1,16 @@
+id: pmp-q-0041
+exam: pmp
+lang: id
+scenario: "Pemangku kepentingan mengharapkan pengarahan pribadi mingguan. Proyek dapat menawarkan dasbor dan forum bulanan. Pemangku kepentingan merasa diturunkan dan tidak terlibat."
+question: "Respons mana terbaik menyelaraskan ekspektasi?"
+options:
+  - { id: a, text: "Fasilitasi diskusi, jelaskan kendala, dan sepakati tingkat keterlibatan yang tetap memenuhi kebutuhan keputusan pemangku kepentingan" }
+  - { id: b, text: "Eskalasi tuntutan pemangku kepentingan ke sponsor sebagai tidak masuk akal" }
+  - { id: c, text: "Berhenti melibatkan pemangku kepentingan ini" }
+  - { id: d, text: "Setujui pengarahan pribadi tetap dan diam diam lewatkan" }
+explanation:
+  correct: "Keselarasan ekspektasi dinegosiasikan. Tingkat disepakati jujur yang melayani kebutuhan keputusan mempertahankan keterlibatan lebih baik daripada janji palsu."
+  wrong:
+    b: "Melabeli tuntutan tidak masuk akal menghindari percakapan keselarasan."
+    c: "Tidak terlibat kehilangan pemangku kepentingan yang masih dibutuhkan proyek."
+    d: "Kesepakatan palsu menghancurkan kepercayaan ketika ditemukan."

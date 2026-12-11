@@ -1,0 +1,15 @@
+id: pmp-q-0121
+exam: pmp
+lang: id
+scenario: "Tinjauan keuangan harus antisipasi masalah dua kuartal ke depan pada proyek berat harga tetap."
+question: "Dua praktik mana terbaik mengantisipasi tantangan keuangan? (Pilih dua.)"
+options:
+  - { id: a, text: "Lacak tingkat bakar cadangan terhadap terwujudnya risiko" }
+  - { id: b, text: "Tunggu faktur mengungkap kelebihan" }
+  - { id: c, text: "Asumsikan anggaran disetujui menyerap semua varians" }
+  - { id: d, text: "Ramalkan biaya dikomitmenkan dan eksposur per kontrak, bukan hanya jumlah terbelanja" }
+explanation:
+  correct: "Eksposur komitmen dan tingkat bakar cadangan adalah indikator utama. Menunggu faktur adalah tertinggal, dan asumsi penyerapan anggaran menyembunyikan kelebihan perkiraan."
+  wrong:
+    b: "Faktur mengungkap kerusakan setelah komitmen."
+    c: "Asumsi penyerapan menonaktifkan peramalan."

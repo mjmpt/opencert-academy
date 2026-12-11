@@ -1,0 +1,16 @@
+id: pmp-q-0167
+exam: pmp
+lang: it
+scenario: "Le soglie di escalation esistono, ma una violazione di costo doppia rispetto alla soglia è gestita localmente per mesi perché nessuno vuole innescare il forum."
+question: "Quale difetto di governance rivela questo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gli sponsor preferiscono sorprese" }
+  - { id: b, text: "Soglie senza cultura di enforcement e doveri di reporting non governano" }
+  - { id: c, text: "Le soglie sono troppo precise" }
+  - { id: d, text: "La gestione locale è sempre decentralizzazione funzionante" }
+explanation:
+  correct: "La governance è struttura più regole più doveri di reporting ed etica che fanno mordere le soglie. Soglie non applicate sono decorazione."
+  wrong:
+    a: "Le sorprese distruggono fiducia dello sponsor e valore di previsione."
+    c: "La precisione non è il difetto. Il mancato uso lo è."
+    d: "La violazione occultata non è autorità delegata."

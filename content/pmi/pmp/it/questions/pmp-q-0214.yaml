@@ -1,0 +1,16 @@
+id: pmp-q-0214
+exam: pmp
+lang: it
+scenario: "Un concorrente lancia un equivalente più economico. Le previsioni di domanda per il prodotto del progetto cadono nettamente entro un mese."
+question: "Quale risposta abilitante è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Tagliare tutta la qualità per eguagliare il prezzo" }
+  - { id: b, text: "Attendere la review strategica annuale" }
+  - { id: c, text: "Valutare l'impatto di mercato su ambito e backlog, dare priorità alle opzioni di risposta e riesaminare continuamente man mano che il mercato si muove" }
+  - { id: d, text: "Continuare immutato l'ambito originale" }
+explanation:
+  correct: "Valutazione impatto di mercato e prioritizzazione backlog è l'abilitante esplicito. Ambito immutato in un mercato mosso distrugge la credibilità del caso di valore."
+  wrong:
+    a: "Tagliare la qualità gareggia al ribasso senza analisi."
+    b: "La cadenza annuale manca movimento mensile di mercato."
+    d: "Ambito immutato assume che il mercato sia rimasto fermo."

@@ -1,0 +1,16 @@
+id: pmp-q-0019
+exam: pmp
+lang: it
+scenario: "Un team di nuova formazione avvia un progetto di release. I membri chiedono chi decide cosa, cosa significhi bene e come il responsabile li supporterà."
+question: "Quali azioni di leadership rispondono al meglio per prime? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Lasciare che i ruoli emergono organicamente nel primo trimestre" }
+  - { id: b, text: "Assegnare i compiti silenziosamente e riesaminare l'output mensilmente" }
+  - { id: c, text: "Stabilire aspettative a livello di team, chiarire ruoli e responsabilità e supportare competenze e prospettive varie" }
+  - { id: d, text: "Pubblicare solo la scadenza" }
+explanation:
+  correct: "Guidare il team di progetto include stabilire aspettative, chiarire i ruoli e supportare esperienze varie. Queste risposte orientano rapidamente un nuovo team."
+  wrong:
+    a: "L'emergenza organica spreca il periodo di formazione."
+    b: "L'assegnazione silenziosa senza aspettative crea rifacimenti."
+    d: "Una scadenza da sola non risponde a nessuna delle loro domande."

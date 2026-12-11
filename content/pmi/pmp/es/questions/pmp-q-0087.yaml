@@ -1,0 +1,16 @@
+id: pmp-q-0087
+exam: pmp
+lang: es
+scenario: "Una descomposición del alcance para un sistema de clínica se detiene a nivel de departamento. Las estimaciones de trabajo a esa altitud son inútiles."
+question: "¿Qué habilitador está incompleto? (Elija una.)"
+options:
+  - { id: a, text: "Gestionar compras" }
+  - { id: b, text: "Descomponer el alcance en componentes manejables" }
+  - { id: c, text: "Definir el alcance" }
+  - { id: d, text: "Obtener acuerdo" }
+explanation:
+  correct: "Descomponer el alcance hasta componentes manejables y estimables es el habilitador. Las cajas a nivel de departamento no pueden estimarse ni asignarse."
+  wrong:
+    a: "Las compras siguen a la definición manejable del alcance."
+    c: "La definición ocurrió ampliamente. La brecha es la profundidad de descomposición."
+    d: "Acordar un alcance vago acuerda vaguedad."

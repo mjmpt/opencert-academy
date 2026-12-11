@@ -1,0 +1,16 @@
+id: pmp-q-0143
+exam: pmp
+lang: fr
+scenario: "Un calendrier est mis en base de référence, puis les dates bougent chaque semaine sans enregistrements de changement. Les rapports de variance deviennent dénués de sens."
+question: "Quel facteur facilitant a été enfreint ?"
+options:
+  - { id: a, text: "Coordonner avec les opérations" }
+  - { id: b, text: "Mettre le calendrier en base de référence et exécuter le plan de gestion du calendrier sous contrôle des changements" }
+  - { id: c, text: "Créer le calendrier" }
+  - { id: d, text: "Estimer les tâches" }
+explanation:
+  correct: "Une mise en base de référence plus une exécution gérée gardent la variance significative. Des déplacements non consignés dissolvent la base de référence."
+  wrong:
+    a: "La coordination est séparée de la discipline de base de référence."
+    c: "La création a eu lieu. Le contrôle a échoué."
+    d: "Les estimations existaient. La gouvernance du changement a échoué."

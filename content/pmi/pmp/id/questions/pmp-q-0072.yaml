@@ -1,0 +1,16 @@
+id: pmp-q-0072
+exam: pmp
+lang: id
+scenario: "Proyek stabil, dipahami baik, dan didanai lingkup tetap. Proyek lain menghadapi perubahan persyaratan mingguan dari pengguna. Proyek ketiga memadukan inti stabil dengan fitur tepi volatil."
+question: "Pendekatan pengembangan mana cocok masing masing?"
+options:
+  - { id: a, text: "Agile, predictive, hybrid" }
+  - { id: b, text: "Predictive, adaptive/agile, hybrid" }
+  - { id: c, text: "Hybrid, predictive, agile" }
+  - { id: d, text: "Predictive, hybrid, agile" }
+explanation:
+  correct: "Lingkup tetap stabil cocok predictive. Perubahan mingguan cocok adaptive/agile. Inti stabil dengan tepi volatil adalah kasus hybrid klasik."
+  wrong:
+    a: "Urutan terbalik untuk dua pertama."
+    c: "Hybrid di tengah salah menempatkan kasus volatil murni."
+    d: "Agile murni untuk kasus campuran membuang efisiensi inti stabil."

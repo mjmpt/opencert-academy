@@ -1,0 +1,37 @@
+---
+id: pmp-q-0079
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project must choose how work will be executed: single vendor, internal teams, or a mix with phased handover."
+question: "Which enabler covers this choice?"
+options:
+  - { id: a, text: "Collect and analyse data" }
+  - { id: b, text: "Recommend a project execution strategy" }
+  - { id: c, text: "Assess project needs, complexity, and magnitude" }
+  - { id: d, text: "Create the schedule" }
+answer: [b]
+explanation:
+  correct: "Recommending an execution strategy is the named enabler for how delivery is organised and sequenced."
+  wrong:
+    a: "Data analysis supports but does not constitute the strategy decision."
+    c: "Assessment informs the choice. The choice itself is execution strategy."
+    d: "Schedules follow strategy."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

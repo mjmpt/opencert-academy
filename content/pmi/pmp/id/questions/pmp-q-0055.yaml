@@ -1,0 +1,16 @@
+id: pmp-q-0055
+exam: pmp
+lang: id
+scenario: "Insinyur senior mengundurkan diri di tengah proyek. Banyak pengetahuan desain hanya ada di kepalanya dan utas chat."
+question: "Tindakan transfer pengetahuan mana datang dulu?"
+options:
+  - { id: a, text: "Batasi aksesnya untuk percepat keluarnya" }
+  - { id: b, text: "Identifikasi pengetahuan kritis bagi proyek, kumpulkan dari insinyur dan artefak, dan pupuk transfer sebelum ia pergi" }
+  - { id: c, text: "Rekrut pengganti dan biarkan temukan ulang" }
+  - { id: d, text: "Dokumentasikan semua setelah minggu serah terima" }
+explanation:
+  correct: "Membantu memastikan transfer pengetahuan dimulai dengan mengidentifikasi pengetahuan kritis dan mengumpulkannya saat sumber tersedia, dalam lingkungan yang memupuk transfer."
+  wrong:
+    a: "Pembatasan menghancurkan transfer yang Anda butuhkan."
+    c: "Penemuan ulang membuang bulan dan mengulang kesalahan."
+    d: "Setelah keluar terlalu terlambat untuk pengetahuan tacit."

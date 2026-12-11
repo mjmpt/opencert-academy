@@ -1,0 +1,39 @@
+---
+id: cka-q-0077
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Single pod strictness beyond node level locking is required on a newer volume."
+question: "Type the access mode for exactly one pod mounts: ____"
+options:
+  - { id: a, text: "ReadWriteOncePod" }
+  - { id: b, text: "ReadWriteOnce" }
+  - { id: c, text: "ReadWriteMany" }
+  - { id: d, text: "ReadOnlyMany" }
+answer: [a]
+accept:
+  - "ReadWriteOncePod"
+explanation:
+  correct: "ReadWriteOncePod restricts mounting to a single pod, stricter than node scoped ReadWriteOnce."
+  wrong:
+    b: "ReadWriteOnce allows one pod per node at a time across placements over time."
+    c: "ReadWriteMany allows many writers concurrently."
+    d: "ReadOnlyMany allows many readers without writes."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

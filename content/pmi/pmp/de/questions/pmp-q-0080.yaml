@@ -1,0 +1,16 @@
+id: pmp-q-0080
+exam: pmp
+lang: de
+scenario: "Aufwandsschätzungen existieren pro Aufgabe, aber niemand hat sie in Ressourcenanforderungen pro Woche übersetzt. Teams sind unsichtbar doppelt gebucht."
+question: "Welcher Befähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Arbeitsaufwand und Ressourcenanforderungen schätzen" }
+  - { id: b, text: "Zusammengefasste Pläne auf Abhängigkeiten bewerten" }
+  - { id: c, text: "Kritische Informationsanforderungen bestimmen" }
+  - { id: d, text: "Den integrierten Plan pflegen" }
+explanation:
+  correct: "Aufwand ohne Ressourcenübersetzung lässt Doppelbuchung verborgen. Ressourcenanforderungen zu schätzen ist der benannte Befähiger."
+  wrong:
+    b: "Zusammengefasste Prüfung würde es aufdecken, aber die fehlende Handlung ist die Ressourcenschätzung selbst."
+    c: "Informationsanforderungen betreffen Inhaltsbedürfnisse und nicht Personallasten."
+    d: "Pflege setzt voraus, dass Anforderungen überhaupt geschätzt wurden."

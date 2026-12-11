@@ -1,0 +1,16 @@
+id: itil-q-0030
+exam: itil5f
+lang: pt-br
+scenario: "A descoberta produz um relatório rico de percepções, mas o desenho começa a partir de uma demonstração de fabricante em vez dos achados. Seis meses depois, o serviço resolve um problema que os usuários nunca relataram."
+question: "Qual disciplina do ciclo de vida foi quebrada? (Escolha uma.)"
+options:
+  - { id: a, text: "As saídas de descobrir devem informar o desenho. Pular esse elo resolve problemas presumidos em vez de resultados descobertos" }
+  - { id: b, text: "Construir deve sempre preceder descobrir" }
+  - { id: c, text: "A qualidade do desenho é independente dos achados da descoberta" }
+  - { id: d, text: "Relatos de usuários são irrelevantes para as atividades do ciclo de vida" }
+explanation:
+  correct: "Descobrir alimenta desenhar. Quando o elo quebra, o esforço mira problemas inventados e os resultados decepcionam."
+  wrong:
+    b: "Construir antes de entender a demanda inverte a lógica do ciclo de vida."
+    c: "O desenho depende da evidência descoberta, mesmo que as atividades iterem."
+    d: "A evidência do usuário é entrada central para descoberta e desenho."

@@ -1,0 +1,16 @@
+id: pmp-q-0001
+exam: pmp
+lang: pt-br
+scenario: "Um projeto hospitalar de agendamento tem três apresentações em circulação. O patrocinador define sucesso como menos horários vagos, os gestores de clínicas como filas de telefone mais curtas, e os cirurgiões como tempo protegido de centro cirúrgico. Um recurso proposto de agendamento por autoatendimento divide o grupo diretor."
+question: "O que o gerente de projeto deve fazer primeiro para desenvolver uma visão comum?"
+options:
+  - { id: a, text: "Escrever uma declaração única de visão compartilhada com as partes interessadas fundamentais, testá-la contra decisões pendentes e mantê-la atualizada conforme as prioridades mudam" }
+  - { id: b, text: "Adotar a apresentação do patrocinador como visão porque o patrocinador financia o projeto" }
+  - { id: c, text: "Consultar as equipes e tirar a média das três definições em uma frase de compromisso" }
+  - { id: d, text: "Lançar o recurso de agendamento e deixar o uso provar a visão" }
+explanation:
+  correct: "Uma visão comum se constrói com as partes interessadas fundamentais, é promovida, mantida atualizada e testada contra decisões reais. A propriedade compartilhada vence uma apresentação única de uma parte ou um compromisso tirado pela média."
+  wrong:
+    b: "A autoridade do patrocinador importa, mas uma visão imposta a partir de uma apresentação não é compartilhada e não orientará decisões disputadas."
+    c: "Tirar a média das definições esconde o conflito em vez de resolver o que significa sucesso."
+    d: "Lançar recursos antes do alinhamento gasta dinheiro em uma direção contestada."

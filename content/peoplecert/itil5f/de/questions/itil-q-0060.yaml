@@ -1,0 +1,16 @@
+id: itil-q-0060
+exam: itil5f
+lang: de
+scenario: "Ein Service verbessert die Ticketgeschwindigkeit nach einer Schulungsburst und fällt dann innerhalb eines Quartals zurück, weil keine Kennzahlen beibehalten wurden und keine verantwortliche Person die Arbeit fortführte."
+question: "Welches Verbesserungsprinzip erklärt den Rückfall?"
+options:
+  - { id: a, text: "Verbesserung als dauerhafter Systembestandteil mit verantwortlichen Personen, Kennzahlen und Rhythmus statt jährlicher Bursts" }
+  - { id: b, text: "Projekte erzeugen immer dauerhafte Verbesserung" }
+  - { id: c, text: "Kennzahlen verursachen Rückfall" }
+  - { id: d, text: "Burst Schulung ist das Modell, korrekt angewandt" }
+explanation:
+  correct: "Kontinuierliche Verbesserung muss mit Verantwortung und Prüfrhythmus eingebettet sein. Bursts ohne Kennzahlen und verantwortliche Personen zerfallen, wenn sich Bedingungen ändern."
+  wrong:
+    b: "Projekte enden. Ohne eingebettete Verbesserung hängen Gewinne von der Projektaufmerksamkeit ab, die weitergezogen ist."
+    c: "Messung deckt Zerfall auf. Sie verursacht ihn nicht."
+    d: "Ein Burst kann eine Änderung beginnen. Das Modell verlangt, sie zu prüfen und zu erhalten."

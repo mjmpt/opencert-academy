@@ -1,0 +1,16 @@
+id: pmp-q-0073
+exam: pmp
+lang: it
+scenario: "Un team deve raccomandare un approccio di sviluppo per una modifica di reporting regolamentare. I requisiti sono fissati per legge, l'audit necessita un piano bloccato e gli utenti validano solo a date statutarie."
+question: "Quale raccomandazione è più forte? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Pianificazione predittiva con baseline formali, controllo delle modifiche e accettazione a stadi rispetto alle date regolamentari" }
+  - { id: b, text: "Ibrido con rinegoziazione settimanale dell'ambito" }
+  - { id: c, text: "Nessun piano, rispondere alla posta del regolatore man mano che arriva" }
+  - { id: d, text: "Agile puro con riprioritizzazione continua" }
+explanation:
+  correct: "Requisiti legali fissi e baseline di audit richiedono integrazione predittiva. La rinegoziazione settimanale violerebbe la premessa di conformità."
+  wrong:
+    b: "La rinegoziazione ibrida di ambito fisso per legge crea caos di audit."
+    c: "La gestione reattiva fallisce scadenze statutarie."
+    d: "La riprioritizzazione continua non può bloccare una baseline statutaria."

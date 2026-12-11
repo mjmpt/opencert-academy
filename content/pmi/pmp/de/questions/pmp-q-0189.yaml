@@ -1,0 +1,16 @@
+id: pmp-q-0189
+exam: pmp
+lang: de
+scenario: "Ein Hindernisseingriff wurde angewandt: zusätzliche Test Slots gebucht. Zwei Wochen später bleiben Warteschlangen bestehen, weil die Nachfrage sich verdreifachte."
+question: "Welcher Befähiger führt die Arbeit fort? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Erklären Sie das Hindernis beim ersten Eingriff für geschlossen" }
+  - { id: b, text: "Eskalieren Sie als gelöst an den Sponsor" }
+  - { id: c, text: "Hören Sie nach dem Eingriff auf zu verfolgen" }
+  - { id: d, text: "Bewerten Sie kontinuierlich neu, dass Hindernisse, Obstruktionen und Blocker adressiert werden" }
+explanation:
+  correct: "Kontinuierliche Neubewertung ist explizit. Eingriffe brauchen Verifizierung gegen aktuelle Nachfrage und keinen einmaligen Abschluss."
+  wrong:
+    a: "Erklärung ohne Wirkung ist das Fehlermuster."
+    b: "Gelöst Behauptungen ohne Belege irreführen die Governance."
+    c: "Unverfolgte Hindernisse kehren still zurück."

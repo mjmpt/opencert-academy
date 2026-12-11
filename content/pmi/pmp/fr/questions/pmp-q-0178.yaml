@@ -1,0 +1,16 @@
+id: pmp-q-0178
+exam: pmp
+lang: fr
+scenario: "Les conséquences d'une violation de données incluent des amendes réglementaires, une résiliation de contrat et un préjudice réputationnel. L'équipe la classe sous une règle mineure de formatage parce que les amendes semblent lointaines."
+question: "Quel facteur facilitant corrige la priorisation ?"
+options:
+  - { id: a, text: "Différer la conformité au juridique à la clôture" }
+  - { id: b, text: "Mesurer seulement la probabilité d'amende" }
+  - { id: c, text: "Analyser les conséquences de la non-conformité par catégorie et prioriser en conséquence l'effort de conformité" }
+  - { id: d, text: "Traiter toutes les règles également" }
+explanation:
+  correct: "Une analyse des conséquences par catégorie est explicite. Une priorisation par la conséquence, et non par la familiarité, dirige l'effort de conformité."
+  wrong:
+    a: "Le juridique à la clôture arrive trop tard pour une conformité préventive."
+    b: "La probabilité seule ignore la gravité et le type de devoir."
+    d: "Un traitement égal gaspille l'effort sur des trivialités pendant que des devoirs critiques affament."

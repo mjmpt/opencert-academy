@@ -1,0 +1,16 @@
+id: pmp-q-0023
+exam: pmp
+lang: de
+scenario: "Ein Product Owner, eine Testerin oder ein Tester und eine Freigabemanagerin oder ein Freigabemanager duplizieren Genehmigungsarbeit, weil niemand weiß, wer die Freigabeentscheidung verantwortet."
+question: "Welcher Befähiger adressiert das? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bestimmen Sie einen Führungsstil" }
+  - { id: b, text: "Schaffen Sie klare Rollen und Verantwortlichkeiten im Team" }
+  - { id: c, text: "Geben Sie dem Team allgemeine Zuständigkeit" }
+  - { id: d, text: "Lösen Sie Probleme, wenn sie entstehen" }
+explanation:
+  correct: "Klare Rollen und Verantwortlichkeiten entfernen dupliziertes Eigentum. Die Freigabeentscheidung braucht eine benannte verantwortliche Person."
+  wrong:
+    a: "Stil weist keine Entscheidungsrechte zu."
+    c: "Allgemeine Zuständigkeit ohne benanntes Eigentum behält die Duplizierung."
+    d: "Reaktive Problemlösung lässt die Struktur kaputt."

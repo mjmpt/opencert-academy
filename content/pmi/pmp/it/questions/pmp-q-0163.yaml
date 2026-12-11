@@ -1,0 +1,16 @@
+id: pmp-q-0163
+exam: pmp
+lang: it
+scenario: "Due progetti condividono una piattaforma. Ciascuno ha la propria governance con soglie contraddittorie, così le decisioni condivise si bloccano tra forum."
+question: "Quale miglioramento di governance si adatta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Eseguire escalation di tutto al chief executive" }
+  - { id: b, text: "Definire governance che copra l'ambito condiviso con una via unica di escalation per decisioni tra progetti, registrata negli atti dei processi aziendali" }
+  - { id: c, text: "Lasciare a entrambi i forum potere di veto" }
+  - { id: d, text: "Rimuovere la governance dalle decisioni condivise" }
+explanation:
+  correct: "La creazione di governance include struttura e progettazione escalation adattate al paesaggio decisionale reale, incluso ambito condiviso."
+  wrong:
+    a: "L'escalation universale sovraccarica il vertice e rallenta tutto."
+    c: "Il doppio veto garantisce blocco."
+    d: "Le decisioni condivise non governate falliscono per default."

@@ -1,0 +1,16 @@
+id: pmp-q-0041
+exam: pmp
+lang: it
+scenario: "Uno stakeholder attende briefing personali settimanali. Il progetto può offrire una dashboard e un forum mensile. Lo stakeholder si sente declassato e si disimpegna."
+question: "Quale risposta allinea al meglio le aspettative? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Facilitare una discussione, spiegare il vincolo e concordare un livello di coinvolgimento che soddisfi ancora i bisogni decisionali dello stakeholder" }
+  - { id: b, text: "Eseguire escalation della richiesta dello stakeholder allo sponsor come irragionevole" }
+  - { id: c, text: "Smettere di coinvolgere questo stakeholder" }
+  - { id: d, text: "Concordare comunque il briefing personale e saltarlo silenziosamente" }
+explanation:
+  correct: "L'allineamento delle aspettative è negoziato. Un livello concordato e onesto che serve i bisogni decisionali preserva il coinvolgimento meglio di false promesse."
+  wrong:
+    b: "Etichettare le richieste come irragionevoli evita la conversazione di allineamento."
+    c: "Il disimpegno abbandona uno stakeholder di cui il progetto necessita ancora."
+    d: "Il falso accordo distrugge la fiducia quando scoperto."

@@ -1,0 +1,16 @@
+id: pmp-q-0056
+exam: pmp
+lang: fr
+scenario: "Une équipe dépend d'un seul administrateur qui seul connaît la chaîne de versions. Le risque d'absence est signalé mais rien ne change."
+question: "Quelle action assure le mieux le transfert de connaissances ?"
+options:
+  - { id: a, text: "Jumeler un second ingénieur aux versions, faire tourner les devoirs et documenter le manuel de la chaîne avec des répétitions" }
+  - { id: b, text: "Demander à l'administrateur d'écrire un jour une page wiki" }
+  - { id: c, text: "Interdire à l'administrateur de prendre des congés" }
+  - { id: d, text: "Enregistrer une seule visite vidéo guidée" }
+explanation:
+  correct: "Le transfert exige l'identification des connaissances critiques, un recueil par une pratique jumelée et un environnement où le partage est routinier. Un artefact unique sans répétition transfère rarement de la compétence."
+  wrong:
+    b: "Une documentation un jour ne se produit pas sous la pression de livraison."
+    c: "Des interdictions de congés créent de la fragilité et du ressentiment."
+    d: "Une vidéo seule ne bâtit pas de compétence opérationnelle."

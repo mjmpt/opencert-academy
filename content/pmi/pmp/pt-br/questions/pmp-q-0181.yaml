@@ -1,0 +1,16 @@
+id: pmp-q-0181
+exam: pmp
+lang: pt-br
+scenario: "Uma mudança aprovada altera escopo e cronograma, mas os documentos do projeto ainda mostram a baseline antiga. Os relatórios contradizem a realidade da entrega."
+question: "Qual viabilizador está faltando?"
+options:
+  - { id: a, text: "Executar o controle de mudanças" }
+  - { id: b, text: "Comunicar o status da mudança" }
+  - { id: c, text: "Implementar a mudança" }
+  - { id: d, text: "Atualizar a documentação do projeto para refletir mudanças aprovadas" }
+explanation:
+  correct: "Atualizar a documentação para refletir mudanças é explícito. Documentos antigos tornam errada toda decisão subsequente."
+  wrong:
+    a: "O controle a aprovou. A documentação nunca alcançou."
+    b: "Comunicar status a partir de documentos antigos desinforma."
+    c: "Implementar sem atualizar documentos diverge plano de realidade."

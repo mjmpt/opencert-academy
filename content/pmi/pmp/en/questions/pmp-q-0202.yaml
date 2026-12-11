@@ -1,0 +1,37 @@
+---
+id: pmp-q-0202
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retrospective produces eleven lessons. None is assigned, dated, or checked. The same estimating error repeats next phase."
+question: "Which continuous improvement enablers are missing?"
+options:
+  - { id: a, text: "File lessons in the project repository" }
+  - { id: b, text: "Present lessons at closure" }
+  - { id: c, text: "Utilize lessons learned: assign owners, update improvement processes, and update organisational process assets" }
+  - { id: d, text: "Hold more retrospectives" }
+answer: [c]
+explanation:
+  correct: "Utilizing lessons learned means owners, process updates, and organisational asset updates. Unassigned lessons are obituaries, not improvement."
+  wrong:
+    a: "Filing is storage, not utilization."
+    b: "Presentation without adoption changes nothing."
+    d: "More retrospectives without follow-through repeat the pattern."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0054
+exam: pmp
+lang: es
+scenario: "Un proyecto cierra con entregables aceptados, pero el cliente clave valora mal la experiencia porque sus expectativas sobre la transición de soporte nunca se discutieron."
+question: "¿Qué habilitador faltó durante la entrega? (Elija una.)"
+options:
+  - { id: a, text: "Gestionar reuniones de compromiso de partes interesadas" }
+  - { id: b, text: "Planificar canales de comunicación" }
+  - { id: c, text: "Alinear y mantener resultados a las expectativas del cliente, incluidas las expectativas de transición, durante todo el proyecto" }
+  - { id: d, text: "Desarrollar una visión común solo en el inicio" }
+explanation:
+  correct: "Gestionar expectativas cubre toda la vida, incluido cómo se apoyarán los resultados tras la aceptación. La visión del inicio sola no gestiona expectativas de la etapa de entrega."
+  wrong:
+    a: "Las reuniones de compromiso sin contenido de expectativas pierden el punto."
+    b: "Los canales transportaron mensajes. La alineación de resultados estaba ausente."
+    d: "La visión fijó la dirección temprano. La gestión de expectativas debía gestionar la alineación continua."

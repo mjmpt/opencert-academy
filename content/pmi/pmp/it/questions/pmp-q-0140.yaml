@@ -1,0 +1,15 @@
+id: pmp-q-0140
+exam: pmp
+lang: it
+scenario: "La gestione della programmazione sta fallendo perché ogni team mantiene date private e le milestone condivise slittano silenziosamente."
+question: "Quali due azioni ricostruiscono il controllo della programmazione? (Ne scelga due.)"
+options:
+  - { id: a, text: "Consolidare una programmazione unica con dipendenze e milestone condivise, baseline sotto controllo modifiche" }
+  - { id: b, text: "Coordinare la programmazione con altri progetti e impegni operativi" }
+  - { id: c, text: "Lasciare che ciascun team pubblichi date private" }
+  - { id: d, text: "Rimuovere le milestone per ridurre la pressione" }
+explanation:
+  correct: "Una programmazione consolidata baseline più coordinamento con i vicini è la disciplina. Date private e rimozione delle milestone nascondono lo slittamento invece di gestirlo."
+  wrong:
+    c: "Le date private ricreano lo slittamento silenzioso."
+    d: "Rimuovere le milestone rimuove i punti di controllo."

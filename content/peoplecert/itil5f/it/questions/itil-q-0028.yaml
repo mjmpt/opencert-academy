@@ -1,0 +1,16 @@
+id: itil-q-0028
+exam: itil5f
+lang: it
+scenario: "Un'università scopre che gli studenti abbandonano l'iscrizione perché le informazioni sui corsi sono sparse. Un team è incaricato di capire domanda, punti di dolore e possibili offerte prima di qualsiasi lavoro di progettazione."
+question: "Quale attività del ciclo di vita sta eseguendo?"
+options:
+  - { id: a, text: "Costruire" }
+  - { id: b, text: "Scoprire" }
+  - { id: c, text: "Transizione" }
+  - { id: d, text: "Supporto" }
+explanation:
+  correct: "Scoprire identifica domanda, problemi e opportunità, e plasma proposte precoci prima che la progettazione impegni risorse."
+  wrong:
+    a: "Non è ancora costruito nulla. Il team sta indagando domanda ed esiti."
+    c: "La transizione porta offerte provate nell'uso reale. Non esiste ancora nessuna offerta."
+    d: "Il supporto aiuta i consumatori a usare servizi reali. Il problema di iscrizione è scoperta prima della progettazione."

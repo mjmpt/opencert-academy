@@ -1,0 +1,15 @@
+id: pmp-q-0157
+exam: pmp
+lang: it
+scenario: "Una chiusura di fase è eseguita propriamente per la prima volta in un programma."
+question: "Quali due attività appartengono alla conclusione della chiusura? (Ne scelga due.)"
+options:
+  - { id: a, text: "Concludere approvvigionamento, finanza e chiusura risorse rispetto ai record" }
+  - { id: b, text: "Avviare silenziosamente l'ambito della fase successiva" }
+  - { id: c, text: "Eliminare gli artefatti operativi per risparmiare archiviazione" }
+  - { id: d, text: "Lezioni apprese finali e sintesi di retrospettiva archiviate per fasi future" }
+explanation:
+  correct: "Concludere la chiusura include esplicitamente lezioni e retrospettive più conclusione approvvigionamenti, finanze e risorse. Avvii silenziosi di fase successiva saltano la governance ed eliminare distrugge prove di audit."
+  wrong:
+    b: "La continuazione silenziosa aggira la governance di fase."
+    c: "L'eliminazione rompe la tracciabilità."

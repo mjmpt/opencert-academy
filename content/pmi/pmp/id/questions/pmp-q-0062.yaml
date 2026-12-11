@@ -1,0 +1,16 @@
+id: pmp-q-0062
+exam: pmp
+lang: id
+scenario: "Analis baru bergabung tim dukungan. Pemimpin menginginkan pengetahuan kritis dibagikan tanpa kekacauan."
+question: "Urutan mana bekerja terbaik?"
+options:
+  - { id: a, text: "Kirim analis membaca seluruh wiki dulu" }
+  - { id: b, text: "Biarkan analis mengamati sebulan" }
+  - { id: c, text: "Pasangkan analis dengan staf berpengalaman pada kasus nyata, lalu lebarkan lingkup saat kompetensi ditunjukkan" }
+  - { id: d, text: "Beri analis antrean tiket penuh hari pertama" }
+explanation:
+  correct: "Mengumpulkan dan memupuk transfer melalui praktik terawasi membangun kompetensi progresif dan aman."
+  wrong:
+    a: "Membaca saja jarang membangun penilaian operasional."
+    b: "Pengamatan sebulan menunda kontribusi tanpa manfaat praktik."
+    d: "Antrean penuh hari pertama berisiko layanan dan kepercayaan."

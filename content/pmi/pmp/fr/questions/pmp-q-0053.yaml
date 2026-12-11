@@ -1,0 +1,16 @@
+id: pmp-q-0053
+exam: pmp
+lang: fr
+scenario: "Un client externe attend une communication proactive des pannes sous quinze minutes. Le contrat de service spécifie une notification sous quatre heures. Le support suit le contrat et le client escalade à répétition."
+question: "Quelle action résout correctement l'écart d'attentes ?"
+options:
+  - { id: a, text: "Aligner explicitement les attentes internes et externes : convenir d'une pratique intérimaire de communication, consigner l'écart par rapport au contrat et acheminer le changement de contrat par la gouvernance" }
+  - { id: b, text: "Dire au client que le contrat est le contrat" }
+  - { id: c, text: "Abaisser l'attente du client par des retards répétés" }
+  - { id: d, text: "Ordonner au support d'ignorer le contrat et d'improviser" }
+explanation:
+  correct: "Gérer les attentes signifie aligner les résultats aux attentes par un accord explicite et des voies de gouvernance pour des écarts contractuels, et non par l'improvisation ou le refus."
+  wrong:
+    b: "Réciter le contrat sans alignement garde les escalades."
+    c: "Utiliser le retard comme formation des attentes détruit la confiance."
+    d: "L'improvisation crée des obligations non auditées et une pratique incohérente."

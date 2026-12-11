@@ -1,0 +1,36 @@
+---
+id: sfadmin-q-0029
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Converted opportunities must show which campaign effort sourced the revenue."
+question: "Which two controls preserve attribution through conversion? (Select two.)"
+options:
+  - { id: a, text: "Map source and campaign fields through conversion" }
+  - { id: b, text: "Test conversion mapping on lead copies before production use" }
+  - { id: c, text: "Leave mapping blank and ask reps to remember sources" }
+  - { id: d, text: "Convert production leads without duplicate searches" }
+answer: [a, b]
+explanation:
+  correct: "Mapping carries attribution into revenue records, and copy testing proves the mapping before pipeline depends on it."
+  wrong:
+    c: "Blank mapping loses source history exactly when revenue attaches."
+    d: "Blind production conversion risks split customers and broken attribution at scale."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

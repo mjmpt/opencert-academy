@@ -1,0 +1,16 @@
+id: pmp-q-0189
+exam: pmp
+lang: it
+scenario: "Un intervento su impedimento fu applicato: slot di test extra prenotati. Due settimane dopo le code persistono perché la domanda è triplicata."
+question: "Quale abilitante continua il lavoro? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Dichiarare chiuso l'impedimento al primo intervento" }
+  - { id: b, text: "Eseguire escalation allo sponsor come risolto" }
+  - { id: c, text: "Smettere di tracciare dopo l'intervento" }
+  - { id: d, text: "Rivalutare continuamente che impedimenti, ostacoli e blocchi siano affrontati" }
+explanation:
+  correct: "La rivalutazione continua è esplicita. Gli interventi necessitano verifica rispetto alla domanda corrente, non chiusura una tantum."
+  wrong:
+    a: "Dichiarare senza effetto è il modello di fallimento."
+    b: "Rivendicazioni di risolto senza prove fuorviano la governance."
+    c: "Impedimenti non tracciati tornano silenziosamente."

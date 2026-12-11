@@ -1,0 +1,16 @@
+id: pmp-q-0003
+exam: pmp
+lang: pt-br
+scenario: "Dois departamentos alegam que a visão do projeto apoia decisões opostas de pessoal. Entrevistas mostram que cada grupo ouviu uma promessa diferente na abertura sobre tempo protegido de especialidade."
+question: "Qual é a causa raiz que o gerente de projeto deve tratar?"
+options:
+  - { id: a, text: "Motivação insuficiente da equipe" }
+  - { id: b, text: "Uma falha de ferramenta de comunicação" }
+  - { id: c, text: "Um mal entendido da visão enraizado em promessas diferentes na abertura, que precisa ser desmembrado em detalhes e combinado novamente" }
+  - { id: d, text: "Resistência à mudança dos dois departamentos" }
+explanation:
+  correct: "A tarefa do ECO inclui desmembrar situações para identificar a causa raiz de um mal entendido da visão. Promessas diferentes na abertura são essa causa raiz."
+  wrong:
+    a: "A motivação segue a clareza aqui. A divergência é semântica e contratual, não de esforço."
+    b: "Ferramentas carregam mensagens. O defeito é divergência de conteúdo, não de entrega."
+    d: "Rotular os dois lados como resistentes evita examinar o que cada um realmente recebeu de promessa."

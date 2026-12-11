@@ -1,0 +1,16 @@
+id: pmp-q-0168
+exam: pmp
+lang: it
+scenario: "Un nuovo responsabile del progetto deve impostare la governance prima che la pianificazione inizi sul serio."
+question: "Tramite quale fonte dovrebbe essere stabilita la governance? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Atti dei processi aziendali dell'organizzazione, adattati al progetto" }
+  - { id: b, text: "Preferenza personale del responsabile" }
+  - { id: c, text: "Solo modelli del fornitore" }
+  - { id: d, text: "Posta elettronica dell'ultimo progetto" }
+explanation:
+  correct: "L'ECO dichiara che la governance si stabilisce tramite atti dei processi aziendali. L'improvvisazione personale e le forme dei fornitori non costituiscono governance aziendale."
+  wrong:
+    b: "La preferenza crea diritti decisionali incoerenti."
+    c: "I modelli dei fornitori servono prima gli interessi del fornitore."
+    d: "L'archeologia via posta non è un atto di governance."

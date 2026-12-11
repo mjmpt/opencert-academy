@@ -1,0 +1,16 @@
+id: pmp-q-0122
+exam: pmp
+lang: es
+scenario: "Las variaciones se monitorean, pero nadie trabaja con el proceso de gobernanza cuando los pronósticos incumplen la tolerancia. Los informes continúan mientras las decisiones se detienen."
+question: "¿Qué habilitador aplica? (Elija una.)"
+options:
+  - { id: a, text: "Planificar rastreo del gasto" }
+  - { id: b, text: "Cuantificar contingencia" }
+  - { id: c, text: "Monitorear variaciones financieras y trabajar con el proceso de gobernanza en las respuestas" }
+  - { id: d, text: "Gestionar solo las reservas financieras" }
+explanation:
+  correct: "El monitoreo debe conectarse con la acción de gobernanza. Los datos sin decisiones son un tablero caro."
+  wrong:
+    a: "El rastreo registra movimiento. La gobernanza actúa sobre él."
+    b: "La cuantificación fue el paso anterior. Falta la respuesta."
+    d: "Las reservas sin decisiones de gobernanza todavía derivan."

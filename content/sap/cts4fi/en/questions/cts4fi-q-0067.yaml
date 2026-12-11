@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0067
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A proposal run finishes with no ledger postings yet."
+question: "Which statement describes this stage correctly?"
+options:
+  - { id: a, text: "Payments already left the bank account" }
+  - { id: b, text: "Items are selected and grouped for review, with execution still pending" }
+  - { id: c, text: "Vendor items are cleared permanently" }
+  - { id: d, text: "Exceptions were deleted automatically" }
+answer: [b]
+explanation:
+  correct: "Proposals lock selected items for review while posting occurs only at execution."
+  wrong:
+    a: "Bank settlement follows execution and value dating."
+    c: "Clearing documents arise at execution, not proposal generation."
+    d: "Exceptions remain listed for accountant handling."
+sources:
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
+    title: "Configuring the Payment Program (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Sending company codes", "tolerance days"]
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/executing-a-payment-run
+    title: "Executing a Payment Run (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["payment documents are created", "open items are cleared"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0018
+exam: pmp
+lang: it
+scenario: "Il conflitto ricorre sullo stesso tema nonostante due risoluzioni facilitate. I dati radice mostrano che il vero motore è un passo di review sottodimensionato da cui entrambe le parti dipendono."
+question: "Cosa deve concludere il responsabile del progetto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Smettere di facilitare, poiché non funziona" }
+  - { id: b, text: "Eseguire di nuovo escalation della stessa disputa invariata" }
+  - { id: c, text: "Il team necessita personalità più forti" }
+  - { id: d, text: "Il conflitto visibile è un sintomo. Trattare il motore di capacità e mantenere una strategia di risoluzione per le dispute superficiali" }
+explanation:
+  correct: "L'analisi del contesto distingue sintomo da motore. Correggere la capacità della review rimuove l'innesco ricorrente mentre la normale gestione dei conflitti continua."
+  wrong:
+    a: "La facilitazione ha contenuto i sintomi. La lezione è anche correggere i motori."
+    b: "Ripetere l'escalation senza nuova analisi ripete il fallimento."
+    c: "L'inquadramento in termini di personalità manca la causa strutturale."

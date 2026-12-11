@@ -1,0 +1,16 @@
+id: pmp-q-0111
+exam: pmp
+lang: fr
+scenario: "Un fournisseur manque chroniquement ses cibles de réponse pendant que les factures arrivent intégralement. Personne n'a évalué la performance par rapport à l'accord."
+question: "Quel facteur facilitant manque ?"
+options:
+  - { id: a, text: "Vérifier les objectifs atteints à la clôture seulement" }
+  - { id: b, text: "Évaluer la performance du fournisseur" }
+  - { id: c, text: "Planifier l'approvisionnement" }
+  - { id: d, text: "Sélectionner les types de contrats" }
+explanation:
+  correct: "Évaluer la performance du fournisseur pendant la livraison, et non seulement à la clôture, est explicite. Une évaluation précoce permet une correction pendant que le levier demeure."
+  wrong:
+    a: "Une vérification à la clôture seulement abandonne la correction."
+    c: "La planification a eu lieu à l'attribution. La performance n'a jamais été vérifiée."
+    d: "Le choix de type appartient au passé. Le défaut actuel est une performance non évaluée."

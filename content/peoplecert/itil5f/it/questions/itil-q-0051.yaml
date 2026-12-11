@@ -1,0 +1,16 @@
+id: itil-q-0051
+exam: itil5f
+lang: it
+scenario: "Uno strumento di monitoraggio riporta un disco che si riempie su un server. Un'ora dopo gli utenti non possono accedere, il che apre un ticket. Un terzo elemento collega il fallimento di accesso a un aggiornamento difettoso della settimana scorsa."
+question: "Quale sequenza nomina correttamente i tre elementi?"
+options:
+  - { id: a, text: "Problema, incidente, evento" }
+  - { id: b, text: "Evento, incidente, problema" }
+  - { id: c, text: "Incidente, evento, errore noto" }
+  - { id: d, text: "Cambiamento, rilascio, test" }
+explanation:
+  correct: "Il segnale del disco è un evento. Gli utenti che perdono l'accesso sono un incidente. La causa sottostante dell'aggiornamento difettoso è il problema sotto indagine."
+  wrong:
+    a: "Dal punto di vista dell'utente la sequenza inizia con il segnale osservato, poi impatto, poi indagine sulla causa."
+    c: "Un errore noto si registra dopo l'analisi del problema. Lo scenario non è ancora a quel punto."
+    d: "Nessuna attività di cambiamento o rilascio è descritta."

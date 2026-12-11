@@ -1,0 +1,16 @@
+id: pmp-q-0207
+exam: pmp
+lang: de
+scenario: "Ein neues System wird ändern, wie eine Krankenhausstation arbeitet, aber niemand hat Stationskultur, Arbeitslastängste oder Bereitschaft bewertet."
+question: "Welcher Befähiger für organisatorischen Wandel kommt zuerst? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Messen Sie die Adoption beim Abschluss" }
+  - { id: b, text: "Bewerten Sie Organisationskultur und evaluieren Sie die Wandelwirkung auf Stakeholder und das Projekt" }
+  - { id: c, text: "Veröffentlichen Sie das Inbetriebnahmedatum" }
+  - { id: d, text: "Schulen Sie Mitarbeitende an den neuen Bildschirmen" }
+explanation:
+  correct: "Organisatorischen Wandel zu unterstützen beginnt mit Kulturbewertung und Wirkungsevaluierung. Schulung und Daten ohne Wirkungsverständnis verfehlen das menschliche System."
+  wrong:
+    a: "Messung beim Abschluss trifft ein, nachdem Widerstand seinen Schaden tat."
+    c: "Daten verkünden. Sie bewerten keine Bereitschaft."
+    d: "Schulung vor Wirkungsanalyse schult möglicherweise für den falschen Wandel."

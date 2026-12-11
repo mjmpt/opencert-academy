@@ -1,0 +1,16 @@
+id: pmp-q-0116
+exam: pmp
+lang: de
+scenario: "Ein Projektbudget ist eine einzige Pauschalsumme ohne Aufschlüsselung. Die erste Überschreitung überrascht alle in Monat sechs."
+question: "Welcher Finanzbefähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Analysieren Sie den Finanzbedarf des Projekts und quantifizieren Sie Risiko und Reserve Zuteilungen" }
+  - { id: b, text: "Planen Sie die Ausgabenverfolgung durch den ganzen Lebenszyklus" }
+  - { id: c, text: "Überwachen Sie finanzielle Abweichungen" }
+  - { id: d, text: "Verwalten Sie finanzielle Reserven" }
+explanation:
+  correct: "Finanzbedarf zu analysieren und Eventualreserve zu quantifizieren ist grundlegend. Eine Pauschale bietet keine Struktur zum Verfolgen oder Verteidigen."
+  wrong:
+    b: "Eine Pauschale zu verfolgen beobachtet nur, wie sie verbrennt."
+    c: "Abweichungsüberwachung braucht zuerst eine strukturierte Basislinie."
+    d: "Reserven brauchen quantifizierte Zuteilung zur Verwaltung."

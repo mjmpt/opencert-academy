@@ -1,0 +1,16 @@
+id: pmp-q-0180
+exam: pmp
+lang: fr
+scenario: "Trois changements sont en attente. Des parties prenantes demandent sans cesse ce qu'il est advenu du leur, approuvé il y a deux semaines sans effet visible."
+question: "Quel facteur facilitant traite la confusion ?"
+options:
+  - { id: a, text: "Communiquer le statut des changements proposés et mettre en œuvre les changements approuvés assortis d'un effet traçable" }
+  - { id: b, text: "Approuver moins de changements" }
+  - { id: c, text: "Cacher les changements en attente jusqu'à la mise en œuvre" }
+  - { id: d, text: "Laisser chaque demandeur suivre son propre changement" }
+explanation:
+  correct: "Communiquer le statut des changements plus une traçabilité de mise en œuvre est explicite. Des approbations invisibles détruisent la confiance dans le contrôle."
+  wrong:
+    b: "Moins d'approbations n'expliquent pas celles en attente."
+    c: "Cacher des éléments en attente répète la confusion."
+    d: "Un auto-suivi fragmente le dossier unique de contrôle."

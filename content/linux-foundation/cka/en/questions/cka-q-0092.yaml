@@ -1,0 +1,37 @@
+---
+id: cka-q-0092
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Usage looks calm today yet nodes fill during every rollout surge."
+question: "Which lens predicts the recurring pressure?"
+options:
+  - { id: a, text: "Current top pods snapshot alone" }
+  - { id: b, text: "Requested resources summed in describe node allocated resources against allocatable" }
+  - { id: c, text: "Service endpoint counts" }
+  - { id: d, text: "CoreDNS query rates" }
+answer: [b]
+explanation:
+  correct: "Reservation sums forecast scheduling pressure during surges, where live usage snapshots understate committed demand."
+  wrong:
+    a: "Snapshots miss surge commitments made at placement time."
+    c: "Endpoint counts describe discovery, not capacity reservations."
+    d: "Query rates measure DNS load, not allocatable headroom."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0093
+exam: pmp
+lang: fr
+scenario: "Une revue des bénéfices au mois six montre que le premier incrément a livré des économies réalisées, qui financent l'incrément suivant. Le plan initial supposait une valeur annuelle à la clôture."
+question: "Quel facteur facilitant est démontré ?"
+options:
+  - { id: a, text: "Identifier les composantes de valeur" }
+  - { id: b, text: "Vérifier les systèmes de mesure" }
+  - { id: c, text: "Évaluer les options de livraison" }
+  - { id: d, text: "Évaluer les occasions de livrer de la valeur par incréments" }
+explanation:
+  correct: "Livrer de la valeur par incréments et la récolter tôt est le facteur démontré. Une valeur réalisée tôt finance même la continuation."
+  wrong:
+    a: "Les composantes ont été identifiées plus tôt. L'acte du scénario est une livraison incrémentale."
+    b: "La mesure a permis la preuve, mais l'action montrée est une livraison de valeur incrémentale."
+    c: "L'évaluation d'options est une sélection. La valeur est déjà arrivée."

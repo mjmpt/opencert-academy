@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0052
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "lvs shows an LV with attribute i (inactive). Applications cannot access its filesystem."
+question: "What must happen before use?"
+options:
+  - { id: a, text: "Recreate the filesystem" }
+  - { id: b, text: "Activate the logical volume so its device becomes available" }
+  - { id: c, text: "Delete and recreate the LV" }
+  - { id: d, text: "Extend the volume group" }
+answer: [b]
+explanation:
+  correct: "Inactive logical volumes exist without an available device node mapping until activated."
+  wrong:
+    a: "Filesystem state is unrelated to activation state."
+    c: "Recreation destroys data to solve an activation flag."
+    d: "Pool size does not affect activation."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lvm.8.html
+    title: "lvm manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["logical volume", "volume group"]
+  - url: https://man7.org/linux/man-pages/man8/pvcreate.8.html
+    title: "pvcreate manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Physical Volume name", "Initialize physical volume(s) for use by LVM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,17 @@
+---
+id: itil-q-0004
+exam: itil5f
+lang: fr
+scenario: "Un fournisseur vend une plateforme de surveillance comme un service fini. L'acheteur doit toujours doter le traitement des alertes, définir des seuils et l'intégrer aux processus d'incident avant qu'une valeur apparaisse."
+question: "Comment les termes produit et service doivent-ils être appliqués ici ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La plateforme est le service et la dotation est une pensée après coup" }
+  - { id: b, text: "La plateforme est un produit qui soutient un service, et le service émerge lorsque le fournisseur applique des ressources et une expertise pour atteindre des résultats" }
+  - { id: c, text: "Parce qu'elle tourne dans le cloud, la plateforme compte comme un service par définition" }
+  - { id: d, text: "L'acheteur n'a pas besoin de gestion de services, car le produit est complet" }
+explanation:
+  correct: "Les produits sont des ressources configurables qui soutiennent les services. Un service est créé lorsqu'un fournisseur applique des capacités pour fournir des résultats à un consommateur."
+  wrong:
+    a: "Une plateforme achetée ne devient pas un service tant qu'elle n'est pas appliquée avec des personnes, des processus et des partenaires pour produire des résultats."
+    c: "Le lieu d'hébergement ne décide pas du terme. L'usage dans une relation de service le décide."
+    d: "Le produit a toujours besoin d'exploitation, d'intégration et de propriété. Les affirmations d'exhaustivité ignorent le système de service autour de lui."

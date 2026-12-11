@@ -1,0 +1,16 @@
+id: pmp-q-0205
+exam: pmp
+lang: fr
+scenario: "Une revue des retours d'expérience identifie que des réunions de statut fournisseur gaspillent deux jours par mois. La mise à jour de processus retire une réunion et délègue un reporting asynchrone. Les économies sont mesurées le trimestre suivant."
+question: "Quelle chaîne de facteurs facilitants est démontrée ?"
+options:
+  - { id: a, text: "Tenir une rétrospective" }
+  - { id: b, text: "Classer le retour d'expérience" }
+  - { id: c, text: "Présenter le retour à la clôture" }
+  - { id: d, text: "Utiliser les retours d'expérience dans des processus mis à jour, assortis d'un effet mesuré alimentant les actifs organisationnels" }
+explanation:
+  correct: "La chaîne complète est une utilisation : un retour vers un changement de processus vers un effet mesuré vers une mise à jour d'actifs."
+  wrong:
+    a: "Une rétrospective seule ne change aucun processus."
+    b: "Classer stocke l'aperçu sans l'appliquer."
+    c: "Présenter communique. Utiliser améliore."

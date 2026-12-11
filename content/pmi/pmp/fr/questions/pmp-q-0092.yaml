@@ -1,0 +1,16 @@
+id: pmp-q-0092
+exam: pmp
+lang: fr
+scenario: "Des bénéfices ont été prévus à l'approbation : 20 pour cent de temps de traitement économisé. Personne n'a construit un moyen de mesurer le temps de traitement avant ou après."
+question: "Quel facteur facilitant manque ?"
+options:
+  - { id: a, text: "Vérifier qu'un système de mesure est en place pour suivre les bénéfices" }
+  - { id: b, text: "Identifier les composantes de valeur" }
+  - { id: c, text: "Évaluer les occasions de livrer de la valeur par incréments" }
+  - { id: d, text: "Examiner la valeur d'affaires tout au long" }
+explanation:
+  correct: "Vérifier le système de mesure des bénéfices est explicite. Sans bases de référence ni instruments, des bénéfices prévus sont invérifiables."
+  wrong:
+    b: "Les composantes peuvent être identifiées. La mesure est la lacune."
+    c: "Des chances incrémentales ont besoin d'une mesure pour être prouvées."
+    d: "Un examen tout au long a besoin d'instruments pour examiner avec."

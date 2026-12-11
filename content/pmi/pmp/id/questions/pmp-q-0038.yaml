@@ -1,0 +1,16 @@
+id: pmp-q-0038
+exam: pmp
+lang: id
+scenario: "Regulator menerima paket bukti tetapi tim proyek tetap memperlakukan penyerahan sebagai akhir keterlibatan. Kekhawatiran informal terlambat dari regulator berulang kali menunda persetujuan."
+question: "Perbaikan mana cocok?"
+options:
+  - { id: a, text: "Minta regulator berhenti mengangkat kekhawatiran informal" }
+  - { id: b, text: "Rutekan semua kontak melalui penasihat hukum" }
+  - { id: c, text: "Kirim paket lebih cepat" }
+  - { id: d, text: "Analisis regulator sebagai pemangku kepentingan dengan kebutuhan berkelanjutan dan libatkan petugas kasusnya antar penyerahan soal isu muncul" }
+explanation:
+  correct: "Keterlibatan pemangku kepentingan adalah keterlibatan berkelanjutan disesuaikan. Melibatkan petugas kasus soal isu muncul mencegah kejutan terlambat yang tidak dapat dibawa paket formal."
+  wrong:
+    a: "Menekan kekhawatiran mendorongnya ke keberatan formal."
+    b: "Rute legal memperlambat kontak kerja yang mencegah penundaan."
+    c: "Paket lebih cepat tidak menangani kekhawatiran tak terucap."

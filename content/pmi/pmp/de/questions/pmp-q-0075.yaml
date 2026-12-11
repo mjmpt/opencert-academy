@@ -1,0 +1,16 @@
+id: pmp-q-0075
+exam: pmp
+lang: de
+scenario: "Kritische Informationsanforderungen umfassen Nachhaltigkeitsberichte für mehrere Lieferergebnisse. Der Entwurf des integrierten Plans lässt sie vollständig aus."
+question: "Welcher Befähiger wurde verpasst? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Den integrierten Plan pflegen" }
+  - { id: b, text: "Kritische Informationsanforderungen wie Nachhaltigkeit bestimmen" }
+  - { id: c, text: "Arbeitsaufwand schätzen" }
+  - { id: d, text: "Einen Entwicklungsansatz empfehlen" }
+explanation:
+  correct: "Kritische Informationsanforderungen zu bestimmen, ausdrücklich einschließlich Nachhaltigkeit in der ECO von 2026, gehört von Anfang an zur integrierten Planung."
+  wrong:
+    a: "Pflege kann nie bestimmte Anforderungen nicht wiederherstellen."
+    c: "Schätzungen kommen später. Fehlende Informationsanforderungen verderben die Planbasis."
+    d: "Ansatzwahl zählt, aber der Fehler im Szenario sind ausgelassene Informationsbedürfnisse."

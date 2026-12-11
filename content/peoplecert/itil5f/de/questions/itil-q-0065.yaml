@@ -1,0 +1,16 @@
+id: itil-q-0065
+exam: itil5f
+lang: de
+scenario: "Ein Supportbetrieb greift in ein verwickeltes Netz von Vorfällen ein. Jede Korrektur verschiebt Fehler anderswohin, und Wirkungen erscheinen Wochen später in nicht verwandten Services."
+question: "Welches Denken sollte das Management hier leiten?"
+options:
+  - { id: a, text: "Detaillierte langfristige Vorhersage jeder Wirkung" }
+  - { id: b, text: "Komplexitätsdenken: kurze Rückmeldungsschleifen, kleine Änderungen, sichtbare Warteschlangen und Anpassung, wenn Wirkungen entstehen" }
+  - { id: c, text: "Rückmeldung ignorieren, weil Systeme unvorhersehbar sind" }
+  - { id: d, text: "Jedes Team unabhängig optimieren und die Summen werden folgen" }
+explanation:
+  correct: "Unter Komplexität reagieren Systeme ungleichmäßig und spät. Kurze Schleifen und Anpassung ersetzen falsche Vorhersagesicherheit."
+  wrong:
+    a: "Langfristige Details versprechen Präzision, die das System nicht liefern kann."
+    c: "Unvorhersehbarkeit argumentiert für schnellere Rückmeldung und nicht für keine Rückmeldung."
+    d: "Unabhängige Optimierung ist der Fehlermodus, vor dem Komplexitätsdenken warnt."

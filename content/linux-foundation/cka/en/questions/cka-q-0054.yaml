@@ -1,0 +1,37 @@
+---
+id: cka-q-0054
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Only cluster internal clients may reach the API through its DNS name."
+question: "Which Service type fits?"
+options:
+  - { id: a, text: "LoadBalancer exposing a public address" }
+  - { id: b, text: "ClusterIP as the internal default" }
+  - { id: c, text: "NodePort opening every node externally" }
+  - { id: d, text: "ExternalName aliasing a cloud hostname" }
+answer: [b]
+explanation:
+  correct: "ClusterIP allocates an internal virtual IP and DNS name reachable only inside the cluster."
+  wrong:
+    a: "LoadBalancer scopes reachability to external clients unnecessarily."
+    c: "NodePort publishes on all nodes beyond cluster boundaries."
+    d: "ExternalName aliases external DNS names rather than internal pod backends."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

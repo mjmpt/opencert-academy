@@ -1,0 +1,16 @@
+id: pmp-q-0113
+exam: pmp
+lang: de
+scenario: "Eine Lieferlösung braucht interne Unterbringung plus zwei externe Dienste. Beschaffung plant nur die externen Käufe und vergisst die Genehmigung der Unterbringungskapazität."
+question: "Welcher Befähiger deckt die Lücke ab? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bevorzugte Vertragsarten wählen" }
+  - { id: b, text: "Lieferantenziele verifizieren" }
+  - { id: c, text: "Lieferantenleistung evaluieren" }
+  - { id: d, text: "Planen und verwalten Sie die Beschaffungsstrategie und entwickeln Sie eine Lieferlösung von Anfang bis Ende" }
+explanation:
+  correct: "Eine Lieferlösung zu entwickeln bedeutet, der ganze Bereitstellungspfad, intern und extern, wird als eine Strategie geplant."
+  wrong:
+    a: "Vertragsarten sind der Lieferlösungsform nachgelagert."
+    b: "Verifizierung setzt voraus, dass eine vollständige Lösung beschafft wurde."
+    c: "Leistungsevaluierung kann nicht abdecken, was nie geplant wurde."

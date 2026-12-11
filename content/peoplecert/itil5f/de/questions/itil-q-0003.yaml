@@ -1,0 +1,16 @@
+id: itil-q-0003
+exam: itil5f
+lang: de
+scenario: "Eine Ticketvorlage bittet die Analystin beziehungsweise den Analysten, den Begriff für das zu benennen, was ein Service einem Konsumenten ermöglicht, im Gegensatz dazu, wie zuverlässig er es tut."
+question: "Geben Sie den Begriff für das ein, was der Service dem Konsumenten zu tun ermöglicht: ____"
+options:
+  - { id: a, text: "Warranty" }
+  - { id: b, text: "Utility" }
+  - { id: c, text: "Output" }
+  - { id: d, text: "Sponsor" }
+explanation:
+  correct: "Nützlichkeit (Utility) beschreibt die Eignung, die mit dem verbunden ist, was der Service ermöglicht und den Randbedingungen, die er beseitigt."
+  wrong:
+    a: "Gewährleistung (Warranty) beschreibt die Absicherung der Leistung und nicht das Ermöglichte."
+    c: "Ein Output ist ein erzeugtes physisches oder immaterielles Lieferergebnis. Die Frage verlangt nach der ermöglichenden Qualität."
+    d: "Ein Sponsor ist eine Rolle, die Investitionen genehmigt. Sie ist keine Servicequalität."

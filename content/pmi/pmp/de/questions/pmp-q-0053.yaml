@@ -1,0 +1,16 @@
+id: pmp-q-0053
+exam: pmp
+lang: de
+scenario: "Ein externer Kunde erwartet proaktive Ausfallkommunikation innerhalb von fünfzehn Minuten. Der Dienstvertrag spezifiziert Benachrichtigung innerhalb von vier Stunden. Der Support folgt dem Vertrag und der Kunde eskaliert wiederholt."
+question: "Welche Handlung löst die Erwartungslücke korrekt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Richten Sie interne und externe Erwartungen explizit aus: vereinbaren Sie vorübergehende Kommunikationspraxis, halten Sie die Lücke gegen den Vertrag fest und leiten Sie die Vertragsänderung durch die Governance" }
+  - { id: b, text: "Sagen Sie dem Kunden, der Vertrag sei der Vertrag" }
+  - { id: c, text: "Senken Sie die Kundenerwartung durch wiederholte Verzögerung" }
+  - { id: d, text: "Weisen Sie den Support an, den Vertrag zu ignorieren und zu improvisieren" }
+explanation:
+  correct: "Erwartungen zu verwalten bedeutet, Ergebnisse durch explizite Vereinbarung und Governancewege für Vertragslücken an Erwartungen auszurichten, und nicht Improvisation oder Verweigerung."
+  wrong:
+    b: "Vertragsrezitation ohne Ausrichtung hält Eskalationen am Laufen."
+    c: "Verzögerung als Erwartungstraining zerstört Vertrauen."
+    d: "Improvisation schafft ungeprüfte Pflichten und inkonsistente Praxis."

@@ -1,0 +1,16 @@
+id: pmp-q-0048
+exam: pmp
+lang: es
+scenario: "Las encuestas de satisfacción de clientes muestran usuarios internos felices, pero dos clientes externos se fueron silenciosamente. Nadie monitoreó indicadores de satisfacción externa."
+question: "¿Qué habilitador se descuidó? (Elija una.)"
+options:
+  - { id: a, text: "Monitorear la satisfacción y las expectativas de clientes internos y externos y responder según sea necesario" }
+  - { id: b, text: "Alinear resultados a expectativas" }
+  - { id: c, text: "Identificar expectativas al inicio del proyecto" }
+  - { id: d, text: "Construir confianza" }
+explanation:
+  correct: "El habilitador descuidado es monitorear tanto la satisfacción interna como externa y responder. La deserción fue la señal sin monitorear."
+  wrong:
+    b: "La alineación al inicio se degrada sin monitoreo."
+    c: "La identificación ocurrió. El monitoreo no."
+    d: "Construir confianza es trabajo de relaciones del dominio de Personas. La falla del escenario es vigilancia de satisfacción."

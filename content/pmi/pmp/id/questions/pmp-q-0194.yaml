@@ -1,0 +1,16 @@
+id: pmp-q-0194
+exam: pmp
+lang: id
+scenario: "Risiko diidentifikasi dalam lokakarya dan didaftar. Tidak ada yang menilai probabilitas dan dampak, jadi respons ditebak."
+question: "Fasilitator mana hilang?"
+options:
+  - { id: a, text: "Pantau dan kendalikan risiko" }
+  - { id: b, text: "Pelihara register" }
+  - { id: c, text: "Analisis risiko kualitatif berdasarkan probabilitas dan dampak" }
+  - { id: d, text: "Identifikasi risiko" }
+explanation:
+  correct: "Analisis mengubah daftar menjadi eksposur terprioritisasi. Respons ditebak membuang kontinjensi pada hal sepele dan membuat risiko kritis kelaparan."
+  wrong:
+    a: "Memantau risiko tak teranalisis melacak derau."
+    b: "Penyimpanan register bukan analisis."
+    d: "Identifikasi terjadi. Analisis tidak."

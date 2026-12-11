@@ -1,0 +1,16 @@
+id: itil-q-0061
+exam: itil5f
+lang: de
+scenario: "Ein Zielzustand wird allein aus Anbieter Benchmarks gesetzt. Liveergebnisse verfehlen das Ziel, dennoch besteht das Team darauf, der Benchmark beweise, Erfolg werde bald folgen."
+question: "Wie sollte das Modell angewandt werden?"
+options:
+  - { id: a, text: "Unverändert fortfahren. Benchmarks überstimmen Livebelege" }
+  - { id: b, text: "Den Plan (und möglicherweise das Ziel) anhand geprüfter Livekennzahlen gegen die aufgezeichnete Baseline überarbeiten" }
+  - { id: c, text: "Die Messung aufgeben, weil Benchmarks unzuverlässig sind" }
+  - { id: d, text: "Das Ziel aufgrund von Aufwand als erreicht erklären" }
+explanation:
+  correct: "Die Prüfphase vergleicht Liveergebnisse mit der Baseline und passt Handlungen oder Ziele an. Benchmarks informieren den Ehrgeiz; sie überstimmen keine Belege."
+  wrong:
+    a: "Belege aus dem Livebetrieb steuern die Anpassung innerhalb des Modells."
+    c: "Benchmarks bleiben nützlicher Kontext. Sie können einfach keine Belege zum Istzustand ersetzen."
+    d: "Aufwand ist keine Ergebnismessung. Das Modell prüft Ergebnisse."

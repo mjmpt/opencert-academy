@@ -1,0 +1,16 @@
+id: pmp-q-0144
+exam: pmp
+lang: id
+scenario: "Analisis menunjukkan SPI 0.85. Tim merespons dengan kompres setiap aktivitas sama, termasuk non kritis dengan float."
+question: "Respons analisis jadwal mana benar?"
+options:
+  - { id: a, text: "Analisis variasi jadwal pada jalur kritis dan pulihkan di sana, sementara kelola float eksplisit" }
+  - { id: b, text: "Memecahkan semuanya sama paling adil" }
+  - { id: c, text: "Abaikan SPI karena tim agile self organize" }
+  - { id: d, text: "Baseline ulang untuk hapus varians" }
+explanation:
+  correct: "Menganalisis variasi jadwal menargetkan jalur kritis. Kompresi sama membuang sumber daya pada aktivitas float dan sering menambah risiko."
+  wrong:
+    b: "Kompresi sama membakar anggaran tanpa menggerakkan tonggak."
+    c: "SPI 0.85 adalah sinyal tata kelola membutuhkan analisis pemulihan."
+    d: "Baseline ulang untuk hapus varians menghancurkan pengukuran."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0003
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two departments claim the project vision supports opposite staffing decisions. Interviews show each group heard a different promise at kickoff about protected specialism time."
+question: "What is the root cause the project manager should address?"
+options:
+  - { id: a, text: "Insufficient team motivation" }
+  - { id: b, text: "A communication tool failure" }
+  - { id: c, text: "A misunderstanding of the vision rooted in different kickoff promises, which must be broken down to specifics and re-agreed" }
+  - { id: d, text: "Resistance to change by both departments" }
+answer: [c]
+explanation:
+  correct: "The ECO task includes breaking down situations to identify the root cause of a misunderstanding of the vision. Different promises at kickoff are that root cause."
+  wrong:
+    a: "Motivation follows clarity here. The divergence is semantic and contractual, not effort."
+    b: "Tools carry messages. The defect is content divergence, not delivery."
+    d: "Labelling both sides resistant avoids examining what each was actually promised."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0090
+exam: pmp
+lang: de
+scenario: "Ein Team liefert jedes geplante Merkmal pünktlich. Nutzerinnen und Nutzer berichten, das Produkt löse ein Problem, das sie vor einem Jahr nicht mehr haben."
+question: "Welcher Wertbefähiger wurde vernachlässigt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ein Messsystem für Nutzen verifizieren" }
+  - { id: b, text: "Lieferoptionen evaluieren" }
+  - { id: c, text: "Identifizieren Sie Wertkomponenten mit wichtigen Stakeholdern und prüfen Sie den Geschäftswert durch das ganze Projekt hindurch" }
+  - { id: d, text: "Priorisieren Sie Arbeit nach Wert" }
+explanation:
+  correct: "Wertbasierte Lieferung beginnt damit zu identifizieren, was Stakeholder tatsächlich schätzen, und Geschäftswert während der Lieferung zu prüfen, und nicht nur bei der Planung."
+  wrong:
+    a: "Messsysteme verfolgen Wert, sobald Komponenten identifiziert sind."
+    b: "Lieferoptionen zählen, nachdem Wert verstanden ist."
+    d: "Priorisierung braucht zuerst identifizierte Wertkomponenten."

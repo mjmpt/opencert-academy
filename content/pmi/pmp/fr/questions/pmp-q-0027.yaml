@@ -1,0 +1,16 @@
+id: pmp-q-0027
+exam: pmp
+lang: fr
+scenario: "La qualité des versions s'améliore après que le responsable commence à résoudre personnellement chaque problème technique. La propre résolution de problèmes de l'équipe s'atrophie et l'absence du responsable arrête le travail."
+question: "Quel facteur facilitant a été négligé ?"
+options:
+  - { id: a, text: "Soutenir des perspectives variées" }
+  - { id: b, text: "Donner à l'équipe l'autorité de résoudre des problèmes dans des frontières claires" }
+  - { id: c, text: "Représenter la voix de l'équipe" }
+  - { id: d, text: "Établir des attentes au niveau de l'équipe" }
+explanation:
+  correct: "Un sauvetage personnel mine l'autorité de l'équipe. L'équipe doit posséder la résolution de problèmes dans des frontières convenues, avec le responsable en coach plutôt qu'en substitut."
+  wrong:
+    a: "Les perspectives étaient présentes. Elles ont été contournées par le comportement de sauvetage."
+    c: "La représentation de voix est ascendante. L'échec est une dépendance interne."
+    d: "Les attentes existaient. L'acte négligé était d'accorder l'autorité d'exécution."

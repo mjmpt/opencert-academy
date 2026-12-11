@@ -1,0 +1,16 @@
+id: pmp-q-0100
+exam: pmp
+lang: pt-br
+scenario: "O único especialista em banco de dados está reservado a 150 por cento em dois projetos. Os dois projetos descobrem o choque na mesma semana."
+question: "Qual viabilizador deve evitar a recorrência?"
+options:
+  - { id: a, text: "Gerenciar e otimizar necessidades e disponibilidade de recursos entre projetos, nivelando alocações contra a capacidade" }
+  - { id: b, text: "Pedir ao especialista que trabalhe mais rápido" }
+  - { id: c, text: "Esconder a superalocação até as revisões" }
+  - { id: d, text: "Remover um projeto do portfólio" }
+explanation:
+  correct: "Otimizar necessidades e disponibilidade é o viabilizador explícito. Alocação consciente da capacidade evita a reserva dupla invisível."
+  wrong:
+    b: "Velocidade não cria capacidade."
+    c: "Ocultar garante a colisão."
+    d: "Remover do portfólio é desproporcional a uma correção de alocação."

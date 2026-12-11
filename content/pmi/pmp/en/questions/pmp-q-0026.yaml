@@ -1,0 +1,37 @@
+---
+id: pmp-q-0026
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team member says: I will not raise blockers again because last time nothing happened and I looked difficult."
+question: "Which leadership behaviour rebuilds this?"
+options:
+  - { id: a, text: "Ask the member to raise blockers in writing to the sponsor" }
+  - { id: b, text: "Rotate blocker reporting so nobody is exposed" }
+  - { id: c, text: "Thank the member, act visibly on the blocker, and close the loop with the team" }
+  - { id: d, text: "Explain that raising blockers is part of the job" }
+answer: [c]
+explanation:
+  correct: "Giving the team authority means responses make speaking up safe and worthwhile. Visible action closes the loop."
+  wrong:
+    a: "Sponsor routing raises exposure instead of safety."
+    b: "Rotation dodges the trust repair that direct response performs."
+    d: "Duty reminders without response teach silence."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

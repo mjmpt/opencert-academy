@@ -1,0 +1,16 @@
+id: pmp-q-0036
+exam: pmp
+lang: de
+scenario: "Ein neuer Stakeholder erscheint mitten im Projekt: Eine Regionalbehörde, deren Zustimmung nun nach einer Umfangsänderung erforderlich ist."
+question: "Was ist die erste Einbindungssthandlung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Fügen Sie sie zur Verteilerliste hinzu" }
+  - { id: b, text: "Identifizieren und analysieren Sie den neuen Stakeholder und schneidern Sie dann einen Einbindungsansatz an seine Bedürfnisse und Entscheidungsrechte an" }
+  - { id: c, text: "Bitten Sie sie, sich von der Projektwebsite einzuarbeiten" }
+  - { id: d, text: "Warten Sie auf die nächste Lenkungsbesprechung" }
+explanation:
+  correct: "Neue Stakeholder müssen identifiziert und analysiert werden und dann zielgerichtet eingebunden werden. Verteilerlisten binden keine Entscheidungsrechte ein."
+  wrong:
+    a: "Verteilerlisten informieren. Sie richten nicht aus."
+    c: "Websites schneidern nicht an die Bedürfnisse einer Zustimmungsbehörde an."
+    d: "Warten riskiert, dass Zustimmung als später Blocker eintrifft."

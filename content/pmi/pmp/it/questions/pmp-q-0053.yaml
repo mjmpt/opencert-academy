@@ -1,0 +1,16 @@
+id: pmp-q-0053
+exam: pmp
+lang: it
+scenario: "Un cliente esterno attende comunicazione proattiva sulle interruzioni entro quindici minuti. Il contratto di servizio specifica notifica entro quattro ore. Il supporto segue il contratto e il cliente esegue escalation ripetutamente."
+question: "Quale azione risolve correttamente la lacuna di aspettative? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Allineare esplicitamente aspettative interne ed esterne: concordare pratica provvisoria di comunicazione, registrare la lacuna rispetto al contratto e instradare la modifica contrattuale tramite governance" }
+  - { id: b, text: "Dire al cliente che contratto è contratto" }
+  - { id: c, text: "Abbassare l'aspettativa del cliente con ritardi ripetuti" }
+  - { id: d, text: "Istruire il supporto a ignorare il contratto e improvvisare" }
+explanation:
+  correct: "Gestire le aspettative significa allineare gli esiti alle aspettative tramite accordo esplicito e vie di governance per le lacune contrattuali, non improvvisazione o rifiuto."
+  wrong:
+    b: "Recitare il contratto senza allineamento mantiene le escalation."
+    c: "Usare il ritardo come formazione sulle aspettative distrugge la fiducia."
+    d: "Improvvisare crea obblighi non verificati e pratica incoerente."

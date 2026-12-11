@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0033
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two managers quote different totals from the same dashboard in one meeting."
+question: "What is the first cause to check?"
+options:
+  - { id: a, text: "Dashboards recalculate totals randomly between page loads" }
+  - { id: b, text: "One manager must be viewing a different dashboard with the same name" }
+  - { id: c, text: "Different interactive filter states on the dashboard change widget results per viewer session" }
+  - { id: d, text: "Report definitions changed silently during the meeting" }
+answer: [c]
+explanation:
+  correct: "Interactive filters apply per viewer session without modifying reports, so stated filter state is mandatory."
+  wrong:
+    a: "Dashboard results are deterministic for a given definition and filter state."
+    b: "Possible in messy estates, but filter state is the documented per session variance to check first."
+    d: "Definitions do not change during a meeting. Session filters do."
+sources:
+  - url: https://www.servicenow.com/docs/r/now-intelligence/analytics-center-dashboards.html
+    title: "Dashboards (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Dashboards are canvasses for organizing and sharing data visually"]
+  - url: https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_Indicators.html
+    title: "Indicators (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Indicator scores can be viewed or analyzed in Platform Analytics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

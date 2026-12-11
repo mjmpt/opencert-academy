@@ -1,0 +1,16 @@
+id: pmp-q-0003
+exam: pmp
+lang: es
+scenario: "Dos departamentos afirman que la visión del proyecto apoya decisiones opuestas de dotación. Las entrevistas muestran que cada grupo escuchó una promesa distinta en el inicio sobre el tiempo protegido de especialidad."
+question: "¿Cuál es la causa raíz que debe abordar la gerente del proyecto? (Elija una.)"
+options:
+  - { id: a, text: "Motivación insuficiente del equipo" }
+  - { id: b, text: "Una falla de la herramienta de comunicación" }
+  - { id: c, text: "Una incomprensión de la visión arraigada en promesas distintas del inicio, que debe descomponerse en detalles y volverse a acordar" }
+  - { id: d, text: "Resistencia al cambio de ambos departamentos" }
+explanation:
+  correct: "La tarea del ECO incluye descomponer situaciones para identificar la causa raíz de una incomprensión de la visión. Las promesas distintas del inicio son esa causa raíz."
+  wrong:
+    a: "La motivación sigue a la claridad aquí. La divergencia es semántica y contractual, no de esfuerzo."
+    b: "Las herramientas transportan mensajes. El defecto es la divergencia de contenido, no la entrega."
+    d: "Etiquetar a ambos lados como resistentes evita examinar qué se prometió realmente a cada uno."

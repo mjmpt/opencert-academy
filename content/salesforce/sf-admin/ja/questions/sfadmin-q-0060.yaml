@@ -1,0 +1,16 @@
+id: sfadmin-q-0060
+exam: sf-admin
+lang: ja
+scenario: "ダッシュボードは、各地域マネージャーにそのマネージャーがログイン ユーザーとしてアクセスできる行のみを示さなければなりません。"
+question: "閲覧者が常時実行ユーザーであるダッシュボード モードを入力してください: ____"
+options:
+  - { id: a, text: "Admin running dashboard" }
+  - { id: b, text: "Dynamic dashboard" }
+  - { id: c, text: "Static snapshot" }
+  - { id: d, text: "Folder report" }
+explanation:
+  correct: "動的ダッシュボードはログイン ユーザーとして実行されるため、閲覧者は許可された行だけを見ます。"
+  wrong:
+    a: "管理者実行ダッシュボードはすべての閲覧者に組織全体の行を示します。"
+    c: "静的スナップショットは閲覧者アクセスごとに再評価しません。"
+    d: "フォルダーはレポート定義を共有し、ダッシュボード実行ユーザー動作は共有しません。"

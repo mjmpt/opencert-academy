@@ -1,0 +1,16 @@
+id: pmp-q-0002
+exam: pmp
+lang: fr
+scenario: "Six mois après le déploiement, un nouveau directeur de clinique hérite de l'énoncé de vision mais ne peut pas dire comment il s'applique à une dispute de roulement. L'énoncé n'a pas été revu depuis le lancement."
+question: "Quelle action garde le mieux la vision actuelle ?"
+options:
+  - { id: a, text: "Demander au commanditaire de régler le roulement seul" }
+  - { id: b, text: "Retirer l'énoncé de vision pour éviter la confusion" }
+  - { id: c, text: "Réémettre les diapositives originales du lancement à toutes les cliniques" }
+  - { id: d, text: "Revisiter la vision avec les parties prenantes clés, la relier aux décisions actuelles comme le roulement et mettre à jour la formulation là où la réalité a bougé" }
+explanation:
+  correct: "Les visions doivent rester actuelles. Les revisiter avec les parties prenantes et lier l'énoncé aux décisions réelles le garde utile."
+  wrong:
+    a: "Une escalade seule ne maintient pas une vision partagée."
+    b: "Retirer la vision détruit l'outil de coordination au lieu de l'entretenir."
+    c: "D'anciennes diapositives répètent la formulation périmée sans la relier à la dispute actuelle."

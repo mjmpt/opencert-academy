@@ -1,0 +1,16 @@
+id: pmp-q-0044
+exam: pmp
+lang: es
+scenario: "Las expectativas se alinearon en el inicio. Ocho meses después, las expectativas de usuarios derivaron hacia características que el proyecto excluyó en el mes dos, impulsadas por marketing del proveedor."
+question: "¿Qué debe hacer la gerente? (Elija una.)"
+options:
+  - { id: a, text: "Culpe a los usuarios por no leer el alcance" }
+  - { id: b, text: "Realinee expectativas con evidencia actual sobre alcance y resultados, mediante discusión con las partes interesadas afectadas" }
+  - { id: c, text: "Vuelva a añadir silenciosamente las características excluidas" }
+  - { id: d, text: "Refiera a los usuarios a las diapositivas originales del inicio" }
+explanation:
+  correct: "Las expectativas derivan y necesitan alineación repetida. Las discusiones con evidencia actual restablecen la realidad del alcance sin culpa."
+  wrong:
+    a: "Culpar detiene la escucha y renuncia a la alineación."
+    c: "Volver a añadir silenciosamente incumple la disciplina de línea base."
+    d: "Las diapositivas viejas no responden a expectativas actuales."

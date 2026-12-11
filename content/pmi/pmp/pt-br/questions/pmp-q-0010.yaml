@@ -1,0 +1,16 @@
+id: pmp-q-0010
+exam: pmp
+lang: pt-br
+scenario: "Um conflito entre operações e desenvolvimento revela ser sobre direitos de decisão: cada lado acredita que o outro aprovou uma janela de liberação que falhou."
+question: "Qual etapa de gestão de conflitos é a mais adequada agora?"
+options:
+  - { id: a, text: "Publicar uma nota de lições aprendidas" }
+  - { id: b, text: "Mediar sentimentos primeiro e rastrear aprovações depois" }
+  - { id: c, text: "Analisar o contexto do conflito e combinar quem detém os direitos de decisão sobre liberações" }
+  - { id: d, text: "Dizer aos dois lados para serem mais colaborativos" }
+explanation:
+  correct: "A análise de contexto revela uma lacuna de direitos de decisão. Combinar os direitos e registrá-los resolve a fonte, não apenas a tensão."
+  wrong:
+    a: "Lições aprendidas após a resolução não resolvem este conflito."
+    b: "Trilhas de aprovação são evidência central aqui, não uma gentileza posterior."
+    d: "Exortar não atribui direitos de decisão."

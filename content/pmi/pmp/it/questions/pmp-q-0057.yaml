@@ -1,0 +1,16 @@
+id: pmp-q-0057
+exam: pmp
+lang: it
+scenario: "Un fornitore trasferisce il supporto in casa. Il team del fornitore coopera formalmente ma la sua vera competenza sta nel giudizio di escalation non documentato."
+question: "Come dovrebbe essere garantito il trasferimento conoscenze? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Creare affiancamento strutturato, review congiunte degli incidenti e pratica valutata finché il personale interno dimostra il giudizio senza aiuto" }
+  - { id: b, text: "Estendere indefinitamente il contratto del fornitore" }
+  - { id: c, text: "Intervistare una volta il lead del fornitore" }
+  - { id: d, text: "Accettare la documentazione contrattuale come trasferimento completo" }
+explanation:
+  correct: "Raccogliere conoscenza significa praticare insieme finché la competenza è dimostrata. I documenti formali raramente portano il giudizio di escalation."
+  wrong:
+    b: "L'estensione indefinita evita l'obiettivo di trasferimento."
+    c: "Una intervista campiona opinioni, non giudizio operativo."
+    d: "Il trasferimento cartaceo senza pratica lascia indietro la capacità."

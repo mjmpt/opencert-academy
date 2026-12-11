@@ -1,0 +1,37 @@
+---
+id: pmp-q-0135
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A schedule is a bar chart with durations but no dependencies, milestones, or basis of estimate. Anyone can move any bar anywhere."
+question: "Which schedule enabler is missing?"
+options:
+  - { id: a, text: "Analyse schedule variation" }
+  - { id: b, text: "Create a project schedule with dependencies, milestones, and estimates based on selected approach" }
+  - { id: c, text: "Baseline the schedule" }
+  - { id: d, text: "Execute the schedule management plan" }
+answer: [b]
+explanation:
+  correct: "Creating the schedule means network logic and milestones per the development approach. Bars without logic are decoration."
+  wrong:
+    a: "Variation analysis needs a logic baseline to analyse against."
+    c: "Baselining decoration freezes nonsense formally."
+    d: "Execution needs a real schedule first."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

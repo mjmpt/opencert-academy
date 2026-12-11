@@ -1,0 +1,37 @@
+---
+id: cka-q-0075
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A claim deletion must never destroy the only database volume copy."
+question: "Which reclaim policy protects the data?"
+options:
+  - { id: a, text: "Delete removing cloud volumes with claims" }
+  - { id: b, text: "Retain keeping the PV and data Released for manual handling" }
+  - { id: c, text: "Recycle legacy clearing for NFS shares" }
+  - { id: d, text: "Immediate binding mode on the class" }
+answer: [b]
+explanation:
+  correct: "Retain preserves volume data past claim deletion, marking the PV Released for attended handling."
+  wrong:
+    a: "Delete is the destructive policy the requirement excludes."
+    c: "Recycle overwrites shared contents and suits obsolete NFS flows."
+    d: "Binding mode timing has no bearing on deletion fate."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

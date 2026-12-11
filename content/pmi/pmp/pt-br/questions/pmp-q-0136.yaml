@@ -1,0 +1,16 @@
+id: pmp-q-0136
+exam: pmp
+lang: pt-br
+scenario: "Tarefas A (3d), B (2d após A), C (5d após A), D (2d após B e C) formam uma rede."
+question: "Qual é o comprimento do caminho crítico?"
+options:
+  - { id: a, text: "7 dias via A-B-D" }
+  - { id: b, text: "10 dias via A-C-D" }
+  - { id: c, text: "12 dias via A-B-C-D" }
+  - { id: d, text: "5 dias, maior tarefa isolada" }
+explanation:
+  correct: "O caminho A-C-D totaliza 3+5+2 = 10 dias. O caminho A-B-D totaliza 3+2+2 = 7 dias. O caminho mais longo, de folga zero, A-C-D, é o crítico."
+  wrong:
+    a: "A-B-D tem 7 dias e carrega folga."
+    c: "B e C são paralelos após A, então as durações não se somam em um único caminho."
+    d: "Caminho crítico é a cadeia de dependências mais longa, não a tarefa mais longa."

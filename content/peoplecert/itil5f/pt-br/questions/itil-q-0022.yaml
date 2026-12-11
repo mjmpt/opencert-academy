@@ -1,0 +1,16 @@
+id: itil-q-0022
+exam: itil5f
+lang: pt-br
+scenario: "Uma nova lei de dados eleva o custo de armazenar registros de clientes no exterior. Uma revisão de serviço precisa classificar essa influência sobre as quatro dimensões."
+question: "Como essa influência é classificada? (Escolha uma.)"
+options:
+  - { id: a, text: "Um fator interno apenas dentro de informação e tecnologia" }
+  - { id: b, text: "Um fator externo político e legal que pode influenciar várias dimensões, incluindo parceiros, tecnologia e processos" }
+  - { id: c, text: "Uma preferência pessoal da equipe de conformidade" }
+  - { id: d, text: "Um fator irrelevante porque fornecedores cuidam da lei" }
+explanation:
+  correct: "Fatores PESTLE são influências externas: políticas, econômicas, sociais, tecnológicas, legais e ambientais. Uma lei de dados é legal e repercute entre dimensões."
+  wrong:
+    a: "Fatores externos se originam fora da organização. Eles não ficam dentro de uma única dimensão."
+    c: "Leis vinculam a organização e restringem fornecedores e desenhos igualmente."
+    d: "O tratamento pelo fornecedor não remove a responsabilidade da organização pela conformidade legal."

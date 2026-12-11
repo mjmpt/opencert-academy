@@ -1,0 +1,15 @@
+id: pmp-q-0140
+exam: pmp
+lang: de
+scenario: "Terminplanmanagement versagt, weil jedes Team private Daten behält und gemeinsame Meilensteine still rutschen."
+question: "Welche zwei Handlungen bauen die Terminplansteuerung wieder auf? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Führen Sie einen Terminplan mit Abhängigkeiten und gemeinsamen Meilensteinen zusammen, baseliniert unter Änderungssteuerung" }
+  - { id: b, text: "Koordinieren Sie den Terminplan mit anderen Projekten und Betriebszusagen" }
+  - { id: c, text: "Lassen Sie jedes Team private Daten veröffentlichen" }
+  - { id: d, text: "Entfernen Sie Meilensteine, um Druck zu mindern" }
+explanation:
+  correct: "Ein zusammengefasster baselinierter Terminplan plus Koordination mit Nachbarn ist die Disziplin. Private Daten und Meilenstein Entfernung verbergen Verzug, statt ihn zu verwalten."
+  wrong:
+    c: "Private Daten erzeugen stilles Rutschen erneut."
+    d: "Meilensteine zu entfernen entfernt die Kontrollpunkte."

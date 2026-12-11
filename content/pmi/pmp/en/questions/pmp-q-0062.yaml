@@ -1,0 +1,37 @@
+---
+id: pmp-q-0062
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new analyst joins a support team. The lead wants critical knowledge shared without chaos."
+question: "Which sequence works best?"
+options:
+  - { id: a, text: "Send the analyst to read the entire wiki first" }
+  - { id: b, text: "Let the analyst observe for a month" }
+  - { id: c, text: "Pair the analyst with experienced staff on real cases, then widen scope as competence is shown" }
+  - { id: d, text: "Give the analyst the full ticket queue on day one" }
+answer: [c]
+explanation:
+  correct: "Gathering and fostering transfer through supervised practice builds competence progressively and safely."
+  wrong:
+    a: "Reading alone rarely builds operational judgement."
+    b: "Month-long observation delays contribution without practice benefits."
+    d: "Day-one full queues risk service and confidence."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0081
+exam: pmp
+lang: fr
+scenario: "Un programme a un travail d'infrastructure prédictif et un travail de fonctionnalités agile. La direction exige une approche uniforme unique pour la simplicité dans les deux."
+question: "Que soutient le plan de contenu d'examen à la place ?"
+options:
+  - { id: a, text: "Recommander des approches de développement par composante dans un plan intégré unique, avec des dépendances consolidées et des vérifications de valeur" }
+  - { id: b, text: "Agile uniforme pour tout" }
+  - { id: c, text: "Aucun plan intégré, deux mondes séparés" }
+  - { id: d, text: "Prédictif uniforme pour tout" }
+explanation:
+  correct: "Le plan de contenu d'examen attend une recommandation d'approche par caractéristiques de composantes dans un plan intégré. L'uniformité échange un théâtre de simplicité contre une livraison inadaptée."
+  wrong:
+    b: "Une uniformité agile ne peut pas mettre en base de référence une infrastructure réglementée."
+    c: "Des mondes séparés perdent l'intégration des dépendances et de la valeur."
+    d: "Une uniformité prédictive étrangle une découverte volatile de fonctionnalités."

@@ -1,0 +1,16 @@
+id: pmp-q-0023
+exam: pmp
+lang: pt-br
+scenario: "Um dono de produto, uma testadora e um gerente de liberação duplicam o trabalho de aprovação porque ninguém sabe quem é dono da decisão de liberação."
+question: "Qual viabilizador trata isso?"
+options:
+  - { id: a, text: "Determinar um estilo de liderança" }
+  - { id: b, text: "Estabelecer papéis e responsabilidades claros dentro da equipe" }
+  - { id: c, text: "Dar autoridade geral à equipe" }
+  - { id: d, text: "Resolver problemas conforme surgem" }
+explanation:
+  correct: "Papéis e responsabilidades claros removem a propriedade duplicada. A decisão de liberação precisa de um dono nomeado."
+  wrong:
+    a: "Estilo não atribui direitos de decisão."
+    c: "Autoridade geral sem propriedade nomeada mantém a duplicação."
+    d: "A resolução reativa de problemas deixa a estrutura quebrada."

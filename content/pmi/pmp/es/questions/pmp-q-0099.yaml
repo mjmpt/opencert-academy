@@ -1,0 +1,16 @@
+id: pmp-q-0099
+exam: pmp
+lang: es
+scenario: "Los requisitos exigen doce probadores en el mes cuatro. El plan de recursos muestra dos. Nadie lo nota hasta que llega el mes cuatro."
+question: "¿Qué habilitador fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Estimar esfuerzo" }
+  - { id: b, text: "Definir y planificar recursos según requisitos" }
+  - { id: c, text: "Gestionar y optimizar necesidades y disponibilidad de recursos" }
+  - { id: d, text: "Planificar compras" }
+explanation:
+  correct: "Planificar recursos desde los requisitos es el primer habilitador. El vacío era conocible en el momento de planificación desde los propios requisitos."
+  wrong:
+    a: "Las estimaciones de esfuerzo alimentan esto. El acto faltante es la planificación de recursos contra requisitos."
+    c: "La optimización reacciona a la disponibilidad. El vacío del escenario está en el plan."
+    d: "Las compras de servicios siguen aquí a la planificación de recursos."

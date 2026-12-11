@@ -1,0 +1,16 @@
+id: pmp-q-0070
+exam: pmp
+lang: fr
+scenario: "Un responsable de projet informe de nouvelles parties prenantes sur l'endroit où les décisions sont publiées, quels forums comptent et comment soulever des inquiétudes."
+question: "Quel facteur facilitant est-ce ?"
+options:
+  - { id: a, text: "Gérer les conflits" }
+  - { id: b, text: "Aligner les attentes des parties prenantes" }
+  - { id: c, text: "Soutenir les processus de reporting et de gouvernance" }
+  - { id: d, text: "Élaborer une vision commune" }
+explanation:
+  correct: "Soutenir les processus de reporting et de gouvernance inclut de donner aux parties prenantes une connaissance pratique des forums, des dossiers et des voies d'escalade."
+  wrong:
+    a: "La gestion des conflits est une tâche différente du domaine Personnes."
+    b: "L'alignement des attentes porte sur des résultats. Ici, ce sont des mécaniques de gouvernance."
+    d: "L'alignement de vision porte sur le but. Ici, c'est une culture de processus."

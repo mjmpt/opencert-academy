@@ -1,0 +1,16 @@
+id: pmp-q-0130
+exam: pmp
+lang: es
+scenario: "Una versión aprueba pruebas internas pero incumple un estándar mandatado de accesibilidad. Sigue la exposición legal."
+question: "¿Qué habilitador de calidad aborda el cumplimiento de estándares? (Elija una.)"
+options:
+  - { id: a, text: "Conducir revisiones continuas" }
+  - { id: b, text: "Implementar mejora continua" }
+  - { id: c, text: "Ayudar a asegurar el cumplimiento regulatorio dentro del plan de calidad" }
+  - { id: d, text: "Gestionar el costo de calidad" }
+explanation:
+  correct: "Asegurar el cumplimiento regulatorio es un habilitador explícito de calidad. Los mandatos de accesibilidad son requisitos de cumplimiento, no preferencias."
+  wrong:
+    a: "Las revisiones detectan. El aseguramiento de cumplimiento requiere estándares incorporados en el plan."
+    b: "Los ciclos de mejora siguen caros a los fracasos de cumplimiento."
+    d: "El rastreo de costos no asegura cumplimiento."

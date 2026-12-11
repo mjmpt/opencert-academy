@@ -1,0 +1,16 @@
+id: pmp-q-0106
+exam: pmp
+lang: pt-br
+scenario: "Um plano lista contagens de pessoal, mas nenhuma habilidade. O trabalho precisa de especialistas em redes de nuvem, e a equipe é generalista."
+question: "Qual insumo de planejamento está faltando?"
+options:
+  - { id: a, text: "Um processo de contratação mais rápido apenas" }
+  - { id: b, text: "Orçamento de horas extras" }
+  - { id: c, text: "Requisitos de recursos definidos por habilidade, e não apenas por contagem de pessoal" }
+  - { id: d, text: "Mais pessoal de qualquer habilidade" }
+explanation:
+  correct: "Definir recursos com base em requisitos inclui perfis de habilidade. Contagem de pessoal sem habilidades é uma ilusão de planejamento."
+  wrong:
+    a: "Velocidade na contratação errada ainda posiciona mal."
+    b: "Horas extras não criam especialização ausente."
+    d: "Pessoal de habilidade errada não entrega trabalho especializado."

@@ -1,0 +1,16 @@
+id: pmp-q-0194
+exam: pmp
+lang: it
+scenario: "I rischi sono identificati in un workshop ed elencati. Nessuno valuta probabilità e impatto, così le risposte sono indovinate."
+question: "Quale abilitante manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Monitorare e controllare i rischi" }
+  - { id: b, text: "Mantenere il registro" }
+  - { id: c, text: "Analizzare i rischi qualitativamente per probabilità e impatto" }
+  - { id: d, text: "Identificare i rischi" }
+explanation:
+  correct: "L'analisi converte una lista in esposizione prioritizzata. Risposte indovinate sprecano contingenza su banalità e affamano rischi critici."
+  wrong:
+    a: "Monitorare rischi non analizzati traccia rumore."
+    b: "L'archiviazione nel registro non è analisi."
+    d: "L'identificazione è avvenuta. L'analisi no."

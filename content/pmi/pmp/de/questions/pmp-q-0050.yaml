@@ -1,0 +1,16 @@
+id: pmp-q-0050
+exam: pmp
+lang: de
+scenario: "Erwartungen wurden im Januar ausgerichtet. Bis Juni zeigt Nutzerverhalten, dass sie nun mobilen Zugang erwarten, den die ursprüngliche Vereinbarung ausschloss."
+question: "Welcher Befähiger greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Behandeln Sie die Mobil Erwartung als Umfangskriechen und lehnen Sie sie ab" }
+  - { id: b, text: "Befragen Sie die Zufriedenheit nur jährlich" }
+  - { id: c, text: "Überwachen Sie Erwartungen und reagieren Sie wie nötig, indem Sie die Ausrichtung mit Belegen geänderten Verhaltens erneut prüfen" }
+  - { id: d, text: "Halten Sie die Vereinbarung vom Januar als ständige Wahrheit" }
+explanation:
+  correct: "Erwartungen entwickeln sich. Verhalten zu überwachen und zu reagieren hält die Ergebnisse an der aktuellen Kundenrealität ausgerichtet."
+  wrong:
+    a: "Ablehnung ohne Dialog verschwendet ein Marktsignal."
+    b: "Jährliche Umfragen entdecken Drift ein Jahr zu spät."
+    d: "Eingefrorene Vereinbarungen beschreiben lebende Dienste falsch."

@@ -1,0 +1,16 @@
+id: pmp-q-0129
+exam: pmp
+lang: es
+scenario: "Existe un plan de calidad y las auditorías corren, pero la misma clase de defecto reaparece mensualmente porque los hallazgos nunca cambian el proceso."
+question: "¿Qué habilitador completa el circuito? (Elija una.)"
+options:
+  - { id: a, text: "Conducir más fuerte las revisiones continuas de calidad" }
+  - { id: b, text: "Reescribir requisitos" }
+  - { id: c, text: "Añadir más auditorías" }
+  - { id: d, text: "Implementar mejora continua desde revisiones de calidad y datos de defectos" }
+explanation:
+  correct: "Las revisiones de calidad alimentan la mejora continua. Auditar la misma clase de defecto repetidamente sin cambio de proceso es teatro."
+  wrong:
+    a: "Revisiones más fuertes sin cambio repiten hallazgos."
+    b: "Los requisitos pueden estar bien. Falta el aprendizaje de proceso."
+    c: "Más auditorías multiplican el teatro."

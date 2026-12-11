@@ -1,0 +1,37 @@
+---
+id: pmp-q-0004
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A programme vision exists on paper, but vendor partners describe the project goal in correctly opposite terms during a joint planning session."
+question: "Which enabler is missing?"
+options:
+  - { id: a, text: "A larger steering committee" }
+  - { id: b, text: "Promoting the shared vision so partners can repeat and use it consistently" }
+  - { id: c, text: "A new contract clause" }
+  - { id: d, text: "More detailed technical specifications" }
+answer: [b]
+explanation:
+  correct: "Promoting the shared vision with key stakeholders, including partners, is an explicit enabler. Misaligned partner descriptions show promotion failed."
+  wrong:
+    a: "Committee size does not create shared understanding."
+    c: "Contracts govern obligations. They do not substitute for a promoted common vision."
+    d: "Specifications describe the product. The gap is goal alignment."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

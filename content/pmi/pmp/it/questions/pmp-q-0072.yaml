@@ -1,0 +1,16 @@
+id: pmp-q-0072
+exam: pmp
+lang: it
+scenario: "Un progetto è stabile, ben compreso e finanziato per ambito fisso. Un altro progetto affronta cambiamenti settimanali dei requisiti dagli utenti. Un terzo mescola un nucleo stabile con funzionalità periferiche volatili."
+question: "Quali approcci di sviluppo si adattano rispettivamente? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Agile, predittivo, ibrido" }
+  - { id: b, text: "Predittivo, adattivo/agile, ibrido" }
+  - { id: c, text: "Ibrido, predittivo, agile" }
+  - { id: d, text: "Predittivo, ibrido, agile" }
+explanation:
+  correct: "L'ambito fisso stabile si adatta al predittivo. Il cambiamento settimanale si adatta all'adattivo/agile. Un nucleo stabile con periferie volatili è il caso ibrido classico."
+  wrong:
+    a: "L'ordine è invertito per i primi due."
+    c: "Ibrido nel mezzo colloca male il caso puramente volatile."
+    d: "Agile puro per il caso misto spreca l'efficienza del nucleo stabile."

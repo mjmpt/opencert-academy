@@ -1,0 +1,17 @@
+---
+id: itil-q-0054
+exam: itil5f
+lang: fr
+scenario: "Un pipeline reconstruit, teste et promeut chaque jour un changement de paie, avec des environnements créés et détruits automatiquement. Le responsable de service doit nommer le modèle de fourniture."
+question: "Quels termes décrivent ce modèle ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Publication manuelle et test trimestriel" }
+  - { id: b, text: "Pratiques d'intégration continue, de livraison continue et de déploiement continu" }
+  - { id: c, text: "Reprise après sinistre seulement" }
+  - { id: d, text: "Conception du modèle d'exploitation" }
+explanation:
+  correct: "L'intégration continue, la livraison continue et l'automatisation de déploiement décrivent un mouvement fréquent, prouvé et automatisé de la construction vers les environnements réels."
+  wrong:
+    a: "Des pipelines automatisés quotidiens sont l'opposé des cérémonies trimestrielles manuelles."
+    c: "La reprise après sinistre concerne la restauration après une perturbation majeure, et non la cadence courante de fourniture."
+    d: "La conception du modèle d'exploitation est un sujet de gouvernance. Elle ne nomme pas le modèle de pipeline."

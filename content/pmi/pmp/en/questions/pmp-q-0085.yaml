@@ -1,0 +1,37 @@
+---
+id: pmp-q-0085
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A scope breakdown creates work packages, but no package traces to the agreed outcome statements. Teams deliver packages, outcomes stay missing."
+question: "Which scope discipline failed?"
+options:
+  - { id: a, text: "Add more packages for coverage" }
+  - { id: b, text: "Baseline scope faster" }
+  - { id: c, text: "Expand scope to catch missing outcomes" }
+  - { id: d, text: "Define scope in outcome terms and break it down so every package traces to agreed scope" }
+answer: [d]
+explanation:
+  correct: "Develop and manage scope requires definition stakeholders agree to, then breakdown that traces to it. Untraced packages produce motion without outcomes."
+  wrong:
+    a: "Coverage quantity does not create traceability."
+    b: "Speed does not fix missing linkage."
+    c: "Expansion worsens the trace gap."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0040
+exam: pmp
+lang: it
+scenario: "I clinici attendono che il nuovo sistema di programmazione tagli le code telefoniche della metà. Il business case promette solo turnazioni più sicure. Nessuno ha confrontato esplicitamente le aspettative."
+question: "Quale azione allinea le aspettative? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Facilitare una discussione che faccia emergere entrambe le aspettative rispetto agli obiettivi di progetto e concordi cosa il progetto consegnerà e non consegnerà" }
+  - { id: b, text: "Lasciare che i clinici scoprano l'ambito reale al go live" }
+  - { id: c, text: "Inviare di nuovo il business case" }
+  - { id: d, text: "Abbassare le aspettative dei clinici con un promemoria senza discussione" }
+explanation:
+  correct: "Allineare le aspettative significa facilitare la discussione verso accordo su ambito ed esiti. Scoprire al go live converte le lacune in tradimento."
+  wrong:
+    b: "La scoperta al go live è il modo di fallimento che l'allineamento previene."
+    c: "Rinviare documenti non riconcilia aspettative concorrenti."
+    d: "I promemoria senza dialogo raramente muovono aspettative detenute dai praticanti."

@@ -1,0 +1,16 @@
+id: pmp-q-0161
+exam: pmp
+lang: de
+scenario: "Ein Projekt hat keine vereinbarten Entscheidungsrechte. Jeder Streit eskaliert an den Sponsor, der zum Engpass für Routinewahlen wird."
+question: "Welcher Governancebefähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Kommunikation planen" }
+  - { id: b, text: "Eine gemeinsame Vision entwickeln" }
+  - { id: c, text: "Risiken verwalten" }
+  - { id: d, text: "Definieren und errichten Sie Projekt Governance: Struktur, Regeln, Verfahren, Berichterstattung, Ethik und Richtlinien über organisatorische Prozessvermögen" }
+explanation:
+  correct: "Governance Strukturen, Regeln und Eskalationswege zu errichten ist die erste Aufgabe der Geschäftsumgebung. Engpass Eskalation signalisiert ihr Fehlen."
+  wrong:
+    a: "Kommunikationspläne weisen keine Entscheidungsrechte zu."
+    b: "Vision richtet Zweck aus und nicht Zuständigkeit."
+    c: "Risiken brauchen Governance, um innerhalb entschieden zu werden."

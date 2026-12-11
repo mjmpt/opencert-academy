@@ -1,0 +1,16 @@
+id: pmp-q-0176
+exam: pmp
+lang: it
+scenario: "Un progetto deve misurare a metà percorso quanto è conforme correntemente."
+question: "Quale abilitante descrive questo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Determinare l'approccio e le azioni necessari per affrontare i bisogni di conformità e misurare l'estensione della conformità" }
+  - { id: b, text: "Confermare i requisiti una sola volta all'inizio" }
+  - { id: c, text: "Classificare le categorie nel report di chiusura" }
+  - { id: d, text: "Analizzare le conseguenze della non conformità" }
+explanation:
+  correct: "Misurare l'estensione della conformità è esplicito e periodico, non un rituale di chiusura."
+  wrong:
+    b: "Confermare all'inizio non misura lo stato corrente."
+    c: "La classificazione di chiusura documenta storia, non controllo."
+    d: "L'analisi delle conseguenze informa l'urgenza. La misurazione traccia la posizione."

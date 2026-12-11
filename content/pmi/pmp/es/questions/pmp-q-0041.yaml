@@ -1,0 +1,16 @@
+id: pmp-q-0041
+exam: pmp
+lang: es
+scenario: "Una parte interesada espera informes personales semanales. El proyecto puede ofrecer un tablero y un foro mensual. La parte interesada se siente degradada y se desconecta."
+question: "¿Qué respuesta alinea mejor las expectativas? (Elija una.)"
+options:
+  - { id: a, text: "Facilite una discusión, explique la restricción y acuerde un nivel de compromiso que todavía satisfaga las necesidades de decisión de la parte interesada" }
+  - { id: b, text: "Escale la demanda de la parte interesada al patrocinador como irrazonable" }
+  - { id: c, text: "Deje de comprometer a esta parte interesada" }
+  - { id: d, text: "Acuerde igualmente el informe personal y omítalo silenciosamente" }
+explanation:
+  correct: "La alineación de expectativas se negocia. Un nivel acordado y honesto que sirva a las necesidades de decisión preserva el compromiso mejor que las falsas promesas."
+  wrong:
+    b: "Etiquetar demandas como irrazonables evita la conversación de alineación."
+    c: "Desconectarse renuncia a una parte interesada que el proyecto todavía necesita."
+    d: "El acuerdo falso destruye la confianza cuando se descubre."

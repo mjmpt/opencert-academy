@@ -1,0 +1,16 @@
+id: pmp-q-0113
+exam: pmp
+lang: it
+scenario: "Una soluzione di consegna necessita hosting interno più due servizi esterni. Gli approvvigionamenti pianificano solo gli acquisti esterni e dimenticano l'approvazione della capacità di hosting."
+question: "Quale abilitante copre la lacuna? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Selezionare i tipi di contratto preferiti" }
+  - { id: b, text: "Verificare gli obiettivi dei fornitori" }
+  - { id: c, text: "Valutare le prestazioni dei fornitori" }
+  - { id: d, text: "Pianificare e gestire la strategia di approvvigionamento e sviluppare una soluzione di consegna da cima a fondo" }
+explanation:
+  correct: "Sviluppare una soluzione di consegna significa che l'intero percorso di fornitura, interno ed esterno, è pianificato come strategia unica."
+  wrong:
+    a: "I tipi di contratto sono a valle della forma della soluzione di consegna."
+    b: "La verifica presuppone che una soluzione completa sia stata acquistata."
+    c: "La valutazione delle prestazioni non può coprire ciò che non fu mai pianificato."

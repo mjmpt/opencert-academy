@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0073
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A finding sits unowned for months because the customer assumed ServiceNow owned it."
+question: "Which shared model failure occurred?"
+options:
+  - { id: a, text: "The finding was never mapped to its owner on day one, so each party assumed the other owned the control" }
+  - { id: b, text: "Security Center findings are advisory and need no owner by design" }
+  - { id: c, text: "Hardening settings apply themselves once a scan runs" }
+  - { id: d, text: "Colocation providers close instance findings during facility audits" }
+answer: [a]
+explanation:
+  correct: "Mapping every finding to a customer or ServiceNow owner on day one prevents controls falling between parties."
+  wrong:
+    b: "Findings require triage into owned tickets to become protection."
+    c: "Settings change only when administrators apply and test them."
+    d: "Facility audits do not close customer instance configuration findings."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-security/security-center/sec-center-v2.html
+    title: "Security Center (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["tools that help your organization maintain the security of your ServiceNow"]
+  - url: https://www.servicenow.com/docs/r/platform-security/security-center/best-practices.html
+    title: "General security guidelines (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Shared Responsibility Model defines the partnership"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

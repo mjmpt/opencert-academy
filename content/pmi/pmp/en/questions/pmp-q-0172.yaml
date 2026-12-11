@@ -1,0 +1,37 @@
+---
+id: pmp-q-0172
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During breakdown, one work package bundles analysis, build, and training into a three-month lump. Estimates swing wildly between teams."
+question: "Which scope enabler action improves manageability?"
+options:
+  - { id: a, text: "Break the lump into separable packages with defined outputs, owners, and acceptance points" }
+  - { id: b, text: "Lengthen the lump to average out variance" }
+  - { id: c, text: "Assign the lump to the strongest team" }
+  - { id: d, text: "Remove estimates for lump packages" }
+answer: [a]
+explanation:
+  correct: "Breaking scope into manageable components is the enabler. Separable packages with outputs and owners make estimation and control possible."
+  wrong:
+    b: "Longer lumps hide variance, not manage it."
+    c: "Strong teams still cannot estimate unfactorable lumps reliably."
+    d: "Unestimated work is uncontrolled work."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

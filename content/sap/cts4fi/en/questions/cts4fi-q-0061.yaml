@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0061
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Payments keep selecting a closed bank account."
+question: "Which configuration layer ranks live accounts first?"
+options:
+  - { id: a, text: "Vendor master payment terms" }
+  - { id: b, text: "Bank determination per company code, payment method, and currency" }
+  - { id: c, text: "Asset class account determination" }
+  - { id: d, text: "Value adjustment key assignment" }
+answer: [b]
+explanation:
+  correct: "Bank determination ranks house bank accounts so proposals choose active origins by method and currency."
+  wrong:
+    a: "Terms govern due dates and discounts."
+    c: "Asset determination routes capitalisation postings."
+    d: "Valuation keys enrol receivable adjustments."
+sources:
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
+    title: "Configuring the Payment Program (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Sending company codes", "tolerance days"]
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/executing-a-payment-run
+    title: "Executing a Payment Run (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["payment documents are created", "open items are cleared"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

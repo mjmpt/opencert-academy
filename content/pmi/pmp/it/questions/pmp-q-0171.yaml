@@ -1,0 +1,16 @@
+id: pmp-q-0171
+exam: pmp
+lang: it
+scenario: "L'ambito è concordato e baseline. Un nuovo stakeholder insiste poi che un modulo formativo era ovviamente incluso, sebbene la dichiarazione di ambito escluda esplicitamente la formazione."
+question: "Quale risposta di gestione ambito è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Riaprire l'intero accordo di ambito" }
+  - { id: b, text: "Aggiungere silenziosamente la formazione per evitare conflitto" }
+  - { id: c, text: "Usare inclusioni ed esclusioni concordate per valutare la richiesta come modifica, con analisi dell'impatto tramite governance" }
+  - { id: d, text: "Negare che lo stakeholder sia mai stato uno stakeholder" }
+explanation:
+  correct: "L'ambito concordato con esclusioni è il riferimento per valutare nuove richieste come modifiche. Aggiunta silenziosa e riapertura totale aggirano entrambi il controllo di ambito."
+  wrong:
+    a: "La riapertura totale scarta una baseline funzionante per un elemento."
+    b: "L'aggiunta silenziosa è creep con marchio di buona volontà."
+    d: "Negare lo stato di stakeholder confligge col record."

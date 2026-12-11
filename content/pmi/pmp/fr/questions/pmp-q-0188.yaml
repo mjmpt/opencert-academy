@@ -1,0 +1,16 @@
+id: pmp-q-0188
+exam: pmp
+lang: fr
+scenario: "Un retard de fournisseur est initialement consigné comme un risque. Il manque ensuite la date contractuelle et commence à brûler de la marge quotidiennement."
+question: "Quel facteur facilitant déclenche l'action ?"
+options:
+  - { id: a, text: "Reconnaître qu'un risque devient un problème, puis collaborer à la résolution avec les parties prenantes pertinentes" }
+  - { id: b, text: "Continuer à le traiter comme un risque futur" }
+  - { id: c, text: "Attendre la revue des risques du prochain trimestre" }
+  - { id: d, text: "Cacher le retard pour protéger les relations fournisseur" }
+explanation:
+  correct: "Reconnaître une transition risque-problème et collaborer à la résolution est explicite. Un événement matérialisé et impactant est un problème maintenant."
+  wrong:
+    b: "Un traitement au futur simple d'un dommage présent gaspille le temps de réponse."
+    c: "Un cadencement trimestriel ne peut pas gouverner une combustion quotidienne de marge."
+    d: "Cacher des retards détruit des options de récupération."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0104
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Requirements grow by thirty percent mid-project, but the resource plan still shows the original team size. Burnout and defects rise."
+question: "Which enabler response is correct?"
+options:
+  - { id: a, text: "Re-plan resources based on revised requirements and optimise availability against the new demand" }
+  - { id: b, text: "Demand the same team absorb growth silently" }
+  - { id: c, text: "Cut testing to protect dates" }
+  - { id: d, text: "Wait for the annual planning cycle" }
+answer: [a]
+explanation:
+  correct: "Resource planning is continuous: revised requirements demand revised resource plans and optimisation."
+  wrong:
+    b: "Silent absorption converts growth into quality failure."
+    c: "Cutting testing protects dates by sacrificing outcomes."
+    d: "Annual cycles are too slow for mid-project change."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0211
+exam: pmp
+lang: es
+scenario: "La evaluación de impacto determina que el personal de finanzas necesita dos semanas de ejecución paralela, o el cierre de fin de mes fracasa."
+question: "¿Qué debe ocurrir con el proyecto? (Elija una.)"
+options:
+  - { id: a, text: "Acorte la ejecución paralela a un día por pureza de cronograma" }
+  - { id: b, text: "Determine acciones requeridas desde la evaluación de impacto e incorpore la ejecución paralela en los planes" }
+  - { id: c, text: "Ignore a finanzas porque el sistema está listo" }
+  - { id: d, text: "Pida a finanzas que absorba silenciosamente el riesgo de cierre" }
+explanation:
+  correct: "Las acciones requeridas desde la evaluación de impacto pertenecen al plan. Ignorar un modo de falla de fin de mes intercambia pureza de fecha por ruptura operativa."
+  wrong:
+    a: "Un día de ejecución paralela no puede validar el cierre."
+    c: "La disposición del sistema sin disposición de finanzas no es disposición."
+    d: "Absorber silenciosamente transfiere el riesgo del proyecto a un proceso crítico."

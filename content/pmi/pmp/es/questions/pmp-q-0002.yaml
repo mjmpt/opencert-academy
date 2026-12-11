@@ -1,0 +1,16 @@
+id: pmp-q-0002
+exam: pmp
+lang: es
+scenario: "Seis meses después del despliegue, una nueva directora de clínica hereda la declaración de visión pero no puede decir cómo aplica a una disputa de turnos. La declaración no se ha revisado desde el lanzamiento."
+question: "¿Qué acción mantiene mejor vigente la visión? (Elija una.)"
+options:
+  - { id: a, text: "Pida al patrocinador que resuelva los turnos en solitario" }
+  - { id: b, text: "Elimine la declaración de visión para evitar confusión" }
+  - { id: c, text: "Vuelva a emitir las diapositivas originales del lanzamiento a todas las clínicas" }
+  - { id: d, text: "Revise la visión con las partes interesadas clave, conéctela con decisiones actuales como los turnos y actualice la redacción donde la realidad se haya movido" }
+explanation:
+  correct: "Las visiones deben mantenerse vigentes. Revisarlas con las partes interesadas y vincular la declaración con decisiones en vivo la mantiene útil."
+  wrong:
+    a: "La escalada en solitario no mantiene una visión compartida."
+    b: "Eliminar la visión destruye la herramienta de coordinación en lugar de mantenerla."
+    c: "Las diapositivas viejas repiten la redacción obsoleta sin conectarla con la disputa actual."

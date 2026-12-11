@@ -1,0 +1,16 @@
+id: itil-q-0018
+exam: itil5f
+lang: it
+scenario: "Un fornitore di prodotto digitale vende una piattaforma a un'azienda. L'azienda offre poi quella piattaforma, presidiata dal proprio personale, a migliaia di clienti finali come suo servizio."
+question: "Quale affermazione separa meglio provider e fornitore qui?"
+options:
+  - { id: a, text: "Fornitore e provider sono termini intercambiabili" }
+  - { id: b, text: "Il fornitore fornisce un prodotto. L'azienda diventa un service provider per i suoi clienti combinando quel prodotto con le proprie risorse e capacità" }
+  - { id: c, text: "I clienti finali sono i service provider" }
+  - { id: d, text: "L'azienda è solo un consumatore, quindi non può fornire servizi" }
+explanation:
+  correct: "Un fornitore di prodotto vende risorse che supportano servizi. Un'organizzazione che combina prodotti con le proprie capacità per servire consumatori agisce come service provider."
+  wrong:
+    a: "I termini nominano posizioni diverse in una relazione. Un'organizzazione può essere consumatrice in una relazione e provider in un'altra."
+    c: "I clienti finali consumano il servizio. Non lo forniscono."
+    d: "I consumatori di un prodotto di fornitore diventano abitualmente provider per i propri clienti. Quella stratificazione è normale."

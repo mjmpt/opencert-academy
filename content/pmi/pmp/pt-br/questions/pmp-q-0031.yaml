@@ -1,0 +1,16 @@
+id: pmp-q-0031
+exam: pmp
+lang: pt-br
+scenario: "Um plano de envolvimento de partes interessadas existe e reuniões acontecem, mas uma diretora hospitalar fundamental ainda bloqueia o compartilhamento de dados. Entrevistas revelam que ela nunca foi consultada sobre o desenho de dados que agora precisa aprovar."
+question: "Qual viabilizador falhou?"
+options:
+  - { id: a, text: "Comunicar com mais frequência" }
+  - { id: b, text: "Executar o plano de envolvimento das partes interessadas" }
+  - { id: c, text: "Otimizar o alinhamento entre necessidades das partes interessadas, expectativas e objetivos do projeto por envolvimento genuíno desde cedo" }
+  - { id: d, text: "Analisar as partes interessadas uma vez no início do projeto" }
+explanation:
+  correct: "O alinhamento exige envolver as partes interessadas onde seus objetivos são moldados, e não informá-las após o desenho. O envolvimento tardio converte uma aprovadora em bloqueadora."
+  wrong:
+    a: "Frequência sem influência aumenta a irritação."
+    b: "As reuniões executaram o plano. O próprio plano desalinhou o timing."
+    d: "A análise única perdeu a necessidade evolutiva de envolvimento no desenho."

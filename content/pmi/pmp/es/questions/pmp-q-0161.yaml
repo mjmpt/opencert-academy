@@ -1,0 +1,16 @@
+id: pmp-q-0161
+exam: pmp
+lang: es
+scenario: "Un proyecto no tiene derechos de decisión acordados. Cada disputa escala al patrocinador, quien se convierte en el cuello de botella de elecciones rutinarias."
+question: "¿Qué habilitador de gobernanza falta? (Elija una.)"
+options:
+  - { id: a, text: "Planificar la comunicación" }
+  - { id: b, text: "Desarrollar una visión común" }
+  - { id: c, text: "Gestionar riesgos" }
+  - { id: d, text: "Definir y establecer la gobernanza del proyecto: estructura, reglas, procedimientos, informes, ética y políticas mediante activos de procesos de la organización" }
+explanation:
+  correct: "Establecer estructuras de gobernanza, reglas y rutas de escalada es la primera tarea de Entorno de negocio. La escalada cuello de botella señala su ausencia."
+  wrong:
+    a: "Los planes de comunicación no asignan derechos de decisión."
+    b: "La visión alinea el propósito, no la autoridad."
+    c: "Los riesgos necesitan gobernanza dentro de la cual decidirse."

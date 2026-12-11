@@ -1,0 +1,16 @@
+id: pmp-q-0060
+exam: pmp
+lang: fr
+scenario: "Un expert du domaine en retraite accepte de mentorer des successeurs mais les sessions glissent sans cesse parce que la pression de livraison gagne toujours."
+question: "Quelle action de gestion assure que le transfert se produit réellement ?"
+options:
+  - { id: a, text: "Protéger le temps de mentorat programmé dans le plan et suivre les sujets transférés jusqu'à une compétence évaluée, comme tout livrable" }
+  - { id: b, text: "Espérer que l'expert écrira des notes dans son temps libre" }
+  - { id: c, text: "Enregistrer les sessions sans aucun suivi de pratique" }
+  - { id: d, text: "Remplacer le mentorat par un dépôt de documents" }
+explanation:
+  correct: "Favoriser le transfert signifie le doter délibérément : un temps protégé, des sujets suivis et une compétence évaluée plutôt que des artefacts pleins d'espoir."
+  wrong:
+    b: "Des notes dans le temps libre sont la première victime de la pression de livraison."
+    c: "Des enregistrements sans pratique ne transfèrent pas le jugement."
+    d: "Des dépôts stockent des connaissances. Ils ne transfèrent pas la capacité à eux seuls."

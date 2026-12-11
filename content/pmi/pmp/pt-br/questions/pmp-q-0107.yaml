@@ -1,0 +1,16 @@
+id: pmp-q-0107
+exam: pmp
+lang: pt-br
+scenario: "Um projeto precisa de laptops para quarenta funcionários em três semanas. Não existe plano de compras, e a compra começa do zero na semana dois."
+question: "Qual viabilizador está faltando?"
+options:
+  - { id: a, text: "Avaliar o desempenho do fabricante" }
+  - { id: b, text: "Planejar compras" }
+  - { id: c, text: "Executar um plano de gestão de compras" }
+  - { id: d, text: "Selecionar tipos de contrato" }
+explanation:
+  correct: "Planejar compras vem primeiro. Prazos, especificações e rotas de aprovação precisam existir antes da execução."
+  wrong:
+    a: "Avaliar desempenho segue a entrega."
+    c: "Executar um plano inexistente é improviso."
+    d: "A escolha do tipo de contrato fica dentro do plano."

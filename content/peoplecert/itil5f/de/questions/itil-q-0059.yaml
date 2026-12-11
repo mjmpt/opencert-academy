@@ -1,0 +1,16 @@
+id: itil-q-0059
+exam: itil5f
+lang: de
+scenario: "Ein Team führt eine Korrektur ein und erklärt die Verbesserung für abgeschlossen. Niemand hat Ausgangskennzahlen, Ziel, verantwortliche Person oder Prüfdatum aufgezeichnet, sodass niemand sagen kann, ob sich etwas verbesserte."
+question: "Welche Modellreihenfolge wurde übersprungen?"
+options:
+  - { id: a, text: "Vision und Istzustand, Zielzustand, Plan, Ausführung und Prüfung mit Livekennzahlen" }
+  - { id: b, text: "Nur entdecken, gestalten, beschaffen und bauen" }
+  - { id: c, text: "Planen, verbessern, einbinden, gestalten und unterstützen" }
+  - { id: d, text: "Ereignis, Vorfall, Problem und bekannter Fehler" }
+explanation:
+  correct: "Das Modell der kontinuierlichen Verbesserung beginnt mit Vision und Istzustand, definiert ein Ziel, plant und führt Handlungen aus und prüft dann Liveergebnisse gegen die Baseline."
+  wrong:
+    b: "Das sind Aktivitäten im Lebenszyklus. Die fehlende Disziplin ist die Reihenfolge des Verbesserungsmodells."
+    c: "Das sind Aktivitäten der Wertschöpfungskette und nicht die Schritte der Verbesserung."
+    d: "Diese Begriffe beschreiben Fehlerdatensätze und keine Verbesserung."

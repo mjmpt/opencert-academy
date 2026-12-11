@@ -1,0 +1,16 @@
+id: pmp-q-0164
+exam: pmp
+lang: id
+scenario: "Peninjauan tata kelola menemukan kebijakan ada tetapi tidak ada yang dapat melokalisir versi saat ini. Tim mengikuti salinan unduhan vintage berbeda."
+question: "Fasilitator tata kelola mana gagal?"
+options:
+  - { id: a, text: "Tetapkan tata kelola melalui aset proses organisasional terkendali, terkini, dan dapat diakses" }
+  - { id: b, text: "Definisikan metrik keberhasilan" }
+  - { id: c, text: "Uraikan ambang eskalasi" }
+  - { id: d, text: "Laporkan status proyek" }
+explanation:
+  correct: "Tata kelola melalui aset proses organisasional membutuhkan aset saat ini terkendali. Salinan usang berarti sistem tata kelola tidak benar benar ada dalam bentuk dapat digunakan."
+  wrong:
+    b: "Metrik tidak dapat mengatur keputusan yang tidak dapat ditemukan tim."
+    c: "Ambang di dalam dokumen hilang tidak mengekskalasikan apa pun."
+    d: "Pelaporan status menggambarkan penyimpangan. Kontrol aset mencegahnya."

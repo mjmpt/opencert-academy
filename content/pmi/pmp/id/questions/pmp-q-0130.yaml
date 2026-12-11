@@ -1,0 +1,16 @@
+id: pmp-q-0130
+exam: pmp
+lang: id
+scenario: "Rilis lolos uji internal tetapi melewatkan standar aksesibilitas dimandatkan. Eksposur legal mengikuti."
+question: "Fasilitator kualitas mana menangani kepatuhan standar?"
+options:
+  - { id: a, text: "Lakukan peninjauan berkelanjutan" }
+  - { id: b, text: "Implementasikan perbaikan berkelanjutan" }
+  - { id: c, text: "Bantu pastikan kepatuhan regulasi di dalam rencana kualitas" }
+  - { id: d, text: "Kelola biaya kualitas" }
+explanation:
+  correct: "Memastikan kepatuhan regulasi adalah fasilitator kualitas eksplisit. Mandat aksesibilitas adalah persyaratan kepatuhan, bukan preferensi."
+  wrong:
+    a: "Peninjauan mendeteksi. Jaminan kepatuhan membutuhkan standar dibangun ke rencana."
+    b: "Siklus perbaikan mengikuti kegagalan kepatuhan mahal."
+    d: "Pelacakan biaya tidak memastikan kepatuhan."

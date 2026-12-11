@@ -1,0 +1,17 @@
+---
+id: itil-q-0059
+exam: itil5f
+lang: fr
+scenario: "Une équipe lance un correctif et déclare l'amélioration terminée. Personne n'a enregistré les mesures de départ, la cible, le responsable ou la date de revue, donc personne ne peut dire si quelque chose s'est amélioré."
+question: "Quelle séquence de modèle a été sautée ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Vision et état actuel, état cible, plan, exécution et contrôle avec des mesures réelles" }
+  - { id: b, text: "Découvrir, concevoir, acquérir et construire seulement" }
+  - { id: c, text: "Planifier, améliorer, impliquer, concevoir et soutenir" }
+  - { id: d, text: "Événement, incident, problème et erreur connue" }
+explanation:
+  correct: "Le modèle d'amélioration continue part de la vision et de l'état actuel, définit une cible, planifie et exécute des actions, puis contrôle les résultats réels au regard de la référence."
+  wrong:
+    b: "Ce sont des activités du cycle de vie. La discipline manquante est la séquence du modèle d'amélioration."
+    c: "Ce sont des activités de la chaîne de valeur, et non les étapes d'amélioration."
+    d: "Ces termes décrivent des enregistrements d'échec, et non l'amélioration."

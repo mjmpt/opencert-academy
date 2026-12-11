@@ -1,0 +1,40 @@
+---
+id: snowcsa-q-0083
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A client script must mark the resolution code field mandatory in the browser."
+question: "Type the client API object for form manipulation: ____"
+options:
+  - { id: a, text: "GlideRecord" }
+  - { id: b, text: "g_form" }
+  - { id: c, text: "current" }
+  - { id: d, text: "gs" }
+answer: [b]
+accept:
+  - "g_form"
+fold_case: true
+explanation:
+  correct: "GlideForm, exposed as g_form, manipulates fields, messages, and visibility in client scripts."
+  wrong:
+    a: "GlideRecord is the server side record API, not the browser form API."
+    c: "current is the server side record object in rules, not the client form API."
+    d: "gs is the server side messaging and utility object."
+sources:
+  - url: https://www.servicenow.com/docs/r/api-reference/scripts/client-scripts.html
+    title: "Client scripts (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["run JavaScript on the client"]
+  - url: https://www.servicenow.com/docs/r/application-development/business-rules-and-script-includes.html
+    title: "Business rules and script includes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["server-side scripts that execute during CRUD (create, read, update, delete) operations on records", "reusable server-side JavaScript functions or classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

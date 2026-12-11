@@ -1,0 +1,16 @@
+id: pmp-q-0105
+exam: pmp
+lang: pt-br
+scenario: "Dois projetos compartilham um ambiente de teste. Cada plano presume uso exclusivo. Atrasos de fila aparecem, sem dono para a restrição compartilhada."
+question: "Qual viabilizador de recursos trata a capacidade compartilhada?"
+options:
+  - { id: a, text: "Deixar os projetos disputarem o ambiente diariamente" }
+  - { id: b, text: "Comprar um segundo ambiente sem análise" }
+  - { id: c, text: "Remover recursos compartilhados dos planos" }
+  - { id: d, text: "Gerenciar e otimizar necessidades e disponibilidade de recursos para recursos compartilhados explicitamente, com regras de alocação" }
+explanation:
+  correct: "Recursos compartilhados precisam de gestão explícita de disponibilidade e regras de alocação. Disputar recria o conflito diariamente."
+  wrong:
+    a: "Disputas diárias desperdiçam o recurso escasso em contenção."
+    b: "Comprar pode estar certo, mas apenas após a análise de otimização que o cenário pula."
+    c: "Recursos invisíveis ainda restringem a entrega."

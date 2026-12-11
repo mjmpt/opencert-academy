@@ -1,0 +1,37 @@
+---
+id: pmp-q-0176
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project must measure how compliant it currently is mid-flight."
+question: "Which enabler describes this?"
+options:
+  - { id: a, text: "Determine the necessary approach and actions to address compliance needs, and measure the extent of compliance" }
+  - { id: b, text: "Confirm requirements once at start only" }
+  - { id: c, text: "Classify categories in the closure report" }
+  - { id: d, text: "Analyse consequences of noncompliance" }
+answer: [a]
+explanation:
+  correct: "Measuring the extent of compliance is explicit and periodic, not a closure ritual."
+  wrong:
+    b: "Confirmation at start does not measure current state."
+    c: "Closure classification documents history, not control."
+    d: "Consequence analysis informs urgency. Measurement tracks position."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0127
+exam: pmp
+lang: es
+scenario: "Los requisitos de calidad existen, pero no se planifican procesos ni herramientas para lograrlos. Los equipos improvisan inspecciones inconsistentemente."
+question: "¿Qué habilitador sigue? (Elija una.)"
+options:
+  - { id: a, text: "Gestionar el costo de calidad" }
+  - { id: b, text: "Planificar procesos y herramientas de calidad para satisfacer los requisitos recopilados" }
+  - { id: c, text: "Ejecutar de inmediato el plan de gestión de calidad" }
+  - { id: d, text: "Solo conducir revisiones continuas de calidad" }
+explanation:
+  correct: "Planificar procesos y herramientas convierte los requisitos en aseguramiento lograble. La ejecución supone ese plan."
+  wrong:
+    a: "La gestión del costo de calidad necesita primero los procesos planeados."
+    c: "Ejecutar un plan inexistente es improvisación renombrada."
+    d: "Las revisiones sin procesos planeados auditan el caos."

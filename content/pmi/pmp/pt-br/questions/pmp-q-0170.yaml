@@ -1,0 +1,16 @@
+id: pmp-q-0170
+exam: pmp
+lang: pt-br
+scenario: "Deveres de conformidade abrangem segurança, saúde e segurança ocupacional, sustentabilidade e regulamentação financeira. O plano os trata como uma obrigação genérica única."
+question: "Qual viabilizador é necessário?"
+options:
+  - { id: a, text: "Medir a extensão no fim" }
+  - { id: b, text: "Analisar consequências se multado" }
+  - { id: c, text: "Classificar categorias de conformidade e atribuir métodos, donos e evidência por categoria" }
+  - { id: d, text: "Confirmar requisitos uma vez" }
+explanation:
+  correct: "Classificar categorias de conformidade e determinar abordagens por categoria é explícito. Linguagem de obrigação genérica não pode ser executada nem auditada."
+  wrong:
+    a: "Medir no fim sem métodos por categoria encontra lacunas tarde."
+    b: "Analisar consequências motiva, mas não organiza o trabalho de conformidade."
+    d: "Confirmar sem classificar ainda deixa a execução vaga."

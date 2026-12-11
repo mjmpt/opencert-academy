@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0040
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Previous boot journals must be reachable after a reboot with persistent storage enabled."
+question: "Which flag reaches them?"
+options:
+  - { id: a, text: "journalctl -b -1" }
+  - { id: b, text: "journalctl --rotate" }
+  - { id: c, text: "journalctl -k" }
+  - { id: d, text: "journalctl -o json" }
+answer: [a]
+explanation:
+  correct: "The -b -1 selector reads the previous boot, available because persistent storage retained it."
+  wrong:
+    b: "Rotate archives current files for management. It does not select previous boot."
+    c: "-k filters kernel messages, not boot selection."
+    d: "Output format changes rendering, not which boot is read."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["journal", "messages"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

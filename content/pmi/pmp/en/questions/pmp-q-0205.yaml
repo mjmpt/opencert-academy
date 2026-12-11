@@ -1,0 +1,37 @@
+---
+id: pmp-q-0205
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lessons-learned review identifies that vendor status meetings waste two days monthly. The process update removes one meeting and delegates reporting async. Savings are measured next quarter."
+question: "Which enabler chain is demonstrated?"
+options:
+  - { id: a, text: "Hold a retrospective" }
+  - { id: b, text: "File the lesson" }
+  - { id: c, text: "Present the lesson at closure" }
+  - { id: d, text: "Utilize lessons learned into updated processes, with measured effect feeding organisational assets" }
+answer: [d]
+explanation:
+  correct: "The full chain is utilization: lesson to process change to measured effect to asset update."
+  wrong:
+    a: "A retrospective alone changes no process."
+    b: "Filing stores the insight without applying it."
+    c: "Presentation communicates. Utilization improves."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

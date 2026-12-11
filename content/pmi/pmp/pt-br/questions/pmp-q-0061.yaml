@@ -1,0 +1,16 @@
+id: pmp-q-0061
+exam: pmp
+lang: pt-br
+scenario: "Um projeto termina com um documento de lições aprendidas que ninguém lê. Seis meses depois, um projeto irmão repete o mesmo erro de estimativa."
+question: "Qual lição de transferência de conhecimento se aplica?"
+options:
+  - { id: a, text: "Reunir conhecimento é insuficiente sem um ambiente e rituais que o movam para decisões futuras" }
+  - { id: b, text: "Erros de estimativa são inevitáveis" }
+  - { id: c, text: "O encerramento é o momento errado para o trabalho de conhecimento" }
+  - { id: d, text: "Documentos equivalem a transferência. O erro está em outro lugar" }
+explanation:
+  correct: "A transferência só está completa quando o conhecimento muda a prática futura. Sem rituais que tragam lições ao planejamento, documentos são arquivos, não transferência."
+  wrong:
+    b: "Erros repetidos com causas conhecidas são evitáveis."
+    c: "O encerramento é um momento-chave de transferência, mas a transferência também precisa viver durante a entrega."
+    d: "Se documentos equivalessem a transferência, o erro repetido não teria acontecido."

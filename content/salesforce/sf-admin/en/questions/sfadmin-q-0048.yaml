@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0048
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Customer meetings are booked from personal calendars, causing double bookings and missing account context."
+question: "Which combined standard fixes both faults?"
+options:
+  - { id: a, text: "Personal calendars with more colours" }
+  - { id: b, text: "Meeting invites without account links" }
+  - { id: c, text: "Team calendar sharing plus related records required on customer events" }
+  - { id: d, text: "Phone only booking by managers" }
+answer: [c]
+explanation:
+  correct: "Shared availability prevents doubles. Related records carry context into the meeting."
+  wrong:
+    a: "Personal calendars are the collision mechanism described."
+    b: "Unlinked invites lose the customer context meetings need."
+    d: "Manager phone booking bottlenecks without calendar visibility."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

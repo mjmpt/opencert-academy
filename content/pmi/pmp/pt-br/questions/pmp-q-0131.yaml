@@ -1,0 +1,15 @@
+id: pmp-q-0131
+exam: pmp
+lang: pt-br
+scenario: "Uma revisão de qualidade redesenha a garantia para uma plataforma de pagamentos."
+question: "Quais duas ações melhor planejam e otimizam a qualidade? (Escolha duas.)"
+options:
+  - { id: a, text: "Inspecionar apenas saídas finais" }
+  - { id: b, text: "Baselinear a taxa de escape de defeitos e o custo da qualidade antes de mudar processos" }
+  - { id: c, text: "Deslocar a detecção rio acima, com verificações automatizadas na construção, mantendo gates independentes de liberação" }
+  - { id: d, text: "Remover gates de liberação para acelerar a entrega" }
+explanation:
+  correct: "Baselinear custo e taxa de escape mais detecção automatizada rio acima, com gates independentes, otimiza a economia da qualidade. Remover gates e inspecionar só no fim maximizam o custo de escape."
+  wrong:
+    a: "Inspecionar só no fim detecta no ponto mais caro."
+    d: "Remover gates exporta defeitos aos clientes."

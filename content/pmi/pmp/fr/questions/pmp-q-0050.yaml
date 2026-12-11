@@ -1,0 +1,16 @@
+id: pmp-q-0050
+exam: pmp
+lang: fr
+scenario: "Les attentes ont été alignées en janvier. En juin, le comportement des utilisateurs montre qu'ils attendent désormais un accès mobile que l'accord initial excluait."
+question: "Quel facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Traiter l'attente mobile comme une dérive de périmètre et la rejeter" }
+  - { id: b, text: "Enquêter sur la satisfaction annuellement seulement" }
+  - { id: c, text: "Surveiller les attentes et répondre au besoin, en revisitant l'alignement avec des preuves du changement de comportement" }
+  - { id: d, text: "Tenir l'accord de janvier comme une vérité permanente" }
+explanation:
+  correct: "Les attentes évoluent. Surveiller le comportement et répondre garde les résultats alignés sur la réalité actuelle du client."
+  wrong:
+    a: "Un rejet sans dialogue gaspille un signal du marché."
+    b: "Des enquêtes annuelles détectent la dérive un an trop tard."
+    d: "Des accords gelés décrivent mal des services vivants."

@@ -1,0 +1,16 @@
+id: pmp-q-0209
+exam: pmp
+lang: fr
+scenario: "L'évaluation de la culture trouve une grande fierté dans l'expertise manuelle. La direction présente le système automatisé comme remplaçant le jugement. La résistance s'organise en silence."
+question: "Quelle stratégie de soutien au changement convient ?"
+options:
+  - { id: a, text: "Imposer l'usage assorti d'un soutien disciplinaire" }
+  - { id: b, text: "Annoncer que la résistance est une faute" }
+  - { id: c, text: "Différer la communication jusqu'à la mise en production" }
+  - { id: d, text: "Recadrer et impliquer : positionner l'automatisation comme retirant une charge routinière, impliquer les experts dans la conception du flux et traiter explicitement les craintes de statut" }
+explanation:
+  correct: "Soutenir le changement organisationnel signifie agir sur les constats culturels : une implication, un cadrage honnête et des inquiétudes de statut traitées directement."
+  wrong:
+    a: "Des mandats sur des craintes de statut non traitées ancrent la résistance."
+    b: "Un cadrage de faute escalade un problème culturel en problème disciplinaire."
+    c: "Une communication tardive garantit une résistance surprise."

@@ -1,0 +1,16 @@
+id: pmp-q-0010
+exam: pmp
+lang: it
+scenario: "Un conflitto tra operazioni e sviluppo si rivela riguardare i diritti decisionali: ciascuna parte crede che l'altra abbia approvato una finestra di release che è fallita."
+question: "Quale passo di gestione dei conflitti è più appropriato ora? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Pubblicare una nota di lezioni apprese" }
+  - { id: b, text: "Mediare prima i sentimenti e tracciare dopo le approvazioni" }
+  - { id: c, text: "Analizzare il contesto del conflitto e concordare chi detiene i diritti decisionali sulla release" }
+  - { id: d, text: "Dire a entrambe le parti di essere più collaborative" }
+explanation:
+  correct: "L'analisi del contesto rivela una lacuna nei diritti decisionali. Concordare i diritti e registrarli risolve la fonte, non solo la tensione."
+  wrong:
+    a: "Le lezioni apprese dopo la risoluzione non risolvono questo conflitto."
+    b: "Le tracce di approvazione sono prove centrali qui, non una finezza successiva."
+    d: "L'esortazione non assegna diritti decisionali."

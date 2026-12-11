@@ -1,0 +1,16 @@
+id: pmp-q-0215
+exam: pmp
+lang: fr
+scenario: "Une perturbation géopolitique de l'approvisionnement double le prix d'un composant clé. Le cas d'affaires montre toujours des marges saines parce que personne n'a réévalué l'environnement externe."
+question: "Quelle chaîne de facteurs facilitants a échoué ?"
+options:
+  - { id: a, text: "Évaluer l'impact seulement à la clôture" }
+  - { id: b, text: "Revoir continuellement les impacts de l'environnement externe sur le périmètre et le backlog, assortis de réponses priorisées" }
+  - { id: c, text: "Surveiller les changements une fois au lancement" }
+  - { id: d, text: "Communiquer le nouveau prix au commanditaire" }
+explanation:
+  correct: "Une revue continuelle est explicite. Des surveillances uniques au lancement ne peuvent pas attraper des chocs d'approvisionnement en milieu de projet."
+  wrong:
+    a: "Une évaluation à la clôture est un post-mortem."
+    c: "La surveillance au lancement était alors valide. La fraîcheur a échoué."
+    d: "Communiquer sans reprioriser annonce seulement une dégradation."

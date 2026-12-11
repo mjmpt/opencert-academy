@@ -1,0 +1,16 @@
+id: pmp-q-0020
+exam: pmp
+lang: de
+scenario: "Eine erfahrene Architektin oder ein erfahrener Architekt dominiert Entwurfsentscheidungen, während juniorige Ingenieurinnen und Ingenieure aufhören, Ideen vorzuschlagen. Die Qualität fällt, weil offensichtliche Fehler unangesprochen bleiben."
+question: "Welche Führungsreaktion passt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ratifizieren Sie die Architektin oder den Architekten aus Geschwindigkeitsgründen als alleinige Entwerfende" }
+  - { id: b, text: "Bestimmen Sie einen angemessenen Führungsstil für diesen Teamzustand, geben Sie Mitgliedern Zuständigkeit und vertreten Sie die Stimme ruhigerer Fachleute" }
+  - { id: c, text: "Rotieren Sie die Architektin oder den Architekten aus dem Projekt" }
+  - { id: d, text: "Fügen Sie mehr Prüfbesprechungen unter Vorsitz der Architektin oder des Architekten hinzu" }
+explanation:
+  correct: "Führungsstil muss zum Team passen. Mitgliedern Zuständigkeit zu geben und ruhigere Stimmen zu vertreten stellt das Fehlerfangen wieder her, das das Team verliert."
+  wrong:
+    a: "Allein Entwerfende Geschwindigkeit tauscht Fehlererkennung ein."
+    c: "Entfernen verliert Fachwissen, statt Einfluss auszubalancieren."
+    d: "Mehr unter Vorsitz der Architektin oder des Architekten stehende Besprechungen vertiefen das Dominanzmuster."

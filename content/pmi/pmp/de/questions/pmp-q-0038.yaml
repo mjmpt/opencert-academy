@@ -1,0 +1,16 @@
+id: pmp-q-0038
+exam: pmp
+lang: de
+scenario: "Eine Aufsicht akzeptiert Belegpakete, aber das Projektteam behandelt Einreichung weiterhin als Ende der Einbindung. Späte informelle Bedenken der Aufsicht verzögern die Zustimmung wiederholt."
+question: "Welche Verbesserung passt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bitten Sie die Aufsicht, keine informellen Bedenken mehr vorzubringen" }
+  - { id: b, text: "Leiten Sie allen Kontakt über den Rechtsbeistand" }
+  - { id: c, text: "Reichen Sie Pakete schneller ein" }
+  - { id: d, text: "Analysieren Sie die Aufsicht als Stakeholder mit fortlaufenden Bedürfnissen und binden Sie ihre Fallbearbeitenden zwischen Einreichungen zu aufkommenden Themen ein" }
+explanation:
+  correct: "Stakeholdereinbindung ist kontinuierliche, angepasste Einbeziehung. Fallbearbeitende zu aufkommenden Themen einzubeziehen verhindert späte Überraschungen, die formale Pakete nicht tragen können."
+  wrong:
+    a: "Bedenken zu unterdrücken drängt sie zu formalen Einwänden."
+    b: "Rechtsweg Verlangsamung bremst den Arbeitskontakt, der Verzögerungen verhindert."
+    c: "Schnellere Pakete adressieren unausgesprochene Bedenken nicht."

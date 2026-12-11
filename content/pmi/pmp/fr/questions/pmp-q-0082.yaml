@@ -1,0 +1,16 @@
+id: pmp-q-0082
+exam: pmp
+lang: fr
+scenario: "Un responsable de projet crée le plan intégré une fois, magnifiquement, puis ne revisite jamais l'adéquation de l'approche alors qu'une composante agile prouve qu'elle a besoin de trains de versions prédictifs pour la conformité."
+question: "Quel facteur facilitant a échoué avec le temps ?"
+options:
+  - { id: a, text: "Évaluer les besoins au lancement" }
+  - { id: b, text: "Estimer l'effort une fois" }
+  - { id: c, text: "Maintenir le plan intégré, y compris les recommandations d'approche, à mesure que les preuves changent" }
+  - { id: d, text: "Créer un plan intégré de gestion de projet" }
+explanation:
+  correct: "La maintenance inclut de revisiter les recommandations d'approche quand les preuves changent. Un plan statique se dégrade."
+  wrong:
+    a: "L'évaluation au lancement était présumée saine alors."
+    b: "Rafraîchir les estimations fait partie de la maintenance, mais l'adéquation de l'approche est le défaut du scénario."
+    d: "La création a été faite. La maintenance, non."

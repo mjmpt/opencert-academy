@@ -1,0 +1,16 @@
+id: pmp-q-0170
+exam: pmp
+lang: it
+scenario: "I doveri di conformità coprono sicurezza, salute e sicurezza, sostenibilità e regolamentazione finanziaria. Il piano li tratta come un unico obbligo generico."
+question: "Quale abilitante è necessario? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Misurare l'estensione alla fine" }
+  - { id: b, text: "Analizzare le conseguenze in caso di multa" }
+  - { id: c, text: "Classificare le categorie di conformità e assegnare metodi, responsabili e prove per categoria" }
+  - { id: d, text: "Confermare una volta i requisiti" }
+explanation:
+  correct: "Classificare le categorie di conformità e determinare approcci per categoria è esplicito. Il linguaggio di obbligo generico non può essere eseguito né verificato."
+  wrong:
+    a: "La misurazione finale senza metodi per categoria trova lacune tardi."
+    b: "L'analisi delle conseguenze motiva ma non organizza il lavoro di conformità."
+    d: "Confermare senza classificare lascia ancora vaga l'esecuzione."

@@ -1,0 +1,15 @@
+id: pmp-q-0034
+exam: pmp
+lang: pt-br
+scenario: "Um programa precisa reconstruir o envolvimento após um susto de vazamento de dados danificar a confiança com um grupo hospitalar."
+question: "Quais duas ações melhor reconstruem o envolvimento? (Escolha duas.)"
+options:
+  - { id: a, text: "Envolver clínicos hospitalares no redesenho do fluxo de dados afetado" }
+  - { id: b, text: "Mover toda a comunicação apenas para modelos aprovados pelo jurídico" }
+  - { id: c, text: "Reconhecer a preocupação, compartilhar a evidência e o plano de remediação, e manter visivelmente pequenas promessas datadas" }
+  - { id: d, text: "Aumentar a frequência dos boletins até as reclamações pararem" }
+explanation:
+  correct: "Reconstruir confiança combina evidência transparente com envolvimento genuíno no redesenho. Mensagens em volume e comunicação só por modelos evitam o envolvimento que restaura a confiança."
+  wrong:
+    b: "Modelos sozinhos não podem reconstruir a confiança em um fluxo de dados danificado."
+    d: "Mais boletins sem substância leem-se como evasão."

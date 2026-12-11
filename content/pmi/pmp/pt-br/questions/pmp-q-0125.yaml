@@ -1,0 +1,16 @@
+id: pmp-q-0125
+exam: pmp
+lang: pt-br
+scenario: "Uma previsão mostra fundos se esgotando um mês antes de um pagamento contratual de marco, embora o orçamento total baste anualmente."
+question: "Qual prática financeira captura isso?"
+options:
+  - { id: a, text: "Relatar apenas totais anuais" }
+  - { id: b, text: "Emprestar da contingência silenciosamente" }
+  - { id: c, text: "Atrasar o marco" }
+  - { id: d, text: "Antecipar desafios financeiros futuros, como o timing de fluxo de caixa, e não apenas totais" }
+explanation:
+  correct: "Antecipar desafios financeiros inclui timing e formato de fluxo de caixa. Suficiência anual ainda pode esconder um precipício mensal."
+  wrong:
+    a: "Totais anuais mascaram precipícios dentro do ano."
+    b: "Emprestar silenciosamente quebra a governança de reservas."
+    c: "Atrasar marcos tem consequências contratuais que a previsão existe para evitar."

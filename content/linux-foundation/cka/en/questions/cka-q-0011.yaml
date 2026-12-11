@@ -1,0 +1,37 @@
+---
+id: cka-q-0011
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Three control plane nodes sit in one rack and someone claims HA is achieved."
+question: "What flaw remains?"
+options:
+  - { id: a, text: "Control plane nodes must be identical hardware" }
+  - { id: b, text: "Shared rack fate defeats quorum benefits during rack level failures" }
+  - { id: c, text: "etcd requires external database in HA setups" }
+  - { id: d, text: "API endpoints need dedicated DNS per node" }
+answer: [b]
+explanation:
+  correct: "Fault domain concentration means one infrastructure failure can take quorum despite correct node counting."
+  wrong:
+    a: "Identical hardware is not a requirement for control plane nodes."
+    c: "Stacked etcd runs on control plane nodes in the standard topology."
+    d: "Load balanced or multi endpoint kubeconfigs cover client access patterns."
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+    title: "High-availability kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Highly Available topology"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

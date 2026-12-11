@@ -1,0 +1,16 @@
+id: pmp-q-0035
+exam: pmp
+lang: id
+scenario: "Dua kelompok pemangku kepentingan menuntut desain berlawanan, masing masing dengan alasan sah. Tujuan proyek dapat memuaskan satu penuh atau keduanya sebagian."
+question: "Tindakan keterlibatan mana cocok dengan ECO?"
+options:
+  - { id: a, text: "Eskalasi tanpa analisis ke sponsor" }
+  - { id: b, text: "Pilih kelompok terkeras dan informasikan lain" }
+  - { id: c, text: "Optimalkan keselarasan antar kebutuhan pemangku kepentingan, ekspektasi, dan tujuan proyek dengan pertukaran eksplisit" }
+  - { id: d, text: "Tunda keputusan sampai konsensus muncul alami" }
+explanation:
+  correct: "Mengoptimalkan keselarasan adalah negosiasi eksplisit terhadap tujuan. Pertukaran terdokumentasi mengalahkan politik volume, penyimpangan, atau eskalasi buta."
+  wrong:
+    a: "Eskalasi tanpa pertukaran terpetakan membuang penilaian sponsor."
+    b: "Keras bukan legitimasi."
+    d: "Konsensus alami atas tuntutan berlawanan tidak muncul."

@@ -1,0 +1,16 @@
+id: pmp-q-0017
+exam: pmp
+lang: es
+scenario: "Un proveedor y un equipo interno disputan quién posee una prueba de integración fracasada. Ambos contratos asignan las pruebas a la otra parte."
+question: "¿Qué paso de gestión resuelve la fuente? (Elija una.)"
+options:
+  - { id: a, text: "Permita que la integración fracase hasta que un lado ceda" }
+  - { id: b, text: "Añada tiempo de colchón y no diga nada" }
+  - { id: c, text: "Escale a legal antes de cualquier discusión" }
+  - { id: d, text: "Analice el contexto contractual, acuerde una estrategia de resolución y registre responsabilidades enmendadas con ambas partes" }
+explanation:
+  correct: "El análisis de la fuente muestra un vacío de responsabilidad contractual. Una estrategia de resolución acordada y registrada fija la propiedad en adelante."
+  wrong:
+    a: "Usar fracasos como palanca desperdicia la ventana de entrega."
+    b: "El colchón oculta el vacío hasta que la siguiente prueba fracasa."
+    c: "La escalada legal antes de un intento de resolución comercial endurece prematuramente las posiciones."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0064
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sponsor wants decision-grade reporting: options, costs, recommendation. The team sends activity logs. Steering meetings re-litigate settled items because decisions were never summarised."
+question: "Which enabler is missing?"
+options:
+  - { id: a, text: "Create reports aligned with sponsor and stakeholder expectations" }
+  - { id: b, text: "Define a communication strategy" }
+  - { id: c, text: "Promote transparency" }
+  - { id: d, text: "Understand reporting requirements" }
+answer: [a]
+explanation:
+  correct: "Reports must align with sponsor and stakeholder expectations. Activity logs answer a question nobody in governance asked."
+  wrong:
+    b: "Strategy exists downstream. The immediate defect is report content misalignment."
+    c: "Transparency about the wrong content still misleads."
+    d: "Requirements were knowable. The output ignored them."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

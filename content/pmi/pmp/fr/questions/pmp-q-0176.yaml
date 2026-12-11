@@ -1,0 +1,16 @@
+id: pmp-q-0176
+exam: pmp
+lang: fr
+scenario: "Un projet doit mesurer son degré actuel de conformité en plein vol."
+question: "Quel facteur facilitant décrit ceci ?"
+options:
+  - { id: a, text: "Déterminer l'approche nécessaire et les actions pour traiter les besoins de conformité, et mesurer l'étendue de la conformité" }
+  - { id: b, text: "Confirmer les exigences une fois au départ seulement" }
+  - { id: c, text: "Classer les catégories dans le rapport de clôture" }
+  - { id: d, text: "Analyser les conséquences de la non-conformité" }
+explanation:
+  correct: "Mesurer l'étendue de la conformité est explicite et périodique, pas un rituel de clôture."
+  wrong:
+    b: "Une confirmation au départ ne mesure pas l'état actuel."
+    c: "Une classification à la clôture documente un historique, pas un contrôle."
+    d: "Une analyse des conséquences informe l'urgence. Une mesure suit la position."

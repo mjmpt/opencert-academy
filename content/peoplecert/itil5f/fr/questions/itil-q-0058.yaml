@@ -1,0 +1,17 @@
+---
+id: itil-q-0058
+exam: itil5f
+lang: fr
+scenario: "Deux régions conduisent la gestion des incidents différemment : l'une consigne d'abord l'impact client, l'autre consigne d'abord les noms des appareils. Le reporting de groupe devient impossible à comparer."
+question: "Quel bénéfice des guides de pratiques manque ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Une structure cohérente de pratique issue des guides officiels, permettant un objectif, des intrants, des extrants et des métriques communs avec une adaptation locale" }
+  - { id: b, text: "Une dotation identique dans chaque région" }
+  - { id: c, text: "La suppression du contexte local" }
+  - { id: d, text: "Un outil unique pour toutes les régions" }
+explanation:
+  correct: "Les guides de pratiques donnent une structure et des définitions communes. Les régions peuvent adapter l'exécution tout en gardant un objectif, des interfaces et des métriques comparables."
+  wrong:
+    b: "Les niveaux de dotation diffèrent légitimement. La comparabilité vient de définitions et de métriques partagées."
+    c: "Les guides permettent l'adaptation. Ils n'effacent pas le contexte."
+    d: "L'outillage varie en pratique. La structure du guide, et non l'outil, crée la comparabilité."

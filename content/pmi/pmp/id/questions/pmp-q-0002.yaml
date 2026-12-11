@@ -1,0 +1,16 @@
+id: pmp-q-0002
+exam: pmp
+lang: id
+scenario: "Enam bulan dalam penerapan, direktur klinik baru mewarisi pernyataan visi tetapi tidak dapat mengatakan cara penerapannya pada sengketa rostering. Pernyataan belum ditinjau sejak peluncuran."
+question: "Tindakan mana yang terbaik menjaga visi tetap terkini?"
+options:
+  - { id: a, text: "Minta sponsor menyelesaikan rostering sendiri" }
+  - { id: b, text: "Hapus pernyataan visi untuk menghindari kebingungan" }
+  - { id: c, text: "Terbitkan ulang slide peluncuran asli ke semua klinik" }
+  - { id: d, text: "Tinjau ulang visi dengan pemangku kepentingan kunci, hubungkan ke keputusan saat ini seperti rostering, dan perbarui rumusan di tempat kenyataan telah bergerak" }
+explanation:
+  correct: "Visi harus dijaga terkini. Meninjau ulang dengan pemangku kepentingan dan mengikat pernyataan ke keputusan nyata menjaganya berguna."
+  wrong:
+    a: "Eskalasi sendiri tidak memelihara visi bersama."
+    b: "Menghapus visi menghancurkan alat koordinasi bukan memeliharanya."
+    c: "Slide lama mengulang rumusan usang tanpa menghubungkannya ke sengketa saat ini."

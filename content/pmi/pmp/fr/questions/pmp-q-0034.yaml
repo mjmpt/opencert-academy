@@ -1,0 +1,15 @@
+id: pmp-q-0034
+exam: pmp
+lang: fr
+scenario: "Un programme doit reconstruire l'engagement après qu'une alerte de violation de données a endommagé la confiance avec un groupe hospitalier."
+question: "Quelles deux actions reconstruisent le mieux l'engagement ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Impliquer des cliniciens hospitaliers dans la reconception du flux de données touché" }
+  - { id: b, text: "Déplacer toute la communication vers des modèles approuvés par le juridique seulement" }
+  - { id: c, text: "Reconnaître l'inquiétude, partager les preuves et le plan de remédiation, et tenir visiblement de petites promesses datées" }
+  - { id: d, text: "Augmenter la fréquence des bulletins jusqu'à l'arrêt des plaintes" }
+explanation:
+  correct: "La reconstruction de la confiance combine des preuves transparentes avec une implication authentique dans la reconception. Des messages en volume et une communication par modèles seulement évitent l'implication qui restaure la confiance."
+  wrong:
+    b: "Des modèles seuls ne peuvent pas reconstruire la confiance dans un flux de données endommagé."
+    d: "Davantage de bulletins sans substance se lit comme une esquive."

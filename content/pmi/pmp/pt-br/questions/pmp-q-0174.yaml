@@ -1,0 +1,16 @@
+id: pmp-q-0174
+exam: pmp
+lang: pt-br
+scenario: "Um fornecedor propõe executar uma etapa perigosa de processo sem as licenças que o projeto sabe serem exigidas. O cronograma presume a data de início dele."
+question: "Quais ações de conformidade são exigidas agora?"
+options:
+  - { id: a, text: "Começar o trabalho e regularizar as licenças retrospectivamente" }
+  - { id: b, text: "Transferir a responsabilidade pelas licenças por e-mail" }
+  - { id: c, text: "Determinar ameaças à conformidade, analisar consequências da não conformidade e combinar abordagens corretivas antes de o trabalho começar" }
+  - { id: d, text: "Aceitar a garantia do fornecedor e prosseguir" }
+explanation:
+  correct: "A gestão de conformidade inclui determinar ameaças, analisar consequências e combinar abordagens antes da execução. Começar trabalho sem licença é não conformidade por cronograma."
+  wrong:
+    a: "Regularizar retrospectivamente ainda viola o período do dever."
+    b: "Transferir por e-mail não move a responsabilidade legal."
+    d: "Garantia sem licenças não muda nada legalmente."

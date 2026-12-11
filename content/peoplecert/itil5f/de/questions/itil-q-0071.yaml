@@ -1,0 +1,16 @@
+id: itil-q-0071
+exam: itil5f
+lang: de
+scenario: "Ein Betriebs Copilot sagt Ausfälle voraus und wendet Neustarts automatisch an. Vorhersagen sind oft falsch und Neustarts schleifen manchmal. Ingenieurinnen und Ingenieure schlagen vor, die volle Automatisierung zu behalten, weil sie schneller ist."
+question: "Welcher Satz von Leitplanken für den Lebenszyklus ist korrekt?"
+options:
+  - { id: a, text: "Menschen vollständig von Neustartentscheidungen entfernen" }
+  - { id: b, text: "Schwellen nach Vertrauen und Auswirkung, Prüf Warteschlangen für unsichere Fälle, Prüfspuren, stichprobenartige Genauigkeit und ein von einer benannten Person besessener Ausschalter für Notfälle" }
+  - { id: c, text: "Nur die Neustartgeschwindigkeit messen" }
+  - { id: d, text: "Den Copiloten seine eigenen Vorhersagen benoten lassen" }
+explanation:
+  correct: "KI Unterstützungen, eingebettet in Betrieb und Support, brauchen Leitplanken verhältnismäßig zur Auswirkung: Schwellen, Prüfung, Audit, stichprobenartige Qualität und Verantwortung für die Überstimmung."
+  wrong:
+    a: "Volle Automatisierung schleifender, fehleranfälliger Handlungen exportiert Modellfehler mit Maschinengeschwindigkeit in den gültigen Service."
+    c: "Geschwindigkeit ohne Genauigkeits- und Auswirkungskennzahlen belohnt schädliches Handeln."
+    d: "Selbstbenotung kann systematische Modellfehler nicht erkennen. Unabhängige Stichproben sind nötig."

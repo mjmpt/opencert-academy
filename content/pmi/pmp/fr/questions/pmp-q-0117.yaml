@@ -1,0 +1,16 @@
+id: pmp-q-0117
+exam: pmp
+lang: fr
+scenario: "Le travail montre un IPC de 0,89 et un IPD de 0,89 au mois cinq sur un budget de 400,000 (valeur acquise 170,000, coût réel 190,000)."
+question: "Quelle est la bonne lecture de ces variances ?"
+options:
+  - { id: a, text: "En dépassement (variance de coûts négative) et en retard (variance de délais négative) ; à cette efficience la prévision dépasse" }
+  - { id: b, text: "Sur la bonne voie parce que la valeur acquise est positive" }
+  - { id: c, text: "Seuls les délais comptent, la variance de coûts est du bruit" }
+  - { id: d, text: "En avance et sous le budget" }
+explanation:
+  correct: "La variance de coûts est la valeur acquise moins le coût réel, soit négatif 20,000. La variance de délais est la valeur acquise moins la valeur planifiée (190,000 planifiés), soit négatif 20,000. Les deux variances sont défavorables et un IPC de 0,89 prévoit un dépassement."
+  wrong:
+    b: "Une valeur acquise positive seule ne dit rien de l'efficience."
+    c: "La variance de coûts est un signal de prévision primaire."
+    d: "Deux indices sous 1.0 signifient un dépassement et un retard."

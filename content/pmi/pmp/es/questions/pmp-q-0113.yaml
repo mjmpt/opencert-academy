@@ -1,0 +1,16 @@
+id: pmp-q-0113
+exam: pmp
+lang: es
+scenario: "Una solución de entrega necesita alojamiento interno más dos servicios externos. Las compras planean solo las compras externas y olvidan la aprobación de capacidad de alojamiento."
+question: "¿Qué habilitador cubre el vacío? (Elija una.)"
+options:
+  - { id: a, text: "Seleccionar tipos de contrato preferidos" }
+  - { id: b, text: "Verificar objetivos del proveedor" }
+  - { id: c, text: "Evaluar el desempeño del proveedor" }
+  - { id: d, text: "Planificar y gestionar la estrategia de compras y desarrollar una solución de entrega de punta a punta" }
+explanation:
+  correct: "Desarrollar una solución de entrega significa que toda la ruta de provisión, interna y externa, se planifica como una estrategia única."
+  wrong:
+    a: "Los tipos de contrato son posteriores a la forma de la solución de entrega."
+    b: "La verificación supone que se compró una solución completa."
+    c: "La evaluación de desempeño no puede cubrir lo nunca planeado."

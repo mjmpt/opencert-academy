@@ -1,0 +1,16 @@
+id: pmp-q-0196
+exam: pmp
+lang: de
+scenario: "Ein Risikoreaktionsplan existiert für ein wichtiges Lieferantenrisiko: eine zweite Quelle qualifizieren. Sechs Wochen vergehen und keine Qualifizierungstätigkeit geschieht, während die Exposition wächst."
+question: "Welcher Befähiger versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Führen Sie den Risikomanagementplan aus, vereinbarte Reaktionen planmäßig ausführen" }
+  - { id: b, text: "Risiken überwachen und steuern" }
+  - { id: c, text: "Das Risikoregister pflegen" }
+  - { id: d, text: "Den Risikostatus kommunizieren" }
+explanation:
+  correct: "Den Plan auszuführen ist explizit. Nicht umgesetzte Reaktionen lassen die Exposition genau dort, wo die Analyse sie fand."
+  wrong:
+    b: "Überwachung würde Drift erkennen, aber der Fehler im Szenario ist Nichtausführung."
+    c: "Registerpflege hält das Risiko fest. Sie mindert es nicht."
+    d: "Statuskommunikation berichtet Nichthandeln genau, ohne es zu beheben."

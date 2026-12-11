@@ -1,0 +1,16 @@
+id: pmp-q-0143
+exam: pmp
+lang: de
+scenario: "Ein Terminplan ist baseliniert, dann bewegen sich Daten wöchentlich ohne Änderungsdatensätze. Abweichungsberichte werden sinnlos."
+question: "Welcher Befähiger wurde verletzt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Mit dem Betrieb koordinieren" }
+  - { id: b, text: "Baselinen Sie den Terminplan und führen Sie den Terminplan Managementplan unter Änderungssteuerung aus" }
+  - { id: c, text: "Schaffen Sie den Terminplan" }
+  - { id: d, text: "Aufgaben schätzen" }
+explanation:
+  correct: "Baselinen plus verwaltete Ausführung hält Abweichung bedeutsam. Unaufgezeichnete Bewegungen lösen die Basislinie auf."
+  wrong:
+    a: "Koordination ist getrennt von der Basislinien Disziplin."
+    c: "Schaffen geschah. Steuerung versagte."
+    d: "Schätzungen existierten. Governance der Änderung versagte."

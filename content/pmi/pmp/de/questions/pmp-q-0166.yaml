@@ -1,0 +1,16 @@
+id: pmp-q-0166
+exam: pmp
+lang: de
+scenario: "Ethikrichtlinie existiert auf Unternehmensebene, aber das Projekt hat keine Regel für Geschenke eines bietenden Lieferanten. Die Bewertungsleitung nimmt während der Bewertung Gastfreundschaft an."
+question: "Welche Governancelücke wird gezeigt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Kommunikationsplanung deckt Gastfreundschaft ab" }
+  - { id: b, text: "Bewertungsmechanik der Beschaffung ist das Thema" }
+  - { id: c, text: "Projekt Governance muss Ethik und Verhaltensregeln für Projektentscheidungen beschreiben und errichten" }
+  - { id: d, text: "Risikomanagement hätte es verhindern sollen" }
+explanation:
+  correct: "Governance zu errichten umfasst Ethik und Richtlinien für den Projektkontext. Unternehmensrichtlinie ohne Verhaltensregeln auf Projektebene lässt Evaluierung exponiert."
+  wrong:
+    a: "Kommunikation regelt das Verhalten von Bewertenden nicht."
+    b: "Bewertungsmechanik war in Ordnung. Verhaltensregeln fehlten."
+    d: "Risikoregister halten die Exposition fest. Governance Regeln verhindern den Bruch."

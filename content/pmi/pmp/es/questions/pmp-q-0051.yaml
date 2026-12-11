@@ -1,0 +1,16 @@
+id: pmp-q-0051
+exam: pmp
+lang: es
+scenario: "Un patrocinador espera pronósticos semanales de costo. Los usuarios finales esperan que el proyecto priorice sus necesidades de capacitación sobre la elegancia de informes. Ambas expectativas son legítimas."
+question: "¿Cómo debe manejarlas la gerente? (Elija una.)"
+options:
+  - { id: a, text: "Ignore las expectativas de usuarios finales durante la entrega" }
+  - { id: b, text: "Satisfaga primero al patrocinador y permita que los usuarios se adapten" }
+  - { id: c, text: "Identifique ambos conjuntos de expectativas, alinee resultados a cada uno y monitoree la satisfacción en ambos frentes" }
+  - { id: d, text: "Fusiónelas en una expectativa promedio única" }
+explanation:
+  correct: "Las expectativas internas del patrocinador y las expectativas de usuarios se gestionan ambas explícitamente. Secuenciar solo por jerarquía deja sin recursos a un lado."
+  wrong:
+    a: "Ignorar a los usuarios durante la entrega garantiza el fracaso de adopción."
+    b: "El absolutismo patrocinador primero sacrifica la adopción."
+    d: "Las expectativas promediadas no satisfacen ningún rol."

@@ -1,0 +1,16 @@
+id: itil-q-0029
+exam: itil5f
+lang: it
+scenario: "Dopo che la scoperta conferma il problema di iscrizione, gli architetti definiscono blueprint del servizio, flussi di dati, ruoli e misure di successo, incluse le responsabilità dei fornitori."
+question: "Quale attività del ciclo di vita è questa, e cosa manca se le misure sono assenti?"
+options:
+  - { id: a, text: "Acquisire. Non manca nulla" }
+  - { id: b, text: "Progettare. Senza misure, le attività successive non possono provare se gli esiti sono stati raggiunti" }
+  - { id: c, text: "Esercire. Le misure appartengono solo al marketing" }
+  - { id: d, text: "Erogare. La progettazione non richiede un blueprint" }
+explanation:
+  correct: "Progettare trasforma la domanda scoperta in un'offerta specificata con strutture, flussi e misure. Le misure collegano l'esercizio successivo all'intento."
+  wrong:
+    a: "L'acquisto dei componenti viene dopo. Il lavoro di blueprint è progettazione."
+    c: "L'esercizio gestisce il servizio. Lo scenario è specifica prima del lancio."
+    d: "L'erogazione consegna valore ai consumatori. Lo scenario precede qualsiasi offerta reale."

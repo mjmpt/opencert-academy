@@ -1,0 +1,16 @@
+id: pmp-q-0092
+exam: pmp
+lang: de
+scenario: "Nutzen wurden bei der Genehmigung prognostiziert: zwanzig Prozent gesparte Bearbeitungszeit. Niemand baute einen Weg, die Bearbeitungszeit vorher oder nachher zu messen."
+question: "Welcher Befähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verifizieren Sie, dass ein Messsystem vorhanden ist, um Nutzen zu verfolgen" }
+  - { id: b, text: "Identifizieren Sie Wertkomponenten" }
+  - { id: c, text: "Bewerten Sie Gelegenheiten, Wert inkrementell zu liefern" }
+  - { id: d, text: "Prüfen Sie den Geschäftswert durchgehend" }
+explanation:
+  correct: "Das Nutzenmessystem zu verifizieren ist explizit. Ohne Basislinien und Instrumente sind prognostizierte Nutzen unfalsifizierbar."
+  wrong:
+    b: "Komponenten mögen identifiziert sein. Messung ist die Lücke."
+    c: "Inkrementelle Gelegenheiten brauchen Messung zum Beweis."
+    d: "Durchgehende Prüfung braucht Instrumente zum Prüfen."

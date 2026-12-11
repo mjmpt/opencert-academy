@@ -1,0 +1,37 @@
+---
+id: pmp-q-0072
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project is stable, well understood, and funded for fixed scope. Another project faces weekly requirement change from users. A third mixes a stable core with volatile edge features."
+question: "Which development approaches fit respectively?"
+options:
+  - { id: a, text: "Agile, predictive, hybrid" }
+  - { id: b, text: "Predictive, adaptive/agile, hybrid" }
+  - { id: c, text: "Hybrid, predictive, agile" }
+  - { id: d, text: "Predictive, hybrid, agile" }
+answer: [b]
+explanation:
+  correct: "Stable fixed scope suits predictive. Weekly change suits adaptive/agile. A stable core with volatile edges is the classic hybrid case."
+  wrong:
+    a: "The order is reversed for the first two."
+    c: "Hybrid in the middle misplaces the purely volatile case."
+    d: "Pure agile for the mixed case wastes the stable core efficiency."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

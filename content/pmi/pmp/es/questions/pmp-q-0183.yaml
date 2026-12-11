@@ -1,0 +1,16 @@
+id: pmp-q-0183
+exam: pmp
+lang: es
+scenario: "Un cambio aprobado se implementa, pero al equipo solicitante nunca se le dijo cuándo o cómo aterrizó. Reconstruyen la misma alternativa."
+question: "¿Qué habilitador fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Implementar cambios aprobados" }
+  - { id: b, text: "Comunicar el estado de cambios propuestas y aprobados durante la implementación" }
+  - { id: c, text: "Ejecutar control de cambios" }
+  - { id: d, text: "Actualizar documentación" }
+explanation:
+  correct: "Comunicar el estado durante la implementación cierra el circuito. La implementación silenciosa invita a alternativas duplicadas."
+  wrong:
+    a: "La implementación ocurrió. La visibilidad no."
+    c: "El control aprobó correctamente. La comunicación del efecto fracasó."
+    d: "Actualizar documentación internamente no llega por sí solo a los solicitantes."

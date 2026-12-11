@@ -1,0 +1,16 @@
+id: pmp-q-0187
+exam: pmp
+lang: it
+scenario: "Gli impedimenti includono una licenza mancante, un'approvazione lenta e un server di build rotto. Il team può attaccarne solo uno questa settimana."
+question: "Quale logica di selezione si adatta all'ECO? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Attaccare tutti e tre superficialmente" }
+  - { id: b, text: "Dare priorità ed evidenziare l'impedimento con impatto più alto sugli obiettivi, applicare l'intervento e rivalutare continuamente" }
+  - { id: c, text: "Scegliere quello più facile da cui lamentarsi" }
+  - { id: d, text: "Ruotare gli impedimenti settimanalmente per equità" }
+explanation:
+  correct: "La prioritizzazione per impatto con rivalutazione continua è esplicita. La rotazione per equità spende capacità scarsa di intervento dove conta meno."
+  wrong:
+    a: "L'attenzione superficiale non rimuove nessuno."
+    c: "La facilità di lamentela non è impatto."
+    d: "La rotazione ignora la criticità."

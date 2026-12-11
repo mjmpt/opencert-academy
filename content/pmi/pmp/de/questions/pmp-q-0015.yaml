@@ -1,0 +1,16 @@
+id: pmp-q-0015
+exam: pmp
+lang: de
+scenario: "Ein Konflikt ist wirklich ein Wertekonflikt: Marketing verspricht einen Starttermin, den Ingenieurbelege als unsicher ausweisen. Die Gemüter erhitzen sich in der Lenkungsbesprechung."
+question: "Welche Reihenfolge managt diesen Konflikt am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Abstimmen, unabhängig von Sicherheitsbelegen" }
+  - { id: b, text: "Wählen Sie still das Ingenieurdatum und verkünden Sie es" }
+  - { id: c, text: "Analysieren Sie den Kontext (Belege, Zusagen, Risikoneigung), moderieren Sie eine vereinbarte Lösung im Raum und halten Sie die Entscheidungsgrundlage fest" }
+  - { id: d, text: "Vertagen Sie, bis sich die Gemüter kühlen, ohne Datum" }
+explanation:
+  correct: "Wertekonflikte mit Sicherheitsbelegen brauchen Kontextanalyse, moderierte Vereinbarung und eine festgehaltene Grundlage. Stille Wahlen und beleglose Abstimmungen scheitern beide."
+  wrong:
+    a: "Mehrheitsabstimmung kann Sicherheitsbelege nicht überstimmen."
+    b: "Stille Wahlen zerstören Vertrauen und können Zusagen brechen."
+    d: "Vertagung ohne Weg verschiebt den Zusammenstoß nur."

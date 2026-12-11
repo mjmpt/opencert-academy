@@ -1,0 +1,16 @@
+id: pmp-q-0091
+exam: pmp
+lang: pt-br
+scenario: "Um backlog mistura obrigatoriedades regulatórias com extras agradáveis. A capacidade é escassa. O retorno das partes interessadas diz que os extras impulsionam a adoção, enquanto as obrigatoriedades impulsionam a conformidade."
+question: "Como a priorização deve proceder?"
+options:
+  - { id: a, text: "Apenas obrigatoriedades, adoção que se dane" }
+  - { id: b, text: "Ordem FIFO pela idade do chamado" }
+  - { id: c, text: "Priorizar trabalho com base no valor e no retorno das partes interessadas, entre valor de conformidade e de adoção" }
+  - { id: d, text: "Extras primeiro, porque o deleite do usuário sempre vence" }
+explanation:
+  correct: "A entrega baseada em valor prioriza por valor com retorno das partes interessadas, ponderando juntos sobrevivência de conformidade e valor de adoção."
+  wrong:
+    a: "Apenas obrigatoriedades arrisca um produto conforme que ninguém adota."
+    b: "A ordem por idade ignora o valor por completo."
+    d: "Deleite primeiro arrisca falha regulatória."

@@ -1,0 +1,37 @@
+---
+id: cka-q-0080
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Bound claim exists but the pod stays Pending with attach errors."
+question: "Which layer moved beyond binding into failure?"
+options:
+  - { id: a, text: "PVC selector matching" }
+  - { id: b, text: "CSI node plugin volume attach and mount operations" }
+  - { id: c, text: "StorageClass default annotation" }
+  - { id: d, text: "PV reclaim policy evaluation" }
+answer: [b]
+explanation:
+  correct: "Post-bind pendings implicate driver attach or mount stages reported in pod and volume events."
+  wrong:
+    a: "Matching already succeeded by producing Bound status."
+    c: "Default annotations selected the class at claim creation time."
+    d: "Reclaim evaluation happens at claim deletion, not pod startup."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

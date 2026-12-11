@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0005
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An agent cannot find the Incidents module using the application menu filter."
+question: "Which header control searches for records across accessible tables instead of modules?"
+options:
+  - { id: a, text: "User menu preferences" }
+  - { id: b, text: "Global search in the unified navigation header" }
+  - { id: c, text: "Application menu filter text" }
+  - { id: d, text: "History menu" }
+answer: [b]
+explanation:
+  correct: "Global search finds records across tables the user can access, while menu filtering finds modules."
+  wrong:
+    a: "Preferences set personal options. They do not search records."
+    c: "The menu filter narrows modules, which was the approach that failed."
+    d: "History shows recently visited items, not a cross table record search."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/using-the-next-experience-global-header.html
+    title: "Unified Navigation (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["provides controls for navigating your instance", "appears at the top of every page"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/next-experience-landing-page.html
+    title: "Next Experience UI (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["personalized experience to drive productivity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

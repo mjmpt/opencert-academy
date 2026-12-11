@@ -1,0 +1,16 @@
+id: pmp-q-0005
+exam: pmp
+lang: id
+scenario: "Manajer proyek menginginkan bukti bahwa visi benar benar bersama sebelum menyetujui perubahan desain diperdebatkan."
+question: "Bukti mana yang terkuat?"
+options:
+  - { id: a, text: "Pemangku kepentingan kunci secara independen menyatakan visi sama dan menggunakannya untuk membenarkan keputusan sama" }
+  - { id: b, text: "Sponsor menyetujui anggaran" }
+  - { id: c, text: "Visi muncul di situs web proyek" }
+  - { id: d, text: "Visi tercetak dalam charter proyek" }
+explanation:
+  correct: "Bersama berarti pemangku kepentingan dapat mengulang dan menerapkan visi secara konsisten. Penggunaan konsisten independen adalah buktinya."
+  wrong:
+    b: "Persetujuan pendanaan menyelesaikan uang, bukan makna."
+    c: "Publikasi adalah distribusi, bukan pemahaman bersama."
+    d: "Charter mencatat niat. Charter tidak membuktikan kebersamaan."

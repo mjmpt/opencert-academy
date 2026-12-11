@@ -1,0 +1,16 @@
+id: snowcsa-q-0002
+exam: snow-csa
+lang: ja
+scenario: "運用手順スクリプトには、リンクと API で使うグローバルに一意なレコード識別子が必要です。"
+question: "一意なレコード識別子を保持するシステム フィールドを入力してください: ____"
+options:
+  - { id: a, text: "number" }
+  - { id: b, text: "sys_id" }
+  - { id: c, text: "display_value" }
+  - { id: d, text: "sys_class_name" }
+explanation:
+  correct: "sys_id は URL、参照、API で使うプラットフォーム保守の一意識別子です。"
+  wrong:
+    a: "number は人間が読める表示番号であり、リンク キーではありません。"
+    c: "display_value はレコード識別子フィールドではありません。"
+    d: "sys_class_name はどの子テーブルがレコードを保持するかを記録し、その一意 ID は記録しません。"

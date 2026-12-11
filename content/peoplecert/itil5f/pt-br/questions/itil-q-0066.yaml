@@ -1,0 +1,16 @@
+id: itil-q-0066
+exam: itil5f
+lang: pt-br
+scenario: "Um quadro de parede mostra doze etapas em um processo de alta, mas não registra tempos, filas, responsáveis ou contagens de falhas. Líderes debatem prioridades a partir de opiniões."
+question: "O que falta no quadro? (Escolha uma.)"
+options:
+  - { id: a, text: "Apenas código de cores" }
+  - { id: b, text: "Os elementos de um mapa de fluxo de valor: etapas com responsáveis, tempos de trabalho e espera, filas, passagens, retrabalho e medidas de resultado" }
+  - { id: c, text: "Um logotipo de certificação" }
+  - { id: d, text: "Mais etapas" }
+explanation:
+  correct: "Um mapa útil mede o fluxo. Etapas isoladas não podem mostrar onde o tempo se acumula ou qual restrição corrigir."
+  wrong:
+    a: "A apresentação não cria qualidade de decisão. Elementos medidos criam."
+    c: "Logotipos não conferem valor analítico."
+    d: "Mais caixas sem medidas aprofundam a confusão."

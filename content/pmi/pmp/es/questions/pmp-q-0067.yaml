@@ -1,0 +1,16 @@
+id: pmp-q-0067
+exam: pmp
+lang: es
+scenario: "Un regulador requiere notificaciones de incidentes dentro de dos horas, mientras que los equipos internos prefieren un resumen diario. Ambos requisitos existen hoy."
+question: "¿Cómo debe tratar esto la planificación de comunicación? (Elija una.)"
+options:
+  - { id: a, text: "Elija el canal que el equipo prefiera" }
+  - { id: b, text: "Comprenda ambos requisitos de informes y diseñe flujos separados que honren a cada uno, con procesos de apoyo a la gobernanza" }
+  - { id: c, text: "Use el requisito más rápido para todo" }
+  - { id: d, text: "Use el requisito más lento e informe tarde al regulador" }
+explanation:
+  correct: "Comprender los requisitos de informes y apoyar los procesos de gobernanza significa diseñar flujos por obligación, no promediarlos."
+  wrong:
+    a: "La preferencia no es un criterio de cumplimiento."
+    c: "Una velocidad para todos o sobrecarga a los internos o incumple al regulador."
+    d: "El aviso tardío al regulador incumple el requisito."

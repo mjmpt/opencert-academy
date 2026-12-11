@@ -1,0 +1,16 @@
+id: pmp-q-0074
+exam: pmp
+lang: id
+scenario: "Kompleksitas dan besaran dinilai tinggi: empat puluh pemasok, tiga regulator, permintaan volatil. Manajer mengusulkan satu rencana predictive rinci tunggal untuk semuanya."
+question: "Apa salah dengan respons asesmen?"
+options:
+  - { id: a, text: "Kompleksitas berarti tidak ada rencana mungkin" }
+  - { id: b, text: "Pemasok masing masing harus buat rencana independen" }
+  - { id: c, text: "Tidak ada. Rencana predictive skala tanpa batas" }
+  - { id: d, text: "Kompleksitas tinggi berargumen rencana terintegrasi yang memilih pendekatan per komponen, mengurutkan dependensi, dan menjaga rencana anak terkonsolidasi" }
+explanation:
+  correct: "Nilai kebutuhan, kompleksitas, dan besaran, lalu rekomendasikan pendekatan. Kompleksitas tinggi membutuhkan rencana terintegrasi dengan pendekatan disesuaikan dan manajemen dependensi terkonsolidasi."
+  wrong:
+    a: "Tanpa rencana meninggalkan integrasi."
+    b: "Rencana pemasok independen menciptakan ulang kegagalan integrasi."
+    c: "Satu rencana kaku hancur pada tepi volatil."

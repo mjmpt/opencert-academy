@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0064
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An indirect autofs map exists, but browsing the parent directory does not materialise any share and the autofs service is inactive."
+question: "Which enabling step was missed?"
+options:
+  - { id: a, text: "Restarting the NFS server" }
+  - { id: b, text: "Enabling and starting autofs, then reloading maps" }
+  - { id: c, text: "Adding the share to fstab as well" }
+  - { id: d, text: "Increasing the inactivity timeout" }
+answer: [b]
+explanation:
+  correct: "Autofs must run for maps to trigger mounts. Service enablement plus map reload activates the mechanism."
+  wrong:
+    a: "Server restart does not start the client automounter."
+    c: "Permanent fstab mounts bypass the autofs design rather than enabling it."
+    d: "Timeout governs release timing, not initial materialisation."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html
+    title: "mount manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount point", "file system"]
+  - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
+    title: "RHCSA exam EX200 (Red Hat)"
+    checked: 2026-12-11
+    expect: ["performance-based", "configurations must persist after reboot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

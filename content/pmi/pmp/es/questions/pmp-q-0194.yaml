@@ -1,0 +1,16 @@
+id: pmp-q-0194
+exam: pmp
+lang: es
+scenario: "Los riesgos se identifican en un taller y se enumeran. Nadie evalúa probabilidad e impacto, por lo cual las respuestas se adivinan."
+question: "¿Qué habilitador falta? (Elija una.)"
+options:
+  - { id: a, text: "Monitorear y controlar riesgos" }
+  - { id: b, text: "Mantener el registro" }
+  - { id: c, text: "Analizar riesgos cualitativamente por probabilidad e impacto" }
+  - { id: d, text: "Identificar riesgos" }
+explanation:
+  correct: "El análisis convierte una lista en exposición priorizada. Las respuestas adivinadas desperdician contingencia en trivialidades y privan a riesgos críticos."
+  wrong:
+    a: "Monitorear riesgos sin analizar rastrea ruido."
+    b: "Almacenar en registro no es análisis."
+    d: "La identificación ocurrió. El análisis no."

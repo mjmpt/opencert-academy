@@ -1,0 +1,15 @@
+id: pmp-q-0198
+exam: pmp
+lang: it
+scenario: "Una review rischi deve comunicare l'esposizione a un gruppo direttivo che attualmente sente solo incidenti dopo che accadono."
+question: "Quali due pratiche comunicano al meglio il rischio? (Ne scelga due.)"
+options:
+  - { id: a, text: "Riportare solo problemi materializzati" }
+  - { id: b, text: "Mantenere i dettagli rischi dentro il team di consegna" }
+  - { id: c, text: "Riportare le esposizioni principali con EMV, stato risposte e prossimità inneschi" }
+  - { id: d, text: "Mantenere il registro come documento vivo riflesso nel reporting di stato" }
+explanation:
+  correct: "Reporting basato sull'esposizione e registro vivo comunicano il rischio prima della materializzazione. Reporting solo incidenti è ritardato e rischio privato al team nasconde l'esposizione di governance."
+  wrong:
+    a: "Il reporting solo incidenti gestisce ieri."
+    b: "Registri privati affamano la governance di segnali di esposizione."

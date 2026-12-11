@@ -1,0 +1,16 @@
+id: pmp-q-0063
+exam: pmp
+lang: id
+scenario: "Proyek berkomunikasi dengan menyiarkan email status mingguan sama ke empat puluh pemangku kepentingan. Eksekutif mengeluh tidak dapat menemukan keputusan, dan anggota tim mengeluh tenggelam dalam derau."
+question: "Tindakan mana terbaik merencanakan dan mengelola komunikasi?"
+options:
+  - { id: a, text: "Biarkan masing masing tim memutuskan salurannya sendiri tanpa koordinasi" }
+  - { id: b, text: "Kirim email lebih sering ke semua orang" }
+  - { id: c, text: "Definisikan strategi komunikasi berdasarkan kebutuhan audiens, promosikan transparansi dan kolaborasi, dan tetapkan loop umpan balik" }
+  - { id: d, text: "Berhenti komunikasi tertulis dan andalkan rapat" }
+explanation:
+  correct: "Merencanakan dan mengelola komunikasi dimulai dengan strategi disesuaikan audiens, dengan transparansi, kolaborasi, dan loop umpan balik bukan siaran seragam."
+  wrong:
+    a: "Saluran tak terkoordinasi memecah gambaran proyek."
+    b: "Volume siaran lebih banyak memperburuk masalah derau."
+    d: "Rapat saja kehilangan catatan dan jangkauan."

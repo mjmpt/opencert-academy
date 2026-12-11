@@ -1,0 +1,16 @@
+id: pmp-q-0089
+exam: pmp
+lang: id
+scenario: "Kesepakatan lingkup dicapai verbal dalam rapat pengarah. Enam minggu kemudian masing masing pihak mengingat kesepakatan berbeda dan pekerjaan duplikat."
+question: "Praktik lingkup mana gagal?"
+options:
+  - { id: a, text: "Catat lingkup disepakati agar rincian, estimasi, dan kontrol perubahan berbagi satu referensi" }
+  - { id: b, text: "Percayai kesepakatan verbal antar orang senior" }
+  - { id: c, text: "Rinci lingkup sebelum mendefinisikannya" }
+  - { id: d, text: "Hanya definisikan lingkup dalam percakapan" }
+explanation:
+  correct: "Kesepakatan harus dicatat terhadap lingkup terdefinisi. Kesepakatan verbal saja segera meluruh menjadi ingatan menyimpang."
+  wrong:
+    b: "Senioritas tidak mencegah divergensi ingatan."
+    c: "Rincian sebelum definisi menstrukturkan kabut."
+    d: "Percakapan tidak mendefinisikan apa pun tahan lama."

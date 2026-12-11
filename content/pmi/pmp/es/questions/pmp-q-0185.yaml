@@ -1,0 +1,16 @@
+id: pmp-q-0185
+exam: pmp
+lang: es
+scenario: "Las correcciones de emergencia eluden el control de cambios a diario durante tres semanas. La línea base es ficción y la auditoría no puede reconstruir lo enviado."
+question: "¿Qué respuesta restaura el control sin detener emergencias? (Elija una.)"
+options:
+  - { id: a, text: "Prohíba por completo las correcciones de emergencia" }
+  - { id: b, text: "Continúe la evasión y documente al cierre desde la memoria" }
+  - { id: c, text: "Apruebe todo retroactivamente sin análisis" }
+  - { id: d, text: "Ejecute control de cambios acelerado: comprobación rápida de impacto, aprobación autorizada y documentación el mismo día para cambios de ruta de emergencia" }
+explanation:
+  correct: "Los carriles de emergencia dentro del control de cambios preservan tanto la velocidad como la trazabilidad. Las prohibiciones detienen correcciones necesarias y la reconstrucción desde memoria fracasa en auditoría."
+  wrong:
+    a: "Prohibir emergencias fuerza alternativas a la clandestinidad."
+    b: "La reconstrucción desde memoria es evidencia poco fiable."
+    c: "La aprobación retroactiva general es evasión con cosmética de papeleo."

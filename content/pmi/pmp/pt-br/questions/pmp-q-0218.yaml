@@ -1,0 +1,16 @@
+id: pmp-q-0218
+exam: pmp
+lang: pt-br
+scenario: "A revisão externa é executada na iniciação e resumida em um relatório. Ninguém é dono da vigilância ambiental contínua durante a execução."
+question: "Qual lacuna de viabilizador aparece no oitavo mês?"
+options:
+  - { id: a, text: "Avaliar impacto uma vez" }
+  - { id: b, text: "Priorizar backlog no planejamento" }
+  - { id: c, text: "Rever continuamente o ambiente externo quanto a impactos sobre escopo e backlog" }
+  - { id: d, text: "Pesquisar mudanças na iniciação" }
+explanation:
+  correct: "Revisão contínua é o viabilizador permanente. Instântâneos só da iniciação decaem exatamente como o cenário mostra."
+  wrong:
+    a: "Avaliar uma única vez não consegue acompanhar ambientes móveis."
+    b: "Priorizar no planejamento expira sem revisão."
+    d: "A pesquisa na iniciação aconteceu. A propriedade da atualidade não."

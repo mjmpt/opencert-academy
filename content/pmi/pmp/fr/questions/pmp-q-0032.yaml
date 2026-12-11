@@ -1,0 +1,16 @@
+id: pmp-q-0032
+exam: pmp
+lang: fr
+scenario: "Après deux promesses tenues sur des réponses d'indemnisation, des agriculteurs soulèvent des inquiétudes anti-crues en atelier plutôt que par la presse locale. La présence des décideurs s'améliore."
+question: "Quel facteur facilitant est démontré ?"
+options:
+  - { id: a, text: "Bâtir la confiance et influencer les parties prenantes pour accomplir les objectifs du projet" }
+  - { id: b, text: "Analyser les parties prenantes" }
+  - { id: c, text: "Classer les parties prenantes" }
+  - { id: d, text: "Planifier la communication" }
+explanation:
+  correct: "Une confiance bâtie par des promesses tenues influence les parties prenantes vers les objectifs du projet. Le changement de comportement (soulever directement les inquiétudes) est la preuve."
+  wrong:
+    b: "L'analyse était un travail préparatoire antérieur. Le scénario en montre le gain : la confiance en action."
+    c: "La catégorisation est une classification. Ici, c'est une influence atteinte."
+    d: "La planification de la communication le soutient, mais la confiance est le facteur nommé."

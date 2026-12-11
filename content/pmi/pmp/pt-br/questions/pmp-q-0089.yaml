@@ -1,0 +1,16 @@
+id: pmp-q-0089
+exam: pmp
+lang: pt-br
+scenario: "O acordo de escopo foi alcançado verbalmente em uma reunião do comitê diretor. Seis semanas depois, cada parte lembra um acordo diferente e o trabalho se duplica."
+question: "Qual prática de escopo falhou?"
+options:
+  - { id: a, text: "Registrar o escopo acordado para que decomposição, estimativas e controle de mudanças compartilhem uma referência única" }
+  - { id: b, text: "Confiar em acordos verbais entre pessoas seniores" }
+  - { id: c, text: "Decompor o escopo antes de defini-lo" }
+  - { id: d, text: "Definir o escopo apenas em conversa" }
+explanation:
+  correct: "Acordo precisa ser registrado contra um escopo definido. Acordo só verbal decai imediatamente em memórias divergentes."
+  wrong:
+    b: "Senioridade não evita divergência de memória."
+    c: "Decompor antes da definição estrutura a névoa."
+    d: "Conversa não define nada durável."

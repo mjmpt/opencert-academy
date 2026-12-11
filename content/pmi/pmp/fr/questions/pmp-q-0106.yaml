@@ -1,0 +1,16 @@
+id: pmp-q-0106
+exam: pmp
+lang: fr
+scenario: "Un plan énumère des nombres de têtes mais aucune compétence. Le travail exige des spécialistes de réseaux cloud et l'équipe est généraliste."
+question: "Quelle donnée de planification manque ?"
+options:
+  - { id: a, text: "Un processus d'embauche plus rapide seulement" }
+  - { id: b, text: "Un budget d'heures supplémentaires" }
+  - { id: c, text: "Des besoins en ressources définis par compétence, pas seulement par nombre de têtes" }
+  - { id: d, text: "Davantage de têtes de n'importe quelle compétence" }
+explanation:
+  correct: "Définir des ressources selon les exigences inclut des profils de compétences. Un nombre de têtes sans compétences est une illusion de planification."
+  wrong:
+    a: "La vitesse d'une mauvaise embauche mal équipe toujours."
+    b: "Des heures supplémentaires ne créent pas une expertise manquante."
+    d: "Un nombre de têtes aux mauvaises compétences ne livre pas un travail de spécialiste."

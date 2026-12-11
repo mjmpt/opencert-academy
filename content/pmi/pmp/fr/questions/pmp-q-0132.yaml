@@ -1,0 +1,16 @@
+id: pmp-q-0132
+exam: pmp
+lang: fr
+scenario: "Des exigences de durabilité demandent un hébergement à faible énergie. Le plan qualité traite l'énergie comme un détail d'opérations hors du périmètre qualité."
+question: "Quel accent du plan de contenu d'examen 2026 s'applique ?"
+options:
+  - { id: a, text: "Gérer ensemble le coût de la qualité et la durabilité dans la planification qualité" }
+  - { id: b, text: "La qualité couvre seulement les défauts, la durabilité est toujours séparée" }
+  - { id: c, text: "La durabilité n'appartient qu'à l'approvisionnement" }
+  - { id: d, text: "Ignorer l'énergie jusqu'à l'audit" }
+explanation:
+  correct: "Le plan de contenu d'examen 2026 place la durabilité dans la gestion de la qualité à côté du coût de la qualité. La performance énergétique est ici une caractéristique de qualité."
+  wrong:
+    b: "Une pensée en silos recrée l'échec que la mise à jour traite."
+    c: "L'approvisionnement traite l'offre. La qualité possède des caractéristiques, y compris la durabilité."
+    d: "Une découverte tardive à l'audit est la voie coûteuse."

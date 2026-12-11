@@ -1,0 +1,16 @@
+id: pmp-q-0047
+exam: pmp
+lang: de
+scenario: "Interne Kunden erwarten Berichte noch am selben Tag. Externe Aufsichtsbehörden erwarten belegte Genauigkeit statt Geschwindigkeit. Das Team behandelt beide Erwartungen identisch."
+question: "Welche Handlung managt die Erwartungen der Stakeholder am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bitten Sie den Sponsor, eine Erwartung zu ignorieren" }
+  - { id: b, text: "Identifizieren Sie Erwartungen interner und externer Kunden getrennt und richten Sie Ergebnisse und Überwachung an jeder aus" }
+  - { id: c, text: "Wenden Sie einen Durchlaufzeitstandard auf alle an" }
+  - { id: d, text: "Lassen Sie jeden Kunden Prioritäten entdecken, wenn Fristen rutschen" }
+explanation:
+  correct: "Erwartungen zu verwalten beginnt damit, Erwartungen interner und externer Kunden verschieden zu identifizieren und dann Reaktionen pro Gruppe auszurichten und zu überwachen."
+  wrong:
+    a: "Eine berechtigte Kundenerwartung zu ignorieren ist kein Management."
+    c: "Ein Standard scheitert konstruktionsbedingt an mindestens einer Gruppe."
+    d: "Entdeckung durch Rutschen zerstört Vertrauen."

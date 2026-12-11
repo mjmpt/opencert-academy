@@ -1,0 +1,36 @@
+---
+id: pmp-q-0190
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A programme board reviews its impediment log with nineteen open items and no priorities."
+question: "Which two practices best manage impediments? (Select two.)"
+options:
+  - { id: a, text: "List every annoyance with equal weight" }
+  - { id: b, text: "Keep the log private to the delivery team" }
+  - { id: c, text: "Evaluate impact and highlight the few impediments that threaten objectives, with named intervention owners" }
+  - { id: d, text: "Reassess open impediments on a fixed cadence and close only on verified removal" }
+answer: [c, d]
+explanation:
+  correct: "Impact-based highlighting with owners plus cadenced reassessment is the discipline. Equal-weight listing and private logs bury critical blockers."
+  wrong:
+    a: "Equal weighting hides the critical few."
+    b: "Private logs prevent stakeholder collaboration on resolution."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

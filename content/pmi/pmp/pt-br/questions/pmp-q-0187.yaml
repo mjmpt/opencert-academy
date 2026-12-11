@@ -1,0 +1,16 @@
+id: pmp-q-0187
+exam: pmp
+lang: pt-br
+scenario: "Impedimentos incluem uma licença ausente, uma aprovação lenta e um servidor de construção quebrado. A equipe só pode atacar um nesta semana."
+question: "Qual lógica de seleção cabe no ECO?"
+options:
+  - { id: a, text: "Atacar os três superficialmente" }
+  - { id: b, text: "Priorizar e destacar o impedimento de maior impacto nos objetivos, aplicar a intervenção e reavaliar continuamente" }
+  - { id: c, text: "Escolher o mais fácil de reclamar" }
+  - { id: d, text: "Rodiziar impedimentos semanalmente por justiça" }
+explanation:
+  correct: "Priorizar por impacto, com reavaliação contínua, é explícito. Rodiziar por justiça gasta a capacidade escassa de intervenção onde ela menos importa."
+  wrong:
+    a: "Atenção superficial não remove nenhum."
+    c: "Facilidade de reclamar não é impacto."
+    d: "Rodiziar ignora criticidade."

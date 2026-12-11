@@ -1,0 +1,16 @@
+id: itil-q-0059
+exam: itil5f
+lang: it
+scenario: "Un team lancia una correzione e dichiara il miglioramento completo. Nessuno ha registrato misure di partenza, obiettivo, responsabile o data di revisione, quindi nessuno può dire se qualcosa è migliorato."
+question: "Quale sequenza del modello è stata saltata?"
+options:
+  - { id: a, text: "Visione e stato corrente, stato obiettivo, piano, esecuzione e controllo con misure reali" }
+  - { id: b, text: "Solo scoprire, progettare, acquisire e costruire" }
+  - { id: c, text: "Pianificare, migliorare, coinvolgere, progettare e supportare" }
+  - { id: d, text: "Evento, incidente, problema ed errore noto" }
+explanation:
+  correct: "Il modello di miglioramento continuo parte da visione e stato corrente, definisce un obiettivo, pianifica ed esegue azioni, poi controlla i risultati reali rispetto alla baseline."
+  wrong:
+    b: "Queste sono attività del ciclo di vita. La disciplina mancante è la sequenza del modello di miglioramento."
+    c: "Queste sono attività della value chain, non i passaggi del miglioramento."
+    d: "Questi termini descrivono record di fallimento, non il miglioramento."

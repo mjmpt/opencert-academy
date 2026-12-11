@@ -1,0 +1,16 @@
+id: pmp-q-0021
+exam: pmp
+lang: pt-br
+scenario: "A equipe diz ao gerente de projeto que a pressão do patrocinador por um atalho produzirá defeitos pelos quais ela será culpada. O gerente precisa levar isso para cima."
+question: "Qual viabilizador está sendo exercido?"
+options:
+  - { id: a, text: "Resolver problemas para a equipe silenciosamente" }
+  - { id: b, text: "Determinar o estilo de liderança" }
+  - { id: c, text: "Estabelecer papéis claros" }
+  - { id: d, text: "Representar a voz da equipe" }
+explanation:
+  correct: "Representar a voz da equipe perante as partes interessadas é um viabilizador explícito, incluindo mensagens de risco indesejadas."
+  wrong:
+    a: "Corrigir silenciosamente esconde um problema de governança."
+    b: "A escolha de estilo é interna. Este ato é representação para cima."
+    c: "Clareza de papéis não carrega a mensagem."

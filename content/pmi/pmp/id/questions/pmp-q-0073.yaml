@@ -1,0 +1,16 @@
+id: pmp-q-0073
+exam: pmp
+lang: id
+scenario: "Tim harus merekomendasikan pendekatan pengembangan untuk perubahan pelaporan regulasi. Persyaratan tetap menurut hukum, audit membutuhkan rencana terkunci, dan pengguna hanya memvalidasi pada tanggal statutori."
+question: "Rekomendasi mana terkuat?"
+options:
+  - { id: a, text: "Perencanaan predictive dengan baseline formal, kontrol perubahan, dan penerimaan bertahap terhadap tanggal regulasi" }
+  - { id: b, text: "Hybrid dengan renegosiasi lingkup mingguan" }
+  - { id: c, text: "Tanpa rencana, respons surat regulator saat tiba" }
+  - { id: d, text: "Agile murni dengan prioritisasi ulang berkelanjutan" }
+explanation:
+  correct: "Persyaratan legal tetap dan baseline audit meminta integrasi predictive. Renegosiasi mingguan akan melanggar premis kepatuhan."
+  wrong:
+    b: "Renegosiasi hybrid lingkup berbasis hukum tetap menciptakan kekacauan audit."
+    c: "Penanganan reaktif gagal tenggat statutori."
+    d: "Prioritisasi ulang berkelanjutan tidak dapat mengunci baseline statutori."

@@ -1,0 +1,16 @@
+id: pmp-q-0179
+exam: pmp
+lang: es
+scenario: "Una solicitud de cambio llega por correo a la gerente del proyecto sin análisis de impacto. La gerente la aprueba verbalmente en un pasillo."
+question: "¿Qué habilitador de control de cambios se violó? (Elija una.)"
+options:
+  - { id: a, text: "Implementar cambios aprobados rápidamente" }
+  - { id: b, text: "Ejecutar el proceso de control de cambios: evalúe el impacto, obtenga aprobación adecuada y registre la decisión" }
+  - { id: c, text: "Comunicar el estado de cambios propuestas" }
+  - { id: d, text: "Actualizar documentación después de la implementación" }
+explanation:
+  correct: "Ejecutar el proceso de control de cambios es el primer habilitador. La aprobación de pasillo elude la evaluación de impacto y la autoridad registrada."
+  wrong:
+    a: "La velocidad de implementación no legitima la evasión."
+    c: "Comunicar un cambio sin evaluar extiende el defecto."
+    d: "Documentar después registra un hecho consumado."

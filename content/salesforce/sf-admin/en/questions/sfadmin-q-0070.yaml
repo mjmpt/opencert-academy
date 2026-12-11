@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0070
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A flow path from one element to the next must be drawn so runtime knows the sequence."
+question: "Which building block defines the runtime path between elements?"
+options:
+  - { id: a, text: "Resource" }
+  - { id: b, text: "Variable declaration" }
+  - { id: c, text: "Version label" }
+  - { id: d, text: "Connector" }
+answer: [d]
+explanation:
+  correct: "Connectors define the path the flow takes at runtime between elements."
+  wrong:
+    a: "Resources hold values. Routing between elements is connector work."
+    b: "Variable declarations are resources storing values, not paths."
+    c: "Version labels identify saved definitions, not runtime routes."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

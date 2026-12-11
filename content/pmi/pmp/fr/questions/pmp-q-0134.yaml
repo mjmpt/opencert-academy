@@ -1,0 +1,16 @@
+id: pmp-q-0134
+exam: pmp
+lang: fr
+scenario: "Les coûts de qualité sont suivis comme une somme forfaitaire unique étiquetée qualité. La prévention est de 60,000, l'appréciation de 90,000, l'échec interne de 210,000, l'échec externe de 600,000. La direction demande où investir."
+question: "Quelle analyse est correcte ?"
+options:
+  - { id: a, text: "Une prévention à 60,000 prouve que la qualité coûte assez peu" }
+  - { id: b, text: "L'échec externe appartient au juridique, l'exclure" }
+  - { id: c, text: "Le coût total de la qualité est de 960,000 et les coupes doivent frapper directement la plus grosse ligne, l'échec externe" }
+  - { id: d, text: "Les coûts d'échec dominent (810,000 sur 960,000) ; l'investissement doit se déplacer en amont vers la prévention et l'appréciation pour réduire le coût total de la qualité" }
+explanation:
+  correct: "Les coûts d'échec (interne 210,000 plus externe 600,000) forment le gros du total de 960,000. Un investissement en amont en prévention et en appréciation réduit le coût total de la qualité."
+  wrong:
+    a: "Une faible dépense de prévention à côté d'un énorme coût d'échec indique un sous-investissement, pas une suffisance."
+    b: "La garantie et les réclamations sont des coûts d'échec externe dans l'économie de la qualité."
+    c: "L'échec externe se réduit par une prévention en amont, et non par une coupe directe."

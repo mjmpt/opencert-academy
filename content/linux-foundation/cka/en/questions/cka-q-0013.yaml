@@ -1,0 +1,37 @@
+---
+id: cka-q-0013
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A chart must be reviewed before installation touches the cluster."
+question: "Which Helm command renders manifests locally without installing?"
+options:
+  - { id: a, text: "helm install --dry-run only as a server dry run" }
+  - { id: b, text: "helm template with chart and values" }
+  - { id: c, text: "helm history after installation" }
+  - { id: d, text: "helm package the chart archive" }
+answer: [b]
+explanation:
+  correct: "helm template renders chart plus values into reviewable YAML locally."
+  wrong:
+    a: "Server dry run still contacts the cluster and is not the local render review asked here."
+    c: "History reads recorded releases after installation happens."
+    d: "Package creates a chart archive rather than rendering manifests."
+sources:
+  - url: https://helm.sh/docs/intro/using_helm/
+    title: "Using Helm (Helm)"
+    checked: 2026-12-11
+    expect: ["To install a new package, use the helm install command"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

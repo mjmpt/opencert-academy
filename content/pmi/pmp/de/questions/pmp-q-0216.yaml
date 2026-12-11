@@ -1,0 +1,15 @@
+id: pmp-q-0216
+exam: pmp
+lang: de
+scenario: "Ein Technologiewandel, eine reife neue Plattform, könnte den gewählten Stapel innerhalb des Projekthorizonts überholen."
+question: "Welche zwei Reaktionen evaluieren die externe Änderung am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Überblicken Sie die Technologieänderung und bewerten Sie die Wirkung auf Architektur, Fähigkeiten und Zeitplan" }
+  - { id: b, text: "Priorisieren Sie Backlogpunkte nach Exposition gegenüber Überholung und Schutz zugesagter Ergebnisse" }
+  - { id: c, text: "Wechseln Sie den Stapel sofort ohne Bewertung" }
+  - { id: d, text: "Ignorieren Sie die Technologiebewertung, weil der Plan baseliniert ist" }
+explanation:
+  correct: "Erhebung plus expositions priorisierte Backlogreaktion ist das Befähigermuster. Hastiger Wechsel und durch Basislinie geschützte Ignoranz überspringen beide die Evaluierung."
+  wrong:
+    c: "Sofortiges Wechseln ohne Wirkungsanalyse tauscht bekanntes Risiko gegen unbekanntes Risiko."
+    d: "Basislinien heben Technologiebewegung nicht auf."

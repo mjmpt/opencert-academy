@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0099
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A contractor account must lose login ability today while preserving the account record for investigation."
+question: "Which sequence fits?"
+options:
+  - { id: a, text: "userdel -r immediately" }
+  - { id: b, text: "Lock the password with passwd -l, expire the account, handle sessions, then delete per retention later" }
+  - { id: c, text: "Change the shell to /bin/false only and forget it" }
+  - { id: d, text: "Remove the account from wheel only" }
+answer: [b]
+explanation:
+  correct: "Locking plus expiry preserves records and denies login during investigation. Deletion follows retention decisions."
+  wrong:
+    a: "Immediate recursive deletion destroys home evidence the investigation may need."
+    c: "Shell-only changes leave password authentication paths and records unclear."
+    d: "Wheel removal addresses privilege, not login ability itself."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["user account", "shell"]
+  - url: https://man7.org/linux/man-pages/man1/passwd.1.html
+    title: "passwd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["passwd", "password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

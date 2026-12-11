@@ -1,0 +1,15 @@
+id: pmp-q-0162
+exam: pmp
+lang: de
+scenario: "Governance existiert auf Papier, enthält aber keine Erfolgsmaße und keine Eskalationsschwellen. Prüfungen erzählen Tätigkeit, während das Projekt driftet."
+question: "Welche zwei Governanceelemente fehlen? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Ein größerer Lenkungsausschuss" }
+  - { id: b, text: "Detailliertere Aufgabenlisten" }
+  - { id: c, text: "Definierte Erfolgsmaße für das Projekt" }
+  - { id: d, text: "Eskalationswege und Schwellen unter Nutzung organisatorischer Prozessvermögen" }
+explanation:
+  correct: "Erfolgsmaße und Eskalationsschwellen sind explizite Governancebefähiger. Größere Ausschüsse und längere Aufgabenlisten schaffen keine Entscheidungsgovernance."
+  wrong:
+    a: "Ausschussgröße definiert weder Erfolg noch Eskalation."
+    b: "Aufgabendetail ist Liefermanagement und keine Governancesgestaltung."

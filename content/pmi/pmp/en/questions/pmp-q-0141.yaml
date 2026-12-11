@@ -1,0 +1,37 @@
+---
+id: pmp-q-0141
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Milestones are estimated as single points with no dependencies. Dependencies are discovered during execution as collisions."
+question: "Which schedule creation enabler was missed?"
+options:
+  - { id: a, text: "Baseline milestones" }
+  - { id: b, text: "Execute the schedule management plan" }
+  - { id: c, text: "Analyse variation" }
+  - { id: d, text: "Estimate tasks including milestones and dependencies" }
+answer: [d]
+explanation:
+  correct: "Estimating milestones and dependencies explicitly is part of creating the schedule. Collisions are undiscovered dependencies surfacing late."
+  wrong:
+    a: "Baselining alone does not create dependencies."
+    b: "Execution cannot manage logic that was never modelled."
+    c: "Variation analysis needs the logic network first."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

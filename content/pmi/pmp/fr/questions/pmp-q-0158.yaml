@@ -1,0 +1,16 @@
+id: pmp-q-0158
+exam: pmp
+lang: fr
+scenario: "L'approbation d'achèvement des parties prenantes est sollicitée. La moitié des approbateurs n'a jamais vu les résultats d'acceptation."
+question: "Quelle étape de clôture doit précéder la demande de signature ?"
+options:
+  - { id: a, text: "Laisser le responsable de projet attester seul l'achèvement" }
+  - { id: b, text: "Clore d'abord l'approvisionnement" }
+  - { id: c, text: "Présenter les preuves d'achèvement par rapport aux critères pour que l'approbation soit informée, puis obtenir l'approbation des parties prenantes" }
+  - { id: d, text: "Collecter d'abord les signatures pour gagner du temps" }
+explanation:
+  correct: "Obtenir une approbation signifie que les approbateurs jugent des preuves par rapport aux critères. Récolter des signatures sans preuves est du théâtre."
+  wrong:
+    a: "Une auto-attestation retire la gouvernance des parties prenantes."
+    b: "Une clôture d'approvisionnement n'informe pas une acceptation de service."
+    d: "Des signatures avant les preuves verrouillent une acceptation non informée."

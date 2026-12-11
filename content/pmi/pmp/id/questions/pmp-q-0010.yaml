@@ -1,0 +1,16 @@
+id: pmp-q-0010
+exam: pmp
+lang: id
+scenario: "Konflik antara operasi dan pengembangan ternyata tentang hak keputusan: setiap pihak percaya pihak lain menyetujui jendela rilis yang gagal."
+question: "Langkah manajemen konflik mana paling tepat sekarang?"
+options:
+  - { id: a, text: "Terbitkan catatan pelajaran terpetik" }
+  - { id: b, text: "Mediasi perasaan dulu dan lacak persetujuan kemudian" }
+  - { id: c, text: "Analisis konteks konflik dan sepakati siapa memegang hak keputusan rilis" }
+  - { id: d, text: "Katakan kedua pihak lebih kolaboratif" }
+explanation:
+  correct: "Analisis konteks mengungkap celah hak keputusan. Menyepakati hak dan mencatatnya menyelesaikan sumber, bukan hanya ketegangan."
+  wrong:
+    a: "Pelajaran terpetik setelah resolusi tidak menyelesaikan konflik ini."
+    b: "Jejak persetujuan adalah bukti sentral di sini, bukan kemewahan kemudian."
+    d: "Dorongan tidak menugaskan hak keputusan."

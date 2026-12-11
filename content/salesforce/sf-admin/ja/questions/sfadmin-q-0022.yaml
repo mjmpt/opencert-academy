@@ -1,0 +1,16 @@
+id: sfadmin-q-0022
+exam: sf-admin
+lang: ja
+scenario: "Contact が Account リンクなしに存在するため、Account ベースのレポートは連絡を受けた人物を見逃します。"
+question: "根本原因に対処する Contact 設計ルールはどれですか？ (1 つ選択)"
+options:
+  - { id: a, text: "Contact が Account なしに浮遊することを許す" }
+  - { id: b, text: "Account 名を Contact 上の自由テキストとして保存する" }
+  - { id: c, text: "作成時に Contact への Account リンクを必須とする" }
+  - { id: d, text: "代わりにメール ドメインで Contact をレポートする" }
+explanation:
+  correct: "リンクされた Contact は Account ビューとレポートに繰り上がります。リンクされていない Contact は Account 中心の分析から消えます。"
+  wrong:
+    a: "浮遊する Contact は設計上 Account レポートには不可視のままです。"
+    b: "自由テキスト名は一致障害と重複顧客を生みます。"
+    d: "メール ドメインは、プロバイダーを共有する顧客をまたいで人物を誤ってグループ化します。"

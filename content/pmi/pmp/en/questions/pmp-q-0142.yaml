@@ -1,0 +1,37 @@
+---
+id: pmp-q-0142
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Story points are collected for agile work but the integrated schedule needs calendar dates for a shared release train."
+question: "Which schedule enabler bridges this?"
+options:
+  - { id: a, text: "Schedule agile work by phase bars only" }
+  - { id: b, text: "Ignore agile estimates in integration" }
+  - { id: c, text: "Translate team estimates (milestones, dependencies, story points) into the consolidated schedule with release milestones" }
+  - { id: d, text: "Convert points to days by fiat at 1:1" }
+answer: [c]
+explanation:
+  correct: "Estimating tasks including story points, then consolidating into the integrated schedule, is the named enabler. Point-to-day fiat is fabrication."
+  wrong:
+    a: "Phase bars misrepresent iterative delivery."
+    b: "Ignoring estimates disconnects the release train."
+    d: "1:1 conversion invents capacity data."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0149
+exam: pmp
+lang: es
+scenario: "Una revisión descubre que la línea base del cronograma vive en la portátil de un contratista que se fue. El equipo actual no puede analizar la variación."
+question: "¿Qué habilitador de artefactos fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Adaptar artefactos" }
+  - { id: b, text: "Crear artefactos al cierre" }
+  - { id: c, text: "Evaluar solo la eficacia de la gestión de artefactos" }
+  - { id: d, text: "Asegurar que los artefactos sean accesibles al equipo del proyecto y a las partes interesadas que los necesitan" }
+explanation:
+  correct: "La accesibilidad de artefactos es explícita. Una línea base que nadie puede alcanzar no puede apoyar la evaluación del estado."
+  wrong:
+    a: "Adaptar decide qué existe. La accesibilidad decide si puede usarse."
+    b: "Crear al cierre es demasiado tarde para artefactos de control."
+    c: "La evaluación de eficacia supone artefactos alcanzables."

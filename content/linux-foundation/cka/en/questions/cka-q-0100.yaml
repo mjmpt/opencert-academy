@@ -1,0 +1,37 @@
+---
+id: cka-q-0100
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "ClusterIP curl fails from pods on one node and succeeds from other nodes."
+question: "Which component state is localised to the failing node?"
+options:
+  - { id: a, text: "CoreDNS zone data cluster wide" }
+  - { id: b, text: "kube-proxy programming state on that node" }
+  - { id: c, text: "Service selector labels in the API object" }
+  - { id: d, text: "Ingress TLS Secrets namespace placement" }
+answer: [b]
+explanation:
+  correct: "Node scoped ClusterIP failure with working DNS and backends implicates per node kube-proxy forwarding state."
+  wrong:
+    a: "Zone data is cluster wide and would fail everywhere."
+    c: "Selectors are API objects shared cluster wide."
+    d: "TLS Secret placement affects edge termination, not internal ClusterIP paths."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["NetworkPolicies allow you to specify rules for traffic flow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

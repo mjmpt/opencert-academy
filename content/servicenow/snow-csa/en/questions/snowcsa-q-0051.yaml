@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0051
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users abandon a chat topic and then call the service desk repeating every answer."
+question: "Which topic element is missing?"
+options:
+  - { id: a, text: "A longer greeting message at the start of the topic" }
+  - { id: b, text: "A handover path that carries collected answers and context to a human agent queue" }
+  - { id: c, text: "More prebuilt topics published in the same channel" }
+  - { id: d, text: "A portal banner announcing chat hours" }
+answer: [b]
+explanation:
+  correct: "Handover with context attached is a designed outcome that prevents repeated questions in queues."
+  wrong:
+    a: "Greetings do not preserve work when topics fail."
+    c: "Topic volume does not fix a missing exit path."
+    d: "Banners do not transfer conversation context to agents."
+sources:
+  - url: https://www.servicenow.com/docs/r/conversational-interfaces/virtual-agent/create-virtual-agent-topic.html
+    title: "Creating a Virtual Agent topic (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create and modify Virtual Agent topics"]
+  - url: https://www.servicenow.com/docs/r/it-service-management/now-assist-for-it-service-management-itsm/itsm-va-prebuilt-topics.html
+    title: "ITSM Virtual Agent prebuilt topics (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Check the status of your IT ticket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

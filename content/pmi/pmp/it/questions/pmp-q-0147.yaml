@@ -1,0 +1,16 @@
+id: pmp-q-0147
+exam: pmp
+lang: it
+scenario: "Gli artefatti proliferano: quattro tracker, tre registri rischi, due piani, nessuno corrente. Le decisioni citano qualsiasi copia si adatti alla stanza."
+question: "Quale abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Smettere di documentare per risparmiare tempo" }
+  - { id: b, text: "Aiutare a garantire che gli artefatti siano creati, riesaminati, aggiornati, documentati e valutare l'efficacia della gestione artefatti" }
+  - { id: c, text: "Creare più artefatti per sicurezza" }
+  - { id: d, text: "Lasciare che ciascun team mantenga il proprio tracker" }
+explanation:
+  correct: "La disciplina degli artefatti, creati, riesaminati, aggiornati, documentati, accessibili, efficaci, è esplicita. Copie duplicate obsolete distruggono la fiducia nello stato."
+  wrong:
+    a: "Nessuna documentazione rimuove la base di prove."
+    c: "Più copie moltiplicano la divergenza."
+    d: "Tracker locali di team senza consolidamento ricreano il problema."

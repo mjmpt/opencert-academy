@@ -1,0 +1,16 @@
+id: pmp-q-0013
+exam: pmp
+lang: it
+scenario: "Due tester argomentano se un difetto sia di severità uno o due. Il loro disaccordo sta ritardando il triage di una release candidate."
+question: "Qual è la prima mossa migliore? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Analizzare il contesto rispetto alle definizioni dei difetti e cercare una risoluzione concordata usando i criteri di severità" }
+  - { id: b, text: "Chiedere allo sponsor di classificarlo" }
+  - { id: c, text: "Rimandare il triage alla settimana successiva" }
+  - { id: d, text: "Lasciare decidere il tester più rumoroso" }
+explanation:
+  correct: "Il contesto qui sono le definizioni concordate di severità. Applicarle dà una via di risoluzione concordata e sblocca il triage."
+  wrong:
+    b: "Gli sponsor non dovrebbero classificare difetti di routine."
+    c: "Il rinvio non protegge nessuno e ritarda la release."
+    d: "Il volume non è un criterio."

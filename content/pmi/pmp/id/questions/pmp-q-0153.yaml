@@ -1,0 +1,16 @@
+id: pmp-q-0153
+exam: pmp
+lang: id
+scenario: "Proyek internal kecil menyesuaikan artefak berat: rencana satu halaman, satu daftar risiko, demo mingguan. Program besar menyalin set minimal sama."
+question: "Fasilitator mana salah diterapkan dalam program?"
+options:
+  - { id: a, text: "Ciptakan artefak" }
+  - { id: b, text: "Perbarui artefak" }
+  - { id: c, text: "Dokumentasikan artefak" }
+  - { id: d, text: "Sesuaikan artefak dengan kebutuhan dan kompleksitas proyek" }
+explanation:
+  correct: "Menyesuaikan artefak dengan kebutuhan adalah eksplisit. Menyalin set minimal ke program kompleks membuat tata kelola kelaparan bukti dibutuhkan."
+  wrong:
+    a: "Penciptaan terjadi. Kesesuaian gagal."
+    b: "Memperbarui artefak tidak relevan tidak membantu."
+    c: "Dokumentasi set salah tetap salah."

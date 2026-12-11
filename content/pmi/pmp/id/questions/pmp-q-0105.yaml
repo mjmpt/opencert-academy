@@ -1,0 +1,16 @@
+id: pmp-q-0105
+exam: pmp
+lang: id
+scenario: "Dua proyek berbagi lingkungan uji. Masing masing rencana mengasumsikan penggunaan eksklusif. Penundaan antrean muncul tanpa pemilik kendala bersama."
+question: "Fasilitator sumber daya mana menangani kapasitas bersama?"
+options:
+  - { id: a, text: "Biarkan proyek berlomba untuk lingkungan setiap hari" }
+  - { id: b, text: "Beli lingkungan kedua tanpa analisis" }
+  - { id: c, text: "Hapus sumber daya bersama dari rencana" }
+  - { id: d, text: "Kelola dan optimalkan kebutuhan dan ketersediaan sumber daya untuk sumber daya bersama eksplisit, dengan aturan alokasi" }
+explanation:
+  correct: "Sumber daya bersama membutuhkan manajemen ketersediaan eksplisit dan aturan alokasi. Berlomba menciptakan ulang konflik setiap hari."
+  wrong:
+    a: "Lomba harian membuang sumber daya langka pada pertentangan."
+    b: "Pembelian dapat benar, tetapi hanya setelah analisis optimisasi yang dilewatkan skenario."
+    c: "Sumber daya tak terlihat tetap membatasi pengiriman."

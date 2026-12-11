@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0055
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer record lacks payment terms before first invoicing."
+question: "Downstream symptom most likely appears as what?"
+options:
+  - { id: a, text: "Wrong due dates stamped across its invoices" }
+  - { id: b, text: "Depreciation areas missing on assets" }
+  - { id: c, text: "Payment methods unavailable to vendors" }
+  - { id: d, text: "Number ranges overlapping in types" }
+answer: [a]
+explanation:
+  correct: "Terms live on customer master data and stamp due dates onto every invoice inheriting them."
+  wrong:
+    b: "Asset areas are configured in asset customizing."
+    c: "Vendor methods belong to payment configuration."
+    d: "Intervals belong to document types per company code."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0069
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Change impact assessment approves a server change while a dependent payments service outage follows."
+question: "Which CMDB weakness best explains the missed impact?"
+options:
+  - { id: a, text: "The change record was resolved too quickly for impact analysis to run" }
+  - { id: b, text: "CI classes automatically exclude production items from impact walks" }
+  - { id: c, text: "Relationship types must be invented per change to appear in assessments" }
+  - { id: d, text: "Missing or stale relationships meant the assessment never walked to the dependent service" }
+answer: [d]
+explanation:
+  correct: "Impact walks typed relationships. Gaps in the graph produce confident but wrong assessments."
+  wrong:
+    a: "Speed of resolution does not remove dependency relationships."
+    b: "Production CIs participate in impact analysis by design."
+    c: "Standard relationship types model dependency. Per change invention would break reporting."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cnfig-mgmt-and-cmdb.html
+    title: "Overview of CMDB (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["The Configuration Management Database (CMDB) in ServiceNow creates and maintains logical configurations", "Configuration items (CIs) are entities stored in the CMDB"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html
+    title: "Common Service Data Model (CSDM) (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["standardized data model that ServiceNow administrators should use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0160
+exam: pmp
+lang: id
+scenario: "Sumber daya dilepas sehari setelah go live. Tim operasi penerima menemukan satu satunya orang yang memahami konfigurasi sekarang di proyek lain."
+question: "Fasilitator penutupan mana salah ditangani?"
+options:
+  - { id: a, text: "Validasi kesiapan transisi, termasuk kontinuitas pengetahuan dan staf, sebelum simpulkan dan lepas sumber daya" }
+  - { id: b, text: "Simpulkan akun keuangan lebih cepat" }
+  - { id: c, text: "Peroleh persetujuan penyelesaian lebih awal" }
+  - { id: d, text: "Ajukan pelajaran terpetik lebih cepat" }
+explanation:
+  correct: "Validasi kesiapan mencakup kontinuitas manusia. Pelepasan prematur membuat operasi terdampar tepat seperti yang dicegah pemeriksaan transisi."
+  wrong:
+    b: "Kecepatan keuangan tidak mentransfer kapabilitas."
+    c: "Persetujuan lebih awal tanpa kesiapan memperburuk keterdamparan."
+    d: "Pelajaran diajukan tidak memberi staf operasi."

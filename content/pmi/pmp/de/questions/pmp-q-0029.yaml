@@ -1,0 +1,16 @@
+id: pmp-q-0029
+exam: pmp
+lang: de
+scenario: "Ein Datenmigrationsprojekt listet vierzig Stakeholder in einer Tabelle ohne Analyse. Besprechungseinladungen gehen an alle für alles, und wichtige Genehmigende erscheinen nicht mehr."
+question: "Welcher erste Schritt verbessert die Einbindung der Stakeholder am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Identifizieren Sie Stakeholder, analysieren Sie sie nach Bedarf und Einfluss und schneidern Sie das Engagement an jede Gruppe an" }
+  - { id: b, text: "Reduzieren Sie die Liste auf nur den Sponsor" }
+  - { id: c, text: "Halten Sie einen großen Auftakt für alle vierzig ab" }
+  - { id: d, text: "Mailen Sie die Tabelle öfter an alle vierzig Personen" }
+explanation:
+  correct: "Stakeholder einzubinden beginnt mit Identifikation und Analyse und dann Anpassung von Kommunikation und Engagement pro Gruppe. Eine unanalysierte Liste erzeugt einheitliches Rauschen."
+  wrong:
+    b: "Nur Sponsor Engagement verwirft Genehmigende und betroffene Nutzerinnen und Nutzer."
+    c: "Ein großes Ereignis kann nicht an vierzig verschiedene Bedürfnisse angepasst werden."
+    d: "Mehr E-Mail an eine unanalysierte Liste verschlimmert die Überlastung."

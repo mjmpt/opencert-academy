@@ -1,0 +1,16 @@
+id: itil-q-0054
+exam: itil5f
+lang: pt-br
+scenario: "Um pipeline reconstrói, testa e promove uma mudança de folha de pagamento diariamente, com ambientes criados e destruídos automaticamente. O responsável pelo serviço precisa nomear o padrão de entrega."
+question: "Quais termos descrevem esse padrão? (Escolha uma.)"
+options:
+  - { id: a, text: "Publicação manual e teste trimestral" }
+  - { id: b, text: "Práticas de integração contínua, entrega contínua e implantação contínua" }
+  - { id: c, text: "Apenas recuperação de desastres" }
+  - { id: d, text: "Desenho de modelo operacional" }
+explanation:
+  correct: "CI, CD e automação de implantação descrevem o movimento frequente, evidenciado e automatizado da construção para ambientes reais."
+  wrong:
+    a: "Pipelines automatizados diários são o oposto de cerimônias trimestrais manuais."
+    c: "Recuperação de desastres trata da restauração após interrupção grave, e não da cadência rotineira de entrega."
+    d: "Desenho de modelo operacional é um tema de governança. Ele não nomeia o padrão do pipeline."

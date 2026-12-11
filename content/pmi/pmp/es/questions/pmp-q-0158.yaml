@@ -1,0 +1,16 @@
+id: pmp-q-0158
+exam: pmp
+lang: es
+scenario: "Se busca la aprobación de partes interesadas de la finalización. La mitad de quienes aprueban nunca vieron los resultados de aceptación."
+question: "¿Qué paso de cierre debe preceder a la solicitud de firma? (Elija una.)"
+options:
+  - { id: a, text: "Permita que la gerente del proyecto atestigüe la finalización en solitario" }
+  - { id: b, text: "Cierre primero las compras" }
+  - { id: c, text: "Presente evidencia de finalización contra criterios para que la aprobación esté informada, y luego obtenga la aprobación de partes interesadas" }
+  - { id: d, text: "Recopile firmas primero para ahorrar tiempo" }
+explanation:
+  correct: "Obtener aprobación significa que quienes aprueban juzgan la evidencia contra los criterios. Cosechar firmas sin evidencia es teatro."
+  wrong:
+    a: "La autoatestación elimina la gobernanza de partes interesadas."
+    b: "El cierre de compras no informa la aceptación del servicio."
+    d: "Las firmas antes de la evidencia bloquean una aceptación sin información."

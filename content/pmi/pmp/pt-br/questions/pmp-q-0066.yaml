@@ -1,0 +1,15 @@
+id: pmp-q-0066
+exam: pmp
+lang: pt-br
+scenario: "Um programa distribuído precisa de uma reinicialização de comunicação após uma dependência perdida causar um atraso de duas semanas."
+question: "Quais duas ações melhor reinicializam a comunicação? (Escolha duas.)"
+options:
+  - { id: a, text: "Enviar e-mails diários para todos, com todos" }
+  - { id: b, text: "Banir canais informais por completo" }
+  - { id: c, text: "Mapear públicos às decisões que detêm e dar a cada um um canal e cadência correspondentes a essas decisões" }
+  - { id: d, text: "Criar um log único compartilhado de decisões, com donos e datas, que junto com informes substitui o conhecimento de corredor" }
+explanation:
+  correct: "Mapear público para decisão mais um log compartilhado de decisões cria comunicação direcionada de mão dupla. Difusão diária reproduz ruído, e banir canais informais remove sinal útil sem substituí-lo."
+  wrong:
+    a: "E-mail diário para todos é o padrão de ruído que causou a sobrecarga."
+    b: "Banimentos empurram a comunicação para o subterrâneo em vez de estruturá-la."

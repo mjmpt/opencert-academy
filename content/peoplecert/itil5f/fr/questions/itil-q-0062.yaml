@@ -1,0 +1,17 @@
+---
+id: itil-q-0062
+exam: itil5f
+lang: fr
+scenario: "Un registre d'amélioration montre des actions terminées, mais les résultats des consommateurs stagnent. Le conseil de revue doit décider ce qui n'a pas fonctionné en termes de modèle."
+question: "Quel diagnostic convient ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "L'exécution seule prouve l'amélioration" }
+  - { id: b, text: "Les actions ont été exécutées sans mesurer les résultats au regard de la référence, donc l'étape de contrôle n'a jamais testé l'amélioration" }
+  - { id: c, text: "Les cibles doivent toujours augmenter après l'achèvement" }
+  - { id: d, text: "Les résultats des consommateurs sont hors du modèle d'amélioration" }
+explanation:
+  correct: "Terminer des actions est de l'exécution. L'amélioration n'est prouvée que lorsque les mesures se rapprochent de la cible dans des conditions réelles."
+  wrong:
+    a: "L'achèvement d'activité n'est pas un mouvement de résultat."
+    c: "Augmenter les cibles sans preuve cache l'échec."
+    d: "Les résultats pour les consommateurs sont l'objet du modèle."

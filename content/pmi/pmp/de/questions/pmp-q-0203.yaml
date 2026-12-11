@@ -1,0 +1,16 @@
+id: pmp-q-0203
+exam: pmp
+lang: de
+scenario: "Prozessvermögen schreiben weiterhin die alte Schätzmethode vor, die zweimal Reserve Überschreitungen verursachte. Eine neue Methode wird informell nur von erfahrenen Schätzenden genutzt."
+question: "Welcher Befähiger greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Aktualisieren Sie Vermögen bei der Portfolio Prüfung nächstes Jahr" }
+  - { id: b, text: "Aktualisieren Sie organisatorische Prozessvermögen, sodass die bewährte Methode zum Standardansatz wird" }
+  - { id: c, text: "Halten Sie Vermögen zur Stabilität eingefroren" }
+  - { id: d, text: "Lassen Sie jede Schätzende Person privat wählen" }
+explanation:
+  correct: "Organisatorische Prozessvermögen zu aktualisieren ist explizit. Bewährte informelle Praxis muss zum dokumentierten Standard werden."
+  wrong:
+    a: "Verzögerung lässt den bekannten Fehler in Kraft."
+    c: "Eingefrorene Vermögen institutionalisieren bekannte Fehlermodi."
+    d: "Private Wahl verhindert Konsistenz und Lernen."

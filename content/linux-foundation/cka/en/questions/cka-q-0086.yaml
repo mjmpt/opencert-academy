@@ -1,0 +1,37 @@
+---
+id: cka-q-0086
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "kubectl commands hang while existing pods keep running normally."
+question: "Which component probe should be checked first?"
+options:
+  - { id: a, text: "Scheduler binding events only" }
+  - { id: b, text: "API server health endpoints /healthz and /readyz" }
+  - { id: c, text: "Ingress controller pod logs" }
+  - { id: d, text: "Metrics server top output" }
+answer: [b]
+explanation:
+  correct: "Hanging kubectl access localises to API responsiveness through its health endpoints before deeper component theories."
+  wrong:
+    a: "Scheduler faults pend new pods while kubectl reads still work."
+    c: "Edge logs cannot explain control plane API hangs."
+    d: "Metrics availability does not gate kubectl responsiveness."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0102
+exam: pmp
+lang: id
+scenario: "Rencana sumber daya mengasumsikan kontraktor tiba minggu satu. Visa dan onboarding benar benar memakan enam minggu. Jadwal melayang pada ketersediaan palsu."
+question: "Koreksi perencanaan mana berlaku?"
+options:
+  - { id: a, text: "Tambah kontraktor lebih banyak untuk kompensasi kemudian" }
+  - { id: b, text: "Abaikan ketersediaan dalam perencanaan" }
+  - { id: c, text: "Rencanakan sumber daya berdasarkan waktu tunggu ketersediaan realistis, bukan tanggal harapan" }
+  - { id: d, text: "Kompresi fase kemudian untuk pulih diam diam" }
+explanation:
+  correct: "Perencanaan sumber daya harus mencerminkan ketersediaan nyata. Rencana buta waktu tunggu memproduksi kegagalan jadwal."
+  wrong:
+    a: "Orang lebih banyak kemudian tidak memperbaiki mulai hilang."
+    b: "Mengabaikan ketersediaan adalah cacat asli."
+    d: "Kompresi diam mengekspor kesalahan ke hilir."

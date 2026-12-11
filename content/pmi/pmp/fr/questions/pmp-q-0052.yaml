@@ -1,0 +1,15 @@
+id: pmp-q-0052
+exam: pmp
+lang: fr
+scenario: "Des revues trimestrielles des attentes sont conçues pour un service géré."
+question: "Quelles deux pratiques gèrent le mieux les attentes dans le temps ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Suivre la satisfaction et les signaux d'attentes par groupe de clients entre les revues formelles" }
+  - { id: b, text: "Reconfirmer les engagements de résultats chaque fois que des signaux de comportement ou de périmètre changent" }
+  - { id: c, text: "Verrouiller la base initiale des attentes et interdire les revisites" }
+  - { id: d, text: "Enquêter seulement quand des plaintes arrivent" }
+explanation:
+  correct: "Une surveillance continue plus une reconfirmation quand les signaux changent garde les résultats alignés. Des bases gelées et des enquêtes déclenchées par les plaintes détectent l'échec après coup."
+  wrong:
+    c: "Des bases gelées trompent à mesure que la réalité bouge."
+    d: "Des enquêtes déclenchées par les plaintes sont des indicateurs retardés."

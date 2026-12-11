@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0016
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The same property value must be set on development, test, and production after a configuration change."
+question: "Which method prevents drift between instances?"
+options:
+  - { id: a, text: "Type the value by hand from memory in each instance" }
+  - { id: b, text: "Email the value to each instance administrator and trust compliance" }
+  - { id: c, text: "Capture the change in an update set on development and promote it through test to production" }
+  - { id: d, text: "Set it once in production and clone production backwards to the others" }
+answer: [c]
+explanation:
+  correct: "Update set promotion carries one verified change through the environments without hand copy drift."
+  wrong:
+    a: "Hand typing drifts when values or names are misremembered."
+    b: "Email instructions are not configuration control."
+    d: "Cloning backwards overwrites lower instance work and is not a promotion method."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/next-experience-landing-page.html
+    title: "Next Experience UI (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["personalized experience to drive productivity"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/c_ServiceNowPlugins.html
+    title: "ServiceNow plugins (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["After a plugin is activated, you cannot disable or deactivate it"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

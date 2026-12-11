@@ -1,0 +1,16 @@
+id: pmp-q-0130
+exam: pmp
+lang: fr
+scenario: "Une version réussit les tests internes mais manque une norme d'accessibilité imposée. Une exposition juridique suit."
+question: "Quel facteur de qualité traite la conformité aux normes ?"
+options:
+  - { id: a, text: "Conduire des revues continues" }
+  - { id: b, text: "Mettre en œuvre une amélioration continue" }
+  - { id: c, text: "Veiller à la conformité réglementaire dans le plan qualité" }
+  - { id: d, text: "Gérer le coût de la qualité" }
+explanation:
+  correct: "Veiller à la conformité réglementaire est un facteur de qualité explicite. Des mandats d'accessibilité sont des exigences de conformité, pas des préférences."
+  wrong:
+    a: "Les revues détectent. L'assurance de conformité exige des normes intégrées au plan."
+    b: "Des cycles d'amélioration suivent coûteusement des échecs de conformité."
+    d: "Le suivi des coûts n'assure pas la conformité."

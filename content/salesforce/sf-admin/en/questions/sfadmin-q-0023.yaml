@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0023
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Large opportunities carry header amounts typed from spreadsheets with no product lines attached."
+question: "Why does this threaten revenue reporting?"
+options:
+  - { id: a, text: "Headers always equal customer invoices" }
+  - { id: b, text: "Products only matter for warehouses" }
+  - { id: c, text: "Forecasts read headers exclusively by law" }
+  - { id: d, text: "Header amounts without line items misstate priced revenue detail" }
+answer: [d]
+explanation:
+  correct: "Revenue detail lives in opportunity products. Header only deals hide what was actually priced and sold."
+  wrong:
+    a: "Headers are editable summaries. They do not prove priced detail exists."
+    b: "Warehouses are irrelevant. Line items carry quantity, price, and discount truth."
+    c: "Forecasts built from headers alone inherit spreadsheet errors unchecked."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

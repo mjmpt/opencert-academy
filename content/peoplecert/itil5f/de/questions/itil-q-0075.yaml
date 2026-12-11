@@ -1,0 +1,16 @@
+id: itil-q-0075
+exam: itil5f
+lang: de
+scenario: "Ein Produktteam argumentiert, ITIL müsse gestrichen werden, weil DevOps nun die Lieferung besitze. Die verantwortliche Person für den Service bittet vor der nächsten Planungsrunde um eine beratende Sicht."
+question: "Welche Sicht richtet sich nach ITIL (Version 5)?"
+options:
+  - { id: a, text: "DevOps ersetzt ITIL vollständig" }
+  - { id: b, text: "ITIL und DevOps ergänzen sich: DevOps Rückmeldung und Automatisierung innerhalb eines Lebenszyklus, der für Serviceergebnisse gesteuert wird" }
+  - { id: c, text: "ITIL verbietet DevOps Practices" }
+  - { id: d, text: "Nur ein Framework darf pro Organisation wirken" }
+explanation:
+  correct: "Die Frameworks ergänzen sich im Produkt- und Servicelebenszyklus. DevOps liefert schnelle belegte Rückmeldung. ITIL liefert Servicegovernance, Ziele und Practices."
+  wrong:
+    a: "Ersatzrhetorik ignoriert operative Verantwortung, die Liefergeschwindigkeit allein nicht liefert."
+    c: "ITIL nimmt DevOps Arbeitsweisen innerhalb des Servicemanagements auf."
+    d: "Ergänzende Frameworks koexistieren routinemäßig, wenn jedes seine Aufgabe tut."

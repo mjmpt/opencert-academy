@@ -1,0 +1,15 @@
+id: pmp-q-0066
+exam: pmp
+lang: it
+scenario: "Un programma distribuito necessita un reset della comunicazione dopo che una dipendenza mancata ha causato un ritardo di due settimane."
+question: "Quali due azioni resettano al meglio la comunicazione? (Ne scelga due.)"
+options:
+  - { id: a, text: "Inviare giornalmente a tutti i partecipanti" }
+  - { id: b, text: "Vietare del tutto i canali informali" }
+  - { id: c, text: "Mappare i pubblici alle decisioni che possiedono e dare a ciascuno un canale e una cadenza corrispondenti a tali decisioni" }
+  - { id: d, text: "Creare un registro decisionale condiviso unico con responsabili e date che insieme ai briefing sostituisce la conoscenza in corridoio" }
+explanation:
+  correct: "La mappatura pubblico decisione più un registro decisionale condiviso creano comunicazione bidirezionale mirata. La trasmissione quotidiana riproduce il rumore e vietare i canali informali rimuove segnale utile senza sostituirlo."
+  wrong:
+    a: "La posta quotidiana a tutti è il modello di rumore che ha causato sovraccarico."
+    b: "I divieti spingono la comunicazione clandestina invece di strutturarla."

@@ -1,0 +1,16 @@
+id: pmp-q-0079
+exam: pmp
+lang: id
+scenario: "Proyek harus memilih cara pekerjaan dieksekusi: vendor tunggal, tim internal, atau campuran dengan serah terima bertahap."
+question: "Fasilitator mana mencakup pilihan ini?"
+options:
+  - { id: a, text: "Kumpulkan dan analisis data" }
+  - { id: b, text: "Rekomendasikan strategi eksekusi proyek" }
+  - { id: c, text: "Nilai kebutuhan, kompleksitas, dan besaran proyek" }
+  - { id: d, text: "Ciptakan jadwal" }
+explanation:
+  correct: "Merekomendasikan strategi eksekusi adalah fasilitator bernama cara pengiriman diorganisasi dan diurutkan."
+  wrong:
+    a: "Analisis data mendukung tetapi tidak membentuk keputusan strategi."
+    c: "Asesmen menginformasikan pilihan. Pilihan itu sendiri adalah strategi eksekusi."
+    d: "Jadwal mengikuti strategi."

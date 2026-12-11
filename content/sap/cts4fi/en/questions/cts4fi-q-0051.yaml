@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0051
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Returned goods require a customer correction document."
+question: "Which document type relationship preserves audit clarity?"
+options:
+  - { id: a, text: "Edit the original invoice amounts directly" }
+  - { id: b, text: "Post a linked credit memo as a new negative receivable document" }
+  - { id: c, text: "Delete the original invoice from history" }
+  - { id: d, text: "Block the customer master account" }
+answer: [b]
+explanation:
+  correct: "Credit memos post corrections as linked documents preserving original history."
+  wrong:
+    a: "Posted documents are corrected by documents, not edits."
+    c: "Deletion destroys the audit trail corrections must preserve."
+    d: "Master blocks do not correct receivable balances."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

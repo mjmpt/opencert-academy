@@ -1,0 +1,15 @@
+id: pmp-q-0216
+exam: pmp
+lang: fr
+scenario: "Un glissement technologique (une nouvelle plateforme mature) pourrait rendre la pile choisie obsolète dans l'horizon du projet."
+question: "Quelles deux réponses évaluent le mieux le changement externe ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Surveiller le changement technologique et évaluer l'impact sur l'architecture, les compétences et le calendrier" }
+  - { id: b, text: "Prioriser les éléments du backlog par exposition à l'obsolescence et protection des résultats engagés" }
+  - { id: c, text: "Changer de pile immédiatement sans évaluation" }
+  - { id: d, text: "Ignorer l'évaluation technologique parce que le plan est en base de référence" }
+explanation:
+  correct: "Une surveillance plus une réponse de backlog priorisée par l'exposition est le schéma facilitant. Un changement hâtif et une ignorance protégée par la base de référence sautent tous deux l'évaluation."
+  wrong:
+    c: "Changer immédiatement sans analyse d'impact échange un risque connu contre un risque inconnu."
+    d: "Des bases de référence n'abrogent pas le mouvement technologique."

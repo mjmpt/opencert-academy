@@ -1,0 +1,15 @@
+id: pmp-q-0121
+exam: pmp
+lang: de
+scenario: "Eine Finanzprüfung muss Probleme zwei Quartale voraus bei einem festpreislastigen Projekt antizipieren."
+question: "Welche zwei Praktiken antizipieren Finanzherausforderungen am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Verfolgen Sie die Reserveverbrauchsrate gegen Risikoeintritte" }
+  - { id: b, text: "Warten Sie, bis Rechnungen Überschreitungen zeigen" }
+  - { id: c, text: "Nehmen Sie an, das genehmigte Budget nimmt jede Abweichung auf" }
+  - { id: d, text: "Prognostizieren Sie verpflichtete Kosten und Exposition nach Vertrag und nicht nur ausgegebene Beträge" }
+explanation:
+  correct: "Verpflichtungsexposition und Reserveverbrauchsrate sind vorlaufende Indikatoren. Auf Rechnungen zu warten ist nachlaufend, und die Annahme der Budgetabsorption verbirgt prognostizierte Überschreitung."
+  wrong:
+    b: "Rechnungen zeigen Schäden nach der Verpflichtung."
+    c: "Angenommene Absorption schaltet die Prognose aus."

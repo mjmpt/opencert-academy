@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0105
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-7.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Editing /etc/sudoers directly produces a syntax error at next sudo invocation."
+question: "Which tool prevents this class of failure?"
+options:
+  - { id: a, text: "Plain text editor with manual saving" }
+  - { id: b, text: "visudo, which validates syntax before saving" }
+  - { id: c, text: "chmod 666 on sudoers for easier editing" }
+  - { id: d, text: "usermod into wheel as a workaround" }
+answer: [b]
+explanation:
+  correct: "visudo parses the file before writing, blocking syntax errors that would lock privilege paths."
+  wrong:
+    a: "Unvalidated editing is the failure mode itself."
+    c: "World writable sudoers is a critical security hole, not a remedy."
+    d: "Wheel membership does not repair malformed sudoers."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/sudo.8.html
+    title: "sudo manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["sudo", "user"]
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["user account", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

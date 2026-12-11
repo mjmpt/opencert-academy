@@ -1,0 +1,37 @@
+---
+id: pmp-q-0041
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A stakeholder expects weekly personal briefings. The project can offer a dashboard and monthly forum. The stakeholder feels downgraded and disengages."
+question: "Which response best aligns expectations?"
+options:
+  - { id: a, text: "Facilitate a discussion, explain the constraint, and agree an engagement level that still meets the stakeholder decision needs" }
+  - { id: b, text: "Escalate the stakeholder demand to the sponsor as unreasonable" }
+  - { id: c, text: "Stop engaging this stakeholder" }
+  - { id: d, text: "Agree the personal briefing anyway and quietly skip it" }
+answer: [a]
+explanation:
+  correct: "Expectation alignment is negotiated. An agreed, honest level that serves decision needs preserves engagement better than false promises."
+  wrong:
+    b: "Labelling demands unreasonable avoids the alignment conversation."
+    c: "Disengagement forfeits a stakeholder the project still needs."
+    d: "False agreement destroys trust when discovered."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

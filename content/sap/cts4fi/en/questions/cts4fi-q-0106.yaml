@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0106
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-9.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Parallel ledgers show different opening balances after carryforward ran for the leading ledger only."
+question: "What went wrong with the carryforward scope?"
+options:
+  - { id: a, text: "Leading ledger verification is sufficient for every ledger" }
+  - { id: b, text: "Customer balances are excluded from central carryforward programmes" }
+  - { id: c, text: "Copying leading balances to other ledgers without checking is correct" }
+  - { id: d, text: "Each parallel ledger must carry forward per ledger, including customer balances in scope" }
+answer: [d]
+explanation:
+  correct: "All ledgers carry forward consistently per ledger, and the central programme forwards customer balances as well when executed across ledgers."
+  wrong:
+    a: "Principle views diverge when only one ledger is verified and rolled."
+    b: "Customer balances belong to the central programme scope described for carryforward."
+    c: "Assumed equality hides per ledger posting differences from day one."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

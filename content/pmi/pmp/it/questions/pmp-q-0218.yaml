@@ -1,0 +1,16 @@
+id: pmp-q-0218
+exam: pmp
+lang: it
+scenario: "La review esterna è eseguita all'avvio e riassunta in un report. Nessuno possiede l'osservazione continua dell'ambiente durante l'esecuzione."
+question: "Quale lacuna abilitante appare al mese otto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Valutare l'impatto una sola volta" }
+  - { id: b, text: "Dare priorità alla backlog in pianificazione" }
+  - { id: c, text: "Riesaminare continuamente l'ambiente esterno per impatti su ambito e backlog" }
+  - { id: d, text: "Indagare i cambiamenti all'avvio" }
+explanation:
+  correct: "La review continua è l'abilitante continuo. Istantanee solo di avvio decadono esattamente come mostra lo scenario."
+  wrong:
+    a: "La valutazione una tantum non può tracciare ambienti in movimento."
+    b: "La prioritizzazione in pianificazione scade senza review."
+    d: "L'indagine di avvio è avvenuta. La proprietà della valuta no."

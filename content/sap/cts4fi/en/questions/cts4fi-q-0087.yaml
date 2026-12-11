@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0087
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An area shows calculated values for a machine but generates no FI document."
+question: "What kind of area is this?"
+options:
+  - { id: a, text: "A reporting only area that calculates without posting to FI" }
+  - { id: b, text: "An area posting values online with periodic depreciation" }
+  - { id: c, text: "An area assigned to a ledger for parallel valuation" }
+  - { id: d, text: "An area carrying a special tax depreciation key" }
+answer: [a]
+explanation:
+  correct: "Areas that do not post to FI calculate values for reporting purposes only, separating calculated truths from ledger postings."
+  wrong:
+    b: "Posting areas transfer balance sheet values to FI, unlike this area."
+    c: "Ledger assigned areas post parallel values with documents."
+    d: "Tax keys express calculation methods and do not by themselves block posting."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

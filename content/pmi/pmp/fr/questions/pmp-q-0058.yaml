@@ -1,0 +1,16 @@
+id: pmp-q-0058
+exam: pmp
+lang: fr
+scenario: "Après une réorganisation, deux équipes dupliquent le travail parce qu'aucune ne sait que l'autre a construit un composant réutilisable."
+question: "Quel facteur de connaissances manquait ?"
+options:
+  - { id: a, text: "Recueillir les connaissances à la clôture seulement" }
+  - { id: b, text: "Planifier les canaux de communication" }
+  - { id: c, text: "Favoriser un environnement de transfert de connaissances entre les équipes" }
+  - { id: d, text: "Identifier les connaissances critiques" }
+explanation:
+  correct: "Un environnement de transfert (des vitrines partagées, des artefacts interrogeables, des rituels de démonstration) empêche une duplication silencieuse. L'identification seule ne relie pas les équipes."
+  wrong:
+    a: "Un partage à la clôture seulement arrive trop tard pour les pertes de duplication."
+    b: "Les canaux portent des messages. Les environnements façonnent des habitudes de partage."
+    d: "Savoir ce qui compte ne le déplace pas entre les équipes."

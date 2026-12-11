@@ -1,0 +1,16 @@
+id: itil-q-0078
+exam: itil5f
+lang: it
+scenario: "Un progetto di un consiglio consegna un sistema in tempo e dentro il budget. Tre mesi dopo il personale non riesce a usarlo con fiducia e i risparmi attesi non appaiono mai."
+question: "Quale spiegazione si adatta alla complementarità ITIL (Version 5) e PRINCE2?"
+options:
+  - { id: a, text: "Il successo del progetto garantisce il valore del servizio" }
+  - { id: b, text: "Il progetto ha consegnato output, ma il passaggio alla proprietà del servizio, la prontezza e la misurazione dei benefici erano incompleti, quindi gli esiti sono falliti" }
+  - { id: c, text: "PRINCE2 vieta la misurazione dopo il progetto" }
+  - { id: d, text: "ITIL inizia solo quando un progetto fallisce" }
+explanation:
+  correct: "PRINCE2 controlla il progetto delimitato. La proprietà del ciclo di vita ITIL prova il valore nell'esercizio. Passaggio e revisione dei benefici mancanti rompono la cucitura tra essi."
+  wrong:
+    a: "Output puntuali senza esiti operativi non sono successo di valore."
+    c: "La revisione dei benefici dopo la chiusura fa parte di gestione disciplinata di progetto e servizio."
+    d: "ITIL gestisce i servizi continuamente. I progetti li cambiano. Entrambi sono necessari."

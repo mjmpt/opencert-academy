@@ -1,0 +1,16 @@
+id: pmp-q-0098
+exam: pmp
+lang: es
+scenario: "El valor incremental es posible tras el mes tres, pero el contrato paga solo en la aceptación final de todo el alcance. El equipo no entrega nada utilizable hasta el mes nueve."
+question: "¿Qué habilitador debe ejercer la gerente con las partes interesadas? (Elija una.)"
+options:
+  - { id: a, text: "Entregue secretamente a usuarios antes de la aceptación" }
+  - { id: b, text: "Comprima todo el alcance en el mes tres" }
+  - { id: c, text: "Evalúe oportunidades de entregar valor incrementalmente y renegocie puntos de aceptación para demostrar valor antes" }
+  - { id: d, text: "Acepte la forma contractual como fija" }
+explanation:
+  correct: "Evaluar las oportunidades de entrega incremental incluye remodelar la aceptación para que el valor sea demostrable temprano. La forma contractual es negociable a nivel de gobernanza."
+  wrong:
+    a: "La entrega secreta incumple la disciplina de aceptación."
+    b: "Comprimir distorsiona el alcance para encajar una fecha de pago."
+    d: "La aceptación de forma fija desperdicia nueve meses de valor sin probar."

@@ -1,0 +1,16 @@
+id: pmp-q-0051
+exam: pmp
+lang: de
+scenario: "Ein Sponsor erwartet wöchentliche Kostenprognosen. Endnutzerinnen und Endnutzer erwarten, das Projekt priorisiere ihre Schulungsbedürfnisse über Berichtseleganz. Beide Erwartungen sind berechtigt."
+question: "Wie soll die Projektleitung damit umgehen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ignorieren Sie Erwartungen der Endnutzerinnen und Endnutzer während der Lieferung" }
+  - { id: b, text: "Befriedigen Sie zuerst den Sponsor und lassen Sie Nutzerinnen und Nutzer sich anpassen" }
+  - { id: c, text: "Identifizieren Sie beide Sätze von Erwartungen, richten Sie Ergebnisse an jedem aus und überwachen Sie die Zufriedenheit an beiden Fronten" }
+  - { id: d, text: "Führen Sie sie zu einer durchschnittlichen Erwartung zusammen" }
+explanation:
+  correct: "Interne Sponsorerwartungen und Nutzererwartungen werden beide explizit verwaltet. Nur nach Hierarchie zu reihen hungert eine Seite aus."
+  wrong:
+    a: "Nutzerinnen und Nutzer während der Lieferung zu ignorieren garantiert Adoptionsversagen."
+    b: "Absoluter Sponsor Vorrang opfert die Adoption."
+    d: "Gemittelte Erwartungen befriedigen keine Rolle."

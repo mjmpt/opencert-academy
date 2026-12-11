@@ -1,0 +1,16 @@
+id: itil-q-0077
+exam: itil5f
+lang: pt-br
+scenario: "O desenvolvimento atinge metas de implantação enquanto as operações se afogam em incidentes sem monitoramento ou manuais de operação entregues. Cada lado relata sucesso pela sua própria métrica."
+question: "Qual correção complementar é necessária? (Escolha uma.)"
+options:
+  - { id: a, text: "Medir o desenvolvimento isoladamente, com mais rigor" }
+  - { id: b, text: "Objetivos de serviço compartilhados e operabilidade na definição de pronto, com retorno de incidentes e problemas para o backlog" }
+  - { id: c, text: "Transferir toda a equipe de operações para o desenvolvimento" }
+  - { id: d, text: "Parar de medir incidentes para reduzir conflito" }
+explanation:
+  correct: "A complementaridade exige objetivos conjuntos, operabilidade incorporada à entrega e ciclos de retorno de falhas para o trabalho de produto."
+  wrong:
+    a: "Métricas locais causaram o muro. Apertar um lado o aprofunda."
+    c: "Mover fronteiras sem objetivos compartilhados muda pouco."
+    d: "Ocultar dados de incidentes destrói o retorno de que ambas as estruturas precisam."

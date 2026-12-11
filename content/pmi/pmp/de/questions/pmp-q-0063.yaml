@@ -1,0 +1,16 @@
+id: pmp-q-0063
+exam: pmp
+lang: de
+scenario: "Ein Projekt kommuniziert, indem es dieselbe wöchentliche Status E-Mail an vierzig Stakeholder sendet. Führungskräfte beklagen, sie könnten Entscheidungen nicht finden, und Teammitglieder beklagen, sie ertränken in Rauschen."
+question: "Welche Handlung plant und managt Kommunikation am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Lassen Sie jedes Team seine eigenen Kanäle ohne Koordination entscheiden" }
+  - { id: b, text: "Senden Sie häufigere E-Mails an alle" }
+  - { id: c, text: "Definieren Sie eine Kommunikationsstrategie nach Zielgruppenbedarf, fördern Sie Transparenz und Zusammenarbeit und schaffen Sie Rückkopplungsschleifen" }
+  - { id: d, text: "Stoppen Sie schriftliche Kommunikation und verlassen Sie sich auf Besprechungen" }
+explanation:
+  correct: "Kommunikation zu planen und zu verwalten beginnt mit einer nach Zielgruppe maßgeschneiderten Strategie mit Transparenz, Zusammenarbeit und Rückkopplungsschleifen statt einheitlichem Senden."
+  wrong:
+    a: "Unkoordinierte Kanäle fragmentieren das Projektbild."
+    b: "Mehr Sendevolumen verschlimmert das Rauschenproblem."
+    d: "Besprechungen allein verlieren Datensatz und Reichweite."

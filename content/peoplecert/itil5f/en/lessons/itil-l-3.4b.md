@@ -36,7 +36,7 @@ When a scenario praises uptime during a poor outcome week, classify uptime as op
 
 ### Delivery creates the consumer outcome
 
-Delivery is the ongoing provision of the service outcome to consumers: alerts sent correctly, jobs coordinated once, messages understood, and commitments met at the promisedfied times. Delivery measures outcome timeliness, accuracy, and experience under normal and peak conditions. Duplicate jobs and vague templates are delivery failures even when servers hum contentedly in the background.
+Delivery is the ongoing provision of the service outcome to consumers: alerts sent correctly, jobs coordinated once, messages understood, and commitments met at the promised times. Delivery measures outcome timeliness, accuracy, and experience under normal and peak conditions. Duplicate jobs and vague templates are delivery failures even when servers hum contentedly in the background.
 
 Judge delivery by consumer outcome records, not by internal activity counts. Crews receiving one correct job on time proves more than a dashboard full of green platform checks.
 
@@ -106,7 +106,7 @@ The review honours operation without letting it claim the whole verdict. Deliver
 
 - the storm week service review Start from the stated outcome, name the owner, and check the record that proves the result.
 - **Operation keeps capabilities running**: Operation covers the daily running of capabilities: monitoring, capacity, reliability, security, and routine administration.
-- **Delivery creates the consumer outcome**: Delivery is the ongoing provision of the service outcome to consumers: alerts sent correctly, jobs coordinated once, messages understood, and commitments met at the promisedfied times.
+- **Delivery creates the consumer outcome**: Delivery is the ongoing provision of the service outcome to consumers: alerts sent correctly, jobs coordinated once, messages understood, and commitments met at the promised times.
 - **Boundaries between operate, deliver, and support**: Operate keeps the capability running: capacity, availability, and platform health.
 - **Support insight must reach design**: Support teams hear the first honest version of every service.
 - **Support restores and guides people**: Support helps consumers recover value when something fails or confuses them.

@@ -1,0 +1,16 @@
+id: pmp-q-0202
+exam: pmp
+lang: es
+scenario: "Una retrospectiva produce once lecciones. Ninguna tiene propietario, fecha ni comprobación. El mismo error de estimación se repite en la siguiente fase."
+question: "¿Qué habilitadores de mejora continua faltan? (Elija una.)"
+options:
+  - { id: a, text: "Archivar lecciones en el repositorio del proyecto" }
+  - { id: b, text: "Presentar lecciones al cierre" }
+  - { id: c, text: "Utilice lecciones aprendidas: asigne propietarios, actualice procesos de mejora y actualice activos de procesos de la organización" }
+  - { id: d, text: "Celebre más retrospectivas" }
+explanation:
+  correct: "Utilizar lecciones aprendidas significa propietarios, actualizaciones de proceso y actualizaciones de activos organizacionales. Las lecciones sin asignar son obituarios, no mejora."
+  wrong:
+    a: "Archivar es almacenar, no utilizar."
+    b: "Presentar sin adoptar no cambia nada."
+    d: "Más retrospectivas sin seguimiento repiten el patrón."

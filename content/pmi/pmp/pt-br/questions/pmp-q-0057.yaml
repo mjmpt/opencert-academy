@@ -1,0 +1,16 @@
+id: pmp-q-0057
+exam: pmp
+lang: pt-br
+scenario: "Um fabricante transfere o suporte para dentro de casa. A equipe do fabricante coopera formalmente, mas sua especialização real está no julgamento não documentado de escalonamento."
+question: "Como a transferência de conhecimento deve ser garantida?"
+options:
+  - { id: a, text: "Criar acompanhamento estruturado, revisões conjuntas de incidentes e prática avaliada, até o pessoal interno demonstrar o julgamento sem ajuda" }
+  - { id: b, text: "Estender o contrato do fabricante indefinidamente" }
+  - { id: c, text: "Entrevistar o líder do fabricante uma vez" }
+  - { id: d, text: "Aceitar a documentação contratual como transferência completa" }
+explanation:
+  correct: "Reunir conhecimento significa praticar junto até a competência ser demonstrada. Documentos formais raramente carregam julgamento de escalonamento."
+  wrong:
+    b: "Estender indefinidamente evita o objetivo de transferência."
+    c: "Uma entrevista amostra opiniões, não julgamento operacional."
+    d: "Transferência no papel sem prática deixa a capacidade para trás."

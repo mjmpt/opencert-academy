@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0068
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A canvas shows elements and connectors, but temporary values keep vanishing between debug runs."
+question: "Which building block holds off canvas values during the interview?"
+options:
+  - { id: a, text: "Connectors" }
+  - { id: b, text: "Resources such as variables and formulas" }
+  - { id: c, text: "The button bar" }
+  - { id: d, text: "Versions" }
+answer: [b]
+explanation:
+  correct: "Resources hold values elements reference. Memory outside data commits ends with the interview by design."
+  wrong:
+    a: "Connectors route runtime paths. They do not store values."
+    c: "The button bar shows status and controls, not value storage."
+    d: "Versions preserve saved flow definitions, not interview data."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

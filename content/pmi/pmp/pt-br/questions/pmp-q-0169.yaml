@@ -1,0 +1,16 @@
+id: pmp-q-0169
+exam: pmp
+lang: pt-br
+scenario: "Um projeto de software adjacente à construção descobre deveres de conformidade de segurança, proteção de dados e sustentabilidade apenas quando o regulador escreve."
+question: "Qual viabilizador de conformidade foi perdido?"
+options:
+  - { id: a, text: "Medir a extensão da conformidade no encerramento" }
+  - { id: b, text: "Analisar consequências da não conformidade após o fato" }
+  - { id: c, text: "Classificar categorias de conformidade no relatório de auditoria" }
+  - { id: d, text: "Confirmar cedo os requisitos de conformidade do projeto" }
+explanation:
+  correct: "Planejar e gerenciar conformidade começa confirmando requisitos. Descobrir tarde converte deveres gerenciáveis em achados."
+  wrong:
+    a: "Medir no encerramento é tarde demais para planejar deveres."
+    b: "Analisar consequências após a violação é avaliação de dano."
+    c: "Classificar em relatórios de auditoria documenta a falha."

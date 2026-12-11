@@ -1,0 +1,17 @@
+---
+id: itil-q-0043
+exam: itil5f
+lang: fr
+scenario: "Un service desk mesure la première réponse en minutes et célèbre la vitesse, tandis que les clients jugent si les problèmes restent résolus. Le nombre de tickets augmente à mesure que les contacts répétés croissent."
+question: "Quels principes doivent corriger le jeu de mesures ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Se concentrer sur la valeur et avancer par itérations avec du retour, jugés par les résultats et le retour des clients plutôt que par la seule vitesse interne" }
+  - { id: b, text: "Optimiser et automatiser tout ce que touche le service desk" }
+  - { id: c, text: "Collaborer et promouvoir la visibilité seulement" }
+  - { id: d, text: "Garder les choses simples en mesurant un seul nombre" }
+explanation:
+  correct: "Se concentrer sur la valeur recentre sur les résultats des consommateurs. Un retour itératif avec les clients expose les contacts répétés que les métriques de vitesse cachent."
+  wrong:
+    b: "L'automatisation sans souci de la valeur produit seulement un comportement faux plus rapide."
+    c: "La collaboration aide, mais la correction de mesure vient du souci de la valeur et des boucles de retour."
+    d: "Un seul nombre simple qui mesure la mauvaise chose est une simplicité nuisible."

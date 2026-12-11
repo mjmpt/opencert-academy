@@ -1,0 +1,16 @@
+id: pmp-q-0012
+exam: pmp
+lang: fr
+scenario: "Avant une sélection tendue de fournisseur, le responsable de projet informe l'équipe et les parties prenantes externes sur la façon dont les désaccords seront traités pendant l'évaluation."
+question: "Quel facteur facilitant est exercé ?"
+options:
+  - { id: a, text: "Communiquer les principes de gestion des conflits à l'équipe et aux parties prenantes externes" }
+  - { id: b, text: "Élaborer une vision commune" }
+  - { id: c, text: "Planifier et gérer la communication seulement" }
+  - { id: d, text: "Supprimer les obstacles" }
+explanation:
+  correct: "Informer les parties prenantes sur les principes de conflit est un facteur facilitant explicite de la gestion des conflits, exercé proactivement avant que la tension ne culmine."
+  wrong:
+    b: "Le travail de vision aligne des objectifs. Le scénario porte sur le processus de désaccord."
+    c: "La planification de la communication est plus large. L'acte spécifique est de communiquer des principes de conflit."
+    d: "La suppression d'obstacles cible des bloqueurs. Ici, c'est un exposé de processus."

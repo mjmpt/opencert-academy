@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0097
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-9.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An accountant tries to post a manual adjustment directly to a vendor reconciliation account."
+question: "How does the system respond?"
+options:
+  - { id: a, text: "It posts normally when the period is open" }
+  - { id: b, text: "It posts normally if the amount is small" }
+  - { id: c, text: "It posts normally with a suitable posting key" }
+  - { id: d, text: "It refuses, because reconciliation balances must come from subledger documents" }
+answer: [d]
+explanation:
+  correct: "Reconciliation accounts receive values indirectly through vendor, customer, and asset subledger flows, and direct postings are refused by design."
+  wrong:
+    a: "Period openness does not override reconciliation account protection."
+    b: "Amount size does not change the protected account type rule."
+    c: "Posting keys cannot authorise direct entry to reconciliation accounts."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0202
+exam: pmp
+lang: pt-br
+scenario: "Uma retrospectiva produz onze lições. Nenhuma é atribuída, datada ou verificada. O mesmo erro de estimativa se repete na próxima fase."
+question: "Quais viabilizadores de melhoria contínua estão faltando?"
+options:
+  - { id: a, text: "Arquivar lições no repositório do projeto" }
+  - { id: b, text: "Apresentar lições no encerramento" }
+  - { id: c, text: "Utilizar lições aprendidas: atribuir donos, atualizar processos de melhoria e atualizar ativos de processo organizacionais" }
+  - { id: d, text: "Realizar mais retrospectivas" }
+explanation:
+  correct: "Utilizar lições aprendidas significa donos, atualizações de processo e atualizações de ativos organizacionais. Lições sem dono são obituários, não melhoria."
+  wrong:
+    a: "Arquivar é armazenar, não utilizar."
+    b: "Apresentar sem adotar não muda nada."
+    d: "Mais retrospectivas sem acompanhamento repetem o padrão."

@@ -1,0 +1,16 @@
+id: pmp-q-0215
+exam: pmp
+lang: es
+scenario: "Una disrupción geopolítica del suministro duplica el precio de un componente clave. El caso de negocio todavía muestra márgenes sanos porque nadie reevaluó el entorno externo."
+question: "¿Qué cadena habilitadora fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Evaluar impacto solo al cierre" }
+  - { id: b, text: "Revisar continuamente los impactos del entorno externo en alcance y cartera, con respuestas priorizadas" }
+  - { id: c, text: "Explorar cambios una sola vez en la iniciación" }
+  - { id: d, text: "Comunicar el precio nuevo al patrocinador" }
+explanation:
+  correct: "La revisión continua es explícita. Las exploraciones únicas en la iniciación no pueden atrapar choques de suministro a mitad del proyecto."
+  wrong:
+    a: "Evaluar al cierre es post mortem."
+    c: "La exploración en la iniciación era válida entonces. La vigencia fracasó."
+    d: "Comunicar sin repriorizar solo anuncia la decadencia."

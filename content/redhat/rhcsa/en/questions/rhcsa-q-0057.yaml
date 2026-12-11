@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0057
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A firmware stick must be readable by vendor tools and the EFI boot process."
+question: "Which filesystem type fits this interchange role?"
+options:
+  - { id: a, text: "XFS" }
+  - { id: b, text: "ext4" }
+  - { id: c, text: "VFAT FAT32" }
+  - { id: d, text: "LVM logical volume" }
+answer: [c]
+explanation:
+  correct: "VFAT FAT32 is the interchange format vendor tools and EFI expect, accepting its missing Unix semantics."
+  wrong:
+    a: "XFS is a server data filesystem, not firmware interchange media format."
+    b: "ext4 carries Linux journaling and permissions vendor firmware tools do not expect."
+    d: "An LV is a storage layer, not a removable media filesystem."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html
+    title: "mount manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount point", "file system"]
+  - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["list block devices", "tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

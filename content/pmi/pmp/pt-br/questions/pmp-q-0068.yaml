@@ -1,0 +1,16 @@
+id: pmp-q-0068
+exam: pmp
+lang: pt-br
+scenario: "Transparência é declarada como valor, mas subcontratados descobrem mudanças de cronograma semanas depois das equipes internas. O planejamento deles falha repetidamente."
+question: "Qual viabilizador é violado?"
+options:
+  - { id: a, text: "Promover transparência e colaboração entre todos os parceiros de entrega" }
+  - { id: b, text: "Definir uma estratégia de comunicação" }
+  - { id: c, text: "Criar relatórios para patrocinadores" }
+  - { id: d, text: "Estabelecer um loop de retorno" }
+explanation:
+  correct: "Transparência precisa estender-se pelo sistema de entrega. Notificar parceiros tarde viola diretamente o viabilizador de transparência."
+  wrong:
+    b: "Um documento de estratégia não corrige a exclusão de parceiros na prática."
+    c: "Relatórios ao patrocinador são uma promessa a outro público."
+    d: "Loops de retorno importam, mas o cenário é retenção unilateral."

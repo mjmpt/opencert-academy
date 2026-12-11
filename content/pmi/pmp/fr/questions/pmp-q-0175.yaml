@@ -1,0 +1,16 @@
+id: pmp-q-0175
+exam: pmp
+lang: fr
+scenario: "Les preuves de conformité sont dispersées : des certificats dans des courriels, des résultats de tests dans un lecteur partagé, des dossiers de formation sur papier. Un audit arrive dans dix jours."
+question: "Quel achèvement de facteur facilitant est nécessaire ?"
+options:
+  - { id: a, text: "Analyser les conséquences d'un échec d'audit" }
+  - { id: b, text: "Utiliser des méthodes pour soutenir la conformité : une collecte contrôlée de preuves par rapport à des exigences classées, une étendue mesurée de la conformité" }
+  - { id: c, text: "Rassembler frénétiquement des documents à la semaine deux" }
+  - { id: d, text: "Reclasser les catégories" }
+explanation:
+  correct: "Des méthodes de soutien et une mesure de l'étendue de la conformité transforment des artefacts dispersés en preuves auditables. Un rassemblement frénétique sans classification échoue toujours à la logique d'audit."
+  wrong:
+    a: "Une analyse des conséquences motive. Des méthodes livrent la conformité."
+    c: "Rassembler sans structure reproduit la dispersion dans un dossier."
+    d: "Les catégories étaient déjà classées. Le contrôle des preuves manque."

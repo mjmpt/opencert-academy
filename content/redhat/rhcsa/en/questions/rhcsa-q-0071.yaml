@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0071
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A six-hourly certificate check must still run after a weekend outage, catching up missed executions on Monday."
+question: "Which scheduler behaviour fits?"
+options:
+  - { id: a, text: "Plain cron, which skips missed runs silently" }
+  - { id: b, text: "Systemd timer with Persistent=true on the paired service" }
+  - { id: c, text: "at jobs queued for each missed slot retrospectively" }
+  - { id: d, text: "Manual Monday catch-up by habit" }
+answer: [b]
+explanation:
+  correct: "Persistent timers run missed triggers after downtime. Plain cron skips them, and retrospective at queueing is impractical fiction."
+  wrong:
+    a: "Cron has no catch-up for downtime gaps."
+    c: "at cannot queue jobs into the past."
+    d: "Manual catch-up depends on memory and availability."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/crontab.1.html
+    title: "crontab manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["crontab", "install"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0211
+exam: pmp
+lang: it
+scenario: "La valutazione d'impatto determina che il personale finanza necessita due settimane di esecuzione parallela, o la chiusura di fine mese fallisce."
+question: "Cosa dovrebbe accadere al progetto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Accorciare l'esecuzione parallela a un giorno per purezza di programmazione" }
+  - { id: b, text: "Determinare le azioni richieste dalla valutazione d'impatto e incorporare l'esecuzione parallela nei piani" }
+  - { id: c, text: "Ignorare la finanza perché il sistema è pronto" }
+  - { id: d, text: "Chiedere alla finanza di assorbire silenziosamente il rischio di chiusura" }
+explanation:
+  correct: "Le azioni richieste dalla valutazione d'impatto appartengono al piano. Ignorare un modo di fallimento di fine mese scambia purezza di data per rottura operativa."
+  wrong:
+    a: "Un giorno di esecuzione parallela non può validare la chiusura."
+    c: "Prontezza del sistema senza prontezza finanza non è prontezza."
+    d: "L'assorbimento silenzioso trasferisce il rischio di progetto a un processo critico."

@@ -1,0 +1,16 @@
+id: pmp-q-0073
+exam: pmp
+lang: fr
+scenario: "Une équipe doit recommander une approche de développement pour un changement de reporting réglementaire. Les exigences sont fixées par la loi, l'audit exige un plan verrouillé et les utilisateurs valident seulement aux dates légales."
+question: "Quelle recommandation est la plus forte ?"
+options:
+  - { id: a, text: "Une planification prédictive avec des bases de référence formelles, un contrôle des changements et une acceptation par étapes par rapport aux dates réglementaires" }
+  - { id: b, text: "Hybride avec une renégociation hebdomadaire du périmètre" }
+  - { id: c, text: "Aucun plan, répondre aux courriels du régulateur à mesure qu'ils arrivent" }
+  - { id: d, text: "Agile pur avec une repriorisation continue" }
+explanation:
+  correct: "Des exigences juridiques fixes et des bases d'audit appellent une intégration prédictive. Une renégociation hebdomadaire violerait la prémisse de conformité."
+  wrong:
+    b: "Une renégociation hybride d'un périmètre fixe fondé sur la loi crée un chaos d'audit."
+    c: "Un traitement réactif échoue aux échéances légales."
+    d: "Une repriorisation continue ne peut pas verrouiller une base légale."

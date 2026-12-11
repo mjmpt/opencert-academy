@@ -1,0 +1,16 @@
+id: pmp-q-0184
+exam: pmp
+lang: pt-br
+scenario: "Uma mudança é rejeitada. O solicitante argumenta alto no corredor que o projeto ignora os usuários. Nenhuma justificativa foi registrada nem compartilhada."
+question: "Qual conclusão de viabilizador de mudança é exigida?"
+options:
+  - { id: a, text: "Comunicar o status e a justificativa das decisões para que rejeições sejam entendidas e auditáveis" }
+  - { id: b, text: "Reverter a rejeição para encerrar o conflito" }
+  - { id: c, text: "Ignorar a pressão de corredor" }
+  - { id: d, text: "Reapresentar apenas a análise de impacto" }
+explanation:
+  correct: "O controle de mudanças inclui comunicar decisões. Justificativa registrada torna a rejeição governável em vez de pessoal."
+  wrong:
+    b: "Reverter sob pressão ensina governança de corredor."
+    c: "Ignorar a pressão deixa o dano à confiança sem tratamento."
+    d: "Análise sem decisão comunicada não muda nada."

@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0079
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A production line builds a custom rig in-house over several weeks."
+question: "How does this asset reach capitalisation?"
+options:
+  - { id: a, text: "Costs accumulate through production orders and settle into the asset" }
+  - { id: b, text: "A vendor invoice proposed from a purchase order capitalises it" }
+  - { id: c, text: "A manual expense posting to a regular G/L account creates it" }
+  - { id: d, text: "A legacy data transfer loads it as an opening asset" }
+answer: [a]
+explanation:
+  correct: "Acquisition from in-house production is the capitalization of goods produced by the enterprise, with costs settling from production orders into assets."
+  wrong:
+    b: "Vendor integration applies to purchased assets, not own production."
+    c: "Expense posting without an asset record would miss capitalisation entirely."
+    d: "Legacy transfer loads pre-existing assets at go live, not current production."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
+    title: "Processing Acquisitions (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Acquisition from in-house production is the capitalization", "derived from the asset value date"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

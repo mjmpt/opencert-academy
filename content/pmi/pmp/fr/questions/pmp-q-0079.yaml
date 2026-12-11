@@ -1,0 +1,16 @@
+id: pmp-q-0079
+exam: pmp
+lang: fr
+scenario: "Un projet doit choisir comment le travail sera exécuté : un fournisseur unique, des équipes internes, ou un mélange avec un transfert phasé."
+question: "Quel facteur facilitant couvre ce choix ?"
+options:
+  - { id: a, text: "Collecter et analyser des données" }
+  - { id: b, text: "Recommander une stratégie d'exécution du projet" }
+  - { id: c, text: "Évaluer les besoins, la complexité et l'ampleur du projet" }
+  - { id: d, text: "Créer le calendrier" }
+explanation:
+  correct: "Recommander une stratégie d'exécution est le facteur nommé pour la façon dont la livraison est organisée et séquencée."
+  wrong:
+    a: "L'analyse de données soutient mais ne constitue pas la décision de stratégie."
+    c: "L'évaluation informe le choix. Le choix lui-même est la stratégie d'exécution."
+    d: "Les calendriers suivent la stratégie."

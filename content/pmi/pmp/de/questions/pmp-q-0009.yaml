@@ -1,0 +1,16 @@
+id: pmp-q-0009
+exam: pmp
+lang: de
+scenario: "Zwei Ingenieure streiten in jedem Standup über einen Entwurfsansatz. Ihre Leitung vermeidet einzugreifen, damit sich das Team selbst organisieren kann, aber Fristen rutschen, während der Streit sich täglich wiederholt."
+question: "Was soll die Projektleitung tun? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Identifizieren Sie die Konfliktquelle, analysieren Sie ihren Kontext und setzen Sie eine vereinbarte Lösungsstrategie um" }
+  - { id: b, text: "Entfernen Sie eine Ingenieurin oder einen Ingenieur aus dem Team" }
+  - { id: c, text: "Eskalieren Sie sofort an den Sponsor" }
+  - { id: d, text: "Warten Sie länger. Selbstorganisation löst jeden Konflikt" }
+explanation:
+  correct: "Konflikte zu verwalten beginnt damit, Quellen zu identifizieren und den Kontext zu analysieren, und dann eine vereinbarte Lösung umzusetzen. Vermeidung lässt den Konflikt die Lieferung verbrauchen."
+  wrong:
+    b: "Entfernung vor der Diagnose bestraft ein Symptom und kann die richtige Antwort entfernen."
+    c: "Sofortige Eskalation überspringt die Lösung auf Projektebene, die die Aufgabe verlangt."
+    d: "Selbstorganisation braucht dennoch aktives Konfliktmanagement, wenn Fristen rutschen."

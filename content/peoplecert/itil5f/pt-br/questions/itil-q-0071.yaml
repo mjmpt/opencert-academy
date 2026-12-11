@@ -1,0 +1,16 @@
+id: itil-q-0071
+exam: itil5f
+lang: pt-br
+scenario: "Um copiloto de operações prevê falhas e aplica reinicializações automaticamente. As previsões estão frequentemente erradas e as reinicializações às vezes entram em ciclo. Engenheiros propõem manter a automação completa porque é mais rápida."
+question: "Qual conjunto de guardrails do ciclo de vida está correto? (Escolha uma.)"
+options:
+  - { id: a, text: "Remover humanos totalmente das decisões de reinicialização" }
+  - { id: b, text: "Limiares por confiança e impacto, filas de revisão para casos incertos, trilhas de auditoria, precisão amostrada e um interruptor de desligamento pertencente a uma pessoa nomeada" }
+  - { id: c, text: "Medir apenas a velocidade de reinicialização" }
+  - { id: d, text: "Permitir que o copiloto avalie suas próprias previsões" }
+explanation:
+  correct: "Apoios de IA incorporados em operar e dar suporte precisam de guardrails proporcionais ao impacto: limiares, revisão, auditoria, qualidade amostrada e responsabilidade pela sobreposição."
+  wrong:
+    a: "Automação completa de ações em ciclo e sujeitas a erro exporta erros do modelo para o serviço real em velocidade de máquina."
+    c: "Velocidade sem medidas de precisão e impacto recompensa ação prejudicial."
+    d: "Autoavaliação não pode detectar erro sistemático do modelo. Amostragem independente é necessária."

@@ -1,0 +1,16 @@
+id: pmp-q-0155
+exam: pmp
+lang: fr
+scenario: "Un projet se termine à la date planifiée alors que les critères d'acceptation ne sont pas satisfaits. Le commanditaire signe sous la pression de l'échéance."
+question: "Quelle discipline de clôture a été enfreinte ?"
+options:
+  - { id: a, text: "Obtenir l'approbation des parties prenantes (ce qui s'est produit)" }
+  - { id: b, text: "Déterminer des critères pour clore avec succès le projet ou la phase avant de conclure les activités de clôture" }
+  - { id: c, text: "Conclure l'approvisionnement et les finances" }
+  - { id: d, text: "Tenir une rétrospective" }
+explanation:
+  correct: "La détermination des critères de clôture est explicite et préalable. Une clôture guidée par la date sans critères convertit la pression du calendrier en un faux achèvement."
+  wrong:
+    a: "Une approbation non informée par des critères est une signature, pas une gouvernance de clôture."
+    c: "Une clôture financière d'une phase non acceptée verrouille des pertes."
+    d: "Des rétrospectives ne remplacent pas des critères d'acceptation."

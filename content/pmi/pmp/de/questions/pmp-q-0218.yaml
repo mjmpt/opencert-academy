@@ -1,0 +1,16 @@
+id: pmp-q-0218
+exam: pmp
+lang: de
+scenario: "Externe Prüfung wird bei der Initiierung durchgeführt und in einem Bericht zusammengefasst. Niemand verantwortet laufende Umgebungsbeobachtung während der Ausführung."
+question: "Welche Befähigerlücke zeigt sich in Monat acht? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Wirkung einmal bewerten" }
+  - { id: b, text: "Backlog bei der Planung priorisieren" }
+  - { id: c, text: "Prüfen Sie die externe Umgebung kontinuierlich auf Wirkungen auf Umfang und Backlog" }
+  - { id: d, text: "Überblicken Sie Änderungen bei der Initiierung" }
+explanation:
+  correct: "Kontinuierliche Prüfung ist der fortlaufende Befähiger. Momentaufnahmen nur bei der Initiierung zerfallen genau so, wie das Szenario zeigt."
+  wrong:
+    a: "Einmalige Bewertung kann sich bewegende Umgebungen nicht verfolgen."
+    b: "Priorisierung bei der Planung verfällt ohne Prüfung."
+    d: "Die Initiierungserhebung geschah. Eigentümerschaft für Aktualität nicht."

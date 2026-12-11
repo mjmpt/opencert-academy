@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0004
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A report shows the same incident in a development count and a production count with different totals for the same filter."
+question: "What is the correct interpretation?"
+options:
+  - { id: a, text: "One instance is broken and must be restarted" }
+  - { id: b, text: "The filter is applied twice in production and must be raised as a platform defect" }
+  - { id: c, text: "Counts converge after the next clone automatically" }
+  - { id: d, text: "Counts differ because instances hold different data, so each count describes only its own instance" }
+answer: [d]
+explanation:
+  correct: "Each instance holds its own records, so identical filters legitimately return instance specific counts."
+  wrong:
+    a: "Different totals alone do not prove a fault. Data differs by design."
+    b: "Filters apply once per query. The difference comes from stored data."
+    c: "Cloning is a deliberate overwrite action, not automatic convergence."
+sources:
+  - url: https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554
+    title: "CSA Mainline Exam Blueprint KB0011554 (ServiceNow Learning)"
+    checked: 2026-12-11
+    expect: ["Certified System Administrator", "Mainline Exam Blueprint"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/capabilities-bundle-landingpage.html
+    title: "Extend ServiceNow AI Platform capabilities (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Extend the ServiceNow AI Platform with additional applications and features", "Manage the Configuration Management Database (CMDB)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

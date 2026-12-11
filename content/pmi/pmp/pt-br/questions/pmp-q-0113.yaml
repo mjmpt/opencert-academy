@@ -1,0 +1,16 @@
+id: pmp-q-0113
+exam: pmp
+lang: pt-br
+scenario: "Uma solução de entrega precisa de hospedagem interna mais dois serviços externos. As compras planejam apenas as compras externas e esquecem a aprovação da capacidade de hospedagem."
+question: "Qual viabilizador cobre a lacuna?"
+options:
+  - { id: a, text: "Selecionar tipos de contrato preferidos" }
+  - { id: b, text: "Verificar objetivos do fabricante" }
+  - { id: c, text: "Avaliar o desempenho do fabricante" }
+  - { id: d, text: "Planejar e gerenciar a estratégia de compras e desenvolver uma solução de entrega de ponta a ponta" }
+explanation:
+  correct: "Desenvolver uma solução de entrega significa que todo o caminho de provisão, interno e externo, é planejado como uma estratégia única."
+  wrong:
+    a: "Tipos de contrato vêm depois da forma da solução de entrega."
+    b: "Verificação presume que uma solução completa foi comprada."
+    c: "Avaliar desempenho não pode cobrir o que nunca foi planejado."

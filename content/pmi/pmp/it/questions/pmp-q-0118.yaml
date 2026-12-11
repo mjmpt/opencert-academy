@@ -1,0 +1,16 @@
+id: pmp-q-0118
+exam: pmp
+lang: it
+scenario: "Usando le stesse cifre, BAC 400,000, EV 170,000, AC 190,000, CPI 0.895."
+question: "Qual è l'EAC all'efficienza di costo corrente? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Circa 420,000" }
+  - { id: b, text: "400,000 esatti" }
+  - { id: c, text: "Circa 380,000" }
+  - { id: d, text: "Circa 447,000" }
+explanation:
+  correct: "L'EAC uguaglia BAC diviso CPI: 400,000 / 0.895 è circa 447,000. L'efficienza corrente proietta uno sforamento di circa 47,000."
+  wrong:
+    a: "BAC più CV gestisce male il compounding dell'efficienza."
+    b: "BAC esatto assume che il CPI torni a 1.0 senza azione dichiarata."
+    c: "Quella cifra assume che lo sforamento sparisca senza base."

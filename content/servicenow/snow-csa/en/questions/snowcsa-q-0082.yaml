@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0082
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A browser script needs to hide a field instantly when a category changes."
+question: "Which API and context are correct?"
+options:
+  - { id: a, text: "Client script using g_form form APIs in the browser" }
+  - { id: b, text: "Server business rule calling table APIs from the browser console" }
+  - { id: c, text: "Scheduled job hiding the field on every record in the table" }
+  - { id: d, text: "Transform map script evaluated during the next import" }
+answer: [a]
+explanation:
+  correct: "Client scripts run JavaScript on the client for form events, using GlideForm APIs."
+  wrong:
+    b: "Server rules cannot execute in the browser or react instantly to typing."
+    c: "Scheduled jobs act on stored data over time, not live form pixels."
+    d: "Transform scripts run during imports, not interactive form use."
+sources:
+  - url: https://www.servicenow.com/docs/r/api-reference/scripts/client-scripts.html
+    title: "Client scripts (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["run JavaScript on the client"]
+  - url: https://www.servicenow.com/docs/r/application-development/business-rules-and-script-includes.html
+    title: "Business rules and script includes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["server-side scripts that execute during CRUD (create, read, update, delete) operations on records", "reusable server-side JavaScript functions or classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

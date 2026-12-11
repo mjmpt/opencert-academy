@@ -1,0 +1,37 @@
+---
+id: cka-q-0089
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Control plane pods in kube-system have no Deployment owners."
+question: "Why do they differ from workload pods?"
+options:
+  - { id: a, text: "They run outside kubelet management by systemd only" }
+  - { id: b, text: "They are static pods defined by kubelet node manifests in /etc/kubernetes/manifests" }
+  - { id: c, text: "They are Jobs recreated by controllers" }
+  - { id: d, text: "They run on a separate management cluster" }
+answer: [b]
+explanation:
+  correct: "kubeadm control plane components run as kubelet static mirror pods from node manifest files."
+  wrong:
+    a: "Kubelet manages static pods directly on control plane nodes."
+    c: "Jobs do not define long lived control components here."
+    d: "Static pods live in the same cluster kube-system namespace."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

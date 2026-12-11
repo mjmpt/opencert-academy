@@ -1,0 +1,16 @@
+id: pmp-q-0016
+exam: pmp
+lang: it
+scenario: "Un nuovo membro del team chiede come i conflitti dovrebbero essere gestiti in questo progetto."
+question: "A quale artefatto il responsabile del progetto dovrebbe puntare per primo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La charter di progetto" }
+  - { id: b, text: "Le regole di base concordate e i principi dei conflitti comunicati al team" }
+  - { id: c, text: "Il registro dei rischi" }
+  - { id: d, text: "Le sole note della retrospettiva del mese scorso" }
+explanation:
+  correct: "Regole di base e principi dei conflitti comunicati sono il riferimento operativo per gestire i disaccordi."
+  wrong:
+    a: "Le charter autorizzano il progetto. Raramente governano i conflitti in riunione."
+    c: "I rischi elencano minacce. Non fissano norme di comportamento."
+    d: "Le retrospettive aiutano, ma i principi concordati vengono per primi."

@@ -1,0 +1,16 @@
+id: pmp-q-0144
+exam: pmp
+lang: de
+scenario: "Analyse zeigt einen Termin Leistungsindex von 0.85. Das Team reagiert, indem es jede Tätigkeit gleich verdichtet, einschließlich nicht kritischer mit Puffer."
+question: "Welche Reaktion zur Terminanalyse ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Analysieren Sie die Terminabweichung auf dem kritischen Pfad und stellen Sie dort wieder her, während Sie Puffer explizit verwalten" }
+  - { id: b, text: "Alles gleich zu verdichten ist am fairsten" }
+  - { id: c, text: "Ignorieren Sie den Termin Leistungsindex, weil agile Teams sich selbst organisieren" }
+  - { id: d, text: "Baselinen Sie neu, um die Abweichung zu löschen" }
+explanation:
+  correct: "Terminabweichung zu analysieren zielt auf den kritischen Pfad. Gleiche Verdichtung verschwendet Ressourcen auf Puffer Tätigkeiten und fügt oft Risiko hinzu."
+  wrong:
+    b: "Gleiche Verdichtung verbrennt Budget, ohne den Meilenstein zu bewegen."
+    c: "Ein Termin Leistungsindex von 0.85 ist ein Governance Signal, das Erholungsanalyse verlangt."
+    d: "Neu zu baselinen, um Abweichung zu löschen, zerstört die Messung."

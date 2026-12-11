@@ -1,0 +1,15 @@
+id: pmp-q-0157
+exam: pmp
+lang: fr
+scenario: "Une clôture de phase est exécutée correctement pour la première fois sur un programme."
+question: "Quelles deux activités appartiennent à la conclusion de la clôture ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Conclure l'approvisionnement, les finances et la clôture des ressources par rapport aux dossiers" }
+  - { id: b, text: "Lancer en silence le périmètre de la phase suivante" }
+  - { id: c, text: "Supprimer des artefacts de travail pour économiser le stockage" }
+  - { id: d, text: "Des retours d'expérience finaux et une synthèse de rétrospective classés pour les phases futures" }
+explanation:
+  correct: "Conclure une clôture inclut explicitement les retours d'expérience et les rétrospectives plus la conclusion de l'approvisionnement, des finances et des ressources. Des démarrages silencieux de la phase suivante sautent la gouvernance, et une suppression détruit des preuves d'audit."
+  wrong:
+    b: "Une continuation silencieuse contourne la gouvernance de phase."
+    c: "Une suppression brise la traçabilité."

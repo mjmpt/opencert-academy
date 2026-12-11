@@ -1,0 +1,16 @@
+id: pmp-q-0069
+exam: pmp
+lang: it
+scenario: "Il reporting consuma il trenta percento della capacità del team producendo presentazioni che nessuno apre, mentre le decisioni reali avvengono in chiamate non tracciate."
+question: "Quale correzione segue l'ECO? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Comprendere i requisiti di reporting, creare report allineati alle decisioni davvero prese e supportare la governance con il registro decisioni come record" }
+  - { id: b, text: "Cancellare tutto il reporting" }
+  - { id: c, text: "Spostare la produzione delle presentazioni all'ufficio dello sponsor" }
+  - { id: d, text: "Produrre presentazioni più velocemente con modelli" }
+explanation:
+  correct: "La gestione della comunicazione allinea i report ai requisiti e alle decisioni di governance. Il reporting teatro di attività dovrebbe essere sostituito da record degni di decisione che le persone usano."
+  wrong:
+    b: "Cancellare il reporting rimuove del tutto le prove di governance."
+    c: "Spostare la produzione non corregge il disallineamento dei contenuti."
+    d: "Teatro più veloce è ancora teatro."

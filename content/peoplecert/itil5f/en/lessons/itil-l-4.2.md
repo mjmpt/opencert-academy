@@ -67,7 +67,7 @@ Apply all seven principles to the invoice matching decision and write the sequen
 
 ```text
 focus on value: trusted saved effort
-destart where you are: current checks inventoried
+start where you are: current checks inventoried
 iterate: pilot one family, feedback first
 visibility: measures shared with audit and suppliers
 holistic: payment risk and month end included

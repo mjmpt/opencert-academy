@@ -1,0 +1,16 @@
+id: pmp-q-0164
+exam: pmp
+lang: de
+scenario: "Eine Governanceprüfung findet, Richtlinien existieren, aber niemand kann die aktuellen Versionen finden. Teams folgen heruntergeladenen Kopien verschiedener Jahrgänge."
+question: "Welcher Governancebefähiger versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Errichten Sie Governance durch organisatorische Prozessvermögen, die kontrolliert, aktuell und zugänglich sind" }
+  - { id: b, text: "Definieren Sie Erfolgsmaße" }
+  - { id: c, text: "Skizzieren Sie Eskalationsschwellen" }
+  - { id: d, text: "Berichten Sie den Projektstatus" }
+explanation:
+  correct: "Governance über organisatorische Prozessvermögen verlangt kontrollierte aktuelle Vermögen. Veraltete Kopien bedeuten, das Governancesystem existiert in nutzbarer Form tatsächlich nicht."
+  wrong:
+    b: "Maße können Entscheidungen nicht regieren, die Teams nicht finden können."
+    c: "Schwellen in verlorenen Dokumenten eskalieren nichts."
+    d: "Statusberichterstattung beschreibt Drift. Vermögenssteuerung verhindert sie."

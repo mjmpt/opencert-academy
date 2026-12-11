@@ -1,0 +1,16 @@
+id: pmp-q-0160
+exam: pmp
+lang: pt-br
+scenario: "Recursos são liberados no dia seguinte à entrada em operação. A equipe receptora de operações descobre que as únicas pessoas que entendem a configuração agora estão em outros projetos."
+question: "Qual viabilizador de encerramento foi mal tratado?"
+options:
+  - { id: a, text: "Validar a prontidão para transição, incluindo continuidade de conhecimento e pessoal, antes de concluir e liberar recursos" }
+  - { id: b, text: "Concluir contas financeiras mais rápido" }
+  - { id: c, text: "Obter aprovação de conclusão mais cedo" }
+  - { id: d, text: "Arquivar lições aprendidas mais cedo" }
+explanation:
+  correct: "Validar prontidão inclui continuidade humana. Liberar prematuramente abandona as operações exatamente como as verificações de transição existem para evitar."
+  wrong:
+    b: "Velocidade financeira não transfere capacidade."
+    c: "Aprovar mais cedo sem prontidão piora o abandono."
+    d: "Arquivar lições não dota as operações de pessoal."

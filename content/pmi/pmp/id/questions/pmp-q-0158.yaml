@@ -1,0 +1,16 @@
+id: pmp-q-0158
+exam: pmp
+lang: id
+scenario: "Persetujuan pemangku kepentingan atas penyelesaian diminta. Separuh penyetuju tidak pernah melihat hasil penerimaan."
+question: "Langkah penutupan mana harus mendahului permintaan tanda tangan?"
+options:
+  - { id: a, text: "Biarkan manajer proyek menyatakan penyelesaian sendiri" }
+  - { id: b, text: "Tutup pengadaan dulu" }
+  - { id: c, text: "Sajikan bukti penyelesaian terhadap kriteria agar persetujuan terinformasi, lalu peroleh persetujuan pemangku kepentingan" }
+  - { id: d, text: "Kumpulkan tanda tangan dulu untuk hemat waktu" }
+explanation:
+  correct: "Memperoleh persetujuan berarti penyetuju menilai bukti terhadap kriteria. Memanen tanda tangan tanpa bukti adalah teater."
+  wrong:
+    a: "Atestasi diri menghilangkan tata kelola pemangku kepentingan."
+    b: "Penutupan pengadaan tidak menginformasi penerimaan layanan."
+    d: "Tanda tangan sebelum bukti mengunci penerimaan tak terinformasi."

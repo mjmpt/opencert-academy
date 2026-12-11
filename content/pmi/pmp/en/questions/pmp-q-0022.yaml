@@ -1,0 +1,37 @@
+---
+id: pmp-q-0022
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cross-functional team includes a data scientist, a support lead, and two developers new to the domain. Early plans ignore the support lead's incident patterns."
+question: "Which leadership behaviour corrects this?"
+options:
+  - { id: a, text: "Ask the support lead to submit tickets instead" }
+  - { id: b, text: "Simplify the team to developers only" }
+  - { id: c, text: "Support the team's varied experiences, skills, and perspectives by actively drawing each discipline into decisions" }
+  - { id: d, text: "Defer to the majority discipline" }
+answer: [c]
+explanation:
+  correct: "Valuing varied experience is an explicit enabler. Actively drawing disciplines into decisions captures incident knowledge before design commits."
+  wrong:
+    a: "Ticket submission is slower and weaker than participation."
+    b: "Removing disciplines destroys the coverage the project needs."
+    d: "Majority rule wastes minority expertise that the project paid for."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0087
+exam: pmp
+lang: fr
+scenario: "Une décomposition du périmètre pour un système de clinique s'arrête au niveau des départements. Des estimations de travail à cette altitude sont inutiles."
+question: "Quel facteur facilitant est incomplet ?"
+options:
+  - { id: a, text: "Gérer l'approvisionnement" }
+  - { id: b, text: "Décomposer le périmètre en composantes gérables" }
+  - { id: c, text: "Définir le périmètre" }
+  - { id: d, text: "Obtenir l'accord" }
+explanation:
+  correct: "Décomposer le périmètre jusqu'à des composantes gérables et estimables est le facteur. Des boîtes au niveau des départements ne peuvent être ni estimées ni assignées."
+  wrong:
+    a: "L'approvisionnement suit une définition gérable du périmètre."
+    c: "La définition a eu lieu largement. La profondeur de décomposition est la lacune."
+    d: "S'entendre sur un périmètre vague convient le vague."

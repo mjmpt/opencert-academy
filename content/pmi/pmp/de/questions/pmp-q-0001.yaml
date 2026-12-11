@@ -1,0 +1,16 @@
+id: pmp-q-0001
+exam: pmp
+lang: de
+scenario: "Ein Projekt zur Krankenhaus Terminplanung hat drei Foliensätze im Umlauf. Der Sponsor definiert Erfolg als weniger Leertermine, Klinikleitungen als kürzere Telefonwarteschlangen und Chirurginnen und Chirurgen als geschützte Operationszeit. Eine vorgeschlagene Funktion zur Selbstbuchung spaltet die Lenkungsgruppe."
+question: "Was soll die Projektleitung zuerst tun, um eine gemeinsame Vision zu entwickeln? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Schreiben Sie mit wichtigen Stakeholdern eine gemeinsame Visionsaussage, prüfen Sie sie an anstehenden Entscheidungen und halten Sie sie aktuell, wenn sich Prioritäten verschieben" }
+  - { id: b, text: "Übernehmen Sie den Foliensatz des Sponsors als Vision, weil der Sponsor das Projekt finanziert" }
+  - { id: c, text: "Befragen Sie die Teams und mitteln Sie die drei Definitionen zu einem Kompromisssatz" }
+  - { id: d, text: "Starten Sie die Buchungsfunktion und lassen Sie die Nutzung die Vision beweisen" }
+explanation:
+  correct: "Eine gemeinsame Vision wird mit wichtigen Stakeholdern aufgebaut, gefördert, aktuell gehalten und an aktuellen Entscheidungen geprüft. Gemeinsame Eigentümerschaft schlägt einen Foliensatz einer einzelnen Partei oder einen gemittelten Kompromiss."
+  wrong:
+    b: "Die Autorität des Sponsors zählt, aber eine aus einem Foliensatz auferlegte Vision wird nicht geteilt und steuert umstrittene Entscheidungen nicht."
+    c: "Definitionen zu mitteln verbirgt den Konflikt, statt zu klären, was Erfolg bedeutet."
+    d: "Merkmale vor der Ausrichtung zu starten gibt Geld für eine umstrittene Richtung aus."

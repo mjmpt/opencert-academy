@@ -1,0 +1,16 @@
+id: pmp-q-0021
+exam: pmp
+lang: fr
+scenario: "L'équipe dit au responsable de projet que la pression du commanditaire pour un raccourci produira des défauts dont elle sera blâmée. Le responsable doit porter ceci vers le haut."
+question: "Quel facteur facilitant est exercé ?"
+options:
+  - { id: a, text: "Résoudre les problèmes pour l'équipe en silence" }
+  - { id: b, text: "Déterminer un style de leadership" }
+  - { id: c, text: "Établir des rôles clairs" }
+  - { id: d, text: "Représenter la voix de l'équipe" }
+explanation:
+  correct: "Représenter la voix de l'équipe auprès des parties prenantes est un facteur facilitant explicite, y compris des messages de risque malvenus."
+  wrong:
+    a: "Corriger en silence cache un problème de gouvernance."
+    b: "Le choix de style est interne. Cet acte est une représentation ascendante."
+    c: "La clarté des rôles ne porte pas le message."

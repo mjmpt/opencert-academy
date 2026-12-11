@@ -1,0 +1,16 @@
+id: pmp-q-0018
+exam: pmp
+lang: de
+scenario: "Konflikt kehrt trotz zweier moderierter Lösungen zum selben Thema wieder. Wurzeldaten zeigen, der wirkliche Treiber ist ein unterbesetzter Prüfschritt, von dem beide Seiten abhängen."
+question: "Was soll die Projektleitung schließen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Hören Sie auf zu moderieren, weil es nicht wirkt" }
+  - { id: b, text: "Eskalieren Sie denselben Streit unverändert erneut" }
+  - { id: c, text: "Das Team braucht stärkere Persönlichkeiten" }
+  - { id: d, text: "Der sichtbare Konflikt ist ein Symptom. Behandeln Sie den Kapazitätstreiber und behalten Sie eine Lösungsstrategie für die Oberflächenstreitigkeiten" }
+explanation:
+  correct: "Kontextanalyse unterscheidet Symptom und Treiber. Die Prüfungskapazität zu beheben entfernt den wiederkehrenden Auslöser, während normale Konfliktbehandlung fortbesteht."
+  wrong:
+    a: "Moderation enthielt Symptome. Die Lektion ist, auch Treiber zu beheben."
+    b: "Eskalation ohne neue Analyse zu wiederholen wiederholt das Versagen."
+    c: "Persönlichkeitsrahmung verfehlt die strukturelle Ursache."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0031
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Unassigned cases sit with absent agents while the team queue looks empty."
+question: "Which routing practice fixes visibility?"
+options:
+  - { id: a, text: "Route unassigned work to queues with member alerts" }
+  - { id: b, text: "Assign new cases directly to named individuals" }
+  - { id: c, text: "Hide unowned cases from list views" }
+  - { id: d, text: "Require managers to remember backlogs" }
+answer: [a]
+explanation:
+  correct: "Queues hold unowned work visibly and alert members. Direct personal assignment hides backlog behind absences."
+  wrong:
+    b: "Direct assignment to absent people is the fault pattern described."
+    c: "Hiding unowned cases removes the visibility the queue must provide."
+    d: "Memory based backlog tracking fails exactly during absences and surges."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

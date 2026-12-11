@@ -1,0 +1,16 @@
+id: pmp-q-0211
+exam: pmp
+lang: fr
+scenario: "L'évaluation d'impact détermine que le personnel financier a besoin de deux semaines de fonctionnement parallèle, sinon la clôture de fin de mois échoue."
+question: "Que doit-il advenir du projet ?"
+options:
+  - { id: a, text: "Raccourcir le fonctionnement parallèle à un jour pour la pureté du calendrier" }
+  - { id: b, text: "Déterminer des actions requises depuis l'évaluation d'impact et intégrer le fonctionnement parallèle aux plans" }
+  - { id: c, text: "Ignorer la finance parce que le système est prêt" }
+  - { id: d, text: "Demander à la finance d'absorber en silence le risque de clôture" }
+explanation:
+  correct: "Des actions requises issues d'une évaluation d'impact appartiennent au plan. Ignorer un mode d'échec de fin de mois échange une pureté de date contre une casse opérationnelle."
+  wrong:
+    a: "Un jour de fonctionnement parallèle ne peut pas valider une clôture."
+    c: "Une préparation du système sans préparation de la finance n'est pas une préparation."
+    d: "Une absorption silencieuse transfère le risque du projet à un processus critique."

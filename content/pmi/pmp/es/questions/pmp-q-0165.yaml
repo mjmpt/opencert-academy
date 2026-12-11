@@ -1,0 +1,16 @@
+id: pmp-q-0165
+exam: pmp
+lang: es
+scenario: "Un patrocinador pregunta qué significa éxito para este proyecto en términos medibles antes de liberar financiamiento de fase."
+question: "¿Qué elemento de gobernanza responde directamente? (Elija una.)"
+options:
+  - { id: a, text: "La declaración de visión" }
+  - { id: b, text: "El registro de riesgos" }
+  - { id: c, text: "El plan de comunicación" }
+  - { id: d, text: "Métricas de éxito definidas establecidas en la gobernanza del proyecto" }
+explanation:
+  correct: "Definir métricas de éxito es un habilitador de gobernanza. Las puertas de financiamiento necesitan definiciones de métricas, no aspiraciones."
+  wrong:
+    a: "La visión declara dirección. Las métricas declaran éxito medible."
+    b: "Los riesgos enumeran amenazas, no definiciones de éxito."
+    c: "Los planes de comunicación distribuyen información. No definen éxito."

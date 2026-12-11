@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0071
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Bank subaccounts contain outgoing payments until value dates pass."
+question: "What completes their purpose?"
+options:
+  - { id: a, text: "Statement reconciliation matching subaccount flows to bank truth" }
+  - { id: b, text: "Deleting subaccount postings at month end" }
+  - { id: c, text: "Converting subaccounts to house banks" }
+  - { id: d, text: "Raising payment method limits" }
+answer: [a]
+explanation:
+  correct: "Bank statement reconciliation settles subaccount origins against actual bank movements at value date."
+  wrong:
+    b: "Subaccount history is reconciliation evidence retained."
+    c: "House banks model relationships above account level."
+    d: "Limits govern run inclusion, not settlement proof."
+sources:
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
+    title: "Configuring the Payment Program (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Sending company codes", "tolerance days"]
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/executing-a-payment-run
+    title: "Executing a Payment Run (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["payment documents are created", "open items are cleared"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0217
+exam: pmp
+lang: fr
+scenario: "Une surveillance réglementaire identifie trois changements à venir. La capacité du backlog couvre une replanification pour un seul ce trimestre."
+question: "Comment le responsable doit-il choisir ?"
+options:
+  - { id: a, text: "Ordre alphabétique par nom de réglementation" }
+  - { id: b, text: "Premier publié, premier servi sans égard à l'impact" }
+  - { id: c, text: "Différer les trois au trimestre prochain" }
+  - { id: d, text: "Évaluer et prioriser l'impact sur le périmètre et le backlog par conséquence et échéance, puis séquencer les réponses" }
+explanation:
+  correct: "Prioriser l'impact sur le périmètre et le backlog est explicite. Un ordre par conséquence et échéance alloue correctement une capacité rare de replanification."
+  wrong:
+    a: "Un ordre alphabétique est arbitraire."
+    b: "Un ordre de publication ignore la conséquence."
+    c: "Un report uniforme enfreint le devoir le plus proche."

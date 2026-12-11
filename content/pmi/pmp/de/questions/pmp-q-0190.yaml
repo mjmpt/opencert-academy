@@ -1,0 +1,15 @@
+id: pmp-q-0190
+exam: pmp
+lang: de
+scenario: "Ein Programmvorstand prüft sein Hindernisseprotokoll mit neunzehn offenen Punkten und keinen Prioritäten."
+question: "Welche zwei Praktiken managen Hindernisse am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Listen Sie jede Belästigung mit gleichem Gewicht auf" }
+  - { id: b, text: "Halten Sie das Protokoll privat für das Lieferteam" }
+  - { id: c, text: "Bewerten Sie die Wirkung und heben Sie die wenigen Hindernisse hervor, die Ziele bedrohen, mit benannten Eingriffsverantwortlichen" }
+  - { id: d, text: "Bewerten Sie offene Hindernisse in festem Rhythmus neu und schließen Sie nur bei verifizierter Beseitigung" }
+explanation:
+  correct: "Wirkungsbasierte Hervorhebung mit Verantwortlichen plus rhythmisierte Neubewertung ist die Disziplin. Auflistung mit gleichem Gewicht und private Protokolle begraben kritische Blocker."
+  wrong:
+    a: "Gleiche Gewichtung verbirgt die kritischen Wenigen."
+    b: "Private Protokolle verhindern Zusammenarbeit der Stakeholder an der Lösung."

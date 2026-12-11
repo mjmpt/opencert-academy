@@ -1,0 +1,16 @@
+id: pmp-q-0205
+exam: pmp
+lang: id
+scenario: "Tinjauan pelajaran terpetik mengidentifikasi rapat status vendor membuang dua hari bulanan. Pembaruan proses menghapus satu rapat dan delegasikan pelaporan async. Hemat terukur kuartal berikutnya."
+question: "Rantai fasilitator mana ditunjukkan?"
+options:
+  - { id: a, text: "Selenggarakan retrospektif" }
+  - { id: b, text: "Ajukan pelajaran" }
+  - { id: c, text: "Sajikan pelajaran di penutupan" }
+  - { id: d, text: "Manfaatkan pelajaran terpetik menjadi proses diperbarui, dengan efek terukur memberi makan aset organisasional" }
+explanation:
+  correct: "Rantai penuh adalah pemanfaatan: pelajaran ke perubahan proses ke efek terukur ke pembaruan aset."
+  wrong:
+    a: "Retrospektif sendiri tidak mengubah proses mana pun."
+    b: "Pengajuan menyimpan wawasan tanpa menerapkannya."
+    c: "Presentasi mengkomunikasikan. Pemanfaatan memperbaiki."

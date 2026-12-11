@@ -1,0 +1,16 @@
+id: pmp-q-0181
+exam: pmp
+lang: fr
+scenario: "Un changement approuvé altère le périmètre et le calendrier, mais les documents du projet montrent toujours l'ancienne base de référence. Les rapports contredisent la réalité de livraison."
+question: "Quel facteur facilitant manque ?"
+options:
+  - { id: a, text: "Exécuter le contrôle des changements" }
+  - { id: b, text: "Communiquer le statut des changements" }
+  - { id: c, text: "Mettre en œuvre le changement" }
+  - { id: d, text: "Mettre à jour la documentation du projet pour refléter les changements approuvés" }
+explanation:
+  correct: "Mettre à jour la documentation pour refléter des changements est explicite. Des documents périmés rendent fausse chaque décision en aval."
+  wrong:
+    a: "Le contrôle l'a approuvé. La documentation n'a jamais rattrapé."
+    b: "Une communication de statut depuis des documents périmés désinforme."
+    c: "Une mise en œuvre sans mise à jour documentaire fait diverger le plan de la réalité."

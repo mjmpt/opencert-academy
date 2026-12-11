@@ -1,0 +1,16 @@
+id: pmp-q-0091
+exam: pmp
+lang: id
+scenario: "Backlog memadukan harus regulasi dengan tambahan menyenangkan. Kapasitas langka. Umpan balik pemangku kepentingan mengatakan tambahan mendorong adopsi sementara harus mendorong kepatuhan."
+question: "Bagaimana prioritisasi harus berjalan?"
+options:
+  - { id: a, text: "Harus saja, adopsi dikesampingkan" }
+  - { id: b, text: "Urutan FIFO berdasarkan usia tiket" }
+  - { id: c, text: "Prioritaskan pekerjaan berdasarkan nilai dan umpan balik pemangku kepentingan melintasi nilai kepatuhan dan adopsi keduanya" }
+  - { id: d, text: "Tambahan dulu karena kesenangan pengguna selalu menang" }
+explanation:
+  correct: "Pengiriman berbasis nilai memprioritaskan berdasarkan nilai dengan umpan balik pemangku kepentingan, menimbang kelangsungan kepatuhan dan nilai adopsi bersama."
+  wrong:
+    a: "Harus saja berisiko produk patuh diadopsi tidak ada."
+    b: "Urutan usia mengabaikan nilai seluruhnya."
+    d: "Kesenangan dulu berisiko kegagalan regulasi."

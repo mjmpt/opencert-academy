@@ -1,0 +1,16 @@
+id: pmp-q-0013
+exam: pmp
+lang: fr
+scenario: "Deux testeurs argumentent pour savoir si un défaut est de gravité un ou deux. Leur désaccord retarde le triage d'un candidat de version."
+question: "Quel est le meilleur premier pas ?"
+options:
+  - { id: a, text: "Analyser le contexte par rapport aux définitions de défaut et chercher une résolution convenue en utilisant les critères de gravité" }
+  - { id: b, text: "Demander au commanditaire de le classer" }
+  - { id: c, text: "Reporter le triage à la semaine prochaine" }
+  - { id: d, text: "Laisser le testeur le plus bruyant décider" }
+explanation:
+  correct: "Le contexte ici est les définitions convenues de gravité. Les appliquer donne une voie de résolution convenue et débloque le triage."
+  wrong:
+    b: "Les commanditaires ne devraient pas classer des défauts routiniers."
+    c: "Un report ne protège personne et retarde la version."
+    d: "Le volume n'est pas un critère."

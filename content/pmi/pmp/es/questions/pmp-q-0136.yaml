@@ -1,0 +1,16 @@
+id: pmp-q-0136
+exam: pmp
+lang: es
+scenario: "Las tareas A(3d), B(2d después de A), C(5d después de A), D(2d después de B y C) forman una red."
+question: "¿Cuál es la longitud de la ruta crítica? (Elija una.)"
+options:
+  - { id: a, text: "7 días vía A-B-D" }
+  - { id: b, text: "10 días vía A-C-D" }
+  - { id: c, text: "12 días vía A-B-C-D" }
+  - { id: d, text: "5 días, la tarea única más larga" }
+explanation:
+  correct: "La ruta A-C-D suma 3+5+2 = 10 días. La ruta A-B-D suma 3+2+2 = 7 días. La ruta más larga sin margen A-C-D es la crítica."
+  wrong:
+    a: "A-B-D es 7 días y porta margen."
+    c: "B y C son paralelas tras A, por lo cual las duraciones no se suman en una ruta única."
+    d: "La ruta crítica es la cadena de dependencias más larga, no la tarea más larga."

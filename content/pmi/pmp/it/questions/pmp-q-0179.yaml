@@ -1,0 +1,16 @@
+id: pmp-q-0179
+exam: pmp
+lang: it
+scenario: "Una richiesta di modifica arriva via posta al responsabile del progetto senza analisi dell'impatto. Il responsabile la approva verbalmente in corridoio."
+question: "Quale abilitante di controllo modifiche fu violato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Implementare rapidamente le modifiche approvate" }
+  - { id: b, text: "Eseguire il processo di controllo modifiche: valutare l'impatto, ottenere approvazione appropriata e registrare la decisione" }
+  - { id: c, text: "Comunicare lo stato delle modifiche proposte" }
+  - { id: d, text: "Aggiornare la documentazione dopo l'implementazione" }
+explanation:
+  correct: "Eseguire il processo di controllo modifiche è il primo abilitante. L'approvazione in corridoio aggira valutazione dell'impatto e autorità registrata."
+  wrong:
+    a: "La velocità di implementazione non legittima l'aggiramento."
+    c: "Comunicare una modifica non valutata diffonde il difetto."
+    d: "Documentare dopo registra un fatto compiuto."

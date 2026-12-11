@@ -1,0 +1,37 @@
+---
+id: pmp-q-0081
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A programme has predictive infrastructure work and agile feature work. Leadership demands one uniform approach for simplicity across both."
+question: "What does the ECO support instead?"
+options:
+  - { id: a, text: "Recommend development approaches per component inside one integrated plan, with consolidated dependencies and value checks" }
+  - { id: b, text: "Uniform agile for everything" }
+  - { id: c, text: "No integrated plan, two separate worlds" }
+  - { id: d, text: "Uniform predictive for everything" }
+answer: [a]
+explanation:
+  correct: "The ECO expects approach recommendation by component characteristics within an integrated plan. Uniformity trades simplicity theatre for misfit delivery."
+  wrong:
+    b: "Agile uniformity cannot baseline regulated infrastructure."
+    c: "Separate worlds lose dependency and value integration."
+    d: "Predictive uniformity strangles volatile feature discovery."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

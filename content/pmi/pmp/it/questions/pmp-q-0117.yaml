@@ -1,0 +1,16 @@
+id: pmp-q-0117
+exam: pmp
+lang: it
+scenario: "Il lavoro mostra CPI 0.89 e SPI 0.89 al mese cinque su un budget di 400,000, EV 170,000, AC 190,000."
+question: "Qual è la lettura corretta di queste varianze? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Oltre costo, CV negativa, e indietro sulla programmazione, SV negativa; a questa efficienza la previsione sfora" }
+  - { id: b, text: "In linea perché EV è positivo" }
+  - { id: c, text: "Conta solo la programmazione, la varianza di costo è rumore" }
+  - { id: d, text: "Avanti sulla programmazione e sotto budget" }
+explanation:
+  correct: "La CV è EV meno AC uguaglia negativo 20,000. La SV è EV meno PV, 190,000 pianificato, uguaglia negativo 20,000. Entrambe le varianze sono avverse e CPI 0.89 prevede sforamento."
+  wrong:
+    b: "Il solo EV positivo non dice nulla sull'efficienza."
+    c: "La varianza di costo è un segnale primario di previsione."
+    d: "Entrambi gli indici sotto 1.0 significano oltre costo e indietro."

@@ -1,0 +1,16 @@
+id: pmp-q-0089
+exam: pmp
+lang: it
+scenario: "L'accordo sull'ambito fu raggiunto verbalmente in una riunione direttiva. Sei settimane dopo ciascuna parte ricorda un accordo diverso e il lavoro si duplica."
+question: "Quale pratica di ambito è fallita? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Registrare l'ambito concordato così che scomposizione, stime e controllo modifiche condividano un riferimento unico" }
+  - { id: b, text: "Fidarsi degli accordi verbali tra persone senior" }
+  - { id: c, text: "Scomporre l'ambito prima di definirlo" }
+  - { id: d, text: "Definire l'ambito solo in conversazione" }
+explanation:
+  correct: "L'accordo deve essere registrato rispetto a un ambito definito. L'accordo solo verbale decade immediatamente in memorie divergenti."
+  wrong:
+    b: "La seniority non previene la divergenza di memoria."
+    c: "Scomporre prima della definizione struttura la nebbia."
+    d: "La conversazione non definisce nulla di duraturo."

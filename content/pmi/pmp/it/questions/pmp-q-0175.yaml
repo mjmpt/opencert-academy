@@ -1,0 +1,16 @@
+id: pmp-q-0175
+exam: pmp
+lang: it
+scenario: "Le prove di conformità sono disperse: certificati in posta, risultati test in un disco condiviso, record di formazione su carta. Un audit arriva tra dieci giorni."
+question: "Quale completamento abilitante è necessario? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Analizzare le conseguenze del fallimento in audit" }
+  - { id: b, text: "Usare metodi a supporto della conformità: raccolta controllata di prove rispetto a requisiti classificati, estensione misurata della conformità" }
+  - { id: c, text: "Raccogliere freneticamente documenti nella settimana due" }
+  - { id: d, text: "Classificare di nuovo le categorie" }
+explanation:
+  correct: "Metodi di supporto e misurazione dell'estensione della conformità trasformano artefatti dispersi in prove verificabili. Raccogliere freneticamente senza classificazione fallisce ancora la logica di audit."
+  wrong:
+    a: "L'analisi delle conseguenze motiva. I metodi consegnano la conformità."
+    c: "Raccogliere senza struttura riproduce la dispersione in una cartella."
+    d: "Le categorie erano già classificate. Manca il controllo delle prove."

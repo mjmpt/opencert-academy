@@ -1,0 +1,37 @@
+---
+id: pmp-q-0027
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Release quality improves after the manager starts solving every technical problem personally. The team's own problem solving atrophies and absence of the manager halts work."
+question: "Which enabler was neglected?"
+options:
+  - { id: a, text: "Support varied perspectives" }
+  - { id: b, text: "Give the team authority to solve problems within clear boundaries" }
+  - { id: c, text: "Represent the voice of the team" }
+  - { id: d, text: "Establish expectations at team level" }
+answer: [b]
+explanation:
+  correct: "Personal rescue undermines team authority. The team must own problem solving inside agreed boundaries, with the manager coaching rather than substituting."
+  wrong:
+    a: "Perspectives were present. They were bypassed by rescue behaviour."
+    c: "Voice representation is upward. The failure is internal dependency."
+    d: "Expectations existed. The neglected act was granting execution authority."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

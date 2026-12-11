@@ -1,0 +1,16 @@
+id: pmp-q-0124
+exam: pmp
+lang: fr
+scenario: "Le suivi des dépenses a été planifié seulement aux fins de phase. Une fuite de coûts court pendant quatre mois avant que le premier point de contrôle ne la voie."
+question: "Quel facteur facilitant a échoué ?"
+options:
+  - { id: a, text: "Planifier le suivi des dépenses tout au long du cycle de vie du projet" }
+  - { id: b, text: "Analyser les besoins financiers" }
+  - { id: c, text: "Planifier le reporting financier à la clôture" }
+  - { id: d, text: "Gérer les réserves" }
+explanation:
+  correct: "Un suivi tout au long du cycle de vie est explicite. Des points de contrôle à la fin seulement garantissent une détection tardive."
+  wrong:
+    b: "L'analyse des besoins a fixé le financement. Le rythme de suivi a échoué."
+    c: "Un reporting à la clôture est de l'archéologie."
+    d: "Les réserves étaient intactes. La fuite était invisible."

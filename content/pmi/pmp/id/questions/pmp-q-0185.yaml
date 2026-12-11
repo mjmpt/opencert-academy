@@ -1,0 +1,16 @@
+id: pmp-q-0185
+exam: pmp
+lang: id
+scenario: "Perbaikan darurat memintas kontrol perubahan setiap hari selama tiga minggu. Baseline adalah fiksi dan audit tidak dapat merekonstruksi apa terkirim."
+question: "Respons mana memulihkan kontrol tanpa menghentikan darurat?"
+options:
+  - { id: a, text: "Larang perbaikan darurat seluruhnya" }
+  - { id: b, text: "Lanjutkan pintasan dan dokumentasi di penutupan dari ingatan" }
+  - { id: c, text: "Setujui semuanya retrospektif tanpa analisis" }
+  - { id: d, text: "Eksekusi kontrol perubahan dipercepat: pemeriksaan dampak cepat, persetujuan berwenang, dan dokumentasi hari sama untuk perubahan jalur darurat" }
+explanation:
+  correct: "Lajur darurat di dalam kontrol perubahan mempertahankan kecepatan dan keterlacakan keduanya. Larangan menghentikan perbaikan diperlukan, dan rekonstruksi ingatan gagal audit."
+  wrong:
+    a: "Melarang darurat memaksa jalan pintas ke bawah tanah."
+    b: "Rekonstruksi ingatan adalah bukti tak andal."
+    c: "Persetujuan retrospektif selimut adalah pintasan dengan kosmetik kertas."

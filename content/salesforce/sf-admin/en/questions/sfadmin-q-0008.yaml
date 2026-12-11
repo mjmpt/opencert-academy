@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0008
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An executive profile sees a blank homepage while the sales profile sees dashboards on the same app."
+question: "Which layer most likely explains the difference?"
+options:
+  - { id: a, text: "Homepage assignment per app and profile combination" }
+  - { id: b, text: "A data load failure for opportunities" }
+  - { id: c, text: "Search index delays" }
+  - { id: d, text: "Currency conversion rates" }
+answer: [a]
+explanation:
+  correct: "Homepages assign per app and profile, so one profile blank beside another busy is an assignment fault."
+  wrong:
+    b: "Opportunity data faults would affect reports and lists, not only one profiles homepage."
+    c: "Search indexes affect discovery speed, not homepage component rendering."
+    d: "Conversion rates change amounts. They do not blank homepage components."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

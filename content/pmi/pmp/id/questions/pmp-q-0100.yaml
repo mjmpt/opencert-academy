@@ -1,0 +1,16 @@
+id: pmp-q-0100
+exam: pmp
+lang: id
+scenario: "Spesialis basis data tunggal terpesan 150 persen di dua proyek. Kedua proyek menemukan bentrokan minggu sama."
+question: "Fasilitator mana harus mencegah berulang?"
+options:
+  - { id: a, text: "Kelola dan optimalkan kebutuhan dan ketersediaan sumber daya antar proyek, ratakan alokasi terhadap kapasitas" }
+  - { id: b, text: "Minta spesialis bekerja lebih cepat" }
+  - { id: c, text: "Sembunyikan alokasi berlebih sampai tinjauan" }
+  - { id: d, text: "Hapus satu proyek dari portofolio" }
+explanation:
+  correct: "Mengoptimalkan kebutuhan dan ketersediaan adalah fasilitator eksplisit. Alokasi sadar kapasitas mencegah pemesanan ganda tak terlihat."
+  wrong:
+    b: "Kecepatan tidak menciptakan kapasitas."
+    c: "Penyembunyian menjamin tabrakan."
+    d: "Penghapusan portofolio tidak proporsional terhadap perbaikan alokasi."

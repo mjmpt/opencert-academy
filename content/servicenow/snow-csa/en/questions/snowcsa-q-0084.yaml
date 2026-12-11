@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0084
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A server rule must reject resolved incidents submitted by API without a resolution code."
+question: "Which placement enforces the requirement?"
+options:
+  - { id: a, text: "A client script marking the field mandatory on the form" }
+  - { id: b, text: "A UI policy hiding the field until resolved" }
+  - { id: c, text: "A before business rule on the server validating the record on every save path" }
+  - { id: d, text: "A knowledge article instructing API callers to send the code" }
+answer: [c]
+explanation:
+  correct: "Server rules execute during CRUD on all paths. Client guidance only covers interactive forms."
+  wrong:
+    a: "API submissions bypass browser scripts entirely."
+    b: "Policies guide form users and do not recheck on automated changes."
+    d: "Documentation does not enforce payload requirements."
+sources:
+  - url: https://www.servicenow.com/docs/r/api-reference/scripts/client-scripts.html
+    title: "Client scripts (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["run JavaScript on the client"]
+  - url: https://www.servicenow.com/docs/r/application-development/business-rules-and-script-includes.html
+    title: "Business rules and script includes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["server-side scripts that execute during CRUD (create, read, update, delete) operations on records", "reusable server-side JavaScript functions or classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

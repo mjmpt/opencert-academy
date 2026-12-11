@@ -1,0 +1,16 @@
+id: pmp-q-0086
+exam: pmp
+lang: es
+scenario: "A mitad del proyecto, una parte interesada solicita una característica que fue explícitamente excluida en el acuerdo. El equipo debate si es mejora o expansión."
+question: "¿Qué artefacto de alcance resuelve el debate? (Elija una.)"
+options:
+  - { id: a, text: "Solo la disponibilidad presupuestaria" }
+  - { id: b, text: "La voz más ruidosa de parte interesada" }
+  - { id: c, text: "La declaración acordada de alcance con inclusiones y exclusiones, contra la que se evalúa la solicitud" }
+  - { id: d, text: "El entusiasmo del equipo por la característica" }
+explanation:
+  correct: "El alcance acordado con exclusiones explícitas es la referencia. El entusiasmo y el presupuesto no redefinen el alcance por sí solos."
+  wrong:
+    a: "El presupuesto disponible tienta la expansión sin acuerdo."
+    b: "El volumen no es un criterio de alcance."
+    d: "El entusiasmo no es gobernanza."

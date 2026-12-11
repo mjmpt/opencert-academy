@@ -1,0 +1,16 @@
+id: pmp-q-0173
+exam: pmp
+lang: fr
+scenario: "Une plateforme de données traitera des données personnelles dans deux pays aux lois de conservation différentes. Le plan de conformité ne cite que la règle la plus stricte globalement."
+question: "Quels facteurs facilitants de conformité sont exercés ?"
+options:
+  - { id: a, text: "Appliquer partout la règle la plus stricte et arrêter l'analyse" }
+  - { id: b, text: "S'en remettre au fournisseur d'hébergement pour la conformité" }
+  - { id: c, text: "Mesurer la conformité à l'audit seulement" }
+  - { id: d, text: "Confirmer les exigences par juridiction, classer les catégories et déterminer des approches par catégorie" }
+explanation:
+  correct: "Confirmer des exigences par juridiction, les classer et choisir des méthodes par catégorie est la discipline de planification de la conformité. Une stricteur globale peut toujours manquer des devoirs propres à une catégorie."
+  wrong:
+    a: "Copier globalement la règle la plus stricte peut manquer des devoirs locaux et ajoute un coût inutile."
+    b: "Des fournisseurs ne transfèrent pas la responsabilité de la posture de conformité du projet."
+    c: "Une mesure à l'audit seulement trouve tard des manquements."

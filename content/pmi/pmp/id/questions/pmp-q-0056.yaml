@@ -1,0 +1,16 @@
+id: pmp-q-0056
+exam: pmp
+lang: id
+scenario: "Tim mengandalkan satu administrator yang sendiri mengetahui pipeline rilis. Risiko ketiadaan ditandai tetapi tidak ada yang berubah."
+question: "Tindakan mana terbaik memastikan transfer pengetahuan?"
+options:
+  - { id: a, text: "Pasangkan insinyur kedua pada rilis, rotasikan tugas, dan dokumentasikan runbook pipeline dengan latihan" }
+  - { id: b, text: "Minta administrator menulis halaman wiki suatu hari" }
+  - { id: c, text: "Larang administrator mengambil cuti" }
+  - { id: d, text: "Rekam satu video walkthrough" }
+explanation:
+  correct: "Transfer membutuhkan identifikasi pengetahuan kritis, pengumpulan melalui praktik berpasangan, dan lingkungan tempat berbagi rutin. Artefak tunggal tanpa latihan jarang mentransfer keterampilan."
+  wrong:
+    b: "Dokumentasi suatu hari tidak terjadi di bawah tekanan pengiriman."
+    c: "Larangan cuti menciptakan kerapuhan dan kebencian."
+    d: "Video saja tidak membangun kompetensi operasional."

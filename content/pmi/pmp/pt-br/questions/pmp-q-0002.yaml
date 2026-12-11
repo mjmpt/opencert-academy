@@ -1,0 +1,16 @@
+id: pmp-q-0002
+exam: pmp
+lang: pt-br
+scenario: "Seis meses após o início da implantação, uma nova diretora de clínica herda a declaração de visão, mas não sabe como ela se aplica a uma disputa de escalas. A declaração não foi revista desde o lançamento."
+question: "Qual ação melhor mantém a visão atualizada?"
+options:
+  - { id: a, text: "Pedir ao patrocinador que resolva as escalas sozinho" }
+  - { id: b, text: "Remover a declaração de visão para evitar confusão" }
+  - { id: c, text: "Reemitir as apresentações originais de lançamento a todas as clínicas" }
+  - { id: d, text: "Revisitar a visão com as partes interessadas fundamentais, ligá-la a decisões atuais como as escalas e atualizar a formulação onde a realidade mudou" }
+explanation:
+  correct: "As visões precisam ser mantidas atualizadas. Revisitar com as partes interessadas e ligar a declaração a decisões reais a mantém útil."
+  wrong:
+    a: "Escalonar sozinho não mantém uma visão compartilhada."
+    b: "Remover a visão destrói a ferramenta de coordenação em vez de mantê-la."
+    c: "Apresentações antigas repetem a formulação desatualizada sem ligá-la à disputa atual."

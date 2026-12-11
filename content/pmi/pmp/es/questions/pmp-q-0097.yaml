@@ -1,0 +1,16 @@
+id: pmp-q-0097
+exam: pmp
+lang: es
+scenario: "Existe un tablero de beneficios pero muestra solo gasto del proyecto. El patrocinador pregunta si el valor se está entregando."
+question: "¿Qué corrección encaja con la entrega basada en valor? (Elija una.)"
+options:
+  - { id: a, text: "Verifique que el sistema de medición rastree beneficios y resultados, no solo costo consumido" }
+  - { id: b, text: "Retire el tablero para reducir confusión" }
+  - { id: c, text: "Informe características completadas como valor" }
+  - { id: d, text: "Añada gasto por mes para tendencia" }
+explanation:
+  correct: "Verificar un sistema de medición para rastrear beneficios significa medidas de resultados junto al costo. Informes solo de gasto no pueden responder la pregunta del patrocinador."
+  wrong:
+    b: "Retirar evidencia empeora la gobernanza."
+    c: "Los conteos de características son salidas, no valor."
+    d: "Más tendencia de gasto todavía mide consumo."

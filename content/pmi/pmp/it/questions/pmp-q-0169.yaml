@@ -1,0 +1,16 @@
+id: pmp-q-0169
+exam: pmp
+lang: it
+scenario: "Un progetto software adiacente alle costruzioni scopre doveri di conformità su sicurezza, protezione dati e sostenibilità solo quando il regolatore scrive."
+question: "Quale abilitante di conformità fu mancato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Misurare l'estensione della conformità alla chiusura" }
+  - { id: b, text: "Analizzare le conseguenze della non conformità dopo il fatto" }
+  - { id: c, text: "Classificare le categorie di conformità nel report di audit" }
+  - { id: d, text: "Confermare presto i requisiti di conformità del progetto" }
+explanation:
+  correct: "Pianificare e gestire la conformità inizia confermando i requisiti. La scoperta tardiva converte doveri gestibili in findings."
+  wrong:
+    a: "La misurazione a chiusura è troppo tardi per pianificare i doveri."
+    b: "L'analisi delle conseguenze dopo violazione è valutazione danni."
+    c: "La classificazione nei report di audit documenta il fallimento."

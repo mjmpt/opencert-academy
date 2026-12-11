@@ -1,0 +1,16 @@
+id: pmp-q-0049
+exam: pmp
+lang: pt-br
+scenario: "Um cliente espera propostas mensais de inovação como parte do valor do serviço. A equipe de contrato acredita que apenas correções contratadas são devidas. O trabalho prossegue, enquanto ressentimento se constrói dos dois lados."
+question: "Qual é a ação de gestão correta?"
+options:
+  - { id: a, text: "Fazer emergir e alinhar as expectativas divergentes contra o acordo e os objetivos, e registrar o resultado combinado" }
+  - { id: b, text: "Dizer ao cliente por e-mail que sua expectativa está errada" }
+  - { id: c, text: "Escalar ao jurídico para resolver a interpretação" }
+  - { id: d, text: "Adicionar silenciosamente propostas para manter o cliente feliz" }
+explanation:
+  correct: "A gestão de expectativas alinha e mantém resultados às expectativas do cliente explicitamente. Fazer emergir a divergência cedo vence o crescimento silencioso de escopo ou o combate no papel."
+  wrong:
+    b: "Rebater por e-mail sem diálogo de alinhamento endurece posições."
+    c: "Resolver pelo jurídico é mais lento e mais pobre que um acordo alinhado."
+    d: "Acréscimos silenciosos criam obrigações sem financiamento."

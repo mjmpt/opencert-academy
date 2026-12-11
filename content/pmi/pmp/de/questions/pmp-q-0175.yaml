@@ -1,0 +1,16 @@
+id: pmp-q-0175
+exam: pmp
+lang: de
+scenario: "Compliancebelege sind verstreut: Zertifikate in E-Mails, Testergebnisse in einem gemeinsamen Laufwerk, Schulungsdatensätze auf Papier. Eine Prüfung trifft in zehn Tagen ein."
+question: "Welche Befähigervervollständigung wird gebraucht? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Analysieren Sie Folgen eines Prüfversagens" }
+  - { id: b, text: "Nutzen Sie Methoden zur Unterstützung der Compliance: kontrollierte Belegerhebung gegen klassifizierte Anforderungen, gemessenes Complianceausmaß" }
+  - { id: c, text: "Sammeln Sie Dokumente in Woche zwei hektisch" }
+  - { id: d, text: "Klassifizieren Sie Kategorien erneut" }
+explanation:
+  correct: "Unterstützungsmethoden und Messung des Complianceausmaßes verwandeln verstreute Artefakte in prüfbare Belege. Hektisches Sammeln ohne Klassifizierung scheitert weiterhin an der Prüfungslogik."
+  wrong:
+    a: "Folgenanalyse motiviert. Methoden liefern Compliance."
+    c: "Sammeln ohne Struktur reproduziert Verstreutheit in einem Ordner."
+    d: "Kategorien waren bereits klassifiziert. Belegsteuerung fehlt."

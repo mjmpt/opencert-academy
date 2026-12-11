@@ -1,0 +1,16 @@
+id: itil-q-0066
+exam: itil5f
+lang: de
+scenario: "Ein Wanddiagramm zeigt zwölf Schritte in einem Entlassungsprozess, erfasst aber keine Zeiten, Warteschlangen, verantwortlichen Personen oder Fehlerzahlen. Führungskräfte debattieren Prioritäten aus Meinungen."
+question: "Was fehlt dem Diagramm?"
+options:
+  - { id: a, text: "Nur Farbcodierung" }
+  - { id: b, text: "Die Elemente einer Wertstromkarte: Schritte mit verantwortlichen Personen, Arbeits- und Wartezeiten, Warteschlangen, Übergaben, Nacharbeit und Ergebnis kennzahlen" }
+  - { id: c, text: "Ein Zertifizierungslogo" }
+  - { id: d, text: "Mehr Schritte" }
+explanation:
+  correct: "Eine nützliche Karte misst den Fluss. Schritte allein können nicht zeigen, wo sich Zeit sammelt oder welche Einschränkung zu beheben ist."
+  wrong:
+    a: "Darstellung schafft keine Entscheidungsqualität. Gemessene Elemente tun es."
+    c: "Logos verleihen keinen analytischen Wert."
+    d: "Mehr Kästen ohne Kennzahlen vertiefen die Verwirrung."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0030
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysis shows a regulator has high power but low interest unless evidence packs arrive on the statutory timetable. A farmers group has high interest and medium power."
+question: "Which tailoring is correct?"
+options:
+  - { id: a, text: "Ignore the regulator until submission day" }
+  - { id: b, text: "Give the farmers the regulator submission pack unchanged" }
+  - { id: c, text: "Same monthly newsletter to both" }
+  - { id: d, text: "Regulator: scheduled evidence submissions on the statutory timetable. Farmers: evening sessions, plain language maps, and answers before modelling" }
+answer: [d]
+explanation:
+  correct: "Tailoring matches content, channel, and timing to analysed need. The regulator needs timetable reliability. The farmers need accessible formats and substantive answers."
+  wrong:
+    a: "Surprise submissions breach statutory expectations."
+    b: "Unchanged technical packs do not serve plain language needs."
+    c: "Uniform newsletters miss both needs."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

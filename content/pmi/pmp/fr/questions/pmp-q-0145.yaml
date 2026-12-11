@@ -1,0 +1,16 @@
+id: pmp-q-0145
+exam: pmp
+lang: fr
+scenario: "Un calendrier de projet entre en conflit avec un arrêt d'usine planifié par les opérations. Aucun plan ne référence l'autre."
+question: "Quel facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Mettre d'abord le calendrier en base de référence" }
+  - { id: b, text: "Estimer les tâches" }
+  - { id: c, text: "Créer des jalons" }
+  - { id: d, text: "Coordonner avec d'autres projets et les opérations lors de la préparation du calendrier" }
+explanation:
+  correct: "Coordonner avec d'autres projets et les opérations est explicite. Des collisions d'arrêt sont des échecs de coordination, pas des erreurs d'estimation."
+  wrong:
+    a: "Mettre en base de référence un calendrier en collision verrouille le conflit."
+    b: "Les estimations allaient bien. La coordination avec les voisins a échoué."
+    c: "Des jalons ont causé le point de collision. La coordination l'empêche."

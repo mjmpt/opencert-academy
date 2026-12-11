@@ -1,0 +1,16 @@
+id: pmp-q-0038
+exam: pmp
+lang: es
+scenario: "Un regulador acepta paquetes de evidencia pero el equipo del proyecto todavía trata la entrega como el fin del compromiso. Las preocupaciones informales tardías del regulador retrasan repetidamente el consentimiento."
+question: "¿Qué mejora encaja? (Elija una.)"
+options:
+  - { id: a, text: "Pida al regulador que deje de plantear preocupaciones informales" }
+  - { id: b, text: "Encamine todo el contacto por asesoría legal" }
+  - { id: c, text: "Entregue paquetes más rápido" }
+  - { id: d, text: "Analice al regulador como una parte interesada con necesidades continuas y comprometa a sus oficiales de casos entre entregas sobre problemas emergentes" }
+explanation:
+  correct: "El compromiso de partes interesadas es involucramiento continuo y adaptado. Comprometer a los oficiales de casos sobre problemas emergentes impide sorpresas tardías que los paquetes formales no pueden portar."
+  wrong:
+    a: "Suprimir preocupaciones las empuja a objeciones formales."
+    b: "Encaminar por legal ralentiza el contacto de trabajo que impide retrasos."
+    c: "Paquetes más rápidos no tratan preocupaciones no expresadas."

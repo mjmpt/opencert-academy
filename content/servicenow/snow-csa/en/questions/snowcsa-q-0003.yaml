@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0003
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a change window a fix must be proven before users meet it in production."
+question: "Which sequence follows the standard environment pattern?"
+options:
+  - { id: a, text: "Build in production, announce by email, fix faults live" }
+  - { id: b, text: "Clone production over development, then build the fix there" }
+  - { id: c, text: "Build in development, prove in test, promote to production in the window" }
+  - { id: d, text: "Build once in each instance by hand so all three match" }
+answer: [c]
+explanation:
+  correct: "Build low, prove in test, then promote the verified change to production."
+  wrong:
+    a: "Building live in production skips proof and leaves no repeatable path."
+    b: "Cloning overwrites development data and does not prove the new fix."
+    d: "Hand copies drift apart. Promote one verified change instead."
+sources:
+  - url: https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554
+    title: "CSA Mainline Exam Blueprint KB0011554 (ServiceNow Learning)"
+    checked: 2026-12-11
+    expect: ["Certified System Administrator", "Mainline Exam Blueprint"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/capabilities-bundle-landingpage.html
+    title: "Extend ServiceNow AI Platform capabilities (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Extend the ServiceNow AI Platform with additional applications and features", "Manage the Configuration Management Database (CMDB)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

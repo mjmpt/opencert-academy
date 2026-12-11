@@ -1,0 +1,15 @@
+id: pmp-q-0066
+exam: pmp
+lang: es
+scenario: "Un programa distribuido necesita un reinicio de comunicación después de que una dependencia perdida causó un retraso de dos semanas."
+question: "¿Qué dos acciones reinician mejor la comunicación? (Elija dos.)"
+options:
+  - { id: a, text: "Envíe correos diarios para todos a todos" }
+  - { id: b, text: "Prohíba por completo los canales informales" }
+  - { id: c, text: "Mapee audiencias a las decisiones que poseen y dé a cada una un canal y una cadencia ajustados a esas decisiones" }
+  - { id: d, text: "Cree un registro compartido único de decisiones con propietarios y fechas que, junto a sesiones informativas, reemplace el conocimiento de pasillo" }
+explanation:
+  correct: "El mapeo audiencia a decisión más un registro compartido de decisiones crea comunicación dirigida de dos vías. La difusión diaria reproduce el ruido y prohibir canales informales elimina señal útil sin reemplazarla."
+  wrong:
+    a: "El correo diario para todos es el patrón de ruido que causó la sobrecarga."
+    b: "Las prohibiciones empujan la comunicación a la clandestinidad en lugar de estructurarla."

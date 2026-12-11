@@ -1,0 +1,16 @@
+id: pmp-q-0207
+exam: pmp
+lang: fr
+scenario: "Un nouveau système changera la façon dont un service hospitalier travaille, mais personne n'a évalué la culture du service, les craintes de charge de travail ni la préparation."
+question: "Quel facteur facilitant de changement organisationnel vient en premier ?"
+options:
+  - { id: a, text: "Mesurer l'adoption à la clôture" }
+  - { id: b, text: "Évaluer la culture organisationnelle et l'impact du changement sur les parties prenantes et le projet" }
+  - { id: c, text: "Publier la date de mise en production" }
+  - { id: d, text: "Former le personnel sur les nouveaux écrans" }
+explanation:
+  correct: "Soutenir le changement organisationnel commence par une évaluation de la culture et de l'impact. Une formation et des dates sans compréhension de l'impact manquent le système humain."
+  wrong:
+    a: "Une mesure à la clôture arrive après que la résistance a fait ses dégâts."
+    c: "Des dates annoncent. Elles n'évaluent pas la préparation."
+    d: "Former avant une analyse d'impact peut former pour le mauvais changement."

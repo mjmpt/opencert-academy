@@ -1,0 +1,16 @@
+id: pmp-q-0096
+exam: pmp
+lang: pt-br
+scenario: "Um projeto examina o valor de negócio apenas no encerramento. No meio, condições de mercado anulam o benefício original, mas os gastos continuam por quatro meses."
+question: "Qual viabilizador foi violado?"
+options:
+  - { id: a, text: "Examinar o valor de negócio ao longo do projeto" }
+  - { id: b, text: "Identificar componentes de valor na iniciação" }
+  - { id: c, text: "Verificar a mensuração no encerramento" }
+  - { id: d, text: "Avaliar opções de entrega no planejamento" }
+explanation:
+  correct: "Examinar o valor de negócio ao longo do projeto é explícito exatamente para capturar benefícios anulados cedo o bastante para agir."
+  wrong:
+    b: "A identificação na iniciação aconteceu. O reexame não."
+    c: "Medir no encerramento chega após o desperdício."
+    d: "Opções de planejamento não conseguem acompanhar o movimento do mercado."

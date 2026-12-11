@@ -1,0 +1,16 @@
+id: pmp-q-0086
+exam: pmp
+lang: de
+scenario: "Mitten im Projekt wünscht ein Stakeholder ein Merkmal, das bei der Vereinbarung ausdrücklich ausgeschlossen wurde. Das Team debattiert, ob es Verbesserung oder Kriechen sei."
+question: "Welches Umfangsartefakt legt die Debatte bei? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Budgetverfügbarkeit allein" }
+  - { id: b, text: "Die lauteste Stimme eines Stakeholders" }
+  - { id: c, text: "Die vereinbarte Umfangsbeschreibung mit Einschlüssen und Ausschlüssen, gegen die der Wunsch bewertet wird" }
+  - { id: d, text: "Begeisterung des Teams für das Merkmal" }
+explanation:
+  correct: "Vereinbarter Umfang mit expliziten Ausschlüssen ist die Referenz. Begeisterung und Budget definieren den Umfang allein nicht neu."
+  wrong:
+    a: "Verfügbares Budget verlockt zu Kriechen ohne Vereinbarung."
+    b: "Lautstärke ist kein Umfangskriterium."
+    d: "Begeisterung ist keine Governance."

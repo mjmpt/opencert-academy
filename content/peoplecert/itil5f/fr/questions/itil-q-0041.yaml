@@ -1,0 +1,17 @@
+---
+id: itil-q-0041
+exam: itil5f
+lang: fr
+scenario: "Un parrain demande quelle composante décide si un cas d'usage d'IA risqué peut procéder dans un service réglementé."
+question: "Quelle réponse convient au système de valeur ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Les principes directeurs seuls décident, la gouvernance est du commentaire" }
+  - { id: b, text: "La gouvernance fixe des politiques, des seuils et une escalade pour de telles décisions, éclairée par les principes et par la preuve des pratiques et de l'amélioration" }
+  - { id: c, text: "La chaîne de valeur décide de la politique au vote majoritaire" }
+  - { id: d, text: "Les pratiques de gestion fixent l'appétit organisationnel pour le risque" }
+explanation:
+  correct: "La gouvernance dirige et contrôle par des politiques et des seuils. Les principes éclairent le jugement, les pratiques fournissent une preuve et l'amélioration apprend des résultats."
+  wrong:
+    a: "Les principes guident mais n'autorisent pas. L'autorisation et les seuils relèvent du travail de gouvernance."
+    c: "Les activités de la chaîne fournissent et soutiennent. Elles ne fixent pas la politique."
+    d: "L'appétit pour le risque est une décision de gouvernance. Les pratiques opèrent à l'intérieur."

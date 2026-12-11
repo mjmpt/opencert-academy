@@ -1,0 +1,37 @@
+---
+id: cka-q-0017
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Pods are stuck in ContainerCreating with network setup errors while kubelet logs look normal."
+question: "Which interface failure fits best?"
+options:
+  - { id: a, text: "CRI container runtime socket failure" }
+  - { id: b, text: "CNI plugin failure programming pod networking" }
+  - { id: c, text: "CSI provisioner failure creating volumes" }
+  - { id: d, text: "Ingress controller failure routing hosts" }
+answer: [b]
+explanation:
+  correct: "Network setup errors during pod creation localise to the CNI plugin responsible for pod networking interfaces."
+  wrong:
+    a: "CRI failures prevent container creation with runtime errors rather than network programming errors."
+    c: "CSI failures affect volume provisioning and PVC binding, not pod network interfaces."
+    d: "Ingress failures happen after pods exist at the traffic edge."
+sources:
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

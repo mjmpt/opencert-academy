@@ -1,0 +1,16 @@
+id: pmp-q-0129
+exam: pmp
+lang: it
+scenario: "Un piano qualità esiste e gli audit corrono, ma la stessa classe di difetti ricorre mensilmente perché i findings non cambiano mai il processo."
+question: "Quale abilitante completa il ciclo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Condurre review continue di qualità più duramente" }
+  - { id: b, text: "Riscrivere i requisiti" }
+  - { id: c, text: "Aggiungere più audit" }
+  - { id: d, text: "Implementare il miglioramento continuo da review di qualità e dati sui difetti" }
+explanation:
+  correct: "Le review di qualità alimentano il miglioramento continuo. Verificare ripetutamente la stessa classe di difetti senza cambio di processo è teatro."
+  wrong:
+    a: "Review più dure senza cambiamento ripetono i findings."
+    b: "I requisiti possono andare bene. Manca l'apprendimento di processo."
+    c: "Più audit moltiplicano il teatro."

@@ -1,0 +1,36 @@
+---
+id: pmp-q-0131
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A quality review redesigns assurance for a payment platform."
+question: "Which two actions best plan and optimise quality? (Select two.)"
+options:
+  - { id: a, text: "Inspect only final outputs" }
+  - { id: b, text: "Baseline defect escape rate and cost of quality before changing processes" }
+  - { id: c, text: "Shift detection upstream with automated checks at build while keeping independent release gates" }
+  - { id: d, text: "Remove release gates to speed delivery" }
+answer: [b, c]
+explanation:
+  correct: "Baselining cost and escape rate plus upstream automated detection with independent gates optimises quality economics. Removing gates and final-only inspection maximise escape cost."
+  wrong:
+    a: "Final-only inspection detects at the most expensive point."
+    d: "Gate removal exports defects to customers."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

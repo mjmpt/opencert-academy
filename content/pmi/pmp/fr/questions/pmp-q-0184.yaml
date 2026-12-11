@@ -1,0 +1,16 @@
+id: pmp-q-0184
+exam: pmp
+lang: fr
+scenario: "Un changement est rejeté. Le demandeur argumente bruyamment dans le couloir que le projet ignore les utilisateurs. Aucune justification n'a été consignée ni partagée."
+question: "Quel achèvement de facteur facilitant de changement est requis ?"
+options:
+  - { id: a, text: "Communiquer le statut et la justification des décisions pour que les rejets soient compris et auditables" }
+  - { id: b, text: "Renverser le rejet pour mettre fin au conflit" }
+  - { id: c, text: "Ignorer la pression de couloir" }
+  - { id: d, text: "Soumettre à nouveau seulement l'analyse d'impact" }
+explanation:
+  correct: "Le contrôle des changements inclut de communiquer des décisions. Une justification consignée rend un rejet gouvernable plutôt que personnel."
+  wrong:
+    b: "Renverser sous pression enseigne une gouvernance de couloir."
+    c: "Ignorer la pression laisse intact un dommage de confiance."
+    d: "Une analyse sans décision communiquée ne change rien."

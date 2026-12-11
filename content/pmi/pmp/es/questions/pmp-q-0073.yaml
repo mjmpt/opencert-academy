@@ -1,0 +1,16 @@
+id: pmp-q-0073
+exam: pmp
+lang: es
+scenario: "Un equipo debe recomendar un enfoque de desarrollo para un cambio regulatorio de informes. Los requisitos están fijados por ley, la auditoría necesita un plan bloqueado y los usuarios validan solo en fechas estatutarias."
+question: "¿Qué recomendación es la más fuerte? (Elija una.)"
+options:
+  - { id: a, text: "Planificación predictiva con líneas base formales, control de cambios y aceptación por etapas contra fechas regulatorias" }
+  - { id: b, text: "Híbrido con renegociación semanal del alcance" }
+  - { id: c, text: "Sin plan, responda al correo del regulador cuando llegue" }
+  - { id: d, text: "Agile puro con repriorización continua" }
+explanation:
+  correct: "Los requisitos legales fijos y las líneas base de auditoría exigen integración predictiva. La renegociación semanal violaría la premisa de cumplimiento."
+  wrong:
+    b: "La renegociación híbrida de un alcance fijo por ley crea caos de auditoría."
+    c: "El manejo reactivo fracasa en plazos estatutarios."
+    d: "La repriorización continua no puede bloquear una línea base estatutaria."

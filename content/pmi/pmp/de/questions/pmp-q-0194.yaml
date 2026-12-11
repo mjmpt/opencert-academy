@@ -1,0 +1,16 @@
+id: pmp-q-0194
+exam: pmp
+lang: de
+scenario: "Risiken werden in einem Workshop identifiziert und aufgelistet. Niemand bewertet Wahrscheinlichkeit und Wirkung, sodass Reaktionen geraten werden."
+question: "Welcher Befähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Risiken überwachen und steuern" }
+  - { id: b, text: "Das Register pflegen" }
+  - { id: c, text: "Analysieren Sie Risiken qualitativ nach Wahrscheinlichkeit und Wirkung" }
+  - { id: d, text: "Risiken identifizieren" }
+explanation:
+  correct: "Analyse verwandelt eine Liste in priorisierte Exposition. Geratene Reaktionen verschwenden Eventualreserve an Belanglosem und hungern kritische Risiken aus."
+  wrong:
+    a: "Unanalysierte Risiken zu überwachen verfolgt Rauschen."
+    b: "Registerspeicherung ist keine Analyse."
+    d: "Identifikation geschah. Analyse nicht."

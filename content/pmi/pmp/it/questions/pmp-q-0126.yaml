@@ -1,0 +1,16 @@
+id: pmp-q-0126
+exam: pmp
+lang: it
+scenario: "Un progetto di dispositivo medico non raccoglie requisiti di qualità oltre i test funzionali. Prove regolamentari e standard di usabilità emergono in audit e fanno fallire il prodotto."
+question: "Quale abilitante fu mancato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Eseguire un piano di gestione qualità" }
+  - { id: b, text: "Implementare il miglioramento continuo" }
+  - { id: c, text: "Raccogliere requisiti di qualità per i consegnabili di progetto" }
+  - { id: d, text: "Pianificare processi e strumenti di qualità" }
+explanation:
+  correct: "Raccogliere requisiti di qualità viene per primo. Requisiti regolamentari e di usabilità scoperti in audit erano raccoglibili in pianificazione."
+  wrong:
+    a: "Eseguire un piano vuoto non assicura nulla."
+    b: "I cicli di miglioramento non possono retrofit requisiti regolamentari mancanti economicamente."
+    d: "Processi senza requisiti assicurano le cose sbagliate."

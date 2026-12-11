@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0019
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Three managers use copied record pages whose chart properties have drifted apart over time."
+question: "Which governance fix stops continued drift?"
+options:
+  - { id: a, text: "Let each manager keep a personal copy" }
+  - { id: b, text: "Rename the pages by manager" }
+  - { id: c, text: "Hide the pages from all profiles" }
+  - { id: d, text: "Replace copies with one governed record page using shared components" }
+answer: [d]
+explanation:
+  correct: "Copied pages diverge. One governed page with shared configurable components updates consistently for everyone."
+  wrong:
+    a: "Personal copies are the drift mechanism causing the complaint."
+    b: "Renaming copies changes labels, not diverging component properties."
+    c: "Hiding pages removes the tool instead of governing it."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

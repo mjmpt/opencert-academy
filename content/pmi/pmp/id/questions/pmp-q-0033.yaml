@@ -1,0 +1,16 @@
+id: pmp-q-0033
+exam: pmp
+lang: id
+scenario: "Manajer proyek memetakan pemangku kepentingan hanya berdasarkan nama organisasi. Staf junior menghadiri setiap lokakarya sementara penyetuju aktual tidak pernah muncul."
+question: "Apa cacatnya?"
+options:
+  - { id: a, text: "Peta memiliki terlalu banyak organisasi" }
+  - { id: b, text: "Lokakarya terlalu sering" }
+  - { id: c, text: "Pemangku kepentingan pada dasarnya tak dapat dilibatkan" }
+  - { id: d, text: "Peta kekurangan orang bernama dengan peran, kebutuhan, dan hak keputusan" }
+explanation:
+  correct: "Keterlibatan membutuhkan orang bertanggung jawab, bukan label organisasi. Kehadiran junior tanpa mandat membuang waktu kedua pihak."
+  wrong:
+    a: "Empat puluh organisasi dapat baik jika orang bernama dilibatkan."
+    b: "Frekuensi sekunder daripada melibatkan orang tepat."
+    c: "Orang terlibat ketika didekati dalam peran dan kebutuhan aktualnya."

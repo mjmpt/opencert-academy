@@ -1,0 +1,16 @@
+id: pmp-q-0071
+exam: pmp
+lang: it
+scenario: "La comunicazione bidirezionale esiste, ma il feedback scompare in una casella di posta che nessuno legge. Gli stakeholder smettono del tutto di rispondere."
+question: "Quale principio si è rotto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Comprendere i requisiti di reporting" }
+  - { id: b, text: "Promuovere trasparenza e collaborazione" }
+  - { id: c, text: "Stabilire un ciclo di feedback e creare report allineati alle aspettative, chiudendo il ciclo visibilmente" }
+  - { id: d, text: "Definire una strategia di comunicazione" }
+explanation:
+  correct: "Un ciclo di feedback deve modellare visibilmente gli output. Caselle illeggibili rompono il ciclo anche se i canali esistono."
+  wrong:
+    a: "La conoscenza dei requisiti non chiude il ciclo."
+    b: "La trasparenza nell'invio non è collaborazione nella ricezione."
+    d: "La strategia sulla carta non crea un ciclo funzionante."

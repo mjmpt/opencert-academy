@@ -1,0 +1,16 @@
+id: pmp-q-0200
+exam: pmp
+lang: fr
+scenario: "Des risques de durabilité (des hausses des prix de l'énergie) affectent les coûts d'exploitation. Le plan de risques ne couvre que des risques de livraison."
+question: "Quel comportement du plan de contenu d'examen 2026 s'applique ?"
+options:
+  - { id: a, text: "Inclure des risques de durabilité dans le plan de gestion des risques et les réponses, selon le plan de contenu d'examen mis à jour" }
+  - { id: b, text: "Les risques couvrent par définition seulement la livraison" }
+  - { id: c, text: "La durabilité est un sujet de conformité, jamais un risque" }
+  - { id: d, text: "Ajouter plutôt la durabilité à l'énoncé de vision" }
+explanation:
+  correct: "Le plan de contenu d'examen 2026 inclut explicitement l'exécution de réponses aux risques pour gérer des risques de durabilité. L'exposition énergétique appartient au système de risques."
+  wrong:
+    b: "Un périmètre de risques limité à la livraison est l'habitude d'avant la mise à jour que le plan de contenu d'examen a corrigée."
+    c: "Conformité et risque se chevauchent. La gestion des risques de durabilité reste explicite."
+    d: "Une formulation de vision sans réponses aux risques ne gère rien."

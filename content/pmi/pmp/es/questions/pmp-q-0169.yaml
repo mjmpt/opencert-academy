@@ -1,0 +1,16 @@
+id: pmp-q-0169
+exam: pmp
+lang: es
+scenario: "Un proyecto de software adyacente a construcción descubre deberes de cumplimiento de seguridad, protección de datos y sostenibilidad solo cuando el regulador escribe."
+question: "¿Qué habilitador de cumplimiento se omitió? (Elija una.)"
+options:
+  - { id: a, text: "Medir el alcance del cumplimiento al cierre" }
+  - { id: b, text: "Analizar consecuencias del incumplimiento después de los hechos" }
+  - { id: c, text: "Clasificar categorías de cumplimiento en el informe de auditoría" }
+  - { id: d, text: "Confirmar temprano los requisitos de cumplimiento del proyecto" }
+explanation:
+  correct: "Planificar y gestionar el cumplimiento empieza por confirmar los requisitos. Descubrir tarde convierte deberes manejables en hallazgos."
+  wrong:
+    a: "Medir al cierre es demasiado tarde para planificar deberes."
+    b: "El análisis de consecuencias tras el incumplimiento es evaluación de daños."
+    c: "Clasificar en informes de auditoría documenta el fracaso."

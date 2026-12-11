@@ -1,0 +1,16 @@
+id: pmp-q-0151
+exam: pmp
+lang: id
+scenario: "Artefak disesuaikan sempurna saat perencanaan: set minimal, format tepat. Di tengah proyek, tuntutan regulator membuat separuh set usang."
+question: "Fasilitator mana merespons?"
+options:
+  - { id: a, text: "Berhenti pelihara artefak di bawah tekanan" }
+  - { id: b, text: "Menilai berkelanjutan efektivitas manajemen artefak dan sesuaikan ulang saat kebutuhan berubah" }
+  - { id: c, text: "Bela penyesuaian asli sebagai disiplin" }
+  - { id: d, text: "Tambah artefak regulator informal dalam surel" }
+explanation:
+  correct: "Menilai efektivitas artefak berkelanjutan adalah eksplisit. Penyesuaian adalah keputusan hidup, bukan fosil waktu perencanaan."
+  wrong:
+    a: "Meninggalkan di bawah tekanan menghancurkan bukti status."
+    c: "Membela set usang mengorbankan kepatuhan."
+    d: "Artefak surel informal gagal aksesibilitas dan audit."

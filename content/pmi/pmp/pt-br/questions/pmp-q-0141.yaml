@@ -1,0 +1,16 @@
+id: pmp-q-0141
+exam: pmp
+lang: pt-br
+scenario: "Marcos são estimados como pontos únicos, sem dependências. As dependências são descobertas durante a execução, como colisões."
+question: "Qual viabilizador de criação de cronograma foi perdido?"
+options:
+  - { id: a, text: "Baselinear marcos" }
+  - { id: b, text: "Executar o plano de gestão do cronograma" }
+  - { id: c, text: "Analisar a variação" }
+  - { id: d, text: "Estimar tarefas, incluindo marcos e dependências" }
+explanation:
+  correct: "Estimar marcos e dependências explicitamente faz parte de criar o cronograma. Colisões são dependências não descobertas emergindo tarde."
+  wrong:
+    a: "Baselinear sozinho não cria dependências."
+    b: "Executar não consegue gerenciar lógica que nunca foi modelada."
+    c: "Analisar variação precisa primeiro da rede de lógica."

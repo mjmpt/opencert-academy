@@ -1,0 +1,16 @@
+id: pmp-q-0153
+exam: pmp
+lang: it
+scenario: "Un piccolo progetto interno adatta pesantemente gli artefatti: piano di una pagina, una lista rischi, demo settimanale. Un enorme programma copia lo stesso insieme minimo."
+question: "Quale abilitante fu applicato male nel programma? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Creare artefatti" }
+  - { id: b, text: "Aggiornare artefatti" }
+  - { id: c, text: "Documentare artefatti" }
+  - { id: d, text: "Adattare gli artefatti ai bisogni e alla complessità del progetto" }
+explanation:
+  correct: "Adattare gli artefatti ai bisogni è esplicito. Copiare un insieme minimo in un programma complesso affama la governance delle prove richieste."
+  wrong:
+    a: "La creazione è avvenuta. L'adattamento è fallito."
+    b: "Aggiornare artefatti irrilevanti non aiuta."
+    c: "Documentare l'insieme sbagliato è ancora sbagliato."

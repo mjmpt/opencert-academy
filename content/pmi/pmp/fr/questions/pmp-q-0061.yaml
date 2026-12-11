@@ -1,0 +1,16 @@
+id: pmp-q-0061
+exam: pmp
+lang: fr
+scenario: "Un projet se termine avec un document de retours d'expérience que personne ne lit. Six mois plus tard, un projet sœur répète la même erreur d'estimation."
+question: "Quelle leçon de transfert de connaissances s'applique ?"
+options:
+  - { id: a, text: "Recueillir des connaissances est insuffisant sans un environnement et des rituels qui les déplacent dans les décisions futures" }
+  - { id: b, text: "Les erreurs d'estimation sont inévitables" }
+  - { id: c, text: "La clôture est le mauvais moment pour le travail de connaissances" }
+  - { id: d, text: "Des documents égalent un transfert. L'erreur est ailleurs" }
+explanation:
+  correct: "Le transfert est complet seulement quand les connaissances changent la pratique future. Sans rituels qui font remonter les leçons dans la planification, des documents sont des archives, pas un transfert."
+  wrong:
+    b: "Des erreurs répétées dont les causes sont connues sont évitables."
+    c: "La clôture est un moment clé de transfert, mais le transfert doit aussi vivre pendant la livraison."
+    d: "Si des documents égalaient un transfert, l'erreur répétée ne se serait pas produite."

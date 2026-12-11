@@ -1,0 +1,16 @@
+id: pmp-q-0169
+exam: pmp
+lang: id
+scenario: "Proyek perangkat lunak bersebelahan konstruksi menemukan tugas keselamatan, perlindungan data, dan kepatuhan keberlanjutan hanya ketika regulator menulis."
+question: "Fasilitator kepatuhan mana terlewat?"
+options:
+  - { id: a, text: "Ukur sejauh kepatuhan di penutupan" }
+  - { id: b, text: "Analisis konsekuensi ketidakpatuhan setelah fakta" }
+  - { id: c, text: "Klasifikasikan kategori kepatuhan dalam laporan audit" }
+  - { id: d, text: "Konfirmasi persyaratan kepatuhan proyek awal" }
+explanation:
+  correct: "Merencanakan dan mengelola kepatuhan dimulai dengan mengonfirmasi persyaratan. Penemuan terlambat mengubah tugas dapat dikelola menjadi temuan."
+  wrong:
+    a: "Pengukuran penutupan terlalu terlambat untuk rencanakan tugas."
+    b: "Analisis konsekuensi setelah pelanggaran adalah asesmen kerusakan."
+    c: "Klasifikasi dalam laporan audit mendokumentasikan kegagalan."

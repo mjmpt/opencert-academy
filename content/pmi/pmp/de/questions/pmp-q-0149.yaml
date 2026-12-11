@@ -1,0 +1,16 @@
+id: pmp-q-0149
+exam: pmp
+lang: de
+scenario: "Eine Prüfung entdeckt, die Terminplanbasislinie lebt auf dem Laptop einer abgewanderten Auftragnehmerin. Das aktuelle Team kann keine Abweichung analysieren."
+question: "Welcher Artefaktbefähiger versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Artefakte maßschneidern" }
+  - { id: b, text: "Artefakte beim Abschluss schaffen" }
+  - { id: c, text: "Nur die Wirksamkeit der Artefaktverwaltung bewerten" }
+  - { id: d, text: "Stellen Sie sicher, dass Artefakte für das Projektteam und Stakeholder, die sie brauchen, zugänglich sind" }
+explanation:
+  correct: "Zugänglichkeit von Artefakten ist explizit. Eine Basislinie, die niemand erreichen kann, kann die Statusbewertung nicht stützen."
+  wrong:
+    a: "Maßschneiderung entscheidet, was existiert. Zugänglichkeit entscheidet, ob es genutzt werden kann."
+    b: "Schaffen beim Abschluss ist für Steuerungsartefakte zu spät."
+    c: "Wirksamkeitsbewertung setzt erreichbare Artefakte voraus."

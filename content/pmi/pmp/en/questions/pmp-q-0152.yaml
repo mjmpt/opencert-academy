@@ -1,0 +1,37 @@
+---
+id: pmp-q-0152
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Status is communicated monthly with charts. Stakeholders still cannot tell what decisions are needed, by when, from whom."
+question: "Which enabler completes evaluate project status?"
+options:
+  - { id: a, text: "Communicate project status in decision form: position, variance, forecast, decisions needed with owners and dates" }
+  - { id: b, text: "Communicate more often with the same charts" }
+  - { id: c, text: "Communicate only good news to protect morale" }
+  - { id: d, text: "Communicate metrics without analysis" }
+answer: [a]
+explanation:
+  correct: "Communicating status is the enabler that closes evaluation into governance. Decision-form reporting converts data into action."
+  wrong:
+    b: "Frequency without decision content repeats noise."
+    c: "Filtered good news destroys governance trust."
+    d: "Raw metrics without analysis offload the work governance needs done."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

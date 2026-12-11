@@ -1,0 +1,37 @@
+---
+id: pmp-q-0076
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two estimates exist for the same work package: the performing team says ten weeks, historical data from the last three similar packages says six plus contingency. The plan books ten with no analysis."
+question: "Which integrated-plan enabler is violated?"
+options:
+  - { id: a, text: "Collect and analyse data to make informed project decisions" }
+  - { id: b, text: "Create an integrated project management plan" }
+  - { id: c, text: "Assess consolidated plans for dependencies" }
+  - { id: d, text: "Recommend an execution strategy" }
+answer: [a]
+explanation:
+  correct: "Data collection and analysis before deciding is the enabler. Booking an unexamined estimate ignores available evidence."
+  wrong:
+    b: "A plan exists. Its inputs were not analysed."
+    c: "Dependency assessment is downstream of estimate evidence here."
+    d: "Execution strategy does not cure unexamined estimates."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

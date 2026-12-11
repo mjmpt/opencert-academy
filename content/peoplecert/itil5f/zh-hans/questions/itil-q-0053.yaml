@@ -1,0 +1,16 @@
+id: itil-q-0053
+exam: itil5f
+lang: zh-hans
+scenario: "一张变更记录模板要求填写表示附带变通办法的底层原因记录的术语，它与每个面向用户的故障相区别。"
+question: "请填写该术语：____"
+options:
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Known error" }
+  - { id: c, text: "Event" }
+  - { id: d, text: "Release" }
+explanation:
+  correct: "已知错误记录问题的根本原因，并附带在永久解决之前使用的变通办法。"
+  wrong:
+    a: "事件是一次单独的、计划外的中断或质量降低。"
+    c: "迹象是监控或工具检测到的显著状态变化。"
+    d: "发布是供使用的一个版本。"

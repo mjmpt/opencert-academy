@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0017
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A record page looks correct on desktop but truncates a wide related list on phones."
+question: "Which design lever should be checked first?"
+options:
+  - { id: a, text: "The records sharing rules" }
+  - { id: b, text: "Page template and region sizing for the phone form factor" }
+  - { id: c, text: "The currency conversion rate" }
+  - { id: d, text: "The list view folder colour" }
+answer: [b]
+explanation:
+  correct: "Templates divide pages into regions that adapt per device. Wide components in narrow phone regions truncate silently."
+  wrong:
+    a: "Sharing rules govern record visibility, not layout truncation."
+    c: "Conversion rates affect amounts, not component layout on devices."
+    d: "Folder colours have no effect on page rendering."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0081
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A committed update set breaks a process on the target and the change promised instant rollback."
+question: "Which recovery statement is correct?"
+options:
+  - { id: a, text: "Uncommit the set on the target with the standard undo button" }
+  - { id: b, text: "Clone production backwards over the target to erase the set" }
+  - { id: c, text: "Prepare a corrective update set on the source restoring prior state and promote it through preview, commit, and test" }
+  - { id: d, text: "Delete the change record so the set no longer counts as applied" }
+answer: [c]
+explanation:
+  correct: "Recovery is a forward corrective promotion. There is no target side undo for committed sets."
+  wrong:
+    a: "No standard uncommit undo reverses a committed set cleanly."
+    b: "Cloning overwrites target data and work far beyond the broken set."
+    d: "Deleting paperwork does not change applied configuration."
+sources:
+  - url: https://www.servicenow.com/docs/r/application-development/system-update-sets/system-update-sets.html
+    title: "System update sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["group of configuration changes that can be moved from one instance to another"]
+  - url: https://www.servicenow.com/docs/r/application-development/business-rules-and-script-includes.html
+    title: "Business rules and script includes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["server-side scripts that execute during CRUD (create, read, update, delete) operations on records", "reusable server-side JavaScript functions or classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

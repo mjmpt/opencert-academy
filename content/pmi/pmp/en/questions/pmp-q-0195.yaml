@@ -1,0 +1,37 @@
+---
+id: pmp-q-0195
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A risk has probability 0.3 and impact 200,000. Another has probability 0.9 and impact 50,000. The team funds the second first because it feels likely."
+question: "Which analysis is correct?"
+options:
+  - { id: a, text: "Fund equally" }
+  - { id: b, text: "Fund the likely one. Probability dominates" }
+  - { id: c, text: "Expected monetary value: 60,000 versus 45,000. The rarer severe risk carries higher exposure and warrants priority attention" }
+  - { id: d, text: "Ignore both, they are guesses" }
+answer: [c]
+explanation:
+  correct: "EMV compares expected values: 0.3 x 200,000 = 60,000 exceeds 0.9 x 50,000 = 45,000. Exposure, not likelihood alone, prioritises."
+  wrong:
+    a: "Equal funding ignores exposure differences."
+    b: "Likelihood-only ranking misorders expected loss."
+    d: "Quantified exposure is decision-grade even with uncertainty."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

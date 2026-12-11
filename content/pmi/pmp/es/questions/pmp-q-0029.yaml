@@ -1,0 +1,16 @@
+id: pmp-q-0029
+exam: pmp
+lang: es
+scenario: "Un proyecto de migración de datos enumera cuarenta partes interesadas en una hoja de cálculo sin análisis. Las invitaciones a reuniones van a todos para todo y los aprobadores clave dejan de asistir."
+question: "¿Qué primer paso mejora mejor el compromiso de partes interesadas? (Elija una.)"
+options:
+  - { id: a, text: "Identifique a las partes interesadas, analícelas por necesidad e influencia y adapte el compromiso a cada grupo" }
+  - { id: b, text: "Reduzca la lista solo al patrocinador" }
+  - { id: c, text: "Celebre un inicio grande único para los cuarenta" }
+  - { id: d, text: "Envíe la hoja de cálculo por correo a las cuarenta personas más seguido" }
+explanation:
+  correct: "Comprometer a las partes interesadas empieza con identificación y análisis, y luego adaptar la comunicación y el compromiso por grupo. Una lista sin analizar produce ruido uniforme."
+  wrong:
+    b: "El compromiso solo con el patrocinador descarta aprobadores y usuarios afectados."
+    c: "Un evento grande único no puede adaptarse a cuarenta necesidades distintas."
+    d: "Más correo a una lista sin analizar empeora la sobrecarga."

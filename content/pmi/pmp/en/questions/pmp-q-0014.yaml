@@ -1,0 +1,36 @@
+---
+id: pmp-q-0014
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A project manager rebuilds conflict handling after a failed launch. The team wants fewer repeated arguments."
+question: "Which two actions best establish that environment? (Select two.)"
+options:
+  - { id: a, text: "Ban disagreement in delivery meetings" }
+  - { id: b, text: "Route every dispute to the sponsor" }
+  - { id: c, text: "Agree and publish common ground rules for disagreement and decisions" }
+  - { id: d, text: "Rotate a facilitator for contentious meetings and log unresolved items with owners" }
+answer: [c, d]
+explanation:
+  correct: "Ground rules plus facilitated handling with logged owners create the environment enablers describe. Banning disagreement suppresses signal, and routing everything upward overloads the sponsor."
+  wrong:
+    a: "Banning disagreement hides problems until they explode."
+    b: "Sponsor routing is too slow for routine conflict."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

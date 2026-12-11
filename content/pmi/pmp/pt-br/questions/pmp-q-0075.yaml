@@ -1,0 +1,16 @@
+id: pmp-q-0075
+exam: pmp
+lang: pt-br
+scenario: "Requisitos críticos de informação incluem relatórios de sustentabilidade para vários entregáveis. O rascunho do plano integrado os omite por completo."
+question: "Qual viabilizador foi perdido?"
+options:
+  - { id: a, text: "Manter o plano integrado" }
+  - { id: b, text: "Determinar requisitos críticos de informação, como sustentabilidade" }
+  - { id: c, text: "Estimar o esforço de trabalho" }
+  - { id: d, text: "Recomendar uma abordagem de desenvolvimento" }
+explanation:
+  correct: "Determinar requisitos críticos de informação, incluindo explicitamente sustentabilidade no ECO de 2026, pertence ao planejamento integrado desde o início."
+  wrong:
+    a: "Manutenção não pode recuperar requisitos nunca determinados."
+    c: "Estimativas vêm depois. Requisitos de informação ausentes corrompem a base do plano."
+    d: "A escolha de abordagem importa, mas o defeito do cenário são necessidades de informação omitidas."

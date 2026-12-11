@@ -1,0 +1,36 @@
+---
+id: pmp-q-0198
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A risk review must communicate exposure to a steering group that currently hears only incidents after they occur."
+question: "Which two practices best communicate risk? (Select two.)"
+options:
+  - { id: a, text: "Report only materialised issues" }
+  - { id: b, text: "Keep risk detail inside the delivery team" }
+  - { id: c, text: "Report top exposures with EMV, response status, and trigger proximity" }
+  - { id: d, text: "Maintain the register as a living document reflected in status reporting" }
+answer: [c, d]
+explanation:
+  correct: "Exposure-based reporting and a living register communicate risk before materialisation. Incident-only reporting is lagging, and team-private risk hides governance exposure."
+  wrong:
+    a: "Incident-only reporting manages yesterday."
+    b: "Private registers starve governance of exposure signals."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

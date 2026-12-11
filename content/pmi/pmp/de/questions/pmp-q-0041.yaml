@@ -1,0 +1,16 @@
+id: pmp-q-0041
+exam: pmp
+lang: de
+scenario: "Ein Stakeholder erwartet wöchentliche persönliche Informationen. Das Projekt kann ein Dashboard und ein monatliches Forum anbieten. Der Stakeholder fühlt sich herabgestuft und schaltet ab."
+question: "Welche Reaktion richtet die Erwartungen am besten aus? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Moderieren Sie eine Besprechung, erklären Sie die Einschränkung und vereinbaren Sie ein Einbindungsniveau, das die Entscheidungsbedürfnisse des Stakeholders dennoch erfüllt" }
+  - { id: b, text: "Eskalieren Sie die Forderung des Stakeholders als unvernünftig an den Sponsor" }
+  - { id: c, text: "Hören Sie auf, diesen Stakeholder einzubinden" }
+  - { id: d, text: "Vereinbaren Sie die persönliche Information dennoch und überspringen Sie sie still" }
+explanation:
+  correct: "Erwartungsausrichtung wird verhandelt. Ein vereinbartes, ehrliches Niveau, das Entscheidungsbedürfnisse bedient, bewahrt die Einbindung besser als falsche Versprechen."
+  wrong:
+    b: "Forderungen als unvernünftig zu bezeichnen vermeidet das Ausrichtungsgespräch."
+    c: "Abschaltung verwirkt einen Stakeholder, den das Projekt weiterhin braucht."
+    d: "Falsche Vereinbarung zerstört Vertrauen, wenn sie entdeckt wird."

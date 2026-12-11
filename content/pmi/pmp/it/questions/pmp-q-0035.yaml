@@ -1,0 +1,16 @@
+id: pmp-q-0035
+exam: pmp
+lang: it
+scenario: "Due gruppi di stakeholder richiedono progettazioni opposte, ciascuno con motivi legittimi. L'obiettivo di progetto può soddisfarne uno pienamente o entrambi parzialmente."
+question: "Quale azione di coinvolgimento si adatta all'ECO? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Eseguire escalation senza analisi allo sponsor" }
+  - { id: b, text: "Scegliere il gruppo più rumoroso e informare l'altro" }
+  - { id: c, text: "Ottimizzare l'allineamento tra bisogni degli stakeholder, aspettative e obiettivi di progetto con un compromesso esplicito" }
+  - { id: d, text: "Rimandare la decisione finché il consenso emerge naturalmente" }
+explanation:
+  correct: "Ottimizzare l'allineamento è negoziazione esplicita rispetto agli obiettivi. Un compromesso documentato batte politica del volume, deriva o escalation cieca."
+  wrong:
+    a: "L'escalation senza il compromesso mappato spreca il giudizio dello sponsor."
+    b: "La rumorosità non è legittimità."
+    d: "Il consenso naturale su richieste opposte non emerge."

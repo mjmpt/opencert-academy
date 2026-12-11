@@ -1,0 +1,37 @@
+---
+id: pmp-q-0214
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A competitor launches a cheaper equivalent. Demand forecasts for the project product drop sharply within a month."
+question: "Which enabler response is correct?"
+options:
+  - { id: a, text: "Cut all quality to match the price" }
+  - { id: b, text: "Wait for annual strategy review" }
+  - { id: c, text: "Assess market impact on scope and backlog, prioritise response options, and review continually as the market moves" }
+  - { id: d, text: "Continue original scope unchanged" }
+answer: [c]
+explanation:
+  correct: "External market change assessment and backlog prioritisation is the explicit enabler. Unchanged scope into a moved market destroys value case credibility."
+  wrong:
+    a: "Quality cuts race to the bottom without analysis."
+    b: "Annual cadence misses monthly market movement."
+    d: "Unchanged scope assumes the market stood still."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

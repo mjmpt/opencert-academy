@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0027
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "AP suspects a duplicate invoice has arrived by email and portal."
+question: "Which protective state keeps it out of the next payment run?"
+options:
+  - { id: a, text: "Parking after posting balances" }
+  - { id: b, text: "Payment block on the posted invoice until clarified" }
+  - { id: c, text: "Higher payment terms discount" }
+  - { id: d, text: "Value adjustment key assignment" }
+answer: [b]
+explanation:
+  correct: "Payment blocks exclude items from payment proposals while causes are investigated."
+  wrong:
+    a: "Parking applies before posting, not as a post posting payment guard here."
+    c: "Discount terms affect amounts, not payment eligibility."
+    d: "Valuation keys address doubtful receivables, not payable blocks."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-payment-terms-and-cash-discounts
+    title: "Configuring Payment Terms and Cash Discounts (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Terms of payment are conditions agreed upon by business partners", "Cash discount offered for payment of the invoice within a certain period"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

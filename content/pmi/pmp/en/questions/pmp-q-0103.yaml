@@ -1,0 +1,36 @@
+---
+id: pmp-q-0103
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A resource manager must level a team that is 120 percent allocated for a month."
+question: "Which two actions best optimise resources? (Select two.)"
+options:
+  - { id: a, text: "Hide the overallocation in average utilisation figures" }
+  - { id: b, text: "Re-sequence non-critical work out of the peak month" }
+  - { id: c, text: "Negotiate a part-time loan of a specialist from another project for the peak" }
+  - { id: d, text: "Approve permanent overtime for the month" }
+answer: [b, c]
+explanation:
+  correct: "Re-sequencing and borrowing capacity level the peak structurally. Permanent overtime burns out the team, and averaged figures conceal the peak entirely."
+  wrong:
+    a: "Averaging hides the problem from governance."
+    d: "Overtime as default burns capacity and quality."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

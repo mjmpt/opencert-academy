@@ -1,0 +1,16 @@
+id: pmp-q-0070
+exam: pmp
+lang: id
+scenario: "Manajer proyek memberi pengarahan pemangku kepentingan baru tentang di mana keputusan diterbitkan, forum mana penting, dan cara mengangkat kekhawatiran."
+question: "Fasilitator mana ini?"
+options:
+  - { id: a, text: "Kelola konflik" }
+  - { id: b, text: "Selaraskan ekspektasi pemangku kepentingan" }
+  - { id: c, text: "Dukung proses pelaporan dan tata kelola" }
+  - { id: d, text: "Kembangkan visi bersama" }
+explanation:
+  correct: "Mendukung proses pelaporan dan tata kelola mencakup memberi pemangku kepentingan pengetahuan kerja forum, catatan, dan jalur eskalasi."
+  wrong:
+    a: "Penanganan konflik adalah tugas People berbeda."
+    b: "Keselarasan ekspektasi tentang hasil. Ini adalah mekanik tata kelola."
+    d: "Keselarasan visi tentang tujuan. Ini adalah literasi proses."

@@ -1,0 +1,16 @@
+id: pmp-q-0032
+exam: pmp
+lang: es
+scenario: "Tras dos promesas cumplidas en respuestas de compensación, los agricultores plantean preocupaciones contra inundaciones en talleres en lugar de mediante la prensa local. La asistencia de quienes deciden mejora."
+question: "¿Qué habilitador se demuestra? (Elija una.)"
+options:
+  - { id: a, text: "Construya confianza e influya en las partes interesadas para lograr los objetivos del proyecto" }
+  - { id: b, text: "Analice a las partes interesadas" }
+  - { id: c, text: "Categorice a las partes interesadas" }
+  - { id: d, text: "Planifique la comunicación" }
+explanation:
+  correct: "La confianza construida mediante promesas cumplidas es influir en las partes interesadas hacia los objetivos del proyecto. El cambio de comportamiento (plantear preocupaciones directamente) es la evidencia."
+  wrong:
+    b: "El análisis fue trabajo preliminar anterior. El escenario muestra su beneficio: confianza en acción."
+    c: "La categorización es clasificación. Esto es influencia lograda."
+    d: "La planificación de comunicación lo apoya, pero la confianza es el habilitador nombrado."

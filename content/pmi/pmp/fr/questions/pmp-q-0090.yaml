@@ -1,0 +1,16 @@
+id: pmp-q-0090
+exam: pmp
+lang: fr
+scenario: "Une équipe livre chaque fonctionnalité planifiée à temps. Les utilisateurs rapportent que le produit résout un problème qu'ils ont cessé d'avoir il y a un an."
+question: "Quel facteur facilitant de valeur a été négligé ?"
+options:
+  - { id: a, text: "Vérifier un système de mesure des bénéfices" }
+  - { id: b, text: "Évaluer les options de livraison" }
+  - { id: c, text: "Identifier les composantes de valeur avec les parties prenantes clés et examiner la valeur d'affaires tout au long du projet" }
+  - { id: d, text: "Prioriser le travail selon la valeur" }
+explanation:
+  correct: "La livraison axée sur la valeur commence par identifier ce que les parties prenantes valorisent réellement et examiner la valeur d'affaires pendant la livraison, pas seulement à la planification."
+  wrong:
+    a: "Les systèmes de mesure suivent la valeur une fois les composantes identifiées."
+    b: "Les options de livraison comptent après la compréhension de la valeur."
+    d: "La priorisation exige d'abord des composantes de valeur identifiées."

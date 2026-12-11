@@ -1,0 +1,16 @@
+id: pmp-q-0044
+exam: pmp
+lang: it
+scenario: "Le aspettative furono allineate al kickoff. Otto mesi dopo, le aspettative degli utenti sono derivate verso funzionalità che il progetto ha de-scopato al mese due, guidate dal marketing del fornitore."
+question: "Cosa deve fare il responsabile? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Incolpare gli utenti per non aver letto l'ambito" }
+  - { id: b, text: "Riallineare le aspettative con prove correnti su ambito ed esiti, tramite discussione con gli stakeholder colpiti" }
+  - { id: c, text: "Riaggiungere silenziosamente le funzionalità de-scopate" }
+  - { id: d, text: "Rinviare gli utenti alle slide originali del kickoff" }
+explanation:
+  correct: "Le aspettative derivano e necessitano riallineamento ripetuto. Discussioni con prove correnti resettano la realtà di ambito senza colpa."
+  wrong:
+    a: "La colpa ferma l'ascolto e abbandona l'allineamento."
+    c: "Il riaggiungimento silenzioso viola la disciplina di baseline."
+    d: "Le slide vecchie non rispondono alle aspettative correnti."

@@ -1,0 +1,16 @@
+id: pmp-q-0067
+exam: pmp
+lang: it
+scenario: "Un regolatore richiede notifiche di incidenti entro due ore, mentre i team interni preferiscono un riepilogo quotidiano. Entrambi i requisiti esistono oggi."
+question: "Come deve trattare questo la pianificazione della comunicazione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Scegliere il canale che il team preferisce" }
+  - { id: b, text: "Comprendere entrambi i requisiti di reporting e progettare flussi separati che onorino ciascuno, con processi di supporto alla governance" }
+  - { id: c, text: "Usare il requisito più veloce per tutto" }
+  - { id: d, text: "Usare il requisito più lento e informare dopo il regolatore" }
+explanation:
+  correct: "Comprendere i requisiti di reporting e supportare i processi di governance significa progettare flussi per obbligo, non mediare."
+  wrong:
+    a: "La preferenza non è un criterio di conformità."
+    c: "L'unica velocità per tutti sovraccarica gli interni o viola il regolatore."
+    d: "La notifica tardiva al regolatore viola il requisito."

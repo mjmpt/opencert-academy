@@ -1,0 +1,16 @@
+id: pmp-q-0054
+exam: pmp
+lang: fr
+scenario: "Un projet se termine avec des livrables acceptés, et pourtant le client clé note mal l'expérience parce que ses attentes sur la transition de support n'ont jamais été discutées."
+question: "Quel facteur facilitant manquait pendant la livraison ?"
+options:
+  - { id: a, text: "Gérer les réunions d'engagement des parties prenantes" }
+  - { id: b, text: "Planifier les canaux de communication" }
+  - { id: c, text: "Aligner et maintenir les résultats aux attentes du client, y compris les attentes de transition, tout au long du projet" }
+  - { id: d, text: "Élaborer une vision commune au lancement seulement" }
+explanation:
+  correct: "La gestion des attentes couvre toute la vie, y compris la façon dont les résultats seront soutenus après l'acceptation. Une vision de lancement seule ne gère pas les attentes au stade de livraison."
+  wrong:
+    a: "Des réunions d'engagement sans contenu d'attentes manquent l'objectif."
+    b: "Les canaux ont porté des messages. L'alignement des résultats était absent."
+    d: "La vision a fixé la direction tôt. La gestion des attentes devait un alignement continu."

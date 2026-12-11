@@ -1,0 +1,16 @@
+id: pmp-q-0139
+exam: pmp
+lang: pt-br
+scenario: "Dados históricos de três integrações semelhantes e benchmarks de fabricante existem. A nova estimativa ignora ambos e usa um número redondo de uma reunião."
+question: "Qual viabilizador foi pulado?"
+options:
+  - { id: a, text: "Baselinear o cronograma" }
+  - { id: b, text: "Utilizar benchmarks e dados históricos na estimativa" }
+  - { id: c, text: "Estimar tarefas do projeto" }
+  - { id: d, text: "Criar um cronograma do projeto" }
+explanation:
+  correct: "Utilizar benchmarks e dados históricos é explícito. Números redondos de reunião não carregam evidência."
+  wrong:
+    a: "Baselinear palpites formaliza o erro."
+    c: "Estimar aconteceu, mas sem o viabilizador de evidência."
+    d: "Um cronograma construído sobre palpites os herda."

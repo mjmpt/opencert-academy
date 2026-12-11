@@ -1,0 +1,37 @@
+---
+id: pmp-q-0048
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customer satisfaction surveys show internal users happy, but two external clients quietly churned. Nobody monitored external satisfaction indicators."
+question: "Which enabler was neglected?"
+options:
+  - { id: a, text: "Monitor internal and external customer satisfaction and expectations and respond as needed" }
+  - { id: b, text: "Align outcomes to expectations" }
+  - { id: c, text: "Identify expectations at project start" }
+  - { id: d, text: "Build trust" }
+answer: [a]
+explanation:
+  correct: "The neglected enabler is monitoring both internal and external satisfaction and responding. Churn was the unmonitored signal."
+  wrong:
+    b: "Alignment at start decays without monitoring."
+    c: "Identification happened. Monitoring did not."
+    d: "Trust building is People domain relation work. The scenario failure is satisfaction surveillance."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

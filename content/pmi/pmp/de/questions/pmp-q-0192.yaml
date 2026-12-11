@@ -1,0 +1,16 @@
+id: pmp-q-0192
+exam: pmp
+lang: de
+scenario: "Ein Risiko, Lieferanteninsolvenz, wird zu einem Thema, verpasste Lieferungen. Das Team verwaltet es weiterhin im Risikoregister mit Reaktionen in Zukunftsform."
+question: "Was ist falsch? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Nichts. Register können Themen halten" }
+  - { id: b, text: "Ein eingetretenes Risiko ist nun ein Thema und braucht jetzt kollaborative Lösung, während das Register die verbleibende Exposition verfolgt" }
+  - { id: c, text: "Themen gehören nur dem Betrieb" }
+  - { id: d, text: "Lieferantenthemen können nicht eskaliert werden" }
+explanation:
+  correct: "Den Übergang von Risiko zu Thema zu erkennen ist explizit. Themenlösung arbeitet an gegenwärtiger Wirkung; Risikomanagement dauert für verbleibende Exposition fort."
+  wrong:
+    a: "Registerort ändert den benötigten Managementmodus nicht."
+    c: "Projektthemen sind Kernarbeit der Geschäftsumgebung."
+    d: "Eskalationswege existieren genau für Lieferantenversagen."

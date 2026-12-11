@@ -1,0 +1,16 @@
+id: pmp-q-0124
+exam: pmp
+lang: it
+scenario: "Il tracciamento della spesa fu pianificato solo a fine fase. Una perdita di costi corre per quattro mesi prima che il primo checkpoint la veda."
+question: "Quale abilitante è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Pianificare il tracciamento della spesa durante il ciclo di vita del progetto" }
+  - { id: b, text: "Analizzare i bisogni finanziari" }
+  - { id: c, text: "Pianificare il reporting finanziario alla chiusura" }
+  - { id: d, text: "Gestire le riserve" }
+explanation:
+  correct: "Tracciare durante il ciclo di vita è esplicito. Checkpoint solo a fine garantiscono rilevamento tardivo."
+  wrong:
+    b: "L'analisi dei bisogni ha fissato il finanziamento. Il ritmo di tracciamento è fallito."
+    c: "Il reporting di chiusura è archeologia."
+    d: "Le riserve erano intatte. La perdita era invisibile."

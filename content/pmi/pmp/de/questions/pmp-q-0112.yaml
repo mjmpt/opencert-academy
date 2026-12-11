@@ -1,0 +1,16 @@
+id: pmp-q-0112
+exam: pmp
+lang: de
+scenario: "Vertragsverhandlung wird vollständig an das Rechtsteam des Lieferanten delegiert, das die Bedingungen entwirft. Der Käufer unterschreibt eine Haftungobergrenze unterhalb der Projektrisikoexposition."
+question: "Welcher Befähiger versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Nehmen Sie an Vereinbarungsverhandlungen teil und bestimmen Sie eine Verhandlungsstrategie, die Ziele schützt" }
+  - { id: b, text: "Führen Sie den Beschaffungsmanagementplan wie entworfen aus" }
+  - { id: c, text: "Verwalten Sie Lieferanten nach der Unterschrift" }
+  - { id: d, text: "Planen Sie die Beschaffungsstrategie später" }
+explanation:
+  correct: "Verhandlungsteilnahme und Strategie sind explizite Befähiger. Entwerfen der Gegenpartei zu überlassen gibt die Risikoverteilung auf."
+  wrong:
+    b: "Eine schlechte Vereinbarung effizient auszuführen verliert weiterhin."
+    c: "Lieferantenmanagement kann unterzeichnete Haftungobergrenzen nicht leicht beheben."
+    d: "Strategie nach der Unterschrift ist Archäologie."

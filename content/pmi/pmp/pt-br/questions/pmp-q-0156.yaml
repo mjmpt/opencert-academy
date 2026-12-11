@@ -1,0 +1,16 @@
+id: pmp-q-0156
+exam: pmp
+lang: pt-br
+scenario: "A validação de transição mostra que as operações não têm manuais, pessoal treinado nem contatos de fornecedores para o novo serviço. A equipe do projeto declara sucesso de fase mesmo assim."
+question: "Qual viabilizador de encerramento falhou?"
+options:
+  - { id: a, text: "Validar a prontidão para transição (equipe de operações ou próxima fase) antes de concluir o projeto" }
+  - { id: b, text: "Concluir atividades de compras" }
+  - { id: c, text: "Liberar recursos do projeto" }
+  - { id: d, text: "Obter aprovação de conclusão" }
+explanation:
+  correct: "Validar a prontidão para transição é explícito. Declarar sucesso sobre operações despreparadas exporta a dívida do projeto às equipes de serviço."
+  wrong:
+    b: "Fechar compras sem prontidão operacional abandona o suporte."
+    c: "Liberar recursos antes da prontidão remove as pessoas que poderiam corrigir lacunas."
+    d: "Aprovação obtida sem evidência de prontidão é desinformada."

@@ -1,0 +1,15 @@
+id: pmp-q-0006
+exam: pmp
+lang: id
+scenario: "Kelompok pengarah harus menyegarkan visi usang sebelum pengadaan besar. Pemangku kepentingan sibuk dan skeptis terhadap lokakarya."
+question: "Dua tindakan mana yang terbaik mengembangkan visi bersama di sini? (Pilih dua.)"
+options:
+  - { id: a, text: "Tanya setiap pemangku kepentingan kunci arti keberhasilan menurut istilahnya sendiri dan munculkan perbedaan" }
+  - { id: b, text: "Biarkan tim pengadaan menulis visi sendiri" }
+  - { id: c, text: "Susun visi satu kalimat dari keputusan terkini dan uji di ruangan" }
+  - { id: d, text: "Kirim dokumen visi empat puluh halaman untuk persetujuan diam" }
+explanation:
+  correct: "Menguji draf terhadap keputusan nyata dan memunculkan makna setiap pemangku kepentingan adalah fasilitator inti. Persetujuan diam besar dan penulisan sempit tidak menciptakan pemahaman bersama."
+  wrong:
+    b: "Penulisan sempit mereproduksi masalah deck tunggal."
+    d: "Persetujuan diam menciptakan kepatuhan kertas, bukan komitmen."

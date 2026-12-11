@@ -1,0 +1,16 @@
+id: pmp-q-0142
+exam: pmp
+lang: id
+scenario: "Story point dikumpulkan untuk pekerjaan agile tetapi jadwal terintegrasi membutuhkan tanggal kalender untuk kereta rilis bersama."
+question: "Fasilitator jadwal mana menjembatani ini?"
+options:
+  - { id: a, text: "Jadwalkan pekerjaan agile hanya batang fase" }
+  - { id: b, text: "Abaikan estimasi agile dalam integrasi" }
+  - { id: c, text: "Terjemahkan estimasi tim (tonggak, dependensi, story point) ke jadwal terkonsolidasi dengan tonggak rilis" }
+  - { id: d, text: "Konversi poin ke hari berdasarkan fiat 1:1" }
+explanation:
+  correct: "Mengestimasi tugas termasuk story point, lalu mengkonsolidasikannya ke jadwal terintegrasi, adalah fasilitator bernama. Fiat poin ke hari adalah fabrikasi."
+  wrong:
+    a: "Batang fase salah menggambarkan pengiriman iteratif."
+    b: "Mengabaikan estimasi memutus kereta rilis."
+    d: "Konversi 1:1 mengarang data kapasitas."

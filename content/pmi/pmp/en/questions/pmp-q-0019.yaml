@@ -1,0 +1,37 @@
+---
+id: pmp-q-0019
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A newly formed team starts a release project. Members ask who decides what, what good looks like, and how the manager will support them."
+question: "Which leadership actions best answer first?"
+options:
+  - { id: a, text: "Let roles emerge organically over the first quarter" }
+  - { id: b, text: "Assign tasks silently and review output monthly" }
+  - { id: c, text: "Establish expectations at team level, clarify roles and responsibilities, and support varied skills and perspectives" }
+  - { id: d, text: "Publish only the deadline" }
+answer: [c]
+explanation:
+  correct: "Lead the project team includes establishing expectations, clarifying roles, and supporting varied experience. These answers orient a new team fast."
+  wrong:
+    a: "Organic emergence wastes the formation period."
+    b: "Silent assignment without expectations creates rework."
+    d: "A deadline alone answers none of their questions."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

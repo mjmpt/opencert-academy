@@ -1,0 +1,16 @@
+id: pmp-q-0156
+exam: pmp
+lang: id
+scenario: "Validasi transisi menunjukkan operasi kekurangan runbook, staf terlatih, dan kontak pemasok untuk layanan baru. Tim proyek tetap menyatakan keberhasilan fase."
+question: "Fasilitator penutupan mana gagal?"
+options:
+  - { id: a, text: "Validasi kesiapan transisi (tim operasi atau fase berikutnya) sebelum simpulkan proyek" }
+  - { id: b, text: "Simpulkan aktivitas pengadaan" }
+  - { id: c, text: "Lepas sumber daya proyek" }
+  - { id: d, text: "Peroleh persetujuan penyelesaian" }
+explanation:
+  correct: "Validasi kesiapan transisi adalah eksplisit. Menyatakan sukses atas operasi tak siap mengekspor utang proyek ke tim layanan."
+  wrong:
+    b: "Penutupan pengadaan tanpa kesiapan operasional membuat dukungan terdampar."
+    c: "Pelepasan sumber daya sebelum kesiapan menghilangkan orang yang dapat perbaiki celah."
+    d: "Persetujuan diperoleh tanpa bukti kesiapan tak terinformasi."

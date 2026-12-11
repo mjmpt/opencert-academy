@@ -1,0 +1,16 @@
+id: pmp-q-0060
+exam: pmp
+lang: pt-br
+scenario: "Uma especialista de domínio aposentanda concorda em mentorar sucessores, mas as sessões continuam deslizando porque a pressão de entrega sempre vence."
+question: "Qual ação de gestão garante que a transferência realmente aconteça?"
+options:
+  - { id: a, text: "Proteger o tempo agendado de mentoria no plano e acompanhar os temas transferidos até a competência avaliada, como qualquer entregável" }
+  - { id: b, text: "Esperar que a especialista escreva notas no tempo livre" }
+  - { id: c, text: "Gravar as sessões sem nenhum acompanhamento de prática" }
+  - { id: d, text: "Substituir a mentoria por um repositório de documentos" }
+explanation:
+  correct: "Fomentar a transferência significa dotá-la deliberadamente de recursos: tempo protegido, temas acompanhados e competência avaliada, em vez de artefatos esperançosos."
+  wrong:
+    b: "Notas no tempo livre são a primeira vítima da pressão de entrega."
+    c: "Gravações sem prática não transferem julgamento."
+    d: "Repositórios armazenam conhecimento. Eles não transferem capacidade sozinhos."

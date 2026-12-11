@@ -1,0 +1,39 @@
+---
+id: cka-q-0051
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "DNS egress on UDP port 53 must be allowed after default deny egress."
+question: "Type the port value for the DNS allow rule core: ____"
+options:
+  - { id: a, text: "port: 53" }
+  - { id: b, text: "port: dns" }
+  - { id: c, text: "port: 5353" }
+  - { id: d, text: "port: 8053" }
+answer: [a]
+accept:
+  - "port: 53"
+explanation:
+  correct: "Cluster DNS serves on port 53 for UDP and TCP, the value egress allows must carry."
+  wrong:
+    b: "Named dns port resolves only if a named port exists in context, not the raw rule value expected here."
+    c: "5353 is mDNS territory, not cluster DNS service port."
+    d: "8053 is the CoreDNS metrics port, not resolver traffic."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["NetworkPolicies allow you to specify rules for traffic flow"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

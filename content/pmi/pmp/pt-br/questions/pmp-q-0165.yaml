@@ -1,0 +1,16 @@
+id: pmp-q-0165
+exam: pmp
+lang: pt-br
+scenario: "Um patrocinador pergunta o que sucesso significa para este projeto em termos mensuráveis, antes de liberar o financiamento da fase."
+question: "Qual elemento de governança responde diretamente?"
+options:
+  - { id: a, text: "A declaração de visão" }
+  - { id: b, text: "O registro de riscos" }
+  - { id: c, text: "O plano de comunicação" }
+  - { id: d, text: "Métricas de sucesso definidas na governança do projeto" }
+explanation:
+  correct: "Definir métricas de sucesso é um viabilizador de governança. Gates de financiamento precisam de definições de métricas, não de aspirações."
+  wrong:
+    a: "Visão declara direção. Métricas declaram sucesso mensurável."
+    b: "Registros de riscos listam ameaças, não definições de sucesso."
+    c: "Planos de comunicação distribuem informação. Eles não definem sucesso."

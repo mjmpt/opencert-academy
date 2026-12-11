@@ -1,0 +1,16 @@
+id: sfadmin-q-0073
+exam: sf-admin
+lang: ja
+scenario: "エンタープライズ割引承認チェックは、商談の Account 参照項目を通して Account タイプを読みます。"
+question: "Account がまだない新規 Account に対する誤ったブロックを防ぐガードはどれですか？ (1 つ選択)"
+options:
+  - { id: a, text: "タイプは常に Enterprise に等しいと想定する" }
+  - { id: b, text: "クロスオブジェクト チェックを完全に削除する" }
+  - { id: c, text: "タイプと比較する前にリレーションシップに対する空白ガード" }
+  - { id: d, text: "新規 Account を Enterprise タイプに既定化する" }
+explanation:
+  correct: "ガードされていないリレーションシップ参照は予測不能に比較を壊す空白を返します。ガードが安全な動作を定義します。"
+  wrong:
+    a: "Enterprise を想定すると、通常の新規 Account ディールが過剰にブロックされます。"
+    b: "チェックを削除すると、財務部門が必要とした割引ガードレールが放棄されます。"
+    d: "タイプの既定化は数式を満たすために Account データを腐らせます。"

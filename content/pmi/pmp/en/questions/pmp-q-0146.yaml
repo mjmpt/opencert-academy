@@ -1,0 +1,37 @@
+---
+id: pmp-q-0146
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Status reporting shows percent complete copied from task owners opinions. Finance forecasts contradict delivery claims weekly."
+question: "Which status enabler is missing?"
+options:
+  - { id: a, text: "Assess current progress" }
+  - { id: b, text: "Tailor needed artifacts" }
+  - { id: c, text: "Develop project metrics and analysis with reconciliation to financial and delivery evidence" }
+  - { id: d, text: "Communicate project status" }
+answer: [c]
+explanation:
+  correct: "Evaluating status starts with metrics, analysis, and reconciliation. Opinion percent-complete reconciles to nothing."
+  wrong:
+    a: "Progress assessment needs trustworthy metrics first."
+    b: "Artifact tailoring does not fix measurement validity."
+    d: "Communication of unreconciled numbers spreads confusion faster."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

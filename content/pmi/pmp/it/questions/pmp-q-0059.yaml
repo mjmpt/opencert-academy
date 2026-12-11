@@ -1,0 +1,16 @@
+id: pmp-q-0059
+exam: pmp
+lang: it
+scenario: "Un responsabile del progetto inventaria la conoscenza critica prima di un passaggio chiave."
+question: "Quale elemento appartiene a tale inventario? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Accordi di condivisione password" }
+  - { id: b, text: "Preferenze di posto in ufficio" }
+  - { id: c, text: "Vie di escalation ai fornitori, decisioni progettuali con motivazione e inneschi di rischio irrisolti" }
+  - { id: d, text: "Rotazioni dei pranzi del team" }
+explanation:
+  correct: "La conoscenza critica è ciò che il progetto non può permettersi di perdere: motivazione delle decisioni, vie di escalation e inneschi di rischio. Comunicazione sociale e condivisione credenziali non appartengono."
+  wrong:
+    a: "La condivisione credenziali è una violazione di sicurezza, non trasferimento conoscenze."
+    b: "Le preferenze di posto non sono conoscenza critica."
+    d: "La logistica dei pranzi non è conoscenza critica di progetto."

@@ -1,0 +1,16 @@
+id: pmp-q-0074
+exam: pmp
+lang: pt-br
+scenario: "Complexidade e magnitude são avaliadas como altas: quarenta fornecedores, três reguladores, demanda volátil. O gerente propõe um único plano preditivo detalhado para tudo."
+question: "O que está errado com a resposta à avaliação?"
+options:
+  - { id: a, text: "Complexidade significa que nenhum plano é possível" }
+  - { id: b, text: "Os fornecedores devem cada um fazer planos independentes" }
+  - { id: c, text: "Nada. Planos preditivos escalam indefinidamente" }
+  - { id: d, text: "Alta complexidade defende um plano integrado que seleciona abordagens por componente, sequencia dependências e mantém planos subsidiários consolidados" }
+explanation:
+  correct: "Avalie necessidades, complexidade e magnitude, e então recomende uma abordagem. Alta complexidade precisa de um plano integrado com abordagens adaptadas e gestão consolidada de dependências."
+  wrong:
+    a: "Sem plano abandona a integração."
+    b: "Planos independentes de fornecedores recriam a falha de integração."
+    c: "Um plano rígido único se estilhaça nas bordas voláteis."

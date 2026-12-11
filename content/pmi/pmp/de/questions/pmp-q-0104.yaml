@@ -1,0 +1,16 @@
+id: pmp-q-0104
+exam: pmp
+lang: de
+scenario: "Anforderungen wachsen mitten im Projekt um dreißig Prozent, aber der Ressourcenplan zeigt weiterhin die ursprüngliche Teamgröße. Erschöpfung und Fehler steigen."
+question: "Welche Befähigerreaktion ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Planen Sie Ressourcen auf Grundlage überarbeiteter Anforderungen neu und optimieren Sie die Verfügbarkeit gegen die neue Nachfrage" }
+  - { id: b, text: "Verlangen Sie vom selben Team, das Wachstum still aufzunehmen" }
+  - { id: c, text: "Kürzen Sie Tests, um Termine zu schützen" }
+  - { id: d, text: "Warten Sie auf den jährlichen Planungszyklus" }
+explanation:
+  correct: "Ressourcenplanung ist kontinuierlich: überarbeitete Anforderungen verlangen überarbeitete Ressourcenpläne und Optimierung."
+  wrong:
+    b: "Stille Aufnahme verwandelt Wachstum in Qualitätsversagen."
+    c: "Tests zu kürzen schützt Termine, indem es Ergebnisse opfert."
+    d: "Jährliche Zyklen sind für Änderungen mitten im Projekt zu langsam."

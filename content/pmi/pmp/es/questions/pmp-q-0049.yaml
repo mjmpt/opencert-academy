@@ -1,0 +1,16 @@
+id: pmp-q-0049
+exam: pmp
+lang: es
+scenario: "Un cliente espera propuestas mensuales de innovación como parte del valor del servicio. El equipo contractual cree que solo se deben correcciones contratadas. El trabajo avanza mientras el resentimiento crece en ambos lados."
+question: "¿Cuál es la acción correcta de gestión? (Elija una.)"
+options:
+  - { id: a, text: "Aflore y alinee las expectativas divergentes contra el acuerdo y los objetivos, y registre el resultado acordado" }
+  - { id: b, text: "Diga al cliente por correo que su expectativa es equivocada" }
+  - { id: c, text: "Escale a legal para resolver la interpretación" }
+  - { id: d, text: "Añada silenciosamente propuestas para mantener feliz al cliente" }
+explanation:
+  correct: "La gestión de expectativas alinea y mantiene resultados a las expectativas del cliente explícitamente. Aflorar la divergencia temprano vence al crecimiento silencioso del alcance o al combate en papel."
+  wrong:
+    b: "La réplica por correo sin diálogo de alineación endurece posiciones."
+    c: "La resolución legal es más lenta y más pobre que un acuerdo alineado."
+    d: "Las adiciones silenciosas crean obligaciones sin financiamiento."

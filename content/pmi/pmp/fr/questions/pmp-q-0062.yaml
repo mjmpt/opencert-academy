@@ -1,0 +1,16 @@
+id: pmp-q-0062
+exam: pmp
+lang: fr
+scenario: "Une nouvelle analyste rejoint une équipe de support. Le responsable veut partager des connaissances critiques sans chaos."
+question: "Quelle séquence fonctionne le mieux ?"
+options:
+  - { id: a, text: "Envoyer l'analyste lire d'abord tout le wiki" }
+  - { id: b, text: "Laisser l'analyste observer pendant un mois" }
+  - { id: c, text: "Jumeler l'analyste avec du personnel expérimenté sur des cas réels, puis élargir le périmètre à mesure que la compétence se montre" }
+  - { id: d, text: "Donner à l'analyste la file complète de billets dès le premier jour" }
+explanation:
+  correct: "Recueillir et favoriser un transfert par une pratique supervisée bâtit une compétence progressivement et en sûreté."
+  wrong:
+    a: "Une lecture seule bâtit rarement un jugement opérationnel."
+    b: "Une observation d'un mois retarde la contribution sans les bénéfices de la pratique."
+    d: "Une file complète dès le premier jour risque le service et la confiance."

@@ -1,0 +1,16 @@
+id: pmp-q-0007
+exam: pmp
+lang: pt-br
+scenario: "Uma declaração de visão é perfeitamente compartilhada e perfeitamente errada: a demanda das clínicas mudou para telessaúde, mas toda parte interessada ainda repete a visão de agendamento presencial do lançamento."
+question: "O que o gerente de projeto deve fazer?"
+options:
+  - { id: a, text: "Deixar o alinhamento decair silenciosamente e seguir a demanda informalmente" }
+  - { id: b, text: "Defender a visão porque o alinhamento foi alcançado" }
+  - { id: c, text: "Manter a visão atualizada revisitando-a contra a demanda alterada, mesmo que isso desestabilize temporariamente o alinhamento" }
+  - { id: d, text: "Medir a telessaúde sob as métricas antigas da visão" }
+explanation:
+  correct: "Manter a visão atualizada é um viabilizador explícito. Alinhamento a uma visão desatualizada é um passivo, então o gerente a revisita contra a demanda atual."
+  wrong:
+    a: "A deriva informal perde por completo o benefício de orientação compartilhada."
+    b: "Defender alinhamento desatualizado trava o projeto no problema de ontem."
+    d: "Métricas antigas rotulariam o sucesso da telessaúde como falha."

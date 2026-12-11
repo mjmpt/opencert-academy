@@ -1,0 +1,40 @@
+---
+id: snowcsa-q-0035
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.5]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Support needs the log table that records every notification email the instance creates or receives."
+question: "Type the table name for the system email log: ____"
+options:
+  - { id: a, text: "sysevent" }
+  - { id: b, text: "sys_email" }
+  - { id: c, text: "snc_email" }
+  - { id: d, text: "sys_notification_log" }
+answer: [b]
+accept:
+  - "sys_email"
+fold_case: true
+explanation:
+  correct: "Every notification email is recorded in an Email sys_email record, which support reads for missing mail disputes."
+  wrong:
+    a: "sysevent holds system events, not the generated email records."
+    c: "snc_email is not the recorded log table name."
+    d: "sys_notification_log is not the table holding generated email records."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_CreateANotification.html
+    title: "Create an email notification (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["notification recipients must have the appropriate notification"]
+  - url: https://www.servicenow.com/docs/r/platform-security/r_EmailLogs.html
+    title: "System email log and mailboxes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Every notification email that the instance creates or receives is recorded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

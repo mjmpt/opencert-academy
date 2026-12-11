@@ -1,0 +1,16 @@
+id: pmp-q-0174
+exam: pmp
+lang: de
+scenario: "Ein Lieferant schlägt vor, einen gefährlichen Prozessschritt ohne die Genehmigungen zu handhaben, von denen das Projekt weiß, dass sie erforderlich sind. Der Terminplan nimmt sein Startdatum an."
+question: "Welche Compliancehandlungen sind jetzt erforderlich? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Beginnen Sie die Arbeit und regularisieren Sie Genehmigungen rückwirkend" }
+  - { id: b, text: "Übertragen Sie die Verantwortung für Genehmigungen per E-Mail" }
+  - { id: c, text: "Bestimmen Sie Bedrohungen der Compliance, analysieren Sie Folgen von Nichtcompliance und vereinbaren Sie Korrekturansätze, bevor die Arbeit beginnt" }
+  - { id: d, text: "Akzeptieren Sie die Zusicherung des Lieferanten und fahren Sie fort" }
+explanation:
+  correct: "Complianceverwaltung umfasst Bedrohungsbestimmung, Folgenanalyse und vereinbarte Ansätze vor der Ausführung. Ungenehmigte Arbeit zu beginnen ist Nichtcompliance per Zeitplan."
+  wrong:
+    a: "Rückwirkende Regularisierung bricht weiterhin die Pflichtperiode."
+    b: "E-Mail Übertragung bewegt keine gesetzliche Verantwortung."
+    d: "Zusicherung ohne Genehmigungen ändert rechtlich nichts."

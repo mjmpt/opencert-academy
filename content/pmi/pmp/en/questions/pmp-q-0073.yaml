@@ -1,0 +1,37 @@
+---
+id: pmp-q-0073
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team must recommend a development approach for a regulatory reporting change. Requirements are fixed by law, audit needs a locked plan, and users validate only at statutory dates."
+question: "Which recommendation is strongest?"
+options:
+  - { id: a, text: "Predictive planning with formal baselines, change control, and staged acceptance against regulatory dates" }
+  - { id: b, text: "Hybrid with weekly scope renegotiation" }
+  - { id: c, text: "No plan, respond to regulator mail as it arrives" }
+  - { id: d, text: "Pure agile with continuous reprioritisation" }
+answer: [a]
+explanation:
+  correct: "Fixed legal requirements and audit baselines call for predictive integration. Weekly renegotiation would violate the compliance premise."
+  wrong:
+    b: "Hybrid renegotiation of fixed law-based scope creates audit chaos."
+    c: "Reactive handling fails statutory deadlines."
+    d: "Continuous reprioritisation cannot lock a statutory baseline."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

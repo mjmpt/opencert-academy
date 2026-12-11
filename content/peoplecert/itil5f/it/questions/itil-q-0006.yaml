@@ -1,0 +1,16 @@
+id: itil-q-0006
+exam: itil5f
+lang: it
+scenario: "Un produttore annuncia una strategia digitale, una dichiarazione di missione e un programma di trasformazione nella stessa settimana. Il personale usa le tre frasi in modo intercambiabile nelle riunioni."
+question: "Quale abbinamento è corretto?"
+options:
+  - { id: a, text: "Strategia è uno slogan, missione è un budget, trasformazione è l'esercizio di routine" }
+  - { id: b, text: "La missione dichiara lo scopo durevole, la visione descrive lo stato futuro aspirato e la trasformazione è un cambiamento gestito del modo di lavorare business as usual" }
+  - { id: c, text: "Business as usual significa trasformazione permanente" }
+  - { id: d, text: "I termini di leadership appartengono solo al pacchetto del consiglio" }
+explanation:
+  correct: "Missione e visione ancorano scopo e direzione. La trasformazione è un cambiamento gestito significativo rispetto al business as usual."
+  wrong:
+    a: "Il budget appartiene alla pianificazione finanziaria. Le operazioni di routine sono il business as usual, l'opposto di un programma di trasformazione."
+    c: "Il business as usual è l'esercizio stabile che la trasformazione cambia."
+    d: "Strategia e linguaggio di leadership guidano le decisioni a ogni livello, non solo nei documenti del consiglio."

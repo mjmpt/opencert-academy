@@ -1,0 +1,16 @@
+id: itil-q-0061
+exam: itil5f
+lang: it
+scenario: "Uno stato obiettivo è fissato solo da benchmark dei fornitori. I risultati reali mancano l'obiettivo, eppure il team insiste che il benchmark prova che il successo seguirà presto."
+question: "Come dovrebbe essere applicato il modello?"
+options:
+  - { id: a, text: "Continuare invariato. I benchmark scavalcano le evidenze reali" }
+  - { id: b, text: "Revisionare il piano (e possibilmente l'obiettivo) usando misure reali controllate rispetto alla baseline registrata" }
+  - { id: c, text: "Abbandonare la misurazione perché i benchmark sono inaffidabili" }
+  - { id: d, text: "Dichiarare l'obiettivo raggiunto sulla base dello sforzo" }
+explanation:
+  correct: "La fase di controllo confronta i risultati reali con la baseline e adatta azioni o obiettivi. I benchmark informano l'ambizione; non scavalcano le evidenze."
+  wrong:
+    a: "Le evidenze dall'esercizio reale governano l'adattamento dentro il modello."
+    c: "I benchmark restano contesto utile. Semplicemente non possono sostituire le evidenze dello stato corrente."
+    d: "Lo sforzo non è una misura di esito. Il modello controlla esiti."

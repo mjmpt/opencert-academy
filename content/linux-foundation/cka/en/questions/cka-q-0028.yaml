@@ -1,0 +1,37 @@
+---
+id: cka-q-0028
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Deployment selector is edited after pods already exist under different labels."
+question: "What breaks?"
+options:
+  - { id: a, text: "Nothing because selectors are advisory" }
+  - { id: b, text: "The Deployment cannot adopt pods whose labels do not match the selector" }
+  - { id: c, text: "ReplicaSets automatically relabel pods to match" }
+  - { id: d, text: "Only the Service loses endpoints" }
+answer: [b]
+explanation:
+  correct: "Deployment selectors are immutable in effect and must match template labels for the controller to own pods."
+  wrong:
+    a: "Selectors define ownership precisely, not advisory hints."
+    c: "Controllers never relabel running pods to satisfy selectors."
+    d: "Endpoint loss is a downstream symptom while ownership failure is primary."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

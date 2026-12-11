@@ -1,0 +1,16 @@
+id: pmp-q-0102
+exam: pmp
+lang: de
+scenario: "Ressourcenpläne nehmen an, Auftragnehmende träfen in Woche eins ein. Visa und Einarbeitung dauern tatsächlich sechs Wochen. Der Terminplan schwebt auf falscher Verfügbarkeit."
+question: "Welche Planungskorrektur greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Fügen Sie später mehr Auftragnehmende hinzu, um zu kompensieren" }
+  - { id: b, text: "Ignorieren Sie Verfügbarkeit in der Planung" }
+  - { id: c, text: "Planen Sie Ressourcen auf Grundlage realistischer Verfügbarkeitsvorlaufzeiten und nicht nach Wunschdaten" }
+  - { id: d, text: "Verdichten Sie spätere Phasen, um still wiederherzustellen" }
+explanation:
+  correct: "Ressourcenplanung muss echte Verfügbarkeit abbilden. Vorlaufzeitblinde Pläne erzeugen Terminplanversagen."
+  wrong:
+    a: "Mehr Körper später beheben keinen fehlenden Start."
+    b: "Verfügbarkeit zu ignorieren ist der ursprüngliche Fehler."
+    d: "Stille Verdichtung exportiert den Fehler nachgelagert."

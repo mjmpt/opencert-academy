@@ -1,0 +1,16 @@
+id: itil-q-0042
+exam: itil5f
+lang: it
+scenario: "Un team riprogetta un modulo da zero nonostante un processo corrente funzionante, perché al nuovo manager piacciono strumenti nuovi. Gli utenti perdono mesi di scorciatoie accumulate."
+question: "Quale principio guida è violato?"
+options:
+  - { id: a, text: "Concentrarsi sul valore" }
+  - { id: b, text: "Partire da dove si è" }
+  - { id: c, text: "Pensare e lavorare in modo olistico" }
+  - { id: d, text: "Mantenere semplice e pratico" }
+explanation:
+  correct: "Partire da dove si è significa valutare e costruire sulla realtà e sulle capacità correnti invece di scartarle per novità."
+  wrong:
+    a: "Concentrarsi sul valore chiede quale esito conta. Lo scenario riguarda lo scarto di un punto di partenza funzionante."
+    c: "Il pensiero olistico conta, ma la violazione diretta è ignorare gli asset dello stato corrente."
+    d: "La semplicità è rilevante, eppure l'errore nominato è sostituire inutilmente una base funzionante."

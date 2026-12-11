@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0050
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "vgs shows a group with 0 free extents. An lvcreate for 10 GB is attempted."
+question: "What outcome is expected?"
+options:
+  - { id: a, text: "The LV is created by borrowing from the PV" }
+  - { id: b, text: "Creation refuses because allocation needs free extents in the pool" }
+  - { id: c, text: "The filesystem shrinks automatically to fit" }
+  - { id: d, text: "Extent size changes to accommodate" }
+answer: [b]
+explanation:
+  correct: "Logical volumes allocate free extents. A full pool refuses new allocations honestly."
+  wrong:
+    a: "Pools cannot borrow beyond physical capacity."
+    c: "Filesystems do not shrink automatically to fund new LVs."
+    d: "Extent size is fixed at group creation."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lvm.8.html
+    title: "lvm manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["logical volume", "volume group"]
+  - url: https://man7.org/linux/man-pages/man8/pvcreate.8.html
+    title: "pvcreate manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Physical Volume name", "Initialize physical volume(s) for use by LVM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

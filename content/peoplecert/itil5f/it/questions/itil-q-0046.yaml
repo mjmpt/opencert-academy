@@ -1,0 +1,16 @@
+id: itil-q-0046
+exam: itil5f
+lang: it
+scenario: "Un team automatizza un report mensile che nessuno legge, usando un robot complesso, mentre un riassunto di una pagina soddisferebbe lo sponsor."
+question: "Quale principio è violato più direttamente?"
+options:
+  - { id: a, text: "Collaborare e promuovere la visibilità" }
+  - { id: b, text: "Mantenere semplice e pratico" }
+  - { id: c, text: "Concentrarsi sul valore non si applica mai ai report" }
+  - { id: d, text: "Partire da dove si è vieta l'automazione" }
+explanation:
+  correct: "Mantenere semplice e pratico richiede la soluzione meno complessa che soddisfa il bisogno, proporzionata al valore."
+  wrong:
+    a: "La collaborazione va bene. Il difetto è sovraingegnerizzare un artefatto a basso valore."
+    c: "Il focus sul valore metterebbe anche in dubbio il report. Il principio diretto per la soluzione eccessivamente complessa è la semplicità."
+    d: "Partire da dove si è permette l'automazione quando la valutazione dello stato corrente la supporta."

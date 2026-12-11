@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0073
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Enterprise discount approval checks read account type through the opportunity account lookup."
+question: "Which guard prevents false blocks on new accounts without an account yet?"
+options:
+  - { id: a, text: "Assume type always equals Enterprise" }
+  - { id: b, text: "Remove cross object checks entirely" }
+  - { id: c, text: "Blank guard on the relationship before comparing type" }
+  - { id: d, text: "Default new accounts to Enterprise type" }
+answer: [c]
+explanation:
+  correct: "Unguarded relationship references return blanks that break comparisons unpredictably. Guards define safe behaviour."
+  wrong:
+    a: "Assuming enterprise overblocks ordinary new account deals."
+    b: "Removing checks abandons the discount guardrail finance required."
+    d: "Defaulting types corrupts account data to satisfy a formula."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

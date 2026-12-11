@@ -1,0 +1,37 @@
+---
+id: pmp-q-0061
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A project ends with a lessons learned document that nobody reads. Six months later a sister project repeats the same estimating error."
+question: "Which knowledge transfer lesson applies?"
+options:
+  - { id: a, text: "Gathering knowledge is insufficient without an environment and rituals that move it into future decisions" }
+  - { id: b, text: "Estimating errors are unavoidable" }
+  - { id: c, text: "Closure is the wrong moment for knowledge work" }
+  - { id: d, text: "Documents equal transfer. The error is elsewhere" }
+answer: [a]
+explanation:
+  correct: "Transfer is complete only when knowledge changes future practice. Without rituals that surface lessons into planning, documents are archives, not transfer."
+  wrong:
+    b: "Repeat errors with known causes are preventable."
+    c: "Closure is a key transfer moment, but transfer must also live during delivery."
+    d: "If documents equalled transfer, the repeat error would not have happened."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

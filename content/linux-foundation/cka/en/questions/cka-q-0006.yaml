@@ -1,0 +1,39 @@
+---
+id: cka-q-0006
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Workers must enrol after control plane initialisation."
+question: "Type the command workers run to join, beginning the join form: ____"
+options:
+  - { id: a, text: "kubeadm join <endpoint>" }
+  - { id: b, text: "kubectl join node" }
+  - { id: c, text: "kubeadm init --worker" }
+  - { id: d, text: "kubelet join cluster" }
+answer: [a]
+accept:
+  - "kubeadm join"
+explanation:
+  correct: "Workers run kubeadm join with endpoint, token, and CA hash printed by init or token create."
+  wrong:
+    b: "kubectl has no node join command for kubeadm enrolment."
+    c: "kubeadm init bootstraps control planes, not worker enrolment."
+    d: "kubelet is configured by join, not invoked as a join command."
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+    title: "High-availability kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Highly Available topology"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

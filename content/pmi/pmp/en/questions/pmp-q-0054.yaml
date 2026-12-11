@@ -1,0 +1,37 @@
+---
+id: pmp-q-0054
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project closes with deliverables accepted, yet the key customer rates the experience poorly because their expectations about support transition were never discussed."
+question: "Which enabler was missing during delivery?"
+options:
+  - { id: a, text: "Manage stakeholder engagement meetings" }
+  - { id: b, text: "Plan communication channels" }
+  - { id: c, text: "Align and maintain outcomes to customer expectations, including transition expectations, throughout the project" }
+  - { id: d, text: "Develop a common vision at kickoff only" }
+answer: [c]
+explanation:
+  correct: "Managing expectations covers the full life, including how outcomes will be supported after acceptance. Kickoff vision alone does not manage delivery-stage expectations."
+  wrong:
+    a: "Engagement meetings without expectation content miss the point."
+    b: "Channels carried messages. Alignment of outcomes was absent."
+    d: "Vision set direction early. Expectation management owed continuous alignment."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0158
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Stakeholder approval of completion is sought. Half the approvers never saw acceptance results."
+question: "Which closure step should precede the signature request?"
+options:
+  - { id: a, text: "Let the project manager attest completion alone" }
+  - { id: b, text: "Close procurement first" }
+  - { id: c, text: "Present completion evidence against criteria so approval is informed, then obtain stakeholder approval" }
+  - { id: d, text: "Collect signatures first to save time" }
+answer: [c]
+explanation:
+  correct: "Obtaining approval means approvers judge evidence against criteria. Signature harvesting without evidence is theatre."
+  wrong:
+    a: "Self-attestation removes stakeholder governance."
+    b: "Procurement closure does not inform service acceptance."
+    d: "Signatures before evidence lock in uninformed acceptance."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

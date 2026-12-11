@@ -1,0 +1,16 @@
+id: pmp-q-0171
+exam: pmp
+lang: fr
+scenario: "Le périmètre est convenu et en base de référence. Une nouvelle partie prenante insiste plus tard qu'un module de formation était évidemment inclus, alors que l'énoncé de périmètre exclut explicitement la formation."
+question: "Quelle réponse de gestion du périmètre est correcte ?"
+options:
+  - { id: a, text: "Rouvrir tout l'accord de périmètre" }
+  - { id: b, text: "Ajouter discrètement la formation pour éviter le conflit" }
+  - { id: c, text: "Utiliser les inclusions et les exclusions convenues pour évaluer la demande comme un changement, avec une analyse d'impact à travers la gouvernance" }
+  - { id: d, text: "Nier que la partie prenante a jamais été une partie prenante" }
+explanation:
+  correct: "Un périmètre convenu assorti d'exclusions est la référence pour évaluer de nouvelles demandes comme des changements. Un ajout silencieux et une réouverture totale contournent tous deux le contrôle du périmètre."
+  wrong:
+    a: "Une réouverture totale jette une base de référence fonctionnelle pour un seul élément."
+    b: "Un ajout silencieux est une dérive de périmètre assortie d'une marque de bonne volonté."
+    d: "Nier un statut de partie prenante entre en conflit avec le dossier."

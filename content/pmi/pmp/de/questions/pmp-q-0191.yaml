@@ -1,0 +1,16 @@
+id: pmp-q-0191
+exam: pmp
+lang: de
+scenario: "Ein Hindernis braucht die Finanzdirektorin, um Mittel freizugeben, aber die Projektleitung zögert, sie einzubeziehen, weil die Summe klein ist."
+question: "Welcher Befähiger greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bitten Sie Entwicklerinnen und Entwickler, unbegrenzt herumzuarbeiten" }
+  - { id: b, text: "Bestimmen und wenden Sie eine Eingriffsstrategie mit relevanten Stakeholdern an, einschließlich Eskalation, wo Zuständigkeit außerhalb des Teams sitzt" }
+  - { id: c, text: "Warten Sie, bis der Betrag groß wird" }
+  - { id: d, text: "Zahlen Sie aus dem Teambudget ohne Zuständigkeit" }
+explanation:
+  correct: "Eingriffsstrategie umfasst, jede Person einzubeziehen, die die benötigte Zuständigkeit besitzt, verhältnismäßig zur Wirkung und nicht zur Summengröße."
+  wrong:
+    a: "Dauernde Umgehungen institutionalisieren den Blocker."
+    c: "Kleine Blocker mit alleiniger Schlüsselzuständigkeit erhalten übergroße Verzögerungen."
+    d: "Unbefugte Zahlung bricht die Finanzgovernance."

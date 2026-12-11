@@ -1,0 +1,37 @@
+---
+id: pmp-q-0021
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The team tells the project manager that sponsor pressure for a shortcut will produce defects they will be blamed for. The manager must carry this upward."
+question: "Which enabler is exercised?"
+options:
+  - { id: a, text: "Solve problems for the team silently" }
+  - { id: b, text: "Determine leadership style" }
+  - { id: c, text: "Establish clear roles" }
+  - { id: d, text: "Represent the voice of the team" }
+answer: [d]
+explanation:
+  correct: "Representing the voice of the team to stakeholders is an explicit enabler, including unwelcome risk messages."
+  wrong:
+    a: "Silent fixing hides a governance problem."
+    b: "Style choice is internal. This act is upward representation."
+    c: "Role clarity does not carry the message."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

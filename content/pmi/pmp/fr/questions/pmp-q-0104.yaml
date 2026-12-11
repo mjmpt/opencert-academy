@@ -1,0 +1,16 @@
+id: pmp-q-0104
+exam: pmp
+lang: fr
+scenario: "Les exigences croissent de trente pour cent en milieu de projet, mais le plan de ressources montre toujours la taille initiale de l'équipe. L'épuisement et les défauts montent."
+question: "Quelle réponse de facteur facilitant est correcte ?"
+options:
+  - { id: a, text: "Replanifier les ressources selon les exigences révisées et optimiser la disponibilité par rapport à la nouvelle demande" }
+  - { id: b, text: "Exiger que la même équipe absorbe la croissance en silence" }
+  - { id: c, text: "Réduire les tests pour protéger les dates" }
+  - { id: d, text: "Attendre le cycle annuel de planification" }
+explanation:
+  correct: "La planification des ressources est continue : des exigences révisées exigent des plans de ressources révisés et une optimisation."
+  wrong:
+    b: "Une absorption silencieuse convertit la croissance en échec de qualité."
+    c: "Réduire les tests protège les dates en sacrifiant des résultats."
+    d: "Des cycles annuels sont trop lents pour un changement en milieu de projet."

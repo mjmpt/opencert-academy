@@ -1,0 +1,16 @@
+id: pmp-q-0037
+exam: pmp
+lang: es
+scenario: "Las métricas de compromiso muestran muchas reuniones celebradas pero ninguna decisión influida. La retroalimentación de partes interesadas dice que se sienten informadas, nunca escuchadas."
+question: "¿Qué corrección aplica? (Elija una.)"
+options:
+  - { id: a, text: "Adapte el compromiso para que el insumo de partes interesadas cambie visiblemente decisiones, y cierre el circuito sobre lo adoptado o declinado y por qué" }
+  - { id: b, text: "Reemplace el diálogo con encuestas" }
+  - { id: c, text: "Reduzca el contacto con partes interesadas para proteger el enfoque de entrega" }
+  - { id: d, text: "Celebre más reuniones con el mismo formato" }
+explanation:
+  correct: "El compromiso debe influir en resultados. Cerrar el circuito sobre el insumo prueba la escucha y reconstruye la confianza, donde informar solo no lo hace."
+  wrong:
+    b: "Las encuestas solas también informan sin influir."
+    c: "Menos contacto protege el tiempo de entrega sacrificando alineación."
+    d: "Más del mismo formato profundiza el mismo defecto."

@@ -1,0 +1,17 @@
+---
+id: itil-q-0064
+exam: itil5f
+lang: fr
+scenario: "Un modèle de cartographie a besoin du terme qui désigne un flux qui soutient les flux centraux en fournissant des données, un accès ou une capacité."
+question: "Tapez le type de flux : ____"
+options:
+  - { id: a, text: "Core value stream" }
+  - { id: b, text: "Enabling value stream" }
+  - { id: c, text: "Operating model" }
+  - { id: d, text: "Service offering" }
+explanation:
+  correct: "Un flux de valeur habilitant soutient les flux de valeur centraux, par exemple en fournissant des données, une infrastructure ou des compétences."
+  wrong:
+    a: "Un flux central livre directement le résultat du consommateur."
+    c: "Un modèle d'exploitation décrit la manière dont une organisation est structurée et travaille."
+    d: "Une offre de service est ce que reçoivent les consommateurs. Le flux de soutien est habilitant."

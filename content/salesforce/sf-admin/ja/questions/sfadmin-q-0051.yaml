@@ -1,0 +1,16 @@
+id: sfadmin-q-0051
+exam: sf-admin
+lang: ja
+scenario: "新規 Contact の小規模でクリーンなロードは、ブラウザでのガイド付きマッピングと重複処理を必要としています。"
+question: "このジョブに最も合うツールはどれですか？ (1 つ選択)"
+options:
+  - { id: a, text: "Data Import Wizard" }
+  - { id: b, text: "Data Loader コマンドライン upsert" }
+  - { id: c, text: "一括削除ツール" }
+  - { id: d, text: "レコードの手作業 1 件ずつ入力" }
+explanation:
+  correct: "サポート対象オブジェクトを持つガイド付き適度なロードは、ウィザード フローとそのマッピング ステップに適します。"
+  wrong:
+    b: "ローダー upsert の力は、小規模ガイド付き挿入ジョブには不要なオーバーヘッドです。"
+    c: "一括削除はレコードを取り除きます。要件は作成です。"
+    d: "手作業入力は、マッピング チェック付きファイル ロードを扱いません。"

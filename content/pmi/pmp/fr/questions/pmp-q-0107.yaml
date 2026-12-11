@@ -1,0 +1,16 @@
+id: pmp-q-0107
+exam: pmp
+lang: fr
+scenario: "Un projet a besoin d'ordinateurs portables pour quarante personnes en trois semaines. Aucun plan d'approvisionnement n'existe et les achats repartent de zéro à la semaine deux."
+question: "Quel facteur facilitant manque ?"
+options:
+  - { id: a, text: "Évaluer la performance des fournisseurs" }
+  - { id: b, text: "Planifier l'approvisionnement" }
+  - { id: c, text: "Exécuter un plan de gestion de l'approvisionnement" }
+  - { id: d, text: "Sélectionner les types de contrats" }
+explanation:
+  correct: "Planifier l'approvisionnement vient d'abord. Des délais, des spécifications et des voies d'approbation doivent exister avant l'exécution."
+  wrong:
+    a: "L'évaluation de performance suit la livraison."
+    c: "Exécuter un plan inexistant est une improvisation."
+    d: "Le choix du type de contrat siège dans le plan."

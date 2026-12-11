@@ -1,0 +1,16 @@
+id: pmp-q-0183
+exam: pmp
+lang: id
+scenario: "Perubahan disetujui diimplementasikan, tetapi tim peminta tidak pernah diberitahu kapan atau cara mendaratnya. Mereka membangun ulang jalan pintas sama."
+question: "Fasilitator mana gagal?"
+options:
+  - { id: a, text: "Implementasikan perubahan disetujui" }
+  - { id: b, text: "Komunikasikan status perubahan diusulkan dan disetujui melalui implementasi" }
+  - { id: c, text: "Eksekusi kontrol perubahan" }
+  - { id: d, text: "Perbarui dokumentasi" }
+explanation:
+  correct: "Komunikasi status melalui implementasi menutup loop. Implementasi diam mengundang jalan pintas duplikat."
+  wrong:
+    a: "Implementasi terjadi. Visibilitas tidak."
+    c: "Kontrol menyetujui benar. Komunikasi efek gagal."
+    d: "Dokumentasi diperbarui internal tidak mencapai peminta sendiri."

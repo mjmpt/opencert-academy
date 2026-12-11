@@ -1,0 +1,16 @@
+id: pmp-q-0172
+exam: pmp
+lang: de
+scenario: "Während der Zerlegung bündelt ein Arbeitspaket Analyse, Bau und Schulung in eine Dreimonatspauschale. Schätzungen schwingen wild zwischen Teams."
+question: "Welche Handlung des Umfangsbefähigers verbessert die Handhabbarkeit? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Zerlegen Sie die Pauschale in trennbare Pakete mit definierten Ausgaben, verantwortlichen Personen und Abnahmepunkten" }
+  - { id: b, text: "Verlängern Sie die Pauschale, um die Abweichung zu mitteln" }
+  - { id: c, text: "Weisen Sie die Pauschale dem stärksten Team zu" }
+  - { id: d, text: "Entfernen Sie Schätzungen für Pauschalenpakete" }
+explanation:
+  correct: "Umfang in handhabbare Komponenten zu zerlegen ist der Befähiger. Trennbare Pakete mit Ausgaben und Eigentümern machen Schätzung und Steuerung möglich."
+  wrong:
+    b: "Längere Pauschalen verbergen Abweichung und verwalten sie nicht."
+    c: "Starke Teams können unzerlegbare Pauschalen dennoch nicht zuverlässig schätzen."
+    d: "Ungeschätzte Arbeit ist unkontrollierte Arbeit."

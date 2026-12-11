@@ -1,0 +1,16 @@
+id: pmp-q-0159
+exam: pmp
+lang: fr
+scenario: "Un projet échoue à ses résultats mais les processus de clôture tournent parfaitement : des critères revus, des retours classés, des finances closes. La direction demande si la clôture a réussi."
+question: "Quelle distinction compte ?"
+options:
+  - { id: a, text: "Les retours d'expérience rachètent automatiquement des résultats échoués" }
+  - { id: b, text: "Un succès de processus de clôture égale un succès du projet" }
+  - { id: c, text: "Bien gérer la clôture peut conclure honnêtement un projet échoué, en consignant des manques aux critères et des retours pour les phases futures" }
+  - { id: d, text: "Les projets échoués doivent sauter la clôture" }
+explanation:
+  correct: "La discipline de clôture conclut correctement le travail quel que soit le résultat. Une consignation honnête des manques aux critères rend la clôture précieuse en cas d'échec."
+  wrong:
+    a: "Les retours aident le travail futur. Ils ne rachètent pas ce résultat."
+    b: "Un achèvement de processus ne convertit pas un échec en succès."
+    d: "Sauter la clôture perd le contrôle financier et contractuel."

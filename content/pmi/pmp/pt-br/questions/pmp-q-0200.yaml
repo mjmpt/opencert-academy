@@ -1,0 +1,16 @@
+id: pmp-q-0200
+exam: pmp
+lang: pt-br
+scenario: "Riscos de sustentabilidade (picos de preços de energia) afetam custos operacionais. O plano de riscos cobre apenas riscos de entrega."
+question: "Qual comportamento do ECO de 2026 se aplica?"
+options:
+  - { id: a, text: "Incluir riscos de sustentabilidade no plano de gestão de riscos e nas respostas, conforme o ECO atualizado" }
+  - { id: b, text: "Riscos cobrem apenas entrega, por definição" }
+  - { id: c, text: "Sustentabilidade é tema de conformidade, nunca de risco" }
+  - { id: d, text: "Adicionar sustentabilidade à declaração de visão em vez disso" }
+explanation:
+  correct: "O ECO de 2026 inclui explicitamente executar respostas a riscos para gerenciar riscos de sustentabilidade. Exposição de energia pertence ao sistema de riscos."
+  wrong:
+    b: "Escopo de risco só de entrega é o hábito anterior à atualização que o ECO corrigiu."
+    c: "Conformidade e risco se sobrepõem. Gerenciar riscos de sustentabilidade continua explícito."
+    d: "Formulação de visão sem respostas a riscos não gerencia nada."

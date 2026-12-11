@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0039
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A throughput tuned profile is applied to a host running a latency sensitive trading service beside batch analytics."
+question: "What is the likely consequence?"
+options:
+  - { id: a, text: "Nothing. Profiles only affect reporting" }
+  - { id: b, text: "Batch throughput bias can starve the latency service under load, because profile choice is a workload tradeoff" }
+  - { id: c, text: "The trading service automatically gets its own profile" }
+  - { id: d, text: "Profiles apply per process priority instead" }
+answer: [b]
+explanation:
+  correct: "One host carries one active profile. Throughput biasing harms latency sensitive neighbours, which is why profile selection follows workload sensitivity."
+  wrong:
+    a: "Profiles actively change kernel settings. They are not reporting labels."
+    c: "Services share the host profile unless separate mechanisms apply."
+    d: "Nice values are per process. Tuned profiles are host-wide setting collections."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["journal", "messages"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

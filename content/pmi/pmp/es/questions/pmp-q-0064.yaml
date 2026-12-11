@@ -1,0 +1,16 @@
+id: pmp-q-0064
+exam: pmp
+lang: es
+scenario: "Un patrocinador quiere informes de grado de decisión: opciones, costos, recomendación. El equipo envía registros de actividad. Las reuniones directivas vuelven a litigar elementos resueltos porque las decisiones nunca se resumieron."
+question: "¿Qué habilitador falta? (Elija una.)"
+options:
+  - { id: a, text: "Crear informes alineados con expectativas del patrocinador y las partes interesadas" }
+  - { id: b, text: "Definir una estrategia de comunicación" }
+  - { id: c, text: "Promover transparencia" }
+  - { id: d, text: "Comprender los requisitos de informes" }
+explanation:
+  correct: "Los informes deben alinearse con las expectativas del patrocinador y las partes interesadas. Los registros de actividad responden a una pregunta que nadie en la gobernanza hizo."
+  wrong:
+    b: "La estrategia existe aguas abajo. El defecto inmediato es la desalineación del contenido de informes."
+    c: "La transparencia sobre el contenido equivocado todavía engaña."
+    d: "Los requisitos eran conocibles. La salida los ignoró."

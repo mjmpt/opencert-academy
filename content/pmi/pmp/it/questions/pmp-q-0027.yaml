@@ -1,0 +1,16 @@
+id: pmp-q-0027
+exam: pmp
+lang: it
+scenario: "La qualità della release migliora dopo che il responsabile inizia a risolvere personalmente ogni problema tecnico. Il problem solving proprio del team si atrofizza e l'assenza del responsabile ferma il lavoro."
+question: "Quale abilitante fu trascurato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Supportare prospettive varie" }
+  - { id: b, text: "Dare al team l'autorità di risolvere i problemi entro confini chiari" }
+  - { id: c, text: "Rappresentare la voce del team" }
+  - { id: d, text: "Stabilire aspettative a livello di team" }
+explanation:
+  correct: "Il salvataggio personale mina l'autorità del team. Il team deve possedere il problem solving entro confini concordati, con il responsabile che fa coaching invece di sostituirsi."
+  wrong:
+    a: "Le prospettive erano presenti. Sono state aggirate dal comportamento di salvataggio."
+    c: "La rappresentazione della voce è verso l'alto. Il fallimento è dipendenza interna."
+    d: "Le aspettative esistevano. L'atto trascurato era concedere autorità esecutiva."

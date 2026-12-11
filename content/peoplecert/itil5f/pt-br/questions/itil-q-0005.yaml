@@ -1,0 +1,16 @@
+id: itil-q-0005
+exam: itil5f
+lang: pt-br
+scenario: "Um varejista mede com precisão o tempo de resposta do servidor, enquanto clientes relatam que a finalização da compra ainda parece lenta e confusa no celular. O painel de operações mostra verde em tudo."
+question: "Qual afirmação explica melhor a lacuna? (Escolha uma.)"
+options:
+  - { id: a, text: "O tempo de resposta é a única medida de experiência que importa" }
+  - { id: b, text: "A experiência abrange experiência do usuário, experiência do cliente e confiança em toda a interação, então medidas verdes de infraestrutura podem esconder uma experiência ruim do consumidor" }
+  - { id: c, text: "Os termos de experiência se aplicam apenas a pesquisas de marketing" }
+  - { id: d, text: "A confiança substitui a medição assim que o tempo de resposta é rápido" }
+explanation:
+  correct: "A experiência no ITIL (Version 5) abrange experiência do usuário, experiência do cliente e confiança. A velocidade de um componente isolada não pode provar uma boa experiência."
+  wrong:
+    a: "Uma medida de componente não pode representar a experiência completa entre canais e momentos da verdade."
+    c: "Medidas de experiência são ferramentas operacionais. Elas orientam o desenho e a melhoria do serviço."
+    d: "A confiança é construída por resultados consistentes e comunicação honesta. Ela não remove a necessidade de medição."

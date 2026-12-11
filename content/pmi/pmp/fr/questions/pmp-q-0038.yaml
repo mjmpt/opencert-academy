@@ -1,0 +1,16 @@
+id: pmp-q-0038
+exam: pmp
+lang: fr
+scenario: "Un régulateur accepte les dossiers de preuves mais l'équipe de projet traite toujours la soumission comme la fin de l'engagement. Des inquiétudes informelles tardives du régulateur retardent à répétition le consentement."
+question: "Quelle amélioration convient ?"
+options:
+  - { id: a, text: "Demander au régulateur de cesser de soulever des inquiétudes informelles" }
+  - { id: b, text: "Acheminer tous les contacts par le conseiller juridique" }
+  - { id: c, text: "Soumettre les dossiers plus vite" }
+  - { id: d, text: "Analyser le régulateur comme une partie prenante aux besoins continus et engager ses agents responsables entre les soumissions sur des questions émergentes" }
+explanation:
+  correct: "L'engagement des parties prenantes est une implication continue et adaptée. Engager les agents responsables sur des questions émergentes empêche les surprises tardives que des dossiers formels ne peuvent pas porter."
+  wrong:
+    a: "Supprimer des inquiétudes les pousse dans des objections formelles."
+    b: "Un acheminement juridique ralentit le contact de travail qui empêche les retards."
+    c: "Des dossiers plus rapides ne traitent pas des inquiétudes non exprimées."

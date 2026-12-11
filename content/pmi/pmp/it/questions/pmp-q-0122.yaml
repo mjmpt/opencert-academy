@@ -1,0 +1,16 @@
+id: pmp-q-0122
+exam: pmp
+lang: it
+scenario: "Le variazioni sono monitorate, ma nessuno lavora con il processo di governance quando le previsioni violano la tolleranza. Il reporting continua mentre le decisioni si bloccano."
+question: "Quale abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Pianificare il tracciamento della spesa" }
+  - { id: b, text: "Quantificare la contingenza" }
+  - { id: c, text: "Monitorare le variazioni finanziarie e lavorare con il processo di governance sulle risposte" }
+  - { id: d, text: "Gestire da sole le riserve finanziarie" }
+explanation:
+  correct: "Il monitoraggio deve collegarsi all'azione di governance. Dati senza decisioni sono una dashboard costosa."
+  wrong:
+    a: "Il tracciamento registra il movimento. La governance agisce su di esso."
+    b: "La quantificazione fu il passo anticipato. La risposta manca."
+    d: "Le riserve senza decisioni di governance derivano ancora."

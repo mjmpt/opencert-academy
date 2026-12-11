@@ -1,0 +1,16 @@
+id: pmp-q-0032
+exam: pmp
+lang: it
+scenario: "Dopo due promesse mantenute sulle risposte ai risarcimenti, gli agricoltori sollevano preoccupazioni antiallagamento nei workshop invece che tramite la stampa locale. La partecipazione dei decisori migliora."
+question: "Quale abilitante è dimostrato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Costruire fiducia e influenzare gli stakeholder per conseguire gli obiettivi di progetto" }
+  - { id: b, text: "Analizzare gli stakeholder" }
+  - { id: c, text: "Categorizzare gli stakeholder" }
+  - { id: d, text: "Pianificare la comunicazione" }
+explanation:
+  correct: "La fiducia costruita tramite promesse mantenute sta influenzando gli stakeholder verso gli obiettivi di progetto. Il cambiamento comportamentale, sollevare preoccupazioni direttamente, è la prova."
+  wrong:
+    b: "L'analisi fu lavoro preparatorio anticipato. Lo scenario mostra il suo guadagno: fiducia in azione."
+    c: "La categorizzazione è classificazione. Questo è influenza raggiunta."
+    d: "La pianificazione della comunicazione lo supporta, ma la fiducia è l'abilitante nominato."

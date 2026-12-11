@@ -1,0 +1,16 @@
+id: pmp-q-0133
+exam: pmp
+lang: fr
+scenario: "Des revues continues de qualité ont lieu, mais leurs produits sont des commentaires dans un clavardage sans suivi, sans propriétaires ni vérification des correctifs."
+question: "Quel achèvement de facteur facilitant est nécessaire ?"
+options:
+  - { id: a, text: "Replanifier les processus de qualité" }
+  - { id: b, text: "Recueillir davantage d'exigences" }
+  - { id: c, text: "Rapporter la qualité au seul commanditaire" }
+  - { id: d, text: "Exécuter le plan de gestion de la qualité : des revues assorties de constats suivis, de propriétaires et d'une clôture vérifiée" }
+explanation:
+  correct: "Exécuter le plan signifie que les revues produisent une clôture suivie et vérifiée. Des commentaires de clavardage ne sont pas une gestion de la qualité."
+  wrong:
+    a: "La planification a été faite. La discipline d'exécution manque."
+    b: "Les exigences existaient. Le suivi a échoué."
+    c: "Un reporting au commanditaire sans clôture est du théâtre."

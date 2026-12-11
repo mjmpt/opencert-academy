@@ -1,0 +1,16 @@
+id: pmp-q-0070
+exam: pmp
+lang: it
+scenario: "Un responsabile del progetto informa nuovi stakeholder su dove le decisioni sono pubblicate, quali forum contano e come sollevare preoccupazioni."
+question: "Quale abilitante è questo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gestire i conflitti" }
+  - { id: b, text: "Allineare le aspettative degli stakeholder" }
+  - { id: c, text: "Supportare i processi di reporting e governance" }
+  - { id: d, text: "Sviluppare una visione comune" }
+explanation:
+  correct: "Supportare i processi di reporting e governance include dare agli stakeholder conoscenza operativa di forum, record e vie di escalation."
+  wrong:
+    a: "La gestione dei conflitti è un compito Persone diverso."
+    b: "L'allineamento delle aspettative riguarda gli esiti. Questo è meccanica di governance."
+    d: "L'allineamento della visione riguarda lo scopo. Questo è alfabetizzazione di processo."

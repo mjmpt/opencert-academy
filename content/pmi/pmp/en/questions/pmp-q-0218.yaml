@@ -1,0 +1,37 @@
+---
+id: pmp-q-0218
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "External review is performed at initiation and summarised in a report. Nobody owns ongoing environment watching during execution."
+question: "Which enabler gap shows at month eight?"
+options:
+  - { id: a, text: "Assess impact once" }
+  - { id: b, text: "Prioritise backlog at planning" }
+  - { id: c, text: "Continually review the external environment for impacts on scope and backlog" }
+  - { id: d, text: "Survey changes at initiation" }
+answer: [c]
+explanation:
+  correct: "Continual review is the ongoing enabler. Initiation-only snapshots decay exactly as the scenario shows."
+  wrong:
+    a: "One-time assessment cannot track moving environments."
+    b: "Planning prioritisation expires without review."
+    d: "The initiation survey happened. Currency ownership did not."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

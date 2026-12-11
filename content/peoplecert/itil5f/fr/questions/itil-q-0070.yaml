@@ -1,0 +1,17 @@
+---
+id: itil-q-0070
+exam: itil5f
+lang: fr
+scenario: "Un fournisseur achète un modèle plus fort et déclare sa maturité d'IA élevée. Le personnel manque toujours de règles de données, d'habitudes de revue ou de mesures de qualité pour les extrants de l'IA."
+question: "Pourquoi l'affirmation de maturité est-elle fausse ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La maturité se mesure au prix du modèle" }
+  - { id: b, text: "La maturité de l'IA concerne un usage organisationnel courant, gouverné et mesuré. L'outillage seul ne l'établit pas" }
+  - { id: c, text: "La maturité s'applique seulement aux fournisseurs" }
+  - { id: d, text: "L'usage courant abaisse la maturité" }
+explanation:
+  correct: "La maturité décrit une capacité organisationnelle : standards, compétences, mesures et propriété autour de l'usage de l'IA. L'achat d'un modèle ne change aucun de ces éléments à lui seul."
+  wrong:
+    a: "La dépense mesure l'approvisionnement, et non la maturité de capacité."
+    c: "Les fournisseurs et les consommateurs montrent tous deux une maturité dans leur usage de l'IA."
+    d: "Un usage courant gouverné est la substance d'une maturité supérieure."

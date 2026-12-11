@@ -1,0 +1,16 @@
+id: pmp-q-0158
+exam: pmp
+lang: de
+scenario: "Die Genehmigung der Stakeholder für den Abschluss wird gesucht. Die Hälfte der Genehmigenden sah nie Abnahmeergebnisse."
+question: "Welcher Abschlussschritt soll der Unterschriftsanfrage vorausgehen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Lassen Sie die Projektleitung die Fertigstellung allein bescheinigen" }
+  - { id: b, text: "Schließen Sie zuerst die Beschaffung ab" }
+  - { id: c, text: "Stellen Sie Abschlussbelege gegen Kriterien vor, sodass Genehmigung informiert ist, und erzielen Sie dann die Genehmigung der Stakeholder" }
+  - { id: d, text: "Sammeln Sie zuerst Unterschriften, um Zeit zu sparen" }
+explanation:
+  correct: "Genehmigung zu erzielen bedeutet, Genehmigende beurteilen Belege gegen Kriterien. Unterschriftensammeln ohne Belege ist Theater."
+  wrong:
+    a: "Selbstbescheinigung entfernt die Stakeholder Governance."
+    b: "Beschaffungsabschluss informiert Dienstabnahme nicht."
+    d: "Unterschriften vor Belegen sperren uninformierte Abnahme ein."

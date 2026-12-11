@@ -1,0 +1,16 @@
+id: pmp-q-0168
+exam: pmp
+lang: es
+scenario: "Una gerente nueva de proyectos debe establecer la gobernanza antes de que la planificación empiece en serio."
+question: "¿Mediante qué fuente debe establecerse la gobernanza? (Elija una.)"
+options:
+  - { id: a, text: "Activos de procesos de la organización, adaptados al proyecto" }
+  - { id: b, text: "Preferencias personales de la gerente" }
+  - { id: c, text: "Solo plantillas de proveedores" }
+  - { id: d, text: "Los correos del proyecto anterior" }
+explanation:
+  correct: "El ECO declara que la gobernanza se establece mediante activos de procesos de la organización. La improvisación personal y los formularios de proveedores no constituyen gobernanza organizacional."
+  wrong:
+    b: "La preferencia crea derechos de decisión inconsistentes."
+    c: "Las plantillas de proveedores sirven primero a intereses del proveedor."
+    d: "La arqueología de correos no es un activo de gobernanza."

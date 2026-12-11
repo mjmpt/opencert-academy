@@ -1,0 +1,16 @@
+id: pmp-q-0197
+exam: pmp
+lang: de
+scenario: "Ein Risikoregister wurde seit der Initiierung nicht aktualisiert. Neue Risiken aus einer Technologieänderung fehlen."
+question: "Welcher Befähiger wird verletzt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Den Risikomanagementplan entwickeln" }
+  - { id: b, text: "Risiken nur während der Planung identifizieren" }
+  - { id: c, text: "Den Risikostatus beim Abschluss kommunizieren" }
+  - { id: d, text: "Überwachen und steuern Sie Risiken kontinuierlich und pflegen Sie das Register" }
+explanation:
+  correct: "Risiken kontinuierlich zu überwachen, zu steuern und das Register zu pflegen ist explizit. Statische Register beschreiben ein Projekt, das es nicht mehr gibt."
+  wrong:
+    a: "Der Plan existiert. Die Aktualität des Registers versagte."
+    b: "Identifikation ist kontinuierlich und nicht nur Planung."
+    c: "Abschlussberichterstattung veralteter Risiken ist Archäologie."

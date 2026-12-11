@@ -1,0 +1,37 @@
+---
+id: pmp-q-0186
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A test environment queue blocks every team. Developers lose two days per cycle waiting. The issue has been raised in stand-ups for a month with no action."
+question: "Which enabler applies?"
+options:
+  - { id: a, text: "Let teams fight over slots daily" }
+  - { id: b, text: "Add stand-up time to discuss feelings" }
+  - { id: c, text: "Evaluate impact of impediments, prioritise and highlight them, and apply an intervention strategy to remove or minimise them" }
+  - { id: d, text: "Wait for the environment team to notice" }
+answer: [c]
+explanation:
+  correct: "Removing impediments requires evaluation, prioritisation, highlighting, and intervention. A month of stand-up mentions without intervention is the failure mode."
+  wrong:
+    a: "Daily fights waste the scarce resource."
+    b: "Discussion without intervention strategy changes nothing."
+    d: "Noticing is not intervention."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

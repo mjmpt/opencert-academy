@@ -1,0 +1,16 @@
+id: pmp-q-0112
+exam: pmp
+lang: pt-br
+scenario: "A negociação de contrato é delegada por completo à equipe jurídica do fornecedor, que redige os termos. O comprador assina um teto de responsabilidade abaixo da exposição de risco do projeto."
+question: "Qual viabilizador falhou?"
+options:
+  - { id: a, text: "Participar das negociações de acordos e determinar uma estratégia de negociação que proteja os objetivos" }
+  - { id: b, text: "Executar o plano de gestão de compras como redigido" }
+  - { id: c, text: "Gerenciar fornecedores após a assinatura" }
+  - { id: d, text: "Planejar a estratégia de compras depois" }
+explanation:
+  correct: "Participação e estratégia de negociação são viabilizadores explícitos. Abdicar a redação à contraparte entrega a alocação de risco."
+  wrong:
+    b: "Executar com eficiência um acordo ruim ainda perde."
+    c: "Gerenciar fornecedores não corrige facilmente tetos de responsabilidade assinados."
+    d: "Estratégia após a assinatura é arqueologia."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0022
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Contacts exist without account links, so account based reporting misses people who were contacted."
+question: "Which contact design rule addresses the root cause?"
+options:
+  - { id: a, text: "Allow contacts to float without accounts" }
+  - { id: b, text: "Store account names as free text on contacts" }
+  - { id: c, text: "Require account linkage for contacts at creation" }
+  - { id: d, text: "Report contacts by email domain instead" }
+answer: [c]
+explanation:
+  correct: "Linked contacts roll into account views and reporting. Unlinked contacts vanish from account centred analysis."
+  wrong:
+    a: "Floating contacts stay invisible to account reporting by design."
+    b: "Free text names create matching faults and duplicate customers."
+    d: "Email domains group people wrongly across customers sharing providers."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

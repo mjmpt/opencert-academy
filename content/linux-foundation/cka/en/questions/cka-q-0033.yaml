@@ -1,0 +1,37 @@
+---
+id: cka-q-0033
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Environment variables injected from a ConfigMap show stale values after an update."
+question: "Why do mounted files differ from env vars here?"
+options:
+  - { id: a, text: "Env vars update on a five minute timer" }
+  - { id: b, text: "Env vars freeze at container start while volume files update in place" }
+  - { id: c, text: "ConfigMaps cannot feed env vars after first use" }
+  - { id: d, text: "Kubelet caches env values per node forever" }
+answer: [b]
+explanation:
+  correct: "Env projection happens at container creation. Volume mounts reflect later ConfigMap updates live."
+  wrong:
+    a: "No timer refreshes running container environments."
+    c: "Later ConfigMap edits remain consumable by new containers and mounted files."
+    d: "Caching would break even new containers, which receive fresh values."
+sources:
+  - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+    title: "ConfigMaps (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["ConfigMap"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

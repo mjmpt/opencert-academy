@@ -1,0 +1,16 @@
+id: pmp-q-0108
+exam: pmp
+lang: pt-br
+scenario: "Os requisitos são voláteis, e o fornecedor não pode conhecer quantidades finais. O gerente propõe um contrato de preço fixo para todo o escopo."
+question: "Qual lógica de seleção de contrato se aplica?"
+options:
+  - { id: a, text: "Preço fixo independentemente, para transferir todo o risco" }
+  - { id: b, text: "Selecionar tipos de contrato correspondentes à incerteza: preço fixo onde o escopo é estável, tempo e materiais ou custo reembolsável onde quantidades evoluem, com controles por tipo" }
+  - { id: c, text: "Custo mais margem sem teto" }
+  - { id: d, text: "Evitar contratos e comprar ad hoc" }
+explanation:
+  correct: "Selecionar tipos de contrato preferidos significa corresponder a alocação de risco à certeza do escopo. Preço fixo em escopo volátil fabrica disputas ou preços inchados."
+  wrong:
+    a: "Transferir todo o risco em escopo instável é precificado punitivamente ou litigado."
+    c: "Custo mais margem sem teto remove a disciplina de custo."
+    d: "Comprar ad hoc perde alavanca e proteção."

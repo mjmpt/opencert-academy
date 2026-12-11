@@ -1,0 +1,16 @@
+id: pmp-q-0025
+exam: pmp
+lang: de
+scenario: "Ein Teil des Teams braucht direktive Führung (Neueinsteigende vor einer aufsichtsrechtlichen Inbetriebnahme), während ein anderer Autonomie braucht (erfahrene Forschende). Die Projektleitung wendet einen Stil auf beide an und beide Segmente stocken."
+question: "Was ist die richtige Anpassung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bestimmen Sie einen angemessenen Führungsstil pro Teamsegment und Kontext und passen Sie ihn an, wenn die Kompetenz wächst" }
+  - { id: b, text: "Lassen Sie beide Segmente Stile ohne Anleitung selbst wählen" }
+  - { id: c, text: "Eskalieren Sie die Stilwahl an den Sponsor" }
+  - { id: d, text: "Wählen Sie einen Stil und wenden Sie ihn konsistent an, um fair zu sein" }
+explanation:
+  correct: "Einen angemessenen Führungsstil zu bestimmen ist situativ. Neueinsteigende unter Regulierung brauchen Richtung. Erfahrene Expertinnen und Experten brauchen Autonomie. Konsistenz der Fairness bedeutet nicht identische Behandlung."
+  wrong:
+    b: "Keine Anleitung lässt Neueinsteigende zurück, die Struktur brauchen."
+    c: "Stil ist Verantwortung der Projektführung und keine Sponsorentscheidung."
+    d: "Einheitlicher Stil ist administrativ ordentlich und betrieblich falsch für beide Gruppen."

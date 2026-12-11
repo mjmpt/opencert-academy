@@ -1,0 +1,16 @@
+id: pmp-q-0209
+exam: pmp
+lang: de
+scenario: "Kulturbewertung findet tiefen Stolz auf manuelles Fachwissen. Das automatisierte System wird von der Führung als Ersatz für Urteilsvermögen gerahmt. Widerstand organisiert sich still."
+question: "Welche Strategie zur Unterstützung des organisatorischen Wandels passt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ordnen Sie Nutzung mit disziplinarischer Unterstützung an" }
+  - { id: b, text: "Verkünden Sie, Widerstand sei Fehlverhalten" }
+  - { id: c, text: "Verschieben Sie die Kommunikation bis zur Inbetriebnahme" }
+  - { id: d, text: "Rahmen Sie neu und beziehen Sie ein: stellen Sie Automatisierung als Beseitigung routinemäßiger Last dar, beziehen Sie Expertinnen und Experten in die Arbeitsablaufgestaltung ein und adressieren Sie Statusängste explizit" }
+explanation:
+  correct: "Organisatorischen Wandel zu unterstützen bedeutet, auf Kulturbefunde zu handeln: Einbeziehung, ehrliche Rahmung und direkt adressierte Statusbedenken."
+  wrong:
+    a: "Mandate über unadressierte Statusängste verankern Widerstand."
+    b: "Fehlverhaltensrahmung eskaliert ein Kulturproblem zu einem Disziplinproblem."
+    c: "Späte Kommunikation garantiert Überraschungswiderstand."

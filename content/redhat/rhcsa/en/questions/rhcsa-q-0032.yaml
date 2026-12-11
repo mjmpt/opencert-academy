@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0032
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A system boots into rescue every time after a repair session. Services are healthy when manually started."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The rescue target was isolated once" }
+  - { id: b, text: "The default target symlink still points to rescue.target, so every boot lands there" }
+  - { id: c, text: "Multi-user services are masked" }
+  - { id: d, text: "GRUB timeout is zero" }
+answer: [b]
+explanation:
+  correct: "Persistent landing behaviour is governed by the default target. Isolate alone would not recur at boot, but a rescue default does."
+  wrong:
+    a: "A one-time isolate does not persist across reboots as the landing target."
+    c: "Masked services would fail individually, not land the system in rescue."
+    d: "Timeout affects menu display, not the selected target."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+  - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
+    title: "RHCSA exam EX200 (Red Hat)"
+    checked: 2026-12-11
+    expect: ["performance-based", "configurations must persist after reboot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0013
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two testers argue whether a defect is severity one or two. Their disagreement is delaying triage of a release candidate."
+question: "What is the best first move?"
+options:
+  - { id: a, text: "Analyse the context against the defect definitions and seek an agreed resolution using the severity criteria" }
+  - { id: b, text: "Ask the sponsor to classify it" }
+  - { id: c, text: "Postpone triage to next week" }
+  - { id: d, text: "Let the louder tester decide" }
+answer: [a]
+explanation:
+  correct: "Context here is the agreed severity definitions. Applying them gives an agreed resolution path and unblocks triage."
+  wrong:
+    b: "Sponsors should not classify routine defects."
+    c: "Postponement protects nobody and delays the release."
+    d: "Volume is not a criterion."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

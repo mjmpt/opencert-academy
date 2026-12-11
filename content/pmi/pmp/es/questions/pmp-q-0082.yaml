@@ -1,0 +1,16 @@
+id: pmp-q-0082
+exam: pmp
+lang: es
+scenario: "Una gerente de proyectos crea el plan integrado una vez, hermosamente, y luego nunca revisita la aptitud del enfoque cuando un componente ágil prueba que necesita trenes predictivos de versión por cumplimiento."
+question: "¿Qué habilitador fracasó con el tiempo? (Elija una.)"
+options:
+  - { id: a, text: "Evaluar necesidades en la iniciación" }
+  - { id: b, text: "Estimar el esfuerzo una vez" }
+  - { id: c, text: "Mantener el plan integrado, incluidas las recomendaciones de enfoque, cuando cambia la evidencia" }
+  - { id: d, text: "Crear un plan integrado de gestión del proyecto" }
+explanation:
+  correct: "El mantenimiento incluye revisar las recomendaciones de enfoque cuando cambia la evidencia. Un plan estático se degrada."
+  wrong:
+    a: "La evaluación en la iniciación fue presumiblemente sólida entonces."
+    b: "Refrescar estimaciones es parte del mantenimiento, pero la aptitud del enfoque es el defecto del escenario."
+    d: "La creación se hizo. El mantenimiento no."

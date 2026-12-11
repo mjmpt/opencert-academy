@@ -1,0 +1,16 @@
+id: pmp-q-0029
+exam: pmp
+lang: it
+scenario: "Un progetto di migrazione dati elenca quaranta stakeholder in un foglio senza analisi. Gli inviti alle riunioni vanno a tutti per tutto e gli approvatori chiave smettono di partecipare."
+question: "Quale primo passo migliora al meglio il coinvolgimento degli stakeholder? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Identificare gli stakeholder, analizzarli per bisogno e influenza e adattare il coinvolgimento a ciascun gruppo" }
+  - { id: b, text: "Ridurre la lista al solo sponsor" }
+  - { id: c, text: "Tenere un unico grande kickoff per tutti e quaranta" }
+  - { id: d, text: "Inviare il foglio via posta a tutte e quaranta le persone più spesso" }
+explanation:
+  correct: "Coinvolgere gli stakeholder inizia con identificazione e analisi, poi adattamento di comunicazione e coinvolgimento per gruppo. Una lista non analizzata produce rumore uniforme."
+  wrong:
+    b: "Il coinvolgimento solo dello sponsor scarta approvatori e utenti colpiti."
+    c: "Un unico grande evento non può adattarsi a quaranta bisogni distinti."
+    d: "Più posta a una lista non analizzata peggiora il sovraccarico."

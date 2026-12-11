@@ -1,0 +1,15 @@
+id: pmp-q-0121
+exam: pmp
+lang: pt-br
+scenario: "Uma revisão financeira precisa antecipar problemas dois trimestres à frente, em um projeto pesado em preço fixo."
+question: "Quais duas práticas melhor antecipam desafios financeiros? (Escolha duas.)"
+options:
+  - { id: a, text: "Acompanhar a taxa de queima de reservas contra a materialização de riscos" }
+  - { id: b, text: "Esperar as faturas revelarem estouros" }
+  - { id: c, text: "Presumir que o orçamento aprovado absorve toda variação" }
+  - { id: d, text: "Prever custos comprometidos e exposição por contrato, e não apenas valores gastos" }
+explanation:
+  correct: "Exposição de compromissos e taxa de queima de reservas são indicadores antecedentes. Esperar faturas é tardio, e presumir absorção pelo orçamento esconde o estouro previsto."
+  wrong:
+    b: "Faturas revelam dano após o compromisso."
+    c: "Presumir absorção desabilita a previsão."

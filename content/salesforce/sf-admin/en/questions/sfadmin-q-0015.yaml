@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0015
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A builder renames an API name months after integrations and reports reference the original name."
+question: "What is the expected consequence?"
+options:
+  - { id: a, text: "Only display labels change for users" }
+  - { id: b, text: "Nothing breaks because API names are cosmetic" }
+  - { id: c, text: "Salesforce auto updates all references silently" }
+  - { id: d, text: "Integrations and reports referencing the old API name break or need rework" }
+answer: [d]
+explanation:
+  correct: "API names are permanent integration contracts. Renaming them breaks references in tools that resolved the old name."
+  wrong:
+    a: "Display labels and API names are separate. The rename hits integrations, not just labels."
+    b: "API names are referenced by reports and code. They are not cosmetic."
+    c: "The platform does not silently rewrite external and internal references to a renamed API name."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

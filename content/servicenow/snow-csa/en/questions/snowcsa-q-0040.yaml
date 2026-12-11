@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0040
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Agents create knowledge only with internal shorthand that strangers cannot follow."
+question: "What makes resolution time knowledge capture effective?"
+options:
+  - { id: a, text: "Copy work notes verbatim into a published article immediately" }
+  - { id: b, text: "Wait a quarter and reconstruct fixes from memory during a cleanup week" }
+  - { id: c, text: "Publish the incident number as the article title with no steps" }
+  - { id: d, text: "Write steps for a stranger at resolution time and link the article from the record" }
+answer: [d]
+explanation:
+  correct: "Knowledge created from incidents at resolution time, written for a stranger, closes the deflection loop."
+  wrong:
+    a: "Internal shorthand published verbatim fails the next reader."
+    b: "Memory reconstruction after a quarter loses verified steps."
+    c: "A number title carries no guidance and destroys findability."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/create-knowledge-article.html
+    title: "Create a knowledge article (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["knowledge article"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/r_KnowledgeFeedback.html
+    title: "Provide feedback on knowledge articles (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["view and contribute feedback on knowledge articles", "flagging content, rating articles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

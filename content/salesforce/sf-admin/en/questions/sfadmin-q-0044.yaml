@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0044
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Large groups fill with repeated questions already answered in old threads."
+question: "Which governance habit reduces repeats sustainably?"
+options:
+  - { id: a, text: "Banning questions in groups" }
+  - { id: b, text: "Requiring admin approval for every post" }
+  - { id: c, text: "Named moderators who pin answers and merge duplicate threads" }
+  - { id: d, text: "Moving all talk back to email" }
+answer: [c]
+explanation:
+  correct: "Moderation plus pinned answers stops repeats while keeping collaboration open."
+  wrong:
+    a: "Question bans push discussion to invisible channels."
+    b: "Per post approval bottlenecks degrade feeds into queues."
+    d: "Email fragments searchable history the groups exist to preserve."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0005
+exam: pmp
+lang: pt-br
+scenario: "Um gerente de projeto quer evidência de que uma visão é verdadeiramente compartilhada antes de aprovar uma mudança de desenho contestada."
+question: "Qual evidência é a mais forte?"
+options:
+  - { id: a, text: "As partes interessadas fundamentais declaram independentemente a mesma visão e a usam para justificar a mesma decisão" }
+  - { id: b, text: "O patrocinador aprovou o orçamento" }
+  - { id: c, text: "A visão aparece no site do projeto" }
+  - { id: d, text: "A visão está impressa no termo de abertura do projeto" }
+explanation:
+  correct: "Compartilhada significa que as partes interessadas podem repetir e aplicar a visão com consistência. O uso consistente e independente é a evidência."
+  wrong:
+    b: "Aprovar financiamento resolve dinheiro, não significado."
+    c: "Publicar é distribuir, não é entendimento compartilhado."
+    d: "Um termo de abertura registra intenção. Ele não prova compartilhamento."

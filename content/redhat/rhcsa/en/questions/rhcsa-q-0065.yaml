@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0065
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A logical volume grows with lvextend. The mount still shows the old size."
+question: "What step is missing?"
+options:
+  - { id: a, text: "Reboot the server" }
+  - { id: b, text: "Grow the filesystem to fill the enlarged device, then verify with df" }
+  - { id: c, text: "Recreate the filesystem" }
+  - { id: d, text: "Extend the volume group instead" }
+answer: [b]
+explanation:
+  correct: "Device growth precedes filesystem growth. df proves new capacity only after the filesystem step."
+  wrong:
+    a: "Reboots do not grow filesystems to match devices."
+    c: "Recreation destroys data to solve a resize ordering issue."
+    d: "The group already supplied free extents. The filesystem lags."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/lvm.8.html
+    title: "lvm manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["logical volume", "volume group"]
+  - url: https://man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["permissions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

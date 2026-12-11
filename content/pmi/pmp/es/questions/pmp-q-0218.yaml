@@ -1,0 +1,16 @@
+id: pmp-q-0218
+exam: pmp
+lang: es
+scenario: "La revisión externa se realiza en la iniciación y se resume en un informe. Nadie posee la vigilancia continua del entorno durante la ejecución."
+question: "¿Qué vacío habilitador se muestra al mes ocho? (Elija una.)"
+options:
+  - { id: a, text: "Evaluar impacto una sola vez" }
+  - { id: b, text: "Priorizar la cartera en la planificación" }
+  - { id: c, text: "Revisar continuamente el entorno externo en busca de impactos en alcance y cartera" }
+  - { id: d, text: "Explorar cambios en la iniciación" }
+explanation:
+  correct: "La revisión continua es el habilitador continuo. Las instantáneas solo de iniciación se degradan exactamente como muestra el escenario."
+  wrong:
+    a: "Una evaluación única no puede rastrear entornos en movimiento."
+    b: "Priorizar en la planificación vence sin revisión."
+    d: "La exploración en la iniciación ocurrió. La propiedad de la vigencia no."

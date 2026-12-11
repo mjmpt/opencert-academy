@@ -1,0 +1,16 @@
+id: pmp-q-0142
+exam: pmp
+lang: pt-br
+scenario: "Pontos de história são coletados para o trabalho ágil, mas o cronograma integrado precisa de datas de calendário para um trem de liberação compartilhado."
+question: "Qual viabilizador de cronograma faz essa ponte?"
+options:
+  - { id: a, text: "Agendar o trabalho ágil apenas por barras de fase" }
+  - { id: b, text: "Ignorar as estimativas ágeis na integração" }
+  - { id: c, text: "Traduzir estimativas da equipe (marcos, dependências, pontos de história) para o cronograma consolidado, com marcos de liberação" }
+  - { id: d, text: "Converter pontos em dias por decreto, na razão 1:1" }
+explanation:
+  correct: "Estimar tarefas incluindo pontos de história, e então consolidar no cronograma integrado, é o viabilizador nomeado. Converter pontos em dias por decreto é fabricação."
+  wrong:
+    a: "Barras de fase descrevem mal a entrega iterativa."
+    b: "Ignorar estimativas desconecta o trem de liberação."
+    d: "Conversão 1:1 inventa dados de capacidade."

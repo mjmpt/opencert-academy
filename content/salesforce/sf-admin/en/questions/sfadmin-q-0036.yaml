@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0036
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Agents decide support eligibility from memory because purchased coverage is not attached to cases."
+question: "Which record must link to the case at intake?"
+options:
+  - { id: a, text: "The agents personal notebook list" }
+  - { id: b, text: "A public Chatter post" }
+  - { id: c, text: "Entitlement recording the purchased coverage" }
+  - { id: d, text: "The accounts billing address alone" }
+answer: [c]
+explanation:
+  correct: "Entitlements record what was bought and belong on the case so eligibility checks use the actual promise."
+  wrong:
+    a: "Memory based eligibility varies per agent and cannot be audited."
+    b: "Posts are discussion, not coverage records linked to work."
+    d: "Billing addresses do not define service levels or covered assets."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

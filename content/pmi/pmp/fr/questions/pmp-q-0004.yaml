@@ -1,0 +1,16 @@
+id: pmp-q-0004
+exam: pmp
+lang: fr
+scenario: "Une vision de programme existe sur papier, mais des partenaires fournisseurs décrivent l'objectif du projet en termes exactement opposés pendant une session commune de planification."
+question: "Quel facteur facilitant manque ?"
+options:
+  - { id: a, text: "Un comité de pilotage plus grand" }
+  - { id: b, text: "Promouvoir la vision partagée pour que les partenaires puissent la répéter et l'utiliser de façon cohérente" }
+  - { id: c, text: "Une nouvelle clause contractuelle" }
+  - { id: d, text: "Des spécifications techniques plus détaillées" }
+explanation:
+  correct: "Promouvoir la vision partagée avec les parties prenantes clés, y compris les partenaires, est un facteur facilitant explicite. Des descriptions désalignées des partenaires montrent que la promotion a échoué."
+  wrong:
+    a: "La taille d'un comité ne crée pas une compréhension partagée."
+    c: "Les contrats gouvernent des obligations. Ils ne remplacent pas une vision commune promue."
+    d: "Les spécifications décrivent le produit. La lacune est un alignement d'objectif."

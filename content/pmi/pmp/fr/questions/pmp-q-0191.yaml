@@ -1,0 +1,16 @@
+id: pmp-q-0191
+exam: pmp
+lang: fr
+scenario: "Un obstacle exige que la directrice financière libère des fonds, mais le responsable de projet hésite à l'impliquer parce que la somme est petite."
+question: "Quel facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Demander aux développeurs un contournement indéfini" }
+  - { id: b, text: "Déterminer et appliquer une stratégie d'intervention avec les parties prenantes pertinentes, y compris une escalade là où l'autorité siège hors de l'équipe" }
+  - { id: c, text: "Attendre que le montant devienne grand" }
+  - { id: d, text: "Payer depuis le budget de l'équipe sans autorité" }
+explanation:
+  correct: "Une stratégie d'intervention inclut d'engager quiconque détient l'autorité requise, proportionnellement à l'impact plutôt qu'à la taille de la somme."
+  wrong:
+    a: "Des contournements permanents institutionnalisent le bloqueur."
+    c: "De petits bloqueurs assortis d'une autorité à clé unique soutiennent des retards disproportionnés."
+    d: "Un paiement non autorisé enfreint la gouvernance financière."

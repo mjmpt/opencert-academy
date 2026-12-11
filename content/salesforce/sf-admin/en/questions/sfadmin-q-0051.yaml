@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0051
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A small clean load of new contacts needs guided mapping and duplicate handling in the browser."
+question: "Which tool fits this job best?"
+options:
+  - { id: a, text: "Data Import Wizard" }
+  - { id: b, text: "Data Loader command line upsert" }
+  - { id: c, text: "Mass delete tooling" }
+  - { id: d, text: "Manual record entry one by one" }
+answer: [a]
+explanation:
+  correct: "Guided moderate loads with supported objects suit the wizard flow and its mapping steps."
+  wrong:
+    b: "Loader upsert power is unnecessary overhead for a small guided insert job."
+    c: "Mass delete removes records. The requirement is creation."
+    d: "Manual entry does not handle a file load with mapping checks."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

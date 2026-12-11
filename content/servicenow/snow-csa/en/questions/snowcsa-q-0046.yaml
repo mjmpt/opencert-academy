@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0046
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team needs new automation for access approvals and must choose a builder."
+question: "Which tool is the recommended home for new process automation?"
+options:
+  - { id: a, text: "Legacy Workflow Editor extensions" }
+  - { id: b, text: "Email notifications plus manual follow up" }
+  - { id: c, text: "Spreadsheet trackers updated by the duty lead" }
+  - { id: d, text: "Workflow Studio flows, with triggers, actions, and logic in one design environment" }
+answer: [d]
+explanation:
+  correct: "Workflow Studio is the default process automation builder, replacing the Workflow Editor for new flows."
+  wrong:
+    a: "Legacy workflows are read where they exist. New work belongs in flows."
+    b: "Notifications alone do not execute process logic."
+    c: "Spreadsheets cannot trigger, branch, or record executions."
+sources:
+  - url: https://www.servicenow.com/docs/r/build-workflows/workflow-studio/flows.html
+    title: "Building flows in Workflow Studio (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["default process automation builder"]
+  - url: https://www.servicenow.com/docs/r/application-development/flow-designer.html
+    title: "Flow Designer (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["without coding", "using Flow Designer over legacy workflows"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

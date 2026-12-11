@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0117
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Key rollout fails for one administrator. Verbose SSH shows Permission denied (publickey) and the server log cites bad ownership or modes."
+question: "Which file state most likely caused refusal?"
+options:
+  - { id: a, text: ".ssh directory mode 755 owned by the user" }
+  - { id: b, text: ".ssh directory mode 700 and authorized_keys 600 owned by the user" }
+  - { id: c, text: "~/.ssh mode 777 world accessible" }
+  - { id: d, text: "Private key mode 600 on the client" }
+answer: [a]
+explanation:
+  correct: "StrictModes checks reject loose permissions. A 755 .ssh directory or wrong ownership triggers refusal despite a valid key."
+  wrong:
+    b: "700 directory with 600 authorized_keys is the correct state."
+    c: "World accessible SSH material is exactly the loose state refused and unsafe."
+    d: "Client private key 600 is correct client hygiene."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ssh.1.html
+    title: "ssh manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Secure Shell", "remote"]
+  - url: https://man7.org/linux/man-pages/man8/sudo.8.html
+    title: "sudo manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["sudo", "user"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

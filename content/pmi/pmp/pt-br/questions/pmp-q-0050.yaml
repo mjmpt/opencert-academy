@@ -1,0 +1,16 @@
+id: pmp-q-0050
+exam: pmp
+lang: pt-br
+scenario: "Expectativas foram alinhadas em janeiro. Em junho, o comportamento dos usuários mostra que eles agora esperam acesso móvel que o acordo original excluía."
+question: "Qual viabilizador se aplica?"
+options:
+  - { id: a, text: "Tratar a expectativa móvel como crescimento de escopo e rejeitá-la" }
+  - { id: b, text: "Pesquisar satisfação apenas anualmente" }
+  - { id: c, text: "Monitorar expectativas e responder conforme necessário, revisitando o alinhamento com evidência de comportamento mudado" }
+  - { id: d, text: "Manter o acordo de janeiro como verdade permanente" }
+explanation:
+  correct: "Expectativas evoluem. Monitorar comportamento e responder mantém os resultados alinhados à realidade atual do cliente."
+  wrong:
+    a: "Rejeitar sem diálogo desperdiça um sinal de mercado."
+    b: "Pesquisas anuais detectam deriva um ano tarde."
+    d: "Acordos congelados descrevem mal serviços vivos."

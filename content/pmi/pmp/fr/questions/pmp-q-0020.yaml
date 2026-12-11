@@ -1,0 +1,16 @@
+id: pmp-q-0020
+exam: pmp
+lang: fr
+scenario: "Un architecte senior domine les décisions de conception pendant que des ingénieurs juniors cessent de proposer des idées. La qualité chute parce que des erreurs évidentes ne sont pas soulevées."
+question: "Quelle réponse de leadership convient ?"
+options:
+  - { id: a, text: "Ratifier l'architecte comme concepteur unique pour la vitesse" }
+  - { id: b, text: "Déterminer un style de leadership approprié pour l'état de cette équipe, donner de l'autorité aux membres et représenter la voix des spécialistes silencieux" }
+  - { id: c, text: "Faire tourner l'architecte hors du projet" }
+  - { id: d, text: "Ajouter davantage de réunions de revue présidées par l'architecte" }
+explanation:
+  correct: "Le style de leadership doit correspondre à l'équipe. Donner de l'autorité aux membres et représenter des voix silencieuses restaure la détection d'erreurs que l'équipe perd."
+  wrong:
+    a: "La vitesse du concepteur unique échange la détection d'erreurs."
+    c: "Un retrait perd de l'expertise au lieu d'équilibrer l'influence."
+    d: "Davantage de réunions présidées par l'architecte approfondissent le schéma de domination."

@@ -1,0 +1,16 @@
+id: pmp-q-0213
+exam: pmp
+lang: pt-br
+scenario: "Uma nova regulamentação mudará o que o projeto precisa entregar no próximo trimestre. O backlog ainda reflete as regras do trimestre passado."
+question: "Qual sequência de viabilizadores se aplica?"
+options:
+  - { id: a, text: "Terminar o backlog primeiro, e então adaptar" }
+  - { id: b, text: "Ignorar regulamentações até a fiscalização" }
+  - { id: c, text: "Reconstruir todo o projeto imediatamente" }
+  - { id: d, text: "Pesquisar mudanças externas, avaliar e priorizar o impacto sobre escopo e backlog, e revisar continuamente" }
+explanation:
+  correct: "Avaliar mudanças no ambiente externo significa pesquisar, priorizar o impacto no backlog e revisar continuamente. Terminar primeiro desperdiça esforço em escopo anulado."
+  wrong:
+    a: "Entregar escopo anulado é desperdício vestido de lealdade."
+    b: "Ignorar deveres de fiscalização é planejar a não conformidade."
+    c: "Reconstruir tudo sem análise priorizada de impacto exagera."

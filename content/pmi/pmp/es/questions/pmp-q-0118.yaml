@@ -1,0 +1,16 @@
+id: pmp-q-0118
+exam: pmp
+lang: es
+scenario: "Usando las mismas cifras (BAC 400000, EV 170000, AC 190000, CPI 0.895)."
+question: "¿Cuál es la EAC con la eficiencia actual de costo? (Elija una.)"
+options:
+  - { id: a, text: "Cerca de 420000" }
+  - { id: b, text: "400000 exactamente" }
+  - { id: c, text: "Cerca de 380000" }
+  - { id: d, text: "Cerca de 447000" }
+explanation:
+  correct: "La EAC equivale al BAC dividido por el CPI: 400000 / 0.895 es cerca de 447000. La eficiencia actual proyecta un sobrecosto de cerca de 47000."
+  wrong:
+    a: "El BAC más la CV maneja mal la composición de la eficiencia."
+    b: "El BAC exacto supone que el CPI vuelve a 1.0 sin acción declarada."
+    c: "Esa cifra supone que el sobrecosto desaparece sin base."

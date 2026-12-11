@@ -1,0 +1,16 @@
+id: pmp-q-0012
+exam: pmp
+lang: de
+scenario: "Vor einer angespannten Lieferantenauswahl informiert die Projektleitung das Team und externe Stakeholder darüber, wie Uneinigkeiten während der Bewertung behandelt werden."
+question: "Welcher Befähiger wird ausgeübt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Kommunizieren Sie Konfliktmanagementprinzipien mit dem Team und externen Stakeholdern" }
+  - { id: b, text: "Entwickeln Sie eine gemeinsame Vision" }
+  - { id: c, text: "Planen und verwalten Sie nur die Kommunikation" }
+  - { id: d, text: "Beseitigen Sie Hindernisse" }
+explanation:
+  correct: "Stakeholder über Konfliktprinzipien zu informieren ist ein expliziter Befähiger des Konfliktmanagements, proaktiv getan, bevor Spannungen ihren Höhepunkt erreichen."
+  wrong:
+    b: "Visionsarbeit richtet Ziele aus. Das Szenario betrifft das Verfahren bei Uneinigkeit."
+    c: "Kommunikationsplanung ist breiter. Die konkrete Handlung ist, Konfliktprinzipien zu kommunizieren."
+    d: "Hindernisbeseitigung zielt auf Blocker. Das hier ist Verfahrensinformation."

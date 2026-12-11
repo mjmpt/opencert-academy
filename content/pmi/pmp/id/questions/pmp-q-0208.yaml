@@ -1,0 +1,16 @@
+id: pmp-q-0208
+exam: pmp
+lang: id
+scenario: "Evaluasi dampak menunjukkan staf shift malam akan menyerap entri data ekstra. Rencana proyek mengabaikan temuan. Moral staf malam dan tingkat kesalahan memburuk."
+question: "Fasilitator mana dilanggar?"
+options:
+  - { id: a, text: "Evaluasi dampak perubahan organisasional pada proyek dan tentukan tindakan dibutuhkan" }
+  - { id: b, text: "Nilai budaya hanya di inisiasi" }
+  - { id: c, text: "Komunikasikan perubahan lebih positif" }
+  - { id: d, text: "Ukur adopsi setelah go live" }
+explanation:
+  correct: "Evaluasi dampak harus menentukan tindakan dibutuhkan. Mengabaikan beban shift malam jelas mengubah analisis menjadi dekorasi."
+  wrong:
+    b: "Asesmen awal tanpa tindak lanjut tindakan gagal tugas."
+    c: "Pesan positif atas beban nyata menumbuhkan sinisme."
+    d: "Pengukuran post hoc mendokumentasikan bahaya bukan mencegahnya."

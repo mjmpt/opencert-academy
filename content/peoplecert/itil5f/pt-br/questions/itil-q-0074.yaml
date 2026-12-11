@@ -1,0 +1,16 @@
+id: itil-q-0074
+exam: itil5f
+lang: pt-br
+scenario: "Controles de IA ficam em um comitê central que aprova cada mudança de prompt. As equipes criam ferramentas paralelas para manter o trabalho em movimento, e a governança perde visibilidade."
+question: "Qual correção se encaixa no ITIL (Version 5)? (Escolha uma.)"
+options:
+  - { id: a, text: "Aprovar mais rápido removendo controles" }
+  - { id: b, text: "Distribuir a governança pelo sistema de valor: política e limiares centralmente, execução em atividades da cadeia e práticas, aprendizado por meio da melhoria contínua" }
+  - { id: c, text: "Mover todas as decisões para fornecedores" }
+  - { id: d, text: "Manter a aprovação central e punir mais duramente o uso paralelo" }
+explanation:
+  correct: "Governança de IA funciona quando política, execução e aprendizado se distribuem pelo sistema de valor com limiares claros, em vez de um único gargalo que as equipes contornam."
+  wrong:
+    a: "Remover controles troca visibilidade por velocidade e risco."
+    c: "A operação pelo fornecedor não remove a responsabilidade do provedor pelos resultados."
+    d: "Punição sem um caminho viável empurra a ocultação ainda mais."

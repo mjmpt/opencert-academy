@@ -1,0 +1,37 @@
+---
+id: cka-q-0078
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A claim and an available PV appear identical yet no binding occurs."
+question: "Which pair of views exposes mismatch fastest?"
+options:
+  - { id: a, text: "Pod logs and ingress logs" }
+  - { id: b, text: "kubectl get pv pvc side by side plus describe pvc binder events" }
+  - { id: c, text: "StorageClass list only" }
+  - { id: d, text: "Node conditions only" }
+answer: [b]
+explanation:
+  correct: "Paired listing and binder events itemise class, mode, size, and selector comparisons causing Pending state."
+  wrong:
+    a: "Application and edge logs sit downstream of binding entirely."
+    c: "Class listing alone cannot prove claim side fields."
+    d: "Node conditions do not describe storage matching."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

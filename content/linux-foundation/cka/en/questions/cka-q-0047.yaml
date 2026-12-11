@@ -1,0 +1,37 @@
+---
+id: cka-q-0047
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Containers inside one pod reach each other on localhost reliably."
+question: "Which namespace property makes this true?"
+options:
+  - { id: a, text: "Pods share the node network namespace by default" }
+  - { id: b, text: "Containers in a pod share one network namespace with its loopback" }
+  - { id: c, text: "Services rewrite localhost to pod IPs" }
+  - { id: d, text: "CNI maps localhost per container distinctly" }
+answer: [b]
+explanation:
+  correct: "Pod containers share a network namespace, so localhost is common across sidecars in the pod."
+  wrong:
+    a: "Sharing node namespaces is the hostNetwork exception, not default pod behaviour."
+    c: "No Service machinery rewrites loopback traffic."
+    d: "CNI programmes pod interfaces, not per container loopback separation."
+sources:
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

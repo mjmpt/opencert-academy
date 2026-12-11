@@ -1,0 +1,37 @@
+---
+id: pmp-q-0170
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Compliance duties span security, health and safety, sustainability, and financial regulation. The plan treats them as one generic obligation."
+question: "Which enabler is needed?"
+options:
+  - { id: a, text: "Measure extent at the end" }
+  - { id: b, text: "Analyse consequences if fined" }
+  - { id: c, text: "Classify compliance categories and assign methods, owners, and evidence per category" }
+  - { id: d, text: "Confirm requirements once" }
+answer: [c]
+explanation:
+  correct: "Classifying compliance categories and determining approaches per category is explicit. Generic obligation language cannot be executed or audited."
+  wrong:
+    a: "End measurement without category methods finds gaps late."
+    b: "Consequence analysis motivates but does not organise compliance work."
+    d: "Confirmation without classification still leaves execution vague."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

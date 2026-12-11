@@ -1,0 +1,16 @@
+id: pmp-q-0036
+exam: pmp
+lang: pt-br
+scenario: "Uma nova parte interessada aparece no meio do projeto: uma autoridade regional cujo consentimento agora é exigido após uma mudança de escopo."
+question: "Qual é a primeira ação de envolvimento?"
+options:
+  - { id: a, text: "Adicioná-la à lista de distribuição" }
+  - { id: b, text: "Identificar e analisar a nova parte interessada, e então adaptar uma abordagem de envolvimento às suas necessidades e direitos de decisão" }
+  - { id: c, text: "Pedir que ela se atualize pelo site do projeto" }
+  - { id: d, text: "Esperar a próxima reunião do comitê diretor" }
+explanation:
+  correct: "Partes interessadas novas precisam ser identificadas e analisadas, e então envolvidas com propósito. Listas de distribuição não envolvem direitos de decisão."
+  wrong:
+    a: "Listas de distribuição informam. Elas não alinham."
+    c: "Sites não se adaptam às necessidades de uma autoridade de consentimento."
+    d: "Esperar arrisca que o consentimento chegue como bloqueio tardio."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0058
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a reorg, two teams duplicate work because neither knows the other built a reusable component."
+question: "Which knowledge enabler was missing?"
+options:
+  - { id: a, text: "Gather knowledge at closure only" }
+  - { id: b, text: "Plan communication channels" }
+  - { id: c, text: "Foster an environment for knowledge transfer across teams" }
+  - { id: d, text: "Identify critical knowledge" }
+answer: [c]
+explanation:
+  correct: "An environment for transfer (shared showcases, searchable artefacts, demo rituals) prevents silent duplication. Identification alone does not connect teams."
+  wrong:
+    a: "Closure-only sharing is too late for duplication losses."
+    b: "Channels carry messages. Environments shape sharing habits."
+    d: "Knowing what matters does not move it between teams."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,39 @@
+---
+id: rhcsa-q-0014
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-1.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mode of 750 must be applied to a directory. The numeric chmod argument is typed by the candidate."
+question: "Type the numeric mode for owner full, group read and execute, others none: ____"
+options:
+  - { id: a, text: "755" }
+  - { id: b, text: "740" }
+  - { id: c, text: "750" }
+  - { id: d, text: "705" }
+answer: [c]
+accept:
+  - "750"
+explanation:
+  correct: "750 encodes binary 111 (owner rwx), 101 (group r-x), and 000 (others none)."
+  wrong:
+    a: "755 grants others read and execute as well."
+    b: "740 gives group read only, without execute traversal."
+    d: "705 swaps group and others digits."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["permissions"]
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

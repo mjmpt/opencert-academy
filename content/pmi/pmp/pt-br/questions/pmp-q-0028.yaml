@@ -1,0 +1,16 @@
+id: pmp-q-0028
+exam: pmp
+lang: pt-br
+scenario: "Uma equipe distribuída abrange seis fusos horários. As reuniões diárias favorecem o horário da matriz, os membros remotos desengajam, e defeitos de suas regiões emergem tarde."
+question: "Qual ajuste de liderança cabe melhor?"
+options:
+  - { id: a, text: "Manter o timing da matriz para controle" }
+  - { id: b, text: "Apoiar experiências e contextos de trabalho variados, ajustar rituais por equidade entre locais e representar as restrições dos membros remotos para cima" }
+  - { id: c, text: "Exigir mudança para a matriz" }
+  - { id: d, text: "Substituir membros remotos por contratações locais" }
+explanation:
+  correct: "A liderança precisa apoiar contextos variados e representar suas restrições. A equidade de rituais é uma correção prática de liderança, não um benefício."
+  wrong:
+    a: "O controle da matriz é a causa do desengajamento."
+    c: "Exigir mudança ignora a realidade trabalhista e o custo."
+    d: "Substituir destrói o conhecimento regional de que o projeto precisa."

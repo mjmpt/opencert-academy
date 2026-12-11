@@ -1,0 +1,16 @@
+id: pmp-q-0172
+exam: pmp
+lang: es
+scenario: "Durante la descomposición, un paquete de trabajo agrupa análisis, construcción y capacitación en una masa de tres meses. Las estimaciones oscilan salvajemente entre equipos."
+question: "¿Qué acción habilitadora de alcance mejora la manejabilidad? (Elija una.)"
+options:
+  - { id: a, text: "Rompa la masa en paquetes separables con salidas, propietarios y puntos de aceptación definidos" }
+  - { id: b, text: "Alargue la masa para promediar la varianza" }
+  - { id: c, text: "Asigne la masa al equipo más fuerte" }
+  - { id: d, text: "Retire las estimaciones para paquetes masa" }
+explanation:
+  correct: "Descomponer el alcance en componentes manejables es el habilitador. Los paquetes separables con salidas y propietarios vuelven posibles estimación y control."
+  wrong:
+    b: "Las masas más largas ocultan la varianza, no la gestionan."
+    c: "Los equipos fuertes todavía no pueden estimar fiable masas sin factorizar."
+    d: "El trabajo sin estimar es trabajo sin controlar."

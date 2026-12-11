@@ -1,0 +1,37 @@
+---
+id: pmp-q-0115
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project executes its procurement plan: tenders issued, evaluation completed, awards signed, orders placed on schedule."
+question: "Which enabler is demonstrated?"
+options:
+  - { id: a, text: "Manage suppliers and contracts" }
+  - { id: b, text: "Execute a procurement management plan" }
+  - { id: c, text: "Plan procurement" }
+  - { id: d, text: "Select contract types" }
+answer: [b]
+explanation:
+  correct: "Execution against the plan is the named enabler. Planning and selection preceded it."
+  wrong:
+    a: "Ongoing supplier management continues after award execution."
+    c: "Planning produced the plan. Execution is shown."
+    d: "Selection happened inside execution steps here."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

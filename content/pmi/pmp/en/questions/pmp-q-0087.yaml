@@ -1,0 +1,37 @@
+---
+id: pmp-q-0087
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A scope breakdown for a clinic system stops at department level. Work estimates at that altitude are useless."
+question: "Which enabler is incomplete?"
+options:
+  - { id: a, text: "Manage procurement" }
+  - { id: b, text: "Break down scope into manageable components" }
+  - { id: c, text: "Define scope" }
+  - { id: d, text: "Obtain agreement" }
+answer: [b]
+explanation:
+  correct: "Breaking scope down to manageable, estimable components is the enabler. Department-level boxes cannot be estimated or assigned."
+  wrong:
+    a: "Procurement follows manageable scope definition."
+    c: "Definition happened broadly. Breakdown depth is the gap."
+    d: "Agreement on vague scope agrees vagueness."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

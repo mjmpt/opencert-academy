@@ -1,0 +1,16 @@
+id: pmp-q-0208
+exam: pmp
+lang: it
+scenario: "La valutazione d'impatto mostra che il personale del turno notturno assorbirà immissione dati extra. Il piano di progetto ignora il finding. Morale e tassi di errore del personale notturno peggiorano."
+question: "Quale abilitante fu violato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Valutare l'impatto del cambiamento organizzativo sul progetto e determinare le azioni richieste" }
+  - { id: b, text: "Valutare la cultura solo all'avvio" }
+  - { id: c, text: "Comunicare più positivamente il cambiamento" }
+  - { id: d, text: "Misurare l'adozione dopo il go live" }
+explanation:
+  correct: "La valutazione d'impatto deve determinare le azioni richieste. Ignorare un chiaro onere del turno notturno converte l'analisi in decorazione."
+  wrong:
+    b: "La valutazione iniziale senza follow through di azione fallisce il compito."
+    c: "Messaggi positivi su un onere reale generano cinismo."
+    d: "La misurazione post hoc documenta il danno invece di prevenirlo."

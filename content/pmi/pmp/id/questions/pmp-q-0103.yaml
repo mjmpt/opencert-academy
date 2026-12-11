@@ -1,0 +1,15 @@
+id: pmp-q-0103
+exam: pmp
+lang: id
+scenario: "Manajer sumber daya harus meratakan tim yang teralokasi 120 persen selama sebulan."
+question: "Dua tindakan mana terbaik mengoptimalkan sumber daya? (Pilih dua.)"
+options:
+  - { id: a, text: "Sembunyikan alokasi berlebih dalam angka utilisasi rata rata" }
+  - { id: b, text: "Urutkan ulang pekerjaan non kritis keluar bulan puncak" }
+  - { id: c, text: "Negosiasikan pinjaman paruh waktu spesialis dari proyek lain untuk puncak" }
+  - { id: d, text: "Setujui overtime permanen untuk bulan itu" }
+explanation:
+  correct: "Mengurutkan ulang dan meminjam kapasitas meratakan puncak secara struktural. Overtime permanen membakar habis tim, dan angka rata rata menyembunyikan puncak seluruhnya."
+  wrong:
+    a: "Rata rata menyembunyikan masalah dari tata kelola."
+    d: "Overtime sebagai default membakar kapasitas dan kualitas."

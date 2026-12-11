@@ -1,0 +1,37 @@
+---
+id: cka-q-0088
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Every control plane operation slows together with high watch latency."
+question: "Which shared dependency best explains the combined degradation?"
+options:
+  - { id: a, text: "A single ingress controller pod" }
+  - { id: b, text: "etcd latency or member health problems" }
+  - { id: c, text: "One application sidecar proxy" }
+  - { id: d, text: "NodePort range exhaustion" }
+answer: [b]
+explanation:
+  correct: "etcd underpins API writes, watches, and elections, so its latency degrades the whole control plane coherently."
+  wrong:
+    a: "Edge proxies sit outside control plane state operations."
+    c: "Application sidecars cannot slow cluster watches globally."
+    d: "Port ranges affect exposure allocation, not API latency."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0076
+exam: pmp
+lang: de
+scenario: "Zwei Schätzungen existieren für dasselbe Arbeitspaket: Das ausführende Team sagt zehn Wochen, historische Daten der letzten drei ähnlichen Pakete sagen sechs plus Reserve. Der Plan bucht zehn ohne Analyse."
+question: "Welcher Befähiger des integrierten Plans wird verletzt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Sammeln und analysieren Sie Daten, um informierte Projektentscheidungen zu treffen" }
+  - { id: b, text: "Schaffen Sie einen integrierten Projektmanagementplan" }
+  - { id: c, text: "Bewerten Sie zusammengefasste Pläne auf Abhängigkeiten" }
+  - { id: d, text: "Empfehlen Sie eine Ausführungsstrategie" }
+explanation:
+  correct: "Datensammlung und Analyse vor dem Entscheiden ist der Befähiger. Eine ungeprüfte Schätzung zu buchen ignoriert verfügbare Belege."
+  wrong:
+    b: "Ein Plan existiert. Seine Eingaben wurden nicht analysiert."
+    c: "Abhängigkeitsbewertung ist hier der Schätzungsbelege nachgelagert."
+    d: "Ausführungsstrategie heilt ungeprüfte Schätzungen nicht."

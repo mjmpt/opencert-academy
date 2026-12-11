@@ -1,0 +1,16 @@
+id: pmp-q-0124
+exam: pmp
+lang: es
+scenario: "El rastreo del gasto se planeó solo en los fines de fase. Una fuga de costo corre durante cuatro meses antes de que la vea el primer punto de control."
+question: "¿Qué habilitador fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Planificar el rastreo del gasto durante todo el ciclo de vida del proyecto" }
+  - { id: b, text: "Analizar necesidades financieras" }
+  - { id: c, text: "Planificar informes financieros al cierre" }
+  - { id: d, text: "Gestionar reservas" }
+explanation:
+  correct: "Rastrear durante todo el ciclo de vida es explícito. Los puntos de control solo al final garantizan detección tardía."
+  wrong:
+    b: "El análisis de necesidades fijó el financiamiento. El ritmo de rastreo fracasó."
+    c: "Informar al cierre es arqueología."
+    d: "Las reservas estaban intactas. La fuga era invisible."

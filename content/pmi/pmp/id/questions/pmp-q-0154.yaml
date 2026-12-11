@@ -1,0 +1,16 @@
+id: pmp-q-0154
+exam: pmp
+lang: id
+scenario: "Fase berakhir dengan deliverable dibangun tetapi tidak ada yang memperoleh persetujuan pemangku kepentingan atas penyelesaian atau memvalidasi kesiapan transisi."
+question: "Fasilitator penutupan mana hilang?"
+options:
+  - { id: a, text: "Lepas sumber daya" }
+  - { id: b, text: "Arsipkan dokumen" }
+  - { id: c, text: "Peroleh persetujuan pemangku kepentingan atas penyelesaian dan validasi kesiapan transisi ke operasi atau fase berikutnya" }
+  - { id: d, text: "Ajukan pelajaran terpetik" }
+explanation:
+  correct: "Penutupan dimulai dengan persetujuan terhadap kriteria penyelesaian dan validasi kesiapan transisi. Pengajuan dan pengarsipan mengikuti penerimaan."
+  wrong:
+    a: "Pelepasan sebelum kesiapan membuat transisi terdampar."
+    b: "Mengarsipkan pekerjaan tak diterima mengubur celah."
+    d: "Pelajaran terpetik mengasumsikan penyelesaian diterima untuk dipelajari."

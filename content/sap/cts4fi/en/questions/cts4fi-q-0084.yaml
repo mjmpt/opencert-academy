@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0084
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Depreciation expense spikes unexpectedly after the month end run posts."
+question: "Which analysis should the accountant perform first?"
+options:
+  - { id: a, text: "Trace the spike to capitalization date errors, life changes, or missed retirements and reconcile run totals to subledger values" }
+  - { id: b, text: "Accept the spike because batch runs cannot contain calculation faults" }
+  - { id: c, text: "Change account determination so the spike lands on another account" }
+  - { id: d, text: "Reverse the whole run without examining the run log" }
+answer: [a]
+explanation:
+  correct: "Run analysis compares totals against expectations and traces spikes to date errors, life changes, or missed retirements before reconciliation to the subledger."
+  wrong:
+    b: "Batch calculation faults are common, which is why test runs and logs exist."
+    c: "Moving accounts hides consumption errors instead of correcting asset data."
+    d: "Reversal without analysis repeats the fault in the next run."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
+    title: "Processing Acquisitions (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Acquisition from in-house production is the capitalization", "derived from the asset value date"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

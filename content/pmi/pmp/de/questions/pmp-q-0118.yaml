@@ -1,0 +1,16 @@
+id: pmp-q-0118
+exam: pmp
+lang: de
+scenario: "Mit denselben Zahlen, BAC 400000, Fertigstellungswert 170000, Istkosten 190000, Kosten Leistungsindex 0.895."
+question: "Was ist die Schätzung bei Fertigstellung bei aktueller Kosteneffizienz? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Etwa 420000" }
+  - { id: b, text: "Genau 400000" }
+  - { id: c, text: "Etwa 380000" }
+  - { id: d, text: "Etwa 447000" }
+explanation:
+  correct: "Die Schätzung bei Fertigstellung entspricht Budget bei Fertigstellung geteilt durch den Kosten Leistungsindex: 400000 geteilt durch 0.895 ist etwa 447000. Aktuelle Effizienz projiziert eine Überschreitung von grob 47000."
+  wrong:
+    a: "Budget bei Fertigstellung plus Kostenabweichung handhabt die Effizienzverzinsung falsch."
+    b: "Genaues Budget bei Fertigstellung nimmt an, der Kosten Leistungsindex kehre ohne festgelegte Handlung zu 1.0 zurück."
+    c: "Diese Zahl nimmt an, die Überschreitung verschwinde ohne Grundlage."

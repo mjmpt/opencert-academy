@@ -1,0 +1,15 @@
+id: pmp-q-0131
+exam: pmp
+lang: es
+scenario: "Una revisión de calidad rediseña el aseguramiento para una plataforma de pagos."
+question: "¿Qué dos acciones planifican y optimizan mejor la calidad? (Elija dos.)"
+options:
+  - { id: a, text: "Inspeccione solo salidas finales" }
+  - { id: b, text: "Establezca la línea base de la tasa de fuga de defectos y el costo de calidad antes de cambiar procesos" }
+  - { id: c, text: "Desplace la detección aguas arriba con comprobaciones automatizadas en la construcción manteniendo puertas independientes de versión" }
+  - { id: d, text: "Retire las puertas de versión para acelerar la entrega" }
+explanation:
+  correct: "Establecer la línea base del costo y la tasa de fuga más la detección automatizada aguas arriba con puertas independientes optimiza la economía de calidad. Retirar puertas y inspeccionar solo al final maximizan el costo de fuga."
+  wrong:
+    a: "Inspeccionar solo al final detecta en el punto más caro."
+    d: "Retirar puertas exporta defectos a clientes."

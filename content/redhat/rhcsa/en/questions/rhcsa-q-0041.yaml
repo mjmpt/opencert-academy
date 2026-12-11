@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0041
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Status shows a service Active: inactive (dead) but Enabled. The team expects it running automatically."
+question: "How is this state described correctly?"
+options:
+  - { id: a, text: "Enabled means currently running" }
+  - { id: b, text: "Boot persistence is set, but runtime state is stopped. Enablement and activity are independent" }
+  - { id: c, text: "The service is masked" }
+  - { id: d, text: "The unit file is missing" }
+answer: [b]
+explanation:
+  correct: "Enabled governs boot, active governs now. This unit persists at boot yet is currently stopped."
+  wrong:
+    a: "Enabled describes boot state only."
+    c: "Masked appears as masked, not inactive alone."
+    d: "A missing unit file reports not-found load errors."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+  - url: https://man7.org/linux/man-pages/man1/ssh.1.html
+    title: "ssh manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Secure Shell", "remote"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

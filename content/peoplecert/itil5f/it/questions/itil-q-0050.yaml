@@ -1,0 +1,16 @@
+id: itil-q-0050
+exam: itil5f
+lang: it
+scenario: "Durante la progettazione, un team produce un documento che descrive esattamente cosa il nuovo servizio deve fare e un prototipo funzionante per provarlo. Un revisore deve nominare entrambi gli artefatti."
+question: "Quale coppia è corretta?"
+options:
+  - { id: a, text: "Incidente ed evento" }
+  - { id: b, text: "Specificazione di prodotto e prototipo di prodotto" }
+  - { id: c, text: "Problema ed errore noto" }
+  - { id: d, text: "Rilascio e test" }
+explanation:
+  correct: "Il lavoro di progettazione definisce la specifica di prodotto e la prova con un prototipo prima che la costruzione completa impegni risorse."
+  wrong:
+    a: "Incidenti ed eventi appartengono all'esercizio. Nulla è reale nello scenario."
+    c: "Problemi ed errori noti descrivono pattern di fallimento. Non sono artefatti di progettazione."
+    d: "Rilascio e test avvengono più tardi nel ciclo di vita."

@@ -1,0 +1,16 @@
+id: pmp-q-0100
+exam: pmp
+lang: es
+scenario: "La única especialista en bases de datos está reservada al 150 por ciento entre dos proyectos. Ambos proyectos descubren el choque la misma semana."
+question: "¿Qué habilitador debe impedir la recurrencia? (Elija una.)"
+options:
+  - { id: a, text: "Gestione y optimice las necesidades y la disponibilidad de recursos entre proyectos, nivelando asignaciones contra la capacidad" }
+  - { id: b, text: "Pida a la especialista que trabaje más rápido" }
+  - { id: c, text: "Oculte la sobreasignación hasta las revisiones" }
+  - { id: d, text: "Retire un proyecto del portafolio" }
+explanation:
+  correct: "Optimizar necesidades y disponibilidad es el habilitador explícito. La asignación consciente de la capacidad impide la doble reserva invisible."
+  wrong:
+    b: "La velocidad no crea capacidad."
+    c: "Ocultar garantiza la colisión."
+    d: "Retirar del portafolio es desproporcionado a una corrección de asignación."

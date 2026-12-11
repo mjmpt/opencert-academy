@@ -1,0 +1,16 @@
+id: pmp-q-0048
+exam: pmp
+lang: fr
+scenario: "Des enquêtes de satisfaction client montrent des utilisateurs internes heureux, mais deux clients externes sont partis en silence. Personne ne surveillait les indicateurs de satisfaction externe."
+question: "Quel facteur facilitant a été négligé ?"
+options:
+  - { id: a, text: "Surveiller la satisfaction et les attentes des clients internes et externes et répondre au besoin" }
+  - { id: b, text: "Aligner les résultats sur les attentes" }
+  - { id: c, text: "Identifier les attentes au démarrage du projet" }
+  - { id: d, text: "Bâtir la confiance" }
+explanation:
+  correct: "Le facteur négligé est de surveiller la satisfaction interne et externe et de répondre. Le départ des clients était le signal non surveillé."
+  wrong:
+    b: "Un alignement au départ se dégrade sans surveillance."
+    c: "L'identification a eu lieu. La surveillance, non."
+    d: "La construction de la confiance est un travail de relation du domaine Personnes. L'échec du scénario est une surveillance de satisfaction."

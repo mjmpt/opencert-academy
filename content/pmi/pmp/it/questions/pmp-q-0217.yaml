@@ -1,0 +1,16 @@
+id: pmp-q-0217
+exam: pmp
+lang: it
+scenario: "L'indagine regolamentare identifica tre cambiamenti prossimi. La capacità backlog copre la ripianificazione per solo uno questo trimestre."
+question: "Come deve scegliere il responsabile? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ordine alfabetico per nome di regolamentazione" }
+  - { id: b, text: "Primo pubblicato, primo servito indipendentemente dall'impatto" }
+  - { id: c, text: "Rimandare tutti e tre al trimestre successivo" }
+  - { id: d, text: "Valutare e dare priorità all'impatto su ambito e backlog per conseguenza e scadenza, poi sequenziare le risposte" }
+explanation:
+  correct: "Dare priorità all'impatto su ambito e backlog è esplicito. Ordinare per conseguenza e scadenza alloca correttamente la capacità scarsa di ripianificazione."
+  wrong:
+    a: "L'ordine alfabetico è arbitrario."
+    b: "L'ordine di pubblicazione ignora la conseguenza."
+    c: "Il rinvio uniforme viola il dovere più vicino."

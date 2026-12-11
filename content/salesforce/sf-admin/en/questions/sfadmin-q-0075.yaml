@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0075
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A validation formula must detect a missing close date value on closed won deals."
+question: "Type the function that tests whether a field value is blank: ____"
+options:
+  - { id: a, text: "ISBLANK" }
+  - { id: b, text: "LEN" }
+  - { id: c, text: "TODAY" }
+  - { id: d, text: "TEXT" }
+answer: [a]
+explanation:
+  correct: "ISBLANK returns true for blank values, the standard missing value test in formulas."
+  wrong:
+    b: "LEN measures text length. It is not the blank test for typed fields here."
+    c: "TODAY returns the current date. It does not test blankness."
+    d: "TEXT converts values to text. It does not test for blanks."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

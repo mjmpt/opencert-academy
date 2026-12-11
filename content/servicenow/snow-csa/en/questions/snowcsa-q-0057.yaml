@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0057
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An import overwrites sys_id values manually and record links break across the instance."
+question: "What principle was violated?"
+options:
+  - { id: a, text: "System fields are platform maintained evidence and must never be forged, because references key on sys_id" }
+  - { id: b, text: "Imports should always supply sys_id values to preserve external keys" }
+  - { id: c, text: "Links break only when labels change, so sys_id handling is irrelevant" }
+  - { id: d, text: "Created timestamps can be edited freely to correct import order" }
+answer: [a]
+explanation:
+  correct: "sys_id values assigned by the platform anchor references everywhere. Forging them corrupts linkages."
+  wrong:
+    b: "External keys belong in business key fields, not in sys_id."
+    c: "Linkage depends on sys_id stability, independent of labels."
+    d: "System timestamps are maintained evidence, not editable conveniences."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-relationships.html
+    title: "Table relationships (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create relationships between tables by extending tables"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-extension-and-classes.html
+    title: "Table extension and classes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Links the new table to the extending table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,17 @@
+---
+id: itil-q-0034
+exam: itil5f
+lang: fr
+scenario: "Un service testé doit passer en usage réel avec un personnel formé, des contrôles de préparation et un plan de retour en arrière. Une semaine plus tard, l'exploitation quotidienne et l'aide aux consommateurs commencent."
+question: "Quelles activités se produisent dans quel ordre ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Exploiter d'abord, puis transiter lorsque cela convient" }
+  - { id: b, text: "Transiter en usage réel, puis exploiter, fournir et soutenir dans le service continu" }
+  - { id: c, text: "Le support remplace entièrement la transition" }
+  - { id: d, text: "Fournir seulement, car l'exploitation est facultative" }
+explanation:
+  correct: "La transition introduit l'offre testée dans l'environnement réel. Exploiter, fournir et soutenir maintiennent ensuite la valeur."
+  wrong:
+    a: "Exploiter avant la préparation invite des incidents réels évitables."
+    c: "Le support est une activité continue après la transition, et non un substitut à une introduction contrôlée."
+    d: "Introduire, exploiter et aider les consommateurs sont des objets distincts. Les trois sont nécessaires."

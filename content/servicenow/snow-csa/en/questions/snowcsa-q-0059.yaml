@@ -1,0 +1,36 @@
+---
+id: snowcsa-q-0059
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An access review must confirm least privilege grants for a new team."
+question: "Which two practices are correct?"
+options:
+  - { id: a, text: "Grant the team capability through a group role and audit membership at joiners and leavers" }
+  - { id: b, text: "Clone a new near identical role for every individual request" }
+  - { id: c, text: "Record direct user role exceptions with a reason and removal date" }
+  - { id: d, text: "Grant administrator role to team leads so approval queues never block" }
+answer: [a, c]
+explanation:
+  correct: "Group based bundles with audited membership, plus documented direct exceptions, give auditable least privilege."
+  wrong:
+    b: "Role cloning destroys auditability through sprawl."
+    d: "Administrator grants bypass least privilege and every narrower control."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html
+    title: "Managing roles (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create and configure roles that grant specific permissions"]
+  - url: https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html
+    title: "Explore Access Control Lists (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["govern user access to objects such as tables, fields, records"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

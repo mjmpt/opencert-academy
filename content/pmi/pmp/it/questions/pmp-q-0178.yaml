@@ -1,0 +1,16 @@
+id: pmp-q-0178
+exam: pmp
+lang: it
+scenario: "Le conseguenze di non conformità per una violazione dati includono multe regolamentari, risoluzione contrattuale e danno reputazionale. Il team la classifica sotto una regola minore di formattazione perché le multe sembrano distanti."
+question: "Quale abilitante corregge la prioritizzazione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Rinviare la conformità al legale in chiusura" }
+  - { id: b, text: "Misurare solo la probabilità di multa" }
+  - { id: c, text: "Analizzare le conseguenze della non conformità per categoria e dare priorità allo sforzo di conformità di conseguenza" }
+  - { id: d, text: "Trattare tutte le regole ugualmente" }
+explanation:
+  correct: "L'analisi delle conseguenze per categoria è esplicita. La prioritizzazione per conseguenza, non familiarità, dirige lo sforzo di conformità."
+  wrong:
+    a: "Il legale in chiusura è troppo tardi per conformità preventiva."
+    b: "La sola probabilità ignora severità e tipo di dovere."
+    d: "Il trattamento uguale spreca sforzo su banalità mentre doveri critici affamano."

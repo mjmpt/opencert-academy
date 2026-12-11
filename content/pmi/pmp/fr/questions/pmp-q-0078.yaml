@@ -1,0 +1,16 @@
+id: pmp-q-0078
+exam: pmp
+lang: fr
+scenario: "En milieu de projet, un fournisseur s'effondre. Le plan intégré est traité comme un document historique, les effets en cascade remontent donc dans des réunions hebdomadaires de chaos."
+question: "Quel facteur facilitant aurait dû garder le plan vivant ?"
+options:
+  - { id: a, text: "Remplacer le plan par des réunions quotidiennes" }
+  - { id: b, text: "Escalader le plan au commanditaire pour stockage" }
+  - { id: c, text: "Maintenir le plan intégré de gestion de projet à travers le changement, en gardant dépendances, ressources et valeur actuelles" }
+  - { id: d, text: "Geler le plan à l'approbation comme un artefact contractuel" }
+explanation:
+  correct: "Maintenir le plan intégré est explicite. Un plan consolidé vivant transforme l'effondrement d'un fournisseur en une replanification gérée plutôt qu'en un chaos."
+  wrong:
+    a: "Des réunions quotidiennes coordonnent des tâches, pas des dépendances intégrées et de la valeur."
+    b: "Le stockage n'est pas une maintenance."
+    d: "Des plans gelés décrivent mal un projet changé."

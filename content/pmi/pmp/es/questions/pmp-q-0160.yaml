@@ -1,0 +1,16 @@
+id: pmp-q-0160
+exam: pmp
+lang: es
+scenario: "Los recursos se liberan el día después de la salida en vivo. El equipo receptor de operaciones descubre que las únicas personas que comprenden la configuración ahora están en otros proyectos."
+question: "¿Qué habilitador de cierre se manejó mal? (Elija una.)"
+options:
+  - { id: a, text: "Validar la disposición para la transición, incluida la continuidad de conocimiento y dotación, antes de concluir y liberar recursos" }
+  - { id: b, text: "Concluir antes las cuentas financieras" }
+  - { id: c, text: "Obtener antes la aprobación de finalización" }
+  - { id: d, text: "Archivar antes las lecciones aprendidas" }
+explanation:
+  correct: "La validación de disposición incluye la continuidad humana. La liberación prematura deja varadas a las operaciones exactamente como las comprobaciones de transición existen para impedir."
+  wrong:
+    b: "La velocidad financiera no transfiere capacidad."
+    c: "Una aprobación más temprana sin disposición empeora el varamiento."
+    d: "Las lecciones archivadas no dotan a las operaciones."

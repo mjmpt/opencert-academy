@@ -1,0 +1,16 @@
+id: pmp-q-0043
+exam: pmp
+lang: id
+scenario: "Dua departemen mengharapkan tanggal go live berlawanan karena masing masing mendengar rumor berbeda pada percakapan koridor."
+question: "Tindakan keselarasan mana menyelesaikan ini tercepat?"
+options:
+  - { id: a, text: "Minta tim berkompromi antara rumor" }
+  - { id: b, text: "Terbitkan satu tanggal disepakati dengan alasannya dan konfirmasi penerimaan oleh kedua kepala departemen" }
+  - { id: c, text: "Tunggu rilis rencana formal" }
+  - { id: d, text: "Biarkan masing masing departemen merencanakan tanggalnya sendiri" }
+explanation:
+  correct: "Memfasilitasi keselarasan pada satu ekspektasi terkonfirmasi menghilangkan divergensi. Rata rata rumor tetap salah."
+  wrong:
+    a: "Kompromi antara rumor mendarat pada tanggal yang tidak dijanjikan siapa pun."
+    c: "Rilis formal tertinggal kenyataan koridor. Konfirmasi langsung lebih cepat."
+    d: "Tanggal paralel menjamin tabrakan."

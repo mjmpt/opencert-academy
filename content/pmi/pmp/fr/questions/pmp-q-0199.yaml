@@ -1,0 +1,16 @@
+id: pmp-q-0199
+exam: pmp
+lang: fr
+scenario: "Un risque de sécurité (une mauvaise sécurité informatique chez un fournisseur) siège dans le registre sans propriétaire de réponse. Le plan supposait que le fournisseur gère la sécurité."
+question: "Quelle action de facteur facilitant est correcte ?"
+options:
+  - { id: a, text: "Communiquer le statut annuellement" }
+  - { id: b, text: "Exécuter des réponses aux risques pour l'exposition de sécurité, y compris des exigences de sécurité du fournisseur dans le plan et des contrôles surveillés" }
+  - { id: c, text: "Laisser entièrement les risques fournisseur aux fournisseurs" }
+  - { id: d, text: "Supprimer le risque comme externalisé" }
+explanation:
+  correct: "Exécuter le plan couvre des risques de sécurité où qu'ils siègent. Externaliser l'activité n'externalise pas la responsabilité de l'exposition."
+  wrong:
+    a: "Une communication annuelle ne peut pas gouverner une exposition active de sécurité."
+    c: "Un traitement par le fournisseur sans surveillance est un espoir."
+    d: "Une suppression cache une exposition retenue."

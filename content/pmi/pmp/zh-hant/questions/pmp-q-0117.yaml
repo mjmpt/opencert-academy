@@ -1,0 +1,16 @@
+id: pmp-q-0117
+exam: pmp
+lang: zh-hant
+scenario: "在預算 400,000（EV 170,000，AC 190,000）的專案第五個月，工作顯示 CPI 0.89、SPI 0.89。"
+question: "這些差異的正確讀法是什麼？"
+options:
+  - { id: a, text: "超支（CV 為負）且落後時程（SV 為負）；在此效率下，預測超支" }
+  - { id: b, text: "由於 EV 為正，在軌道上" }
+  - { id: c, text: "僅時程重要，成本差異是噪音" }
+  - { id: d, text: "超前時程且低於預算" }
+explanation:
+  correct: "CV 為 EV 減 AC，等於負 20,000。SV 為 EV 減 PV（計畫 190,000），等於負 20,000。兩項差異都不利，且 CPI 0.89 預測超支。"
+  wrong:
+    b: "僅 EV 為正無法說明效率。"
+    c: "成本差異是主要的預測訊號。"
+    d: "兩項指數都低於 1.0，意謂超支且落後。"

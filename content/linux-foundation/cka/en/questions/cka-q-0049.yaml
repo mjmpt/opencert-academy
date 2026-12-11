@@ -1,0 +1,36 @@
+---
+id: cka-q-0049
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Connectivity checks are planned across the flat pod network."
+question: "Which two tests best separate CNI from Service faults? (Select two.)"
+options:
+  - { id: a, text: "Curl a pod IP directly from a pod on another node" }
+  - { id: b, text: "Curl the ClusterIP Service from a client pod" }
+  - { id: c, text: "Read the ingress controller logs for TLS errors" }
+  - { id: d, text: "List StorageClasses for provisioner names" }
+answer: [a, b]
+explanation:
+  correct: "Direct pod IP tests CNI routing while ClusterIP tests the Service layer above it, separating the two fault domains."
+  wrong:
+    c: "TLS edge logs belong to ingress termination, not pod fabric diagnosis here."
+    d: "StorageClasses describe volume provisioning unrelated to packet paths."
+sources:
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0008
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During kickoff, a project manager must choose how to open the vision discussion with eleven stakeholders who hold four different success definitions."
+question: "Which opening is most effective?"
+options:
+  - { id: a, text: "Present the manager's preferred vision for ratification" }
+  - { id: b, text: "Help ensure a shared vision with key stakeholders by eliciting their success definitions first, then building common wording" }
+  - { id: c, text: "Skip definitions and start with the delivery plan" }
+  - { id: d, text: "Record all four definitions as equally valid visions" }
+answer: [b]
+explanation:
+  correct: "The first enabler is helping ensure a shared vision with key stakeholders. Eliciting definitions first surfaces divergence before wording is fixed."
+  wrong:
+    a: "Presenting a finished vision invites rubber stamps, not ownership."
+    c: "Plans built on four definitions embed the conflict."
+    d: "Four parallel visions are the problem statement, not the solution."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

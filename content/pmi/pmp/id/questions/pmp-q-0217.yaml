@@ -1,0 +1,16 @@
+id: pmp-q-0217
+exam: pmp
+lang: id
+scenario: "Survei regulasi mengidentifikasi tiga perubahan mendatang. Kapasitas backlog mencakup perencanaan ulang hanya satu kuartal ini."
+question: "Bagaimana manajer harus memilih?"
+options:
+  - { id: a, text: "Urutan alfabetis berdasarkan nama regulasi" }
+  - { id: b, text: "Pertama diterbitkan pertama dilayani terlepas dampak" }
+  - { id: c, text: "Tunda ketiganya kuartal berikutnya" }
+  - { id: d, text: "Nilai dan prioritaskan dampak pada lingkup dan backlog berdasarkan konsekuensi dan tenggat, lalu urutkan respons" }
+explanation:
+  correct: "Memprioritaskan dampak pada lingkup dan backlog adalah eksplisit. Urutan berdasarkan konsekuensi dan tenggat mengalokasikan kapasitas perencanaan ulang langka benar."
+  wrong:
+    a: "Urutan alfabetis bersifat arbitrer."
+    b: "Urutan penerbitan mengabaikan konsekuensi."
+    c: "Penundaan seragam melanggar tugas terdekat."

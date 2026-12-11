@@ -1,0 +1,37 @@
+---
+id: cka-q-0063
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "TLS termination for shop.example.com is configured through an Ingress."
+question: "Where must the referenced TLS Secret live?"
+options:
+  - { id: a, text: "In kube-system beside the controller" }
+  - { id: b, text: "In the same namespace as the Ingress object" }
+  - { id: c, text: "In the Gateway namespace always" }
+  - { id: d, text: "Nowhere because Ingress embeds certificates" }
+answer: [b]
+explanation:
+  correct: "Ingress TLS blocks reference kubernetes.io/tls Secrets in the Ingress namespace by name."
+  wrong:
+    a: "Controller namespace placement is not where Ingress Secret references resolve."
+    c: "Gateway namespaces matter for Gateway API references, not Ingress TLS."
+    d: "Certificates are supplied as Secret objects, not embedded in Ingress YAML."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+    title: "Ingress (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Ingress"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

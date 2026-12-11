@@ -1,0 +1,16 @@
+id: itil-q-0011
+exam: itil5f
+lang: it
+scenario: "Un provider di trasporto riporta che 400 autobus hanno circolato in orario. I passeggeri riportano che gli autobus arrivano ma sono troppo affollati per essere usati nelle ore di punta."
+question: "Quale abbinamento si adatta a questi fatti?"
+options:
+  - { id: a, text: "L'output è l'esito, quindi il provider ha fornito valore" }
+  - { id: b, text: "I 400 autobus programmati sono output, mentre i passeggeri che raggiungono la destinazione comodamente è l'esito che valutano" }
+  - { id: c, text: "Il valore esiste ogni volta che gli output sono contati" }
+  - { id: d, text: "L'affollamento è un costo senza relazione con il valore" }
+explanation:
+  correct: "Gli output sono prodotti dell'attività. Gli esiti sono i risultati che i consumatori vivono, e il valore si giudica rispetto a quegli esiti."
+  wrong:
+    a: "Gli autobus programmati descrivono la produzione. Gli esiti dei passeggeri decidono se il valore è stato creato."
+    c: "Contare output senza esiti può premiare attività che i consumatori non valutano."
+    d: "L'affollamento riduce l'esito e quindi il valore ricevuto. Non è una questione laterale."

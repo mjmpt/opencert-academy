@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0077
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Order status questions misroute because topics are named after internal teams."
+question: "Which topic writing standard improves classification?"
+options:
+  - { id: a, text: "Topic names copied from the org chart" }
+  - { id: b, text: "Longer internal codes per topic" }
+  - { id: c, text: "Descriptions written as customer sentences for each intent" }
+  - { id: d, text: "Alphabetical topic ordering only" }
+answer: [c]
+explanation:
+  correct: "Classifiers read descriptions. Customer language matches how requesters phrase intents."
+  wrong:
+    a: "Org chart labels describe the company, not customer intent wording."
+    b: "Codes add builder shorthand classifiers cannot interpret as intent."
+    d: "Ordering does not teach the classifier what each topic means."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://www.salesforce.com/agentforce
+    title: "Agentforce (Salesforce)"
+    checked: 2026-12-11
+    expect: ["Agentforce", "autonomous"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

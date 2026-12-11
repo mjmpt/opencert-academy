@@ -1,0 +1,16 @@
+id: pmp-q-0111
+exam: pmp
+lang: it
+scenario: "Un fornitore manca cronicamente gli obiettivi di risposta mentre le fatture arrivano intere. Nessuno ha valutato le prestazioni rispetto all'accordo."
+question: "Quale abilitante manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Verificare gli obiettivi soddisfatti solo alla chiusura" }
+  - { id: b, text: "Valutare le prestazioni dei fornitori" }
+  - { id: c, text: "Pianificare gli approvvigionamenti" }
+  - { id: d, text: "Selezionare i tipi di contratto" }
+explanation:
+  correct: "Valutare le prestazioni dei fornitori durante la consegna, non solo alla chiusura, è esplicito. La valutazione anticipata abilita correzione mentre la leva resta."
+  wrong:
+    a: "La verifica solo a chiusura abbandona la correzione."
+    c: "La pianificazione è avvenuta in aggiudicazione. Le prestazioni non furono mai verificate."
+    d: "La scelta del tipo è passata. Il difetto corrente è prestazione non valutata."

@@ -1,0 +1,16 @@
+id: pmp-q-0116
+exam: pmp
+lang: id
+scenario: "Anggaran proyek adalah jumlah lump tunggal tanpa rincian. Kelebihan belanja pertama mengejutkan semua orang pada bulan enam."
+question: "Fasilitator keuangan mana hilang?"
+options:
+  - { id: a, text: "Analisis kebutuhan keuangan proyek dan kuantifikasi alokasi risiko dan kontinjensi" }
+  - { id: b, text: "Rencanakan pelacakan belanja sepanjang siklus hidup" }
+  - { id: c, text: "Pantau variasi keuangan" }
+  - { id: d, text: "Kelola cadangan keuangan" }
+explanation:
+  correct: "Menganalisis kebutuhan keuangan dan mengkuantifikasi kontinjensi bersifat fondasional. Jumlah lump tidak menawarkan struktur untuk dilacak atau dibela."
+  wrong:
+    b: "Melacak lump hanya mengawasi ia terbakar."
+    c: "Pemantauan variasi membutuhkan baseline terstruktur dulu."
+    d: "Cadangan membutuhkan alokasi terkuantifikasi untuk dikelola."

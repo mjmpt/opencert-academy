@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0030
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance cannot reconcile marketing influenced pipeline because each team defines influenced differently."
+question: "What should the administrator publish first?"
+options:
+  - { id: a, text: "Three separate reports with matching colours" }
+  - { id: b, text: "One written definition covering window, required status, and campaign level" }
+  - { id: c, text: "A new custom influenced object" }
+  - { id: d, text: "A freeze on all campaign reporting" }
+answer: [b]
+explanation:
+  correct: "Definitions disputes masquerade as report disputes. One signed definition lets reports agree arithmetically."
+  wrong:
+    a: "Matching colours do not reconcile different populations."
+    c: "New objects do not fix definitional disagreement."
+    d: "Freezing reporting avoids the decision finance and marketing must make together."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0039
+exam: pmp
+lang: de
+scenario: "Fünfzig Stakeholder sind flach aufgelistet. Die Projektleitung muss Workshops diesen Monat priorisieren."
+question: "Welcher erste Schritt richtet Erwartungen effizient aus? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Fragen Sie den Sponsor, wer zählt" }
+  - { id: b, text: "Kategorisieren Sie Stakeholder und identifizieren Sie ihre Erwartungen" }
+  - { id: c, text: "Buchen Sie den größten verfügbaren Raum" }
+  - { id: d, text: "Veröffentlichen Sie den Projektplan an alle" }
+explanation:
+  correct: "Erwartungen der Stakeholder auszurichten beginnt damit, Stakeholder zu kategorisieren und zu identifizieren, was jeder erwartet, sodass sich der Ausrichtungsaufwand auf echte Unterschiede richtet."
+  wrong:
+    a: "Sponsormeinung ergänzt, ersetzt aber nicht Kategorisierung und Erwartungsarbeit."
+    c: "Raumgröße richtet nichts aus."
+    d: "Pläne zu veröffentlichen sendet, ohne auszurichten."

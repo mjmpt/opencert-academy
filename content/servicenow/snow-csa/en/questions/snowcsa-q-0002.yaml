@@ -1,0 +1,40 @@
+---
+id: snowcsa-q-0002
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-1.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A runbook script needs the globally unique record identifier used in links and APIs."
+question: "Type the system field that holds the unique record identifier: ____"
+options:
+  - { id: a, text: "number" }
+  - { id: b, text: "sys_id" }
+  - { id: c, text: "display_value" }
+  - { id: d, text: "sys_class_name" }
+answer: [b]
+accept:
+  - "sys_id"
+fold_case: true
+explanation:
+  correct: "sys_id is the platform maintained unique identifier used in URLs, references, and APIs."
+  wrong:
+    a: "number is the human readable display number, not the link key."
+    c: "display_value is not a record identifier field."
+    d: "sys_class_name records which child table holds the record, not its unique id."
+sources:
+  - url: https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554
+    title: "CSA Mainline Exam Blueprint KB0011554 (ServiceNow Learning)"
+    checked: 2026-12-11
+    expect: ["Certified System Administrator", "Mainline Exam Blueprint"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/capabilities-bundle-landingpage.html
+    title: "Extend ServiceNow AI Platform capabilities (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Extend the ServiceNow AI Platform with additional applications and features", "Manage the Configuration Management Database (CMDB)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

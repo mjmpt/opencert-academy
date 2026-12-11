@@ -1,0 +1,16 @@
+id: pmp-q-0047
+exam: pmp
+lang: pt-br
+scenario: "Clientes internos esperam resposta de relatórios no mesmo dia. Reguladores externos esperam precisão evidenciada acima da velocidade. A equipe trata as duas expectativas identicamente."
+question: "Qual ação melhor gerencia as expectativas das partes interessadas?"
+options:
+  - { id: a, text: "Pedir ao patrocinador que escolha uma expectativa para ignorar" }
+  - { id: b, text: "Identificar expectativas de clientes internos e externos separadamente e alinhar resultados e monitoramento a cada um" }
+  - { id: c, text: "Aplicar um padrão único de resposta a todos" }
+  - { id: d, text: "Deixar cada cliente descobrir as prioridades quando prazos deslizam" }
+explanation:
+  correct: "Gerenciar expectativas começa identificando expectativas de clientes internos e externos distintamente, e então alinhando e monitorando respostas por grupo."
+  wrong:
+    a: "Ignorar uma expectativa legítima de cliente não é gestão."
+    c: "Um padrão único falha por desenho com pelo menos um grupo."
+    d: "Descobrir pelo deslize destrói a confiança."

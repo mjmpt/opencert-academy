@@ -1,0 +1,16 @@
+id: pmp-q-0089
+exam: pmp
+lang: fr
+scenario: "Un accord de périmètre a été atteint verbalement dans une réunion de pilotage. Six semaines plus tard, chaque partie se rappelle un accord différent et le travail se duplique."
+question: "Quelle pratique du périmètre a échoué ?"
+options:
+  - { id: a, text: "Consigner le périmètre convenu pour que la décomposition, les estimations et le contrôle des changements partagent une référence unique" }
+  - { id: b, text: "Faire confiance à des accords verbaux entre personnes seniors" }
+  - { id: c, text: "Décomposer le périmètre avant de le définir" }
+  - { id: d, text: "Définir le périmètre seulement en conversation" }
+explanation:
+  correct: "L'accord doit être consigné par rapport à un périmètre défini. Un accord uniquement verbal se dégrade immédiatement en souvenirs divergents."
+  wrong:
+    b: "L'ancienneté n'empêche pas une divergence de mémoire."
+    c: "Décomposer avant de définir structure le brouillard."
+    d: "La conversation ne définit rien de durable."

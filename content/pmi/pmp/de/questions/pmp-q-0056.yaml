@@ -1,0 +1,16 @@
+id: pmp-q-0056
+exam: pmp
+lang: de
+scenario: "Ein Team verlässt sich auf einen Administrator, der allein die Freigabepipeline kennt. Das Abwesenheitsrisiko ist markiert, aber nichts ändert sich."
+question: "Welche Handlung sichert den Wissenstransfer am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Paaren Sie einen zweiten Ingenieur bei Freigaben, rotieren Sie Pflichten und dokumentieren Sie das Pipeline Handbuch mit Proben" }
+  - { id: b, text: "Bitten Sie den Administrator, irgendwann eine Wikiseite zu schreiben" }
+  - { id: c, text: "Verbieten Sie dem Administrator, Urlaub zu nehmen" }
+  - { id: d, text: "Nehmen Sie einen Video Durchlauf auf" }
+explanation:
+  correct: "Übertragung braucht Identifikation kritischen Wissens, Sammlung durch gepaarte Praxis und eine Umgebung, in der Teilen Routine ist. Ein einzelnes Artefakt ohne Probe überträgt selten Fähigkeit."
+  wrong:
+    b: "Irgendwann Dokumentation geschieht unter Lieferdruck nicht."
+    c: "Urlaubsverbote schaffen Zerbrechlichkeit und Groll."
+    d: "Video allein baut keine betriebliche Kompetenz auf."

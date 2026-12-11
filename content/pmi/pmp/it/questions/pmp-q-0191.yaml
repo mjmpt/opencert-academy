@@ -1,0 +1,16 @@
+id: pmp-q-0191
+exam: pmp
+lang: it
+scenario: "Un impedimento necessita che il direttore finanza rilasci fondi, ma il responsabile del progetto esita a coinvolgerla perché la somma è piccola."
+question: "Quale abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Chiedere agli sviluppatori di aggirarlo indefinitamente" }
+  - { id: b, text: "Determinare e applicare una strategia di intervento con stakeholder rilevanti, inclusa escalation dove l'autorità sta fuori dal team" }
+  - { id: c, text: "Attendere finché l'importo diventa grande" }
+  - { id: d, text: "Pagare dal budget del team senza autorità" }
+explanation:
+  correct: "La strategia di intervento include coinvolgere chi detiene l'autorità necessaria, proporzionatamente all'impatto invece che alla dimensione della somma."
+  wrong:
+    a: "I workaround permanenti istituzionalizzano il blocco."
+    c: "Piccoli blocchi con autorità a chiave unica sostengono ritardi sproporzionati."
+    d: "Pagare non autorizzato viola la governance finanziaria."

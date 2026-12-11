@@ -1,0 +1,16 @@
+id: pmp-q-0204
+exam: pmp
+lang: it
+scenario: "Le lezioni sono utilizzate: una checklist è aggiornata. Lo stesso errore ricorre perché la checklist vive dove i pianificatori non guardano mai durante la stima."
+question: "Quale disciplina di miglioramento è incompleta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aiutare a garantire che i processi di miglioramento continuo siano aggiornati e integrati dove il lavoro accade, poi verificarne l'effetto" }
+  - { id: b, text: "Aggiornare di nuovo la checklist con più elementi" }
+  - { id: c, text: "Formare più duramente i pianificatori" }
+  - { id: d, text: "Riportare l'utilizzo delle lezioni come completo" }
+explanation:
+  correct: "Aggiornare i processi di miglioramento deve atterrare dove il lavoro accade ed essere verificato. Una checklist che nessuno incontra durante la stima non può cambiare gli esiti."
+  wrong:
+    b: "Più elementi in una checklist invisibile non cambiano nulla."
+    c: "Formazione senza integrazione di processo decade."
+    d: "Completamento rivendicato senza effetto corrompe le metriche di miglioramento."

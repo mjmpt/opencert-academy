@@ -1,0 +1,16 @@
+id: pmp-q-0135
+exam: pmp
+lang: es
+scenario: "Un cronograma es un gráfico de barras con duraciones pero sin dependencias, hitos ni base de estimación. Cualquiera puede mover cualquier barra a cualquier lugar."
+question: "¿Qué habilitador de cronograma falta? (Elija una.)"
+options:
+  - { id: a, text: "Analizar la variación del cronograma" }
+  - { id: b, text: "Crear un cronograma del proyecto con dependencias, hitos y estimaciones basadas en el enfoque seleccionado" }
+  - { id: c, text: "Establecer la línea base del cronograma" }
+  - { id: d, text: "Ejecutar el plan de gestión del cronograma" }
+explanation:
+  correct: "Crear el cronograma significa lógica de red e hitos según el enfoque de desarrollo. Las barras sin lógica son decoración."
+  wrong:
+    a: "El análisis de variación necesita una línea base lógica contra qué analizar."
+    c: "Basar la decoración congela formalmente el sinsentido."
+    d: "La ejecución necesita primero un cronograma real."

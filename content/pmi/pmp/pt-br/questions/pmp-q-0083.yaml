@@ -1,0 +1,16 @@
+id: pmp-q-0083
+exam: pmp
+lang: pt-br
+scenario: "Um pedido de atualização de software diz apenas melhorar os relatórios. As equipes interpretam como gráficos, alertas ou reconstrução de um armazém de dados, conforme o humor."
+question: "Qual viabilizador de escopo está faltando?"
+options:
+  - { id: a, text: "Baselinear o cronograma" }
+  - { id: b, text: "Definir o escopo com as partes interessadas" }
+  - { id: c, text: "Decompor o escopo" }
+  - { id: d, text: "Obter acordo das partes interessadas sobre o escopo" }
+explanation:
+  correct: "Definir o escopo precisamente com as partes interessadas evita a interpretação pelo humor. Melhorar relatórios é um desejo, não uma definição de escopo."
+  wrong:
+    a: "Cronogramas não conseguem baselinear névoa."
+    c: "Decompor precisa primeiro de um escopo definido."
+    d: "Acordar um escopo indefinido não acorda nada."

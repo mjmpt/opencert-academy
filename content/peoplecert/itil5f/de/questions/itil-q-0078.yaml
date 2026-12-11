@@ -1,0 +1,16 @@
+id: itil-q-0078
+exam: itil5f
+lang: de
+scenario: "Ein Ratsprojekt liefert ein System planmäßig und im Budget. Drei Monate später kann das Personal es nicht sicher nutzen und erwartete Einsparungen erscheinen niemals."
+question: "Welche Erklärung passt zur Ergänzung von ITIL (Version 5) und PRINCE2?"
+options:
+  - { id: a, text: "Projekterfolg garantiert Servicewert" }
+  - { id: b, text: "Das Projekt lieferte Outputs, aber Übergabe in die Serviceverantwortung, Bereitschaft und Nutzenmessung waren unvollständig, sodass die Ergebnisse scheiterten" }
+  - { id: c, text: "PRINCE2 verbietet Messung nach dem Projekt" }
+  - { id: d, text: "ITIL beginnt erst, wenn ein Projekt scheitert" }
+explanation:
+  correct: "PRINCE2 kontrolliert das begrenzte Projekt. Die Verantwortung im ITIL Lebenszyklus beweist Wert im Betrieb. Fehlende Übergabe und Nutzenprüfung brechen die Nahtstelle zwischen ihnen."
+  wrong:
+    a: "Pünktliche Outputs ohne operative Ergebnisse sind kein Werterfolg."
+    c: "Die Nutzenprüfung nach dem Abschluss ist Teil disziplinierten Projekt- und Servicemanagements."
+    d: "ITIL betreibt Services laufend. Projekte ändern sie. Beide sind nötig."

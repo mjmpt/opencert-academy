@@ -1,0 +1,16 @@
+id: pmp-q-0170
+exam: pmp
+lang: de
+scenario: "Compliancepflichten spannen Sicherheit, Gesundheit und Schutz, Nachhaltigkeit und Finanzregulierung. Der Plan behandelt sie als eine generische Pflicht."
+question: "Welcher Befähiger wird gebraucht? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Messen Sie das Ausmaß am Ende" }
+  - { id: b, text: "Analysieren Sie Folgen, falls Bußgelder drohen" }
+  - { id: c, text: "Klassifizieren Sie Compliancekategorien und weisen Sie Methoden, verantwortliche Personen und Belege pro Kategorie zu" }
+  - { id: d, text: "Bestätigen Sie Anforderungen einmal" }
+explanation:
+  correct: "Compliancekategorien zu klassifizieren und Ansätze pro Kategorie zu bestimmen ist explizit. Generische Pflichtsprache lässt sich nicht ausführen oder prüfen."
+  wrong:
+    a: "Messung am Ende ohne Kategorienmethoden findet Lücken spät."
+    b: "Folgenanalyse motiviert, organisiert aber keine Compliancearbeit."
+    d: "Bestätigung ohne Klassifizierung lässt die Ausführung weiterhin vage."

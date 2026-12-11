@@ -1,0 +1,16 @@
+id: pmp-q-0185
+exam: pmp
+lang: it
+scenario: "Correzioni di emergenza aggirano quotidianamente il controllo modifiche per tre settimane. La baseline è finzione e l'audit non può ricostruire cosa è stato spedito."
+question: "Quale risposta ripristina il controllo senza fermare le emergenze? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Vietare del tutto le correzioni di emergenza" }
+  - { id: b, text: "Continuare l'aggiramento e documentare alla chiusura a memoria" }
+  - { id: c, text: "Approvare retroattivamente tutto senza analisi" }
+  - { id: d, text: "Eseguire controllo modifiche accelerato: controllo rapido dell'impatto, approvazione autorizzata e documentazione in giornata per modifiche di percorso emergenza" }
+explanation:
+  correct: "Corsie di emergenza dentro il controllo modifiche preservano sia velocità sia tracciabilità. I divieti fermano correzioni necessarie e la ricostruzione a memoria fallisce l'audit."
+  wrong:
+    a: "Vietare le emergenze forza workaround clandestini."
+    b: "La ricostruzione a memoria è prova inaffidabile."
+    c: "L'approvazione retroattiva totale è aggiramento con cosmesi cartacea."

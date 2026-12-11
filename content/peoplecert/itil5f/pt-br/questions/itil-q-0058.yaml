@@ -1,0 +1,16 @@
+id: itil-q-0058
+exam: itil5f
+lang: pt-br
+scenario: "Duas regiões executam o gerenciamento de incidentes de formas diferentes: uma registra primeiro o impacto ao cliente, a outra registra primeiro nomes de dispositivos. O relatório do grupo se torna impossível de comparar."
+question: "Qual benefício do guia de prática está faltando? (Escolha uma.)"
+options:
+  - { id: a, text: "Estrutura consistente de prática dos guias oficiais, possibilitando propósito, entradas, saídas e métricas comuns com adaptação local" }
+  - { id: b, text: "Pessoal idêntico em toda região" }
+  - { id: c, text: "Remoção do contexto local" }
+  - { id: d, text: "Uma única ferramenta para todas as regiões" }
+explanation:
+  correct: "Guias de prática fornecem estrutura e definições comuns. As regiões podem adaptar a execução mantendo propósito, interfaces e métricas comparáveis."
+  wrong:
+    b: "Níveis de pessoal diferem legitimamente. A comparabilidade vem de definições e métricas compartilhadas."
+    c: "Guias possibilitam adaptação. Eles não apagam o contexto."
+    d: "Ferramentas variam na prática. A estrutura do guia, e não a ferramenta, cria comparabilidade."

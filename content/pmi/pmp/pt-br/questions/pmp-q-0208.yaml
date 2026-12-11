@@ -1,0 +1,16 @@
+id: pmp-q-0208
+exam: pmp
+lang: pt-br
+scenario: "A avaliação de impacto mostra que o pessoal do turno da noite absorverá entrada de dados adicional. O plano do projeto ignora o achado. O moral do turno da noite e as taxas de erro pioram."
+question: "Qual viabilizador foi violado?"
+options:
+  - { id: a, text: "Avaliar o impacto da mudança organizacional no projeto e determinar as ações requeridas" }
+  - { id: b, text: "Avaliar a cultura apenas na iniciação" }
+  - { id: c, text: "Comunicar a mudança mais positivamente" }
+  - { id: d, text: "Medir a adoção após a entrada em operação" }
+explanation:
+  correct: "Avaliar impacto precisa determinar ações requeridas. Ignorar um ônus claro do turno da noite converte análise em decoração."
+  wrong:
+    b: "Avaliação inicial sem acompanhamento de ações falha a tarefa."
+    c: "Mensagens positivas sobre um ônus real criam cinismo."
+    d: "Medir depois documenta o dano em vez de preveni-lo."

@@ -1,0 +1,16 @@
+id: pmp-q-0101
+exam: pmp
+lang: es
+scenario: "Un revisor de seguridad escaso es necesario en cinco proyectos en la misma ventana de dos semanas. Ninguno puede mover sus fechas de cumplimiento."
+question: "¿Cuál acción de gestión de recursos es la mejor? (Elija una.)"
+options:
+  - { id: a, text: "Optimice la disponibilidad explícitamente: priorice por criticidad de plazo, secuencie revisiones y añada capacidad o separe el alcance donde las ventanas no puedan moverse" }
+  - { id: b, text: "Diga a los cinco proyectos que se autorrevisen" }
+  - { id: c, text: "Escale los cinco al patrocinador para una votación" }
+  - { id: d, text: "Primero en llegar, primero servido por orden de correo" }
+explanation:
+  correct: "Optimizar la disponibilidad escasa significa priorización y secuenciación explícitas, más ajustes de capacidad o alcance donde la física no puede doblarse."
+  wrong:
+    b: "La autorrevisión incumple el propósito de aseguramiento."
+    c: "Los votos del patrocinador no crean horas de revisor."
+    d: "El orden de correo es asignación por accidente."

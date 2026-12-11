@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0014
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Reports filter condition values inconsistently because users type free text variants for the same condition."
+question: "Which field redesign fixes the reporting fault at the source?"
+options:
+  - { id: a, text: "Add a report filter that guesses spellings" }
+  - { id: b, text: "Replace free text with a governed picklist with defined values" }
+  - { id: c, text: "Rename the field label only" }
+  - { id: d, text: "Mark the text field required" }
+answer: [b]
+explanation:
+  correct: "Picklists constrain entry to known values, so reports aggregate one meaning per value."
+  wrong:
+    a: "Report filters guessing spellings chase variants forever and miss new ones."
+    c: "Label renames change display names, not the values users enter."
+    d: "Required text still accepts any variant spelling."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

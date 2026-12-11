@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0080
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "chronyd is configured and synchronised today. Next month the clock drifts again after a reboot."
+question: "Which persistence gap explains recurrence?"
+options:
+  - { id: a, text: "The chronyd service was never enabled at boot" }
+  - { id: b, text: "Timezone is wrong" }
+  - { id: c, text: "RTC battery failed" }
+  - { id: d, text: "NTP sources changed names" }
+answer: [a]
+explanation:
+  correct: "Runtime success without enablement evaporates at reboot. Boot persistence is the missing quadrant, as with all services."
+  wrong:
+    b: "Timezone affects display zone, not sync drift across reboots."
+    c: "Hardware battery failure is possible but the scenario pattern is enablement."
+    d: "Source names unchanged implies config persisted. Daemon enablement is the gap."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["journal", "messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

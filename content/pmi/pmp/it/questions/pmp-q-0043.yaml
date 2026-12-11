@@ -1,0 +1,16 @@
+id: pmp-q-0043
+exam: pmp
+lang: it
+scenario: "Due reparti attendono date di go live opposte perché ciascuno ha sentito una voce diversa in una conversazione in corridoio."
+question: "Quale azione di allineamento risolve questo più velocemente? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Chiedere ai team di compromettersi tra le voci" }
+  - { id: b, text: "Pubblicare una data concordata unica con il ragionamento e confermare la ricezione da entrambi i capi reparto" }
+  - { id: c, text: "Attendere la release formale del piano" }
+  - { id: d, text: "Lasciare che ciascun reparto pianifichi sulla propria data" }
+explanation:
+  correct: "Facilitare l'allineamento a una aspettativa confermata unica rimuove la divergenza. Le medie delle voci sono ancora sbagliate."
+  wrong:
+    a: "Il compromesso tra voci atterra su una data che nessuno ha promesso."
+    c: "Le release formali restano indietro rispetto alla realtà in corridoio. Confermare direttamente è più veloce."
+    d: "Date parallele garantiscono collisione."

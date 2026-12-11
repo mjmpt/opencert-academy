@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0022
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Agents cannot see child change tasks linked from a problem record."
+question: "How do related lists populate the child records?"
+options:
+  - { id: a, text: "Through identical short descriptions matched by text search" }
+  - { id: b, text: "Through list page size settings on the parent form" }
+  - { id: c, text: "Through reference fields on the child records that point at the parent record" }
+  - { id: d, text: "Through the assignment group shared by parent and children" }
+answer: [c]
+explanation:
+  correct: "Related lists display records whose reference field points at the current record."
+  wrong:
+    a: "Text similarity does not drive related lists."
+    b: "Page size affects display counts, not linkage."
+    d: "Shared groups do not create parent child linkage. Reference fields do."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/configure-form-layout.html
+    title: "Configuring the form layout (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Create sections on forms to help group related fields together"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/basic-form-administration.html
+    title: "Form configuration (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Form configuration involves changing the form layout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

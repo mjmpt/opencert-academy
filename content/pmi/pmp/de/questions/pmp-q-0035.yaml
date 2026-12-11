@@ -1,0 +1,16 @@
+id: pmp-q-0035
+exam: pmp
+lang: de
+scenario: "Zwei Stakeholdergruppen fordern entgegengesetzte Entwürfe, jede mit berechtigten Gründen. Das Projektziel kann eine voll oder beide teilweise befriedigen."
+question: "Welche Einbindungssthandlung passt zur ECO? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Eskalieren Sie ohne Analyse an den Sponsor" }
+  - { id: b, text: "Wählen Sie die lautere Gruppe und informieren Sie die andere" }
+  - { id: c, text: "Optimieren Sie die Ausrichtung zwischen Bedürfnissen der Stakeholder, Erwartungen und Projektzielen mit einer expliziten Abwägung" }
+  - { id: d, text: "Verschieben Sie die Entscheidung, bis Konsens natürlich entsteht" }
+explanation:
+  correct: "Ausrichtung zu optimieren ist explizite Verhandlung gegen Ziele. Eine dokumentierte Abwägung schlägt Lautstärkenpolitik, Drift oder blinde Eskalation."
+  wrong:
+    a: "Eskalation ohne kartierte Abwägung verschwendet das Urteil des Sponsors."
+    b: "Lautstärke ist keine Legitimität."
+    d: "Natürlicher Konsens bei entgegengesetzten Forderungen entsteht nicht."

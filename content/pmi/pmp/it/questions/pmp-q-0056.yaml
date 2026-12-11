@@ -1,0 +1,16 @@
+id: pmp-q-0056
+exam: pmp
+lang: it
+scenario: "Un team fa affidamento su un amministratore che da solo conosce la pipeline di release. Il rischio di assenza è segnalato ma nulla cambia."
+question: "Quale azione garantisce al meglio il trasferimento conoscenze? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Abbinare un secondo ingegnere alle release, ruotare i doveri e documentare il runbook della pipeline con prove generali" }
+  - { id: b, text: "Chiedere all'amministratore di scrivere prima o poi una pagina wiki" }
+  - { id: c, text: "Vietare all'amministratore di prendere ferie" }
+  - { id: d, text: "Registrare un unico walkthrough video" }
+explanation:
+  correct: "Il trasferimento richiede identificazione della conoscenza critica, raccolta tramite pratica affiancata e un ambiente in cui la condivisione è di routine. Un singolo artefatto senza prove generali raramente trasferisce competenza."
+  wrong:
+    b: "La documentazione prima o poi non accade sotto pressione di consegna."
+    c: "I divieti di ferie creano fragilità e risentimento."
+    d: "Il solo video non costruisce competenza operativa."

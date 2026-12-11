@@ -1,0 +1,15 @@
+id: pmp-q-0198
+exam: pmp
+lang: fr
+scenario: "Une revue des risques doit communiquer l'exposition à un groupe de pilotage qui n'entend actuellement que des incidents après leur survenance."
+question: "Quelles deux pratiques communiquent le mieux les risques ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Rapporter seulement des problèmes matérialisés" }
+  - { id: b, text: "Garder le détail des risques dans l'équipe de livraison" }
+  - { id: c, text: "Rapporter les principales expositions assorties de la valeur monétaire attendue, du statut des réponses et de la proximité des déclencheurs" }
+  - { id: d, text: "Maintenir le registre comme un document vivant reflété dans le reporting de statut" }
+explanation:
+  correct: "Un reporting fondé sur l'exposition et un registre vivant communiquent les risques avant matérialisation. Un reporting limité aux incidents est retardé, et un risque privé à l'équipe cache une exposition de gouvernance."
+  wrong:
+    a: "Un reporting limité aux incidents gère hier."
+    b: "Des registres privés affament la gouvernance de signaux d'exposition."

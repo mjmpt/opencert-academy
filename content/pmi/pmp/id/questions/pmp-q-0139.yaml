@@ -1,0 +1,16 @@
+id: pmp-q-0139
+exam: pmp
+lang: id
+scenario: "Data historis dari tiga integrasi serupa dan benchmark vendor ada. Estimasi baru mengabaikan keduanya dan menggunakan angka bulat dari rapat."
+question: "Fasilitator mana dilewatkan?"
+options:
+  - { id: a, text: "Baseline jadwal" }
+  - { id: b, text: "Manfaatkan benchmark dan data historis dalam estimasi" }
+  - { id: c, text: "Estimasi tugas proyek" }
+  - { id: d, text: "Ciptakan jadwal proyek" }
+explanation:
+  correct: "Memanfaatkan benchmark dan data historis adalah eksplisit. Angka rapat bulat tidak membawa bukti."
+  wrong:
+    a: "Membaseline tebakan memformalkan kesalahan."
+    c: "Estimasi terjadi, tetapi tanpa fasilitator bukti."
+    d: "Jadwal dibangun atas tebakan mewarisi tebakan."

@@ -1,0 +1,15 @@
+id: pmp-q-0103
+exam: pmp
+lang: de
+scenario: "Eine Ressourcenmanagerin oder ein Ressourcenmanager muss ein Team ausgleichen, das für einen Monat zu 120 Prozent zugeordnet ist."
+question: "Welche zwei Handlungen optimieren Ressourcen am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Verbergen Sie die Überbelegung in Durchschnittsauslastungszahlen" }
+  - { id: b, text: "Reihen Sie nicht kritische Arbeit aus dem Spitzenmonat heraus" }
+  - { id: c, text: "Verhandeln Sie eine Teilzeit Ausleihe einer Spezialistin oder eines Spezialisten aus einem anderen Projekt für die Spitze" }
+  - { id: d, text: "Genehmigen Sie ständige Mehrarbeit für den Monat" }
+explanation:
+  correct: "Neureihung und Kapazität zu borgen gleichen die Spitze strukturell aus. Ständige Mehrarbeit verbrennt das Team, und gemittelte Zahlen verbergen die Spitze vollständig."
+  wrong:
+    a: "Mitteln verbirgt das Problem vor der Governance."
+    d: "Mehrarbeit als Standard verbrennt Kapazität und Qualität."

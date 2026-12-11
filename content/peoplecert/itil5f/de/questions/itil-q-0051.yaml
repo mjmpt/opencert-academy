@@ -1,0 +1,16 @@
+id: itil-q-0051
+exam: itil5f
+lang: de
+scenario: "Ein Monitoring Werkzeug meldet eine volle Platte auf einem Server. Eine Stunde später können sich Benutzerinnen und Benutzer nicht anmelden, was ein Ticket eröffnet. Ein dritter Punkt verknüpft das Anmeldeversagen mit einem fehlerhaften Update in der letzten Woche."
+question: "Welche Reihenfolge benennt die drei Punkte korrekt?"
+options:
+  - { id: a, text: "Problem, Vorfall, Ereignis" }
+  - { id: b, text: "Ereignis, Vorfall, Problem" }
+  - { id: c, text: "Vorfall, Ereignis, bekannter Fehler" }
+  - { id: d, text: "Änderung, Bereitstellung, Test" }
+explanation:
+  correct: "Das Plattensignal ist ein Ereignis. Benutzer, die die Anmeldung verlieren, sind ein Vorfall. Die zugrunde liegende Ursache durch das fehlerhafte Update ist das zu untersuchende Problem."
+  wrong:
+    a: "Aus Sicht der Benutzer beginnt die Reihenfolge mit dem beobachteten Signal, dann der Auswirkung, dann der Ursachenuntersuchung."
+    c: "Ein bekannter Fehler wird nach der Problemanalyse aufgezeichnet. Das Szenario hat diesen Punkt noch nicht erreicht."
+    d: "Keine Änderungs- oder Bereitstellungsaktivität wird beschrieben."

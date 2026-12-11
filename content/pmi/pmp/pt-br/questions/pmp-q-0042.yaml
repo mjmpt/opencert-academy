@@ -1,0 +1,16 @@
+id: pmp-q-0042
+exam: pmp
+lang: pt-br
+scenario: "Uma coordenadora júnior de projeto poderia se beneficiar de mentoria de uma parte interessada sênior que conhece operações hospitalares. O gerente vê valor de envolvimento nisso."
+question: "Qual viabilizador de alinhamento de expectativas isto usa?"
+options:
+  - { id: a, text: "Identificar expectativas das partes interessadas" }
+  - { id: b, text: "Facilitar discussões para alinhar expectativas" }
+  - { id: c, text: "Organizar e agir sobre oportunidades de mentoria" }
+  - { id: d, text: "Categorizar as partes interessadas" }
+explanation:
+  correct: "Agir sobre oportunidades de mentoria é um viabilizador explícito sob alinhar expectativas das partes interessadas, construindo capacidade e rapport juntos."
+  wrong:
+    a: "As expectativas já eram entendidas. O ato é de desenvolvimento."
+    b: "Discussão alinha expectativas. Mentoria constrói capacidade."
+    d: "Categorizar é trabalho preparatório anterior. O ato do cenário é mentoria."

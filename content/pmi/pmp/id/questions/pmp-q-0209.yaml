@@ -1,0 +1,16 @@
+id: pmp-q-0209
+exam: pmp
+lang: id
+scenario: "Asesmen budaya menemukan kebanggaan mendalam pada keahlian manual. Sistem otomatis dibingkai kepemimpinan sebagai mengganti penilaian. Resistensi terorganisasi diam diam."
+question: "Strategi dukungan perubahan mana cocok?"
+options:
+  - { id: a, text: "Mandatkan penggunaan dengan dukungan disipliner" }
+  - { id: b, text: "Umumkan resistensi adalah pelanggaran" }
+  - { id: c, text: "Tunda komunikasi sampai go live" }
+  - { id: d, text: "Bingkai ulang dan libatkan: posisikan otomasi menghilangkan beban rutin, libatkan pakar dalam desain alur kerja, dan tangani ketakutan status eksplisit" }
+explanation:
+  correct: "Mendukung perubahan organisasional berarti bertindak atas temuan budaya: keterlibatan, pembingkaian jujur, dan kekhawatiran status ditangani langsung."
+  wrong:
+    a: "Mandat atas ketakutan status tak ditangani mengakar resistensi."
+    b: "Bingkai pelanggaran menaikkan masalah budaya menjadi masalah disiplin."
+    c: "Komunikasi terlambat menjamin resistensi kejutan."

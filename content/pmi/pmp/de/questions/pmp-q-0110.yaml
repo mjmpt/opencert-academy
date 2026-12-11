@@ -1,0 +1,15 @@
+id: pmp-q-0110
+exam: pmp
+lang: de
+scenario: "Eine Beschaffungsstrategie muss einen Plattformbau, mit stabilem Kern, plus Spitzenunterstützung, mit volatiler Nachfrage, abdecken."
+question: "Welche zwei Wahlen passen am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Festpreis für Spitzenunterstützung mit geschätzten Mengen" }
+  - { id: b, text: "Cost plus Gebühr ohne Berichterstattung für beides" }
+  - { id: c, text: "Festpreis für den stabilen Plattformbau gegen eine eingefrorene Spezifikation" }
+  - { id: d, text: "Zeit und Material mit gedeckeltem Backlog Satz für Spitzenunterstützung" }
+explanation:
+  correct: "Vertragsform an Umfangsstabilität anzupassen ist die Auswahldisziplin. Volatile Spitzen fest zu bepreisen lädt zu Aufpolsterung oder Streit ein, und unberichtetes Cost plus entfernt Kontrolle."
+  wrong:
+    a: "Festpreis Spitzenbepreisung bepreist Unsicherheit strafbehaftet."
+    b: "Unberichtetes Cost plus entfernt Käuferschutz."

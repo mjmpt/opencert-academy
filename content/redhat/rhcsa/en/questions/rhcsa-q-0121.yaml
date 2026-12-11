@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0121
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An application is fixed by setting SELinux to permissive at boot. The audit fails the host."
+question: "What is the correct permanent remedy pattern?"
+options:
+  - { id: a, text: "Keep permissive. It logs without denying forever" }
+  - { id: b, text: "Diagnose contexts and denials, correct labels or policy, and return to enforcing" }
+  - { id: c, text: "Disable SELinux entirely" }
+  - { id: d, text: "Ignore AVC logs" }
+answer: [b]
+explanation:
+  correct: "Permissive is diagnostic. Correct labels and policy under enforcing mode is the auditable destination."
+  wrong:
+    a: "Permanent permissive is a failed audit finding, not a remedy."
+    c: "Disabled removes the protection the audit requires."
+    d: "Denial logs are the evidence for correct fixes."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/restorecon.8.html
+    title: "restorecon manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["restore file(s) default SELinux security contexts", "correct inconsistent labels"]
+  - url: https://man7.org/linux/man-pages/man8/semanage.8.html
+    title: "semanage manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["SELinux Policy Management", "semanage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

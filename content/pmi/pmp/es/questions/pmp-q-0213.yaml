@@ -1,0 +1,16 @@
+id: pmp-q-0213
+exam: pmp
+lang: es
+scenario: "Una regulación nueva cambiará lo que el proyecto debe entregar el próximo trimestre. La cartera todavía refleja las reglas del trimestre pasado."
+question: "¿Qué secuencia habilitadora aplica? (Elija una.)"
+options:
+  - { id: a, text: "Termine primero la cartera, y luego adáptese" }
+  - { id: b, text: "Ignore regulaciones hasta la aplicación forzosa" }
+  - { id: c, text: "Reconstruya todo el proyecto de inmediato" }
+  - { id: d, text: "Explore cambios externos, evalúe y priorice el impacto en alcance y cartera, y revise continuamente" }
+explanation:
+  correct: "Evaluar cambios del entorno externo significa explorar, priorizar el impacto en la cartera y revisar continuamente. Terminar primero desperdicia esfuerzo en alcance anulado."
+  wrong:
+    a: "Entregar alcance anulado es desperdicio disfrazado de lealtad."
+    b: "Ignorar deberes de aplicación es planificar el incumplimiento."
+    c: "Reconstruir todo sin análisis priorizado de impacto se excede."

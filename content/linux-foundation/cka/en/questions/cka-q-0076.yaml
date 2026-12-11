@@ -1,0 +1,37 @@
+---
+id: cka-q-0076
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A cache requests ReadWriteMany against a block storage PV and never binds."
+question: "What is the root mismatch?"
+options:
+  - { id: a, text: "The reclaim policy should be Delete" }
+  - { id: b, text: "Access mode capability exceeds backend physics for block volumes" }
+  - { id: c, text: "The PVC size is too large for the PV" }
+  - { id: d, text: "The storage class lacks a default annotation" }
+answer: [b]
+explanation:
+  correct: "ReadWriteMany requires file backed concurrent mount capability that block volumes cannot honour."
+  wrong:
+    a: "Reclaim acts after binding and deletion, not during mode matching."
+    c: "Size also matches in the scenario premise, mode is the blocker."
+    d: "Default annotations steer class selection, not capability compatibility."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

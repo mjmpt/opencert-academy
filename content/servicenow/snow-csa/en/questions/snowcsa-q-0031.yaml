@@ -1,0 +1,36 @@
+---
+id: snowcsa-q-0031
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service review dashboard presenter must state the basis for quoted numbers."
+question: "Which two practices are correct?"
+options:
+  - { id: a, text: "State the dashboard interactive filter state aloud before quoting figures" }
+  - { id: b, text: "Correct widget totals in the meeting so all numbers agree" }
+  - { id: c, text: "Document the report question, conditions, and grouping beside the chart" }
+  - { id: d, text: "Reuse a pie chart for monthly trend data across many categories" }
+answer: [a, c]
+explanation:
+  correct: "Filter state and documented selections make dashboard numbers reproducible in the room."
+  wrong:
+    b: "Editing totals hides selection differences instead of reconciling them."
+    d: "Pie charts mislead for trends and crowded categories. Use line or bar forms."
+sources:
+  - url: https://www.servicenow.com/docs/r/now-intelligence/analytics-center-dashboards.html
+    title: "Dashboards (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Dashboards are canvasses for organizing and sharing data visually"]
+  - url: https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_Indicators.html
+    title: "Indicators (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Indicator scores can be viewed or analyzed in Platform Analytics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0178
+exam: pmp
+lang: pt-br
+scenario: "Consequências de não conformidade para um vazamento de dados incluem multas regulatórias, rescisão de contrato e dano reputacional. A equipe o ranqueia abaixo de uma regra menor de formatação porque multas parecem distantes."
+question: "Qual viabilizador corrige a priorização?"
+options:
+  - { id: a, text: "Adiar a conformidade ao jurídico no encerramento" }
+  - { id: b, text: "Medir apenas a probabilidade de multa" }
+  - { id: c, text: "Analisar as consequências da não conformidade por categoria e priorizar o esforço de conformidade conforme isso" }
+  - { id: d, text: "Tratar todas as regras igualmente" }
+explanation:
+  correct: "Analisar consequências por categoria é explícito. Priorizar por consequência, e não por familiaridade, dirige o esforço de conformidade."
+  wrong:
+    a: "Jurídico no encerramento é tarde demais para conformidade preventiva."
+    b: "Probabilidade sozinha ignora severidade e tipo de dever."
+    d: "Tratamento igual desperdiça esforço em trivialidades, enquanto deveres críticos passam fome."

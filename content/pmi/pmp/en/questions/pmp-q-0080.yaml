@@ -1,0 +1,37 @@
+---
+id: pmp-q-0080
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Effort estimates exist per task, but nobody has translated them into resource requirements per week. Teams are double-booked invisibly."
+question: "Which enabler is missing?"
+options:
+  - { id: a, text: "Estimate work effort and resource requirements" }
+  - { id: b, text: "Assess consolidated plans for dependencies" }
+  - { id: c, text: "Determine critical information requirements" }
+  - { id: d, text: "Maintain the integrated plan" }
+answer: [a]
+explanation:
+  correct: "Effort without resource translation leaves double-booking hidden. Estimating resource requirements is the named enabler."
+  wrong:
+    b: "Consolidated review would expose it, but the missing act is the resource estimate itself."
+    c: "Information requirements are about content needs, not staffing loads."
+    d: "Maintenance presumes requirements were estimated in the first place."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

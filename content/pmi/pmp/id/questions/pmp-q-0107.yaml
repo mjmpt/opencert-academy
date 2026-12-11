@@ -1,0 +1,16 @@
+id: pmp-q-0107
+exam: pmp
+lang: id
+scenario: "Proyek membutuhkan laptop untuk empat puluh staf dalam tiga minggu. Tidak ada rencana pengadaan dan pembelian mulai dari nol pada minggu dua."
+question: "Fasilitator mana hilang?"
+options:
+  - { id: a, text: "Evaluasi kinerja vendor" }
+  - { id: b, text: "Rencanakan pengadaan" }
+  - { id: c, text: "Eksekusi rencana manajemen pengadaan" }
+  - { id: d, text: "Pilih jenis kontrak" }
+explanation:
+  correct: "Merencanakan pengadaan adalah pertama. Waktu tunggu, spesifikasi, dan jalur persetujuan harus ada sebelum eksekusi."
+  wrong:
+    a: "Evaluasi kinerja mengikuti pengiriman."
+    c: "Eksekusi rencana tak ada adalah improvisasi."
+    d: "Pilihan jenis kontrak berada di dalam rencana."

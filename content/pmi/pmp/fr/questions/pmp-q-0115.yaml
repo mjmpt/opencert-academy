@@ -1,0 +1,16 @@
+id: pmp-q-0115
+exam: pmp
+lang: fr
+scenario: "Un projet exécute son plan d'approvisionnement : des appels d'offres émis, une évaluation achevée, des attributions signées, des commandes passées selon le calendrier."
+question: "Quel facteur facilitant est démontré ?"
+options:
+  - { id: a, text: "Gérer les fournisseurs et les contrats" }
+  - { id: b, text: "Exécuter un plan de gestion de l'approvisionnement" }
+  - { id: c, text: "Planifier l'approvisionnement" }
+  - { id: d, text: "Sélectionner les types de contrats" }
+explanation:
+  correct: "L'exécution par rapport au plan est le facteur nommé. La planification et la sélection l'ont précédée."
+  wrong:
+    a: "La gestion continue des fournisseurs se poursuit après l'exécution de l'attribution."
+    c: "La planification a produit le plan. L'exécution est montrée."
+    d: "La sélection s'est produite dans des étapes d'exécution ici."

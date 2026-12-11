@@ -1,0 +1,16 @@
+id: pmp-q-0018
+exam: pmp
+lang: fr
+scenario: "Le conflit revient sans cesse sur le même sujet malgré deux résolutions facilitées. Les données racines montrent que le vrai moteur est une étape de revue sous-dotée dont les deux côtés dépendent."
+question: "Que doit conclure le responsable de projet ?"
+options:
+  - { id: a, text: "Arrêter de faciliter, puisque cela ne fonctionne pas" }
+  - { id: b, text: "Escalader à nouveau la même dispute inchangée" }
+  - { id: c, text: "L'équipe a besoin de personnalités plus fortes" }
+  - { id: d, text: "Le conflit visible est un symptôme. Traiter le moteur de capacité et garder une stratégie de résolution pour les disputes de surface" }
+explanation:
+  correct: "L'analyse du contexte distingue le symptôme du moteur. Corriger la capacité de revue retire le déclencheur récurrent pendant que la gestion normale des conflits continue."
+  wrong:
+    a: "La facilitation a contenu les symptômes. La leçon est aussi de corriger les moteurs."
+    b: "Répéter l'escalade sans analyse nouvelle répète l'échec."
+    c: "Un cadrage par personnalité manque la cause structurelle."

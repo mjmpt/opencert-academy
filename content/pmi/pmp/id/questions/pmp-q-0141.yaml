@@ -1,0 +1,16 @@
+id: pmp-q-0141
+exam: pmp
+lang: id
+scenario: "Tonggak diestimasi sebagai titik tunggal tanpa dependensi. Dependensi ditemukan selama eksekusi sebagai tabrakan."
+question: "Fasilitator penciptaan jadwal mana terlewat?"
+options:
+  - { id: a, text: "Baseline tonggak" }
+  - { id: b, text: "Eksekusi rencana manajemen jadwal" }
+  - { id: c, text: "Analisis variasi" }
+  - { id: d, text: "Estimasi tugas termasuk tonggak dan dependensi" }
+explanation:
+  correct: "Mengestimasi tonggak dan dependensi eksplisit adalah bagian menciptakan jadwal. Tabrakan adalah dependensi tak ditemukan muncul terlambat."
+  wrong:
+    a: "Baseline saja tidak menciptakan dependensi."
+    b: "Eksekusi tidak dapat mengelola logika tidak pernah dimodelkan."
+    c: "Analisis variasi membutuhkan jaringan logika dulu."

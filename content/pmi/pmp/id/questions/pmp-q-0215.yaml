@@ -1,0 +1,16 @@
+id: pmp-q-0215
+exam: pmp
+lang: id
+scenario: "Gangguan pasokan geopolitik menggandakan harga komponen kunci. Kasus bisnis masih menunjukkan margin sehat karena tidak ada yang mengevaluasi ulang lingkungan eksternal."
+question: "Rantai fasilitator mana gagal?"
+options:
+  - { id: a, text: "Nilai dampak hanya di penutupan" }
+  - { id: b, text: "Tinjau berkelanjutan dampak lingkungan eksternal pada lingkup dan backlog, dengan respons terprioritisasi" }
+  - { id: c, text: "Survey perubahan sekali di inisiasi" }
+  - { id: d, text: "Komunikasikan harga baru ke sponsor" }
+explanation:
+  correct: "Peninjauan berkelanjutan adalah eksplisit. Survei inisiasi sekali jalan tidak dapat menangkap kejutan pasokan tengah proyek."
+  wrong:
+    a: "Asesmen penutupan adalah otopsi."
+    c: "Survei inisiasi valid saat itu. Kemutakhiran gagal."
+    d: "Komunikasi tanpa prioritisasi ulang hanya mengumumkan peluruhan."

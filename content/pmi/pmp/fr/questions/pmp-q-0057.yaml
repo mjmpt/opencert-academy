@@ -1,0 +1,16 @@
+id: pmp-q-0057
+exam: pmp
+lang: fr
+scenario: "Un fournisseur transfère le support en interne. L'équipe du fournisseur coopère formellement mais sa vraie expertise siège dans un jugement d'escalade non documenté."
+question: "Comment le transfert de connaissances doit-il être assuré ?"
+options:
+  - { id: a, text: "Créer un ombrage structuré, des revues communes d'incidents et une pratique évaluée jusqu'à ce que le personnel interne démontre le jugement seul" }
+  - { id: b, text: "Prolonger indéfiniment le contrat du fournisseur" }
+  - { id: c, text: "Interviewer une fois le responsable du fournisseur" }
+  - { id: d, text: "Accepter la documentation contractuelle comme un transfert complet" }
+explanation:
+  correct: "Recueillir des connaissances signifie pratiquer ensemble jusqu'à ce que la compétence soit démontrée. Des documents formels portent rarement un jugement d'escalade."
+  wrong:
+    b: "Une prolongation indéfinie évite l'objectif de transfert."
+    c: "Un entretien unique échantillonne des opinions, pas un jugement opérationnel."
+    d: "Un transfert papier sans pratique laisse la capacité derrière."

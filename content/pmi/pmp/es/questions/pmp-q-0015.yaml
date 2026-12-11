@@ -1,0 +1,16 @@
+id: pmp-q-0015
+exam: pmp
+lang: es
+scenario: "Un conflicto es realmente un choque de valores: marketing promete una fecha de lanzamiento que la evidencia de ingeniería dice que es insegura. Los ánimos suben en la reunión directiva."
+question: "¿Qué secuencia gestiona mejor este conflicto? (Elija una.)"
+options:
+  - { id: a, text: "Vote, independientemente de la evidencia de seguridad" }
+  - { id: b, text: "Elija silenciosamente la fecha de ingeniería y anúnciela" }
+  - { id: c, text: "Analice el contexto (evidencia, compromisos, apetito de riesgo), facilite una resolución acordada en la sala y registre la base de la decisión" }
+  - { id: d, text: "Aplace hasta que los ánimos se enfríen, sin fecha" }
+explanation:
+  correct: "Los conflictos de valores con evidencia de seguridad necesitan análisis de contexto, acuerdo facilitado y una base registrada. Las elecciones silenciosas y los votos sin evidencia fracasan ambos."
+  wrong:
+    a: "El voto mayoritario no puede anular la evidencia de seguridad."
+    b: "Las elecciones silenciosas destruyen la confianza y pueden incumplir compromisos."
+    d: "Aplazar sin una ruta solo difiere la colisión."

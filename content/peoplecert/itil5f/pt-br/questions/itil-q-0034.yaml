@@ -1,0 +1,16 @@
+id: itil-q-0034
+exam: itil5f
+lang: pt-br
+scenario: "Um serviço testado precisa entrar em uso real com equipe treinada, verificações de prontidão e um plano de reversão. Uma semana depois, começa a operação diária e a ajuda ao consumidor."
+question: "Quais atividades acontecem em qual ordem? (Escolha uma.)"
+options:
+  - { id: a, text: "Operar primeiro, depois a transição quando conveniente" }
+  - { id: b, text: "Transição para o uso real e depois operar, entregar e dar suporte no serviço contínuo" }
+  - { id: c, text: "Suporte substitui totalmente a transição" }
+  - { id: d, text: "Apenas entregar, já que operar é opcional" }
+explanation:
+  correct: "Transição introduz a oferta testada no ambiente real. Operar, entregar e dar suporte sustentam o valor a partir daí."
+  wrong:
+    a: "Operar antes da prontidão convida incidentes reais evitáveis."
+    c: "Suporte é uma atividade contínua após a transição, e não um substituto para a introdução controlada."
+    d: "Introduzir, executar e ajudar consumidores são propósitos distintos. Os três são necessários."

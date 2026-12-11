@@ -1,0 +1,16 @@
+id: pmp-q-0135
+exam: pmp
+lang: pt-br
+scenario: "Um cronograma é um gráfico de barras com durações, mas sem dependências, marcos ou base de estimativa. Qualquer um pode mover qualquer barra para qualquer lugar."
+question: "Qual viabilizador de cronograma está faltando?"
+options:
+  - { id: a, text: "Analisar a variação do cronograma" }
+  - { id: b, text: "Criar um cronograma do projeto com dependências, marcos e estimativas baseadas na abordagem selecionada" }
+  - { id: c, text: "Baselinear o cronograma" }
+  - { id: d, text: "Executar o plano de gestão do cronograma" }
+explanation:
+  correct: "Criar o cronograma significa lógica de rede e marcos conforme a abordagem de desenvolvimento. Barras sem lógica são decoração."
+  wrong:
+    a: "Analisar variação precisa de uma baseline de lógica contra a qual analisar."
+    c: "Baselinear decoração congela falta de sentido formalmente."
+    d: "Executar precisa primeiro de um cronograma real."

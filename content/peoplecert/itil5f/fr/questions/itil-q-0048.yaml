@@ -1,0 +1,17 @@
+---
+id: itil-q-0048
+exam: itil5f
+lang: fr
+scenario: "Un seuil de risque dit que les lettres aux clients générées par l'IA ne peuvent s'envoyer automatiquement qu'en dessous d'un taux d'erreur défini, avec une revue humaine par échantillonnage. Les équipes se plaignent que la gouvernance les ralentit, pourtant les erreurs baissent."
+question: "Comment cette gouvernance doit-elle être caractérisée ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Comme un bloqueur sans rôle dans le système de valeur" }
+  - { id: b, text: "Comme une gouvernance habilitante : des seuils clairs et une preuve permettent au travail de procéder en sécurité à grande vitesse à l'intérieur d'un appétit convenu pour le risque" }
+  - { id: c, text: "Comme une gouvernance supprimée, puisqu'aucun humain n'a touché chaque lettre" }
+  - { id: d, text: "Comme un principe directeur" }
+explanation:
+  correct: "La gouvernance permet en fixant les conditions dans lesquelles le travail procède. Des seuils plus un échantillonnage remplacent l'approbation par élément par une autonomie contrôlée."
+  wrong:
+    a: "Une gouvernance qui fixe des garde-fous praticables crée de la vitesse avec de la sécurité. Bloquer est un échec de conception, et non le concept."
+    c: "L'échantillonnage et les seuils sont la gouvernance en fonctionnement. L'absence de toucher par élément est la conception qui fonctionne."
+    d: "Les principes guident le jugement. La gouvernance formalise des politiques et des seuils."

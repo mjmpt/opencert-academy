@@ -1,0 +1,16 @@
+id: pmp-q-0046
+exam: pmp
+lang: it
+scenario: "Un gruppo direttivo vuole prove che le aspettative siano allineate prima di approvare il finanziamento della fase due."
+question: "Quale prova è più convincente? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Il piano di progetto fu inviato via posta a tutti gli stakeholder" }
+  - { id: b, text: "Nessun reclamo fu ricevuto questo trimestre" }
+  - { id: c, text: "Un documento di ambito firmato che nessuno ha discusso" }
+  - { id: d, text: "I rappresentanti degli stakeholder dichiarano nella stanza aspettative condivise per esiti, vincoli e decisioni della fase due" }
+explanation:
+  correct: "La prova di allineamento è stakeholder che esprimono aspettative coerenti e si impegnano di persona, non carta inviata nel silenzio."
+  wrong:
+    a: "La distribuzione prova l'invio, non l'accordo."
+    b: "Il silenzio può significare disimpegno, non allineamento."
+    c: "Le firme senza discussione nascondono divergenza."

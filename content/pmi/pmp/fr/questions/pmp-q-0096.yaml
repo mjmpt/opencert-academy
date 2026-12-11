@@ -1,0 +1,16 @@
+id: pmp-q-0096
+exam: pmp
+lang: fr
+scenario: "Un projet examine la valeur d'affaires seulement à la clôture. À mi-chemin, les conditions du marché annulent le bénéfice initial, mais les dépenses continuent pendant quatre mois."
+question: "Quel facteur facilitant a été enfreint ?"
+options:
+  - { id: a, text: "Examiner la valeur d'affaires tout au long du projet" }
+  - { id: b, text: "Identifier les composantes de valeur au lancement" }
+  - { id: c, text: "Vérifier la mesure à la clôture" }
+  - { id: d, text: "Évaluer les options de livraison à la planification" }
+explanation:
+  correct: "Examiner la valeur d'affaires tout au long est explicite précisément pour attraper tôt des bénéfices annulés, assez tôt pour agir."
+  wrong:
+    b: "L'identification au lancement a eu lieu. Le réexamen, non."
+    c: "Une mesure à la clôture arrive après le gaspillage."
+    d: "Des options de planification ne peuvent pas suivre le mouvement du marché."

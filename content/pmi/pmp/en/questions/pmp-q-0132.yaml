@@ -1,0 +1,37 @@
+---
+id: pmp-q-0132
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Sustainability requirements demand low-energy hosting. The quality plan treats energy use as an operations detail outside quality scope."
+question: "Which 2026 ECO emphasis applies?"
+options:
+  - { id: a, text: "Manage cost of quality and sustainability together within quality planning" }
+  - { id: b, text: "Quality covers defects only, sustainability is separate forever" }
+  - { id: c, text: "Sustainability belongs only to procurement" }
+  - { id: d, text: "Ignore energy until audit" }
+answer: [a]
+explanation:
+  correct: "The 2026 ECO places sustainability inside quality management alongside cost of quality. Energy performance is a quality characteristic here."
+  wrong:
+    b: "Siloed thinking recreates the failure the update addresses."
+    c: "Procurement handles supply. Quality owns characteristics including sustainability."
+    d: "Late audit discovery is the expensive path."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0085
+exam: pmp
+lang: fr
+scenario: "Une décomposition du périmètre crée des lots de travail, mais aucun lot ne remonte aux énoncés de résultats convenus. Les équipes livrent des lots, les résultats restent manquants."
+question: "Quelle discipline du périmètre a échoué ?"
+options:
+  - { id: a, text: "Ajouter davantage de lots pour la couverture" }
+  - { id: b, text: "Mettre le périmètre en base de référence plus vite" }
+  - { id: c, text: "Élargir le périmètre pour attraper les résultats manquants" }
+  - { id: d, text: "Définir le périmètre en termes de résultats et le décomposer pour que chaque lot remonte au périmètre convenu" }
+explanation:
+  correct: "Élaborer et gérer le périmètre exige une définition à laquelle les parties prenantes s'accordent, puis une décomposition qui y remonte. Des lots non retracés produisent du mouvement sans résultats."
+  wrong:
+    a: "La quantité de couverture ne crée pas de traçabilité."
+    b: "La vitesse ne corrige pas un lien manquant."
+    c: "Un élargissement aggrave le trou de traçabilité."

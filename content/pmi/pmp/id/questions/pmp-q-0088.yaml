@@ -1,0 +1,15 @@
+id: pmp-q-0088
+exam: pmp
+lang: id
+scenario: "Proyek harus mereset lingkup setelah tiga bulan penyimpangan antara sponsor dan tim pengiriman."
+question: "Dua tindakan lingkup mana membangun ulang kontrol? (Pilih dua.)"
+options:
+  - { id: a, text: "Nyatakan ulang lingkup terdefinisi dalam istilah hasil dengan inklusi dan eksklusi" }
+  - { id: b, text: "Peroleh ulang kesepakatan pemangku kepentingan pada lingkup dinyatakan ulang sebelum baseline ulang" }
+  - { id: c, text: "Tambah setiap fitur diminta untuk akhiri argumen" }
+  - { id: d, text: "Bekukan lingkup dengan menolak semua permintaan perubahan selamanya" }
+explanation:
+  correct: "Definisi dinyatakan ulang plus kesepakatan diperbarui membangun ulang baseline lingkup. Menambah semuanya mengakhiri debat dengan menghancurkan kontrol, dan beku permanen memblokir perubahan sah."
+  wrong:
+    c: "Menambah semuanya adalah perayapan dilembagakan."
+    d: "Beku selamanya mencegah adaptasi perlu."

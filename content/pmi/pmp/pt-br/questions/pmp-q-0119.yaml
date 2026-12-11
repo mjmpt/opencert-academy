@@ -1,0 +1,16 @@
+id: pmp-q-0119
+exam: pmp
+lang: pt-br
+scenario: "A contingência fica em um pote rotulado como diversos, e é gasta em acréscimos de escopo aprovados casualmente. Riscos reais então ficam sem financiamento."
+question: "Qual viabilizador financeiro é violado?"
+options:
+  - { id: a, text: "Antecipar desafios financeiros futuros" }
+  - { id: b, text: "Quantificar alocações de risco e contingência e gerenciar reservas para seus riscos pretendidos" }
+  - { id: c, text: "Planejar relatórios financeiros" }
+  - { id: d, text: "Analisar necessidades financeiras" }
+explanation:
+  correct: "Contingência quantificada por risco e gerenciada como reservas protege o financiamento de riscos. Gastar casualmente em escopo saqueia a reserva."
+  wrong:
+    a: "Antecipar sem controle de reservas ainda perde o dinheiro."
+    c: "Relatórios mostram o saque. A disciplina de reservas o impede."
+    d: "A análise de necessidades definiu o pote. A falha é governança de alocação."

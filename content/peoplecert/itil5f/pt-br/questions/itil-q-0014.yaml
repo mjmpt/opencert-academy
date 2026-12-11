@@ -1,0 +1,16 @@
+id: itil-q-0014
+exam: itil5f
+lang: pt-br
+scenario: "Um provedor eleva níveis de serviço, adiciona funcionalidades e relata valor crescente. Seis meses depois, os usuários evitam o serviço e preferem planilhas, citando telas confusas e confiança perdida após duas interrupções."
+question: "Por que o valor caiu enquanto funcionalidades e níveis subiram? (Escolha uma.)"
+options:
+  - { id: a, text: "O valor sempre sobe com funcionalidades e níveis" }
+  - { id: b, text: "O valor é cocriado conforme vivenciado. Experiência ruim e garantia fraca (lembre as interrupções) reduzem o valor mesmo quando a utilidade cresce" }
+  - { id: c, text: "Usuários que evitam um serviço ainda cocriam valor completo" }
+  - { id: d, text: "Confiança e experiência são preocupações de marketing fora do valor" }
+explanation:
+  correct: "A cocriação de valor depende de resultados vivenciados, utilidade, garantia, experiência e confiança. Desenho confuso e interrupções podem superar funcionalidades adicionadas."
+  wrong:
+    a: "Mais funcionalidades podem até reduzir o valor quando complicam o resultado que os consumidores querem."
+    c: "A evitação sinaliza que a cocriação quebrou. Os consumidores votam com o comportamento."
+    d: "Experiência e confiança são componentes centrais do valor no ITIL (Version 5), e não decoração."

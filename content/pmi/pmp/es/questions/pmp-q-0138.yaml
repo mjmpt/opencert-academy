@@ -1,0 +1,16 @@
+id: pmp-q-0138
+exam: pmp
+lang: es
+scenario: "Un componente predictivo y un componente ágil comparten un hito único de versión. El plan de cronograma ignora la cadencia ágil y muestra solo barras de fase."
+question: "¿Qué habilitador aplica? (Elija una.)"
+options:
+  - { id: a, text: "Mantenga dos cronogramas desconectados" }
+  - { id: b, text: "Cronograma solo la parte predictiva" }
+  - { id: c, text: "Prepare un cronograma basado en el enfoque de desarrollo seleccionado por componente, integrado en hitos compartidos" }
+  - { id: d, text: "Fuerce el trabajo ágil en barras de fase por uniformidad" }
+explanation:
+  correct: "La preparación del cronograma sigue el enfoque seleccionado por componente. La integración ocurre en hitos compartidos y dependencias, no por formato uniforme."
+  wrong:
+    a: "Los cronogramas desconectados ocultan hitos compartidos."
+    b: "Los cronogramas parciales no pueden coordinar la versión."
+    d: "Las barras uniformes representan mal la cadencia iterativa."

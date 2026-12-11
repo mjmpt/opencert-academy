@@ -1,0 +1,16 @@
+id: pmp-q-0037
+exam: pmp
+lang: pt-br
+scenario: "Métricas de envolvimento mostram muitas reuniões realizadas, mas nenhuma decisão influenciada. O retorno das partes interessadas diz que elas se sentem informadas, nunca ouvidas."
+question: "Qual correção se aplica?"
+options:
+  - { id: a, text: "Adaptar o envolvimento para que a contribuição das partes interessadas mude visivelmente decisões, e fechar o loop sobre o que foi adotado ou recusado e por quê" }
+  - { id: b, text: "Substituir o diálogo por pesquisas" }
+  - { id: c, text: "Reduzir o contato com as partes interessadas para proteger o foco na entrega" }
+  - { id: d, text: "Realizar mais reuniões no mesmo formato" }
+explanation:
+  correct: "Envolver precisa influenciar resultados. Fechar o loop sobre a contribuição prova escuta e reconstrói a confiança, onde apenas informar não reconstrói."
+  wrong:
+    b: "Pesquisas sozinhas também informam sem influenciar."
+    c: "Menos contato protege o tempo de entrega sacrificando o alinhamento."
+    d: "Mais do mesmo formato aprofunda o mesmo defeito."

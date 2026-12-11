@@ -1,0 +1,16 @@
+id: pmp-q-0179
+exam: pmp
+lang: pt-br
+scenario: "Um pedido de mudança chega por e-mail ao gerente de projeto, sem análise de impacto. O gerente o aprova verbalmente em um corredor."
+question: "Qual viabilizador de controle de mudanças foi violado?"
+options:
+  - { id: a, text: "Implementar mudanças aprovadas rapidamente" }
+  - { id: b, text: "Executar o processo de controle de mudanças: avaliar o impacto, obter aprovação adequada e registrar a decisão" }
+  - { id: c, text: "Comunicar o status das mudanças propostas" }
+  - { id: d, text: "Atualizar a documentação após a implementação" }
+explanation:
+  correct: "Executar o processo de controle de mudanças é o primeiro viabilizador. Aprovar em corredor ignora a avaliação de impacto e a autoridade registrada."
+  wrong:
+    a: "A velocidade da implementação não legitima o desvio."
+    c: "Comunicar uma mudança não avaliada espalha o defeito."
+    d: "Documentar depois do fato registra um fato consumado."

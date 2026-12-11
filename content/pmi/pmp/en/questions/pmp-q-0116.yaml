@@ -1,0 +1,37 @@
+---
+id: pmp-q-0116
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project budget is a single lump sum with no breakdown. The first overspend surprises everyone at month six."
+question: "Which finance enabler is missing?"
+options:
+  - { id: a, text: "Analyse project financial needs and quantify risk and contingency allocations" }
+  - { id: b, text: "Plan spend tracking throughout the life cycle" }
+  - { id: c, text: "Monitor financial variations" }
+  - { id: d, text: "Manage financial reserves" }
+answer: [a]
+explanation:
+  correct: "Analysing financial needs and quantifying contingency is foundational. A lump sum offers no structure to track or defend."
+  wrong:
+    b: "Tracking a lump sum only watches it burn."
+    c: "Variation monitoring needs a structured baseline first."
+    d: "Reserves need quantified allocation to manage."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

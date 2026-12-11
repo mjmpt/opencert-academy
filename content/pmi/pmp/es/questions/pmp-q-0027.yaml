@@ -1,0 +1,16 @@
+id: pmp-q-0027
+exam: pmp
+lang: es
+scenario: "La calidad de las versiones mejora después de que la gerente empieza a resolver personalmente cada problema técnico. La resolución propia de problemas del equipo se atrofia y la ausencia de la gerente detiene el trabajo."
+question: "¿Qué habilitador se descuidó? (Elija una.)"
+options:
+  - { id: a, text: "Apoyar perspectivas variadas" }
+  - { id: b, text: "Otorgar al equipo autoridad para resolver problemas dentro de límites claros" }
+  - { id: c, text: "Representar la voz del equipo" }
+  - { id: d, text: "Establecer expectativas a nivel de equipo" }
+explanation:
+  correct: "El rescate personal socava la autoridad del equipo. El equipo debe poseer la resolución de problemas dentro de límites acordados, con la gerente como coach en lugar de sustituta."
+  wrong:
+    a: "Las perspectivas estaban presentes. El comportamiento de rescate las eludió."
+    c: "La representación de voz es ascendente. La falla es dependencia interna."
+    d: "Las expectativas existían. El acto descuidado fue otorgar autoridad de ejecución."

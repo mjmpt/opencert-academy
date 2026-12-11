@@ -1,0 +1,16 @@
+id: itil-q-0058
+exam: itil5f
+lang: de
+scenario: "Zwei Regionen betreiben das Vorfallsmanagement unterschiedlich: Eine erfasst zuerst die Auswirkungen auf Kunden, die andere zuerst Gerätenamen. Gruppenberichte lassen sich unmöglich vergleichen."
+question: "Welcher Nutzen des Practice Guide fehlt?"
+options:
+  - { id: a, text: "Konsistente Practice Struktur aus den offiziellen Guides, die gemeinsamen Zweck, Inputs, Outputs und Kennzahlen mit lokaler Anpassung ermöglicht" }
+  - { id: b, text: "Identische Personalbesetzung in jeder Region" }
+  - { id: c, text: "Die Entfernung des lokalen Kontexts" }
+  - { id: d, text: "Ein einziges Werkzeug für alle Regionen" }
+explanation:
+  correct: "Practice Guides geben eine gemeinsame Struktur und Definitionen. Regionen können die Ausführung anpassen und dabei Zweck, Schnittstellen und Kennzahlen vergleichbar halten."
+  wrong:
+    b: "Personalstärken unterscheiden sich legitim. Vergleichbarkeit kommt aus gemeinsamen Definitionen und Kennzahlen."
+    c: "Guides ermöglichen Anpassung. Sie löschen den Kontext nicht aus."
+    d: "Werkzeuge variieren in der Praxis. Die Guide Struktur und nicht das Werkzeug schafft Vergleichbarkeit."

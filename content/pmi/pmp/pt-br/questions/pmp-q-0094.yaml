@@ -1,0 +1,16 @@
+id: pmp-q-0094
+exam: pmp
+lang: pt-br
+scenario: "Restam duas opções de entrega: construir a plataforma completa e depois lançar, ou lançar uma fatia estreita para uma região. A evidência de valor é fina, e a demanda é incerta."
+question: "Qual viabilizador guia a escolha?"
+options:
+  - { id: a, text: "Identificar componentes de valor" }
+  - { id: b, text: "Examinar o valor de negócio ao longo do projeto" }
+  - { id: c, text: "Avaliar opções de entrega para demonstrar valor" }
+  - { id: d, text: "Priorizar trabalho com base no valor" }
+explanation:
+  correct: "Avaliar opções de entrega para demonstração de valor é explícito. A fatia estreita testa o valor mais cedo, com menos custo afundado."
+  wrong:
+    a: "Componentes definem valor. O cenário pede formato de entrega."
+    b: "O exame contínuo segue qualquer opção escolhida."
+    d: "Priorização ordena trabalho. Avaliação de opções escolhe o formato de entrega."

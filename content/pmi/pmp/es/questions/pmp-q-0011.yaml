@@ -1,0 +1,16 @@
+id: pmp-q-0011
+exam: pmp
+lang: es
+scenario: "Un líder de equipo interrumpe consistentemente en reuniones a una especialista más callada. Otros dejan de contribuir. El comportamiento viola las reglas básicas que el equipo acordó al inicio."
+question: "¿Qué habilitador aplica? (Elija una.)"
+options:
+  - { id: a, text: "Mueva a la especialista a solo actualizaciones escritas" }
+  - { id: b, text: "Establezca un entorno que fomente la adherencia a las reglas básicas comunes, y gestione y rectifique las infracciones a las reglas básicas" }
+  - { id: c, text: "Ignórelo porque las reglas básicas son opcionales" }
+  - { id: d, text: "Cambie las reglas básicas del equipo para permitir interrupciones" }
+explanation:
+  correct: "La gestión de conflictos incluye fomentar la adherencia a las reglas básicas comunes y rectificar las infracciones. La respuesta ataca el comportamiento contra el estándar acordado."
+  wrong:
+    a: "Apartar a la persona afectada premia la infracción y pierde experiencia."
+    c: "Las reglas básicas acordadas son la referencia. Ignorar infracciones enseña que son opcionales."
+    d: "Reescribir las reglas para bendecir la infracción abandona el estándar en lugar de imponerlo."

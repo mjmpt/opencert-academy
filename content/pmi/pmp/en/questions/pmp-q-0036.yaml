@@ -1,0 +1,37 @@
+---
+id: pmp-q-0036
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new stakeholder appears mid-project: a regional authority whose consent is now required after a scope change."
+question: "What is the first engagement action?"
+options:
+  - { id: a, text: "Add them to the distribution list" }
+  - { id: b, text: "Identify and analyse the new stakeholder, then tailor an engagement approach to their needs and decision rights" }
+  - { id: c, text: "Ask them to catch up from the project website" }
+  - { id: d, text: "Wait for the next steering meeting" }
+answer: [b]
+explanation:
+  correct: "New stakeholders must be identified and analysed, then engaged purposefully. Distribution lists do not engage decision rights."
+  wrong:
+    a: "Mailing lists inform. They do not align."
+    c: "Websites do not tailor to a consent authority needs."
+    d: "Waiting risks consent arriving as a late blocker."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

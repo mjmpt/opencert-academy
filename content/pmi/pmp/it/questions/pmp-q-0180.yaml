@@ -1,0 +1,16 @@
+id: pmp-q-0180
+exam: pmp
+lang: it
+scenario: "Tre modifiche sono in sospeso. Gli stakeholder continuano a chiedere cosa è successo alla loro, approvata due settimane fa senza effetto visibile."
+question: "Quale abilitante affronta la confusione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Comunicare lo stato delle modifiche proposte e implementare le modifiche approvate con effetto tracciabile" }
+  - { id: b, text: "Approvare meno modifiche" }
+  - { id: c, text: "Nascondere le modifiche in sospeso finché l'implementazione" }
+  - { id: d, text: "Lasciare che ciascun richiedente tracci la propria modifica" }
+explanation:
+  correct: "Comunicare lo stato delle modifiche più tracciabilità dell'implementazione è esplicito. Approvazioni invisibili distruggono la fiducia nel controllo."
+  wrong:
+    b: "Meno approvazioni non spiegano quelle in sospeso."
+    c: "Nascondere elementi in sospeso ripete la confusione."
+    d: "L'auto tracciamento frammenta il record unico di controllo."

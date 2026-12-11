@@ -1,0 +1,16 @@
+id: pmp-q-0057
+exam: pmp
+lang: id
+scenario: "Vendor mentransisikan dukungan internal. Tim vendor bekerja sama formal tetapi keahlian nyata mereka berada dalam penilaian eskalasi tak terdokumentasi."
+question: "Bagaimana transfer pengetahuan harus dipastikan?"
+options:
+  - { id: a, text: "Ciptakan shadowing terstruktur, peninjauan insiden gabungan, dan praktik dinilai sampai staf internal menunjukkan penilaian tanpa bantuan" }
+  - { id: b, text: "Perpanjang kontrak vendor tanpa batas" }
+  - { id: c, text: "Wawancara pemimpin vendor sekali" }
+  - { id: d, text: "Terima dokumentasi kontrak sebagai transfer lengkap" }
+explanation:
+  correct: "Mengumpulkan pengetahuan berarti berlatih bersama sampai kompetensi ditunjukkan. Dokumen formal jarang membawa penilaian eskalasi."
+  wrong:
+    b: "Ekstensi tak terbatas menghindari tujuan transfer."
+    c: "Satu wawancara menyampel opini, bukan penilaian operasional."
+    d: "Transfer kertas tanpa praktik meninggalkan kapabilitas di belakang."

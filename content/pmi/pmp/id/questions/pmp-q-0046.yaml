@@ -1,0 +1,16 @@
+id: pmp-q-0046
+exam: pmp
+lang: id
+scenario: "Kelompok pengarah menginginkan bukti bahwa ekspektasi selaras sebelum menyetujui pendanaan fase dua."
+question: "Bukti mana paling meyakinkan?"
+options:
+  - { id: a, text: "Rencana proyek disurel ke semua pemangku kepentingan" }
+  - { id: b, text: "Tidak ada keluhan diterima kuartal ini" }
+  - { id: c, text: "Dokumen lingkup ditandatangani tidak ada yang diskusikan" }
+  - { id: d, text: "Wakil pemangku kepentingan menyatakan ekspektasi bersama untuk hasil fase dua, kendala, dan keputusan di ruangan" }
+explanation:
+  correct: "Bukti keselarasan adalah pemangku kepentingan mengucap ekspektasi konsisten dan berkomitmen secara pribadi, bukan kertas dikirim ke diam."
+  wrong:
+    a: "Distribusi membuktikan pengiriman, bukan kesepakatan."
+    b: "Diam dapat berarti tidak terlibat, bukan selaras."
+    c: "Tanda tangan tanpa diskusi menyembunyikan divergensi."

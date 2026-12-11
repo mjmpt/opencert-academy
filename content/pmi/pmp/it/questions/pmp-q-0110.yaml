@@ -1,0 +1,15 @@
+id: pmp-q-0110
+exam: pmp
+lang: it
+scenario: "Una strategia di approvvigionamento deve coprire costruzione piattaforma, nucleo stabile, più supporto picchi, domanda volatile."
+question: "Quali due selezioni si adattano al meglio? (Ne scelga due.)"
+options:
+  - { id: a, text: "Prezzo fisso per supporto picchi con quantità stimate" }
+  - { id: b, text: "Costo più margine senza reporting per entrambi" }
+  - { id: c, text: "Prezzo fisso per costruzione piattaforma stabile rispetto a specifica congelata" }
+  - { id: d, text: "Tempo e materiali con tariffa backlog cappata per supporto picchi" }
+explanation:
+  correct: "Abbinare la forma contrattuale alla stabilità dell'ambito è la disciplina di selezione. Prezzare fisso il picco volatile invita gonfiaggio o dispute e il costo più margine non riportato rimuove il controllo."
+  wrong:
+    a: "Prezzare fisso il picco valuta punitivamente l'incertezza."
+    b: "Costo più margine non riportato rimuove la protezione dell'acquirente."

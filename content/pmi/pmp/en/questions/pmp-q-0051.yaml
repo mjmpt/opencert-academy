@@ -1,0 +1,37 @@
+---
+id: pmp-q-0051
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A sponsor expects weekly cost forecasts. End users expect the project to prioritise their training needs over reporting elegance. Both expectations are legitimate."
+question: "How should the manager handle them?"
+options:
+  - { id: a, text: "Ignore end user expectations during delivery" }
+  - { id: b, text: "Satisfy the sponsor first and let users adapt" }
+  - { id: c, text: "Identify both expectation sets, align outcomes to each, and monitor satisfaction on both fronts" }
+  - { id: d, text: "Merge them into one average expectation" }
+answer: [c]
+explanation:
+  correct: "Internal sponsor expectations and user expectations are both managed explicitly. Sequencing by hierarchy alone starves one side."
+  wrong:
+    a: "Ignoring users during delivery guarantees adoption failure."
+    b: "Sponsor-first absolutism sacrifices adoption."
+    d: "Averaged expectations satisfy neither role."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0082
+exam: pmp
+lang: pt-br
+scenario: "Um gerente de projeto cria o plano integrado uma vez, lindamente, e então nunca revisita o ajuste da abordagem conforme um componente ágil prova precisar de trens de liberação preditivos para conformidade."
+question: "Qual viabilizador falhou ao longo do tempo?"
+options:
+  - { id: a, text: "Avaliar necessidades na iniciação" }
+  - { id: b, text: "Estimar esforço uma vez" }
+  - { id: c, text: "Manter o plano integrado, incluindo recomendações de abordagem, conforme a evidência muda" }
+  - { id: d, text: "Criar um plano integrado de gestão do projeto" }
+explanation:
+  correct: "Manutenção inclui revisitar recomendações de abordagem quando a evidência muda. Um plano estático decai."
+  wrong:
+    a: "A avaliação na iniciação presumivelmente era sólida então."
+    b: "Renovar estimativas faz parte da manutenção, mas o ajuste de abordagem é o defeito do cenário."
+    d: "A criação foi feita. A manutenção não."

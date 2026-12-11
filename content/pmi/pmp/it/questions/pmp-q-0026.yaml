@@ -1,0 +1,16 @@
+id: pmp-q-0026
+exam: pmp
+lang: it
+scenario: "Un membro del team dice: non solleverò più blocchi perché l'ultima volta non è successo nulla e sono sembrato difficile."
+question: "Quale comportamento di leadership ricostruisce questo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Chiedere al membro di sollevare i blocchi per scritto allo sponsor" }
+  - { id: b, text: "Ruotare il riporto dei blocchi così che nessuno sia esposto" }
+  - { id: c, text: "Ringraziare il membro, agire visibilmente sul blocco e chiudere il ciclo con il team" }
+  - { id: d, text: "Spiegare che sollevare blocchi fa parte del lavoro" }
+explanation:
+  correct: "Dare autorità al team significa che le risposte rendono sicuro e utile parlare. L'azione visibile chiude il ciclo."
+  wrong:
+    a: "L'instradamento allo sponsor alza l'esposizione invece della sicurezza."
+    b: "La rotazione evita la riparazione di fiducia che la risposta diretta compie."
+    d: "I promemoria sul dovere senza risposta insegnano silenzio."

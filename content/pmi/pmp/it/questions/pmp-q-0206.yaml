@@ -1,0 +1,16 @@
+id: pmp-q-0206
+exam: pmp
+lang: it
+scenario: "Il miglioramento continuo è rivendicato, ma il registro miglioramenti non ha voci da due trimestri mentre i difetti si ripetono."
+question: "Quale segnale abilitante sta fallendo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Attendere i findings di audit" }
+  - { id: b, text: "Delegare il miglioramento solo agli audit qualità" }
+  - { id: c, text: "Utilizzare continuamente le lezioni apprese e aggiornare processi e atti man mano che le prove arrivano" }
+  - { id: d, text: "Migliorare i processi annualmente" }
+explanation:
+  correct: "Il miglioramento continuo è continuo. Registri vuoti durante difetti ripetuti mostrano che il ciclo di utilizzo è rotto."
+  wrong:
+    a: "Gli audit sono episodici e ritardati."
+    b: "Gli audit qualità contribuiscono. Non sostituiscono l'utilizzo delle lezioni."
+    d: "I cicli annuali mancano apprendimento intra trimestre."

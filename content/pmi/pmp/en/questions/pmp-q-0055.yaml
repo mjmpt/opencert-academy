@@ -1,0 +1,37 @@
+---
+id: pmp-q-0055
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A senior engineer resigns mid-project. Much design knowledge exists only in her head and chat threads."
+question: "Which knowledge transfer actions come first?"
+options:
+  - { id: a, text: "Restrict her access to speed her exit" }
+  - { id: b, text: "Identify knowledge critical to the project, gather it from the engineer and artefacts, and foster transfer before she leaves" }
+  - { id: c, text: "Hire a replacement and let them rediscover" }
+  - { id: d, text: "Document everything after handover week" }
+answer: [b]
+explanation:
+  correct: "Help ensure knowledge transfer begins by identifying critical knowledge and gathering it while the source is available, in an environment that fosters transfer."
+  wrong:
+    a: "Restriction destroys the transfer you need."
+    c: "Rediscovery wastes months and repeats errors."
+    d: "After exit is too late for tacit knowledge."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

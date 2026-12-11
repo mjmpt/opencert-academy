@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0013
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A document type created for travel expenses is usable in a new company code immediately."
+question: "At which level are document types defined?"
+options:
+  - { id: a, text: "Company code level per subsidiary" }
+  - { id: b, text: "Client level, valid for all company codes" }
+  - { id: c, text: "Controlling area level" }
+  - { id: d, text: "Fiscal year variant level" }
+answer: [b]
+explanation:
+  correct: "Document types are defined at client level and therefore valid across all company codes in the client."
+  wrong:
+    a: "Number ranges are company code level, types themselves are not."
+    c: "Controlling areas organise CO structures only."
+    d: "Fiscal variants govern periods, not type definitions."
+sources:
+  - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
+    title: "Explaining Document Types in FI (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["document number range defines", "configured at the company code level"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

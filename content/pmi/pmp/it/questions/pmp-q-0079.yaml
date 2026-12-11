@@ -1,0 +1,16 @@
+id: pmp-q-0079
+exam: pmp
+lang: it
+scenario: "Un progetto deve scegliere come il lavoro sarà eseguito: fornitore unico, team interni o un mix con passaggio a fasi."
+question: "Quale abilitante copre questa scelta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Raccogliere e analizzare dati" }
+  - { id: b, text: "Raccomandare una strategia di esecuzione del progetto" }
+  - { id: c, text: "Valutare bisogni, complessità ed entità del progetto" }
+  - { id: d, text: "Creare la programmazione" }
+explanation:
+  correct: "Raccomandare una strategia di esecuzione è l'abilitante nominato per come la consegna è organizzata e sequenziata."
+  wrong:
+    a: "L'analisi dati supporta ma non costituisce la decisione strategica."
+    c: "La valutazione informa la scelta. La scelta stessa è strategia di esecuzione."
+    d: "Le programmazioni seguono la strategia."

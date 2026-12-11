@@ -1,0 +1,16 @@
+id: itil-q-0029
+exam: itil5f
+lang: pt-br
+scenario: "Depois que a descoberta confirma o problema de matrícula, arquitetos definem o blueprint do serviço, fluxos de dados, papéis e medidas de sucesso, incluindo responsabilidades de fornecedores."
+question: "Qual atividade do ciclo de vida é esta, e o que falta se as medidas estiverem ausentes? (Escolha uma.)"
+options:
+  - { id: a, text: "Adquirir. Nada está faltando" }
+  - { id: b, text: "Desenhar. Sem medidas, atividades posteriores não podem provar se os resultados foram alcançados" }
+  - { id: c, text: "Operar. Medidas pertencem apenas ao marketing" }
+  - { id: d, text: "Entregar. Desenho não precisa de blueprint" }
+explanation:
+  correct: "Desenhar transforma a demanda descoberta em uma oferta especificada, com estruturas, fluxos e medidas. Medidas conectam a operação posterior de volta à intenção."
+  wrong:
+    a: "A compra de componentes vem depois. O trabalho de blueprint é desenho."
+    c: "Operação executa o serviço. O cenário é especificação anterior ao lançamento."
+    d: "Entrega entrega valor aos consumidores. O cenário precede qualquer oferta real."

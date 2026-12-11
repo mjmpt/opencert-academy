@@ -1,0 +1,16 @@
+id: pmp-q-0033
+exam: pmp
+lang: it
+scenario: "Un responsabile del progetto mappa gli stakeholder solo per nome di organizzazione. Personale junior partecipa a ogni workshop mentre gli approvatori reali non compaiono mai."
+question: "Qual è il difetto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La mappa ha troppe organizzazioni" }
+  - { id: b, text: "I workshop sono troppo frequenti" }
+  - { id: c, text: "Gli stakeholder sono intrinsecamente non coinvolgibili" }
+  - { id: d, text: "La mappa manca di persone nominate con ruoli, bisogni e diritti decisionali" }
+explanation:
+  correct: "Il coinvolgimento necessita persone accountable, non etichette organizzative. La partecipazione junior senza mandato spreca tempo a entrambe le parti."
+  wrong:
+    a: "Quaranta organizzazioni possono andare bene se sono coinvolte persone nominate."
+    b: "La frequenza è secondaria rispetto al coinvolgere le persone giuste."
+    c: "Le persone si coinvolgono quando sono avvicinate nel loro ruolo e bisogno reali."

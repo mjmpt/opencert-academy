@@ -1,0 +1,16 @@
+id: pmp-q-0064
+exam: pmp
+lang: pt-br
+scenario: "Um patrocinador quer relatórios de qualidade para decisão: opções, custos, recomendação. A equipe envia logs de atividades. As reuniões do comitê diretor relitigam itens resolvidos porque as decisões nunca foram resumidas."
+question: "Qual viabilizador está faltando?"
+options:
+  - { id: a, text: "Criar relatórios alinhados às expectativas do patrocinador e das partes interessadas" }
+  - { id: b, text: "Definir uma estratégia de comunicação" }
+  - { id: c, text: "Promover transparência" }
+  - { id: d, text: "Entender requisitos de relatórios" }
+explanation:
+  correct: "Relatórios precisam alinhar-se às expectativas do patrocinador e das partes interessadas. Logs de atividades respondem a uma pergunta que ninguém na governança fez."
+  wrong:
+    b: "A estratégia existe a jusante. O defeito imediato é desalinhamento do conteúdo do relatório."
+    c: "Transparência sobre o conteúdo errado ainda engana."
+    d: "Os requisitos eram conhecíveis. A saída os ignorou."

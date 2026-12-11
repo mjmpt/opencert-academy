@@ -1,0 +1,16 @@
+id: itil-q-0048
+exam: itil5f
+lang: pt-br
+scenario: "Um limiar de risco diz que cartas de IA a clientes só podem ser enviadas automaticamente abaixo de uma taxa de erro definida, com revisão humana por amostragem. As equipes reclamam que a governança as está deixando lentas, mas os erros caem."
+question: "Como essa governança deve ser caracterizada? (Escolha uma.)"
+options:
+  - { id: a, text: "Como um bloqueador sem papel no sistema de valor" }
+  - { id: b, text: "Como governança habilitadora: limiares claros e evidência permitem que o trabalho prossiga com segurança e velocidade dentro do apetite por risco acordado" }
+  - { id: c, text: "Como governança removida, já que nenhum humano tocou cada carta" }
+  - { id: d, text: "Como um princípio orientador" }
+explanation:
+  correct: "Governança habilita ao definir as condições sob as quais o trabalho prossegue. Limiares mais amostragem substituem a aprovação por item por autonomia controlada."
+  wrong:
+    a: "Governança que define guardrails viáveis cria velocidade com segurança. Bloquear é uma falha de desenho, e não o conceito."
+    c: "Amostragem e limiares são a governança operando. A ausência de toque por item é o desenho funcionando."
+    d: "Princípios orientam o julgamento. Governança formaliza políticas e limiares."

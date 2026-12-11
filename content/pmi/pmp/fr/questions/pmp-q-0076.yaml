@@ -1,0 +1,16 @@
+id: pmp-q-0076
+exam: pmp
+lang: fr
+scenario: "Deux estimations existent pour le même lot de travail : l'équipe exécutante dit dix semaines, les données historiques des trois derniers lots similaires disent six plus contingence. Le plan inscrit dix sans analyse."
+question: "Quel facteur de plan intégré est enfreint ?"
+options:
+  - { id: a, text: "Collecter et analyser des données pour prendre des décisions de projet informées" }
+  - { id: b, text: "Créer un plan intégré de gestion de projet" }
+  - { id: c, text: "Évaluer les plans consolidés pour les dépendances" }
+  - { id: d, text: "Recommander une stratégie d'exécution" }
+explanation:
+  correct: "La collecte et l'analyse de données avant de décider est le facteur. Inscrire une estimation non examinée ignore des preuves disponibles."
+  wrong:
+    b: "Un plan existe. Ses intrants n'ont pas été analysés."
+    c: "L'évaluation des dépendances est en aval des preuves d'estimation ici."
+    d: "La stratégie d'exécution ne guérit pas des estimations non examinées."

@@ -1,0 +1,15 @@
+id: pmp-q-0157
+exam: pmp
+lang: es
+scenario: "Un cierre de fase se ejecuta adecuadamente por primera vez en un programa."
+question: "¿Qué dos actividades pertenecen a concluir el cierre? (Elija dos.)"
+options:
+  - { id: a, text: "Concluir el cierre de compras, finanzas y recursos contra registros" }
+  - { id: b, text: "Iniciar silenciosamente el alcance de la siguiente fase" }
+  - { id: c, text: "Eliminar artefactos de trabajo para ahorrar almacenamiento" }
+  - { id: d, text: "Archivar lecciones aprendidas finales y síntesis de retrospectiva para fases futuras" }
+explanation:
+  correct: "Concluir el cierre incluye explícitamente lecciones/retrospectivas más la conclusión de compras, finanzas y recursos. Los inicios silenciosos de la siguiente fase omiten la gobernanza y la eliminación destruye evidencia de auditoría."
+  wrong:
+    b: "La continuación silenciosa elude la gobernanza de fase."
+    c: "Eliminar rompe la trazabilidad."

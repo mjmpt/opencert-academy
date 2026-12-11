@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0043
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Assignment rules fail because location answers arrive as inconsistent free text."
+question: "Which variable type fixes the data quality problem?"
+options:
+  - { id: a, text: "Multi line text with a please be precise instruction" }
+  - { id: b, text: "Yes or no type for each city name" }
+  - { id: c, text: "Label type that prints guidance beside the question" }
+  - { id: d, text: "Reference type pointing at location records so clean keys reach rules" }
+answer: [d]
+explanation:
+  correct: "Reference variables store governed records, giving downstream rules stable keys instead of typed variants."
+  wrong:
+    a: "Free text remains inconsistent however strong the instruction."
+    b: "Yes or no answers cannot encode which location was meant."
+    c: "Labels display text. They collect no governed value."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/c_ServiceCatalogVariables.html
+    title: "Service catalog variables (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Service catalog variables capture and pass on information"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/t_CreateAVariableForACatalogItem.html
+    title: "Create a service catalog variable (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["gather information from users ordering a catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

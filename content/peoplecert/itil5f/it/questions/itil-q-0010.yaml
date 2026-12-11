@@ -1,0 +1,16 @@
+id: itil-q-0010
+exam: itil5f
+lang: it
+scenario: "Un fornitore software scompone le funzionalità in moduli selezionabili. Un acquirente aggiunge un modulo di supporto ma non quello di hosting, poi incolpa il fornitore quando l'hosting fallisce."
+question: "Quale affermazione spiega il problema di responsabilità?"
+options:
+  - { id: a, text: "La decomposizione rimuove ogni responsabilità del provider" }
+  - { id: b, text: "Quando parti di un'offerta sono ottenute separatamente, la relazione di servizio diventa complessa e la responsabilità per gli esiti deve essere governata esplicitamente tra i provider" }
+  - { id: c, text: "L'acquirente possiede da solo gli esiti una volta che i moduli sono selezionabili" }
+  - { id: d, text: "Le offerte di servizio richiedono un singolo provider per definizione" }
+explanation:
+  correct: "I componenti selezionabili dividono la fornitura tra più parti. La responsabilità per gli esiti richiede allora una governance esplicita tra i provider coinvolti."
+  wrong:
+    a: "I moduli selezionabili aumentano il bisogno di responsabilità chiara. Non la rimuovono."
+    c: "L'acquirente possiede la sua parte della relazione, ma le responsabilità dei provider per le loro parti restano."
+    d: "Le offerte possono combinare risorse di più provider. La governance rende possibile questo."

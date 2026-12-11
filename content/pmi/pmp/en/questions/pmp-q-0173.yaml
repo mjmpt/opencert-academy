@@ -1,0 +1,37 @@
+---
+id: pmp-q-0173
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data platform will process personal data in two countries with different retention laws. The compliance plan cites only the stricter rule globally."
+question: "Which compliance enablers are exercised?"
+options:
+  - { id: a, text: "Apply the strictest rule everywhere and stop analysis" }
+  - { id: b, text: "Defer to the hosting provider for compliance" }
+  - { id: c, text: "Measure compliance at audit only" }
+  - { id: d, text: "Confirm requirements per jurisdiction, classify categories, and determine approaches per category" }
+answer: [d]
+explanation:
+  correct: "Confirming requirements by jurisdiction, classifying them, and choosing methods per category is the compliance planning discipline. Blanket strictness may still miss category-specific duties."
+  wrong:
+    a: "Global strictest-rule copying can miss local duties and adds needless cost."
+    b: "Providers do not transfer accountability for the project compliance posture."
+    c: "Audit-only measurement finds breaches late."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

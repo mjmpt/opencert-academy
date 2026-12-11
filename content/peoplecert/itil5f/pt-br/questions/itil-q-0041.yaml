@@ -1,0 +1,16 @@
+id: itil-q-0041
+exam: itil5f
+lang: pt-br
+scenario: "Um patrocinador pergunta qual componente decide se um caso de uso arriscado de IA pode prosseguir em um serviço regulado."
+question: "Qual resposta se encaixa no sistema de valor? (Escolha uma.)"
+options:
+  - { id: a, text: "Princípios orientadores sozinhos decidem, governança é comentário" }
+  - { id: b, text: "Governança define políticas, limiares e escalonamento para tais decisões, informada por princípios e evidência de práticas e melhoria" }
+  - { id: c, text: "A cadeia de valor decide política por votação majoritária" }
+  - { id: d, text: "Práticas de gerenciamento definem o apetite organizacional por risco" }
+explanation:
+  correct: "Governança direciona e controla por meio de políticas e limiares. Princípios informam o julgamento, práticas fornecem evidência e melhoria aprende com resultados."
+  wrong:
+    a: "Princípios orientam, mas não autorizam. Autorização e limiares são trabalho de governança."
+    c: "Atividades da cadeia entregam e dão suporte. Elas não definem política."
+    d: "Apetite por risco é uma decisão de governança. Práticas operam dentro dele."

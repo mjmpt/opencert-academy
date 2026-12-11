@@ -1,0 +1,36 @@
+---
+id: pmp-q-0024
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A project manager takes over a demoralised team mid-flight. The team works hard but trusts no decisions."
+question: "Which two leadership actions rebuild momentum fastest? (Select two.)"
+options:
+  - { id: a, text: "Establish explicit expectations and show how work will be recognised" }
+  - { id: b, text: "Take all technical decisions personally to restore speed" }
+  - { id: c, text: "Represent the team upward on the constraints they face, with evidence" }
+  - { id: d, text: "Hold a social event and change nothing else" }
+answer: [a, c]
+explanation:
+  correct: "Expectations with recognition and upward representation of real constraints rebuild trust. Centralising decisions deepens distrust, and social events without structural change fade quickly."
+  wrong:
+    b: "Personal control confirms the distrust pattern."
+    d: "A social event alone changes no working conditions."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

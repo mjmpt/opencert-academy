@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0049
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Sent customer emails cannot be found later during a compliance search."
+question: "Which integration practice prevents the gap?"
+options:
+  - { id: a, text: "Personal inbox sending with manual summaries" }
+  - { id: b, text: "Bcc to a shared folder nobody reads" }
+  - { id: c, text: "Reconstructed threads at audit time" }
+  - { id: d, text: "Logged integrated email attached to contact and account timelines" }
+answer: [d]
+explanation:
+  correct: "Integrated logging attaches correspondence to records at send time, searchable when audits arrive."
+  wrong:
+    a: "Manual summaries omit attachments and exact wording auditors need."
+    b: "Unread folders are where evidence goes to be disputed."
+    c: "Reconstruction invents history instead of preserving it."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

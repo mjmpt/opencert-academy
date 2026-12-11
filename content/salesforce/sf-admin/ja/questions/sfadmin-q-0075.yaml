@@ -1,0 +1,16 @@
+id: sfadmin-q-0075
+exam: sf-admin
+lang: ja
+scenario: "検証数式は、Closed Won ディールで欠落したクローズ日値を検出しなければなりません。"
+question: "フィールド値が空白かどうかをテストする関数を入力してください: ____"
+options:
+  - { id: a, text: "ISBLANK" }
+  - { id: b, text: "LEN" }
+  - { id: c, text: "TODAY" }
+  - { id: d, text: "TEXT" }
+explanation:
+  correct: "ISBLANK は空白値に対して true を返します。これは数式における標準の欠落値テストです。"
+  wrong:
+    b: "LEN はテキスト長を測ります。ここでの型付きフィールドに対する空白テストではありません。"
+    c: "TODAY は現在の日付を返します。空白性をテストしません。"
+    d: "TEXT は値をテキストに変換します。空白をテストしません。"

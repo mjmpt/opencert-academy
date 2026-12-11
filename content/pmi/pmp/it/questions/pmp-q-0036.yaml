@@ -1,0 +1,16 @@
+id: pmp-q-0036
+exam: pmp
+lang: it
+scenario: "Un nuovo stakeholder compare a metà progetto: un'autorità regionale il cui consenso è ora richiesto dopo una modifica di ambito."
+question: "Qual è la prima azione di coinvolgimento? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aggiungerli alla lista di distribuzione" }
+  - { id: b, text: "Identificare e analizzare il nuovo stakeholder, poi adattare un approccio di coinvolgimento ai suoi bisogni e diritti decisionali" }
+  - { id: c, text: "Chiedere loro di aggiornarsi dal sito web del progetto" }
+  - { id: d, text: "Attendere la prossima riunione direttiva" }
+explanation:
+  correct: "I nuovi stakeholder devono essere identificati e analizzati, poi coinvolti deliberatamente. Le liste di distribuzione non coinvolgono diritti decisionali."
+  wrong:
+    a: "Le mailing list informano. Non allineano."
+    c: "I siti web non si adattano ai bisogni di un'autorità di consenso."
+    d: "Attendere rischia che il consenso arrivi come blocco tardivo."

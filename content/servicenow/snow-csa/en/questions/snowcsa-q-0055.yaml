@@ -1,0 +1,40 @@
+---
+id: snowcsa-q-0055
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A design note must name the parent task table that incident, problem, and change request extend."
+question: "Type the parent table name: ____"
+options:
+  - { id: a, text: "incident" }
+  - { id: b, text: "sys_user" }
+  - { id: c, text: "task" }
+  - { id: d, text: "cmdb_ci" }
+answer: [c]
+accept:
+  - "task"
+fold_case: true
+explanation:
+  correct: "Incident, Problem, and Change Request extend the task table and inherit its common fields."
+  wrong:
+    a: "incident is a child table, not the parent being asked for."
+    b: "sys_user holds user accounts and is referenced by caller fields."
+    d: "cmdb_ci is the configuration item parent class, not the task parent."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-relationships.html
+    title: "Table relationships (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create relationships between tables by extending tables"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-extension-and-classes.html
+    title: "Table extension and classes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Links the new table to the extending table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

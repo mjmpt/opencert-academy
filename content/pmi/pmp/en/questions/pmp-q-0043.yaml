@@ -1,0 +1,37 @@
+---
+id: pmp-q-0043
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two departments expect opposite go-live dates because each heard a different rumour at a corridor conversation."
+question: "Which alignment action resolves this fastest?"
+options:
+  - { id: a, text: "Ask the teams to compromise between the rumours" }
+  - { id: b, text: "Publish one agreed date with the reasoning and confirm receipt by both department heads" }
+  - { id: c, text: "Wait for the formal plan release" }
+  - { id: d, text: "Let each department plan to its own date" }
+answer: [b]
+explanation:
+  correct: "Facilitating alignment to one confirmed expectation removes the divergence. Rumour averages are still wrong."
+  wrong:
+    a: "Compromise between rumours lands on a date nobody promised."
+    c: "Formal releases lag corridor reality. Confirming directly is faster."
+    d: "Parallel dates guarantee collision."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,15 @@
+id: pmp-q-0190
+exam: pmp
+lang: it
+scenario: "Un comitato di programma riesamina il suo registro impedimenti con diciannove elementi aperti e nessuna priorità."
+question: "Quali due pratiche gestiscono al meglio gli impedimenti? (Ne scelga due.)"
+options:
+  - { id: a, text: "Elencare ogni fastidio con peso uguale" }
+  - { id: b, text: "Mantenere privato al team di consegna il registro" }
+  - { id: c, text: "Valutare l'impatto ed evidenziare i pochi impedimenti che minacciano gli obiettivi, con responsabili nominati di intervento" }
+  - { id: d, text: "Rivalutare gli impedimenti aperti con cadenza fissa e chiudere solo con rimozione verificata" }
+explanation:
+  correct: "Evidenziazione per impatto con responsabili più rivalutazione cadenzata è la disciplina. Elencazione a peso uguale e registri privati seppelliscono blocchi critici."
+  wrong:
+    a: "Il peso uguale nasconde i pochi critici."
+    b: "I registri privati impediscono collaborazione degli stakeholder alla risoluzione."

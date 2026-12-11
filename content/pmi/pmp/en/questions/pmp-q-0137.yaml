@@ -1,0 +1,37 @@
+---
+id: pmp-q-0137
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A three-point estimate gives optimistic 6, most likely 10, pessimistic 14 days."
+question: "What is the PERT expected duration?"
+options:
+  - { id: a, text: "12 days" }
+  - { id: b, text: "14 days" }
+  - { id: c, text: "Cannot estimate without resources" }
+  - { id: d, text: "10 days" }
+answer: [d]
+explanation:
+  correct: "PERT expected duration is (6 + 4x10 + 14) / 6 = 60/6 = 10 days. The symmetric spread returns the most-likely value here, and the most-likely input happens to equal the computed expectation."
+  wrong:
+    a: "12 would require weighting the pessimistic case double."
+    b: "14 is the pessimistic bound, not the expectation."
+    c: "Three-point estimating needs only the three inputs given here. The formula produces an expected duration without resource assignments."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

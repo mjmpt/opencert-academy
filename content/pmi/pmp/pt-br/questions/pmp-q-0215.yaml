@@ -1,0 +1,16 @@
+id: pmp-q-0215
+exam: pmp
+lang: pt-br
+scenario: "Uma disrupção geopolítica de suprimento dobra o preço de um componente fundamental. O caso de negócio ainda mostra margens saudáveis porque ninguém reavaliou o ambiente externo."
+question: "Qual cadeia de viabilizadores falhou?"
+options:
+  - { id: a, text: "Avaliar impacto apenas no encerramento" }
+  - { id: b, text: "Rever continuamente impactos do ambiente externo sobre escopo e backlog, com respostas priorizadas" }
+  - { id: c, text: "Pesquisar mudanças uma vez na iniciação" }
+  - { id: d, text: "Comunicar o novo preço ao patrocinador" }
+explanation:
+  correct: "Revisão contínua é explícita. Pesquisas únicas na iniciação não conseguem capturar choques de suprimento no meio do projeto."
+  wrong:
+    a: "Avaliar no encerramento é autópsia."
+    c: "A pesquisa na iniciação era válida então. A atualidade falhou."
+    d: "Comunicar sem repriorizar apenas anuncia a decadência."

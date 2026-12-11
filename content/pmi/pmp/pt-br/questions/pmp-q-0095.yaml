@@ -1,0 +1,16 @@
+id: pmp-q-0095
+exam: pmp
+lang: pt-br
+scenario: "As partes interessadas discordam sobre o que valor significa: finanças contam custo economizado, clínicos contam incidentes de segurança evitados, pacientes contam tempo de espera."
+question: "Qual viabilizador vem primeiro?"
+options:
+  - { id: a, text: "Adiar a definição para a revisão de benefícios no encerramento" }
+  - { id: b, text: "Identificar componentes de valor com as partes interessadas fundamentais, explicitando cada dimensão antes de priorizar" }
+  - { id: c, text: "Priorizar pela visão de finanças, porque dinheiro mede tudo" }
+  - { id: d, text: "Tirar a média silenciosa das três visões em uma pontuação" }
+explanation:
+  correct: "Componentes de valor precisam ser identificados primeiro com as partes interessadas. Priorizar sem componentes combinados é política com números anexados."
+  wrong:
+    a: "O encerramento é tarde demais para definir para o que se estava construindo."
+    c: "Valor só de finanças descarta resultados de segurança e experiência."
+    d: "Tirar a média silenciosa esconde conflitos que precisam ser negociados."

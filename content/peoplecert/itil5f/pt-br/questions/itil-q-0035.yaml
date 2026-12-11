@@ -1,0 +1,16 @@
+id: itil-q-0035
+exam: itil5f
+lang: pt-br
+scenario: "Durante a transição, verificações de prontidão encontram equipe de suporte não treinada e nenhum ensaio de reversão. O conselho de publicação precisa decidir."
+question: "Qual decisão segue a lógica do ciclo de vida? (Escolha uma.)"
+options:
+  - { id: a, text: "Prosseguir, porque transição é uma formalidade" }
+  - { id: b, text: "Atrasar ou limitar a transição até que as lacunas de prontidão se fechem, já que o propósito da transição é a introdução segura no uso real" }
+  - { id: c, text: "Mover as lacunas para o suporte e esperar que os consumidores não notem" }
+  - { id: d, text: "Cancelar as atividades de operar e entregar em vez disso" }
+explanation:
+  correct: "Transição existe para introduzir ofertas com segurança. Suporte não treinado e reversão não ensaiada são exatamente os riscos que as verificações de transição existem para capturar."
+  wrong:
+    a: "O pensamento de formalidade converte a transição em uma mudança de data e exporta risco aos consumidores."
+    c: "O suporte herda as lacunas se a transição as deixar passar. Esse é o modo de falha que a transição previne."
+    d: "Operação e entrega são o ponto do serviço. A prontidão as protege."

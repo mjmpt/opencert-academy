@@ -1,0 +1,16 @@
+id: pmp-q-0030
+exam: pmp
+lang: pt-br
+scenario: "A análise mostra que um regulador tem alto poder, mas baixo interesse, a menos que pacotes de evidência cheguem no cronograma legal. Um grupo de agricultores tem alto interesse e poder médio."
+question: "Qual adaptação está correta?"
+options:
+  - { id: a, text: "Ignorar o regulador até o dia da submissão" }
+  - { id: b, text: "Dar aos agricultores o pacote de submissão do regulador inalterado" }
+  - { id: c, text: "O mesmo boletim mensal aos dois" }
+  - { id: d, text: "Regulador: submissões agendadas de evidência no cronograma legal. Agricultores: sessões noturnas, mapas em linguagem simples e respostas antes da modelagem" }
+explanation:
+  correct: "Adaptar corresponde conteúdo, canal e timing à necessidade analisada. O regulador precisa de confiabilidade de cronograma. Os agricultores precisam de formatos acessíveis e respostas substantivas."
+  wrong:
+    a: "Submissões surpresa violam expectativas legais."
+    b: "Pacotes técnicos inalterados não servem a necessidades de linguagem simples."
+    c: "Boletins uniformes perdem as duas necessidades."

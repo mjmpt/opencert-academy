@@ -1,0 +1,37 @@
+---
+id: pmp-q-0161
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project has no agreed decision rights. Every dispute escalates to the sponsor, who becomes the bottleneck for routine choices."
+question: "Which governance enabler is missing?"
+options:
+  - { id: a, text: "Plan communication" }
+  - { id: b, text: "Develop a common vision" }
+  - { id: c, text: "Manage risks" }
+  - { id: d, text: "Define and establish project governance: structure, rules, procedures, reporting, ethics, and policies via organisational process assets" }
+answer: [d]
+explanation:
+  correct: "Establishing governance structures, rules, and escalation paths is the first Business Environment task. Bottleneck escalation signals its absence."
+  wrong:
+    a: "Communication plans do not assign decision rights."
+    b: "Vision aligns purpose, not authority."
+    c: "Risks need governance to be decided within."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

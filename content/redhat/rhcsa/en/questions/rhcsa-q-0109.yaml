@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0109
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A service was opened with firewall-cmd --add-service=https without --permanent. After reload it disappears."
+question: "Which configuration layer held the rule?"
+options:
+  - { id: a, text: "Permanent configuration" }
+  - { id: b, text: "Runtime configuration, discarded by reload in favour of permanent state" }
+  - { id: c, text: "The default zone file" }
+  - { id: d, text: "NetworkManager profile" }
+answer: [b]
+explanation:
+  correct: "Runtime-only additions live until reload or restart. Permanent additions survive reload by design."
+  wrong:
+    a: "Permanent rules persist through reload. This one vanished, proving runtime residence."
+    c: "Zone defaults are separate from runtime service additions."
+    d: "Connection profiles carry zone assignment, not service rule persistence."
+sources:
+  - url: https://firewalld.org/documentation/man-pages/firewall-cmd.html
+    title: "firewall-cmd manual (firewalld.org)"
+    checked: 2026-12-11
+    expect: ["manage the runtime and permanent configurations", "Print default zone"]
+  - url: https://firewalld.org/documentation/man-pages/firewalld.zone.html
+    title: "firewalld.zone manual (firewalld.org)"
+    checked: 2026-12-11
+    expect: ["A firewalld zone configuration file contains", "firewalld.zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

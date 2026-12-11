@@ -1,0 +1,16 @@
+id: pmp-q-0005
+exam: pmp
+lang: es
+scenario: "Una gerente de proyectos quiere evidencia de que una visión es realmente compartida antes de aprobar un cambio de diseño controvertido."
+question: "¿Cuál evidencia es la más fuerte? (Elija una.)"
+options:
+  - { id: a, text: "Las partes interesadas clave declaran independientemente la misma visión y la utilizan para justificar la misma decisión" }
+  - { id: b, text: "El patrocinador aprobó el presupuesto" }
+  - { id: c, text: "La visión aparece en el sitio web del proyecto" }
+  - { id: d, text: "La visión está impresa en la carta constitutiva del proyecto" }
+explanation:
+  correct: "Compartida significa que las partes interesadas pueden repetir y aplicar la visión consistentemente. El uso independiente y consistente es la evidencia."
+  wrong:
+    b: "La aprobación de financiamiento resuelve el dinero, no el significado."
+    c: "La publicación es distribución, no comprensión compartida."
+    d: "Una carta registra la intención. No prueba la compartición."

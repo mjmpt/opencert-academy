@@ -1,0 +1,16 @@
+id: pmp-q-0041
+exam: pmp
+lang: fr
+scenario: "Une partie prenante attend des exposés personnels hebdomadaires. Le projet peut offrir un tableau de bord et un forum mensuel. La partie prenante se sent rétrogradée et se désengage."
+question: "Quelle réponse aligne le mieux les attentes ?"
+options:
+  - { id: a, text: "Faciliter une discussion, expliquer la contrainte et convenir d'un niveau d'engagement qui satisfait toujours les besoins de décision de la partie prenante" }
+  - { id: b, text: "Escalader la demande de la partie prenante vers le commanditaire comme déraisonnable" }
+  - { id: c, text: "Cesser d'engager cette partie prenante" }
+  - { id: d, text: "Accepter l'exposé personnel quand même et le sauter en silence" }
+explanation:
+  correct: "L'alignement des attentes se négocie. Un niveau convenu et honnête qui sert les besoins de décision préserve l'engagement mieux que de fausses promesses."
+  wrong:
+    b: "Étiqueter des demandes déraisonnables évite la conversation d'alignement."
+    c: "Un désengagement abandonne une partie prenante dont le projet a toujours besoin."
+    d: "Un faux accord détruit la confiance quand il est découvert."

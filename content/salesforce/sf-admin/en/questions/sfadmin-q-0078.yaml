@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0078
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Support fears contract answers invented from partial knowledge during portal chats."
+question: "Which guardrail decision addresses the fear directly?"
+options:
+  - { id: a, text: "Answer contracts faster with shorter prompts" }
+  - { id: b, text: "Let the model decide confidence silently" }
+  - { id: c, text: "Hide escalation behind menus" }
+  - { id: d, text: "Exclude contract topics from v1 and ground included answers in approved data" }
+answer: [d]
+explanation:
+  correct: "Exclusions plus grounding bound behaviour by design. Confidence hoping is not a control."
+  wrong:
+    a: "Speed does not reduce invention risk on excluded legal content."
+    b: "Silent confidence decisions leave customers with wrong contract statements."
+    c: "Menu hiding delays escalation customers need on sensitive topics."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://www.salesforce.com/agentforce
+    title: "Agentforce (Salesforce)"
+    checked: 2026-12-11
+    expect: ["Agentforce", "autonomous"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,36 @@
+---
+id: cts4fi-q-0070
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-6.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A controlled payment run is being prepared."
+question: "Which two reviews protect disbursement integrity? (Select two.)"
+options:
+  - { id: a, text: "Proposal totals and exception list investigated before execution" }
+  - { id: b, text: "Payment blocks respected or released only after cause clearance" }
+  - { id: c, text: "Execution run blindly from parameter defaults" }
+  - { id: d, text: "Vendor bank masters assumed current without checks" }
+answer: [a, b]
+explanation:
+  correct: "Proposal review with exception handling and governed block release are the integrity controls before money moves."
+  wrong:
+    c: "Blind execution converts selection errors into payments."
+    d: "Stale recipient data creates media failures at scale."
+sources:
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
+    title: "Configuring the Payment Program (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Sending company codes", "tolerance days"]
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/executing-a-payment-run
+    title: "Executing a Payment Run (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["payment documents are created", "open items are cleared"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: itil-q-0033
+exam: itil5f
+lang: it
+scenario: "Un manager propone di saltare acquisire lasciando che i costruttori comprino strumenti con carte del team secondo necessità. I costi si frammentano e le revisioni di sicurezza non avvengono mai."
+question: "Quale governance del ciclo di vita si perde?"
+options:
+  - { id: a, text: "Nulla. Acquisire è burocrazia" }
+  - { id: b, text: "Acquisire governa l'ottenimento di capacità secondo specifica, inclusi controllo su fornitori, sicurezza e costi. Saltarlo scambia una piccola velocità con rischio incontrollato" }
+  - { id: c, text: "Costruire include competenza in legge sugli acquisti in ogni team" }
+  - { id: d, text: "La revisione di sicurezza appartiene solo a esercire" }
+explanation:
+  correct: "Acquisire esiste per ottenere le capacità giuste sotto controllo. Rimuoverlo frammenta la spesa e scavalca la governance su fornitori e sicurezza."
+  wrong:
+    a: "L'acquisto con carte del team nasconde il costo totale e salta la dovuta diligenza sui fornitori."
+    c: "Approvvigionamento e governance dei fornitori sono responsabilità di acquisire, non compiti laterali dei costruttori."
+    d: "I requisiti di sicurezza sono fissati in progettazione e applicati quando le capacità sono acquisite e costruite."

@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0076
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A UI action sets state to resolved, yet the resolution code policy never appears mandatory."
+question: "Which documented limit explains the behaviour?"
+options:
+  - { id: a, text: "Policies recheck on manual field changes, not on UI action changes" }
+  - { id: b, text: "UI actions disable all policies on the table permanently" }
+  - { id: c, text: "Mandatory actions only apply to fields in the first form section" }
+  - { id: d, text: "Resolved state is excluded from condition evaluation by default" }
+answer: [a]
+explanation:
+  correct: "Conditions are only rechecked if a user manually changes a field on the form."
+  wrong:
+    b: "UI actions do not disable policies. This path simply does not trigger recheck."
+    c: "Section position is not the documented recheck rule."
+    d: "State conditions evaluate normally on the manual path."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_CreateAUIPolicy.html
+    title: "Using UI policies (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Conditions are built with the condition builder"]
+  - url: https://www.servicenow.com/docs/r/xanadu/application-development/business-rules-classic/c_BusinessRules.html
+    title: "Classic Business rules (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["A business rule is a server-side script that runs when a record is displayed, inserted, updated, or deleted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

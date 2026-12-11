@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0065
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Child line items must follow access on their parent opportunity in a master detail design."
+question: "Type the relationship concept whose detail records inherit parent sharing: ____"
+options:
+  - { id: a, text: "Lookup" }
+  - { id: b, text: "Hierarchy" }
+  - { id: c, text: "Master detail" }
+  - { id: d, text: "Self join report" }
+answer: [c]
+explanation:
+  correct: "Master detail detail records inherit sharing and lifecycle from the master parent."
+  wrong:
+    a: "Lookups keep child sharing independent from the parent."
+    b: "Hierarchy fields link same object trees, not parent detail inheritance."
+    d: "Self join reports are reporting constructs, not sharing relationships."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/reports-dashboards-quick-look/learn-about-reports-and-dashboards
+    title: "Learn About Reports and Dashboards (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Learn About Reports and Dashboards", "running user"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

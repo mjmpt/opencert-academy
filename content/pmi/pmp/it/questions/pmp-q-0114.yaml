@@ -1,0 +1,16 @@
+id: pmp-q-0114
+exam: pmp
+lang: it
+scenario: "Un fornitore soddisfa ogni metrica contrattuale eppure l'esito di servizio delude perché le metriche misurano la risposta, non la qualità della risoluzione."
+question: "Quali azioni di approvvigionamento rispondono al meglio? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Terminare immediatamente senza prove" }
+  - { id: b, text: "Accettare le metriche come verità perché sono contrattuali" }
+  - { id: c, text: "Rimisurare più duramente le stesse metriche" }
+  - { id: d, text: "Verificare gli obiettivi dell'accordo rispetto agli esiti, valutare le prestazioni sulla qualità della risoluzione e emendare gli obiettivi tramite governance" }
+explanation:
+  correct: "Verificare gli obiettivi e valutare le prestazioni rispetto agli esiti reali espone i giochi sulle metriche. Le metriche contrattuali possono essere soddisfatte mentre gli obiettivi falliscono."
+  wrong:
+    a: "Terminare senza prove invita dispute."
+    b: "Le metriche contrattuali sono strumenti, non verità per definizione."
+    c: "Misurare più duramente metriche sbagliate approfondisce la distorsione."

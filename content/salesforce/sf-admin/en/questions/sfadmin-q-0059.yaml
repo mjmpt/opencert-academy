@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0059
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manager opens a shared pipeline report yet sees only their territory rows."
+question: "Which layer correctly explains the filtered view?"
+options:
+  - { id: a, text: "Record sharing governing rows despite folder access to the definition" }
+  - { id: b, text: "Folder access failing silently" }
+  - { id: c, text: "Report type missing territory fields" }
+  - { id: d, text: "Dashboard refresh timing" }
+answer: [a]
+explanation:
+  correct: "Folders share definitions. Sharing settings still decide which rows each viewer may see."
+  wrong:
+    b: "Folder access worked. The definition opened. Row visibility is a separate layer."
+    c: "Territory fields exist in rows. Visibility filtering happens through sharing."
+    d: "Refresh timing affects freshness, not territory row separation."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/reports-dashboards-quick-look/learn-about-reports-and-dashboards
+    title: "Learn About Reports and Dashboards (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Learn About Reports and Dashboards", "running user"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

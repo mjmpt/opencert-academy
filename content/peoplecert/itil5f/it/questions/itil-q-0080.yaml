@@ -1,0 +1,16 @@
+id: itil-q-0080
+exam: itil5f
+lang: it
+scenario: "Un caso dei benefici presumeva risparmi del 30 percento sui tempi di gestione. Nessuna baseline è stata registrata all'inizio del progetto, quindi la revisione dopo il progetto non può verificare l'affermazione."
+question: "Quale lezione del ciclo di vita deve essere catturata?"
+options:
+  - { id: a, text: "Le baseline appartengono solo agli audit finanziari" }
+  - { id: b, text: "I progetti devono registrare baseline sugli esiti di servizio all'inizio così esercizio ITIL e miglioramento continuo possono provare i benefici dopo il passaggio" }
+  - { id: c, text: "I benefici si presumono, mai si misurano" }
+  - { id: d, text: "La chiusura PRINCE2 sostituisce la revisione dei benefici" }
+explanation:
+  correct: "La prova dei benefici richiede una baseline precedente posseduta nell'esercizio del servizio. Senza di essa, le opinioni di chiusura non possono diventare evidenze."
+  wrong:
+    a: "Le baseline sono evidenze sugli esiti per decisioni continue di servizio, non solo artefatti di audit."
+    c: "I benefici presunti sono il modo in cui i casi deboli sopravvivono. La misurazione è il correttivo."
+    d: "La chiusura trasferisce la proprietà. La revisione dei benefici dopo verifica il caso."

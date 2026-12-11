@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0052
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Collections asks which customers are overdue today."
+question: "Which view answers fastest?"
+options:
+  - { id: a, text: "Vendor open item list" }
+  - { id: b, text: "Customer ageing by due date from open items" }
+  - { id: c, text: "Asset depreciation area list" }
+  - { id: d, text: "House bank determination ranks" }
+answer: [b]
+explanation:
+  correct: "Receivable ageing groups open customer items by due date for collection prioritisation."
+  wrong:
+    a: "Vendor lists track payables owed by the company."
+    c: "Asset areas value equipment, not customer exposure."
+    d: "Bank ranks order payment origins."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

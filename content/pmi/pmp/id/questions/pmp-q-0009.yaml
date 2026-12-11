@@ -1,0 +1,16 @@
+id: pmp-q-0009
+exam: pmp
+lang: id
+scenario: "Dua insinyur memperdebatkan pendekatan desain di setiap standup. Manajer mereka menghindari intervensi agar tim dapat self organize, tetapi tenggat melorot sementara argumen berulang setiap hari."
+question: "Apa yang harus dilakukan manajer proyek?"
+options:
+  - { id: a, text: "Identifikasi sumber konflik, analisis konteksnya, dan implementasikan strategi resolusi yang disepakati" }
+  - { id: b, text: "Hapus satu insinyur dari tim" }
+  - { id: c, text: "Eskalasi ke sponsor segera" }
+  - { id: d, text: "Tunggu lebih lama. Self organize menyelesaikan semua konflik" }
+explanation:
+  correct: "Mengelola konflik dimulai dengan mengidentifikasi sumber dan menganalisis konteks, lalu mengimplementasikan resolusi yang disepakati. Penghindaran membiarkan konflik mengonsumsi pengiriman."
+  wrong:
+    b: "Penghapusan sebelum diagnosis menghukum gejala dan dapat menghapus jawaban benar."
+    c: "Eskalasi segera melewatkan resolusi tingkat proyek yang dibutuhkan tugas."
+    d: "Self organize tetap membutuhkan manajemen konflik aktif ketika tenggat melorot."

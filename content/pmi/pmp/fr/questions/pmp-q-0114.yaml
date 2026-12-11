@@ -1,0 +1,16 @@
+id: pmp-q-0114
+exam: pmp
+lang: fr
+scenario: "Un fournisseur satisfait chaque métrique contractuelle et pourtant le résultat du service déçoit parce que les métriques mesurent la réponse, pas la qualité de la résolution."
+question: "Quelles actions d'approvisionnement répondent le mieux ?"
+options:
+  - { id: a, text: "Résilier immédiatement sans preuves" }
+  - { id: b, text: "Accepter les métriques comme vérité parce qu'elles sont contractuelles" }
+  - { id: c, text: "Remesurer plus durement les mêmes métriques" }
+  - { id: d, text: "Vérifier les objectifs de l'accord par rapport aux résultats, évaluer la performance sur la qualité de résolution et amender les cibles à travers la gouvernance" }
+explanation:
+  correct: "Vérifier des objectifs et évaluer la performance par rapport aux résultats réels expose un jeu avec les métriques. Des métriques contractuelles peuvent être satisfaites pendant que les objectifs échouent."
+  wrong:
+    a: "Une résiliation sans preuves invite une dispute."
+    b: "Des métriques contractuelles sont des instruments, pas une vérité par définition."
+    c: "Mesurer plus durement de mauvaises métriques approfondit la distorsion."

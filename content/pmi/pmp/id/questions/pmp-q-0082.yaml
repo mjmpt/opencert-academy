@@ -1,0 +1,16 @@
+id: pmp-q-0082
+exam: pmp
+lang: id
+scenario: "Manajer proyek menciptakan rencana terintegrasi sekali, indah, lalu tidak pernah meninjau ulang kesesuaian pendekatan saat komponen agile membuktikan ia membutuhkan kereta rilis predictive untuk kepatuhan."
+question: "Fasilitator mana gagal sepanjang waktu?"
+options:
+  - { id: a, text: "Nilai kebutuhan di inisiasi" }
+  - { id: b, text: "Estimasi upaya sekali" }
+  - { id: c, text: "Pelihara rencana terintegrasi, termasuk rekomendasi pendekatan, saat bukti berubah" }
+  - { id: d, text: "Ciptakan rencana manajemen proyek terintegrasi" }
+explanation:
+  correct: "Pemeliharaan mencakup meninjau ulang rekomendasi pendekatan ketika bukti berubah. Rencana statis meluruh."
+  wrong:
+    a: "Asesmen inisiasi diduga sehat saat itu."
+    b: "Menyegarkan estimasi bagian pemeliharaan, tetapi kesesuaian pendekatan adalah cacat skenario."
+    d: "Penciptaan dilakukan. Pemeliharaan tidak."

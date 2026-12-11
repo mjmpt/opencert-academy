@@ -1,0 +1,15 @@
+id: pmp-q-0210
+exam: pmp
+lang: fr
+scenario: "Un déploiement de système lié à une fusion touche deux cultures aux outils et au jargon différents."
+question: "Quelles deux actions soutiennent le mieux le changement organisationnel ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Imposer identiquement le flux du siège dès le premier jour partout" }
+  - { id: b, text: "Communiquer seulement depuis le bureau de programme en termes du siège" }
+  - { id: c, text: "Évaluer chaque culture et adapter le rythme de déploiement, le langage et les champions par site" }
+  - { id: d, text: "Évaluer l'impact par site et financer un soutien propre au site là où la charge diffère" }
+explanation:
+  correct: "Une évaluation de la culture par site plus un soutien fondé sur l'impact est le schéma facilitant. Une imposition uniforme et un langage limité au siège ignorent des différences évaluées."
+  wrong:
+    a: "Une imposition uniforme dès le premier jour maximise une variance de résistance."
+    b: "Des termes du siège manquent le sens local et la confiance."

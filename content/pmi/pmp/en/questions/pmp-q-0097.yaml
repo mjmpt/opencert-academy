@@ -1,0 +1,37 @@
+---
+id: pmp-q-0097
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A benefits dashboard exists but shows only project spend. The sponsor asks whether value is being delivered."
+question: "Which correction fits value-based delivery?"
+options:
+  - { id: a, text: "Verify the measurement system tracks benefits and outcomes, not only cost consumed" }
+  - { id: b, text: "Remove the dashboard to reduce confusion" }
+  - { id: c, text: "Report features completed as value" }
+  - { id: d, text: "Add spend by month for trend" }
+answer: [a]
+explanation:
+  correct: "Verifying a measurement system to track benefits means outcome measures beside cost. Spend-only reporting cannot answer the sponsor question."
+  wrong:
+    b: "Removing evidence worsens governance."
+    c: "Feature counts are outputs, not value."
+    d: "More spend trend still measures consumption."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

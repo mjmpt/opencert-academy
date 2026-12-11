@@ -1,0 +1,16 @@
+id: pmp-q-0138
+exam: pmp
+lang: de
+scenario: "Eine vorausschauende Komponente und eine agile Komponente teilen einen Freigabemeilenstein. Der Terminplan ignoriert den agilen Rhythmus und zeigt nur Phasenbalken."
+question: "Welcher Befähiger greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Behalten Sie zwei getrennte Terminpläne bei" }
+  - { id: b, text: "Planen Sie nur den vorausschauenden Teil" }
+  - { id: c, text: "Bereiten Sie einen Terminplan auf Grundlage des gewählten Entwicklungsansatzes pro Komponente vor, integriert an gemeinsamen Meilensteinen" }
+  - { id: d, text: "Zwingen Sie agile Arbeit zur Einheitlichkeit in Phasenbalken" }
+explanation:
+  correct: "Terminvorbereitung folgt dem gewählten Ansatz pro Komponente. Integration geschieht an gemeinsamen Meilensteinen und Abhängigkeiten und nicht durch einheitliche Formatierung."
+  wrong:
+    a: "Getrennte Terminpläne verbergen gemeinsame Meilensteine."
+    b: "Teilweise Terminpläne können keine Freigabe koordinieren."
+    d: "Einheitliche Balken stellen iterativen Rhythmus falsch dar."

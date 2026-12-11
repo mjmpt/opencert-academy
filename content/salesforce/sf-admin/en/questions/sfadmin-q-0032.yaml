@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0032
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Channel reports are fiction because origin is blank on a third of cases."
+question: "Which case design change restores the measure?"
+options:
+  - { id: a, text: "Remove origin reporting from dashboards" }
+  - { id: b, text: "Require origin at creation with sensible defaults" }
+  - { id: c, text: "Let agents type channel in subject lines" }
+  - { id: d, text: "Rebuild cases monthly from email" }
+answer: [b]
+explanation:
+  correct: "Required or defaulted origin at intake makes channel staffing data trustworthy."
+  wrong:
+    a: "Removing the report abandons staffing insight instead of fixing capture."
+    c: "Subject line typing fragments values and still gets skipped."
+    d: "Monthly rebuilds arrive too late and lose fidelity."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

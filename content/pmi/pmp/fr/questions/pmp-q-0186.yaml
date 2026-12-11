@@ -1,0 +1,16 @@
+id: pmp-q-0186
+exam: pmp
+lang: fr
+scenario: "Une file d'environnement de test bloque chaque équipe. Les développeurs perdent deux jours par cycle en attente. Le problème est soulevé dans les réunions quotidiennes depuis un mois sans action."
+question: "Quel facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Laisser les équipes se disputer les créneaux chaque jour" }
+  - { id: b, text: "Ajouter du temps de réunion quotidienne pour discuter des sentiments" }
+  - { id: c, text: "Évaluer l'impact des obstacles, les prioriser et les signaler, et appliquer une stratégie d'intervention pour les retirer ou les minimiser" }
+  - { id: d, text: "Attendre que l'équipe d'environnement le remarque" }
+explanation:
+  correct: "Retirer des obstacles exige une évaluation, une priorisation, un signalement et une intervention. Un mois de mentions en réunion quotidienne sans intervention est le mode d'échec."
+  wrong:
+    a: "Des disputes quotidiennes gaspillent la ressource rare."
+    b: "Une discussion sans stratégie d'intervention ne change rien."
+    d: "Remarquer n'est pas intervenir."

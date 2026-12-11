@@ -1,0 +1,16 @@
+id: pmp-q-0001
+exam: pmp
+lang: es
+scenario: "Un proyecto de programación hospitalaria tiene tres presentaciones en circulación. El patrocinador define el éxito como menos espacios vacíos, las gerencias de clínica como colas telefónicas más cortas y los cirujanos como tiempo de quirófano protegido. Una característica propuesta de reserva automática divide al grupo directivo."
+question: "¿Qué debe hacer primero la gerente del proyecto para desarrollar una visión común? (Elija una.)"
+options:
+  - { id: a, text: "Escriba una declaración de visión compartida única con las partes interesadas clave, pruébela contra decisiones pendientes y manténgala vigente cuando cambien las prioridades" }
+  - { id: b, text: "Adopte la presentación del patrocinador como la visión porque el patrocinador financia el proyecto" }
+  - { id: c, text: "Consulte a los equipos y promedie las tres definiciones en una oración de compromiso única" }
+  - { id: d, text: "Lance la característica de reserva y permita que el uso pruebe la visión" }
+explanation:
+  correct: "Una visión común se construye con las partes interesadas clave, se promueve, se mantiene vigente y se prueba contra decisiones en vivo. La propiedad compartida vence a una presentación de una sola parte o a un compromiso promediado."
+  wrong:
+    b: "La autoridad del patrocinador importa, pero una visión impuesta desde una presentación no es compartida y no guiará decisiones disputadas."
+    c: "Promediar definiciones oculta el conflicto en lugar de resolver qué significa éxito."
+    d: "Lanzar características antes de la alineación gasta dinero en una dirección controvertida."

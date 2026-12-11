@@ -1,0 +1,16 @@
+id: pmp-q-0104
+exam: pmp
+lang: id
+scenario: "Persyaratan tumbuh tiga puluh persen di tengah proyek, tetapi rencana sumber daya masih menunjukkan ukuran tim asli. Burnout dan cacat naik."
+question: "Respons fasilitator mana benar?"
+options:
+  - { id: a, text: "Rencanakan ulang sumber daya berdasarkan persyaratan revisi dan optimalkan ketersediaan terhadap permintaan baru" }
+  - { id: b, text: "Tuntut tim sama menyerap pertumbuhan diam diam" }
+  - { id: c, text: "Potong pengujian untuk lindungi tanggal" }
+  - { id: d, text: "Tunggu siklus perencanaan tahunan" }
+explanation:
+  correct: "Perencanaan sumber daya berkelanjutan: persyaratan revisi menuntut rencana sumber daya revisi dan optimisasi."
+  wrong:
+    b: "Penyerapan diam mengubah pertumbuhan menjadi kegagalan kualitas."
+    c: "Memotong pengujian melindungi tanggal dengan mengorbankan hasil."
+    d: "Siklus tahunan terlalu lambat untuk perubahan tengah proyek."

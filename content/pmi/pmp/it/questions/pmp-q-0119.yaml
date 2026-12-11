@@ -1,0 +1,16 @@
+id: pmp-q-0119
+exam: pmp
+lang: it
+scenario: "La contingenza sta in un unico fondo etichettato vario ed è spesa per aggiunte di ambito approvate casualmente. I rischi reali non hanno allora finanziamento."
+question: "Quale abilitante finanziario è violato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Anticipare sfide finanziarie future" }
+  - { id: b, text: "Quantificare rischio e allocazioni di contingenza e gestire le riserve per i loro rischi previsti" }
+  - { id: c, text: "Pianificare il reporting finanziario" }
+  - { id: d, text: "Analizzare i bisogni finanziari" }
+explanation:
+  correct: "La contingenza quantificata per rischio e gestita come riserve protegge il finanziamento dei rischi. La spesa casuale di ambito razzia la riserva."
+  wrong:
+    a: "L'anticipazione senza controllo delle riserve perde ancora il denaro."
+    c: "Il reporting mostra la razzia. La disciplina delle riserve la previene."
+    d: "L'analisi dei bisogni ha fissato il fondo. La governance di allocazione è il fallimento."

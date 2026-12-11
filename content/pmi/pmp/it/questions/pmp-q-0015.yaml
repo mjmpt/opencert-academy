@@ -1,0 +1,16 @@
+id: pmp-q-0015
+exam: pmp
+lang: it
+scenario: "Un conflitto è in realtà uno scontro di valori: il marketing promette una data di lancio che le prove ingegneristiche dicono essere non sicura. Gli animi si scaldano nella riunione direttiva."
+question: "Quale sequenza gestisce al meglio questo conflitto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Votare, indipendentemente dalle prove sulla sicurezza" }
+  - { id: b, text: "Scegliere silenziosamente la data ingegneristica e annunciarla" }
+  - { id: c, text: "Analizzare il contesto (prove, impegni, appetito per il rischio), facilitare una risoluzione concordata nella stanza e registrare la base della decisione" }
+  - { id: d, text: "Aggiornare finché gli animi si raffreddano, senza data" }
+explanation:
+  correct: "I conflitti di valori con prove sulla sicurezza richiedono analisi del contesto, accordo facilitato e base registrata. Scelte silenziose e voti senza prove falliscono entrambi."
+  wrong:
+    a: "Il voto a maggioranza non può sovrastare le prove sulla sicurezza."
+    b: "Le scelte silenziose distruggono la fiducia e possono violare impegni."
+    d: "Aggiornare senza una via rimanda solo la collisione."

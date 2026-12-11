@@ -1,0 +1,16 @@
+id: pmp-q-0075
+exam: pmp
+lang: it
+scenario: "I requisiti critici di informazione includono reporting di sostenibilità per diversi consegnabili. La bozza del piano integrato li omette del tutto."
+question: "Quale abilitante fu mancato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Mantenere il piano integrato" }
+  - { id: b, text: "Determinare requisiti critici di informazione come la sostenibilità" }
+  - { id: c, text: "Stimare lo sforzo di lavoro" }
+  - { id: d, text: "Raccomandare un approccio di sviluppo" }
+explanation:
+  correct: "Determinare requisiti critici di informazione, inclusa esplicitamente la sostenibilità nell'ECO 2026, appartiene alla pianificazione integrata dall'inizio."
+  wrong:
+    a: "Il mantenimento non può recuperare requisiti mai determinati."
+    c: "Le stime vengono dopo. Requisiti di informazione mancanti corrompono la base del piano."
+    d: "La scelta di approccio conta, ma il difetto dello scenario è bisogno di informazione omesso."

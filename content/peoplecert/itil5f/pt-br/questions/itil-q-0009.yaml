@@ -1,0 +1,16 @@
+id: itil-q-0009
+exam: itil5f
+lang: pt-br
+scenario: "Um provedor de instalações concede a um cliente acesso a sistemas de reserva, entrega passes impressos na recepção e realiza sessões de treinamento para a equipe do local. Um revisor precisa classificar cada elemento."
+question: "Qual classificação está correta? (Escolha uma.)"
+options:
+  - { id: a, text: "Os três são ferramentas internas sem significado de serviço" }
+  - { id: b, text: "Acesso a recursos, transferência de bens e ações de serviço são os três tipos de interação que uma oferta de serviço pode combinar" }
+  - { id: c, text: "Treinamento está fora de qualquer oferta de serviço por definição" }
+  - { id: d, text: "Passes impressos são o próprio serviço" }
+explanation:
+  correct: "Interações de serviço combinam ações de serviço, transferência de bens e acesso a recursos. O cenário contém um de cada."
+  wrong:
+    a: "Cada elemento participa da relação de serviço. Nenhum é sem significado."
+    c: "Treinamento é uma ação de serviço quando faz parte do que o provedor faz pelo consumidor."
+    d: "Um passe é um bem transferido durante a interação. O serviço é o valor possibilitado, e não o cartão."

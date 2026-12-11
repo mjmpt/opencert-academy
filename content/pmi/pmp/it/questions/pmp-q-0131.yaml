@@ -1,0 +1,15 @@
+id: pmp-q-0131
+exam: pmp
+lang: it
+scenario: "Una review di qualità riprogetta l'assurance per una piattaforma di pagamenti."
+question: "Quali due azioni pianificano e ottimizzano al meglio la qualità? (Ne scelga due.)"
+options:
+  - { id: a, text: "Ispezionare solo gli output finali" }
+  - { id: b, text: "Baseline del tasso di fuga dei difetti e del costo della qualità prima di cambiare i processi" }
+  - { id: c, text: "Spostare il rilevamento a monte con controlli automatizzati in costruzione mantenendo gate di release indipendenti" }
+  - { id: d, text: "Rimuovere i gate di release per accelerare la consegna" }
+explanation:
+  correct: "Baseline di costo e tasso di fuga più rilevamento automatizzato a monte con gate indipendenti ottimizza l'economia della qualità. Rimuovere i gate e ispezionare solo alla fine massimizzano il costo delle fughe."
+  wrong:
+    a: "L'ispezione solo finale rileva al punto più costoso."
+    d: "La rimozione dei gate esporta difetti ai clienti."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0032
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After two kept promises on compensation answers, farmers raise flood concerns in workshops instead of through the local press. Attendance by decision makers improves."
+question: "Which enabler is demonstrated?"
+options:
+  - { id: a, text: "Build trust and influence stakeholders to accomplish project objectives" }
+  - { id: b, text: "Analyse stakeholders" }
+  - { id: c, text: "Categorise stakeholders" }
+  - { id: d, text: "Plan communication" }
+answer: [a]
+explanation:
+  correct: "Trust built through kept promises is influencing stakeholders toward project objectives. Behaviour change (raising concerns directly) is the evidence."
+  wrong:
+    b: "Analysis was earlier groundwork. The scenario shows its payoff: trust in action."
+    c: "Categorisation is classification. This is influence achieved."
+    d: "Communication planning supports it, but trust is the named enabler."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

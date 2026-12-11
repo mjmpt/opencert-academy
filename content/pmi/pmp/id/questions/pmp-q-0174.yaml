@@ -1,0 +1,16 @@
+id: pmp-q-0174
+exam: pmp
+lang: id
+scenario: "Pemasok mengusulkan menangani langkah proses berbahaya tanpa izin yang diketahui proyek wajib. Jadwal mengasumsikan tanggal mulai mereka."
+question: "Tindakan kepatuhan mana dibutuhkan sekarang?"
+options:
+  - { id: a, text: "Mulai pekerjaan dan regularisasi izin retrospektif" }
+  - { id: b, text: "Transfer tanggung jawab izin dalam surel" }
+  - { id: c, text: "Tentukan ancaman kepatuhan, analisis konsekuensi ketidakpatuhan, dan sepakati pendekatan korektif sebelum pekerjaan mulai" }
+  - { id: d, text: "Terima jaminan pemasok dan lanjutkan" }
+explanation:
+  correct: "Manajemen kepatuhan mencakup penentuan ancaman, analisis konsekuensi, dan pendekatan disepakati sebelum eksekusi. Memulai pekerjaan tak berizin adalah ketidakpatuhan berdasarkan jadwal."
+  wrong:
+    a: "Regularisasi retrospektif tetap melanggar periode tugas."
+    b: "Transfer surel tidak memindahkan akuntabilitas statutori."
+    d: "Jaminan tanpa izin tidak mengubah apa pun secara legal."

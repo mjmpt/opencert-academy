@@ -1,0 +1,16 @@
+id: pmp-q-0151
+exam: pmp
+lang: es
+scenario: "Los artefactos se adaptan perfectamente en la planificación: conjunto mínimo, formatos correctos. A mitad del proyecto, una demanda regulatoria vuelve obsoleta la mitad del conjunto."
+question: "¿Qué habilitador responde? (Elija una.)"
+options:
+  - { id: a, text: "Deje de mantener artefactos bajo presión" }
+  - { id: b, text: "Evalúe continuamente la eficacia de la gestión de artefactos y vuelva a adaptar cuando cambien las necesidades" }
+  - { id: c, text: "Defienda la adaptación original como disciplina" }
+  - { id: d, text: "Añada los artefactos regulatorios informalmente en correo" }
+explanation:
+  correct: "Evaluar continuamente la eficacia de artefactos es explícito. Adaptar es una decisión viva, no un fósil del momento de planificación."
+  wrong:
+    a: "Abandonar bajo presión destruye la evidencia de estado."
+    c: "Defender conjuntos obsoletos sacrifica el cumplimiento."
+    d: "Los artefactos informales en correo fracasan en accesibilidad y auditoría."

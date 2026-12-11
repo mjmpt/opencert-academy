@@ -1,0 +1,17 @@
+---
+id: itil-q-0075
+exam: itil5f
+lang: fr
+scenario: "Une équipe produit soutient qu'ITIL doit être abandonné, car DevOps possède maintenant la fourniture. Le responsable de service demande un avis de conseil avant la prochaine ronde de planification."
+question: "Quel avis s'aligne sur ITIL (Version 5) ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "DevOps remplace entièrement ITIL" }
+  - { id: b, text: "ITIL et DevOps se complètent : le retour et l'automatisation de DevOps à l'intérieur d'un cycle de vie gouverné pour les résultats de service" }
+  - { id: c, text: "ITIL interdit les pratiques DevOps" }
+  - { id: d, text: "Un seul cadre peut opérer par organisation" }
+explanation:
+  correct: "Les cadres sont complémentaires dans le cycle de vie des produits et des services. DevOps fournit un retour rapide et prouvé. ITIL fournit la gouvernance, les objectifs et les pratiques de service."
+  wrong:
+    a: "La rhétorique de remplacement ignore la responsabilité opérationnelle que la seule vitesse de fourniture ne fournit pas."
+    c: "ITIL accueille les manières de travailler DevOps à l'intérieur de la gestion de services."
+    d: "Des cadres complémentaires coexistent couramment lorsque chacun fait son travail."

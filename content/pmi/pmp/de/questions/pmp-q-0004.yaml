@@ -1,0 +1,16 @@
+id: pmp-q-0004
+exam: pmp
+lang: de
+scenario: "Eine Programmvision existiert auf Papier, aber Lieferantenpartner beschreiben das Projektziel in einer gemeinsamen Planungssitzung in genau entgegengesetzten Worten."
+question: "Welcher Befähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ein größerer Lenkungsausschuss" }
+  - { id: b, text: "Die gemeinsame Vision so zu fördern, dass Partner sie konsistent wiederholen und nutzen können" }
+  - { id: c, text: "Eine neue Vertragsklausel" }
+  - { id: d, text: "Detailliertere technische Spezifikationen" }
+explanation:
+  correct: "Die gemeinsame Vision mit wichtigen Stakeholdern, einschließlich Partnern, zu fördern ist ein expliziter Befähiger. Nicht ausgerichtete Partnerbeschreibungen zeigen, dass die Förderung versagte."
+  wrong:
+    a: "Die Ausschussgröße schafft kein gemeinsames Verständnis."
+    c: "Verträge regeln Pflichten. Sie ersetzen keine geförderte gemeinsame Vision."
+    d: "Spezifikationen beschreiben das Produkt. Die Lücke ist Zielausrichtung."

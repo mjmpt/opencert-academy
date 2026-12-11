@@ -1,0 +1,16 @@
+id: pmp-q-0017
+exam: pmp
+lang: fr
+scenario: "Un fournisseur et l'équipe interne disputent qui possède un test d'intégration raté. Les deux contrats assignent les tests à l'autre partie."
+question: "Quelle étape de gestion résout la source ?"
+options:
+  - { id: a, text: "Laisser l'intégration échouer jusqu'à ce qu'un côté cède" }
+  - { id: b, text: "Ajouter une marge de temps et ne rien dire" }
+  - { id: c, text: "Escalader au juridique avant toute discussion" }
+  - { id: d, text: "Analyser le contexte contractuel, convenir d'une stratégie de résolution et consigner des responsabilités amendées avec les deux parties" }
+explanation:
+  correct: "L'analyse de la source montre une lacune de responsabilité contractuelle. Une stratégie de résolution convenue et consignée fixe la propriété pour l'avenir."
+  wrong:
+    a: "Des échecs comme levier gaspillent la fenêtre de livraison."
+    b: "Une marge cache la lacune jusqu'à ce que le prochain test échoue."
+    c: "Une escalade juridique avant une tentative de résolution commerciale durcit prématurément les positions."

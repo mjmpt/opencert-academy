@@ -1,0 +1,15 @@
+id: pmp-q-0014
+exam: pmp
+lang: pt-br
+scenario: "Um gerente de projeto reconstrói o tratamento de conflitos após um lançamento falhado. A equipe quer menos discussões repetidas."
+question: "Quais duas ações melhor estabelecem esse ambiente? (Escolha duas.)"
+options:
+  - { id: a, text: "Banir o desacordo nas reuniões de entrega" }
+  - { id: b, text: "Encaminhar toda disputa ao patrocinador" }
+  - { id: c, text: "Combinar e publicar regras básicas comuns para desacordos e decisões" }
+  - { id: d, text: "Rodiziar um facilitador para reuniões contenciosas e registrar itens não resolvidos, com donos" }
+explanation:
+  correct: "Regras básicas mais tratamento facilitado, com donos registrados, criam o ambiente que os viabilizadores descrevem. Banir o desacordo suprime sinal, e encaminhar tudo para cima sobrecarrega o patrocinador."
+  wrong:
+    a: "Banir o desacordo esconde problemas até eles explodirem."
+    b: "Encaminhar ao patrocinador é lento demais para conflito rotineiro."

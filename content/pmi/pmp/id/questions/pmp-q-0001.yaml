@@ -1,0 +1,16 @@
+id: pmp-q-0001
+exam: pmp
+lang: id
+scenario: "Proyek penjadwalan rumah sakit memiliki tiga deck slide beredar. Sponsor mendefinisikan keberhasilan sebagai lebih sedikit slot kosong, manajer klinik sebagai antrean telepon lebih singkat, dan dokter bedah sebagai waktu operasi terlindungi. Fitur pemesanan mandiri yang diusulkan membagi kelompok pengarah."
+question: "Apa yang harus dilakukan manajer proyek terlebih dulu untuk mengembangkan visi bersama?"
+options:
+  - { id: a, text: "Tulis satu pernyataan visi bersama dengan pemangku kepentingan kunci, uji terhadap keputusan tertunda, dan jaga tetap terkini saat prioritas bergeser" }
+  - { id: b, text: "Adopsi deck sponsor sebagai visi karena sponsor mendanai proyek" }
+  - { id: c, text: "Jajak pendapat tim dan rata ratakan tiga definisi menjadi satu kalimat kompromi" }
+  - { id: d, text: "Luncurkan fitur pemesanan dan biarkan penggunaan membuktikan visi" }
+explanation:
+  correct: "Visi bersama dibangun dengan pemangku kepentingan kunci, dipromosikan, dijaga terkini, dan diuji terhadap keputusan nyata. Kepemilikan bersama mengalahkan deck satu pihak atau kompromi rata rata."
+  wrong:
+    b: "Kewenangan sponsor penting, tetapi visi dipaksakan dari satu deck tidak bersama dan tidak akan mengarahkan keputusan diperdebatkan."
+    c: "Merata ratakan definisi menyembunyikan konflik bukan menyelesaikan arti keberhasilan."
+    d: "Meluncurkan fitur sebelum keselarasan membelanjakan uang pada arah diperdebatkan."

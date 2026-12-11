@@ -1,0 +1,16 @@
+id: pmp-q-0004
+exam: pmp
+lang: it
+scenario: "Una visione di programma esiste sulla carta, ma i partner fornitori descrivono l'obiettivo del progetto in termini diametralmente opposti durante una sessione congiunta di pianificazione."
+question: "Quale abilitante manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Un comitato direttivo più grande" }
+  - { id: b, text: "Promuovere la visione condivisa così che i partner possano ripeterla e usarla coerentemente" }
+  - { id: c, text: "Una nuova clausola contrattuale" }
+  - { id: d, text: "Specifiche tecniche più dettagliate" }
+explanation:
+  correct: "Promuovere la visione condivisa con gli stakeholder chiave, partner inclusi, è un abilitante esplicito. Descrizioni dei partner disallineate mostrano che la promozione è fallita."
+  wrong:
+    a: "La dimensione del comitato non crea comprensione condivisa."
+    c: "I contratti governano gli obblighi. Non sostituiscono una visione comune promossa."
+    d: "Le specifiche descrivono il prodotto. La lacuna è allineamento sull'obiettivo."

@@ -1,0 +1,15 @@
+id: pmp-q-0024
+exam: pmp
+lang: es
+scenario: "Una gerente de proyectos asume un equipo desmoralizado en pleno vuelo. El equipo trabaja duro pero no confía en ninguna decisión."
+question: "¿Qué dos acciones de liderazgo reconstruyen más rápido el impulso? (Elija dos.)"
+options:
+  - { id: a, text: "Establezca expectativas explícitas y muestre cómo se reconocerá el trabajo" }
+  - { id: b, text: "Asuma personalmente todas las decisiones técnicas para restaurar la velocidad" }
+  - { id: c, text: "Represente al equipo hacia arriba sobre las restricciones que enfrenta, con evidencia" }
+  - { id: d, text: "Celebre un evento social y no cambie nada más" }
+explanation:
+  correct: "Las expectativas con reconocimiento y la representación ascendente de restricciones reales reconstruyen la confianza. Centralizar las decisiones profundiza la desconfianza y los eventos sociales sin cambio estructural se desvanecen rápido."
+  wrong:
+    b: "El control personal confirma el patrón de desconfianza."
+    d: "Un evento social solo no cambia ninguna condición de trabajo."

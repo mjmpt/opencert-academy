@@ -1,0 +1,16 @@
+id: pmp-q-0042
+exam: pmp
+lang: fr
+scenario: "Une coordinatrice de projet junior bénéficierait d'un mentorat d'une partie prenante senior qui connaît les opérations hospitalières. Le responsable y voit une valeur d'engagement."
+question: "Quel facteur facilitant d'alignement des attentes ceci utilise-t-il ?"
+options:
+  - { id: a, text: "Identifier les attentes des parties prenantes" }
+  - { id: b, text: "Faciliter des discussions pour aligner les attentes" }
+  - { id: c, text: "Organiser des occasions de mentorat et agir sur elles" }
+  - { id: d, text: "Classer les parties prenantes" }
+explanation:
+  correct: "Agir sur des occasions de mentorat est un facteur facilitant explicite sous l'alignement des attentes des parties prenantes, qui bâtit ensemble capacité et rapport."
+  wrong:
+    a: "Les attentes étaient déjà comprises. L'acte est développemental."
+    b: "La discussion aligne les attentes. Le mentorat bâtit la capacité."
+    d: "La catégorisation est un travail préparatoire antérieur. L'acte du scénario est le mentorat."

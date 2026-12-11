@@ -1,0 +1,16 @@
+id: pmp-q-0195
+exam: pmp
+lang: pt-br
+scenario: "Um risco tem probabilidade 0,3 e impacto 200.000. Outro tem probabilidade 0,9 e impacto 50.000. A equipe financia o segundo primeiro porque ele parece provável."
+question: "Qual análise está correta?"
+options:
+  - { id: a, text: "Financiar igualmente" }
+  - { id: b, text: "Financiar o provável. Probabilidade domina" }
+  - { id: c, text: "Valor monetário esperado: 60.000 contra 45.000. O risco severo e mais raro carrega exposição maior e merece atenção prioritária" }
+  - { id: d, text: "Ignorar ambos, são palpites" }
+explanation:
+  correct: "O VME compara valores esperados: 0,3 x 200.000 = 60.000 supera 0,9 x 50.000 = 45.000. Exposição, e não apenas probabilidade, prioriza."
+  wrong:
+    a: "Financiar igualmente ignora diferenças de exposição."
+    b: "Ranquear só por probabilidade ordena mal a perda esperada."
+    d: "Exposição quantificada tem qualidade para decisão mesmo com incerteza."

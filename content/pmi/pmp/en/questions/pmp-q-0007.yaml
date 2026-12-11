@@ -1,0 +1,37 @@
+---
+id: pmp-q-0007
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A vision statement is perfectly shared and perfectly wrong: clinic demand has moved to telehealth, but every stakeholder still repeats the in-person scheduling vision from launch."
+question: "What should the project manager do?"
+options:
+  - { id: a, text: "Let alignment decay quietly and follow demand informally" }
+  - { id: b, text: "Defend the vision because alignment is achieved" }
+  - { id: c, text: "Keep the vision current by revisiting it against changed demand, even though that temporarily unsettles alignment" }
+  - { id: d, text: "Measure telehealth under the old vision metrics" }
+answer: [c]
+explanation:
+  correct: "Keep the vision current is an explicit enabler. Alignment to an outdated vision is a liability, so the manager revisits it against current demand."
+  wrong:
+    a: "Informal drift loses the shared steering benefit entirely."
+    b: "Defending stale alignment locks the project to yesterday's problem."
+    d: "Old metrics would mislabel telehealth success as failure."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

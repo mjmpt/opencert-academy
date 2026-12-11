@@ -1,0 +1,16 @@
+id: pmp-q-0117
+exam: pmp
+lang: pt-br
+scenario: "O trabalho mostra CPI 0,89 e SPI 0,89 no quinto mês, em um orçamento de 400.000 (EV 170.000, AC 190.000)."
+question: "Qual é a leitura correta destas variações?"
+options:
+  - { id: a, text: "Acima do custo (CV negativo) e atrás do cronograma (SV negativo); a esta eficiência, a previsão estoura" }
+  - { id: b, text: "No rumo porque o EV é positivo" }
+  - { id: c, text: "Apenas o cronograma importa, a variação de custo é ruído" }
+  - { id: d, text: "Adiante do cronograma e abaixo do orçamento" }
+explanation:
+  correct: "CV é EV menos AC igual a menos 20.000. SV é EV menos PV (190.000 planejados) igual a menos 20.000. As duas variações são adversas, e o CPI de 0,89 prevê estouro."
+  wrong:
+    b: "EV positivo sozinho nada diz sobre eficiência."
+    c: "Variação de custo é um sinal primário de previsão."
+    d: "Os dois índices abaixo de 1,0 significam acima do custo e atrás."

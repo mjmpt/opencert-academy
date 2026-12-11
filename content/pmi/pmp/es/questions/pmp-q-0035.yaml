@@ -1,0 +1,16 @@
+id: pmp-q-0035
+exam: pmp
+lang: es
+scenario: "Dos grupos de partes interesadas exigen diseños opuestos, cada uno con fundamentos legítimos. El objetivo del proyecto puede satisfacer a uno por completo o a ambos parcialmente."
+question: "¿Qué acción de compromiso encaja con el ECO? (Elija una.)"
+options:
+  - { id: a, text: "Escale sin análisis al patrocinador" }
+  - { id: b, text: "Elija al grupo más ruidoso e informe al otro" }
+  - { id: c, text: "Optimice la alineación entre necesidades de partes interesadas, expectativas y objetivos del proyecto con una compensación explícita" }
+  - { id: d, text: "Aplace la decisión hasta que emerja naturalmente un consenso" }
+explanation:
+  correct: "Optimizar la alineación es negociación explícita contra objetivos. Una compensación documentada vence a la política de volumen, a la deriva o a la escalada ciega."
+  wrong:
+    a: "Escalar sin la compensación mapeada desperdicia el juicio del patrocinador."
+    b: "El ruido no es legitimidad."
+    d: "El consenso natural sobre demandas opuestas no emerge."

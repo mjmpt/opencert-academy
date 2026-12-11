@@ -1,0 +1,15 @@
+id: pmp-q-0150
+exam: pmp
+lang: es
+scenario: "Una revisión de estado debe conciliar afirmaciones en conflicto de entrega, finanzas y proveedores."
+question: "¿Qué dos prácticas evalúan mejor el estado? (Elija dos.)"
+options:
+  - { id: a, text: "Informe el promedio de afirmaciones en conflicto" }
+  - { id: b, text: "Permita que cada fuente informe por separado a la gobernanza" }
+  - { id: c, text: "Concilie métricas entre fuentes e investigue divergencias antes de informar" }
+  - { id: d, text: "Evalúe el avance actual contra los objetivos de línea base con evidencia" }
+explanation:
+  correct: "La conciliación más la evaluación del avance basada en evidencia es la disciplina de evaluación. Promediar conflictos e informes paralelos ocultan la divergencia a quienes deciden."
+  wrong:
+    a: "Promediar números falsos y verdaderos produce un número erróneo confiado."
+    b: "Los informes paralelos obligan a la gobernanza a arbitrar sin análisis."

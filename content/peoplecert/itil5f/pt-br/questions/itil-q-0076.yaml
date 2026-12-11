@@ -1,0 +1,16 @@
+id: itil-q-0076
+exam: itil5f
+lang: pt-br
+scenario: "A evidência do pipeline (testes automatizados, revisões, histórico de implantação) é apresentada à autoridade de mudança em vez de formulários de assinatura. A qualidade de auditoria melhora e o tempo de entrega cai."
+question: "Qual encaixe é demonstrado? (Escolha uma.)"
+options:
+  - { id: a, text: "A habilitação de mudanças ITIL consumindo evidência do pipeline DevOps para decisões mais rápidas e governadas" }
+  - { id: b, text: "Eliminação da governança de mudanças" }
+  - { id: c, text: "Gerenciamento de incidentes sendo dono das implantações" }
+  - { id: d, text: "Gestão de problemas aprovando publicações" }
+explanation:
+  correct: "A habilitação de mudanças usa evidência do pipeline para julgar risco e autorizar na velocidade da entrega mantendo a qualidade de auditoria."
+  wrong:
+    b: "Autorização baseada em evidência é a governança operando, e não governança removida."
+    c: "Incidentes restauram o serviço. Eles não são donos das decisões de publicação."
+    d: "Gestão de problemas investiga causas. Ela não aprova publicações."

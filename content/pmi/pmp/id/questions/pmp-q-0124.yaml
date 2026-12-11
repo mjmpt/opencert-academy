@@ -1,0 +1,16 @@
+id: pmp-q-0124
+exam: pmp
+lang: id
+scenario: "Pelacakan belanja hanya direncanakan di akhir fase. Kebocoran biaya berjalan empat bulan sebelum checkpoint pertama melihatnya."
+question: "Fasilitator mana gagal?"
+options:
+  - { id: a, text: "Rencanakan pelacakan belanja sepanjang siklus hidup proyek" }
+  - { id: b, text: "Analisis kebutuhan keuangan" }
+  - { id: c, text: "Rencanakan pelaporan keuangan di penutupan" }
+  - { id: d, text: "Kelola cadangan" }
+explanation:
+  correct: "Pelacakan sepanjang siklus hidup adalah eksplisit. Checkpoint hanya akhir menjamin deteksi terlambat."
+  wrong:
+    b: "Analisis kebutuhan menetapkan pendanaan. Ritme pelacakan gagal."
+    c: "Pelaporan penutupan adalah arkeologi."
+    d: "Cadangan utuh. Kebocoran tak terlihat."

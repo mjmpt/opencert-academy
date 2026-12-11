@@ -1,0 +1,16 @@
+id: itil-q-0003
+exam: itil5f
+lang: pt-br
+scenario: "Um modelo de chamado pede ao analista que nomeie o termo para o que um serviço possibilita ao consumidor fazer, em oposição a quão confiavelmente ele o faz."
+question: "Digite o termo para o que o serviço possibilita ao consumidor fazer: ____"
+options:
+  - { id: a, text: "Warranty" }
+  - { id: b, text: "Utility" }
+  - { id: c, text: "Output" }
+  - { id: d, text: "Sponsor" }
+explanation:
+  correct: "Utility descreve a adequação ligada ao que o serviço possibilita e às restrições que ele remove."
+  wrong:
+    a: "Warranty descreve garantia de desempenho, e não o que é possibilitado."
+    c: "Um output é um entregável tangível ou intangível produzido. A questão pede a qualidade de possibilitar."
+    d: "Um sponsor é um papel que autoriza investimento. Ele não é uma qualidade de serviço."

@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0028
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An agent puts internal handling detail into the comments field and callers complain."
+question: "Which field choice was wrong?"
+options:
+  - { id: a, text: "Comments face the caller, while work notes record internal handling" }
+  - { id: b, text: "Work notes face the caller, while comments are internal only" }
+  - { id: c, text: "Both fields are visible to callers, so the text should have been shorter" }
+  - { id: d, text: "Neither field is stored, so the complaint must be about a notification" }
+answer: [a]
+explanation:
+  correct: "Comments are caller visible updates. Internal operational detail belongs in work notes."
+  wrong:
+    b: "The audiences are reversed in this option."
+    c: "Both fields are stored with different audiences. Length is not the issue."
+    d: "Both fields persist on the record and appear in audit history."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/visual-task-boards/r_TaskCards.html
+    title: "Working with VTB cards (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Visual Task Board task cards can represent a personal task"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-relationships.html
+    title: "Table relationships (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create relationships between tables by extending tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

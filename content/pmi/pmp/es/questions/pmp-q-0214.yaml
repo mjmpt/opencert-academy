@@ -1,0 +1,16 @@
+id: pmp-q-0214
+exam: pmp
+lang: es
+scenario: "Un competidor lanza un equivalente más barato. Los pronósticos de demanda para el producto del proyecto caen marcadamente dentro de un mes."
+question: "¿Qué respuesta habilitadora es correcta? (Elija una.)"
+options:
+  - { id: a, text: "Recorte toda la calidad para igualar el precio" }
+  - { id: b, text: "Espere la revisión estratégica anual" }
+  - { id: c, text: "Evalúe el impacto de mercado en alcance y cartera, priorice opciones de respuesta y revise continuamente cuando el mercado se mueva" }
+  - { id: d, text: "Continúe el alcance original sin cambios" }
+explanation:
+  correct: "Evaluar el impacto del cambio externo de mercado y priorizar la cartera es el habilitador explícito. El alcance sin cambios hacia un mercado movido destruye la credibilidad del caso de valor."
+  wrong:
+    a: "Recortar calidad corre hacia el fondo sin análisis."
+    b: "La cadencia anual pierde el movimiento mensual de mercado."
+    d: "El alcance sin cambios supone que el mercado se quedó quieto."

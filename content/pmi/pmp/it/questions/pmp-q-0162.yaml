@@ -1,0 +1,15 @@
+id: pmp-q-0162
+exam: pmp
+lang: it
+scenario: "La governance esiste sulla carta ma non contiene metriche di successo né soglie di escalation. Le review narrano attività mentre il progetto deriva."
+question: "Quali due elementi di governance sono assenti? (Ne scelga due.)"
+options:
+  - { id: a, text: "Un comitato direttivo più grande" }
+  - { id: b, text: "Liste di compiti più dettagliate" }
+  - { id: c, text: "Metriche di successo definite per il progetto" }
+  - { id: d, text: "Vie e soglie di escalation usando atti dei processi aziendali" }
+explanation:
+  correct: "Metriche di successo e soglie di escalation sono abilitanti espliciti di governance. Comitati più grandi e liste più lunghe non creano governance decisionale."
+  wrong:
+    a: "La dimensione del comitato non definisce successo né escalation."
+    b: "Il dettaglio dei compiti è gestione della consegna, non progettazione di governance."

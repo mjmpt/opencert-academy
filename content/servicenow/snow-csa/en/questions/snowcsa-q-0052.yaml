@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0052
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A status topic works in web chat but fails for test users arriving from a team messaging channel."
+question: "What should the administrator conclude?"
+options:
+  - { id: a, text: "Messaging channels cannot run Virtual Agent topics at all" }
+  - { id: b, text: "The topic must be rebuilt separately for each channel from scratch" }
+  - { id: c, text: "Topics proven in one channel need proving in every live channel because identities and context differ" }
+  - { id: d, text: "Web chat success guarantees messaging success by platform design" }
+answer: [c]
+explanation:
+  correct: "Channel identity resolution differs, so each live channel needs test user proof."
+  wrong:
+    a: "Messaging integrations are supported channel surfaces for Virtual Agent."
+    b: "Topics are channel tested and configured. Identity behaviour is the variable, not a full rebuild."
+    d: "Platform design requires per channel testing precisely because contexts differ."
+sources:
+  - url: https://www.servicenow.com/docs/r/conversational-interfaces/virtual-agent/create-virtual-agent-topic.html
+    title: "Creating a Virtual Agent topic (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create and modify Virtual Agent topics"]
+  - url: https://www.servicenow.com/docs/r/it-service-management/now-assist-for-it-service-management-itsm/itsm-va-prebuilt-topics.html
+    title: "ITSM Virtual Agent prebuilt topics (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Check the status of your IT ticket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

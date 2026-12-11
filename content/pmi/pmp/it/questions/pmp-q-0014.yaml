@@ -1,0 +1,15 @@
+id: pmp-q-0014
+exam: pmp
+lang: it
+scenario: "Un responsabile del progetto ricostruisce la gestione dei conflitti dopo un lancio fallito. Il team vuole meno argomenti ripetuti."
+question: "Quali due azioni stabiliscono al meglio tale ambiente? (Ne scelga due.)"
+options:
+  - { id: a, text: "Vietare il disaccordo nelle riunioni di consegna" }
+  - { id: b, text: "Instradare ogni disputa allo sponsor" }
+  - { id: c, text: "Concordare e pubblicare regole di base comuni per disaccordo e decisioni" }
+  - { id: d, text: "Ruotare un facilitatore per le riunioni contenziose e registrare gli elementi irrisolti con responsabili" }
+explanation:
+  correct: "Regole di base più gestione facilitata con responsabili registrati creano l'ambiente che gli abilitanti descrivono. Vietare il disaccordo sopprime il segnale e instradare tutto verso l'alto sovraccarica lo sponsor."
+  wrong:
+    a: "Vietare il disaccordo nasconde i problemi finché esplodono."
+    b: "L'instradamento allo sponsor è troppo lento per conflitti di routine."

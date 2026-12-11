@@ -1,0 +1,16 @@
+id: sfadmin-q-0066
+exam: sf-admin
+lang: ja
+scenario: "担当者は、順序どおりに質問を尋ねる画面を通してデータ入力へ案内されなければなりません。"
+question: "対話型ガイド付き入力に合うフローの型はどれですか？ (1 つ選択)"
+options:
+  - { id: a, text: "Record triggered flow" }
+  - { id: b, text: "Scheduled autolaunched flow" }
+  - { id: c, text: "インターフェースのないサブフロー" }
+  - { id: d, text: "Screen flow" }
+explanation:
+  correct: "画面フローは表示と入力画面を通してユーザーと対話します。"
+  wrong:
+    a: "レコードトリガー フローは、ユーザー対話画面なしに保存へ反応します。"
+    b: "スケジュール自動起動フローは時間で実行され、ガイド付き入力では実行されません。"
+    c: "サブフローは他のフローから呼び出され、直接のユーザー ガイダンスを示しません。"

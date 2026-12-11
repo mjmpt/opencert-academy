@@ -1,0 +1,16 @@
+id: pmp-q-0130
+exam: pmp
+lang: it
+scenario: "Una release passa i test interni ma manca uno standard obbligatorio di accessibilità. Segue esposizione legale."
+question: "Quale abilitante di qualità affronta la conformità agli standard? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Condurre review continue" }
+  - { id: b, text: "Implementare il miglioramento continuo" }
+  - { id: c, text: "Aiutare a garantire la conformità regolamentare dentro il piano qualità" }
+  - { id: d, text: "Gestire il costo della qualità" }
+explanation:
+  correct: "Garantire la conformità regolamentare è un abilitante esplicito di qualità. I mandati di accessibilità sono requisiti di conformità, non preferenze."
+  wrong:
+    a: "Le review rilevano. L'assurance di conformità richiede standard incorporati nel piano."
+    b: "I cicli di miglioramento seguono costantemente i fallimenti di conformità."
+    d: "Il tracciamento dei costi non assicura la conformità."

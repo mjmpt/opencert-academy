@@ -1,0 +1,15 @@
+id: pmp-q-0190
+exam: pmp
+lang: pt-br
+scenario: "Um conselho de programa revê seu log de impedimentos, com dezenove itens abertos e nenhuma prioridade."
+question: "Quais duas práticas melhor gerenciam impedimentos? (Escolha duas.)"
+options:
+  - { id: a, text: "Listar todo incômodo com peso igual" }
+  - { id: b, text: "Manter o log privado à equipe de entrega" }
+  - { id: c, text: "Avaliar o impacto e destacar os poucos impedimentos que ameaçam objetivos, com donos de intervenção nomeados" }
+  - { id: d, text: "Reavaliar impedimentos abertos em cadência fixa e encerrar apenas com remoção verificada" }
+explanation:
+  correct: "Destaque baseado em impacto, com donos, mais reavaliação cadenciada é a disciplina. Listar com peso igual e logs privados enterram bloqueios críticos."
+  wrong:
+    a: "Peso igual esconde os poucos críticos."
+    b: "Logs privados impedem a colaboração das partes interessadas na resolução."

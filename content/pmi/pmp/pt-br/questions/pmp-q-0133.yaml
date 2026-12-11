@@ -1,0 +1,16 @@
+id: pmp-q-0133
+exam: pmp
+lang: pt-br
+scenario: "Revisões contínuas de qualidade acontecem, mas as saídas da revisão são comentários no chat, sem acompanhamento, donos ou verificação de correções."
+question: "Qual conclusão de viabilizador é necessária?"
+options:
+  - { id: a, text: "Planejar processos de qualidade de novo" }
+  - { id: b, text: "Reunir mais requisitos" }
+  - { id: c, text: "Relatar qualidade apenas ao patrocinador" }
+  - { id: d, text: "Executar o plano de gestão da qualidade: revisões com achados acompanhados, donos e encerramento verificado" }
+explanation:
+  correct: "Executar o plano significa que revisões produzem encerramento acompanhado e verificado. Comentários no chat não são gestão da qualidade."
+  wrong:
+    a: "Planejar foi feito. A disciplina de execução falta."
+    b: "Requisitos existiam. O acompanhamento falhou."
+    c: "Relatar ao patrocinador sem encerramento é teatro."

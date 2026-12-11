@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0037
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A template variable for a renamed incident field ships blank text in every email."
+question: "What is the correct fix and prevention?"
+options:
+  - { id: a, text: "Rename the field back in production so the template works again" }
+  - { id: b, text: "Replace variables with typed text in each email definition" }
+  - { id: c, text: "Disable the notification until callers stop reporting blanks" }
+  - { id: d, text: "Validate template variables against current table fields and review templates after schema changes" }
+answer: [d]
+explanation:
+  correct: "Variables map to column names on the notification table path. Schema renames break templates silently."
+  wrong:
+    a: "Renaming production fields to suit a template reverses the dependency and risks wider breakage."
+    b: "Hard coded text loses per record values and multiplies maintenance."
+    c: "Disabling the notification removes the process communication instead of repairing its contract."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_CreateANotification.html
+    title: "Create an email notification (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["notification recipients must have the appropriate notification"]
+  - url: https://www.servicenow.com/docs/r/platform-security/r_EmailLogs.html
+    title: "System email log and mailboxes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Every notification email that the instance creates or receives is recorded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

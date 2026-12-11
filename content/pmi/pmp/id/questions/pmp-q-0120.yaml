@@ -1,0 +1,16 @@
+id: pmp-q-0120
+exam: pmp
+lang: id
+scenario: "Keuangan meminta paket perkiraan bulanan menunjukkan belanja sampai hari ini, biaya dikomitmenkan, dan komentar varians. Tim mengirim rekening bank."
+question: "Fasilitator mana hilang?"
+options:
+  - { id: a, text: "Rencanakan pelaporan keuangan selaras kebutuhan tata kelola" }
+  - { id: b, text: "Analisis kebutuhan keuangan" }
+  - { id: c, text: "Kelola cadangan" }
+  - { id: d, text: "Pantau variasi" }
+explanation:
+  correct: "Merencanakan pelaporan keuangan adalah eksplisit. Rekening adalah data mentah, bukan pelaporan tata kelola."
+  wrong:
+    b: "Kebutuhan didanai. Format pelaporan adalah cacatnya."
+    c: "Cadangan ada tetapi tidak dilaporkan dalam bentuk keputusan."
+    d: "Variasi tidak dapat dipantau dari rekening mentah saja."

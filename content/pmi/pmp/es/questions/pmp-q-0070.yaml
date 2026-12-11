@@ -1,0 +1,16 @@
+id: pmp-q-0070
+exam: pmp
+lang: es
+scenario: "Una gerente de proyectos informa a partes interesadas nuevas sobre dónde se publican las decisiones, qué foros importan y cómo plantear preocupaciones."
+question: "¿Qué habilitador es este? (Elija una.)"
+options:
+  - { id: a, text: "Gestionar conflictos" }
+  - { id: b, text: "Alinear expectativas de partes interesadas" }
+  - { id: c, text: "Apoyar los procesos de informes y gobernanza" }
+  - { id: d, text: "Desarrollar una visión común" }
+explanation:
+  correct: "Apoyar los procesos de informes y gobernanza incluye dar a las partes interesadas conocimiento de trabajo de foros, registros y rutas de escalada."
+  wrong:
+    a: "El manejo de conflictos es una tarea distinta de Personas."
+    b: "La alineación de expectativas trata de resultados. Esto es mecánica de gobernanza."
+    d: "La alineación de visión trata del propósito. Esto es alfabetización de procesos."

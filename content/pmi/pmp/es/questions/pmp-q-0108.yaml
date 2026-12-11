@@ -1,0 +1,16 @@
+id: pmp-q-0108
+exam: pmp
+lang: es
+scenario: "Los requisitos son volátiles y el proveedor no puede conocer las cantidades finales. La gerente propone un contrato a precio fijo para todo el alcance."
+question: "¿Qué lógica de selección de contratos aplica? (Elija una.)"
+options:
+  - { id: a, text: "Precio fijo siempre, para transferir todo el riesgo" }
+  - { id: b, text: "Seleccione tipos de contrato que coincidan con la incertidumbre: precio fijo donde el alcance es estable, tiempo y materiales o costo reembolsable donde las cantidades evolucionan, con controles por tipo" }
+  - { id: c, text: "Costo más con ningún techo" }
+  - { id: d, text: "Evite contratos y compre ad hoc" }
+explanation:
+  correct: "Seleccionar tipos de contrato preferidos significa igualar la asignación de riesgos con la certeza del alcance. El precio fijo sobre alcance volátil fabrica disputas o precios inflados."
+  wrong:
+    a: "La transferencia total de riesgo sobre un alcance inestable se valora punitivamente o se litiga."
+    c: "El costo más sin techo elimina la disciplina de costo."
+    d: "Comprar ad hoc pierde palanca y protección."

@@ -1,0 +1,17 @@
+---
+id: itil-q-0030
+exam: itil5f
+lang: fr
+scenario: "La découverte produit un rapport riche d'enseignements, mais la conception part d'une démonstration d'éditeur au lieu des conclusions. Six mois plus tard, le service résout un problème que les utilisateurs n'ont jamais signalé."
+question: "Quelle discipline du cycle de vie a été brisée ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Les extrants de découvrir doivent informer la conception. Sauter ce lien résout des problèmes supposés au lieu de résultats découverts" }
+  - { id: b, text: "Construire doit toujours précéder découvrir" }
+  - { id: c, text: "La qualité de la conception est indépendante des conclusions de la découverte" }
+  - { id: d, text: "Les signalements des utilisateurs sont sans rapport avec les activités du cycle de vie" }
+explanation:
+  correct: "Découvrir alimente la conception. Lorsque le lien se brise, l'effort cible des problèmes inventés et les résultats déçoivent."
+  wrong:
+    b: "Construire avant de comprendre la demande inverse la logique du cycle de vie."
+    c: "La conception dépend de la preuve découverte, même si les activités itèrent."
+    d: "La preuve des utilisateurs est un intrant central de la découverte et de la conception."

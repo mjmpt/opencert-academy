@@ -1,0 +1,16 @@
+id: pmp-q-0087
+exam: pmp
+lang: pt-br
+scenario: "Uma decomposição de escopo para um sistema de clínica para no nível de departamento. Estimativas de trabalho nessa altitude são inúteis."
+question: "Qual viabilizador está incompleto?"
+options:
+  - { id: a, text: "Gerenciar compras" }
+  - { id: b, text: "Decompor o escopo em componentes gerenciáveis" }
+  - { id: c, text: "Definir o escopo" }
+  - { id: d, text: "Obter acordo" }
+explanation:
+  correct: "Decompor o escopo até componentes gerenciáveis e estimáveis é o viabilizador. Caixas em nível de departamento não podem ser estimadas nem designadas."
+  wrong:
+    a: "Compras seguem a definição gerenciável de escopo."
+    c: "A definição aconteceu amplamente. A profundidade da decomposição é a lacuna."
+    d: "Acordar um escopo vago acorda vaguidão."

@@ -1,0 +1,16 @@
+id: pmp-q-0106
+exam: pmp
+lang: de
+scenario: "Ein Plan listet Kopfzahlen, aber keine Fähigkeiten. Die Arbeit braucht Cloud Netzwerk Spezialisten und das Team ist generalistisch."
+question: "Welche Planungseingabe fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Nur ein schnellerer Einstellungsprozess" }
+  - { id: b, text: "Überstundenbudget" }
+  - { id: c, text: "Ressourcenanforderungen definiert nach Fähigkeit und nicht nur nach Kopfzahl" }
+  - { id: d, text: "Mehr Kopfzahl jeder Fähigkeit" }
+explanation:
+  correct: "Ressourcen auf Grundlage der Anforderungen zu definieren umfasst Fähigkeitsprofile. Kopfzahl ohne Fähigkeiten ist eine Planungsillusion."
+  wrong:
+    a: "Geschwindigkeit falscher Einstellung besetzt weiterhin falsch."
+    b: "Überstunden schaffen fehlendes Fachwissen nicht."
+    d: "Kopfzahl falscher Fähigkeit liefert Spezialistenarbeit nicht."

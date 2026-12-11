@@ -1,0 +1,16 @@
+id: pmp-q-0214
+exam: pmp
+lang: id
+scenario: "Pesaing meluncurkan setara lebih murah. Perkiraan permintaan produk proyek turun tajam dalam sebulan."
+question: "Respons fasilitator mana benar?"
+options:
+  - { id: a, text: "Potong semua kualitas agar cocok harga" }
+  - { id: b, text: "Tunggu tinjauan strategi tahunan" }
+  - { id: c, text: "Nilai dampak pasar pada lingkup dan backlog, prioritaskan opsi respons, dan tinjau berkelanjutan saat pasar bergerak" }
+  - { id: d, text: "Lanjutkan lingkup asli tak berubah" }
+explanation:
+  correct: "Asesmen perubahan pasar eksternal dan prioritisasi backlog adalah fasilitator eksplisit. Lingkup tak berubah ke pasar bergerak menghancurkan kredibilitas kasus nilai."
+  wrong:
+    a: "Potongan kualitas berlomba ke bawah tanpa analisis."
+    b: "Irama tahunan melewatkan gerakan pasar bulanan."
+    d: "Lingkup tak berubah mengasumsikan pasar diam."

@@ -1,0 +1,16 @@
+id: pmp-q-0092
+exam: pmp
+lang: pt-br
+scenario: "Benefícios foram previstos na aprovação: 20 por cento de tempo de manuseio economizado. Ninguém construiu uma forma de medir o tempo de manuseio antes ou depois."
+question: "Qual viabilizador está faltando?"
+options:
+  - { id: a, text: "Verificar se um sistema de mensuração está implantado para acompanhar benefícios" }
+  - { id: b, text: "Identificar componentes de valor" }
+  - { id: c, text: "Avaliar oportunidades de entregar valor incrementalmente" }
+  - { id: d, text: "Examinar o valor de negócio ao longo do projeto" }
+explanation:
+  correct: "Verificar o sistema de mensuração de benefícios é explícito. Sem baselines e instrumentos, benefícios previstos são infalsificáveis."
+  wrong:
+    b: "Componentes podem ter sido identificados. A lacuna é a mensuração."
+    c: "Chances incrementais precisam de mensuração para provar."
+    d: "Examinar ao longo do projeto precisa de instrumentos para examinar."

@@ -1,0 +1,16 @@
+id: itil-q-0050
+exam: itil5f
+lang: pt-br
+scenario: "Durante o desenho, uma equipe produz um documento descrevendo exatamente o que o novo serviço deve fazer e um protótipo funcional para testá-lo. Um revisor precisa nomear os dois artefatos."
+question: "Qual par está correto? (Escolha uma.)"
+options:
+  - { id: a, text: "Incidente e evento" }
+  - { id: b, text: "Especificação de produto e protótipo de produto" }
+  - { id: c, text: "Problema e erro conhecido" }
+  - { id: d, text: "Publicação e teste" }
+explanation:
+  correct: "O trabalho de desenho define a especificação do produto e a prova com um protótipo antes que a construção completa se comprometa."
+  wrong:
+    a: "Incidentes e eventos pertencem à operação. Nada está real no cenário."
+    c: "Problemas e erros conhecidos descrevem padrões de falha. Eles não são artefatos de desenho."
+    d: "Publicação e teste acontecem depois no ciclo de vida."

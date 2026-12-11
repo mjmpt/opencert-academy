@@ -1,0 +1,16 @@
+id: pmp-q-0179
+exam: pmp
+lang: fr
+scenario: "Une demande de changement arrive par courriel au responsable de projet sans analyse d'impact. Le responsable l'approuve verbalement dans un couloir."
+question: "Quel facteur facilitant de contrôle des changements a été enfreint ?"
+options:
+  - { id: a, text: "Mettre en œuvre rapidement les changements approuvés" }
+  - { id: b, text: "Exécuter le processus de contrôle des changements : évaluer l'impact, obtenir une approbation appropriée et consigner la décision" }
+  - { id: c, text: "Communiquer le statut des changements proposés" }
+  - { id: d, text: "Mettre à jour la documentation après la mise en œuvre" }
+explanation:
+  correct: "Exécuter le processus de contrôle des changements est le premier facteur. Une approbation de couloir contourne l'évaluation d'impact et l'autorité consignée."
+  wrong:
+    a: "La vitesse de mise en œuvre ne légitime pas un contournement."
+    c: "Communiquer un changement non évalué répand le défaut."
+    d: "Documenter après coup consigne un fait accompli."

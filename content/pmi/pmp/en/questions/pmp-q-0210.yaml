@@ -1,0 +1,36 @@
+---
+id: pmp-q-0210
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-7]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A merger-related system rollout affects two cultures with different tools and jargon."
+question: "Which two actions best support organisational change? (Select two.)"
+options:
+  - { id: a, text: "Impose headquarters workflow identically on day one everywhere" }
+  - { id: b, text: "Communicate only from the programme office in headquarters terms" }
+  - { id: c, text: "Assess each culture and adapt rollout pacing, language, and champions per site" }
+  - { id: d, text: "Evaluate impact per site and fund site-specific support where burden differs" }
+answer: [c, d]
+explanation:
+  correct: "Culture assessment per site plus impact-based support is the enabler pattern. Uniform imposition and headquarters-only language ignore assessed differences."
+  wrong:
+    a: "Uniform day-one imposition maximises resistance variance."
+    b: "Headquarters terms miss local meaning and trust."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

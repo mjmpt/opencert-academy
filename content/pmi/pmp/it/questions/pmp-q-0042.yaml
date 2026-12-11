@@ -1,0 +1,16 @@
+id: pmp-q-0042
+exam: pmp
+lang: it
+scenario: "Un coordinatore junior di progetto potrebbe beneficiare del mentoring da parte di uno stakeholder senior che conosce le operazioni ospedaliere. Il responsabile vede valore di coinvolgimento in questo."
+question: "Quale abilitante per allineare le aspettative usa questo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Identificare le aspettative degli stakeholder" }
+  - { id: b, text: "Facilitare discussioni per allineare le aspettative" }
+  - { id: c, text: "Organizzare e agire sulle opportunità di mentoring" }
+  - { id: d, text: "Categorizzare gli stakeholder" }
+explanation:
+  correct: "Agire sulle opportunità di mentoring è un abilitante esplicito sotto l'allineamento delle aspettative degli stakeholder, costruendo insieme capacità e rapporto."
+  wrong:
+    a: "Le aspettative erano già comprese. L'atto è di sviluppo."
+    b: "La discussione allinea le aspettative. Il mentoring costruisce capacità."
+    d: "La categorizzazione è lavoro preparatorio anticipato. L'atto dello scenario è mentoring."

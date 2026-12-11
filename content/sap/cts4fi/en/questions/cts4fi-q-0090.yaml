@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0090
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A production hall built over eight months completes and must become a building asset."
+question: "Which process capitalises the accumulated project costs?"
+options:
+  - { id: a, text: "Expensing accumulated project costs to a regular G/L account" }
+  - { id: b, text: "Posting depreciation before the hall is complete" }
+  - { id: c, text: "Settlement transferring accumulated AuC costs into the final asset" }
+  - { id: d, text: "Listing the project in a List Viewer report" }
+answer: [c]
+explanation:
+  correct: "Settlement transfers accumulated costs from investment orders or work breakdown elements into asset records upon completion, deciding depreciation commencement."
+  wrong:
+    a: "Expensing would lose capitalisation of a completed building asset."
+    b: "Depreciation follows capitalisation, so it cannot precede settlement correctly."
+    d: "Reports display values but do not capitalise accumulated investment."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

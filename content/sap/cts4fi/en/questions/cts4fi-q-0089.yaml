@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0089
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-8.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The tax area for machinery must use higher percentages under tax concession rules."
+question: "Which key type expresses this policy?"
+options:
+  - { id: a, text: "Special depreciation with tax based percentage and staggered parameters" }
+  - { id: b, text: "Ordinary straight line depreciation for book valuation" }
+  - { id: c, text: "Unit of production depreciation by quantity consumed" }
+  - { id: d, text: "Unplanned depreciation for damage events" }
+answer: [a]
+explanation:
+  correct: "Special tax based depreciation allows percentage and staggered rates, which suits tax valuation areas distinct from ordinary book keys."
+  wrong:
+    b: "Ordinary keys express planned wear for book valuation purposes."
+    c: "Unit of production keys charge by usage quantity, not tax percentages."
+    d: "Unplanned keys handle exceptional impairment circumstances."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-how-depreciation-areas-post-to-the-general-ledger
+    title: "Defining How Depreciation Areas Post to the GL (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["does not post any values to FI", "Depreciation is always posted on a periodic basis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

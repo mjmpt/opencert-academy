@@ -1,0 +1,36 @@
+---
+id: pmp-q-0088
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A project must reset scope after three months of drift between the sponsor and delivery team."
+question: "Which two scope actions rebuild control? (Select two.)"
+options:
+  - { id: a, text: "Restate defined scope in outcome terms with inclusions and exclusions" }
+  - { id: b, text: "Re-obtain stakeholder agreement on the restated scope before re-baselining" }
+  - { id: c, text: "Add every requested feature to end arguments" }
+  - { id: d, text: "Freeze scope by refusing all change requests forever" }
+answer: [a, b]
+explanation:
+  correct: "Restated definition plus renewed agreement rebuilds the scope baseline. Adding everything ends debate by destroying control, and permanent freeze blocks legitimate change."
+  wrong:
+    c: "Adding everything is creep institutionalised."
+    d: "Forever freeze prevents necessary adaptation."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

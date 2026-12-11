@@ -1,0 +1,15 @@
+id: pmp-q-0006
+exam: pmp
+lang: es
+scenario: "Un grupo directivo debe refrescar una visión obsoleta antes de una compra importante. Las partes interesadas están ocupadas y son escépticas a los talleres."
+question: "¿Qué dos acciones desarrollan mejor una visión común aquí? (Elija dos.)"
+options:
+  - { id: a, text: "Pregunte a cada parte interesada clave cómo se ve el éxito en sus propios términos y aflore las diferencias" }
+  - { id: b, text: "Permita que el equipo de compras escriba la visión en solitario" }
+  - { id: c, text: "Redacte una visión de una oración desde decisiones recientes y pruébela en la sala" }
+  - { id: d, text: "Envíe un documento de visión de cuarenta páginas para aprobación silenciosa" }
+explanation:
+  correct: "Probar un borrador contra decisiones en vivo y aflorar el significado de cada parte interesada son los habilitadores centrales. La aprobación colectiva silenciosa y la autoría estrecha no crean comprensión compartida."
+  wrong:
+    b: "La autoría estrecha reproduce el problema de la presentación única."
+    d: "La aprobación silenciosa crea cumplimiento en papel, no compromiso."

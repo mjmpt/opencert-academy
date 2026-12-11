@@ -1,0 +1,37 @@
+---
+id: pmp-q-0206
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Continuous improvement is claimed, but the improvement register has no entries for two quarters while defects repeat."
+question: "Which enabler signal is failing?"
+options:
+  - { id: a, text: "Wait for audit findings" }
+  - { id: b, text: "Delegate improvement to quality audits only" }
+  - { id: c, text: "Continually utilize lessons learned and update processes and assets as evidence arrives" }
+  - { id: d, text: "Improve processes annually" }
+answer: [c]
+explanation:
+  correct: "Continuous improvement is continuous. Empty registers during repeating defects show the utilization loop is broken."
+  wrong:
+    a: "Audits are episodic and lagging."
+    b: "Quality audits contribute. They do not replace lesson utilization."
+    d: "Annual cycles miss in-quarter learning."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

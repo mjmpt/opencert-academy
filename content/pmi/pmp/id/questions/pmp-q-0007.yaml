@@ -1,0 +1,16 @@
+id: pmp-q-0007
+exam: pmp
+lang: id
+scenario: "Pernyataan visi sepenuhnya bersama dan sepenuhnya salah: permintaan klinik telah bergerak ke telehealth, tetapi setiap pemangku kepentingan masih mengulang visi penjadwalan tatap muka dari peluncuran."
+question: "Apa yang harus dilakukan manajer proyek?"
+options:
+  - { id: a, text: "Biarkan keselarasan meluruh diam diam dan ikuti permintaan secara informal" }
+  - { id: b, text: "Bela visi karena keselarasan tercapai" }
+  - { id: c, text: "Jaga visi terkini dengan meninjaunya terhadap permintaan berubah, meski itu sementara mengguncang keselarasan" }
+  - { id: d, text: "Ukur telehealth di bawah metrik visi lama" }
+explanation:
+  correct: "Menjaga visi terkini adalah fasilitator eksplisit. Keselarasan pada visi usang adalah liabilitas, jadi manajer meninjaunya terhadap permintaan saat ini."
+  wrong:
+    a: "Penyimpangan informal kehilangan manfaat pengarah bersama seluruhnya."
+    b: "Membela keselarasan usang mengunci proyek pada masalah kemarin."
+    d: "Metrik lama akan melabeli keberhasilan telehealth sebagai kegagalan."

@@ -1,0 +1,16 @@
+id: itil-q-0044
+exam: itil5f
+lang: de
+scenario: "Ein Automatisierungsprogramm bewertet Gewinne an im Backoffice gesparten Stunden. Zwei automatisierte Flüsse erzeugen nun Fehler, die Supportpersonal erst erkennen, nachdem sich Kundinnen und Kunden beschweren."
+question: "Welches Prinzipienpaar diagnostiziert das Programm am besten?"
+options:
+  - { id: a, text: "Beginnen Sie, wo Sie sind, und denken und arbeiten Sie ganzheitlich, weil der Umfang der Automatisierung ohne Prüfungen der aktuellen Fähigkeit oder durchgängiger Konsequenzen gesetzt wurde" }
+  - { id: b, text: "Nur Fokus auf Wert, da gesparte Stunden per Definition Wert sind" }
+  - { id: c, text: "Optimieren und automatisieren Sie ist das einzige benötigte Prinzip" }
+  - { id: d, text: "Kollaborieren und Sichtbarkeit fördern hätte die Automatisierung verboten" }
+explanation:
+  correct: "Ganzheitliches Denken fängt stromabwärtige Fehler und fehlende Fähigkeitsprüfungen ab. Die Automatisierung wurde erweitert, bevor der Istzustand und die Konsequenzen verstanden waren."
+  wrong:
+    b: "Gesparte Stunden sind kein Wert, wenn Fehler Kundinnen und Kunden erreichen. Wert muss an Ergebnissen beurteilt werden."
+    c: "Optimieren und automatisieren Sie muss dem Verstehen folgen. Blind zu automatisieren skaliert lediglich Fehler."
+    d: "Sichtbarkeit hilft, aber die Wurzelfehler sind Umfang, der ohne ganzheitliche Analyse und Analyse des Istzustands gesetzt wurde."

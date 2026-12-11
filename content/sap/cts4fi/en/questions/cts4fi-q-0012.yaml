@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0012
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "First test posting succeeds but display shows no accounts in the new code."
+question: "Which verification gap confused the setup?"
+options:
+  - { id: a, text: "Fiscal variant was correct while chart assignment evidence was never displayed" }
+  - { id: b, text: "Number ranges were assigned before chart creation" }
+  - { id: c, text: "Credit control area lacked customers" }
+  - { id: d, text: "House banks were not yet created" }
+answer: [a]
+explanation:
+  correct: "Posting success checks periods while account existence proves chart assignment, so display verification per structure was skipped."
+  wrong:
+    b: "Number ranges can exist independently of chart assignment display proof."
+    c: "Credit data emptiness does not hide G/L accounts."
+    d: "House banks affect payments, not account displays."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
+    title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["legally independent company becomes a company code"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

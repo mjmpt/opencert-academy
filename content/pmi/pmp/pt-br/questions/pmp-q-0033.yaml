@@ -1,0 +1,16 @@
+id: pmp-q-0033
+exam: pmp
+lang: pt-br
+scenario: "Um gerente de projeto mapeia partes interessadas apenas por nome de organização. Pessoal júnior comparece a todos os workshops, enquanto os aprovadores reais nunca aparecem."
+question: "Qual é o defeito?"
+options:
+  - { id: a, text: "O mapa tem organizações demais" }
+  - { id: b, text: "Os workshops são frequentes demais" }
+  - { id: c, text: "As partes interessadas são inerentemente não envolvíveis" }
+  - { id: d, text: "O mapa não tem pessoas nomeadas, com papéis, necessidades e direitos de decisão" }
+explanation:
+  correct: "Envolver precisa de pessoas responsáveis, e não de rótulos de organização. A presença júnior sem mandato desperdiça o tempo dos dois lados."
+  wrong:
+    a: "Quarenta organizações podem estar bem se pessoas nomeadas forem envolvidas."
+    b: "Frequência é secundária a envolver as pessoas certas."
+    c: "As pessoas se envolvem quando abordadas em seu papel e necessidade reais."

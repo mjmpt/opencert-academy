@@ -1,0 +1,16 @@
+id: itil-q-0004
+exam: itil5f
+lang: de
+scenario: "Ein Anbieter verkauft eine Monitoring Plattform als fertigen Service. Die Käuferin beziehungsweise der Käufer muss dennoch Personal für die Bearbeitung von Warnungen besetzen, Schwellen definieren und die Plattform in Vorfallsprozesse integrieren, bevor irgendein Wert erscheint."
+question: "Wie sollten die Begriffe Produkt und Service hier angewandt werden?"
+options:
+  - { id: a, text: "Die Plattform ist der Service und die Personalbesetzung ist ein nachträglicher Gedanke" }
+  - { id: b, text: "Die Plattform ist ein Produkt, das einen Service unterstützt, und der Service entsteht, wenn der Anbieter Ressourcen und Fachwissen anwendet, um Ergebnisse zu erreichen" }
+  - { id: c, text: "Weil sie in der Cloud läuft, zählt die Plattform per Definition als Service" }
+  - { id: d, text: "Die Käuferin beziehungsweise der Käufer braucht kein Servicemanagement, weil das Produkt vollständig ist" }
+explanation:
+  correct: "Produkte sind konfigurierbare Ressourcen, die Services unterstützen. Ein Service entsteht, wenn ein Anbieter Fähigkeiten anwendet, um Ergebnisse für einen Konsumenten zu liefern."
+  wrong:
+    a: "Eine gekaufte Plattform wird nicht zum Service, bis sie mit Menschen, Prozessen und Partnern angewendet wird, um Ergebnisse zu erzeugen."
+    c: "Der Hostingstandort entscheidet den Begriff nicht. Die Nutzung in einer Servicebeziehung tut es."
+    d: "Das Produkt braucht weiterhin Betrieb, Integration und Verantwortung. Vollständigkeitsbehauptungen ignorieren das umgebende Servicesystem."

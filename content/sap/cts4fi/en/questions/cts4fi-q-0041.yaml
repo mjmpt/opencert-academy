@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0041
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Account determination for adjustments is missing before the first transfer."
+question: "What fails at transfer time?"
+options:
+  - { id: a, text: "Proposal calculation by age bands" }
+  - { id: b, text: "Posting generation to expense and allowance accounts" }
+  - { id: c, text: "Customer key assignment display" }
+  - { id: d, text: "Dunning level escalation" }
+answer: [b]
+explanation:
+  correct: "Transfers post through determination accounts, so missing configuration blocks ledger generation."
+  wrong:
+    a: "Calculation uses key percentages independent of posting accounts."
+    c: "Assignment displays remain readable without determination."
+    d: "Dunning is a separate collections programme."
+sources:
+  - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
+    title: "Managing Value Adjustments (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["flat-rate individual value adjustments for overdue receivables", "valuation run produces a valuation proposal"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0206
+exam: pmp
+lang: pt-br
+scenario: "Melhoria contínua é alegada, mas o registro de melhorias não tem entradas há dois trimestres, enquanto defeitos se repetem."
+question: "Qual sinal de viabilizador está falhando?"
+options:
+  - { id: a, text: "Esperar achados de auditoria" }
+  - { id: b, text: "Delegar melhoria apenas a auditorias de qualidade" }
+  - { id: c, text: "Utilizar continuamente lições aprendidas e atualizar processos e ativos conforme evidência chega" }
+  - { id: d, text: "Melhorar processos anualmente" }
+explanation:
+  correct: "Melhoria contínua é contínua. Registros vazios durante defeitos repetidos mostram que o loop de utilização está quebrado."
+  wrong:
+    a: "Auditorias são episódicas e tardias."
+    b: "Auditorias de qualidade contribuem. Elas não substituem a utilização de lições."
+    d: "Ciclos anuais perdem aprendizagem dentro do trimestre."

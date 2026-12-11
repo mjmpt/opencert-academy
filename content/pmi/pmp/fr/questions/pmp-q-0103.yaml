@@ -1,0 +1,15 @@
+id: pmp-q-0103
+exam: pmp
+lang: fr
+scenario: "Un responsable des ressources doit niveler une équipe affectée à 120 pour cent pendant un mois."
+question: "Quelles deux actions optimisent le mieux les ressources ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Cacher la surallocation dans des chiffres moyens d'utilisation" }
+  - { id: b, text: "Reséquencer du travail non critique hors du mois de pic" }
+  - { id: c, text: "Négocier le prêt à temps partiel d'un spécialiste d'un autre projet pour le pic" }
+  - { id: d, text: "Approuver des heures supplémentaires permanentes pour le mois" }
+explanation:
+  correct: "Reséquencer et emprunter de la capacité nivellent le pic structurellement. Des heures supplémentaires permanentes brûlent l'équipe, et des chiffres moyennés cachent entièrement le pic."
+  wrong:
+    a: "Moyenner cache le problème à la gouvernance."
+    d: "Des heures supplémentaires par défaut brûlent capacité et qualité."

@@ -1,0 +1,16 @@
+id: pmp-q-0168
+exam: pmp
+lang: fr
+scenario: "Un nouveau responsable de projet doit mettre en place la gouvernance avant le début sérieux de la planification."
+question: "À travers quelle source la gouvernance doit-elle être établie ?"
+options:
+  - { id: a, text: "Les actifs de processus organisationnels de l'organisation, adaptés au projet" }
+  - { id: b, text: "La préférence personnelle du responsable" }
+  - { id: c, text: "Les modèles du fournisseur seulement" }
+  - { id: d, text: "Les courriels du dernier projet" }
+explanation:
+  correct: "Le plan de contenu d'examen énonce que la gouvernance s'établit à travers des actifs de processus organisationnels. Une improvisation personnelle et des formulaires de fournisseur ne constituent pas une gouvernance organisationnelle."
+  wrong:
+    b: "La préférence crée des droits de décision incohérents."
+    c: "Des modèles de fournisseur servent d'abord les intérêts du fournisseur."
+    d: "Une archéologie de courriels n'est pas un actif de gouvernance."

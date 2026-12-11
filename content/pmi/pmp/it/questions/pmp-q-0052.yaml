@@ -1,0 +1,15 @@
+id: pmp-q-0052
+exam: pmp
+lang: it
+scenario: "Le review trimestrali delle aspettative sono in progettazione per un servizio gestito."
+question: "Quali due pratiche gestiscono al meglio le aspettative nel tempo? (Ne scelga due.)"
+options:
+  - { id: a, text: "Tracciare segnali di soddisfazione e aspettative per gruppo di clienti tra le review formali" }
+  - { id: b, text: "Riconfermare gli impegni sugli esiti ogni volta che segnali di comportamento o ambito cambiano" }
+  - { id: c, text: "Bloccare la baseline originale delle aspettative e vietare rivisitazioni" }
+  - { id: d, text: "Indagare solo quando arrivano reclami" }
+explanation:
+  correct: "Il monitoraggio continuo più la riconferma quando i segnali cambiano mantiene gli esiti allineati. Baseline congelate e indagini solo su reclamo rilevano il fallimento dopo che accade."
+  wrong:
+    c: "Le baseline congelate fuorviano man mano che la realtà si muove."
+    d: "Le indagini innescate dai reclami sono indicatori ritardati."

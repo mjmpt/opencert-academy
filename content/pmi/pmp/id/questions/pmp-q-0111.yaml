@@ -1,0 +1,16 @@
+id: pmp-q-0111
+exam: pmp
+lang: id
+scenario: "Pemasok kronis melewatkan target respons sementara faktur tiba penuh. Tidak ada yang telah mengevaluasi kinerja terhadap perjanjian."
+question: "Fasilitator mana hilang?"
+options:
+  - { id: a, text: "Verifikasi tujuan terpenuhi hanya di penutupan" }
+  - { id: b, text: "Evaluasi kinerja vendor" }
+  - { id: c, text: "Rencanakan pengadaan" }
+  - { id: d, text: "Pilih jenis kontrak" }
+explanation:
+  correct: "Mengevaluasi kinerja vendor selama pengiriman, bukan hanya di penutupan, adalah eksplisit. Evaluasi awal memungkinkan koreksi sementara leverage tetap ada."
+  wrong:
+    a: "Verifikasi hanya penutupan kehilangan koreksi."
+    c: "Perencanaan terjadi di pemberian. Kinerja tidak pernah diperiksa."
+    d: "Pilihan jenis sudah lewat. Cacat saat ini adalah kinerja tak dinilai."

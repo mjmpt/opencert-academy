@@ -1,0 +1,37 @@
+---
+id: pmp-q-0118
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Using the same figures (BAC 400,000, EV 170,000, AC 190,000, CPI 0.895)."
+question: "What is the EAC at current cost efficiency?"
+options:
+  - { id: a, text: "About 420,000" }
+  - { id: b, text: "400,000 exactly" }
+  - { id: c, text: "About 380,000" }
+  - { id: d, text: "About 447,000" }
+answer: [d]
+explanation:
+  correct: "EAC equals BAC divided by CPI: 400,000 / 0.895 is about 447,000. Current efficiency projects an overrun of roughly 47,000."
+  wrong:
+    a: "BAC plus CV mishandles efficiency compounding."
+    b: "Exact BAC assumes CPI returns to 1.0 with no action stated."
+    c: "That figure assumes the overrun disappears without basis."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

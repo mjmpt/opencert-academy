@@ -1,0 +1,16 @@
+id: itil-q-0026
+exam: itil5f
+lang: de
+scenario: "Mitten im Betrieb zeigt Rückmeldung von Konsumenten, dass ein Feature das Ergebnis schädigt, dem es helfen sollte. Das Team sendet das Thema zur Neugestaltung und zum Neubau zurück."
+question: "Wie wird diese Schleife in Lebenszyklusbegriffen beschrieben?"
+options:
+  - { id: a, text: "Ein Lebenszyklusversagen, weil Betrieb endgültig sein muss" }
+  - { id: b, text: "Normale iterative Nutzung des Lebenszyklus, bei der Lernen aus Betrieb und Support wieder entdecken, gestalten und bauen speist" }
+  - { id: c, text: "Ein Fehler des Projektmanagements ohne Lebenszyklusbedeutung" }
+  - { id: d, text: "Ein Beweis, dass die Aktivitäten im Lebenszyklus unnötig waren" }
+explanation:
+  correct: "Rückmeldungsschleifen werden erwartet. Betriebsbelege formen Entdeckung und Gestaltung neu, was der Weg ist, wie der Lebenszyklus fortlaufend Wert schafft."
+  wrong:
+    a: "Zu früheren Aktivitäten zurückzukehren ist entworfenen Verhaltensweise und kein Versagen."
+    c: "Die Schleife ist ein Mechanismus des Lebenszyklus. Sie hält Produkte an Ergebnissen ausgerichtet, wenn sich Bedingungen ändern."
+    d: "Späteres Lernen hängt davon ab, dass frühere Aktivitäten klare Zwecke und Outputs hatten."

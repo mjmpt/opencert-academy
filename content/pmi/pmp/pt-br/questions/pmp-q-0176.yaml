@@ -1,0 +1,16 @@
+id: pmp-q-0176
+exam: pmp
+lang: pt-br
+scenario: "Um projeto precisa medir o quão conforme ele está atualmente, no meio do voo."
+question: "Qual viabilizador descreve isso?"
+options:
+  - { id: a, text: "Determinar a abordagem e as ações necessárias para tratar necessidades de conformidade, e medir a extensão da conformidade" }
+  - { id: b, text: "Confirmar requisitos apenas uma vez no início" }
+  - { id: c, text: "Classificar categorias no relatório de encerramento" }
+  - { id: d, text: "Analisar consequências da não conformidade" }
+explanation:
+  correct: "Medir a extensão da conformidade é explícito e periódico, e não um ritual de encerramento."
+  wrong:
+    b: "Confirmar no início não mede o estado atual."
+    c: "Classificar no encerramento documenta história, não controle."
+    d: "Analisar consequências informa urgência. Medir acompanha posição."

@@ -1,0 +1,16 @@
+id: pmp-q-0080
+exam: pmp
+lang: pt-br
+scenario: "Estimativas de esforço existem por tarefa, mas ninguém as traduziu em requisitos de recursos por semana. As equipes estão em reserva dupla invisível."
+question: "Qual viabilizador está faltando?"
+options:
+  - { id: a, text: "Estimar esforço de trabalho e requisitos de recursos" }
+  - { id: b, text: "Avaliar planos consolidados quanto a dependências" }
+  - { id: c, text: "Determinar requisitos críticos de informação" }
+  - { id: d, text: "Manter o plano integrado" }
+explanation:
+  correct: "Esforço sem tradução de recursos deixa a reserva dupla escondida. Estimar requisitos de recursos é o viabilizador nomeado."
+  wrong:
+    b: "A revisão consolidada o exporia, mas o ato faltante é a própria estimativa de recursos."
+    c: "Requisitos de informação são sobre necessidades de conteúdo, não cargas de pessoal."
+    d: "Manutenção presume que requisitos foram estimados em primeiro lugar."

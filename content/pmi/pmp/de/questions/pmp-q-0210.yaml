@@ -1,0 +1,15 @@
+id: pmp-q-0210
+exam: pmp
+lang: de
+scenario: "Eine fusionsbezogene Systemeinführung betrifft zwei Kulturen mit verschiedenen Werkzeugen und Jargon."
+question: "Welche zwei Handlungen unterstützen organisatorischen Wandel am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Verhängen Sie den Arbeitsablauf der Zentrale ab Tag eins identisch überall" }
+  - { id: b, text: "Kommunizieren Sie nur vom Programmbüro in Zentralbegriffen" }
+  - { id: c, text: "Bewerten Sie jede Kultur und passen Sie Einführungstempo, Sprache und Champions pro Standort an" }
+  - { id: d, text: "Evaluieren Sie die Wirkung pro Standort und finanzieren Sie standortspezifische Unterstützung, wo die Last verschieden ist" }
+explanation:
+  correct: "Kulturbewertung pro Standort plus wirkungsbasierte Unterstützung ist das Befähigermuster. Einheitliches Auferlegen und Sprache nur von der Zentrale ignorieren bewertete Unterschiede."
+  wrong:
+    a: "Einheitliches Auferlegen ab Tag eins maximiert die Widerstandsvarianz."
+    b: "Zentralbegriffe verfehlen lokale Bedeutung und Vertrauen."

@@ -1,0 +1,16 @@
+id: pmp-q-0112
+exam: pmp
+lang: fr
+scenario: "La négociation du contrat est déléguée entièrement à l'équipe juridique du fournisseur qui rédige les conditions. L'acheteur signe un plafond de responsabilité sous l'exposition aux risques du projet."
+question: "Quel facteur facilitant a échoué ?"
+options:
+  - { id: a, text: "Participer aux négociations d'accord et déterminer une stratégie de négociation qui protège les objectifs" }
+  - { id: b, text: "Exécuter le plan de gestion de l'approvisionnement comme rédigé" }
+  - { id: c, text: "Gérer les fournisseurs après la signature" }
+  - { id: d, text: "Planifier la stratégie d'approvisionnement plus tard" }
+explanation:
+  correct: "La participation à la négociation et la stratégie sont des facteurs explicites. Abdiquer la rédaction à la contrepartie abandonne l'allocation des risques."
+  wrong:
+    b: "Exécuter efficacement un mauvais accord perd toujours."
+    c: "La gestion des fournisseurs ne peut pas facilement corriger des plafonds de responsabilité signés."
+    d: "Une stratégie après la signature est de l'archéologie."

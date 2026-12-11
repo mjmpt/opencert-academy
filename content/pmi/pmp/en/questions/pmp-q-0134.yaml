@@ -1,0 +1,37 @@
+---
+id: pmp-q-0134
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Quality costs are tracked as one lump sum labelled quality. Prevention is 60,000, appraisal 90,000, internal failure 210,000, external failure 600,000. Leadership asks where to invest."
+question: "Which analysis is correct?"
+options:
+  - { id: a, text: "Prevention at 60,000 proves quality is cheap enough" }
+  - { id: b, text: "External failure belongs to legal, exclude it" }
+  - { id: c, text: "Total quality cost is 960,000 and cuts should hit the largest line, external failure, directly" }
+  - { id: d, text: "Failure costs dominate (810,000 of 960,000); investment should shift upstream to prevention and appraisal to reduce total cost of quality" }
+answer: [d]
+explanation:
+  correct: "Failure costs (internal 210,000 plus external 600,000) form the bulk of the 960,000 total. Upstream prevention and appraisal investment reduces total cost of quality."
+  wrong:
+    a: "Low prevention spend beside huge failure cost indicates underinvestment, not sufficiency."
+    b: "Warranty and claims are external failure costs in quality economics."
+    c: "External failure is reduced by upstream prevention, not cut directly."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

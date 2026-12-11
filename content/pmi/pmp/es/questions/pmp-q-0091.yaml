@@ -1,0 +1,16 @@
+id: pmp-q-0091
+exam: pmp
+lang: es
+scenario: "Una cartera mezcla obligatorios regulatorios con extras deliciosos. La capacidad es escasa. La retroalimentación de partes interesadas dice que los extras impulsan adopción mientras los obligatorios impulsan cumplimiento."
+question: "¿Cómo debe proceder la priorización? (Elija una.)"
+options:
+  - { id: a, text: "Solo obligatorios, que la adopción se condene" }
+  - { id: b, text: "Orden FIFO por antigüedad del ticket" }
+  - { id: c, text: "Priorice el trabajo según el valor y la retroalimentación de partes interesadas en el valor de cumplimiento y de adopción" }
+  - { id: d, text: "Extras primero porque el deleite del usuario siempre gana" }
+explanation:
+  correct: "La entrega basada en valor prioriza por valor con retroalimentación de partes interesadas, ponderando juntos la supervivencia de cumplimiento y el valor de adopción."
+  wrong:
+    a: "Solo obligatorios arriesga un producto conforme que nadie adopta."
+    b: "El orden por antigüedad ignora por completo el valor."
+    d: "El deleite primero arriesga el fracaso regulatorio."

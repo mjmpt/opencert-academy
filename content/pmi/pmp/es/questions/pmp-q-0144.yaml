@@ -1,0 +1,16 @@
+id: pmp-q-0144
+exam: pmp
+lang: es
+scenario: "El análisis muestra SPI 0.85. El equipo responde comprimiendo cada actividad por igual, incluidas las no críticas con margen."
+question: "¿Qué respuesta de análisis de cronograma es correcta? (Elija una.)"
+options:
+  - { id: a, text: "Analice la variación del cronograma en la ruta crítica y recupérese allí, mientras gestiona el margen explícitamente" }
+  - { id: b, text: "Aplastar todo por igual es lo más justo" }
+  - { id: c, text: "Ignore el SPI porque los equipos ágiles se autoorganizan" }
+  - { id: d, text: "Vuelva a basar para borrar la varianza" }
+explanation:
+  correct: "Analizar la variación del cronograma ataca la ruta crítica. La compresión igual desperdicia recursos en actividades con margen y a menudo añade riesgo."
+  wrong:
+    b: "La compresión igual quema presupuesto sin mover el hito."
+    c: "Un SPI 0.85 es una señal de gobernanza que requiere análisis de recuperación."
+    d: "Volver a basar para borrar la varianza destruye la medición."

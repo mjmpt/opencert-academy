@@ -1,0 +1,37 @@
+---
+id: pmp-q-0091
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A backlog mixes regulatory must-haves with delightful extras. Capacity is scarce. Stakeholder feedback says the extras drive adoption while must-haves drive compliance."
+question: "How should prioritisation proceed?"
+options:
+  - { id: a, text: "Must-haves only, adoption be damned" }
+  - { id: b, text: "FIFO order by ticket age" }
+  - { id: c, text: "Prioritise work based on value and stakeholder feedback across both compliance and adoption value" }
+  - { id: d, text: "Extras first because user delight always wins" }
+answer: [c]
+explanation:
+  correct: "Value-based delivery prioritises by value with stakeholder feedback, weighing compliance survival and adoption value together."
+  wrong:
+    a: "Must-haves-only risks an adopted-by-nobody compliant product."
+    b: "Age order ignores value entirely."
+    d: "Delight-first risks regulatory failure."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

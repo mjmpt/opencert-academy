@@ -1,0 +1,16 @@
+id: pmp-q-0209
+exam: pmp
+lang: it
+scenario: "La valutazione cultura trova profondo orgoglio nella competenza manuale. Il sistema automatizzato è inquadrato dalla leadership come sostituzione del giudizio. La resistenza si organizza silenziosamente."
+question: "Quale strategia di supporto al cambiamento si adatta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Imporre l'uso con supporto disciplinare" }
+  - { id: b, text: "Annunciare che la resistenza è cattiva condotta" }
+  - { id: c, text: "Ritardare la comunicazione fino al go live" }
+  - { id: d, text: "Rinquadrare e coinvolgere: posizionare l'automazione come rimozione di carico di routine, coinvolgere esperti nella progettazione del flusso e affrontare esplicitamente paure sullo status" }
+explanation:
+  correct: "Supportare il cambiamento organizzativo significa agire sui findings culturali: coinvolgimento, inquadramento onesto e preoccupazioni sullo status affrontate direttamente."
+  wrong:
+    a: "Mandati su paure di status non affrontate radicano la resistenza."
+    b: "Inquadrare come cattiva condotta escala un problema culturale in problema disciplinare."
+    c: "La comunicazione tardiva garantisce resistenza a sorpresa."

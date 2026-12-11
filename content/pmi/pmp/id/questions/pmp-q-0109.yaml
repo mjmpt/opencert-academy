@@ -1,0 +1,16 @@
+id: pmp-q-0109
+exam: pmp
+lang: id
+scenario: "Pemasok harga tetap menyerahkan persis sesuai huruf spesifikasi tidak memadai. Layanan tidak berguna. Pembeli mengklaim pemasok gagal."
+question: "Pelajaran pengadaan mana berlaku?"
+options:
+  - { id: a, text: "Verifikasi tujuan perjanjian terpenuhi dan definisikan terukur sebelum pemberian; jenis kontrak tidak dapat menyelamatkan hasil tak terdefinisi" }
+  - { id: b, text: "Kesalahan cukup remedis" }
+  - { id: c, text: "Harga tetap menjamin kesesuaian" }
+  - { id: d, text: "Pemasok harus menebak kebutuhan tak dinyatakan" }
+explanation:
+  correct: "Memverifikasi tujuan perjanjian membutuhkan tujuan didefinisikan terukur saat seleksi. Kepatuhan literal pada spesifikasi buruk adalah kegagalan spesifikasi."
+  wrong:
+    b: "Kesalahan tanpa tujuan terdefinisi tidak memiliki basis kontraktual."
+    c: "Bentuk harga tidak menjamin kesesuaian tujuan."
+    d: "Penebakan bukan strategi pengadaan."

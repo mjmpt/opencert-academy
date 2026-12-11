@@ -1,0 +1,16 @@
+id: pmp-q-0032
+exam: pmp
+lang: de
+scenario: "Nach zwei eingehaltenen Versprechen zu Entschädigungsantworten bringen Landwirtinnen und Landwirte Hochwasserbedenken in Workshops statt über die Lokalpresse vor. Die Teilnahme von Entscheidungsträgern verbessert sich."
+question: "Welcher Befähiger wird gezeigt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Vertrauen aufbauen und Stakeholder beeinflussen, um Projektziele zu erreichen" }
+  - { id: b, text: "Stakeholder analysieren" }
+  - { id: c, text: "Stakeholder kategorisieren" }
+  - { id: d, text: "Kommunikation planen" }
+explanation:
+  correct: "Durch eingehaltene Versprechen aufgebautes Vertrauen beeinflusst Stakeholder hin zu Projektzielen. Verhaltensänderung, Bedenken direkt vorzubringen, ist der Beleg."
+  wrong:
+    b: "Analyse war frühere Vorarbeit. Das Szenario zeigt ihre Auszahlung: Vertrauen in Handlung."
+    c: "Kategorisierung ist Klassifizierung. Das hier ist erreichter Einfluss."
+    d: "Kommunikationsplanung unterstützt es, aber Vertrauen ist der benannte Befähiger."

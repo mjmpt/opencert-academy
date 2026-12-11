@@ -1,0 +1,16 @@
+id: itil-q-0018
+exam: itil5f
+lang: de
+scenario: "Ein Anbieter digitaler Produkte verkauft eine Plattform an ein Unternehmen. Das Unternehmen bietet diese Plattform dann, besetzt mit eigenen Menschen, Tausenden von Endkunden als seinen Service an."
+question: "Welche Aussage trennt Anbieter und Verkäufer hier am besten?"
+options:
+  - { id: a, text: "Anbieter und Verkäufer sind austauschbare Begriffe" }
+  - { id: b, text: "Der Verkäufer liefert ein Produkt. Das Unternehmen wird zum Serviceanbieter für seine Kunden, indem es dieses Produkt mit seinen eigenen Ressourcen und Fähigkeiten verbindet" }
+  - { id: c, text: "Die Endkunden sind die Serviceanbieter" }
+  - { id: d, text: "Das Unternehmen ist nur ein Konsument, sodass es keine Services bereitstellen kann" }
+explanation:
+  correct: "Ein Produktverkäufer verkauft Ressourcen, die Services unterstützen. Eine Organisation, die Produkte mit ihren Fähigkeiten verbindet, um Konsumenten zu bedienen, handelt als Serviceanbieter."
+  wrong:
+    a: "Die Begriffe benennen verschiedene Positionen in einer Beziehung. Eine Organisation kann in einer Beziehung Konsument und in einer anderen Anbieter sein."
+    c: "Endkunden konsumieren den Service. Sie stellen ihn nicht bereit."
+    d: "Konsumenten eines Produktverkäufers werden routinemäßig Anbieter für ihre eigenen Kunden. Diese Schichtung ist normal."

@@ -1,0 +1,15 @@
+id: pmp-q-0140
+exam: pmp
+lang: id
+scenario: "Manajemen jadwal gagal karena setiap tim menyimpan tanggal pribadi dan tonggak bersama melorot diam diam."
+question: "Dua tindakan mana membangun ulang kontrol jadwal? (Pilih dua.)"
+options:
+  - { id: a, text: "Konsolidasikan satu jadwal dengan dependensi dan tonggak bersama, terbaseline di bawah kontrol perubahan" }
+  - { id: b, text: "Koordinasikan jadwal dengan proyek lain dan komitmen operasi" }
+  - { id: c, text: "Biarkan masing masing tim terbitkan tanggal pribadi" }
+  - { id: d, text: "Hapus tonggak untuk kurangi tekanan" }
+explanation:
+  correct: "Satu jadwal terkonsolidasi terbaseline plus koordinasi dengan tetangga adalah disiplinnya. Tanggal pribadi dan penghapusan tonggak menyembunyikan keterlambatan bukan mengelolanya."
+  wrong:
+    c: "Tanggal pribadi menciptakan ulang keterlambatan diam."
+    d: "Menghapus tonggak menghapus titik kontrol."

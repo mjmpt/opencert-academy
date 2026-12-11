@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0030
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A review asks for incidents opened last month by assignment group, but the chart counts incidents open today."
+question: "What is wrong with the chart?"
+options:
+  - { id: a, text: "Bar charts cannot be grouped by assignment group" }
+  - { id: b, text: "Reports only count records from the last seven days by default" }
+  - { id: c, text: "Assignment group is a reference field and can never appear on reports" }
+  - { id: d, text: "It answers a current state question instead of the opened in period question" }
+answer: [d]
+explanation:
+  correct: "Opened date selection and current open selection measure different things even with identical colours."
+  wrong:
+    a: "Bar charts are the standard comparison form for group counts."
+    b: "Report date conditions are chosen by the author, not fixed at seven days."
+    c: "Reference fields report through their linked records, including grouping paths."
+sources:
+  - url: https://www.servicenow.com/docs/r/now-intelligence/analytics-center-dashboards.html
+    title: "Dashboards (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Dashboards are canvasses for organizing and sharing data visually"]
+  - url: https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_Indicators.html
+    title: "Indicators (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Indicator scores can be viewed or analyzed in Platform Analytics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

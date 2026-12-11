@@ -1,0 +1,16 @@
+id: pmp-q-0135
+exam: pmp
+lang: it
+scenario: "Una programmazione è un grafico a barre con durate ma senza dipendenze, milestone o base di stima. Chiunque può spostare qualsiasi barra ovunque."
+question: "Quale abilitante di programmazione manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Analizzare la variazione di programmazione" }
+  - { id: b, text: "Creare una programmazione di progetto con dipendenze, milestone e stime basate sull'approccio selezionato" }
+  - { id: c, text: "Inserire in baseline la programmazione" }
+  - { id: d, text: "Eseguire il piano di gestione programmazione" }
+explanation:
+  correct: "Creare la programmazione significa logica di rete e milestone per l'approccio di sviluppo. Barre senza logica sono decorazione."
+  wrong:
+    a: "L'analisi della variazione necessita una baseline logica rispetto a cui analizzare."
+    c: "Inserire in baseline decorazione congela formalmente nonsense."
+    d: "L'esecuzione necessita prima una programmazione reale."

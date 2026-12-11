@@ -1,0 +1,15 @@
+id: pmp-q-0162
+exam: pmp
+lang: pt-br
+scenario: "A governança existe no papel, mas não contém métricas de sucesso nem limites de escalonamento. As revisões narram atividade, enquanto o projeto deriva."
+question: "Quais dois elementos de governança estão ausentes? (Escolha duas.)"
+options:
+  - { id: a, text: "Um comitê diretor maior" }
+  - { id: b, text: "Listas de tarefas mais detalhadas" }
+  - { id: c, text: "Métricas de sucesso definidas para o projeto" }
+  - { id: d, text: "Rotas e limites de escalonamento usando ativos de processo organizacionais" }
+explanation:
+  correct: "Métricas de sucesso e limites de escalonamento são viabilizadores explícitos de governança. Comitês maiores e listas de tarefas mais longas não criam governança de decisão."
+  wrong:
+    a: "O tamanho do comitê não define sucesso nem escalonamento."
+    b: "Detalhe de tarefas é gestão de entrega, não desenho de governança."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0200
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Sustainability risks (energy price spikes) affect operating costs. The risk plan covers delivery risks only."
+question: "Which 2026 ECO behaviour applies?"
+options:
+  - { id: a, text: "Include sustainability risks in the risk management plan and responses, per the updated ECO" }
+  - { id: b, text: "Risks cover delivery only by definition" }
+  - { id: c, text: "Sustainability is a compliance topic, never risk" }
+  - { id: d, text: "Add sustainability to the vision statement instead" }
+answer: [a]
+explanation:
+  correct: "The 2026 ECO explicitly includes executing risk responses for managing sustainability risks. Energy exposure belongs in the risk system."
+  wrong:
+    b: "Delivery-only risk scope is the pre-update habit the ECO corrected."
+    c: "Compliance and risk overlap. Sustainability risk management is still explicit."
+    d: "Vision wording without risk responses manages nothing."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

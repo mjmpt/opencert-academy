@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0060
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A dashboard must show each regional manager only rows that manager may access as the logged in user."
+question: "Type the dashboard mode where the viewer is always the running user: ____"
+options:
+  - { id: a, text: "Admin running dashboard" }
+  - { id: b, text: "Dynamic dashboard" }
+  - { id: c, text: "Static snapshot" }
+  - { id: d, text: "Folder report" }
+answer: [b]
+explanation:
+  correct: "Dynamic dashboards run as the logged in user, so viewers see only their permitted rows."
+  wrong:
+    a: "Admin running dashboards show org wide rows to every viewer."
+    c: "Static snapshots do not reevaluate per viewer access."
+    d: "Folders share report definitions, not dashboard running user behaviour."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/reports-dashboards-quick-look/learn-about-reports-and-dashboards
+    title: "Learn About Reports and Dashboards (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Learn About Reports and Dashboards", "running user"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

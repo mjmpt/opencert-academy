@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0064
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An import reports success while ten rows never reach the target table."
+question: "Which record explains the missing rows?"
+options:
+  - { id: a, text: "The staging table row count alone, because loaded means transformed" }
+  - { id: b, text: "Transform history outcomes, including skipped rows from duplicate coalesce matches" }
+  - { id: c, text: "Browser download history for the source file" }
+  - { id: d, text: "The portal search index refresh schedule" }
+answer: [b]
+explanation:
+  correct: "History states inserted, updated, skipped, and error per row. Skips are the quiet data loss to reconcile."
+  wrong:
+    a: "Staging proves arrival, not transformation outcomes."
+    c: "Downloads have no bearing on transform results."
+    d: "Search indexing happens after records exist. Missing targets were never created."
+sources:
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/import-sets-landing-page.html
+    title: "Import sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Import sets enable administrators to import data from various data sources"]
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/c_CreatingNewTransformMaps.html
+    title: "Transform maps (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["fields in an import set and fields in an existing ServiceNow table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

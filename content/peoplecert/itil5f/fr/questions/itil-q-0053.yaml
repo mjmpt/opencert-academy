@@ -1,0 +1,17 @@
+---
+id: itil-q-0053
+exam: itil5f
+lang: fr
+scenario: "Un modèle d'enregistrement de changement demande le terme qui désigne l'enregistrement de la cause sous-jacente avec un contournement, distinct de chaque échec vécu par l'utilisateur."
+question: "Tapez ce terme : ____"
+options:
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Known error" }
+  - { id: c, text: "Event" }
+  - { id: d, text: "Release" }
+explanation:
+  correct: "Une erreur connue enregistre la cause racine des problèmes avec un contournement en attendant une résolution permanente."
+  wrong:
+    a: "Un incident est une interruption ou une réduction unique et non planifiée de la qualité."
+    c: "Un événement est un changement d'état significatif détecté par la surveillance ou l'outillage."
+    d: "Une publication est une version mise à disposition pour l'usage."

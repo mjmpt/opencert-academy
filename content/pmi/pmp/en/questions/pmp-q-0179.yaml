@@ -1,0 +1,37 @@
+---
+id: pmp-q-0179
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A change request arrives by email to the project manager with no impact analysis. The manager verbally approves it in a corridor."
+question: "Which change control enabler was violated?"
+options:
+  - { id: a, text: "Implement approved changes quickly" }
+  - { id: b, text: "Execute the change control process: assess impact, obtain proper approval, and record the decision" }
+  - { id: c, text: "Communicate the status of proposed changes" }
+  - { id: d, text: "Update documentation after implementation" }
+answer: [b]
+explanation:
+  correct: "Executing the change control process is the first enabler. Corridor approval bypasses impact assessment and recorded authority."
+  wrong:
+    a: "Speed of implementation does not legitimise bypass."
+    c: "Communication of an unassessed change spreads the defect."
+    d: "Documentation after the fact records a fait accompli."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

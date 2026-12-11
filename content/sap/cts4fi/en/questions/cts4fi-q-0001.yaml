@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0001
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A group creates a subsidiary in France that must issue its own balance sheet."
+question: "Which structure represents the subsidiary for FI external accounting?"
+options:
+  - { id: a, text: "A cost centre inside the holding company code" }
+  - { id: b, text: "Its own company code as the legally independent accounting unit" }
+  - { id: c, text: "A business area segment of the parent code" }
+  - { id: d, text: "A separate client in the same system landscape" }
+answer: [b]
+explanation:
+  correct: "Every legally independent company becomes a company code producing its own balance sheet and financial statements."
+  wrong:
+    a: "Cost centres organise internal accountability inside one legal unit."
+    c: "Business areas segment reporting within a company code rather than creating legal units."
+    d: "Clients are system landscapes above company codes, not FI accounting units."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
+    title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["legally independent company becomes a company code"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

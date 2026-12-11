@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0031
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Direct posting to a vendor reconciliation account is refused by the system."
+question: "Why is that protection desirable?"
+options:
+  - { id: a, text: "Reconciliation accounts are display only objects" }
+  - { id: b, text: "Subledger driven postings only may update them, preserving G/L agreement" }
+  - { id: c, text: "Vendors own reconciliation accounts externally" }
+  - { id: d, text: "Periods lock reconciliation accounts permanently" }
+answer: [b]
+explanation:
+  correct: "Refusing direct entries forces partner documents through subledgers so G/L and subledger balances always agree."
+  wrong:
+    a: "Reconciliation accounts carry real balances from subledger postings."
+    c: "Ownership sits with the company ledger structure."
+    d: "Period controls are separate from account kind protections."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-payment-terms-and-cash-discounts
+    title: "Configuring Payment Terms and Cash Discounts (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Terms of payment are conditions agreed upon by business partners", "Cash discount offered for payment of the invoice within a certain period"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

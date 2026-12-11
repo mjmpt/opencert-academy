@@ -1,0 +1,16 @@
+id: pmp-q-0129
+exam: pmp
+lang: fr
+scenario: "Un plan qualité existe et des audits tournent, mais la même classe de défauts revient mensuellement parce que les constats ne changent jamais le processus."
+question: "Quel facteur facilitant boucle la boucle ?"
+options:
+  - { id: a, text: "Conduire plus durement des revues continues de qualité" }
+  - { id: b, text: "Réécrire les exigences" }
+  - { id: c, text: "Ajouter davantage d'audits" }
+  - { id: d, text: "Mettre en œuvre une amélioration continue depuis les revues de qualité et les données de défauts" }
+explanation:
+  correct: "Les revues de qualité alimentent une amélioration continue. Auditer à répétition la même classe de défauts sans changement de processus est du théâtre."
+  wrong:
+    a: "Des revues plus dures sans changement répètent les constats."
+    b: "Les exigences peuvent être bonnes. L'apprentissage de processus manque."
+    c: "Davantage d'audits multiplient le théâtre."

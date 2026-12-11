@@ -1,0 +1,16 @@
+id: pmp-q-0159
+exam: pmp
+lang: id
+scenario: "Proyek gagal hasilnya tetapi proses penutupan berjalan sempurna: kriteria ditinjau, pelajaran diajukan, keuangan tertutup. Kepemimpinan bertanya apakah penutupan berhasil."
+question: "Perbedaan mana penting?"
+options:
+  - { id: a, text: "Pelajaran terpetik menebus hasil gagal otomatis" }
+  - { id: b, text: "Keberhasilan proses penutupan sama dengan keberhasilan proyek" }
+  - { id: c, text: "Mengelola penutupan baik dapat menyimpulkan proyek gagal jujur, catat kekurangan kriteria dan pelajaran untuk fase masa depan" }
+  - { id: d, text: "Proyek gagal harus lewatkan penutupan" }
+explanation:
+  correct: "Disiplin penutupan menyimpulkan pekerjaan benar apa pun hasilnya. Pencatatan kekurangan kriteria jujur adalah yang membuat penutupan berharga pada kegagalan."
+  wrong:
+    a: "Pelajaran membantu pekerjaan masa depan. Pelajaran tidak menebus hasil ini."
+    b: "Penyelesaian proses tidak mengubah kegagalan menjadi sukses."
+    d: "Melewatkan penutupan kehilangan kontrol keuangan dan kontraktual."

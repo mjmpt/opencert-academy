@@ -1,0 +1,37 @@
+---
+id: pmp-q-0090
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team delivers every planned feature on time. Users report the product solves a problem they stopped having a year ago."
+question: "Which value enabler was neglected?"
+options:
+  - { id: a, text: "Verify a measurement system for benefits" }
+  - { id: b, text: "Evaluate delivery options" }
+  - { id: c, text: "Identify value components with key stakeholders and examine business value throughout the project" }
+  - { id: d, text: "Prioritise work based on value" }
+answer: [c]
+explanation:
+  correct: "Value-based delivery starts by identifying what stakeholders actually value and examining business value during delivery, not only at planning."
+  wrong:
+    a: "Measurement systems track value once components are identified."
+    b: "Delivery options matter after value is understood."
+    d: "Prioritisation needs identified value components first."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

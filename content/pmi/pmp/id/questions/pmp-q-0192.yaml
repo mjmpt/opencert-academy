@@ -1,0 +1,16 @@
+id: pmp-q-0192
+exam: pmp
+lang: id
+scenario: "Risiko (insolvensi pemasok) terwujud menjadi isu (pengiriman terlewat). Tim tetap mengelolanya di dalam register risiko dengan respons masa depan."
+question: "Apa salahnya?"
+options:
+  - { id: a, text: "Tidak ada. Register dapat pegang isu" }
+  - { id: b, text: "Risiko terwujud sekarang adalah isu membutuhkan resolusi kolaboratif sekarang, sementara register melacak eksposur sisa" }
+  - { id: c, text: "Isu hanya milik operasi" }
+  - { id: d, text: "Isu pemasok tidak dapat dieskalasi" }
+explanation:
+  correct: "Mengenali risiko menjadi isu adalah eksplisit. Resolusi isu bekerja pada dampak sekarang; manajemen risiko berlanjut untuk eksposur sisa."
+  wrong:
+    a: "Lokasi register tidak mengubah mode manajemen dibutuhkan."
+    c: "Isu proyek adalah pekerjaan Business Environment inti."
+    d: "Jalur eskalasi ada tepat untuk kegagalan pemasok."

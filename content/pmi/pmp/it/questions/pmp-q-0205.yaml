@@ -1,0 +1,16 @@
+id: pmp-q-0205
+exam: pmp
+lang: it
+scenario: "Una review delle lezioni identifica che le riunioni di stato con i fornitori sprecano due giorni mensilmente. L'aggiornamento di processo rimuove una riunione e delega il reporting asincrono. I risparmi sono misurati il trimestre successivo."
+question: "Quale catena abilitante è dimostrata? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Tenere una retrospettiva" }
+  - { id: b, text: "Archiviare la lezione" }
+  - { id: c, text: "Presentare la lezione alla chiusura" }
+  - { id: d, text: "Utilizzare le lezioni apprese in processi aggiornati, con effetto misurato che alimenta gli atti aziendali" }
+explanation:
+  correct: "La catena completa è utilizzo: lezione a cambio di processo a effetto misurato a aggiornamento atti."
+  wrong:
+    a: "Una retrospettiva da sola non cambia alcun processo."
+    b: "Archiviare conserva l'intuizione senza applicarla."
+    c: "Presentare comunica. Utilizzare migliora."

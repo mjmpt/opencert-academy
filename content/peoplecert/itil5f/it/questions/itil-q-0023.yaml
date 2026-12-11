@@ -1,0 +1,16 @@
+id: itil-q-0023
+exam: itil5f
+lang: it
+scenario: "La demografia di una forza lavoro che invecchia rende scarso il personale esperto del service desk, mentre i fornitori di automazione promettono di coprire la lacuna. La pianificazione della forza lavoro deve rispondere."
+question: "Quale analisi è corretta?"
+options:
+  - { id: a, text: "La demografia è un fattore tecnologico, quindi compri più automazione" }
+  - { id: b, text: "Il cambiamento sociale e demografico è un fattore esterno che influisce su organizzazioni e persone, e la risposta può combinare assunzioni, formazione, automazione e decisioni sui fornitori" }
+  - { id: c, text: "I fattori esterni non influiscono mai sul personale interno" }
+  - { id: d, text: "L'automazione rimuove la dimensione persone dalla pianificazione" }
+explanation:
+  correct: "La demografia sono fattori sociali esterni. Premono sulla dimensione persone e possono trovare risposta con più leve attraverso le dimensioni."
+  wrong:
+    a: "Comprare strumenti senza competenze, ruoli e cambiamento di processo ripete il classico errore solo tecnologia."
+    c: "I cambiamenti esterni rimodellano abitualmente la pianificazione interna delle capacità."
+    d: "L'automazione cambia il lavoro delle persone. Non elimina il bisogno di pianificarlo."

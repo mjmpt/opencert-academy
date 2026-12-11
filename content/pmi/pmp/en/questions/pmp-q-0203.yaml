@@ -1,0 +1,37 @@
+---
+id: pmp-q-0203
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Process assets still prescribe the old estimating method that caused reserve overruns twice. A new method is used informally by senior estimators only."
+question: "Which enabler applies?"
+options:
+  - { id: a, text: "Update assets at portfolio review next year" }
+  - { id: b, text: "Update organisational process assets so the proven method becomes the standard approach" }
+  - { id: c, text: "Keep assets frozen for stability" }
+  - { id: d, text: "Let each estimator choose privately" }
+answer: [b]
+explanation:
+  correct: "Updating organisational process assets is explicit. Proven informal practice must become the documented standard."
+  wrong:
+    a: "Delay leaves the known defect in force."
+    c: "Frozen assets institutionalise known failure modes."
+    d: "Private choice prevents consistency and learning."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0080
+exam: pmp
+lang: es
+scenario: "Existen estimaciones de esfuerzo por tarea, pero nadie las ha traducido a requisitos de recursos por semana. Los equipos están doblemente reservados invisiblemente."
+question: "¿Qué habilitador falta? (Elija una.)"
+options:
+  - { id: a, text: "Estimar el esfuerzo de trabajo y los requisitos de recursos" }
+  - { id: b, text: "Evaluar los planes consolidados en busca de dependencias" }
+  - { id: c, text: "Determinar requisitos críticos de información" }
+  - { id: d, text: "Mantener el plan integrado" }
+explanation:
+  correct: "El esfuerzo sin traducción de recursos deja oculta la doble reserva. Estimar los requisitos de recursos es el habilitador nombrado."
+  wrong:
+    b: "Una revisión consolidada lo expondría, pero el acto faltante es la propia estimación de recursos."
+    c: "Los requisitos de información tratan de necesidades de contenido, no cargas de dotación."
+    d: "El mantenimiento supone que los requisitos se estimaron en primer lugar."

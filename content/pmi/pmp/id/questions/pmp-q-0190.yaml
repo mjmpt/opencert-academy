@@ -1,0 +1,15 @@
+id: pmp-q-0190
+exam: pmp
+lang: id
+scenario: "Dewan program meninjau log hambatan dengan sembilan belas item terbuka dan tanpa prioritas."
+question: "Dua praktik mana terbaik mengelola hambatan? (Pilih dua.)"
+options:
+  - { id: a, text: "Daftar setiap gangguan bobot setara" }
+  - { id: b, text: "Jaga log pribadi tim pengiriman" }
+  - { id: c, text: "Evaluasi dampak dan soroti sedikit hambatan yang mengancam tujuan, dengan pemilik intervensi bernama" }
+  - { id: d, text: "Nilai ulang hambatan terbuka pada irama tetap dan tutup hanya pada penghapusan terverifikasi" }
+explanation:
+  correct: "Penyorotan berbasis dampak dengan pemilik plus penilaian ulang berirama adalah disiplinnya. Daftar bobot setara dan log pribadi mengubur penghambat kritis."
+  wrong:
+    a: "Bobot setara menyembunyikan sedikit yang kritis."
+    b: "Log pribadi mencegah kolaborasi pemangku kepentingan soal resolusi."

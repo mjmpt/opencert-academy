@@ -1,0 +1,16 @@
+id: pmp-q-0012
+exam: pmp
+lang: id
+scenario: "Sebelum pemilihan vendor tegang, manajer proyek memberi pengarahan tim dan pemangku kepentingan eksternal tentang cara perselisihan akan ditangani selama evaluasi."
+question: "Fasilitator mana yang sedang dijalankan?"
+options:
+  - { id: a, text: "Komunikasikan prinsip manajemen konflik dengan tim dan pemangku kepentingan eksternal" }
+  - { id: b, text: "Kembangkan visi bersama" }
+  - { id: c, text: "Hanya rencanakan dan kelola komunikasi" }
+  - { id: d, text: "Hapus hambatan" }
+explanation:
+  correct: "Memberi pengarahan pemangku kepentingan tentang prinsip konflik adalah fasilitator eksplisit mengelola konflik, dilakukan proaktif sebelum ketegangan memuncak."
+  wrong:
+    b: "Pekerjaan visi menyelaraskan tujuan. Skenario ini tentang proses perselisihan."
+    c: "Perencanaan komunikasi lebih luas. Tindakan spesifiknya adalah mengkomunikasikan prinsip konflik."
+    d: "Penghapusan hambatan menargetkan penghambat. Ini adalah pengarahan proses."

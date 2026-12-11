@@ -1,0 +1,16 @@
+id: itil-q-0035
+exam: itil5f
+lang: de
+scenario: "Während der Überführung finden Bereitschaftsprüfungen ungeschultes Supportpersonal und keine Rückfallprobe. Der Bereitstellungsvorstand muss entscheiden."
+question: "Welche Entscheidung folgt der Logik des Lebenszyklus?"
+options:
+  - { id: a, text: "Fortfahren, weil Überführung eine Formalität ist" }
+  - { id: b, text: "Die Überführung verzögern oder begrenzen, bis sich Bereitschaftslücken schließen, da der Zweck der Überführung die sichere Einführung in die gültige Nutzung ist" }
+  - { id: c, text: "Die Lücken an den Support weitergeben und hoffen, Konsumenten bemerken sie nicht" }
+  - { id: d, text: "Stattdessen die Aktivitäten betreiben und liefern absagen" }
+explanation:
+  correct: "Überführung existiert, um Angebote sicher einzuführen. Ungeschulter Support und ungeprobter Rückfall sind genau die Risiken, die Überführungsprüfungen abfangen sollen."
+  wrong:
+    a: "Formalitätsdenken verwandelt Überführung in eine Datumsänderung und exportiert Risiko zu Konsumenten."
+    c: "Der Support erbt die Lücken, wenn die Überführung sie durchwinkt. Das ist der Fehlermodus, den Überführung verhindert."
+    d: "Betrieb und Lieferung sind der Punkt des Services. Bereitschaft schützt sie."

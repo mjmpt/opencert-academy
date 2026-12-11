@@ -1,0 +1,16 @@
+id: pmp-q-0107
+exam: pmp
+lang: es
+scenario: "Un proyecto necesita portátiles para cuarenta personas en tres semanas. No existe plan de compras y la compra empieza desde cero en la semana dos."
+question: "¿Qué habilitador falta? (Elija una.)"
+options:
+  - { id: a, text: "Evaluar el desempeño del proveedor" }
+  - { id: b, text: "Planificar compras" }
+  - { id: c, text: "Ejecutar un plan de gestión de compras" }
+  - { id: d, text: "Seleccionar tipos de contrato" }
+explanation:
+  correct: "Planificar las compras va primero. Los plazos, especificaciones y rutas de aprobación deben existir antes de la ejecución."
+  wrong:
+    a: "La evaluación de desempeño sigue a la entrega."
+    c: "Ejecutar un plan inexistente es improvisación."
+    d: "La elección del tipo de contrato reside dentro del plan."

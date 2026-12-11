@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0016
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator needs the exact option spelling for a less familiar flag and has no internet access on the exam system."
+question: "Which local resource settles the question fastest?"
+options:
+  - { id: a, text: "Reinstall the package documentation from the CDN" }
+  - { id: b, text: "man commandname and searching within the page" }
+  - { id: c, text: "Guessing the flag and testing on production" }
+  - { id: d, text: "Reading the binary strings output at length" }
+answer: [b]
+explanation:
+  correct: "Local man pages are available during Red Hat exams and document exact syntax. Searching within the page finds the flag quickly."
+  wrong:
+    a: "Reinstalling documentation wastes the attempt and may be impossible offline."
+    c: "Trial flags risk unintended effects on live state."
+    d: "Binary strings rarely document option semantics usefully."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["permissions"]
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0159
+exam: pmp
+lang: es
+scenario: "Un proyecto fracasa en sus resultados pero los procesos de cierre corren perfectamente: criterios revisados, lecciones archivadas, finanzas cerradas. El liderazgo pregunta si el cierre triunfó."
+question: "¿Qué distinción importa? (Elija una.)"
+options:
+  - { id: a, text: "Las lecciones aprendidas redimen automáticamente resultados fracasados" }
+  - { id: b, text: "El éxito del proceso de cierre equivale al éxito del proyecto" }
+  - { id: c, text: "Gestionar bien el cierre puede concluir honestamente un proyecto fracasado, registrando insuficiencias de criterios y lecciones para fases futuras" }
+  - { id: d, text: "Los proyectos fracasados deberían omitir el cierre" }
+explanation:
+  correct: "La disciplina de cierre concluye el trabajo adecuadamente cualquiera que sea el resultado. Registrar honestamente las insuficiencias de criterios es lo que vuelve valioso el cierre ante el fracaso."
+  wrong:
+    a: "Las lecciones ayudan al trabajo futuro. No redimen este resultado."
+    b: "Completar el proceso no convierte el fracaso en éxito."
+    d: "Omitir el cierre pierde el control financiero y contractual."

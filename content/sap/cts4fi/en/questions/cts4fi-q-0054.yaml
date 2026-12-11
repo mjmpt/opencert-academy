@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0054
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Incoming payment entry must settle invoices and create the receipt in one flow."
+question: "Which pattern matches post with clearing?"
+options:
+  - { id: a, text: "Selecting an existing payment document in account view" }
+  - { id: b, text: "Entering the incoming payment while selecting invoices to clear" }
+  - { id: c, text: "Parking the receipt for later entry" }
+  - { id: d, text: "Posting directly to the reconciliation account" }
+answer: [b]
+explanation:
+  correct: "Post with clearing combines payment document creation and item allocation in one transaction."
+  wrong:
+    a: "Account clearing offsets pre-existing payment documents."
+    c: "Parking defers posting effects entirely."
+    d: "Direct reconciliation postings are refused by design."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
+    title: "Performing Open Item Clearing (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["A transaction is cleared when a clearing posting is carried out", "Execute account clearing"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0186
+exam: pmp
+lang: es
+scenario: "Una cola de entorno de pruebas bloquea a cada equipo. Los desarrolladores pierden dos días por ciclo esperando. El problema se ha planteado en reuniones diarias de pie durante un mes sin acción."
+question: "¿Qué habilitador aplica? (Elija una.)"
+options:
+  - { id: a, text: "Permita que los equipos luchen a diario por los espacios" }
+  - { id: b, text: "Añada tiempo de reunión diaria de pie para discutir sentimientos" }
+  - { id: c, text: "Evalúe el impacto de impedimentos, priorícelos y destáquelos, y aplique una estrategia de intervención para eliminarlos o minimizarlos" }
+  - { id: d, text: "Espere que el equipo del entorno lo note" }
+explanation:
+  correct: "Eliminar impedimentos requiere evaluación, priorización, destaque e intervención. Un mes de menciones en reuniones diarias sin intervención es el modo de falla."
+  wrong:
+    a: "Las luchas diarias desperdician el recurso escaso."
+    b: "Discutir sin estrategia de intervención no cambia nada."
+    d: "Notar no es intervenir."

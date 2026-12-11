@@ -1,0 +1,16 @@
+id: pmp-q-0177
+exam: pmp
+lang: de
+scenario: "Eine Nachhaltigkeitspflicht verlangt vierteljährliche Emissionsberichte von Lieferanten. Zwei Lieferanten können die Daten nicht im erforderlichen Format erzeugen."
+question: "Welche Compliance Reihenfolge ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verzichten Sie informell auf die Pflicht" }
+  - { id: b, text: "Berichten Sie Schätzungen als gemessene Daten" }
+  - { id: c, text: "Entfernen Sie Lieferanten ohne Analyse" }
+  - { id: d, text: "Bestimmen Sie den Ansatz zur Adressierung des Bedarfs: unterstützen Sie Lieferanten mit Vorlagen und Zeitplänen, eskalieren Sie, falls unfähig, und messen Sie Fortschritt" }
+explanation:
+  correct: "Bestimmung des Complianceansatzes umfasst Unterstützungsmethoden und Eskalation, wo Fähigkeit fehlt, mit gemessenem Fortschritt."
+  wrong:
+    a: "Informelle Verzichte löschen Pflichten nicht."
+    b: "Fabrizierte Daten sind schlimmer als eine offengelegte Lücke."
+    c: "Entfernung ohne Analyse kann die Lieferung für ein behebbares Formatproblem brechen."

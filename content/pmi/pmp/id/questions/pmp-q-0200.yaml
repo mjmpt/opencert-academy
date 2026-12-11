@@ -1,0 +1,16 @@
+id: pmp-q-0200
+exam: pmp
+lang: id
+scenario: "Risiko keberlanjutan (lonjakan harga energi) memengaruhi biaya operasi. Rencana risiko hanya mencakup risiko pengiriman."
+question: "Perilaku ECO 2026 mana berlaku?"
+options:
+  - { id: a, text: "Sertakan risiko keberlanjutan dalam rencana manajemen risiko dan respons, per ECO diperbarui" }
+  - { id: b, text: "Risiko hanya mencakup pengiriman berdasarkan definisi" }
+  - { id: c, text: "Keberlanjutan adalah topik kepatuhan, tidak pernah risiko" }
+  - { id: d, text: "Tambah keberlanjutan ke pernyataan visi sebagai gantinya" }
+explanation:
+  correct: "ECO 2026 eksplisit mencakup eksekusi respons risiko untuk mengelola risiko keberlanjutan. Eksposur energi milik sistem risiko."
+  wrong:
+    b: "Lingkup risiko hanya pengiriman adalah kebiasaan pra pembaruan yang dikoreksi ECO."
+    c: "Kepatuhan dan risiko tumpang tindih. Manajemen risiko keberlanjutan tetap eksplisit."
+    d: "Rumusan visi tanpa respons risiko tidak mengelola apa pun."

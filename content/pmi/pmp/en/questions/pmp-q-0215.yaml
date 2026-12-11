@@ -1,0 +1,37 @@
+---
+id: pmp-q-0215
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A geopolitical supply disruption doubles a key component price. The business case still shows healthy margins because nobody re-evaluated the external environment."
+question: "Which enabler chain failed?"
+options:
+  - { id: a, text: "Assess impact only at closure" }
+  - { id: b, text: "Continually review external environment impacts on scope and backlog, with prioritised responses" }
+  - { id: c, text: "Survey changes once at initiation" }
+  - { id: d, text: "Communicate the new price to the sponsor" }
+answer: [b]
+explanation:
+  correct: "Continual review is explicit. One-time initiation surveys cannot catch mid-project supply shocks."
+  wrong:
+    a: "Closure assessment is post-mortem."
+    c: "Initiation survey was valid then. Currency failed."
+    d: "Communication without re-prioritisation just announces decay."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

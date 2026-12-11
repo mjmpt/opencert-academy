@@ -1,0 +1,16 @@
+id: pmp-q-0130
+exam: pmp
+lang: de
+scenario: "Eine Freigabe besteht interne Tests, verfehlt aber einen vorgeschriebenen Barrierefreiheitsstandard. Rechtliches Risiko folgt."
+question: "Welcher Qualitätsbefähiger adressiert Standard Compliance? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Laufende Prüfungen durchführen" }
+  - { id: b, text: "Kontinuierliche Verbesserung umsetzen" }
+  - { id: c, text: "Helfen Sie, aufsichtsrechtliche Compliance innerhalb des Qualitätsplans sicherzustellen" }
+  - { id: d, text: "Qualitätskosten verwalten" }
+explanation:
+  correct: "Aufsichtsrechtliche Compliance sicherzustellen ist ein expliziter Qualitätsbefähiger. Barrierefreiheit Mandate sind Complianceanforderungen und keine Präferenzen."
+  wrong:
+    a: "Prüfungen entdecken. Compliance Sicherung verlangt in den Plan eingebaute Standards."
+    b: "Verbesserungszyklen folgen Compliancefehlern teuer."
+    d: "Kostenverfolgung stellt Compliance nicht sicher."

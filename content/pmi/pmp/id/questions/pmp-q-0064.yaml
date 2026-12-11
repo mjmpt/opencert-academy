@@ -1,0 +1,16 @@
+id: pmp-q-0064
+exam: pmp
+lang: id
+scenario: "Sponsor menginginkan pelaporan tingkat keputusan: opsi, biaya, rekomendasi. Tim mengirim log aktivitas. Rapat pengarah memperdebatkan ulang item selesai karena keputusan tidak pernah diringkas."
+question: "Fasilitator mana hilang?"
+options:
+  - { id: a, text: "Ciptakan laporan selaras ekspektasi sponsor dan pemangku kepentingan" }
+  - { id: b, text: "Definisikan strategi komunikasi" }
+  - { id: c, text: "Promosikan transparansi" }
+  - { id: d, text: "Pahami persyaratan pelaporan" }
+explanation:
+  correct: "Laporan harus selaras ekspektasi sponsor dan pemangku kepentingan. Log aktivitas menjawab pertanyaan yang tidak diajukan siapa pun dalam tata kelola."
+  wrong:
+    b: "Strategi ada di hilir. Cacat segera adalah konten laporan tidak selaras."
+    c: "Transparansi soal konten salah tetap menyesatkan."
+    d: "Persyaratan dapat diketahui. Keluaran mengabaikannya."

@@ -14,11 +14,11 @@ options:
   - { id: b, text: "Build should always precede discover" }
   - { id: c, text: "Design quality is independent of discovery findings" }
   - { id: d, text: "User reports are irrelevant to lifecycle activities" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Discover feeds design. When the link breaks, effort targets invented problems and outcomes disappoint."
   wrong:
-    a: "Building before understanding demand inverts the lifecycle logic."
+    b: "Building before understanding demand inverts the lifecycle logic."
     c: "Design depends on discovered evidence, even though activities iterate."
     d: "User evidence is central input to discovery and design."
 sources:

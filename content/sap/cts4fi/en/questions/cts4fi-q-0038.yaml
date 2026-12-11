@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0038
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A key defines ten percent at thirty days overdue and fifteen percent at sixty days."
+question: "What object stores those age and rate pairs?"
+options:
+  - { id: a, text: "Customer master payment terms field" }
+  - { id: b, text: "Value adjustment key in receivables configuration" }
+  - { id: c, text: "Vendor reconciliation account group" }
+  - { id: d, text: "House bank determination rank" }
+answer: [b]
+explanation:
+  correct: "Valuation keys store overdue periods with debit percentages driving flat-rate calculations."
+  wrong:
+    a: "Terms govern due dates and discounts for settlement."
+    c: "Account groups classify partners structurally."
+    d: "Bank ranks order payment origins."
+sources:
+  - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
+    title: "Managing Value Adjustments (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["flat-rate individual value adjustments for overdue receivables", "valuation run produces a valuation proposal"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

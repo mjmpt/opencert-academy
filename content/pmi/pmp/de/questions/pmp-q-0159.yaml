@@ -1,0 +1,16 @@
+id: pmp-q-0159
+exam: pmp
+lang: de
+scenario: "Ein Projekt verfehlt seine Ergebnisse, aber Abschlussprozesse laufen perfekt: Kriterien geprüft, Lektionen abgelegt, Finanzen geschlossen. Die Führung fragt, ob der Abschluss gelang."
+question: "Welche Unterscheidung zählt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Gelernte Lektionen lösen fehlgeschlagene Ergebnisse automatisch ein" }
+  - { id: b, text: "Abschlussprozess Erfolg gleicht Projekterfolg" }
+  - { id: c, text: "Abschluss gut zu verwalten kann ein fehlgeschlagenes Projekt ehrlich abschließen und hält Kriterienverfehlungen und Lektionen für künftige Phasen fest" }
+  - { id: d, text: "Fehlgeschlagene Projekte sollten den Abschluss überspringen" }
+explanation:
+  correct: "Abschlussdisziplin beendet Arbeit ordentlich, was immer das Ergebnis ist. Kriterienverfehlungen ehrlich festzuhalten ist es, was Abschluss beim Versagen wertvoll macht."
+  wrong:
+    a: "Lektionen helfen künftiger Arbeit. Sie lösen dieses Ergebnis nicht ein."
+    b: "Prozessabschluss verwandelt Versagen nicht in Erfolg."
+    d: "Abschluss zu überspringen verliert Finanz und Vertragssteuerung."

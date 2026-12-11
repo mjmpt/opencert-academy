@@ -1,0 +1,16 @@
+id: pmp-q-0062
+exam: pmp
+lang: es
+scenario: "Una analista nueva se suma a un equipo de soporte. La líder quiere compartir el conocimiento crítico sin caos."
+question: "¿Qué secuencia funciona mejor? (Elija una.)"
+options:
+  - { id: a, text: "Envíe a la analista a leer primero toda la wiki" }
+  - { id: b, text: "Permita que la analista observe durante un mes" }
+  - { id: c, text: "Empareje a la analista con personal experimentado en casos reales, y luego amplíe el alcance cuando se muestre competencia" }
+  - { id: d, text: "Dé a la analista la cola completa de tickets el día uno" }
+explanation:
+  correct: "Recopilar y fomentar la transferencia mediante práctica supervisada construye competencia progresiva y seguramente."
+  wrong:
+    a: "Leer solo rara vez construye juicio operativo."
+    b: "Un mes de observación retrasa la contribución sin beneficios de práctica."
+    d: "Las colas completas el día uno arriesgan el servicio y la confianza."

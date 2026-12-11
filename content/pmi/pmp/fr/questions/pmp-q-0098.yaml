@@ -1,0 +1,16 @@
+id: pmp-q-0098
+exam: pmp
+lang: fr
+scenario: "Une valeur incrémentale est possible après le mois trois, mais le contrat paie seulement à l'acceptation finale de tout le périmètre. L'équipe ne livre rien d'utilisable avant le mois neuf."
+question: "Quel facteur facilitant le responsable doit-il exercer avec les parties prenantes ?"
+options:
+  - { id: a, text: "Livrer secrètement aux utilisateurs avant l'acceptation" }
+  - { id: b, text: "Comprimer tout le périmètre dans le mois trois" }
+  - { id: c, text: "Évaluer les occasions de livrer de la valeur par incréments et renégocier les points d'acceptation pour démontrer la valeur plus tôt" }
+  - { id: d, text: "Accepter la forme du contrat comme fixe" }
+explanation:
+  correct: "Évaluer des occasions de livraison incrémentale inclut de remodeler l'acceptation pour une valeur démontrable tôt. La forme du contrat se négocie au niveau de la gouvernance."
+  wrong:
+    a: "Une livraison secrète enfreint la discipline d'acceptation."
+    b: "Une compression déforme le périmètre pour coller à une date de paiement."
+    d: "Une acceptation à forme fixe gaspille neuf mois de valeur non prouvée."

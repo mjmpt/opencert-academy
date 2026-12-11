@@ -1,0 +1,16 @@
+id: pmp-q-0189
+exam: pmp
+lang: id
+scenario: "Intervensi hambatan diterapkan: slot uji ekstra dipesan. Dua minggu kemudian antrean tetap ada karena permintaan tiga kali lipat."
+question: "Fasilitator mana melanjutkan pekerjaan?"
+options:
+  - { id: a, text: "Nyatakan hambatan tertutup di intervensi pertama" }
+  - { id: b, text: "Eskalasi ke sponsor sebagai selesai" }
+  - { id: c, text: "Berhenti lacak setelah intervensi" }
+  - { id: d, text: "Nilai ulang berkelanjutan bahwa hambatan, halangan, dan penghambat ditangani" }
+explanation:
+  correct: "Penilaian ulang berkelanjutan adalah eksplisit. Intervensi membutuhkan verifikasi terhadap permintaan saat ini, bukan penutupan sekali jalan."
+  wrong:
+    a: "Deklarasi tanpa efek adalah pola kegagalan."
+    b: "Klaim selesai tanpa bukti menyesatkan tata kelola."
+    c: "Hambatan tak terlacak kembali diam diam."

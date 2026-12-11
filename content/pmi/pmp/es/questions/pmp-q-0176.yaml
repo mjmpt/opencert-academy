@@ -1,0 +1,16 @@
+id: pmp-q-0176
+exam: pmp
+lang: es
+scenario: "Un proyecto debe medir qué tan conforme está actualmente a mitad del vuelo."
+question: "¿Qué habilitador describe esto? (Elija una.)"
+options:
+  - { id: a, text: "Determine el enfoque necesario y las acciones para atender las necesidades de cumplimiento, y mida el alcance del cumplimiento" }
+  - { id: b, text: "Confirme requisitos solo una vez al inicio" }
+  - { id: c, text: "Clasifique categorías en el informe de cierre" }
+  - { id: d, text: "Analice consecuencias del incumplimiento" }
+explanation:
+  correct: "Medir el alcance del cumplimiento es explícito y periódico, no un ritual de cierre."
+  wrong:
+    b: "Confirmar al inicio no mide el estado actual."
+    c: "Clasificar al cierre documenta historia, no control."
+    d: "El análisis de consecuencias informa la urgencia. La medición rastrea la posición."

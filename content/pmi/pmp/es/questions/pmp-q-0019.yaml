@@ -1,0 +1,16 @@
+id: pmp-q-0019
+exam: pmp
+lang: es
+scenario: "Un equipo recién formado inicia un proyecto de versión. Los miembros preguntan quién decide qué, cómo se ve lo bueno y cómo los apoyará la gerente."
+question: "¿Qué acciones de liderazgo responden mejor primero? (Elija una.)"
+options:
+  - { id: a, text: "Permita que los roles emerjan orgánicamente durante el primer trimestre" }
+  - { id: b, text: "Asigne tareas silenciosamente y revise la salida mensualmente" }
+  - { id: c, text: "Establezca expectativas a nivel de equipo, aclare roles y responsabilidades y apoye habilidades y perspectivas variadas" }
+  - { id: d, text: "Publique solo el plazo" }
+explanation:
+  correct: "Liderar el equipo del proyecto incluye establecer expectativas, aclarar roles y apoyar la experiencia variada. Estas respuestas orientan rápido a un equipo nuevo."
+  wrong:
+    a: "La emergencia orgánica desperdicia el período de formación."
+    b: "La asignación silenciosa sin expectativas crea rehacer."
+    d: "Un plazo solo no responde ninguna de sus preguntas."

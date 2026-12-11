@@ -1,0 +1,16 @@
+id: pmp-q-0128
+exam: pmp
+lang: it
+scenario: "I costi di fallimento esterno, rivendicazioni di garanzia 600,000, oscurano la spesa di prevenzione, 60,000. Il team propone di tagliare ulteriormente la prevenzione per risparmiare denaro."
+question: "Quale economia della qualità si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La prevenzione è overhead. Tagliarla" }
+  - { id: b, text: "L'analisi del costo della qualità mostra fallimento esterno dominante; spostare spesa a monte verso prevenzione e valutazione dove il costo totale cade" }
+  - { id: c, text: "I costi di qualità contano solo l'ispezione" }
+  - { id: d, text: "La garanzia è un problema vendite, non costo qualità" }
+explanation:
+  correct: "Il costo della qualità include prevenzione, valutazione, fallimento interno ed esterno. Fallimento esterno dieci volte la prevenzione segnala che investimento a monte paga."
+  wrong:
+    a: "Tagliare la prevenzione quando il fallimento esterno domina alza il costo totale."
+    c: "La sola ispezione cattura difetti tardi al costo più alto."
+    d: "Le rivendicazioni di garanzia sono costi classici di fallimento esterno."

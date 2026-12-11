@@ -1,0 +1,37 @@
+---
+id: pmp-q-0193
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project has no risk management plan. Risks are discussed ad hoc and forgotten between meetings."
+question: "Which enabler comes first?"
+options:
+  - { id: a, text: "Maintain a risk register" }
+  - { id: b, text: "Execute risk responses immediately" }
+  - { id: c, text: "Communicate risk status" }
+  - { id: d, text: "Develop a risk management plan defining approach, roles, budgets, timing, and categories" }
+answer: [d]
+explanation:
+  correct: "Developing the risk management plan is foundational. Without approach and cadence, register and responses decay into anecdotes."
+  wrong:
+    a: "A register without a plan becomes a stale list."
+    b: "Responses without plan criteria are arbitrary."
+    c: "Status communication of unmanaged risks is narration."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

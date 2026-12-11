@@ -1,0 +1,16 @@
+id: pmp-q-0093
+exam: pmp
+lang: it
+scenario: "Una review dei benefici al mese sei mostra che il primo incremento ha consegnato risparmi realizzati, finanziando il prossimo incremento. Il piano originale assumeva valore annuale alla chiusura."
+question: "Quale abilitante è dimostrato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Identificare i componenti di valore" }
+  - { id: b, text: "Verificare i sistemi di misurazione" }
+  - { id: c, text: "Valutare le opzioni di consegna" }
+  - { id: d, text: "Valutare le opportunità di consegnare valore incrementalmente" }
+explanation:
+  correct: "Consegnare valore incrementalmente e raccoglierlo presto è l'abilitante dimostrato. Il valore realizzato anticipato finanzia persino la continuazione."
+  wrong:
+    a: "I componenti furono identificati prima. L'atto dello scenario è consegna incrementale di valore."
+    b: "La misurazione ha abilitato la prova, ma l'azione mostrata è consegna incrementale di valore."
+    c: "La valutazione delle opzioni è selezione. Il valore è già arrivato."

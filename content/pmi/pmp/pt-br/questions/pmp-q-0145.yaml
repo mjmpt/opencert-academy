@@ -1,0 +1,16 @@
+id: pmp-q-0145
+exam: pmp
+lang: pt-br
+scenario: "Um cronograma de projeto conflita com uma parada de fábrica planejada pelas operações. Nenhum plano referencia o outro."
+question: "Qual viabilizador se aplica?"
+options:
+  - { id: a, text: "Baselinear primeiro o cronograma" }
+  - { id: b, text: "Estimar tarefas" }
+  - { id: c, text: "Criar marcos" }
+  - { id: d, text: "Coordenar com outros projetos e operações ao preparar o cronograma" }
+explanation:
+  correct: "Coordenar com outros projetos e operações é explícito. Colisões de parada são falhas de coordenação, não erros de estimativa."
+  wrong:
+    a: "Baselinear um cronograma colidindo trava o conflito."
+    b: "Estimativas estavam bem. A coordenação com vizinhos falhou."
+    c: "Marcos causaram o ponto de colisão. Coordenação o evita."

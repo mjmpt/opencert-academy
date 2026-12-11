@@ -1,0 +1,37 @@
+---
+id: pmp-q-0197
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A risk register has not been updated since initiation. New risks from a technology change are absent."
+question: "Which enabler is violated?"
+options:
+  - { id: a, text: "Develop the risk management plan" }
+  - { id: b, text: "Identify risks during planning only" }
+  - { id: c, text: "Communicate risk status at closure" }
+  - { id: d, text: "Monitor and control risks continually and maintain the register" }
+answer: [d]
+explanation:
+  correct: "Monitoring, controlling, and maintaining the register continually is explicit. Static registers describe a project that no longer exists."
+  wrong:
+    a: "The plan exists. Currency of the register failed."
+    b: "Identification is continuous, not planning-only."
+    c: "Closure reporting of stale risks is archaeology."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

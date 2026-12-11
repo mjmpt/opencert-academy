@@ -1,0 +1,16 @@
+id: pmp-q-0213
+exam: pmp
+lang: fr
+scenario: "Une nouvelle réglementation changera ce que le projet doit livrer le trimestre prochain. Le backlog reflète toujours les règles du trimestre dernier."
+question: "Quelle séquence de facteur facilitant s'applique ?"
+options:
+  - { id: a, text: "Terminer d'abord le backlog, puis s'adapter" }
+  - { id: b, text: "Ignorer les réglementations jusqu'à l'application" }
+  - { id: c, text: "Reconstruire immédiatement tout le projet" }
+  - { id: d, text: "Surveiller les changements externes, évaluer et prioriser l'impact sur le périmètre et le backlog, et revoir continuellement" }
+explanation:
+  correct: "Évaluer les changements de l'environnement externe signifie surveiller, prioriser l'impact sur le backlog et revoir continuellement. Terminer d'abord gaspille un effort sur un périmètre nul."
+  wrong:
+    a: "Livrer un périmètre nul est un gaspillage déguisé en loyauté."
+    b: "Ignorer des devoirs d'application est une planification de non-conformité."
+    c: "Une reconstruction totale sans analyse d'impact priorisée dépasse la mesure."

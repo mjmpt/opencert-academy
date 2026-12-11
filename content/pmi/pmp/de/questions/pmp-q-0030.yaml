@@ -1,0 +1,16 @@
+id: pmp-q-0030
+exam: pmp
+lang: de
+scenario: "Analyse zeigt, eine Aufsicht hat hohe Macht, aber geringes Interesse, sofern Belegpakete nicht im gesetzlichen Zeitplan eintreffen. Eine Landwirtegruppe hat hohes Interesse und mittlere Macht."
+question: "Welche Anpassung ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ignorieren Sie die Aufsicht bis zum Einreichungstag" }
+  - { id: b, text: "Geben Sie den Landwirtinnen und Landwirten das Einreichungspaket der Aufsicht unverändert" }
+  - { id: c, text: "Gleicher Monatsrundbrief an beide" }
+  - { id: d, text: "Aufsicht: geplante Belegeinreichungen im gesetzlichen Zeitplan. Landwirtinnen und Landwirte: Abendsitzungen, Karten in einfacher Sprache und Antworten vor der Modellierung" }
+explanation:
+  correct: "Anpassung passt Inhalt, Kanal und Zeitpunkt an den analysierten Bedarf an. Die Aufsicht braucht Zeitplanverlässlichkeit. Die Landwirtinnen und Landwirte brauchen zugängliche Formate und substanzielle Antworten."
+  wrong:
+    a: "Überraschungseinreichungen brechen gesetzliche Erwartungen."
+    b: "Unveränderte technische Pakete dienen Bedürfnissen einfacher Sprache nicht."
+    c: "Einheitliche Rundbriefe verfehlen beide Bedürfnisse."

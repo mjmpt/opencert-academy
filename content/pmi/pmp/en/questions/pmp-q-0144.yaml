@@ -1,0 +1,37 @@
+---
+id: pmp-q-0144
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Analysis shows SPI 0.85. The team responds by compressing every activity equally, including non-critical ones with float."
+question: "Which schedule analysis response is correct?"
+options:
+  - { id: a, text: "Analyse schedule variation on the critical path and recover there, while managing float explicitly" }
+  - { id: b, text: "Crashing everything equally is fairest" }
+  - { id: c, text: "Ignore SPI because agile teams self-organise" }
+  - { id: d, text: "Re-baseline to erase variance" }
+answer: [a]
+explanation:
+  correct: "Analysing schedule variation targets the critical path. Equal compression wastes resources on float activities and often adds risk."
+  wrong:
+    b: "Equal compression burns budget without moving the milestone."
+    c: "SPI 0.85 is a governance signal requiring recovery analysis."
+    d: "Re-baselining to erase variance destroys the measurement."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

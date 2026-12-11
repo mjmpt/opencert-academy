@@ -1,0 +1,16 @@
+id: pmp-q-0063
+exam: pmp
+lang: pt-br
+scenario: "Um projeto se comunica difundindo o mesmo e-mail semanal de status a quarenta partes interessadas. Executivos reclamam que não encontram decisões, e membros da equipe reclamam que se afogam em ruído."
+question: "Qual ação melhor planeja e gerencia a comunicação?"
+options:
+  - { id: a, text: "Deixar cada equipe decidir seus próprios canais, sem coordenação" }
+  - { id: b, text: "Enviar e-mails mais frequentes a todos" }
+  - { id: c, text: "Definir uma estratégia de comunicação por necessidade do público, promover transparência e colaboração e estabelecer loops de retorno" }
+  - { id: d, text: "Parar a comunicação escrita e depender de reuniões" }
+explanation:
+  correct: "Planejar e gerenciar comunicação começa com uma estratégia adaptada por público, com transparência, colaboração e loops de retorno, em vez de difusão uniforme."
+  wrong:
+    a: "Canais não coordenados fragmentam o quadro do projeto."
+    b: "Mais volume de difusão piora o problema de ruído."
+    d: "Reuniões sozinhas perdem registro e alcance."

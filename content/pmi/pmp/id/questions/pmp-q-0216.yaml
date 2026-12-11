@@ -1,0 +1,15 @@
+id: pmp-q-0216
+exam: pmp
+lang: id
+scenario: "Pergeseran teknologi (platform baru matang) dapat mengusangkan stack terpilih dalam horizon proyek."
+question: "Dua respons mana terbaik mengevaluasi perubahan eksternal? (Pilih dua.)"
+options:
+  - { id: a, text: "Survey perubahan teknologi dan nilai dampak pada arsitektur, keterampilan, dan linimasa" }
+  - { id: b, text: "Prioritaskan item backlog berdasarkan eksposur keusangan dan perlindungan hasil dikomitmenkan" }
+  - { id: c, text: "Ganti stack segera tanpa asesmen" }
+  - { id: d, text: "Abaikan asesmen teknologi karena rencana terbaseline" }
+explanation:
+  correct: "Survey plus respons backlog terprioritisasi eksposur adalah pola fasilitator. Ganti terburu dan ketidaktahuan terlindungi baseline keduanya melewatkan evaluasi."
+  wrong:
+    c: "Ganti segera tanpa analisis dampak menukar risiko diketahui dengan risiko tak diketahui."
+    d: "Baseline tidak mencabut gerakan teknologi."

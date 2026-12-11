@@ -1,0 +1,16 @@
+id: pmp-q-0211
+exam: pmp
+lang: id
+scenario: "Evaluasi dampak menentukan staf keuangan membutuhkan dua minggu jalan paralel, atau tutup akhir bulan gagal."
+question: "Apa yang harus terjadi pada proyek?"
+options:
+  - { id: a, text: "Persingkat jalan paralel menjadi satu hari untuk kemurnian jadwal" }
+  - { id: b, text: "Tentukan tindakan dibutuhkan dari evaluasi dampak dan masukkan jalan paralel ke rencana" }
+  - { id: c, text: "Abaikan keuangan karena sistem siap" }
+  - { id: d, text: "Minta keuangan menyerap risiko tutup diam diam" }
+explanation:
+  correct: "Tindakan dibutuhkan dari evaluasi dampak milik rencana. Mengabaikan mode gagal akhir bulan menukar kemurnian tanggal dengan kerusakan operasional."
+  wrong:
+    a: "Satu hari jalan paralel tidak dapat validasi tutup."
+    c: "Kesiapan sistem tanpa kesiapan keuangan bukan kesiapan."
+    d: "Penyerapan diam mentransfer risiko proyek ke proses kritis."

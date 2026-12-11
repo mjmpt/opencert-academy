@@ -1,0 +1,16 @@
+id: sfadmin-q-0065
+exam: sf-admin
+lang: ja
+scenario: "子明細は、主従関係設計で親の商談上のアクセスに従わなければなりません。"
+question: "明細レコードが親の共有を継承するリレーションシップ概念を入力してください: ____"
+options:
+  - { id: a, text: "Lookup" }
+  - { id: b, text: "Hierarchy" }
+  - { id: c, text: "Master detail" }
+  - { id: d, text: "Self join report" }
+explanation:
+  correct: "主従関係の明細レコードは、主の親から共有とライフサイクルを継承します。"
+  wrong:
+    a: "参照項目は子の共有を親から独立に保ちます。"
+    b: "階層フィールドは同一オブジェクトのツリーをリンクし、親明細継承はリンクしません。"
+    d: "自己結合レポートはレポート構築物であり、共有リレーションシップではありません。"

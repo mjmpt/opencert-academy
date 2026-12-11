@@ -1,0 +1,16 @@
+id: pmp-q-0015
+exam: pmp
+lang: id
+scenario: "Konflik benar benar bentrok nilai: pemasaran menjanjikan tanggal peluncuran yang bukti rekayasa katakan tidak aman. Kemarahan naik dalam rapat pengarah."
+question: "Urutan mana yang terbaik mengelola konflik ini?"
+options:
+  - { id: a, text: "Voting, terlepas bukti keselamatan" }
+  - { id: b, text: "Pilih tanggal rekayasa diam diam dan umumkan" }
+  - { id: c, text: "Analisis konteks (bukti, komitmen, selera risiko), fasilitasi resolusi disepakati di ruangan, dan catat basis keputusan" }
+  - { id: d, text: "Tunda sampai kemarahan dingin, tanpa tanggal" }
+explanation:
+  correct: "Konflik nilai dengan bukti keselamatan membutuhkan analisis konteks, kesepakatan terfasilitasi, dan basis tercatat. Pilihan diam dan voting tanpa bukti keduanya gagal."
+  wrong:
+    a: "Voting mayoritas tidak dapat menggantikan bukti keselamatan."
+    b: "Pilihan diam menghancurkan kepercayaan dan dapat melanggar komitmen."
+    d: "Penundaan tanpa jalur hanya menunda tabrakan."

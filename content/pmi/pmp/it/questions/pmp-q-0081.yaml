@@ -1,0 +1,16 @@
+id: pmp-q-0081
+exam: pmp
+lang: it
+scenario: "Un programma ha lavoro predittivo di infrastruttura e lavoro agile di funzionalità. La leadership richiede un approccio uniforme unico per semplicità in entrambi."
+question: "Cosa sostiene invece l'ECO? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Raccomandare approcci di sviluppo per componente dentro un piano integrato unico, con dipendenze consolidate e controlli di valore" }
+  - { id: b, text: "Agile uniforme per tutto" }
+  - { id: c, text: "Nessun piano integrato, due mondi separati" }
+  - { id: d, text: "Predittivo uniforme per tutto" }
+explanation:
+  correct: "L'ECO attende raccomandazione di approccio per caratteristiche del componente dentro un piano integrato. L'uniformità scambia teatro di semplicità per consegna disadatta."
+  wrong:
+    b: "L'uniformità agile non può baseline infrastruttura regolamentata."
+    c: "I mondi separati perdono integrazione di dipendenze e valore."
+    d: "L'uniformità predittiva strozza la scoperta volatile di funzionalità."

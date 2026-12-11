@@ -1,0 +1,15 @@
+id: pmp-q-0182
+exam: pmp
+lang: pt-br
+scenario: "Um comitê de mudanças precisa tratar um fluxo de pedidos sem virar gargalo nem carimbo de borracha."
+question: "Quais duas práticas melhor gerenciam e controlam mudanças? (Escolha duas.)"
+options:
+  - { id: a, text: "Decidir pela senioridade do solicitante" }
+  - { id: b, text: "Juntar todas as decisões mensalmente, independentemente da urgência" }
+  - { id: c, text: "Avaliar o impacto sobre escopo, cronograma, custo, risco e valor de todo pedido antes da decisão" }
+  - { id: d, text: "Registrar decisões, com justificativa, e comunicar o status aos solicitantes e às equipes afetadas" }
+explanation:
+  correct: "Avaliar impacto mais decisões registradas e comunicadas é a disciplina de controle. Decidir por senioridade e agrupar rigidamente derrotam ambos o controle proporcional."
+  wrong:
+    a: "Senioridade não é análise de impacto."
+    b: "Agrupar mensalmente atrasa mudanças urgentes e apressa as complexas."

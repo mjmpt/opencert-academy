@@ -1,0 +1,15 @@
+id: pmp-q-0190
+exam: pmp
+lang: fr
+scenario: "Un conseil de programme revoit son registre d'obstacles avec dix-neuf éléments ouverts et aucune priorité."
+question: "Quelles deux pratiques gèrent le mieux les obstacles ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Énumérer chaque nuisance avec un poids égal" }
+  - { id: b, text: "Garder le registre privé à l'équipe de livraison" }
+  - { id: c, text: "Évaluer l'impact et signaler les rares obstacles qui menacent les objectifs, assortis de propriétaires d'intervention nommés" }
+  - { id: d, text: "Réévaluer les obstacles ouverts selon un cadencement fixe et ne fermer que sur un retrait vérifié" }
+explanation:
+  correct: "Un signalement fondé sur l'impact assorti de propriétaires plus une réévaluation cadencée est la discipline. Une énumération à poids égal et des registres privés enterrent des bloqueurs critiques."
+  wrong:
+    a: "Un poids égal cache les rares critiques."
+    b: "Des registres privés empêchent une collaboration des parties prenantes à la résolution."

@@ -1,0 +1,37 @@
+---
+id: cka-q-0038
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A pod should stop receiving Service traffic while its dependency is down but keep running."
+question: "Which probe role fits?"
+options:
+  - { id: a, text: "Liveness probe restarting the container" }
+  - { id: b, text: "Readiness probe removing endpoints until healthy" }
+  - { id: c, text: "Startup probe delaying bootstrap checks" }
+  - { id: d, text: "No probe because traffic follows pod existence" }
+answer: [b]
+explanation:
+  correct: "Readiness failures remove Service endpoints while the container continues running toward recovery."
+  wrong:
+    a: "Liveness restarts containers, exceeding the keep-running requirement."
+    c: "Startup gates other probes during bootstrap only."
+    d: "Endpoints follow readiness state, not mere pod existence."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

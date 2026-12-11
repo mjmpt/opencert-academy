@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0026
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Incident, problem, and change records share number, state, and assignment group fields."
+question: "Why do these tables share those fields?"
+options:
+  - { id: a, text: "They are copied from one another by scheduled jobs each night" }
+  - { id: b, text: "They share one form view, which creates the fields on each table" }
+  - { id: c, text: "They all extend the task table and inherit its common fields" }
+  - { id: d, text: "Lists merge the tables at display time and invent shared columns" }
+answer: [c]
+explanation:
+  correct: "Child tables extending task inherit parent fields, which is why task views can mix work types."
+  wrong:
+    a: "No nightly copy creates inheritance. Extension defines the schema."
+    b: "Views arrange fields. They do not create table fields."
+    d: "Display merging does not add stored shared fields to child tables."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/visual-task-boards/r_TaskCards.html
+    title: "Working with VTB cards (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Visual Task Board task cards can represent a personal task"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-relationships.html
+    title: "Table relationships (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create relationships between tables by extending tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

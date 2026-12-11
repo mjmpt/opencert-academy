@@ -1,0 +1,37 @@
+---
+id: pmp-q-0068
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Transparency is claimed as a value, but subcontractors learn of schedule changes weeks after internal teams. Their planning fails repeatedly."
+question: "Which enabler is violated?"
+options:
+  - { id: a, text: "Promote transparency and collaboration across all delivery partners" }
+  - { id: b, text: "Define a communication strategy" }
+  - { id: c, text: "Create reports for sponsors" }
+  - { id: d, text: "Establish a feedback loop" }
+answer: [a]
+explanation:
+  correct: "Transparency must extend across the delivery system. Late partner notification directly violates the transparency enabler."
+  wrong:
+    b: "A strategy document does not fix partner exclusion in practice."
+    c: "Sponsor reports are a different audience promise."
+    d: "Feedback loops matter, but the scenario is one-way withholding."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0105
+exam: pmp
+lang: it
+scenario: "Due progetti condividono un ambiente di test. Ciascun piano assume uso esclusivo. Ritardi in coda compaiono senza responsabile per il vincolo condiviso."
+question: "Quale abilitante di risorse affronta la capacità condivisa? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Lasciare che i progetti gareggino quotidianamente per l'ambiente" }
+  - { id: b, text: "Comprare un secondo ambiente senza analisi" }
+  - { id: c, text: "Rimuovere le risorse condivise dai piani" }
+  - { id: d, text: "Gestire e ottimizzare esplicitamente fabbisogni e disponibilità di risorse per risorse condivise, con regole di allocazione" }
+explanation:
+  correct: "Le risorse condivise necessitano gestione esplicita della disponibilità e regole di allocazione. Gareggiare ricrea quotidianamente il conflitto."
+  wrong:
+    a: "Le gare quotidiane sprecano la risorsa scarsa in contesa."
+    b: "L'acquisto può essere giusto, ma solo dopo l'analisi di ottimizzazione che lo scenario salta."
+    c: "Le risorse invisibili vincolano ancora la consegna."

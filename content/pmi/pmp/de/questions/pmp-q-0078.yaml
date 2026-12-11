@@ -1,0 +1,16 @@
+id: pmp-q-0078
+exam: pmp
+lang: de
+scenario: "Mitten im Projekt kollabiert ein Lieferant. Der integrierte Plan wird als historisches Dokument behandelt, sodass Folgeeffekte in wöchentlichen Chaosbesprechungen auftauchen."
+question: "Welcher Befähiger hätte den Plan am Leben halten sollen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ersetzen Sie den Plan durch tägliche Standups" }
+  - { id: b, text: "Eskalieren Sie den Plan zur Aufbewahrung an den Sponsor" }
+  - { id: c, text: "Pflegen Sie den integrierten Projektmanagementplan durch Änderungen hindurch und halten Sie Abhängigkeiten, Ressourcen und Wert aktuell" }
+  - { id: d, text: "Frieren Sie den Plan bei der Genehmigung als Vertragartefakt ein" }
+explanation:
+  correct: "Den integrierten Plan zu pflegen ist explizit. Ein lebender zusammengefasster Plan verwandelt Lieferantenkollaps in verwaltete Neuplanung statt in Chaos."
+  wrong:
+    a: "Standups koordinieren Aufgaben und nicht integrierte Abhängigkeiten und Wert."
+    b: "Aufbewahrung ist keine Pflege."
+    d: "Eingefrorene Pläne beschreiben ein verändertes Projekt falsch."

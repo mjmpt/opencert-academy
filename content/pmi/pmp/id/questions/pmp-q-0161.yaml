@@ -1,0 +1,16 @@
+id: pmp-q-0161
+exam: pmp
+lang: id
+scenario: "Proyek tidak memiliki hak keputusan disepakati. Setiap sengketa eskalasi ke sponsor, yang menjadi kemacetan pilihan rutin."
+question: "Fasilitator tata kelola mana hilang?"
+options:
+  - { id: a, text: "Rencanakan komunikasi" }
+  - { id: b, text: "Kembangkan visi bersama" }
+  - { id: c, text: "Kelola risiko" }
+  - { id: d, text: "Definisikan dan tetapkan tata kelola proyek: struktur, aturan, prosedur, pelaporan, etika, dan kebijakan melalui aset proses organisasional" }
+explanation:
+  correct: "Menetapkan struktur tata kelola, aturan, dan jalur eskalasi adalah tugas Business Environment pertama. Eskalasi kemacetan menandakan ketiadaannya."
+  wrong:
+    a: "Rencana komunikasi tidak menugaskan hak keputusan."
+    b: "Visi menyelaraskan tujuan, bukan kewenangan."
+    c: "Risiko membutuhkan tata kelola untuk diputuskan di dalamnya."

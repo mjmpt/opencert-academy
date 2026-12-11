@@ -1,0 +1,16 @@
+id: pmp-q-0019
+exam: pmp
+lang: id
+scenario: "Tim baru terbentuk memulai proyek rilis. Anggota bertanya siapa memutuskan apa, seperti apa yang baik, dan cara manajer akan mendukung mereka."
+question: "Tindakan kepemimpinan mana terbaik menjawab dulu?"
+options:
+  - { id: a, text: "Biarkan peran muncul organik selama kuartal pertama" }
+  - { id: b, text: "Tugaskan tugas diam diam dan tinjau keluaran bulanan" }
+  - { id: c, text: "Tetapkan ekspektasi di tingkat tim, jelaskan peran dan tanggung jawab, dan dukung keterampilan dan perspektif beragam" }
+  - { id: d, text: "Terbitkan hanya tenggat" }
+explanation:
+  correct: "Memimpin tim proyek mencakup menetapkan ekspektasi, menjelaskan peran, dan mendukung pengalaman beragam. Jawaban ini mengorientasikan tim baru cepat."
+  wrong:
+    a: "Kemunculan organik membuang periode pembentukan."
+    b: "Penugasan diam tanpa ekspektasi menciptakan pengerjaan ulang."
+    d: "Tenggat saja menjawab tidak satu pun pertanyaan mereka."

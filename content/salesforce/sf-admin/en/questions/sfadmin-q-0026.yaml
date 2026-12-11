@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0026
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Campaign response rates look inflated because sent, responded, and converted statuses are used inconsistently."
+question: "What must happen before rates can be trusted?"
+options:
+  - { id: a, text: "Rebuild every campaign as a new object" }
+  - { id: b, text: "Delete responded members from reports" }
+  - { id: c, text: "Standardise member status definitions and map legacy values" }
+  - { id: d, text: "Report only budget spend instead" }
+answer: [c]
+explanation:
+  correct: "Rates computed over mixed status meanings are fiction. Definitions must agree before arithmetic means anything."
+  wrong:
+    a: "New campaign objects without status discipline reproduce the same fault."
+    b: "Deleting members hides the history response reporting needs."
+    d: "Spend reporting answers a different question than response rates."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

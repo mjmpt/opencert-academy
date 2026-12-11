@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0042
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A catalog item asks requesters for data that fulfilment never reads."
+question: "What should happen to those variables?"
+options:
+  - { id: a, text: "Keep them because more questions look thorough to auditors" }
+  - { id: b, text: "Move them to the end of the form so they are noticed less" }
+  - { id: c, text: "Remove them with fulfilment agreement, since variables must serve the process that consumes them" }
+  - { id: d, text: "Make them mandatory so requesters complete the exercise fully" }
+answer: [c]
+explanation:
+  correct: "Variables define the fulfilment contract. Dead questions cost requester time and teach users to guess."
+  wrong:
+    a: "Auditor approval does not justify dead data collection."
+    b: "Reordering hides waste instead of removing it."
+    d: "Mandatory dead questions increase abandonment and false answers."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/c_ServiceCatalogVariables.html
+    title: "Service catalog variables (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Service catalog variables capture and pass on information"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/t_CreateAVariableForACatalogItem.html
+    title: "Create a service catalog variable (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["gather information from users ordering a catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

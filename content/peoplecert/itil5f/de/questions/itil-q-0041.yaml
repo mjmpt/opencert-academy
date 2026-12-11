@@ -1,0 +1,16 @@
+id: itil-q-0041
+exam: itil5f
+lang: de
+scenario: "Ein Sponsor fragt, welcher Bestandteil entscheidet, ob ein riskanter KI Anwendungsfall in einem regulierten Service fortfährt."
+question: "Welche Antwort passt zum Wertsystem?"
+options:
+  - { id: a, text: "Leitprinzipien allein entscheiden, Governance ist Kommentar" }
+  - { id: b, text: "Governance setzt Politiken, Schwellen und Eskalation für solche Entscheidungen, informiert durch Prinzipien und Belege aus Practices und Verbesserung" }
+  - { id: c, text: "Die Wertschöpfungskette entscheidet Politik per Mehrheitsabstimmung" }
+  - { id: d, text: "Management Practices setzen den organisatorischen Risikoappetit" }
+explanation:
+  correct: "Governance steuert und kontrolliert durch Politiken und Schwellen. Prinzipien informieren das Urteil, Practices liefern Belege und Verbesserung lernt aus Ergebnissen."
+  wrong:
+    a: "Prinzipien leiten, autorisieren aber nicht. Autorisierung und Schwellen sind Arbeit der Governance."
+    c: "Kettenaktivitäten liefern und unterstützen. Sie setzen keine Politik."
+    d: "Risikoappetit ist eine Entscheidung der Governance. Practices wirken innerhalb seiner."

@@ -1,0 +1,16 @@
+id: pmp-q-0172
+exam: pmp
+lang: it
+scenario: "Durante la scomposizione, un pacchetto di lavoro raggruppa analisi, costruzione e formazione in un blocco di tre mesi. Le stime oscillano selvaggiamente tra i team."
+question: "Quale azione abilitante di ambito migliora la gestibilità? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Spezzare il blocco in pacchetti separabili con output, responsabili e punti di accettazione definiti" }
+  - { id: b, text: "Allungare il blocco per mediare la varianza" }
+  - { id: c, text: "Assegnare il blocco al team più forte" }
+  - { id: d, text: "Rimuovere le stime per pacchetti blocco" }
+explanation:
+  correct: "Scomporre l'ambito in componenti gestibili è l'abilitante. Pacchetti separabili con output e responsabili rendono possibili stima e controllo."
+  wrong:
+    b: "Blocchi più lunghi nascondono la varianza, non la gestiscono."
+    c: "Anche team forti non possono stimare affidabilmente blocchi non fattorizzati."
+    d: "Lavoro non stimato è lavoro non controllato."

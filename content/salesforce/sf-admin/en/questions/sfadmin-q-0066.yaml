@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0066
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Reps must be guided through data entry with screens asking questions in sequence."
+question: "Which flow type fits interactive guided entry?"
+options:
+  - { id: a, text: "Record triggered flow" }
+  - { id: b, text: "Scheduled autolaunched flow" }
+  - { id: c, text: "Subflow with no interface" }
+  - { id: d, text: "Screen flow" }
+answer: [d]
+explanation:
+  correct: "Screen flows interact with users through display and input screens."
+  wrong:
+    a: "Record triggered flows react to saves without user interaction screens."
+    b: "Scheduled autolaunched flows run by time, not guided entry."
+    c: "Subflows are called by other flows and present no direct user guidance."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

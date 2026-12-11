@@ -1,0 +1,16 @@
+id: pmp-q-0082
+exam: pmp
+lang: it
+scenario: "Un responsabile del progetto crea il piano integrato una volta, splendidamente, poi non rivisita mai l'adattamento dell'approccio man mano che un componente agile dimostra di necessitare treni di release predittivi per conformità."
+question: "Quale abilitante è fallito nel tempo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Valutare i bisogni all'avvio" }
+  - { id: b, text: "Stimare una volta lo sforzo" }
+  - { id: c, text: "Mantenere il piano integrato, incluse le raccomandazioni di approccio, man mano che le prove cambiano" }
+  - { id: d, text: "Creare un piano integrato di gestione del progetto" }
+explanation:
+  correct: "Il mantenimento include rivisitare le raccomandazioni di approccio quando le prove cambiano. Un piano statico decade."
+  wrong:
+    a: "La valutazione di avvio fu presumibilmente solida allora."
+    b: "Aggiornare le stime fa parte del mantenimento, ma l'adattamento dell'approccio è il difetto dello scenario."
+    d: "La creazione fu fatta. Il mantenimento no."

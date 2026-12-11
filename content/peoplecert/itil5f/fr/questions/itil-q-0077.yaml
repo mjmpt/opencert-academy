@@ -1,0 +1,17 @@
+---
+id: itil-q-0077
+exam: itil5f
+lang: fr
+scenario: "Le développement atteint ses cibles de déploiement pendant que les opérations se noient dans des incidents sans surveillance ni manuels livrés. Chaque côté rapporte un succès selon sa propre métrique."
+question: "Quelle correction complémentaire est nécessaire ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Mesurer le développement seul, plus fort" }
+  - { id: b, text: "Des objectifs de service partagés et une exploitabilité dans la définition de terminé, avec un retour d'incidents et de problèmes vers le backlog" }
+  - { id: c, text: "Transférer tout le personnel d'exploitation dans le développement" }
+  - { id: d, text: "Cesser de mesurer les incidents pour réduire le conflit" }
+explanation:
+  correct: "La complémentarité exige des objectifs conjoints, une exploitabilité intégrée à la fourniture et des boucles de retour d'échecs vers le travail produit."
+  wrong:
+    a: "Les métriques locales ont causé le mur. Durcir un côté l'approfondit."
+    c: "Déplacer une frontière sans objectifs partagés change peu de chose."
+    d: "Cacher les données d'incidents détruit le retour dont les deux cadres ont besoin."

@@ -1,0 +1,16 @@
+id: pmp-q-0046
+exam: pmp
+lang: es
+scenario: "Un grupo directivo quiere evidencia de que las expectativas están alineadas antes de aprobar el financiamiento de la fase dos."
+question: "¿Cuál evidencia es la más convincente? (Elija una.)"
+options:
+  - { id: a, text: "El plan del proyecto se envió por correo a todas las partes interesadas" }
+  - { id: b, text: "No se recibieron quejas este trimestre" }
+  - { id: c, text: "Un documento de alcance firmado que nadie discutió" }
+  - { id: d, text: "Representantes de partes interesadas declaran expectativas compartidas para resultados, restricciones y decisiones de la fase dos en la sala" }
+explanation:
+  correct: "La evidencia de alineación es que las partes interesadas expresen expectativas consistentes y se comprometan en persona, no papel enviado al silencio."
+  wrong:
+    a: "La distribución prueba el envío, no el acuerdo."
+    b: "El silencio puede significar desconexión, no alineación."
+    c: "Las firmas sin discusión ocultan la divergencia."

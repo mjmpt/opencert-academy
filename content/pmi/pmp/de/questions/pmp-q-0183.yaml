@@ -1,0 +1,16 @@
+id: pmp-q-0183
+exam: pmp
+lang: de
+scenario: "Eine genehmigte Änderung wird umgesetzt, aber dem anfordernden Team wurde nie gesagt, wann oder wie sie landete. Sie bauen dieselbe Umgehung neu auf."
+question: "Welcher Befähiger versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Genehmigte Änderungen umsetzen" }
+  - { id: b, text: "Kommunizieren Sie den Status vorgeschlagener und genehmigter Änderungen durch die Umsetzung hindurch" }
+  - { id: c, text: "Änderungssteuerung ausführen" }
+  - { id: d, text: "Dokumentation aktualisieren" }
+explanation:
+  correct: "Statuskommunikation durch die Umsetzung hindurch schließt die Schleife. Stille Umsetzung lädt zu duplizierten Umgehungen ein."
+  wrong:
+    a: "Umsetzung geschah. Sichtbarkeit nicht."
+    c: "Steuerung genehmigte richtig. Kommunikation der Wirkung versagte."
+    d: "Intern aktualisierte Dokumentation erreicht Wünschende allein nicht."

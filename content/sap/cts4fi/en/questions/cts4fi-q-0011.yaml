@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0011
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Posting authorizations let every accountant post into special closing periods."
+question: "Which establishment control is misdesigned?"
+options:
+  - { id: a, text: "Fiscal year variant assignment" }
+  - { id: b, text: "Posting authorization groups reserving special periods to closing roles" }
+  - { id: c, text: "Controlling area assignment" }
+  - { id: d, text: "Local currency maintenance" }
+answer: [b]
+explanation:
+  correct: "Authorization groups partition special period posting to closing specialists, protecting period integrity."
+  wrong:
+    a: "Variants govern calendars, not who may post into specials."
+    c: "Controlling areas integrate CO, unrelated to period authority."
+    d: "Currency defaults do not grant posting rights."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
+    title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["legally independent company becomes a company code"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0052
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A 200,000 row reload must update existing accounts by legacy key without duplicating on retry."
+question: "Which loader capability is required?"
+options:
+  - { id: a, text: "Insert only with new IDs per run" }
+  - { id: b, text: "Upsert matched on a stable external ID" }
+  - { id: c, text: "Wizard batches with no key matching" }
+  - { id: d, text: "Delete then insert as two weekend jobs" }
+answer: [b]
+explanation:
+  correct: "Upsert on a governed external ID makes retries update in place instead of duplicating customers."
+  wrong:
+    a: "Insert only duplicates rows on every retry."
+    c: "Volatile wizard batches lack the key based repeatability this scale needs."
+    d: "Delete then insert breaks references and loses history between phases."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

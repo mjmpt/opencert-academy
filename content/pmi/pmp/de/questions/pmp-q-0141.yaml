@@ -1,0 +1,16 @@
+id: pmp-q-0141
+exam: pmp
+lang: de
+scenario: "Meilensteine werden als Einzelpunkte ohne Abhängigkeiten geschätzt. Abhängigkeiten werden während der Ausführung als Kollisionen entdeckt."
+question: "Welcher Befähiger zur Terminplanschaffung wurde verpasst? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Meilensteine baselinen" }
+  - { id: b, text: "Den Terminplan Managementplan ausführen" }
+  - { id: c, text: "Abweichung analysieren" }
+  - { id: d, text: "Schätzen Sie Aufgaben einschließlich Meilensteinen und Abhängigkeiten" }
+explanation:
+  correct: "Meilensteine und Abhängigkeiten explizit zu schätzen ist Teil der Terminplanschaffung. Kollisionen sind spät auftauchende unentdeckte Abhängigkeiten."
+  wrong:
+    a: "Baselinen allein schafft keine Abhängigkeiten."
+    b: "Ausführung kann Logik nicht verwalten, die nie modelliert wurde."
+    c: "Abweichungsanalyse braucht zuerst das Logiknetz."

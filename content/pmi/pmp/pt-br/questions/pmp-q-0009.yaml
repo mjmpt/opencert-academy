@@ -1,0 +1,16 @@
+id: pmp-q-0009
+exam: pmp
+lang: pt-br
+scenario: "Dois engenheiros disputam uma abordagem de desenho em toda reunião diária. O gerente deles evita intervir para que a equipe se auto-organize, mas os prazos deslizam enquanto a discussão se repete diariamente."
+question: "O que o gerente de projeto deve fazer?"
+options:
+  - { id: a, text: "Identificar a fonte do conflito, analisar seu contexto e implementar uma estratégia de resolução combinada" }
+  - { id: b, text: "Remover um engenheiro da equipe" }
+  - { id: c, text: "Escalar ao patrocinador imediatamente" }
+  - { id: d, text: "Esperar mais tempo. A auto-organização resolve todo conflito" }
+explanation:
+  correct: "Gerenciar conflitos começa identificando fontes e analisando o contexto, e então implementando uma resolução combinada. Evitar permite que o conflito consuma a entrega."
+  wrong:
+    b: "Remover antes do diagnóstico pune um sintoma e pode remover a resposta certa."
+    c: "Escalonar imediatamente pula a resolução no nível do projeto que a tarefa exige."
+    d: "A auto-organização ainda precisa de gestão ativa de conflitos quando prazos deslizam."

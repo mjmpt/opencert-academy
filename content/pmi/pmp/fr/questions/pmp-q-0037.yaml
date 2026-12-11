@@ -1,0 +1,16 @@
+id: pmp-q-0037
+exam: pmp
+lang: fr
+scenario: "Les indicateurs d'engagement montrent de nombreuses réunions tenues mais aucune décision influencée. Les retours des parties prenantes disent qu'elles se sentent informées, jamais entendues."
+question: "Quelle correction s'applique ?"
+options:
+  - { id: a, text: "Adapter l'engagement pour que l'apport des parties prenantes modifie visiblement les décisions, et boucler la boucle sur ce qui a été adopté ou décliné et pourquoi" }
+  - { id: b, text: "Remplacer le dialogue par des enquêtes" }
+  - { id: c, text: "Réduire les contacts avec les parties prenantes pour protéger le focus de livraison" }
+  - { id: d, text: "Tenir davantage de réunions au même format" }
+explanation:
+  correct: "L'engagement doit influencer les résultats. Boucler la boucle sur l'apport prouve l'écoute et reconstruit la confiance, là où informer seul ne le fait pas."
+  wrong:
+    b: "Les enquêtes seules informent aussi sans influencer."
+    c: "Moins de contacts protège le temps de livraison en sacrifiant l'alignement."
+    d: "Davantage du même format approfondit le même défaut."

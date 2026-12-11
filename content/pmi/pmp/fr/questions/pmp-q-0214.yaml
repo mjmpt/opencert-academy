@@ -1,0 +1,16 @@
+id: pmp-q-0214
+exam: pmp
+lang: fr
+scenario: "Un concurrent lance un équivalent moins cher. Les prévisions de demande pour le produit du projet chutent fortement sous un mois."
+question: "Quelle réponse de facteur facilitant est correcte ?"
+options:
+  - { id: a, text: "Réduire toute la qualité pour égaler le prix" }
+  - { id: b, text: "Attendre la revue annuelle de stratégie" }
+  - { id: c, text: "Évaluer l'impact du marché sur le périmètre et le backlog, prioriser des options de réponse et revoir continuellement à mesure que le marché bouge" }
+  - { id: d, text: "Continuer le périmètre initial inchangé" }
+explanation:
+  correct: "Une évaluation des changements du marché externe et une priorisation du backlog est le facteur explicite. Un périmètre inchangé dans un marché bougé détruit la crédibilité du cas de valeur."
+  wrong:
+    a: "Des coupes de qualité courent vers le bas sans analyse."
+    b: "Un cadencement annuel manque un mouvement mensuel du marché."
+    d: "Un périmètre inchangé suppose que le marché s'est immobilisé."

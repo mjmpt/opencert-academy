@@ -1,0 +1,37 @@
+---
+id: pmp-q-0155
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A project closes on the planned date although acceptance criteria are unmet. The sponsor signs under deadline pressure."
+question: "Which closure discipline was violated?"
+options:
+  - { id: a, text: "Obtain stakeholder approval (which happened)" }
+  - { id: b, text: "Determine criteria to successfully close the project or phase before concluding closure activities" }
+  - { id: c, text: "Conclude procurement and financials" }
+  - { id: d, text: "Hold a retrospective" }
+answer: [b]
+explanation:
+  correct: "Closure criteria determination is explicit and prior. Date-driven closure without criteria converts schedule pressure into false completion."
+  wrong:
+    a: "Approval uninformed by criteria is a signature, not closure governance."
+    c: "Financial closure of an unaccepted phase locks in losses."
+    d: "Retrospectives do not substitute for acceptance criteria."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

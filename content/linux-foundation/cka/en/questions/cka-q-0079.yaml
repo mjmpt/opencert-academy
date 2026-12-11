@@ -1,0 +1,37 @@
+---
+id: cka-q-0079
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PV shows Released after its Retain claim was deleted."
+question: "What must happen before reuse?"
+options:
+  - { id: a, text: "Automatic rebinding to the next claim" }
+  - { id: b, text: "Attended data decision and handling because the old claim reference persists" }
+  - { id: c, text: "Deleting the StorageClass" }
+  - { id: d, text: "Restarting kubelet on all nodes" }
+answer: [b]
+explanation:
+  correct: "Released PVs retain data and prior claim references until operators verify contents and clear them deliberately."
+  wrong:
+    a: "Retain semantics block automatic rebinding precisely to protect data."
+    c: "Class deletion does not clear Released volume handling duties."
+    d: "Kubelet restarts do not alter PV lifecycle state."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: itil-q-0022
+exam: itil5f
+lang: de
+scenario: "Ein neues Datenschutzgesetz erhöht die Kosten, Kundendatensätze im Ausland zu speichern. Eine Serviceprüfung muss diesen Einfluss auf die vier Dimensionen einstufen."
+question: "Wie wird dieser Einfluss eingestuft?"
+options:
+  - { id: a, text: "Ein interner Faktor nur innerhalb von Informationen und Technologie" }
+  - { id: b, text: "Ein externer politischer und rechtlicher Faktor, der mehrere Dimensionen beeinflussen kann, einschließlich Partner, Technologie und Prozesse" }
+  - { id: c, text: "Eine persönliche Vorliebe des Compliance Teams" }
+  - { id: d, text: "Ein irrelevanter Faktor, weil Lieferanten das Gesetz handhaben" }
+explanation:
+  correct: "PESTLE Faktoren sind externe Einflüsse: politisch, wirtschaftlich, sozial, technologisch, rechtlich und umweltbezogen. Ein Datenschutzgesetz ist rechtlich und wirkt sich über Dimensionen hinweg aus."
+  wrong:
+    a: "Externe Faktoren entstehen außerhalb der Organisation. Sie sitzen nicht innerhalb einer Dimension."
+    c: "Gesetze binden die Organisation und schränken Lieferanten und Gestaltungen gleichermaßen ein."
+    d: "Die Behandlung durch Lieferanten beseitigt nicht die Verantwortung der Organisation für rechtliche Compliance."

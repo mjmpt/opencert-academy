@@ -4,7 +4,7 @@ Free training for real IT certifications, in the languages people actually take 
 
 **Start here: https://opencertacademy.org/**
 
-OpenCert Academy teaches industry certifications from Microsoft, AWS, Google, Google Cloud, Cisco, CompTIA, ISC2, Juniper, HPE Aruba Networking, Oracle, Python Institute, JS Institute, C++ Institute, NVIDIA and Databricks. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
+OpenCert Academy teaches industry certifications from Microsoft, AWS, Google, Google Cloud, Cisco, CompTIA, ISC2, Juniper, HPE Aruba Networking, Oracle, Python Institute, JS Institute, C++ Institute, NVIDIA, Databricks, PeopleCert, PMI, SAP, Red Hat, Linux Foundation, ServiceNow and Salesforce. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
 
 ![Landing page](docs/screenshots/home.png)
 
@@ -81,13 +81,13 @@ To build a program you can keep and start without Go: `go build -o oca ./cmd/oca
 
 | | |
 |---|---|
-| Courses | 56 certifications from 15 vendor catalogs (and growing) |
-| Lessons | 7,238 (1,807 in English, the rest translations) |
-| Practice questions | 21,852 |
+| Courses | 63 certifications from 22 vendor catalogs (and growing) |
+| Lessons | 8,205 (2,038 in English, the rest translations) |
+| Practice questions | 25,919 |
 | Course languages | 13: English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish |
 | Interface languages | 16, including right-to-left Arabic and Urdu |
 
-Courses: AZ-900, AZ-104, AZ-305, AI-901, AI-103, SC-900, SC-200, SC-500, PL-300 (Microsoft); CLF-C02, AIF-C01, SAA-C03, DVA-C02, SOA-C03, AIP-C01, SAP-C03 (AWS); Cloud Digital Leader, Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Cloud Security Engineer, Professional Data Engineer, Professional Machine Learning Engineer (Google Cloud); CCST Networking, CCNA, CyberOps Associate, ENCOR 350-401 (Cisco); A+, Network+, Security+, CySA+, Linux+, PenTest+, SecAI+ (CompTIA); CC, SSCP, CISSP, CCSP, CGRC (ISC2); JNCIA-Junos, JNCIA-MistAI, JNCIS-ENT (Juniper); HPE3-U01 Network Technician, HPE6-A85, HPE6-A86 (HPE Aruba Networking); 1Z0-811 Java Foundations, 1Z0-831 Java SE 25 Developer Professional (Oracle); PCEP, PCAP (Python Institute); JSE, JSA (JS Institute); CPE, CPA (C++ Institute); NCA-GENL, NCA-AIIO (NVIDIA); Certified Generative AI Engineer Associate (Databricks).
+Courses: AZ-900, AZ-104, AZ-305, AI-901, AI-103, SC-900, SC-200, SC-500, PL-300 (Microsoft); CLF-C02, AIF-C01, SAA-C03, DVA-C02, SOA-C03, AIP-C01, SAP-C03 (AWS); Cloud Digital Leader, Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Cloud Security Engineer, Professional Data Engineer, Professional Machine Learning Engineer (Google Cloud); CCST Networking, CCNA, CyberOps Associate, ENCOR 350-401 (Cisco); A+, Network+, Security+, CySA+, Linux+, PenTest+, SecAI+ (CompTIA); CC, SSCP, CISSP, CCSP, CGRC (ISC2); JNCIA-Junos, JNCIA-MistAI, JNCIS-ENT (Juniper); HPE3-U01 Network Technician, HPE6-A85, HPE6-A86 (HPE Aruba Networking); 1Z0-811 Java Foundations, 1Z0-831 Java SE 25 Developer Professional (Oracle); PCEP, PCAP (Python Institute); JSE, JSA (JS Institute); CPE, CPA (C++ Institute); NCA-GENL, NCA-AIIO (NVIDIA); Certified Generative AI Engineer Associate (Databricks); ITIL Foundation (Version 5) (PeopleCert); Project Management Professional, PMP (PMI); SAP S/4HANA Financial Accounting, C_TS4FI (SAP); RHCSA EX200 (Red Hat); CKA (Linux Foundation); CSA (ServiceNow); Salesforce Certified Platform Administrator (Salesforce).
 
 Each English lesson follows one depth standard (`docs/content-depth.md`): a real admin scenario, the concepts, how it works in practice, common traps, the exam focus and a summary, at 1,100 words or more. A checkpoint quiz follows every three lessons.
 

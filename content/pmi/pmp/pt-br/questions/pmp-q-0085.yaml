@@ -1,0 +1,16 @@
+id: pmp-q-0085
+exam: pmp
+lang: pt-br
+scenario: "Uma decomposição de escopo cria pacotes de trabalho, mas nenhum pacote remonta às declarações de resultados acordadas. As equipes entregam pacotes, os resultados continuam ausentes."
+question: "Qual disciplina de escopo falhou?"
+options:
+  - { id: a, text: "Adicionar mais pacotes para cobertura" }
+  - { id: b, text: "Baselinear o escopo mais rápido" }
+  - { id: c, text: "Expandir o escopo para capturar resultados ausentes" }
+  - { id: d, text: "Definir o escopo em termos de resultados e decompô-lo para que todo pacote remonte ao escopo acordado" }
+explanation:
+  correct: "Desenvolver e gerenciar escopo exige definição acordada pelas partes interessadas, e então decomposição que remonta a ela. Pacotes sem rastreio produzem movimento sem resultados."
+  wrong:
+    a: "Quantidade de cobertura não cria rastreabilidade."
+    b: "Velocidade não corrige ligação ausente."
+    c: "Expandir piora a lacuna de rastreio."

@@ -1,0 +1,16 @@
+id: pmp-q-0040
+exam: pmp
+lang: pt-br
+scenario: "Os clínicos esperam que o novo sistema de agendamento corte as filas de telefone pela metade. O caso de negócio promete apenas escalas mais seguras. Ninguém comparou as expectativas explicitamente."
+question: "Qual ação alinha as expectativas?"
+options:
+  - { id: a, text: "Facilitar uma discussão que faça emergir as duas expectativas contra os objetivos do projeto e combine o que o projeto entregará e o que não entregará" }
+  - { id: b, text: "Deixar os clínicos descobrirem o escopo real na entrada em operação" }
+  - { id: c, text: "Enviar o caso de negócio novamente" }
+  - { id: d, text: "Baixar as expectativas dos clínicos por memorando, sem discussão" }
+explanation:
+  correct: "Alinhar expectativas significa facilitar discussão até um acordo sobre escopo e resultados. Descobrir na entrada em operação converte lacunas em traição."
+  wrong:
+    b: "A descoberta na entrada em operação é o modo de falha que o alinhamento evita."
+    c: "Reenviar documentos não reconcilia expectativas concorrentes."
+    d: "Memorandos sem diálogo raramente movem expectativas detidas por praticantes."

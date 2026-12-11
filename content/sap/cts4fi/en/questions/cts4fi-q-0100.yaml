@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0100
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-9.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Consultants consumed services in March but the supplier invoice arrives in April."
+question: "Which posting places the cost in the correct period?"
+options:
+  - { id: a, text: "Waiting for the April invoice and expensing it then" }
+  - { id: b, text: "An accrual recognising the consumed services in March" }
+  - { id: c, text: "A deferral shifting a prepaid amount into March" }
+  - { id: d, text: "Locking March so the cost falls into April" }
+answer: [b]
+explanation:
+  correct: "Accrual postings recognise expenses in the period they belong to regardless of invoice timing, with reversal discipline when the invoice arrives."
+  wrong:
+    a: "Invoice timing must not move consumption into the wrong period."
+    c: "Deferrals shift prepaid or received amounts, the opposite timing problem."
+    d: "Locking periods protects finished truth and must follow accruals."
+sources:
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

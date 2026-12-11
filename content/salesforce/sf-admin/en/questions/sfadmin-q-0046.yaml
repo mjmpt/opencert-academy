@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0046
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Customer calls are typed into notes fields, so the next rep cannot see conversation history on the timeline."
+question: "Which logging practice fixes visibility?"
+options:
+  - { id: a, text: "Log calls as activities on the related record timeline" }
+  - { id: b, text: "Keep calls in personal notebooks" }
+  - { id: c, text: "Summarise calls monthly by email" }
+  - { id: d, text: "Store calls as account descriptions" }
+answer: [a]
+explanation:
+  correct: "Timeline activities are the shared history surface. Notes fields hide work from the record view teams trust."
+  wrong:
+    b: "Personal notebooks are invisible to covering colleagues."
+    c: "Monthly summaries arrive late and lose detail."
+    d: "Description overwrites destroy structured history."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

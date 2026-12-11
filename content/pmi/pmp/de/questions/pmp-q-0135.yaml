@@ -1,0 +1,16 @@
+id: pmp-q-0135
+exam: pmp
+lang: de
+scenario: "Ein Terminplan ist ein Balkendiagramm mit Dauern, aber ohne Abhängigkeiten, Meilensteine oder Schätzgrundlage. Jeder kann jeden Balken überallhin bewegen."
+question: "Welcher Terminplanbefähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Terminabweichung analysieren" }
+  - { id: b, text: "Schaffen Sie einen Projektterminplan mit Abhängigkeiten, Meilensteinen und Schätzungen auf Grundlage des gewählten Ansatzes" }
+  - { id: c, text: "Baselinen Sie den Terminplan" }
+  - { id: d, text: "Führen Sie den Terminplan Managementplan aus" }
+explanation:
+  correct: "Den Terminplan zu schaffen bedeutet Netzwerklogik und Meilensteine gemäß dem Entwicklungsansatz. Balken ohne Logik sind Dekoration."
+  wrong:
+    a: "Abweichungsanalyse braucht eine Logikbasislinie zum Analysieren."
+    c: "Dekoration zu baselinen friert Nonsens formal ein."
+    d: "Ausführung braucht zuerst einen echten Terminplan."

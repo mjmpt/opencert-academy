@@ -1,0 +1,37 @@
+---
+id: pmp-q-0154
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A phase ends with deliverables built but nobody has obtained stakeholder approval of completion or validated transition readiness."
+question: "Which closure enablers are missing?"
+options:
+  - { id: a, text: "Release resources" }
+  - { id: b, text: "Archive documents" }
+  - { id: c, text: "Obtain stakeholder approval of completion and validate readiness for transition to operations or next phase" }
+  - { id: d, text: "File lessons learned" }
+answer: [c]
+explanation:
+  correct: "Closure begins with approval against completion criteria and transition readiness validation. Filing and archiving follow acceptance."
+  wrong:
+    a: "Release before readiness strands the transition."
+    b: "Archiving unaccepted work buries the gap."
+    d: "Lessons learned presume accepted completion to learn from."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

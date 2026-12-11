@@ -1,0 +1,37 @@
+---
+id: pmp-q-0057
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A vendor transitions support in-house. The vendor team cooperates formally but their real expertise sits in undocumented escalation judgement."
+question: "How should knowledge transfer be ensured?"
+options:
+  - { id: a, text: "Create structured shadowing, joint incident reviews, and assessed practice until internal staff demonstrate the judgement unaided" }
+  - { id: b, text: "Extend the vendor contract indefinitely" }
+  - { id: c, text: "Interview the vendor lead once" }
+  - { id: d, text: "Accept contract documentation as complete transfer" }
+answer: [a]
+explanation:
+  correct: "Gathering knowledge means practising together until competence is demonstrated. Formal documents rarely carry escalation judgement."
+  wrong:
+    b: "Indefinite extension avoids the transfer objective."
+    c: "One interview samples opinions, not operational judgement."
+    d: "Paper transfer without practice leaves capability behind."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0115
+exam: pmp
+lang: de
+scenario: "Ein Projekt führt seinen Beschaffungsplan aus: Ausschreibungen ausgegeben, Evaluierung abgeschlossen, Zuschläge unterzeichnet, Aufträge planmäßig platziert."
+question: "Welcher Befähiger wird gezeigt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Lieferanten und Verträge verwalten" }
+  - { id: b, text: "Einen Beschaffungsmanagementplan ausführen" }
+  - { id: c, text: "Beschaffung planen" }
+  - { id: d, text: "Vertragsarten wählen" }
+explanation:
+  correct: "Ausführung gegen den Plan ist der benannte Befähiger. Planung und Auswahl gingen voraus."
+  wrong:
+    a: "Laufendes Lieferantenmanagement dauert nach der Zuschlagsausführung fort."
+    c: "Planung erzeugte den Plan. Ausführung wird gezeigt."
+    d: "Auswahl geschah hier innerhalb der Ausführungsschritte."

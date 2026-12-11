@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0041
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Search deflection stays flat despite hundreds of new articles published each quarter."
+question: "Which diagnosis best fits the evidence?"
+options:
+  - { id: a, text: "Article volume without maintained categories, templates, review, and feedback handling does not improve findability" }
+  - { id: b, text: "Deflection only counts when articles are printed for callers" }
+  - { id: c, text: "Agents must be forbidden from creating tickets before search use is proven" }
+  - { id: d, text: "Knowledge works only when every article is translated on day one" }
+answer: [a]
+explanation:
+  correct: "Findability comes from structure and lifecycle quality. Volume alone buries good guidance."
+  wrong:
+    b: "Article consumption happens in search and portal views, not print runs."
+    c: "Forcing search behaviour does not fix unfindable content."
+    d: "Translation matters where offered, but flat deflection after volume points at structure and quality work."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/create-knowledge-article.html
+    title: "Create a knowledge article (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["knowledge article"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/r_KnowledgeFeedback.html
+    title: "Provide feedback on knowledge articles (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["view and contribute feedback on knowledge articles", "flagging content, rating articles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

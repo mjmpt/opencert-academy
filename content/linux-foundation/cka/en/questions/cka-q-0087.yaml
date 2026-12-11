@@ -1,0 +1,37 @@
+---
+id: cka-q-0087
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Pods stay Pending with no binding events while the API is healthy."
+question: "Which component failure pattern fits?"
+options:
+  - { id: a, text: "Controller manager frozen endpoints" }
+  - { id: b, text: "Scheduler unable to bind pods" }
+  - { id: c, text: "etcd quorum already lost cluster wide" }
+  - { id: d, text: "CoreDNS resolver failure" }
+answer: [b]
+explanation:
+  correct: "Unbound pending pods with a healthy API point at scheduler failure between object creation and binding."
+  wrong:
+    a: "Controller faults freeze reconciliation of existing objects first."
+    c: "Quorum loss would degrade API reads and writes visibly too."
+    d: "DNS failures produce resolution errors, not silent pending bindings."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["the command to bootstrap the cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

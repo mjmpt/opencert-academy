@@ -1,0 +1,37 @@
+---
+id: pmp-q-0199
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security risk (poor IT security in a supplier) sits in the register with no response owner. The plan assumed the supplier handles security."
+question: "Which enabler action is correct?"
+options:
+  - { id: a, text: "Communicate status annually" }
+  - { id: b, text: "Execute risk responses for security exposure, including supplier security requirements in the plan and monitored controls" }
+  - { id: c, text: "Leave supplier risks to suppliers entirely" }
+  - { id: d, text: "Delete the risk as outsourced" }
+answer: [b]
+explanation:
+  correct: "Executing the plan covers security risks wherever they sit. Outsourcing the activity does not outsource exposure accountability."
+  wrong:
+    a: "Annual communication cannot govern active security exposure."
+    c: "Supplier handling without monitoring is hope."
+    d: "Deletion hides retained exposure."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0191
+exam: pmp
+lang: id
+scenario: "Hambatan membutuhkan direktur keuangan melepas dana, tetapi manajer proyek ragu melibatkan dia karena jumlah kecil."
+question: "Fasilitator mana berlaku?"
+options:
+  - { id: a, text: "Minta pengembang jalan pintas tanpa batas" }
+  - { id: b, text: "Tentukan dan terapkan strategi intervensi dengan pemangku kepentingan relevan, termasuk eskalasi di mana kewenangan berada di luar tim" }
+  - { id: c, text: "Tunggu sampai jumlah menjadi besar" }
+  - { id: d, text: "Bayar dari anggaran tim tanpa kewenangan" }
+explanation:
+  correct: "Strategi intervensi mencakup melibatkan siapa pun memegang kewenangan dibutuhkan, proporsional terhadap dampak bukan ukuran jumlah."
+  wrong:
+    a: "Jalan pintas permanen melembagakan penghambat."
+    c: "Penghambat kecil dengan kewenangan kunci tunggal menopang penundaan berlebih."
+    d: "Pembayaran tak berwenang melanggar tata kelola keuangan."

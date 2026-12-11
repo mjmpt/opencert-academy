@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0019
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Corrections appear inside business volume in reports and confuse analysis."
+question: "Which type property separates correction documents?"
+options:
+  - { id: a, text: "Net document type indicator" }
+  - { id: b, text: "Reverse document type assigned for reversal postings" }
+  - { id: c, text: "Customer vendor check flag" }
+  - { id: d, text: "Negative postings permitted flag" }
+answer: [b]
+explanation:
+  correct: "A dedicated reverse document type makes correction documents visible separately from original business."
+  wrong:
+    a: "Net handling governs discount deduction timing."
+    c: "Party checks restrict mixed party entry."
+    d: "Negative flags permit inverted line entry patterns."
+sources:
+  - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
+    title: "Explaining Document Types in FI (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["document number range defines", "configured at the company code level"]
+  - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
+    title: "Configuring Header and Line Items of FI Documents (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Document type controls the document header", "maximum of 999 line items"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

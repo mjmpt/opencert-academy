@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0076
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service must never start even if pulled by dependencies during an incident freeze."
+question: "Which systemctl state enforces that?"
+options:
+  - { id: a, text: "disable" }
+  - { id: b, text: "mask" }
+  - { id: c, text: "stop" }
+  - { id: d, text: "reload" }
+answer: [b]
+explanation:
+  correct: "Mask links the unit to /dev/null, hard-blocking starts from any source until unmasked."
+  wrong:
+    a: "Disable only removes boot persistence. Dependencies can still start it."
+    c: "Stop is runtime only. Boot or dependencies restart it."
+    d: "Reload refreshes configuration of a running unit."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+  - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
+    title: "RHCSA exam EX200 (Red Hat)"
+    checked: 2026-12-11
+    expect: ["performance-based", "configurations must persist after reboot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

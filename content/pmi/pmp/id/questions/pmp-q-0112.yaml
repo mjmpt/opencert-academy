@@ -1,0 +1,16 @@
+id: pmp-q-0112
+exam: pmp
+lang: id
+scenario: "Negosiasi kontrak diserahkan seluruhnya kepada tim hukum pemasok yang menyusun syarat. Pembeli menandatangani batas liabilitas di bawah eksposur risiko proyek."
+question: "Fasilitator mana gagal?"
+options:
+  - { id: a, text: "Berpartisipasi negosiasi perjanjian dan tentukan strategi negosiasi yang melindungi tujuan" }
+  - { id: b, text: "Eksekusi rencana manajemen pengadaan seperti disusun" }
+  - { id: c, text: "Kelola pemasok setelah tanda tangan" }
+  - { id: d, text: "Rencanakan strategi pengadaan kemudian" }
+explanation:
+  correct: "Partisipasi negosiasi dan strategi adalah fasilitator eksplisit. Mendelegasikan penyusunan ke pihak lawan menyerahkan alokasi risiko."
+  wrong:
+    b: "Mengeksekusi perjanjian buruk efisien tetap kalah."
+    c: "Manajemen pemasok tidak dapat dengan mudah memperbaiki batas liabilitas ditandatangani."
+    d: "Strategi setelah tanda tangan adalah arkeologi."

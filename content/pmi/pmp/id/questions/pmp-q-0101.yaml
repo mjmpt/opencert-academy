@@ -1,0 +1,16 @@
+id: pmp-q-0101
+exam: pmp
+lang: id
+scenario: "Peninjau keamanan langka dibutuhkan lima proyek dalam jendela dua minggu sama. Tidak ada yang dapat menggerakkan tanggal kepatuhannya."
+question: "Tindakan manajemen sumber daya mana terbaik?"
+options:
+  - { id: a, text: "Optimalkan ketersediaan eksplisit: prioritaskan berdasarkan kekritisan tenggat, urutkan tinjauan, dan tambah kapasitas atau pisahkan lingkup di mana jendela tidak dapat bergerak" }
+  - { id: b, text: "Katakan semua lima proyek tinjau sendiri" }
+  - { id: c, text: "Eskalasi semua lima ke sponsor untuk voting" }
+  - { id: d, text: "Siapa datang pertama dilayani pertama berdasarkan urutan surel" }
+explanation:
+  correct: "Mengoptimalkan ketersediaan langka berarti prioritisasi dan pengurutan eksplisit, plus penyesuaian kapasitas atau lingkup di mana fisika tidak dapat ditekuk."
+  wrong:
+    b: "Tinjau sendiri melanggar tujuan jaminan."
+    c: "Voting sponsor tidak menciptakan jam peninjau."
+    d: "Urutan surel adalah alokasi berdasarkan kecelakaan."

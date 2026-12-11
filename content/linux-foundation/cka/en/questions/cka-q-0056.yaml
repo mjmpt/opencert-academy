@@ -1,0 +1,37 @@
+---
+id: cka-q-0056
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Service has port 80 but pods listen on 8080 and traffic fails with endpoints present."
+question: "Which mapping field was likely left at defaults?"
+options:
+  - { id: a, text: "selector labels mismatch" }
+  - { id: b, text: "targetPort still defaulting to the service port value" }
+  - { id: c, text: "clusterIP allocated incorrectly" }
+  - { id: d, text: "Session affinity sticky setting" }
+answer: [b]
+explanation:
+  correct: "targetPort defaults to the Service port, so 80 dials nothing while backends listen on 8080. Set targetPort explicitly."
+  wrong:
+    a: "Endpoints exist, proving selectors matched."
+    c: "ClusterIP allocation succeeded since the Service resolves."
+    d: "Affinity affects distribution among backends, not port correctness."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: itil-q-0017
+exam: itil5f
+lang: pt-br
+scenario: "Um anexo de contrato exige um compromisso mensurável para cada nível de serviço. O analista deve digitar o nome do documento que registra níveis de serviço acordados entre provedor e consumidor."
+question: "Digite a abreviação do acordo que registra níveis de serviço: ____"
+options:
+  - { id: a, text: "SLA" }
+  - { id: b, text: "OLA" }
+  - { id: c, text: "UC" }
+  - { id: d, text: "KPI" }
+explanation:
+  correct: "Um SLA registra os níveis de serviço acordados entre um provedor de serviço e um consumidor."
+  wrong:
+    b: "Um operational level agreement é interno entre equipes do provedor. A questão pede o acordo com o consumidor."
+    c: "Um underpinning contract é com um fornecedor. Ele apoia, mas não é, o acordo com o consumidor."
+    d: "Um KPI mede desempenho. O documento de acordo é o SLA."

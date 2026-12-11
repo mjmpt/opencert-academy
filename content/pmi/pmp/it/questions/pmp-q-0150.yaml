@@ -1,0 +1,15 @@
+id: pmp-q-0150
+exam: pmp
+lang: it
+scenario: "Una review di stato deve riconciliare rivendicazioni confliggenti da consegna, finanza e fornitori."
+question: "Quali due pratiche valutano al meglio lo stato? (Ne scelga due.)"
+options:
+  - { id: a, text: "Riportare la media delle rivendicazioni confliggenti" }
+  - { id: b, text: "Lasciare che ciascuna fonte riporti separatamente alla governance" }
+  - { id: c, text: "Riconciliare le metriche tra fonti e indagare le divergenze prima di riportare" }
+  - { id: d, text: "Valutare l'avanzamento corrente rispetto agli obiettivi baseline con prove" }
+explanation:
+  correct: "Riconciliazione più valutazione di avanzamento basata su prove è la disciplina di valutazione. Mediare conflitti e report paralleli nascondono la divergenza ai decisori."
+  wrong:
+    a: "Mediare numeri falsi e veri produce un numero sbagliato fiducioso."
+    b: "I report paralleli costringono la governance ad arbitrare senza analisi."

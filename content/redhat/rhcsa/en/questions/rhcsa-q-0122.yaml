@@ -1,0 +1,40 @@
+---
+id: rhcsa-q-0122
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Web content under /srv/www was moved and now carries wrong labels. Default policy labels must be reapplied recursively with verbose output."
+question: "Type the restorecon command form for recursive verbose restoration of /srv/www: ____"
+options:
+  - { id: a, text: "restorecon -Rv /srv/www" }
+  - { id: b, text: "chcon -Rv /srv/www" }
+  - { id: c, text: "semanage restore /srv/www" }
+  - { id: d, text: "setenforce -Rv /srv/www" }
+answer: [a]
+accept:
+  - "restorecon -Rv /srv/www"
+  - "restorecon -R -v /srv/www"
+explanation:
+  correct: "restorecon -Rv resets labels to policy defaults recursively and reports each change."
+  wrong:
+    b: "chcon sets explicit temporary contexts. It is not the policy-default restoration requested."
+    c: "semanage records mappings. The restore verb form here is invalid for applying them."
+    d: "setenforce changes mode. It takes no path or recurse flags like that."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/restorecon.8.html
+    title: "restorecon manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["restore file(s) default SELinux security contexts", "correct inconsistent labels"]
+  - url: https://man7.org/linux/man-pages/man8/semanage.8.html
+    title: "semanage manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["SELinux Policy Management", "semanage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

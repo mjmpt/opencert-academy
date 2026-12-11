@@ -1,0 +1,16 @@
+id: pmp-q-0116
+exam: pmp
+lang: fr
+scenario: "Un budget de projet est une somme forfaitaire unique sans décomposition. Le premier dépassement surprend tout le monde au mois six."
+question: "Quel facteur facilitant financier manque ?"
+options:
+  - { id: a, text: "Analyser les besoins financiers du projet et quantifier les allocations de risque et de contingence" }
+  - { id: b, text: "Planifier le suivi des dépenses tout au long du cycle de vie" }
+  - { id: c, text: "Surveiller les variations financières" }
+  - { id: d, text: "Gérer les réserves financières" }
+explanation:
+  correct: "Analyser les besoins financiers et quantifier la contingence est fondamental. Une somme forfaitaire n'offre aucune structure à suivre ni à défendre."
+  wrong:
+    b: "Suivre une somme forfaitaire ne fait que constater la dépense."
+    c: "La surveillance des variations exige d'abord une base structurée."
+    d: "Des réserves exigent une allocation quantifiée à gérer."

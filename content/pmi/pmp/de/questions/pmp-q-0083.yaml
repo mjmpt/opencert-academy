@@ -1,0 +1,16 @@
+id: pmp-q-0083
+exam: pmp
+lang: de
+scenario: "Ein Softwareupgrade Wünsch sagt nur, Berichterstattung verbessern. Teams deuten dies je nach Stimmung als Diagramme, Warnungen oder einen Neuaufbau eines Data Warehouse."
+question: "Welcher Umfangsbefähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Den Terminplan baselinen" }
+  - { id: b, text: "Umfang mit Stakeholdern definieren" }
+  - { id: c, text: "Umfang zerlegen" }
+  - { id: d, text: "Stakeholdervereinbarung zum Umfang erzielen" }
+explanation:
+  correct: "Umfang präzise mit Stakeholdern zu definieren verhindert stimmungsbasierte Auslegung. Berichterstattung verbessern ist ein Wunsch und keine Umfangsdefinition."
+  wrong:
+    a: "Terminpläne können Nebel nicht baselinen."
+    c: "Zerlegung braucht zuerst einen definierten Umfang."
+    d: "Vereinbarung zu undefiniertem Umfang vereinbart nichts."

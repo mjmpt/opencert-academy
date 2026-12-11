@@ -1,0 +1,16 @@
+id: pmp-q-0061
+exam: pmp
+lang: id
+scenario: "Proyek berakhir dengan dokumen pelajaran terpetik yang tidak dibaca siapa pun. Enam bulan kemudian proyek saudari mengulang kesalahan estimasi sama."
+question: "Pelajaran transfer pengetahuan mana berlaku?"
+options:
+  - { id: a, text: "Mengumpulkan pengetahuan tidak cukup tanpa lingkungan dan ritual yang menggerakkannya ke keputusan masa depan" }
+  - { id: b, text: "Kesalahan estimasi tak terhindarkan" }
+  - { id: c, text: "Penutupan adalah momen salah untuk pekerjaan pengetahuan" }
+  - { id: d, text: "Dokumen sama dengan transfer. Kesalahan di tempat lain" }
+explanation:
+  correct: "Transfer lengkap hanya ketika pengetahuan mengubah praktik masa depan. Tanpa ritual yang memunculkan pelajaran ke perencanaan, dokumen adalah arsip, bukan transfer."
+  wrong:
+    b: "Kesalahan berulang dengan penyebab diketahui dapat dicegah."
+    c: "Penutupan adalah momen transfer kunci, tetapi transfer juga harus hidup selama pengiriman."
+    d: "Jika dokumen sama dengan transfer, kesalahan berulang tidak akan terjadi."

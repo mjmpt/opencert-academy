@@ -1,0 +1,16 @@
+id: pmp-q-0023
+exam: pmp
+lang: it
+scenario: "Un product owner, un tester e un release manager duplicano lavoro di approvazione perché nessuno sa chi possiede la decisione di release."
+question: "Quale abilitante affronta questo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Determinare uno stile di leadership" }
+  - { id: b, text: "Stabilire ruoli e responsabilità chiari nel team" }
+  - { id: c, text: "Dare al team autorità generale" }
+  - { id: d, text: "Risolvere i problemi man mano che sorgono" }
+explanation:
+  correct: "Ruoli e responsabilità chiari rimuovono la proprietà duplicata. La decisione di release necessita un responsabile nominato unico."
+  wrong:
+    a: "Lo stile non assegna diritti decisionali."
+    c: "L'autorità generale senza proprietà nominata mantiene la duplicazione."
+    d: "Il problem solving reattivo lascia rotta la struttura."

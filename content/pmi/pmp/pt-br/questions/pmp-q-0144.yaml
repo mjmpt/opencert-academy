@@ -1,0 +1,16 @@
+id: pmp-q-0144
+exam: pmp
+lang: pt-br
+scenario: "A análise mostra SPI de 0,85. A equipe responde comprimindo cada atividade igualmente, incluindo as não críticas, com folga."
+question: "Qual resposta de análise de cronograma está correta?"
+options:
+  - { id: a, text: "Analisar a variação do cronograma no caminho crítico e recuperar ali, gerenciando a folga explicitamente" }
+  - { id: b, text: "Comprimir tudo igualmente é o mais justo" }
+  - { id: c, text: "Ignorar o SPI porque equipes ágeis se auto-organizam" }
+  - { id: d, text: "Re-baselinear para apagar a variação" }
+explanation:
+  correct: "Analisar a variação do cronograma mira o caminho crítico. Compressão igual desperdiça recursos em atividades com folga e costuma somar risco."
+  wrong:
+    b: "Compressão igual queima orçamento sem mover o marco."
+    c: "SPI de 0,85 é um sinal de governança que exige análise de recuperação."
+    d: "Re-baselinear para apagar a variação destrói a mensuração."

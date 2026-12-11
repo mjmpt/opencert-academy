@@ -1,0 +1,37 @@
+---
+id: pmp-q-0071
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two-way communication exists, but feedback disappears into a mailbox nobody reads. Stakeholders stop responding entirely."
+question: "Which principle has broken?"
+options:
+  - { id: a, text: "Understand reporting requirements" }
+  - { id: b, text: "Promote transparency and collaboration" }
+  - { id: c, text: "Establish a feedback loop and create reports aligned with expectations, closing the loop visibly" }
+  - { id: d, text: "Define a communication strategy" }
+answer: [c]
+explanation:
+  correct: "A feedback loop must visibly shape outputs. Unread mailboxes break the loop even if channels exist."
+  wrong:
+    a: "Requirements knowledge does not close the loop."
+    b: "Transparency of sending is not collaboration in receiving."
+    d: "Strategy on paper does not create a functioning loop."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

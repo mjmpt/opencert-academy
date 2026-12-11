@@ -1,0 +1,16 @@
+id: pmp-q-0098
+exam: pmp
+lang: id
+scenario: "Nilai incremental mungkin setelah bulan tiga, tetapi kontrak hanya membayar di penerimaan akhir seluruh lingkup. Tim tidak menyerahkan apa pun dapat digunakan sampai bulan sembilan."
+question: "Fasilitator mana harus dilatih manajer dengan pemangku kepentingan?"
+options:
+  - { id: a, text: "Serahkan diam diam ke pengguna sebelum penerimaan" }
+  - { id: b, text: "Kompresi semua lingkup ke bulan tiga" }
+  - { id: c, text: "Nilai peluang menyerahkan nilai incremental dan negosiasikan ulang titik penerimaan untuk tunjukkan nilai lebih awal" }
+  - { id: d, text: "Terima bentuk kontrak sebagai tetap" }
+explanation:
+  correct: "Menilai peluang pengiriman incremental mencakup membentuk ulang penerimaan agar nilai dapat ditunjukkan awal. Bentuk kontrak dapat dinegosiasikan di tingkat tata kelola."
+  wrong:
+    a: "Pengiriman diam melanggar disiplin penerimaan."
+    b: "Kompresi mendistorsi lingkup agar cocok tanggal pembayaran."
+    d: "Penerimaan bentuk tetap membuang sembilan bulan nilai tak terbukti."

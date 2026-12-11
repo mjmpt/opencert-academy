@@ -1,0 +1,16 @@
+id: pmp-q-0117
+exam: pmp
+lang: id
+scenario: "Pekerjaan menunjukkan CPI 0.89 dan SPI 0.89 pada bulan lima pada anggaran 400000 (EV 170000, AC 190000)."
+question: "Bacaan varians ini benar apa?"
+options:
+  - { id: a, text: "Di atas biaya (CV negatif) dan tertinggal jadwal (SV negatif); pada efisiensi ini perkiraan melebihi" }
+  - { id: b, text: "Sesuai jalur karena EV positif" }
+  - { id: c, text: "Hanya jadwal penting, varians biaya adalah derau" }
+  - { id: d, text: "Di depan jadwal dan di bawah anggaran" }
+explanation:
+  correct: "CV adalah EV dikurangi AC sama dengan negatif 20000. SV adalah EV dikurangi PV (190000 terencana) sama dengan negatif 20000. Kedua varians merugikan dan CPI 0.89 memprakirakan kelebihan."
+  wrong:
+    b: "EV positif sendiri tidak mengatakan apa pun tentang efisiensi."
+    c: "Varians biaya adalah sinyal perkiraan utama."
+    d: "Kedua indeks di bawah 1.0 berarti di atas biaya dan tertinggal."

@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0005
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "First SSH connection to a rebuilt server prints a WARNING about a changed host key fingerprint."
+question: "What is the correct response?"
+options:
+  - { id: a, text: "Press yes immediately to continue" }
+  - { id: b, text: "Stop and verify the new fingerprint through a trusted channel before accepting" }
+  - { id: c, text: "Delete known_hosts and reconnect" }
+  - { id: d, text: "Switch to Telnet to avoid the warning" }
+answer: [b]
+explanation:
+  correct: "A changed host key can mean a legitimate rebuild or an impostor. Verification through a trusted channel decides before trusting."
+  wrong:
+    a: "Accepting blindly defeats host verification entirely."
+    c: "Deleting known_hosts discards the protection instead of verifying identity."
+    d: "Telnet sends credentials in clear text. It is never the safe fallback."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/ssh.1.html
+    title: "ssh manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Secure Shell", "remote"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

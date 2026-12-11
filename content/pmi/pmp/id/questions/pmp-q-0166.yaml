@@ -1,0 +1,16 @@
+id: pmp-q-0166
+exam: pmp
+lang: id
+scenario: "Kebijakan etika ada di tingkat perusahaan, tetapi proyek tidak memiliki aturan hadiah dari pemasok penawar. Pemimpin evaluasi menerima keramahtamahan selama penilaian."
+question: "Celah tata kelola mana ditunjukkan?"
+options:
+  - { id: a, text: "Perencanaan komunikasi mencakup keramahtamahan" }
+  - { id: b, text: "Penilaian evaluasi pengadaan adalah isu" }
+  - { id: c, text: "Tata kelola proyek harus menggambarkan dan menetapkan aturan etika dan perilaku untuk keputusan proyek" }
+  - { id: d, text: "Manajemen risiko seharusnya mencegahnya" }
+explanation:
+  correct: "Menetapkan tata kelola mencakup etika dan kebijakan untuk konteks proyek. Kebijakan perusahaan tanpa aturan perilaku tingkat proyek membiarkan evaluasi terekspos."
+  wrong:
+    a: "Komunikasi tidak mengatur perilaku evaluator."
+    b: "Mekanik penilaian baik. Aturan perilaku absen."
+    d: "Register risiko mencatat eksposur. Aturan tata kelola mencegah pelanggaran."

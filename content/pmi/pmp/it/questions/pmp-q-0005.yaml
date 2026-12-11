@@ -1,0 +1,16 @@
+id: pmp-q-0005
+exam: pmp
+lang: it
+scenario: "Un responsabile del progetto vuole provare che una visione è davvero condivisa prima di approvare una modifica progettuale contestata."
+question: "Quale prova è più forte? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gli stakeholder chiave dichiarano indipendentemente la stessa visione e la usano per giustificare la stessa decisione" }
+  - { id: b, text: "Lo sponsor ha approvato il budget" }
+  - { id: c, text: "La visione compare sul sito web del progetto" }
+  - { id: d, text: "La visione è stampata nella charter di progetto" }
+explanation:
+  correct: "Condivisa significa che gli stakeholder possono ripetere e applicare la visione coerentemente. L'uso coerente indipendente è la prova."
+  wrong:
+    b: "L'approvazione del finanziamento risolve il denaro, non il significato."
+    c: "La pubblicazione è distribuzione, non comprensione condivisa."
+    d: "Una charter registra l'intento. Non dimostra la condivisione."

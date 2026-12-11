@@ -1,0 +1,16 @@
+id: pmp-q-0057
+exam: pmp
+lang: de
+scenario: "Ein Lieferant übergibt Support intern. Das Lieferantenteam kooperiert formal, aber sein echtes Fachwissen sitzt in undokumentiertem Eskalationsurteil."
+question: "Wie soll Wissenstransfer sichergestellt werden? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Schaffen Sie strukturiertes Schatten, gemeinsame Vorfallprüfungen und bewertete Praxis, bis interne Mitarbeitende das Urteil ohne Hilfe zeigen" }
+  - { id: b, text: "Verlängern Sie den Lieferantenvertrag unbegrenzt" }
+  - { id: c, text: "Befragen Sie die Lieferantenleitung einmal" }
+  - { id: d, text: "Akzeptieren Sie Vertragsdokumentation als vollständige Übertragung" }
+explanation:
+  correct: "Wissen zu sammeln bedeutet, zusammen zu üben, bis Kompetenz gezeigt wird. Formale Dokumente tragen Eskalationsurteil selten."
+  wrong:
+    b: "Unbegrenzte Verlängerung vermeidet das Übertragungsziel."
+    c: "Ein Interview beprobt Meinungen und nicht betriebliches Urteil."
+    d: "Papierübertragung ohne Praxis lässt Fähigkeit zurück."

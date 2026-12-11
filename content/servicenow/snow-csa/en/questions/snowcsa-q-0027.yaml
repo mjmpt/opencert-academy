@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0027
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A task shows an assignee but the team queue lists do not contain it."
+question: "Which assignment pattern explains the symptom?"
+options:
+  - { id: a, text: "The task state automatically removes personal assignments from queues" }
+  - { id: b, text: "Watch list members replaced the assignment group on the record" }
+  - { id: c, text: "The record sits on a child table, which group queues never display" }
+  - { id: d, text: "The individual was assigned without an assignment group, so group queues cannot see the work" }
+answer: [d]
+explanation:
+  correct: "Group first, person second. A person assigned with no group is invisible to group queue views."
+  wrong:
+    a: "State values do not erase assignment fields."
+    b: "Watch lists notify extra people. They do not replace ownership fields."
+    c: "Task based views include child tables such as incident by design."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/visual-task-boards/r_TaskCards.html
+    title: "Working with VTB cards (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Visual Task Board task cards can represent a personal task"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-relationships.html
+    title: "Table relationships (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create relationships between tables by extending tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

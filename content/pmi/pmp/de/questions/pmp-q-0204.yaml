@@ -1,0 +1,16 @@
+id: pmp-q-0204
+exam: pmp
+lang: de
+scenario: "Lektionen werden genutzt: Eine Checkliste wird aktualisiert. Derselbe Fehler kehrt wieder, weil die Checkliste dort lebt, wo Planende beim Schätzen nie hinschauen."
+question: "Welche Verbesserungsdisziplin ist unvollständig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Helfen Sie sicherzustellen, dass kontinuierliche Verbesserungsprozesse aktualisiert und dort integriert sind, wo Arbeit geschieht, und verifizieren Sie dann die Wirkung" }
+  - { id: b, text: "Aktualisieren Sie die Checkliste erneut mit mehr Punkten" }
+  - { id: c, text: "Schulen Sie Planende härter" }
+  - { id: d, text: "Berichten Sie die Nutzung der Lektionen als vollständig" }
+explanation:
+  correct: "Verbesserungsprozesse zu aktualisieren muss dort landen, wo Arbeit geschieht, und verifiziert werden. Eine Checkliste, der während des Schätzens niemand begegnet, kann Ergebnisse nicht ändern."
+  wrong:
+    b: "Mehr Punkte in einer ungesehenen Checkliste ändern nichts."
+    c: "Schulung ohne Prozessintegration zerfällt."
+    d: "Vollständigkeit ohne Wirkung zu beanspruchen verderbt Verbesserungsmaße."

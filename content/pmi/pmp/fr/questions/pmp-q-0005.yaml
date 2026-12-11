@@ -1,0 +1,16 @@
+id: pmp-q-0005
+exam: pmp
+lang: fr
+scenario: "Un responsable de projet veut une preuve qu'une vision est vraiment partagée avant d'approuver un changement de conception contesté."
+question: "Quelle preuve est la plus forte ?"
+options:
+  - { id: a, text: "Les parties prenantes clés énoncent indépendamment la même vision et l'utilisent pour justifier la même décision" }
+  - { id: b, text: "Le commanditaire a approuvé le budget" }
+  - { id: c, text: "La vision apparaît sur le site web du projet" }
+  - { id: d, text: "La vision est imprimée dans la charte du projet" }
+explanation:
+  correct: "Partagée signifie que les parties prenantes peuvent répéter et appliquer la vision de façon cohérente. Un usage cohérent et indépendant est la preuve."
+  wrong:
+    b: "L'approbation du financement règle l'argent, pas le sens."
+    c: "La publication est une distribution, pas une compréhension partagée."
+    d: "Une charte consigne une intention. Elle ne prouve pas le partage."

@@ -1,0 +1,15 @@
+id: pmp-q-0157
+exam: pmp
+lang: id
+scenario: "Penutupan fase sedang dieksekusi benar untuk pertama kali pada program."
+question: "Dua aktivitas mana milik menyimpulkan penutupan? (Pilih dua.)"
+options:
+  - { id: a, text: "Simpulkan penutup pengadaan, keuangan, dan sumber daya terhadap catatan" }
+  - { id: b, text: "Mulai lingkup fase berikutnya diam diam" }
+  - { id: c, text: "Hapus artefak kerja untuk hemat penyimpanan" }
+  - { id: d, text: "Pelajaran terpetik final dan sintesis retrospektif diajukan untuk fase masa depan" }
+explanation:
+  correct: "Menyimpulkan penutupan eksplisit mencakup pelajaran/retrospektif plus kesimpulan pengadaan, keuangan, dan sumber daya. Mulai fase berikutnya diam diam melewatkan tata kelola, dan penghapusan menghancurkan bukti audit."
+  wrong:
+    b: "Kelanjutan diam memintas tata kelola fase."
+    c: "Penghapusan memecah keterlacakan."

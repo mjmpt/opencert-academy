@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0023
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manager only form needs extra fields while agent forms must stay unchanged."
+question: "Which configuration approach is correct?"
+options:
+  - { id: a, text: "Add the fields to the default view because managers use it too" }
+  - { id: b, text: "Hide the fields with personal preferences for each manager" }
+  - { id: c, text: "Add the fields to the table only, which automatically appears on every form" }
+  - { id: d, text: "Configure a separate manager view and leave the agent view untouched" }
+answer: [d]
+explanation:
+  correct: "Views serve audiences from the same table. A manager view changes display for managers only."
+  wrong:
+    a: "Editing the default view changes the agent screen as well."
+    b: "Personal preferences are per user display choices, not a governed manager view."
+    c: "Table fields appear on forms only when the view includes them."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/configure-form-layout.html
+    title: "Configuring the form layout (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Create sections on forms to help group related fields together"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/basic-form-administration.html
+    title: "Form configuration (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Form configuration involves changing the form layout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

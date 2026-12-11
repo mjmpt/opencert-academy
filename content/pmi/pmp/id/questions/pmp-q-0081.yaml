@@ -1,0 +1,16 @@
+id: pmp-q-0081
+exam: pmp
+lang: id
+scenario: "Program memiliki pekerjaan infrastruktur predictive dan pekerjaan fitur agile. Kepemimpinan menuntut satu pendekatan seragam untuk kesederhanaan di keduanya."
+question: "Apa yang didukung ECO alih alih?"
+options:
+  - { id: a, text: "Rekomendasikan pendekatan pengembangan per komponen di dalam satu rencana terintegrasi, dengan dependensi terkonsolidasi dan pemeriksaan nilai" }
+  - { id: b, text: "Agile seragam untuk semuanya" }
+  - { id: c, text: "Tanpa rencana terintegrasi, dua dunia terpisah" }
+  - { id: d, text: "Predictive seragam untuk semuanya" }
+explanation:
+  correct: "ECO mengharapkan rekomendasi pendekatan berdasarkan karakteristik komponen di dalam rencana terintegrasi. Keseragaman menukar teater kesederhanaan dengan pengiriman salah cocok."
+  wrong:
+    b: "Keseragaman agile tidak dapat baseline infrastruktur teregulasi."
+    c: "Dunia terpisah kehilangan integrasi dependensi dan nilai."
+    d: "Keseragaman predictive mencekik penemuan fitur volatil."

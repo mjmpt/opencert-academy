@@ -1,0 +1,16 @@
+id: pmp-q-0011
+exam: pmp
+lang: it
+scenario: "Un team lead interrompe costantemente uno specialista più silenzioso nelle riunioni. Gli altri smettono di contribuire. Il comportamento viola le regole di base che il team ha concordato all'inizio."
+question: "Quale abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Spostare lo specialista a soli aggiornamenti scritti" }
+  - { id: b, text: "Stabilire un ambiente che promuova l'adesione alle regole di base comuni e gestire e rettificare le violazioni delle regole di base" }
+  - { id: c, text: "Ignorarlo perché le regole di base sono opzionali" }
+  - { id: d, text: "Cambiare le regole di base del team per permettere le interruzioni" }
+explanation:
+  correct: "La gestione dei conflitti include promuovere l'adesione alle regole di base comuni e rettificare le violazioni. La risposta mira al comportamento rispetto allo standard concordato."
+  wrong:
+    a: "Mettere da parte la persona colpita premia la violazione e perde competenza."
+    c: "Le regole di base concordate sono il riferimento. Ignorare le violazioni insegna che sono opzionali."
+    d: "Riscrivere le regole per benedire la violazione abbandona lo standard invece di applicarlo."

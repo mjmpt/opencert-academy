@@ -1,0 +1,16 @@
+id: pmp-q-0143
+exam: pmp
+lang: it
+scenario: "Una programmazione è baseline, poi le date si muovono settimanalmente senza record di modifica. I report di varianza diventano senza significato."
+question: "Quale abilitante fu violato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Coordinare con le operazioni" }
+  - { id: b, text: "Inserire in baseline la programmazione ed eseguire il piano di gestione programmazione sotto controllo modifiche" }
+  - { id: c, text: "Creare la programmazione" }
+  - { id: d, text: "Stimare i compiti" }
+explanation:
+  correct: "Baseline più esecuzione gestita mantiene significativa la varianza. Spostamenti non registrati dissolvono la baseline."
+  wrong:
+    a: "Il coordinamento è separato dalla disciplina di baseline."
+    c: "La creazione è avvenuta. Il controllo è fallito."
+    d: "Le stime esistevano. La governance del cambiamento è fallita."

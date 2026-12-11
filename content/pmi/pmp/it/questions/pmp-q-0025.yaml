@@ -1,0 +1,16 @@
+id: pmp-q-0025
+exam: pmp
+lang: it
+scenario: "Una parte del team necessita leadership direttiva (novizi di fronte a un go live regolamentato) mentre un'altra necessita autonomia (ricercatori senior). Il responsabile applica uno stile unico a entrambi e entrambi i segmenti si bloccano."
+question: "Qual è l'aggiustamento corretto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Determinare uno stile di leadership appropriato per segmento di team e contesto e aggiustarlo man mano che la competenza cresce" }
+  - { id: b, text: "Lasciare che entrambi i segmenti scelgano da sé gli stili senza guida" }
+  - { id: c, text: "Eseguire escalation della scelta di stile allo sponsor" }
+  - { id: d, text: "Scegliere uno stile e applicarlo coerentemente per essere equi" }
+explanation:
+  correct: "Determinare uno stile di leadership appropriato è situazionale. I novizi sotto regolamentazione necessitano direzione. Gli esperti senior necessitano autonomia. La coerenza dell'equità non significa trattamento identico."
+  wrong:
+    b: "Nessuna guida abbandona i novizi che necessitano struttura."
+    c: "Lo stile è responsabilità di leadership di progetto, non decisione dello sponsor."
+    d: "Uno stile uniforme è amministrativamente ordinato e operativamente sbagliato per entrambi i gruppi."

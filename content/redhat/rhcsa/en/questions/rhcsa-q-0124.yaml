@@ -1,0 +1,36 @@
+---
+id: rhcsa-q-0124
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A custom application on port 8081 serving /opt/appdata must work under enforcing SELinux permanently."
+question: "Which two persistent actions are required? (Select two.)"
+options:
+  - { id: a, text: "semanage fcontext mapping for /opt/appdata plus restorecon application" }
+  - { id: b, text: "semanage port label for tcp 8081 to the service type" }
+  - { id: c, text: "chcon temporary labels only" }
+  - { id: d, text: "setenforce 0 at boot permanently" }
+answer: [a, b]
+explanation:
+  correct: "Persistent fcontext and portcon mappings survive relabels and reboots. Temporary chcon and disabled mode both fail persistence and audit."
+  wrong:
+    c: "chcon changes evaporate at relabel or restorecon."
+    d: "Permissive boot mode is an audit failure, not a customisation."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/restorecon.8.html
+    title: "restorecon manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["restore file(s) default SELinux security contexts", "correct inconsistent labels"]
+  - url: https://man7.org/linux/man-pages/man8/semanage.8.html
+    title: "semanage manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["SELinux Policy Management", "semanage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

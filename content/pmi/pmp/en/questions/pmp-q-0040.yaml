@@ -1,0 +1,37 @@
+---
+id: pmp-q-0040
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Clinicians expect the new scheduling system to cut phone queues by half. The business case promises only safer rostering. Nobody has compared expectations explicitly."
+question: "Which action aligns expectations?"
+options:
+  - { id: a, text: "Facilitate a discussion that surfaces both expectations against project objectives and agrees what the project will and will not deliver" }
+  - { id: b, text: "Let clinicians discover the real scope at go-live" }
+  - { id: c, text: "Send the business case again" }
+  - { id: d, text: "Lower clinician expectations by memo without discussion" }
+answer: [a]
+explanation:
+  correct: "Aligning expectations means facilitating discussion to agreement on scope and outcomes. Discovery at go-live converts gaps into betrayal."
+  wrong:
+    b: "Go-live discovery is the failure mode alignment prevents."
+    c: "Resending documents does not reconcile competing expectations."
+    d: "Memos without dialogue rarely move expectations held by practitioners."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0193
+exam: pmp
+lang: de
+scenario: "Ein Projekt hat keinen Risikomanagementplan. Risiken werden ad hoc besprochen und zwischen Besprechungen vergessen."
+question: "Welcher Befähiger kommt zuerst? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Pflegen Sie ein Risikoregister" }
+  - { id: b, text: "Führen Sie Risikoreaktionen sofort aus" }
+  - { id: c, text: "Kommunizieren Sie den Risikostatus" }
+  - { id: d, text: "Entwickeln Sie einen Risikomanagementplan, der Ansatz, Rollen, Budgets, Zeitpunkte und Kategorien definiert" }
+explanation:
+  correct: "Den Risikomanagementplan zu entwickeln ist grundlegend. Ohne Ansatz und Rhythmus zerfallen Register und Reaktionen zu Anekdoten."
+  wrong:
+    a: "Ein Register ohne Plan wird zu einer veralteten Liste."
+    b: "Reaktionen ohne Plankriterien sind willkürlich."
+    c: "Statuskommunikation unbewachter Risiken ist Erzählung."

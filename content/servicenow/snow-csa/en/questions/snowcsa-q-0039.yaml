@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0039
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Readers flag a published article as wrong and nobody sees a task to fix it."
+question: "Which configuration element should produce the work queue item?"
+options:
+  - { id: a, text: "The caller watch list on the linked incident" }
+  - { id: b, text: "A dashboard widget showing article views" }
+  - { id: c, text: "Feedback handling that creates tasks for owners of flagged or poorly rated articles" }
+  - { id: d, text: "The portal search ranking boost for popular articles" }
+answer: [c]
+explanation:
+  correct: "Flagging, low ratings, and not helpful marks can create feedback tasks for article owners."
+  wrong:
+    a: "Watch lists notify interested users on records. They do not route article fixes."
+    b: "View counts measure reach, not required correction work."
+    d: "Ranking boosts hide problems under popularity instead of creating owned work."
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/create-knowledge-article.html
+    title: "Create a knowledge article (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["knowledge article"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/r_KnowledgeFeedback.html
+    title: "Provide feedback on knowledge articles (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["view and contribute feedback on knowledge articles", "flagging content, rating articles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

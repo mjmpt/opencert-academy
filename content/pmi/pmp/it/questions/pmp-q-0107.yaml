@@ -1,0 +1,16 @@
+id: pmp-q-0107
+exam: pmp
+lang: it
+scenario: "Un progetto necessita laptop per quaranta persone in tre settimane. Nessun piano di approvvigionamento esiste e gli acquisti iniziano da zero alla settimana due."
+question: "Quale abilitante manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Valutare le prestazioni dei fornitori" }
+  - { id: b, text: "Pianificare gli approvvigionamenti" }
+  - { id: c, text: "Eseguire un piano di gestione approvvigionamenti" }
+  - { id: d, text: "Selezionare i tipi di contratto" }
+explanation:
+  correct: "Pianificare gli approvvigionamenti viene per primo. Tempi di consegna, specifiche e vie di approvazione devono esistere prima dell'esecuzione."
+  wrong:
+    a: "La valutazione delle prestazioni segue la consegna."
+    c: "Eseguire un piano inesistente è improvvisazione."
+    d: "La scelta del tipo di contratto sta dentro il piano."

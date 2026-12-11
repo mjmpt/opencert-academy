@@ -1,0 +1,36 @@
+---
+id: sfadmin-q-0085
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Weekly agent tuning reviews must route each fault class to the right owner."
+question: "Which two routings are correct? (Select two.)"
+options:
+  - { id: a, text: "Wrong topic classification to the agent builder for description rewrites" }
+  - { id: b, text: "Stale grounded answer to knowledge owners for collection retirement" }
+  - { id: c, text: "Stale grounded answer to the flow team for canvas edits" }
+  - { id: d, text: "Topic misclassification to finance for threshold approvals" }
+answer: [a, b]
+explanation:
+  correct: "Topic wording belongs to builders. Grounding freshness belongs to knowledge owners who control the collections."
+  wrong:
+    c: "Canvas edits cannot retire knowledge content from grounding collections."
+    d: "Finance thresholds do not repair topic classification descriptions."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

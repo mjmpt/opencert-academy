@@ -1,0 +1,16 @@
+id: pmp-q-0164
+exam: pmp
+lang: fr
+scenario: "Une revue de gouvernance constate que des politiques existent mais que personne ne peut localiser les versions actuelles. Les équipes suivent des copies téléchargées de millésimes différents."
+question: "Quel facteur facilitant de gouvernance a échoué ?"
+options:
+  - { id: a, text: "Établir la gouvernance à travers des actifs de processus organisationnels contrôlés, actuels et accessibles" }
+  - { id: b, text: "Définir des indicateurs de réussite" }
+  - { id: c, text: "Énoncer des seuils d'escalade" }
+  - { id: d, text: "Rapporter le statut du projet" }
+explanation:
+  correct: "Une gouvernance via des actifs de processus organisationnels exige des actifs contrôlés et actuels. Des copies périmées signifient que le système de gouvernance n'existe réellement pas sous une forme utilisable."
+  wrong:
+    b: "Des indicateurs ne peuvent pas gouverner des décisions que les équipes ne peuvent pas trouver."
+    c: "Des seuils dans des documents perdus n'escaladent rien."
+    d: "Le reporting de statut décrit la dérive. Le contrôle des actifs la prévient."

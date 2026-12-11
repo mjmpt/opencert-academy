@@ -1,0 +1,16 @@
+id: sfadmin-q-0040
+exam: sf-admin
+lang: ja
+scenario: "サポートは営業時間の目標数以内に初回応答することを約束しています。"
+question: "エンタイトルメント目標に対して測定されるタイミング サービス ステップを命名する概念はどれですか？ (1 つ選択)"
+options:
+  - { id: a, text: "List view" }
+  - { id: b, text: "Queue" }
+  - { id: c, text: "Service level milestone" }
+  - { id: d, text: "Entitlement start date" }
+explanation:
+  correct: "サービス レベル マイルストーンは、エンタイトルメント目標に対して測定されるタイミング ステップです。"
+  wrong:
+    a: "リストビューはレコードを提示します。サービス ステップを計測しません。"
+    b: "キューは所有されていない作業を保持します。タイマーはマイルストーンに宿ります。"
+    d: "開始日はカバレッジの境界を決めます。タイミング ステップはマイルストーンです。"

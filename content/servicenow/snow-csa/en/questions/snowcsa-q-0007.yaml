@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0007
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user reports a field missing in Agent Workspace that appears on the classic form."
+question: "What should the administrator conclude first?"
+options:
+  - { id: a, text: "The field value was deleted from the record during workspace use" }
+  - { id: b, text: "Workspace users cannot hold the role needed for that field anywhere" }
+  - { id: c, text: "The classic form caches values that the workspace must be refreshed to show" }
+  - { id: d, text: "Different interfaces and views present the same table differently, so record the workspace and view before judging data" }
+answer: [d]
+explanation:
+  correct: "Workspaces and views change layout over the same tables. The stored value is usually intact."
+  wrong:
+    a: "View differences do not delete stored values."
+    b: "Role access still applies, but view layout is the first suspect for a display difference."
+    c: "Values are read from the table each time. The layout, not a cache, explains the difference."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/using-the-next-experience-global-header.html
+    title: "Unified Navigation (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["provides controls for navigating your instance", "appears at the top of every page"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/next-experience-landing-page.html
+    title: "Next Experience UI (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["personalized experience to drive productivity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

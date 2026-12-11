@@ -1,0 +1,16 @@
+id: pmp-q-0051
+exam: pmp
+lang: fr
+scenario: "Un commanditaire attend des prévisions de coûts hebdomadaires. Les utilisateurs finaux attendent que le projet priorise leurs besoins de formation sur l'élégance du reporting. Les deux attentes sont légitimes."
+question: "Comment le responsable doit-il les traiter ?"
+options:
+  - { id: a, text: "Ignorer les attentes des utilisateurs finaux pendant la livraison" }
+  - { id: b, text: "Satisfaire d'abord le commanditaire et laisser les utilisateurs s'adapter" }
+  - { id: c, text: "Identifier les deux ensembles d'attentes, aligner les résultats à chacun et surveiller la satisfaction sur les deux fronts" }
+  - { id: d, text: "Les fusionner en une attente moyenne unique" }
+explanation:
+  correct: "Les attentes du commanditaire interne et celles des utilisateurs sont toutes deux gérées explicitement. Un séquencement par hiérarchie seule affame un côté."
+  wrong:
+    a: "Ignorer les utilisateurs pendant la livraison garantit un échec d'adoption."
+    b: "Un absolutisme commanditaire d'abord sacrifie l'adoption."
+    d: "Des attentes moyennées ne satisfont aucun des deux rôles."

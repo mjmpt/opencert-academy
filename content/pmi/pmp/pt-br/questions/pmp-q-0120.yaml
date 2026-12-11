@@ -1,0 +1,16 @@
+id: pmp-q-0120
+exam: pmp
+lang: pt-br
+scenario: "As finanças pedem pacotes mensais de previsão mostrando gastos até a data, custos comprometidos e comentários sobre variações. A equipe envia extratos bancários."
+question: "Qual viabilizador está faltando?"
+options:
+  - { id: a, text: "Planejar relatórios financeiros alinhados às necessidades de governança" }
+  - { id: b, text: "Analisar necessidades financeiras" }
+  - { id: c, text: "Gerenciar reservas" }
+  - { id: d, text: "Monitorar variações" }
+explanation:
+  correct: "Planejar relatórios financeiros é explícito. Extratos são dados brutos, não relatórios governados."
+  wrong:
+    b: "Necessidades foram financiadas. O formato do relatório é o defeito."
+    c: "Reservas existem, mas não são relatadas em forma de decisão."
+    d: "Variações não podem ser monitoradas apenas a partir de extratos brutos."

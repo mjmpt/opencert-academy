@@ -1,0 +1,16 @@
+id: pmp-q-0049
+exam: pmp
+lang: de
+scenario: "Ein Kunde erwartet monatliche Innovationsvorschläge als Teil des Dienstwerts. Das Vertragsteam glaubt, nur beauftragte Korrekturen seien geschuldet. Die Arbeit geht weiter, während auf beiden Seiten Groll wächst."
+question: "Was ist die richtige Managementhandlung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Decken Sie die divergierenden Erwartungen gegen die Vereinbarung und die Ziele auf, richten Sie sie aus und halten Sie das vereinbarte Ergebnis fest" }
+  - { id: b, text: "Sagen Sie dem Kunden per E-Mail, seine Erwartung sei falsch" }
+  - { id: c, text: "Eskalieren Sie an die Rechtsabteilung zur Klärung der Auslegung" }
+  - { id: d, text: "Fügen Sie Vorschläge still hinzu, um den Kunden zufrieden zu halten" }
+explanation:
+  correct: "Erwartungsmanagement richtet Ergebnisse explizit an Kundenerwartungen aus und pflegt sie. Divergenz früh aufzudecken schlägt stilles Umfangswachstum oder Papierkampf."
+  wrong:
+    b: "E-Mail Widerlegung ohne Ausrichtungsgespräch verhärtet Positionen."
+    c: "Rechtliche Klärung ist langsamer und ärmer als eine ausgerichtete Vereinbarung."
+    d: "Stille Ergänzungen schaffen unfinanzierte Pflichten."

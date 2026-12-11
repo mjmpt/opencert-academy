@@ -1,0 +1,16 @@
+id: pmp-q-0173
+exam: pmp
+lang: de
+scenario: "Eine Datenplattform verarbeitet personenbezogene Daten in zwei Ländern mit unterschiedlichen Aufbewahrungsgesetzen. Der Complianceplan zitiert nur die strengere Regel global."
+question: "Welche Compliancebefähiger werden ausgeübt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Wenden Sie die strengste Regel überall an und hören Sie mit der Analyse auf" }
+  - { id: b, text: "Verlassen Sie sich zur Compliance auf den Unterbringungsanbieter" }
+  - { id: c, text: "Messen Sie Compliance nur bei der Prüfung" }
+  - { id: d, text: "Bestätigen Sie Anforderungen pro Gerichtsbarkeit, klassifizieren Sie Kategorien und bestimmen Sie Ansätze pro Kategorie" }
+explanation:
+  correct: "Anforderungen nach Gerichtsbarkeit zu bestätigen, sie zu klassifizieren und Methoden pro Kategorie zu wählen ist die Disziplin der Complianceplanung. Pauschale Strenge kann dennoch kategorienspezifische Pflichten verpassen."
+  wrong:
+    a: "Globales Kopieren der strengsten Regel kann lokale Pflichten verpassen und fügt unnötige Kosten hinzu."
+    b: "Anbieter übertragen keine Verantwortung für die Compliancehaltung des Projekts."
+    c: "Messung nur bei der Prüfung findet Brüche spät."

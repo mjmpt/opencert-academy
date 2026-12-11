@@ -1,0 +1,16 @@
+id: pmp-q-0112
+exam: pmp
+lang: it
+scenario: "La negoziazione contrattuale è delegata interamente al team legale del fornitore che bozza i termini. L'acquirente firma un tetto di responsabilità sotto l'esposizione al rischio del progetto."
+question: "Quale abilitante è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Partecipare alle negoziazioni degli accordi e determinare una strategia negoziale che protegga gli obiettivi" }
+  - { id: b, text: "Eseguire il piano di gestione approvvigionamenti come bozzato" }
+  - { id: c, text: "Gestire i fornitori dopo la firma" }
+  - { id: d, text: "Pianificare la strategia di approvvigionamento dopo" }
+explanation:
+  correct: "La partecipazione negoziale e la strategia sono abilitanti espliciti. Abdicare la stesura alla controparte abbandona l'allocazione del rischio."
+  wrong:
+    b: "Eseguire efficientemente un cattivo accordo perde ancora."
+    c: "La gestione dei fornitori non può facilmente correggere tetti di responsabilità firmati."
+    d: "Strategia dopo la firma è archeologia."

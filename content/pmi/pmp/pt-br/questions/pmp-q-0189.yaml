@@ -1,0 +1,16 @@
+id: pmp-q-0189
+exam: pmp
+lang: pt-br
+scenario: "Uma intervenção em impedimento foi aplicada: slots extras de teste reservados. Duas semanas depois, as filas persistem porque a demanda triplicou."
+question: "Qual viabilizador continua o trabalho?"
+options:
+  - { id: a, text: "Declarar o impedimento encerrado na primeira intervenção" }
+  - { id: b, text: "Escalar ao patrocinador como resolvido" }
+  - { id: c, text: "Parar de acompanhar após a intervenção" }
+  - { id: d, text: "Reavaliar continuamente que impedimentos, obstáculos e bloqueios estão sendo tratados" }
+explanation:
+  correct: "Reavaliação contínua é explícita. Intervenções precisam de verificação contra a demanda atual, e não de encerramento único."
+  wrong:
+    a: "Declarar sem efeito é o padrão de falha."
+    b: "Alegações de resolvido sem evidência enganam a governança."
+    c: "Impedimentos não acompanhados retornam silenciosamente."

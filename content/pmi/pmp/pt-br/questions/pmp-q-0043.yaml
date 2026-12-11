@@ -1,0 +1,16 @@
+id: pmp-q-0043
+exam: pmp
+lang: pt-br
+scenario: "Dois departamentos esperam datas opostas de entrada em operação porque cada um ouviu um rumor diferente em uma conversa de corredor."
+question: "Qual ação de alinhamento resolve isso mais rápido?"
+options:
+  - { id: a, text: "Pedir às equipes que façam um compromisso entre os rumores" }
+  - { id: b, text: "Publicar uma data única combinada, com o raciocínio, e confirmar o recebimento pelos dois chefes de departamento" }
+  - { id: c, text: "Esperar a liberação formal do plano" }
+  - { id: d, text: "Deixar cada departamento planejar sua própria data" }
+explanation:
+  correct: "Facilitar o alinhamento a uma expectativa única confirmada remove a divergência. Médias de rumor continuam erradas."
+  wrong:
+    a: "Um compromisso entre rumores cai em uma data que ninguém prometeu."
+    c: "Liberações formais ficam atrás da realidade de corredor. Confirmar diretamente é mais rápido."
+    d: "Datas paralelas garantem colisão."

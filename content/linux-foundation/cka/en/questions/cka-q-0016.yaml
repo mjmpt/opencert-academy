@@ -1,0 +1,37 @@
+---
+id: cka-q-0016
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Environment differences keep forking one chart into four copies."
+question: "Which Helm practice removes the fork pressure?"
+options:
+  - { id: a, text: "Copy chart directories per environment and edit each" }
+  - { id: b, text: "Keep one chart and layer environment values files with helm upgrade using flags for files" }
+  - { id: c, text: "Encode environment names in template conditionals everywhere" }
+  - { id: d, text: "Store each environment chart in a separate repository forever" }
+answer: [b]
+explanation:
+  correct: "Values files encode environment differences over one chart, applied at install and upgrade time."
+  wrong:
+    a: "Forked charts drift and multiply maintenance without bound."
+    c: "Template conditionals on environments recreate forking inside the chart."
+    d: "Separate repositories institutionalise the drift problem."
+sources:
+  - url: https://helm.sh/docs/intro/using_helm/
+    title: "Using Helm (Helm)"
+    checked: 2026-12-11
+    expect: ["To install a new package, use the helm install command"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

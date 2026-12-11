@@ -1,0 +1,16 @@
+id: pmp-q-0022
+exam: pmp
+lang: de
+scenario: "Ein funktionsübergreifendes Team umfasst eine Datenwissenschaftlerin, eine Supportleitung und zwei Entwicklerinnen oder Entwickler, die neu in der Domäne sind. Frühe Pläne ignorieren die Vorfallmuster der Supportleitung."
+question: "Welches Führungsverhalten korrigiert das? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bitten Sie die Supportleitung, stattdessen Tickets einzureichen" }
+  - { id: b, text: "Vereinfachen Sie das Team auf nur Entwicklerinnen und Entwickler" }
+  - { id: c, text: "Unterstützen Sie die vielfältigen Erfahrungen, Fähigkeiten und Perspektiven des Teams, indem Sie jede Disziplin aktiv in Entscheidungen einbeziehen" }
+  - { id: d, text: "Beugen Sie sich der Mehrheitsdisziplin" }
+explanation:
+  correct: "Vielfältige Erfahrung zu schätzen ist ein expliziter Befähiger. Disziplinen aktiv in Entscheidungen einzubeziehen erfasst Vorfallwissen, bevor sich die Gestaltung festlegt."
+  wrong:
+    a: "Ticket Einreichung ist langsamer und schwächer als Teilnahme."
+    b: "Disziplinen zu entfernen zerstört die Abdeckung, die das Projekt braucht."
+    d: "Mehrheitsregel verschwendet Minderheiten Fachwissen, für das das Projekt zahlte."

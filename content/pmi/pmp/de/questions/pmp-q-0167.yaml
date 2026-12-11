@@ -1,0 +1,16 @@
+id: pmp-q-0167
+exam: pmp
+lang: de
+scenario: "Eskalationsschwellen existieren, aber ein Kostenbruch beim Doppelten der Schwelle wird monatelang lokal behandelt, weil niemand das Forum auslösen will."
+question: "Welchen Governancefehler enthüllt das? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Sponsoren bevorzugen Überraschungen" }
+  - { id: b, text: "Schwellen ohne Durchsetzungskultur und Berichtspflichten regieren nicht" }
+  - { id: c, text: "Schwellen sind zu präzise" }
+  - { id: d, text: "Lokale Behandlung ist immer funktionierende Dezentralisierung" }
+explanation:
+  correct: "Governance ist Struktur plus Regeln plus Berichts und Ethikpflichten, die Schwellen beißen lassen. Undurchgesetzte Schwellen sind Dekoration."
+  wrong:
+    a: "Überraschungen zerstören Sponsorenvertrauen und Prognosegültigkeit."
+    c: "Präzision ist nicht der Fehler. Nichtnutzung ist es."
+    d: "Verborgener Bruch ist keine übertragene Zuständigkeit."

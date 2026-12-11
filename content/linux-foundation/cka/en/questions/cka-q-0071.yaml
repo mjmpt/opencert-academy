@@ -1,0 +1,37 @@
+---
+id: cka-q-0071
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PVC remains Pending with provisioner parameter errors in events."
+question: "Which StorageClass field most likely needs correction?"
+options:
+  - { id: a, text: "reclaimPolicy value" }
+  - { id: b, text: "parameters passed to the CSI driver" }
+  - { id: c, text: "metadata namespace field" }
+  - { id: d, text: "allowVolumeExpansion flag" }
+answer: [b]
+explanation:
+  correct: "Provisioner events name invalid driver parameters, the parameters map referencing driver options."
+  wrong:
+    a: "Reclaim policy acts after claim deletion, not at provisioning."
+    c: "StorageClasses are cluster scoped without namespace fields."
+    d: "Expansion flags govern resizing, not initial creation."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["PersistentVolume"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

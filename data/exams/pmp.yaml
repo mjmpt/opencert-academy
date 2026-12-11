@@ -1,0 +1,65 @@
+# PMI Project Management Professional (PMP). Facts read in the PMP Examination Content Outline (July 2026 update, exam launched 9 July 2026) and on the PMP certification page on 2026-12-11.
+# Only domain and task titles are stored here. Lessons explain the tasks and enablers in our own words.
+exams:
+  - id: pmp
+    vendor: PMI
+    name: "Project Management Professional (PMP)"
+    code: PMP
+    version: "Exam Content Outline, July 2026 update"
+    target_for_content: true
+    version_notes: "The July 2026 update changed domain weights to People 33%, Process 41% and Business Environment 26%, and adds AI and sustainability in project scenarios (PMI, read 2026-12-11). Content is built for the 2026 outline only."
+    exam_languages: [en, ar, pt-br, zh-hans, zh-hant, fr, de, id, it, ja, ko, ru, es]
+    language_notes: "PMI lists English, Arabic, Brazilian Portuguese, Chinese (Simplified), Chinese (Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Russian, Spanish and Turkish. Polish is not yet a platform content language, so it is not recorded here. Only English content ships in this round."
+    question_count: "180"
+    question_types: [multiple choice, multiple response, fill-in and scenario item types as published by PMI]
+    duration_minutes: 240
+    passing_score: "to confirm (PMI does not publish a fixed percentage pass mark on the pages read)"
+    aliases: ["PMP", "Project Management Professional"]
+    practice: { questions: 180, minutes: 240, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: ["pass"], note: "PMI reports domain proficiency instead of a fixed percentage; the 70% simulation pass mark is our estimate for practice scoring." }
+    price_usd: "to confirm (not shown on the pages read)"
+    retirement: "not stated"
+    checked: 2026-12-11
+    notes: "180 questions in 4 hours with two 10 minute breaks (PMI page, read 2026-12-11). About 40% of items represent predictive approaches and the rest adaptive, agile or hybrid approaches (2026 ECO). Eligibility needs qualifying education, project leadership experience within the last 10 years and 35 training hours unless waived (2026 ECO)."
+    sources:
+      - https://www.pmi.org/certifications/project-management-pmp
+      - https://www.pmi.org/certifications/project-management-pmp/new-exam
+      - https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf
+    domains:
+      - id: pmp-ppl
+        name: "People"
+        weight: "33%"
+        objectives:
+          - { id: pmp-ppl-1, name: "Develop a common vision" }
+          - { id: pmp-ppl-2, name: "Manage conflicts" }
+          - { id: pmp-ppl-3, name: "Lead the project team" }
+          - { id: pmp-ppl-4, name: "Engage stakeholders" }
+          - { id: pmp-ppl-5, name: "Align stakeholder expectations" }
+          - { id: pmp-ppl-6, name: "Manage stakeholder expectations" }
+          - { id: pmp-ppl-7, name: "Help ensure knowledge transfer" }
+          - { id: pmp-ppl-8, name: "Plan and manage communication" }
+      - id: pmp-prc
+        name: "Process"
+        weight: "41%"
+        objectives:
+          - { id: pmp-prc-1, name: "Develop an integrated project management plan and plan delivery" }
+          - { id: pmp-prc-2, name: "Develop and manage project scope" }
+          - { id: pmp-prc-3, name: "Help ensure value-based delivery" }
+          - { id: pmp-prc-4, name: "Plan and manage resources" }
+          - { id: pmp-prc-5, name: "Plan and manage procurement" }
+          - { id: pmp-prc-6, name: "Plan and manage finance" }
+          - { id: pmp-prc-7, name: "Plan and optimize quality of products and deliverables" }
+          - { id: pmp-prc-8, name: "Plan and manage schedule" }
+          - { id: pmp-prc-9, name: "Evaluate project status" }
+          - { id: pmp-prc-10, name: "Manage project closure" }
+      - id: pmp-bus
+        name: "Business Environment"
+        weight: "26%"
+        objectives:
+          - { id: pmp-bus-1, name: "Define and establish project governance" }
+          - { id: pmp-bus-2, name: "Plan and manage project compliance" }
+          - { id: pmp-bus-3, name: "Manage and control changes" }
+          - { id: pmp-bus-4, name: "Remove impediments and manage issues" }
+          - { id: pmp-bus-5, name: "Plan and manage risk" }
+          - { id: pmp-bus-6, name: "Continuous improvement" }
+          - { id: pmp-bus-7, name: "Support organizational change" }
+          - { id: pmp-bus-8, name: "Evaluate external business environment changes" }

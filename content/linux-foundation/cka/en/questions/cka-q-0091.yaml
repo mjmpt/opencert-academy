@@ -1,0 +1,37 @@
+---
+id: cka-q-0091
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One pod consumes four times its CPU request while nodes look idle overall."
+question: "Which view pair localises the noisy neighbour risk?"
+options:
+  - { id: a, text: "Top nodes only" }
+  - { id: b, text: "Top pods sorted by CPU plus describe node allocated resources" }
+  - { id: c, text: "Ingress logs only" }
+  - { id: d, text: "PVC bound status only" }
+answer: [b]
+explanation:
+  correct: "Pod rankings name the consumer while node allocation footers show reservation pressure beyond instant usage."
+  wrong:
+    a: "Fleet averages hide individual noisy workloads."
+    c: "Edge logs lack resource accounting detail."
+    d: "Binding status says nothing about CPU consumption."
+sources:
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

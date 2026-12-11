@@ -1,0 +1,71 @@
+# ServiceNow Certified System Administrator (CSA), mainline exam. Facts read in the CSA Mainline Exam Blueprint (Knowledge Article KB0011554, updated January 2026) on 2026-12-11: 60 questions, 90 minutes, six domains weighing 7, 10, 20, 20, 30 and 13 percent, cut score not published.
+# Only domain and sub-topic titles are stored here, shortened. Lessons explain the platform in our own words from ServiceNow documentation.
+exams:
+  - id: snow-csa
+    vendor: ServiceNow
+    name: "Certified System Administrator (CSA)"
+    code: CSA
+    version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+    target_for_content: true
+    version_notes: "The January 2026 blueprint merged Database Management and Platform Security into one 30% domain and moved Data Migration and Integration to 13%. Content follows that blueprint only."
+    exam_languages: [en, ja]
+    language_notes: "The blueprint knowledge article is published in English and Japanese (read 2026-12-11). Recorded here; only English content ships in this round."
+    question_count: "60"
+    question_types: [multiple choice, multiple select]
+    duration_minutes: 90
+    passing_score: "to confirm (ServiceNow does not publish the cut score and states it is not always 70%)"
+    aliases: ["ServiceNow CSA", "CSA", "Certified System Administrator"]
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: ["pass"], note: "Each item is worth one point and the total is compared with an unpublished cut score (blueprint, read 2026-12-11). The 70% simulation pass mark is our estimate. Multiple select items give no partial credit." }
+    price_usd: "to confirm (not shown on the pages read)"
+    retirement: "not stated; certification maintenance with annual delta exams applies (blueprint and learning path, read 2026-12-11)"
+    level: associate
+    checked: 2026-12-11
+    notes: "ServiceNow recommends the Welcome to ServiceNow and ServiceNow Administration Fundamentals courses plus hands on instance experience (learning path, read 2026-12-11). Blueprint sub-topics are not an all inclusive list."
+    sources:
+      - https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554
+    domains:
+      - id: snc-1
+        name: "Platform Overview and Navigation"
+        weight: "7%"
+        objectives:
+          - { id: snc-1.1, name: "Explain platform overview, capabilities and the instance" }
+          - { id: snc-1.2, name: "Navigate and personalize with Next Experience unified navigation" }
+      - id: snc-2
+        name: "Instance Configuration"
+        weight: "10%"
+        objectives:
+          - { id: snc-2.1, name: "Install applications and plugins" }
+          - { id: snc-2.2, name: "Personalize and customize the instance and common interfaces" }
+      - id: snc-3
+        name: "Configuring Applications for Collaboration"
+        weight: "20%"
+        objectives:
+          - { id: snc-3.1, name: "Configure lists, filters and tags" }
+          - { id: snc-3.2, name: "Configure forms: anatomy, templates and advanced configuration" }
+          - { id: snc-3.3, name: "Manage tasks and visual task boards" }
+          - { id: snc-3.4, name: "Use visualizations, dashboards and Platform Analytics" }
+          - { id: snc-3.5, name: "Configure notifications" }
+      - id: snc-4
+        name: "Self Service and Automation"
+        weight: "20%"
+        objectives:
+          - { id: snc-4.1, name: "Use Knowledge Management" }
+          - { id: snc-4.2, name: "Configure the Service Catalog" }
+          - { id: snc-4.3, name: "Automate with Workflow Studio" }
+          - { id: snc-4.4, name: "Use Virtual Agent" }
+      - id: snc-5
+        name: "Database Management and Platform Security"
+        weight: "30%"
+        objectives:
+          - { id: snc-5.1, name: "Explain the data schema: tables, fields and relationships" }
+          - { id: snc-5.2, name: "Control application access with roles and ACLs" }
+          - { id: snc-5.3, name: "Import data with import sets and transform maps" }
+          - { id: snc-5.4, name: "Use the CMDB and the CSDM data model" }
+          - { id: snc-5.5, name: "Apply Security Center guidance and the shared responsibility model" }
+      - id: snc-6
+        name: "Data Migration and Integration"
+        weight: "13%"
+        objectives:
+          - { id: snc-6.1, name: "Use UI policies and business rules" }
+          - { id: snc-6.2, name: "Move customizations with update sets" }
+          - { id: snc-6.3, name: "Apply ServiceNow scripting fundamentals" }

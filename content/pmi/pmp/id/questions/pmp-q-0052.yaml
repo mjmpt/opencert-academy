@@ -1,0 +1,15 @@
+id: pmp-q-0052
+exam: pmp
+lang: id
+scenario: "Peninjauan ekspektasi triwulanan sedang dirancang untuk layanan terkelola."
+question: "Dua praktik mana terbaik mengelola ekspektasi sepanjang waktu? (Pilih dua.)"
+options:
+  - { id: a, text: "Lacak sinyal kepuasan dan ekspektasi per kelompok pelanggan antar peninjauan formal" }
+  - { id: b, text: "Konfirmasi ulang komitmen hasil ketika sinyal perilaku atau lingkup berubah" }
+  - { id: c, text: "Kunci baseline ekspektasi asli dan larang kunjungan ulang" }
+  - { id: d, text: "Survei hanya ketika keluhan tiba" }
+explanation:
+  correct: "Pemantauan berkelanjutan plus konfirmasi ulang ketika sinyal berubah menjaga hasil selaras. Baseline beku dan survei hanya keluhan mendeteksi kegagalan setelah terjadi."
+  wrong:
+    c: "Baseline beku menyesatkan saat kenyataan bergerak."
+    d: "Survei dipicu keluhan adalah indikator tertinggal."

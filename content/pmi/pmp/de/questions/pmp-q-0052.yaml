@@ -1,0 +1,15 @@
+id: pmp-q-0052
+exam: pmp
+lang: de
+scenario: "Vierteljährliche Erwartungsprüfungen werden für einen verwalteten Dienst entworfen."
+question: "Welche zwei Praktiken managen Erwartungen über die Zeit am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Verfolgen Sie Zufriedenheits und Erwartungssignale pro Kundengruppe zwischen formalen Prüfungen" }
+  - { id: b, text: "Bestätigen Sie Ergebniszusagen erneut, wann immer sich Verhaltens oder Umfangssignale ändern" }
+  - { id: c, text: "Sperren Sie die ursprüngliche Erwartungsbasislinie und verbieten Sie Wiederprüfungen" }
+  - { id: d, text: "Befragen Sie nur, wenn Beschwerden eintreffen" }
+explanation:
+  correct: "Kontinuierliche Überwachung plus erneute Bestätigung, wenn sich Signale ändern, hält Ergebnisse ausgerichtet. Eingefrorene Basislinien und nur auf Beschwerden reagierende Umfragen entdecken Versagen, nachdem es geschah."
+  wrong:
+    c: "Eingefrorene Basislinien irreführen, wenn sich die Wirklichkeit bewegt."
+    d: "Beschwerdeausgelöste Umfragen sind nachlaufende Indikatoren."

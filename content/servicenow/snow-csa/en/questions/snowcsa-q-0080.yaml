@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0080
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The same form was edited independently in development and test, and promotion must not lose either need."
+question: "What is the correct conflict handling?"
+options:
+  - { id: a, text: "Overwrite test changes automatically because development always wins" }
+  - { id: b, text: "Compare both versions against process need, rebuild the combined correct state on the source, and promote fresh" }
+  - { id: c, text: "Delete the test form so the set applies without conflicts next time" }
+  - { id: d, text: "Resolve conflicts by choosing the version with more fields" }
+answer: [b]
+explanation:
+  correct: "Conflicts are human decisions recorded against process need, ideally rebuilt combined on the source."
+  wrong:
+    a: "Automatic source wins is how the ticket lost a needed field."
+    c: "Deleting target configuration destroys work to avoid a decision."
+    d: "Field count is not evidence of process correctness."
+sources:
+  - url: https://www.servicenow.com/docs/r/application-development/system-update-sets/system-update-sets.html
+    title: "System update sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["group of configuration changes that can be moved from one instance to another"]
+  - url: https://www.servicenow.com/docs/r/application-development/business-rules-and-script-includes.html
+    title: "Business rules and script includes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["server-side scripts that execute during CRUD (create, read, update, delete) operations on records", "reusable server-side JavaScript functions or classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

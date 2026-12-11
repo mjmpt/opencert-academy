@@ -1,0 +1,16 @@
+id: pmp-q-0147
+exam: pmp
+lang: es
+scenario: "Los artefactos proliferan: cuatro rastreadores, tres registros de riesgos, dos planes, ninguno vigente. Las decisiones citan la copia que convenga a la sala."
+question: "¿Qué habilitador aplica? (Elija una.)"
+options:
+  - { id: a, text: "Deje de documentar para ahorrar tiempo" }
+  - { id: b, text: "Ayude a asegurar que los artefactos se creen, revisen, actualicen y documenten, y evalúe la eficacia de la gestión de artefactos" }
+  - { id: c, text: "Cree más artefactos por seguridad" }
+  - { id: d, text: "Permita que cada equipo mantenga su rastreador" }
+explanation:
+  correct: "La disciplina de artefactos (creados, revisados, actualizados, documentados, accesibles, eficaces) es explícita. Las copias obsoletas duplicadas destruyen la confianza en el estado."
+  wrong:
+    a: "Sin documentación se elimina la base de evidencia."
+    c: "Más copias multiplican la divergencia."
+    d: "Los rastreadores locales de equipos sin consolidación recrean el problema."

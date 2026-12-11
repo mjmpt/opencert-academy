@@ -1,0 +1,16 @@
+id: pmp-q-0206
+exam: pmp
+lang: fr
+scenario: "L'amélioration continue est revendiquée, mais le registre d'amélioration n'a aucune entrée depuis deux trimestres pendant que des défauts se répètent."
+question: "Quel signal de facteur facilitant échoue ?"
+options:
+  - { id: a, text: "Attendre les constats d'audit" }
+  - { id: b, text: "Déléguer l'amélioration aux seuls audits qualité" }
+  - { id: c, text: "Utiliser continuellement les retours d'expérience et mettre à jour processus et actifs à mesure que les preuves arrivent" }
+  - { id: d, text: "Améliorer les processus annuellement" }
+explanation:
+  correct: "L'amélioration continue est continue. Des registres vides pendant des défauts répétés montrent que la boucle d'utilisation est brisée."
+  wrong:
+    a: "Des audits sont épisodiques et retardés."
+    b: "Des audits qualité contribuent. Ils ne remplacent pas l'utilisation des retours."
+    d: "Des cycles annuels manquent un apprentissage intra-trimestre."

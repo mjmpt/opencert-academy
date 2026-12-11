@@ -1,0 +1,16 @@
+id: pmp-q-0174
+exam: pmp
+lang: it
+scenario: "Un fornitore propone di gestire un passo di processo pericoloso senza i permessi che il progetto sa essere richiesti. La programmazione assume la sua data di inizio."
+question: "Quali azioni di conformità sono richieste ora? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Iniziare il lavoro e regolarizzare i permessi retrospettivamente" }
+  - { id: b, text: "Trasferire la responsabilità dei permessi via posta" }
+  - { id: c, text: "Determinare minacce alla conformità, analizzare conseguenze della non conformità e concordare approcci correttivi prima che il lavoro inizi" }
+  - { id: d, text: "Accettare l'assicurazione del fornitore e procedere" }
+explanation:
+  correct: "La gestione della conformità include determinazione minacce, analisi conseguenze e approcci concordati prima dell'esecuzione. Iniziare lavoro senza permessi è non conformità per programmazione."
+  wrong:
+    a: "La regolarizzazione retrospettiva viola ancora il periodo di dovere."
+    b: "Il trasferimento via posta non sposta la responsabilità statutaria."
+    d: "L'assicurazione senza permessi non cambia nulla legalmente."

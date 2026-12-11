@@ -1,0 +1,16 @@
+id: pmp-q-0134
+exam: pmp
+lang: de
+scenario: "Qualitätskosten werden als eine Pauschale mit der Bezeichnung Qualität verfolgt. Prävention beträgt 60000, Bewertung 90000, interner Fehler 210000, externer Fehler 600000. Die Führung fragt, wohin investiert werden soll."
+question: "Welche Analyse ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Prävention bei 60000 beweist, Qualität sei billig genug" }
+  - { id: b, text: "Externer Fehler gehört zur Rechtsabteilung, schließen Sie ihn aus" }
+  - { id: c, text: "Die gesamten Qualitätskosten betragen 960000 und Schnitte sollten direkt die größte Zeile, den externen Fehler, treffen" }
+  - { id: d, text: "Fehlerkosten dominieren mit 810000 von 960000; Investition sollte aufwärts zu Prävention und Bewertung verschoben werden, um die gesamten Qualitätskosten zu senken" }
+explanation:
+  correct: "Fehlerkosten, intern 210000 plus extern 600000, bilden den Großteil der Summe von 960000. Aufwärts Präventions und Bewertungsinvestition senkt die gesamten Qualitätskosten."
+  wrong:
+    a: "Niedrige Präventionsausgaben neben riesigen Fehlerkosten signalisieren Unterinvestition und keine Hinlänglichkeit."
+    b: "Garantie und Ansprüche sind externe Fehlerkosten in der Qualitätsökonomie."
+    c: "Externer Fehler wird durch aufwärts Prävention gesenkt und nicht direkt geschnitten."

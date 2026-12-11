@@ -1,0 +1,16 @@
+id: itil-q-0068
+exam: itil5f
+lang: it
+scenario: "Due cambiamenti candidati promettono risparmi. Uno è supportato da tempi di coda misurati al passaggio vincolo. L'altro è supportato da un voto in workshop al desk più indaffarato."
+question: "Quale evidenza dovrebbe guidare le priorità della mappatura dei value stream?"
+options:
+  - { id: a, text: "I voti in workshop superano le misurazioni" }
+  - { id: b, text: "I dati misurati dello stato corrente, perché lo scopo della mappatura è la rimozione dei vincoli basata sulle evidenze" }
+  - { id: c, text: "Le impressioni dal desk più indaffarato, perché sforzo equivale a ritardo" }
+  - { id: d, text: "Nessuna. La mappatura è decorativa" }
+explanation:
+  correct: "La mappatura esiste per sostituire l'opinione con evidenze misurate sul flusso, specialmente attesa contro tempo di lavoro al vincolo."
+  wrong:
+    a: "I voti aggregano opinione. Le code misurate su casi reali mostrano dove siede il tempo di flusso."
+    c: "Il personale indaffarato può comunque stare a valle del vero vincolo. Lo sforzo non è la sede del ritardo."
+    d: "La mappatura propriamente misurata indirizza gli investimenti. Non è decorazione."

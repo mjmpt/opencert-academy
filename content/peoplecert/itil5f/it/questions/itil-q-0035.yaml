@@ -1,0 +1,16 @@
+id: itil-q-0035
+exam: itil5f
+lang: it
+scenario: "Durante la transizione, i controlli di prontezza trovano personale di supporto non formato e nessuna prova del ritorno indietro. Il comitato dei rilasci deve decidere."
+question: "Quale decisione segue la logica del ciclo di vita?"
+options:
+  - { id: a, text: "Procedere, perché la transizione è una formalità" }
+  - { id: b, text: "Rinviare o limitare la transizione finché le lacune di prontezza non si chiudono, poiché lo scopo della transizione è l'introduzione sicura nell'uso reale" }
+  - { id: c, text: "Spostare le lacune al supporto e sperare che i consumatori non le notino" }
+  - { id: d, text: "Annullare invece le attività di esercire ed erogare" }
+explanation:
+  correct: "La transizione esiste per introdurre offerte in sicurezza. Supporto non formato e ritorno indietro non provato sono esattamente i rischi che i controlli di transizione esistono per intercettare."
+  wrong:
+    a: "Il pensiero formalistico converte la transizione in un cambio di data ed esporta rischio ai consumatori."
+    c: "Il supporto eredita le lacune se la transizione le lascia passare. È il modo di fallimento che la transizione previene."
+    d: "Esercizio ed erogazione sono il punto del servizio. La prontezza li protegge."

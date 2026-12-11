@@ -1,0 +1,16 @@
+id: pmp-q-0010
+exam: pmp
+lang: fr
+scenario: "Un conflit entre les opérations et le développement s'avère porter sur des droits de décision : chaque côté croit que l'autre a approuvé une fenêtre de version qui a échoué."
+question: "Quelle étape de gestion des conflits convient le mieux maintenant ?"
+options:
+  - { id: a, text: "Publier une note de retours d'expérience" }
+  - { id: b, text: "Médier d'abord les sentiments et retracer les approbations plus tard" }
+  - { id: c, text: "Analyser le contexte du conflit et convenir qui détient les droits de décision sur les versions" }
+  - { id: d, text: "Dire aux deux côtés d'être plus collaboratifs" }
+explanation:
+  correct: "L'analyse du contexte révèle une lacune de droits de décision. Convenir des droits et les consigner résout la source, pas seulement la tension."
+  wrong:
+    a: "Des retours d'expérience après la résolution ne résolvent pas ce conflit."
+    b: "Les traces d'approbation sont ici des preuves centrales, pas une politesse ultérieure."
+    d: "L'exhortation n'assigne pas de droits de décision."

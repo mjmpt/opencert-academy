@@ -1,0 +1,16 @@
+id: pmp-q-0155
+exam: pmp
+lang: pt-br
+scenario: "Um projeto encerra na data planejada, embora os critérios de aceitação não estejam atendidos. O patrocinador assina sob pressão de prazo."
+question: "Qual disciplina de encerramento foi violada?"
+options:
+  - { id: a, text: "Obter aprovação das partes interessadas (que aconteceu)" }
+  - { id: b, text: "Determinar critérios para encerrar com sucesso o projeto ou a fase antes de concluir as atividades de encerramento" }
+  - { id: c, text: "Concluir compras e finanças" }
+  - { id: d, text: "Realizar uma retrospectiva" }
+explanation:
+  correct: "Determinar critérios de encerramento é explícito e prévio. Encerrar por data sem critérios converte pressão de cronograma em conclusão falsa."
+  wrong:
+    a: "Aprovação desinformada pelos critérios é uma assinatura, não governança de encerramento."
+    c: "Fechar financeiramente uma fase não aceita trava as perdas."
+    d: "Retrospectivas não substituem critérios de aceitação."

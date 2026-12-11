@@ -1,0 +1,39 @@
+---
+id: cka-q-0026
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Rollout progress for a Deployment must be watched until convergence."
+question: "Type the kubectl rollout command form watching deployment api: ____"
+options:
+  - { id: a, text: "kubectl rollout status deployment/api" }
+  - { id: b, text: "kubectl rollout watch deployment/api" }
+  - { id: c, text: "kubectl rollout describe api" }
+  - { id: d, text: "kubectl rollout progress api" }
+answer: [a]
+accept:
+  - "kubectl rollout status deployment/api"
+explanation:
+  correct: "rollout status reports progress and blocks until convergence or progress deadline failure."
+  wrong:
+    b: "rollout watch is not the status watching subcommand form."
+    c: "rollout describe does not exist as the progress watching command here."
+    d: "rollout progress is not a kubectl rollout subcommand."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Debugging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

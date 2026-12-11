@@ -1,0 +1,16 @@
+id: pmp-q-0044
+exam: pmp
+lang: pt-br
+scenario: "As expectativas foram alinhadas na abertura. Oito meses depois, as expectativas dos usuários derivaram para recursos que o projeto retirou do escopo no segundo mês, impulsionadas pelo marketing do fabricante."
+question: "O que o gerente deve fazer?"
+options:
+  - { id: a, text: "Culpar os usuários por não lerem o escopo" }
+  - { id: b, text: "Realinhar expectativas com evidência atual sobre escopo e resultados, por discussão com as partes interessadas afetadas" }
+  - { id: c, text: "Readicionar silenciosamente os recursos retirados do escopo" }
+  - { id: d, text: "Encaminhar os usuários às apresentações originais da abertura" }
+explanation:
+  correct: "Expectativas derivam e precisam de alinhamento repetido. Discussões com evidência atual redefinem a realidade do escopo sem culpa."
+  wrong:
+    a: "Culpar interrompe a escuta e sacrifica o alinhamento."
+    c: "Readicionar silenciosamente viola a disciplina de baseline."
+    d: "Apresentações antigas não respondem a expectativas atuais."

@@ -1,0 +1,16 @@
+id: pmp-q-0093
+exam: pmp
+lang: de
+scenario: "Eine Nutzenprüfung in Monat sechs zeigt, das erste Inkrement lieferte realisierte Einsparungen und finanziert das nächste Inkrement. Der ursprüngliche Plan nahm jährlichen Wert beim Abschluss an."
+question: "Welcher Befähiger wird gezeigt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Wertkomponenten identifizieren" }
+  - { id: b, text: "Messsysteme verifizieren" }
+  - { id: c, text: "Lieferoptionen evaluieren" }
+  - { id: d, text: "Bewerten Sie Gelegenheiten, Wert inkrementell zu liefern" }
+explanation:
+  correct: "Wert inkrementell zu liefern und ihn früh zu ernten ist der gezeigte Befähiger. Früher realisierter Wert finanziert sogar die Fortsetzung."
+  wrong:
+    a: "Komponenten wurden früher identifiziert. Die Handlung im Szenario ist inkrementelle Lieferung."
+    b: "Messung ermöglichte den Beweis, aber die gezeigte Handlung ist inkrementelle Wertlieferung."
+    c: "Optionsbewertung ist Auswahl. Wert ist bereits eingetreten."

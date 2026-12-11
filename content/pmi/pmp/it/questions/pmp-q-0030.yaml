@@ -1,0 +1,16 @@
+id: pmp-q-0030
+exam: pmp
+lang: it
+scenario: "L'analisi mostra un regolatore con potere alto ma interesse basso a meno che i pacchetti di prove arrivino secondo tempistica statutaria. Un gruppo agricoltori ha interesse alto e potere medio."
+question: "Quale adattamento è corretto? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ignorare il regolatore fino al giorno di submission" }
+  - { id: b, text: "Dare agli agricoltori il pacchetto di submission del regolatore invariato" }
+  - { id: c, text: "Stessa newsletter mensile per entrambi" }
+  - { id: d, text: "Regolatore: submission pianificate di prove secondo tempistica statutaria. Agricoltori: sessioni serali, mappe in linguaggio semplice e risposte prima della modellazione" }
+explanation:
+  correct: "L'adattamento abbina contenuto, canale e tempistica al bisogno analizzato. Il regolatore necessita affidabilità di tempistica. Gli agricoltori necessitano formati accessibili e risposte sostanziali."
+  wrong:
+    a: "Submission a sorpresa violano aspettative statutarie."
+    b: "Pacchetti tecnici invariati non servono bisogni in linguaggio semplice."
+    c: "Le newsletter uniformi mancano entrambi i bisogni."

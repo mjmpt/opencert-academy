@@ -1,0 +1,16 @@
+id: pmp-q-0101
+exam: pmp
+lang: de
+scenario: "Eine knappe Sicherheitsprüferin wird von fünf Projekten im selben zweiwöchigen Fenster gebraucht. Keines kann seine Compliance Daten verschieben."
+question: "Welche Ressourcenmanagementhandlung ist am besten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Optimieren Sie die Verfügbarkeit explizit: priorisieren Sie nach Fristkritikalität, reihen Sie Prüfungen und fügen Sie Kapazität hinzu oder koppeln Sie Umfang ab, wo Fenster sich nicht bewegen können" }
+  - { id: b, text: "Sagen Sie allen fünf Projekten, sie sollen selbst prüfen" }
+  - { id: c, text: "Eskalieren Sie alle fünf zur Abstimmung an den Sponsor" }
+  - { id: d, text: "Wer zuerst kommt, per E-Mail Reihenfolge" }
+explanation:
+  correct: "Knappe Verfügbarkeit zu optimieren bedeutet explizite Priorisierung und Reihung, plus Kapazitäts oder Umfang Anpassungen, wo Physik sich nicht beugen kann."
+  wrong:
+    b: "Selbstprüfung bricht den Sicherungszweck."
+    c: "Sponsorabstimmungen schaffen keine Stunden der Prüferin."
+    d: "E-Mail Reihenfolge ist Zuteilung durch Zufall."

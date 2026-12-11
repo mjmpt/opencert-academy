@@ -1,0 +1,16 @@
+id: pmp-q-0033
+exam: pmp
+lang: de
+scenario: "Eine Projektleitung kartiert Stakeholder nur nach Organisationsname. Juniorige Mitarbeitende besuchen jeden Workshop, während tatsächliche Genehmigende nie erscheinen."
+question: "Was ist der Fehler? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Karte hat zu viele Organisationen" }
+  - { id: b, text: "Die Workshops sind zu häufig" }
+  - { id: c, text: "Stakeholder sind von Natur aus uneinbindbar" }
+  - { id: d, text: "Der Karte fehlen benannte Personen mit Rollen, Bedürfnissen und Entscheidungsrechten" }
+explanation:
+  correct: "Einbindung braucht verantwortliche Personen und keine Organisationsbezeichnungen. Juniorige Teilnahme ohne Mandat verschwendet die Zeit beider Seiten."
+  wrong:
+    a: "Vierzig Organisationen können in Ordnung sein, wenn benannte Personen eingebunden werden."
+    b: "Häufigkeit ist zweitrangig gegenüber der Einbindung der richtigen Personen."
+    c: "Menschen binden sich ein, wenn man sie in ihrer tatsächlichen Rolle und ihrem Bedarf anspricht."

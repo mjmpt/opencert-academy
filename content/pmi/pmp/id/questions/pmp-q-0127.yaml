@@ -1,0 +1,16 @@
+id: pmp-q-0127
+exam: pmp
+lang: id
+scenario: "Persyaratan kualitas ada, tetapi tidak ada proses atau alat direncanakan untuk capainya. Tim improvisasi inspeksi tak konsisten."
+question: "Fasilitator mana mengikuti?"
+options:
+  - { id: a, text: "Kelola biaya kualitas" }
+  - { id: b, text: "Rencanakan proses dan alat kualitas untuk penuhi persyaratan terkumpul" }
+  - { id: c, text: "Eksekusi rencana manajemen kualitas segera" }
+  - { id: d, text: "Lakukan peninjauan kualitas berkelanjutan saja" }
+explanation:
+  correct: "Merencanakan proses dan alat mengubah persyaratan menjadi jaminan dapat dicapai. Eksekusi mengasumsikan rencana itu."
+  wrong:
+    a: "Manajemen biaya kualitas membutuhkan proses terencana dulu."
+    c: "Eksekusi rencana tak ada adalah improvisasi berganti nama."
+    d: "Peninjauan tanpa proses terencana mengaudit kekacauan."

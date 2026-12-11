@@ -1,0 +1,16 @@
+id: pmp-q-0149
+exam: pmp
+lang: fr
+scenario: "Une revue découvre que la base de référence du calendrier vit sur l'ordinateur portable d'un entrepreneur parti. L'équipe actuelle ne peut pas analyser la variation."
+question: "Quel facteur d'artefacts a échoué ?"
+options:
+  - { id: a, text: "Adapter les artefacts" }
+  - { id: b, text: "Créer des artefacts à la clôture" }
+  - { id: c, text: "Évaluer seulement l'efficacité de la gestion des artefacts" }
+  - { id: d, text: "Veiller à ce que les artefacts soient accessibles à l'équipe de projet et aux parties prenantes qui en ont besoin" }
+explanation:
+  correct: "L'accessibilité des artefacts est explicite. Une base de référence que personne ne peut atteindre ne peut pas soutenir l'évaluation du statut."
+  wrong:
+    a: "L'adaptation décide de ce qui existe. L'accessibilité décide si cela peut être utilisé."
+    b: "Une création à la clôture arrive trop tard pour des artefacts de contrôle."
+    c: "Une évaluation d'efficacité présuppose des artefacts atteignables."

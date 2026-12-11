@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0072
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cron job works interactively but fails when scheduled: command not found errors in its output file."
+question: "What environment difference explains it?"
+options:
+  - { id: a, text: "Cron runs as root always" }
+  - { id: b, text: "Cron provides a minimal PATH and working directory, so bare command names and relative paths fail. Absolute paths fix it" }
+  - { id: c, text: "Cron disables shell scripts" }
+  - { id: d, text: "The job needs a graphical session" }
+answer: [b]
+explanation:
+  correct: "Scheduled environments are bare by design. Absolute paths and explicit environment settings make jobs reproducible."
+  wrong:
+    a: "Scheduled user context matches the crontab owner, not automatic root."
+    c: "Shell scripts are cron's native payload."
+    d: "Graphical sessions are irrelevant to command lookup."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/crontab.1.html
+    title: "crontab manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["crontab", "install"]
+  - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+    title: "systemctl manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["systemctl", "unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

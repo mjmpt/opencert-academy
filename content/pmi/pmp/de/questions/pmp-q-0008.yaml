@@ -1,0 +1,16 @@
+id: pmp-q-0008
+exam: pmp
+lang: de
+scenario: "Während des Auftakts muss eine Projektleitung wählen, wie sie die Visionsbesprechung mit elf Stakeholdern eröffnet, die vier verschiedene Erfolgsdefinitionen besitzen."
+question: "Welche Eröffnung ist am wirksamsten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Stellen Sie die bevorzugte Vision der Projektleitung zur Ratifikation vor" }
+  - { id: b, text: "Helfen Sie sicherzustellen, dass mit wichtigen Stakeholdern eine gemeinsame Vision entsteht, indem Sie zuerst ihre Erfolgsdefinitionen erheben und dann gemeinsame Formulierungen aufbauen" }
+  - { id: c, text: "Überspringen Sie Definitionen und beginnen Sie mit dem Lieferplan" }
+  - { id: d, text: "Halten Sie alle vier Definitionen als gleichermaßen gültige Visionen fest" }
+explanation:
+  correct: "Der erste Befähiger ist, mit wichtigen Stakeholdern eine gemeinsame Vision sicherzustellen. Definitionen zuerst zu erheben deckt Divergenz auf, bevor Formulierungen festgelegt sind."
+  wrong:
+    a: "Eine fertige Vision vorzustellen lädt zu Gummistempeln ein und nicht zu Eigentümerschaft."
+    c: "Auf vier Definitionen gebaute Pläne betten den Konflikt ein."
+    d: "Vier parallele Visionen sind das Problemstatement und nicht die Lösung."

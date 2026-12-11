@@ -1,0 +1,16 @@
+id: pmp-q-0092
+exam: pmp
+lang: es
+scenario: "Los beneficios se pronosticaron en la aprobación: 20 por ciento de tiempo de gestión ahorrado. Nadie construyó una manera de medir el tiempo de gestión antes o después."
+question: "¿Qué habilitador falta? (Elija una.)"
+options:
+  - { id: a, text: "Verificar que un sistema de medición esté en su lugar para rastrear beneficios" }
+  - { id: b, text: "Identificar componentes de valor" }
+  - { id: c, text: "Evaluar oportunidades de entregar valor incrementalmente" }
+  - { id: d, text: "Examinar el valor del negocio continuamente" }
+explanation:
+  correct: "Verificar el sistema de medición de beneficios es explícito. Sin líneas base e instrumentos, los beneficios pronosticados son infalsables."
+  wrong:
+    b: "Los componentes pueden estar identificados. La medición es el vacío."
+    c: "Las oportunidades incrementales necesitan medición para probarse."
+    d: "Examinar continuamente necesita instrumentos con qué examinar."

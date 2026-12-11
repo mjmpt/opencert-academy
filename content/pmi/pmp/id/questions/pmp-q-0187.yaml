@@ -1,0 +1,16 @@
+id: pmp-q-0187
+exam: pmp
+lang: id
+scenario: "Hambatan mencakup lisensi hilang, persetujuan lambat, dan server pembangunan rusak. Tim hanya dapat serang satu minggu ini."
+question: "Logika seleksi mana cocok ECO?"
+options:
+  - { id: a, text: "Serang ketiganya permukaan" }
+  - { id: b, text: "Prioritaskan dan soroti hambatan dampak tertinggi pada tujuan, terapkan intervensi, dan nilai ulang berkelanjutan" }
+  - { id: c, text: "Pilih termudah dikeluhkan" }
+  - { id: d, text: "Rotasikan hambatan mingguan untuk adil" }
+explanation:
+  correct: "Prioritisasi berdasarkan dampak dengan penilaian ulang berkelanjutan adalah eksplisit. Rotasi adil membelanjakan kapasitas intervensi langka di tempat paling tidak penting."
+  wrong:
+    a: "Perhatian permukaan tidak menghilangkan apa pun."
+    c: "Kemudahan keluhan bukan dampak."
+    d: "Rotasi mengabaikan kekritisan."

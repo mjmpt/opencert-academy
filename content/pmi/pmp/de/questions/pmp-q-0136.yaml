@@ -1,0 +1,16 @@
+id: pmp-q-0136
+exam: pmp
+lang: de
+scenario: "Aufgaben A mit 3 Tagen, B mit 2 Tagen nach A, C mit 5 Tagen nach A, D mit 2 Tagen nach B und C bilden ein Netzwerk."
+question: "Was ist die Länge des kritischen Pfads? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "7 Tage über A B D" }
+  - { id: b, text: "10 Tage über A C D" }
+  - { id: c, text: "12 Tage über A B C D" }
+  - { id: d, text: "5 Tage, längste Einzelaufgabe" }
+explanation:
+  correct: "Pfad A C D summiert sich auf 3 plus 5 plus 2 gleich 10 Tage. Pfad A B D summiert sich auf 3 plus 2 plus 2 gleich 7 Tage. Der längere Pfad null ohne Puffer A C D ist kritisch."
+  wrong:
+    a: "A B D dauert 7 Tage und trägt Puffer."
+    c: "B und C laufen parallel nach A, sodass Dauern sich nicht entlang eines Pfads addieren."
+    d: "Der kritische Pfad ist die längste Abhängigkeitskette und nicht die längste Aufgabe."

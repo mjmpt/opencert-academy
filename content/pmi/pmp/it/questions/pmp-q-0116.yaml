@@ -1,0 +1,16 @@
+id: pmp-q-0116
+exam: pmp
+lang: it
+scenario: "Un budget di progetto è una somma unica senza scomposizione. Il primo sforamento sorprende tutti al mese sei."
+question: "Quale abilitante finanziario manca? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Analizzare i bisogni finanziari del progetto e quantificare allocazioni di rischio e contingenza" }
+  - { id: b, text: "Pianificare il tracciamento della spesa durante il ciclo di vita" }
+  - { id: c, text: "Monitorare le variazioni finanziarie" }
+  - { id: d, text: "Gestire le riserve finanziarie" }
+explanation:
+  correct: "Analizzare i bisogni finanziari e quantificare la contingenza è fondante. Una somma unica non offre struttura da tracciare o difendere."
+  wrong:
+    b: "Tracciare una somma unica guarda solo mentre brucia."
+    c: "Il monitoraggio delle varianze necessita prima una baseline strutturata."
+    d: "Le riserve necessitano allocazione quantificata da gestire."

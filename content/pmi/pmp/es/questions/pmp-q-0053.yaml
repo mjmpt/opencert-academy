@@ -1,0 +1,16 @@
+id: pmp-q-0053
+exam: pmp
+lang: es
+scenario: "Un cliente externo espera comunicación proactiva de interrupciones dentro de quince minutos. El contrato de servicio especifica notificación dentro de cuatro horas. El soporte sigue el contrato y el cliente escala repetidamente."
+question: "¿Qué acción resuelve correctamente el vacío de expectativas? (Elija una.)"
+options:
+  - { id: a, text: "Alinee explícitamente expectativas internas y externas: acuerde la práctica provisoria de comunicación, registre el vacío contra el contrato y encamine el cambio contractual mediante la gobernanza" }
+  - { id: b, text: "Diga al cliente que el contrato es el contrato" }
+  - { id: c, text: "Baje la expectativa del cliente con retraso repetido" }
+  - { id: d, text: "Instruya al soporte para que ignore el contrato e improvise" }
+explanation:
+  correct: "Gestionar expectativas significa alinear resultados a expectativas mediante acuerdo explícito y rutas de gobernanza para vacíos contractuales, no improvisación ni rechazo."
+  wrong:
+    b: "Recitar el contrato sin alineación mantiene las escaladas."
+    c: "Usar el retraso como entrenamiento de expectativas destruye la confianza."
+    d: "Improvisar crea obligaciones sin auditar y práctica inconsistente."

@@ -1,0 +1,16 @@
+id: pmp-q-0171
+exam: pmp
+lang: es
+scenario: "El alcance está acordado y con línea base. Una parte interesada nueva insiste luego en que un módulo de capacitación estaba obviamente incluido, aunque la declaración de alcance excluye la capacitación explícitamente."
+question: "¿Qué respuesta de gestión del alcance es correcta? (Elija una.)"
+options:
+  - { id: a, text: "Reabra todo el acuerdo de alcance" }
+  - { id: b, text: "Añada la capacitación silenciosamente para evitar conflicto" }
+  - { id: c, text: "Utilice las inclusiones y exclusiones acordadas para evaluar la solicitud como un cambio, con análisis de impacto mediante la gobernanza" }
+  - { id: d, text: "Niegue que la parte interesada haya sido alguna vez una parte interesada" }
+explanation:
+  correct: "El alcance acordado con exclusiones es la referencia para evaluar solicitudes nuevas como cambios. Añadir silenciosamente y reabrir por completo eluden ambos el control de alcance."
+  wrong:
+    a: "Reabrir por completo descarta una línea base funcional por un elemento."
+    b: "La adición silenciosa es expansión del alcance con marca de buena voluntad."
+    d: "Negar el estatus de parte interesada contradice el registro."

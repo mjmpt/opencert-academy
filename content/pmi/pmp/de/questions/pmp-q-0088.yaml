@@ -1,0 +1,15 @@
+id: pmp-q-0088
+exam: pmp
+lang: de
+scenario: "Ein Projekt muss den Umfang nach drei Monaten Drift zwischen Sponsor und Lieferteam zurücksetzen."
+question: "Welche zwei Umfangshandlungen bauen die Steuerung wieder auf? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Formulieren Sie definierten Umfang in Ergebnisbegriffen mit Einschlüssen und Ausschlüssen neu" }
+  - { id: b, text: "Erzielen Sie die Vereinbarung der Stakeholder zum neu formulierten Umfang erneut, bevor Sie neu baselinen" }
+  - { id: c, text: "Fügen Sie jedes gewünschte Merkmal hinzu, um Argumente zu beenden" }
+  - { id: d, text: "Frieren Sie den Umfang ein, indem Sie alle Änderungsanfragen für immer verweigern" }
+explanation:
+  correct: "Neu formulierte Definition plus erneuerte Vereinbarung baut die Umfangsbasislinie wieder auf. Alles hinzuzufügen beendet die Debatte, indem es die Steuerung zerstört, und ständiges Einfrieren blockiert berechtigte Änderung."
+  wrong:
+    c: "Alles hinzuzufügen ist institutionalisiertes Kriechen."
+    d: "Ewiges Einfrieren verhindert notwendige Anpassung."

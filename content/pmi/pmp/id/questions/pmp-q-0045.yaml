@@ -1,0 +1,16 @@
+id: pmp-q-0045
+exam: pmp
+lang: id
+scenario: "Latihan kategorisasi pemangku kepentingan kunci menempatkan direktur keuangan dalam kelompok sama seperti pengguna perangkat lunak kasual. Rencana keterlibatan untuk keduanya menjadi tidak berguna."
+question: "Apa yang salah?"
+options:
+  - { id: a, text: "Pemangku kepentingan dikelompokkan tanpa memperhatikan peran, pengaruh, atau jenis ekspektasi, jadi penyesuaian menjadi mustahil" }
+  - { id: b, text: "Direktur keuangan tidak dapat menjadi pemangku kepentingan" }
+  - { id: c, text: "Pengguna tidak boleh dikategorikan" }
+  - { id: d, text: "Kategorisasi terlalu rinci" }
+explanation:
+  correct: "Kategorisasi harus mengelompokkan berdasarkan kemiripan bermakna peran dan ekspektasi. Mencampur pemangku kepentingan tak serupa menggagalkan tujuan latihan."
+  wrong:
+    b: "Pemberi dana adalah pemangku kepentingan sentral."
+    c: "Pengguna adalah pemangku kepentingan utama. Pengelompokan harus menghormati kebutuhan berbeda mereka."
+    d: "Rinci bukan cacatnya. Pengelompokan tak bermakna adalah cacatnya."

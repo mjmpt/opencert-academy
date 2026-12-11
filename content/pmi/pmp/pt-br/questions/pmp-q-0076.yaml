@@ -1,0 +1,16 @@
+id: pmp-q-0076
+exam: pmp
+lang: pt-br
+scenario: "Existem duas estimativas para o mesmo pacote de trabalho: a equipe executora diz dez semanas, dados históricos dos últimos três pacotes semelhantes dizem seis mais contingência. O plano registra dez, sem análise."
+question: "Qual viabilizador do plano integrado é violado?"
+options:
+  - { id: a, text: "Coletar e analisar dados para tomar decisões informadas do projeto" }
+  - { id: b, text: "Criar um plano integrado de gestão do projeto" }
+  - { id: c, text: "Avaliar planos consolidados quanto a dependências" }
+  - { id: d, text: "Recomendar uma estratégia de execução" }
+explanation:
+  correct: "Coletar e analisar dados antes de decidir é o viabilizador. Registrar uma estimativa não examinada ignora a evidência disponível."
+  wrong:
+    b: "Um plano existe. Seus insumos não foram analisados."
+    c: "A avaliação de dependências é posterior à evidência de estimativa aqui."
+    d: "Estratégia de execução não cura estimativas não examinadas."

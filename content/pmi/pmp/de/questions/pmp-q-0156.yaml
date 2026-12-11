@@ -1,0 +1,16 @@
+id: pmp-q-0156
+exam: pmp
+lang: de
+scenario: "Übergangsvalidierung zeigt, der Betrieb hat keine Handbücher, keine geschulten Mitarbeitenden und keine Lieferantenkontakte für den neuen Dienst. Das Projektteam erklärt dennoch den Phasenerfolg."
+question: "Welcher Abschlussbefähiger versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Validieren Sie die Bereitschaft zum Übergang, Betriebsteam oder nächste Phase, bevor Sie das Projekt abschließen" }
+  - { id: b, text: "Schließen Sie Beschaffungstätigkeiten ab" }
+  - { id: c, text: "Geben Sie Projektressourcen frei" }
+  - { id: d, text: "Erzielen Sie die Genehmigung des Abschlusses" }
+explanation:
+  correct: "Übergangsbereitschaft zu validieren ist explizit. Erfolg über unbereiten Betrieb zu erklären exportiert Projektschuld zu Dienstteams."
+  wrong:
+    b: "Beschaffungsabschluss ohne Betriebsbereitschaft lässt Unterstützung stranden."
+    c: "Ressourcen vor Bereitschaft freizugeben entfernt die Personen, die Lücken beheben könnten."
+    d: "Genehmigung ohne Bereitschaftsbelege ist uninformiert."

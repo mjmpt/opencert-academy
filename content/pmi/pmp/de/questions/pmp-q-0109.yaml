@@ -1,0 +1,16 @@
+id: pmp-q-0109
+exam: pmp
+lang: de
+scenario: "Ein Festpreislieferant liefert genau nach dem Buchstaben einer unzureichenden Spezifikation. Der Dienst ist nutzlos. Der Käufer behauptet, der Lieferant habe versagt."
+question: "Welche Beschaffungslektion greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Verifizieren Sie, dass Vereinbarungsziele erfüllt werden, und definieren Sie sie vor der Zuschlagserteilung messbar; Vertragsart kann undefinierte Ergebnisse nicht retten" }
+  - { id: b, text: "Schuld ist ausreichend als Abhilfe" }
+  - { id: c, text: "Festpreis garantiert Tauglichkeit" }
+  - { id: d, text: "Lieferanten müssen unausgesprochene Bedürfnisse erahnen" }
+explanation:
+  correct: "Vereinbarungsziele zu verifizieren verlangt Ziele, die bei der Auswahl messbar definiert werden. Wörtliche Compliance mit einer schlechten Spezifikation ist Spezifikationsversagen."
+  wrong:
+    b: "Schuld ohne definierte Ziele hat keine vertragliche Grundlage."
+    c: "Preisform garantiert keine Zweckmäßigkeit."
+    d: "Ahnung ist keine Beschaffungsstrategie."

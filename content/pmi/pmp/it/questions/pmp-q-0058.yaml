@@ -1,0 +1,16 @@
+id: pmp-q-0058
+exam: pmp
+lang: it
+scenario: "Dopo una riorganizzazione, due team duplicano lavoro perché nessuno dei due sa che l'altro ha costruito un componente riutilizzabile."
+question: "Quale abilitante di conoscenza mancava? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Raccogliere conoscenza solo alla chiusura" }
+  - { id: b, text: "Pianificare i canali di comunicazione" }
+  - { id: c, text: "Promuovere un ambiente per il trasferimento conoscenze tra i team" }
+  - { id: d, text: "Identificare la conoscenza critica" }
+explanation:
+  correct: "Un ambiente per il trasferimento, showcase condivisi, artefatti ricercabili, rituali demo, previene la duplicazione silenziosa. La sola identificazione non collega i team."
+  wrong:
+    a: "La condivisione solo alla chiusura è troppo tardi per le perdite da duplicazione."
+    b: "I canali portano i messaggi. Gli ambienti modellano le abitudini di condivisione."
+    d: "Sapere cosa conta non lo sposta tra i team."

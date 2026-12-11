@@ -1,0 +1,15 @@
+id: pmp-q-0103
+exam: pmp
+lang: pt-br
+scenario: "Um gestor de recursos precisa nivelar uma equipe alocada a 120 por cento durante um mês."
+question: "Quais duas ações melhor otimizam recursos? (Escolha duas.)"
+options:
+  - { id: a, text: "Esconder a superalocação em médias de utilização" }
+  - { id: b, text: "Re-sequenciar trabalho não crítico para fora do mês de pico" }
+  - { id: c, text: "Negociar um empréstimo em meio período de um especialista de outro projeto para o pico" }
+  - { id: d, text: "Aprovar horas extras permanentes no mês" }
+explanation:
+  correct: "Re-sequenciar e emprestar capacidade nivelam o pico estruturalmente. Horas extras permanentes queimam a equipe, e médias escondem o pico por completo."
+  wrong:
+    a: "Tirar médias esconde o problema da governança."
+    d: "Horas extras como padrão queimam capacidade e qualidade."

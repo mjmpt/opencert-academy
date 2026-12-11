@@ -1,0 +1,16 @@
+id: pmp-q-0040
+exam: pmp
+lang: es
+scenario: "Los clínicos esperan que el nuevo sistema de programación reduzca a la mitad las colas telefónicas. El caso de negocio promete solo turnos más seguros. Nadie ha comparado expectativas explícitamente."
+question: "¿Qué acción alinea expectativas? (Elija una.)"
+options:
+  - { id: a, text: "Facilite una discusión que aflore ambas expectativas contra los objetivos del proyecto y acuerde qué entregará y qué no entregará el proyecto" }
+  - { id: b, text: "Permita que los clínicos descubran el alcance real en la salida en vivo" }
+  - { id: c, text: "Envíe otra vez el caso de negocio" }
+  - { id: d, text: "Baje las expectativas de los clínicos por memorando sin discusión" }
+explanation:
+  correct: "Alinear expectativas significa facilitar la discusión hasta acordar alcance y resultados. Descubrir en la salida en vivo convierte los vacíos en traición."
+  wrong:
+    b: "Descubrir en la salida en vivo es el modo de falla que la alineación impide."
+    c: "Reenviar documentos no concilia expectativas en competencia."
+    d: "Los memorandos sin diálogo rara vez mueven expectativas sostenidas por practicantes."

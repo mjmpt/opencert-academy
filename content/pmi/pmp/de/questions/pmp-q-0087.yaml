@@ -1,0 +1,16 @@
+id: pmp-q-0087
+exam: pmp
+lang: de
+scenario: "Eine Umfangszerlegung für ein Kliniksystem stoppt auf Abteilungsebene. Arbeitsschätzungen auf dieser Höhe sind nutzlos."
+question: "Welcher Befähiger ist unvollständig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Beschaffung verwalten" }
+  - { id: b, text: "Zerlegen Sie den Umfang in handhabbare Komponenten" }
+  - { id: c, text: "Umfang definieren" }
+  - { id: d, text: "Vereinbarung erzielen" }
+explanation:
+  correct: "Umfang in handhabbare, schätzbare Komponenten zu zerlegen ist der Befähiger. Kästchen auf Abteilungsebene lassen sich nicht schätzen oder zuweisen."
+  wrong:
+    a: "Beschaffung folgt handhabbarer Umfangsdefinition."
+    c: "Definition geschah breit. Die Zerlegungstiefe ist die Lücke."
+    d: "Vereinbarung zu vagem Umfang vereinbart Vagheit."

@@ -1,0 +1,16 @@
+id: pmp-q-0197
+exam: pmp
+lang: pt-br
+scenario: "Um registro de riscos não é atualizado desde a iniciação. Riscos novos de uma mudança de tecnologia estão ausentes."
+question: "Qual viabilizador é violado?"
+options:
+  - { id: a, text: "Desenvolver o plano de gestão de riscos" }
+  - { id: b, text: "Identificar riscos apenas durante o planejamento" }
+  - { id: c, text: "Comunicar o status dos riscos no encerramento" }
+  - { id: d, text: "Monitorar e controlar riscos continuamente e manter o registro" }
+explanation:
+  correct: "Monitorar, controlar e manter o registro continuamente é explícito. Registros estáticos descrevem um projeto que não existe mais."
+  wrong:
+    a: "O plano existe. A atualidade do registro falhou."
+    b: "Identificar é contínuo, e não só no planejamento."
+    c: "Relatar riscos antigos no encerramento é arqueologia."

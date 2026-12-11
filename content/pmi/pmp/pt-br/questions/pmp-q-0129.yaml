@@ -1,0 +1,16 @@
+id: pmp-q-0129
+exam: pmp
+lang: pt-br
+scenario: "Um plano de qualidade existe e auditorias rodam, mas a mesma classe de defeito recorre mensalmente porque os achados nunca mudam o processo."
+question: "Qual viabilizador completa o loop?"
+options:
+  - { id: a, text: "Conduzir revisões contínuas de qualidade com mais dureza" }
+  - { id: b, text: "Reescrever requisitos" }
+  - { id: c, text: "Adicionar mais auditorias" }
+  - { id: d, text: "Implementar melhoria contínua a partir de revisões de qualidade e dados de defeitos" }
+explanation:
+  correct: "Revisões de qualidade alimentam a melhoria contínua. Auditar a mesma classe de defeito repetidamente sem mudar o processo é teatro."
+  wrong:
+    a: "Revisões mais duras sem mudança repetem achados."
+    b: "Requisitos podem estar bem. A aprendizagem de processo está faltando."
+    c: "Mais auditorias multiplicam o teatro."

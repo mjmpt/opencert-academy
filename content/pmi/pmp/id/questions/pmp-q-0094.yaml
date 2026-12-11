@@ -1,0 +1,16 @@
+id: pmp-q-0094
+exam: pmp
+lang: id
+scenario: "Dua opsi pengiriman tersisa: bangun platform penuh lalu luncurkan, atau luncurkan irisan sempit ke satu wilayah. Bukti nilai tipis dan permintaan tak pasti."
+question: "Fasilitator mana memandu pilihan?"
+options:
+  - { id: a, text: "Identifikasi komponen nilai" }
+  - { id: b, text: "Periksa nilai bisnis sepanjang" }
+  - { id: c, text: "Evaluasi opsi pengiriman untuk tunjukkan nilai" }
+  - { id: d, text: "Prioritaskan pekerjaan berdasarkan nilai" }
+explanation:
+  correct: "Mengevaluasi opsi pengiriman untuk demonstrasi nilai adalah eksplisit. Irisan sempit menguji nilai lebih cepat dengan biaya tenggelam lebih sedikit."
+  wrong:
+    a: "Komponen mendefinisikan nilai. Skenario bertanya bentuk pengiriman."
+    b: "Pemeriksaan berkelanjutan mengikuti opsi mana pun dipilih."
+    d: "Prioritisasi mengurutkan pekerjaan. Evaluasi opsi memilih bentuk pengiriman."

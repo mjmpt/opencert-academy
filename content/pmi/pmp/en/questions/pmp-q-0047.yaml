@@ -1,0 +1,37 @@
+---
+id: pmp-q-0047
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Internal customers expect same-day report turnaround. External regulators expect evidenced accuracy over speed. The team treats both expectations identically."
+question: "Which action best manages stakeholder expectations?"
+options:
+  - { id: a, text: "Ask the sponsor to pick one expectation to ignore" }
+  - { id: b, text: "Identify internal and external customer expectations separately and align outcomes and monitoring to each" }
+  - { id: c, text: "Apply one turnaround standard to everyone" }
+  - { id: d, text: "Let each customer discover priorities when deadlines slip" }
+answer: [b]
+explanation:
+  correct: "Managing expectations starts by identifying internal and external customer expectations distinctly, then aligning and monitoring responses per group."
+  wrong:
+    a: "Ignoring a legitimate customer expectation is not management."
+    c: "One standard fails at least one group by design."
+    d: "Discovery by slippage destroys trust."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

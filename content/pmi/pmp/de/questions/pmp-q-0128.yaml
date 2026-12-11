@@ -1,0 +1,16 @@
+id: pmp-q-0128
+exam: pmp
+lang: de
+scenario: "Externe Fehlerkosten, Garantieansprüche 600000, zwergen fest die Präventionsausgaben von 60000. Das Team schlägt vor, Prävention weiter zu kürzen, um Geld zu sparen."
+question: "Welche Qualitätsökonomie greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Prävention ist Gemeinkosten. Kürzen Sie sie" }
+  - { id: b, text: "Qualitätskostenanalyse zeigt dominierenden externen Fehler; verschieben Sie Ausgaben aufwärts zu Prävention und Bewertung, wo die Gesamtkosten fallen" }
+  - { id: c, text: "Bei Qualitätskosten zählt nur Inspektion" }
+  - { id: d, text: "Garantie ist ein Vertriebsproblem und keine Qualitätskosten" }
+explanation:
+  correct: "Qualitätskosten umfassen Prävention, Bewertung, internen Fehler und externen Fehler. Externer Fehler beim Zehnfachen der Prävention signalisiert, dass Aufwärtsinvestition sich lohnt."
+  wrong:
+    a: "Prävention zu kürzen, wenn externer Fehler dominiert, erhöht die Gesamtkosten."
+    c: "Inspektion allein fängt Fehler spät zu höchsten Kosten."
+    d: "Garantieansprüche sind klassische externe Fehlerkosten."

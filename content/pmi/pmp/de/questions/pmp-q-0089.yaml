@@ -1,0 +1,16 @@
+id: pmp-q-0089
+exam: pmp
+lang: de
+scenario: "Die Umfangsvereinbarung wurde mündlich in einer Lenkungsbesprechung erreicht. Sechs Wochen später erinnert sich jede Partei an eine andere Vereinbarung und Arbeit wird dupliziert."
+question: "Welche Umfangspraxis versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Halten Sie vereinbarten Umfang fest, sodass Zerlegung, Schätzungen und Änderungssteuerung eine Referenz teilen" }
+  - { id: b, text: "Vertrauen Sie mündlichen Vereinbarungen zwischen erfahrenen Personen" }
+  - { id: c, text: "Zerlegen Sie Umfang, bevor Sie ihn definieren" }
+  - { id: d, text: "Definieren Sie Umfang nur im Gespräch" }
+explanation:
+  correct: "Vereinbarung muss gegen einen definierten Umfang festgehalten werden. Mündliche Vereinbarung allein zerfällt sofort in divergierende Erinnerungen."
+  wrong:
+    b: "Seniorität verhindert Erinnerungsdivergenz nicht."
+    c: "Zerlegung vor Definition strukturiert Nebel."
+    d: "Gespräch definiert nichts Dauerhaftes."

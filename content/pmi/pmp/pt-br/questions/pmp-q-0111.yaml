@@ -1,0 +1,16 @@
+id: pmp-q-0111
+exam: pmp
+lang: pt-br
+scenario: "Um fornecedor perde cronicamente metas de resposta, enquanto as faturas chegam completas. Ninguém avaliou o desempenho contra o acordo."
+question: "Qual viabilizador está faltando?"
+options:
+  - { id: a, text: "Verificar objetivos atendidos apenas no encerramento" }
+  - { id: b, text: "Avaliar o desempenho do fabricante" }
+  - { id: c, text: "Planejar compras" }
+  - { id: d, text: "Selecionar tipos de contrato" }
+explanation:
+  correct: "Avaliar o desempenho do fabricante durante a entrega, e não apenas no encerramento, é explícito. Avaliar cedo permite correção enquanto a alavanca permanece."
+  wrong:
+    a: "Verificar apenas no encerramento sacrifica a correção."
+    c: "O planejamento aconteceu na adjudicação. O desempenho nunca foi verificado."
+    d: "A escolha do tipo é passada. O defeito atual é desempenho não avaliado."

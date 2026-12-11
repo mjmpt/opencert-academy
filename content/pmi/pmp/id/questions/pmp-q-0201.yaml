@@ -1,0 +1,16 @@
+id: pmp-q-0201
+exam: pmp
+lang: id
+scenario: "Risiko diidentifikasi, dianalisis tinggi, dan direspons mitigasi. Tiga bulan kemudian pemicu menandakan respons tidak bekerja."
+question: "Fasilitator mana melanjutkan siklus?"
+options:
+  - { id: a, text: "Tutup risiko karena respons direncanakan" }
+  - { id: b, text: "Komunikasikan analisis asli lagi" }
+  - { id: c, text: "Transfer risiko ke operasi diam diam" }
+  - { id: d, text: "Pantau dan kendalikan risiko: lacak efektivitas respons dan analisis ulang saat pemicu berevolusi" }
+explanation:
+  correct: "Pantau dan kendalikan bersifat berkelanjutan. Respons terencana membutuhkan pelacakan efektivitas dan analisis ulang ketika pemicu menyala."
+  wrong:
+    a: "Merencanakan respons bukan mengendalikan risiko."
+    b: "Mengulang analisis usang bukan pemantauan."
+    c: "Transfer diam meninggalkan kepemilikan eksposur."

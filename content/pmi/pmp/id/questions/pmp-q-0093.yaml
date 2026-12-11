@@ -1,0 +1,16 @@
+id: pmp-q-0093
+exam: pmp
+lang: id
+scenario: "Peninjauan manfaat bulan enam menunjukkan increment pertama menyerahkan hemat terealisasi, mendanai increment berikutnya. Rencana asli mengasumsikan nilai tahunan di penutupan."
+question: "Fasilitator mana ditunjukkan?"
+options:
+  - { id: a, text: "Identifikasi komponen nilai" }
+  - { id: b, text: "Verifikasi sistem pengukuran" }
+  - { id: c, text: "Evaluasi opsi pengiriman" }
+  - { id: d, text: "Nilai peluang menyerahkan nilai incremental" }
+explanation:
+  correct: "Menyelenggarakan nilai incremental dan memanennya awal adalah fasilitator ditunjukkan. Nilai terealisasi awal bahkan mendanai kelanjutan."
+  wrong:
+    a: "Komponen teridentifikasi sebelumnya. Tindakan skenario adalah pengiriman incremental."
+    b: "Pengukuran memungkinkan bukti, tetapi tindakan ditunjukkan adalah pengiriman nilai incremental."
+    c: "Evaluasi opsi adalah seleksi. Nilai sudah tiba."

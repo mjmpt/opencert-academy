@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0083
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two hundred laptops arrive for office staff and per unit tracking is required for later disposals."
+question: "Which acquisition granularity supports that requirement?"
+options:
+  - { id: a, text: "One asset record for all laptops with no unit split" }
+  - { id: b, text: "Expensing all laptops without asset records" }
+  - { id: c, text: "Splitting into individual asset records for per unit tracking" }
+  - { id: d, text: "A quantity field alone that tracks each later retirement" }
+answer: [c]
+explanation:
+  correct: "Quantity acquisitions split across individual asset records where management requires per unit tracking, which then supports retirement handling years later."
+  wrong:
+    a: "Lumping defeats per unit tracking and complicates partial retirements."
+    b: "Expensing capital assets removes them from asset registers and depreciation."
+    d: "A quantity field does not replace individual records for disposal tracking."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
+    title: "Processing Acquisitions (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Acquisition from in-house production is the capitalization", "derived from the asset value date"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

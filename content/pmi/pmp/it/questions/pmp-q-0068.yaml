@@ -1,0 +1,16 @@
+id: pmp-q-0068
+exam: pmp
+lang: it
+scenario: "La trasparenza è rivendicata come valore, ma i subappaltatori apprendono dei cambiamenti di programmazione settimane dopo i team interni. La loro pianificazione fallisce ripetutamente."
+question: "Quale abilitante è violato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Promuovere trasparenza e collaborazione tra tutti i partner di consegna" }
+  - { id: b, text: "Definire una strategia di comunicazione" }
+  - { id: c, text: "Creare report per gli sponsor" }
+  - { id: d, text: "Stabilire un ciclo di feedback" }
+explanation:
+  correct: "La trasparenza deve estendersi al sistema di consegna. La notifica tardiva ai partner viola direttamente l'abilitante di trasparenza."
+  wrong:
+    b: "Un documento di strategia non corregge l'esclusione dei partner nella pratica."
+    c: "I report per sponsor sono una promessa a un pubblico diverso."
+    d: "I cicli di feedback contano, ma lo scenario è trattenimento unidirezionale."

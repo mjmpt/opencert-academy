@@ -1,0 +1,16 @@
+id: pmp-q-0176
+exam: pmp
+lang: id
+scenario: "Proyek harus mengukur seberapa patuh ia saat ini di tengah jalan."
+question: "Fasilitator mana menggambarkan ini?"
+options:
+  - { id: a, text: "Tentukan pendekatan dan tindakan perlu untuk tangani kebutuhan kepatuhan, dan ukur sejauh kepatuhan" }
+  - { id: b, text: "Konfirmasi persyaratan sekali hanya di awal" }
+  - { id: c, text: "Klasifikasikan kategori dalam laporan penutupan" }
+  - { id: d, text: "Analisis konsekuensi ketidakpatuhan" }
+explanation:
+  correct: "Mengukur sejauh kepatuhan adalah eksplisit dan periodik, bukan ritual penutupan."
+  wrong:
+    b: "Konfirmasi di awal tidak mengukur keadaan saat ini."
+    c: "Klasifikasi penutupan mendokumentasikan riwayat, bukan kontrol."
+    d: "Analisis konsekuensi menginformasikan urgensi. Pengukuran melacak posisi."

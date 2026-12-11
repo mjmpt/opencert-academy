@@ -1,0 +1,16 @@
+id: pmp-q-0125
+exam: pmp
+lang: fr
+scenario: "Une prévision montre des fonds s'épuisant un mois avant un paiement contractuel de jalon, alors même que le budget total suffit annuellement."
+question: "Quelle pratique financière attrape ceci ?"
+options:
+  - { id: a, text: "Rapporter les totaux annuels seulement" }
+  - { id: b, text: "Emprunter silencieusement à la contingence" }
+  - { id: c, text: "Retarder le jalon" }
+  - { id: d, text: "Anticiper des défis financiers futurs comme le calendrier de trésorerie, et non seulement les totaux" }
+explanation:
+  correct: "Anticiper des défis financiers inclut le calendrier et la forme de la trésorerie. Une suffisance annuelle peut toujours cacher une falaise mensuelle."
+  wrong:
+    a: "Des totaux annuels masquent des falaises intra-annuelles."
+    b: "Un emprunt silencieux brise la gouvernance des réserves."
+    c: "Retarder des jalons a des conséquences contractuelles que la prévision existe pour éviter."

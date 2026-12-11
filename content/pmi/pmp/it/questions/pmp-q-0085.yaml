@@ -1,0 +1,16 @@
+id: pmp-q-0085
+exam: pmp
+lang: it
+scenario: "Una scomposizione di ambito crea pacchetti di lavoro, ma nessun pacchetto risale alle dichiarazioni concordate di esito. I team consegnano pacchetti, gli esiti restano mancanti."
+question: "Quale disciplina di ambito è fallita? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aggiungere più pacchetti per copertura" }
+  - { id: b, text: "Baseline dell'ambito più velocemente" }
+  - { id: c, text: "Espandere l'ambito per catturare esiti mancanti" }
+  - { id: d, text: "Definire l'ambito in termini di esito e scomporlo così che ogni pacchetto risalga all'ambito concordato" }
+explanation:
+  correct: "Sviluppare e gestire l'ambito richiede definizione a cui gli stakeholder concordano, poi scomposizione che vi risale. Pacchetti non tracciati producono moto senza esiti."
+  wrong:
+    a: "La quantità di copertura non crea tracciabilità."
+    b: "La velocità non corregge il collegamento mancante."
+    c: "L'espansione peggiora la lacuna di traccia."

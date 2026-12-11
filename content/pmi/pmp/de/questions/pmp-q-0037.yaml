@@ -1,0 +1,16 @@
+id: pmp-q-0037
+exam: pmp
+lang: de
+scenario: "Einbindungsmaße zeigen viele abgehaltene Besprechungen, aber keine beeinflussten Entscheidungen. Stakeholder Rückmeldung sagt, sie fühlen sich informiert, nie gehört."
+question: "Welche Korrektur greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Schneidern Sie die Einbindung so, dass Stakeholder Eingaben sichtbar Entscheidungen ändern, und schließen Sie die Schleife dazu, was angenommen oder abgelehnt wurde und warum" }
+  - { id: b, text: "Ersetzen Sie Dialog durch Umfragen" }
+  - { id: c, text: "Reduzieren Sie Stakeholder Kontakt, um den Lieferfokus zu schützen" }
+  - { id: d, text: "Halten Sie mehr Besprechungen im selben Format ab" }
+explanation:
+  correct: "Einbindung muss Ergebnisse beeinflussen. Die Schleife zu Eingaben zu schließen beweist Gehörtwerden und baut Vertrauen wieder auf, wo Informieren allein es nicht tut."
+  wrong:
+    b: "Umfragen allein informieren auch ohne Einfluss."
+    c: "Weniger Kontakt schützt Lieferzeit, indem er Ausrichtung opfert."
+    d: "Mehr vom selben Format vertieft denselben Fehler."

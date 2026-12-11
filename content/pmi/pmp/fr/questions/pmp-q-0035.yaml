@@ -1,0 +1,16 @@
+id: pmp-q-0035
+exam: pmp
+lang: fr
+scenario: "Deux groupes de parties prenantes exigent des conceptions opposées, chacun avec des motifs légitimes. L'objectif du projet peut en satisfaire un pleinement ou les deux partiellement."
+question: "Quelle action d'engagement correspond au plan de contenu d'examen ?"
+options:
+  - { id: a, text: "Escalader sans analyse vers le commanditaire" }
+  - { id: b, text: "Choisir le groupe le plus bruyant et informer l'autre" }
+  - { id: c, text: "Optimiser l'alignement entre les besoins, les attentes des parties prenantes et les objectifs du projet avec un arbitrage explicite" }
+  - { id: d, text: "Différer la décision jusqu'à l'émergence naturelle d'un consensus" }
+explanation:
+  correct: "Optimiser l'alignement est une négociation explicite par rapport aux objectifs. Un arbitrage documenté bat la politique du volume, la dérive ou une escalade aveugle."
+  wrong:
+    a: "Une escalade sans l'arbitrage cartographié gaspille le jugement du commanditaire."
+    b: "Le vacarme n'est pas une légitimité."
+    d: "Un consensus naturel sur des demandes opposées n'émerge pas."

@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0018
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A page was built and activated but target users never see it in their app."
+question: "Which step was most likely skipped?"
+options:
+  - { id: a, text: "Saving the page draft" }
+  - { id: b, text: "Choosing a page name" }
+  - { id: c, text: "Assignment to the correct app and profile combination" }
+  - { id: d, text: "Adding a description field" }
+answer: [c]
+explanation:
+  correct: "Activation alone does not deliver a page. Assignment per app and profile decides who receives it."
+  wrong:
+    a: "Drafts are builder artefacts. The fault described is delivery to users, which assignment governs."
+    b: "Page names identify the page to builders. They do not assign it to users."
+    d: "Descriptions document intent. They do not control visibility."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

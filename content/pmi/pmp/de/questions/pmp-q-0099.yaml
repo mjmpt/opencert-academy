@@ -1,0 +1,16 @@
+id: pmp-q-0099
+exam: pmp
+lang: de
+scenario: "Anforderungen verlangen zwölf Testende in Monat vier. Der Ressourcenplan zeigt zwei. Niemand bemerkt es, bis Monat vier eintrifft."
+question: "Welcher Befähiger versagte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Aufwand schätzen" }
+  - { id: b, text: "Definieren und planen Sie Ressourcen auf Grundlage der Anforderungen" }
+  - { id: c, text: "Verwalten und optimieren Sie Ressourcenbedürfnisse und Verfügbarkeit" }
+  - { id: d, text: "Beschaffung planen" }
+explanation:
+  correct: "Ressourcen aus Anforderungen zu planen ist der erste Befähiger. Die Lücke war zur Planungszeit aus den Anforderungen selbst erkennbar."
+  wrong:
+    a: "Aufwandsschätzungen speisen dies. Die fehlende Handlung ist Ressourcenplanung gegen Anforderungen."
+    c: "Optimierung reagiert auf Verfügbarkeit. Die Lücke im Szenario liegt im Plan."
+    d: "Beschaffung von Diensten folgt hier der Ressourcenplanung."

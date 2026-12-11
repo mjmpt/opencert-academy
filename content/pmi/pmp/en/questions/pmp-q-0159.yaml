@@ -1,0 +1,37 @@
+---
+id: pmp-q-0159
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A project fails its outcomes but closure processes run perfectly: criteria reviewed, lessons filed, finances closed. Leadership asks whether closure succeeded."
+question: "Which distinction matters?"
+options:
+  - { id: a, text: "Lessons learned redeem failed outcomes automatically" }
+  - { id: b, text: "Closure process success equals project success" }
+  - { id: c, text: "Managing closure well can conclude a failed project honestly, recording criteria shortfalls and lessons for future phases" }
+  - { id: d, text: "Failed projects should skip closure" }
+answer: [c]
+explanation:
+  correct: "Closure discipline concludes work properly whatever the outcome. Honest criteria shortfall recording is what makes closure valuable on failure."
+  wrong:
+    a: "Lessons help future work. They do not redeem this outcome."
+    b: "Process completion does not convert failure into success."
+    d: "Skipping closure loses financial and contractual control."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

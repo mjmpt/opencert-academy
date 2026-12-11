@@ -1,0 +1,16 @@
+id: pmp-q-0127
+exam: pmp
+lang: de
+scenario: "Qualitätsanforderungen existieren, aber keine Prozesse oder Werkzeuge sind geplant, um sie zu erreichen. Teams improvisieren Inspektionen inkonsistent."
+question: "Welcher Befähiger folgt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Qualitätskosten verwalten" }
+  - { id: b, text: "Planen Sie Qualitätsprozesse und Werkzeuge, um die gesammelten Anforderungen zu erfüllen" }
+  - { id: c, text: "Führen Sie den Qualitätsmanagementplan sofort aus" }
+  - { id: d, text: "Führen Sie nur laufende Qualitätsprüfungen durch" }
+explanation:
+  correct: "Prozesse und Werkzeuge zu planen verwandelt Anforderungen in erreichbare Sicherung. Ausführung setzt diesen Plan voraus."
+  wrong:
+    a: "Qualitätskostenmanagement braucht zuerst die geplanten Prozesse."
+    c: "Einen nicht existierenden Plan auszuführen ist umbenannte Improvisation."
+    d: "Prüfungen ohne geplante Prozesse prüfen Chaos."

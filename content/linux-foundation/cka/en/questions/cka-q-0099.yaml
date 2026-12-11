@@ -1,0 +1,37 @@
+---
+id: cka-q-0099
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Endpoint slices are empty while pods show Ready in listings."
+question: "Which mismatch most commonly produces this state?"
+options:
+  - { id: a, text: "NodePort range exhaustion" }
+  - { id: b, text: "Service selector labels not matching pod labels, or port name mismatch" }
+  - { id: c, text: "CoreDNS cache TTL too long" }
+  - { id: d, text: "etcd member latency" }
+answer: [b]
+explanation:
+  correct: "Ready pods without slices mean discovery selectors or named ports fail to match, so no addresses are published."
+  wrong:
+    a: "Port ranges allocate exposure, not endpoint membership."
+    c: "Cache TTL affects name answers after records exist."
+    d: "etcd latency would degrade broad control operations visibly."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["NetworkPolicies allow you to specify rules for traffic flow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

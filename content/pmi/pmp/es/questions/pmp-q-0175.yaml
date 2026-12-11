@@ -1,0 +1,16 @@
+id: pmp-q-0175
+exam: pmp
+lang: es
+scenario: "La evidencia de cumplimiento está dispersa: certificados en correo, resultados de pruebas en una unidad compartida, registros de capacitación en papel. Una auditoría llega en diez días."
+question: "¿Qué finalización habilitadora se necesita? (Elija una.)"
+options:
+  - { id: a, text: "Analizar consecuencias del fracaso de auditoría" }
+  - { id: b, text: "Utilizar métodos para apoyar el cumplimiento: recopilación controlada de evidencia contra requisitos clasificados, alcance medido del cumplimiento" }
+  - { id: c, text: "Recopilar documentos frenéticamente en la semana dos" }
+  - { id: d, text: "Clasificar categorías otra vez" }
+explanation:
+  correct: "Los métodos de apoyo y medir el alcance del cumplimiento convierten artefactos dispersos en evidencia auditable. Recopilar frenéticamente sin clasificación todavía fracasa en la lógica de auditoría."
+  wrong:
+    a: "El análisis de consecuencias motiva. Los métodos entregan cumplimiento."
+    c: "Recopilar sin estructura reproduce la dispersión en una carpeta."
+    d: "Las categorías ya estaban clasificadas. Falta el control de evidencia."

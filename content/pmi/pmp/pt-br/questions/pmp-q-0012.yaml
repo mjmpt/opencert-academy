@@ -1,0 +1,16 @@
+id: pmp-q-0012
+exam: pmp
+lang: pt-br
+scenario: "Antes de uma seleção tensa de fabricante, o gerente de projeto informa a equipe e as partes interessadas externas sobre como os desacordos serão tratados durante a avaliação."
+question: "Qual viabilizador está sendo exercido?"
+options:
+  - { id: a, text: "Comunicar princípios de gestão de conflitos à equipe e às partes interessadas externas" }
+  - { id: b, text: "Desenvolver uma visão comum" }
+  - { id: c, text: "Apenas planejar e gerenciar a comunicação" }
+  - { id: d, text: "Remover impedimentos" }
+explanation:
+  correct: "Informar as partes interessadas sobre princípios de conflito é um viabilizador explícito da gestão de conflitos, feito proativamente antes que a tensão atinja o pico."
+  wrong:
+    b: "O trabalho de visão alinha objetivos. O cenário é sobre processo de desacordo."
+    c: "O planejamento de comunicação é mais amplo. O ato específico é comunicar princípios de conflito."
+    d: "Remover impedimentos mira bloqueios. Isto é um informe de processo."

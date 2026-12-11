@@ -1,0 +1,16 @@
+id: pmp-q-0138
+exam: pmp
+lang: it
+scenario: "Un componente predittivo e un componente agile condividono una milestone di release. Il piano di programmazione ignora la cadenza agile e mostra solo barre di fase."
+question: "Quale abilitante si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Mantenere due programmazioni disconnesse" }
+  - { id: b, text: "Programmare solo la parte predittiva" }
+  - { id: c, text: "Preparare una programmazione basata sull'approccio di sviluppo selezionato per componente, integrata alle milestone condivise" }
+  - { id: d, text: "Forzare il lavoro agile in barre di fase per uniformità" }
+explanation:
+  correct: "La preparazione della programmazione segue l'approccio selezionato per componente. L'integrazione accade alle milestone condivise e alle dipendenze, non per formattazione uniforme."
+  wrong:
+    a: "Programmazioni disconnesse nascondono milestone condivise."
+    b: "Programmazioni parziali non possono coordinare la release."
+    d: "Barre uniformi rappresentano male la cadenza iterativa."

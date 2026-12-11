@@ -1,0 +1,16 @@
+id: pmp-q-0094
+exam: pmp
+lang: de
+scenario: "Zwei Lieferoptionen bleiben: die volle Plattform bauen und dann starten, oder eine schmale Scheibe in einer Region starten. Wertbelege sind dünn und die Nachfrage unsicher."
+question: "Welcher Befähiger leitet die Wahl? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Wertkomponenten identifizieren" }
+  - { id: b, text: "Geschäftswert durchgehend prüfen" }
+  - { id: c, text: "Evaluieren Sie Lieferoptionen, um Wert zu zeigen" }
+  - { id: d, text: "Priorisieren Sie Arbeit nach Wert" }
+explanation:
+  correct: "Lieferoptionen zur Wertdemonstration zu evaluieren ist explizit. Die schmale Scheibe testet Wert früher mit weniger versunkenen Kosten."
+  wrong:
+    a: "Komponenten definieren Wert. Das Szenario fragt nach Lieferform."
+    b: "Laufende Prüfung folgt der gewählten Option."
+    d: "Priorisierung ordnet Arbeit. Optionsevaluierung wählt die Lieferform."

@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0116
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team expects umask 022 to add group write to new files for sharing."
+question: "Why will that expectation fail?"
+options:
+  - { id: a, text: "Umask adds rights above the maximum" }
+  - { id: b, text: "Umask only subtracts from 666 and 777 maxima. Group write for files needs a sharing umask such as 002 or 007 patterns, not 022" }
+  - { id: c, text: "Group write is impossible via defaults" }
+  - { id: d, text: "Directories ignore umask entirely" }
+answer: [b]
+explanation:
+  correct: "Subtraction from 666 yields 664 only when the umask leaves group write, as 002 or 007 do. 022 removes group write."
+  wrong:
+    a: "Umask never adds beyond creation maxima."
+    c: "Sharing umasks achieve group write by subtracting less."
+    d: "Directories subtract from 777 under the same umask."
+sources:
+  - url: https://man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["permissions"]
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Bash", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

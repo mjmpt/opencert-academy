@@ -1,0 +1,16 @@
+id: pmp-q-0128
+exam: pmp
+lang: fr
+scenario: "Les coûts d'échec externe (réclamations de garantie 600,000) écrasent les dépenses de prévention (60,000). L'équipe propose de réduire encore la prévention pour économiser."
+question: "Quelle économie de la qualité s'applique ?"
+options:
+  - { id: a, text: "La prévention est une charge. La couper" }
+  - { id: b, text: "Une analyse du coût de la qualité montre un échec externe dominant ; déplacer la dépense en amont vers la prévention et l'appréciation là où le coût total baisse" }
+  - { id: c, text: "Dans les coûts de qualité, seule l'inspection compte" }
+  - { id: d, text: "La garantie est un problème de ventes, pas un coût de qualité" }
+explanation:
+  correct: "Le coût de la qualité couvre la prévention, l'appréciation, l'échec interne et l'échec externe. Un échec externe dix fois la prévention signale qu'un investissement en amont rapporte."
+  wrong:
+    a: "Couper la prévention quand l'échec externe domine augmente le coût total."
+    c: "L'inspection seule attrape des défauts tard, au coût le plus élevé."
+    d: "Les réclamations de garantie sont des coûts d'échec externe classiques."

@@ -1,0 +1,16 @@
+id: pmp-q-0156
+exam: pmp
+lang: es
+scenario: "La validación de transición muestra que operaciones carece de manuales de ejecución, personal capacitado y contactos de proveedores para el servicio nuevo. El equipo del proyecto declara éxito de fase igualmente."
+question: "¿Qué habilitador de cierre fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Validar la disposición para la transición (equipo de operaciones o siguiente fase) antes de concluir el proyecto" }
+  - { id: b, text: "Concluir actividades de compras" }
+  - { id: c, text: "Liberar los recursos del proyecto" }
+  - { id: d, text: "Obtener aprobación de finalización" }
+explanation:
+  correct: "La validación de disposición para la transición es explícita. Declarar éxito sobre operaciones no listas exporta deuda del proyecto a los equipos de servicio."
+  wrong:
+    b: "El cierre de compras sin disposición operativa deja varado el soporte."
+    c: "Liberar recursos antes de la disposición elimina a las personas que podrían corregir vacíos."
+    d: "Una aprobación obtenida sin evidencia de disposición no está informada."

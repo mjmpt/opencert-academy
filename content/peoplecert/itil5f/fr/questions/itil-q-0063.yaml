@@ -1,0 +1,17 @@
+---
+id: itil-q-0063
+exam: itil5f
+lang: fr
+scenario: "Un flux emmène un prêt du premier contact à la décision. Un deuxième flux fournit des données d'identité et des scores de bureau au premier. Un troisième flux forme le personnel qui fait tourner les deux."
+question: "Quelle classification est correcte ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Les trois sont des flux centraux" }
+  - { id: b, text: "Le traitement du prêt est le flux central. La fourniture de données d'identité est un flux habilitant. La formation du personnel est aussi habilitante" }
+  - { id: c, text: "Les flux habilitants n'affectent jamais les résultats centraux" }
+  - { id: d, text: "La formation est hors de tout flux de valeur" }
+explanation:
+  correct: "Les flux centraux livrent le résultat du consommateur. Les flux habilitants fournissent les capacités dont les flux centraux dépendent, y compris les données et le développement des personnes."
+  wrong:
+    a: "Seul le flux de prêt produit directement le résultat du consommateur."
+    c: "Les flux habilitants fixent fréquemment le plafond de capacité et de qualité des flux centraux."
+    d: "Le développement des capacités de la main-d'œuvre soutient les flux centraux et appartient à l'analyse des flux."

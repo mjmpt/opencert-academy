@@ -1,0 +1,16 @@
+id: pmp-q-0019
+exam: pmp
+lang: pt-br
+scenario: "Uma equipe recém-formada inicia um projeto de liberação. Os membros perguntam quem decide o quê, como é o bom trabalho e como o gerente os apoiará."
+question: "Quais ações de liderança melhor respondem primeiro?"
+options:
+  - { id: a, text: "Deixar os papéis emergirem organicamente ao longo do primeiro trimestre" }
+  - { id: b, text: "Atribuir tarefas silenciosamente e revisar a saída mensalmente" }
+  - { id: c, text: "Estabelecer expectativas no nível da equipe, esclarecer papéis e responsabilidades e apoiar habilidades e perspectivas variadas" }
+  - { id: d, text: "Publicar apenas o prazo" }
+explanation:
+  correct: "Liderar a equipe do projeto inclui estabelecer expectativas, esclarecer papéis e apoiar experiências variadas. Essas respostas orientam rapidamente uma equipe nova."
+  wrong:
+    a: "A emergência orgânica desperdiça o período de formação."
+    b: "Atribuir silenciosamente sem expectativas cria retrabalho."
+    d: "Um prazo sozinho não responde a nenhuma pergunta deles."

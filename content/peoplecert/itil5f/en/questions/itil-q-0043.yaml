@@ -14,11 +14,11 @@ options:
   - { id: b, text: "Optimise and automate everything the desk touches" }
   - { id: c, text: "Collaborate and promote visibility only" }
   - { id: d, text: "Keep it simple by measuring one number" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Focus on value re-centres on consumer outcomes. Iterative feedback with customers exposes repeat contacts that speed metrics hide."
   wrong:
-    a: "Automation without value focus just produces faster wrong behaviour."
+    b: "Automation without value focus just produces faster wrong behaviour."
     c: "Collaboration helps, but the measurement correction comes from value focus and feedback loops."
     d: "One simple number that measures the wrong thing is harmful simplicity."
 sources:

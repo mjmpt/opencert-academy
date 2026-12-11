@@ -1,0 +1,16 @@
+id: pmp-q-0003
+exam: pmp
+lang: id
+scenario: "Dua departemen mengklaim visi proyek mendukung keputusan staf berlawanan. Wawancara menunjukkan setiap kelompok mendengar janji berbeda saat kickoff tentang waktu spesialisasi terlindungi."
+question: "Apa penyebab akar yang harus ditangani manajer proyek?"
+options:
+  - { id: a, text: "Motivasi tim tidak cukup" }
+  - { id: b, text: "Kegagalan alat komunikasi" }
+  - { id: c, text: "Kesalahpahaman visi berakar pada janji kickoff berbeda, yang harus diuraikan menjadi spesifik dan disepakati ulang" }
+  - { id: d, text: "Resistensi terhadap perubahan oleh kedua departemen" }
+explanation:
+  correct: "Tugas ECO mencakup menguraikan situasi untuk mengidentifikasi penyebab akar kesalahpahaman visi. Janji berbeda saat kickoff adalah penyebab akar itu."
+  wrong:
+    a: "Motivasi mengikuti kejelasan di sini. Penyimpangan bersifat semantik dan kontraktual, bukan upaya."
+    b: "Alat membawa pesan. Cacatnya adalah divergensi konten, bukan pengiriman."
+    d: "Melabeli kedua pihak resisten menghindari pemeriksaan apa yang benar benar dijanjikan kepada masing masing."

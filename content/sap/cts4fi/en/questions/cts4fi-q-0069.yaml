@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0069
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Execution posts payment documents but one vendor balance remains uncleared."
+question: "Which proposal stage fault most likely caused the leftover?"
+options:
+  - { id: a, text: "House bank subaccount naming" }
+  - { id: b, text: "Item excluded by block, exception, or selection error during review" }
+  - { id: c, text: "Value date calculated in the future correctly" }
+  - { id: d, text: "Payment method priority ordering" }
+answer: [b]
+explanation:
+  correct: "Uncleared leftovers trace to items never entered execution through blocks, exceptions, or wrong selection."
+  wrong:
+    a: "Subaccounts record origins after payment posting succeeds."
+    c: "Value dating affects bank settlement timing, not clearing completion."
+    d: "Priority chooses channels for included items."
+sources:
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
+    title: "Configuring the Payment Program (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Sending company codes", "tolerance days"]
+  - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/executing-a-payment-run
+    title: "Executing a Payment Run (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["payment documents are created", "open items are cleared"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

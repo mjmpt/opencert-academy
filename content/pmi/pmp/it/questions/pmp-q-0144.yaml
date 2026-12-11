@@ -1,0 +1,16 @@
+id: pmp-q-0144
+exam: pmp
+lang: it
+scenario: "L'analisi mostra SPI 0.85. Il team risponde comprimendo ogni attività ugualmente, incluse quelle non critiche con float."
+question: "Quale risposta di analisi programmazione è corretta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Analizzare la variazione di programmazione sul percorso critico e recuperare lì, gestendo esplicitamente il float" }
+  - { id: b, text: "Crashare tutto ugualmente è più equo" }
+  - { id: c, text: "Ignorare lo SPI perché i team agili si auto organizzano" }
+  - { id: d, text: "Ribaselinare per cancellare la varianza" }
+explanation:
+  correct: "Analizzare la variazione di programmazione mira al percorso critico. La compressione uniforme spreca risorse su attività con float e spesso aggiunge rischio."
+  wrong:
+    b: "La compressione uniforme brucia budget senza muovere la milestone."
+    c: "SPI 0.85 è un segnale di governance che richiede analisi di recupero."
+    d: "Ribaselinare per cancellare la varianza distrugge la misura."

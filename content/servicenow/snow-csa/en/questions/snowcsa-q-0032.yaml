@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0032
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A report groups incidents by the caller company through the user record."
+question: "Which reporting mechanism reaches the company field?"
+options:
+  - { id: a, text: "Typing company names into the incident short description filter" }
+  - { id: b, text: "Dot walking with a chain of field names from incident through the reference to the related record" }
+  - { id: c, text: "A personal tag applied to incidents from that company" }
+  - { id: d, text: "Sorting the incident list by caller until companies separate" }
+answer: [b]
+explanation:
+  correct: "Dot walking builds chained field paths to fields on extended and related tables for reporting."
+  wrong:
+    a: "Text in descriptions is not a structured grouping field."
+    c: "Tags are personal labels, not report grouping sources."
+    d: "Sorting orders rows. It does not create a grouped company dimension."
+sources:
+  - url: https://www.servicenow.com/docs/r/now-intelligence/analytics-center-dashboards.html
+    title: "Dashboards (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Dashboards are canvasses for organizing and sharing data visually"]
+  - url: https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_Indicators.html
+    title: "Indicators (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Indicator scores can be viewed or analyzed in Platform Analytics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

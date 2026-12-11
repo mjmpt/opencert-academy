@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0103
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-7.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "groupdel refuses to remove a group. The error indicates users still hold it as primary."
+question: "Which remediation sequence is correct?"
+options:
+  - { id: a, text: "Force deletion with --force" }
+  - { id: b, text: "Reassign those users primary groups first, then delete the empty group" }
+  - { id: c, text: "Delete the users" }
+  - { id: d, text: "Rename the group instead" }
+answer: [b]
+explanation:
+  correct: "Primary group membership blocks deletion by design. Reassigning primaries frees the group for removal."
+  wrong:
+    a: "Force forms still protect primary membership integrity here."
+    c: "Deleting users destroys accounts to remove a group."
+    d: "Renaming keeps the unwanted group alive under a new name."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/groupadd.8.html
+    title: "groupadd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["Groupnames may only be up to 32 characters long", "groupadd"]
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["user account", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

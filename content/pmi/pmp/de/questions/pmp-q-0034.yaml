@@ -1,0 +1,15 @@
+id: pmp-q-0034
+exam: pmp
+lang: de
+scenario: "Ein Programm muss die Einbindung nach einer Datenpanne neu aufbauen, die Vertrauen bei einer Krankenhausgruppe beschädigte."
+question: "Welche zwei Handlungen bauen die Einbindung am besten wieder auf? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Beziehen Sie Klinikpersonal in die Neugestaltung des betroffenen Datenflusses ein" }
+  - { id: b, text: "Bewegen Sie alle Kommunikation zu nur rechtsgeprüften Vorlagen" }
+  - { id: c, text: "Anerkennen Sie das Anliegen, teilen Sie Belege und Sanierungsplan und halten Sie kleine datierte Versprechen sichtbar ein" }
+  - { id: d, text: "Erhöhen Sie die Häufigkeit des Rundbriefs, bis Beschwerden aufhören" }
+explanation:
+  correct: "Wiederaufbau von Vertrauen verbindet transparente Belege mit echter Einbeziehung in die Neugestaltung. Lautstärken Botschaften und Kommunikation nur in Vorlagen vermeiden die Einbeziehung, die Vertrauen wiederherstellt."
+  wrong:
+    b: "Vorlagen allein können kein Vertrauen in einen beschädigten Datenfluss wiederherstellen."
+    d: "Mehr Rundbriefe ohne Substanz lesen sich als Ausweichen."

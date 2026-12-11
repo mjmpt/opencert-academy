@@ -1,0 +1,16 @@
+id: snowcsa-q-0055
+exam: snow-csa
+lang: ja
+scenario: "設計メモには、incident、problem、change request が拡張する親タスク テーブルを名指さなければなりません。"
+question: "親テーブル名を入力してください: ____"
+options:
+  - { id: a, text: "incident" }
+  - { id: b, text: "sys_user" }
+  - { id: c, text: "task" }
+  - { id: d, text: "cmdb_ci" }
+explanation:
+  correct: "Incident、Problem、Change Request は task テーブルを拡張し、その共通フィールドを継承します。"
+  wrong:
+    a: "incident は子テーブルであり、求められている親ではありません。"
+    b: "sys_user はユーザー アカウントを保持し、発信者フィールドから参照されます。"
+    d: "cmdb_ci は構成アイテム親クラスであり、タスク親ではありません。"

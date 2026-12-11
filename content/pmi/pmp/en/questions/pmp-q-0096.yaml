@@ -1,0 +1,37 @@
+---
+id: pmp-q-0096
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A project examines business value only at closure. Midway, market conditions void the original benefit, but spending continues for four months."
+question: "Which enabler was violated?"
+options:
+  - { id: a, text: "Examine the business value throughout the project" }
+  - { id: b, text: "Identify value components at initiation" }
+  - { id: c, text: "Verify measurement at closure" }
+  - { id: d, text: "Evaluate delivery options at planning" }
+answer: [a]
+explanation:
+  correct: "Examining business value throughout is explicit precisely to catch voided benefits early enough to act."
+  wrong:
+    b: "Initiation identification happened. Re-examination did not."
+    c: "Closure measurement arrives after the waste."
+    d: "Planning options cannot track market movement."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0047
+exam: pmp
+lang: fr
+scenario: "Les clients internes attendent un délai de rapport le jour même. Les régulateurs externes attendent une exactitude prouvée plutôt que la vitesse. L'équipe traite les deux attentes identiquement."
+question: "Quelle action gère le mieux les attentes des parties prenantes ?"
+options:
+  - { id: a, text: "Demander au commanditaire de choisir une attente à ignorer" }
+  - { id: b, text: "Identifier séparément les attentes des clients internes et externes et aligner résultats et surveillance à chacune" }
+  - { id: c, text: "Appliquer une norme de délai unique à tout le monde" }
+  - { id: d, text: "Laisser chaque client découvrir les priorités quand les échéances glissent" }
+explanation:
+  correct: "Gérer les attentes commence par identifier distinctement les attentes des clients internes et externes, puis aligner et surveiller les réponses par groupe."
+  wrong:
+    a: "Ignorer une attente légitime d'un client n'est pas de la gestion."
+    c: "Une norme unique échoue par conception au moins à un groupe."
+    d: "Une découverte par glissement détruit la confiance."

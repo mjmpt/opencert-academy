@@ -1,0 +1,16 @@
+id: pmp-q-0071
+exam: pmp
+lang: fr
+scenario: "Une communication bidirectionnelle existe, mais les retours disparaissent dans une boîte postale que personne ne lit. Les parties prenantes cessent entièrement de répondre."
+question: "Quel principe est brisé ?"
+options:
+  - { id: a, text: "Comprendre les exigences de reporting" }
+  - { id: b, text: "Promouvoir la transparence et la collaboration" }
+  - { id: c, text: "Établir une boucle de rétroaction et créer des rapports alignés sur les attentes, en bouclant la boucle visiblement" }
+  - { id: d, text: "Définir une stratégie de communication" }
+explanation:
+  correct: "Une boucle de rétroaction doit façonner visiblement les produits. Des boîtes postales non lues brisent la boucle même si des canaux existent."
+  wrong:
+    a: "La connaissance des exigences ne boucle pas la boucle."
+    b: "La transparence de l'envoi n'est pas une collaboration dans la réception."
+    d: "Une stratégie sur papier ne crée pas une boucle fonctionnelle."

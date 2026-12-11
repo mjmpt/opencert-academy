@@ -1,0 +1,16 @@
+id: pmp-q-0159
+exam: pmp
+lang: it
+scenario: "Un progetto fallisce i suoi esiti ma i processi di chiusura corrono perfettamente: criteri riesaminati, lezioni archiviate, finanze chiuse. La leadership chiede se la chiusura è riuscita."
+question: "Quale distinzione conta? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Le lezioni apprese riscattano automaticamente esiti falliti" }
+  - { id: b, text: "Il successo del processo di chiusura uguaglia il successo del progetto" }
+  - { id: c, text: "Gestire bene la chiusura può concludere onestamente un progetto fallito, registrando carenze sui criteri e lezioni per fasi future" }
+  - { id: d, text: "I progetti falliti dovrebbero saltare la chiusura" }
+explanation:
+  correct: "La disciplina di chiusura conclude propriamente il lavoro qualunque sia l'esito. Registrare onestamente le carenze sui criteri è ciò che rende preziosa la chiusura nel fallimento."
+  wrong:
+    a: "Le lezioni aiutano lavoro futuro. Non riscattano questo esito."
+    b: "Il completamento del processo non converte fallimento in successo."
+    d: "Saltare la chiusura perde controllo finanziario e contrattuale."

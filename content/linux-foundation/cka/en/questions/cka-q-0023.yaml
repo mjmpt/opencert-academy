@@ -1,0 +1,37 @@
+---
+id: cka-q-0023
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator deletes a CRD to clean up leftover instances in production."
+question: "What consequence was likely missed?"
+options:
+  - { id: a, text: "Instances survive because etcd keeps orphan copies queryable" }
+  - { id: b, text: "Deleting the CRD deletes every instance of the kind with it" }
+  - { id: c, text: "Only the storage version instances are deleted" }
+  - { id: d, text: "Instances convert automatically to the next CRD version" }
+answer: [b]
+explanation:
+  correct: "CRD deletion removes the type registration and all its instances, a destructive lifecycle fact."
+  wrong:
+    a: "No queryable orphan instances remain after CRD deletion."
+    c: "All versions of instances vanish with the definition."
+    d: "Deletion does not perform version conversion migration."
+sources:
+  - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+    title: "CustomResourceDefinitions (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["CustomResourceDefinition"]
+  - url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+    title: "Operator pattern (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["operator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

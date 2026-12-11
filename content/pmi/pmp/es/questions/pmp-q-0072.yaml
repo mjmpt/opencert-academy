@@ -1,0 +1,16 @@
+id: pmp-q-0072
+exam: pmp
+lang: es
+scenario: "Un proyecto es estable, bien comprendido y financiado para un alcance fijo. Otro proyecto enfrenta cambio semanal de requisitos de usuarios. Un tercero mezcla un núcleo estable con características volátiles en los bordes."
+question: "¿Qué enfoques de desarrollo encajan respectivamente? (Elija una.)"
+options:
+  - { id: a, text: "Ágil, predictivo, híbrido" }
+  - { id: b, text: "Predictivo, adaptativo/ágil, híbrido" }
+  - { id: c, text: "Híbrido, predictivo, ágil" }
+  - { id: d, text: "Predictivo, híbrido, ágil" }
+explanation:
+  correct: "El alcance fijo estable conviene al predictivo. El cambio semanal conviene al adaptativo/ágil. Un núcleo estable con bordes volátiles es el caso híbrido clásico."
+  wrong:
+    a: "El orden está invertido para los dos primeros."
+    c: "El híbrido en el medio ubica mal el caso puramente volátil."
+    d: "El ágil puro para el caso mixto desperdicia la eficiencia del núcleo estable."

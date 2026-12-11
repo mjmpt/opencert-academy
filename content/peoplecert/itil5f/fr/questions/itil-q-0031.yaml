@@ -1,0 +1,17 @@
+---
+id: itil-q-0031
+exam: itil5f
+lang: fr
+scenario: "Une conception de service est approuvée. L'équipe obtient maintenant des licences, du matériel et une plateforme fournisseur, puis assemble et configure l'offre pour les tests."
+question: "Quelles sont ces deux activités du cycle de vie ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Exploiter et soutenir" }
+  - { id: b, text: "Acquérir et construire" }
+  - { id: c, text: "Découvrir et concevoir" }
+  - { id: d, text: "Transiter et fournir" }
+explanation:
+  correct: "Acquérir obtient les composantes et capacités que la conception exige. Construire les assemble et les configure en une offre testable."
+  wrong:
+    a: "Rien n'est encore réel, donc l'exploitation et le support n'ont pas commencé."
+    c: "La demande a déjà été découverte et conçue aux étapes antérieures."
+    d: "La transition et la fourniture suivent les tests. Le scénario est l'approvisionnement et l'assemblage."

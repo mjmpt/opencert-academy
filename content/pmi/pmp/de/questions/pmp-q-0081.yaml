@@ -1,0 +1,16 @@
+id: pmp-q-0081
+exam: pmp
+lang: de
+scenario: "Ein Programm hat vorausschauende Infrastrukturarbeit und agile Merkmalarbeit. Die Führung verlangt einen einheitlichen Ansatz zur Einfachheit über beide hinweg."
+question: "Was unterstützt die ECO stattdessen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Empfehlen Sie Entwicklungsansätze pro Komponente innerhalb eines integrierten Plans, mit zusammengefassten Abhängigkeiten und Wertprüfungen" }
+  - { id: b, text: "Einheitlich agil für alles" }
+  - { id: c, text: "Kein integrierter Plan, zwei getrennte Welten" }
+  - { id: d, text: "Einheitlich vorausschauend für alles" }
+explanation:
+  correct: "Die ECO erwartet eine Ansatzempfehlung nach Komponentenmerkmalen innerhalb eines integrierten Plans. Einheitlichkeit tauscht Einfachheitstheater gegen Fehlanpassungslieferung."
+  wrong:
+    b: "Agile Einheitlichkeit kann aufsichtsrechtliche Infrastruktur nicht baselinen."
+    c: "Getrennte Welten verlieren Abhängigkeits und Wertintegration."
+    d: "Vorausschauende Einheitlichkeit erstickt volatile Merkmalentdeckung."

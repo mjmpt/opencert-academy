@@ -1,0 +1,16 @@
+id: pmp-q-0188
+exam: pmp
+lang: id
+scenario: "Penundaan vendor awalnya dicatat sebagai risiko. Lalu melewatkan tanggal kontraktual dan mulai bakar float setiap hari."
+question: "Fasilitator mana memicu tindakan?"
+options:
+  - { id: a, text: "Kenali ketika risiko menjadi isu, lalu kolaborasi resolusi dengan pemangku kepentingan relevan" }
+  - { id: b, text: "Tetap perlakukan sebagai risiko masa depan" }
+  - { id: c, text: "Tunggu tinjauan risiko kuartal berikutnya" }
+  - { id: d, text: "Sembunyikan penundaan untuk lindungi relasi pemasok" }
+explanation:
+  correct: "Mengenali transisi risiko ke isu dan berkolaborasi resolusi adalah eksplisit. Peristiwa terwujud berdampak adalah isu sekarang."
+  wrong:
+    b: "Perlakuan masa depan atas kerusakan sekarang membuang waktu respons."
+    c: "Irama triwulanan tidak dapat atur bakar float harian."
+    d: "Menyembunyikan penundaan menghancurkan opsi pemulihan."

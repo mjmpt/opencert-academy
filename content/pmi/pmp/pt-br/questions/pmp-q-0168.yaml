@@ -1,0 +1,16 @@
+id: pmp-q-0168
+exam: pmp
+lang: pt-br
+scenario: "Um novo gerente de projeto precisa montar a governança antes que o planejamento comece de verdade."
+question: "Por qual fonte a governança deve ser estabelecida?"
+options:
+  - { id: a, text: "Ativos de processo organizacionais da organização, adaptados ao projeto" }
+  - { id: b, text: "Preferência pessoal do gerente" }
+  - { id: c, text: "Apenas modelos de fornecedores" }
+  - { id: d, text: "E-mails do último projeto" }
+explanation:
+  correct: "O ECO declara que a governança é estabelecida via ativos de processo organizacionais. Improviso pessoal e formulários de fornecedores não constituem governança organizacional."
+  wrong:
+    b: "Preferência cria direitos de decisão inconsistentes."
+    c: "Modelos de fornecedores servem primeiro aos interesses dos fornecedores."
+    d: "Arqueologia de e-mails não é um ativo de governança."

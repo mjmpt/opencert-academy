@@ -1,0 +1,37 @@
+---
+id: pmp-q-0067
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A regulator requires incident notifications within two hours, while internal teams prefer a daily digest. Both requirements exist today."
+question: "How should communication planning treat this?"
+options:
+  - { id: a, text: "Pick whichever channel the team prefers" }
+  - { id: b, text: "Understand both reporting requirements and design separate flows that honour each, with governance support processes" }
+  - { id: c, text: "Use the faster requirement for everything" }
+  - { id: d, text: "Use the slower requirement and inform the regulator later" }
+answer: [b]
+explanation:
+  correct: "Understanding reporting requirements and supporting governance processes means designing flows per obligation, not averaging them."
+  wrong:
+    a: "Preference is not a compliance criterion."
+    c: "One-speed-fits-all either overburdens internals or breaches the regulator."
+    d: "Late regulator notice breaches the requirement."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

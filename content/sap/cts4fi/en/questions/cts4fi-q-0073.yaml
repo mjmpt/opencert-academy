@@ -1,0 +1,37 @@
+---
+id: cts4fi-q-0073
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new company code has no assets because asset masters cannot be created meaningfully."
+question: "Which structural assignment must exist before asset accounting in the code?"
+options:
+  - { id: a, text: "A chart of depreciation assigned to the company code" }
+  - { id: b, text: "A house bank determination ranking for the code" }
+  - { id: c, text: "A dunning procedure on customer master records" }
+  - { id: d, text: "A payment method supplement for vendor payments" }
+answer: [a]
+explanation:
+  correct: "The chart of depreciation contains the depreciation areas used by all assets in the code, so assignment is the structural gate for asset masters."
+  wrong:
+    b: "Bank determination ranks payment origins at run time, not asset structures."
+    c: "Dunning procedures govern overdue customer reminders, not asset valuation."
+    d: "Payment methods configure treasury channels separately from asset areas."
+sources:
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
+    title: "Processing Acquisitions (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Acquisition from in-house production is the capitalization", "derived from the asset value date"]
+  - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
+    title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["two-character numeric key", "Ordinary depreciation is the planned reduction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

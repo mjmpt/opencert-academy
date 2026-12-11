@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0058
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Win rate moves between reports because one divides by all deals and another by closed deals only."
+question: "Which labelling decision resolves the argument?"
+options:
+  - { id: a, text: "Pick the higher rate for executives" }
+  - { id: b, text: "Sum both rates into one metric" }
+  - { id: c, text: "Remove win rate from all reporting" }
+  - { id: d, text: "Denominator stated explicitly on each win rate summary" }
+answer: [d]
+explanation:
+  correct: "Rates differ by population definition. Labelling denominators makes each number honest and comparable."
+  wrong:
+    a: "Choosing the flattering rate is reporting bias, not definition work."
+    b: "Summing rates with different denominators produces meaningless arithmetic."
+    c: "Removing the metric abandons a useful measure definitions can fix."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/reports-dashboards-quick-look/learn-about-reports-and-dashboards
+    title: "Learn About Reports and Dashboards (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Learn About Reports and Dashboards", "running user"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

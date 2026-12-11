@@ -1,0 +1,15 @@
+id: pmp-q-0014
+exam: pmp
+lang: es
+scenario: "Una gerente de proyectos reconstruye el manejo de conflictos tras un lanzamiento fracasado. El equipo quiere menos argumentos repetidos."
+question: "¿Qué dos acciones establecen mejor ese entorno? (Elija dos.)"
+options:
+  - { id: a, text: "Prohíba el desacuerdo en las reuniones de entrega" }
+  - { id: b, text: "Encamine cada disputa al patrocinador" }
+  - { id: c, text: "Acuerde y publique reglas básicas comunes para desacuerdo y decisiones" }
+  - { id: d, text: "Rote un facilitador para reuniones contenciosas y registre los elementos no resueltos con propietarios" }
+explanation:
+  correct: "Las reglas básicas más el manejo facilitado con propietarios registrados crean el entorno que describen los habilitadores. Prohibir el desacuerdo suprime la señal y encaminar todo hacia arriba sobrecarga al patrocinador."
+  wrong:
+    a: "Prohibir el desacuerdo oculta los problemas hasta que explotan."
+    b: "Encaminar al patrocinador es demasiado lento para conflictos rutinarios."

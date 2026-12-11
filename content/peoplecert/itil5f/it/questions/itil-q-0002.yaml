@@ -1,0 +1,16 @@
+id: itil-q-0002
+exam: itil5f
+lang: it
+scenario: "Un portale clinico permette ai pazienti di prenotare appuntamenti, eppure la prenotazione fallisce ancora nelle ore di punta perché il controllo di identità dietro di essa va in timeout. Un report incolpa il team del portale per scarsa utility."
+question: "Perché questa diagnosi è errata?"
+options:
+  - { id: a, text: "Utility significa uptime, quindi il team del portale possiede il fallimento" }
+  - { id: b, text: "L'utility riguarda solo l'aspetto, quindi il controllo di identità è irrilevante" }
+  - { id: c, text: "L'utility copre ciò che il servizio abilita per il consumatore, quindi un controllo dipendente che blocca la prenotazione riduce l'utility dell'intera offerta di servizio" }
+  - { id: d, text: "I fallimenti di warranty non influenzano mai l'utility" }
+explanation:
+  correct: "L'utility riguarda l'idoneità all'esito del consumatore. Un controllo di supporto che blocca l'esito riduce l'utility anche quando le schermate del portale sembrano corrette."
+  wrong:
+    a: "L'uptime appartiene alla warranty. L'utility chiede se il consumatore può raggiungere l'esito."
+    b: "L'utility è idoneità pratica, non presentazione. Il controllo bloccato limita direttamente ciò che i consumatori possono fare."
+    d: "Una scarsa assicurazione (warranty) limita l'utility reale perché l'esito non può essere raggiunto in modo affidabile."

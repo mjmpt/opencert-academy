@@ -1,0 +1,16 @@
+id: pmp-q-0065
+exam: pmp
+lang: pt-br
+scenario: "Loops de retorno estão ausentes: a equipe publica planos, as partes interessadas divergem silenciosamente, e o desalinhamento emerge na entrega como saídas rejeitadas."
+question: "Qual viabilizador de comunicação deve ser estabelecido?"
+options:
+  - { id: a, text: "Publicar planos mais formalmente" }
+  - { id: b, text: "Aumentar aprovações de governança" }
+  - { id: c, text: "Centralizar toda a comunicação pelo gerente de projeto" }
+  - { id: d, text: "Estabelecer um loop de retorno para que as respostas das partes interessadas moldem visivelmente planos e relatórios" }
+explanation:
+  correct: "Estabelecer loops de retorno é um viabilizador explícito. Sem respostas moldando planos, a divergência fica escondida até a entrega falhar."
+  wrong:
+    a: "Publicação formal sem retorno repete o silêncio."
+    b: "Mais aprovações desaceleram a saída sem escutar."
+    c: "Centralizar gargala e ainda não escuta."

@@ -1,0 +1,16 @@
+id: pmp-q-0012
+exam: pmp
+lang: es
+scenario: "Antes de una selección tensa de proveedores, la gerente del proyecto informa al equipo y a las partes interesadas externas sobre cómo se manejarán los desacuerdos durante la evaluación."
+question: "¿Qué habilitador se está ejerciendo? (Elija una.)"
+options:
+  - { id: a, text: "Comunique los principios de gestión de conflictos con el equipo y las partes interesadas externas" }
+  - { id: b, text: "Desarrolle una visión común" }
+  - { id: c, text: "Planifique y gestione solo la comunicación" }
+  - { id: d, text: "Elimine impedimentos" }
+explanation:
+  correct: "Informar a las partes interesadas sobre los principios de conflicto es un habilitador explícito de gestionar conflictos, hecho proactivamente antes de que la tensión alcance su pico."
+  wrong:
+    b: "El trabajo de visión alinea objetivos. El escenario trata del proceso de desacuerdo."
+    c: "La planificación de comunicación es más amplia. El acto específico es comunicar los principios de conflicto."
+    d: "La eliminación de impedimentos ataca bloqueos. Esto es una información de proceso."

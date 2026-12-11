@@ -1,0 +1,16 @@
+id: pmp-q-0097
+exam: pmp
+lang: pt-br
+scenario: "Um painel de benefícios existe, mas mostra apenas gastos do projeto. O patrocinador pergunta se o valor está sendo entregue."
+question: "Qual correção cabe na entrega baseada em valor?"
+options:
+  - { id: a, text: "Verificar se o sistema de mensuração acompanha benefícios e resultados, e não apenas custo consumido" }
+  - { id: b, text: "Remover o painel para reduzir confusão" }
+  - { id: c, text: "Relatar recursos concluídos como valor" }
+  - { id: d, text: "Adicionar gastos por mês para tendência" }
+explanation:
+  correct: "Verificar um sistema de mensuração para acompanhar benefícios significa medidas de resultado ao lado do custo. Relatar só gastos não consegue responder à pergunta do patrocinador."
+  wrong:
+    b: "Remover evidência piora a governança."
+    c: "Contagens de recursos são saídas, não valor."
+    d: "Mais tendência de gastos ainda mede consumo."

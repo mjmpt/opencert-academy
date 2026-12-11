@@ -1,0 +1,16 @@
+id: pmp-q-0116
+exam: pmp
+lang: es
+scenario: "El presupuesto del proyecto es una suma global única sin desglose. El primer sobrecosto sorprende a todos en el mes seis."
+question: "¿Qué habilitador financiero falta? (Elija una.)"
+options:
+  - { id: a, text: "Analice las necesidades financieras del proyecto y cuantifique las asignaciones de riesgo y contingencia" }
+  - { id: b, text: "Planifique el rastreo del gasto durante todo el ciclo de vida" }
+  - { id: c, text: "Monitoree las variaciones financieras" }
+  - { id: d, text: "Gestione las reservas financieras" }
+explanation:
+  correct: "Analizar las necesidades financieras y cuantificar la contingencia es fundamental. Una suma global no ofrece estructura para rastrear ni defender."
+  wrong:
+    b: "Rastrear una suma global solo observa cómo se quema."
+    c: "El monitoreo de varianza necesita primero una línea base estructurada."
+    d: "Las reservas necesitan asignación cuantificada para gestionarse."

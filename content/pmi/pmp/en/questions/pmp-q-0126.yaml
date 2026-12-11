@@ -1,0 +1,37 @@
+---
+id: pmp-q-0126
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A medical device project gathers no quality requirements beyond functional tests. Regulatory evidence and usability standards surface at audit and fail the product."
+question: "Which enabler was missed?"
+options:
+  - { id: a, text: "Execute a quality management plan" }
+  - { id: b, text: "Implement continuous improvement" }
+  - { id: c, text: "Gather quality requirements for project deliverables" }
+  - { id: d, text: "Plan quality processes and tools" }
+answer: [c]
+explanation:
+  correct: "Gathering quality requirements is first. Regulatory and usability requirements discovered at audit were gatherable at planning."
+  wrong:
+    a: "Execution of an empty plan assures nothing."
+    b: "Improvement cycles cannot retrofit missing regulatory requirements cheaply."
+    d: "Processes without requirements assure the wrong things."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

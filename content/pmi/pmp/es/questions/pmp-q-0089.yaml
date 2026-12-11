@@ -1,0 +1,16 @@
+id: pmp-q-0089
+exam: pmp
+lang: es
+scenario: "El acuerdo de alcance se alcanzó verbalmente en una reunión directiva. Seis semanas después cada parte recuerda un acuerdo distinto y el trabajo se duplica."
+question: "¿Qué práctica de alcance fracasó? (Elija una.)"
+options:
+  - { id: a, text: "Registre el alcance acordado para que descomposición, estimaciones y control de cambios compartan una referencia única" }
+  - { id: b, text: "Confíe en acuerdos verbales entre personas senior" }
+  - { id: c, text: "Descomponga el alcance antes de definirlo" }
+  - { id: d, text: "Defina el alcance solo en conversación" }
+explanation:
+  correct: "El acuerdo debe registrarse contra un alcance definido. El acuerdo solo verbal se degrada de inmediato en memorias divergentes."
+  wrong:
+    b: "La antigüedad no impide la divergencia de memoria."
+    c: "Descomponer antes de definir estructura niebla."
+    d: "La conversación no define nada durable."

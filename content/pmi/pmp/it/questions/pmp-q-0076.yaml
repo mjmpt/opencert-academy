@@ -1,0 +1,16 @@
+id: pmp-q-0076
+exam: pmp
+lang: it
+scenario: "Esistono due stime per lo stesso pacchetto di lavoro: il team esecutore dice dieci settimane, i dati storici degli ultimi tre pacchetti simili dicono sei più contingenza. Il piano ne prende dieci senza analisi."
+question: "Quale abilitante del piano integrato è violato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Raccogliere e analizzare dati per decisioni informate di progetto" }
+  - { id: b, text: "Creare un piano integrato di gestione del progetto" }
+  - { id: c, text: "Valutare i piani consolidati per le dipendenze" }
+  - { id: d, text: "Raccomandare una strategia di esecuzione" }
+explanation:
+  correct: "La raccolta e analisi dati prima di decidere è l'abilitante. Prenotare una stima inesaminata ignora le prove disponibili."
+  wrong:
+    b: "Un piano esiste. I suoi input non furono analizzati."
+    c: "La valutazione delle dipendenze è a valle delle prove di stima qui."
+    d: "La strategia di esecuzione non cura stime inesaminate."

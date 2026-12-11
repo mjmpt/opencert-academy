@@ -1,0 +1,16 @@
+id: pmp-q-0080
+exam: pmp
+lang: id
+scenario: "Estimasi upaya ada per tugas, tetapi tidak ada yang menerjemahkannya menjadi persyaratan sumber daya per minggu. Tim terpesan ganda tak terlihat."
+question: "Fasilitator mana hilang?"
+options:
+  - { id: a, text: "Estimasi upaya kerja dan persyaratan sumber daya" }
+  - { id: b, text: "Nilai rencana terkonsolidasi untuk dependensi" }
+  - { id: c, text: "Tentukan persyaratan informasi kritis" }
+  - { id: d, text: "Pelihara rencana terintegrasi" }
+explanation:
+  correct: "Upaya tanpa translasi sumber daya membiarkan pemesanan ganda tersembunyi. Mengestimasi persyaratan sumber daya adalah fasilitator bernama."
+  wrong:
+    b: "Peninjauan terkonsolidasi akan mengeksposnya, tetapi tindakan hilang adalah estimasi sumber daya itu sendiri."
+    c: "Persyaratan informasi tentang kebutuhan konten, bukan beban staf."
+    d: "Pemeliharaan mengasumsikan persyaratan diestimasi sejak awal."

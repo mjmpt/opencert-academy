@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0080
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An agent must operate only within stated limits on topics, tone, and escalation."
+question: "Type the agent concept naming those operating limits: ____"
+options:
+  - { id: a, text: "Channels" }
+  - { id: b, text: "Guardrails" }
+  - { id: c, text: "Versions" }
+  - { id: d, text: "Connectors" }
+answer: [b]
+explanation:
+  correct: "Guardrails are the guidelines an agent operates under, including escalation rules."
+  wrong:
+    a: "Channels are where agents work. Limits are guardrails."
+    c: "Versions belong to flow definitions, not agent operating bounds."
+    d: "Connectors route flow paths. Agent limits are guardrails."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://www.salesforce.com/agentforce
+    title: "Agentforce (Salesforce)"
+    checked: 2026-12-11
+    expect: ["Agentforce", "autonomous"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

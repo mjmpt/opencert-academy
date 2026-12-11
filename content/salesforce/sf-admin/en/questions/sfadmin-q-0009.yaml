@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0009
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A departing users shared list views disappear for the whole team at quarter close."
+question: "Which preventive step should have happened during departure processing?"
+options:
+  - { id: a, text: "Delete the views during the exit interview" }
+  - { id: b, text: "Transfer view ownership to a surviving steward before deactivating the user" }
+  - { id: c, text: "Make all views public read write" }
+  - { id: d, text: "Freeze the users homepage components" }
+answer: [b]
+explanation:
+  correct: "Shared views depend on owner continuity. Ownership transfer keeps critical views editable after departure."
+  wrong:
+    a: "Deleting team views at exit destroys working tooling the team needs."
+    c: "Widening every view public creates governance risk without solving ownership."
+    d: "Freezing homepage components does not transfer view ownership."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

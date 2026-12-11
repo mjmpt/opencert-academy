@@ -1,0 +1,36 @@
+---
+id: pmp-q-0182
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A change board must handle a stream of requests without becoming a bottleneck or a rubber stamp."
+question: "Which two practices best manage and control changes? (Select two.)"
+options:
+  - { id: a, text: "Decide by requester seniority" }
+  - { id: b, text: "Batch all decisions monthly regardless of urgency" }
+  - { id: c, text: "Assess impact on scope, schedule, cost, risk, and value for every request before decision" }
+  - { id: d, text: "Record decisions with rationale and communicate status to requesters and affected teams" }
+answer: [c, d]
+explanation:
+  correct: "Impact assessment plus recorded, communicated decisions is the control discipline. Seniority decisions and rigid batching both defeat proportionate control."
+  wrong:
+    a: "Seniority is not impact analysis."
+    b: "Monthly batching delays urgent changes and rushes complex ones."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

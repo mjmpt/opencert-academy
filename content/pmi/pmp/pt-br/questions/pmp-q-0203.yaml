@@ -1,0 +1,16 @@
+id: pmp-q-0203
+exam: pmp
+lang: pt-br
+scenario: "Ativos de processo ainda prescrevem o método antigo de estimativa que causou estouros de reserva duas vezes. Um método novo é usado informalmente apenas por estimadores seniores."
+question: "Qual viabilizador se aplica?"
+options:
+  - { id: a, text: "Atualizar ativos na revisão de portfólio do próximo ano" }
+  - { id: b, text: "Atualizar ativos de processo organizacionais para que o método provado se torne a abordagem padrão" }
+  - { id: c, text: "Manter ativos congelados por estabilidade" }
+  - { id: d, text: "Deixar cada estimador escolher privadamente" }
+explanation:
+  correct: "Atualizar ativos de processo organizacionais é explícito. Prática informal provada precisa virar o padrão documentado."
+  wrong:
+    a: "Adiar mantém o defeito conhecido em vigor."
+    c: "Ativos congelados institucionalizam modos de falha conhecidos."
+    d: "Escolha privada impede consistência e aprendizagem."

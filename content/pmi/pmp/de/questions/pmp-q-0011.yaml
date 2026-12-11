@@ -1,0 +1,16 @@
+id: pmp-q-0011
+exam: pmp
+lang: de
+scenario: "Eine Teamleitung unterbricht in Besprechungen beständig eine ruhigere Spezialistin. Andere hören auf beizutragen. Das Verhalten verstößt gegen die Spielregeln, die das Team zu Beginn vereinbarte."
+question: "Welcher Befähiger greift? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bewegen Sie die Spezialistin zu nur schriftlichen Aktualisierungen" }
+  - { id: b, text: "Schaffen Sie eine Umgebung, die die Einhaltung gemeinsamer Spielregeln fördert, und verwalten und korrigieren Sie Verstöße gegen Spielregeln" }
+  - { id: c, text: "Ignorieren Sie es, weil Spielregeln optional sind" }
+  - { id: d, text: "Ändern Sie die Spielregeln des Teams, um Unterbrechungen zu erlauben" }
+explanation:
+  correct: "Konfliktmanagement umfasst, die Einhaltung gemeinsamer Spielregeln zu fördern und Verstöße zu korrigieren. Die Reaktion zielt auf das Verhalten gegen den vereinbarten Standard."
+  wrong:
+    a: "Die betroffene Person an den Rand zu drängen belohnt den Verstoß und verliert Fachwissen."
+    c: "Vereinbarte Spielregeln sind die Referenz. Verstöße zu ignorieren lehrt, dass sie optional sind."
+    d: "Regeln umzuschreiben, um den Verstoß zu segnen, gibt den Standard auf, statt ihn durchzusetzen."

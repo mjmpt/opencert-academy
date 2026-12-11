@@ -1,0 +1,16 @@
+id: pmp-q-0065
+exam: pmp
+lang: it
+scenario: "I cicli di feedback sono assenti: il team pubblica piani, gli stakeholder divergono silenziosamente e il disallineamento emerge alla consegna come output rifiutati."
+question: "Quale abilitante di comunicazione dovrebbe essere stabilito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Pubblicare i piani più formalmente" }
+  - { id: b, text: "Aumentare le approvazioni di governance" }
+  - { id: c, text: "Centralizzare tutta la comunicazione tramite il responsabile del progetto" }
+  - { id: d, text: "Stabilire un ciclo di feedback così che le risposte degli stakeholder modellino visibilmente piani e report" }
+explanation:
+  correct: "Stabilire cicli di feedback è un abilitante esplicito. Senza risposte che modellino i piani, la divergenza resta nascosta finché la consegna fallisce."
+  wrong:
+    a: "La pubblicazione formale senza feedback ripete il silenzio."
+    b: "Più approvazioni rallentano l'output senza ascoltare."
+    c: "La centralizzazione crea collo di bottiglia e manca ancora l'ascolto."

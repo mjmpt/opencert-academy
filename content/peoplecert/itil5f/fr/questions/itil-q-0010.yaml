@@ -1,0 +1,17 @@
+---
+id: itil-q-0010
+exam: itil5f
+lang: fr
+scenario: "Un éditeur logiciel décompose ses fonctions en modules sélectionnables. Un acheteur ajoute un module de support mais pas le module d'hébergement, puis blâme l'éditeur lorsque l'hébergement échoue."
+question: "Quel énoncé explique le problème de responsabilité ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Le dégroupage supprime toute responsabilité du fournisseur" }
+  - { id: b, text: "Lorsque des parties d'une offre sont acquises séparément, la relation de service devient complexe et la responsabilité des résultats doit être gouvernée explicitement entre les fournisseurs" }
+  - { id: c, text: "L'acheteur possède seul les résultats dès que les modules sont sélectionnables" }
+  - { id: d, text: "Les offres de service exigent un fournisseur unique par définition" }
+explanation:
+  correct: "Des composantes sélectionnables répartissent la fourniture entre les parties. La responsabilité des résultats exige alors une gouvernance explicite entre les fournisseurs impliqués."
+  wrong:
+    a: "Des modules sélectionnables augmentent le besoin d'une responsabilité claire. Ils ne la suppriment pas."
+    c: "L'acheteur possède sa part de la relation, mais les responsabilités des fournisseurs pour leurs parties demeurent."
+    d: "Les offres peuvent combiner des ressources de plusieurs fournisseurs. La gouvernance rend cela praticable."

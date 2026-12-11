@@ -1,0 +1,16 @@
+id: pmp-q-0040
+exam: pmp
+lang: de
+scenario: "Klinikpersonal erwartet, das neue Terminplanungssystem halbiere Telefonwarteschlangen. Der Geschäftsfall verspricht nur sicherere Dienstpläne. Niemand hat die Erwartungen explizit verglichen."
+question: "Welche Handlung richtet die Erwartungen aus? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Moderieren Sie eine Besprechung, die beide Erwartungen gegen die Projektziele aufdeckt und vereinbart, was das Projekt liefern wird und was nicht" }
+  - { id: b, text: "Lassen Sie das Klinikpersonal den echten Umfang bei der Inbetriebnahme entdecken" }
+  - { id: c, text: "Senden Sie den Geschäftsfall erneut" }
+  - { id: d, text: "Senken Sie die Erwartungen des Klinikpersonals per Rundschreiben ohne Besprechung" }
+explanation:
+  correct: "Erwartungen auszurichten bedeutet, Diskussion zu einer Vereinbarung über Umfang und Ergebnisse zu moderieren. Entdeckung bei der Inbetriebnahme verwandelt Lücken in Verrat."
+  wrong:
+    b: "Entdeckung bei der Inbetriebnahme ist der Fehlermodus, den Ausrichtung verhindert."
+    c: "Dokumente erneut zu senden stimmt widerstreitende Erwartungen nicht ab."
+    d: "Rundschreiben ohne Dialog bewegen selten die Erwartungen von Praktikerinnen und Praktikern."

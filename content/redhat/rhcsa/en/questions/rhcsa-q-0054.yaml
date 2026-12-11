@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0054
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A boot-critical data mount carries nofail. The server boots while the data volume is absent and the application fails confusingly an hour later."
+question: "Which option judgement failed?"
+options:
+  - { id: a, text: "nofail is always correct for mounts" }
+  - { id: b, text: "Boot resilience options must match purpose. Critical data mounts should not silently continue without the volume" }
+  - { id: c, text: "fstab options do not affect boot" }
+  - { id: d, text: "nofail prevents mounting entirely" }
+answer: [b]
+explanation:
+  correct: "nofail trades boot-blocking for silent absence. Criticality decides which tradeoff is right per mount."
+  wrong:
+    a: "Always-nofail converts mount failures into application mysteries."
+    c: "fstab options directly govern boot mount behaviour."
+    d: "nofail permits boot to continue. It does not block later manual mounts."
+sources:
+  - url: https://man7.org/linux/man-pages/man5/fstab.5.html
+    title: "fstab manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount"]
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html
+    title: "mount manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["mount point", "file system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

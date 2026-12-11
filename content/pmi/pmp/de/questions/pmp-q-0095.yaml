@@ -1,0 +1,16 @@
+id: pmp-q-0095
+exam: pmp
+lang: de
+scenario: "Stakeholder sind uneinig, was Wert bedeutet: Die Finanzabteilung zählt gesparte Kosten, Klinikpersonal zählt vermiedene Sicherheitsvorfälle, Patientinnen und Patienten zählen Wartezeit."
+question: "Welcher Befähiger kommt zuerst? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Definition bis zur Abschlussnutzenprüfung verschieben" }
+  - { id: b, text: "Identifizieren Sie Wertkomponenten mit wichtigen Stakeholdern und machen Sie jede Dimension explizit, bevor Sie priorisieren" }
+  - { id: c, text: "Priorisieren Sie nach Finanzansicht, weil Geld alles misst" }
+  - { id: d, text: "Mitteln Sie die drei Ansichten still zu einer Zahl" }
+explanation:
+  correct: "Wertkomponenten müssen zuerst mit Stakeholdern identifiziert werden. Priorisierung ohne vereinbarte Komponenten ist Politik mit angehängten Zahlen."
+  wrong:
+    a: "Abschluss ist zu spät, um zu definieren, wofür gebaut wurde."
+    c: "Nur Finanzwert verwirft Sicherheits und Erfahrungsergebnisse."
+    d: "Stilles Mitteln verbirgt Konflikte, die verhandelt werden müssen."

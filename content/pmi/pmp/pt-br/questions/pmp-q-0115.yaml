@@ -1,0 +1,16 @@
+id: pmp-q-0115
+exam: pmp
+lang: pt-br
+scenario: "Um projeto executa seu plano de compras: licitações emitidas, avaliação concluída, adjudicações assinadas, ordens colocadas no cronograma."
+question: "Qual viabilizador está demonstrado?"
+options:
+  - { id: a, text: "Gerenciar fornecedores e contratos" }
+  - { id: b, text: "Executar um plano de gestão de compras" }
+  - { id: c, text: "Planejar compras" }
+  - { id: d, text: "Selecionar tipos de contrato" }
+explanation:
+  correct: "Executar contra o plano é o viabilizador nomeado. Planejamento e seleção o precederam."
+  wrong:
+    a: "A gestão contínua de fornecedores continua após a execução da adjudicação."
+    c: "O planejamento produziu o plano. A execução é o que se mostra."
+    d: "A seleção aconteceu dentro das etapas de execução aqui."

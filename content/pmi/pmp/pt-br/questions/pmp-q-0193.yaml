@@ -1,0 +1,16 @@
+id: pmp-q-0193
+exam: pmp
+lang: pt-br
+scenario: "Um projeto não tem plano de gestão de riscos. Os riscos são discutidos ad hoc e esquecidos entre reuniões."
+question: "Qual viabilizador vem primeiro?"
+options:
+  - { id: a, text: "Manter um registro de riscos" }
+  - { id: b, text: "Executar respostas a riscos imediatamente" }
+  - { id: c, text: "Comunicar o status dos riscos" }
+  - { id: d, text: "Desenvolver um plano de gestão de riscos definindo abordagem, papéis, orçamentos, timing e categorias" }
+explanation:
+  correct: "Desenvolver o plano de gestão de riscos é fundamental. Sem abordagem e cadência, registro e respostas decaem em anedotas."
+  wrong:
+    a: "Um registro sem plano vira uma lista antiga."
+    b: "Respostas sem critérios do plano são arbitrárias."
+    c: "Comunicar o status de riscos não gerenciados é narração."

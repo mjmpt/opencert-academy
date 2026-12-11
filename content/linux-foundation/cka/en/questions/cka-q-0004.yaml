@@ -1,0 +1,39 @@
+---
+id: cka-q-0004
+exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fresh join token for a worker is needed after the original token expired."
+question: "Type the kubeadm command form creating a new token: ____"
+options:
+  - { id: a, text: "kubeadm token create" }
+  - { id: b, text: "kubeadm init token" }
+  - { id: c, text: "kubectl create token worker-join" }
+  - { id: d, text: "kubeadm join token new" }
+answer: [a]
+accept:
+  - "kubeadm token create"
+explanation:
+  correct: "kubeadm token create prints a fresh join command with token and expiry for enrolment."
+  wrong:
+    b: "kubeadm init token is not the token creation command form."
+    c: "kubectl create token creates service account tokens for API authentication, not kubeadm join tokens."
+    d: "kubeadm join consumes a token rather than creating one."
+sources:
+  - url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    title: "RBAC (Kubernetes)"
+    checked: 2026-12-11
+    expect: ["Role-based access control (RBAC) is a method of regulating access"]
+  - url: https://www.cncf.io/certification/expert/cka
+    title: "CKA (CNCF)"
+    checked: 2026-12-11
+    expect: ["Cluster Architecture, Installation & Configuration", "Troubleshooting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

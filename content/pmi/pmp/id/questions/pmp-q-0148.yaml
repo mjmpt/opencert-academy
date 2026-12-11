@@ -1,0 +1,16 @@
+id: pmp-q-0148
+exam: pmp
+lang: id
+scenario: "Metrik menunjukkan hijau sementara increment terserahkan gagal penerimaan pengguna. Proses status hanya mengukur penyelesaian aktivitas."
+question: "Koreksi mana cocok mengevaluasi status proyek?"
+options:
+  - { id: a, text: "Ukur dan analisis hasil terhadap tujuan, perbarui metrik sertakan bukti penerimaan dan nilai" }
+  - { id: b, text: "Laporkan aktivitas lebih hijau dengan format lebih jelas" }
+  - { id: c, text: "Hapus penerimaan pengguna dari metrik" }
+  - { id: d, text: "Eskalasi kehijauan ke sponsor" }
+explanation:
+  correct: "Mengevaluasi status membutuhkan metrik terikat tujuan dan kenyataan kemajuan. Hijau aktivitas atas penerimaan gagal adalah penipuan pengukuran berdasarkan desain."
+  wrong:
+    b: "Format tidak memperbaiki validitas."
+    c: "Menghapus bukti penerimaan melembagakan kebutaan."
+    d: "Mengeskalasi hijau palsu mentransfer penipuan ke atas."

@@ -1,0 +1,16 @@
+id: pmp-q-0129
+exam: pmp
+lang: de
+scenario: "Ein Qualitätsplan existiert und Prüfungen laufen, aber dieselbe Fehlerklasse kehrt monatlich wieder, weil Befunde nie den Prozess ändern."
+question: "Welcher Befähiger schließt die Schleife? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Führen Sie laufende Qualitätsprüfungen härter durch" }
+  - { id: b, text: "Schreiben Sie Anforderungen neu" }
+  - { id: c, text: "Fügen Sie mehr Prüfungen hinzu" }
+  - { id: d, text: "Setzen Sie kontinuierliche Verbesserung aus Qualitätsprüfungen und Fehlerdaten um" }
+explanation:
+  correct: "Qualitätsprüfungen speisen kontinuierliche Verbesserung. Dieselbe Fehlerklasse wiederholt zu prüfen, ohne den Prozess zu ändern, ist Theater."
+  wrong:
+    a: "Härtere Prüfungen ohne Änderung wiederholen Befunde."
+    b: "Anforderungen mögen in Ordnung sein. Prozesslernen fehlt."
+    c: "Mehr Prüfungen vervielfachen das Theater."

@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0062
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A spreadsheet of users must be loaded without creating duplicates for existing accounts."
+question: "Which import pattern is correct?"
+options:
+  - { id: a, text: "Paste rows directly into the user table through a list edit" }
+  - { id: b, text: "Create users from email signatures collected by agents" }
+  - { id: c, text: "Import twice so duplicates overwrite each other by position" }
+  - { id: d, text: "Load into an import set staging table, transform with a coalesce field on a stable business key" }
+answer: [d]
+explanation:
+  correct: "Staging plus coalesce on a stable key turns corrections into updates and new rows into inserts."
+  wrong:
+    a: "Direct list edits bypass staging inspection and reconciliation."
+    b: "Signatures are not a governed data source for account creation."
+    c: "Double imports multiply duplicates instead of coalescing them."
+sources:
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/import-sets-landing-page.html
+    title: "Import sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Import sets enable administrators to import data from various data sources"]
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/c_CreatingNewTransformMaps.html
+    title: "Transform maps (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["fields in an import set and fields in an existing ServiceNow table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

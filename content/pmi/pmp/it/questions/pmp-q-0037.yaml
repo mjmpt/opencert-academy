@@ -1,0 +1,16 @@
+id: pmp-q-0037
+exam: pmp
+lang: it
+scenario: "Le metriche di coinvolgimento mostrano molte riunioni tenute ma nessuna decisione influenzata. Il feedback degli stakeholder dice che si sentono informati, mai ascoltati."
+question: "Quale correzione si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Adattare il coinvolgimento così che l'input degli stakeholder cambi visibilmente le decisioni e chiudere il ciclo su cosa fu adottato o declinato e perché" }
+  - { id: b, text: "Sostituire il dialogo con indagini" }
+  - { id: c, text: "Ridurre il contatto con gli stakeholder per proteggere il focus sulla consegna" }
+  - { id: d, text: "Tenere più riunioni con lo stesso formato" }
+explanation:
+  correct: "Il coinvolgimento deve influenzare gli esiti. Chiudere il ciclo sull'input dimostra ascolto e ricostruisce fiducia, dove informare da solo non lo fa."
+  wrong:
+    b: "Anche le indagini informano senza influenza."
+    c: "Meno contatto protegge il tempo di consegna sacrificando l'allineamento."
+    d: "Più dello stesso formato approfondisce lo stesso difetto."

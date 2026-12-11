@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0035
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-4.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A case must move from a queue to an individual agent who accepts responsibility."
+question: "Type the queue action word for taking ownership of queued work: ____"
+options:
+  - { id: a, text: "Delete" }
+  - { id: b, text: "Accept" }
+  - { id: c, text: "Clone" }
+  - { id: d, text: "Merge" }
+answer: [b]
+explanation:
+  correct: "Accepting a queued case transfers it to the agent as owner with visible accountability."
+  wrong:
+    a: "Deleting queued work destroys customer requests."
+    c: "Cloning duplicates cases without ownership clarity."
+    d: "Merging combines records. It is not queue acceptance."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: pmp-q-0166
+exam: pmp
+lang: it
+scenario: "La politica etica esiste a livello aziendale, ma il progetto non ha regole per regali da un fornitore offerente. Il lead di valutazione accetta ospitalità durante i punteggi."
+question: "Quale lacuna di governance è mostrata? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La pianificazione della comunicazione copre l'ospitalità" }
+  - { id: b, text: "Il punteggio di valutazione negli approvvigionamenti è il problema" }
+  - { id: c, text: "La governance di progetto deve descrivere e stabilire regole di etica e condotta per le decisioni di progetto" }
+  - { id: d, text: "La gestione dei rischi avrebbe dovuto prevenirlo" }
+explanation:
+  correct: "Stabilire la governance include etica e politiche per il contesto di progetto. La politica aziendale senza regole di condotta a livello di progetto lascia esposta la valutazione."
+  wrong:
+    a: "La comunicazione non governa la condotta dei valutatori."
+    b: "La meccanica del punteggio andava bene. Le regole di condotta mancavano."
+    d: "I registri dei rischi registrano l'esposizione. Le regole di governance prevengono la violazione."

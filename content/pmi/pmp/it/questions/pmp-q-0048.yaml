@@ -1,0 +1,16 @@
+id: pmp-q-0048
+exam: pmp
+lang: it
+scenario: "Le indagini di soddisfazione clienti mostrano utenti interni felici, ma due clienti esterni sono silenziosamente andati via. Nessuno ha monitorato indicatori di soddisfazione esterni."
+question: "Quale abilitante fu trascurato? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Monitorare soddisfazione e aspettative dei clienti interni ed esterni e rispondere come necessario" }
+  - { id: b, text: "Allineare gli esiti alle aspettative" }
+  - { id: c, text: "Identificare le aspettative all'avvio del progetto" }
+  - { id: d, text: "Costruire fiducia" }
+explanation:
+  correct: "L'abilitante trascurato è monitorare sia soddisfazione interna sia esterna e rispondere. Il churn fu il segnale non monitorato."
+  wrong:
+    b: "L'allineamento all'inizio decade senza monitoraggio."
+    c: "L'identificazione è avvenuta. Il monitoraggio no."
+    d: "Costruire fiducia è lavoro relazionale del dominio Persone. Il fallimento dello scenario è sorveglianza della soddisfazione."

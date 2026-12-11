@@ -1,0 +1,37 @@
+---
+id: pmp-q-0112
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Contract negotiation is delegated entirely to the supplier's legal team drafting terms. The buyer signs a liability cap below project risk exposure."
+question: "Which enabler failed?"
+options:
+  - { id: a, text: "Participate in agreement negotiations and determine a negotiation strategy that protects objectives" }
+  - { id: b, text: "Execute the procurement management plan as drafted" }
+  - { id: c, text: "Manage suppliers after signature" }
+  - { id: d, text: "Plan procurement strategy later" }
+answer: [a]
+explanation:
+  correct: "Negotiation participation and strategy are explicit enablers. Abdicating drafting to the counterparty surrenders risk allocation."
+  wrong:
+    b: "Executing a bad agreement efficiently still loses."
+    c: "Supplier management cannot fix signed liability caps easily."
+    d: "Strategy after signature is archaeology."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

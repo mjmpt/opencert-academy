@@ -1,0 +1,37 @@
+---
+id: pmp-q-0031
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A stakeholder engagement plan exists and meetings happen, but a key hospital director still blocks data sharing. Interviews reveal she was never consulted on the data design she must now approve."
+question: "Which enabler failed?"
+options:
+  - { id: a, text: "Communicate more frequently" }
+  - { id: b, text: "Execute the stakeholder engagement plan" }
+  - { id: c, text: "Optimise alignment among stakeholder needs, expectations, and project objectives through genuine involvement early" }
+  - { id: d, text: "Analyse stakeholders once at project start" }
+answer: [c]
+explanation:
+  correct: "Alignment requires involving stakeholders where their objectives are shaped, not informing them after design. Late involvement converts an approver into a blocker."
+  wrong:
+    a: "Frequency without influence increases irritation."
+    b: "Meetings executed the plan. The plan itself misaligned timing."
+    d: "One-time analysis missed the evolving need for design involvement."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

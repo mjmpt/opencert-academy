@@ -1,0 +1,36 @@
+---
+id: cts4fi-q-0046
+exam: cts4fi
+exam_version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+objective_ids: [s4fi-4.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A quarterly valuation close is planned."
+question: "Which two steps must occur in order? (Select two.)"
+options:
+  - { id: a, text: "Run valuation producing a reviewable proposal" }
+  - { id: b, text: "Transfer agreed valuation posting adjustment and reversal documents" }
+  - { id: c, text: "Lock periods before running valuations" }
+  - { id: d, text: "Write off every adjusted item immediately" }
+answer: [a, b]
+explanation:
+  correct: "Proposal generation then reviewed transfer is the controlled sequence protecting ledger integrity."
+  wrong:
+    c: "Locking first prevents transfer postings into the period."
+    d: "Adjustments estimate loss while claims remain outstanding until write-off decisions."
+sources:
+  - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
+    title: "Managing Value Adjustments (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["flat-rate individual value adjustments for overdue receivables", "valuation run produces a valuation proposal"]
+  - url: https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+    title: "C_TS4FI certification (SAP Learning)"
+    checked: 2026-12-11
+    expect: ["Accounts Payable", "Create a House Bank"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

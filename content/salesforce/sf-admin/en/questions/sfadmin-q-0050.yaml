@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0050
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A rep must create owned follow up work with a subject and due date on an account."
+question: "Which activity object represents owned follow up work with a subject and due date?"
+options:
+  - { id: a, text: "Task" }
+  - { id: b, text: "Event" }
+  - { id: c, text: "Note" }
+  - { id: d, text: "Feed post" }
+answer: [a]
+explanation:
+  correct: "Tasks are owned follow up items with subjects, owners, and due dates."
+  wrong:
+    b: "Events are calendar meetings with start times, not owned follow up lists."
+    c: "Notes store free text. They do not carry owner and due date workflow."
+    d: "Feed posts are discussion. Follow up execution belongs on tasks."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

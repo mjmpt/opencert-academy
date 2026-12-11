@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0112
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-8.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "firewall-cmd --list-services in the public zone shows https, but the server interface is bound to internal where https was never opened."
+question: "What verification error occurred?"
+options:
+  - { id: a, text: "None. Public zone rules apply everywhere" }
+  - { id: b, text: "Rules are per zone. The interface zone must be checked, and https opened in internal as well" }
+  - { id: c, text: "Services are global once opened anywhere" }
+  - { id: d, text: "Zones only matter for rich rules" }
+answer: [b]
+explanation:
+  correct: "Firewall policy is zone scoped. Verification must read the zone the interface actually belongs to."
+  wrong:
+    a: "Zone isolation is the design principle of firewalld zones."
+    c: "Service openings are zone specific records."
+    d: "Zones govern services and rules alike."
+sources:
+  - url: https://firewalld.org/documentation/man-pages/firewall-cmd.html
+    title: "firewall-cmd manual (firewalld.org)"
+    checked: 2026-12-11
+    expect: ["manage the runtime and permanent configurations", "Print default zone"]
+  - url: https://firewalld.org/documentation/man-pages/firewalld.zone.html
+    title: "firewalld.zone manual (firewalld.org)"
+    checked: 2026-12-11
+    expect: ["A firewalld zone configuration file contains", "firewalld.zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

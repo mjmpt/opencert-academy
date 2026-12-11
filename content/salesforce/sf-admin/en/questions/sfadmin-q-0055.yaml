@@ -1,0 +1,37 @@
+---
+id: sfadmin-q-0055
+exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A spreadsheet column holding the legacy account key must drive matching on reload."
+question: "Which field concept is used for key based upsert matching?"
+options:
+  - { id: a, text: "External ID" }
+  - { id: b, text: "Auto number" }
+  - { id: c, text: "Created date" }
+  - { id: d, text: "Owner alias" }
+answer: [a]
+explanation:
+  correct: "External IDs are the governed keys upsert matching updates against on reloads."
+  wrong:
+    b: "Auto numbers are generated surrogates, not source system keys."
+    c: "Created dates change per load and cannot match source rows."
+    d: "Owner aliases identify users, not customer records from the source file."
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

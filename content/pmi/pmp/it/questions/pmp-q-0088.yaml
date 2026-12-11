@@ -1,0 +1,15 @@
+id: pmp-q-0088
+exam: pmp
+lang: it
+scenario: "Un progetto deve resettare l'ambito dopo tre mesi di deriva tra sponsor e team di consegna."
+question: "Quali due azioni di ambito ricostruiscono il controllo? (Ne scelga due.)"
+options:
+  - { id: a, text: "Ridichiarare l'ambito definito in termini di esito con inclusioni ed esclusioni" }
+  - { id: b, text: "Riottener l'accordo degli stakeholder sull'ambito ridichiarato prima della ribaseline" }
+  - { id: c, text: "Aggiungere ogni funzionalità richiesta per porre fine agli argomenti" }
+  - { id: d, text: "Congelare l'ambito rifiutando per sempre ogni richiesta di modifica" }
+explanation:
+  correct: "Definizione ridichiarata più accordo rinnovato ricostruiscono la baseline di ambito. Aggiungere tutto pone fine al dibattito distruggendo il controllo e il congelamento permanente blocca cambiamenti legittimi."
+  wrong:
+    c: "Aggiungere tutto è creep istituzionalizzato."
+    d: "Il congelamento per sempre previene adattamento necessario."

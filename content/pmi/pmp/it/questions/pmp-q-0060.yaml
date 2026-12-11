@@ -1,0 +1,16 @@
+id: pmp-q-0060
+exam: pmp
+lang: it
+scenario: "Un esperto di dominio in pensionamento accetta di fare mentoring ai successori ma le sessioni continuano a slittare perché la pressione di consegna vince sempre."
+question: "Quale azione gestionale assicura che il trasferimento avvenga davvero? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Proteggere il tempo pianificato di mentoring nel piano e tracciare gli argomenti trasferiti fino alla competenza valutata, come qualsiasi consegnabile" }
+  - { id: b, text: "Sperare che l'esperto scriva note nel tempo libero" }
+  - { id: c, text: "Registrare le sessioni senza alcun follow up pratico" }
+  - { id: d, text: "Sostituire il mentoring con un repository documentale" }
+explanation:
+  correct: "Promuovere il trasferimento significa dotarlo deliberatamente di risorse: tempo protetto, argomenti tracciati e competenza valutata invece che artefatti speranzosi."
+  wrong:
+    b: "Le note nel tempo libero sono la prima vittima della pressione di consegna."
+    c: "Le registrazioni senza pratica non trasferiscono giudizio."
+    d: "I repository archiviano conoscenza. Non trasferiscono capacità da soli."

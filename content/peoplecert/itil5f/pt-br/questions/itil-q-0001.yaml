@@ -1,0 +1,16 @@
+id: itil-q-0001
+exam: itil5f
+lang: pt-br
+scenario: "Um novo analista escreve que o aplicativo de pagamentos é o serviço, que a sala de servidores é o serviço e que a disponibilidade isolada prova o valor. O responsável pelo serviço pede definições corrigidas antes de um workshop."
+question: "Qual conjunto de definições está correto? (Escolha uma.)"
+options:
+  - { id: a, text: "O próprio aplicativo é o serviço, as instalações são o serviço e a disponibilidade prova o valor" }
+  - { id: b, text: "Um serviço entrega valor ao possibilitar resultados, a utilidade descreve o que ele possibilita e a garantia cobre como ele desempenha" }
+  - { id: c, text: "Um produto é um resultado, um serviço é uma ferramenta e o valor não precisa de consumidor" }
+  - { id: d, text: "A utilidade substitui a garantia quando o desempenho mais importa" }
+explanation:
+  correct: "Um serviço possibilita resultados. A utilidade cobre a adequação ao propósito e a garantia cobre a garantia de desempenho."
+  wrong:
+    a: "Um aplicativo é um produto ou recurso que apoia um serviço. Ele não é o próprio serviço, e a disponibilidade fala de garantia em vez de provar valor sozinha."
+    c: "Resultados pertencem aos consumidores. Produtos agrupam recursos para um serviço, e o valor sempre envolve um consumidor julgando o resultado."
+    d: "Utilidade e garantia importam ambas. Desempenho forte sem função útil ainda falha com o consumidor."

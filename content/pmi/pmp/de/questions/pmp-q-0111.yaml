@@ -1,0 +1,16 @@
+id: pmp-q-0111
+exam: pmp
+lang: de
+scenario: "Ein Lieferant verfehlt chronisch Reaktionsziele, während Rechnungen voll eintreffen. Niemand hat die Leistung gegen die Vereinbarung evaluiert."
+question: "Welcher Befähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ziele nur beim Abschluss verifizieren" }
+  - { id: b, text: "Lieferantenleistung evaluieren" }
+  - { id: c, text: "Beschaffung planen" }
+  - { id: d, text: "Vertragsarten wählen" }
+explanation:
+  correct: "Lieferantenleistung während der Lieferung zu evaluieren, und nicht nur beim Abschluss, ist explizit. Frühe Evaluierung ermöglicht Korrektur, solange Hebel bleibt."
+  wrong:
+    a: "Verifizierung nur beim Abschluss verwirkt Korrektur."
+    c: "Planung geschah bei der Zuschlagserteilung. Leistung wurde nie geprüft."
+    d: "Artwahl ist Vergangenheit. Der aktuelle Fehler ist unevaluierte Leistung."

@@ -1,0 +1,16 @@
+id: pmp-q-0136
+exam: pmp
+lang: fr
+scenario: "Les tâches A(3j), B(2j après A), C(5j après A), D(2j après B et C) forment un réseau."
+question: "Quelle est la longueur du chemin critique ?"
+options:
+  - { id: a, text: "7 jours via A-B-D" }
+  - { id: b, text: "10 jours via A-C-D" }
+  - { id: c, text: "12 jours via A-B-C-D" }
+  - { id: d, text: "5 jours, tâche unique la plus longue" }
+explanation:
+  correct: "Le chemin A-C-D totalise 3+5+2 = 10 jours. Le chemin A-B-D totalise 3+2+2 = 7 jours. Le chemin le plus long sans marge A-C-D est critique."
+  wrong:
+    a: "A-B-D fait 7 jours et porte de la marge."
+    c: "B et C sont parallèles après A, leurs durées ne s'additionnent donc pas sur un seul chemin."
+    d: "Le chemin critique est la plus longue chaîne de dépendances, pas la plus longue tâche."

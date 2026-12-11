@@ -1,0 +1,37 @@
+---
+id: pmp-q-0191
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An impediment needs the finance director to release funds, but the project manager hesitates to involve her because the sum is small."
+question: "Which enabler applies?"
+options:
+  - { id: a, text: "Ask developers to work around it indefinitely" }
+  - { id: b, text: "Determine and apply an intervention strategy with relevant stakeholders, including escalation where authority sits outside the team" }
+  - { id: c, text: "Wait until the amount becomes large" }
+  - { id: d, text: "Pay from team budget without authority" }
+answer: [b]
+explanation:
+  correct: "Intervention strategy includes engaging whoever holds the needed authority, proportionate to impact rather than sum size."
+  wrong:
+    a: "Permanent workarounds institutionalise the blocker."
+    c: "Small blockers with sole-key authority sustain outsized delays."
+    d: "Unauthorised payment breaches financial governance."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

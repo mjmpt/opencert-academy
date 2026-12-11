@@ -1,0 +1,16 @@
+id: pmp-q-0181
+exam: pmp
+lang: es
+scenario: "Un cambio aprobado altera alcance y cronograma, pero los documentos del proyecto todavía muestran la línea base vieja. Los informes contradicen la realidad de entrega."
+question: "¿Qué habilitador falta? (Elija una.)"
+options:
+  - { id: a, text: "Ejecutar control de cambios" }
+  - { id: b, text: "Comunicar estado del cambio" }
+  - { id: c, text: "Implementar el cambio" }
+  - { id: d, text: "Actualizar la documentación del proyecto para reflejar cambios aprobados" }
+explanation:
+  correct: "Actualizar la documentación para reflejar cambios es explícito. Los documentos obsoletos vuelven errónea cada decisión posterior."
+  wrong:
+    a: "El control lo aprobó. La documentación nunca se puso al día."
+    b: "Comunicar estado desde documentos obsoletos desinforma."
+    c: "Implementar sin actualizar documentos diverge el plan de la realidad."

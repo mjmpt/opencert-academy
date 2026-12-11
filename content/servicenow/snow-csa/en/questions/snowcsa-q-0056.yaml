@@ -1,0 +1,37 @@
+---
+id: snowcsa-q-0056
+exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A display label rename breaks a script that references the old field name."
+question: "Which statement explains the breakage?"
+options:
+  - { id: a, text: "Scripts read labels, so label changes always update scripts automatically" }
+  - { id: b, text: "Field names are cosmetic and only labels are stored on records" }
+  - { id: c, text: "Renames are safe because the platform rewrites every reference instantly" }
+  - { id: d, text: "Labels serve humans while names serve machines, so renaming a name breaks filters, scripts, and APIs" }
+answer: [d]
+explanation:
+  correct: "The name is the contract used by conditions and code. Label renames are cosmetic by contrast."
+  wrong:
+    a: "Scripts reference field names, not display labels."
+    b: "Stored values key on names. Labels are presentation metadata."
+    c: "No automatic rewrite protects consumers. Renames need impact inventories."
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-relationships.html
+    title: "Table relationships (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["create relationships between tables by extending tables"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-extension-and-classes.html
+    title: "Table extension and classes (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Links the new table to the extending table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

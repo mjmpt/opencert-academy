@@ -1,0 +1,16 @@
+id: pmp-q-0107
+exam: pmp
+lang: de
+scenario: "Ein Projekt braucht Laptops für vierzig Mitarbeitende in drei Wochen. Kein Beschaffungsplan existiert und der Einkauf beginnt in Woche zwei bei null."
+question: "Welcher Befähiger fehlt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Lieferantenleistung evaluieren" }
+  - { id: b, text: "Beschaffung planen" }
+  - { id: c, text: "Einen Beschaffungsmanagementplan ausführen" }
+  - { id: d, text: "Vertragsarten wählen" }
+explanation:
+  correct: "Beschaffung zu planen ist zuerst. Vorlaufzeiten, Spezifikationen und Genehmigungspfade müssen vor der Ausführung existieren."
+  wrong:
+    a: "Leistungsevaluierung folgt der Lieferung."
+    c: "Einen nicht existierenden Plan auszuführen ist Improvisation."
+    d: "Vertragsartwahl sitzt innerhalb des Plans."

@@ -1,0 +1,16 @@
+id: pmp-q-0015
+exam: pmp
+lang: fr
+scenario: "Un conflit est en réalité un choc de valeurs : le marketing promet une date de lancement que les preuves d'ingénierie disent dangereuse. Les esprits s'échauffent dans la réunion de pilotage."
+question: "Quelle séquence gère le mieux ce conflit ?"
+options:
+  - { id: a, text: "Voter, quelle que soit la preuve de sécurité" }
+  - { id: b, text: "Choisir en silence la date d'ingénierie et l'annoncer" }
+  - { id: c, text: "Analyser le contexte (preuves, engagements, appétit pour le risque), faciliter une résolution convenue dans la salle et consigner le fondement de la décision" }
+  - { id: d, text: "Ajourner jusqu'à ce que les esprits se calment, sans date" }
+explanation:
+  correct: "Des conflits de valeurs assortis de preuves de sécurité exigent une analyse du contexte, un accord facilité et un fondement consigné. Des choix silencieux et des votes sans preuves échouent tous deux."
+  wrong:
+    a: "Un vote majoritaire ne peut pas écraser des preuves de sécurité."
+    b: "Des choix silencieux détruisent la confiance et peuvent enfreindre des engagements."
+    d: "Un ajournement sans voie ne fait que différer la collision."

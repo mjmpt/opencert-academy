@@ -1,0 +1,16 @@
+id: pmp-q-0044
+exam: pmp
+lang: id
+scenario: "Ekspektasi diselaraskan saat kickoff. Delapan bulan kemudian, ekspektasi pengguna telah menyimpang menuju fitur yang dikurangi lingkup proyek pada bulan dua, didorong pemasaran vendor."
+question: "Apa yang harus dilakukan manajer?"
+options:
+  - { id: a, text: "Salahkan pengguna karena tidak membaca lingkup" }
+  - { id: b, text: "Selaraskan ulang ekspektasi dengan bukti saat ini tentang lingkup dan hasil, melalui diskusi dengan pemangku kepentingan terpengaruh" }
+  - { id: c, text: "Tambahkan ulang fitur dikurangi diam diam" }
+  - { id: d, text: "Rujuk pengguna ke slide kickoff asli" }
+explanation:
+  correct: "Ekspektasi menyimpang dan membutuhkan keselarasan berulang. Diskusi bukti saat ini mereset kenyataan lingkup tanpa kesalahan."
+  wrong:
+    a: "Kesalahan menghentikan mendengar dan kehilangan keselarasan."
+    c: "Menambahkan ulang diam diam melanggar disiplin baseline."
+    d: "Slide lama tidak menjawab ekspektasi saat ini."

@@ -1,0 +1,71 @@
+# SAP Certified Associate: SAP S/4HANA Cloud Private Edition, Financial Accounting (C_TS4FI). Facts read on the official SAP Learning certification page on 2026-12-11: system based assessment, 3 hours, 60% pass score, English, and the nine exam topics with their weight ranges.
+# Only topic titles and weights are stored here. Lessons explain the processes in our own words from SAP Help.
+exams:
+  - id: cts4fi
+    vendor: SAP
+    name: "SAP Certified Associate: SAP S/4HANA Cloud Private Edition, Financial Accounting"
+    code: C_TS4FI
+    version: "official SAP Learning certification page read 2026-12-11 (system based assessment)"
+    target_for_content: true
+    version_notes: "SAP now delivers this certification as a system based assessment in a practice system (official page, read 2026-12-11). Earlier multiple choice versions listed 80 questions; that figure is used here only to size our simulation and is marked estimated."
+    exam_languages: [en]
+    language_notes: "The official page lists English as the available language."
+    question_count: "to confirm (the current system based assessment has no published question count on the page read)"
+    question_types: [system based assessment]
+    duration_minutes: 180
+    passing_score: "60%"
+    aliases: ["C_TS4FI", "SAP S/4HANA Financial Accounting", "SAP FI certification"]
+    practice: { questions: 80, minutes: 180, scale_min: 0, scale_max: 100, pass: 60, percent: true, estimated: ["questions"], note: "80 items mirror the earlier multiple choice exam size; the current system based assessment format is confirmed on the official page, its item count is not." }
+    price_usd: "to confirm (not shown on the pages read)"
+    retirement: "not stated"
+    checked: 2026-12-11
+    notes: "Exam topic weights are the ranges shown on the official page. Accounts Payable carries the largest range at 21% to 30%."
+    sources:
+      - https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting
+      - https://help.sap.com/doc/221f8f84afef43d29ad37ef2af0c4adf/HP_2.0/en-US/5002d32d7a261014ad3081b2533c7414.html
+    domains:
+      - id: s4fi-1
+        name: "Establish a New Company Code"
+        weight: "10% or less"
+        objectives:
+          - { id: s4fi-1.1, name: "Establish a new company code" }
+      - id: s4fi-2
+        name: "Document Types"
+        weight: "11% to 20%"
+        objectives:
+          - { id: s4fi-2.1, name: "Create a new document type" }
+      - id: s4fi-3
+        name: "Accounts Payable"
+        weight: "21% to 30%"
+        objectives:
+          - { id: s4fi-3.1, name: "Accounts payable processes in SAP S/4HANA Financial Accounting" }
+      - id: s4fi-4
+        name: "Value Adjustments for Overdue Receivables"
+        weight: "10% or less"
+        objectives:
+          - { id: s4fi-4.1, name: "Perform value adjustments for overdue receivables" }
+      - id: s4fi-5
+        name: "Accounts Receivable"
+        weight: "10% or less"
+        objectives:
+          - { id: s4fi-5.1, name: "Accounts receivable processes in SAP S/4HANA Financial Accounting" }
+      - id: s4fi-6
+        name: "House Bank and Payment Run"
+        weight: "10% or less"
+        objectives:
+          - { id: s4fi-6.1, name: "Create a house bank and execute the payment run" }
+      - id: s4fi-7
+        name: "Asset Accounting Customizing and Postings"
+        weight: "10% or less"
+        objectives:
+          - { id: s4fi-7.1, name: "Perform customizing, acquisition and depreciation postings" }
+      - id: s4fi-8
+        name: "Asset Accounting"
+        weight: "10% or less"
+        objectives:
+          - { id: s4fi-8.1, name: "Asset accounting in SAP S/4HANA Financial Accounting" }
+      - id: s4fi-9
+        name: "General Ledger"
+        weight: "10% or less"
+        objectives:
+          - { id: s4fi-9.1, name: "General ledger posting, configuration and closing tasks" }

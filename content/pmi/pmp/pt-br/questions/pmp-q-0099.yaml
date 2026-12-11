@@ -1,0 +1,16 @@
+id: pmp-q-0099
+exam: pmp
+lang: pt-br
+scenario: "Os requisitos exigem doze testadores no quarto mês. O plano de recursos mostra dois. Ninguém nota até o quarto mês chegar."
+question: "Qual viabilizador falhou?"
+options:
+  - { id: a, text: "Estimar esforço" }
+  - { id: b, text: "Definir e planejar recursos com base nos requisitos" }
+  - { id: c, text: "Gerenciar e otimizar necessidades e disponibilidade de recursos" }
+  - { id: d, text: "Planejar compras" }
+explanation:
+  correct: "Planejar recursos a partir dos requisitos é o primeiro viabilizador. A lacuna era conhecível no planejamento a partir dos próprios requisitos."
+  wrong:
+    a: "Estimativas de esforço alimentam isto. O ato faltante é planejar recursos contra requisitos."
+    c: "Otimizar reage à disponibilidade. A lacuna do cenário está no plano."
+    d: "Comprar serviços segue o planejamento de recursos aqui."

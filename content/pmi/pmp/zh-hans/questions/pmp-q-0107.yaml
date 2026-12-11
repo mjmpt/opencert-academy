@@ -1,0 +1,16 @@
+id: pmp-q-0107
+exam: pmp
+lang: zh-hans
+scenario: "一个项目三周内需要四十名员工的笔记本。没有采购计划，采购在第二周从零开始。"
+question: "缺失的赋能项是哪一项？"
+options:
+  - { id: a, text: "评估供应商绩效" }
+  - { id: b, text: "规划采购" }
+  - { id: c, text: "执行采购管理计划" }
+  - { id: d, text: "选择合同类型" }
+explanation:
+  correct: "规划采购在先。提前期、规格和审批路径必须在执行前存在。"
+  wrong:
+    a: "绩效评估跟随交付。"
+    c: "执行不存在的计划是临时应变。"
+    d: "合同类型选择在计划之内。"

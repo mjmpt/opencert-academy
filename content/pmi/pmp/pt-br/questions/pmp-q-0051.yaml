@@ -1,0 +1,16 @@
+id: pmp-q-0051
+exam: pmp
+lang: pt-br
+scenario: "Um patrocinador espera previsões de custo semanais. Os usuários finais esperam que o projeto priorize suas necessidades de treinamento acima da elegância dos relatórios. As duas expectativas são legítimas."
+question: "Como o gerente deve tratá-las?"
+options:
+  - { id: a, text: "Ignorar as expectativas dos usuários finais durante a entrega" }
+  - { id: b, text: "Satisfazer primeiro o patrocinador e deixar os usuários se adaptarem" }
+  - { id: c, text: "Identificar os dois conjuntos de expectativas, alinhar resultados a cada um e monitorar a satisfação nas duas frentes" }
+  - { id: d, text: "Fundi-las em uma expectativa média única" }
+explanation:
+  correct: "Expectativas do patrocinador interno e dos usuários são ambas gerenciadas explicitamente. Sequenciar apenas por hierarquia faminta um dos lados."
+  wrong:
+    a: "Ignorar os usuários durante a entrega garante falha de adoção."
+    b: "Absolutismo patrocinador primeiro sacrifica a adoção."
+    d: "Expectativas tiradas pela média não satisfazem nenhum papel."

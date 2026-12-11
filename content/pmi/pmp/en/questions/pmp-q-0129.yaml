@@ -1,0 +1,37 @@
+---
+id: pmp-q-0129
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A quality plan exists and audits run, but the same defect class recurs monthly because findings never change the process."
+question: "Which enabler completes the loop?"
+options:
+  - { id: a, text: "Conduct ongoing quality reviews harder" }
+  - { id: b, text: "Rewrite requirements" }
+  - { id: c, text: "Add more audits" }
+  - { id: d, text: "Implement continuous improvement from quality reviews and defect data" }
+answer: [d]
+explanation:
+  correct: "Quality reviews feed continuous improvement. Auditing the same defect class repeatedly without process change is theatre."
+  wrong:
+    a: "Harder reviews without change repeat findings."
+    b: "Requirements may be fine. Process learning is missing."
+    c: "More audits multiply theatre."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

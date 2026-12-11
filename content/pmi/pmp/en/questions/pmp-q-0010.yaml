@@ -1,0 +1,37 @@
+---
+id: pmp-q-0010
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A conflict between operations and development turns out to be about decision rights: each side believes the other approved a release window that failed."
+question: "Which conflict management step is most appropriate now?"
+options:
+  - { id: a, text: "Publish a lessons learned note" }
+  - { id: b, text: "Mediate feelings first and trace approvals later" }
+  - { id: c, text: "Analyse the context for the conflict and agree who holds release decision rights" }
+  - { id: d, text: "Tell both sides to be more collaborative" }
+answer: [c]
+explanation:
+  correct: "Context analysis reveals a decision-rights gap. Agreeing rights and recording them resolves the source, not just the tension."
+  wrong:
+    a: "Lessons learned after resolution does not resolve this conflict."
+    b: "Approval traces are central evidence here, not a later nicety."
+    d: "Exhortation does not assign decision rights."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

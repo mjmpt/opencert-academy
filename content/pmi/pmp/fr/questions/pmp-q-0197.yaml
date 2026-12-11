@@ -1,0 +1,16 @@
+id: pmp-q-0197
+exam: pmp
+lang: fr
+scenario: "Un registre des risques n'a pas été mis à jour depuis le lancement. De nouveaux risques issus d'un changement technologique sont absents."
+question: "Quel facteur facilitant est enfreint ?"
+options:
+  - { id: a, text: "Élaborer le plan de gestion des risques" }
+  - { id: b, text: "Identifier les risques seulement pendant la planification" }
+  - { id: c, text: "Communiquer le statut des risques à la clôture" }
+  - { id: d, text: "Surveiller et contrôler continuellement les risques et maintenir le registre" }
+explanation:
+  correct: "Surveiller, contrôler et maintenir continuellement le registre est explicite. Des registres statiques décrivent un projet qui n'existe plus."
+  wrong:
+    a: "Le plan existe. La fraîcheur du registre a échoué."
+    b: "L'identification est continue, pas limitée à la planification."
+    c: "Rapporter à la clôture des risques périmés est de l'archéologie."

@@ -1,0 +1,37 @@
+---
+id: pmp-q-0017
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A supplier and internal team dispute who owns a failed integration test. Both contracts assign testing to the other party."
+question: "Which management step resolves the source?"
+options:
+  - { id: a, text: "Let the integration fail until one side yields" }
+  - { id: b, text: "Add buffer time and say nothing" }
+  - { id: c, text: "Escalate to legal before any discussion" }
+  - { id: d, text: "Analyse contract context, agree a resolution strategy, and record amended responsibilities with both parties" }
+answer: [d]
+explanation:
+  correct: "Source analysis shows a contract responsibility gap. An agreed, recorded resolution strategy fixes ownership going forward."
+  wrong:
+    a: "Failures as leverage waste the delivery window."
+    b: "Buffer hides the gap until the next test fails."
+    c: "Legal escalation before a commercial resolution attempt hardens positions prematurely."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

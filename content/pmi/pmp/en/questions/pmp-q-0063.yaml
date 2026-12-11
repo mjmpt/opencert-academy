@@ -1,0 +1,37 @@
+---
+id: pmp-q-0063
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project communicates by broadcasting the same weekly status email to forty stakeholders. Executives complain they cannot find decisions, and team members complain they drown in noise."
+question: "Which action best plans and manages communication?"
+options:
+  - { id: a, text: "Let each team decide its own channels with no coordination" }
+  - { id: b, text: "Send more frequent emails to everyone" }
+  - { id: c, text: "Define a communication strategy by audience need, promote transparency and collaboration, and establish feedback loops" }
+  - { id: d, text: "Stop written communication and rely on meetings" }
+answer: [c]
+explanation:
+  correct: "Plan and manage communication starts with a strategy tailored by audience, with transparency, collaboration, and feedback loops rather than uniform broadcast."
+  wrong:
+    a: "Uncoordinated channels fragment the project picture."
+    b: "More broadcast volume worsens the noise problem."
+    d: "Meetings alone lose record and reach."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

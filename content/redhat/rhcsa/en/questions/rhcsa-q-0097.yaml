@@ -1,0 +1,39 @@
+---
+id: rhcsa-q-0097
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-7.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new operations engineer needs a login account with bash shell and a home directory, supplementary group ops."
+question: "Type the useradd form creating account opseng with bash shell, home directory, and ops group: ____"
+options:
+  - { id: a, text: "useradd -m -s /bin/bash -G ops opseng" }
+  - { id: b, text: "useradd opseng -d /bin/bash" }
+  - { id: c, text: "adduser opseng ops" }
+  - { id: d, text: "createuser -m opseng" }
+answer: [a]
+accept:
+  - "useradd -m -s /bin/bash -G ops opseng"
+explanation:
+  correct: "useradd with -m, -s shell, and -G supplementary group creates the complete account structure in one operation."
+  wrong:
+    b: "-d sets the home path value. /bin/bash as a home path is wrong, and no shell is set."
+    c: "adduser is not the RHEL useradd form requested here."
+    d: "createuser is not the RHEL account creation command."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["user account", "shell"]
+  - url: https://man7.org/linux/man-pages/man1/passwd.1.html
+    title: "passwd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["passwd", "password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

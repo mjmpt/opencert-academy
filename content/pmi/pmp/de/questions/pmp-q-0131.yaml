@@ -1,0 +1,15 @@
+id: pmp-q-0131
+exam: pmp
+lang: de
+scenario: "Eine Qualitätsprüfung gestaltet die Sicherung für eine Zahlungsplattform neu."
+question: "Welche zwei Handlungen planen und optimieren Qualität am besten? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Inspizieren Sie nur endgültige Ausgaben" }
+  - { id: b, text: "Baselinen Sie die Fehlerschleichquote und die Qualitätskosten, bevor Sie Prozesse ändern" }
+  - { id: c, text: "Verlegen Sie Erkennung aufwärts mit automatisierten Prüfungen im Bau, während unabhängige Freigabetore bleiben" }
+  - { id: d, text: "Entfernen Sie Freigabetore, um die Lieferung zu beschleunigen" }
+explanation:
+  correct: "Kosten und Schleichquote zu baselinen plus aufwärts automatisierte Erkennung mit unabhängigen Toren optimiert die Qualitätsökonomie. Tore zu entfernen und nur Endinspektion maximieren die Entweichungskosten."
+  wrong:
+    a: "Inspektion nur am Ende erkennt am teuersten Punkt."
+    d: "Torentfernung exportiert Fehler zu Kunden."

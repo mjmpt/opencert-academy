@@ -1,0 +1,15 @@
+id: pmp-q-0103
+exam: pmp
+lang: it
+scenario: "Un responsabile risorse deve livellare un team allocato al 120 percento per un mese."
+question: "Quali due azioni ottimizzano al meglio le risorse? (Ne scelga due.)"
+options:
+  - { id: a, text: "Nascondere la sovraallocazione in medie di utilizzo" }
+  - { id: b, text: "Risequenziare lavoro non critico fuori dal mese di picco" }
+  - { id: c, text: "Negoziare un prestito part time di uno specialista da un altro progetto per il picco" }
+  - { id: d, text: "Approvare straordinario permanente per il mese" }
+explanation:
+  correct: "Risequenziare e prendere in prestito capacità livellano strutturalmente il picco. Lo straordinario permanente brucia il team e le medie nascondono del tutto il picco."
+  wrong:
+    a: "La mediazione nasconde il problema alla governance."
+    d: "Lo straordinario come default brucia capacità e qualità."

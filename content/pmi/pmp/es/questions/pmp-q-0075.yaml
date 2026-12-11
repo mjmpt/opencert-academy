@@ -1,0 +1,16 @@
+id: pmp-q-0075
+exam: pmp
+lang: es
+scenario: "Los requisitos críticos de información incluyen informes de sostenibilidad para varios entregables. El borrador del plan integrado los omite por completo."
+question: "¿Qué habilitador se omitió? (Elija una.)"
+options:
+  - { id: a, text: "Mantener el plan integrado" }
+  - { id: b, text: "Determinar requisitos críticos de información como la sostenibilidad" }
+  - { id: c, text: "Estimar el esfuerzo de trabajo" }
+  - { id: d, text: "Recomendar un enfoque de desarrollo" }
+explanation:
+  correct: "Determinar los requisitos críticos de información, incluida explícitamente la sostenibilidad en el ECO de 2026, pertenece a la planificación integrada desde el inicio."
+  wrong:
+    a: "El mantenimiento no puede recuperar requisitos nunca determinados."
+    c: "Las estimaciones vienen después. Los requisitos de información faltantes corrompen la base del plan."
+    d: "La elección de enfoque importa, pero el defecto del escenario es la omisión de necesidades de información."

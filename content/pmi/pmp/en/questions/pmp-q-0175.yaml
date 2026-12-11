@@ -1,0 +1,37 @@
+---
+id: pmp-q-0175
+exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Compliance evidence is scattered: certificates in email, test results in a shared drive, training records on paper. An audit arrives in ten days."
+question: "Which enabler completion is needed?"
+options:
+  - { id: a, text: "Analyse consequences of audit failure" }
+  - { id: b, text: "Use methods to support compliance: controlled evidence collection against classified requirements, measured extent of compliance" }
+  - { id: c, text: "Gather documents frantically in week two" }
+  - { id: d, text: "Classify categories again" }
+answer: [b]
+explanation:
+  correct: "Supporting methods and measuring extent of compliance turn scattered artefacts into auditable evidence. Frantic gathering without classification still fails audit logic."
+  wrong:
+    a: "Consequence analysis motivates. Methods deliver compliance."
+    c: "Gathering without structure reproduces scatter in a folder."
+    d: "Categories were already classified. Evidence control is missing."
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

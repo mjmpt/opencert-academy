@@ -1,0 +1,16 @@
+id: pmp-q-0122
+exam: pmp
+lang: pt-br
+scenario: "As variações são monitoradas, mas ninguém trabalha com o processo de governança quando as previsões violam tolerâncias. Os relatórios continuam, enquanto as decisões travam."
+question: "Qual viabilizador se aplica?"
+options:
+  - { id: a, text: "Planejar o acompanhamento de gastos" }
+  - { id: b, text: "Quantificar contingência" }
+  - { id: c, text: "Monitorar variações financeiras e trabalhar com o processo de governança nas respostas" }
+  - { id: d, text: "Gerenciar reservas financeiras sozinhas" }
+explanation:
+  correct: "Monitorar precisa ligar-se à ação de governança. Dados sem decisões são um painel caro."
+  wrong:
+    a: "Acompanhar registra movimento. A governança age sobre ele."
+    b: "Quantificar foi a etapa anterior. A resposta está faltando."
+    d: "Reservas sem decisões de governança ainda derivam."

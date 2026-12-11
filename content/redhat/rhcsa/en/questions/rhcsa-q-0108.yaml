@@ -1,0 +1,37 @@
+---
+id: rhcsa-q-0108
+exam: rhcsa
+exam_version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
+objective_ids: [rhc-7.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Revoking a user privilege is tested immediately after wheel removal, yet sudo still works in the open session."
+question: "Which nuance explains the result?"
+options:
+  - { id: a, text: "Revocation failed permanently" }
+  - { id: b, text: "Cached sudo credentials and existing sessions can mask immediate verification. Check sudo -l -U and fresh sessions" }
+  - { id: c, text: "Wheel membership is permanent once granted" }
+  - { id: d, text: "Sudo never logs revocations" }
+answer: [b]
+explanation:
+  correct: "Effective policy changed, but session credential caching can mask the test. Rule listing and fresh sessions verify revocation truthfully."
+  wrong:
+    a: "Permanent failure would show in effective rules listing."
+    c: "Membership removal is effective policy change, sessions aside."
+    d: "Logging records both grants and refusals. Cache timing is the nuance."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/sudo.8.html
+    title: "sudo manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["sudo", "user"]
+  - url: https://man7.org/linux/man-pages/man8/useradd.8.html
+    title: "useradd manual page (man7.org)"
+    checked: 2026-12-11
+    expect: ["user account", "shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---

@@ -1,0 +1,16 @@
+id: itil-q-0075
+exam: itil5f
+lang: pt-br
+scenario: "Uma equipe de produto argumenta que o ITIL deve ser abandonado porque o DevOps agora é dono da entrega. O responsável pelo serviço pede uma visão de consultoria antes da próxima rodada de planejamento."
+question: "Qual visão se alinha ao ITIL (Version 5)? (Escolha uma.)"
+options:
+  - { id: a, text: "DevOps substitui o ITIL completamente" }
+  - { id: b, text: "ITIL e DevOps se complementam: retorno e automação DevOps dentro de um ciclo de vida governado para resultados de serviço" }
+  - { id: c, text: "ITIL proíbe práticas DevOps" }
+  - { id: d, text: "Apenas uma estrutura pode operar por organização" }
+explanation:
+  correct: "As estruturas são complementares no ciclo de vida de produto e serviço. O DevOps fornece retorno rápido e evidenciado. O ITIL fornece governança de serviço, objetivos e práticas."
+  wrong:
+    a: "A retórica de substituição ignora a responsabilidade operacional que a velocidade de entrega isolada não fornece."
+    c: "O ITIL acomoda formas de trabalho DevOps dentro do gerenciamento de serviços."
+    d: "Estruturas complementares rotineiramente coexistem quando cada uma faz seu trabalho."

@@ -1,0 +1,16 @@
+id: pmp-q-0132
+exam: pmp
+lang: it
+scenario: "I requisiti di sostenibilità richiedono hosting a basso consumo energetico. Il piano qualità tratta il consumo energetico come dettaglio operativo fuori dall'ambito qualità."
+question: "Quale enfasi ECO 2026 si applica? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Gestire insieme costo della qualità e sostenibilità dentro la pianificazione qualità" }
+  - { id: b, text: "La qualità copre solo i difetti, sostenibilità è separata per sempre" }
+  - { id: c, text: "La sostenibilità appartiene solo agli approvvigionamenti" }
+  - { id: d, text: "Ignorare l'energia fino all'audit" }
+explanation:
+  correct: "L'ECO 2026 colloca la sostenibilità dentro la gestione qualità accanto al costo della qualità. La prestazione energetica è qui una caratteristica di qualità."
+  wrong:
+    b: "Il pensiero a silos ricrea il fallimento che l'aggiornamento affronta."
+    c: "Gli approvvigionamenti gestiscono la fornitura. La qualità possiede caratteristiche inclusa sostenibilità."
+    d: "La scoperta tardiva in audit è la via costosa."
